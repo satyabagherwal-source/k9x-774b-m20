@@ -555,8 +555,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
     "sourceVersion": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "305fb7f50b91f3f7733ab9e21758c3b565162e7d81c7992d34ede158fc933ea5",
-    "lastHarvestedAt": "2026-12-10T04:28:40.194Z",
+    "contentHash": "18c8961f4575e9ea96ddfeb1bf2868647cd77d2d9e2ffaf0e03c06deec26d3db",
+    "lastHarvestedAt": "2026-12-11T19:54:09.722Z",
     "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf"
   },
   "hf-alissonerdx-bfs-best-face-swap": {
@@ -2443,10 +2443,10 @@
     "repository": "DefGuard/defguard",
     "platform": "github",
     "sourceUrl": "https://github.com/DefGuard/defguard",
-    "sourceVersion": "eb8bbd61",
+    "sourceVersion": "243ccbcf",
     "license": "NOASSERTION",
-    "contentHash": "38a89d010ccace5e187f441b1c07021b4fad5c0ee673cf983b393f7427815d47",
-    "lastHarvestedAt": "2026-12-04T16:28:41.809Z",
+    "contentHash": "e32a5b104b8af343bdab4dab7a34a3221cecabd23d92cebbf09f3149b8746280",
+    "lastHarvestedAt": "2026-12-11T19:54:21.555Z",
     "learningId": "learn-github-defguard-defguard"
   },
   "tamagui-tamagui": {
@@ -3803,10 +3803,10 @@
     "repository": "software-mansion/react-native-reanimated",
     "platform": "github",
     "sourceUrl": "https://github.com/software-mansion/react-native-reanimated",
-    "sourceVersion": "b667e7bc",
+    "sourceVersion": "cc381824",
     "license": "MIT",
-    "contentHash": "65a19cf97b3738dee6019efebe63ab54f7f152b352628b49bd8487fba21d1ca5",
-    "lastHarvestedAt": "2026-12-09T17:40:57.993Z",
+    "contentHash": "856b59a8d25d99ccaa7b37786954da208b5a719f221503334e43c556dc814383",
+    "lastHarvestedAt": "2026-12-11T19:54:17.681Z",
     "learningId": "learn-github-software-mansion-react-native-reanimated"
   },
   "liftbridge-io-liftbridge": {
@@ -3893,10 +3893,10 @@
     "repository": "ClementTsang/bottom",
     "platform": "github",
     "sourceUrl": "https://github.com/ClementTsang/bottom",
-    "sourceVersion": "21cb7527",
+    "sourceVersion": "6d799b5d",
     "license": "MIT",
-    "contentHash": "d539a5e4f9b726692ddce5052a69ca547f76b8ee55a874458296e2b7462c583b",
-    "lastHarvestedAt": "2026-12-09T13:47:01.379Z",
+    "contentHash": "996ec7630bf5714fcfbbe07aac6816f1626b4b5e91f3ab66680ac6ce5a14efb7",
+    "lastHarvestedAt": "2026-12-11T19:54:10.876Z",
     "learningId": "learn-github-clementtsang-bottom"
   },
   "jhen0409-react-native-debugger": {

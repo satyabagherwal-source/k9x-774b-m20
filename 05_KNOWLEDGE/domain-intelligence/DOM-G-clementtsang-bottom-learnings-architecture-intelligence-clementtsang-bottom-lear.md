@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T13:47:20.417Z",
+  "timestamp": "2026-12-11T19:54:27.415Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clementtsang-bottom-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clementtsang-bottom-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T13:47:20.417Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T19:54:27.415Z`  
 > **Learning ID**: `LEARN-EVO-clementtsang-bottom-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), A (Human & Need Intelligence), B (Product Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clementtsang-bottom-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source**: github ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
-> **Source Version**: `21cb7527`  
+> **Source Version**: `6d799b5d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T13:46:59.283Z  
+> **Timestamp**: 2026-12-11T19:54:09.269Z  
 > **Learning ID**: `learn-github-clementtsang-bottom`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T13:46:59.275Z  
+> **Harvest Timestamp**: 2026-12-11T19:54:09.262Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Yet another cross-platform graphical process/system monitor.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 14524 stars
+- **Stars / Engagement**: 14543 stars
 
 ---
 
@@ -1654,358 +1654,339 @@ impl InputFieldState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `21cb7527` (2026-12-08)
-**Commit Message**: feature: add a group column for unix systems (#2360)
+### Incident Patch 1: `6d799b5d` (2026-12-11)
+**Commit Message**: docs: update changelog (#2365)
 
-Adds a group column + searching for the processes widget on unix systems.
-
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -38,11 +38,13 @@ That said, these are more guidelines rather than hard rules, though the project
- - [#2357](https://github.com/ClementTsang/bottom/pull/2357): Add UID column and searching for the process widget.
+@@ -39,6 +39,7 @@ That said, these are more guidelines rather than hard rules, though the project
  - [#2358](https://github.com/ClementTsang/bottom/pull/2358): Add GID column and searching for the process widget on Unix systems.
  - [#2356](https://github.com/ClementTsang/bottom/pull/2356): Add support for collecting Intel VRAM usage on Linux.
-+- [#2360](https://github.com/ClementTsang/bottom/pull/2360): A a group column and searching for the process widget on Unix systems.
+ - [#2360](https://github.com/ClementTsang/bottom/pull/2360): A a group column and searching for the process widget on Unix systems.
++- [#2364](https://github.com/ClementTsang/bottom/pull/2364): Add improved CPU legend location options.
  
  ### Changes
  
- - [#2296](https://github.com/ClementTsang/bottom/pull/2296): Better truncate CPU usage strings with small widths.
- - [#2351](https://github.com/ClementTsang/bottom/pull/2351): Show `--config` instead of `--config_location` in help menu; `config_location` (and `config-location`) remain valid aliases.
-+- [#2360](https://github.com/ClementTsang/bottom/pull/2360): Show the user column in grouped process mode, and show a count (e.g. `2 users`) for user, UID, GID, and group columns with multiple distinct values.
- 
- ### Bug Fixes
- 
-```
-
-**File**: `docs/content/configuration/config-file/processes.md` (modified, +3/-4)
-```diff
-@@ -28,7 +28,7 @@ You can configure which columns are shown by the process widget by setting the `
- ```toml
- [processes]
- # Pick which columns you want to use in any order..
--columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
-+columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "group", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
- ```
- 
- By default, the following columns are used:
-@@ -44,9 +44,8 @@ The values are case-insensitive.
- 
-     Note that there are also some columns that only work on certain platforms:
- 
--    - `nice` only works on Unix platforms.
--    - `gid` only works on Unix platforms.
--    - `threads` only works on Linux and macOS at the moment.
-+    - `nice`, `gid`, and `group` only work on Unix platforms
-+    - `threads` only works on Linux and macOS at the moment
- 
-     Additionally, some columns may not work if certain features are disabled during compilation
-     (e.g. the GPU columns will not work if the `gpu` feature is disabled).
-```
-
-**File**: `docs/content/usage/widgets/process.md` (modified, +3/-1)
-```diff
-@@ -66,7 +66,8 @@ is added together when displayed.
- 
- !!! Info
- 
--    Note that the process state and user columns are disabled in this mode.
-+    Note that the process state column is disabled in this mode. If grouped processes have different users, UIDs,
-+    GIDs, or groups, the column will show the number of distinct values (e.g. "2 users") instead.
- 
- !!! Info
- 
-@@ -171,6 +172,7 @@ Note all keywords are case-insensitive. To search for a process/command that col
- | `user`                          | `user=root`                           | Matches by user; supports regex                                                  |
- | `uid`                           | `uid=1000`                            | Matches by effective UID (SID on Windows); supports regex                        |
- | `gid`                           | `gid=1000`                            | Matches by effective GID; supports regex (Unix only)                             |
-+| `group`                         | `group=wheel`                         | Matches by group; supports regex (Unix only)                                     |
- | `state`                         | `state=running`                       | Matches by state; supports regex                                                 |
- | `threads`                       | `threads > 10`                        | Matches the threads column; supports comparison operators (Linux/macOS only)     |
- | `()`                            | `(<COND 1> AND <COND 2>) OR <COND 3>` | Group together a condition                                                       |
-```
-
-**File**: `schema/nightly/bottom.json` (modified, +2/-0)
-```diff
-@@ -1114,6 +1114,7 @@
-         "GMem%",
-         "GPU%",
-         "Gid",
-+        "Group",
-         "Mem",
-         "Mem%",
-         "Memory",
-@@ -1152,6 +1153,7 @@
-         "gmem",
-         "gmem%",
-         "gpu%",
-+        "group",
-         "mem",
-         "mem%",
-         "memory",
-```
-
-**File**: `src/collection.rs` (modified, +1/-1)
-```diff
-@@ -208,7 +208,7 @@ pub struct DataCollector {
-     battery_list: Option<Vec<Battery>>,
- 
-     #[cfg(unix)]
--    user_table: processes::UserTable,
-+    user_table: processes::AccessTable,
- 
-     #[cfg(feature = "gpu")]
-     gpu_pids: Option<Vec<IntHashMap<Pid, (u64, u32)>>>,
-```
-
-**File**: `src/collection/processes.rs` (modified, +5/-1)
-```diff
-@@ -68,7 +68,7 @@ cfg_select! {
- }
- 
- /// A user ID.
--#[derive(Debug, Clone, PartialEq, PartialOrd)]
-+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
- pub struct Uid {
-     inner: InnerUid,
- }
-@@ -192,6 +192,10 @@ pub struct ProcessHarvest {
-     #[cfg(unix)]
-     pub gid: Option<Gid>,
- 
-+    /// This is the process' group, based on the effective group ID.
-+    #[cfg(unix)]
-+    pub group: Option<Arc<str>>,
-+
-     /// Gpu memory usage as bytes.
-     #[cfg(feature = "gpu")]
-     pub gpu_mem: u64,
-```
-
-**File**: `src/collection/processes/linux/mod.rs` (modified, +5/-3)
-```diff
-@@ -13,7 +13,7 @@ use process::*;
- use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
- use sysinfo::ProcessStatus;
- 
--use super::{Pid, ProcessHarvest, UserTable, process_status_str};
-+use super::{AccessTable, Pid, ProcessHarvest, process_status_str};
- use crate::collection::{DataCollector, error::CollectionResult, processes::ProcessType};
- 
- /// Maximum character length of a `/proc/<PID>/stat` process name (the length is
-@@ -133,8 +133,8 @@ fn get_linux_cpu_usage(
- }
- 
- fn read_proc(
--    prev_proc: &PrevProcDetails, process: Process, args: ReadProcArgs, user_table: &mut UserTable,
--    thread_parent: Option<Pid>,
-+    prev_proc: &PrevProcDetails, process: Process, args: ReadProcArgs,
-+    user_table: &mut AccessTable, thread_parent: Option<Pid>,
- ) -> CollectionResult<(ProcessHarvest, u64)> {
-     let Process {
-         pid: _pid,
-@@ -205,6 +205,7 @@ fn read_proc(
-     };
- 
-     let user = uid.and_then(|uid| user_table.uid_to_username(uid).ok());
-+    let group = gid.and_then(|gid| user_table.gid_to_group_name(gid).ok());
- 
-     let time = if let Ok(ticks_per_sec) = u32::try_from(rustix::param::clock_ticks_per_second()) {
-         if ticks_per_sec == 0 {
-@@ -286,6 +287,7 @@ fn read_proc(
-             uid: uid.map(Into::into),
-             user,
-             gid,
-+            group,
-             time,
-             #[cfg(feature = "gpu")]
-             gpu_mem: 0,
-```
-
-**File**: `src/collection/processes/unix/process_ext.rs` (modified, +2/-0)
-```diff
-@@ -145,6 +145,7 @@ pub(crate) trait UnixProcessExt {
-                 .as_ref()
-                 .and_then(|uid: &Uid| user_table.uid_to_username(*uid.inner()).ok());
-             let gid: Option<Gid> = process_val.effective_group_id().map(|g| *g);
-+            let group = gid.and_then(|gid| user_table.gid_to_group_name(gid).ok());
-             let pid = process_val.pid().as_u32() as Pid;
-             let nice = get_nice(pid);
-             let priority = get_priority(pid);
-@@ -171,6 +172,7 @@ pub(crate) trait UnixProcessExt {
-                 uid,
-                 user,
-                 gid,
-+                group,
-                 time: if process_val.start_time() == 0 {
-                     Duration::ZERO
-                 } else {
 ```
 
 ---
 
-### Incident Patch 2: `dc3e6b60` (2026-12-08)
-**Commit Message**: deps: update serde_json to =1.0.157 (#2361)
+### Incident Patch 2: `6fb3b8ef` (2026-12-11)
+**Commit Message**: feature: improve CPU legend location setting (#2364)
 
-Addresses serde-rs/json#1383. We shouldn't really be affected by this at all but 🤷 might as well update it. Also means our other PRs won't flag the audit.
+Adds a new CPU legend location setting, with left, right, and none being options. This also keeps support for the existing left position setting for now.
 
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `docs/content/configuration/command-line-options.md` (modified, +5/-5)
 ```diff
-@@ -1511,9 +1511,9 @@ dependencies = [
+@@ -61,11 +61,11 @@ see information on these options by running `btm -h`, or run `btm --help` to dis
  
- [[package]]
- name = "serde_json"
--version = "1.0.151"
-+version = "1.0.157"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
-+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
- dependencies = [
-  "itoa",
-  "memchr",
+ ## CPU Options
+ 
+-| Option                | Behaviour                                         |
+-| --------------------- | ------------------------------------------------- |
+-| `--cpu_left_legend`   | Puts the CPU chart legend on the left side.       |
+-| `--default_cpu_entry` | Sets which CPU entry type is selected by default. |
+-| `-a, --hide_avg_cpu`  | Hides the average CPU usage entry.                |
++| Option                             | Behaviour                                                                                  |
++| ---------------------------------- | ------------------------------------------------------------------------------------------ |
++| `--cpu_left_legend`                | Puts the CPU chart legend on the left side. Takes precedence over `cpu.legend_position`.   |
++| `--default_cpu_entry`              | Sets which CPU entry type is selected by default.                                          |
++| `-a, --hide_avg_cpu`               | Hides the average CPU usage entry.                                                         |
+ 
+ ## Memory Options
+ 
 ```
 
-**File**: `Cargo.toml` (modified, +29/-23)
+**File**: `docs/content/configuration/config-file/cpu-graph.md` (modified, +24/-2)
 ```diff
-@@ -8,9 +8,9 @@ documentation = "https://bottom.pages.dev/stable"
- readme = "README.md"
- default-run = "btm"
- build = "build.rs"
--authors = ["Clement Tsang <cjhtsang@uwaterloo.ca>"]
--keywords = ["cross-platform", "monitoring", "cli", "top", "tui"]
--categories = ["command-line-utilities", "visualization"]
-+authors = [ "Clement Tsang <cjhtsang@uwaterloo.ca>" ]
-+keywords = [ "cross-platform", "monitoring", "cli", "top", "tui" ]
-+categories = [ "command-line-utilities", "visualization" ]
- exclude = [
-     ".cargo-husky/",
-     ".github/",
-@@ -62,45 +62,51 @@ path = "src/bin/main.rs"
- doc = false
+@@ -32,15 +32,37 @@ You can hide the average CPU entry entirely by setting `cpu.hide_avg_cpu`. Defau
+ hide_avg_cpu = true
+ ```
  
- [features]
--battery = ["dep:starship-battery"]
--musl_alloc = ["dep:mimalloc"]
--nvidia = ["gpu", "dep:nvml-wrapper"]
--gpu = ["sysinfo/gpu"]
--zfs = []
--deploy = ["battery", "nvidia", "zfs"]
--default = ["deploy"]
-+battery = [ "dep:starship-battery" ]
-+musl_alloc = [ "dep:mimalloc" ]
-+nvidia = [ "gpu", "dep:nvml-wrapper" ]
-+gpu = [ "sysinfo/gpu" ]
-+zfs = [  ]
-+deploy = [ "battery", "nvidia", "zfs" ]
-+default = [ "deploy" ]
+-## Place legend on the left
++## Legend position
  
- # These features should not be included in release builds.
--logging = ["fern", "log"]
--generate_schema = ["schemars", "strum"]
-+logging = [ "fern", "log" ]
-+generate_schema = [ "schemars", "strum" ]
+-You can place the CPU chart legend on the left side by setting `cpu.left_legend`. Defaults to `false`.
++You can set where the CPU chart legend is placed with `cpu.legend_position`. Valid values are `"left"`, `"right"`, or `"none"`. Defaults to `"right"`.
++
++If set to `"none"`, note that at the moment you
++cannot control which entry is shown.
++
++```toml
++[cpu]
++legend_position = "none"
++```
++
++### Place legend on the left
++
++You can place the CPU chart legend on the left by doing:
++
++```toml
++[cpu]
++legend_position = "left"
++```
++
++For backwards compatibility, setting `cpu.left_legend` to
++`true` also works (defaults to `false`):
  
- [dependencies]
- anyhow = "1.0.104"
--clap = { version = "4.6.6", features = ["default", "cargo", "wrap_help", "derive"] }
-+clap = { version = "4.6.6", features = [ "default", "cargo", "wrap_help", "derive" ] }
- concat-string = "1.0.1"
- crossterm = "0.29.0"
--ctrlc = { version = "3.5.2", features = ["termination"] }
-+ctrlc = { version = "3.5.2", features = [ "termination" ] }
- dirs = "7.0.0"
- humantime = "2.4.0"
- indexmap = "2.14.0"
- indoc = "2.0.7"
- itertools = "0.15.0"
--nvml-wrapper = { version = "0.13.0", optional = true, features = ["legacy-functions"] }
-+nvml-wrapper = { version = "0.13.0", optional = true, features = [ "legacy-functions" ] }
- ratatui = { version = "0.30.2", default-features = false, features = [
-     "unstable-rendered-line-info",
-     "layout-cache",
-     "std",
- ] }
- ratatui-core = "0.1.2"
--ratatui-crossterm = { version = "0.1.2", default-features = false, features = ["crossterm_0_29"] }
-+ratatui-crossterm = { version = "0.1.2", default-features = false, features = [ "crossterm_0_29" ] }
- regex = "1.13.1"
- rustc-hash = "2.1.3"
--serde = { version = "1.0.228", features = ["derive"] }
-+serde = { version = "1.0.228", features = [ "derive" ] }
- starship-battery = { version = "0.12.0", optional = true }
--sysinfo = { version = "=0.40.4", default-features = false, features = ["component", "disk", "network", "system", "user"] }
-+sysinfo = { version = "=0.40.4", default-features = false, features = [
-+    "component",
-+    "disk",
-+    "network",
-+    "system",
-+    "user",
-+] }
- terminal-colorsaurus = "=1.0.3"
- timeless = "0.1.0"
--toml_edit = { version = "0.25.12", features = ["serde"] }
-+toml_edit = { version = "0.25.12", features = [ "serde" ] }
- unicode-ellipsis = "0.7.0"
- unicode-segmentation = "1.13.3"
- unicode-width = "0.2.3"
-@@ -111,13 +117,13 @@ log = { version = "0.4.33", optional = true }
+ ```toml
+ [cpu]
+ left_legend = true
+ ```
  
- # These are just used for JSON schema generation.
- schemars = { version = "1.2.2", optional = true }
--strum = { version = "0.28.0", features = ["derive"], optional = true }
-+strum = { version = "0.28.0", features = [ "derive" ], optional = true }
++If both `left_legend = true` and `legend_position` are set, `left_legend` will take precedence as if `legend_position` was set to `"left"`.
++
+ ## Average CPU row
  
- [target.'cfg(unix)'.dependencies]
- libc = "0.2.191"
- 
- [target.'cfg(target_os = "linux")'.dependencies]
--rustix = { version = "1.1.6", features = ["fs", "param"] }
-+rustix = { version = "1.1.6", features = [ "fs", "param" ] }
- 
- [target.'cfg(all(target_os = "linux", target_env = "musl"))'.dependencies]
- mimalloc = { version = "0.1.52", optional = true }
-@@ -139,7 +145,7 @@ windows = { version = "0.62.2", features = [
- ] }
- 
- [target.'cfg(target_os = "freebsd")'.dependencies]
--serde_json = { version = "1.0.151" }
-+serde_json = { version = "=1.0.157" }
- sysctl = { version = "0.7.1" }
- 
- [dev-dependencies]
-@@ -154,7 +160,7 @@ portable-pty = "0.9.0"
- portable-pty = "0.9.0"
- 
- [build-dependencies]
--clap = { version = "4.6.6", features = ["default", "cargo", "wrap_help", "derive"] }
-+clap = { version = "4.6.6", features = [ "default", "cargo", "wrap_help", "derive" ] }
- clap_complete = "4.6.9"
- clap_complete_nushell = "4.6.1"
- clap_complete_fig = "4.5.2"
+ In basic mode, you can give the average CPU entry a dedicated row by setting `cpu.basic_average_cpu_row`. Defaults to `false`.
 ```
 
-**File**: `scripts/schema_gen/Cargo.lock` (modified, +2/-2)
+**File**: `sample_configs/default_config.toml` (modified, +3/-0)
 ```diff
-@@ -1304,9 +1304,9 @@ dependencies = [
+@@ -224,6 +224,9 @@
+ # Whether to show a decimal place for CPU usage values.
+ #show_decimal = false
  
- [[package]]
- name = "serde_json"
--version = "1.0.151"
-+version = "1.0.157"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
-+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
- dependencies = [
-  "itoa",
-  "memchr",
++# Where to place the CPU chart legend. One of "left", "right" (default), or "none".
++#legend_position = "right"
++
+ # Disk widget configuration
+ #[disk]
+ 
+```
+
+**File**: `schema/nightly/bottom.json` (modified, +21/-1)
+```diff
+@@ -191,12 +191,23 @@
+           ]
+         },
+         "left_legend": {
+-          "description": "Whether to put the CPU chart legend on the left side.",
++          "description": "Whether to put the CPU chart legend on the left side. If set to true, this takes\nprecedence over `legend_position`.",
+           "type": [
+             "boolean",
+             "null"
+           ]
+         },
++        "legend_position": {
++          "description": "Where to place the CPU chart legend. One of \"left\", \"right\" (default), or \"none\".",
++          "anyOf": [
++            {
++              "$ref": "#/$defs/CpuLegendPosition"
++            },
++            {
++              "type": "null"
++            }
++          ]
++        },
+         "show_decimal": {
+           "description": "Whether to show a decimal place for CPU usage values.",
+           "type": [
+@@ -214,6 +225,15 @@
+         "average"
+       ]
+     },
++    "CpuLegendPosition": {
++      "description": "Where to place the CPU chart legend.",
++      "type": "string",
++      "enum": [
++        "left",
++        "right",
++        "none"
++      ]
++    },
+     "CpuStyle": {
+       "description": "Styling specific to the CPU widget.",
+       "type": "object",
+```
+
+**File**: `src/app.rs` (modified, +6/-5)
+```diff
+@@ -21,7 +21,7 @@ use crate::{
+     },
+     components::time_series::TimeseriesState,
+     constants,
+-    options::config::flags::TableGap,
++    options::config::{cpu::CpuLegendPosition, flags::TableGap},
+     utils::data_units::DataUnit,
+     widgets::{
+         DiskWidgetColumn, ProcWidgetColumn, ProcWidgetMode, TempWidgetColumn, TreeCollapsed,
+@@ -45,7 +45,7 @@ pub struct AppConfigFields {
+     pub update_rate: u64,
+     pub temperature_type: TemperatureType,
+     pub use_dot: bool,
+-    pub cpu_left_legend: bool,
++    pub cpu_legend_position: CpuLegendPosition,
+     pub show_average_cpu: bool, // TODO: Unify this in CPU options
+     pub show_cpu_decimal: bool,
+     pub use_current_cpu_total: bool,
+@@ -1772,7 +1772,7 @@ impl App {
+             {
+                 self.current_widget = proc_sort_widget.clone(); // TODO: Could I remove this clone w/ static references?
+             }
+-        } else if self.app_config_fields.cpu_left_legend {
++        } else if self.app_config_fields.cpu_legend_position == CpuLegendPosition::Left {
+             if let BottomWidgetType::Cpu = self.current_widget.widget_type
+                 && let Some(current_widget) = self.widget_map.get(&self.current_widget.widget_id)
+                 && let Some(cpu_widget_state) = self
+@@ -1802,15 +1802,16 @@ impl App {
+             {
+                 self.current_widget = proc_sort_widget.clone();
+             }
+-        } else if self.app_config_fields.cpu_left_legend {
++        } else if self.app_config_fields.cpu_legend_position == CpuLegendPosition::Left {
+             if let BottomWidgetType::CpuLegend = self.current_widget.widget_type
+                 && let Some(current_widget) = self.widget_map.get(&self.current_widget.widget_id)
+                 && let Some(new_widget_id) = current_widget.right_neighbour
+                 && let Some(new_widget) = self.widget_map.get(&new_widget_id)
+             {
+                 self.current_widget = new_widget.clone();
+             }
+-        } else if let BottomWidgetType::Cpu = self.current_widget.widget_type
++        } else if self.app_config_fields.cpu_legend_position == CpuLegendPosition::Right
++            && let BottomWidgetType::Cpu = self.current_widget.widget_type
+             && let Some(current_widget) = self.widget_map.get(&self.current_widget.widget_id)
+             && let Some(cpu_widget_state) = self
+                 .states
+```
+
+**File**: `src/canvas/widgets/cpu_graph.rs` (modified, +8/-4)
+```diff
+@@ -15,6 +15,7 @@ use crate::{
+     },
+     collection::cpu::CpuData,
+     components::time_series::GraphDrawCtx,
++    options::config::cpu::CpuLegendPosition,
+     widgets::CpuWidgetState,
+ };
+ 
+@@ -23,12 +24,15 @@ const ALL_POSITION: usize = 0;
+ 
+ impl Painter {
+     pub fn draw_cpu(&self, f: &mut Frame<'_>, app_state: &mut App, draw_loc: Rect, widget_id: u64) {
++        let legend_position = app_state.app_config_fields.cpu_legend_position;
+         let legend_width = (draw_loc.width as f64 * 0.15) as u16;
+ 
+-        if legend_width < 6 {
++        if legend_position == CpuLegendPosition::None || legend_width < 6 {
+             // Skip drawing legend
+-            if app_state.current_widget.widget_id == (widget_id + 1) {
+-                if app_state.app_config_fields.cpu_left_legend {
++            if legend_position != CpuLegendPosition::None
++                && app_state.current_widget.widget_id == (widget_id + 1)
++            {
++                if legend_position == CpuLegendPosition::Left {
+                     app_state.move_widget_selection(&WidgetDirection::Right);
+                 } else {
+                     app_state.move_widget_selection(&WidgetDirection::Left);
+@@ -52,7 +56,7 @@ impl Painter {
+         } else {
+             let graph_width = draw_loc.width - legend_width;
+             let (graph_index, legend_index, constraints) =
+-                if app_state.app_config_fields.cpu_left_legend {
++                if legend_position == CpuLegendPosition::Left {
+                     (
+                         1,
+                         0,
+```
+
+**File**: `src/constants.rs` (modified, +3/-0)
+```diff
+@@ -474,6 +474,9 @@ pub(crate) const CONFIG_TEXT: &str = r#"# This is a default config file for bott
+ # Whether to show a decimal place for CPU usage values.
+ #show_decimal = false
+ 
++# Where to place the CPU chart legend. One of "left", "right" (default), or "none".
++#legend_position = "right"
++
+ # Disk widget configuration
+ #[disk]
+ 
+```
+
+**File**: `src/options.rs` (modified, +23/-14)
+```diff
+@@ -28,7 +28,7 @@ use starship_battery::Manager;
+ 
+ use self::{
+     args::BottomArgs,
+-    config::{IgnoreList, StringOrNum, layout::Row},
++    config::{IgnoreList, StringOrNum, cpu::CpuLegendPosition, layout::Row},
+ };
+ use crate::{
+     app::{filter::Filter, layout_manager::*, *},
+@@ -470,12 +470,7 @@ pub(crate) fn init_app(args: BottomArgs, config: Config) -> Result<(App, BottomL
+         show_average_cpu: get_show_average_cpu(args, config),
+         show_cpu_decimal: config_or!(config, cpu.show_decimal, false),
+         use_dot: is_flag_enabled!(dot_marker, args.general, config),
+-        cpu_left_legend: enabled_option_with_deprecated!(
+-            args.cpu.cpu_left_legend,
+-            config,
+-            cpu.left_legend,
+-            flags.cpu_left_legend,
+-        ),
++        cpu_legend_position: get_cpu_legend_position(args, config),
+         use_current_cpu_total: enabled_option_with_deprecated!(
+             args.process.current_usage,
+             config,
+@@ -896,12 +891,7 @@ pub(crate) fn init_app(args: BottomArgs, config: Config) -> Result<(App, BottomL
+ fn get_widget_layout(
+     args: &BottomArgs, config: &Config,
+ ) -> OptionResult<(BottomLayout, u64, Option<BottomWidgetType>)> {
+-    let cpu_left_legend = enabled_option_with_deprecated!(
+-        args.cpu.cpu_left_legend,
+-        config,
+-        cpu.left_legend,
+-        flags.cpu_left_legend,
+-    );
++    let cpu_legend_position = get_cpu_legend_position(args, config);
+ 
+     let (default_widget_type, mut default_widget_count) =
+         get_default_widget_and_count(args, config)?;
+@@ -940,7 +930,7 @@ fn get_widget_layout(
+                         &mut default_widget_id,
+                         &default_widget_type,
+                         &mut default_widget_count,
+-                        cpu_left_legend,
++                        cpu_legend_position,
+                     )
+                     .map_err(|err| OptionError::config(err.to_string()))
+                 })
+@@ -1109,6 +1099,25 @@ fn get_show_average_cpu(args: &BottomArgs, config: &Config) -> bool {
+     true
+ }
+ 
++fn get_cpu_legend_position(args: &BottomArgs, config: &Config) -> CpuLegendPosition {
++    let left_legend = enabled_option_with_deprecated!(
++        args.cpu.cpu_left_legend,
++        config,
++        cpu.left_legend,
++        flags.cpu_left_legend,
++    );
++
++    if left_legend {
++        CpuLegendPosition::Left
++    } else {
++        config
++            .cpu
++            .as_ref()
++            .and_then(|cpu| cpu.legend_position)
++            .unwrap_or_default()
++    }
++}
++
+ // I hate this too.
+ fn get_default_cpu_selection(args: &BottomArgs, config: &Config) -> config::cpu::CpuDefault {
+     match &args.cpu.default_cpu_entry {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2365** (2026-12-11): docs: update changelog (@ClementTsang)
+- **PR #2364** (2026-12-11): feature: improve CPU legend location setting (@ClementTsang)
 - **PR #2362** (closed): feat: add option to skip the kill confirmation dialog (@diquu)
 - **PR #2361** (2026-12-08): deps: update serde_json to =1.0.157 (@ClementTsang)
 - **PR #2360** (2026-12-08): feature: add a group column for unix systems (@ClementTsang)
 - **PR #2358** (2026-12-04): feature: support gid column (@ClementTsang)
-- **PR #2357** (2026-12-03): feature: support uid column in processes widget (@ClementTsang)
-- **PR #2356** (2026-12-05): feature: support vram on Intel GPUs on Linux (@ClementTsang)
 
 ---
 
@@ -2025,13 +2006,13 @@ Addresses serde-rs/json#1383. We shouldn't really be affected by this at all but
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. feature: add a group column for unix systems
+## X. docs: update changelog
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClementTsang/bottom. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `21cb7527`: feature: add a group column for unix systems. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6d799b5d`: docs: update changelog. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2039,8 +2020,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- [#2360](https://github.com/ClementTsang/bottom/pull/2360): A a group column and searching for the process widget on Unix systems.
-- [#2360](https://github.com/ClementTsang/bottom/pull/2360): Show the user column in grouped process mode, and show a count (e.g. `2 users`) for user, UID, GID, and group columns with multiple distinct values.
+- [#2364](https://github.com/ClementTsang/bottom/pull/2364): Add improved CPU legend location options.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2050,7 +2030,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `21cb7527` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6d799b5d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-YKL2",
-    "timestamp": "2026-12-09T21:24:10.550Z",
-    "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
-    "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
-    "contentHash": "366a42312a191b2005c780f949ce263ff83846405332f6a68c3418b084cd5b8e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-YL0O",
-    "timestamp": "2026-12-09T21:24:11.112Z",
-    "repository": "salvo-rs/salvo",
-    "learningId": "learn-github-salvo-rs-salvo",
-    "contentHash": "05b9d91ba9fbeb48b0ac985cdd8c337b51622ea4b87d1827da5dccf4b2b26fb9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-DEB4",
-    "timestamp": "2026-12-09T21:35:42.256Z",
-    "repository": "Edge0/Audio8-ASR-Infinite",
-    "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
-    "contentHash": "e0169ce64ffff6b8c9cf6f805d4fbb3e46d92dfa5e10b7c3a3669f6496d013db",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-DM49",
-    "timestamp": "2026-12-09T21:35:52.377Z",
-    "repository": "nats-io/nats-server",
-    "learningId": "learn-github-nats-io-nats-server",
-    "contentHash": "87ac7784d52a653e5507f4e7f25720d5e138664899ca0dbb08f4809744b23d32",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-DR4T",
     "timestamp": "2026-12-09T21:35:58.877Z",
     "repository": "pixeltable/pixeltable",
@@ -7492,6 +7432,66 @@
     "contentHash": "75b517fab12a9dfc4b3792da0422f62aff60ac397da72b9dbea73eab09960a1a",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-MILU",
+    "timestamp": "2026-12-11T19:54:09.714Z",
+    "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+    "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
+    "contentHash": "18c8961f4575e9ea96ddfeb1bf2868647cd77d2d9e2ffaf0e03c06deec26d3db",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-MJHW",
+    "timestamp": "2026-12-11T19:54:10.868Z",
+    "repository": "ClementTsang/bottom",
+    "learningId": "learn-github-clementtsang-bottom",
+    "contentHash": "996ec7630bf5714fcfbbe07aac6816f1626b4b5e91f3ab66680ac6ce5a14efb7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-MOQY",
+    "timestamp": "2026-12-11T19:54:17.674Z",
+    "repository": "software-mansion/react-native-reanimated",
+    "learningId": "learn-github-software-mansion-react-native-reanimated",
+    "contentHash": "856b59a8d25d99ccaa7b37786954da208b5a719f221503334e43c556dc814383",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-MRQK",
+    "timestamp": "2026-12-11T19:54:21.548Z",
+    "repository": "DefGuard/defguard",
+    "learningId": "learn-github-defguard-defguard",
+    "contentHash": "e32a5b104b8af343bdab4dab7a34a3221cecabd23d92cebbf09f3149b8746280",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -18165,3 +18165,7 @@
 | `CYCLE-20261211-RDZS` | `2026-12-11T19:29:57.400Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13544` | Yes (`a965ef72...`) |
 | `CYCLE-20261211-RFKL` | `2026-12-11T19:29:59.445Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13545` | Yes (`b1cf0454...`) |
 | `CYCLE-20261211-3LHL` | `2026-12-11T19:39:26.985Z` | `XiaomiMiMo/MiMo-V2.6-Pro-RL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md` | Yes (`75b517fa...`) |
+| `CYCLE-20261211-MILU` | `2026-12-11T19:54:09.714Z` | `orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings.md` | Yes (`18c8961f...`) |
+| `CYCLE-20261211-MJHW` | `2026-12-11T19:54:10.868Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 2956` | Yes (`996ec763...`) |
+| `CYCLE-20261211-MOQY` | `2026-12-11T19:54:17.674Z` | `software-mansion/react-native-reanimated` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13546` | Yes (`856b59a8...`) |
+| `CYCLE-20261211-MRQK` | `2026-12-11T19:54:21.548Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9431` | Yes (`e32a5b10...`) |

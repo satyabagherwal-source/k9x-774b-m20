@@ -18198,3 +18198,7 @@ Every entry in this ledger must capture:
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `7c7801db` | Multi-dimensional audit evidence | 2026-12-11T19:29:57.406Z |
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `4ce8e522` | Multi-dimensional audit evidence | 2026-12-11T19:29:59.451Z |
 | `learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-11T19:39:26.992Z |
+| `learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf` | `https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-11T19:54:09.722Z |
+| `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `6d799b5d` | Multi-dimensional audit evidence | 2026-12-11T19:54:10.876Z |
+| `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `cc381824` | Multi-dimensional audit evidence | 2026-12-11T19:54:17.681Z |
+| `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `243ccbcf` | Multi-dimensional audit evidence | 2026-12-11T19:54:21.555Z |

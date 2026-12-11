@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md`  
 > **Source**: github ([https://github.com/software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated))  
-> **Source Version**: `b667e7bc`  
+> **Source Version**: `cc381824`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T17:40:56.557Z  
+> **Timestamp**: 2026-12-11T19:54:15.516Z  
 > **Learning ID**: `learn-github-software-mansion-react-native-reanimated`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T17:40:56.553Z  
+> **Harvest Timestamp**: 2026-12-11T19:54:15.509Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: React Native's Animated library reimplemented
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 11134 stars
+- **Stars / Engagement**: 11140 stars
 
 ---
 
@@ -898,307 +898,507 @@ export const getCodeWithOverrides = <C extends object, O extends object>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8bb2121d` (2026-12-07)
-**Commit Message**: fix(LayoutAnimations): don't crash when a view is removed before its layout animation starts (#11582)
+### Incident Patch 1: `4461e57c` (2026-12-11)
+**Commit Message**: chore(test): add a ReJest test for settled props leaks (#10859)
 
 > [!NOTE]
-> This pull request was authored by AI on behalf of @SiarheiBarysenka.
-> Authoring model: GPT-6 Astra (Extra High).
+> This pull request was authored by AI on behalf of @lkuchno.
 
 ## Summary
 
-We identified this iOS crash in our production app using **Reanimated
-4.8.0, React Native 0.88.0, and Expo 58.0.16**.
+`SettledPropsLeakExample` is a manual check for #10140 (settled animated
+values spread into a wrapped component's top-level props) and #10339
+(the color stuck while the text counts up). This PR adds the ReJest test
+`props/settledPropsLeak.test.tsx`, which covers what the screen checks
+except the synchronous props path. The screen stays as the manual check
+for that path.
 
-It occurred when users dismissed certain modals, particularly shortly
-after opening them while their contents were still mounting and
-animating. These modals contain dynamically populated text and controls,
-animated illustrations, and nested views using Reanimated
-entering/exiting animations and layout transitions such as `FadeIn`,
-`FadeOut`, and `LinearTransition`.
+The test wraps a `TextInput` with `createAnimatedComponent` and animates
+its background color from red to lime and its text from 0 to 100. It
+runs three variants: `useAnimatedStyle` with `useAnimatedProps`, inline
+shared values, and `useAnimatedStyle` alone. The frame-by-frame test
+animates for 1000 ms and the settle test for 300 ms: the settle path
+depends on the time of the last write, not on the duration.
 
-A mounting transaction can queue a layout animation for a view, then
-remove its parent subtree before the animation starts.
-`startLayoutAnimation` subsequently accesses the expired parent,
-triggering an assertion in Debug or a null-pointer crash in Release.
+- **Frame by frame:** the color and the text get enough updates, never
+go back, and end at lime and `100`. The shadow tree follows the JS color
+exactly one frame behind and passes through intermediate colors. The
+mounted view (`getMountedViewProps`), read once pe
 
-This change checks `isLightNodeMapped(node)` before starting queued
-layout animations, skipping removed views while preserving animations
-for surviving views.
-
-**After applying the same patch in our production 
-
-**File**: `apps/common-app/runtime-tests/reanimated/suites.ts` (modified, +6/-0)
+**File**: `apps/common-app/runtime-tests/reanimated/suites.ts` (modified, +1/-0)
 ```diff
-@@ -282,6 +282,12 @@ const SUITES: RuntimeTestSuite[] = [
-       require('./tests/layoutAnimations/reactNativeLayoutAnimationRemoveOrder.test');
-     },
-   },
-+  {
-+    testSuiteName: 'layout animations with a LayoutAnimation update on unmount',
-+    importTest: () => {
-+      require('./tests/layoutAnimations/reactNativeLayoutAnimationUnmount.test');
-+    },
-+  },
-   {
-     testSuiteName: 'keyframe animations',
-     importTest: () => {
+@@ -111,6 +111,7 @@ const SUITES: RuntimeTestSuite[] = [
+       if (SETTLED_PROPS_SYNC_ENABLED) {
+         require('./tests/props/syncBackToReact.test');
+         require('./tests/props/settledPropsSyncInterval.test');
++        require('./tests/props/settledPropsLeak.test');
+       }
+       require('./tests/props/boxShadow.test');
+       require('./tests/props/animatedText.test');
 ```
 
-**File**: `apps/common-app/runtime-tests/reanimated/tests/layoutAnimations/reactNativeLayoutAnimationUnmount.test.tsx` (added, +101/-0)
+**File**: `apps/common-app/runtime-tests/reanimated/tests/props/settledPropsLeak.test.tsx` (added, +514/-0)
 ```diff
-@@ -0,0 +1,101 @@
-+import { LayoutAnimation, Platform, StyleSheet, View } from 'react-native';
-+import Animated, { FadeOut, LinearTransition } from 'react-native-reanimated';
+@@ -0,0 +1,514 @@
++// Guards #10140 (settled style values leaking into a wrapped component's
++// top-level props) and the non-synchronous path of #10339 (the color staying
++// red while the text counts up). The synchronous path of #10339 stays a manual
++// check on SettledPropsLeakExample: IOS_SYNCHRONOUSLY_UPDATE_UI_PROPS is off here.
++
++import type { ComponentRef } from 'react';
++import { forwardRef, useEffect } from 'react';
++import type { TextInputProps, ViewStyle } from 'react-native';
++import { StyleSheet, TextInput, View } from 'react-native';
++import Animated, {
++  interpolateColor,
++  useAnimatedProps,
++  useAnimatedStyle,
++  useDerivedValue,
++  useSharedValue,
++  withTiming,
++} from 'react-native-reanimated';
 +
 +import {
 +  describe,
 +  expect,
++  expectEventually,
 +  getTestComponent,
-+  isViewMountedNatively,
++  mockAnimationTimer,
++  notify,
++  recordAnimationUpdates,
 +  render,
++  stopRecordingAnimationUpdates,
 +  test,
++  unmockAnimationTimer,
 +  useTestRef,
 +  wait,
 +  waitForFrames,
++  waitForNotification,
++} from '../../../ReJest/RuntimeTestsApi';
++import type { SingleViewSnapshot } from '../../../ReJest/TestRunner/UpdatesContainer';
++import { ComparisonMode } from '../../../ReJest/types';
++import { convertDecimalColor } from '../../../ReJest/utils/util';
++
++const BOX_REF = 'SETTLED_PROPS_LEAK_BOX';
++const FAST_REF = 'SETTLED_PROPS_LEAK_FAST';
++const SLOW_REF = 'SETTLED_PROPS_LEAK_SLOW';
++const FRAMES_DONE = 'SETTLED_PROPS_LEAK_FRAMES_DONE';
++const SETTLE_DONE = 'SETTLED_PROPS_LEAK_SETTLE_DONE';
++const FAST_DONE = 'SETTLED_PROPS_LEAK_FAST_DONE';
++const SLOW_DONE = 'SETTLED_PROPS_LEAK_SLOW_DONE';
++
++const FROM_COLOR = '#ff0000';
++const TO_COLOR = '#00ff00';
++const FRAME_INTERVAL_MS = 16;
++
++// SETTLED_ANIMATION_THRESHOLD_MS in ReanimatedModuleProxy::getSettledUpdates
++// and FLUSH_INTERVAL_MS in PropsRegistryGarbageCollector.native.ts.
++const SETTLE_THRESHOLD_MS = 1000;
++const FLUSH_INTERVAL_MS = 500;
++// The sync render comes at most SETTLE_THRESHOLD_MS + FLUSH_INTERVAL_MS after
++// the last frame. Doubled for a slow emulator.
++const SYNC_TIMEOUT_MS = 2 * (SETTLE_THRESHOLD_MS + FLUSH_INTERVAL_MS);
++// A second sync or a revert after a render would show up within one settle
++// threshold and one flush. One more flush is added as a margin.
++const QUIET_PERIOD_MS = SETTLE_THRESHOLD_MS + 2 * FLUSH_INTERVAL_MS;
++
++// The fast box gets its sync render by 1.8 s (duration + threshold + flush),
++// so the slow box must still animate well past that.
++const FAST_DURATION_MS = 300;
++const SLOW_DURATION_MS = 4000;
++// Sampling the mounted view starts after `render`, so on a slow device every
++// sample of a 300 ms animation (about 19 frames) can come after its end.
++const FRAMES_DURATION_MS = 1000;
++
++type Mode = 'hooks' | 'inline' | 'styleOnly';
++type ReceivedProps = Record<string, unknown> & { style?: unknown };
++
++type BoxProps = TextInputProps & {
++  onProps: (props: ReceivedProps) => void;
++};
++
++const Box = forwardRef<ComponentRef<typeof TextInput>, BoxProps>(
++  ({ onProps, ...props }, ref) => {
++    onProps(props as ReceivedProps);
++    return <TextInput ref={ref} editable={false} {...props} />;
++  }
++);
++
++const AnimatedBox = Animated.createAnimatedComponent(Box);
++
++type TestBoxProps = {
++  refName: string;
++  durationMs: number;
++  generation: number;
++  mode: Mode;
++  notification: string;
++  onProps: (props: ReceivedProps) => void;
++};
++
++// One box of the screen: its own progress animates the background color from
++// red to lime and the text from 0 to 100.
++function TestBox({
++  refName,
++  durationMs,
++  generation,
++  mode,
++  notification,
++  onProps,
++}: TestBoxProps) {
++  const ref = useTestRef(refName);
++  const progress = useSharedValue(0);
++
++  const text = useDerivedValue(() => `${Math.round(progress.value * 100)}`);
++  const backgroundColor = useDerivedValue(() =>
++    interpolateColor(progress.value, [0, 1], [FROM_COLOR, TO_COLOR])
++  );
++
++  const animatedStyle = useAnimatedStyle(() => ({
++    backgroundColor: interpolateColor(
++      progress.value,
++      [0, 1],
++      [FROM_COLOR, TO_COLOR]
++    ),
++  }));
++
++  const animatedProps = useAnimatedProps(() => ({
++    text: text.value,
++    defaultValue: text.value,
++  }));
++
++  useEffect(() => {
++    progress.value = withTiming(1, { duration: durationMs }, (finished) => {
++      if (finished) {
++        notify(notification);
++      }
++    });
++  }, [durationMs, notification, progress]);
++
++  // `generation` changes a native prop, so a new render always commits.
++  const testID = `${refName}-${generation}`;
++
++  if (mode === 'inline') {
++    return (
++      <AnimatedBox
++        ref={ref}
++        testID={testID}
++        style={[styles.box, { backgroundColor }]}
++        // @ts-expect-error `text` is the native prop backing TextInput's value
++        text={text}
++        defaultValue={text}
++        onProps={onProps}
++      />
++    );
++  }
++  return (
++    <AnimatedBox
++      ref={ref}
++      testID={testID}
++      style={[styles.box, animatedStyle]}
+
+```
+
+---
+
+### Incident Patch 2: `3d7507fd` (2026-12-10)
+**Commit Message**: chore(test): replace RefExample with a ReJest test of child-only renders under an animated parent (#11666)
+
+> [!NOTE]
+> This pull request was authored by AI on behalf of @LKuchno.
+
+## Summary
+
+Replaces the `RefExample` screen ("Ref & useImperativeHandle") with a
+ReJest test in the `props` suite, and removes the screen with its lazy
+`require` and its entry in `examples/index.ts`.
+
+The screen was added with Fabric support in #3206. A child with its own
+state sat inside an `Animated.View` whose `left` and `top` were
+animated. "Toggle state" called the child's `useImperativeHandle`
+handle, so React rendered only the child and cloned the parent from its
+own props, which do not hold the animated values. The screen showed that
+the parent stays where the animation put it.
+
+The new test `tests/props/childRenderKeepsParentProps.test.tsx` copies
+that structure (an animated parent, a child that grows and shrinks
+through an imperative handle) and reads the parent on the mounted view.
+Each render waits until the parent has the new size, so a child commit
+that did not land cannot pass.
+
+| Promise | Test | Reader |
+| ------- | ---- | ------ |
+| A child-only render in the middle of an animation kee
+
+**File**: `apps/common-app/runtime-tests/reanimated/suites.ts` (modified, +1/-0)
+```diff
+@@ -118,6 +118,7 @@ const SUITES: RuntimeTestSuite[] = [
+       require('./tests/props/nonLayoutPropAndRender.test');
+       require('./tests/props/mountedViewProps.test');
+       require('./tests/props/hostReplacement.test');
++      require('./tests/props/childRenderKeepsParentProps.test');
+       require('./tests/props/cssArrayKeyframes.test');
+       require('./tests/props/unmountedViewPendingUpdates.test');
+       require('./tests/props/inlineStylesAndProps.test');
+```
+
+**File**: `apps/common-app/runtime-tests/reanimated/tests/props/childRenderKeepsParentProps.test.tsx` (added, +225/-0)
+```diff
+@@ -0,0 +1,225 @@
++import type { RefObject } from 'react';
++import { useImperativeHandle, useState } from 'react';
++import { StyleSheet, View } from 'react-native';
++import type { SharedValue } from 'react-native-reanimated';
++import Animated, {
++  getStaticFeatureFlag,
++  useAnimatedStyle,
++  useSharedValue,
++  withTiming,
++} from 'react-native-reanimated';
++
++import {
++  beforeEach,
++  describe,
++  expect,
++  expectEventually,
++  getTestComponent,
++  mockAnimationTimer,
++  advanceAnimationTimer,
++  render,
++  test,
++  useTestRef,
 +} from '../../../ReJest/RuntimeTestsApi';
 +import { ComparisonMode } from '../../../ReJest/types';
-+import { runOnUIBlocking } from '../../../ReJest/utils/runOnUIBlocking';
 +
-+const NARROW = 100;
-+const WIDE = 200;
-+const LAYOUT_MS = 1000;
-+const EXITING_MS = 3000;
-+const UNMOUNT_DELAY_MS = 300;
-+const CHILD = 'child';
++// A React render of only a child of an Animated.View keeps the animated left
++// and top of the parent: mid-animation through ReanimatedCommitHook (React's
++// own props of the parent still hold the initial values), after settling
++// through the settled props sync back to React. Read on the mounted view.
 +
-+type ExitingView = 'none' | 'parent' | 'child';
++const PARENT_REF = 'CHILD_RENDER_PARENT';
 +
-+const styles = StyleSheet.create({
-+  parent: { alignSelf: 'flex-start', padding: 8 },
-+  child: { height: 50, backgroundColor: 'tomato' },
-+});
++const DURATION_MS = 500;
++const RANGE = 200;
++const TARGET_X = 0.5;
++const TARGET_Y = 0.25;
++const CHILD_MARGIN = 20;
++const CHILD_SIZE_SMALL = 50;
++const CHILD_SIZE_BIG = 100;
++const PARENT_SIZE_SMALL = CHILD_SIZE_SMALL + 2 * CHILD_MARGIN;
++const PARENT_SIZE_BIG = CHILD_SIZE_BIG + 2 * CHILD_MARGIN;
 +
-+function Child({ wide, exiting }: { wide: boolean; exiting: boolean }) {
-+  const ref = useTestRef(CHILD);
-+  return (
-+    <Animated.View
-+      ref={ref}
-+      layout={LinearTransition.duration(LAYOUT_MS)}
-+      exiting={exiting ? FadeOut.duration(EXITING_MS) : undefined}
-+      style={[styles.child, { width: wide ? WIDE : NARROW }]}
-+    />
-+  );
++// The default easing of withTiming, Easing.inOut(Easing.quad), is 0.5 at half
++// of the duration.
++const HALF_DURATION_MS = DURATION_MS / 2;
++const HALF_PROGRESS = 0.5;
++
++// SETTLED_ANIMATION_THRESHOLD_MS in ReanimatedModuleProxy.cpp. Native measures
++// it on the real clock, which mockAnimationTimer does not hold.
++const SETTLE_THRESHOLD_MS = 1000;
++
++// Settle threshold (1000 ms) + two ticks of FLUSH_INTERVAL_MS (500 ms): one
++// syncs the props back to React, the next one erases the registry entry. The
++// rest is slack for a slow emulator.
++const SYNC_AND_ERASE_TIMEOUT_MS = 4000;
++
++const { PropsRegistryGarbageCollector } =
++  require('react-native-reanimated/src/PropsRegistryGarbageCollector') as {
++    PropsRegistryGarbageCollector: { intervalId: unknown };
++  };
++
++const isSettledPropsSyncEnabled =
++  getStaticFeatureFlag('FORCE_REACT_RENDER_FOR_SETTLED_ANIMATIONS') &&
++  !getStaticFeatureFlag('USE_ANIMATION_BACKEND');
++const settledTest = isSettledPropsSyncEnabled ? test : test.skip;
++
++type ChildHandle = { toggleSize: () => void };
++
++// Written during render, read by the test. Reset in beforeEach.
++let childHandle: RefObject<ChildHandle | null> = { current: null };
++let position: { x: SharedValue<number>; y: SharedValue<number> } | null = null;
++
++function Child({ ref }: { ref: RefObject<ChildHandle | null> }) {
++  const [big, setBig] = useState(false);
++  useImperativeHandle(ref, () => ({ toggleSize: () => setBig((b) => !b) }));
++  const size = big ? CHILD_SIZE_BIG : CHILD_SIZE_SMALL;
++  return <View style={[styles.child, { width: size, height: size }]} />;
 +}
 +
-+function Parent({ wide, exiting }: { wide: boolean; exiting: ExitingView }) {
-+  const child = <Child wide={wide} exiting={exiting === 'child'} />;
-+  return exiting === 'parent' ? (
-+    <Animated.View exiting={FadeOut.duration(EXITING_MS)} style={styles.parent}>
-+      {child}
-+    </Animated.View>
-+  ) : (
-+    <View collapsable={false} style={styles.parent}>
-+      {child}
++function Parent() {
++  const parentRef = useTestRef(PARENT_REF);
++  const x = useSharedValue(0);
++  const y = useSharedValue(0);
++  position = { x, y };
++
++  const style = useAnimatedStyle(() => {
++    return { left: RANGE * x.value, top: RANGE * y.value };
++  });
++
++  return (
++    <View style={styles.container}>
++      <Animated.View ref={parentRef} style={[styles.parent, style]}>
++        <Child ref={childHandle} />
++      </Animated.View>
 +    </View>
 +  );
 +}
 +
-+async function unmountDuringLayoutAnimation(exiting: ExitingView) {
-+  await render(<Parent wide={false} exiting={exiting} />);
-+  await waitForFrames();
-+  const childTag = getTestComponent(CHILD).getTag();
-+
-+  LayoutAnimation.configureNext({
-+    duration: LAYOUT_MS,
-+    update: { type: LayoutAnimation.Types.linear },
-+  });
-+  await render(<Parent wide exiting={exiting} />);
-+  await wait(UNMOUNT_DELAY_MS);
-+  await render(null);
-+  return childTag;
++function startAnimation() {
++  position!.x.value = withTiming(TARGET_X, { duration: DURATION_MS });
++  position!.y.value = withTiming(TARGET_Y, { duration: DURATION_MS });
 +}
 +
-+function mountedWidth(tag: number) {
-+  return runOnUIBlocking(() => {
-+    'worklet';
-+    return global._obtainMountedViewProps(tag, false)?.width ?? null;
-+  });
++/**
++ * Renders the parent and waits until its native view is mounted. On Android,
++ * the mounted view is not readable yet when `render` resolves.
++ */
++async function renderParent() {
++  await render(<Parent />);
++  await expectEventually(
++    async () =>
++      (await getTestComponent(PARENT_REF).getMountedViewProps()) !== null
++  ).toBe(true);
 +}
 +
-+// React Native's LayoutAnimation runs on Android only behind the `enableLayoutAnimationsOnAndroid`
-+// feature flag.
-+(Platform.OS === 'ios' ? describe : describe.skip)(
-+  'Layout transition of a view whose parent unmounts during React Native LayoutAnimation',
-+  () => {
-+    test('removes the view', async () => {
-+      const childTag = await unmountDuringLayoutAnimation('none');
-+      await wait(LAYOUT_MS);
-+
-+      expect(await isViewMountedNatively(childTag)).toBe(false);
-+    });
-+
-+    test.each([['parent'], ['child']] as const)(
-+      'finishes the layout transition while the ${0} exits',
-+      async ([exiting]) => {
-+        const childTag = await unmountDuringLayoutAnimation(exiting);
-+        await wait(LAYOUT_MS + UNMOUNT_DELAY_MS);
-+
-+        expect(await mountedWidth(childTag)).toBe(WIDE, ComparisonMode.PIXEL);
-+      }
-+    );
++async function readParent() {
++  const props = await getTestComponent(PARENT_REF).getMountedViewProps();
++  if (props === null) {
++    throw new Error('The parent view is not mounted.');
 +  }
-+);
++  return props;
++}
++
++/**
++ * Renders only the child, waits until the parent has the new size on screen and
++ * returns the parent's mounted props.
++ */
++async function renderChildOnly(parentSize: number) {
++  childHandle.current!.toggleSize();
++  await expectEventually(async () => (await readParent()).height).toBe(
++    parentSize,
++    ComparisonMode.PIXEL
++  );
++  return readParent();
++}
++
++describe('React render of only a child of an animated view', () => {
++  beforeEach(() => {
++    childHandle = { current: null };
++    position = null;
++  });
++
++  test('keeps the animated left and top of the parent in the middle of an animation', async () => {
++    await mockAnimationTimer({ autoAdvance: false });
++    // The mount already writes the initial left and top to the registry
++    // (ViewDescriptorsSet.add forces a style update).
++    const mountTime = Date.now();
++    await render
 ```
 
-**File**: `packages/react-native-reanimated/Common/cpp/reanimated/LayoutAnimations/LayoutAnimationsProxy.cpp` (modified, +3/-1)
+**File**: `apps/common-app/src/apps/reanimated/examples/RefExample.tsx` (removed, +0/-77)
 ```diff
-@@ -337,7 +337,9 @@ std::optional<MountingTransaction> LayoutAnimationsProxy::pullTransaction(
-     startEnteringAnimation(node, config);
-   }
-   for (const auto &[node, config, before] : transaction.layout) {
--    startLayoutAnimation(node, config, before);
-+    if (isLightNodeMapped(node)) {
-+      startLayoutAnimation(node, config, before);
-+    }
-   }
-   for (const auto &[node, config] : transaction.exiting) {
-     startExitingAnimation(node, config);
-```
-
-**File**: `packages/react-native-reanimated/changelog/skip-removed-layout-animation-starts.fix.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+Fix a crash when a view is removed before its layout animation starts.
-```
-
----
-
-### Incident Patch 2: `d18ea96b` (2026-12-08)
-**Commit Message**: perf(Reanimated): add a props-to-revert entry only when a prop is removed (#11795)
-
-> [!NOTE]
-> This pull request was authored by AI on behalf of @pawicao.
-
-## Summary
-
-With `USE_ANIMATION_BACKEND` on Android, `setInUpdatesRegistry` calls
-`updatePropsToRevert` for each animated view on each frame. The function
-added a map entry with an empty set and then erased the entry again when
-the new props kept all old keys. I changed it to add an entry only when
-an update removes a prop. The result is the same.
-
-## Test plan
-
-- I ran `yarn workspace fabric-example runtime-tests --library
-reanimated --platform android` with the CI flags on a Realme RMX5303
-(Debug), and `yarn workspace fabric-example runtime-tests --library
-reanimated --platform ios` with the CI flags on an iPhone 17 Pro
-simulator (Debug). The tests passed.
-- I measured Release arm64 builds of `fabric-example` on a Realme
-RMX5303 (Unisoc `UMS9230E`, 4 GB, 60 Hz). I tested 300 views, each with
-one CSS animation of `transform: [{ translateX }, { translateY }]` and a
-keyframe at each wall hit (120 s, linear, infinite). To repeat it,
-render `BouncingBalls` from the block below as the root component in
-`apps/fabric-example/index.js
-
-**File**: `packages/react-native-reanimated/Common/cpp/reanimated/Fabric/updates/UpdatesRegistry.cpp` (modified, +6/-22)
-```diff
-@@ -305,30 +305,14 @@ void UpdatesRegistry::updatePropsToRevert(const Tag tag, const folly::dynamic *n
-     return;
-   }
- 
--  const auto &shadowNodeFamily = it->second.first;
--  const auto &registryProps = it->second.second;
--  if (propsToRevertMap_.find(tag) == propsToRevertMap_.end()) {
--    propsToRevertMap_[tag] = {shadowNodeFamily, std::unordered_set<std::string>()};
--  }
+@@ -1,77 +0,0 @@
+-import type { RefObject } from 'react';
+-import React from 'react';
+-import { Button, StyleSheet, View } from 'react-native';
+-import Animated, {
+-  useAnimatedStyle,
+-  useSharedValue,
+-  withTiming,
+-} from 'react-native-reanimated';
 -
--  if (newProps == nullptr) {
--    // If newProps is not provided, revert all props from registry
--    for (const auto &propName : registryProps.keys()) {
--      propsToRevertMap_[tag].props.emplace(propName.asString());
--    }
--  } else {
--    // If newProps is provided, revert only props that are in registry but not
--    // in newProps
--    for (const auto &propName : registryProps.keys()) {
--      if (newProps->find(propName) == newProps->items().end()) {
--        propsToRevertMap_[tag].props.emplace(propName.asString());
--      }
-+  const auto &[shadowNodeFamily, registryProps] = it->second;
-+  for (const auto &propName : registryProps.keys()) {
-+    const bool isKept = newProps != nullptr && newProps->count(propName);
-+    if (!isKept) {
-+      auto &propsToRevert = propsToRevertMap_.try_emplace(tag, shadowNodeFamily).first->second;
-+      propsToRevert.props.emplace(propName.asString());
-     }
-   }
+-export type ChildHandle = {
+-  toggleState: () => void;
+-};
 -
--  if (propsToRevertMap_[tag].props.empty()) {
--    propsToRevertMap_.erase(tag);
--  }
- }
- 
- #endif
+-type ChildProps = { ref: RefObject<ChildHandle | null> };
+-
+-const Child = ({ ref }: ChildProps) => {
+-  const [state, setState] = React.useState(0);
+-
+-  const toggleState = () => {
+-    setState((s) => 1 - s);
+-  };
+-
+-  const size = 50 + 50 * state;
+-
+-  React.useImperativeHandle(ref, () => {
+-    return { toggleState };
+-  });
+-
+-  return <View style={[styles.child, { width: size, height: size }]} />;
+-};
+-
+-export default function RefExample() {
+-  const x = useSharedValue(0);
+-  const y = useSharedValue(0);
+-
+-  const ref = React.useRef<ChildHandle>(null);
+-
+-  const style = useAnimatedStyle(() => {
+-    return { left: 200 * x.value, top: 200 * y.value };
+-  });
+-
+-  const handleToggleSharedValue = () => {
+-    x.value = withTiming(Math.random(), { duration: 500 });
+-    y.value = withTiming(Math.random(), { duration: 500 });
+-  };
+-
+-  const handleToggleState = () => {
+-    ref.current?.toggleState();
+-  };
+-
+-  return (
+-    <>
+-      <View style={styles.buttons}>
+-        <Button onPress={handleToggleSharedValue} title="Toggle shared value" />
+-        <Button onPress={handleToggleState} title="Toggle state" />
+-      </View>
+-      <Animated.View style={[styles.parent, style]}>
+-        <Child ref={ref} />
+-      </Animated.View>
+-    </>
+-  );
+-}
+-
+-const styles = StyleSheet.create({
+-  buttons: {
+-    marginTop: 100,
+-    marginBottom: 50,
+-  },
+-  parent: {
+-    alignSelf: 'flex-start',
+-    backgroundColor: 'black',
+-  },
+-  child: {
+-    margin: 20,
+-    backgroundColor: 'lime',
+-  },
+-});
 ```
 
-**File**: `packages/react-native-reanimated/changelog/css-revert-entry-on-removal.other.md` (added, +1/-0)
+**File**: `apps/common-app/src/apps/reanimated/examples/index.ts` (modified, +0/-7)
 ```diff
-@@ -0,0 +1 @@
-+Lower the CPU cost of CSS animations with the animation backend on Android by adding a props-to-revert entry only when a prop is removed.
-```
-
----
-
-### Incident Patch 3: `4104f983` (2026-12-08)
-**Commit Message**: perf(Reanimated): assign CSS registry props in place (#11794)
-
-> [!NOTE]
-> This pull request was authored by AI on behalf of @pawicao.
-
-## Summary
-
-With `USE_ANIMATION_BACKEND`, the CSS registries call
-`setInUpdatesRegistry` for each animated view on each frame. The
-function built a new pair with a full copy of the props and then
-replaced the old value, so it freed the old maps and arrays and
-allocated new ones. I changed it to assign the family and the props into
-the existing entry. In the Android build, `folly::dynamic` objects use a
-libc++ `std::unordered_map`, and its copy assignment
-(`__hash_table::__assign_multi`) puts the new values into the nodes of
-the old map.
-
-## Test plan
-
-- I ran `yarn workspace fabric-example runtime-tests --library
-reanimated --platform android --only "css animations,props"` with the CI
-flags on a Realme RMX5303 (Debug). The tests passed.
-- I measured Release arm64 builds of `fabric-example` on a Realme
-RMX5303 (Unisoc `UMS9230E`, 4 GB, 60 Hz). I tested 300 views, each with
-one CSS animation of `transform: [{ translateX }, { translateY }]` and a
-keyframe at each wall hit (120 s, linear, infinite). To repeat it,
-render `BouncingBalls` from the block b
-
-**File**: `packages/react-native-reanimated/Common/cpp/reanimated/Fabric/updates/UpdatesRegistry.cpp` (modified, +3/-1)
-```diff
-@@ -230,7 +230,9 @@ void UpdatesRegistry::setInUpdatesRegistry(
- #ifdef ANDROID
-   updatePropsToRevert(tag, &props);
- #endif
--  updatesRegistry_[tag] = std::make_pair(shadowNodeFamily, props);
-+  auto &[registryFamily, registryProps] = updatesRegistry_[tag];
-+  registryFamily = shadowNodeFamily;
-+  registryProps = props;
- }
- 
- folly::dynamic UpdatesRegistry::getUpdatesFromRegistry(const Tag tag) const {
-```
-
-**File**: `packages/react-native-reanimated/changelog/css-registry-assign-in-place.other.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+Reduce the CPU cost of CSS animations by copying props directly into the existing registry entry.
+@@ -253,8 +253,6 @@ const ReducedMotionLayoutExample: React.FC = () =>
+   React.createElement(
+     require('./LayoutAnimations/ReducedMotionLayoutExample').default
+   );
+-const RefExample: React.FC = () =>
+-  React.createElement(require('./RefExample').default as React.FC);
+ const ReparentingExample: React.FC = () =>
+   React.createElement(
+     require('./LayoutAnimations/ReparentingExample').default as React.FC
+@@ -523,11 +521,6 @@ const ALL_EXAMPLES: Record<string, Example> = {
+     section: REGRESSIONS,
+     screen: WidthExample,
+   },
+-  RefExample: {
+-    icon: '🦑',
+-    title: 'Ref & useImperativeHandle',
+-    screen: RefExample,
+-  },
+   ChessExample: {
+     icon: '♟️',
+     title: 'Chess',
 ```
 
 #### Recent Merged Pull Requests:
@@ -1227,13 +1427,13 @@ render `BouncingBalls` from the block b
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. LayoutAnimations): don't crash when a view is removed before its layout animatio
+## X. test): add a ReJest test for settled props leaks
 
 **RULE**:
 When implementing operations in `apps/common-app/runtime-tests/reanimated/suites.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-reanimated. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8bb2121d`: LayoutAnimations): don't crash when a view is removed before its layout animation starts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4461e57c`: test): add a ReJest test for settled props leaks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/common-app/runtime-tests/reanimated/suites.ts`.
@@ -1241,12 +1441,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  {
-    testSuiteName: 'layout animations with a LayoutAnimation update on unmount',
-    importTest: () => {
-      require('./tests/layoutAnimations/reactNativeLayoutAnimationUnmount.test');
-    },
-  },
+        require('./tests/props/settledPropsLeak.test');
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1256,4 +1451,4 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8bb2121d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4461e57c` are properly handled with clean fallback behavior.

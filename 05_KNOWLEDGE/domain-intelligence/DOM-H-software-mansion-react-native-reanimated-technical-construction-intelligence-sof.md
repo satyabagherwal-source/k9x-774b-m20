@@ -4,24 +4,24 @@
 {
   "source_repository": "software-mansion/react-native-reanimated",
   "source_url": "https://github.com/software-mansion/react-native-reanimated",
-  "source_version": "9abf7cd4",
+  "source_version": "cc381824",
   "license": "MIT",
-  "timestamp": "2026-12-03T23:29:52.479Z",
+  "timestamp": "2026-12-11T19:54:18.128Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-software-mansion-react-native-reanimated",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated) (Revision: `9abf7cd4`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T23:29:52.479Z`  
+> **Provenance**: Harvested from [software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated) (Revision: `cc381824`).  
+> **License**: MIT | **Timestamp**: `2026-12-11T19:54:18.128Z`  
 > **Learning ID**: `learn-github-software-mansion-react-native-reanimated`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from software-mansion/react-native-reanimated:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T23:29:50.763Z  
+> **Harvest Timestamp**: 2026-12-11T19:54:15.509Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: React Native's Animated library reimplemented
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 11119 stars
+- **Stars / Engagement**: 11140 stars
 
 ---
 
@@ -912,1347 +912,516 @@ export const getCodeWithOverrides = <C extends object, O extends object>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9abf7cd4` (2026-12-03)
-**Commit Message**: fix(Android): do the layout work of an event before the next draw, not inside the event (#11314)
+### Incident Patch 1: `4461e57c` (2026-12-11)
+**Commit Message**: chore(test): add a ReJest test for settled props leaks (#10859)
 
 > [!NOTE]
-> This pull request was authored by AI on behalf of @pawicao.
+> This pull request was authored by AI on behalf of @lkuchno.
 
 ## Summary
 
-Fixes #10316. Related: #11151,
-software-mansion/react-native-screens#2989.
+`SettledPropsLeakExample` is a manual check for #10140 (settled animated
+values spread into a wrapped component's top-level props) and #10339
+(the color stuck while the text counts up). This PR adds the ReJest test
+`props/settledPropsLeak.test.tsx`, which covers what the screen checks
+except the synchronous props path. The screen stays as the manual check
+for that path.
 
-### Problem
+The test wraps a `TextInput` with `createAnimatedComponent` and animates
+its background color from red to lime and its text from 0 to 100. It
+runs three variants: `useAnimatedStyle` with `useAnimatedProps`, inline
+shared values, and `useAnimatedStyle` alone. The frame-by-frame test
+animates for 1000 ms and the settle test for 300 ms: the settle path
+depends on the time of the last write, not on the duration.
 
-On Android, Reanimated ran its commit inside a UI-thread event when an
-update was pending, and the synchronous mount of that commit also ran
-the React mount items that waited in the queue. When a native view sent
-such an event while Android walked a view tree (a react-native-screens
-fragment transaction, an attach walk, a layout pass), the mount removed
-views of that tree, and the app crashed or froze.
+- **Frame by frame:** the color and the text get enough updates, never
+go back, and end at lime and `100`. The shadow tree follows the JS color
+exactly one frame behind and passes through intermediate colors. The
+mounted view (`getMountedViewProps`), read once pe
 
-```
-java.lang.NullPointerException: Attempt to invoke virtual method 'int android.view.View.getVisibility()' on a null object reference
-    at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3962)
-    at android.view.ViewGroup.addView(ViewGroup.java:5595)
-    at androidx.fragment.app.FragmentStateManager.addViewToContainer(FragmentStateManager.java:902)
-    at androidx.fragment.app.BackStackRecord.commitNowAllowingStateLoss(BackStackRecord.java:323)
-    at com.swmansion.rnscreens.ScreenStack.onUpdate(
-
-**File**: `apps/common-app/runtime-tests/reanimated/suites.ts` (modified, +2/-0)
+**File**: `apps/common-app/runtime-tests/reanimated/suites.ts` (modified, +1/-0)
 ```diff
-@@ -95,6 +95,8 @@ const SUITES: RuntimeTestSuite[] = [
-     importTest: () => {
-       require('./tests/events/useAnimatedScrollHandlerMemo.test');
-       require('./tests/events/hostReplacement.test');
-+      require('./tests/events/eventLayoutProps.test');
-+      require('./tests/events/eventDuringScreenAttach.test');
-       require('./tests/events/microtasksInEventHandler.test');
-       require('./tests/events/scrollDrivenStyle.test');
-       require('./tests/events/composedHandlerMerging.test');
+@@ -111,6 +111,7 @@ const SUITES: RuntimeTestSuite[] = [
+       if (SETTLED_PROPS_SYNC_ENABLED) {
+         require('./tests/props/syncBackToReact.test');
+         require('./tests/props/settledPropsSyncInterval.test');
++        require('./tests/props/settledPropsLeak.test');
+       }
+       require('./tests/props/boxShadow.test');
+       require('./tests/props/animatedText.test');
 ```
 
-**File**: `apps/common-app/runtime-tests/reanimated/tests/events/eventDuringScreenAttach.test.tsx` (added, +197/-0)
+**File**: `apps/common-app/runtime-tests/reanimated/tests/props/settledPropsLeak.test.tsx` (added, +514/-0)
 ```diff
-@@ -0,0 +1,197 @@
-+import type { RouteProp } from '@react-navigation/native';
-+import {
-+  createNavigationContainerRef,
-+  NavigationContainer,
-+  NavigationIndependentTree,
-+} from '@react-navigation/native';
-+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-+import { createNativeStackNavigator } from '@react-navigation/native-stack';
-+import { useEffect, useState } from 'react';
-+import { Image, StyleSheet, View } from 'react-native';
+@@ -0,0 +1,514 @@
++// Guards #10140 (settled style values leaking into a wrapped component's
++// top-level props) and the non-synchronous path of #10339 (the color staying
++// red while the text counts up). The synchronous path of #10339 stays a manual
++// check on SettledPropsLeakExample: IOS_SYNCHRONOUSLY_UPDATE_UI_PROPS is off here.
++
++import type { ComponentRef } from 'react';
++import { forwardRef, useEffect } from 'react';
++import type { TextInputProps, ViewStyle } from 'react-native';
++import { StyleSheet, TextInput, View } from 'react-native';
 +import Animated, {
-+  FadeIn,
-+  makeMutable,
++  interpolateColor,
++  useAnimatedProps,
 +  useAnimatedStyle,
-+  useEvent,
-+} from 'react-native-reanimated';
-+
-+import {
-+  describe,
-+  expectEventually,
-+  notify,
-+  render,
-+  test,
-+  waitForNotification,
-+  waitForNotifications,
-+} from '../../../ReJest/RuntimeTestsApi';
-+
-+const PUSHES = 5;
-+const IMAGE_COUNT = 24;
-+const RENDERS_AFTER_PUSH = 40;
-+const FOLLOWER_BASE_WIDTH = 16;
-+const STACK_READY = 'screenAttachStackReady';
-+const IMAGE_SOURCE = {
-+  uri: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAKklEQVR42mPQqLhDU8QwasGoBaMWjFowasGoBaMWjFowasGoBaMWDBULAFgC8ExqM5vVAAAAAElFTkSuQmCC',
-+};
-+
-+type StackParamList = { Home: undefined; Images: { push: number } };
-+
-+const Stack = createNativeStackNavigator<StackParamList>();
-+const navigation = createNavigationContainerRef<StackParamList>();
-+const AnimatedImage = Animated.createAnimatedComponent(Image);
-+const loadCount = makeMutable(0);
-+
-+describe('An event that a view sends while its screen attaches', () => {
-+  // A cached image can send its load event while Android attaches the screen.
-+  test('does not break the attach', async () => {
-+    loadCount.value = 0;
-+    await render(<Screens />);
-+    await waitForNotification(STACK_READY);
-+
-+    for (let push = 1; push <= PUSHES; push++) {
-+      navigation.navigate('Images', { push });
-+      await waitForNotifications([shown(push), rendered(push)]);
-+      navigation.goBack();
-+      await waitForNotification(closed(push));
-+    }
-+
-+    await expectEventually(() => loadCount.value > 0).toBe(true);
-+    await render(null);
-+  });
-+});
-+
-+function Screens() {
-+  return (
-+    <View style={styles.root}>
-+      <NavigationIndependentTree>
-+        <NavigationContainer
-+          ref={navigation}
-+          onReady={() => notify(STACK_READY)}>
-+          <Stack.Navigator>
-+            <Stack.Screen name="Home" component={Home} />
-+            <Stack.Screen
-+              name="Images"
-+              component={Images}
-+              listeners={notifyWhenShown}
-+            />
-+          </Stack.Navigator>
-+        </NavigationContainer>
-+      </NavigationIndependentTree>
-+    </View>
-+  );
-+}
-+
-+function Home() {
-+  return (
-+    <View style={styles.row}>
-+      {Array.from({ length: IMAGE_COUNT }, (_, index) => (
-+        <Image
-+          key={index}
-+          onLoad={ignoreEvent}
-+          onLoadStart={ignoreEvent}
-+          source={IMAGE_SOURCE}
-+          style={styles.image}
-+        />
-+      ))}
-+    </View>
-+  );
-+}
-+
-+function Images({ route }: NativeStackScreenProps<StackParamList, 'Images'>) {
-+  const { push } = route.params;
-+  const [renderCount, setRenderCount] = useState(0);
-+  const countLoad = useEvent(() => {
-+    'worklet';
-+    loadCount.value += 1;
-+  }, ['onLoad']);
-+  const followerStyle = useAnimatedStyle(() => ({
-+    width: FOLLOWER_BASE_WIDTH + loadCount.value,
-+  }));
-+
-+  useEffect(() => {
-+    if (renderCount < RENDERS_AFTER_PUSH) {
-+      setImmediate(() => setRenderCount(renderCount + 1));
-+    } else {
-+      notify(rendered(push));
-+    }
-+  }, [push, renderCount]);
-+
-+  useEffect(() => () => notify(closed(push)), [push]);
-+
-+  return (
-+    <View>
-+      <Animated.View style={[styles.box, followerStyle]} />
-+      <View collapsable={false} style={styles.row}>
-+        {Array.from({ length: IMAGE_COUNT }, (_, index) => (
-+          <AnimatedImage
-+            key={index}
-+            onLoad={countLoad}
-+            onLoadStart={ignoreEvent}
-+            source={IMAGE_SOURCE}
-+            style={styles.image}
-+          />
-+        ))}
-+        {Array.from(
-+          { length: RENDERS_AFTER_PUSH - renderCount },
-+          (_, index) => (
-+            <View collapsable={false} key={index} style={styles.box} />
-+          )
-+        )}
-+      </View>
-+      <View collapsable={false} style={styles.row}>
-+        {Array.from({ length: renderCount + 1 }, (_, index) => (
-+          <Animated.View entering={FadeIn} key={index} style={styles.box} />
-+        ))}
-+      </View>
-+    </View>
-+  );
-+}
-+
-+function notifyWhenShown({
-+  route,
-+}: {
-+  route: RouteProp<StackParamList, 'Images'>;
-+}) {
-+  return {
-+    transitionEnd: ({ data }: { data: { closing: boolean } }) => {
-+      if (!data.closing) {
-+        notify(shown(route.params.push));
-+      }
-+    },
-+  };
-+}
-+
-+function shown(push: number) {
-+  return `imagesShown${push}`;
-+}
-+
-+function rendered(push: number) {
-+  return `imagesRendered${push}`;
-+}
-+
-+function closed(push: number) {
-+  return `imagesClosed${push}
-```
-
-**File**: `apps/common-app/runtime-tests/reanimated/tests/events/eventLayoutProps.test.tsx` (added, +231/-0)
-```diff
-@@ -0,0 +1,231 @@
-+import { Platform, StyleSheet, View } from 'react-native';
-+import type { AnimatedRef, SharedValue } from 'react-native-reanimated';
-+import Animated, {
-+  scrollTo,
-+  setNativeProps,
-+  useAnimatedRef,
-+  useAnimatedScrollHandler,
-+  useAnimatedStyle,
++  useDerivedValue,
 +  useSharedValue,
++  withTiming,
 +} from 'react-native-reanimated';
-+import { scheduleOnUI } from 'react-native-worklets';
 +
 +import {
 +  describe,
 +  expect,
-+  getSharedValue,
++  expectEventually,
 +  getTestComponent,
-+  registerValue,
++  mockAnimationTimer,
++  notify,
++  recordAnimationUpdates,
++  render,
++  stopRecordingAnimationUpdates,
++  test,
++  unmockAnimationTimer,
++  useTestRef,
++  wait,
++  waitForFrames,
++  waitForNotification,
++} from '../../../ReJest/RuntimeTestsApi';
++import type { SingleViewSnapshot } from '../../../ReJest/TestRunner/UpdatesContainer';
++import { ComparisonMode } from '../../../ReJest/types';
++import { convertDecimalColor } from '../../../ReJest/utils/util';
++
++const BOX_REF = 'SETTLED_PROPS_LEAK_BOX';
++const FAST_REF = 'SETTLED_PROPS_LEAK_FAST';
++const SLOW_REF = 'SETTLED_PROPS_LEAK_SLOW';
++const FRAMES_DONE = 'SETTLED_PROPS_LEAK_FRAMES_DONE';
++const SETTLE_DONE = 'SETTLED_PROPS_LEAK_SETTLE_DONE';
++const FAST_DONE = 'SETTLED_PROPS_LEAK_FAST_DONE';
++const SLOW_DONE = 'SETTLED_PROPS_LEAK_SLOW_DONE';
++
++const FROM_COLOR = '#ff0000';
++const TO_COLOR = '#00ff00';
++const FRAME_INTERVAL_MS = 16;
++
++// SETTLED_ANIMATION_THRESHOLD_MS in ReanimatedModuleProxy::getSettledUpdates
++// and FLUSH_INTERVAL_MS in PropsRegistryGarbageCollector.native.ts.
++const SETTLE_THRESHOLD_MS = 1000;
++const FLUSH_INTERVAL_MS = 500;
++// The sync render comes at most SETTLE_THRESHOLD_MS + FLUSH_INTERVAL_MS after
++// the last frame. Doubled for a slow emulator.
++const SYNC_TIMEOUT_MS = 2 * (SETTLE_THRESHOLD_MS + FLUSH_INTERVAL_MS);
++// A second sync or a revert after a render would show up within one settle
++// threshold and one flush. One more flush is added as a margin.
++const QUIET_PERIOD_MS = SETTLE_THRESHOLD_MS + 2 * FLUSH_INTERVAL_MS;
++
++// The fast box gets its sync render by 1.8 s (duration + threshold + flush),
++// so the slow box must still animate well past that.
++const FAST_DURATION_MS = 300;
++const SLOW_DURATION_MS = 4000;
++// Sampling the mounted view starts after `render`, so on a slow device every
++// sample of a 300 ms animation (about 19 frames) can come after its end.
++const FRAMES_DURATION_MS = 1000;
++
++type Mode = 'hooks' | 'inline' | 'styleOnly';
++type ReceivedProps = Record<string, unknown> & { style?: unknown };
++
++type BoxProps = TextInputProps & {
++  onProps: (props: ReceivedProps) => void;
++};
++
++const Box = forwardRef<ComponentRef<typeof TextInput>, BoxProps>(
++  ({ onProps, ...props }, ref) => {
++    onProps(props as ReceivedProps);
++    return <TextInput ref={ref} editable={false} {...props} />;
++  }
++);
++
++const AnimatedBox = Animated.createAnimatedComponent(Box);
++
++type TestBoxProps = {
++  refName: string;
++  durationMs: number;
++  generation: number;
++  mode: Mode;
++  notification: string;
++  onProps: (props: ReceivedProps) => void;
++};
++
++// One box of the screen: its own progress animates the background color from
++// red to lime and the text from 0 to 100.
++function TestBox({
++  refName,
++  durationMs,
++  generation,
++  mode,
++  notification,
++  onProps,
++}: TestBoxProps) {
++  const ref = useTestRef(refName);
++  const progress = useSharedValue(0);
++
++  const text = useDerivedValue(() => `${Math.round(progress.value * 100)}`);
++  const backgroundColor = useDerivedValue(() =>
++    interpolateColor(progress.value, [0, 1], [FROM_COLOR, TO_COLOR])
++  );
++
++  const animatedStyle = useAnimatedStyle(() => ({
++    backgroundColor: interpolateColor(
++      progress.value,
++      [0, 1],
++      [FROM_COLOR, TO_COLOR]
++    ),
++  }));
++
++  const animatedProps = useAnimatedProps(() => ({
++    text: text.value,
++    defaultValue: text.value,
++  }));
++
++  useEffect(() => {
++    progress.value = withTiming(1, { duration: durationMs }, (finished) => {
++      if (finished) {
++        notify(notification);
++      }
++    });
++  }, [durationMs, notification, progress]);
++
++  // `generation` changes a native prop, so a new render always commits.
++  const testID = `${refName}-${generation}`;
++
++  if (mode === 'inline') {
++    return (
++      <AnimatedBox
++        ref={ref}
++        testID={testID}
++        style={[styles.box, { backgroundColor }]}
++        // @ts-expect-error `text` is the native prop backing TextInput's value
++        text={text}
++        defaultValue={text}
++        onProps={onProps}
++      />
++    );
++  }
++  return (
++    <AnimatedBox
++      ref={ref}
++      testID={testID}
++      style={[styles.box, animatedStyle]}
+
+```
+
+---
+
+### Incident Patch 2: `3d7507fd` (2026-12-10)
+**Commit Message**: chore(test): replace RefExample with a ReJest test of child-only renders under an animated parent (#11666)
+
+> [!NOTE]
+> This pull request was authored by AI on behalf of @LKuchno.
+
+## Summary
+
+Replaces the `RefExample` screen ("Ref & useImperativeHandle") with a
+ReJest test in the `props` suite, and removes the screen with its lazy
+`require` and its entry in `examples/index.ts`.
+
+The screen was added with Fabric support in #3206. A child with its own
+state sat inside an `Animated.View` whose `left` and `top` were
+animated. "Toggle state" called the child's `useImperativeHandle`
+handle, so React rendered only the child and cloned the parent from its
+own props, which do not hold the animated values. The screen showed that
+the parent stays where the animation put it.
+
+The new test `tests/props/childRenderKeepsParentProps.test.tsx` copies
+that structure (an animated parent, a child that grows and shrinks
+through an imperative handle) and reads the parent on the mounted view.
+Each render waits until the parent has the new size, so a child commit
+that did not land cannot pass.
+
+| Promise | Test | Reader |
+| ------- | ---- | ------ |
+| A child-only render in the middle of an animation kee
+
+**File**: `apps/common-app/runtime-tests/reanimated/suites.ts` (modified, +1/-0)
+```diff
+@@ -118,6 +118,7 @@ const SUITES: RuntimeTestSuite[] = [
+       require('./tests/props/nonLayoutPropAndRender.test');
+       require('./tests/props/mountedViewProps.test');
+       require('./tests/props/hostReplacement.test');
++      require('./tests/props/childRenderKeepsParentProps.test');
+       require('./tests/props/cssArrayKeyframes.test');
+       require('./tests/props/unmountedViewPendingUpdates.test');
+       require('./tests/props/inlineStylesAndProps.test');
+```
+
+**File**: `apps/common-app/runtime-tests/reanimated/tests/props/childRenderKeepsParentProps.test.tsx` (added, +225/-0)
+```diff
+@@ -0,0 +1,225 @@
++import type { RefObject } from 'react';
++import { useImperativeHandle, useState } from 'react';
++import { StyleSheet, View } from 'react-native';
++import type { SharedValue } from 'react-native-reanimated';
++import Animated, {
++  getStaticFeatureFlag,
++  useAnimatedStyle,
++  useSharedValue,
++  withTiming,
++} from 'react-native-reanimated';
++
++import {
++  beforeEach,
++  describe,
++  expect,
++  expectEventually,
++  getTestComponent,
++  mockAnimationTimer,
++  advanceAnimationTimer,
 +  render,
 +  test,
 +  useTestRef,
-+  waitForFrames,
-+  waitUntilSettled,
 +} from '../../../ReJest/RuntimeTestsApi';
 +import { ComparisonMode } from '../../../ReJest/types';
 +
-+const BOX_REF = 'EVENT_LAYOUT_BOX';
-+const OFFSET = 'EVENT_LAYOUT_OFFSET';
-+const CALL_COUNT = 'EVENT_LAYOUT_CALL_COUNT';
-+const EVENTS_LEFT = 'EVENT_LAYOUT_EVENTS_LEFT';
++// A React render of only a child of an Animated.View keeps the animated left
++// and top of the parent: mid-animation through ReanimatedCommitHook (React's
++// own props of the parent still hold the initial values), after settling
++// through the settled props sync back to React. Read on the mounted view.
 +
-+const BOX_BASE_HEIGHT = 50;
-+const LIST_HEIGHT = 300;
-+const CONTENT_HEIGHT = 2000;
-+const SCROLL_OFFSET = 120;
-+const FRAMES_TO_MOUNT = 4;
-+const READY_ATTEMPTS = 10;
-+const FRAMES_PER_READY_ATTEMPT = 5;
-+const FIRST_EVENT_HEIGHT = 140;
-+const FIRST_EVENT_OPACITY = 0.3;
-+const SECOND_EVENT_OPACITY = 0.8;
++const PARENT_REF = 'CHILD_RENDER_PARENT';
 +
-+const androidTest = Platform.OS === 'android' ? test : test.skip;
++const DURATION_MS = 500;
++const RANGE = 200;
++const TARGET_X = 0.5;
++const TARGET_Y = 0.25;
++const CHILD_MARGIN = 20;
++const CHILD_SIZE_SMALL = 50;
++const CHILD_SIZE_BIG = 100;
++const PARENT_SIZE_SMALL = CHILD_SIZE_SMALL + 2 * CHILD_MARGIN;
++const PARENT_SIZE_BIG = CHILD_SIZE_BIG + 2 * CHILD_MARGIN;
 +
-+let scrollViewRef: AnimatedRef<Animated.ScrollView> | null = null;
-+let eventsLeftValue: SharedValue<number> | null = null;
++// The default easing of withTiming, Easing.inOut(Easing.quad), is 0.5 at half
++// of the duration.
++const HALF_DURATION_MS = DURATION_MS / 2;
++const HALF_PROGRESS = 0.5;
 +
-+function Scenario() {
-+  const scrollRef = useAnimatedRef<Animated.ScrollView>();
-+  scrollViewRef = scrollRef;
-+  const boxRef = useTestRef(BOX_REF);
++// SETTLED_ANIMATION_THRESHOLD_MS in ReanimatedModuleProxy.cpp. Native measures
++// it on the real clock, which mockAnimationTimer does not hold.
++const SETTLE_THRESHOLD_MS = 1000;
 +
-+  const offset = useSharedValue(0);
-+  const callCount = useSharedValue(0);
-+  registerValue(OFFSET, offset);
-+  registerValue(CALL_COUNT, callCount);
++// Settle threshold (1000 ms) + two ticks of FLUSH_INTERVAL_MS (500 ms): one
++// syncs the props back to React, the next one erases the registry entry. The
++// rest is slack for a slow emulator.
++const SYNC_AND_ERASE_TIMEOUT_MS = 4000;
 +
-+  const onScroll = useAnimatedScrollHandler((event) => {
-+    offset.value = event.contentOffset.y;
-+    callCount.value += 1;
-+  });
++const { PropsRegistryGarbageCollector } =
++  require('react-native-reanimated/src/PropsRegistryGarbageCollector') as {
++    PropsRegistryGarbageCollector: { intervalId: unknown };
++  };
 +
-+  const boxStyle = useAnimatedStyle(() => ({
-+    height: BOX_BASE_HEIGHT + offset.value,
-+  }));
++const isSettledPropsSyncEnabled =
++  getStaticFeatureFlag('FORCE_REACT_RENDER_FOR_SETTLED_ANIMATIONS') &&
++  !getStaticFeatureFlag('USE_ANIMATION_BACKEND');
++const settledTest = isSettledPropsSyncEnabled ? test : test.skip;
 +
-+  return (
-+    <View style={styles.container}>
-+      <Animated.ScrollView
-+        ref={scrollRef}
-+        onScroll={onScroll}
-+        scrollEventThrottle={1}
-+        style={styles.list}>
-+        <View style={styles.content} />
-+      </Animated.ScrollView>
-+      <Animated.View ref={boxRef} style={[styles.box, boxStyle]} />
-+    </View>
-+  );
++type ChildHandle = { toggleSize: () => void };
++
++// Written during render, read by the test. Reset in beforeEach.
++let childHandle: RefObject<ChildHandle | null> = { current: null };
++let position: { x: SharedValue<number>; y: SharedValue<number> } | null = null;
++
++function Child({ ref }: { ref: RefObject<ChildHandle | null> }) {
++  const [big, setBig] = useState(false);
++  useImperativeHandle(ref, () => ({ toggleSize: () => setBig((b) => !b) }));
++  const size = big ? CHILD_SIZE_BIG : CHILD_SIZE_SMALL;
++  return <View style={[styles.child, { width: size, height: size }]} />;
 +}
 +
-+function TwoEventsScenario() {
-+  const scrollRef = useAnimatedRef<Animated.ScrollView>();
-+  scrollViewRef = scrollRef;
-+  const boxRef = useAnimatedRef<Animated.View>();
-+  const boxTestRef = useTestRef(BOX_REF);
++function Parent() {
++  const parentRef = useTestRef(PARENT_REF);
++  const x = useSharedValue(0);
++  const y = useSharedValue(0);
++  position = { x, y };
 +
-+  const eventsLeft = useSharedValue(0);
-+  eventsLeftValue = eventsLeft;
-+  const callCount = useSharedValue(0);
-+  registerValue(EVENTS_LEFT, eventsLeft);
-+  registerValue(CALL_COUNT, callCount);
-+
-+  const onScroll = useAnimatedScrollHandler(() => {
-+    callCount.value += 1;
-+    if (eventsLeft.value === 2) {
-+      setNativeProps(boxRef, {
-+        height: FIRST_EVENT_HEIGHT,
-+        opacity: FIRST_EVENT_OPACITY,
-+      });
-+    } else if (eventsLeft.value === 1) {
-+      setNativeProps(boxRef, { opacity: SECOND_EVENT_OPACITY });
-+    }
-+    eventsLeft.value = Math.max(eventsLeft.value - 1, 0);
++  const style = useAnimatedStyle(() => {
++    return { left: RANGE * x.value, top: RANGE * y.value };
 +  });
 +
 +  return (
 +    <View style={styles.container}>
-+      <Animated.ScrollView
-+        ref={scrollRef}
-+        onScroll={onScroll}
-+        scrollEventThrottle={1}
-+        style={styles.list}>
-+        <View style={styles.content} />
-+      </Animated.ScrollView>
-+      <Animated.View
-+        ref={(view: Animated.View | null) => {
-+          boxRef(view);
-+          boxTestRef.current = view;
-+        }}
-+        style={[styles.box, styles.baseHeight]}
-+      />
++      <Animated.View ref={parentRef} style={[styles.parent, style]}>
++        <Child ref={childHandle} />
++      </Animated.View>
 +    </View>
 +  );
 +}
 +
-+function sendTwoScrollsInOneBatch(firstOffset: number, secondOffset: number) {
-+  const ref = scrollViewRef;
-+  const eventsLeft = eventsLeftValue;
-+  if (!ref || !eventsLeft) {
-+    throw new Error('Scenario refs were not set');
-+  }
-+  scheduleOnUI(() => {
-+    'worklet';
-+    eventsLeft.value = 2;
-+    scrollTo(ref, 0, firstOffset, false);
-+    scrollTo(ref, 0, secondOffset, false);
-+  });
++function startAnimation() {
++  position!.x.value = withTiming(TARGET_X, { duration: DURATION_MS });
++  position!.y.value = withTiming(TARGET_Y, { duration: DURATION_MS });
 +}
 +
-+function sendScroll(offset: number) {
-+  const ref = scrollViewRef;
-+  if (!ref) {
-+    throw new Error('Scroll view ref was not set');
-+  }
-+  scheduleOnUI(() => {
-+    'worklet';
-+    scrollTo(ref, 0, offset, false);
-+  });
++/**
++ * Renders the parent and waits until its native view is mounted. On Android,
++ * the mounted view is not readable yet when `render` resolves.
++ */
++async function renderParent() {
++  await render(<Parent />);
++  await expectEventually(
++    async () =>
++      (await getTestComponent(PARENT_REF).getMountedViewProps()) !== null
++  ).toBe(true);
 +}
 +
-+async function waitForScrollHandlerReady() {
-+  for (let attempt = 1; attempt <= READY_ATTEMPTS; attempt++) {
-+    const countBefore = await getSharedValue<number>(CALL_COUNT);
-+    sendScroll(attempt);
-+    await waitForFrames(FRAMES_PER_READY_ATTEMPT);
-+    if ((await getSharedValue<number>(CALL_COUNT)) > countBefore) {
-+      await waitUntilSettled(() => getSharedValue<number>(CALL_COUNT));
-+      return;
-+    }
-+  }
-+  throw new Error('Scroll handler never received an event');
-+}
-+
-+async function getMountedBoxProps() {
-+  const props = await getTestComponent(BOX_REF).getMountedViewProps();
-+  if (!props) {
-+    throw new Error('Box is not mounted');
++async function readParent() {
++  const props = await getTestComponent(PARENT_REF).getMountedViewProps();
++  if (props === null) {
++    throw new Error('The parent view is not mounted.');
 +  }
 +  return props;
 +}
 +
-+describe('Layout props that a scroll event sets', () => {
-+  test('mount within a few frames after the event',
-```
-
-**File**: `packages/react-native-reanimated/Common/cpp/reanimated/Fabric/updates/UpdatesRegistry.cpp` (modified, +10/-50)
-```diff
-@@ -107,61 +107,21 @@ void UpdatesRegistry::flush(UpdatesBatchAnimatedProps &updatesBatch) {
-   }
- }
- 
--void UpdatesRegistry::flushNonLayoutUpdates(jsi::Runtime &rt, AnimationMutations &mutations) {
-+void UpdatesRegistry::flushUpdatesWithoutLayout(UpdatesBatchAnimatedProps &updatesBatch) {
-   react_native_assert(UpdatesRegistryManager::isLockedByCurrentThread());
- 
--  UpdatesBatchAnimatedProps remaining;
--
--  for (auto &[shadowNodeFamily, animatedProp, _hasLayout] : updatesBatchAnimatedProps_) {
--    // Split typed props by layout vs non-layout.
--    std::vector<std::unique_ptr<AnimatedPropBase>> nonLayoutTypedProps;
--    std::vector<std::unique_ptr<AnimatedPropBase>> layoutTypedProps;
--    for (auto &prop : animatedProp.props) {
--      if (isLayoutProp(prop->propName)) {
--        layoutTypedProps.push_back(std::move(prop));
--      } else {
--        nonLayoutTypedProps.push_back(std::move(prop));
--      }
--    }
--
--    // Split rawProps by layout vs non-layout.
--    std::unique_ptr<RawProps> nonLayoutRawProps;
--    std::unique_ptr<RawProps> layoutRawProps;
--    if (animatedProp.rawProps) {
--      auto propsDyn = animatedProp.rawProps->toDynamic();
--      folly::dynamic nonLayoutDyn = folly::dynamic::object();
--      folly::dynamic layoutDyn = folly::dynamic::object();
--      for (const auto &key : propsDyn.keys()) {
--        const auto keyStr = key.asString();
--        const auto propName = propNameFromString(keyStr);
--        if (propName.has_value() && isLayoutProp(propName.value())) {
--          layoutDyn[keyStr] = propsDyn[key];
--        } else {
--          nonLayoutDyn[keyStr] = propsDyn[key];
--        }
--      }
--      if (!nonLayoutDyn.empty()) {
--        nonLayoutRawProps = std::make_unique<RawProps>(rt, jsi::valueFromDynamic(rt, nonLayoutDyn));
--      }
--      if (!layoutDyn.empty()) {
--        layoutRawProps = std::make_unique<RawProps>(rt, jsi::valueFromDynamic(rt, layoutDyn));
--      }
--    }
--
--    // Non-layout part → apply now.
--    if (!nonLayoutTypedProps.empty() || nonLayoutRawProps) {
--      AnimatedProps nonLayoutProps{std::move(nonLayoutTypedProps), std::move(nonLayoutRawProps)};
--      mutations.batch.push_back(
--          AnimationMutation{shadowNodeFamily->getTag(), shadowNodeFamily, std::move(nonLayoutProps), false});
--    }
--
--    // Layout part → defer to next full flush.
--    if (!layoutTypedProps.empty() || layoutRawProps) {
--      AnimatedProps layoutProps{std::move(layoutTypedProps), std::move(layoutRawProps)};
--      remaining.push_back(AnimatedPropsEntry{shadowNodeFamily, std::move(layoutProps), true});
-+  std::unordered_set<Tag> tagsWithLayoutUpdates;
-+  for (const auto &entry : updatesBatchAnimatedProps_) {
-+    if (entry.hasLayoutUpdates) {
-+      tagsWithLayoutUpdates.insert(entry.shadowNodeFamily->getTag());
-     }
-   }
- 
-+  UpdatesBatchAnimatedProps remaining;
-+  for (auto &entry : updatesBatchAnimatedProps_) {
-+    const bool waitsForLayout = tagsWithLayoutUpdates.contains(entry.shadowNodeFamily->getTag());
-+    (waitsForLayout ? remaining : updatesBatch).push_back(std::move(entry));
-+  }
-   updatesBatchAnimatedProps_ = std::move(remaining);
- }
- 
-```
-
-**File**: `packages/react-native-reanimated/Common/cpp/reanimated/Fabric/updates/UpdatesRegistry.h` (modified, +2/-2)
-```diff
-@@ -70,8 +70,8 @@ class UpdatesRegistry {
-   // Drains pending typed animated props.
-   void flushUpdates(UpdatesBatchAnimatedProps &updatesBatch);
- 
--  // Get only non-layout updates (for android event handling) in the animation backend path.
--  void flushNonLayoutUpdates(jsi::Runtime &rt, facebook::react::AnimationMutations &mutations);
-+  // Drains the pending typed animated props of the views that have no pending layout update.
-+  void flushUpdatesWithoutLayout(UpdatesBatchAnimatedProps &updatesBatch);
-   bool hasPendingAnimatedPropsUpdates() const;
-   void addAnimatedPropsToBatch(
-       const ShadowNodeFamily::Shared &shadowNodeFamily,
-```
-
-**File**: `packages/react-native-reanimated/Common/cpp/reanimated/NativeModules/ReanimatedModuleProxy.cpp` (modified, +32/-10)
-```diff
-@@ -52,7 +52,7 @@ void mergeAnimatedProps(AnimatedProps &target, AnimatedProps &&source) {
-   if (source.rawProps) {
-     if (target.rawProps) {
-       auto mergedRawProps = target.rawProps->toDynamic();
--      mergedRawProps.merge_patch(source.rawProps->toDynamic());
-+      mergedRawProps.update(source.rawProps->toDynamic());
-       target.rawProps = std::make_unique<RawProps>(std::move(mergedRawProps));
-     } else {
-       target.rawProps = std::move(source.rawProps);
-@@ -936,15 +936,38 @@ void ReanimatedModuleProxy::performOperations() {
-   commitUpdates(propsMapBySurface);
- }
- 
--void ReanimatedModuleProxy::performNonLayoutOperations() {
-+bool ReanimatedModuleProxy::performNonLayoutOperations() {
-   ReanimatedSystraceSection s("ReanimatedModuleProxy::performNonLayoutOperations");
- 
-   UpdatesBatch updatesBatch;
-   {
-     auto lock = updatesRegistryManager_->lock();
-     updatesBatch = animatedPropsRegistry_->getPendingUpdates();
-   }
-+  const bool hasPendingUpdates = !updatesBatch.empty();
-   applySynchronousUpdates(partitionUpdates(std::move(updatesBatch), true).first);
-+  return hasPendingUpdates || !layoutAnimationFlushRequests_.empty();
-+}
-+
-+void ReanimatedModuleProxy::flushDeferredEventUpdates() {
-+  if (!hasPendingEventUpdates()) {
-+    return;
-+  }
-+  getAnimationBackend()->pushAnimationMutations(
-+      [this](AnimationTimestamp timestamp) { return runGrandCallback(timestamp, GrandCallbackSource::Event); });
-+
-+  auto lock = updatesRegistryManager_->lock();
-+  if (isAnimationRunning_) {
-+    stopBackendIfIdle(false);
-+  }
-+}
-+
-+bool ReanimatedModuleProxy::hasPendingEventUpdates() {
-+  if (!layoutAnimationFlushRequests_.empty()) {
-+    return true;
-+  }
-+  auto lock = updatesRegistryManager_->lock();
-+  return animatedPropsRegistry_->hasPendingAnimatedPropsUpdates();
- }
- 
- bool ReanimatedModuleProxy::hasSynchronousWritesTracker() const {
-@@ -971,16 +994,15 @@ void ReanimatedModuleProxy::rewriteSynchronousProps() {
-   synchronousWritesTracker_->onRewrite();
- }
- 
--AnimationMutations ReanimatedModuleProxy::collectNonLayoutAnimationUpdates() {
--  ReanimatedSystraceSection s("ReanimatedModuleProxy::collectNonLayoutAnimationUpdates");
-+AnimationMutations ReanimatedModuleProxy::collectUpdatesWithoutLayout() {
-+  ReanimatedSystraceSection s("ReanimatedModuleProxy::collectUpdatesWithoutLayout");
- 
--  AnimationMutations mutations;
--  jsi::Runtime &uiRuntime = getJSIRuntimeFromWorkletRuntime(uiRuntime_);
-+  UpdatesBatchAnimatedProps batch;
-   {
-     auto lock = updatesRegistryManager_->lock();
--    animatedPropsRegistry_->flushNonLayoutUpdates(uiRuntime, mutations);
-+    animatedPropsRegistry_->flushUpdatesWithoutLayout(batch);
-   }
--  return mutations;
-+  return mutationsFromAnimatedPropsBatch(std::move(batch));
- }
- 
- std::shared_ptr<UIManagerAnimationBackend> ReanimatedModuleProxy::getAnimationBackend() {
-@@ -1078,8 +1100,8 @@ AnimationMutations ReanimatedModuleProxy::runGrandCallback(
-       return collectEventUpdates();
-     }
- 
--    case GrandCallbackSource::EventInAndroidDraw:
--      return collectNonLayoutAnimationUpdates();
-+    case GrandCallbackSource::EventInAndroidDispatch:
-+      return collectUpdatesWithoutLayout();
-   }
- 
-   return AnimationMutations{};
-```
-
-**File**: `packages/react-native-reanimated/Common/cpp/reanimated/NativeModules/ReanimatedModuleProxy.h` (modified, +6/-6)
-```diff
-@@ -53,12 +53,10 @@ enum class GrandCallbackSource : std::uint8_t {
-   // Used when a new vsync signal is triggered
-   AnimationLoop,
- 
--  // Used when handling an event (excluding the draw pass)
-   Event,
- 
--  // Used when handling an event originating from the Android draw pass,
--  // the info is used to avoid performing Tree Hierarchy updates when this could break the app
--  EventInAndroidDraw,
-+  // The sender can still walk the view tree.
-+  EventInAndroidDispatch,
- };
- 
- class ReanimatedModuleProxy : public std::enable_shared_from_this<ReanimatedModuleProxy> {
-@@ -105,7 +103,9 @@ class ReanimatedModuleProxy : public std::enable_shared_from_this<ReanimatedModu
-   bool handleRawEvent(const RawEvent &rawEvent, double currentTime);
- 
-   void performOperations();
--  void performNonLayoutOperations();
-+  bool performNonLayoutOperations();
-+  void flushDeferredEventUpdates();
-+  bool hasPendingEventUpdates();
-   bool hasSynchronousWritesTracker() const;
-   void rewriteSynchronousProps();
-   void flushLayoutAnimationOperations();
-@@ -219,7 +219,7 @@ class ReanimatedModuleProxy : public std::enable_shared_from_this<ReanimatedModu
-   void executeWorkletsForFrame(AnimationTimestamp timestamp);
-   AnimationMutations executeOperationsAndCollectUpdates(AnimationTimestamp timestamp);
-   AnimationMutations collectEventUpdates();
--  AnimationMutations collectNonLayoutAnimationUpdates();
-+  AnimationMutations collectUpdatesWithoutLayout();
-   AnimationMutations mutationsFromAnimatedPropsBatch(UpdatesBatchAnimatedProps &&animatedPropsBatch);
- 
-   const bool isReducedMotion_;
-```
-
-**File**: `packages/react-native-reanimated/android/src/main/cpp/reanimated/android/EventHandler.h` (modified, +3/-3)
-```diff
-@@ -20,9 +20,9 @@ class EventHandler : public HybridClass<EventHandler> {
-       jni::alias_ref<JString> eventKey, // NOLINT(performance-unnecessary-value-param)
-       jint emitterReactTag,
-       jni::alias_ref<react::WritableMap> event, // NOLINT(performance-unnecessary-value-param)
--      jboolean isInDrawPass) {
-+      jboolean isInsideEventDispatch) {
-     ReanimatedSystraceSection s("EventHandler::receiveEvent");
--    handler_(eventKey, emitterReactTag, event, isInDrawPass);
-+    handler_(eventKey, emitterReactTag, event, isInsideEventDispatch);
-   }
- 
-   static void registerNatives() {
-@@ -38,7 +38,7 @@ class EventHandler : public HybridClass<EventHandler> {
-                             jni::alias_ref<JString>,
-                             jint emitterReactTag,
-                             jni::alias_ref<react::WritableMap>,
--                            jboolean isInDrawPass)> handler)
-+                            jboolean isInsideEventDispatch)> handler)
-       : handler_(std::move(handler)) {}
- 
-   std::function<void(jni::alias_ref<JString>, jint, jni::alias_ref<react::WritableMap>, jboolean)> handler_;
-```
-
----
-
-### Incident Patch 2: `ff5695f9` (2026-12-02)
-**Commit Message**: fix(Reanimated): follow scrollViewOffset added or removed after mount (#11722)
-
-> [!NOTE]
-> This pull request was authored by AI on behalf of @pawicao.
-
-Requires #10867, which this PR is based on.
-
-## Summary
-
-After #10867, `Animated.ScrollView` still calls `useAnimatedRef` and
-`useScrollOffset` only while `scrollViewOffset` is set. This has three
-problems:
-
-- It breaks the rules of hooks: adding or removing `scrollViewOffset`
-after mount changes the number of hooks.
-- It does not react to a `scrollViewOffset` added after mount: the
-offset is not tracked, because `AnimatedComponent` reads the merged ref
-only when it attaches.
-- It does not unregister: removing `scrollViewOffset` leaves the scroll
-subscription registered.
-
-The scroll view now keeps a plain ref merged with the `ref` prop. While
-`scrollViewOffset` is set, a child component that renders nothing
-creates the animated ref, gives it the scroll view in a layout effect
-and calls `useScrollOffset`. So the hooks are unconditional, the
-subscription mounts and unmounts with the prop, and a scroll view
-without the prop creates nothing. The child sets its animated ref by
-hand, so a second layout effect clears it on unmount and the
-
-**File**: `packages/react-native-reanimated/__tests__/ScrollView.test.tsx` (modified, +71/-2)
-```diff
-@@ -5,7 +5,10 @@ import type { ScrollView } from 'react-native';
- 
- import type { AnimatedScrollViewProps } from '../src';
- import Animated, { makeMutable, useAnimatedRef, useSharedValue } from '../src';
--import type { ReanimatedScrollEvent } from '../src/hook/commonTypes';
-+import type {
-+  AnimatedRef,
-+  ReanimatedScrollEvent,
-+} from '../src/hook/commonTypes';
- import { WorkletEventHandler } from '../src/WorkletEventHandler';
- 
- const MOCK_SCROLL_VIEW_TAG = 1234;
-@@ -14,23 +17,56 @@ jest.mock('../src/platformFunctions/findNodeHandle', () => ({
-   findNodeHandle: jest.fn(() => MOCK_SCROLL_VIEW_TAG),
- }));
- 
-+const mockCreatedAnimatedRefs: AnimatedRef<ScrollView>[] = [];
-+
-+jest.mock('../src/hook/useAnimatedRef', () => {
-+  const actual = jest.requireActual<{
-+    useAnimatedRef: typeof useAnimatedRef<ScrollView>;
-+  }>('../src/hook/useAnimatedRef');
-+  return {
-+    ...actual,
-+    useAnimatedRef: () => {
-+      const animatedRef = actual.useAnimatedRef();
-+      if (!mockCreatedAnimatedRefs.includes(animatedRef)) {
-+        mockCreatedAnimatedRefs.push(animatedRef);
-+      }
-+      return animatedRef;
-+    },
-+  };
-+});
-+
- function ScrollViewWithOffset({
-+  withOffset = true,
-   scrollViewRef,
- }: {
-+  withOffset?: boolean;
-   scrollViewRef?: AnimatedScrollViewProps['ref'];
- }) {
-   const offset = useSharedValue(0);
--  return <Animated.ScrollView ref={scrollViewRef} scrollViewOffset={offset} />;
-+  return (
-+    <Animated.ScrollView
-+      ref={scrollViewRef}
-+      scrollViewOffset={withOffset ? offset : undefined}
-+    />
-+  );
- }
- 
- describe('Animated.ScrollView scrollViewOffset', () => {
-   let registerForEvents: jest.SpyInstance;
-+  let unregisterFromEvents: jest.SpyInstance;
-+  let consoleError: jest.SpyInstance;
- 
-   beforeEach(() => {
-     registerForEvents = jest.spyOn(
-       WorkletEventHandler.prototype,
-       'registerForEvents'
-     );
-+    unregisterFromEvents = jest.spyOn(
-+      WorkletEventHandler.prototype,
-+      'unregisterFromEvents'
-+    );
-+    consoleError = jest.spyOn(console, 'error');
-+    mockCreatedAnimatedRefs.length = 0;
-   });
- 
-   afterEach(() => {
-@@ -92,4 +128,37 @@ describe('Animated.ScrollView scrollViewOffset', () => {
-     expect(instances).toHaveLength(1);
-     expect(instances[0]).not.toBeNull();
-   });
-+
-+  test('stops tracking and releases the scroll view when scrollViewOffset is removed', () => {
-+    const { rerender } = render(<ScrollViewWithOffset />);
-+    const [trackingRef] = mockCreatedAnimatedRefs;
-+    expect(trackingRef.current).not.toBeNull();
-+
-+    rerender(<ScrollViewWithOffset withOffset={false} />);
-+
-+    expect(unregisterFromEvents).toHaveBeenCalledTimes(1);
-+    expect(unregisterFromEvents).toHaveBeenCalledWith(MOCK_SCROLL_VIEW_TAG);
-+    expect(trackingRef.current).toBeNull();
-+  });
-+
-+  test('starts tracking when scrollViewOffset is added after mount', () => {
-+    const { rerender } = render(<ScrollViewWithOffset withOffset={false} />);
-+
-+    rerender(<ScrollViewWithOffset />);
-+
-+    expect(registerForEvents).toHaveBeenCalledWith(MOCK_SCROLL_VIEW_TAG);
-+    expect(consoleError).not.toHaveBeenCalled();
-+  });
-+
-+  test('stops tracking and releases the scroll view on unmount', () => {
-+    const { unmount } = render(<ScrollViewWithOffset />);
-+    const [trackingRef] = mockCreatedAnimatedRefs;
-+    expect(trackingRef.current).not.toBeNull();
-+
-+    unmount();
-+
-+    expect(unregisterFromEvents).toHaveBeenCalledTimes(1);
-+    expect(unregisterFromEvents).toHaveBeenCalledWith(MOCK_SCROLL_VIEW_TAG);
-+    expect(trackingRef.current).toBeNull();
-+  });
- });
-```
-
-**File**: `packages/react-native-reanimated/changelog/scroll-view-offset-lifecycle.fix.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+Fix `scrollViewOffset` on `Animated.ScrollView` staying subscribed to scroll events after it is removed, and track a `scrollViewOffset` added after mount.
-```
-
-**File**: `packages/react-native-reanimated/src/component/ScrollView.tsx` (modified, +38/-15)
-```diff
-@@ -1,6 +1,6 @@
- 'use strict';
--import type { ComponentProps, ComponentRef } from 'react';
--import React from 'react';
-+import type { ComponentProps, ComponentRef, RefObject } from 'react';
-+import React, { useLayoutEffect, useRef } from 'react';
- import { ScrollView } from 'react-native';
- 
- import type { SharedValue } from '../commonTypes';
-@@ -34,15 +34,7 @@ export function AnimatedScrollView({
-   ref,
-   ...restProps
- }: AnimatedScrollViewProps) {
--  const offsetRef = scrollViewOffset
--    ? // eslint-disable-next-line react-hooks/rules-of-hooks
--      useAnimatedRef<ScrollView>()
--    : null;
--
--  if (scrollViewOffset) {
--    // eslint-disable-next-line react-hooks/rules-of-hooks
--    useScrollOffset(offsetRef, scrollViewOffset);
--  }
-+  const scrollViewRef = useRef<ComponentRef<typeof ScrollView>>(null);
- 
-   // Set default scrollEventThrottle, because user expects
-   // to have continuous scroll events.
-@@ -53,11 +45,42 @@ export function AnimatedScrollView({
-   }
- 
-   return (
--    <AnimatedScrollViewComponent
--      ref={offsetRef ? mergeRefs(ref, offsetRef) : ref}
--      {...restProps}
--    />
-+    <>
-+      <AnimatedScrollViewComponent
-+        ref={mergeRefs(ref, scrollViewRef)}
-+        {...restProps}
-+      />
-+      {scrollViewOffset ? (
-+        <ScrollViewOffset
-+          scrollViewRef={scrollViewRef}
-+          offset={scrollViewOffset}
-+        />
-+      ) : null}
-+    </>
-+  );
-+}
-+
-+function ScrollViewOffset({
-+  scrollViewRef,
-+  offset,
-+}: {
-+  scrollViewRef: RefObject<ComponentRef<typeof ScrollView> | null>;
-+  offset: SharedValue<number>;
-+}) {
-+  const animatedRef = useAnimatedRef<ScrollView>();
-+  useLayoutEffect(() => {
-+    if (animatedRef.current !== scrollViewRef.current) {
-+      animatedRef(scrollViewRef.current);
-+    }
-+  });
-+  useLayoutEffect(
-+    () => () => {
-+      animatedRef(null);
-+    },
-+    [animatedRef]
-   );
-+  useScrollOffset(animatedRef, offset);
-+  return null;
- }
- 
- export type AnimatedScrollView = AnimatedScrollViewComplement &
-```
-
----
-
-### Incident Patch 3: `5dab12ac` (2026-12-01)
-**Commit Message**: fix(Worklets): keep Worklet Runtime JSErrors from escaping into their callers' runtimes (#11694)
-
-> [!NOTE]
-> This pull request was authored by AI on behalf of @tjzel.
-
-## Summary
-
-### Why
-
-A `jsi::JSError` thrown on a Worklet Runtime must not leave the native
-code that runs on that runtime. React Native reads the value of an
-uncaught `jsi::JSError` as a value of the runtime that catches it, so an
-error of another runtime makes it crash. An audit against the rule from
-#11693 found five places where a Worklet Runtime error escapes into the
-caller's runtime. This PR is stacked on #11693.
-
-### What
-
-Errors from these places now reach the caller as a regular error with a
-message that names the failing runtime:
-
-1. a Worker Runtime or the UI Runtime fails to load its bundle,
-1. a new Worker Runtime fails to apply a saved Fast Refresh update,
-1. a Fast Refresh update throws on one of the runtimes,
-1. a custom serializable fails to load on an existing runtime when it is
-registered,
-1. a `createShareable` host decorator throws during synchronous
-initialization.
-
-A Fast Refresh update and a custom serializable registration also
-continue with the remaining runtimes when one runtime fails, in
-
-**File**: `apps/common-app/runtime-tests/ReJest/matchers/Matchers.ts` (modified, +4/-0)
-```diff
-@@ -17,6 +17,7 @@ import {
-   toBeWithinRangeMatcher,
-   toIncludeMatcher,
-   toThrowMatcher,
-+  toThrowSynchronouslyMatcher,
- } from './rawMatchers';
- import { compareSnapshots } from './snapshotMatchers';
- 
-@@ -70,6 +71,9 @@ export class Matchers {
-   public toBeWithinRange = this.decorateMatcher(toBeWithinRangeMatcher);
-   public toInclude = this.decorateMatcher(toIncludeMatcher);
-   public toThrow = this.decorateAsyncMatcher(toThrowMatcher);
-+  public toThrowSynchronously = this.decorateMatcher(
-+    toThrowSynchronouslyMatcher
-+  );
-   public toBeCalled = this.decorateMatcher(toBeCalledMatcher);
-   public toBeCalledUI = this.decorateMatcher(toBeCalledUIMatcher);
-   public toBeCalledJS = this.decorateMatcher(toBeCalledJSMatcher);
-```
-
-**File**: `apps/common-app/runtime-tests/ReJest/matchers/rawMatchers.ts` (modified, +35/-1)
-```diff
-@@ -16,13 +16,15 @@ type ToBeNullArgs = [];
- type ToBeWithinRangeArgs = [number, number];
- type ToBeCalledArgs = [number];
- type ToIncludeArgs = [string];
-+type ToThrowSynchronouslyArgs = [string?];
- 
- export type SyncMatcherArguments =
-   | ToBeArgs
-   | ToBeNullArgs
-   | ToBeCalledArgs
-   | ToBeWithinRangeArgs
--  | ToIncludeArgs;
-+  | ToIncludeArgs
-+  | ToThrowSynchronouslyArgs;
- export type AsyncMatcherArguments = ToThrowArgs;
- export type MatcherReturn = {
-   pass: boolean;
-@@ -194,6 +196,38 @@ export const toIncludeMatcher: Matcher<ToIncludeArgs> = (
-   };
- };
- 
-+export const toThrowSynchronouslyMatcher: Matcher<ToThrowSynchronouslyArgs> = (
-+  throwingFunction,
-+  negation,
-+  errorMessage
-+) => {
-+  if (typeof throwingFunction !== 'function') {
-+    return {
-+      pass: false,
-+      message: `${String(throwingFunction)} is not a function`,
-+    };
-+  }
-+  let thrownMessage: string | null = null;
-+  try {
-+    (throwingFunction as () => unknown)();
-+  } catch (error) {
-+    thrownMessage = error instanceof Error ? error.message : String(error);
-+  }
-+  const messageIsCorrect =
-+    thrownMessage !== null && errorMessage
-+      ? thrownMessage.includes(errorMessage)
-+      : true;
-+  return {
-+    pass: thrownMessage !== null && messageIsCorrect,
-+    message:
-+      thrownMessage === null
-+        ? `Function was expected${negation ? ' NOT' : ''} to throw synchronously, but it returned normally`
-+        : `Function was expected${negation ? ' NOT' : ''} to throw synchronously the message "${green(errorMessage ?? '')}"${
-+            negation ? '' : `, but threw "${red(thrownMessage)}"`
-+          }`,
-+  };
-+};
-+
- export const toThrowMatcher: AsyncMatcher<ToThrowArgs> = async (
-   throwingFunction,
-   negation,
-```
-
-**File**: `apps/common-app/runtime-tests/self-tests/tests/TestsOfTestingFramework.test.tsx` (modified, +28/-0)
-```diff
-@@ -465,6 +465,34 @@ describe('Tests of Test Framework', () => {
-     );
-   });
- 
-+  describe('Test .toThrowSynchronously()', () => {
-+    test('Throw error with error message - ✅', () => {
-+      expect(() => {
-+        throw new Error('OH, NO!');
-+      }).toThrowSynchronously('OH, NO!');
-+    });
-+
-+    test('Throw error with no error message - ✅', () => {
-+      expect(() => {
-+        throw new Error('OH, NO!');
-+      }).toThrowSynchronously();
-+    });
-+
-+    test.failing('Throw error with a different message - ❌', () => {
-+      expect(() => {
-+        throw new Error('OH, NO!');
-+      }).toThrowSynchronously('OH, YES!');
-+    });
-+
-+    test.failing('No throw - ❌', () => {
-+      expect(() => {}).toThrowSynchronously();
-+    });
-+
-+    test('No throw with negation - ✅', () => {
-+      expect(() => {}).not.toThrowSynchronously();
-+    });
-+  });
-+
-   describe('Test .toThrow()', () => {
-     test('Warn with no error message - ✅', async () => {
-       await expect(() => {
-```
-
-**File**: `apps/common-app/runtime-tests/worklets/suites.ts` (modified, +1/-0)
-```diff
-@@ -58,6 +58,7 @@ export const WORKLETS_TEST_SUITES: RuntimeTestSuite[] = [
-       require('./tests/runtimes/reentrantModuleLoad.test');
-       require('./tests/runtimes/microtaskErrors.test');
-       require('./tests/runtimes/deserializationErrors.test');
-+      require('./tests/runtimes/nativeErrorBoundaries.test');
-       require('./tests/runtimes/weakRef.test');
-       require('./tests/runtimes/performanceNow.test');
-       require('./tests/runtimes/syncCallCrossRuntimeError.test');
-```
-
-**File**: `apps/common-app/runtime-tests/worklets/tests/runtimes/nativeErrorBoundaries.test.ts` (added, +185/-0)
-```diff
-@@ -0,0 +1,185 @@
-+import {
-+  abortWorkletRuntime,
-+  createShareable,
-+  createWorkletRuntime,
-+  registerCustomSerializable,
-+  runOnRuntimeSync,
-+  runOnUISync,
-+} from 'react-native-worklets';
-+
-+import {
-+  describe,
-+  expect,
-+  getWorkletRuntimesFromPool,
-+  test,
-+} from '../../../ReJest/RuntimeTestsApi';
-+
-+const HOST_DECORATOR_ERROR = 'host decorator throws on purpose';
-+const UNPACKER_ERROR = 'value unpacker throws while a serializer is loaded';
-+const MODULE_UPDATE_ERROR = 'module update throws on purpose';
-+const RUN_ID = Date.now();
-+const FAILING_UPDATE_RUNTIME = `runtime that fails a module update ${RUN_ID}`;
-+const FAILING_NEW_RUNTIME = `new runtime that fails a module update ${RUN_ID}`;
-+const UPDATE_MARKER = `__failingModuleUpdateApplied${RUN_ID}`;
-+
-+type ValueUnpackerGlobal = {
-+  __valueUnpacker: (...args: unknown[]) => unknown;
-+};
-+
-+type ModuleUpdateProxy = {
-+  propagateModuleUpdate: (code: string, sourceUrl: string) => void;
-+};
-+
-+class UnloadableCarrier {
-+  constructor(public payload: number) {}
-+}
-+
-+class LoadableCarrier {
-+  constructor(public payload: number) {}
-+}
-+
-+function propagateModuleUpdate(code: string, sourceUrl: string) {
-+  (
-+    globalThis.__workletsModuleProxy as unknown as ModuleUpdateProxy
-+  ).propagateModuleUpdate(code, sourceUrl);
-+}
-+
-+function moduleUpdateThrowingOn(runtimeNames: string[], marker: string) {
-+  return `globalThis.${marker} = true;
-+if (${JSON.stringify(runtimeNames)}.includes(globalThis.__RUNTIME_NAME)) {
-+  throw new Error(${JSON.stringify(MODULE_UPDATE_ERROR)});
-+}`;
-+}
-+
-+describe('native errors of Worklet Runtimes reach the caller', () => {
-+  const [workletRuntime] = getWorkletRuntimesFromPool(1);
-+  const debugTest = __DEV__ ? test : test.skip;
-+
-+  test('throws when a synchronous host decorator throws', () => {
-+    expect(() => {
-+      createShareable(workletRuntime.runtimeId, 0, {
-+        initSynchronously: true,
-+        hostDecorator: () => {
-+          'worklet';
-+          throw new Error(HOST_DECORATOR_ERROR);
-+        },
-+      });
-+    }).toThrowSynchronously(HOST_DECORATOR_ERROR);
-+  });
-+
-+  test('keeps the type IDs of a runtime that cannot load a custom serializable', () => {
-+    const brokenRuntime = createWorkletRuntime({
-+      name: `runtime that cannot load a custom serializable ${RUN_ID}`,
-+      abortable: true,
-+    });
-+    runOnRuntimeSync(
-+      brokenRuntime,
-+      (message: string) => {
-+        'worklet';
-+        const runtimeGlobal = globalThis as unknown as ValueUnpackerGlobal;
-+        const originalValueUnpacker = runtimeGlobal.__valueUnpacker;
-+        runtimeGlobal.__valueUnpacker = () => {
-+          runtimeGlobal.__valueUnpacker = originalValueUnpacker;
-+          throw new Error(message);
-+        };
-+      },
-+      UNPACKER_ERROR
-+    );
-+
-+    expect(() => {
-+      registerCustomSerializable({
-+        name: `serializable that cannot be loaded ${RUN_ID}`,
-+        determine: (value: object): value is UnloadableCarrier => {
-+          'worklet';
-+          return value instanceof UnloadableCarrier;
-+        },
-+        pack: (value: UnloadableCarrier) => {
-+          'worklet';
-+          return { payload: value.payload };
-+        },
-+        unpack: (value: { payload: number }) => {
-+          'worklet';
-+          return value as UnloadableCarrier;
-+        },
-+      });
-+    }).toThrowSynchronously(UNPACKER_ERROR);
-+
-+    registerCustomSerializable({
-+      name: `serializable registered after a failed one ${RUN_ID}`,
-+      determine: (value: object): value is LoadableCarrier => {
-+        'worklet';
-+        return value instanceof LoadableCarrier;
-+      },
-+      pack: (value: LoadableCarrier) => {
-+        'worklet';
-+        return { payload: value.payload };
-+      },
-+      unpack: (value: { payload: number }) => {
-+        'worklet';
-+        return { unpackedPayload: value.payload } as unknown as LoadableCarrier;
-+      },
-+    });
-+    const carrier = new LoadableCarrier(7);
-+    const unpacked = runOnRuntimeSync(brokenRuntime, () => {
-+      'worklet';
-+      return (carrier as unknown as { unpackedPayload: number })
-+        .unpackedPayload;
-+    });
-+    abortWorkletRuntime(brokenRuntime.runtimeId);
-+
-+    expect(unpacked).toBe(7);
-+  });
-+
-+  debugTest(
-+    'applies a module update on the other runtimes when one runtime throws',
-+    () => {
-+      const failingRuntime = createWorkletRuntime({
-+        name: FAILING_UPDATE_RUNTIME,
-+      });
-+      const laterRuntime = createWorkletRuntime({
-+        name: `runtime created after the failing one ${RUN_ID}`,
-+      });
-+
-+      expect(() => {
-+        propagateModuleUpdate(
-+          moduleUpdateThrowingOn([FAILING_UPDATE_RUNTIME], UPDATE_MARKER),
-+          'native-error-boundaries-update.js'
-+        );
-+      }).toThrowSynchronously(MODULE_UPDATE_ERROR);
-+
-+      const appliedOnUI = runOnUISync(() => {
-+        'worklet';
-+        return (globalThis as Record<string, unknown>)[UPDATE_MARKER] === true;
-+      });
-```
-
-**File**: `packages/react-native-worklets/Common/cpp/worklets/NativeModules/JSIWorkletsModuleProxy.cpp` (modified, +9/-1)
-```diff
-@@ -360,14 +360,22 @@ inline void registerCustomSerializable(
-     const int typeId) {
-   const SerializationData data{.determine = determine, .pack = pack, .unpack = unpack, .typeId = typeId};
-   // Prevent registering new worklet runtimes while we are updating existing ones to prevent inconsistencies.
-+  std::string failures;
-   runtimeManager->withRuntimeReadyPaused([&] {
-     memoryManager->registerCustomSerializable(data);
-     for (const auto &runtime : runtimeManager->getAllRuntimes()) {
-       if (runtime->isLockingEnabled()) {
--        memoryManager->loadCustomSerializable(runtime, data);
-+        try {
-+          memoryManager->loadCustomSerializable(runtime, data);
-+        } catch (const std::runtime_error &error) {
-+          failures += std::string("\n") + error.what();
-+        }
-       }
-     }
-   });
-+  if (!failures.empty()) {
-+    throw std::runtime_error("[Worklets] Failed to register the custom serializable." + failures);
-+  }
- }
- 
- std::shared_ptr<void> makePromiseDropGuard(
-```
-
-**File**: `packages/react-native-worklets/Common/cpp/worklets/SharedItems/MemoryManager.cpp` (modified, +63/-5)
-```diff
-@@ -4,7 +4,54 @@
- #include <worklets/SharedItems/Serializable/Serializable.h>
- #include <worklets/WorkletRuntime/WorkletRuntime.h>
- 
-+#include <stdexcept>
-+#include <string>
-+
- namespace worklets {
-+
-+namespace {
-+
 +/**
-+ * Pushes a placeholder for a custom serializable that failed to load on this
-+ * runtime, so that its registry keeps the same type IDs as every other
-+ * runtime. Without it, the next registration would hit the type ID assert in
-+ * Debug and use the wrong serializer in Release. The placeholder never
-+ * matches a value, and its `pack` and `unpack` throw the saved reason.
++ * Renders only the child, waits until the parent has the new size on screen and
++ * returns the parent's mounted props.
 + */
-+void pushUnavailableCustomSerializable(
-+    jsi::Runtime &rt,
-+    const jsi::Array &registry,
-+    const int typeId,
-+    const std::string &reason) {
-+  const auto message = "[Worklets] The custom serializable with type ID " + std::to_string(typeId) +
-+      " could not be loaded on this runtime. Reason: " + reason;
-+  const auto item = jsi::Object(rt);
-+  item.setProperty(
-+      rt,
-+      "determine",
-+      jsi::Function::createFromHostFunction(
-+          rt,
-+          jsi::PropNameID::forAscii(rt, "determine"),
-+          1,
-+          [](jsi::Runtime &, const jsi::Value &, const jsi::Value *, size_t) { return jsi::Value(false); }));
-+  const auto throwUnavailable = [message](
-+                                    jsi::Runtime &rt, const jsi::Value &, const jsi::Value *, size_t) -> jsi::Value {
-+    throw jsi::JSError(rt, message);
-+  };
-+  item.setProperty(
-+      rt,
-+      "pack",
-+      jsi::Function::createFromHostFunction(rt, jsi::PropNameID::forAscii(rt, "pack"), 1, throwUnavailable));
-+  item.setProperty(
-+      rt,
-+      "unpack",
-+      jsi::Function::createFromHostFunction(rt, jsi::PropNameID::forAscii(rt, "unpack"), 1, throwUnavailable));
-+  item.setProperty(rt, "typeId", typeId);
-+  registry.getPropertyAsFunction(rt, "push").callWithThis(rt, registry, item);
++async function renderChildOnly(parentSize: number) {
++  childHandle.current!.toggleSize();
++  await expectEventually(async () => (await readParent()).height).toBe(
++    parentSize,
++    ComparisonMode.PIXEL
++  );
++  return readParent();
 +}
 +
-+} // namespace
++describe('React render of only a child of an animated view', () => {
++  beforeEach(() => {
++    childHandle = { current: null };
++    position = null;
++  });
 +
- void MemoryManager::loadAllCustomSerializables(const std::shared_ptr<WorkletRuntime> &runtime) {
-   std::lock_guard lock(customSerializationDataMutex_);
-   runtime->runSync([&](jsi::Runtime &rt) -> jsi::Value {
-@@ -20,11 +67,22 @@ void MemoryManager::loadCustomSerializable(
-     const std::shared_ptr<WorkletRuntime> &runtime,
-     const SerializationData &data) {
-   std::lock_guard lock(customSerializationDataMutex_);
--  runtime->runSync([this, data](jsi::Runtime &rt) -> jsi::Value {
--    const auto registry = getCustomSerializationRegistry(rt);
--    loadCustomSerializable(rt, registry, data);
--    return jsi::Value::undefined();
--  });
-+  try {
-+    runtime->runSync([this, data](jsi::Runtime &rt) -> jsi::Value {
-+      const auto registry = getCustomSerializationRegistry(rt);
-+      try {
-+        loadCustomSerializable(rt, registry, data);
-+      } catch (const jsi::JSError &error) {
-+        pushUnavailableCustomSerializable(rt, registry, data.typeId, error.getMessage());
-+        throw;
-+      }
-+      return jsi::Value::undefined();
-+    });
-+  } catch (const jsi::JSError &error) {
-+    throw std::runtime_error(
-+        "[Worklets] Failed to load the custom serializable on the " + runtime->getRuntimeName() +
-+        " Runtime. Reason: " + error.getMessage());
-+  }
- }
- 
- void MemoryManager::loadCustomSerializable(
++  test('keeps the animated left and top of the parent in the middle of an animation', async () => {
++    await mockAnimationTimer({ autoAdvance: false });
++    // The mount already writes the initial left and top to the registry
++    // (ViewDescriptorsSet.add forces a style update).
++    const mountTime = Date.now();
++    await render
 ```
 
-**File**: `packages/react-native-worklets/Common/cpp/worklets/SharedItems/Shareable.cpp` (modified, +9/-1)
+**File**: `apps/common-app/src/apps/reanimated/examples/RefExample.tsx` (removed, +0/-77)
 ```diff
-@@ -7,6 +7,8 @@
- 
- #include <memory>
- #include <mutex>
-+#include <stdexcept>
-+#include <string>
- #include <utility>
- 
- namespace worklets {
-@@ -33,7 +35,13 @@ Shareable::Shareable(
-       decorateHost_(decorateHost),
-       decorateGuest_(decorateGuest) {
-   if (initSynchronously) {
--    hostRuntime->runSync([this](jsi::Runtime &rt) { initHostValue(rt); });
-+    try {
-+      hostRuntime->runSync([this](jsi::Runtime &rt) { initHostValue(rt); });
-+    } catch (const jsi::JSError &error) {
-+      throw std::runtime_error(
-+          "[Worklets] Failed to initialize the Shareable on the " + hostRuntime->getRuntimeName() +
-+          " Runtime. Reason: " + error.getMessage());
-+    }
-   }
- }
- 
+@@ -1,77 +0,0 @@
+-import type { RefObject } from 'react';
+-import React from 'react';
+-import { Button, StyleSheet, View } from 'react-native';
+-import Animated, {
+-  useAnimatedStyle,
+-  useSharedValue,
+-  withTiming,
+-} from 'react-native-reanimated';
+-
+-export type ChildHandle = {
+-  toggleState: () => void;
+-};
+-
+-type ChildProps = { ref: RefObject<ChildHandle | null> };
+-
+-const Child = ({ ref }: ChildProps) => {
+-  const [state, setState] = React.useState(0);
+-
+-  const toggleState = () => {
+-    setState((s) => 1 - s);
+-  };
+-
+-  const size = 50 + 50 * state;
+-
+-  React.useImperativeHandle(ref, () => {
+-    return { toggleState };
+-  });
+-
+-  return <View style={[styles.child, { width: size, height: size }]} />;
+-};
+-
+-export default function RefExample() {
+-  const x = useSharedValue(0);
+-  const y = useSharedValue(0);
+-
+-  const ref = React.useRef<ChildHandle>(null);
+-
+-  const style = useAnimatedStyle(() => {
+-    return { left: 200 * x.value, top: 200 * y.value };
+-  });
+-
+-  const handleToggleSharedValue = () => {
+-    x.value = withTiming(Math.random(), { duration: 500 });
+-    y.value = withTiming(Math.random(), { duration: 500 });
+-  };
+-
+-  const handleToggleState = () => {
+-    ref.current?.toggleState();
+-  };
+-
+-  return (
+-    <>
+-      <View style={styles.buttons}>
+-        <Button onPress={handleToggleSharedValue} title="Toggle shared value" />
+-        <Button onPress={handleToggleState} title="Toggle state" />
+-      </View>
+-      <Animated.View style={[styles.parent, style]}>
+-        <Child ref={ref} />
+-      </Animated.View>
+-    </>
+-  );
+-}
+-
+-const styles = StyleSheet.create({
+-  buttons: {
+-    marginTop: 100,
+-    marginBottom: 50,
+-  },
+-  parent: {
+-    alignSelf: 'flex-start',
+-    backgroundColor: 'black',
+-  },
+-  child: {
+-    margin: 20,
+-    backgroundColor: 'lime',
+-  },
+-});
+```
+
+**File**: `apps/common-app/src/apps/reanimated/examples/index.ts` (modified, +0/-7)
+```diff
+@@ -253,8 +253,6 @@ const ReducedMotionLayoutExample: React.FC = () =>
+   React.createElement(
+     require('./LayoutAnimations/ReducedMotionLayoutExample').default
+   );
+-const RefExample: React.FC = () =>
+-  React.createElement(require('./RefExample').default as React.FC);
+ const ReparentingExample: React.FC = () =>
+   React.createElement(
+     require('./LayoutAnimations/ReparentingExample').default as React.FC
+@@ -523,11 +521,6 @@ const ALL_EXAMPLES: Record<string, Example> = {
+     section: REGRESSIONS,
+     screen: WidthExample,
+   },
+-  RefExample: {
+-    icon: '🦑',
+-    title: 'Ref & useImperativeHandle',
+-    screen: RefExample,
+-  },
+   ChessExample: {
+     icon: '♟️',
+     title: 'Chess',
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11751** (2026-12-03): cherry-pick(4.8-stable): do the layout work of an event before the next draw, not inside the event (#11314) (@pawicao)
-- **PR #11750** (2026-12-03): cherry-pick(4.8-stable): follow scrollViewOffset added or removed after mount (#11722) (@pawicao)
-- **PR #11749** (2026-12-03): cherry-pick(4.8-stable): track scrollViewOffset with any ref or no ref (#10867) (@pawicao)
-- **PR #11748** (2026-12-03): cherry-pick(4.8-stable): register a worklet handler that replaces a plain callback (#11579) (@pawicao)
-- **PR #11747** (2026-12-03): cherry-pick(4.8-stable): keep event registrations for each prop across handler updates (#11215) (@pawicao)
-- **PR #11746** (2026-12-03): cherry-pick(4.8-stable): Add missing files to `sideEffects` (#11172) (@pawicao)
+- **PR #11799** (2026-12-09): fix(Reanimated): show empty text for null animated children (@tshmieldev)
+- **PR #11798** (2026-12-08): fix(Reanimated): require a separator between color numbers (@tshmieldev)
+- **PR #11795** (2026-12-08): perf(Reanimated): add a props-to-revert entry only when a prop is removed (@pawicao)
+- **PR #11794** (2026-12-08): perf(Reanimated): assign CSS registry props in place (@pawicao)
+- **PR #11793** (2026-12-08): perf(Reanimated): move CSS animation styles instead of copying them each frame (@pawicao)
+- **PR #11785** (2026-12-08): docs(Reanimated): limit the Animated.Text backend caveat to React Native older than 0.89 (@tshmieldev)
 
 ---
 
@@ -2272,13 +1441,13 @@ continue with the remaining runtimes when one runtime fails, in
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Android): do the layout work of an event before the next draw, not inside the ev
+## X. test): add a ReJest test for settled props leaks
 
 **RULE**:
 When implementing operations in `apps/common-app/runtime-tests/reanimated/suites.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-reanimated. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9abf7cd4`: Android): do the layout work of an event before the next draw, not inside the event. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4461e57c`: test): add a ReJest test for settled props leaks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/common-app/runtime-tests/reanimated/suites.ts`.
@@ -2286,8 +1455,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      require('./tests/events/eventLayoutProps.test');
-      require('./tests/events/eventDuringScreenAttach.test');
+        require('./tests/props/settledPropsLeak.test');
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2297,7 +1465,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9abf7cd4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4461e57c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

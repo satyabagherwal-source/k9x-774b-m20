@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T19:39:42.846Z",
+  "last_updated": "2026-12-11T19:54:30.992Z",
   "total_records": 3853,
   "domains": {
     "A": {
@@ -11306,8 +11306,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-research-knowledge-intelligenc.md",
       "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
-      "content_hash": "103a487f9522053726f79a375767d3e70c3064d282d0f03504918c7261e9e88f",
-      "created_at": "2026-12-10T04:28:40.592Z"
+      "content_hash": "1e5e7d6bc16e47270a53478f09ed8e117129a998ae8cdd6f3fc5f212d8117081",
+      "created_at": "2026-12-11T19:54:10.192Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-core-invariants",
@@ -11342,8 +11342,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings-research-knowledge-i.md",
       "repository": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings",
-      "content_hash": "550b103dd47e7a5b6727b496e9982c6849b333f696c2de367d3d5ffb715e1d60",
-      "created_at": "2026-12-10T04:29:41.927Z"
+      "content_hash": "c1959cbf9b74c07a3de5f89a7da8a9c02c8bdab7f102cbcb3cb8cc1a5953de8c",
+      "created_at": "2026-12-11T19:54:29.420Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants",
@@ -22015,8 +22015,8 @@
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "repository": "ClementTsang/bottom",
-      "content_hash": "ab6c467401ebe1d7018b5b4252f806f478cb0a21a085c77f4046dc8b487f0a8d",
-      "created_at": "2026-12-09T13:47:02.210Z"
+      "content_hash": "cba1066b618e7ae9e5128ee03391fda1cdf924ba8cc8ec23420c37ddd37bf064",
+      "created_at": "2026-12-11T19:54:11.852Z"
     },
     "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants",
@@ -22024,8 +22024,8 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-learnings-architecture-intelligence-clementtsang-bottom-lear.md",
       "repository": "clementtsang-bottom-learnings",
-      "content_hash": "aeb5355df3e6a219763baa7721a1cd79aa7f067b26cb55561bce46032a899999",
-      "created_at": "2026-12-09T13:47:21.051Z"
+      "content_hash": "1b4c9946e808a5a1a2c04a680664f4a1ebdf696b2b1b8061c444f4de766cdbb5",
+      "created_at": "2026-12-11T19:54:28.070Z"
     },
     "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants",
@@ -26396,8 +26396,8 @@
       "title": "Human & Need Intelligence: DefGuard/defguard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-human-need-intelligence-defguard-defguard-core-invariants.md",
       "repository": "DefGuard/defguard",
-      "content_hash": "9ef2f18171e41bb94581087fd192c6c1c5c56a40482c82df6a4da3d8c6a8b273",
-      "created_at": "2026-12-04T16:28:42.322Z"
+      "content_hash": "bca8a084a7ea987f0bc41aff3814fc95eac4b2b786f1e808e0554d5c1de84fcb",
+      "created_at": "2026-12-11T19:54:22.454Z"
     },
     "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants",
@@ -29671,8 +29671,8 @@
       "title": "Technical Construction Intelligence: software-mansion/react-native-reanimated Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-reanimated-technical-construction-intelligence-sof.md",
       "repository": "software-mansion/react-native-reanimated",
-      "content_hash": "8965de87b733e672711d04e9b0a33a2ba583bce22759909e1e475075e6422a2f",
-      "created_at": "2026-12-03T23:29:52.731Z"
+      "content_hash": "58ce4d787551c6ce24f8f7f275d67774842f811f8bc88141f172ce604a21bf09",
+      "created_at": "2026-12-11T19:54:18.568Z"
     },
     "domain_intelligence-architecture-intelligence-dalance-procs-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dalance-procs-learnings-core-invariants",
@@ -29698,8 +29698,8 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-reanimated-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-reanimated-learnings-technical-construction-intell.md",
       "repository": "software-mansion-react-native-reanimated-learnings",
-      "content_hash": "d5a16ab89d831e347d531cab2eedabbae0ea6e1a98a237116d20e9282823b6a4",
-      "created_at": "2026-12-03T23:30:05.452Z"
+      "content_hash": "0592c80b32c3d4a8618e3066e208d8897f419a836a85db97ae432e002c9a8357",
+      "created_at": "2026-12-11T19:54:30.992Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-moss-image-sft-8-steps-dmd-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-moss-image-sft-8-steps-dmd-core-invar",
