@@ -18250,3 +18250,6 @@ Every entry in this ledger must capture:
 | `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `b3450447` | Multi-dimensional audit evidence | 2026-12-11T23:22:20.204Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `b2785e59` | Multi-dimensional audit evidence | 2026-12-11T23:22:22.714Z |
 | `learn-dom-h-83a9788d` | `project://tailscale-tailscale` | `b2785e59` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md` | 2026-12-11T23:23:01.449Z |
+| `learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k` | `https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k` | `hf-timm-mo` | Multi-dimensional audit evidence | 2026-12-11T23:33:57.593Z |
+| `learn-github-margelo-react-native-mmkv` | `https://github.com/margelo/react-native-mmkv` | `da64d5ae` | Multi-dimensional audit evidence | 2026-12-11T23:34:04.032Z |
+| `learn-github-krakend-krakend-ce` | `https://github.com/krakend/krakend-ce` | `143c08f4` | Multi-dimensional audit evidence | 2026-12-11T23:34:07.113Z |

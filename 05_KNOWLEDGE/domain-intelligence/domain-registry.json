@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T23:23:02.545Z",
+  "last_updated": "2026-12-11T23:34:13.927Z",
   "total_records": 3862,
   "domains": {
     "A": {
@@ -13139,8 +13139,8 @@
       "title": "Research & Knowledge Intelligence: timm/mobilenetv3_small_100.lamb_in1k Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-timm-mobilenetv3_small_100-lamb_in1k-research-knowledge-intelligence-timm-mob.md",
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "c2de100198ae12bd75e289bb79ebaba1f5949a5457e80622a6365bee48600fb1",
-      "created_at": "2026-12-10T08:56:07.593Z"
+      "content_hash": "440759c3b9c3376a9c6bb26eea1d711c8974c032421169261c9a568b4a811ffb",
+      "created_at": "2026-12-11T23:33:57.930Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-core-invariants",
@@ -13226,8 +13226,8 @@
       "title": "Research & Knowledge Intelligence: hf-timm-mobilenetv3_small_100.lamb_in1k-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-timm-mobilenetv3_small_100-lamb_in1k-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-timm-mobilenetv3_small_100.lamb_in1k-learnings",
-      "content_hash": "699462cb90287cb6d2d75200a8350cf586094ccdc74ff67462ff7346a68e1223",
-      "created_at": "2026-12-10T08:56:24.355Z"
+      "content_hash": "87676e7d0b52c4d45ab70e039b337b26ef88e2926e2a78947008bc1d1d89ac13",
+      "created_at": "2026-12-11T23:34:13.927Z"
     },
     "domain_intelligence-technical-construction-intelligence-compvis-stable-diffusion-v1-4-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-compvis-stable-diffusion-v1-4-core-invariant",
@@ -27727,8 +27727,8 @@
       "title": "Architecture Intelligence: krakend/krakend-ce Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-architecture-intelligence-krakend-krakend-ce-core-invariants.md",
       "repository": "krakend/krakend-ce",
-      "content_hash": "5f9f1507474b230e248fb0bbb1490c5ad409cff3d4d43398e8f5bb7042bd6e9e",
-      "created_at": "2026-12-10T04:17:51.940Z"
+      "content_hash": "267633f9f28a086a7eeba07353a4952067a90a975eaa1374abed5a14a423285c",
+      "created_at": "2026-12-11T23:34:07.733Z"
     },
     "domain_intelligence-architecture-intelligence-preactjs-preact-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-preactjs-preact-learnings-core-invariants",
@@ -27745,8 +27745,8 @@
       "title": "Architecture Intelligence: krakend-krakend-ce-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-learnings-architecture-intelligence-krakend-krakend-ce-learni.md",
       "repository": "krakend-krakend-ce-learnings",
-      "content_hash": "f3d95becc1ed7c0bcc15d0a24493868c91cd44f4d33d59657b43138a1efa50d9",
-      "created_at": "2026-12-10T04:17:59.470Z"
+      "content_hash": "92b1d16cf9f2bb4bb0c7963a45106f3c9b3c20d2c12a79f1cc7c949c2009e4fd",
+      "created_at": "2026-12-11T23:34:13.014Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-core-invariants",
@@ -48148,8 +48148,8 @@
       "title": "Technical Construction Intelligence: margelo/react-native-mmkv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-margelo-react-native-mmkv-technical-construction-intelligence-margelo-react-nati.md",
       "repository": "margelo/react-native-mmkv",
-      "content_hash": "96a27c02f0fabf81d54e8229473104f170765b3bec670b3a2fcd57d63c7fe3fa",
-      "created_at": "2026-11-26T23:49:34.469Z"
+      "content_hash": "d8f07a23c63da929c371d7d528c1dc74a32474c1c990e220b0f3fc2196ba9ca0",
+      "created_at": "2026-12-11T23:34:04.667Z"
     },
     "domain_intelligence-technical-construction-intelligence-margelo-react-native-mmkv-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-margelo-react-native-mmkv-learnings-core-inv",
@@ -48157,8 +48157,8 @@
       "title": "Technical Construction Intelligence: margelo-react-native-mmkv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-margelo-react-native-mmkv-learnings-technical-construction-intelligence-margelo-.md",
       "repository": "margelo-react-native-mmkv-learnings",
-      "content_hash": "46580909841d0147ad3909f06c5cdd241ffccf87042a321dc750dadaefa236cb",
-      "created_at": "2026-11-26T23:49:41.135Z"
+      "content_hash": "c00198223cac0953b992e721d56fde25323faefdc0eb50f8ba5998a0bb80d657",
+      "created_at": "2026-12-11T23:34:11.694Z"
     },
     "DOM-H-E3FDDFF0": {
       "record_id": "DOM-H-E3FDDFF0",

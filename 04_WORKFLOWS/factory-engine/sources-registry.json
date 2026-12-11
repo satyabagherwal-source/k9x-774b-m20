@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T23:22:26.387Z",
-    "lastVerified": "2026-12-11T23:22:26.387Z",
+    "lastChecked": "2026-12-11T23:34:10.797Z",
+    "lastVerified": "2026-12-11T23:34:10.797Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -193,9 +193,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-11T22:48:48.337Z",
+    "lastChecked": "2026-12-11T23:34:09.266Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-11T22:48:48.337Z"
+    "lastVerified": "2026-12-11T23:34:09.266Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1945,9 +1945,9 @@
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
-    "lastChecked": "2026-12-11T17:49:16.685Z",
+    "lastChecked": "2026-12-11T23:34:04.329Z",
     "revisionIdentifier": "ea511942",
-    "lastVerified": "2026-12-11T17:49:16.685Z"
+    "lastVerified": "2026-12-11T23:34:04.329Z"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -3514,5 +3514,70 @@
     "lastChecked": "2026-12-11T23:22:19.177Z",
     "revisionIdentifier": "338fd687",
     "lastVerified": "2026-12-11T23:22:19.177Z"
+  },
+  "chmln-sd": {
+    "name": "sd",
+    "officialUrl": "https://github.com/chmln/sd",
+    "lastChecked": "2026-12-11T23:33:54.124Z",
+    "revisionIdentifier": "44febdf8",
+    "lastVerified": "2026-12-11T23:33:54.124Z"
+  },
+  "hf-timm-mobilenetv3_small_100.lamb_in1k": {
+    "name": "timm/mobilenetv3_small_100.lamb_in1k",
+    "officialUrl": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-11T23:33:56.690Z",
+    "lastVerified": "2026-12-11T23:33:56.690Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
+    "contentHash": "f997f95a6e6186d3c953dfd139b4dd97e0d3f18cd04fbdc45bc6a89c2f64d190",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "margelo-react-native-mmkv": {
+    "name": "margelo/react-native-mmkv",
+    "officialUrl": "https://github.com/margelo/react-native-mmkv",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-11T23:34:02.387Z",
+    "lastVerified": "2026-12-11T23:34:02.387Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-margelo-react-native-mmkv",
+    "contentHash": "8cee938d1d2a1858913be4b1b0151a91fd4ace540720a862a37254399c8a0a6b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "krakend-krakend-ce": {
+    "name": "krakend/krakend-ce",
+    "officialUrl": "https://github.com/krakend/krakend-ce",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-11T23:34:05.462Z",
+    "lastVerified": "2026-12-11T23:34:05.462Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-krakend-krakend-ce",
+    "contentHash": "5d106f12446f1bb57474ad7ac7136f0697642e8c52219b608ef17f4ce1edd7a1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pixeltable-pixeltable": {
+    "name": "pixeltable",
+    "officialUrl": "https://github.com/pixeltable/pixeltable",
+    "lastChecked": "2026-12-11T23:34:06.846Z",
+    "revisionIdentifier": "ed807f49",
+    "lastVerified": "2026-12-11T23:34:06.846Z"
   }
 }

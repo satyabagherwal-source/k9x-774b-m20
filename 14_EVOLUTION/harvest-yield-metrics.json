@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T23:22:22.720Z",
-  "total_cycles_completed": 17194,
-  "total_learnings_persisted": 17194,
-  "total_rules_promoted": 14692,
+  "last_updated": "2026-12-11T23:34:07.119Z",
+  "total_cycles_completed": 17197,
+  "total_learnings_persisted": 17197,
+  "total_rules_promoted": 14694,
   "history": [
-    {
-      "timestamp": "2026-12-11T08:41:42.336Z",
-      "repository": "google/embeddinggemma-2",
-      "learningId": "learn-huggingface-google-embeddinggemma-2",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T08:41:49.757Z",
-      "repository": "rustls/rustls",
-      "learningId": "learn-github-rustls-rustls",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T08:58:07.083Z",
-      "repository": "o2sh/onefetch",
-      "learningId": "learn-github-o2sh-onefetch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T08:58:13.103Z",
       "repository": "authzed/spicedb",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-11T23:22:22.720Z",
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T23:33:57.599Z",
+      "repository": "timm/mobilenetv3_small_100.lamb_in1k",
+      "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T23:34:04.039Z",
+      "repository": "margelo/react-native-mmkv",
+      "learningId": "learn-github-margelo-react-native-mmkv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T23:34:07.119Z",
+      "repository": "krakend/krakend-ce",
+      "learningId": "learn-github-krakend-krakend-ce",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

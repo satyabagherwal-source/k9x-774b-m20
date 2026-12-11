@@ -18217,3 +18217,6 @@
 | `CYCLE-20261211-28BQ` | `2026-12-11T23:22:20.198Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13568` | Yes (`1ef33b05...`) |
 | `CYCLE-20261211-2A9G` | `2026-12-11T23:22:22.708Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13569` | Yes (`ab7699a9...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T23:23:01.449Z` | `tailscale-tailscale` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-83A9788D` [Domain H] | Yes (`e0934dbb...`) |
+| `CYCLE-20261211-H6FN` | `2026-12-11T23:33:57.587Z` | `timm/mobilenetv3_small_100.lamb_in1k` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md` | Yes (`f997f95a...`) |
+| `CYCLE-20261211-HBEI` | `2026-12-11T23:34:04.026Z` | `margelo/react-native-mmkv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13570` | Yes (`8cee938d...`) |
+| `CYCLE-20261211-HDS2` | `2026-12-11T23:34:07.106Z` | `krakend/krakend-ce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13571` | Yes (`5d106f12...`) |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T23:23:02.850Z",
+  "last_updated": "2026-12-11T23:34:13.927Z",
   "total_verified_learnings": 9288,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34234,
+  "total_items": 34239,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221068,7 +221068,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
       "source_version": "hf-timm-mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "23136758f130788fba9d28f0f9d7d33909171fd92e4515a52e1e46371b079ac7",
+      "content_hash": "f997f95a6e6186d3c953dfd139b4dd97e0d3f18cd04fbdc45bc6a89c2f64d190",
       "dossier_path": "07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md",
       "promoted_rules": [],
@@ -221077,7 +221077,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T08:56:06.712Z",
+      "verified_at": "2026-12-11T23:33:57.244Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221094,9 +221094,9 @@
       "title": "Research & Knowledge Intelligence: timm/mobilenetv3_small_100.lamb_in1k Core Invariants",
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
       "source_version": "hf-timm-mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "c2de100198ae12bd75e289bb79ebaba1f5949a5457e80622a6365bee48600fb1",
+      "content_hash": "440759c3b9c3376a9c6bb26eea1d711c8974c032421169261c9a568b4a811ffb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T08:56:07.593Z"
+      "persisted_at": "2026-12-11T23:33:57.930Z"
     },
     "learn-github-infiniflow-infinity": {
       "learning_id": "learn-github-infiniflow-infinity",
@@ -221515,9 +221515,9 @@
       "title": "Research & Knowledge Intelligence: hf-timm-mobilenetv3_small_100.lamb_in1k-learnings Core Invariants",
       "repository": "hf-timm-mobilenetv3_small_100.lamb_in1k-learnings",
       "source_version": "HEAD",
-      "content_hash": "699462cb90287cb6d2d75200a8350cf586094ccdc74ff67462ff7346a68e1223",
+      "content_hash": "87676e7d0b52c4d45ab70e039b337b26ef88e2926e2a78947008bc1d1d89ac13",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T08:56:24.355Z"
+      "persisted_at": "2026-12-11T23:34:13.927Z"
     },
     "learn-huggingface-compvis-stable-diffusion-v1-4": {
       "learning_id": "learn-huggingface-compvis-stable-diffusion-v1-4",
@@ -283566,8 +283566,8 @@
       "slug": "krakend-krakend-ce",
       "platform": "github",
       "source_url": "https://github.com/krakend/krakend-ce",
-      "source_version": "d70c763f",
-      "content_hash": "d14312fc41d9378147f9643fc864cdaae233f521fb30c261fb6eb0a8daa2ce42",
+      "source_version": "143c08f4",
+      "content_hash": "5d106f12446f1bb57474ad7ac7136f0697642e8c52219b608ef17f4ce1edd7a1",
       "dossier_path": "07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md",
       "promoted_rules": [
@@ -283580,6 +283580,11 @@
           "number": 9295,
           "title": "Empirical Invariant Guard in Makefile",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 13571,
+          "title": "Empirical Invariant Guard in manual_release.yml",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -283587,7 +283592,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T04:17:50.798Z",
+      "verified_at": "2026-12-11T23:34:06.758Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283629,10 +283634,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-architecture-intelligence-krakend-krakend-ce-core-invariants.md",
       "title": "Architecture Intelligence: krakend/krakend-ce Core Invariants",
       "repository": "krakend/krakend-ce",
-      "source_version": "d70c763f",
-      "content_hash": "5f9f1507474b230e248fb0bbb1490c5ad409cff3d4d43398e8f5bb7042bd6e9e",
+      "source_version": "143c08f4",
+      "content_hash": "267633f9f28a086a7eeba07353a4952067a90a975eaa1374abed5a14a423285c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T04:17:51.940Z"
+      "persisted_at": "2026-12-11T23:34:07.733Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce",
@@ -283641,10 +283646,10 @@
       "relative_path": "08_VERIFICATION/krakend-krakend-ce-verification-protocol-empirical-defect-shield-for-krakend-kra.md",
       "title": "Verification Protocol: Empirical Defect Shield for krakend/krakend-ce",
       "repository": "krakend/krakend-ce",
-      "source_version": "d70c763f",
-      "content_hash": "c620e7c05cbd61e1409f4f09fe7e0270f68ed71166ee2789f3d391299ad45b9b",
+      "source_version": "143c08f4",
+      "content_hash": "d673e83830ad2d0db78c6831c0a2f2e91eccbb9f27c868f8111edd14aaa4a09d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T04:17:52.251Z"
+      "persisted_at": "2026-12-11T23:34:08.012Z"
     },
     "rule-8880": {
       "learning_id": "rule-8880",
@@ -283704,9 +283709,9 @@
       "title": "Architecture Intelligence: krakend-krakend-ce-learnings Core Invariants",
       "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3d95becc1ed7c0bcc15d0a24493868c91cd44f4d33d59657b43138a1efa50d9",
+      "content_hash": "92b1d16cf9f2bb4bb0c7963a45106f3c9b3c20d2c12a79f1cc7c949c2009e4fd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T04:17:59.470Z"
+      "persisted_at": "2026-12-11T23:34:13.014Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce-learnings",
@@ -283716,9 +283721,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for krakend-krakend-ce-learnings",
       "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "44579a274488636c10ecce4c1f92ff9e551b469ef02c954da2a14881a7d9559a",
+      "content_hash": "7f05b93a78302acb6ce8a4be72b8e457e0f10b7565fa63e31e676c5818b18110",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T04:17:59.801Z"
+      "persisted_at": "2026-12-11T23:34:13.291Z"
     },
     "learn-github-makecindy-cindy": {
       "learning_id": "learn-github-makecindy-cindy",
@@ -373375,14 +373380,19 @@
       "slug": "margelo-react-native-mmkv",
       "platform": "github",
       "source_url": "https://github.com/margelo/react-native-mmkv",
-      "source_version": "7780ab11",
-      "content_hash": "456a9e5086217a8e7a6ab5715844be3fb9ddd2f2489ca3419192625374dabd88",
+      "source_version": "da64d5ae",
+      "content_hash": "8cee938d1d2a1858913be4b1b0151a91fd4ace540720a862a37254399c8a0a6b",
       "dossier_path": "07_PROJECT_LEARNING/margelo-react-native-mmkv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/margelo-react-native-mmkv-learnings.md",
       "promoted_rules": [
         {
           "number": 10796,
           "title": "Update AsyncStorage migration docs to use `requestIdleCallback`",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13570,
+          "title": "fix 'accross' typo in Jotai wrapper docs",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -373391,7 +373401,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T23:49:33.772Z",
+      "verified_at": "2026-12-11T23:34:03.670Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -373433,10 +373443,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-margelo-react-native-mmkv-technical-construction-intelligence-margelo-react-nati.md",
       "title": "Technical Construction Intelligence: margelo/react-native-mmkv Core Invariants",
       "repository": "margelo/react-native-mmkv",
-      "source_version": "7780ab11",
-      "content_hash": "96a27c02f0fabf81d54e8229473104f170765b3bec670b3a2fcd57d63c7fe3fa",
+      "source_version": "da64d5ae",
+      "content_hash": "d8f07a23c63da929c371d7d528c1dc74a32474c1c990e220b0f3fc2196ba9ca0",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T23:49:34.469Z"
+      "persisted_at": "2026-12-11T23:34:04.667Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-margelo-react-native-mmkv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-margelo-react-native-mmkv",
@@ -373445,10 +373455,10 @@
       "relative_path": "08_VERIFICATION/margelo-react-native-mmkv-verification-protocol-empirical-defect-shield-for-marg.md",
       "title": "Verification Protocol: Empirical Defect Shield for margelo/react-native-mmkv",
       "repository": "margelo/react-native-mmkv",
-      "source_version": "7780ab11",
-      "content_hash": "c0000e031701c5f22e37eb3964654c83bdb245ad6e99221df55eb1d55186b455",
+      "source_version": "da64d5ae",
+      "content_hash": "5378158dbf78184e16e7035da78aea3d55c136b29cc5a5d05b0e985363b0bb18",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T23:49:34.671Z"
+      "persisted_at": "2026-12-11T23:34:04.941Z"
     },
     "rule-10797": {
       "learning_id": "rule-10797",
@@ -373484,9 +373494,9 @@
       "title": "Technical Construction Intelligence: margelo-react-native-mmkv-learnings Core Invariants",
       "repository": "margelo-react-native-mmkv-learnings",
       "source_version": "HEAD",
-      "content_hash": "46580909841d0147ad3909f06c5cdd241ffccf87042a321dc750dadaefa236cb",
+      "content_hash": "c00198223cac0953b992e721d56fde25323faefdc0eb50f8ba5998a0bb80d657",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T23:49:41.135Z"
+      "persisted_at": "2026-12-11T23:34:11.694Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-margelo-react-native-mmkv-lear": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-margelo-react-native-mmkv-lear",
@@ -373496,9 +373506,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for margelo-react-native-mmkv-learnings",
       "repository": "margelo-react-native-mmkv-learnings",
       "source_version": "HEAD",
-      "content_hash": "32a38ee40b5abb19c12a3cb938a1d8f1c558b65fd8932ccc095d7eb98a909f34",
+      "content_hash": "e00449dc732840ac762e3950703bbeac50b81870dd0bc7aca8670c8e30a59dfe",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T23:49:41.339Z"
+      "persisted_at": "2026-12-11T23:34:11.988Z"
     },
     "candidate_directive-wasm-enable-per-filter-buffer-in-upstream-wasm-integration-tests": {
       "item_id": "candidate_directive-wasm-enable-per-filter-buffer-in-upstream-wasm-integration-tests",
@@ -477724,6 +477734,70 @@
       "content_hash": "7440720a2b662415be6135ced408b54faac758b7e9008bb946336d491f04b7aa",
       "domain_letter": "G",
       "persisted_at": "2026-12-11T23:22:28.756Z"
+    },
+    "rule-13570": {
+      "learning_id": "rule-13570",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13570,
+      "title": "fix 'accross' typo in Jotai wrapper docs",
+      "source_url": "https://github.com/margelo/react-native-mmkv",
+      "source_version": "da64d5ae",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T23:34:03.670Z"
+    },
+    "candidate_directive-fix-accross-typo-in-jotai-wrapper-docs": {
+      "item_id": "candidate_directive-fix-accross-typo-in-jotai-wrapper-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HBO8-fix-accross-typo-in-jotai-wrapper-docs.md",
+      "title": "fix 'accross' typo in Jotai wrapper docs",
+      "repository": "margelo/react-native-mmkv",
+      "source_version": "da64d5ae",
+      "content_hash": "d04b54e0247e7118f2c34c2f17bdfce67a6de8ecc6e7bf2f4d6889d6fe9aa220",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T23:34:04.377Z"
+    },
+    "rule-13571": {
+      "learning_id": "rule-13571",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13571,
+      "title": "Empirical Invariant Guard in manual_release.yml",
+      "source_url": "https://github.com/krakend/krakend-ce",
+      "source_version": "143c08f4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T23:34:06.758Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-manual_release-yml": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-manual_release-yml",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HI3J-empirical-invariant-guard-in-manual_release-yml.md",
+      "title": "Empirical Invariant Guard in manual_release.yml",
+      "repository": "krakend-krakend-ce-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ddf18f47ef237807a3df6f2b8a4c47da915697ad301355a4d66d96be4958f3ca",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T23:34:12.707Z"
+    },
+    "candidate_directive-docs-fix-accross-typo-in-jotai-wrapper-docs": {
+      "item_id": "candidate_directive-docs-fix-accross-typo-in-jotai-wrapper-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HH3A-docs-fix-accross-typo-in-jotai-wrapper-docs.md",
+      "title": "docs: fix 'accross' typo in Jotai wrapper docs",
+      "repository": "margelo-react-native-mmkv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "415f769ade395889137212bd42566501ab1acc456a7c3cbb1e9b462147ae45d8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T23:34:11.402Z"
     }
   },
   "ai-builder-brain": {

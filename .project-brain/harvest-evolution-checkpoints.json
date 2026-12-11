@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T23:23:03.126Z",
+  "last_updated": "2026-12-11T23:34:14.204Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-11T23:00:07.982Z",
@@ -1758,7 +1758,7 @@
       "staged_for_review": 1
     },
     "krakend-krakend-ce-learnings.md": {
-      "processed_at": "2026-12-10T04:17:58.277Z",
+      "processed_at": "2026-12-11T23:34:12.279Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2238,7 +2238,7 @@
       "staged_for_review": 1
     },
     "hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md": {
-      "processed_at": "2026-12-10T08:56:23.912Z",
+      "processed_at": "2026-12-11T23:34:13.553Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4008,7 +4008,7 @@
       "staged_for_review": 1
     },
     "margelo-react-native-mmkv-learnings.md": {
-      "processed_at": "2026-11-26T23:49:40.635Z",
+      "processed_at": "2026-12-11T23:34:11.024Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4738,7 +4738,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9909,
+  "total_dossiers_evaluated": 9912,
   "total_canonical_promoted": 893,
-  "total_staged_for_review": 7354
+  "total_staged_for_review": 7356
 }

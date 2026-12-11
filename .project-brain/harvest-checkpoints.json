@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T23:22:22.724Z",
+  "last_updated": "2026-12-11T23:34:07.122Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1010,14 +1010,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
-      "content_hash": "23136758f130788fba9d28f0f9d7d33909171fd92e4515a52e1e46371b079ac7",
-      "verified_at": "2026-12-10T08:56:07.216Z",
+      "content_hash": "f997f95a6e6186d3c953dfd139b4dd97e0d3f18cd04fbdc45bc6a89c2f64d190",
+      "verified_at": "2026-12-11T23:33:57.602Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T08:56:07.216Z"
+      "last_updated": "2026-12-11T23:33:57.602Z"
     },
     "amazon/chronos-2": {
       "repository": "amazon/chronos-2",
@@ -6141,14 +6141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-krakend-krakend-ce",
-      "content_hash": "d14312fc41d9378147f9643fc864cdaae233f521fb30c261fb6eb0a8daa2ce42",
-      "verified_at": "2026-12-10T04:17:51.171Z",
+      "content_hash": "5d106f12446f1bb57474ad7ac7136f0697642e8c52219b608ef17f4ce1edd7a1",
+      "verified_at": "2026-12-11T23:34:07.122Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T04:17:51.171Z"
+      "last_updated": "2026-12-11T23:34:07.122Z"
     },
     "trailbaseio/trailbase": {
       "repository": "trailbaseio/trailbase",
@@ -7101,14 +7101,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-margelo-react-native-mmkv",
-      "content_hash": "456a9e5086217a8e7a6ab5715844be3fb9ddd2f2489ca3419192625374dabd88",
-      "verified_at": "2026-11-26T23:49:34.049Z",
+      "content_hash": "8cee938d1d2a1858913be4b1b0151a91fd4ace540720a862a37254399c8a0a6b",
+      "verified_at": "2026-12-11T23:34:04.042Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T23:49:34.049Z"
+      "last_updated": "2026-12-11T23:34:04.042Z"
     },
     "aquasecurity/trivy": {
       "repository": "aquasecurity/trivy",

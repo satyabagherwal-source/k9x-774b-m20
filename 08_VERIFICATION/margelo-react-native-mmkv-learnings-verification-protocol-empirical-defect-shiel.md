@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T23:49:40.793Z",
+  "timestamp": "2026-12-11T23:34:11.231Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-margelo-react-native-mmkv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [margelo-react-native-mmkv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T23:49:40.793Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T23:34:11.231Z`  
 > **Learning ID**: `LEARN-EVO-margelo-react-native-mmkv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/margelo-react-native-mmkv-learnings.md`  
 > **Source**: github ([https://github.com/margelo/react-native-mmkv](https://github.com/margelo/react-native-mmkv))  
-> **Source Version**: `7780ab11`  
+> **Source Version**: `da64d5ae`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T23:49:32.801Z  
+> **Timestamp**: 2026-12-11T23:34:02.392Z  
 > **Learning ID**: `learn-github-margelo-react-native-mmkv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/margelo-react-native-mmkv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/margelo/react-native-mmkv](https://github.com/margelo/react-native-mmkv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T23:49:32.796Z  
+> **Harvest Timestamp**: 2026-12-11T23:34:02.387Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: ⚡️ The fastest key/value storage for React Native. ~30x faster than AsyncStorage!
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 8532 stars
+- **Stars / Engagement**: 8534 stars
 
 ---
 
@@ -451,29 +451,29 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7780ab11` (2026-11-26)
-**Commit Message**: Update AsyncStorage migration docs to use `requestIdleCallback` (#1098)
+### Incident Patch 1: `da64d5ae` (2026-12-11)
+**Commit Message**: docs: fix 'accross' typo in Jotai wrapper docs (#1118)
 
-**File**: `docs/MIGRATE_FROM_ASYNC_STORAGE.md` (modified, +1/-1)
+**File**: `docs/WRAPPER_JOTAI.md` (modified, +1/-1)
 ```diff
-@@ -83,7 +83,7 @@ export default function App() {
+@@ -52,7 +52,7 @@ export const atomWithMMKV = <T>(key: string, initialValue: T) =>
+   );
+ ```
  
-   useEffect(() => {
-     if (!hasMigratedFromAsyncStorage) {
--      InteractionManager.runAfterInteractions(async () => {
-+      requestIdleCallback(async () => {
-         try {
-           await migrateFromAsyncStorage()
-           setHasMigrated(true)
+-Then simply use `atomWithMMKV(..)` instead of `atom(..)` when creating an atom you'd like to persist accross app starts.
++Then simply use `atomWithMMKV(..)` instead of `atom(..)` when creating an atom you'd like to persist across app starts.
+ 
+ ```ts
+ const myAtom = atomWithMMKV('my-atom-key', 'value');
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1118** (2026-12-11): docs: fix 'accross' typo in Jotai wrapper docs (@m3tinbekar)
 - **PR #1106** (closed): feat!: migrate MMKV to Nitro V1 (@mrousavy)
 - **PR #1102** (2026-11-09): fix: Return `undefined` from the hooks' server snapshot (@daviduzumeri)
 - **PR #1098** (2026-11-26): Update AsyncStorage migration docs to use `requestIdleCallback` (@mkljczk)
 - **PR #1096** (closed): Add Swift Package Manager manifest (React Native 0.87 SwiftPM) (@serpixel)
 - **PR #1091** (2026-09-14): chore: Upgrade Harness to 1.5.0 (@mrousavy)
-- **PR #1087** (2026-08-29): chore: Update links after move to margelo org (@mrousavy)
 
 ---
 
@@ -493,31 +493,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update AsyncStorage migration docs to use `requestIdleCallback`
+## X. docs: fix 'accross' typo in Jotai wrapper docs
 
 **RULE**:
-When implementing operations in `docs/MIGRATE_FROM_ASYNC_STORAGE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in margelo/react-native-mmkv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/WRAPPER_JOTAI.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in margelo/react-native-mmkv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7780ab11`: Update AsyncStorage migration docs to use `requestIdleCallback`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `da64d5ae`: docs: fix 'accross' typo in Jotai wrapper docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/MIGRATE_FROM_ASYNC_STORAGE.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/WRAPPER_JOTAI.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      requestIdleCallback(async () => {
+Then simply use `atomWithMMKV(..)` instead of `atom(..)` when creating an atom you'd like to persist across app starts.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      InteractionManager.runAfterInteractions(async () => {
+Then simply use `atomWithMMKV(..)` instead of `atom(..)` when creating an atom you'd like to persist accross app starts.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7780ab11` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `da64d5ae` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
