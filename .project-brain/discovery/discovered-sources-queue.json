@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T08:19:27.653Z",
+  "updated_at": "2026-12-11T08:59:37.459Z",
   "stats": {
-    "total_discovered": 16953,
-    "approved_pending_harvest": 16114,
+    "total_discovered": 16959,
+    "approved_pending_harvest": 16120,
     "harvested_count": 0,
     "rejected_count": 839,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16083,
+      "COMMUNITY_AND_EXPERT": 16089,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 8,
@@ -367123,6 +367123,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/3441293738-creatorhub-learnings.md",
         "fileName": "3441293738-creatorhub-learnings.md"
+      }
+    },
+    "SRC-13B1FA043109": {
+      "id": "SRC-13B1FA043109",
+      "url": "https://github.com/o2sh/onefetch.git",
+      "title": "https://github.com/o2sh/onefetch.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T08:59:32.677Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-65F87C7E4F2E": {
+      "id": "SRC-65F87C7E4F2E",
+      "url": "https://github.com/o2sh/foo.bar",
+      "title": "https://github.com/o2sh/foo.bar",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T08:59:32.861Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-FA9336565613": {
+      "id": "SRC-FA9336565613",
+      "url": "https://github.com/authzed/spicedb/pull/3555",
+      "title": "https://github.com/authzed/spicedb/pull/3555",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T08:59:36.928Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
+        "fileName": "authzed-spicedb-learnings.md"
+      }
+    },
+    "SRC-1236DA54701F": {
+      "id": "SRC-1236DA54701F",
+      "url": "https://github.com/authzed/spicedb/issues/3565",
+      "title": "https://github.com/authzed/spicedb/issues/3565",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T08:59:37.124Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
+        "fileName": "authzed-spicedb-learnings.md"
+      }
+    },
+    "SRC-295921F96FB1": {
+      "id": "SRC-295921F96FB1",
+      "url": "https://github.com/authzed/spicedb/issues/3481",
+      "title": "https://github.com/authzed/spicedb/issues/3481",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T08:59:37.286Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
+        "fileName": "authzed-spicedb-learnings.md"
+      }
+    },
+    "SRC-0BA13533FB56": {
+      "id": "SRC-0BA13533FB56",
+      "url": "https://github.com/authzed/spicedb/issues/3531",
+      "title": "https://github.com/authzed/spicedb/issues/3531",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T08:59:37.459Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
+        "fileName": "authzed-spicedb-learnings.md"
       }
     }
   }

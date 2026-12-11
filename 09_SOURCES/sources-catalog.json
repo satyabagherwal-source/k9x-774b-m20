@@ -655,8 +655,8 @@
     "sourceUrl": "https://huggingface.co/canberkkkkkk/ema-lightning",
     "sourceVersion": "hf-canberkkkkkk-ema-lightning",
     "license": "Open-Source",
-    "contentHash": "46bdf496ed9689f86e04cfcb745465b1f0ef2bc2e557bc24a3f1b8dd19f59941",
-    "lastHarvestedAt": "2026-12-06T03:15:26.423Z",
+    "contentHash": "cff0a88617e27f010c8d3947eea4d459de557215fd7a92ce269cf72549ab97ad",
+    "lastHarvestedAt": "2026-12-11T08:59:27.729Z",
     "learningId": "learn-huggingface-canberkkkkkk-ema-lightning"
   },
   "hf-google-embeddinggemma-2": {
@@ -2503,10 +2503,10 @@
     "repository": "authzed/spicedb",
     "platform": "github",
     "sourceUrl": "https://github.com/authzed/spicedb",
-    "sourceVersion": "eef93572",
+    "sourceVersion": "6aacfc9e",
     "license": "Apache-2.0",
-    "contentHash": "ab393fc52378641158fe2d62154ab248ac33b244f44ebc5f4a861b13e6748e1c",
-    "lastHarvestedAt": "2026-12-09T23:25:19.465Z",
+    "contentHash": "2b6f277e4ee1971db51e98c596a6a40ca67c1a2d475437d17e3128d10300d7e0",
+    "lastHarvestedAt": "2026-12-11T08:58:13.096Z",
     "learningId": "learn-github-authzed-spicedb"
   },
   "hashicorp-boundary": {
@@ -3713,10 +3713,10 @@
     "repository": "pixeltable/pixeltable",
     "platform": "github",
     "sourceUrl": "https://github.com/pixeltable/pixeltable",
-    "sourceVersion": "850bd8cc",
+    "sourceVersion": "ed807f49",
     "license": "Apache-2.0",
-    "contentHash": "3875915cacacf8e1c5938fb28c56ccd57a713218f9ffb4471eefe0fec5966e80",
-    "lastHarvestedAt": "2026-12-09T21:35:58.884Z",
+    "contentHash": "43bb9566e70ffcc7fac891795992ea2b35a6cf098e0eb159d33f39336e309d5d",
+    "lastHarvestedAt": "2026-12-11T08:58:19.087Z",
     "learningId": "learn-github-pixeltable-pixeltable"
   },
   "honojs-hono": {
@@ -3993,10 +3993,10 @@
     "repository": "o2sh/onefetch",
     "platform": "github",
     "sourceUrl": "https://github.com/o2sh/onefetch",
-    "sourceVersion": "b621cd91",
+    "sourceVersion": "d1043280",
     "license": "MIT",
-    "contentHash": "fca6f291e5586a46ca36c7c681263de94727e6ad41daa4a627c1358e7927d1c6",
-    "lastHarvestedAt": "2026-12-09T14:21:26.912Z",
+    "contentHash": "1ddca9ef0f328ef424bb2542ae44bdfc5d1b0ed028d44477eb44c19bdda800b1",
+    "lastHarvestedAt": "2026-12-11T08:58:07.075Z",
     "learningId": "learn-github-o2sh-onefetch"
   },
   "runanywhereai-runanywhere-sdks": {

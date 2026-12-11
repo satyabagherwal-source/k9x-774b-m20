@@ -17997,3 +17997,7 @@
 | `CYCLE-20261211-LQD0` | `2026-12-11T08:41:42.324Z` | `google/embeddinggemma-2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13439, Rule 13440, Rule 13441` | Yes (`145a95f8...`) |
 | `CYCLE-20261211-LW35` | `2026-12-11T08:41:49.745Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13442, Rule 13443, Rule 13444` | Yes (`5bc62691...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T08:42:33.708Z` | `rustls-rustls` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-A40EA021` [Domain H] | Yes (`28d98c1b...`) |
+| `CYCLE-20261211-6U72` | `2026-12-11T08:58:07.070Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13445` | Yes (`1ddca9ef...`) |
+| `CYCLE-20261211-6YUA` | `2026-12-11T08:58:13.090Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13446` | Yes (`2b6f277e...`) |
+| `CYCLE-20261211-73GQ` | `2026-12-11T08:58:19.082Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13447` | Yes (`43bb9566...`) |
+| `CYCLE-20261211-8KFF` | `2026-12-11T08:59:27.723Z` | `canberkkkkkk/ema-lightning` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13448, Rule 13449` | Yes (`cff0a886...`) |

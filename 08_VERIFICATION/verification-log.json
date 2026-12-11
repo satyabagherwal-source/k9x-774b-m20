@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-1L7A",
-    "timestamp": "2026-12-09T10:42:40.150Z",
-    "repository": "tencent/Hy4",
-    "learningId": "learn-huggingface-tencent-hy4",
-    "contentHash": "fb9a90199bf8987974a40f16e9afab303b20891998bd17e16b36a554d64b5b67",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-1OAH",
-    "timestamp": "2026-12-09T10:42:44.153Z",
-    "repository": "laurent22/joplin",
-    "learningId": "learn-github-laurent22-joplin",
-    "contentHash": "829de9ec65b7a86bf15827592f2b8acda2633e4485df7c9fbb061cc6c31bcb84",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-1QA9",
-    "timestamp": "2026-12-09T10:42:46.737Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "6596fd3bf86eefbea0c9ff39ada26442b441b19388b33494ae23efb1cb2a4e46",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-1S9K",
-    "timestamp": "2026-12-09T10:42:49.304Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "48a8b6d37a5037a1cce0b9c1f532b9a58134a5691e304298d34510326778a4b1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-1UBQ",
     "timestamp": "2026-12-09T10:42:51.974Z",
     "repository": "VectifyAI/PageIndex",
@@ -7492,6 +7432,66 @@
     "contentHash": "5bc62691e6a39b19fa9b48b0ae54cdfe7c54e44793cbf0a44a11b49421890960",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-6U72",
+    "timestamp": "2026-12-11T08:58:07.070Z",
+    "repository": "o2sh/onefetch",
+    "learningId": "learn-github-o2sh-onefetch",
+    "contentHash": "1ddca9ef0f328ef424bb2542ae44bdfc5d1b0ed028d44477eb44c19bdda800b1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-6YUA",
+    "timestamp": "2026-12-11T08:58:13.090Z",
+    "repository": "authzed/spicedb",
+    "learningId": "learn-github-authzed-spicedb",
+    "contentHash": "2b6f277e4ee1971db51e98c596a6a40ca67c1a2d475437d17e3128d10300d7e0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-73GQ",
+    "timestamp": "2026-12-11T08:58:19.082Z",
+    "repository": "pixeltable/pixeltable",
+    "learningId": "learn-github-pixeltable-pixeltable",
+    "contentHash": "43bb9566e70ffcc7fac891795992ea2b35a6cf098e0eb159d33f39336e309d5d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-8KFF",
+    "timestamp": "2026-12-11T08:59:27.723Z",
+    "repository": "canberkkkkkk/ema-lightning",
+    "learningId": "learn-huggingface-canberkkkkkk-ema-lightning",
+    "contentHash": "cff0a88617e27f010c8d3947eea4d459de557215fd7a92ce269cf72549ab97ad",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T08:41:49.761Z",
+  "last_updated": "2026-12-11T08:59:27.742Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -815,14 +815,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-canberkkkkkk-ema-lightning",
-      "content_hash": "46bdf496ed9689f86e04cfcb745465b1f0ef2bc2e557bc24a3f1b8dd19f59941",
-      "verified_at": "2026-12-06T03:15:26.436Z",
+      "content_hash": "cff0a88617e27f010c8d3947eea4d459de557215fd7a92ce269cf72549ab97ad",
+      "verified_at": "2026-12-11T08:59:27.741Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T03:15:26.436Z"
+      "last_updated": "2026-12-11T08:59:27.741Z"
     },
     "google/embeddinggemma-2": {
       "repository": "google/embeddinggemma-2",
@@ -3891,14 +3891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authzed-spicedb",
-      "content_hash": "ab393fc52378641158fe2d62154ab248ac33b244f44ebc5f4a861b13e6748e1c",
-      "verified_at": "2026-12-09T23:25:19.474Z",
+      "content_hash": "2b6f277e4ee1971db51e98c596a6a40ca67c1a2d475437d17e3128d10300d7e0",
+      "verified_at": "2026-12-11T08:58:13.107Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T23:25:19.474Z"
+      "last_updated": "2026-12-11T08:58:13.107Z"
     },
     "hashicorp/boundary": {
       "repository": "hashicorp/boundary",
@@ -5691,14 +5691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pixeltable-pixeltable",
-      "content_hash": "3875915cacacf8e1c5938fb28c56ccd57a713218f9ffb4471eefe0fec5966e80",
-      "verified_at": "2026-12-09T21:35:58.894Z",
+      "content_hash": "43bb9566e70ffcc7fac891795992ea2b35a6cf098e0eb159d33f39336e309d5d",
+      "verified_at": "2026-12-11T08:58:19.098Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T21:35:58.894Z"
+      "last_updated": "2026-12-11T08:58:19.098Z"
     },
     "honojs/hono": {
       "repository": "honojs/hono",
@@ -6111,14 +6111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-o2sh-onefetch",
-      "content_hash": "fca6f291e5586a46ca36c7c681263de94727e6ad41daa4a627c1358e7927d1c6",
-      "verified_at": "2026-12-09T14:21:26.920Z",
+      "content_hash": "1ddca9ef0f328ef424bb2542ae44bdfc5d1b0ed028d44477eb44c19bdda800b1",
+      "verified_at": "2026-12-11T08:58:07.086Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T14:21:26.920Z"
+      "last_updated": "2026-12-11T08:58:07.086Z"
     },
     "RunanywhereAI/runanywhere-sdks": {
       "repository": "RunanywhereAI/runanywhere-sdks",

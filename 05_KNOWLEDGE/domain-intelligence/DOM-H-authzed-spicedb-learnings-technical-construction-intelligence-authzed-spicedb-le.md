@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T00:36:23.800Z",
+  "timestamp": "2026-12-11T08:59:37.771Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-authzed-spicedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [authzed-spicedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T00:36:23.800Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T08:59:37.771Z`  
 > **Learning ID**: `LEARN-EVO-authzed-spicedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from authzed-spicedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  
 > **Source**: github ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  
-> **Source Version**: `a9eb7c35`  
+> **Source Version**: `6aacfc9e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T00:36:15.301Z  
+> **Timestamp**: 2026-12-11T08:58:11.142Z  
 > **Learning ID**: `learn-github-authzed-spicedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T00:36:15.296Z  
+> **Harvest Timestamp**: 2026-12-11T08:58:11.135Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open Source, Google Zanzibar-inspired database for scalably storing and querying fine-grained authorization data
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 7264 stars
+- **Stars / Engagement**: 7270 stars
 
 ---
 
@@ -409,6 +409,7 @@ package schema
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/authzed/spicedb/internal/datastore/common"
@@ -464,12 +465,12 @@ func parseIndexColumns(columnsSQL string) ([]string, error) {
 	return columns, nil
 }
 
-func forcedIndexForFilter(filter datastore.RelationshipsFilter, indexes []common.IndexDefinition) (*common.IndexDefinition, error) {
+func candidateIndexForFilter(filter datastore.RelationshipsFilter, indexes []common.IndexDefinition) (*common.IndexDefinition, error) {
 	// Algorithm: Find the index that has the most leading columns matching the filter.
 	// If at any point a column within the index is not in the filter, we stop checking for
-	// that index. We return the index with the most leading columns matched. Resource IDs
-	// are treated as an *immediate* stop, as prefix scanning does not work well with
-	// a following field in the index.
+	// that index. We return the index with the most leading columns matched. A resource ID
+	// prefix is treated as an *immediate* stop, as prefix scanning does not work well with
+	// a following field in the index; exact resource IDs allow matching to continue.
 	var bestIndex *common.IndexDefinition
 	var bestCount int
 
@@ -491,6 +492,64 @@ func forcedIndexForFilter(filter datastore.RelationshipsFilter, indexes []common
 	}
 
 	return bestIndex, nil
+}
+
+// indexForFilter returns the best matching index for the filter, if any, and whether it
+// should be forced. When the filter has exact resource IDs, the primary key can seek on
+// (namespace, object_id); a best matching index that cannot seek on any ID column is then
+// not forced, as either access path can be the narrower one depending on the data, and
+// CockroachDB chooses between them from its statistics.
+func indexForFilter(filter datastore.RelationshipsFilter, indexes []common.IndexDefinition) (*common.IndexDefinition, bool, error) {
+	index, err := candidateIndexForFilter(filter, indexes)
+	if err != nil || index == nil {
+		return nil, false, err
+	}
+
+	if filter.OptionalResourceType == "" || len(filter.OptionalResourceIds) == 0 {
+		return index, true, nil
+	}
+
+	seeksOnID, err := indexSeeksOnID(filter, *index)
+	if err != nil {
+		return nil, false, err
+	}
+
+	return index, seeksOnID, nil
+}
+
+// indexSeeksOnID returns whether a lookup on the index can seek on an exact resource or
+// subject ID, i.e. whether every key column up to and including an ID column is
+// constrained to exact values by the filter. Secondary indexes are implicitly suffixed
+// by the primary key columns they do not already contain, so those are considered too.
+func indexSeeksOnID(filter datastore.RelationshipsFilter, idx common.IndexDefinition) (bool, error) {
+	columnNames, ok := parsedColumnsPerIndex[idx.Name]
+	if !ok {
+		return false, spiceerrors.MustBugf("index %s not found in parsed columns", idx.Name)
+	}
+
+	keyColumns := slices.Clone(columnNames)
+	for _, colName := range parsedColumnsPerIndex[IndexPrimaryKey.Name] {
+		if !slices.Contains(keyColumns, colName) {
+			keyColumns = append(keyColumns, colName)
+		}
+	}
+
+	for _, colName := range keyColumns {
+		filterStatus, err := checkFilterColumnMatchesFilter(colName, filter)
+		if err != nil {
+			return false, err
+		}
+
+		if filterStatus != columnFilterMatch {
+			return false, nil
+		}
+
+		if colName == "object_id" || colName == "userset_object_id" {
+			return true, nil
+		}
+	}
+
+	return false, nil
 }
 
 const doesNotMatch = -1
@@ -1114,15 +1173,11 @@ func inputMessagesForService[S any](
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3551** (2026-12-02): **chore: make release check failures more legible**
-  *Symptoms*: ## Description This surfaced in working on #3550. A release check failure doesn't necessarily give the user context on why the failure happened, which would be necessary for a bug report. This fixes that by providing more context.  ## Changes * Increase the amount of context that a failure provides * Add testing for that logic ## Testing Review.
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/authzed/spicedb/pull/3551?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) Report :white_check_mark: All modified and coverable lines are covered by tests.  :loudspeaker: Thoughts on this report? [Let us know!](https://github.com/codecov/feedback/issues/255)
+- **Issue #3567** (2026-12-10): **fix(v1): include optional resource ID prefix in ReadRelationships cursor hash**
+  *Symptoms*: `computeReadRelationshipsRequestHash` in `internal/services/v1/hash.go` did not include `OptionalResourceIdPrefix`, unlike `computeDeleteRelationshipsRequestHash` which already hashes `filter-resource-id-prefix`. Reusing a cursor after changing, adding, or removing the prefix still validated and silently skipped rows sorting before the old cursor position. The failure mode is quiet: the cursor still validates, so nothing surfaces as an error, only rows missing from the page that follows it.  This change includes `filter-resource-id-prefix` unconditionally in `computeReadRelationshipsRequestHash`, in the same shape as `computeDeleteRelationshipsRequestHash`, so both call paths agree on what a cursor depends on. Because the key is always present, the hash of every ReadRelationships request changes, including requests without a prefix, so cursors issued before upgrading are rejected and the read must be restarted.  `TestReadRelationshipsHashStability` covers the prefix as golden hashes, with distinct prefixes and the same request with and without a prefix, and the existing golden hashes are updated for the new key. `CHANGELOG.md` notes the cursor restart on upgrade.  Tests: `go test -count=1 -race ./internal/services/v1/...` and `go vet ./internal/services/v1/...` both pass.  Fixes #3565 
 
-- **Issue #3550** (2026-12-02): **chore: use fake for release test**
-  *Symptoms*: ## Description At some point in the past we changed this test to make a live call to Github. This helps us ensure that the call is correct, but it comes at the cost of making a live call in unit tests, and we've seen it flake with a 403 before. This removes the live-call behavior.  ## Changes * Remove live-call behavior ## Testing Review.
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/authzed/spicedb/pull/3550?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) Report :x: Patch coverage is `0%` with `1 line` in your changes missing coverage. Please review. | [Files with missing lines](https://app.codecov.io/gh/authzed/spicedb/pull/3550?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) | Patch % | Lines | |---|---|---| | [pkg/releases/releases.go](https://app.codecov.io/gh/authzed/spicedb/pull/3550?src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed#diff-cGtnL3JlbGVhc2VzL3JlbGVhc2VzLmdv) | 0.00% | [1 Missing :warning: ](https://app.codecov.io/gh/authzed/spicedb/pull/3550?src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) |  :loudspeaker: Thou
+- **Issue #3566** (2026-12-08): **fix(crdb): stop forcing subject-relation index for resource ID filters**
+  *Symptoms*: Fixes #3563.  On CockroachDB, a relationship filter with exact resource IDs, no resource relation, and a subject type + relation (e.g. `org:X @ role#member`) forced `ix_relation_tuple_by_subject_relation`, which scans every relationship of that subject type/relation and resource type. That filter now gets no forced index, so CockroachDB can seek by resource ID. Sort order stays subject-first, so existing cursors keep working, including across a rolling upgrade.  Applies to ReadRelationships, counts, preconditions and non-cursored deletes. Cursored deletes and integrity mode are unchanged.  Repro (CockroachDB v25.2, 1.8M rows): 1.8M rows read / ~1–2.6 s → 600 rows / ~2 ms. Paging via old, new, and alternating old/new servers returned identical results, each row once. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1139,480 +1194,632 @@ func inputMessagesForService[S any](
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a9eb7c35` (2026-11-21)
-**Commit Message**: fix(datastore): do not yield after consumer stops in QueryRelationships
+### Incident Patch 1: `6aacfc9e` (2026-12-09)
+**Commit Message**: fix(v1): always hash optional resource ID prefix in ReadRelationships cursor
 
-When a consumer stopped ranging over the iterator returned by
-common.QueryRelationships (e.g. ReadRelationships when resp.Send fails or
-optional_limit is reached) and QueryFunc then returned an error while
-draining the remaining rows (e.g. statement_timeout), the error was passed
-to yield again, panicking with "range function continued iteration after
-function for loop body returned false".
+Include filter-resource-id-prefix unconditionally in
+computeReadRelationshipsRequestHash, matching
+computeDeleteRelationshipsRequestHash, instead of adding the key only when
+the prefix is set.
 
-Track that the consumer stopped and skip yielding the trailing error in
-that case. Affects all SQL datastores that share this function.
+Cover the prefix in TestReadRelationshipsHashStability as golden hash cases
+and update the golden hashes affected by the always-present key. Cursors
+issued before upgrading no longer match the request hash and must be
+restarted.
 
-Fixes #3520
+Signed-off-by: Khaled Moayad <[REDACTED_EMAIL]>
 
-Co-authored-by: bhuber <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
- ### Fixed
- - Schema compiler: composable schema `import` paths now use slash-separated `fs.FS` path operations (`path.Join` and `path.Dir`) instead of OS-specific `filepath` separators, fixing `readfile ...: invalid argument` failures when compiling schemas with subdirectory imports on Windows. (https://github.com/authzed/spicedb/issues/3525)
- - Schema: this fix applies to the single-store schema (`--experimental-schema-mode` set to `read-new-write-both` or `read-new-write-new`). An `at_least_as_fresh` request with a ZedToken from a write no longer reads the whole stored schema at each step of the dispatch tree. A ZedToken from a write had no schema hash. When the token was newer than the optimized revision, the request did not use the schema cache. Each such request read the schema once for each dispatch step, so its cost increased with the schema size and the dispatch fan-out. `WriteRelationships` and `DeleteRelationships` now return ZedTokens with the schema hash. Some tokens have no schema hash, such as tokens from earlier versions. For these tokens, SpiceDB now uses a revision that is at least as fresh as the token and has a known schema hash. This is the newest revision that the server observed from its revision lookups and writes, or the head revision if the token is newer. The legacy schema modes do not change.
-+- Postgres, CockroachDB and MySQL: `ReadRelationships` no longer crashes the server with `range function continued iteration after function for loop body returned false` when a client disconnects (or `optional_limit` is reached) and the still-running query then fails, for example on `statement_timeout`. The shared relationship iterator passed the query error to its consumer after the consumer had already stopped reading. (https://github.com/authzed/spicedb/issues/3520)
- - Container images: `grpc_health_probe` is updated to v0.4.63, built with Go 1.27.4, which fixes CVE-2026-97054 in `net/http`'s `MaxBytesReader` for HTTP/1 servers. v0.4.61 was built with Go 1.27.3. The `spicedb` binary is not affected.
- - CockroachDB: a long-lived Watch no longer fails with `maximum changes byte size of N exceeded; adjust --datastore-watch-change-buffer-maximum-size accordingly` once the changes it has carried over its lifetime add up to more than `--datastore-watch-change-buffer-maximum-size`. The Watch change buffer added each change's size to its running total but never subtracted it once the change was sent, so the limit capped everything a stream had ever carried rather than what it was holding. CockroachDB keeps one buffer for the whole stream, and the flag has defaulted to 15% of available memory since v1.49.0, so every long-lived Watch on CockroachDB eventually failed under the default configuration; setting the flag to `0` was the workaround. Sent changes are now subtracted. Changing the same caveat twice at one revision, or touching or deleting the same relationship twice at one revision, no longer counts it twice. (https://github.com/authzed/spicedb/pull/3501)
- - Postgres: SpiceDB started with `--datastore-readonly=true` no longer tries to write a "heartbeat" row to the database every few seconds. A read-only instance can't write, so every attempt failed and logged `cannot execute INSERT in a read-only transaction (SQLSTATE 25006)` followed by `failed to write heartbeat revision`, about once every 5 seconds per pod. The heartbeat is now turned off for read-only instances, the same way garbage collection already was. Instances that are not read-only are unchanged. (https://github.com/authzed/spicedb/pull/3479)
-```
-
-**File**: `internal/datastore/common/relationships.go` (modified, +6/-4)
-```diff
-@@ -133,6 +133,9 @@ func QueryRelationships[R Rows, C ~map[string]any](ctx context.Context, builder
- 
- 	span.AddEvent(otelconv.EventDatastoreIteratorCreate, trace.WithAttributes(attribute.Int(otelconv.AttrDatastoreColumnCount, len(colsToSelect))))
- 	return func(yield func(tuple.Relationship, error) bool) {
-+		// stopped records that the consumer asked to stop; yield must not be called again
-+		// after that, even if QueryFunc reports an error while draining the remaining rows.
-+		stopped := false
- 		span.AddEvent(otelconv.EventDatastoreExecuteIssued)
- 		err := tx.QueryFunc(ctx, func(ctx context.Context, rows R) error {
- 			span.AddEvent(otelconv.EventDatastoreExecuteStarted)
-@@ -203,6 +206,7 @@ func QueryRelationships[R Rows, C ~map[string]any](ctx context.Context, builder
- 					OptionalExpiration: expiration,
- 					OptionalIntegrity:  integrity,
- 				}, nil) {
-+					stopped = true
- 					return nil
- 				}
- 			}
-@@ -214,10 +218,8 @@ func QueryRelationships[R Rows, C ~map[string]any](ctx context.Context, builder
- 
- 			return nil
- 		}, sqlString, args...)
--		if err != nil {
--			if !yield(tuple.Relationship{}, err) {
--				return
--			}
-+		if err != nil && !stopped {
-+			yield(tuple.Relationship{}, err)
- 		}
- 	}, nil
- }
-```
-
-**File**: `internal/datastore/common/relationships_test.go` (modified, +74/-0)
-```diff
-@@ -166,3 +166,77 @@ func TestRunExplainIfNecessary(t *testing.T) {
- 		})
- 	}
- }
-+
-+// twoRows simulates a result set with two rows still buffered and no error of its own.
-+type twoRows struct{ remaining int }
-+
-+func (r *twoRows) Next() bool {
-+	if r.remaining == 0 {
-+		return false
-+	}
-+	r.remaining--
-+	return true
-+}
-+func (*twoRows) Scan(dest ...any) error { return nil }
-+func (*twoRows) Err() error             { return nil }
-+
-+// failsAfterCallbackQuerier mirrors pgxcommon.QuerierFuncs.QueryFunc when the query fails
-+// (e.g. on statement_timeout) after the consumer has stopped reading: the closure returns
-+// nil, then draining the remaining rows fails and QueryFunc returns rows.Err().
-+type failsAfterCallbackQuerier struct{}
-+
-+func (failsAfterCallbackQuerier) QueryFunc(ctx context.Context, f func(context.Context, Rows) error, sql string, args ...any) error {
-+	if err := f(ctx, &twoRows{remaining: 2}); err != nil {
-+		return err
-+	}
-+	return context.Canceled
-+}
-+
-+// Regression test for https://github.com/authzed/spicedb/issues/3520: when the consumer
-+// stops ranging over the iterator (as ReadRelationships does when resp.Send fails) and
-+// QueryFunc then returns an error, the iterator must not call yield again, or Go panics
-+// with "range function continued iteration after function for loop body returned false".
-+func TestQueryRelationshipsDoesNotYieldAfterConsumerStops(t *testing.T) {
-+	schema := NewSchemaInformationWithOptions(
-+		WithRelationshipTableName("relationtuples"),
-+		WithColNamespace("ns"),
-+		WithColObjectID("object_id"),
-+		WithColRelation("relation"),
-+		WithColUsersetNamespace("subject_ns"),
-+		WithColUsersetObjectID("subject_object_id"),
-+		WithColUsersetRelation("subject_relation"),
-+		WithColCaveatName("caveat"),
-+		WithColCaveatContext("caveat_context"),
-+		WithColExpiration("expiration"),
-+		WithPlaceholderFormat(sq.Question),
-+		WithPaginationFilterType(TupleComparison),
-+		WithColumnOptimization(ColumnOptimizationOptionStaticValues),
-+		WithNowFunction("NOW"),
-+	)
-+	filterer := NewSchemaQueryFiltererForRelationshipsSelect(*schema, 100).FilterToResourceType("document")
-+	builder := RelationshipsQueryBuilder{
-+		Schema:           *schema,
-+		filteringValues:  filterer.filteringColumnTracker,
-+		baseQueryBuilder: filterer,
-+	}
-+
-+	iterator, err := QueryRelationships[Rows, map[string]any](t.Context(), builder, failsAfterCallbackQuerier{}, nil)
-+	require.NoError(t, err)
-+
-+	require.NotPanics(t, func() {
-+		for _, err := range iterator {
-+			require.NoError(t, err)
-+			break
-+		}
-+	})
-+
-+	// A consumer that keeps reading still receives the error.
-+	var errs []error
-+	for _, err := range iterator {
-+		if err != nil {
-+			errs = append(errs, err)
-+		}
-+	}
-+	require.Len(t, errs, 1)
-+	require.ErrorIs(t, errs[0], context.Canceled)
-+}
-```
-
----
-
-### Incident Patch 2: `b81f8ece` (2026-11-19)
-**Commit Message**: fix(caveats): compare map values by value in isSubtreeOf
-
-subtree, which backs the map.isSubtreeOf caveat function, compared leaf values
-with the != operator. Caveat context values can be slices (CEL list values
-arrive as []any), and comparing a slice with != panics at runtime with
-"comparing uncomparable type". CEL recovered the panic into an internal error,
-so a valid map.isSubtreeOf(...) expression failed to evaluate whenever either
-map held a list value.
-
-Use reflect.DeepEqual for the leaf comparison instead. It handles slices,
-scalars and nested values without panicking and keeps the previous equality
-semantics for scalars.
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -35,6 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
- - Server: a shutdown that begins before the gRPC or dispatch server has started serving is no longer reported as a failure. The server's `Run` returned `grpc: the server has been stopped`, and SpiceDB logged `error shutting down server`, when the stop won the race against `Serve`, such as on a signal received during startup. A stop before `Serve` is now a clean shutdown, as a stop during `Serve` already was. (https://github.com/authzed/spicedb/pull/3541)
- - LookupSubjects: no longer intermittently omits subjects when a group is reached through multiple parent groups. Subjects granted by CheckPermission could previously be missing from some LookupSubjects responses while present in others for the same data. (https://github.com/authzed/spicedb/pull/3522)
+@@ -40,7 +40,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
  - WriteSchema: WriteSchema calls under the new Single Schema Store contend with WriteRelationships calls for locks on the schema hash row during relation removal validation. In Postgres, WriteSchema now does two validation passes, one without a lock over all relationships, then another with a lock over only those relationships written since the first check started, which should significantly reduce contention. (https://github.com/authzed/spicedb/pull/3528)
-+- Caveats: `map.isSubtreeOf` no longer fails with an internal error when a map holds a list value. The subtree check compared leaf values with `!=`, which panics on a slice, and CEL list values arrive as slices (`[]any`), so a valid `map.isSubtreeOf(...)` over any map containing a list evaluated to an `internal error` instead of returning a boolean. Leaf values are now compared by value. (https://github.com/authzed/spicedb/pull/3512)
+ - Caveats: `map.isSubtreeOf` no longer fails with an internal error when a map holds a list value. The subtree check compared leaf values with `!=`, which panics on a slice, and CEL list values arrive as slices (`[]any`), so a valid `map.isSubtreeOf(...)` over any map containing a list evaluated to an `internal error` instead of returning a boolean. Leaf values are now compared by value. (https://github.com/authzed/spicedb/pull/3512)
+ - CockroachDB: a ZedToken carrying an out-of-range or malformed HLC logical clock no longer corrupts the revision or leaks an internal stack trace. The parser stores the logical clock plus a fixed offset in a `uint32`. A logical clock in the range that overflowed that `uint32` on the offset add was accepted and then round-tripped through `String()` to a negative value such as `1234567890.-294967296`, and a larger one returned a `BUG:`-prefixed error whose stack trace a Watch resume surfaced to the client. Both are malformed client input and now return a clean `InvalidArgument` "invalid revision string" error with no stack trace, matching the parser's other input errors. Valid revisions are unchanged. (https://github.com/authzed/spicedb/pull/3555)
+-- ReadRelationships: a cursor is now tied to the request's `optional_resource_id_prefix`, the same way `DeleteRelationships` already ties its cursor. Changing, adding or removing the prefix while reusing a cursor used to apply the new filter and resume strictly after the old position, silently skipping every matching row at or before it, and the stream could end with no results and no error. The reused cursor is now rejected with `InvalidArgument` (`ERROR_REASON_INVALID_CURSOR`). Requests without a prefix hash exactly as before, so their existing cursors keep working. A cursor returned by a prefixed read can no longer resume that read after upgrading, so restart it. (https://github.com/authzed/spicedb/issues/3565)
++- ReadRelationships: a cursor is now tied to the request's `optional_resource_id_prefix`, the same way `DeleteRelationships` already ties its cursor. Changing, adding or removing the prefix while reusing a cursor used to apply the new filter and resume strictly after the old position, silently skipping every matching row at or before it, and the stream could end with no results and no error. The reused cursor is now rejected with `InvalidArgument` (`ERROR_REASON_INVALID_CURSOR`). Because the hash always covers the prefix, even when it is unset, every ReadRelationships cursor returned before upgrading is rejected after upgrading, so restart those reads. (https://github.com/authzed/spicedb/issues/3565)
+ - Validation: `ValidateSubjectID` now rejects malformed subject IDs, such as one containing a space. The subject ID pattern has a top-level alternation for the public wildcard, and the standalone validation regex was compiled as `^%s$` without a group, so it only anchored the start and accepted any ID that began with an allowed character, even though the tuple parser rejects the same value. The regex now anchors the whole pattern. (https://github.com/authzed/spicedb/issues/3481)
+ - Postgres: Watch no longer delivers transactions again and again, with checkpoints going back, when a short transaction starts after a long one and commits before it. Each poll now starts from the snapshots already seen, combined, instead of the snapshot of the last transaction it read. (https://github.com/authzed/spicedb/issues/3531)
  
- ## [1.57.1] - 2026-11-10
- ### Fixed
 ```
 
-**File**: `pkg/caveats/eval_test.go` (modified, +32/-0)
+**File**: `internal/services/v1/hash.go` (modified, +10/-18)
 ```diff
-@@ -464,3 +464,35 @@ func TestEvalWithNesting(t *testing.T) {
- 	require.False(t, result.Value())
- 	require.False(t, result.IsPartial())
- }
-+
-+// TestEvaluateIsSubtreeOfWithListValues proves that map.isSubtreeOf no longer
-+// fails with an internal error when the map holds list values. Comparing slices
-+// with `!=` used to panic inside the subtree helper; CEL recovered it into an
-+// "internal error" and the caveat could not be evaluated.
-+func TestEvaluateIsSubtreeOfWithListValues(t *testing.T) {
-+	mapType := types.Default.MustMapType(types.Default.AnyType)
-+	env := MustEnvForVariablesWithDefaultTypeSet(map[string]types.VariableType{
-+		"a": mapType,
-+		"b": mapType,
+@@ -46,24 +46,16 @@ func computeReadRelationshipsRequestHash(req *v1.ReadRelationshipsRequest) (stri
+ 		srf = osf.OptionalRelation.Relation
+ 	}
+ 
+-	arguments := map[string]any{
+-		"filter-resource-type": req.RelationshipFilter.ResourceType,
+-		"filter-relation":      req.RelationshipFilter.OptionalRelation,
+-		"filter-resource-id":   req.RelationshipFilter.OptionalResourceId,
+-		"subject-type":         osf.SubjectType,
+-		"subject-relation":     srf,
+-		"subject-resource-id":  osf.OptionalSubjectId,
+-		"limit":                req.OptionalLimit,
+-	}
+-
+-	// The resource ID prefix is only contributed to the hash when set, so that
+-	// requests without a prefix keep producing exactly the same hash (and
+-	// therefore the same cursor tokens) as before the prefix was hashed.
+-	if prefix := req.RelationshipFilter.OptionalResourceIdPrefix; prefix != "" {
+-		arguments["filter-resource-id-prefix"] = prefix
+-	}
+-
+-	return computeCallHash("v1.readrelationships", req.Consistency, arguments)
++	return computeCallHash("v1.readrelationships", req.Consistency, map[string]any{
++		"filter-resource-type":      req.RelationshipFilter.ResourceType,
++		"filter-relation":           req.RelationshipFilter.OptionalRelation,
++		"filter-resource-id":        req.RelationshipFilter.OptionalResourceId,
++		"filter-resource-id-prefix": req.RelationshipFilter.OptionalResourceIdPrefix,
++		"subject-type":              osf.SubjectType,
++		"subject-relation":          srf,
++		"subject-resource-id":       osf.OptionalSubjectId,
++		"limit":                     req.OptionalLimit,
 +	})
-+
-+	compiled, err := CompileCaveatWithName(env, "a.isSubtreeOf(b)", "c")
-+	require.NoError(t, err)
-+
-+	cases := []struct {
-+		name string
-+		a, b map[string]any
-+		want bool
-+	}{
-+		{"subset list matches", map[string]any{"ips": []any{"10.0.0.1"}}, map[string]any{"ips": []any{"10.0.0.1"}, "extra": "x"}, true},
-+		{"different list does not match", map[string]any{"ips": []any{"10.0.0.1"}}, map[string]any{"ips": []any{"10.0.0.2"}}, false},
-+	}
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			res, err := EvaluateCaveat(compiled, map[string]any{"a": tc.a, "b": tc.b})
-+			require.NoError(t, err)
-+			require.False(t, res.IsPartial())
-+			require.Equal(t, tc.want, res.Value())
-+		})
-+	}
-+}
-```
-
-**File**: `pkg/caveats/types/map.go` (modified, +17/-1)
-```diff
-@@ -1,5 +1,21 @@
- package types
+ }
  
-+import "reflect"
-+
-+// subtree reports whether every key in map0 is present in map1 with a matching
-+// value: nested maps match when map0's is a subtree of map1's, and all other
-+// values match when they are deeply equal.
-+//
-+// reflect.DeepEqual is used for the leaf comparison instead of the `!=`
-+// operator because caveat context values may be slices (CEL list values arrive
-+// as []any). Comparing uncomparable types such as a slice with `!=` panics at
-+// runtime, which previously turned a valid `map.isSubtreeOf(...)` evaluation
-+// into an internal error. DeepEqual handles slices, scalars and nested maps
-+// without panicking, and for scalars it matches the previous `==` semantics.
-+//
-+// Lists compare by exact value: element order is significant, and a map nested
-+// inside a list is compared element-by-element, NOT walked as a subtree. Only a
-+// map nested directly as a value is matched recursively as a subtree.
- func subtree(map0 map[string]any, map1 map[string]any) bool {
- 	for k, v := range map0 {
- 		val, ok := map1[k]
-@@ -16,7 +32,7 @@ func subtree(map0 map[string]any, map1 map[string]any) bool {
- 			if !nestedResult {
- 				return false
- 			}
--		} else if v != val {
-+		} else if !reflect.DeepEqual(v, val) {
- 			return false
- 		}
- 	}
+ // computeDeleteRelationshipsRequestHash computes the hash baked into a
 ```
 
-**File**: `pkg/caveats/types/map_test.go` (modified, +48/-0)
+**File**: `internal/services/v1/hash_test.go` (modified, +59/-90)
 ```diff
-@@ -59,3 +59,51 @@ func TestMapSubtree(t *testing.T) {
- 		})
+@@ -27,7 +27,7 @@ func TestReadRelationshipsHashStability(t *testing.T) {
+ 					ResourceType: "someresourcetype",
+ 				},
+ 			},
+-			"0a0e721527f9e3b2",
++			"3c0a031d4f209bcf",
+ 		},
+ 		{
+ 			"full read",
+@@ -46,7 +46,7 @@ func TestReadRelationshipsHashStability(t *testing.T) {
+ 				},
+ 				OptionalLimit: 1000,
+ 			},
+-			"0375e86e0c72f281",
++			"8f8ce7d8a184e240",
+ 		},
+ 		{
+ 			"different resource type",
+@@ -65,7 +65,7 @@ func TestReadRelationshipsHashStability(t *testing.T) {
+ 				},
+ 				OptionalLimit: 1000,
+ 			},
+-			"a7d3548f8303f0ba",
++			"b2bc78b6cb075767",
+ 		},
+ 		{
+ 			"different resource id",
+@@ -84,7 +84,7 @@ func TestReadRelationshipsHashStability(t *testing.T) {
+ 				},
+ 				OptionalLimit: 1000,
+ 			},
+-			"77c9a81be9232973",
++			"a6e6fd151957ecc8",
+ 		},
+ 		{
+ 			"different resource relation",
+@@ -103,7 +103,7 @@ func TestReadRelationshipsHashStability(t *testing.T) {
+ 				},
+ 				OptionalLimit: 1000,
+ 			},
+-			"765b640f81f98ff5",
++			"ad8fdcecade62df8",
+ 		},
+ 		{
+ 			"no subject filter",
+@@ -115,7 +115,7 @@ func TestReadRelationshipsHashStability(t *testing.T) {
+ 				},
+ 				OptionalLimit: 1000,
+ 			},
+-			"42abbaaaf9d6cb12",
++			"2909a33ad7bac216",
+ 		},
+ 		{
+ 			"different subject type",
+@@ -134,7 +134,7 @@ func TestReadRelationshipsHashStability(t *testing.T) {
+ 				},
+ 				OptionalLimit: 1000,
+ 			},
+-			"55b37fccd04ae2df",
++			"b3fa4c0b3f638812",
+ 		},
+ 		{
+ 			"different subject id",
+@@ -153,7 +153,7 @@ func TestReadRelationshipsHashStability(t *testing.T) {
+ 				},
+ 				OptionalLimit: 1000,
+ 			},
+-			"0ba2e49c26fb8ae1",
++			"e67332675ef99eb7",
+ 		},
+ 		{
+ 			"different subject relation",
+@@ -172,7 +172,7 @@ func TestReadRelationshipsHashStability(t *testing.T) {
+ 				},
+ 				OptionalLimit: 1000,
+ 			},
+-			"73e715ccd9ea2225",
++			"bfc30ca57f3768d8",
+ 		},
+ 		{
+ 			"different limit",
+@@ -191,7 +191,7 @@ func TestReadRelationshipsHashStability(t *testing.T) {
+ 				},
+ 				OptionalLimit: 999,
+ 			},
+-			"7e7fdc450bf08327",
++			"f2f6e13bafe4db00",
+ 		},
+ 		{
+ 			"resource id and subject relation without resource relation",
+@@ -207,7 +207,7 @@ func TestReadRelationshipsHashStability(t *testing.T) {
+ 					},
+ 				},
+ 			},
+-			"1b0455728cd81b91",
++			"6eeab5e97958b278",
+ 		},
+ 		{
+ 			"resource id and ellipsis subject relation without resource relation",
+@@ -221,7 +221,7 @@ func TestReadRelationshipsHashStability(t *testing.T) {
+ 					},
+ 				},
+ 			},
+-			"98dfdb637fb29aad",
++			"0d55d3a5c1960714",
+ 		},
+ 		{
+ 			"resource id and subject type without resource relation",
+@@ -234,7 +234,7 @@ func TestReadRelationshipsHashStability(t *testing.T) {
+ 					},
+ 				},
+ 			},
+-			"6c0048e73c254e0a",
++			"4dc1f870a936c989",
+ 		},
+ 		{
+ 			"resource id and subject id with subject relation without resource relation",
+@@ -251,7 +251,52 @@ func TestReadRelationshipsHashStability(t *testing.T) {
+ 					},
+ 				},
+ 			},
+-			"d5c22be8218c9ca2",
++			"daf5bd067d19552e",
++		},
++		{
++			"resource id prefix",
++			&v1.ReadRelationshipsRequest{
++				RelationshipFilter: &v1.RelationshipFilter{
++					ResourceType:             "org",
++					OptionalResourceIdPrefix: "org1",
++				},
++			},
++			"4307151ece742426",
++		},
++		{
++			"different resource id prefix",
++			&v1.ReadRelationshipsRequest{
++				RelationshipFilter: &v1.RelationshipFilter{
++					ResourceType:             "org",
++					OptionalResourceIdPrefix: "org2",
++				},
++			},
++			"2361973407dc502a",
++		},
++		{
++			"resource type and subject type without resource id or prefix",
++			&v1.ReadRelationshipsRequest{
++				RelationshipFilter: &v1.RelationshipFilter{
++					ResourceType: "org",
++					OptionalSubjectFilter: &v1.SubjectFilter{
++						SubjectType: "role",
++					},
++				},
++			},
++			"a6961589dd6c9f92",
++		},
++		{
++			"resource id prefix and subject type without resource relation",
++			&v1.ReadRelationshipsRequest{
++				RelationshipFilter: &v1.RelationshipFilter{
++					ResourceType:             "org",
++					OptionalResourceIdPrefix: "org1",
++					OptionalSubjectFilter: &v1.SubjectFilter{
++						SubjectType: "role",
++					},
++				},
++			},
++			"43c527264e7a2ac6",
+ 		},
+ 	}
+ 
+@@ -267,82 +312,6 @@ func TestReadRelationshipsHashStability(t *testing.T) {
  	}
  }
-+
-+// TestMapSubtreeWithListValues covers caveat context values that are slices.
-+// Comparing slices with the `!=` operator panics ("comparing uncomparable
-+// type"), so these cases guard that subtree handles them by value instead.
-+func TestMapSubtreeWithListValues(t *testing.T) {
-+	tcs := []struct {
-+		name    string
-+		map1    map[string]any
-+		map2    map[string]any
-+		subtree bool
-+	}{
-+		{
-+			"equal list values",
-+			map[string]any{"ips": []any{"10.0.0.1", "10.0.0.2"}},
-+			map[string]any{"ips": []any{"10.0.0.1", "10.0.0.2"}},
-+			true,
-+		},
-+		{
-+			"different list values",
-+			map[string]any{"ips": []any{"10.0.0.1"}},
-+			map[string]any{"ips": []any{"10.0.0.2"}},
-+			false,
-+		},
-+		{
-+			"different list lengths",
-+			map[string]any{"ips": []any{"10.0.0.1"}},
-+			map[string]any{"ips": []any{"10.0.0.1", "10.0.0.2"}},
-+			false,
-+		},
-+		{
-+			"list inside a nested map",
-+			map[string]any{"net": map[string]any{"ips": []any{"10.0.0.1"}}},
-+			map[string]any{"net": map[string]any{"ips": []any{"10.0.0.1"}, "extra": 1}},
-+			true,
-+		},
-+		{
-+			"list missing in map2",
-+			map[string]any{"ips": []any{"10.0.0.1"}},
-+			map[string]any{"other": 1},
-+			false,
-+		},
-+	}
-+	for _, tt := range tcs {
-+		t.Run(tt.name, func(t *testing.T) {
-+			require.Equal(t, tt.subtree, subtree(tt.map1, tt.map2))
-+		})
-+	}
-+}
+ 
+-// TestReadRelationshipsHashIncludesResourceIDPrefix verifies that a
+-// ReadRelationships cursor hash covers optional_resource_id_prefix, so reusing a
+-// cursor after the prefix changes is rejected rather than silently skipping the
+-// rows that sort before the old cursor position. Requests without a prefix must
+-// keep hashing exactly as they did before the prefix was hashed, so cursors
+-// already handed out for them stay valid.
+-func TestReadRelationshipsHashIncludesResourceIDPrefix(t *testing.T) {
+-	require := require.New(t)
+-
+-	hashForPrefix := func(prefix string) string {
+-		hash, err := computeReadRelationshipsRequestHash(&v1.ReadRelationshipsRequest{
+-			RelationshipFilter: &v1.RelationshipFilter{
+-				ResourceType:             "org",
+-				OptionalResourceIdPrefix: prefix,
+-			},
+-			Op
 ```
 
 ---
 
-### Incident Patch 3: `ab51b7b6` (2026-12-03)
-**Commit Message**: fix(compiler): use slash-separated fs.FS paths for composable schema imports
+### Incident Patch 2: `7960a391` (2026-12-08)
+**Commit Message**: fix(v1): include optional_resource_id_prefix in ReadRelationships cursor hash
 
-Use `path.Join` and `path.Dir` instead of OS-specific `filepath` helpers when resolving composable schema `import` paths against `fs.FS`, fixing `readfile ...: invalid argument` failures on Windows.
-
-Rebased cleanly onto latest `main` (`7ae0cd2aaa`) to resolve the `CHANGELOG.md` conflict.
-
-Fixes #3525
-
-Signed-off-by: Ömer <[REDACTED_EMAIL]>
+Signed-off-by: Khaled Moayad <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
- - Postgres: the minimum supported version is now 15. PostgreSQL 14 reached end of life on November 12, 2026 and is no longer tested. (https://github.com/authzed/spicedb/pull/3486)
+@@ -40,6 +40,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+ - WriteSchema: WriteSchema calls under the new Single Schema Store contend with WriteRelationships calls for locks on the schema hash row during relation removal validation. In Postgres, WriteSchema now does two validation passes, one without a lock over all relationships, then another with a lock over only those relationships written since the first check started, which should significantly reduce contention. (https://github.com/authzed/spicedb/pull/3528)
+ - Caveats: `map.isSubtreeOf` no longer fails with an internal error when a map holds a list value. The subtree check compared leaf values with `!=`, which panics on a slice, and CEL list values arrive as slices (`[]any`), so a valid `map.isSubtreeOf(...)` over any map containing a list evaluated to an `internal error` instead of returning a boolean. Leaf values are now compared by value. (https://github.com/authzed/spicedb/pull/3512)
+ - CockroachDB: a ZedToken carrying an out-of-range or malformed HLC logical clock no longer corrupts the revision or leaks an internal stack trace. The parser stores the logical clock plus a fixed offset in a `uint32`. A logical clock in the range that overflowed that `uint32` on the offset add was accepted and then round-tripped through `String()` to a negative value such as `1234567890.-294967296`, and a larger one returned a `BUG:`-prefixed error whose stack trace a Watch resume surfaced to the client. Both are malformed client input and now return a clean `InvalidArgument` "invalid revision string" error with no stack trace, matching the parser's other input errors. Valid revisions are unchanged. (https://github.com/authzed/spicedb/pull/3555)
++- ReadRelationships: a cursor is now tied to the request's `optional_resource_id_prefix`, the same way `DeleteRelationships` already ties its cursor. Changing, adding or removing the prefix while reusing a cursor used to apply the new filter and resume strictly after the old position, silently skipping every matching row at or before it, and the stream could end with no results and no error. The reused cursor is now rejected with `InvalidArgument` (`ERROR_REASON_INVALID_CURSOR`). Requests without a prefix hash exactly as before, so their existing cursors keep working. A cursor returned by a prefixed read can no longer resume that read after upgrading, so restart it. (https://github.com/authzed/spicedb/issues/3565)
+ - Validation: `ValidateSubjectID` now rejects malformed subject IDs, such as one containing a space. The subject ID pattern has a top-level alternation for the public wildcard, and the standalone validation regex was compiled as `^%s$` without a group, so it only anchored the start and accepted any ID that began with an allowed character, even though the tuple parser rejects the same value. The regex now anchors the whole pattern. (https://github.com/authzed/spicedb/issues/3481)
+ - Postgres: Watch no longer delivers transactions again and again, with checkpoints going back, when a short transaction starts after a long one and commits before it. Each poll now starts from the snapshots already seen, combined, instead of the snapshot of the last transaction it read. (https://github.com/authzed/spicedb/issues/3531)
  
- ### Fixed
-+- Schema compiler: composable schema `import` paths now use slash-separated `fs.FS` path operations (`path.Join` and `path.Dir`) instead of OS-specific `filepath` separators, fixing `readfile ...: invalid argument` failures when compiling schemas with subdirectory imports on Windows. (https://github.com/authzed/spicedb/issues/3525)
- - Schema: this fix applies to the single-store schema (`--experimental-schema-mode` set to `read-new-write-both` or `read-new-write-new`). An `at_least_as_fresh` request with a ZedToken from a write no longer reads the whole stored schema at each step of the dispatch tree. A ZedToken from a write had no schema hash. When the token was newer than the optimized revision, the request did not use the schema cache. Each such request read the schema once for each dispatch step, so its cost increased with the schema size and the dispatch fan-out. `WriteRelationships` and `DeleteRelationships` now return ZedTokens with the schema hash. Some tokens have no schema hash, such as tokens from earlier versions. For these tokens, SpiceDB now uses a revision that is at least as fresh as the token and has a known schema hash. This is the newest revision that the server observed from its revision lookups and writes, or the head revision if the token is newer. The legacy schema modes do not change.
- - Container images: `grpc_health_probe` is updated to v0.4.63, built with Go 1.27.4, which fixes CVE-2026-97054 in `net/http`'s `MaxBytesReader` for HTTP/1 servers. v0.4.61 was built with Go 1.27.3. The `spicedb` binary is not affected.
- - CockroachDB: a long-lived Watch no longer fails with `maximum changes byte size of N exceeded; adjust --datastore-watch-change-buffer-maximum-size accordingly` once the changes it has carried over its lifetime add up to more than `--datastore-watch-change-buffer-maximum-size`. The Watch change buffer added each change's size to its running total but never subtracted it once the change was sent, so the limit capped everything a stream had ever carried rather than what it was holding. CockroachDB keeps one buffer for the whole stream, and the flag has defaulted to 15% of available memory since v1.49.0, so every long-lived Watch on CockroachDB eventually failed under the default configuration; setting the flag to `0` was the workaround. Sent changes are now subtracted. Changing the same caveat twice at one revision, or touching or deleting the same relationship twice at one revision, no longer counts it twice. (https://github.com/authzed/spicedb/pull/3501)
 ```
 
-**File**: `pkg/schemadsl/compiler/importer.go` (modified, +13/-5)
+**File**: `internal/services/v1/hash.go` (modified, +11/-2)
 ```diff
-@@ -3,6 +3,7 @@ package compiler
- import (
- 	"fmt"
- 	"io/fs"
-+	"path"
- 	"path/filepath"
- 	"strings"
+@@ -46,15 +46,24 @@ func computeReadRelationshipsRequestHash(req *v1.ReadRelationshipsRequest) (stri
+ 		srf = osf.OptionalRelation.Relation
+ 	}
  
-@@ -32,19 +33,26 @@ func importFile(fsys fs.FS, filePath string, toplevel *dslNode, mapper input.Pos
+-	return computeCallHash("v1.readrelationships", req.Consistency, map[string]any{
++	arguments := map[string]any{
+ 		"filter-resource-type": req.RelationshipFilter.ResourceType,
+ 		"filter-relation":      req.RelationshipFilter.OptionalRelation,
+ 		"filter-resource-id":   req.RelationshipFilter.OptionalResourceId,
+ 		"subject-type":         osf.SubjectType,
+ 		"subject-relation":     srf,
+ 		"subject-resource-id":  osf.OptionalSubjectId,
+ 		"limit":                req.OptionalLimit,
+-	})
++	}
++
++	// The resource ID prefix is only contributed to the hash when set, so that
++	// requests without a prefix keep producing exactly the same hash (and
++	// therefore the same cursor tokens) as before the prefix was hashed.
++	if prefix := req.RelationshipFilter.OptionalResourceIdPrefix; prefix != "" {
++		arguments["filter-resource-id-prefix"] = prefix
++	}
++
++	return computeCallHash("v1.readrelationships", req.Consistency, arguments)
  }
  
- // Take a filepath and ensure that it's local to the current context.
--func validateFilepath(path string, toplevel *dslNode, mapper input.PositionMapper) error {
-+func validateFilepath(importPath string, toplevel *dslNode, mapper input.PositionMapper) error {
- 	nodeSource, _ := toplevel.GetString(dslshape.NodePredicateSource)
--	if strings.Contains(path, "..") {
--		errMsg := fmt.Errorf("import path %q contains '..'; paths must stay within their directory", path)
-+	if strings.Contains(importPath, "..") {
-+		errMsg := fmt.Errorf("import path %q contains '..'; paths must stay within their directory", importPath)
-+		return toContextError(errMsg.Error(), nodeSource, toplevel, mapper)
-+	}
-+	// Import paths are resolved against an fs.FS, which requires slash-separated
-+	// relative paths without backslashes on every OS.
-+	if strings.Contains(importPath, "\\") {
-+		errMsg := fmt.Errorf("import path %q must use forward slashes ('/')", importPath)
- 		return toContextError(errMsg.Error(), nodeSource, toplevel, mapper)
- 	}
- 	// NOTE: This is slightly overly restrictive; it should theoretically be possible
- 	// to take a given filepath and figure out whether it's local to the context where
- 	// the compiler is being invoked, rather than whether it's local to the source
- 	// folder of the current context. The assumption is that that won't matter
- 	// right now, and we can fix it if we need to.
--	if !filepath.IsLocal(path) {
--		errMsg := fmt.Errorf("import path %q is outside the directory where the root schema is defined", path)
-+	cleaned := path.Clean(importPath)
-+	if !fs.ValidPath(cleaned) || !filepath.IsLocal(importPath) {
-+		errMsg := fmt.Errorf("import path %q is outside the directory where the root schema is defined", importPath)
- 		return toContextError(errMsg.Error(), nodeSource, toplevel, mapper)
- 	}
- 	return nil
+ // computeDeleteRelationshipsRequestHash computes the hash baked into a
 ```
 
-**File**: `pkg/schemadsl/compiler/importer_test.go` (modified, +44/-2)
+**File**: `internal/services/v1/hash_test.go` (modified, +76/-0)
 ```diff
-@@ -6,7 +6,6 @@ import (
- 	"io/fs"
- 	"os"
- 	"path"
--	"path/filepath"
- 	"testing"
- 
- 	"github.com/stretchr/testify/assert"
-@@ -95,7 +94,7 @@ func TestImporter(t *testing.T) {
- 			}
- 		})
- 		t.Run("fs/"+test.name, func(t *testing.T) {
--			fsys, err := fs.Sub(testFS, filepath.Join("importer-test", test.folder))
-+			fsys, err := fs.Sub(testFS, path.Join("importer-test", test.folder))
- 			require.NoError(t, err)
- 
- 			inputSchema := test.input()
-@@ -200,3 +199,46 @@ func TestMissingImportErrorContainsSourceFile(t *testing.T) {
- 	t.Log(contextErr.Error())
- 	require.Equal(t, "parse error in `root.zed`, line 5, column 1: failed to read import \"doesnotexist.zed\": open doesnotexist.zed: no such file or directory", contextErr.Error())
+@@ -267,6 +267,82 @@ func TestReadRelationshipsHashStability(t *testing.T) {
+ 	}
  }
+ 
++// TestReadRelationshipsHashIncludesResourceIDPrefix verifies that a
++// ReadRelationships cursor hash covers optional_resource_id_prefix, so reusing a
++// cursor after the prefix changes is rejected rather than silently skipping the
++// rows that sort before the old cursor position. Requests without a prefix must
++// keep hashing exactly as they did before the prefix was hashed, so cursors
++// already handed out for them stay valid.
++func TestReadRelationshipsHashIncludesResourceIDPrefix(t *testing.T) {
++	require := require.New(t)
 +
-+type strictValidPathFS struct {
-+	inner    fs.FS
-+	readKeys []string
-+}
-+
-+func (s *strictValidPathFS) Open(name string) (fs.File, error) {
-+	if !fs.ValidPath(name) {
-+		return nil, &fs.PathError{Op: "open", Path: name, Err: fs.ErrInvalid}
++	hashForPrefix := func(prefix string) string {
++		hash, err := computeReadRelationshipsRequestHash(&v1.ReadRelationshipsRequest{
++			RelationshipFilter: &v1.RelationshipFilter{
++				ResourceType:             "org",
++				OptionalResourceIdPrefix: prefix,
++			},
++			OptionalLimit: 5,
++		})
++		require.NoError(err)
++		return hash
 +	}
-+	s.readKeys = append(s.readKeys, name)
-+	return s.inner.Open(name)
++
++	noPrefixHash := hashForPrefix("")
++	require.Equal("ba54dbaa96caee24", noPrefixHash, "a prefix-free request must hash as it did before the prefix was hashed")
++
++	org1Hash := hashForPrefix("org1")
++	org2Hash := hashForPrefix("org2")
++
++	require.NotEqual(noPrefixHash, org1Hash, "adding a prefix must change the hash")
++	require.NotEqual(noPrefixHash, org2Hash, "adding a prefix must change the hash")
++	require.NotEqual(org1Hash, org2Hash, "changing the prefix must change the hash")
 +}
 +
-+func TestNestedSubdirectoryImportsUseSlashSeparatedFSPaths(t *testing.T) {
-+	fsys, err := fs.Sub(testFS, "importer-test/nested-local-with-hop")
-+	require.NoError(t, err)
++// TestReadRelationshipsCursorRejectsChangedResourceIDPrefix verifies that a cursor
++// minted for one optional_resource_id_prefix does not decode once that prefix is
++// changed, added or removed.
++func TestReadRelationshipsCursorRejectsChangedResourceIDPrefix(t *testing.T) {
++	require := require.New(t)
 +
-+	strictFS := &strictValidPathFS{inner: fsys}
-+	schema := "use import\nimport \"./transitive/transitive.zed\"\ndefinition root {}\n"
++	hashForPrefix := func(prefix string) string {
++		hash, err := computeReadRelationshipsRequestHash(&v1.ReadRelationshipsRequest{
++			RelationshipFilter: &v1.RelationshipFilter{
++				ResourceType:             "org",
++				OptionalResourceIdPrefix: prefix,
++			},
++			OptionalLimit: 5,
++		})
++		require.NoError(err)
++		return hash
++	}
 +
-+	compiled, err := compiler.Compile(compiler.InputSchema{
-+		Source:       input.Source("nested.zed"),
-+		SchemaString: schema,
-+	}, compiler.AllowUnprefixedObjectType(), compiler.SourceFS(strictFS))
-+	require.NoError(t, err)
-+	require.NotNil(t, compiled)
-+	require.Equal(t, []string{
-+		"transitive/transitive.zed",
-+		"transitive/user/user.zed",
-+	}, strictFS.readKeys)
++	org2Hash := hashForPrefix("org2")
++	org1Hash := hashForPrefix("org1")
++	noPrefixHash := hashForPrefix("")
++
++	dispatchCursor := &dispatchv1.Cursor{DispatchVersion: 1, Sections: []string{"org:org2#member@user:alice"}}
++	rev := revisions.NewForTransactionID(1)
++
++	org2Cursor, err := cursor.EncodeFromDispatchCursor(dispatchCursor, org2Hash, rev, datalayer.NoSchemaHashInTransaction, nil)
++	require.NoError(err)
++
++	_, _, err = cursor.DecodeToDispatchCursor(org2Cursor, org2Hash)
++	require.NoError(err, "a cursor must decode under the prefix it was minted for")
++
++	_, _, err = cursor.DecodeToDispatchCursor(org2Cursor, org1Hash)
++	require.Error(err, "a cursor must be rejected when the prefix changes")
++
++	_, _, err = cursor.DecodeToDispatchCursor(org2Cursor, noPrefixHash)
++	require.Error(err, "a cursor must be rejected when the prefix is removed")
++
++	noPrefixCursor, err := cursor.EncodeFromDispatchCursor(dispatchCursor, noPrefixHash, rev, datalayer.NoSchemaHashInTransaction, nil)
++	require.NoError(err)
++
++	_, _, err = cursor.DecodeToDispatchCursor(noPrefixCursor, org2Hash)
++	require.Error(err, "a cursor must be rejected when a prefix is added")
 +}
 +
-+func TestBackslashImportPathCausesError(t *testing.T) {
-+	fsys, err := fs.Sub(testFS, "importer-test/nested-local")
-+	require.NoError(t, err)
-+
-+	_, err = compiler.Compile(compiler.InputSchema{
-+		Source:       input.Source("nested.zed"),
-+		SchemaString: "use import\nimport \"user\\\\user.zed\"\n",
-+	}, compiler.AllowUnprefixedObjectType(), compiler.SourceFS(fsys))
-+	require.ErrorContains(t, err, "must use forward slashes")
-+}
+ func TestLRHashStability(t *testing.T) {
+ 	tcs := []struct {
+ 		name         string
 ```
 
-**File**: `pkg/schemadsl/compiler/translator.go` (modified, +3/-3)
+---
+
+### Incident Patch 3: `b885dfc6` (2026-11-26)
+**Commit Message**: fix(postgres): stop Watch delivering transactions again when a short write commits during a longer one
+
+After each poll, Watch replaced its cursor with the snapshot of the last
+transaction read. When a poll reads only a long transaction L, L's start
+snapshot does not see a shorter transaction S that started after L and was
+delivered by an earlier poll, so the next poll returned S again, then L
+again, until a transaction that started after L committed.
+
+The next cursor is now the union of the current cursor and the snapshots of
+the transactions just read: a transaction is complete if either snapshot
+sees it complete.
+
+Fixes #3531
+
+**File**: `internal/datastore/postgres/postgres_shared_test.go` (modified, +79/-0)
 ```diff
-@@ -6,7 +6,7 @@ import (
- 	"errors"
- 	"fmt"
- 	"io/fs"
--	"path/filepath"
-+	"path"
- 	"strings"
+@@ -207,6 +207,18 @@ func testPostgresDatastore(t *testing.T, config postgresTestConfig) {
+ 				WithRevisionHeartbeat(false),
+ 			))
  
- 	"buf.build/go/protovalidate"
-@@ -880,9 +880,9 @@ func (itctx *importResolutionContext) translateImports(root *dslNode, locallyVis
- 			if itctx.sourceFS == nil {
- 				return errors.New("import statement found but no source filesystem was configured for compilation")
- 			}
--			filePath := filepath.Join(itctx.sourcePrefix, importPath)
-+			filePath := path.Join(itctx.sourcePrefix, importPath)
++			t.Run("LongTransactionWatch", createDatastoreTest(
++				b,
++				LongTransactionWatchTest,
++				RevisionQuantization(0),
++				GCWindow(1*time.Millisecond),
++				GCInterval(disableBackgroundGC),
++				WatchBufferLength(50),
++				MigrationPhase(config.migrationPhase),
++				// A heartbeat starts after the long transaction commits and ends the loop.
++				WithRevisionHeartbeat(false),
++			))
++
+ 			t.Run("OverlappingRevisionWatch", createDatastoreTest(
+ 				b,
+ 				OverlappingRevisionWatchTest,
+@@ -1409,6 +1421,73 @@ func ConcurrentRevisionWatchTest(t *testing.T, ds datastore.Datastore) {
+ 	}, 2*time.Second, 5*time.Millisecond)
+ }
  
--			newSourcePrefix := filepath.Dir(filePath)
-+			newSourcePrefix := path.Dir(filePath)
++// LongTransactionWatchTest checks that Watch delivers each transaction once when a shorter
++// transaction starts after a longer one, commits first, and is delivered before the longer one
++// commits.
++func LongTransactionWatchTest(t *testing.T, ds datastore.Datastore) {
++	require := require.New(t)
++
++	ctx, cancel := context.WithCancel(t.Context())
++	defer cancel()
++
++	rev, err := ds.ReadWriteTx(ctx, func(ctx context.Context, rwt datastore.ReadWriteTransaction) error {
++		return rwt.LegacyWriteNamespaces(ctx, namespace.Namespace(
++			"resource",
++			namespace.MustRelation("reader", nil),
++		), namespace.Namespace("user"))
++	})
++	require.NoError(err)
++
++	changes, errs := ds.Watch(ctx, rev, datastore.WatchJustRelationships())
++
++	// The long transaction takes its transaction ID, then waits until the short one is delivered.
++	longStarted := make(chan struct{})
++	shortDelivered := make(chan struct{})
++	g := errgroup.Group{}
++	g.Go(func() error {
++		_, err := ds.ReadWriteTx(ctx, func(ctx context.Context, rwt datastore.ReadWriteTransaction) error {
++			close(longStarted)
++			<-shortDelivered
++			return rwt.WriteRelationships(ctx, []tuple.RelationshipUpdate{
++				tuple.Touch(tuple.MustParse("resource:long#reader@user:1")),
++			})
++		}, options.WithDisableRetries(true))
++		return err
++	})
++
++	<-longStarted
++	_, err = ds.ReadWriteTx(ctx, func(ctx context.Context, rwt datastore.ReadWriteTransaction) error {
++		return rwt.WriteRelationships(ctx, []tuple.RelationshipUpdate{
++			tuple.Touch(tuple.MustParse("resource:short#reader@user:1")),
++		})
++	}, options.WithDisableRetries(true))
++	require.NoError(err)
++
++	// Count deliveries per resource until the watch has been quiet for a while.
++	delivered := map[string]int{}
++	for {
++		select {
++		case change, ok := <-changes:
++			if !ok {
++				require.Fail("watch closed", "%v", <-errs)
++			}
++			for _, update := range change.RelationshipChanges {
++				resourceID := update.Relationship.Resource.ObjectID
++				delivered[resourceID]++
++				// Stop at the first repeat: without a later write, the repeats never end.
++				require.Equal(1, delivered[resourceID], "%s delivered again", resourceID)
++				if resourceID == "short" {
++					close(shortDelivered)
++					require.NoError(g.Wait())
++				}
++			}
++		case <-time.After(1 * time.Second):
++			require.Equal(map[string]int{"short": 1, "long": 1}, delivered)
++			return
++		}
++	}
++}
++
+ func OverlappingRevisionWatchTest(t *testing.T, ds datastore.Datastore) {
+ 	require := require.New(t)
  
- 			currentLocallyVisitedFiles := locallyVisitedFiles.Copy()
+```
+
+**File**: `internal/datastore/postgres/snapshot.go` (modified, +21/-0)
+```diff
+@@ -273,6 +273,27 @@ func (s pgSnapshot) markComplete(txid uint64) pgSnapshot {
+ 	return newSnapshot
+ }
  
++// union returns a snapshot that sees a transaction as complete when either s or other does.
++// Only a transaction in progress in both stays in progress.
++func (s pgSnapshot) union(other pgSnapshot) pgSnapshot {
++	// A transaction below the new xmax that neither snapshot sees is in the xip list of one
++	// of them, so looking at both xip lists is enough.
++	var xipList []uint64
++	for _, txid := range slices.Concat(s.xipList, other.xipList) {
++		if !s.txVisible(txid) && !other.txVisible(txid) {
++			xipList = append(xipList, txid)
++		}
++	}
++	slices.Sort(xipList)
++	xipList = slices.Compact(xipList)
++
++	xmax := max(s.xmax, other.xmax)
++	if len(xipList) == 0 {
++		return pgSnapshot{xmin: xmax, xmax: xmax}
++	}
++	return pgSnapshot{xmin: xipList[0], xmax: xmax, xipList: xipList}
++}
++
+ // markInProgress will create a new snapshot where the specified transaction will be marked as
+ // in-progress and therefore invisible. For example, if the specified xmin falls between two
+ // values in the xip list, it will be inserted in order.
+```
+
+**File**: `internal/datastore/postgres/snapshot_test.go` (modified, +25/-0)
+```diff
+@@ -255,6 +255,31 @@ func TestMarkInProgress(t *testing.T) {
+ 	}
+ }
+ 
++func TestUnion(t *testing.T) {
++	testCases := []struct {
++		lhs      pgSnapshot
++		rhs      pgSnapshot
++		expected pgSnapshot
++	}{
++		{snap(5, 5), snap(5, 5), snap(5, 5)},
++		{snap(5, 5), snap(7, 7), snap(7, 7)},
++		{snap(5, 8, 5, 7), snap(5, 8, 5, 6), snap(5, 8, 5)},
++		{snap(5, 8, 6), snap(4, 6, 4), snap(6, 8, 6)},
++		{snap(5, 8, 6), snap(4, 10, 4, 6, 9), snap(6, 10, 6, 9)},
++		// A long transaction 6 read after a shorter one 7 that started after it: the
++		// cursor keeps 7, and learns that 6 is complete.
++		{snap(6, 8, 6), snap(7, 7), snap(8, 8)},
++	}
++
++	for _, tc := range testCases {
++		t.Run(fmt.Sprintf("%s|%s=>%s", tc.lhs, tc.rhs, tc.expected), func(t *testing.T) {
++			require := require.New(t)
++			require.Equal(tc.expected, tc.lhs.union(tc.rhs))
++			require.Equal(tc.expected, tc.rhs.union(tc.lhs))
++		})
++	}
++}
++
+ func snap(xmin, xmax uint64, xips ...uint64) pgSnapshot {
+ 	return pgSnapshot{
+ 		xmin, xmax, xips,
+```
+
+**File**: `internal/datastore/postgres/watch.go` (modified, +15/-11)
+```diff
+@@ -172,18 +172,22 @@ func (pgd *pgDatastore) Watch(
+ 					}
+ 				}
+ 
+-				// In order to make progress, we need to ensure that any seen transactions here are
+-				// marked as done in the revision given back to Postgres on the next iteration. We pick
+-				// the *last* transaction to start, as it should encompass all completed transactions
+-				// except those running concurrently, which is handled by calling markComplete on the other
+-				// transactions.
+-				currentTxn = newTxns[len(newTxns)-1]
++				// The next poll starts from a snapshot that sees every transaction seen so far.
++				// - It keeps what the current snapshot sees. The snapshot of a transaction read in
++				//   this poll does not see a shorter transaction that started after it, even when
++				//   an earlier poll delivered it: starting from there delivers it again.
++				// - It adds what each transaction read in this poll sees, itself included. Those
++				//   transactions had committed before this poll, so this poll or an earlier one
++				//   delivered them.
++				lastTxn := newTxns[len(newTxns)-1]
++				seen := currentTxn.snapshot
+ 				for _, newTx := range newTxns {
+-					currentTxn = postgresRevision{
+-						snapshot:                      currentTxn.snapshot.markComplete(newTx.optionalTxID.Uint64),
+-						optionalTxID:                  currentTxn.optionalTxID,
+-						optionalInexactNanosTimestamp: currentTxn.optionalInexactNanosTimestamp,
+-					}
++					seen = seen.union(newTx.snapshot)
++				}
++				currentTxn = postgresRevision{
++					snapshot:                      seen,
++					optionalTxID:                  lastTxn.optionalTxID,
++					optionalInexactNanosTimestamp: lastTxn.optionalInexactNanosTimestamp,
+ 				}
+ 
+ 				// If checkpoints were requested, output a checkpoint. While the Postgres datastore does not
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3567** (2026-12-10): fix(v1): include optional resource ID prefix in ReadRelationships cursor hash (@khaledmoayad)
+- **PR #3566** (2026-12-08): fix(crdb): stop forcing subject-relation index for resource ID filters (@ivanauth)
+- **PR #3559** (2026-12-07): feat(datastore): record query errors dropped after the consumer stops on the span (@adhikbuilds)
+- **PR #3555** (2026-12-08): fix(datastore): reject out-of-range HLC logical clocks instead of corrupting or leaking (@Yogeshwaran-Projects)
 - **PR #3551** (2026-12-02): chore: make release check failures more legible (@tstirrat15)
 - **PR #3550** (2026-12-02): chore: use fake for release test (@tstirrat15)
-- **PR #3549** (2026-12-02): chore: fix timing flake (@tstirrat15)
-- **PR #3548** (2026-12-02): chore: fix test flake (@tstirrat15)
-- **PR #3544** (2026-12-01): test: deflake TestGenerateVariantWithMutationKindWeight (@ostafen)
-- **PR #3541** (2026-12-01): fix(cmd): treat a stop before Serve as a clean gRPC shutdown (@nikolauspschuetz)
 
 ---
 
@@ -1632,13 +1839,13 @@ Signed-off-by: Ömer <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. datastore): do not yield after consumer stops in QueryRelationships
+## X. v1): always hash optional resource ID prefix in ReadRelationships cursor
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a9eb7c35`: datastore): do not yield after consumer stops in QueryRelationships. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6aacfc9e`: v1): always hash optional resource ID prefix in ReadRelationships cursor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1646,17 +1853,17 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Postgres, CockroachDB and MySQL: `ReadRelationships` no longer crashes the server with `range function continued iteration after function for loop body returned false` when a client disconnects (or `optional_limit` is reached) and the still-running query then fails, for example on `statement_timeout`. The shared relationship iterator passed the query error to its consumer after the consumer had already stopped reading. (https://github.com/authzed/spicedb/issues/3520)
+- ReadRelationships: a cursor is now tied to the request's `optional_resource_id_prefix`, the same way `DeleteRelationships` already ties its cursor. Changing, adding or removing the prefix while reusing a cursor used to apply the new filter and resume strictly after the old position, silently skipping every matching row at or before it, and the stream could end with no results and no error. The reused cursor is now rejected with `InvalidArgument` (`ERROR_REASON_INVALID_CURSOR`). Because the hash always covers the prefix, even when it is unset, every ReadRelationships cursor returned before upgrading is rejected after upgrading, so restart those reads. (https://github.com/authzed/spicedb/issues/3565)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- ReadRelationships: a cursor is now tied to the request's `optional_resource_id_prefix`, the same way `DeleteRelationships` already ties its cursor. Changing, adding or removing the prefix while reusing a cursor used to apply the new filter and resume strictly after the old position, silently skipping every matching row at or before it, and the stream could end with no results and no error. The reused cursor is now rejected with `InvalidArgument` (`ERROR_REASON_INVALID_CURSOR`). Requests without a prefix hash exactly as before, so their existing cursors keep working. A cursor returned by a prefixed read can no longer resume that read after upgrading, so restart it. (https://github.com/authzed/spicedb/issues/3565)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a9eb7c35` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6aacfc9e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

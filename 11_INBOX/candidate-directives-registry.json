@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T08:42:37.756Z",
+  "last_updated": "2026-12-11T08:59:37.966Z",
   "directives": [
     {
       "id": "CD-001",
@@ -133583,6 +133583,101 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9228D5-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-6UJA",
+      "directive_title": "drop test-only PartialEq and Debug on PrinterKind",
+      "source_repo": "o2sh/onefetch",
+      "source_commit": "d1043280",
+      "staged_file": "11_INBOX/candidate-directives/CD-6UJA-drop-test-only-partialeq-and-debug-on-printerkind.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-6Z6F",
+      "directive_title": "always hash optional resource ID prefix in ReadRelationships cursor",
+      "source_repo": "authzed/spicedb",
+      "source_commit": "6aacfc9e",
+      "staged_file": "11_INBOX/candidate-directives/CD-6Z6F-always-hash-optional-resource-id-prefix-in-readrelationships-cursor.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-73TF",
+      "directive_title": "delete completed uploads when another upload fails",
+      "source_repo": "pixeltable/pixeltable",
+      "source_commit": "ed807f49",
+      "staged_file": "11_INBOX/candidate-directives/CD-73TF-delete-completed-uploads-when-another-upload-fails.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-8OTM",
+      "directive_title": "printer): drop test-only PartialEq and Debug on PrinterKind",
+      "source_repo": "o2sh-onefetch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8OTM-printer-drop-test-only-partialeq-and-debug-on-printerkind.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-B1E5ED",
+      "directive_title": "DiT Euler ODE Extrapolation Instability at Step Boundaries (BUG-EMA-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-canberkkkkkk-ema-lightning",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B1E5ED-dit-euler-ode-extrapolation-instability-.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-REV-753423",
+      "directive_title": "Agglutinative Word Boundary De-synchronization in Duration Aligner (BUG-EMA-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-canberkkkkkk-ema-lightning",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-753423-agglutinative-word-boundary-de-synchroni.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-8Q1I",
+      "directive_title": "Decoupled Frame-Rate Upsampling Invariant in Flow-Matching Neural Vocoders",
+      "source_repo": "hf-canberkkkkkk-ema-lightning-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8Q1I-decoupled-frame-rate-upsampling-invariant-in-flow-matching-neural-vocoders.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-8Q1J",
+      "directive_title": "Zero-Copy Dynamic Batching via Playhead Queue Drain",
+      "source_repo": "hf-canberkkkkkk-ema-lightning-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8Q1J-zero-copy-dynamic-batching-via-playhead-queue-drain.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8SBR",
+      "directive_title": "v1): always hash optional resource ID prefix in ReadRelationships cursor",
+      "source_repo": "authzed-spicedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8SBR-v1-always-hash-optional-resource-id-prefix-in-readrelationships-cursor.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
     }
   ]
 }

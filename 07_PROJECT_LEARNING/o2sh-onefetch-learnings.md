@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source**: github ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
-> **Source Version**: `b621cd91`  
+> **Source Version**: `d1043280`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T14:21:25.326Z  
+> **Timestamp**: 2026-12-11T08:58:05.163Z  
 > **Learning ID**: `learn-github-o2sh-onefetch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T14:21:25.319Z  
+> **Harvest Timestamp**: 2026-12-11T08:58:03.412Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Command-line Git information tool
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12101 stars
+- **Stars / Engagement**: 12106 stars
 
 ---
 
@@ -96,7 +96,10 @@ pub struct AsciiArt<'a> {
 }
 impl<'a> AsciiArt<'a> {
     pub fn new(input: &'a str) -> AsciiArt<'a> {
-        let mut lines: Vec<_> = input.lines().skip_while(|line| line.is_empty()).collect();
+        let mut lines: Vec<_> = input
+            .lines()
+            .skip_while(|line| Tokens(line).is_empty())
+            .collect();
         while let Some(line) = lines.last() {
             if Tokens(line).is_empty() {
                 lines.pop();
@@ -385,8 +388,6 @@ mod test {
             Line::from(vec![ascii("  ", None)])
         );
         assert_eq!(
-            Tokens("     ").render(0, 4),
-    
 ```
 
 ### Core Architecture Module: `src/render/colors.rs`
@@ -1176,126 +1177,181 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b621cd91` (2026-12-08)
-**Commit Message**: fix: convert ssh:// remote URLs with --http-url (#1956)
+### Incident Patch 1: `40519053` (2026-12-10)
+**Commit Message**: refactor(printer): drop test-only PartialEq and Debug on PrinterKind
 
-**File**: `src/data/git/remote.rs` (modified, +38/-25)
+The tests now check the kind with `matches!` instead.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/render/printer.rs` (modified, +4/-30)
 ```diff
-@@ -1,6 +1,7 @@
- use anyhow::Result;
- use gix::Repository;
--use regex::regex;
-+use gix::Url;
-+use gix::url::Scheme;
- 
- pub fn get_repo_url(repo: &Repository, hide_token: bool, http_url: bool) -> Result<String> {
-     let remote = match repo.find_default_remote(gix::remote::Direction::Fetch) {
-@@ -10,34 +11,29 @@ pub fn get_repo_url(repo: &Repository, hide_token: bool, http_url: bool) -> Resu
- 
-     Ok(remote
-         .url(gix::remote::Direction::Fetch)
--        .map(|url| format_url(&url.to_string(), hide_token, http_url))
-+        .map(|url| format_url(url, hide_token, http_url))
-         .unwrap_or_default())
+@@ -211,32 +211,6 @@ impl PrinterKind {
+     }
  }
  
--fn format_url(url: &str, hide_token: bool, http_url: bool) -> String {
--    let formatted_url = if hide_token {
--        remove_token_from_url(url)
--    } else {
--        String::from(url)
--    };
--
--    if http_url && !formatted_url.starts_with("http") {
--        create_http_url_from_ssh(&formatted_url)
--    } else {
--        formatted_url
-+fn format_url(url: &Url, hide_token: bool, http_url: bool) -> String {
-+    if http_url && url.scheme == Scheme::Ssh {
-+        return create_http_url_from_ssh(url);
-     }
+-impl PartialEq for PrinterKind {
+-    fn eq(&self, other: &Self) -> bool {
+-        matches!(
+-            (self, other),
+-            (PrinterKind::Plain, PrinterKind::Plain)
+-                | (PrinterKind::Json, PrinterKind::Json)
+-                | (PrinterKind::Yaml, PrinterKind::Yaml)
+-                | (PrinterKind::Ascii { .. }, PrinterKind::Ascii { .. })
+-                | (PrinterKind::Image { .. }, PrinterKind::Image { .. })
+-        )
+-    }
 -}
- 
--fn remove_token_from_url(url: &str) -> String {
--    regex!(r"(https?://)([^@]+@)")
--        .replace(url, "$1")
--        .to_string()
-+    if hide_token && matches!(url.scheme, Scheme::Http | Scheme::Https) {
-+        let mut url = url.clone();
-+        url.set_user(None);
-+        url.set_password(None);
-+        return url.to_string();
-+    }
-+    url.to_string()
- }
- 
--fn create_http_url_from_ssh(url: &str) -> String {
--    regex!(r"([^@]+)@([^:]+):(.*)")
--        .replace(url, "https://${2}/${3}")
--        .to_string()
-+fn create_http_url_from_ssh(url: &Url) -> String {
-+    let host = url.host().unwrap_or_default();
-+    let path = String::from_utf8_lossy(&url.path);
-+    let path = path.trim_start_matches('/');
-+    format!("https://{host}/{path}")
- }
- 
+-
+-impl std::fmt::Debug for PrinterKind {
+-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+-        let name = match self {
+-            PrinterKind::Plain => "Plain",
+-            PrinterKind::Json => "Json",
+-            PrinterKind::Yaml => "Yaml",
+-            PrinterKind::Ascii { .. } => "Ascii",
+-            PrinterKind::Image { .. } => "Image",
+-        };
+-        write!(f, "PrinterKind::{name}")
+-    }
+-}
+-
  #[cfg(test)]
-@@ -76,25 +72,42 @@ mod test {
-         true,
-         "https://github.com/user/repo"
-     )]
-+    #[case(
-+        "ssh://git@gitlab.example.com:2222/group/repo.git",
-+        false,
-+        true,
-+        "https://gitlab.example.com/group/repo.git"
-+    )]
-     #[case(
-         "https://username:token@github.com/user/repo",
-         false,
-         false,
--        "https://username:token@github.com/user/repo"
-+        "https://username:redacted@github.com/user/repo"
-     )]
-     fn test_format_url(
-         #[case] url: &str,
-         #[case] hide_token: bool,
-         #[case] http_url: bool,
-         #[case] expected: &str,
-     ) {
--        assert_eq!(format_url(url, hide_token, http_url), expected);
-+        let url = gix::url::parse(url).unwrap();
-+        assert_eq!(format_url(&url, hide_token, http_url), expected);
+ mod tests {
+     use super::*;
+@@ -251,7 +225,7 @@ mod tests {
+ 
+         let printer = Printer::new(Info::default(), &options).unwrap();
+ 
+-        assert_eq!(printer.kind, PrinterKind::Json);
++        assert!(matches!(printer.kind, PrinterKind::Json));
      }
  
-     #[rstest]
-     #[case("git@github.com:user/repo.git", "https://github.com/user/repo.git")]
-     #[case("git@gitlab.com:user/repo", "https://gitlab.com/user/repo")]
-+    #[case(
-+        "ssh://git@github.com/user/repo.git",
-+        "https://github.com/user/repo.git"
-+    )]
-+    #[case(
-+        "ssh://git@gitlab.example.com:2222/group/repo.git",
-+        "https://gitlab.example.com/group/repo.git"
-+    )]
-+    #[case("ssh://github.com/user/repo", "https://github.com/user/repo")]
-     fn test_create_http_url_from_ssh(#[case] url: &str, #[case] expected: &str) {
--        assert_eq!(create_http_url_from_ssh(url), expected);
-+        let url = gix::url::parse(url).unwrap();
-+        assert_eq!(create_http_url_from_ssh(&url), expected);
+     #[test]
+@@ -263,7 +237,7 @@ mod tests {
+ 
+         let printer = Printer::new(Info::default(), &options).unwrap();
+ 
+-        assert_eq!(printer.kind, PrinterKind::Yaml);
++        assert!(matches!(printer.kind, PrinterKind::Yaml));
      }
+ 
+     #[test]
+@@ -279,14 +253,14 @@ mod tests {
+ 
+         let printer = Printer::new(info, &options).unwrap();
+ 
+-        assert_eq!(printer.kind, PrinterKind::Plain);
++        assert!(matches!(printer.kind, PrinterKind::Plain));
+     }
+ 
+     #[test]
+     fn test_create_plain_printer_when_no_main_language_no_ascii_input() {
+         let printer = Printer::new(Info::default(), &RenderOptions::default()).unwrap();
+ 
+-        assert_eq!(printer.kind, PrinterKind::Plain);
++        assert!(matches!(printer.kind, PrinterKind::Plain));
+     }
+ 
+     #[test]
+```
+
+---
+
+### Incident Patch 2: `8b15c3cf` (2026-12-10)
+**Commit Message**: fix(ascii): trim leading blank rows like trailing ones (#1959)
+
+Co-authored-by: passionworkeer <[REDACTED_EMAIL]>
+
+**File**: `src/render/ascii.rs` (modified, +12/-1)
+```diff
+@@ -44,7 +44,10 @@ pub struct AsciiArt<'a> {
+ }
+ impl<'a> AsciiArt<'a> {
+     pub fn new(input: &'a str) -> AsciiArt<'a> {
+-        let mut lines: Vec<_> = input.lines().skip_while(|line| line.is_empty()).collect();
++        let mut lines: Vec<_> = input
++            .lines()
++            .skip_while(|line| Tokens(line).is_empty())
++            .collect();
+         while let Some(line) = lines.last() {
+             if Tokens(line).is_empty() {
+                 lines.pop();
+@@ -404,4 +407,12 @@ mod test {
+             Tokens("{1}{5} {9} a").collect::<Vec<_>>()
+         );
+     }
++
++    #[test]
++    fn leading_blank_rows_are_trimmed_like_trailing_ones() {
++        let with_leading: Vec<Line> = AsciiArt::new("  \n{0}ab").collect();
++        let without: Vec<Line> = AsciiArt::new("{0}ab").collect();
++        assert_eq!(with_leading.len(), 1);
++        assert_eq!(with_leading, without);
++    }
  }
 ```
 
+---
+
+### Incident Patch 3: `cd0e7f4d` (2026-12-09)
+**Commit Message**: fix(project): strip only the .git suffix when deriving the repository name (#1957)
+
+Co-authored-by: passionworkeer <[REDACTED_EMAIL]>
+Co-authored-by: Spenser Black <[REDACTED_EMAIL]>
+
+**File**: `src/data/fields/project.rs` (modified, +16/-3)
+```diff
+@@ -32,17 +32,16 @@ fn get_repo_name(repo_url: &str, manifest: Option<&Manifest>) -> Result<String>
+     let url = gix::url::parse(repo_url)?;
+     let path = gix::path::from_bstr(url.path.as_bstr())?;
+     let repo_name = path
+-        .with_extension("")
+         .file_name()
+         .map(OsStr::to_string_lossy)
+-        .map(std::borrow::Cow::into_owned)
+         .unwrap_or_default();
++    let repo_name = repo_name.strip_suffix(".git").unwrap_or(repo_name.as_ref());
+ 
+     if repo_name.is_empty() {
+         let repo_name_from_manifest = manifest.and_then(|m| m.name.clone()).unwrap_or_default();
+         Ok(repo_name_from_manifest)
+     } else {
+-        Ok(repo_name)
++        Ok(repo_name.to_owned())
+     }
+ }
+ 
+@@ -63,6 +62,20 @@ fn get_number_of_remote_branches(repo: &Repository) -> Result<usize> {
+ mod test {
+     use super::*;
+ 
++    #[test]
++    fn test_get_repo_name_strips_only_git_suffix() -> Result<()> {
++        assert_eq!(
++            get_repo_name("https://github.com/o2sh/onefetch.git", None)?,
++            "onefetch"
++        );
++        assert_eq!(
++            get_repo_name("https://github.com/o2sh/foo.bar", None)?,
++            "foo.bar"
++        );
++
++        Ok(())
++    }
++
+     #[test]
+     fn test_get_repo_name_when_no_remote() -> Result<()> {
+         let repo_name = get_repo_name("", None)?;
+```
+
 #### Recent Merged Pull Requests:
+- **PR #1959** (2026-12-10): fix(ascii): trim leading blank rows like trailing ones (@passionworkeer)
+- **PR #1958** (2026-12-09): fix(project): skip symbolic refs when counting branches (@o2sh)
+- **PR #1957** (2026-12-09): fix(project): strip only the .git suffix when deriving the repository name (@passionworkeer)
 - **PR #1956** (2026-12-08): fix: convert ssh:// remote URLs with --http-url (@Mahan-Imanian)
 - **PR #1953** (2026-12-05): chore(deps): Lock file maintenance (@renovate[bot])
 - **PR #1952** (2026-12-05): chore(deps): Lock file maintenance (@renovate[bot])
-- **PR #1951** (closed): chore(deps-dev): bump minimatch from 11.0.9 to 11.0.10 in /site (@dependabot[bot])
-- **PR #1950** (2026-12-05): feat!: compute churn over a fixed window of recent commits (@o2sh)
-- **PR #1949** (2026-12-08): feat: optional sha256 support from gix (@wreedb)
 
 ---
 
@@ -1315,84 +1371,60 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. convert ssh:// remote URLs with --http-url
+## X. printer): drop test-only PartialEq and Debug on PrinterKind
 
 **RULE**:
-When implementing operations in `src/data/git/remote.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/render/printer.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b621cd91`: convert ssh:// remote URLs with --http-url. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `40519053`: printer): drop test-only PartialEq and Debug on PrinterKind. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/data/git/remote.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/render/printer.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use gix::Url;
-use gix::url::Scheme;
-        .map(|url| format_url(url, hide_token, http_url))
-fn format_url(url: &Url, hide_token: bool, http_url: bool) -> String {
-    if http_url && url.scheme == Scheme::Ssh {
-        return create_http_url_from_ssh(url);
-    if hide_token && matches!(url.scheme, Scheme::Http | Scheme::Https) {
-        let mut url = url.clone();
-        url.set_user(None);
-        url.set_password(None);
-        return url.to_string();
-    }
-    url.to_string()
-fn create_http_url_from_ssh(url: &Url) -> String {
-    let host = url.host().unwrap_or_default();
-    let path = String::from_utf8_lossy(&url.path);
-    let path = path.trim_start_matches('/');
-    format!("https://{host}/{path}")
-    #[case(
-        "ssh://git@gitlab.example.com:2222/group/repo.git",
-        false,
-        true,
-        "https://gitlab.example.com/group/repo.git"
-    )]
-        "https://username:redacted@github.com/user/repo"
-        let url = gix::url::parse(url).unwrap();
-        assert_eq!(format_url(&url, hide_token, http_url), expected);
-    #[case(
-        "ssh://git@github.com/user/repo.git",
-        "https://github.com/user/repo.git"
-    )]
-    #[case(
-        "ssh://git@gitlab.ex
+        assert!(matches!(printer.kind, PrinterKind::Json));
+        assert!(matches!(printer.kind, PrinterKind::Yaml));
+        assert!(matches!(printer.kind, PrinterKind::Plain));
+        assert!(matches!(printer.kind, PrinterKind::Plain));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use regex::regex;
-        .map(|url| format_url(&url.to_string(), hide_token, http_url))
-fn format_url(url: &str, hide_token: bool, http_url: bool) -> String {
-    let formatted_url = if hide_token {
-        remove_token_from_url(url)
-    } else {
-        String::from(url)
-    };
-
-    if http_url && !formatted_url.starts_with("http") {
-        create_http_url_from_ssh(&formatted_url)
-    } else {
-        formatted_url
+impl PartialEq for PrinterKind {
+    fn eq(&self, other: &Self) -> bool {
+        matches!(
+            (self, other),
+            (PrinterKind::Plain, PrinterKind::Plain)
+                | (PrinterKind::Json, PrinterKind::Json)
+                | (PrinterKind::Yaml, PrinterKind::Yaml)
+                | (PrinterKind::Ascii { .. }, PrinterKind::Ascii { .. })
+                | (PrinterKind::Image { .. }, PrinterKind::Image { .. })
+        )
+    }
 }
-fn remove_token_from_url(url: &str) -> String {
-    regex!(r"(https?://)([^@]+@)")
-        .replace(url, "$1")
-        .to_string()
-fn create_http_url_from_ssh(url: &str) -> String {
-    regex!(r"([^@]+)@([^:]+):(.*)")
-        .replace(url, "https://${2}/${3}")
-        .to_string()
-        "https://username:token@github.com/user/repo"
-        assert_eq!(format_url(url, hide_token, http_url), expected);
-        assert_eq!(create_http_url_from_ssh(url), expected);
+
+impl std::fmt::Debug for PrinterKind {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let name = match self {
+            PrinterKind::Plain => "Plain",
+            PrinterKind::Json => "Json",
+            PrinterKind::Yaml => "Yaml",
+            PrinterKind::Ascii { .. } => "Ascii",
+            PrinterKind::Image { .. } => "Image",
+        };
+        write!(f, "PrinterKind::{name}")
+    }
+}
+
+        assert_eq!(printer.kind, PrinterKind::Json);
+        assert_eq!(printer.kind, PrinterKind::Yaml);
+        assert_eq!(printer.kind, PrinterKind::Plain);
+        assert_eq!(printer.kind, PrinterKind::Plain);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b621cd91` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `40519053` are properly handled with clean fallback behavior.

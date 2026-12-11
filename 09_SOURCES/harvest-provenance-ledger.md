@@ -18030,3 +18030,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-embeddinggemma-2` | `https://huggingface.co/google/embeddinggemma-2` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-11T08:41:42.329Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `2b48cc06` | Multi-dimensional audit evidence | 2026-12-11T08:41:49.750Z |
 | `learn-dom-h-a40ea021` | `project://rustls-rustls` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md` | 2026-12-11T08:42:33.708Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `d1043280` | Multi-dimensional audit evidence | 2026-12-11T08:58:07.075Z |
+| `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `6aacfc9e` | Multi-dimensional audit evidence | 2026-12-11T08:58:13.096Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `ed807f49` | Multi-dimensional audit evidence | 2026-12-11T08:58:19.087Z |
+| `learn-huggingface-canberkkkkkk-ema-lightning` | `https://huggingface.co/canberkkkkkk/ema-lightning` | `hf-canberk` | Multi-dimensional audit evidence | 2026-12-11T08:59:27.729Z |
