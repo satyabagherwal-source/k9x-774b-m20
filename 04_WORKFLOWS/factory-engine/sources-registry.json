@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T22:23:54.350Z",
-    "lastVerified": "2026-12-11T22:23:54.350Z",
+    "lastChecked": "2026-12-11T23:11:28.246Z",
+    "lastVerified": "2026-12-11T23:11:28.246Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T23:00:05.611Z",
-    "lastVerified": "2026-12-11T23:00:05.611Z",
+    "lastChecked": "2026-12-11T23:11:28.254Z",
+    "lastVerified": "2026-12-11T23:11:28.254Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1808,12 +1808,12 @@
     "lastVerified": "2026-12-11T17:25:28.964Z"
   },
   "trufflesecurity-trufflehog": {
-    "name": "trufflesecurity/trufflehog",
+    "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-11T17:25:35.591Z",
-    "lastVerified": "2026-12-11T17:25:35.591Z",
+    "lastChecked": "2026-12-11T23:11:23.245Z",
+    "lastVerified": "2026-12-11T23:11:23.245Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -1822,7 +1822,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0818c00e"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -3413,5 +3414,50 @@
     "lastChecked": "2026-12-11T22:59:58.072Z",
     "revisionIdentifier": "9f03e7de",
     "lastVerified": "2026-12-11T22:59:58.072Z"
+  },
+  "mufeedvh-code2prompt": {
+    "name": "code2prompt",
+    "officialUrl": "https://github.com/mufeedvh/code2prompt",
+    "lastChecked": "2026-12-11T23:11:13.268Z",
+    "revisionIdentifier": "d762d9bb",
+    "lastVerified": "2026-12-11T23:11:13.268Z"
+  },
+  "hf-amazon-chronos-2": {
+    "name": "amazon/chronos-2",
+    "officialUrl": "https://huggingface.co/amazon/chronos-2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-11T23:11:16.221Z",
+    "lastVerified": "2026-12-11T23:11:16.221Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-amazon-chronos-2",
+    "contentHash": "f434f591c4dd21e04b666baf64f88a7e08f0e6a10d6a92d603aa80bf6243d191",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-native-image-picker-react-native-image-picker": {
+    "name": "react-native-image-picker",
+    "officialUrl": "https://github.com/react-native-image-picker/react-native-image-picker",
+    "lastChecked": "2026-12-11T23:11:18.601Z",
+    "revisionIdentifier": "61c0cd41",
+    "lastVerified": "2026-12-11T23:11:18.601Z"
+  },
+  "go-chassis-go-chassis": {
+    "name": "go-chassis",
+    "officialUrl": "https://github.com/go-chassis/go-chassis",
+    "lastChecked": "2026-12-11T23:11:20.726Z",
+    "revisionIdentifier": "6bcf5150",
+    "lastVerified": "2026-12-11T23:11:20.726Z"
+  },
+  "dingodb-dingo": {
+    "name": "dingo",
+    "officialUrl": "https://github.com/dingodb/dingo",
+    "lastChecked": "2026-12-11T23:11:25.745Z",
+    "revisionIdentifier": "bb96a741",
+    "lastVerified": "2026-12-11T23:11:25.745Z"
   }
 }

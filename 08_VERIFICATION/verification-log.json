@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-NTB3",
-    "timestamp": "2026-12-10T00:31:45.951Z",
-    "repository": "kgateway-dev/kgateway",
-    "learningId": "learn-github-kgateway-dev-kgateway",
-    "contentHash": "5ac60e42e216be73e07facc469c9dd303ec9ceec056c4c9e930780d91b217838",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-NVEF",
     "timestamp": "2026-12-10T00:31:48.663Z",
     "repository": "projectdiscovery/nuclei",
@@ -7492,6 +7477,21 @@
     "contentHash": "9a7a7fbddfedd118f96722e66e2f3292aa9dcb42ebbbbb6ba1a0c813d45c7b7c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-O0V1",
+    "timestamp": "2026-12-11T23:11:17.341Z",
+    "repository": "amazon/chronos-2",
+    "learningId": "learn-huggingface-amazon-chronos-2",
+    "contentHash": "f434f591c4dd21e04b666baf64f88a7e08f0e6a10d6a92d603aa80bf6243d191",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

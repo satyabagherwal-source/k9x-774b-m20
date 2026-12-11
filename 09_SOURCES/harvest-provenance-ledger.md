@@ -18245,3 +18245,4 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `6fc8b7b3` | Multi-dimensional audit evidence | 2026-12-11T22:48:51.769Z |
 | `learn-huggingface-google-t5-t5-small` | `https://huggingface.co/google-t5/t5-small` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-11T22:59:49.286Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `556c98fc` | Multi-dimensional audit evidence | 2026-12-11T23:00:01.903Z |
+| `learn-huggingface-amazon-chronos-2` | `https://huggingface.co/amazon/chronos-2` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-11T23:11:17.347Z |

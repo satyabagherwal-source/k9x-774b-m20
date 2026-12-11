@@ -18212,3 +18212,4 @@
 | `CYCLE-20261211-V6LU` | `2026-12-11T22:48:51.762Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13566` | Yes (`8924da79...`) |
 | `CYCLE-20261211-99Y8` | `2026-12-11T22:59:49.280Z` | `google-t5/t5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md` | Yes (`92c783d4...`) |
 | `CYCLE-20261211-9JOP` | `2026-12-11T23:00:01.897Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13567` | Yes (`9a7a7fbd...`) |
+| `CYCLE-20261211-O0V1` | `2026-12-11T23:11:17.341Z` | `amazon/chronos-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-chronos-2-learnings.md` | Yes (`f434f591...`) |
