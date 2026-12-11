@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T10:35:49.322Z",
+  "last_updated": "2026-12-11T10:45:58.440Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4581,14 +4581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beclab-olares",
-      "content_hash": "217ec6b76b8c869d1ae546d80c99e7edb1d749062fb18447cd3cb295c3d91853",
-      "verified_at": "2026-12-10T01:03:47.646Z",
+      "content_hash": "031605e391916870d1b9f4f69fd101f649118d724ab7645d4d2a7db382cd5d8f",
+      "verified_at": "2026-12-11T10:45:58.001Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T01:03:47.646Z"
+      "last_updated": "2026-12-11T10:45:58.001Z"
     },
     "cryfs/cryfs": {
       "repository": "cryfs/cryfs",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "4dd2f17a5018c4ac46b0588290010d5ced12381c21227aedf793223706236ce2",
-      "verified_at": "2026-12-11T04:54:14.075Z",
+      "content_hash": "b27f9b098d5e011e3d69cadb3ee29ee8faaf681bf0ccf7fd04455229ab92f981",
+      "verified_at": "2026-12-11T10:45:58.440Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T04:54:14.075Z"
+      "last_updated": "2026-12-11T10:45:58.440Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -20541,14 +20541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
-      "content_hash": "ede3d3e605f643868c7d6895d303acf09cd1dd217c2902a398b90fd491410a99",
-      "verified_at": "2026-12-06T04:51:04.734Z",
+      "content_hash": "b9f736f47c6632985ee04306e577fa477b67603cb31a30be65a03b3b64ce326e",
+      "verified_at": "2026-12-11T10:45:46.705Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T04:51:04.734Z"
+      "last_updated": "2026-12-11T10:45:46.705Z"
     },
     "oracle-devrel/oracle-ai-developer-hub": {
       "repository": "oracle-devrel/oracle-ai-developer-hub",

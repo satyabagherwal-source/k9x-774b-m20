@@ -4,24 +4,24 @@
 {
   "source_repository": "zama-ai/tfhe-rs",
   "source_url": "https://github.com/zama-ai/tfhe-rs",
-  "source_version": "5a723981",
+  "source_version": "ee931fb1",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-11T04:54:14.389Z",
+  "timestamp": "2026-12-11T10:45:58.762Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zama-ai-tfhe-rs",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `5a723981`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-11T04:54:14.389Z`  
+> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `ee931fb1`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-11T10:45:58.762Z`  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 89%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 88%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zama-ai/tfhe-rs:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T04:54:12.458Z  
+> **Harvest Timestamp**: 2026-12-11T10:45:56.928Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2003,512 +2003,182 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4b601762` (2026-12-10)
-**Commit Message**: fix(gpu): check the PBS order and the expander metadata and key in GPU compact list expansion (#4312)
+### Incident Patch 1: `74e6d8fa` (2026-12-11)
+**Commit Message**: fix(gpu): release GPU thread locals before dropping rayon pools in tests (#4364)
 
-* fix(gpu): refuse the bootstrap-keyswitch PBS order for GPU server keys
-
-The conversion of an expanded server key to a CUDA server key returns an
-error when the PBS order is not keyswitch then PBS, as CudaServerKey::new
-does with an assertion. The GPU expansion of a compact list with a casting
-key returns an error for a server key with this order, as the expansion
-without a casting key does.
-
-* fix(gpu): give each block its item info in the GPU to CPU expander
-
-* fix(gpu): read a GPU expander when no CUDA server key is set
-
-**File**: `tfhe/src/high_level_api/compact_list.rs` (modified, +97/-8)
+**File**: `tfhe/src/high_level_api/integers/oprf.rs` (modified, +3/-10)
 ```diff
-@@ -952,10 +952,12 @@ impl CiphertextList for CompactCiphertextListExpander {
-         let mut expanded = match &self.inner {
-             InnerCompactCiphertextListExpander::Cpu(inner) => inner.get::<T>(index),
-             #[cfg(feature = "gpu")]
--            InnerCompactCiphertextListExpander::Cuda(inner) => with_cuda_internal_keys(|keys| {
--                let streams = &keys.streams;
--                inner.get::<T>(index, streams)
--            }),
-+            InnerCompactCiphertextListExpander::Cuda(inner) => {
-+                with_thread_local_cuda_streams_for_gpu_indexes(
-+                    inner.expanded_blocks.gpu_indexes(),
-+                    |streams| inner.get::<T>(index, streams),
-+                )
-+            }
+@@ -1572,19 +1572,16 @@ mod test {
+     mod gpu {
+         use super::*;
+         use crate::core_crypto::gpu::get_number_of_gpus;
++        use crate::high_level_api::tests::gpu::GpuThreadLocalsPool;
+         use crate::prelude::check_valid_cuda_malloc_assert_oom;
+         #[cfg(feature = "gpu-experimental-pbs")]
+         use crate::shortint::parameters::PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128;
+         use crate::shortint::parameters::{
+             AtomicPatternParameters, PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
          };
+-        use crate::{
+-            clear_gpu_thread_locals, ClientKey, CompressedServerKey, FheInt128, FheUint32,
+-            FheUint64, GpuIndex,
+-        };
++        use crate::{ClientKey, CompressedServerKey, FheInt128, FheUint32, FheUint64, GpuIndex};
+         use rayon::iter::IndexedParallelIterator;
+         use rayon::prelude::{IntoParallelRefIterator, ParallelSlice};
+-        use rayon::ThreadPoolBuilder;
  
-         if let Ok(Some(inner)) = &mut expanded {
-@@ -969,10 +971,10 @@ impl CiphertextList for CompactCiphertextListExpander {
-             match &self.inner {
-                 InnerCompactCiphertextListExpander::Cpu(_) => Ok(Some(0)),
-                 InnerCompactCiphertextListExpander::Cuda(inner) => {
--                    with_cuda_internal_keys(|keys| {
--                        let streams = &keys.streams;
--                        inner.get_decompression_size_on_gpu(index, streams)
--                    })
-+                    with_thread_local_cuda_streams_for_gpu_indexes(
-+                        inner.expanded_blocks.gpu_indexes(),
-+                        |streams| inner.get_decompression_size_on_gpu(index, streams),
-+                    )
-                 }
-             }
-         }
-@@ -1725,6 +1727,93 @@ mod tests {
-         );
-     }
+         #[test]
+         fn test_oprf_bounded_zero() {
+@@ -1805,11 +1802,7 @@ mod test {
+                         .collect::<Vec<_>>();
  
-+    /// A GPU expander can be read when the thread has no server key or a CPU server key: the items
-+    /// stay on the GPU of the expander, and the next operation moves them to the device of the key.
-+    #[test]
-+    #[cfg(feature = "gpu")]
-+    fn test_gpu_compact_list_expander_read_without_a_cuda_server_key() {
-+        let config = crate::ConfigBuilder::with_custom_parameters(
-+            PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
+                     let idx: Vec<usize> = (0..sample_count).collect();
+-                    let pool = ThreadPoolBuilder::new()
+-                        .num_threads(8 * num_gpus)
+-                        .exit_handler(|_| clear_gpu_thread_locals())
+-                        .build()
+-                        .unwrap();
++                    let pool = GpuThreadLocalsPool::new(8 * num_gpus);
+                     let real_values: Vec<u64> = pool.install(|| {
+                         idx.par_chunks(sample_count / num_gpus)
+                             .enumerate()
+```
+
+**File**: `tfhe/src/high_level_api/tests/gpu.rs` (modified, +37/-12)
+```diff
+@@ -20,19 +20,51 @@ use crate::{
+     FheUint8, GpuIndex, KVStore, SquashedNoiseFheBool, SquashedNoiseFheInt, SquashedNoiseFheUint,
+ };
+ use rayon::iter::{IntoParallelIterator, ParallelIterator};
+-use rayon::ThreadPoolBuilder;
++
++/// A rayon pool whose threads may hold GPU thread locals (server keys, CUDA streams), released
++/// when the pool is dropped, including while unwinding from a panic
++pub(in crate::high_level_api) struct GpuThreadLocalsPool(rayon::ThreadPool);
++
++impl GpuThreadLocalsPool {
++    pub(in crate::high_level_api) fn new(num_threads: usize) -> Self {
++        Self(
++            rayon::ThreadPoolBuilder::new()
++                .num_threads(num_threads)
++                .build()
++                .unwrap(),
 +        )
-+        .use_dedicated_compact_public_key_parameters((
-+            PARAM_PKE_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-+            PARAM_KEYSWITCH_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-+        ))
-+        .build();
-+
-+        let ck = crate::ClientKey::generate(config);
-+        let compressed_sk = CompressedServerKey::new(&ck);
-+        let gpu_sk = compressed_sk.decompress_to_gpu();
-+        let cpu_sk = compressed_sk.decompress();
-+        let pk = crate::CompactPublicKey::new(&ck);
-+
-+        let clear_integer = rand::random::<u32>();
-+        let clear_booleans = [false, rand::random::<bool>()];
-+        println!("clear_integer: {clear_integer}, clear_booleans: {clear_booleans:?}");
-+
-+        let compact_list = CompactCiphertextList::builder(&pk)
-+            .push(clear_integer)
-+            .push(clear_booleans[0])
-+            .push(clear_booleans[1])
-+            .build_packed();
-+
-+        let check_read = |expander: &CompactCiphertextListExpander| {
-+            assert!(matches!(
-+                expander.inner,
-+                InnerCompactCiphertextListExpander::Cuda(_)
-+            ));
-+            let a: FheUint32 = expander.get(0).unwrap().unwrap();
-+            let clear_a: u32 = a.decrypt(&ck);
-+            assert_eq!(clear_a, clear_integer);
-+            let booleans = [1, 2].map(|index| {
-+                let boolean: FheBool = expander.get(index).unwrap().unwrap();
-+                boolean
-+            });
-+            for (boolean, expected) in booleans.iter().zip(clear_booleans) {
-+                assert_eq!(boolean.decrypt(&ck), expected);
-+            }
-+            assert!(expander.get_decompression_size_on_gpu(0).unwrap().is_some());
-+            (a, booleans)
-+        };
-+
-+        set_server_key(gpu_sk.clone());
-+        let expander = compact_list.expand().unwrap();
-+
-+        // CPU key on the thread: the items are usable in a CPU operation
-+        set_server_key(cpu_sk);
-+        let (a, booleans) = check_read(&expander);
-+        let c: u32 = (a + 3u32).decrypt(&ck);
-+        assert_eq!(c, clear_integer.wrapping_add(3));
-+        for (boolean, expected) in booleans.into_iter().zip(clear_booleans) {
-+            let not_boolean = !boolean;
-+            assert_eq!(not_boolean.decrypt(&ck), !expected);
-+        }
-+
-+        // No key on the thread
-+        crate::unset_server_key();
-+        check_read(&expander);
-+
-+        // Expander read on another thread, which has no key
-+        set_server_key(gpu_sk.clone());
-+        std::thread::scope(|scope| {
-+            scope
-+                .spawn(|| {
-+                    check_read(&expander);
-+                })
-+                .join()
-+                .unwrap();
-+        });
-+
-+        // Expansion with an explicit key, on a thread with no key
-+        crate::unset_server_key();
-+        let expander = compact_list.expand_with_key(&gpu_sk).unwrap();
-+        check_read(&expander);
-+
-```
-
-**File**: `tfhe/src/high_level_api/keys/server.rs` (modified, +12/-0)
-```diff
-@@ -563,11 +563,23 @@ impl CompressedServerKey {
-         }
-     }
- 
-+    /// Decompresses the key to the default GPU
-+    ///
-+    /// # Panics
-+    ///
-+    /// Panics if the GPU does not support the configuration of the key, for example if its PBS
-+    /// order is not keyswitch then PBS.
-     #[cfg(feature = "gpu")]
-     pub fn decompress_to_gpu(&self) -> CudaServerKey {
-         self.decompress_to_specific_gpu(crate::CudaGpuChoice::default())
-     }
- 
-+    /// Decompresses the key to the GPUs of `gpu_choice`
-+    ///
-+    /// # Panics
-+    ///
-+    /// Panics if the GPU does not support the configuration of the key, for example if its PBS
-+    /// order is not keyswitch then PBS.
-     #[cfg(feature = "gpu")]
-     pub fn decompress_to_specific_gpu(
-         &self,
-```
-
-**File**: `tfhe/src/high_level_api/tests/gpu.rs` (modified, +19/-0)
-```diff
-@@ -725,3 +725,22 @@ fn test_server_key_moved_to_another_gpu_ops() {
-         assert_eq!(decrypted, clear_i);
-     }
- }
-+
-+/// GPU server keys support only the keyswitch then PBS order
-+#[test]
-+fn test_gpu_server_key_rejects_pbs_ks_order() {
-+    use crate::core_crypto::gpu::CudaStreams;
-+    use crate::shortint::parameters::test_params::TEST_PARAM_MESSAGE_2_CARRY_2_PBS_KS_GAUSSIAN_2M128;
-+
-+    let config =
-+        ConfigBuilder::with_custom_parameters(TEST_PARAM_MESSAGE_2_CARRY_2_PBS_KS_GAUSSIAN_2M128)
-+            .build();
-+    let cks = ClientKey::generate(config);
-+    let compressed_sks = CompressedServerKey::new(&cks);
-+
-+    let streams = CudaStreams::new_single_gpu(GpuIndex::new(0));
-+    let Err(err) = compressed_sks.integer_key.expand().convert_to_gpu(&streams) else {
-+        panic!("a server key with the PBS then keyswitch order must not be moved to the GPU");
-+    };
-+    assert!(err.to_string().contains("PBS order"), "{err}");
-+}
-```
-
-**File**: `tfhe/src/integer/ciphertext/compact_list.rs` (modified, +1/-1)
-```diff
-@@ -320,7 +320,7 @@ impl CompactCiphertextListBuilder {
- }
- 
- pub struct CompactCiphertextListExpander {
--    expanded_blocks: Vec<Ciphertext>,
-+    pub(crate) expanded_blocks: Vec<Ciphertext>,
-     info: Vec<DataKind>,
- }
- 
-```
-
-**File**: `tfhe/src/integer/gpu/ciphertext/compact_list.rs` (modified, +63/-34)
-```diff
-@@ -13,7 +13,9 @@ use crate::integer::gpu::ciphertext::info::{CudaBlockInfo, CudaRadixCiphertextIn
- use crate::integer::gpu::ciphertext::{CudaRadixCiphertext, CudaVec, KsType, LweDimension};
- use crate::integer::gpu::cuda_backend_expand;
- use crate::integer::gpu::key_switching_key::CudaKeySwitchingKey;
--use crate::integer::gpu::server_key::{CudaDynamicKeyswitchingKey, CudaServerKey};
-+use crate::integer::gpu::server_key::{
-+    check_pbs_order_is_keyswitch_bootstrap, CudaDynamicKeyswitchingKey, CudaServerKey,
-+};
- use crate::shortint::ciphertext::CompactCiphertextList;
- use crate::shortint::parameters::{CompactCiphertextListExpansionKind, Degree, NoiseLevel};
- use crate::shortint::{AtomicPatternKind, CarryModulus, Ciphertext, MessageModulus, PBSOrder};
-@@ -135,19 +137,7 @@ impl CudaCompactCiphertextListExpander {
-         let blocks = CudaRadixCiphertext {
-             d_blocks: self.expanded_blocks.get(streams, block_range),
-             info: CudaRadixCiphertextInfo {
--                blocks: vec![
--                    CudaBlockInfo {
--                        degree: match current_info.data_kind {
--                            DataKind::Boolean => Degree(1),
--                            _ => current_info.info.degree,
--                        },
--                        message_modulus: current_info.info.message_modulus,
--                        carry_modulus: current_info.info.carry_modulus,
--                        atomic_pattern: current_info.info.atomic_pattern,
--                        noise_level: current_info.info.noise_level,
--                    };
--                    block_count
--                ],
-+                blocks: vec![current_info.info; block_count],
-             },
-         };
-         Ok(Some((blocks, current_info.data_kind)))
-@@ -187,25 +177,44 @@ impl CudaCompactCiphertextListExpander {
-         self.get_blocks_of_size_on_gpu(index, streams)
-     }
- 
-+    /// Copies the expanded blocks to the CPU and returns a CPU expander that holds the blocks of
-+    /// every item, each with the info of its item.
-+    ///
-+    /// The GPU expansion checks that the metadata of the items matches the blocks of the list.
-+    /// `CompactCiphertextListExpander::new` does not check it again. If an item describes blocks
-+    /// that are not in the list, the `get` of the CPU expander returns an error for that item.
-     pub fn to_compact_ciphertext_list_expander(
-         &self,
-         streams: &CudaStreams,
-     ) -> CompactCiphertextListExpander {
-+        // `blocks_info` has one entry per item, which is repeated for each block of the item. The
-+        // iterator is lazy, so the block counts of the items cannot cause a large allocation. The
-+        // `zip` below stops at the last described block, so the unused block of an odd packed
-+        // list is dropped, as on the CPU.
-+        let info_of_each_block = self
-+            .blocks_info
-+            .iter()
-+            .map_while(|item| {
-+                let block_count = item.data_kind.num_blocks(item.info.message_modulus).ok()?;
-+                Some(std::iter::repeat_n(item.info, block_count))
-+            })
-+            .flatten();
-+
-         let lwe_ciphertext_list = self.expanded_blocks.to_lwe_ciphertext_list(streams);
-         let ciphertext_modulus = self.expanded_blocks.ciphertext_modulus();
- 
-         let expanded_blocks = lwe_ciphertext_list
-             .iter()
--            .zip(self.blocks_info.clone())
-+            .zip(info_of_each_block)
-             .map(|(ct, info)| {
-                 let lwe = LweCiphertext::from_container(ct.as_ref().to_vec(), ciphertext_modulus);
-                 Ciphertext::new(
-                     lwe,
--                    info.info.degree,
--                    info.info.noise_level,
--                    info.info.message_modulus,
--                    info.info.carry_modulus,
--                    info.info.atomic_pattern,
-+                    info.degree,
-+                    info.noise_level,
-+                    info.message_modulus,
-+                    info.carry_modulus,
-+                    info.atomic_pattern,
-                 )
-             })
-             .collect_vec();
-@@ -281,9 +290,10 @@ pub(crate) fn has_expected_container_length(lwe_list: &LweCompactCiphertextListO
-         == Some(lwe_list.as_ref().len())
- }
- 
--/// Returns the computing keyswitch key of `sks`, the GPU expansion only supports the standard
--/// atomic pattern
-+/// Returns the computing keyswitch key of `sks`. The GPU expansion only supports server keys with
-+/// the standard atomic pattern and the keyswitch-then-PBS order.
- fn standard_computing_ks_key(sks: &CudaServerKey) -> crate::Result<&CudaLweKeyswitchKey<u64>> {
-+    check_pbs_order_is_keyswitch_bootstrap(sks.pbs_order)?;
-     match &sks.key_switching_key {
-         CudaDynamicKeyswitchingKey::Standard(computing_ks_key) => Ok(computing_ks_key),
-         CudaDynamicKeyswitchingKey::KeySwitch32(_) => Err(crate::error!(
-@@ -297,8 +307,8 @@ impl CudaFlattenedVecCom
-```
-
-**File**: `tfhe/src/integer/gpu/ciphertext/re_randomization.rs` (modified, +7/-15)
-```diff
-@@ -9,7 +9,9 @@ use crate::integer::gpu::ciphertext::{
-     CudaUnsignedRadixCiphertext,
- };
- use crate::integer::gpu::key_switching_key::CudaKeySwitchingKeyMaterial;
--use crate::integer::gpu::server_key::CudaDynamicKeyswitchingKey;
-+use crate::integer::gpu::server_key::{
-+    check_pbs_order_is_keyswitch_bootstrap, CudaDynamicKeyswitchingKey,
-+};
- use crate::integer::gpu::{
-     cuda_backend_get_rerand_size_on_gpu, cuda_backend_rerand_assign, CudaServerKey,
- };
-@@ -56,13 +58,7 @@ impl<'key> CudaReRandomizationKey<'key> {
-                         and the re-randomization keyswitch key input."
-                     ));
-                 }
--                if ksk.destination_key.into_pbs_order() != PBSOrder::KeyswitchBootstrap {
--                    return Err(crate::error!(
--                        "Tried to re-randomize with a re-randomization keyswitch key \
--                        whose destination key uses an unsupported PBSOrder. Required \
--                        PBSOrder::KeyswitchBootstrap."
--                    ));
--                }
-+                check_pbs_order_is_keyswitch_bootstrap(ksk.destination_key.into_pbs_order())?;
-                 if ksk.cast_rshift != 0 {
-                     return Err(crate::error!(
-                         "Tried to re-randomize with a re-randomization keyswitch key that \
-@@ -311,13 +307,9 @@ impl CudaRadixCiphertext {
-             return Err(crate::error!("{}", msg));
-         }
- 
--        if ksk_pbs_order != PBSOrder::KeyswitchBootstrap {
--            // message is ok since we know that ksk order == cts order
--            return Err(crate::error!(
--                "Tried to re-randomize a Ciphertext with unsupported PBSOrder. \
--                Required PBSOrder::KeyswitchBootstrap.",
--            ));
--        }
-+        // The loop above checked that the order of each Ciphertext is the ksk order, thus this
-+        // check also applies to the Ciphertexts.
-+        check_pbs_order_is_keyswitch_bootstrap(ksk_pbs_order)?;
- 
-         if key_switching_key_material.cast_rshift != 0 {
-             return Err(crate::error!(
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/mod.rs` (modified, +20/-0)
-```diff
-@@ -189,6 +189,19 @@ pub struct CudaServerKey {
-     pub pbs_order: PBSOrder,
- }
- 
-+/// Returns an error if `pbs_order` is not [`PBSOrder::KeyswitchBootstrap`], the only order that
-+/// the GPU backend supports.
-+pub(crate) fn check_pbs_order_is_keyswitch_bootstrap(pbs_order: PBSOrder) -> crate::Result<()> {
-+    if pbs_order != PBSOrder::KeyswitchBootstrap {
-+        return Err(crate::error!(
-+            "The GPU backend requires PBS order {:?}, got {:?}",
-+            PBSOrder::KeyswitchBootstrap,
-+            pbs_order,
-+        ));
 +    }
-+    Ok(())
 +}
 +
- impl CudaServerKey {
-     /// Generates a server key that stores keys in the device memory.
-     ///
-@@ -328,6 +341,11 @@ impl CudaServerKey {
-     /// CPU & GPU computations. When using trivial encryption it is then possible to track
-     /// intermediate and final result values easily between CPU and GPU.
-     ///
-+    /// # Panics
-+    ///
-+    /// Panics if the GPU does not support the configuration of the key, for example if its PBS
-+    /// order is not keyswitch then PBS.
-+    ///
-     /// # Example
-     ///
-     /// ```rust
-@@ -404,6 +422,8 @@ impl CudaServerKey {
-                     pbs_order,
-                 } = std_key;
- 
-+                check_pbs_order_is_keyswitch_bootstrap(*pbs_order)?;
++impl std::ops::Deref for GpuThreadLocalsPool {
++    type Target = rayon::ThreadPool;
 +
-                 let ciphertext_modulus = key_switching_key.ciphertext_modulus();
++    fn deref(&self) -> &Self::Target {
++        &self.0
++    }
++}
++
++impl Drop for GpuThreadLocalsPool {
++    fn drop(&mut self) {
++        // Dropping a rayon pool does not wait for its threads to exit: if the process exits
++        // meanwhile, they release their GPU thread locals while the CUDA driver shuts down.
++        // `broadcast` returns once every thread is done.
++        self.0.broadcast(|_| clear_gpu_thread_locals());
++    }
++}
  
-                 let cuda_key_switching_key =
-```
-
-**File**: `tfhe/src/integer/gpu/zk/mod.rs` (modified, +171/-14)
-```diff
-@@ -249,16 +249,18 @@ mod tests {
-         CompactCiphertextList, DataKind, IntegerProvenCompactCiphertextListConformanceParams,
-     };
-     use crate::integer::gpu::ciphertext::boolean_value::CudaBooleanBlock;
-+    use crate::integer::gpu::ciphertext::compact_list::CudaCompactCiphertextListInfo;
-     use crate::integer::gpu::ciphertext::CudaUnsignedRadixCiphertext;
-     use crate::integer::gpu::key_switching_key::{
-         CudaKeySwitchingKey, CudaKeySwitchingKeyMaterial,
-     };
-     use crate::integer::gpu::zk::CudaProvenCompactCiphertextList;
-     use crate::integer::gpu::CudaServerKey;
-     use crate::integer::key_switching_key::KeySwitchingKey;
-+    use crate::integer::parameters::IntegerCompactCiphertextListExpansionMode;
-     use crate::integer::{
--        ClientKey, CompactPrivateKey, CompactPublicKey, CompressedServerKey,
--        ProvenCompactCiphertextList,
-+        BooleanBlock, ClientKey, CompactPrivateKey, CompactPublicKey, CompressedServerKey,
-+        ProvenCompactCiphertextList, RadixCiphertext,
-     };
-     use crate::shortint::parameters::test_params::TEST_PARAM_PKE_TO_BIG_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128_ZKV2;
-     #[cfg(feature = "gpu-experimental-pbs")]
-@@ -270,7 +272,7 @@ mod tests {
-         PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-         PARAM_PKE_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-     };
--    use crate::shortint::PBSParameters;
-+    use crate::shortint::{PBSOrder, PBSParameters};
-     use crate::zk::{CompactPkeCrs, ZkComputeLoad};
-     use rand::random;
-     use std::num::NonZero;
-@@ -1149,17 +1151,24 @@ mod tests {
-         }
+ /// Regression test: dropping a rayon pool whose threads holds some thread-local GPU
+ /// data (keys, streams, etc) can cause issue if not properly cleaned up.
+ ///
+-/// This is because rayon does not seem to wait for the thread destruction
+-/// which then creates ordering problems with the CUDA driver
++/// This is because rayon does not wait for its threads to exit when the pool is dropped: if the
++/// process exits meanwhile, the threads release their GPU thread locals while the CUDA driver
++/// shuts down.
+ ///
+ /// The scenario is:
+ /// 1. Create a custom rayon thread pool.
+ /// 2. On each thread, set a GPU server key (which stores CUDA resources in thread-locals).
+ /// 3. decrypt as decrypt init and uses a different set of cuda stream thread locals
+-/// 4. Drop the pool
++/// 4. Drop the pool, which first releases the GPU thread locals on every thread of the pool
+ #[test]
+ fn test_drop_rayon_pool_with_gpu_server_key_thread_locals() {
+     let config = ConfigBuilder::default().build();
+@@ -45,11 +77,7 @@ fn test_drop_rayon_pool_with_gpu_server_key_thread_locals() {
+         .map(|i| compressed_sks.decompress_to_specific_gpu(GpuIndex::new(i as u32)))
+         .collect();
+ 
+-    let pool = ThreadPoolBuilder::new()
+-        .num_threads(4 * num_gpus)
+-        .exit_handler(|_| clear_gpu_thread_locals())
+-        .build()
+-        .unwrap();
++    let pool = GpuThreadLocalsPool::new(4 * num_gpus);
+ 
+     let results: Vec<u8> = pool.install(|| {
+         (0..4 * num_gpus)
+@@ -72,9 +100,6 @@ fn test_drop_rayon_pool_with_gpu_server_key_thread_locals() {
+         assert_eq!(*val, 42u8);
      }
  
--    /// Metadata describing another number of blocks than the list holds is not conformant.
--    /// Rejecting it is conformance's job, but the GPU must still handle it gracefully: no
--    /// panic, no out of bounds read of the boolean flags in the backend, and no allocation
--    /// sized after the metadata.
-+    /// Metadata describing another number of blocks than the list holds is not conformant. As on
-+    /// the CPU, the GPU expansion returns an error for it. An expander built with
-+    /// `CudaCompactCiphertextListExpander::new` and such metadata can still be converted to a CPU
-+    /// expander, with no panic and no allocation sized after the metadata.
-     #[test]
-     fn test_proven_list_with_inconsistent_metadata_on_gpu() {
-         let ctx = MalformedListTestContext::new();
-         let mut proven_ct = ctx.proven_list();
-         let block_count = ctx.block_count(&proven_ct);
-         let unsigned = |count: usize| DataKind::Unsigned(NonZero::new(count).unwrap());
+-    // Explicitly drop the pool — this is where the bug manifests:
+-    // rayon threads are joined, their thread-locals (holding GPU server keys
+-    // referencing CUDA resources) are dropped.
+     drop(pool);
+ }
  
-+        let mut gpu_expander = ctx
-+            .move_to_gpu(&proven_ct)
-+            .unwrap()
-+            .expand_without_verification(&ctx.cuda_ksk(), &ctx.streams)
-+            .unwrap();
-+        let valid_item_info = gpu_expander.blocks_info[0].clone();
-+
-         let inconsistent_infos = [
-             // Fewer blocks than the list holds
-             vec![unsigned(block_count / 2)],
-@@ -1180,21 +1189,169 @@ mod tests {
-             assert!(!proven_ct.is_conformant(&ctx.conformance_params()));
+```
+
+**File**: `tfhe/src/high_level_api/tests/mod.rs` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ pub(crate) mod cpk_re_randomization;
+ #[cfg(feature = "gpu")]
+-mod gpu;
++pub(in crate::high_level_api) mod gpu;
+ #[cfg(feature = "gpu")]
+ mod gpu_protocol_long_run;
+ #[cfg(feature = "gpu")]
+```
+
+**File**: `tfhe/src/high_level_api/tests/protocol_workflow_common.rs` (modified, +4/-9)
+```diff
+@@ -151,7 +151,8 @@ pub(crate) fn generate_protocol_keys(
+ /// installed for one transaction at a time or for several in flight.
+ #[cfg(feature = "gpu")]
+ pub(crate) mod gpu {
+-    use crate::{clear_gpu_thread_locals, set_server_key, CompressedServerKey, GpuIndex};
++    use crate::high_level_api::tests::gpu::GpuThreadLocalsPool;
++    use crate::{set_server_key, CompressedServerKey, GpuIndex};
  
-             let gpu_proven_ct = ctx.move_to_gpu(&proven_ct).unwrap();
--            let expander = gpu_proven_ct
-+            let err = gpu_proven_ct
-                 .expand_without_verification(&ctx.cuda_ksk(), &ctx.streams)
--                .unwrap();
-+                .err()
-+                .expect("a list with inconsistent metadata must not be expanded");
-+            assert!(
-+                err.to_string().contains("its metadata describes"),
-+                "unexpected error: {err}"
-+            );
- 
--            // Items may come out as errors or meaningless values, what matters is not panicking
-+            gpu_expander.blocks_info = infos
-+                .iter()
-+                .map(|&data_kind| CudaCompactCiphertextListInfo {
-+                    data_kind,
-+                    ..valid_item_info.clone()
-+                })
-+                .collect();
-+            let cpu_expander = gpu_expander.to_compact_ciphertext_list_expander(&ctx.streams);
-+            assert_eq!(cpu_expander.len(), infos.len());
-+            // An item whose blocks are not all in the list must give an error. The other items
-+            // can give meaningless values, but no panic.
-+            let expanded_block_count = gpu_expander.expanded_blocks.lwe_ciphertext_count().0;
-             for (index, kind) in infos.iter().enumerate() {
--                if *kind == DataKind::Boolean {
--                    let _ = expander.get::<CudaBooleanBlock>(index, &ctx.streams);
-+                let is_out_of_range =
-+                    DataKind::total_block_count(&infos[..=index], ctx.pke_params.message_modulus)
-+                        .map_or(true, |end| end > expanded_block_count);
-+                let is_err = if *kind == DataKind::Boolean {
-+                    cpu_expander.get::<BooleanBlock>(index).is_err()
-                 } else {
--                    let _ = expan
+     /// The GPU every test runs on.
+     ///
+@@ -185,15 +186,9 @@ pub(crate) mod gpu {
+     pub(crate) fn transaction_pool(
+         concurrency: usize,
+         compressed_sks: &CompressedServerKey,
+-    ) -> rayon::ThreadPool {
++    ) -> GpuThreadLocalsPool {
+         let gpu_sks = compressed_sks.decompress_to_specific_gpu(GpuIndex::new(TEST_GPU));
+-        let pool = rayon::ThreadPoolBuilder::new()
+-            .num_threads(2 * concurrency)
+-            // Dropping a pool whose threads hold GPU thread locals needs this, rayon does not wait
+-            // for thread destruction and the CUDA driver is sensitive to the ordering.
+-            .exit_handler(|_| clear_gpu_thread_locals())
+-            .build()
+-            .unwrap();
++        let pool = GpuThreadLocalsPool::new(2 * concurrency);
+         pool.broadcast(|_| set_server_key(gpu_sks.clone()));
+         pool
+     }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4364** (2026-12-11): fix(gpu): release GPU thread locals before dropping rayon pools in tests (@agnesLeroy)
 - **PR #4363** (2026-12-10): chore(deps): bump serde to 1.0.230 (@nsarlin-zama)
 - **PR #4361** (2026-12-10): Ns/chore/remove custom seeders (@nsarlin-zama)
 - **PR #4360** (2026-12-09): feat(gpu): more memory size functions for otp (@agnesLeroy)
 - **PR #4358** (2026-12-09): fix(test): remove boolean from noise check recorded rule (@SouchonTheo)
 - **PR #4353** (2026-12-10): fix(gpu): rerand has a pbs on gpu (@agnesLeroy)
-- **PR #4352** (2026-12-09): Am/chore/rerand has a pbs (@IceTDrinker)
 
 ---
 
@@ -2528,62 +2198,42 @@ without a casting key does.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gpu): check the PBS order and the expander metadata and key in GPU compact list 
+## X. gpu): release GPU thread locals before dropping rayon pools in tests
 
 **RULE**:
-When implementing operations in `tfhe/src/high_level_api/compact_list.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tfhe/src/high_level_api/integers/oprf.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4b601762`: gpu): check the PBS order and the expander metadata and key in GPU compact list expansion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `74e6d8fa`: gpu): release GPU thread locals before dropping rayon pools in tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/high_level_api/compact_list.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/high_level_api/integers/oprf.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            InnerCompactCiphertextListExpander::Cuda(inner) => {
-                with_thread_local_cuda_streams_for_gpu_indexes(
-                    inner.expanded_blocks.gpu_indexes(),
-                    |streams| inner.get::<T>(index, streams),
-                )
-            }
-                    with_thread_local_cuda_streams_for_gpu_indexes(
-                        inner.expanded_blocks.gpu_indexes(),
-                        |streams| inner.get_decompression_size_on_gpu(index, streams),
-                    )
-    /// A GPU expander can be read when the thread has no server key or a CPU server key: the items
-    /// stay on the GPU of the expander, and the next operation moves them to the device of the key.
-    #[test]
-    #[cfg(feature = "gpu")]
-    fn test_gpu_compact_list_expander_read_without_a_cuda_server_key() {
-        let config = crate::ConfigBuilder::with_custom_parameters(
-            PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-        )
-        .use_dedicated_compact_public_key_parameters((
-            PARAM_PKE_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-            PARAM_KEYSWITCH_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-        ))
-        .build();
-
-        let ck 
+        use crate::high_level_api::tests::gpu::GpuThreadLocalsPool;
+        use crate::{ClientKey, CompressedServerKey, FheInt128, FheUint32, FheUint64, GpuIndex};
+                    let pool = GpuThreadLocalsPool::new(8 * num_gpus);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            InnerCompactCiphertextListExpander::Cuda(inner) => with_cuda_internal_keys(|keys| {
-                let streams = &keys.streams;
-                inner.get::<T>(index, streams)
-            }),
-                    with_cuda_internal_keys(|keys| {
-                        let streams = &keys.streams;
-                        inner.get_decompression_size_on_gpu(index, streams)
-                    })
+        use crate::{
+            clear_gpu_thread_locals, ClientKey, CompressedServerKey, FheInt128, FheUint32,
+            FheUint64, GpuIndex,
+        };
+        use rayon::ThreadPoolBuilder;
+                    let pool = ThreadPoolBuilder::new()
+                        .num_threads(8 * num_gpus)
+                        .exit_handler(|_| clear_gpu_thread_locals())
+                        .build()
+                        .unwrap();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4b601762` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `74e6d8fa` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

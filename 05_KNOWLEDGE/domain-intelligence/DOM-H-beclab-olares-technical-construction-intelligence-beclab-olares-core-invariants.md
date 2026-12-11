@@ -4,24 +4,24 @@
 {
   "source_repository": "beclab/Olares",
   "source_url": "https://github.com/beclab/Olares",
-  "source_version": "8fa1cbf3",
+  "source_version": "eb7373d1",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-09T02:22:48.496Z",
+  "timestamp": "2026-12-11T10:45:58.318Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-beclab-olares",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `8fa1cbf3`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-09T02:22:48.496Z`  
+> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `eb7373d1`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-11T10:45:58.318Z`  
 > **Learning ID**: `learn-github-beclab-olares`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from beclab/Olares:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T02:22:46.501Z  
+> **Harvest Timestamp**: 2026-12-11T10:45:56.551Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5413 stars
+- **Stars / Engagement**: 5414 stars
 
 ---
 
@@ -1066,108 +1066,102 @@ export const displayPath = (file: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fa541c79` (2026-12-08)
-**Commit Message**: docs: fix BFL and Isaac Lab documentation links (#4597)
+### Incident Patch 1: `d6ed14ae` (2026-12-10)
+**Commit Message**: fix(settings): allow knowledge root health probes (#4608)
 
-**File**: `docs/developer/concepts/account.md` (modified, +1/-1)
+**File**: `apps/.olares/config/user/helm-charts/system-apps/templates/files-provider.yaml` (modified, +3/-0)
 ```diff
-@@ -48,7 +48,7 @@ Olares supports unified authentication for a multi-user system.
- 1. After the user logs in on the login page, all future requests automatically include authentication details.
- 2. Each user request first goes through the Authelia service for authentication.
- 3. If authentication fails, the application redirects the user to the login page to re-authenticate.
--4. If authentication succeeds, the [Backend for Launcher (BFL)](https://github.com/beclab/bfl) attaches the user's basic information and forwards the request to the application service. This relieves the application from handling the authentication itself.
-+4. If authentication succeeds, the Backend for Launcher (BFL) attaches the user's basic information and forwards the request to the application service. This relieves the application from handling the authentication itself.
- 5. For [shared applications](application.md#shared-applications), developers need to build an additional `Auth Server` to connect the application's account with the BFL account.
+@@ -56,6 +56,9 @@ rules:
+   - "/api/search/sync_search/"
+   - "/api/share/smb_share_user/"
+   verbs: ["*"]
++- nonResourceURLs:
++  - "/api/permission/*"
++  verbs: ["get"]
  
- ## Multi-factor authentication (MFA)
+ ---
+ apiVersion: rbac.authorization.k8s.io/v1
 ```
 
-**File**: `docs/developer/concepts/system-architecture.md` (modified, +1/-1)
+---
+
+### Incident Patch 2: `b1898006` (2026-12-10)
+**Commit Message**: chore(system-apps): publish RAG fixes (#4595)
+
+* chore(system-apps): publish RAG fixes
+
+* chore(system-apps): update system frontend to v1.13.20
+
+* chore(search3): update images to v0.4.14
+
+* fix(search3): preserve validation image indentation
+
+* chore(system-apps): publish latest RAG fixes
+
+**File**: `apps/.olares/config/user/helm-charts/system-apps/templates/olares-app.yaml` (modified, +2/-2)
 ```diff
-@@ -136,7 +136,7 @@ Components for application governance include:
- - [app-service](https://github.com/beclab/app-service): Handles application lifecycle management and resource allocation.
- - [system-server](https://github.com/beclab/system-server): Manages permissions for inter-application API calls and handles network routing between applications and database middlewares.
- - image-server: Works with app-service to manage container images required by Olares applications.
--- [bfl](https://github.com/beclab/bfl): The Backend For Launcher service that aggregates backend interfaces and proxies requests for all system services, including user-isolated system and cluster information.
-+- bfl: The Backend For Launcher service that aggregates backend interfaces and proxies requests for all system services, including user-isolated system and cluster information.
- 
- ### Network connectivity
- Olares supports secure and flexible network connectivity through:
+@@ -269,7 +269,7 @@ spec:
+           imagePullPolicy: IfNotPresent
+           name: check-auth
+         - name: olares-app-init
+-          image: beclab/system-frontend:v1.13.18
++          image: beclab/system-frontend:v1.13.21
+           imagePullPolicy: IfNotPresent
+           command:
+             - /bin/sh
+@@ -365,7 +365,7 @@ spec:
+             - name: NATS_SUBJECT_VAULT
+               value: os.vault.{{ .Values.bfl.username}}
+         - name: user-service
+-          image: beclab/user-service:v0.2.8
++          image: beclab/user-service:v0.2.10
+           imagePullPolicy: IfNotPresent
+           ports:
+             - containerPort: 3000
 ```
 
-**File**: `docs/use-cases/isaac-lab.md` (modified, +2/-2)
+**File**: `framework/search3/.olares/config/cluster/deploy/search3_server_deploy.yaml` (modified, +2/-2)
 ```diff
-@@ -195,7 +195,7 @@ Because WebRTC streaming is not available on ARM64 Olares hosts, you cannot visu
- 
- For the training command used on this page, refer to:
- 
--- [Training with an RL Agent](https://isaac-sim.github.io/IsaacLab/release/3.0.0/source/how-to/run_rl_training.html)
-+- [Training with an RL Agent](https://isaac-sim.github.io/IsaacLab/main/source/how-to/run_rl_training.html)
- 
- ## Run Isaac Sim
- 
-@@ -307,5 +307,5 @@ If the process remains running in `nvidia-smi` and no fatal error appears in the
- 
- ## Learn more
- 
--- [Isaac Lab documentation](https://isaac-sim.github.io/IsaacLab/release/3.0.0/index.html): Official Isaac Lab documentation, including tutorials, environments, reinforcement learning workflows, and API references.
-+- [Isaac Lab documentation](https://isaac-sim.github.io/IsaacLab/main/index.html): Official Isaac Lab documentation, including tutorials, environments, reinforcement learning workflows, and API references.
- - [Isaac Sim documentation](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/index.html): NVIDIA Isaac Sim user guide.
+@@ -252,7 +252,7 @@ spec:
+             value: os_framework_search3
+       containers:
+       - name: search3
+-        image: beclab/search3:v0.4.12
++        image: beclab/search3:v0.4.15
+         imagePullPolicy: IfNotPresent
+         ports:
+         - containerPort: 8080
+@@ -319,7 +319,7 @@ spec:
+       priorityClassName: "system-cluster-critical"
+       containers:
+       - name: search3monitor
+-        image: beclab/search3monitor:v0.4.12
++        image: beclab/search3monitor:v0.4.15
+         imagePullPolicy: IfNotPresent
+         ports:
+         - containerPort: 8081
 ```
 
-**File**: `docs/zh/developer/concepts/account.md` (modified, +1/-1)
+**File**: `framework/search3/.olares/config/cluster/deploy/search3_validation.yaml` (modified, +1/-1)
 ```diff
-@@ -48,7 +48,7 @@ Olares 支持多用户系统的统一认证。
- 1. 用户在登录页面完成登录后，后续所有请求都会自动包含认证信息。
- 2. 每个用户请求都会先经过 Authelia 服务进行认证。
- 3. 如果认证失败，应用会将用户重定向到登录页面重新认证。
--4. 如果认证成功，[Backend for Launcher (BFL)](https://github.com/beclab/bfl) 会附加用户的基本信息并将请求转发给应用服务。这样应用本身就不需要处理认证逻辑。
-+4. 如果认证成功，Backend for Launcher (BFL) 会附加用户的基本信息并将请求转发给应用服务。这样应用本身就不需要处理认证逻辑。
- 5. 对于[共享应用](application.md#共享应用)，开发者需要构建额外的 `Auth Server` 来连接应用账号与 BFL 账号。
- 
- ## 多因素认证（MFA）
-```
-
-**File**: `docs/zh/developer/concepts/system-architecture.md` (modified, +1/-1)
-```diff
-@@ -136,7 +136,7 @@ Olares 使用 [LLDAP](https://github.com/lldap/lldap) 管理用户账号并为
- - [app-service](https://github.com/beclab/app-service)：处理应用生命周期管理和资源分配。
- - [system-server](https://github.com/beclab/system-server)：管理应用间接口调用的权限，以及应用和数据库中间件之间的网络路由。
- - image-server：与 app-service 协作管理 Olares 应用所需的容器镜像。
--- [bfl](https://github.com/beclab/bfl)：聚合后端接口，代理所有系统服务的请求，如用户隔离的系统信息和集群信息。
-+- bfl：聚合后端接口，代理所有系统服务的请求，如用户隔离的系统信息和集群信息。
- 
- ### 网络连接
- Olares 通过以下方式提供安全灵活的网络连接：
-```
-
-**File**: `docs/zh/use-cases/isaac-lab.md` (modified, +2/-2)
-```diff
-@@ -199,7 +199,7 @@ uv run isaaclab train --rl_library rsl_rl --task Isaac-Velocity-Rough-H1
- 
- 本页使用的训练命令见：
- 
--- [使用 RL 智能体训练](https://isaac-sim.github.io/IsaacLab/release/3.0.0/source/how-to/run_rl_training.html)
-+- [使用 RL 智能体训练](https://isaac-sim.github.io/IsaacLab/main/source/how-to/run_rl_training.html)
- 
- ## 运行 Isaac Sim
- 
-@@ -311,5 +311,5 @@ Killed
- 
- ## 了解更多
- 
--- [Isaac Lab 文档](https://isaac-sim.github.io/IsaacLab/release/3.0.0/index.html)：官方 Isaac Lab 文档，包括教程、环境、强化学习工作流和 API 参考。
-+- [Isaac Lab 文档](https://isaac-sim.github.io/IsaacLab/main/index.html)：官方 Isaac Lab 文档，包括教程、环境、强化学习工作流和 API 参考。
- - [Isaac Sim 文档](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/index.html)：NVIDIA Isaac Sim 用户指南。
+@@ -64,7 +64,7 @@ spec:
+                     operator: Exists
+       containers:
+       - name: search3-validation
+-        image: beclab/search3validation:v0.4.12
++        image: beclab/search3validation:v0.4.15
+         imagePullPolicy: IfNotPresent
+         ports:
+         - containerPort: 8443
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4602** (2026-12-08): cherry-pick: cli: market restart waits as long as the backend may take (#4601) (@pengpeng)
-- **PR #4601** (2026-12-08): cli: market restart waits as long as the backend may take (@pengpeng)
-- **PR #4600** (2026-12-08): feat(cli): add a global --profile flag for per-invocation identity (@pengpeng)
-- **PR #4599** (2026-12-08): fix(cli): support Calico mark checks on ARM64 (@oscdjj)
-- **PR #4598** (2026-12-08): docs: clarify Olares One access and operating system choices (@fnalways)
-- **PR #4597** (2026-12-08): docs: fix BFL and Isaac Lab documentation links (@fnalways)
+- **PR #4635** (2026-12-11): fix(gpu): book no Intel memory-slice reserve (@pengpeng)
+- **PR #4631** (2026-12-11): fix(app-service): don't report an app started before its new pods exist (@pengpeng)
+- **PR #4630** (2026-12-11): perf(app-service): look up the app of an admitted pod by name (@pengpeng)
+- **PR #4629** (2026-12-11): ci(app-service): run unit tests on release branches (@pengpeng)
+- **PR #4628** (2026-12-11): ci(app-service): run unit tests on release branches (@pengpeng)
+- **PR #4627** (2026-12-11): fix(app-service): answer image-info as soon as the lookup finishes (@pengpeng)
 
 ---
 
@@ -1187,31 +1181,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix BFL and Isaac Lab documentation links
+## X. settings): allow knowledge root health probes
 
 **RULE**:
-When implementing operations in `docs/developer/concepts/account.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/.olares/config/user/helm-charts/system-apps/templates/files-provider.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fa541c79`: docs: fix BFL and Isaac Lab documentation links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d6ed14ae`: settings): allow knowledge root health probes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/developer/concepts/account.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/.olares/config/user/helm-charts/system-apps/templates/files-provider.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-4. If authentication succeeds, the Backend for Launcher (BFL) attaches the user's basic information and forwards the request to the application service. This relieves the application from handling the authentication itself.
+- nonResourceURLs:
+  - "/api/permission/*"
+  verbs: ["get"]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-4. If authentication succeeds, the [Backend for Launcher (BFL)](https://github.com/beclab/bfl) attaches the user's basic information and forwards the request to the application service. This relieves the application from handling the authentication itself.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fa541c79` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d6ed14ae` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

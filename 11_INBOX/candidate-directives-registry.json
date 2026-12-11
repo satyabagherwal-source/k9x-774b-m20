@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T10:36:03.654Z",
+  "last_updated": "2026-12-11T10:46:04.722Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134072,6 +134072,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D61D37-buddy-list-fix-duplicate-and-missing-row.md",
       "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-1JFX",
+      "directive_title": "allow knowledge root health probes",
+      "source_repo": "beclab/Olares",
+      "source_commit": "eb7373d1",
+      "staged_file": "11_INBOX/candidate-directives/CD-1JFX-allow-knowledge-root-health-probes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-1JSA",
+      "directive_title": "release GPU thread locals before dropping rayon pools in tests",
+      "source_repo": "zama-ai/tfhe-rs",
+      "source_commit": "ee931fb1",
+      "staged_file": "11_INBOX/candidate-directives/CD-1JSA-release-gpu-thread-locals-before-dropping-rayon-pools-in-tests.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-1NDL",
+      "directive_title": "settings): allow knowledge root health probes",
+      "source_repo": "beclab-olares-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1NDL-settings-allow-knowledge-root-health-probes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-1ODN",
+      "directive_title": "gpu): release GPU thread locals before dropping rayon pools in tests",
+      "source_repo": "zama-ai-tfhe-rs-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1ODN-gpu-release-gpu-thread-locals-before-dropping-rayon-pools-in-tests.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
     }
   ]
 }

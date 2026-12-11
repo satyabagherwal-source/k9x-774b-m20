@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T10:36:03.962Z",
+  "last_updated": "2026-12-11T10:46:05.051Z",
   "total_records": 3831,
   "domains": {
     "A": {
@@ -11680,8 +11680,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "b4306f5308a622ef9286e6e0e1206f8174cd9360ecfac17a307ab675f439012c",
-      "created_at": "2026-12-11T04:54:14.677Z"
+      "content_hash": "2a893aee62dcb5ef82a122d777276573f68bd7e7e288706b3492c1b5fe29e7fa",
+      "created_at": "2026-12-11T10:45:59.035Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -16215,8 +16215,8 @@
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "b2e736da01e3af0008c872b3e41f1aa29c37d805fd723315498e00521e3f46b8",
-      "created_at": "2026-12-09T02:22:48.824Z"
+      "content_hash": "8a8e6464534d2a0be0c8f05aab26e22103bfe2aa5a1e4c12ed495c7524ec8449",
+      "created_at": "2026-12-11T10:45:58.648Z"
     },
     "DOM-D-01385688": {
       "record_id": "DOM-D-01385688",
@@ -16275,8 +16275,8 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-learnings-technical-construction-intelligence-beclab-olares-learni.md",
       "repository": "beclab-olares-learnings",
-      "content_hash": "d3a99b5412e816ac70ed55fc20a7316a2c85bf9d8a7102c320a938b8a8dfcc35",
-      "created_at": "2026-12-09T02:23:05.800Z"
+      "content_hash": "e3339ef8562dd8555be5d279595f655053ff48972e052a19f89592c5706c14c3",
+      "created_at": "2026-12-11T10:46:03.675Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv",
@@ -19472,8 +19472,8 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-saluki-27b-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-saluki-27b-1-0-learnings-research-knowledge-intellige.md",
       "repository": "hf-conwayresearch-underdog-saluki-27b-1.0-learnings",
-      "content_hash": "0466f84b0962840c71359a462669858d12925ff2dd55d03afd5d3a11710193d2",
-      "created_at": "2026-12-06T04:51:18.882Z"
+      "content_hash": "8159c6912a5214365e8f3a936af02025475c507b66b1e3fbacc79562d6533dce",
+      "created_at": "2026-12-11T10:46:02.629Z"
     },
     "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants",
@@ -28827,8 +28827,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "e19d250d5cd9de762be6882bf799ddea8007d0a7725d105f666355db029229bb",
-      "created_at": "2026-12-11T04:54:21.784Z"
+      "content_hash": "438b8ed7a679e4b9aade634bc78c0cf394fa4d7ebf031c3a8a1926fd48813f91",
+      "created_at": "2026-12-11T10:46:05.051Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",
@@ -48369,8 +48369,8 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Saluki-27B-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-saluki-27b-1-0-research-knowledge-intelligence-loyala.md",
       "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-      "content_hash": "98eba14d8c9617048e07d7ac310f082f7041998568f3c7c0d22e25cc10cdef50",
-      "created_at": "2026-12-06T04:51:05.009Z"
+      "content_hash": "6b533b9c8d3ab0a79e429529375721bd6fdbac3d6d1a5c39c938aa10f95d8baf",
+      "created_at": "2026-12-11T10:45:47.019Z"
     },
     "domain_intelligence-quality-verification-intelligence-kividbio-kividb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kividbio-kividb-core-invariants",

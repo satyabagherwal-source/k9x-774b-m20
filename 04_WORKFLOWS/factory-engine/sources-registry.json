@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T10:36:00.821Z",
-    "lastVerified": "2026-12-11T10:36:00.821Z",
+    "lastChecked": "2026-12-11T10:46:02.101Z",
+    "lastVerified": "2026-12-11T10:46:02.101Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -156,8 +156,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T10:01:49.791Z",
-    "lastVerified": "2026-12-11T10:01:49.791Z",
+    "lastChecked": "2026-12-11T10:45:57.623Z",
+    "lastVerified": "2026-12-11T10:45:57.623Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1801,12 +1801,12 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T04:54:12.458Z",
-    "lastVerified": "2026-12-11T04:54:12.458Z",
+    "lastChecked": "2026-12-11T10:45:56.928Z",
+    "lastVerified": "2026-12-11T10:45:56.928Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "4dd2f17a5018c4ac46b0588290010d5ced12381c21227aedf793223706236ce2",
+    "contentHash": "b27f9b098d5e011e3d69cadb3ee29ee8faaf681bf0ccf7fd04455229ab92f981",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -3102,14 +3102,14 @@
     "officialUrl": "https://github.com/beclab/Olares",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-10T01:03:46.040Z",
-    "lastVerified": "2026-12-10T01:03:46.040Z",
+    "lastChecked": "2026-12-11T10:45:56.551Z",
+    "lastVerified": "2026-12-11T10:45:56.551Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beclab-olares",
-    "contentHash": "217ec6b76b8c869d1ae546d80c99e7edb1d749062fb18447cd3cb295c3d91853",
+    "contentHash": "031605e391916870d1b9f4f69fd101f649118d724ab7645d4d2a7db382cd5d8f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4033,9 +4033,9 @@
   "pemistahl-grex": {
     "name": "grex",
     "officialUrl": "https://github.com/pemistahl/grex",
-    "lastChecked": "2026-12-09T16:43:55.940Z",
+    "lastChecked": "2026-12-11T10:45:42.458Z",
     "revisionIdentifier": "99cc3477",
-    "lastVerified": "2026-12-09T16:43:55.940Z"
+    "lastVerified": "2026-12-11T10:45:42.458Z"
   },
   "hf-amazon-chronos-2": {
     "name": "amazon/chronos-2",
@@ -4784,9 +4784,9 @@
   "qovery-replibyte": {
     "name": "Replibyte",
     "officialUrl": "https://github.com/Qovery/Replibyte",
-    "lastChecked": "2026-12-09T23:14:34.379Z",
+    "lastChecked": "2026-12-11T10:45:54.966Z",
     "revisionIdentifier": "5504db91",
-    "lastVerified": "2026-12-09T23:14:34.379Z"
+    "lastVerified": "2026-12-11T10:45:54.966Z"
   },
   "actix-actix-web": {
     "name": "actix/actix-web",
@@ -8191,12 +8191,12 @@
     "officialUrl": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-06T04:51:03.908Z",
-    "lastVerified": "2026-12-06T04:51:03.908Z",
+    "lastChecked": "2026-12-11T10:45:45.340Z",
+    "lastVerified": "2026-12-11T10:45:45.340Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
-    "contentHash": "ede3d3e605f643868c7d6895d303acf09cd1dd217c2902a398b90fd491410a99",
+    "contentHash": "b9f736f47c6632985ee04306e577fa477b67603cb31a30be65a03b3b64ce326e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -10174,9 +10174,9 @@
   "sayaka-sh-spmp": {
     "name": "spmp",
     "officialUrl": "https://github.com/sayaka-sh/spmp",
-    "lastChecked": "2026-12-08T04:28:44.582Z",
+    "lastChecked": "2026-12-11T10:45:47.605Z",
     "revisionIdentifier": "2fb03e84",
-    "lastVerified": "2026-12-08T04:28:44.582Z"
+    "lastVerified": "2026-12-11T10:45:47.605Z"
   },
   "kaimodev-trivium": {
     "name": "trivium",

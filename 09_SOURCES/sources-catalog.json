@@ -1175,8 +1175,8 @@
     "sourceUrl": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
     "sourceVersion": "hf-conwayresearch-underdog-saluki-27b-1.0",
     "license": "Open-Source",
-    "contentHash": "ede3d3e605f643868c7d6895d303acf09cd1dd217c2902a398b90fd491410a99",
-    "lastHarvestedAt": "2026-12-06T04:51:04.725Z",
+    "contentHash": "b9f736f47c6632985ee04306e577fa477b67603cb31a30be65a03b3b64ce326e",
+    "lastHarvestedAt": "2026-12-11T10:45:46.697Z",
     "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0"
   },
   "hf-google-gemma-4-26b-a4b-it": {
@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "9547cf8b",
+    "sourceVersion": "eb7373d1",
     "license": "AGPL-3.0",
-    "contentHash": "217ec6b76b8c869d1ae546d80c99e7edb1d749062fb18447cd3cb295c3d91853",
-    "lastHarvestedAt": "2026-12-10T01:03:47.637Z",
+    "contentHash": "031605e391916870d1b9f4f69fd101f649118d724ab7645d4d2a7db382cd5d8f",
+    "lastHarvestedAt": "2026-12-11T10:45:57.992Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {
@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "5a723981",
+    "sourceVersion": "ee931fb1",
     "license": "NOASSERTION",
-    "contentHash": "4dd2f17a5018c4ac46b0588290010d5ced12381c21227aedf793223706236ce2",
-    "lastHarvestedAt": "2026-12-11T04:54:14.067Z",
+    "contentHash": "b27f9b098d5e011e3d69cadb3ee29ee8faaf681bf0ccf7fd04455229ab92f981",
+    "lastHarvestedAt": "2026-12-11T10:45:58.431Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
