@@ -23857,5 +23857,29 @@
     "qualityScore": 5088,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-10T13:24:27.595Z"
+  },
+  {
+    "name": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+    "fullName": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+    "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: ideogram-ai/Ideogram-4.6-dev-Comfy (406 likes, 28623 downloads)",
+    "likes": 406,
+    "downloads": 28623,
+    "qualityScore": 6060,
+    "discoveredAt": "2026-12-11T01:56:34.919Z"
+  },
+  {
+    "name": "google/magenta-realtime-3",
+    "fullName": "google/magenta-realtime-3",
+    "url": "https://huggingface.co/google/magenta-realtime-3",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: google/magenta-realtime-3 (315 likes, 4556 downloads)",
+    "likes": 315,
+    "downloads": 4556,
+    "qualityScore": 5150,
+    "discoveredAt": "2026-12-11T01:56:34.919Z"
   }
 ]

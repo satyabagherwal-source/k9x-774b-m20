@@ -17880,3 +17880,8 @@
 | `CYCLE-20261211-QSDE` | `2026-12-11T01:45:43.970Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13366` | Yes (`ec1bea20...`) |
 | `CYCLE-20261211-QU3X` | `2026-12-11T01:45:46.221Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13367` | Yes (`8a420ec4...`) |
 | `CYCLE-20261211-QVTE` | `2026-12-11T01:45:48.434Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13368` | Yes (`e2b83bfb...`) |
+| `CYCLE-20261211-7MWH` | `2026-12-11T01:58:50.033Z` | `ideogram-ai/Ideogram-4.6-dev-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings.md` | Yes (`6bf78b45...`) |
+| `CYCLE-20261211-7OV8` | `2026-12-11T01:58:52.580Z` | `google/magenta-realtime-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-magenta-realtime-3-learnings.md` | Yes (`799ea547...`) |
+| `CYCLE-20261211-7WBY` | `2026-12-11T01:59:02.254Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13369` | Yes (`5e9378fb...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T01:59:39.241Z` | `hf-ideogram-ai-ideogram-4.6-dev-comfy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F2995BF4` [Domain D] | Yes (`edd96043...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T02:00:18.203Z` | `hf-google-magenta-realtime-3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-228D0FAC` [Domain D] | Yes (`7f472145...`) |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T01:45:55.805Z",
-  "total_records": 3780,
+  "last_updated": "2026-12-11T02:00:31.002Z",
+  "total_records": 3786,
   "domains": {
     "A": {
       "total": 38,
@@ -111,7 +111,7 @@
       ]
     },
     "D": {
-      "total": 1308,
+      "total": 1314,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1420,7 +1420,13 @@
         "DOM-D-EBF770A4",
         "DOM-D-6FB4DEE2",
         "domain_intelligence-research-knowledge-intelligence-astral-sh-uv-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-astral-sh-uv-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-astral-sh-uv-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-ideogram-ai-ideogram-4-6-dev-comfy-core-invarian",
+        "domain_intelligence-research-knowledge-intelligence-google-magenta-realtime-3-core-invariants",
+        "DOM-D-F2995BF4",
+        "domain_intelligence-research-knowledge-intelligence-hf-ideogram-ai-ideogram-4-6-dev-comfy-learnings-",
+        "DOM-D-228D0FAC",
+        "domain_intelligence-research-knowledge-intelligence-hf-google-magenta-realtime-3-learnings-core-inva"
       ]
     },
     "E": {
@@ -12232,8 +12238,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "8af2fe6410f010a28a020725e52faedb585d38174093b731b4526f94c8564fb2",
-      "created_at": "2026-12-09T16:55:22.433Z"
+      "content_hash": "e4fb9947e383d4599e7bc7c14b52580ccfeaea74d6cb027e7db16656264bc8d3",
+      "created_at": "2026-12-11T01:59:02.984Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -12352,8 +12358,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "bca0aeb321c98df03422dfd79c7f0266958e51caf8806a818cbd31d6d314b14b",
-      "created_at": "2026-12-08T18:05:17.319Z"
+      "content_hash": "ed43f0795401ac7e51a7f805978e5e3df6d2451ce51f2e6c42d4905a6ab87715",
+      "created_at": "2026-12-11T02:00:31.002Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -66254,6 +66260,126 @@
       "repository": "repowise-dev-repowise-learnings",
       "content_hash": "4205cb09c62f134c81ba121bc940b525382180f5bf9a9cd784114d72f8f9a0fa",
       "created_at": "2026-12-10T13:28:30.251Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ideogram-ai-ideogram-4-6-dev-comfy-core-invarian": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-ideogram-ai-ideogram-4-6-dev-comfy-core-invarian",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: ideogram-ai/Ideogram-4.6-dev-Comfy Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ideogram-ai-ideogram-4-6-dev-comfy-research-knowledge-intelligence-ideogram-a.md",
+      "repository": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+      "content_hash": "fbab6f9bf99b4f7c450b5be9eb186c2768a59adc6625885945b4d3990d7ed273",
+      "created_at": "2026-12-11T01:58:50.400Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-google-magenta-realtime-3-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-google-magenta-realtime-3-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: google/magenta-realtime-3 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-magenta-realtime-3-research-knowledge-intelligence-google-magenta-real.md",
+      "repository": "google/magenta-realtime-3",
+      "content_hash": "b780ee231fa044d79daf882754b9b71a307d387ff83e386446332d75091a22e5",
+      "created_at": "2026-12-11T01:58:52.943Z"
+    },
+    "DOM-D-F2995BF4": {
+      "record_id": "DOM-D-F2995BF4",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): ideogram-ai/Ideogram-4.6-dev-Comfy",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy))  \n> **Source Version**: `hf-ideogram-`  \n>",
+      "content_hash": "edd960434f2939062ad5a178be454ff9a8f43480960f6d2720a69f68f09c9689",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings.md`  \n> **Source**: huggingface ([ht -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings.md`  \n> **Source**: huggingface ([ht",
+      "provenance": {
+        "source_uri": "project://hf-ideogram-ai-ideogram-4.6-dev-comfy/hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T01:59:06.348Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ideogram-ai-ideogram-4.6-dev-comfy)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-ideogram-ai-ideogram-4.6-dev-comfy"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T01:59:39.177Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ideogram-ai-ideogram-4-6-dev-comfy-learnings-": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ideogram-ai-ideogram-4-6-dev-comfy-learnings-",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ideogram-ai-ideogram-4-6-dev-comfy-learnings-research-knowledge-intelligence-.md",
+      "repository": "hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings",
+      "content_hash": "73aa549c985850064cb2e27950162640d7d1a5534fc787da1f5adba1d4a6b874",
+      "created_at": "2026-12-11T01:59:39.847Z"
+    },
+    "DOM-D-228D0FAC": {
+      "record_id": "DOM-D-228D0FAC",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): google/magenta-realtime-3",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-magenta-realtime-3-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/google/magenta-realtime-3](https://huggingface.co/google/magenta-realtime-3))  \n> **Source Version**: `hf-google-ma`  \n> **License**: Open-Source",
+      "content_hash": "7f4721456951140577511bc7a35cc14b29189ea48ef778f56a743d8001dcdb66",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-magenta-realtime-3-learnings.md`  \n> **Source**: huggingface ([https://hug -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-magenta-realtime-3-learnings.md`  \n> **Source**: huggingface ([https://hug",
+      "provenance": {
+        "source_uri": "project://hf-google-magenta-realtime-3/hf-google-magenta-realtime-3-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T01:59:40.240Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-google-magenta-realtime-3)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-google-magenta-realtime-3"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T02:00:18.125Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-google-magenta-realtime-3-learnings-core-inva": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-google-magenta-realtime-3-learnings-core-inva",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-google-magenta-realtime-3-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-magenta-realtime-3-learnings-research-knowledge-intelligence-hf-google.md",
+      "repository": "hf-google-magenta-realtime-3-learnings",
+      "content_hash": "27f4e0e2a7181f81ccf89d7402b062bacfb6d53b02cd2c6639c9d7d85f0148ab",
+      "created_at": "2026-12-11T02:00:18.815Z"
     }
   }
 }

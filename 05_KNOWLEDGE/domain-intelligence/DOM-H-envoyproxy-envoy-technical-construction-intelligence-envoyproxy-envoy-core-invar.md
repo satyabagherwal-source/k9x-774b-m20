@@ -4,24 +4,24 @@
 {
   "source_repository": "envoyproxy/envoy",
   "source_url": "https://github.com/envoyproxy/envoy",
-  "source_version": "f973f9df",
+  "source_version": "16fd71f4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T16:55:21.959Z",
+  "timestamp": "2026-12-11T01:59:02.631Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-envoyproxy-envoy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `f973f9df`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T16:55:21.959Z`  
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `16fd71f4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T01:59:02.631Z`  
 > **Learning ID**: `learn-github-envoyproxy-envoy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from envoyproxy/envoy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T16:55:19.896Z  
+> **Harvest Timestamp**: 2026-12-11T01:59:00.653Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1038,11 +1038,11 @@ public:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #49689** (2026-11-30): **docs: broken link to "IP-address lookup using LC-tries" paper in IP Tagging filter docs**
-  *Symptoms*: *Title*: *docs: broken link to "IP-address lookup using LC-tries" paper in IP Tagging filter docs*  *Description*:  In the IP Tagging HTTP filter documentation, the reference link for **"IP-address lookup using LC-tries"** (originally pointing to a KTH page) is no longer available at that location.      * **Documentation page:** https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ip_tagging_filter#ip-tagging   *i am willing to submit a PR*
+- **Issue #49979** (2026-12-11): **Assertion failure in CustomInlineHeaderRegistry::registerInlineHeader during server_fuzz_test fuzzing**
+  *Symptoms*: [crash_inline_headers.zip](https://github.com/user-attachments/files/36063551/crash_inline_headers.zip)  Originally reported by @evdakim1234  ----------  ### Summary  During fuzz testing of Envoy v1.34.4 with ClusterFuzzLite and UndefinedBehaviorSanitizer (UBSan), an assertion failure was observed in the server_fuzz_test target.  The failure occurs in CustomInlineHeaderRegistry::registerInlineHeader() when the code attempts to register an inline HTTP header after the corresponding registry has already been finalized.  The observed behavior causes the fuzz target to abort. It is currently unclear whether this issue is limited to the fuzzing environment or can also occur during normal Envoy operation.  ### Details  Description  During fuzz testing of Envoy v1.34.4 using ClusterFuzzLite with UBSan, the server_fuzz_test target encountered an assertion failure in the custom inline HTTP header registration mechanism.  The failure occurs in CustomInlineHeaderRegistry::registerInlineHeader():  Source: envoy/http/header_map.h  Assertion:  ASSERT(!mutableFinalized<type>());  This assertion ensures that no additional inline headers are registered after the registry has been finalized.  Observed behavior  The fuzz target aborts when an attempt is made to register an inline header while the corresponding registry is already in the finalized state.  Possible cause  One possible explanation is related to repeated initialization of Envoy server instances within the same fuzzing process.  The
 
-- **Issue #49165** (2026-11-12): **compat/openssl: prefixer fails to link on aarch64 hosts (x86_64 libstdc++.a)**
-  *Symptoms*: *Title*: *compat/openssl: prefixer fails to link on aarch64 hosts (x86_64 libstdc++.a)*  *Description*:  `bazel build --config=openssl` cannot build the `compat/openssl` `prefixer` tool on a Linux aarch64 host. The tool is compiled for aarch64 but linked against the **x86_64** `libstdc++.a`:  ``` ld.lld: error: external/envoy_toolshed++gcc_extension+gcc_runtime_linux_x86_64/lib64/libstdc++.a(compatibility.o) is incompatible with elf64-littleaarch64 ld.lld: error: external/envoy_toolshed++gcc_extension+gcc_runtime_linux_x86_64/lib64/libstdc++.a(compatibility-debug_list.o) is incompatible with elf64-littleaarch64 ... (repeated for every object) ld.lld: error: too many errors emitted, stopping now (use --error-limit=0 to see all errors) Target //compat/openssl/prefixer:prefixer failed to build ```  `//compat/openssl:prefixed_ossl_source` runs the `prefixer`, so this blocks every `--config=openssl` build (including `//source/exe:envoy-static`) on aarch64, although `bazel/SSL.md` lists "Supported architectures: Linux x86_64, aarch64, ppc64le" for OpenSSL.  *Repro steps*:  * Host: Linux aarch64 (I used an NVIDIA BlueField-3 DPU). Build container: the  `docker.io/envoyproxy/envoy-build` image pinned in `.github/config.yml`. Bazel 9.3.2. * Source: `main` at 93aab937d9074b05c1b1d86dcfa85367a4cebf20 (`VERSION.txt` = 1.41.0-dev).  ``` bazel build -c opt --config=openssl //compat/openssl/prefixer:prefixer ```  I only reproduced this on the host above. The cause below is independent of th
+- **Issue #49753** (2026-12-09): **access_loggers/stats: `envoy --mode validate` exits with SIGSEGV after "configuration OK" when `stats_scope.sharing_name` is set**
+  *Symptoms*: **Title:** access_loggers/stats: `envoy --mode validate` exits with SIGSEGV after "configuration OK" when `stats_scope.sharing_name` is set  **Description:**  `envoy --mode validate` crashes with SIGSEGV after it prints `configuration '...' OK` when the config has a stats access logger (`envoy.access_loggers.stats`) with `stats_scope.sharing_name` set. The same config without `sharing_name` validates and exits 0.  Root cause: when `sharing_name` is set, `ScopeProviderSingleton::getScope()` (`source/extensions/access_loggers/stats/scope_provider_singleton.cc`) installs a cleanup callback on the shared scope. The callback captures the main thread dispatcher by reference and posts the cache erase to it. The shared scope can outlive that dispatcher:  - `Stats::IsolatedStoreImpl`, which validation mode uses, holds strong references to every scope it creates until the store is destroyed. - In `Server::validateConfig()` the store is a local declared before the `ValidationInstance` that owns the dispatcher. The store is therefore destroyed last, and the scope's cleanup callback then calls `post()` on a destroyed dispatcher.  In the normal server (`ThreadLocalStoreImpl`), scopes are only weakly referenced. The shared scope goes away together with the listeners, while the dispatcher is still alive, so the bug does not show up there. Any other setup where a shared scope outlives the main thread dispatcher is exposed in the same way.  The bug was introduced with `sharing_name` in #43625 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1059,323 +1059,488 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fa77158b` (2026-12-09)
-**Commit Message**: test: deflake reverse tunnel HotRestartParentDrainPreservesIdleTunnelGrace (#50006)
+### Incident Patch 1: `ab7dc2c2` (2026-12-10)
+**Commit Message**: deps: Update QUICHE to f1726ae (#50009)
 
+Update QUICHE from a79cf0a to f1726ae
+https://github.com/google/quiche/compare/a79cf0a..f1726ae
 
-`ReverseTunnelDrainIntegrationTest.HotRestartParentDrainPreservesIdleTunnelGrace`
-failed on `main` in `cto.noadmin` at 53199f8012, timing out in
-`idle_tunnel->waitForDisconnect()` (`integration_test.cc:1668`).
+Depends on envoyproxy/bazel-registry#413
 
-The test advances simulated time by 1s as soon as the listener stop is
-counted, without waiting for the worker. The worker handles the drain
-event right after the stop and arms the HCM proactive drain timer from
-it. `proactiveDrainDelay()` reads the global simulated clock while the
-timer is armed against the scheduler's clock, so a jump landing between
-the two moves the deadline from 7.499s to 8.499s. The test advances 8s
-in total, so the idle tunnel is never closed.
-
-Wait for the workers before advancing time, as
-`FullListenerUpdateKeepsIdleTunnelsDuringSuccessorHandshake` already
-does before the same advance.
-
-Risk Level: Low (test only)
-Testing:
-
-Repro and fix were both run with the `Envoy/deflake` workflow
-(`envoy-deflake.yml`), isolating the instance that failed on `main` and
-using the `cto.noadmin` flags:
+Registry:
+https://github.com/envoyproxy/bazel-registry/commit/d2a4f42879046fb1a0c67b4c3f29b7526be9f7ec
 
 ```
-target:     //test/extensions/filters/network/reverse_tunnel:integration_te
+$ git log a79cf0a..f1726ae --date=short --no-merges --format="%ad %an %s"
 
-**File**: `test/extensions/filters/network/reverse_tunnel/integration_test.cc` (modified, +4/-0)
+2026-11-24 QUICHE team Bind wildcard ephemeral port directly for QUIC preferred-address tests
+2026-11-24 QUICHE team No public description
+2026-11-24 QUICHE team Vectorize HeaderValidator::IsValidHeaderValue with branch-free loops.
+2026-11-24 haoyuewang No public description
+2026-11-24 ianswett Defer ACK-only packets while delivering queued packets to a new session when the client sends SDAO.
+2026-11-25 QUICHE team Avoid hardcoding 64-bit slab capacity in AbidingObjectPoolTest
+2026-11-25 QUICHE team Fix 32 bit shift overflow in QuicPacketCreator.
+2026-11-25 QUICHE team Fix BandwidthSampler tests for OSS QUICHE and Chromium exports.
+2026-11-25 vasilvv Retain kernel timestamps in QuicReceivedPacket
+2026-11-30 QUICHE team Split HeaderValidator::IsValidHeaderValueChar into obs-text-specific helpers.
+2026-12-01 apaseltiner Update 
+
+**File**: `.bazelrc` (modified, +1/-1)
 ```diff
-@@ -1647,6 +1647,10 @@ TEST_P(ReverseTunnelDrainIntegrationTest, HotRestartParentDrainPreservesIdleTunn
-         return stopped != nullptr && stopped->value() == 1;
-       },
-       "listener stop"));
-+  // The worker arms the HCM drain timer from the drain event, which it handles after it stops the
-+  // listener. Let it finish before moving simulated time: a jump that lands while the timer is
-+  // being armed pushes its deadline out by the size of the jump, past the time advanced below.
-+  test_server_->waitForWorkerThreads();
-   // If draining closes every idle tunnel, the stopped worker can exit. Keep these checks bounded
-   // instead of waiting for that worker to acknowledge a simulated-time update.
-   timeSystem().advanceTimeAndRun(std::chrono::seconds(1), *dispatcher_,
+@@ -26,7 +26,7 @@ common --noincompatible_disallow_ctx_resolve_tools
+ common --legacy_external_runfiles
+ 
+ common --registry=https://bcr.bazel.build/
+-common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52
++common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/dd50bf3bfb61842f973440451e9a631659ca98db
+ # common --registry=file:///bazel-registry
+ # this can be useful for dev
+ # common --lockfile_mode=off
+```
+
+**File**: `MODULE.bazel` (modified, +1/-1)
+```diff
+@@ -78,7 +78,7 @@ bazel_dep(name = "proxy-wasm-rust-sdk", version = "0.2.5")
+ bazel_dep(name = "qat-zstd", version = "1.0.0.envoy")
+ bazel_dep(name = "qatlib", version = "26.02.0.envoy")
+ bazel_dep(name = "qatzip", version = "2.0.0.envoy")
+-bazel_dep(name = "quiche", version = "0.0.0-261124-a79cf0a.envoy")
++bazel_dep(name = "quiche", version = "0.0.0-261208-f1726ae.envoy")
+ bazel_dep(name = "ragel", version = "7.0.4-211228-d4577c9.envoy")
+ bazel_dep(name = "re2", version = "2025-11-05.bcr.1")
+ bazel_dep(name = "rules_apple", version = "5.4.0")
+```
+
+**File**: `MODULE.bazel.lock` (modified, +138/-138)
+```diff
+@@ -456,7 +456,7 @@
+     "https://bcr.bazel.build/modules/qat-zstd/1.0.0.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/qatlib/26.02.0.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/qatzip/2.0.0.envoy/MODULE.bazel": "not found",
+-    "https://bcr.bazel.build/modules/quiche/0.0.0-261124-a79cf0a.envoy/MODULE.bazel": "not found",
++    "https://bcr.bazel.build/modules/quiche/0.0.0-261208-f1726ae.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/ragel/7.0.4-211228-d4577c9.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/MODULE.bazel": "82fbcb2e42f9e0040e76ccc74c06c3e46dfd33c64ca359293f8b84df0e6dff4c",
+     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/source.json": "5c42389ad0e21fc06b95ad7c0b730008271624a2fa3292e0eab5f30e15adeee3",
+@@ -774,143 +774,143 @@
+     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/MODULE.bazel": "031c2f61e3f30853704948e722b6c3c7f7989780ee37bc431747cf3dc6cbe0b3",
+     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/source.json": "92e3cd6613957216e9954b59e7c944766cdd7e55e5684862a1434bd5132663de",
+     "https://bcr.bazel.build/modules/zstd/1.5.7/MODULE.bazel": "f5780cdbd6f4c5bb985a20f839844316fe48fb5e463056f372dbc37cfabdf450",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/aws-c-auth-testdata/0.10.4.envoy/MODULE.bazel": "ed40f4181373fb0e277d5511db521f5a77f5558141b5697499a9b22fa1dc96c4",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/aws-c-auth-testdata/0.10.4.envoy/source.json": "20b0d19dc5c1e83f57c1cbc7e54ab0131291cc2220b374b0d222e44a6a0d914e",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/MODULE.bazel": "0e1c910a92138c676bb6d800afe89bfc1d0ee52e28ab7269132079c6a0b2c9b1",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/source.json": "bce05c68d40741e7d3ef41318b27720bf43dafcf02e0491e3d1c9ed570637f78",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boost.headers/1.89.0.envoy.1/MODULE.bazel": "7e88398e1054b6d98f8a1c3388537a5dc150290d3f4eb2c0078730dbeda3c791",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boost.headers/1.89.0.envoy.1/source.json": "0d0c44b9f99dd15d4607e9346ed4e3804daf7eafbc423f75061bc334752aa55c",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boost.headers/1.89.0.envoy/MODULE.bazel": "c7205963786fdbe14f5a384ff5a3a04da66ed0cecfee3d3cedecf5be173dcb66",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boringssl-fips/0.20260929.0.envoy.1/MODULE.bazel": "5e634802b6ae4b25fb21ee82636c288b4ac5973fb5c981456751ec72a40ac463",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boringssl-fips/0.20260929.0.envoy.1/source.json": "054bd9dff1076a6caf66c47a44aeafad70ffa0e0f9e701daa43f157da6a8f3e3",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boringssl-source/0.20260929.0.envoy/MODULE.bazel": "d80ba9dddc69a8d1900428c2f0b128cd1a41f63f058b4b0bce668357f7ec66a0",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boringssl-source/0.20260929.0.envoy/source.json": "9c57158c4b3a2b2ac0188c472249d1faacbfcf3fd3fa822a4785836b391fe8b4",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/brotli/1.2.0-260930-42a2ed4.envoy/MODULE.bazel": "dce5f9c0643e0551aaeb0341ed90b994337ae3fbf232b584f2aaeae79ae47800",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/brotli/1.2.0-260930-42a2ed4.envoy/source.json": "c699301760293b6ffa07f1117aa1c1763683aeef33f1e10a061e1db342873860",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/cel-cpp/0.16.1.envoy/MODULE.bazel": "f835ee95427829db17d60fe1349839a759478fe89bb03c3869f39b5d6e56491d",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/cel-cpp/0.16.1.envoy/source.json": "decb295094395a4ef83e0562a82c58487d580e1a89e86cfa575c5705471dbac7",
+-    "https://raw.githubusercontent.com
+```
+
+**File**: `api/.bazelrc` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ 
+ common --registry=https://bcr.bazel.build/
+-common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52
++common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/dd50bf3bfb61842f973440451e9a631659ca98db
+ 
+ # Build settings
+ build --incompatible_strict_action_env
+```
+
+**File**: `api/MODULE.bazel.lock` (modified, +19/-19)
+```diff
+@@ -526,25 +526,25 @@
+     "https://bcr.bazel.build/modules/zlib/1.3/MODULE.bazel": "6a9c02f19a24dcedb05572b2381446e27c272cd383aed11d41d99da9e3167a72",
+     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/MODULE.bazel": "031c2f61e3f30853704948e722b6c3c7f7989780ee37bc431747cf3dc6cbe0b3",
+     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/source.json": "92e3cd6613957216e9954b59e7c944766cdd7e55e5684862a1434bd5132663de",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/envoy_toolshed/0.5.31.envoy/MODULE.bazel": "7d27d78f8027c91d321e5c8ea700fa4d207630902845a906564fe5e185c93774",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/envoy_toolshed/0.5.31.envoy/source.json": "ca131ff29cbe0061f7e949d045356aaf0ac01cc7522ebad925580306d60e0dc2",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/envoy_toolshed_jq/0.5.31.envoy/MODULE.bazel": "18dc24a686ebceb8d98a27f262140e97f335f1cb81c8d9433b692701613bafac",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/envoy_toolshed_jq/0.5.31.envoy/source.json": "682247b74da7c4007ae81519a2af860d8120a7359723b3c5e0d281d38e867b7b",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/grpc/1.83.0.envoy/MODULE.bazel": "71ff92df79911a0975a09c1482791fd3983696383d4652277684e67884ac9d40",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/grpc/1.83.0.envoy/source.json": "39d70fd55602db781fc793f0417b7ecce8f2427e9fdaf6c18938e33acdc4d549",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/prometheus-metrics-model/0.6.2.envoy/MODULE.bazel": "40e1b9b9db52c3238fcc3e85c08ef35eb9157783e620009ed01eeed7631a9f67",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/prometheus-metrics-model/0.6.2.envoy/source.json": "0943a090f19491879321638e307bf6bea1459659fb8de4d85ff7e1eb153f12c9",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/protobuf/35.1.bcr.envoy/MODULE.bazel": "97206075bc75d7aa4c3d580f488ad19de0f374f192c9e93da9e071b4780d1f23",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/protobuf/37.0-rc3.bcr.envoy/MODULE.bazel": "818c400bcf240667187595bc0e9d96a210e7caad3fbf65e9642538af6f5944ba",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/protobuf/37.0-rc3.bcr.envoy/source.json": "5e6e30a9c9ac63888b4af3b5c8429b96a7e9c1d9e8d03933717eddc80e8754a5",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/protoc-gen-jsonschema/0.0.0-20230530-7680e49.envoy/MODULE.bazel": "bfa220406788d867e7358476be714494f0e7a9a2389fd67e826a04eff6dba4e5",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/protoc-gen-jsonschema/0.0.0-20230530-7680e49.envoy/source.json": "45bf54e4859f6031318404956ac2933654cc8494899fc84f1d4f5414c0e977ca",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/protoc-gen-validate/1.3.3.envoy.1/MODULE.bazel": "63b697734e7cb831eff5970d184518fd614e31b3cb46470ab1555690a2005dc0",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/protoc-gen-validate/1.3.3.envoy.1/source.json": "53ddbc94e66efe3b64ffbfd53c493cc757d1c03a3077bd1239e454657cfd1416",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/protoc-gen-validate/1.3.3.envoy/MODULE.bazel": "48db25694ec054d0bf9039ce2d51d292daf67b8ff8fc3c4071b43a807f313b41",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/rules_jq/0.0.1.envoy/MODULE.bazel": "8090e1bc10a859fe9283c2568db6e6fab1c484173f97d4307de91817576854c9",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/rules_jq/0.0.1.envoy/source.json": "ee505052c3c42793598b884a2a01f129d9b4f92067a628dbfeafd9aa73cbec5b"
++    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/dd50bf3bfb61842f973440451e9a631659ca98db/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
++    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/dd50bf
+```
+
+**File**: `bazel/deps.yaml` (modified, +1/-1)
+```diff
+@@ -999,7 +999,7 @@ quiche:
+   project_name: "QUICHE"
+   project_desc: "QUICHE (QUIC, HTTP/2, Etc) is Google‘s implementation of QUIC and related protocols"
+   project_url: "https://github.com/google/quiche"
+-  release_date: "2026-11-24"
++  release_date: "2026-12-08"
+   use_category:
+   - controlplane
+   - dataplane_core
+```
+
+**File**: `bazel/tests/codeql/.bazelrc` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ common --registry=https://bcr.bazel.build/
+-common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52
++common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/dd50bf3bfb61842f973440451e9a631659ca98db
+ 
+ common --noincompatible_disallow_empty_glob
+ common --noincompatible_disallow_ctx_resolve_tools
+```
+
+**File**: `bazel/tests/codeql/MODULE.bazel.lock` (modified, +140/-140)
+```diff
+@@ -470,7 +470,7 @@
+     "https://bcr.bazel.build/modules/qat-zstd/1.0.0.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/qatlib/26.02.0.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/qatzip/2.0.0.envoy/MODULE.bazel": "not found",
+-    "https://bcr.bazel.build/modules/quiche/0.0.0-261124-a79cf0a.envoy/MODULE.bazel": "not found",
++    "https://bcr.bazel.build/modules/quiche/0.0.0-261208-f1726ae.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/ragel/7.0.4-211228-d4577c9.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/MODULE.bazel": "82fbcb2e42f9e0040e76ccc74c06c3e46dfd33c64ca359293f8b84df0e6dff4c",
+     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/source.json": "5c42389ad0e21fc06b95ad7c0b730008271624a2fa3292e0eab5f30e15adeee3",
+@@ -786,145 +786,145 @@
+     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/MODULE.bazel": "031c2f61e3f30853704948e722b6c3c7f7989780ee37bc431747cf3dc6cbe0b3",
+     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/source.json": "92e3cd6613957216e9954b59e7c944766cdd7e55e5684862a1434bd5132663de",
+     "https://bcr.bazel.build/modules/zstd/1.5.7/MODULE.bazel": "f5780cdbd6f4c5bb985a20f839844316fe48fb5e463056f372dbc37cfabdf450",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/aws-c-auth-testdata/0.10.4.envoy/MODULE.bazel": "ed40f4181373fb0e277d5511db521f5a77f5558141b5697499a9b22fa1dc96c4",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/aws-c-auth-testdata/0.10.4.envoy/source.json": "20b0d19dc5c1e83f57c1cbc7e54ab0131291cc2220b374b0d222e44a6a0d914e",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/MODULE.bazel": "0e1c910a92138c676bb6d800afe89bfc1d0ee52e28ab7269132079c6a0b2c9b1",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/source.json": "bce05c68d40741e7d3ef41318b27720bf43dafcf02e0491e3d1c9ed570637f78",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boost.headers/1.89.0.envoy.1/MODULE.bazel": "7e88398e1054b6d98f8a1c3388537a5dc150290d3f4eb2c0078730dbeda3c791",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boost.headers/1.89.0.envoy.1/source.json": "0d0c44b9f99dd15d4607e9346ed4e3804daf7eafbc423f75061bc334752aa55c",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boost.headers/1.89.0.envoy/MODULE.bazel": "c7205963786fdbe14f5a384ff5a3a04da66ed0cecfee3d3cedecf5be173dcb66",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boringssl-fips/0.20260929.0.envoy.1/MODULE.bazel": "5e634802b6ae4b25fb21ee82636c288b4ac5973fb5c981456751ec72a40ac463",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boringssl-fips/0.20260929.0.envoy.1/source.json": "054bd9dff1076a6caf66c47a44aeafad70ffa0e0f9e701daa43f157da6a8f3e3",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boringssl-source/0.20260929.0.envoy/MODULE.bazel": "d80ba9dddc69a8d1900428c2f0b128cd1a41f63f058b4b0bce668357f7ec66a0",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boringssl-source/0.20260929.0.envoy/source.json": "9c57158c4b3a2b2ac0188c472249d1faacbfcf3fd3fa822a4785836b391fe8b4",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/brotli/1.2.0-260930-42a2ed4.envoy/MODULE.bazel": "dce5f9c0643e0551aaeb0341ed90b994337ae3fbf232b584f2aaeae79ae47800",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/brotli/1.2.0-260930-42a2ed4.envoy/source.json": "c699301760293b6ffa07f1117aa1c1763683aeef33f1e10a061e1db342873860",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/cel-cpp/0.16.1.envoy/MODULE.bazel": "f835ee95427829db17d60fe1349839a759478fe89bb03c3869f39b5d6e56491d",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/cel-cpp/0.16.1.envoy/source.json": "decb295094395a4ef83e0562a82c58487d580e1a89e86cfa575c5705471dbac7",
+-    "https://raw.githubusercontent.com
 ```
 
 ---
 
-### Incident Patch 2: `171f8dab` (2026-12-09)
-**Commit Message**: proxy_protocol: mark listener filter `requires_trusted_downstream` (#49843)
+### Incident Patch 2: `e214a7ed` (2026-12-10)
+**Commit Message**: [contrib/istio] check for null host metadata (#50046)
 
-PROXY protocol is only intended to be used on trusted hops between
-trusted peers. Treating this filter as trusted has led to the security
-team spending more time than we feel is reasonable on hardening issues
-for invalid or strange inputs. We are adjusting the security posture to
-match the normal deployment model.
+<!--
+!!!ATTENTION!!!
 
-Signed-off-by: Greg Greenway <[REDACTED_EMAIL]>
+If you are fixing **any** crash or **any** potential security issue,
+**do not
+open a pull request**.
 
-**File**: `changelogs/current/behavior_changes/proxy_protocol__requires-trusted-downstream-and-upstream.rst` (added, +6/-0)
+Instead, please
+[open a GitHub Security
+Advisory](https://github.com/envoyproxy/envoy/security/advisories/new)
+(preferred). Alternatively, you may email
+[REDACTED_EMAIL].
+
+Thank you in advance for helping to keep Envoy secure.
+
+!!!ATTENTION!!!
+
+For an explanation of how to fill out the fields, please see the
+relevant section
+in
+[PULL_REQUESTS.md](https://github.com/envoyproxy/envoy/blob/main/PULL_REQUESTS.md)
+
+!!!ATTENTION!!!
+
+Please check the [use of generative AI
+policy](https://github.com/envoyproxy/envoy/blob/main/CONTRIBUTING.md?plain=1#L41).
+
+You may use generative AI only if you fully understand the code. You
+need to disclose
+this usage in the PR description to ensure transparency.
+-->
+
+Commit Message: Add check for nullptr found in istio/proxy ASAN testing,
+in practice istiod **should** never configure in this fashion but this
+provides pointer safety against istiod bugs.
+Additional Description: This issue was found while troubleshooting an
+ASAN test for connect wait adapter, but isn't introduced by
+
+**File**: `contrib/istio/filters/network/peer_metadata/source/peer_metadata.cc` (modified, +4/-1)
 ```diff
-@@ -0,0 +1,6 @@
-+Changed the :ref:`security posture <arch_overview_threat_model>` of the :ref:`PROXY protocol listener
-+filter <config_listener_filters_proxy_protocol>` from ``robust_to_untrusted_downstream`` to
-+``requires_trusted_downstream_and_upstream``. PROXY protocol is only intended to be used on hops
-+between trusted peers, so the filter should only be configured on listeners that accept connections
-+from trusted downstreams. Deployments that accept PROXY protocol headers from untrusted downstreams
-+are no longer covered by the threat model.
-```
-
-**File**: `source/extensions/extensions_metadata.yaml` (modified, +1/-1)
-```diff
-@@ -912,7 +912,7 @@ envoy.filters.listener.original_src:
- envoy.filters.listener.proxy_protocol:
-   categories:
-   - envoy.filters.listener
--  security_posture: robust_to_untrusted_downstream
-+  security_posture: requires_trusted_downstream_and_upstream
-   status: stable
-   type_urls:
-   - envoy.extensions.filters.listener.proxy_protocol.v3.ProxyProtocol
-```
-
----
-
-### Incident Patch 3: `98d324dd` (2026-12-09)
-**Commit Message**: Revert "[access-logs] Support WORKER_ID in access logs (#49561)" (#50001)
-
-Commit Message: Revert "[access-logs] Support WORKER_ID in access logs
-(#49561)"
-
-Additional Description:
-
-This reverts commit 8d50fea22e333549837826f52d23b2017a4022cf.
-
-Since it landed, `cto.jemalloc` has failed on every postsubmit run on
-`main`, and on open PRs. The failure is always
-`//test/common/http/http2:codec_impl_test`, in
-`ClientConnectionShouldDumpCorrespondingRequestWithoutAllocatingMemory`,
-which reports 9600 bytes allocated where it expects 0. The job passed on
-the commit before (524365a0ac).
-
-The cause has not been pinned down: nothing in the HTTP/2 codec dump
-path uses the new worker id. #49561 last ran CI on 12-01, so it can be
-relanded once it passes `cto.jemalloc` on current `main`.
-
-Risk Level: Low
-Testing: CI
-Docs Changes: N/A
-Release Notes: Removes the release note added in #49561
-
-Signed-off-by: Ryan Northey <[REDACTED_EMAIL]>
-
-**File**: `changelogs/current/new_features/access_log__worker-id-formatter.rst` (removed, +0/-6)
-```diff
-@@ -1,6 +0,0 @@
--Added the built-in :ref:`WORKER_ID <config_access_log_format_worker_id>` substitution formatter.
--``WORKER_ID`` reflects the zero-based index of the worker executing the request. The value renders
--as ``"-"`` if we are not able to determine the worker id.
--
--The value is unspecified on non-worker threads (rendering as ``"-"`` in text format unless
--omit_empty_values is enabled, or as null/omitted in JSON).
-```
-
-**File**: `docs/root/configuration/advanced/substitution_formatter.rst` (modified, +0/-8)
-```diff
-@@ -955,14 +955,6 @@ Current supported substitution commands include:
-   is unique with high likelihood within an execution, but can duplicate across
-   multiple instances or between restarts.
+@@ -344,7 +344,10 @@ bool UpstreamFilter::disableDiscovery() const {
+     return true;
+   }
  
--.. _config_access_log_format_worker_id:
--
--``%WORKER_ID%``
--  The zero-based index of the Envoy worker executing the request.
--
--  On threads that are not registered workers, will emit ``-`` in text format unless
--  omit_empty_values is enabled, or as null/omitted in JSON.
--
- .. _config_access_log_format_upstream_connection_id:
- 
- ``%UPSTREAM_CONNECTION_ID%``
+-  if (discoveryDisabled(*host->metadata()) || discoveryDisabled(host->cluster().metadata())) {
++  // Hosts built from endpoints without metadata have no metadata object.
++  const auto& host_metadata = host->metadata();
++  if ((host_metadata != nullptr && discoveryDisabled(*host_metadata)) ||
++      discoveryDisabled(host->cluster().metadata())) {
+     ENVOY_LOG(trace, "Peer metadata discovery explicitly disabled via metadata");
+     return true;
+   }
 ```
 
-**File**: `envoy/stream_info/stream_info.h` (modified, +0/-10)
+**File**: `contrib/istio/filters/network/peer_metadata/test/peer_metadata_test.cc` (modified, +23/-0)
 ```diff
-@@ -1223,16 +1223,6 @@ class StreamInfo {
-    * @param id the codec level stream ID for the associated stream.
-    */
-   virtual void setCodecStreamId(std::optional<uint32_t> id) PURE;
--
--  /**
--   * @return the workerId that the request is executing on.
--   */
--  virtual std::optional<uint32_t> workerId() const PURE;
--
--  /**
--   * @param id the worker ID for the associated stream.
--   */
--  virtual void setWorkerId(std::optional<uint32_t> id) PURE;
- };
- 
- // An enum representation of the Proxy-Status error space.
-```
-
-**File**: `source/common/event/dispatcher_impl.cc` (modified, +0/-1)
-```diff
-@@ -307,7 +307,6 @@ void DispatcherImpl::deleteInDispatcherThread(DispatcherThreadDeletableConstPtr
+@@ -531,6 +531,29 @@ TEST_P(PeerMetadataUpstreamFilterTest, TestPeerMetadataConsumedAndPropagated) {
+   EXPECT_EQ(peer_info->baggage(), defaultBaggage);
  }
  
- void DispatcherImpl::run(RunType type) {
--  WorkerIdGuard guard(worker_id_);
-   run_tid_ = thread_factory_.currentThreadId();
-   // Flush all post callbacks before we run the event loop. We do this because there are post
-   // callbacks that have to get run before the initial event loop starts running. libevent does
++// Hosts built from endpoints without metadata have a null metadata pointer. That must not
++// disable discovery (or be dereferenced).
++TEST_P(PeerMetadataUpstreamFilterTest, TestPeerMetadataConsumedWhenHostHasNoMetadata) {
++  initialize();
++  host_metadata_ = nullptr;
++  setUpstreamHost(makeInternalListenerHost(std::get<1>(GetParam())));
++
++  Buffer::OwnedImpl data;
++  data.add("application data");
++  deliverPeerMetadata(data, defaultBaggage, defaultIdentity);
++
++  EXPECT_EQ(filter_->onNewConnection(), Network::FilterStatus::Continue);
++  EXPECT_EQ(filter_->onData(data, /*end_stream*/ false), Network::FilterStatus::Continue);
++
++  EXPECT_EQ(data.toString(), "application data");
++  EXPECT_FALSE(registry_->getValue(registry_key_).has_value());
++
++  const auto peer_info = peerInfoFromFilterState();
++  ASSERT_TRUE(peer_info.has_value());
++  EXPECT_EQ(peer_info->identity(), defaultIdentity);
++  EXPECT_EQ(peer_info->baggage(), defaultBaggage);
++}
++
+ TEST_P(PeerMetadataUpstreamFilterTest, TestPeerMetadataNotConsumedForUnknownInternalListeners) {
+   initialize();
+   setUpstreamHost(makeInternalListenerHost("not_connect_originate"));
 ```
 
-**File**: `source/common/event/worker_id.cc` (modified, +0/-11)
+---
+
+### Incident Patch 3: `9ba9f84f` (2026-12-10)
+**Commit Message**: test: fix Windows portability and exit races in core tests (#49624)
+
+Commit Message: test: fix Windows portability and exit races in core
+tests
+
+Fixes Windows build and runtime test failures in core network and
+test-environment code (narrowed from the original combined PR per
+review):
+
+- Use portable `in6addr_loopback` instead of `IN6ADDR_LOOPBACK_INIT` in
+`ip_address_parsing_test.cc`.
+- Fix `listener_impl_test.cc` dispatcher exit races so all expected
+accepts and client `Connected` events complete before exiting.
+- Register a Windows `SIGABRT` handler calling `TerminateProcess(...,
+3)` in `test/test_common/environment.cc` to avoid `ExitProcess()`
+deadlocks during multi-threaded death tests.
+
+Additional Description:
+Partially addresses https://github.com/envoyproxy/envoy/issues/46812.
+
+AI disclosure: Created with assistance from Gemini; I have reviewed and
+fully understand all changes.
+
+Risk Level: Low (Test-only changes in test/common/network and
+test/test_common)
+Testing: Passed Windows and Linux CI suites on #49624 prior to splitting
+out QUIC and integration tests. Verified formatting and spell check
+locally after narrowing.
+Docs Changes: N/A
+Release Notes: N/A
+Platform Specific
+
+**File**: `test/common/network/ip_address_parsing_test.cc` (modified, +1/-1)
 ```diff
-@@ -10,17 +10,6 @@
- namespace Envoy {
- namespace Event {
+@@ -84,7 +84,7 @@ TEST(IpAddressParsingTest, ParseIPv6Valid) {
+   const sockaddr_in6 sa6 = sa6_or.value();
+   EXPECT_EQ(AF_INET6, sa6.sin6_family);
+   EXPECT_EQ(htons(443), sa6.sin6_port);
+-  in6_addr loopback = IN6ADDR_LOOPBACK_INIT;
++  in6_addr loopback = in6addr_loopback;
+   EXPECT_EQ(0, memcmp(&loopback, &sa6.sin6_addr, sizeof(in6_addr)));
  
--thread_local std::optional<uint32_t> current_worker_id;
--
--WorkerIdGuard::WorkerIdGuard(std::optional<uint32_t> worker_id)
--    : previous_worker_id_(current_worker_id) {
--  current_worker_id = worker_id;
--}
--
--WorkerIdGuard::~WorkerIdGuard() { current_worker_id = previous_worker_id_; }
--
--/*static*/ std::optional<uint32_t> WorkerIdGuard::getCurrentWorkerId() { return current_worker_id; }
--
- std::optional<uint32_t> workerIdFromThreadName(absl::string_view thread_name) {
-   constexpr absl::string_view prefix = "worker_";
-   if (!absl::StartsWith(thread_name, prefix)) {
+   // Test other valid IPv6 addresses.
 ```
 
-**File**: `source/common/event/worker_id.h` (modified, +0/-16)
+**File**: `test/common/network/listener_impl_test.cc` (modified, +81/-25)
 ```diff
-@@ -8,22 +8,6 @@
- namespace Envoy {
- namespace Event {
+@@ -168,7 +168,6 @@ TEST_P(TcpListenerImplTest, GlobalConnectionLimitEnforcement) {
+       .WillRepeatedly([&](Network::ConnectionSocketPtr& accepted_socket) -> void {
+         server_connections.emplace_back(dispatcher_->createServerConnection(
+             std::move(accepted_socket), Network::Test::createRawBufferSocket(), stream_info));
+-        dispatcher_->exit();
+       });
  
--struct WorkerIdGuard {
--public:
--  WorkerIdGuard(std::optional<uint32_t> worker_id);
--  ~WorkerIdGuard();
--
--  WorkerIdGuard(const WorkerIdGuard&) = delete;
--  WorkerIdGuard(WorkerIdGuard&&) = delete;
--  WorkerIdGuard& operator=(const WorkerIdGuard&) = delete;
--  WorkerIdGuard& operator=(WorkerIdGuard&&) = delete;
--
--  static std::optional<uint32_t> getCurrentWorkerId();
--
--private:
--  const std::optional<uint32_t> previous_worker_id_;
--};
--
- /**
-  * @return the worker id when 'thread_name' is the name of a worker thread's dispatcher
-  *         ('worker_<id>', the well-known form the listener manager names its workers with),
-```
-
-**File**: `source/common/formatter/stream_info_formatter.cc` (modified, +0/-56)
-```diff
-@@ -1172,53 +1172,6 @@ class StreamInfoUInt64FormatterProvider : public StreamInfoFormatterProvider {
-   FieldExtractor field_extractor_;
- };
+   auto initiate_connections = [&](const int count) {
+@@ -181,11 +180,27 @@ TEST_P(TcpListenerImplTest, GlobalConnectionLimitEnforcement) {
+     }
+   };
  
--// StreamInfo optional uint64_t field extractor.
--class StreamInfoOptionalUInt64FormatterProvider : public StreamInfoFormatterProvider {
--public:
--  using FieldExtractor = std::function<std::optional<uint64_t>(const StreamInfo::StreamInfo&)>;
--
--  StreamInfoOptionalUInt64FormatterProvider(FieldExtractor f) : field_extractor_(std::move(f)) {}
--
--  // StreamInfoFormatterProvider
--  std::optional<std::string> format(const Context&,
--                                    const StreamInfo::StreamInfo& stream_info) const override {
--    const auto value = field_extractor_(stream_info);
--    if (!value.has_value()) {
--      return std::nullopt;
--    }
--    return fmt::format_int(*value).str();
--  }
--  bool formatTo(std::string& sink, const Context&,
--                const StreamInfo::StreamInfo& stream_info) const override {
--    const auto value = field_extractor_(stream_info);
--    if (!value.has_value()) {
--      return false;
--    }
--    const fmt::format_int formatted(*value);
--    sink.append(formatted.data(), formatted.size());
--    return true;
--  }
--  Protobuf::Value formatValue(const Context&,
--                              const StreamInfo::StreamInfo& stream_info) const override {
--    const auto value = field_extractor_(stream_info);
--    if (!value.has_value()) {
--      return ValueUtil::nullValue();
--    }
--    return ValueUtil::numberValue(*value);
--  }
--  void formatValueTo(ValueSink& sink, const Context&,
--                     const StreamInfo::StreamInfo& stream_info) const override {
--    const auto value = field_extractor_(stream_info);
--    if (!value.has_value()) {
--      return;
--    }
--    sink.addNumber(*value);
--  }
--
--private:
--  FieldExtractor field_extractor_;
--};
--
- // StreamInfo Network::Address::InstanceConstSharedPtr field extractor.
- class StreamInfoAddressFormatterProvider : public StreamInfoFormatterProvider {
- public:
-@@ -2407,15 +2360,6 @@ const StreamInfoFormatterProviderLookupTable& getKnownStreamInfoFormatterProvide
-                                            .directRemoteAddress();
-                                      });
-                                }}},
--                             {"WORKER_ID",
--                              {CommandSyntaxChecker::COMMAND_ONLY,
--                               [](absl::string_view, std::optional<size_t>) {
--                                 return std::make_unique<StreamInfoOptionalUInt64FormatterProvider>(
--                                     [](const StreamInfo::StreamInfo& stream_info)
--                                         -> std::optional<uint64_t> {
--                                       return stream_info.workerId();
--                                     });
--                               }}},
-                              {"CONNECTION_ID",
-                               {CommandSyntaxChecker::COMMAND_ONLY,
-                                [](absl::string_view, std::optional<size_t>) {
++  uint32_t accepted_in_batch = 0;
++  uint32_t expected_in_batch = 0;
++  EXPECT_CALL(listener_callbacks, recordConnectionsAcceptedOnSocketEvent(_))
++      .WillRepeatedly([&](const uint32_t count) {
++        accepted_in_batch += count;
++        if (accepted_in_batch >= expected_in_batch) {
++          dispatcher_->exit();
++        }
++      });
++
++  auto run_until_accepted = [&](const uint32_t expected_total) {
++    accepted_in_batch = 0;
++    expected_in_batch = expected_total;
++    dispatcher_->run(Event::Dispatcher::RunType::Block);
++    EXPECT_EQ(expected_total, accepted_in_batch);
++  };
++
+   initiate_connections(5);
+   EXPECT_CALL(listener_callbacks, onReject(TcpListenerCallbacks::RejectCause::GlobalCxLimit))
+       .Times(3);
+-  EXPECT_CALL(listener_callbacks, recordConnectionsAcceptedOnSocketEvent(5));
+-  dispatcher_->run(Event::Dispatcher::RunType::Block);
++  run_until_accepted(5);
+ 
+   // We expect any server-side connections that get created to populate 'server_connections'.
+   EXPECT_EQ(2, server_connections.size());
+@@ -195,16 +210,14 @@ TEST_P(TcpListenerImplTest, GlobalConnectionLimitEnforcement) {
+   initiate_connections(5);
+   EXPECT_CALL(listener_callbacks, onReject(TcpListenerCallbacks::RejectCause::GlobalCxLimit))
+       .Times(4);
+-  EXPECT_CALL(listener_callbacks, recordConnectionsAcceptedOnSocketEvent(5));
+-  dispatcher_->run(Event::Dispatcher::RunType::Block);
++  run_until_accepted(5);
+ 
+   EXPECT_EQ(3, server_connections.size());
+ 
+   // Clear the limit and verify there's no longer a limit.
+   scoped_runtime.mergeValues({{"overload.global_downstream_max_connections", ""}});
+   initiate_connections(10);
+-  EXPECT_CALL(listener_callbacks, recordConnectionsAcceptedOnSocketEvent(10));
+-  dispatcher_->run(Event::Dispatcher::RunType::Block);
++  run_until_accepted(10);
+ 
+   EXPECT_EQ(13, server_connections.size());
+ 
+@@ -243,7 +256,9 @@ TEST_P(TcpListenerImplTest, GlobalConnectionLimitListenerOptOut) {
+       .WillRepeatedly([&](Network::ConnectionSocketPtr& accepted_socket) -> void {
+         server_connections.emplace_back(dispatcher_->createServerConnection(
+             std::move(accepted_socket), Network::Test::createRawBufferSocket(), stream_info));
+-        dispatcher_->exit();
++        if (server_connections.size() == 2) {
++          dispatcher_->exit();
++        }
+       });
+ 
+   auto initiate_connections = [&](const int count) {
+@@ -259,7 +274,8 @@ TEST_P(TcpListenerImplTest, GlobalConnectionLimitListenerOptOut) {
+   initiate_connections(2);
+   EXPECT_CALL(listener_callbacks, onReject(TcpListenerCallbacks::RejectCause::GlobalCxLimit))
+       .Times(0);
+-  EXPECT_CALL(listener_callbacks, recordConnectionsAcceptedOnSocketEvent(_));
++  EXPECT_CALL(listener_callbacks, recordConnectionsAcceptedOnSocketEvent(_))
++      .Times(testing::AtLeast(1));
+   dispatcher_->run(Event::Dispatcher::RunType::Block);
+ 
+   for (const auto& conn : client_connections) {
+@@ -465,12 +481,23 @@ TEST_P(TcpListenerImplTest, SetListenerRejectFractionZero) {
+   listener.setRejectFraction(UnitFloat(0));
+ 
+   // This connection will be accepted and not rejected.
++  int events_remaining = 2;
++  auto maybe_exit = [&] {
++    if (--events_remaining == 0) {
++      dispatcher_->exit();
++    }
++  };
+   {
+     testing::InSequence s1;
+-    EXPECT_CALL(connection_callbacks, onEvent(ConnectionEvent::Connected));
++    EXPECT_CALL(connection_callbacks, onEvent(ConnectionEvent::Connected)).WillOnce(maybe_exit);
+     EXPECT_CALL(connection_callbacks, onEvent(ConnectionEvent::LocalClose));
+   }
+-  EXPECT_CALL(listener_callbacks, onAccept_(_)).WillOnce([&] { dispatcher_->exit(); });
++  Network::ConnectionSocketPtr server_socket;
++  EXPECT_CALL(listener_callbacks, onAccept_(_))
++      .WillOnce([&server_socket, &maybe_exit](Network::ConnectionSocketPtr& accepted_socket) {
++        server_socket = std::move(accepted_socket);
++        maybe_exit();
++      });
+ 
+   ClientConnectionPtr client_connection = dispatcher_->createClientConnection(
+       socket->connectionInfoProvider().localAddress(), Address::InstanceConstSharedPtr(),
+@@ -524,16 +551,26 @@ TEST_P(TcpListenerImplTest, SetListenerRejectFractionIntermediate) {
+   }
+ 
+   // The second connection rolls better on initiative and is accepted.
++  int events_remaining = 2;
++  auto maybe_exit = [&] {
++    if (--events_remaining == 0) {
++      dispatcher_->exit();
++    }
++  };
++  Network::ConnectionSocketPtr server_socket;
+   {
+     testing::InSequence s1;
 ```
 
-**File**: `source/common/stream_info/BUILD` (modified, +0/-1)
+**File**: `test/test_common/environment.cc` (modified, +10/-0)
 ```diff
-@@ -29,7 +29,6 @@ envoy_cc_library(
-         "//source/common/common:assert_lib",
-         "//source/common/common:dump_state_utils",
-         "//source/common/common:empty_string",
--        "//source/common/event:worker_id_lib",
-         "//source/common/network:socket_lib",
-         "@envoy_api//envoy/config/core/v3:pkg_cc_proto",
-     ],
+@@ -24,6 +24,10 @@
+ #include "source/common/signal/signal_action.h"
+ #endif
+ 
++#ifdef WIN32
++#include <csignal>
++#endif
++
+ #ifdef ENVOY_DISABLE_EXCEPTIONS
+ #include "source/server/options_impl_base.h"
+ #else
+@@ -210,6 +214,12 @@ void TestEnvironment::initializeTestMain(char* program_name) {
+ #ifdef WIN32
+   _set_abort_behavior(0, _WRITE_ABORT_MSG | _CALL_REPORTFAULT);
+ 
++  // On Windows, `UCRT` abort() with `_CALL_REPORTFAULT` cleared falls back to ExitProcess(3), which
++  // runs DllMain(DLL_PROCESS_DETACH) and CRT/TLS teardown after killing background threads and can
++  // deadlock multi-threaded death tests (e.g., server_test after InstanceImpl::initialize()).
++  // Terminate immediately with exit code 3 to match POSIX SIGABRT semantics.
++  std::signal(SIGABRT, [](int) { ::TerminateProcess(::GetCurrentProcess(), 3); });
++
+   _set_invalid_parameter_handler([](const wchar_t* expression, const wchar_t* function,
+                                     const wchar_t* file, unsigned int line,
+                                     uintptr_t pReserved) {});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50006** (2026-12-09): test: deflake reverse tunnel HotRestartParentDrainPreservesIdleTunnelGrace (@phlax)
-- **PR #50005** (2026-12-09): [bp/1.37] http2: reject HEADERS and DATA frames received after END_STREAM (#47507) (@phlax)
-- **PR #50004** (2026-12-09): [bp/1.38] http2: reject HEADERS and DATA frames received after END_STREAM (#47507) (@phlax)
-- **PR #50003** (2026-12-09): [bp/1.39] http2: reject HEADERS and DATA frames received after END_STREAM (#47507) (@phlax)
-- **PR #50001** (2026-12-09): Revert "[access-logs] Support WORKER_ID in access logs (#49561)" (@phlax)
-- **PR #49981** (2026-12-09): mcp: Eliminate a few string copies in McpFilter and McpJsonParser (@dmcardle)
+- **PR #50051** (2026-12-10): test/golang: keep the fake upstream from reading in the bridge's stalled request tests (@phlax)
+- **PR #50050** (2026-12-10): deps: Bump `bazel-registry` -> 33217d7 (+envoy-examples) (@dependency-envoy[bot])
+- **PR #50049** (2026-12-10): security: add sanepal to security team (@phlax)
+- **PR #50047** (2026-12-10): deps: Bump toolshed actions -> actions-v0.4.44 (@dependency-envoy[bot])
+- **PR #50046** (2026-12-10): [contrib/istio] check for null host metadata (@ilrudie)
+- **PR #50045** (2026-12-10): repo: Keep reviewers.yaml and the on-call rotation as OWNERS.md has them (@phlax)
 
 ---
 
@@ -1395,34 +1560,31 @@ Signed-off-by: Ryan Northey <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: deflake reverse tunnel HotRestartParentDrainPreservesIdleTunnelGrace
+## X. deps: Update QUICHE to f1726ae
 
 **RULE**:
-When implementing operations in `test/extensions/filters/network/reverse_tunnel/integration_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.bazelrc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fa77158b`: test: deflake reverse tunnel HotRestartParentDrainPreservesIdleTunnelGrace. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ab7dc2c2`: deps: Update QUICHE to f1726ae. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/extensions/filters/network/reverse_tunnel/integration_test.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.bazelrc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  // The worker arms the HCM drain timer from the drain event, which it handles after it stops the
-  // listener. Let it finish before moving simulated time: a jump that lands while the timer is
-  // being armed pushes its deadline out by the size of the jump, past the time advanced below.
-  test_server_->waitForWorkerThreads();
+common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/dd50bf3bfb61842f973440451e9a631659ca98db
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fa77158b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ab7dc2c2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

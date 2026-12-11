@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T01:45:48.445Z",
-  "total_cycles_completed": 16889,
-  "total_learnings_persisted": 16889,
-  "total_rules_promoted": 14474,
+  "last_updated": "2026-12-11T01:59:02.265Z",
+  "total_cycles_completed": 16892,
+  "total_learnings_persisted": 16892,
+  "total_rules_promoted": 14475,
   "history": [
-    {
-      "timestamp": "2026-12-10T00:31:36.304Z",
-      "repository": "nvidia/Nemotron-3-Diarization",
-      "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T00:31:45.963Z",
-      "repository": "kgateway-dev/kgateway",
-      "learningId": "learn-github-kgateway-dev-kgateway",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T00:31:48.675Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T00:42:22.595Z",
       "repository": "Lightricks/LTX-2.5",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-11T01:45:48.445Z",
       "repository": "langchain4j/langchain4j",
       "learningId": "learn-github-langchain4j-langchain4j",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T01:58:50.044Z",
+      "repository": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+      "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T01:58:52.592Z",
+      "repository": "google/magenta-realtime-3",
+      "learningId": "learn-huggingface-google-magenta-realtime-3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T01:59:02.265Z",
+      "repository": "envoyproxy/envoy",
+      "learningId": "learn-github-envoyproxy-envoy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

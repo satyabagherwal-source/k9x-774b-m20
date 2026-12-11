@@ -17913,3 +17913,8 @@ Every entry in this ledger must capture:
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `0738d5ea` | Multi-dimensional audit evidence | 2026-12-11T01:45:43.975Z |
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `7faeb91f` | Multi-dimensional audit evidence | 2026-12-11T01:45:46.226Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `1d11759a` | Multi-dimensional audit evidence | 2026-12-11T01:45:48.439Z |
+| `learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy` | `https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy` | `hf-ideogra` | Multi-dimensional audit evidence | 2026-12-11T01:58:50.038Z |
+| `learn-huggingface-google-magenta-realtime-3` | `https://huggingface.co/google/magenta-realtime-3` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-11T01:58:52.585Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `16fd71f4` | Multi-dimensional audit evidence | 2026-12-11T01:59:02.259Z |
+| `learn-dom-d-f2995bf4` | `project://hf-ideogram-ai-ideogram-4.6-dev-comfy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings.md` | 2026-12-11T01:59:39.241Z |
+| `learn-dom-d-228d0fac` | `project://hf-google-magenta-realtime-3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-magenta-realtime-3-learnings.md` | 2026-12-11T02:00:18.203Z |

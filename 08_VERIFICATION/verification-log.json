@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-SYRY",
-    "timestamp": "2026-12-09T03:08:03.982Z",
-    "repository": "tuist/tuist",
-    "learningId": "learn-github-tuist-tuist",
-    "contentHash": "977e5888c1a0737644b4c566b2cfab0b04908695f7b1617528a2a8fb252cdca2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-T277",
-    "timestamp": "2026-12-09T03:08:08.419Z",
-    "repository": "electron/electron",
-    "learningId": "learn-github-electron-electron",
-    "contentHash": "ebda28e4dba841d989aab4ee0604359440d6c31aaf113d1e76c547aae7a2cab7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-T924",
-    "timestamp": "2026-12-09T03:08:17.308Z",
-    "repository": "ydb-platform/ydb",
-    "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "87d1bb0763b67f75f0792eb2fb17c0f13b8fa64c837b9ffa7ae2b902da1f6377",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-T971",
     "timestamp": "2026-12-09T03:08:17.485Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7445,51 @@
     "repository": "langchain4j/langchain4j",
     "learningId": "learn-github-langchain4j-langchain4j",
     "contentHash": "e2b83bfb2016ed2f9043929e8b81d2e4b97389ef9afc81c207075e8ed03865c9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-7MWH",
+    "timestamp": "2026-12-11T01:58:50.033Z",
+    "repository": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+    "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy",
+    "contentHash": "6bf78b4520342d74b14c951ec6a833379105fdf26552705b686a95401c6a09b9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-7OV8",
+    "timestamp": "2026-12-11T01:58:52.580Z",
+    "repository": "google/magenta-realtime-3",
+    "learningId": "learn-huggingface-google-magenta-realtime-3",
+    "contentHash": "799ea5475b53e99e189f027b267c402479c72ab3471657c94bd2a32109b95b09",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-7WBY",
+    "timestamp": "2026-12-11T01:59:02.254Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "5e9378fbfe60e4b696a2be7ccc664787389036b18b5172f7171d1665d60b6866",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T01:45:48.449Z",
+  "last_updated": "2026-12-11T01:59:02.269Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "cf8612ecacd2d134f53778d922688e3718f11e9f49f17f46f00562c5773c4407",
-      "verified_at": "2026-12-09T16:55:21.577Z",
+      "content_hash": "5e9378fbfe60e4b696a2be7ccc664787389036b18b5172f7171d1665d60b6866",
+      "verified_at": "2026-12-11T01:59:02.268Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T16:55:21.577Z"
+      "last_updated": "2026-12-11T01:59:02.268Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -22154,6 +22154,36 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-10T13:28:13.332Z"
+    },
+    "ideogram-ai/Ideogram-4.6-dev-Comfy": {
+      "repository": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy",
+      "content_hash": "6bf78b4520342d74b14c951ec6a833379105fdf26552705b686a95401c6a09b9",
+      "verified_at": "2026-12-11T01:58:50.047Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-11T01:58:50.047Z"
+    },
+    "google/magenta-realtime-3": {
+      "repository": "google/magenta-realtime-3",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-google-magenta-realtime-3",
+      "content_hash": "799ea5475b53e99e189f027b267c402479c72ab3471657c94bd2a32109b95b09",
+      "verified_at": "2026-12-11T01:58:52.595Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-11T01:58:52.595Z"
     }
   },
   "repos": {

@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "f973f9df",
+    "sourceVersion": "16fd71f4",
     "license": "Apache-2.0",
-    "contentHash": "cf8612ecacd2d134f53778d922688e3718f11e9f49f17f46f00562c5773c4407",
-    "lastHarvestedAt": "2026-12-09T16:55:21.567Z",
+    "contentHash": "5e9378fbfe60e4b696a2be7ccc664787389036b18b5172f7171d1665d60b6866",
+    "lastHarvestedAt": "2026-12-11T01:59:02.259Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -14628,5 +14628,25 @@
     "contentHash": "a75b4edfcd52d029cf0c4cde4b6da887eb0bbcce172cdb99f73a3c881d102c26",
     "lastHarvestedAt": "2026-12-10T13:28:13.323Z",
     "learningId": "learn-github-repowise-dev-repowise"
+  },
+  "hf-ideogram-ai-ideogram-4.6-dev-comfy": {
+    "repository": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+    "sourceVersion": "hf-ideogram-ai-ideogram-4.6-dev-comfy",
+    "license": "Open-Source",
+    "contentHash": "6bf78b4520342d74b14c951ec6a833379105fdf26552705b686a95401c6a09b9",
+    "lastHarvestedAt": "2026-12-11T01:58:50.038Z",
+    "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy"
+  },
+  "hf-google-magenta-realtime-3": {
+    "repository": "google/magenta-realtime-3",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/google/magenta-realtime-3",
+    "sourceVersion": "hf-google-magenta-realtime-3",
+    "license": "Open-Source",
+    "contentHash": "799ea5475b53e99e189f027b267c402479c72ab3471657c94bd2a32109b95b09",
+    "lastHarvestedAt": "2026-12-11T01:58:52.585Z",
+    "learningId": "learn-huggingface-google-magenta-realtime-3"
   }
 }

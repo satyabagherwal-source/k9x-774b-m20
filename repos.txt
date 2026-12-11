@@ -5868,3 +5868,9 @@ https://github.com/mesamirh/MovieBox-Tui
 # --- Automatically Discovered by AI Scout Engine [2026-12-10T13:28:05.882Z] ---
 # [AI-AGENTS] repowise-dev/repowise (5088 score) - Open source index for coding agents. Up to 99% fewer files opened, plus the call
 https://github.com/repowise-dev/repowise
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-11T01:58:43.287Z] ---
+# [HUGGINGFACE-AI-MODELS] ideogram-ai/Ideogram-4.6-dev-Comfy (6060 score) - Verified Hugging Face Model: ideogram-ai/Ideogram-4.6-dev-Comfy (406 likes, 2862
+https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy
+# [HUGGINGFACE-AI-MODELS] google/magenta-realtime-3 (5150 score) - Verified Hugging Face Model: google/magenta-realtime-3 (315 likes, 4556 download
+https://huggingface.co/google/magenta-realtime-3
