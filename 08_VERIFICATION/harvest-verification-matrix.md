@@ -18011,3 +18011,4 @@
 | `CYCLE-20261211-6KMX` | `2026-12-11T09:25:54.297Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13461` | Yes (`266991f3...`) |
 | `CYCLE-20261211-7N1H` | `2026-12-11T09:26:44.069Z` | `autotrust/GLM5.3-Flash-E224-DGX-Spark` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13462, Rule 13463, Rule 13464` | Yes (`fe629c6c...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T09:27:19.757Z` | `hf-autotrust-glm5.3-flash-e224-dgx-spark` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-4BEA0945` [Domain H] | Yes (`723206b7...`) |
+| `CYCLE-20261211-MZD5` | `2026-12-11T09:38:39.881Z` | `LiquidAI/d1-3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md` | Yes (`fab857e0...`) |

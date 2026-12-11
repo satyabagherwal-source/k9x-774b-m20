@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/LiquidAI/d1-3B",
   "source_version": "hf-liquidai-d1-3b",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T03:47:03.935Z",
+  "timestamp": "2026-12-11T09:38:40.216Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-liquidai-d1-3b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [LiquidAI/d1-3B](https://huggingface.co/LiquidAI/d1-3B) (Revision: `hf-liquida`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T03:47:03.935Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T09:38:40.216Z`  
 > **Learning ID**: `learn-huggingface-liquidai-d1-3b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/LiquidAI/d1-3B](https://huggingface.co/LiquidAI/d1-3B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T03:47:02.433Z  
+> **Harvest Timestamp**: 2026-12-11T09:38:38.947Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 12231 downloads | 489 likes
+- **Stars / Engagement**: 10780 downloads | 492 likes
 
 ---
 

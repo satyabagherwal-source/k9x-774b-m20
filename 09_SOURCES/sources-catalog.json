@@ -185,8 +185,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/d1-3B",
     "sourceVersion": "hf-liquidai-d1-3b",
     "license": "Open-Source",
-    "contentHash": "2ca0a4a13a457b2f1401f7c5259f66c0879557a5bea6237441a7623d22bf693b",
-    "lastHarvestedAt": "2026-12-06T03:47:03.514Z",
+    "contentHash": "fab857e076b8329681eb1074ab4b91084d79cc2da03447dff1b9dd5c2c8fe93b",
+    "lastHarvestedAt": "2026-12-11T09:38:39.888Z",
     "learningId": "learn-huggingface-liquidai-d1-3b"
   },
   "hf-cactus-compute-whistle": {

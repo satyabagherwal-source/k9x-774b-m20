@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T09:26:44.084Z",
+  "last_updated": "2026-12-11T09:38:39.898Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -170,14 +170,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-d1-3b",
-      "content_hash": "2ca0a4a13a457b2f1401f7c5259f66c0879557a5bea6237441a7623d22bf693b",
-      "verified_at": "2026-12-06T03:47:03.526Z",
+      "content_hash": "fab857e076b8329681eb1074ab4b91084d79cc2da03447dff1b9dd5c2c8fe93b",
+      "verified_at": "2026-12-11T09:38:39.898Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T03:47:03.526Z"
+      "last_updated": "2026-12-11T09:38:39.898Z"
     },
     "Cactus-Compute/whistle": {
       "repository": "Cactus-Compute/whistle",

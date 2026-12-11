@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-V6AI",
-    "timestamp": "2026-12-09T11:33:40.122Z",
-    "repository": "microsoft/Aion-1.0-Instruct-2.3B",
-    "learningId": "learn-huggingface-microsoft-aion-1-0-instruct-2-3b",
-    "contentHash": "625a3160836be738e8044a73e2399da9ce9ab7226c7dc476a721c3514bdfe46f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-V8HV",
     "timestamp": "2026-12-09T11:33:42.979Z",
     "repository": "zeronsh/zeron",
@@ -7492,6 +7477,21 @@
     "contentHash": "fe629c6c6c5dc004f0bcbedf5c0dd7471b73deda9c17f4434039a6a91ba1d75e",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-MZD5",
+    "timestamp": "2026-12-11T09:38:39.881Z",
+    "repository": "LiquidAI/d1-3B",
+    "learningId": "learn-huggingface-liquidai-d1-3b",
+    "contentHash": "fab857e076b8329681eb1074ab4b91084d79cc2da03447dff1b9dd5c2c8fe93b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

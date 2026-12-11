@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T09:27:26.330Z",
+  "last_updated": "2026-12-11T09:38:55.264Z",
   "total_verified_learnings": 9285,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a9a667225d7a6161ec1cb9eb51e8872d8f3a2281bc59f722d4e66845c4e0276b",
+      "content_hash": "0aae4f7b548d725f1b1d7d545300c11a5c1b15042a98f7e195b20f50377251c1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T07:50:22.476Z"
+      "persisted_at": "2026-12-11T09:38:55.028Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "375c4a2338d84e3dab29339b8f0c85abcaf38f6fcc116c5035824cb9d818c28d",
+      "content_hash": "db2c7f729889564a3241c743291b484bc5b5a5585ce35b3dea4b7bbc32a27974",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T07:50:22.693Z"
+      "persisted_at": "2026-12-11T09:38:55.264Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e09c77598da8bee03438ad855b4fa8d77659a29bd0e5fac7dd95bb8ff8d60a67",
+      "content_hash": "c88210f651177bbf37d30d382729f818fca52e2b3777eca92076ea284bcee59d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T08:02:32.716Z"
+      "persisted_at": "2026-12-11T09:38:52.825Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "831405096ec78e26e0b863764717909f178f63164e1cb92789d13c17275cb49c",
+      "content_hash": "bcf54e086a78b0a2f91db822114bf2b170ce40628ff305e7a4083061f71d8301",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T08:02:33.247Z"
+      "persisted_at": "2026-12-11T09:38:53.330Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -244196,7 +244196,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/d1-3B",
       "source_version": "hf-liquidai-d1-3b",
-      "content_hash": "2ca0a4a13a457b2f1401f7c5259f66c0879557a5bea6237441a7623d22bf693b",
+      "content_hash": "fab857e076b8329681eb1074ab4b91084d79cc2da03447dff1b9dd5c2c8fe93b",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md",
       "promoted_rules": [],
@@ -244205,7 +244205,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T03:47:03.083Z",
+      "verified_at": "2026-12-11T09:38:39.525Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244222,9 +244222,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-3B Core Invariants",
       "repository": "LiquidAI/d1-3B",
       "source_version": "hf-liquidai-d1-3b",
-      "content_hash": "e49e1936be4c0208387f00368307fdbf953e94fc19347279a9fa1f2653117913",
+      "content_hash": "39537be96cb0ae6b531d025e972a266fb35fedc85c6bacd023b98d88d61513f9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T03:47:03.937Z"
+      "persisted_at": "2026-12-11T09:38:40.217Z"
     },
     "learn-github-google-tcmalloc": {
       "learning_id": "learn-github-google-tcmalloc",
@@ -244541,9 +244541,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-3b-learnings Core Invariants",
       "repository": "hf-liquidai-d1-3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f6e4586b3357eed87d4e42d6e58985730bd725dd6f9d05050d4255773ca644d",
+      "content_hash": "385778ca64d01b41549005345f90098336ac6d43d123a5c13da7551b0aadfcc3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T03:47:18.455Z"
+      "persisted_at": "2026-12-11T09:38:51.659Z"
     },
     "candidate_directive-player-prevent-ios-video-enhancement-menu-crash": {
       "item_id": "candidate_directive-player-prevent-ios-video-enhancement-menu-crash",
@@ -267328,9 +267328,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "96125af314cd82dc8646928e61e7e242da7399b0fe7d7b622083604c60a8be18",
+      "content_hash": "e94323c9200bbae9e72e8304b63a1426e7b85c4d362117a0394eb1356a0f9d4f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T07:50:22.225Z"
+      "persisted_at": "2026-12-11T09:38:54.759Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -461753,13 +461753,13 @@
       "item_id": "candidate_directive-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7D5B-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-N94H-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
       "title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f938983fc008529f98da4cf04d788702f46056fa8f682b57ba6b921318ee800",
+      "content_hash": "b1e1a07ca4cc5b1c8eb4f1e724a882a65eed7f160436044b043380aa069f7b6f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T08:02:32.400Z"
+      "persisted_at": "2026-12-11T09:38:52.530Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings",
@@ -461769,9 +461769,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb4ebd637d6899c33a16b7728cea72749d121b0b27c23ca1ccc37c73cd79c804",
+      "content_hash": "b2df6819279ac43271a40e55ecbdcd68696b240604c961efb99f8270c01a888b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T08:02:32.998Z"
+      "persisted_at": "2026-12-11T09:38:53.092Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -465960,13 +465960,13 @@
       "item_id": "candidate_directive-graph-skip-repeated-type-head-parsing-in-member-resolution",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RPIQ-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NAM5-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
       "title": "graph): skip repeated type head parsing in member resolution",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8610704e6b37b404693adcda7bdcfe668f7b614dcb0743803227638877dbc8d",
+      "content_hash": "242277d2eec99926cfa2c18fbdee0727ddaad17000b1864ccf71ed0758768b6f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T07:50:21.942Z"
+      "persisted_at": "2026-12-11T09:38:54.465Z"
     },
     "rule-13269": {
       "learning_id": "rule-13269",
