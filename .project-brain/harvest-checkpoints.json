@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T10:15:05.990Z",
+  "last_updated": "2026-12-11T10:26:14.229Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -275,14 +275,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
-      "content_hash": "0be115aadde16613d1e2948facc9a5dcecf0d50845575af9a3531d6c1e0c2831",
-      "verified_at": "2026-12-06T04:29:23.568Z",
+      "content_hash": "01d8c16a5b44743931fbc1c6f1ae24554b1924334286e722d7468f71000f314d",
+      "verified_at": "2026-12-11T10:26:14.228Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T04:29:23.568Z"
+      "last_updated": "2026-12-11T10:26:14.228Z"
     },
     "deepseek-ai/DeepSeek-R1": {
       "repository": "deepseek-ai/DeepSeek-R1",

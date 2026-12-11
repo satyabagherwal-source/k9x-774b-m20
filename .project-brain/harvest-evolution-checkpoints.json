@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T10:15:13.446Z",
+  "last_updated": "2026-12-11T10:26:29.950Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-11T09:38:51.983Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-11T08:42:37.115Z",
+      "processed_at": "2026-12-11T10:26:26.657Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-10T13:06:40.714Z",
+      "processed_at": "2026-12-11T10:26:28.170Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2723,7 +2723,7 @@
       "staged_for_review": 1
     },
     "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md": {
-      "processed_at": "2026-12-06T04:29:39.566Z",
+      "processed_at": "2026-12-11T10:26:25.814Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4728,7 +4728,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9717,
+  "total_dossiers_evaluated": 9720,
   "total_canonical_promoted": 875,
-  "total_staged_for_review": 7237
+  "total_staged_for_review": 7240
 }

@@ -18024,3 +18024,4 @@
 | `CYCLE-20261211-XNHQ` | `2026-12-11T10:14:57.326Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13471` | Yes (`f490d1d6...`) |
 | `CYCLE-20261211-XPRF` | `2026-12-11T10:15:00.267Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13472` | Yes (`ccca0dc8...`) |
 | `CYCLE-20261211-XU5Z` | `2026-12-11T10:15:05.975Z` | `trailbaseio/trailbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10614` | Yes (`aa84927c...`) |
+| `CYCLE-20261211-C5S5` | `2026-12-11T10:26:14.213Z` | `SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md` | Yes (`01d8c16a...`) |
