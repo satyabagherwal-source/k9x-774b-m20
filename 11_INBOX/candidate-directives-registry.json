@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T21:29:46.659Z",
+  "last_updated": "2026-12-11T21:44:50.780Z",
   "directives": [
     {
       "id": "CD-001",
@@ -136043,6 +136043,50 @@
       "source_repo": "droidrun-mobilerun-learnings",
       "source_commit": "HEAD",
       "staged_file": "11_INBOX/candidate-directives/CD-0IM6-structured-output-skip-llm-extraction-when-the-final-answer-is-valid-json-dro.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-KRAV",
+      "directive_title": "test(ui): dismiss every toast after each test",
+      "source_repo": "nasiko-labs-nasiko-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KRAV-test-ui-dismiss-every-toast-after-each-test.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-KFE4",
+      "directive_title": "remediate open Dependabot alerts",
+      "source_repo": "aws-amplify/amplify-js",
+      "source_commit": "7356a57f",
+      "staged_file": "11_INBOX/candidate-directives/CD-KFE4-remediate-open-dependabot-alerts.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-KNWX",
+      "directive_title": "wait for source export cleanup on migration fallback",
+      "source_repo": "matrixorigin/matrixone",
+      "source_commit": "19c31296",
+      "staged_file": "11_INBOX/candidate-directives/CD-KNWX-wait-for-source-export-cleanup-on-migration-fallback.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-KUVW",
+      "directive_title": "deps): remediate open Dependabot alerts",
+      "source_repo": "aws-amplify-amplify-js-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KUVW-deps-remediate-open-dependabot-alerts.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",

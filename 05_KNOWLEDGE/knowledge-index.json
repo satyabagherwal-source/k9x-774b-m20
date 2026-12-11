@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T21:29:47.472Z",
+  "last_updated": "2026-12-11T21:44:51.531Z",
   "total_verified_learnings": 9287,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34199,
+  "total_items": 34206,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216245,7 +216245,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cloudflare/clef-flash",
       "source_version": "hf-cloudflare-clef-flash",
-      "content_hash": "7e8778dc5f9ca10a5774b97de57b3e2bdabb464c5f627341618c267e445a64f4",
+      "content_hash": "d20b54fd155f33426894a0cacdb3c5e9ae42dd814baafa6e34eaa69ed4c011a9",
       "dossier_path": "07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md",
       "promoted_rules": [],
@@ -216254,7 +216254,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T06:51:02.327Z",
+      "verified_at": "2026-12-11T21:44:22.421Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216271,9 +216271,9 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef-flash Core Invariants",
       "repository": "Cloudflare/clef-flash",
       "source_version": "hf-cloudflare-clef-flash",
-      "content_hash": "81369f2d1d4489b8ede58bced2adc14c7e19e9f5a202f381806389e886daa296",
+      "content_hash": "efa1498bc1def52980794845e56735d7690ffd292bba236868392fc9f515ea0c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T06:51:03.199Z"
+      "persisted_at": "2026-12-11T21:44:23.290Z"
     },
     "learn-github-salvo-rs-salvo": {
       "learning_id": "learn-github-salvo-rs-salvo",
@@ -216706,9 +216706,9 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-flash-learnings Core Invariants",
       "repository": "hf-cloudflare-clef-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "342f6b2555cfa8e0a6b3f20f0e203c6ecbd8fc3eba8796995111d0868b59e6bc",
+      "content_hash": "79e276cd9d3bc7091ecdcee63def05e2f6361d95f5d934068a19d4945dfcd564",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T06:51:23.669Z"
+      "persisted_at": "2026-12-11T21:44:47.722Z"
     },
     "candidate_directive-puppet-fix-postgresql-failing-to-start-on-new-installs": {
       "item_id": "candidate_directive-puppet-fix-postgresql-failing-to-start-on-new-installs",
@@ -227285,8 +227285,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "1043eca7",
-      "content_hash": "27b41b4bee635d2a13db9e35f624f41ccc1cf17ad61f6006dc65a16f9aa3f93f",
+      "source_version": "19c31296",
+      "content_hash": "f77df6015def92d358bdf541c328c2f05cdb3541aad889ead5127fdb635875ff",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -227414,6 +227414,11 @@
           "number": 13416,
           "title": "frontend,plan): return ER_UNSUPPORTED_PS for unsupported prepared statements",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13560,
+          "title": "wait for source export cleanup on migration fallback",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227421,7 +227426,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T06:41:48.466Z",
+      "verified_at": "2026-12-11T21:44:40.856Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227475,10 +227480,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "1043eca7",
-      "content_hash": "a2c2d2e2ec4a9c99cebded611d92ccc9df7e51d88c6bf8aaaae7076399b9b39d",
+      "source_version": "19c31296",
+      "content_hash": "d08c363882e857ee90ca91775b61e642983ae2a162522120e13516a8741a9f98",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T06:41:49.684Z"
+      "persisted_at": "2026-12-11T21:44:42.484Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -229424,8 +229429,8 @@
       "slug": "aws-amplify-amplify-js",
       "platform": "github",
       "source_url": "https://github.com/aws-amplify/amplify-js",
-      "source_version": "fd362365",
-      "content_hash": "2e0e6e7a5003756ad6428d2d2547cb9fe9c6eb781ca701b849bd786cd1d154d4",
+      "source_version": "7356a57f",
+      "content_hash": "26170b6334f9b42dab71a4f59b374de004ce927885544b1f654d2c23537b5c3d",
       "dossier_path": "07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
       "promoted_rules": [
@@ -229458,6 +229463,11 @@
           "number": "EXISTING",
           "title": "bump cross-spawn from 7.0.5 to 7.1.2",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 13559,
+          "title": "remediate open Dependabot alerts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229465,7 +229475,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T19:35:15.811Z",
+      "verified_at": "2026-12-11T21:44:29.833Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229519,10 +229529,10 @@
       "relative_path": "08_VERIFICATION/aws-amplify-amplify-js-verification-protocol-empirical-defect-shield-for-aws-amp.md",
       "title": "Verification Protocol: Empirical Defect Shield for aws-amplify/amplify-js",
       "repository": "aws-amplify/amplify-js",
-      "source_version": "fd362365",
-      "content_hash": "32070205806c5d2e7502463a769f9f72473a788a4df9942e904427b504923b25",
+      "source_version": "7356a57f",
+      "content_hash": "cbf4ad7d22eb64af7782bca29568936d1a2f85310f2b03e190c214c615070ad4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T19:35:17.022Z"
+      "persisted_at": "2026-12-11T21:44:31.451Z"
     },
     "domain_intelligence-product-intelligence-domcyrus-rustnet-learnings-core-invariants": {
       "item_id": "domain_intelligence-product-intelligence-domcyrus-rustnet-learnings-core-invariants",
@@ -229592,9 +229602,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aws-amplify-amplify-js-learnings",
       "repository": "aws-amplify-amplify-js-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3ae392e00405ad0143482765c2e17973e69b750eaa4567da164821bccee9c0a",
+      "content_hash": "388d9f7b27ee604d135c803f1bb22f624239c75de5fb666bdcbbb937c6252c32",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T19:36:05.813Z"
+      "persisted_at": "2026-12-11T21:44:51.531Z"
     },
     "learn-github-berty-berty": {
       "learning_id": "learn-github-berty-berty",
@@ -259033,8 +259043,8 @@
       "slug": "nasiko-labs-nasiko",
       "platform": "github",
       "source_url": "https://github.com/Nasiko-Labs/nasiko",
-      "source_version": "980b4201",
-      "content_hash": "3aa06e8de6979bf956275c291066ea1286dea3e729f28d4280e6091664369246",
+      "source_version": "380e7a82",
+      "content_hash": "5902850b9ec823ff9a96f5f0df5c5d09da3ad7adde437c8ab1f3d2774a5f5d3a",
       "dossier_path": "07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md",
       "promoted_rules": [
@@ -259087,6 +259097,11 @@
           "number": 13470,
           "title": "measure memory, CPU and network use on Windows for each release (NAS-2029)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13558,
+          "title": "test(ui): dismiss every toast after each test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259094,7 +259109,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T10:14:52.972Z",
+      "verified_at": "2026-12-11T21:44:25.286Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259136,10 +259151,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-architecture-intelligence-nasiko-labs-nasiko-core-invariants.md",
       "title": "Architecture Intelligence: Nasiko-Labs/nasiko Core Invariants",
       "repository": "Nasiko-Labs/nasiko",
-      "source_version": "980b4201",
-      "content_hash": "03d12cb439062c893c14c52b1b86e9aad4b61df79fc7d578be8dbc4d0d067978",
+      "source_version": "380e7a82",
+      "content_hash": "b9b2103fcd54d31c02b9e185edae532c4658d13aec8e8b7e7828d59917c1f97b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T10:14:53.978Z"
+      "persisted_at": "2026-12-11T21:44:26.612Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko",
@@ -259148,10 +259163,10 @@
       "relative_path": "08_VERIFICATION/nasiko-labs-nasiko-verification-protocol-empirical-defect-shield-for-nasiko-labs.md",
       "title": "Verification Protocol: Empirical Defect Shield for Nasiko-Labs/nasiko",
       "repository": "Nasiko-Labs/nasiko",
-      "source_version": "980b4201",
-      "content_hash": "ef038d004d2732ad84c63f6263f00a72409ce9166918bd53cbb65ba182e2c2ba",
+      "source_version": "380e7a82",
+      "content_hash": "2176752238a80637123bb548e2e348da294345dc71c0128b859a85074f723232",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T10:14:54.251Z"
+      "persisted_at": "2026-12-11T21:44:26.985Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants",
@@ -259161,9 +259176,9 @@
       "title": "Architecture Intelligence: nasiko-labs-nasiko-learnings Core Invariants",
       "repository": "nasiko-labs-nasiko-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b41b72c2ce1657cbaefacd18f50a5192731ceae87595c5b1e59264de492f257",
+      "content_hash": "f778c591a94cadd9e418ac256ea080a6fb30fd8d2d19fe7ae4a60364a54d5bce",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T10:15:10.591Z"
+      "persisted_at": "2026-12-11T21:44:46.533Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nasiko-labs-nasiko-learnings",
@@ -259173,9 +259188,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nasiko-labs-nasiko-learnings",
       "repository": "nasiko-labs-nasiko-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8cf97b69f057848f28d9719d6483b2abbe23b616c219be7f97c4651bd6f1079",
+      "content_hash": "7a00f8ae34f9a2815b31f6b9b90560642b4376aa6715c05bd991bcdb0aa88da3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T10:15:10.857Z"
+      "persisted_at": "2026-12-11T21:44:46.888Z"
     },
     "rule-8612": {
       "learning_id": "rule-8612",
@@ -261343,10 +261358,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "1043eca7",
-      "content_hash": "e6347f36b0ca67a655c9e4d4a9f89a999c12b7557bada76bff6cf44bfcd38582",
+      "source_version": "19c31296",
+      "content_hash": "1dc33b58e8cbec20e393aa0e134093cdb9c48bf2fa50cab9e09bddf658b87663",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T06:41:49.420Z"
+      "persisted_at": "2026-12-11T21:44:42.131Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone",
@@ -372796,10 +372811,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aws-amplify-amplify-js-architecture-intelligence-aws-amplify-amplify-js-core-inv.md",
       "title": "Architecture Intelligence: aws-amplify/amplify-js Core Invariants",
       "repository": "aws-amplify/amplify-js",
-      "source_version": "fd362365",
-      "content_hash": "683727d587351017cbbe2a4236672bfb862e620edbe0e4ad69e39d55f1cb713f",
+      "source_version": "7356a57f",
+      "content_hash": "4d25ba865b575a3a14f28c840688706c8db8b53ac6a6a68066e22e4a4df99daf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T19:35:16.765Z"
+      "persisted_at": "2026-12-11T21:44:31.076Z"
     },
     "candidate_directive-api-graphql-record-connecting-state-on-each-connection-retry": {
       "item_id": "candidate_directive-api-graphql-record-connecting-state-on-each-connection-retry",
@@ -372821,9 +372836,9 @@
       "title": "Architecture Intelligence: aws-amplify-amplify-js-learnings Core Invariants",
       "repository": "aws-amplify-amplify-js-learnings",
       "source_version": "HEAD",
-      "content_hash": "13b7b51f305fb74bf5e7b92dc97cdda93f7f72d1b54cb265dc84a9c71ce1f108",
+      "content_hash": "c3ae2f1c0b27bf11d906ae7963d55f1456ab219915e85756e698829962edb6ca",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T19:36:05.522Z"
+      "persisted_at": "2026-12-11T21:44:51.175Z"
     },
     "rule-10783": {
       "learning_id": "rule-10783",
@@ -477205,6 +477220,96 @@
       "content_hash": "e794b13703e72876cf08bb3d18ea43ea8bde52942cbfac421b997f3bf9d8e54e",
       "domain_letter": "K",
       "persisted_at": "2026-12-11T21:29:02.773Z"
+    },
+    "rule-13558": {
+      "learning_id": "rule-13558",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13558,
+      "title": "test(ui): dismiss every toast after each test",
+      "source_url": "https://github.com/Nasiko-Labs/nasiko",
+      "source_version": "380e7a82",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T21:44:25.286Z"
+    },
+    "candidate_directive-test-ui-dismiss-every-toast-after-each-test": {
+      "item_id": "candidate_directive-test-ui-dismiss-every-toast-after-each-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KRAV-test-ui-dismiss-every-toast-after-each-test.md",
+      "title": "test(ui): dismiss every toast after each test",
+      "repository": "nasiko-labs-nasiko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9b32569fc0a1d41a87e6b00ef58cdd7bb769de1a512bfad57c4ef0951806489d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T21:44:46.143Z"
+    },
+    "rule-13559": {
+      "learning_id": "rule-13559",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13559,
+      "title": "remediate open Dependabot alerts",
+      "source_url": "https://github.com/aws-amplify/amplify-js",
+      "source_version": "7356a57f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T21:44:29.833Z"
+    },
+    "candidate_directive-remediate-open-dependabot-alerts": {
+      "item_id": "candidate_directive-remediate-open-dependabot-alerts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KFE4-remediate-open-dependabot-alerts.md",
+      "title": "remediate open Dependabot alerts",
+      "repository": "aws-amplify/amplify-js",
+      "source_version": "7356a57f",
+      "content_hash": "1ca67b14bba3fd6edbf7b7584572290abf5c27f80f68cf3278756acef071b2c2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T21:44:30.702Z"
+    },
+    "rule-13560": {
+      "learning_id": "rule-13560",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13560,
+      "title": "wait for source export cleanup on migration fallback",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "19c31296",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T21:44:40.856Z"
+    },
+    "candidate_directive-wait-for-source-export-cleanup-on-migration-fallback": {
+      "item_id": "candidate_directive-wait-for-source-export-cleanup-on-migration-fallback",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KNWX-wait-for-source-export-cleanup-on-migration-fallback.md",
+      "title": "wait for source export cleanup on migration fallback",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "19c31296",
+      "content_hash": "8e56a75ecb4dad00d7596abc2885d3f1025f595d49f56cfc942df88ad0fba431",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T21:44:41.753Z"
+    },
+    "candidate_directive-deps-remediate-open-dependabot-alerts": {
+      "item_id": "candidate_directive-deps-remediate-open-dependabot-alerts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KUVW-deps-remediate-open-dependabot-alerts.md",
+      "title": "deps): remediate open Dependabot alerts",
+      "repository": "aws-amplify-amplify-js-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6199037b6ff65c06378baccb63d161f87e9bbb01468e0f984f3b03bd8d36df82",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T21:44:50.780Z"
     }
   },
   "ai-builder-brain": {

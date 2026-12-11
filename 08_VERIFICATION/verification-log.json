@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-ABID",
-    "timestamp": "2026-12-09T23:25:17.125Z",
-    "repository": "ZSeven-W/openpencil",
-    "learningId": "learn-github-zseven-w-openpencil",
-    "contentHash": "4a3ecdd2666d89657f877f0b2e9ddf78470685090d9b51bdc8a6dcd43d6a87db",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-ADB8",
-    "timestamp": "2026-12-09T23:25:19.460Z",
-    "repository": "authzed/spicedb",
-    "learningId": "learn-github-authzed-spicedb",
-    "contentHash": "ab393fc52378641158fe2d62154ab248ac33b244f44ebc5f4a861b13e6748e1c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-ODLI",
-    "timestamp": "2026-12-09T23:36:13.014Z",
-    "repository": "meta-llama/Llama-3.1-8B-Instruct",
-    "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
-    "contentHash": "cd3ba38c6f9897bb9a4afbf566431917b06e4c3024007622c93457449859fbec",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-OEKS",
-    "timestamp": "2026-12-09T23:36:14.284Z",
-    "repository": "kubearmor/KubeArmor",
-    "learningId": "learn-github-kubearmor-kubearmor",
-    "contentHash": "47da01c4148bf5bdadc0001b7d0803746874647b5162ef886b868918155c4c5c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-OJGV",
     "timestamp": "2026-12-09T23:36:20.623Z",
     "repository": "czy0729/Bangumi",
@@ -7490,6 +7430,66 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "c3abf31becf4e6591dcb2e36c575694161a046c15c253b3000cf97d29f85de6a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-K9BP",
+    "timestamp": "2026-12-11T21:44:22.837Z",
+    "repository": "Cloudflare/clef-flash",
+    "learningId": "learn-huggingface-cloudflare-clef-flash",
+    "contentHash": "d20b54fd155f33426894a0cacdb3c5e9ae42dd814baafa6e34eaa69ed4c011a9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-KBJM",
+    "timestamp": "2026-12-11T21:44:25.714Z",
+    "repository": "Nasiko-Labs/nasiko",
+    "learningId": "learn-github-nasiko-labs-nasiko",
+    "contentHash": "5902850b9ec823ff9a96f5f0df5c5d09da3ad7adde437c8ab1f3d2774a5f5d3a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-KF1R",
+    "timestamp": "2026-12-11T21:44:30.255Z",
+    "repository": "aws-amplify/amplify-js",
+    "learningId": "learn-github-aws-amplify-amplify-js",
+    "contentHash": "26170b6334f9b42dab71a4f59b374de004ce927885544b1f654d2c23537b5c3d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-KNK5",
+    "timestamp": "2026-12-11T21:44:41.285Z",
+    "repository": "matrixorigin/matrixone",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "f77df6015def92d358bdf541c328c2f05cdb3541aad889ead5127fdb635875ff",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

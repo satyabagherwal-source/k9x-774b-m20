@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T21:29:47.820Z",
+  "last_updated": "2026-12-11T21:44:51.847Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-11T20:15:39.386Z",
@@ -688,9 +688,9 @@
       "staged_for_review": 1
     },
     "nasiko-labs-nasiko-learnings.md": {
-      "processed_at": "2026-12-11T10:15:09.843Z",
+      "processed_at": "2026-12-11T21:44:45.593Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "fb55-htmlparser2-learnings.md": {
       "processed_at": "2026-12-07T07:27:29.705Z",
@@ -2143,7 +2143,7 @@
       "staged_for_review": 1
     },
     "hf-cloudflare-clef-flash-learnings.md": {
-      "processed_at": "2026-12-10T06:51:23.177Z",
+      "processed_at": "2026-12-11T21:44:47.230Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2393,7 +2393,7 @@
       "staged_for_review": 0
     },
     "aws-amplify-amplify-js-learnings.md": {
-      "processed_at": "2026-12-09T19:36:02.983Z",
+      "processed_at": "2026-12-11T21:44:48.145Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4733,7 +4733,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9882,
+  "total_dossiers_evaluated": 9885,
   "total_canonical_promoted": 891,
-  "total_staged_for_review": 7338
+  "total_staged_for_review": 7339
 }

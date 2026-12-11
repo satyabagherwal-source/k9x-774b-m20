@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T21:29:47.074Z",
+  "last_updated": "2026-12-11T21:44:51.175Z",
   "total_records": 3857,
   "domains": {
     "A": {
@@ -12141,8 +12141,8 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-flash-research-knowledge-intelligence-cloudflare-clef-flash-c.md",
       "repository": "Cloudflare/clef-flash",
-      "content_hash": "81369f2d1d4489b8ede58bced2adc14c7e19e9f5a202f381806389e886daa296",
-      "created_at": "2026-12-10T06:51:03.199Z"
+      "content_hash": "efa1498bc1def52980794845e56735d7690ffd292bba236868392fc9f515ea0c",
+      "created_at": "2026-12-11T21:44:23.290Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-core-invariants",
@@ -12228,8 +12228,8 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-flash-learnings-research-knowledge-intelligence-hf-cloudflare.md",
       "repository": "hf-cloudflare-clef-flash-learnings",
-      "content_hash": "342f6b2555cfa8e0a6b3f20f0e203c6ecbd8fc3eba8796995111d0868b59e6bc",
-      "created_at": "2026-12-10T06:51:23.669Z"
+      "content_hash": "79e276cd9d3bc7091ecdcee63def05e2f6361d95f5d934068a19d4945dfcd564",
+      "created_at": "2026-12-11T21:44:47.722Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mi": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mi",
@@ -22835,8 +22835,8 @@
       "title": "Architecture Intelligence: Nasiko-Labs/nasiko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-architecture-intelligence-nasiko-labs-nasiko-core-invariants.md",
       "repository": "Nasiko-Labs/nasiko",
-      "content_hash": "03d12cb439062c893c14c52b1b86e9aad4b61df79fc7d578be8dbc4d0d067978",
-      "created_at": "2026-12-11T10:14:53.978Z"
+      "content_hash": "b9b2103fcd54d31c02b9e185edae532c4658d13aec8e8b7e7828d59917c1f97b",
+      "created_at": "2026-12-11T21:44:26.612Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants",
@@ -22844,8 +22844,8 @@
       "title": "Architecture Intelligence: nasiko-labs-nasiko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-learnings-architecture-intelligence-nasiko-labs-nasiko-learni.md",
       "repository": "nasiko-labs-nasiko-learnings",
-      "content_hash": "5b41b72c2ce1657cbaefacd18f50a5192731ceae87595c5b1e59264de492f257",
-      "created_at": "2026-12-11T10:15:10.591Z"
+      "content_hash": "f778c591a94cadd9e418ac256ea080a6fb30fd8d2d19fe7ae4a60364a54d5bce",
+      "created_at": "2026-12-11T21:44:46.533Z"
     },
     "domain_intelligence-architecture-intelligence-vi-websocat-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vi-websocat-core-invariants",
@@ -23427,8 +23427,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "e6347f36b0ca67a655c9e4d4a9f89a999c12b7557bada76bff6cf44bfcd38582",
-      "created_at": "2026-12-11T06:41:49.420Z"
+      "content_hash": "1dc33b58e8cbec20e393aa0e134093cdb9c48bf2fa50cab9e09bddf658b87663",
+      "created_at": "2026-12-11T21:44:42.131Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian",
@@ -48065,8 +48065,8 @@
       "title": "Architecture Intelligence: aws-amplify/amplify-js Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aws-amplify-amplify-js-architecture-intelligence-aws-amplify-amplify-js-core-inv.md",
       "repository": "aws-amplify/amplify-js",
-      "content_hash": "683727d587351017cbbe2a4236672bfb862e620edbe0e4ad69e39d55f1cb713f",
-      "created_at": "2026-12-09T19:35:16.765Z"
+      "content_hash": "4d25ba865b575a3a14f28c840688706c8db8b53ac6a6a68066e22e4a4df99daf",
+      "created_at": "2026-12-11T21:44:31.076Z"
     },
     "domain_intelligence-architecture-intelligence-aws-amplify-amplify-js-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aws-amplify-amplify-js-learnings-core-invariants",
@@ -48074,8 +48074,8 @@
       "title": "Architecture Intelligence: aws-amplify-amplify-js-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aws-amplify-amplify-js-learnings-architecture-intelligence-aws-amplify-amplify-j.md",
       "repository": "aws-amplify-amplify-js-learnings",
-      "content_hash": "13b7b51f305fb74bf5e7b92dc97cdda93f7f72d1b54cb265dc84a9c71ce1f108",
-      "created_at": "2026-12-09T19:36:05.522Z"
+      "content_hash": "c3ae2f1c0b27bf11d906ae7963d55f1456ab219915e85756e698829962edb6ca",
+      "created_at": "2026-12-11T21:44:51.175Z"
     },
     "DOM-D-A715B2E4": {
       "record_id": "DOM-D-A715B2E4",

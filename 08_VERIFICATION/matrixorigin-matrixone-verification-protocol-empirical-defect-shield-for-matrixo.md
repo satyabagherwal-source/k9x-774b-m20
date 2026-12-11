@@ -4,22 +4,22 @@
 {
   "source_repository": "matrixorigin/matrixone",
   "source_url": "https://github.com/matrixorigin/matrixone",
-  "source_version": "1043eca7",
+  "source_version": "19c31296",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T06:41:49.145Z",
+  "timestamp": "2026-12-11T21:44:41.752Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-matrixorigin-matrixone",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `1043eca7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T06:41:49.145Z`  
+> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `19c31296`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T21:44:41.752Z`  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `matrixorigin/matrixone` (Commit: `1043eca7`)
+- **Target Repository**: `matrixorigin/matrixone` (Commit: `19c31296`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T06:41:47.216Z  
+> **Harvest Timestamp**: 2026-12-11T21:44:39.357Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2385,11 +2385,14 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #34320** (2026-12-11): **[4.2.9-hotfix] Backport Aliyun EOF handling for fresh TN outputs**
-  *Symptoms*: ## What type of PR is this?  - [x] BUG  ## Which issue(s) this PR fixes  Backports #34270 and #34299 to 4.2.9-hotfix on top of #34258. Related to #34099.  ## What this PR does / why we need it  An Aliyun EOF can be returned to the TN task for an exclusively allocated, unpublished output. A successful confirmation of the write ID, length and CRC64 still completes the write. When confirmation is unavailable, the task can abandon the key and retry with a fresh name. A preflight failure before the PUT also returns a task error. Cancellation is preserved.  This covers table-tail merged data and tombstones, standalone TN merge outputs, and the private checkpoint range index. Reusable appendable snapshots and final checkpoint publication retain their existing safeguards.  ## Hotfix adaptation  Standalone merge on this branch schedules failed-output cleanup asynchronously. Record the physical name at writer creation, before Sync produces object stats, and pass those names to the existing cleanup job. Allocating a new segment when the 16-bit file number rolls over keeps retry outputs distinct. The backport preserves the hotfix transaction and cleanup scheduling paths.  ## Verification on the hotfix commits  - Full Go tests for fileservice, objectio/ioutil, TAE tables/jobs, logtail and checkpoint passed. Targeted race tests, the existing flush rollback, merge ordering and tombstone visibility regressions, and lint on the touched packages passed. - Standalone TN merge via the Aliyun SDK
+- **Issue #34383** (2026-12-11): **perf(test): reduce redundant UT Racing work**
+  *Symptoms*: ## Summary  - Parallelize independent UT scenarios with process-local resources. - Batch clone mutation verification while retaining ordinary and forced-index checks. - Remove unused simulations and repeated full-scan calculations in test helpers. - Initialize the default runtime before parallel test cases create processes.  ## Measured impact  Local same-environment A/B runs on Darwin/arm64 with Go 1.27.1 and `-race`:  | Test scope | Before | After | | --- | ---: | ---: | | Four `pkg/embed` clone roots | 175.049s | 168.278s | | `pkg/fileservice/s3fifo` | 14.260s | 6.371s | | `pkg/fileservice/lrucache` | 3.522s | 2.504s | | `pkg/common/collation` | 6.292s | 5.698s | | Metric retry scenarios, 3 runs | 3.788s | 2.448s | | `pkg/sql/colexec/aggexec` | 74.568s | 35.684s | | `pkg/sql/colexec/group` | 24.500s | 19.909s |  The per-run cumulative saving is about 60.2s (counting the metric improvement once). This is a sum of local package/target measurements, not a full-lane wall-time claim.  ## Full non-short validation  Tested revision: `398ea83b317e954582801038a57a3bbb5db94ddb`.  For each package below, the race command was:  ```bash .agents/skills/mo-dev/scripts/mo-cgo-test -race -count=1 -timeout=20m -json ./<package> ```  `go vet -mod=readonly ./<package>` then ran separately. Both commands exited 0 for every package:  | Package | Race exit | Vet exit | Race elapsed | | --- | ---: | ---: | ---: | | `pkg/common/collation` | 0 | 0 | 7s | | `pkg/embed` | 0 | 0 | 1223s | | `pkg/files
+  **Post-Mortem & Fix Analysis**:
+  > ### Qodo reviews are paused for this user.  Troubleshooting steps vary by plan [Learn more →](https://docs.qodo.ai/subscription-plans#what-you%E2%80%99ll-see-when-reviews-are-paused)   **On a Teams plan?** Reviews resume once this user has a paid seat *and* their Git account is linked in Qodo. [Link Git account →](https://docs.qodo.ai/subscription-plans#linking-a-git-account)  **Using GitHub Enterprise Server, GitLab Self-Managed, or Bitbucket Data Center?** These require an Enterprise plan - Contact us [Contact us →](https://docs.qodo.ai/qodo-support#support) 
+  > This pull request is merged. <!-- mergify:queue-control-withdrawn:queue -->
 
-- **Issue #34312** (2026-12-11): **test(embed): synchronize cross-CN delete checks**
-  *Symptoms*: ## What type of PR is this?  - [x] BUG - [x] Test and CI  ## Which issue(s) this PR fixes:  Fixes #34311.  ## What this PR does / why we need it:  The indexed DELETE integration test writes on CN0 and then reads on CN1 without establishing cross-CN commit visibility. Under the default freshness setting, CN1 can legitimately start from an earlier logtail watermark. The [observed CI failure](https://github.com/matrixorigin/matrixone/actions/runs/48676948046/job/149618145484?pr=34309) returned four rows from the forced index after DELETE reported four affected rows.  Before CN1 consumes the initial fixture and before it checks the committed DELETE, wait for that specific CN to apply CN0's latest commit timestamp. Keep the existing index, row-count and plan assertions. The wait uses the test context and verifies a nonempty commit and a snapshot beyond it.  This uses the existing logtail waiter instead of a cluster-wide SQL SYNCCOMMIT: an instrumented local run showed that SYNCCOMMIT could return before service discovery included the reader CN. The CI log did not record the failing read's snapshot, so it does not establish that stale visibility caused that particular failure or rule out a separate product defect.  Validation on macOS/ARM, Go 1.27.1, after rebase to main:  - Focused embedded test: `-race -short -tags matrixone_test -count=3` — passed. - Existing timestamp-waiter timeout, cancellation and close cases: `-race -count=1` — passed. - `make static-check-changed STATIC_CH
+- **Issue #34382** (2026-12-11): **fix(ci): roll out coverage native cache header fix**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [x] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #34224  ## What this PR does / why we need it:  After #34269 removed CRoaring, the CS Coverage node cache still required `roaring.h`, so both Coverage groups fail during native preparation before tests run.  Update the Coverage selector, worker, merge and identity-contract pins together to the CI workflow revision from matrixorigin/CI#535. That workflow uses a reviewed helper snapshot that drops the obsolete header check while retaining native build and cache-integrity checks. The CI check now runs the regression from the exact pinned helper snapshot and verifies that the three helper refs agree. The MatrixOne workflows pin the merged CI revision `f24c24d`; the merged workflow in turn pins the reviewed helper snapshot `881c7b5`.  Validation: - The helper's node-cache and CGo-preparation tests passed: 14 passed, 1 Linux-only test skipped on macOS. - The new focused regression test passed in a Linux arm64 container and failed against the old helper; it covers native-cache hit/miss, required headers and old/new header sets. - All three changed MatrixOne workflows and all three changed CI workflows parsed as YAML; the full pin chain was checked. - The new CI gate passed actionlint, a real remote sparse-checkout and unittest, and consistent, mismatched, invalid, and duplicate pin cases. - 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2406,8 +2409,482 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1043eca7` (2026-12-11)
-**Commit Message**: fix(frontend,plan): return ER_UNSUPPORTED_PS (1295) for unsupported prepared statements (#34180)
+### Incident Patch 1: `2bb2b16e` (2026-12-11)
+**Commit Message**: fix(frontend): wait for source export cleanup on migration fallback (#34325)
+
+## What type of PR is this?
+
+- [x] BUG
+- [ ] API-change
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+Fixes #34317
+
+## What this PR does / why we need it:
+
+A Proxy migration RPC can time out while the source CN is still
+unwinding `MigrateConnFrom`. Proxy then resumes the original backend.
+Previously, an ordinary request arriving during this interval failed the
+lifecycle busy guard and closed an otherwise recoverable MySQL
+connection with client error 2013.
+
+This change:
+
+- Marks **source export** separately from other lifecycle operations,
+under the same admission lock.
+- Makes an ordinary request wait for source export's `endOperation`,
+**not just cancellation of its RPC context**, before accessing the
+session.
+- Bounds the exceptional wait to 10 seconds using the routine context;
+cancellation and routine close wake it promptly. The normal request path
+does not allocate a timeout or wakeup callback.
+- Keeps reset/import/other lifecycle conflicts and concurrent-request
+admission fail-fast. It does not remove the session owne
+
+**File**: `pkg/frontend/migrate.go` (modified, +87/-2)
+```diff
+@@ -18,8 +18,14 @@ import (
+ 	"context"
+ 	"sync"
+ 	"sync/atomic"
++	"time"
+ )
+ 
++// A timed-out export may still be unwinding on the source CN when the Proxy
++// resumes the original connection. Bound the request's wait for that unwind;
++// an unresponsive lifecycle operation must not retain a connection forever.
++const migrationRequestWaitTimeout = 10 * time.Second
++
+ // migrateController is created in Routine and used to serialize lifecycle
+ // operations with routine cleanup.
+ type migrateController struct {
+@@ -33,8 +39,17 @@ type migrateController struct {
+ 	closed bool
+ 	// inProgress indicates if a lifecycle operation is in progress.
+ 	inProgress bool
++	// exportInProgress distinguishes source export from reset, import and other
++	// lifecycle operations. Only export permits an ordinary request to wait.
++	exportInProgress bool
+ 	// requestInProgress indicates if a SQL request owns the routine session.
+ 	requestInProgress bool
++	// exportRequestPending reserves one request waiting for source export
++	// cleanup. It does not grant session ownership. The timestamp is published
++	// separately so the disconnect monitor can see the waiter without taking
++	// the lifecycle lock.
++	exportRequestPending   bool
++	exportRequestStartedAt atomic.Int64
+ 	// resetWaiterPending reserves the single reset caller allowed to wait for
+ 	// the current request to finish.
+ 	resetWaiterPending bool
+@@ -50,6 +65,9 @@ type migrateController struct {
+ 	// operationWaitHook is test-only. It marks the admission wait while an
+ 	// in-flight request still owns the session being exported.
+ 	operationWaitHook func()
++	// exportRequestWaitHook is test-only; it observes a request waiting for the
++	// source export without allowing it to access the session concurrently.
++	exportRequestWaitHook func(context.Context)
+ 	// tryBeginOperationHook is test-only. Production leaves it nil; tests use
+ 	// it to pause a failed optimistic admission attempt.
+ 	tryBeginOperationHook func()
+@@ -100,6 +118,14 @@ func (mc *migrateController) beginOperation() bool {
+ // caller is released by operation completion, routine close, or its own
+ // context cancellation.
+ func (mc *migrateController) beginOperationWithContext(ctx context.Context) (context.Context, bool) {
++	return mc.beginOperationWithKind(ctx, false)
++}
++
++func (mc *migrateController) beginExportWithContext(ctx context.Context) (context.Context, bool) {
++	return mc.beginOperationWithKind(ctx, true)
++}
++
++func (mc *migrateController) beginOperationWithKind(ctx context.Context, export bool) (context.Context, bool) {
+ 	if ctx == nil {
+ 		ctx = context.Background()
+ 	}
+@@ -120,7 +146,11 @@ func (mc *migrateController) beginOperationWithContext(ctx context.Context) (con
+ 		}
+ 		mc.cond.Wait()
+ 	}
+-	return mc.startOperationLocked(ctx)
++	operationCtx, ok := mc.startOperationLocked(ctx)
++	if ok {
++		mc.exportInProgress = export
++	}
++	return operationCtx, ok
+ }
+ 
+ // beginOperationAfterRequestWithContext starts a lifecycle operation after an
+@@ -214,7 +244,61 @@ func (mc *migrateController) startOperationLocked(ctx context.Context) (context.
+ func (mc *migrateController) tryBeginRequest() bool {
+ 	mc.Lock()
+ 	defer mc.Unlock()
+-	if mc.closed || mc.inProgress || mc.requestInProgress {
++	return mc.tryBeginRequestLocked()
++}
++
++// beginRequestWithContext preserves fail-fast admission for reset/import and
++// concurrent requests. A source export is different: after the Proxy abandons
++// migration it can resume the old backend before the export has finished
++// handling cancellation. Wait for endOperation, not merely operationCtx.Done,
++// so that the request never overlaps the export's session access.
++func (mc *migrateController) beginRequestWithContext(ctx context.Context) bool {
++	if ctx == nil {
++		ctx = context.Background()
++	}
++	mc.Lock()
++	defer mc.Unlock()
++	if ctx.Err() != nil {
++		return false
++	}
++	if mc.exportRequestPending {
++		return false
++	}
++	if !mc.inProgress || !mc.exportInProgress || mc.closed || mc.requestInProgress {
++		return mc.tryBeginRequestLocked()
++	}
++	mc.exportRequestPending = true
++	mc.exportRequestStartedAt.Store(clientRequestClockValue(time.Now()))
++	defer func() {
++		mc.exportRequestPending = false
++		mc.exportRequestStartedAt.Store(0)
++	}()
++	// Keep the ordinary request fast path free of timers and wakeup callbacks.
++	waitCtx, cancel := context.WithTimeoutCause(ctx, migrationRequestWaitTimeout, context.DeadlineExceeded)
++	defer cancel()
++	stopWakeup := context.AfterFunc(waitCtx, func() {
++		mc.Lock()
++		mc.cond.Broadcast()
++		mc.Unlock()
++	})
++	defer stopWakeup()
++	if mc.exportRequestWaitHook != nil {
++		mc.exportRequestWaitHook(waitCtx)
++	}
++	for mc.inProgress && mc.exportInProgress && !mc.closed && waitCtx.Err() == nil {
++		mc.cond.Wait()
++	}
++	if waitCtx.Err() != nil {
++		return false
++	}
++	// Release the reservation under the same lock before acquiring the
++	// request, so no other caller can take the session between the two.
++	mc.exportRequestPending = false
++	ret
+```
+
+**File**: `pkg/frontend/migration_fallback_test.go` (added, +268/-0)
+```diff
+@@ -0,0 +1,268 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++// http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package frontend
++
++import (
++	"context"
++	"sync"
++	"testing"
++	"time"
++
++	"github.com/golang/mock/gomock"
++	"github.com/stretchr/testify/require"
++)
++
++func TestMigrationFallbackRequestWaitsForExportCleanup(t *testing.T) {
++	mc := newMigrateController()
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++	_, ok := mc.beginExportWithContext(ctx)
++	require.True(t, ok)
++	var finish sync.Once
++	t.Cleanup(func() { finish.Do(mc.endOperation) })
++	waiting := make(chan context.Context, 1)
++	mc.exportRequestWaitHook = func(ctx context.Context) { waiting <- ctx }
++	result := make(chan bool, 1)
++	go func() { result <- mc.beginRequestWithContext(context.Background()) }()
++	var waitCtx context.Context
++	select {
++	case waitCtx = <-waiting:
++	case <-time.After(time.Second):
++		t.Fatal("request did not wait for source export")
++	}
++	require.NotZero(t, mc.exportRequestStartedAt.Load())
++	deadline, bounded := waitCtx.Deadline()
++	require.True(t, bounded)
++	require.LessOrEqual(t, time.Until(deadline), migrationRequestWaitTimeout)
++	require.Positive(t, time.Until(deadline))
++
++	// A canceled RPC is not proof that its source handler has released session
++	// ownership. Requests must remain excluded until endOperation, even then.
++	cancel()
++	require.False(t, mc.tryBeginRequest())
++	select {
++	case <-result:
++		t.Fatal("request admitted before source export cleanup")
++	default:
++	}
++	finish.Do(mc.endOperation)
++	select {
++	case admitted := <-result:
++		require.True(t, admitted)
++	case <-time.After(time.Second):
++		t.Fatal("request did not resume after export cleanup")
++	}
++	require.Zero(t, mc.exportRequestStartedAt.Load())
++	require.False(t, mc.tryBeginOperation())
++	mc.endRequest()
++	require.True(t, mc.tryBeginRequest())
++	mc.endRequest()
++	// The source-export exception must not leak into the next lifecycle kind.
++	require.True(t, mc.tryBeginOperation())
++	require.False(t, mc.beginRequestWithContext(context.Background()))
++	mc.endOperation()
++}
++
++func TestMigrationFallbackRequestWaitCanBeInterrupted(t *testing.T) {
++	for _, closeRoutine := range []bool{false, true} {
++		name := "caller canceled"
++		if closeRoutine {
++			name = "routine closed"
++		}
++		t.Run(name, func(t *testing.T) {
++			mc := newMigrateController()
++			_, ok := mc.beginExportWithContext(context.Background())
++			require.True(t, ok)
++			defer mc.endOperation()
++			waiting := make(chan struct{})
++			mc.exportRequestWaitHook = func(context.Context) { close(waiting) }
++			ctx, cancel := context.WithCancel(context.Background())
++			defer cancel()
++			result := make(chan bool, 1)
++			go func() { result <- mc.beginRequestWithContext(ctx) }()
++			select {
++			case <-waiting:
++			case <-time.After(time.Second):
++				t.Fatal("request did not reach export admission wait")
++			}
++			if closeRoutine {
++				mc.startClose()
++			} else {
++				cancel()
++			}
++			select {
++			case admitted := <-result:
++				require.False(t, admitted)
++			case <-time.After(time.Second):
++				t.Fatal("request admission ignored cancellation/close")
++			}
++			require.Zero(t, mc.exportRequestStartedAt.Load())
++			mc.Lock()
++			inProgress, requestInProgress := mc.inProgress, mc.requestInProgress
++			mc.Unlock()
++			require.True(t, inProgress, "waiter must not release export ownership")
++			require.False(t, requestInProgress)
++		})
++	}
++}
++
++func TestMigrationFallbackRejectsSecondPendingRequest(t *testing.T) {
++	mc := newMigrateController()
++	_, ok := mc.beginExportWithContext(context.Background())
++	require.True(t, ok)
++	var finish sync.Once
++	t.Cleanup(func() { finish.Do(mc.endOperation) })
++	waiting := make(chan struct{})
++	var observed sync.Once
++	mc.exportRequestWaitHook = func(context.Context) { observed.Do(func() { close(waiting) }) }
++	first := make(chan bool, 1)
++	go func() { first <- mc.beginRequestWithContext(context.Background()) }()
++	select {
++	case <-waiting:
++	case <-time.After(3 * time.Second):
++		t.Fatal("first request did not wait for export")
++	}
++	startedAt := mc.exportRequestStartedAt.Load()
++	require.NotZero(t, startedAt)
++	second := make(chan bool, 1)
++	go func() { second <- mc.beginRequestWithContext(context.Background()) }()
++	select {
++	case admitted := <-second:
++		require.False(t, admitted)
++		require.Equal(t, startedAt, mc.exportRequestStartedAt.Load(), "rejected request must not clear the waiter's marker")
++	case <-time.After(time.Seco
+```
+
+**File**: `pkg/frontend/routine.go` (modified, +13/-1)
+```diff
+@@ -175,6 +175,12 @@ func (rt *Routine) requestRunningLongerThan(nowValue int64, minimum time.Duratio
+ 		return false
+ 	}
+ 	startedAt := rt.requestStartedAt.Load()
++	if rt.mc != nil {
++		pendingAt := rt.mc.exportRequestStartedAt.Load()
++		if pendingAt != 0 && (startedAt == 0 || pendingAt < startedAt) {
++			startedAt = pendingAt
++		}
++	}
+ 	if startedAt == 0 {
+ 		return false
+ 	}
+@@ -804,7 +810,13 @@ func (rt *Routine) migrateConnectionFromActionWithCapabilities(
+ 	resp *query.MigrateConnFromResponse,
+ 	preparedStatementProtocolSupported ...bool,
+ ) error {
+-	operationCtx, ok := rt.mc.beginOperationWithContext(ctx)
++	var operationCtx context.Context
++	var ok bool
++	if action == query.MigrateConnFromAction_MigrateConnFromExport {
++		operationCtx, ok = rt.mc.beginExportWithContext(ctx)
++	} else {
++		operationCtx, ok = rt.mc.beginOperationWithContext(ctx)
++	}
+ 	if !ok {
+ 		if ctx != nil {
+ 			if cause := context.Cause(ctx); cause != nil {
+```
+
+**File**: `pkg/frontend/routine_manager.go` (modified, +1/-1)
+```diff
+@@ -427,7 +427,7 @@ func (rm *RoutineManager) Handler(rs *Conn, msg []byte) (err error) {
+ 	if req.GetCmd() == COM_RESET_CONNECTION || req.GetCmd() == COM_CHANGE_USER {
+ 		return routine.handleSessionCommand(ctx, req)
+ 	}
+-	if !routine.mc.tryBeginRequest() {
++	if !routine.mc.beginRequestWithContext(routine.getCancelRoutineCtx()) {
+ 		return moerr.NewInternalError(ctx, "cannot process request as routine is closed or busy")
+ 	}
+ 	defer routine.mc.endRequest()
+```
+
+**File**: `pkg/frontend/socket_liveness_unix_test.go` (modified, +86/-0)
+```diff
+@@ -18,17 +18,103 @@ package frontend
+ 
+ import (
+ 	"bytes"
++	"context"
+ 	"crypto/tls"
+ 	"fmt"
+ 	"net"
++	"sync"
+ 	"testing"
+ 	"time"
+ 
++	"github.com/golang/mock/gomock"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/config"
+ )
+ 
++func TestMigrationFallbackPeerDisconnectMonitor(t *testing.T) {
++	for _, disconnected := range []bool{false, true} {
++		name := "connected peer resumes after cleanup"
++		if disconnected {
++			name = "disconnected peer cancels pending request"
++		}
++		t.Run(name, func(t *testing.T) {
++			server, client := tcpConnectionPair(t)
++			t.Cleanup(func() { _ = server.Close(); _ = client.Close() })
++			ses := newTestSession(t, gomock.NewController(t))
++			routine := NewRoutine(context.Background(), ses.GetResponser().MysqlRrWr(), getPu("").SV)
++			routine.setSession(ses)
++			conn := &Conn{id: 34317, conn: server, remoteAddr: "loopback", livenessProbe: newSocketLivenessProbe(server)}
++			rm := &RoutineManager{ctx: context.Background(), clients: map[*Conn]*Routine{conn: routine},
++				routinesByConnID: map[uint32]*Routine{34317: routine}}
++			ses.setRoutineManager(rm)
++			ses.setRoutine(routine)
++			_, ok := routine.mc.beginExportWithContext(context.Background())
++			require.True(t, ok)
++			var finish sync.Once
++			done := make(chan error, 1)
++			t.Cleanup(func() {
++				finish.Do(routine.mc.endOperation)
++				select {
++				case <-done:
++				case <-time.After(5 * time.Second):
++					t.Error("handler did not finish")
++				}
++				ses.Close()
++				routine.cancelRoutineFunc()
++			})
++			waiting := make(chan struct{})
++			routine.mc.exportRequestWaitHook = func(context.Context) { close(waiting) }
++			go func() { done <- rm.Handler(conn, []byte{byte(COM_PING)}) }()
++			select {
++			case <-waiting:
++			case <-time.After(5 * time.Second):
++				t.Fatal("handler did not reach export admission wait")
++			}
++			require.Zero(t, routine.requestStartedAt.Load(), "waiting must not claim an executing request")
++			require.NotZero(t, routine.mc.exportRequestStartedAt.Load())
++			if disconnected {
++				require.NoError(t, client.(*net.TCPConn).SetLinger(0))
++				require.NoError(t, client.Close())
++				require.Eventually(t, func() bool {
++					closed, err := connectionPeerClosed(conn)
++					return err == nil && closed
++				}, 3*time.Second, time.Millisecond)
++			}
++			rm.cancelDisconnectedRequests(time.Now(), 0, connectionPeerClosed)
++			if disconnected {
++				select {
++				case err := <-done:
++					require.Error(t, err)
++					require.Zero(t, routine.mc.exportRequestStartedAt.Load())
++					done <- err // leave the completion for cleanup
++				case <-time.After(3 * time.Second):
++					t.Fatal("disconnect monitor did not wake the pending handler")
++				}
++				routine.mc.Lock()
++				inProgress, requestInProgress := routine.mc.inProgress, routine.mc.requestInProgress
++				routine.mc.Unlock()
++				require.True(t, inProgress, "disconnect must not release export ownership")
++				require.False(t, requestInProgress, "disconnected request must not own the session")
++			} else {
++				select {
++				case err := <-done:
++					t.Fatalf("live request returned before export cleanup: %v", err)
++				default:
++				}
++				finish.Do(routine.mc.endOperation)
++				select {
++				case err := <-done:
++					require.NoError(t, err)
++					done <- err
++				case <-time.After(3 * time.Second):
++					t.Fatal("live request did not resume after export cleanup")
++				}
++			}
++		})
++	}
++}
++
+ func tcpConnectionPair(t testing.TB) (net.Conn, net.Conn) {
+ 	t.Helper()
+ 	listener, err := net.Listen("tcp", "127.0.0.1:0")
+```
+
+---
+
+### Incident Patch 2: `3c9e0179` (2026-12-11)
+**Commit Message**: fix(wal): drain replay entries and guard write admission on cancellation (#34324)
 
 ## What type of PR is this?
 
@@ -2421,1550 +2898,1430 @@ Observed empirical fixes and code patches:
 
 ## Which issue(s) this PR fixes:
 
-issue #34148
+Fixes #34293
 
 ## What this PR does / why we need it:
 
-### Problem
-When PHP `PDO` (`PDO::ATTR_EMULATE_PREPARES => false`) or `mysqli::prepare()` sends binary `COM_STMT_PREPARE` for commands unsupported by server-side prepared statements (such as `SHOW WARNINGS`, `SHOW ERRORS`, `FLUSH PRIVILEGES`, `COMMIT`, `ROLLBACK`, `LOCK/UNLOCK TABLES`), MatrixOne returned generic internal/syntax errors (`20101` / `1064`) instead of MySQL's `1295 / HY000 (ER_UNSUPPORTED_PS)`. Because `pdo_mysql` falls back to emulated prepare specifically on errno `1295`, PHP applications and ORMs crashed instead of falling back cleanly; furthermore, failing through normal execution could clobber prior session diagnostics (`SHOW WARNINGS` after `INSERT IGNORE`) or roll back an active transaction.
+`LogServiceDriver.Replay(ctx)` could hang when its context was canceled
+while scheduling a multi-entry WAL record:
 
-### Root Cause & Fix
-1. **Typed `ER_UNSUPPORTED_PS` error (`pkg/common/moerr/error.go`, `sqlstate_test.go`)**:
-   - Add `ErrUnsupportedPS` (M
+1. `streamApplying` exited immediately on `ctx.Done()` without draining
+`applyC`, stranding the producer either on the unguarded `applyC <- e`
+send (capacity 20) or on `lastScheduled.WaitDone()` at EOF / missing-DSN
+barriers, and abandoning queued entries without completion or pool
+return.
+2. Unsuccessful write-mode replay (canceled, failed, or panicked) still
+published a writable state after skipping DSN initialization, allowing
+subsequent `Append` / `Truncate` calls to proceed and reuse DSN 1.
+3. Producer/apply panics could unwind without draining queued entries or
+joining `applyReplayTxnLoop` before `WalReplayer.Schedule` ran
+`ctl.Done(nil)`.
 
-**File**: `pkg/common/moerr/error.go` (modified, +6/-0)
+This PR fixes the replay cancellation and failure lifecycle:
+
+- **Cancelable entry walk & single-owner trans
+
+**File**: `pkg/vm/engine/tae/db/replay.go` (modified, +46/-34)
 ```diff
-@@ -185,6 +185,7 @@ const (
- 	ErrIndexDatalink          uint16 = 20352
- 	ErrBadNullError           uint16 = 20353
- 	ErrDupValueInType         uint16 = 20354
-+	ErrUnsupportedPS          uint16 = 20355
- 
- 	// Group 4: unexpected state and io errors
- 	ErrInvalidState                             uint16 = 20400
-@@ -561,6 +562,7 @@ var errorMsgRefer = map[uint16]moErrorMsgItem{
- 	ErrConstraintViolation:          {ER_CHECK_CONSTRAINT_VIOLATED, []string{MySQLDefaultSqlState}, "constraint violation: %s"},
- 	ErrBadNullError:                 {ER_BAD_NULL_ERROR, []string{"23000"}, "Column '%-.192s' cannot be null"},
- 	ErrDupValueInType:               {ER_DUPLICATED_VALUE_IN_TYPE, []string{MySQLDefaultSqlState}, "Column '%-.100s' has duplicated value '%-.64s' in %s"},
-+	ErrUnsupportedPS:                {ER_UNSUPPORTED_PS, []string{MySQLDefaultSqlState}, "This command is not supported in the prepared statement protocol yet"},
- 	ErrDuplicateCheckConstraintName: {ER_CHECK_CONSTRAINT_DUP_NAME, []string{MySQLDefaultSqlState}, "Duplicate check constraint name '%-.192s'"},
- 	ErrIndexVectorDimension:         {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "vector dimension does not match the index: %s"},
- 	ErrIndexVectorNonFinite:         {ER_UNKNOWN_ERROR, []string{MySQLDefaultSqlState}, "vector has a NaN or infinite element"},
-@@ -2087,6 +2089,10 @@ func NewTableMustHaveVisibleColumn(ctx context.Context) *Error {
- 	return newError(ctx, ErrTableMustHaveAVisibleColumn)
- }
- 
-+func NewUnsupportedPS(ctx context.Context) *Error {
-+	return newError(ctx, ErrUnsupportedPS)
+@@ -291,13 +291,6 @@ func (replayer *WalReplayer) Schedule(
+ 	ctl *replayCtl,
+ 	err error,
+ ) {
+-	var (
+-		wg       sync.WaitGroup
+-		cmdQueue = make(chan *txnbase.TxnCmd, 100)
+-	)
+-	wg.Add(1)
+-	go replayer.applyReplayTxnLoop(cmdQueue, &wg)
+-
+ 	ctl = newReplayCtl(
+ 		replayer,
+ 		mode,
+@@ -310,39 +303,58 @@ func (replayer *WalReplayer) Schedule(
+ 		},
+ 	)
+ 	ctx, ctl.causeCancel = context.WithCancelCause(ctx)
++	go replayer.runReplay(ctx, ctl, make(chan *txnbase.TxnCmd, 100))
++	return
 +}
+ 
+-	go func() {
+-		var err2 error
+-		defer func() {
+-			logger := logutil.Info
+-			if err2 != nil {
+-				logger = logutil.Error
+-			}
+-			logger(
+-				"Wal-Replay-Trace-End",
+-				zap.Duration("apply-cost", replayer.applyDuration),
+-				zap.Int("read-count", replayer.readCount),
+-				zap.Int("apply-count", replayer.applyCount),
+-				zap.Uint64("max-lsn", replayer.maxLSN.Load()),
+-				zap.Error(err2),
+-			)
+-			ctl.Done(err2)
+-		}()
+-		err2 = replayer.db.Wal.Replay(
+-			ctx,
+-			replayer.MakeReplayHandle(cmdQueue),
+-			ctl.GetMode,
+-			nil,
+-		)
++func (replayer *WalReplayer) runReplay(ctx context.Context, ctl *replayCtl, cmdQueue chan *txnbase.TxnCmd) {
++	var wg sync.WaitGroup
++	wg.Add(1)
++	go replayer.applyReplayTxnLoop(cmdQueue, &wg)
 +
- func NewMaxPreparedStmtCountReached(ctx context.Context, limit uint64) *Error {
- 	return newError(ctx, ErrMaxPreparedStmtCountReached, limit)
++	queueClosed := false
++	closeQueueAndWait := func() {
++		if queueClosed {
++			return
++		}
+ 		cmdQueue <- txnbase.NewEndCmd()
+ 		close(cmdQueue)
++		queueClosed = true
+ 		wg.Wait()
+-		if err2 != nil {
+-			return
++	}
++
++	var err error
++	normalExit := false
++	defer func() {
++		if !normalExit {
++			if err == nil {
++				err = moerr.NewInternalErrorNoCtx("WAL replay panicked")
++			}
++			// Ordinary returns still use the completion hook to release checkpoint pins.
++			ctl.onSuccess = nil
+ 		}
+-		err2 = replayer.postReplayWal()
++		closeQueueAndWait()
++		logger := logutil.Info
++		if err != nil {
++			logger = logutil.Error
++		}
++		logger(
++			"Wal-Replay-Trace-End",
++			zap.Duration("apply-cost", replayer.applyDuration),
++			zap.Int("read-count", replayer.readCount),
++			zap.Int("apply-count", replayer.applyCount),
++			zap.Uint64("max-lsn", replayer.maxLSN.Load()),
++			zap.Error(err),
++		)
++		ctl.Done(err)
+ 	}()
+-	return
++
++	err = replayer.db.Wal.Replay(ctx, replayer.MakeReplayHandle(cmdQueue), ctl.GetMode, nil)
++	closeQueueAndWait()
++	if err == nil {
++		err = replayer.postReplayWal()
++	}
++	normalExit = true
  }
+ 
+ func (replayer *WalReplayer) MaxLSN() uint64 {
 ```
 
-**File**: `pkg/common/moerr/sqlstate_test.go` (modified, +8/-0)
+**File**: `pkg/vm/engine/tae/db/replay_test.go` (modified, +100/-0)
 ```diff
-@@ -63,6 +63,14 @@ func TestDuplicateEntrySqlState(t *testing.T) {
- 	require.Equal(t, "23000", err.SqlState())
- }
+@@ -18,6 +18,7 @@ import (
+ 	"context"
+ 	"errors"
+ 	"testing"
++	"testing/synctest"
  
-+func TestUnsupportedPSSqlState(t *testing.T) {
-+	err := NewUnsupportedPS(t.Context())
-+	require.Equal(t, ErrUnsupportedPS, err.ErrorCode())
-+	require.Equal(t, uint16(1295), err.MySQLCode())
-+	require.Equal(t, "HY000", err.SqlState())
-+	require.Equal(t, MysqlErrorMsgRefer[ER_UNSUPPORTED_PS].ErrorMsgOrFormat, err.Error())
+ 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
+ 	"github.com/matrixorigin/matrixone/pkg/container/types"
+@@ -26,12 +27,111 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/catalog"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/db/checkpoint"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/iface/data"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/iface/txnif"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/driver"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/wal"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logtail"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/tables"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/txn/txnbase"
+ 	"github.com/stretchr/testify/require"
+ )
+ 
++type replayPanicWAL struct {
++	wal.Store
++	replay func()
 +}
 +
- // TestIsRealError pins moerr's code taxonomy: Ok signals, Info and Warning
- // codes are carried by the same type as failures but are not failures. Callers
- // that act on an error -- aborting a transaction, for one -- must be able to
-```
-
-**File**: `pkg/frontend/issue_33353_33367_prepared_show_native_test.go` (modified, +4/-0)
-```diff
-@@ -1035,5 +1035,9 @@ func TestIssue33353PreparedShowInvalidationNative(t *testing.T) {
- 			require.Equal(t, issue3335xRows(t, ctx, preparer, "show create table e3335x_defs.mo_database_defaults"), defaultsFlipped,
- 				"the refreshed handle agrees with the direct render after the default change")
- 		})
++func (w replayPanicWAL) Replay(context.Context, wal.ApplyHandle, func() driver.ReplayMode, *driver.ReplayOption) error {
++	w.replay()
++	return nil
++}
 +
-+		t.Run("unsupported_prepare_preserves_diagnostics", func(t *testing.T) {
-+			testUnsupportedPreparePreservesDiagnosticsNative(t, cn)
++type replayCloseCommand struct {
++	txnif.TxnCmd
++	closeTxn func()
++}
++
++func (cmd replayCloseCommand) Close() { cmd.closeTxn() }
++
++func TestWalReplayerPanicDrainsQueue(t *testing.T) {
++	for _, tc := range []struct {
++		name       string
++		panicValue any
++	}{
++		{name: "non-nil", panicValue: errors.New("WAL replay failed")},
++		{name: "legacy nil"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			if tc.panicValue == nil {
++				t.Setenv("GODEBUG", "panicnil=1")
++			}
++			synctest.Test(t, func(t *testing.T) {
++				closing, release := make(chan struct{}), make(chan struct{})
++				panicking := make(chan struct{})
++				backend := replayPanicWAL{replay: func() {
++					<-closing
++					close(panicking)
++					panic(tc.panicValue)
++				}}
++				// These pre-checkpoint commands need only be drained and closed.
++				replayer := newWalReplayer(&DB{Wal: backend}, types.BuildTS(1, 0), 0)
++				calledOnDone := false
++				ctl := newReplayCtl(replayer, driver.ReplayMode_ReplayForWrite, func() { calledOnDone = true })
++				cmdQueue := make(chan *txnbase.TxnCmd, 2)
++				active := txnbase.NewTxnCmd()
++				active.Lsn = 1
++				active.AddCmd(replayCloseCommand{closeTxn: func() {
++					close(closing)
++					<-release
++				}})
++				cmdQueue <- active
++				queued := txnbase.NewTxnCmd()
++				queued.Lsn = 2
++				queuedClosed := make(chan struct{})
++				queued.AddCmd(replayCloseCommand{closeTxn: func() { close(queuedClosed) }})
++				cmdQueue <- queued
++
++				recovered := make(chan any, 1)
++				go func() {
++					returned := false
++					defer func() {
++						if !returned {
++							recovered <- recover()
++						}
++						close(recovered)
++					}()
++					replayer.runReplay(t.Context(), ctl, cmdQueue)
++					returned = true
++				}()
++				<-panicking
++				synctest.Wait()
++				select {
++				case <-ctl.doneCh:
++					t.Error("replay finished while a transaction was still in flight")
++				default:
++				}
++				close(release)
++
++				require.ErrorContains(t, ctl.Wait(), "WAL replay panicked")
++				require.False(t, calledOnDone)
++				select {
++				case <-queuedClosed:
++				default:
++					t.Fatal("replay finished before closing the queued transaction")
++				}
++				require.EqualValues(t, 2, replayer.MaxLSN())
++				value, panicked := <-recovered
++				require.True(t, panicked, "WAL replay returned without panicking")
++				if tc.panicValue == nil {
++					require.Nil(t, value)
++				} else {
++					require.Same(t, tc.panicValue, value)
++				}
++			})
 +		})
- 	})
++	}
++}
++
+ func TestReplayRejectsLegacyMultiTNTransaction(t *testing.T) {
+ 	replayer := &WalReplayer{}
+ 	cmd := txnbase.NewTxnCmd()
+```
+
+**File**: `pkg/vm/engine/tae/logstore/driver/logservicedriver/driver.go` (modified, +14/-9)
+```diff
+@@ -56,15 +56,11 @@ func newReplayState(
+ 	return &replayState{
+ 		mode:   mode,
+ 		done:   done,
++		err:    err,
+ 		waitCh: waitCh,
+ 	}
+ }
+ 
+-func (s *replayState) Done(err error) {
+-	s.err = err
+-	close(s.waitCh)
+-}
+-
+ func (s *replayState) WaitC() <-chan struct{} {
+ 	return s.waitCh
+ }
+@@ -267,19 +263,26 @@ func (d *LogServiceDriver) Replay(
+ 	mode := modeGetter()
+ 
+ 	oldState := d.replayState.Load()
+-	if oldState != nil && oldState.done {
+-		return moerr.NewInternalErrorNoCtx("replay already done")
++	if oldState != nil {
++		if oldState.done {
++			return moerr.NewInternalErrorNoCtx("replay already done")
++		}
++		return moerr.NewInternalErrorNoCtx("concurrent replay")
+ 	}
+ 
+ 	replayState := newReplayState(false, nil, mode, nil)
+ 	if !d.replayState.CompareAndSwap(oldState, replayState) {
+ 		return moerr.NewInternalErrorNoCtx("concurrent replay")
+ 	}
+ 
++	returned := false
+ 	defer func() {
++		if !returned {
++			err = errReplayPanicked
++		}
+ 		doneState := newReplayState(true, err, mode, replayState.waitCh)
+ 		d.replayState.Store(doneState)
+-		doneState.Done(err)
++		close(doneState.waitCh)
+ 	}()
+ 
+ 	onLogRecord := func(r logservice.LogRecord) {
+@@ -337,6 +340,7 @@ func (d *LogServiceDriver) Replay(
+ 	)
+ 
+ 	err = replayer.Replay(ctx)
++	returned = true
+ 	return
+ }
+ 
+@@ -440,5 +444,6 @@ func (d *LogServiceDriver) GetCfg() *Config {
+ 
+ func (d *LogServiceDriver) canWrite() bool {
+ 	replayState := d.replayState.Load()
+-	return replayState != nil && replayState.done && replayState.mode == driver.ReplayMode_ReplayForWrite
++	return replayState != nil && replayState.done && replayState.err == nil &&
++		replayState.mode == driver.ReplayMode_ReplayForWrite
  }
 ```
 
-**File**: `pkg/frontend/mysql_cmd_executor.go` (modified, +111/-24)
+**File**: `pkg/vm/engine/tae/logstore/driver/logservicedriver/logentry.go` (modified, +52/-6)
 ```diff
-@@ -379,12 +379,19 @@ func redactStatementTextForLogging(statement tree.Statement, text string) string
- // redactStatementErrorForLogging replaces a parser echo of __mo_query before it
- // reaches a client, statement telemetry, or the terminal statement logger.
- func redactStatementErrorForLogging(err error, text string) error {
--	if err == nil || sqlmongodb.RedactSQLForDiagnostics(text) == text {
-+	if err == nil || moerr.IsMoErrCode(err, moerr.ErrUnsupportedPS) || sqlmongodb.RedactSQLForDiagnostics(text) == text {
- 		return err
+@@ -16,10 +16,12 @@ package logservicedriver
+ 
+ import (
+ 	"bytes"
++	"context"
+ 	"fmt"
+ 	"sort"
+ 	"sync"
+ 
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
+ 	"github.com/matrixorigin/matrixone/pkg/common/mpool"
+ 	"github.com/matrixorigin/matrixone/pkg/container/intervals"
+ 	"github.com/matrixorigin/matrixone/pkg/container/types"
+@@ -421,16 +423,60 @@ func (e *LogEntry) AppendEntry(buf []byte) (offset, length uint32) {
+ // PXU TODO: codec?
+ func (e LogEntry) ForEachEntry(
+ 	fn func(entry *entry.Entry),
+-) (err error) {
++) error {
++	return e.forEachEntry(context.Background(), entry.NewEmptyEntry, func(en *entry.Entry) error {
++		fn(en)
++		return nil
++	})
++}
++
++// forEachEntry transfers each decoded entry to visit, which owns it even if
++// the visit fails. A failed visit stops the walk.
++func (e LogEntry) forEachEntry(
++	ctx context.Context,
++	newEntry func() *entry.Entry,
++	visit func(*entry.Entry) error,
++) error {
+ 	for i, end := 0, int(e.GetEntryCount()); i < end; i++ {
++		if ctx.Err() != nil {
++			return context.Cause(ctx)
++		}
+ 		buf := e.GetEntry(i)
+-		entry := entry.NewEmptyEntry()
+-		if _, err = entry.UnmarshalBinary(buf[:]); err != nil {
+-			return
++		en := newEntry()
++		if err := decodeLogEntry(en, buf); err != nil {
++			return err
++		}
++		if err := visit(en); err != nil {
++			return err
+ 		}
+-		fn(entry)
  	}
- 	return moerr.NewParseErrorNoCtx("parse error in <redacted MongoDB __mo_query statement>")
+-	return
++	return nil
++}
++
++func decodeLogEntry(en *entry.Entry, buf []byte) (err error) {
++	decoded := false
++	defer finishUntransferredEntry(en, &decoded, &err)
++	_, err = en.UnmarshalBinary(buf)
++	decoded = err == nil
++	return err
++}
++
++var errReplayEntryUnwound = moerr.NewInternalErrorNoCtx("WAL replay unwound before transferring entry ownership")
++
++func finishUntransferredEntry(en *entry.Entry, transferred *bool, err *error) {
++	if *transferred {
++		return
++	}
++	cause := *err
++	if cause == nil {
++		cause = errReplayEntryUnwound
++	}
++	finishReplayEntry(en, cause)
++}
++
++func finishReplayEntry(en *entry.Entry, err error) {
++	en.DoneWithErr(err)
++	en.Entry.Free()
  }
  
-+func normalizeStatementParseError(ctx context.Context, err error) error {
-+	if _, positioned := err.(mysql.PositionedErr); positioned {
-+		return moerr.NewParseError(ctx, err.Error())
+ type SkipCmd []byte
+```
+
+**File**: `pkg/vm/engine/tae/logstore/driver/logservicedriver/replay_cancel_test.go` (added, +625/-0)
+```diff
+@@ -0,0 +1,625 @@
++// Copyright 2024 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package logservicedriver
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"testing"
++	"testing/synctest"
++
++	"github.com/matrixorigin/matrixone/pkg/logservice"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/driver"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/driver/entry"
++	walentry "github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/entry"
++	"github.com/stretchr/testify/require"
++)
++
++type observedReplayEntry struct {
++	walentry.Entry
++	wrapper *entry.Entry
++	frees   int
++	err     error
++	freed   chan struct{}
++	onFree  func()
++}
++
++func (e *observedReplayEntry) Free() {
++	e.frees++
++	if e.frees == 1 {
++		// The production wrapper's WaitGroup detects a missing or duplicate
++		// completion. Waiting here also checks completion happens before Free.
++		e.err = e.wrapper.WaitDone()
++		if e.onFree != nil {
++			e.onFree()
++		}
++		e.Entry.Free()
++		if e.freed != nil {
++			close(e.freed)
++		}
++	}
++}
++
++type replayCancelFixture struct {
++	backend *mockDriver
++	records map[uint64]LogEntry
++	entries []observedReplayEntry
++	decoded int
++}
++
++func newReplayCancelFixture(t *testing.T, ranges ...[2]uint64) *replayCancelFixture {
++	t.Helper()
++	f := &replayCancelFixture{
++		backend: newMockDriver(0, nil, 1),
++		records: make(map[uint64]LogEntry),
++	}
++	var total uint64
++	for i, dsns := range ranges {
++		psn := uint64(i + 1)
++		const safeDSN = 1
++		f.backend.recordSpecs = append(f.backend.recordSpecs, [5]uint64{
++			uint64(Cmd_Normal), psn, dsns[0], dsns[1], safeDSN,
++		})
++		f.records[psn] = encodeReplayCancelRecord(t, dsns, safeDSN)
++		total += dsns[1] - dsns[0] + 1
++	}
++
++	// Acquire the pooled Bases outside synctest. Replay completes the driver
++	// wrapper and resets the Base, whose own WaitGroup stays outside the bubble.
++	f.entries = make([]observedReplayEntry, total)
++	for i := range f.entries {
++		e := &f.entries[i]
++		e.Entry = walentry.GetBase()
++		t.Cleanup(func() {
++			if e.frees == 0 {
++				e.Entry.Free()
++			}
++		})
++	}
++	return f
++}
++
++func encodeReplayCancelRecord(t *testing.T, dsns [2]uint64, safeDSN uint64) LogEntry {
++	t.Helper()
++	w := NewLogEntryWriter()
++	w.SetSafeDSN(safeDSN)
++	for dsn := dsns[0]; dsn <= dsns[1]; dsn++ {
++		e := entry.MockEntryWithPayload(nil)
++		defer e.Entry.Free()
++		e.DSN = dsn
++		e.Entry.GetInfo().(*walentry.Info).GroupLSN = dsn + 100
++		require.NoError(t, w.AppendEntry(e))
++	}
++	record, err := w.Finish()
++	require.NoError(t, err)
++	return record
++}
++
++func (f *replayCancelFixture) newEntry() *entry.Entry {
++	e := &f.entries[f.decoded]
++	f.decoded++
++	e.wrapper = entry.NewEntry(e)
++	return e.wrapper
++}
++
++func (f *replayCancelFixture) replayer(handle driver.ApplyHandle) *replayer {
++	r := newReplayer(handle, f.backend, 1, WithReplayerUnmarshalLogRecord(
++		func(record logservice.LogRecord) LogEntry { return f.records[record.Lsn] },
++	))
++	r.newEntry = f.newEntry
++	return r
++}
++
++func (f *replayCancelFixture) requireCompletions(t *testing.T, expected ...error) {
++	t.Helper()
++	require.Equal(t, len(expected), f.decoded, "decoded entries")
++	for i, want := range expected {
++		require.Equal(t, 1, f.entries[i].frees, "entry %d", i)
++		require.ErrorIs(t, f.entries[i].err, want, "entry %d", i)
++	}
++}
++
++func replayAsync(ctx context.Context, r *replayer) <-chan error {
++	done := make(chan error, 1)
++	go func() { done <- r.Replay(ctx) }()
++	return done
++}
++
++type replayReadErrorDriver struct {
++	*mockDriver
++	fail func() error
++}
++
++func (d replayReadErrorDriver) readFromBackend(
++	ctx context.Context, firstPSN uint64, maxSize int,
++) (uint64, []logservice.LogRecord, error) {
++	if firstPSN == 2 {
++		return firstPSN, nil, d.fail()
++	}
++	return d.mockDriver.readFromBackend(ctx, firstPSN, maxSize)
++}
++
++func TestReplayCancellation(t *testing.T) {
++	cause := errors.New("stop WAL replay")
++
++	for _, size := range []uint64{2, 22, 50} {
++		name := fmt.Sprintf("full queue record-%d", size)
++		if size == 2 {
++			name = "in-flight accounting at EOF"
++		}
++		t.Run(name, func(t *testing.T) {
++			f := newReplayCancelFixture(t, [2]uint64{1, size})
++			synctest.Test(t, func(t *testing.T) {
++				ctx, cancel := context.WithCancelCause(t.Context())
++				defer cancel(nil)
++				started, release := make(chan struct{}), make(chan struct{})
++				var handled, applied []uint64
++				r := f.replayer(func(e *entry.Entry) driver.ReplayEntryState {
++					handle
+```
+
+**File**: `pkg/vm/engine/tae/logstore/driver/logservicedriver/replayer.go` (modified, +121/-64)
+```diff
+@@ -29,6 +29,7 @@ import (
+ 	pb "github.com/matrixorigin/matrixone/pkg/pb/logservice"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/driver"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/driver/entry"
++	"github.com/samber/lo"
+ 	"go.uber.org/zap"
+ )
+ 
+@@ -44,6 +45,8 @@ const (
+ 	DefaultPollTruncateInterval = time.Second * 5
+ )
+ 
++var errReplayPanicked = moerr.NewInternalErrorNoCtx("WAL replay panicked")
++
+ type pendingDSNRange struct {
+ 	start uint64
+ 	end   uint64
+@@ -186,6 +189,7 @@ type replayerDriver interface {
+ type replayer struct {
+ 	readBatchSize        int
+ 	pollTruncateInterval time.Duration
++	newEntry             func() *entry.Entry
+ 
+ 	driver replayerDriver
+ 	handle driver.ApplyHandle
+@@ -266,6 +270,7 @@ func newReplayer(
+ 		handle:        handle,
+ 		driver:        driver,
+ 		readBatchSize: readBatchSize,
++		newEntry:      entry.NewEmptyEntry,
+ 	}
+ 	r.replayedState.readCache = newReadCache()
+ 	r.replayedState.pendingRecords = btree.NewG(32, func(a, b pendingDSNRange) bool {
+@@ -402,21 +407,20 @@ func (r *replayer) initReadWatermarks(ctx context.Context) (err error) {
+ func (r *replayer) Replay(
+ 	ctx context.Context,
+ ) (err error) {
+-	var (
+-		readDone      bool
+-		resultC       = make(chan error, 1)
+-		applyC        = make(chan *entry.Entry, 20)
+-		applyCClosed  bool
+-		lastScheduled *entry.Entry
+-		errMsg        string
+-	)
+-	closeApplyC := func() {
+-		if !applyCClosed {
+-			close(applyC)
+-			applyCClosed = true
+-		}
+-	}
++	replayCtx, cancelReplay := context.WithCancelCause(ctx)
++	defer cancelReplay(nil)
++
++	var errMsg string
++	panicking := true
+ 	defer func() {
++		if panicking {
++			return
++		}
++		// Workers have finished. Catch cancellation after the last entry
++		// completed while preserving an error already returned by replay.
++		if err == nil {
++			err = context.Cause(replayCtx)
++		}
+ 		fields := r.exportFields(0)
+ 		logger := logutil.Info
+ 		if err != nil {
+@@ -435,35 +439,56 @@ func (r *replayer) Replay(
+ 
+ 	// init the read watermarks to use the next sequnce number of the
+ 	// truncated PSN as the start PSN to read
+-	if err = r.initReadWatermarks(ctx); err != nil {
++	if err = r.initReadWatermarks(replayCtx); err != nil {
++		panicking = false
+ 		return
+ 	}
+ 
+ 	var (
+-		wg       sync.WaitGroup
+-		waitTime = time.Millisecond
++		wg              sync.WaitGroup
++		applyC          = make(chan *entry.Entry, 20)
++		applierPanicked bool
++		applierPanicVal any
+ 	)
+ 
+ 	wg.Add(2)
+-	ctx2, cancel := context.WithCancel(ctx)
+-	// a dedicated goroutine to replay entries from the applyC
+-	go r.streamApplying(ctx, applyC, resultC, &wg)
+-	go r.pollTruncateLoop(ctx2, &wg)
++	pollCtx, cancelPoll := context.WithCancel(replayCtx)
++	go func() {
++		defer wg.Done()
++		applierPanicked, applierPanicVal = r.streamApplying(replayCtx, applyC, cancelReplay)
++	}()
++	go r.pollTruncateLoop(pollCtx, &wg)
+ 
+ 	defer func() {
+ 		// Replay is the only owner that closes applyC. Closing it here also
+ 		// releases streamApplying when the read path unwinds through a panic.
+-		closeApplyC()
+-		cancel()
++		close(applyC)
++		cancelPoll()
+ 		wg.Wait()
++		// Preserve a producer panic if Replay is already unwinding.
++		if !panicking && applierPanicked {
++			panicking = true
++			panic(applierPanicVal)
++		}
+ 	}()
+ 
++	errMsg, err = r.scheduleReplay(replayCtx, applyC)
++	panicking = false
++	return
++}
++
++func (r *replayer) scheduleReplay(ctx context.Context, applyC chan<- *entry.Entry) (errMsg string, err error) {
++	var (
++		readDone      bool
++		lastScheduled *entry.Entry
++		waitTime      = time.Millisecond
++	)
++
+ 	// read log records batch by batch and schedule the records for apply
+ 	for {
+ 		select {
+ 		case <-ctx.Done():
+ 			err = context.Cause(ctx)
+-			closeApplyC()
+ 			logutil.Error(
+ 				"Wal-Replay-Context-Done",
+ 				zap.Error(err),
+@@ -487,7 +512,6 @@ func (r *replayer) Replay(
+ 			}
+ 			if err != nil {
+ 				errMsg = fmt.Sprintf("read loop schedule apply error: %v", err)
+-				closeApplyC()
+ 				return
+ 			}
+ 			time.Sleep(waitTime)
+@@ -516,7 +540,6 @@ func (r *replayer) Replay(
+ 
+ 	if err != nil {
+ 		errMsg = fmt.Sprintf("read and schedule error in loop: %v", err)
+-		closeApplyC()
+ 		return
+ 	}
+ 
+@@ -532,22 +555,15 @@ func (r *replayer) Replay(
+ 
+ 	if err != nil {
+ 		errMsg = fmt.Sprintf("schedule apply error: %v", err)
+-		closeApplyC()
+ 		return
+ 	}
+ 
+ 	r.replayedState.readCache.clear()
+ 
+ 	if lastScheduled != nil {
+-		lastScheduled.WaitDone()
+-	}
+-
+-	closeApplyC()
+-
+-	// wait for the replay to finish
+-	if applyErr := <-resultC; applyErr != nil {
+-		err = applyErr
+-		errMsg = fmt.Sprintf("apply error: %v", applyErr)
++		if err = lastScheduled.WaitDone(); err != nil {
++			errMsg = fmt.Sprintf("apply error: %v", err)
++		}
+ 	}
+ 
+ 	return
+@@ -560,6 +576,9 @@ func (r *replayer) tryScheduleApply(
+ 	readState ReadState,
+ ) (scheduled *entry.Entry, err error) {
+ 	scheduled = lastScheduled
++	if ctx.Err() != nil {
++		return scheduled, context.Cause(ctx)
++	}
+ 
+ 	// readCache isEmpty means all readed records h
+```
+
+**File**: `pkg/vm/engine/tae/logstore/driver/logservicedriver/truncate.go` (modified, +4/-1)
+```diff
+@@ -29,6 +29,10 @@ import (
+ // PXU TODO: Truncate(ctx context.Context, dsn uint64, sync bool) error
+ // driver lsn -> entry lsn
+ func (d *LogServiceDriver) Truncate(dsn uint64) error {
++	if !d.canWrite() {
++		return ErrNeedReplayForWrite
++	}
++
+ 	for {
+ 		old := d.truncateDSNIntent.Load()
+ 		if dsn <= old {
+@@ -60,7 +64,6 @@ func (d *LogServiceDriver) onTruncateRequests(items ...any) {
+ 		logutil.Warn(
+ 			"Wal-Readonly-Skip-Truncate",
+ 			zap.Uint64("dsn-intent", d.truncateDSNIntent.Load()),
+-			zap.Uint64("truncated-psn", d.truncatedPSN),
+ 		)
+ 		return
+ 	}
+```
+
+---
+
+### Incident Patch 3: `968d10ad` (2026-12-11)
+**Commit Message**: perf(runtimefilter): let a join-build domain's sources add keys at the same time (#34380)
+
+Related to #30838.
+
+## What
+
+A join-build local domain is a Bloom filter of a hash join's build keys,
+applied at the probe-side scan. Its sources are the copies of the join's
+build: on TPC-H SF100, 10 or 11 shuffled builds of 1.2–1.5M keys each,
+all adding to one shared 16–32 MiB filter. Each source held the domain's
+mutex while adding an 8192-row batch, so the builds added one at a time,
+and each spent most of its domain time waiting. Q21's lineitem build
+spent 233.4 ms per instance on the domain; Q3's orders build spent 102
+ms.
+
+This PR lets a domain's sources add at the same time:
+- **One source:** plain `AddVector`, as before. There's nothing to
+contend with.
+- **More than one source:**
+- Sources add under the domain's read lock, sharing a
+`BlockedFilterLocks`: 64 stripe locks over contiguous ranges of the
+filter's blocks, each lock in its own cache line.
+- `AddVectorStriped` hashes the batch, counting-sorts the hashes by
+stripe, and adds each stripe's run with the same vector loop `AddVector`
+uses (NEON or AVX2), under that stripe's lock.
+- It passes over stripes another source holds and
+
+**File**: `pkg/common/bloomfilter/blockedfilter.go` (modified, +142/-0)
+```diff
+@@ -16,6 +16,7 @@ package bloomfilter
+ 
+ import (
+ 	"math/bits"
++	"sync"
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/common/malloc"
+ 	"github.com/matrixorigin/matrixone/pkg/common/util"
+@@ -190,6 +191,147 @@ func (f *BlockedFilter) AddVector(v *vector.Vector) bool {
+ 	return true
+ }
+ 
++// blockedFilterAddChunk is how many keys a striped add sorts by stripe at a
++// time: a whole 8192-row batch. Each stripe lock then covers about 128 keys;
++// with 1024-key chunks, 16 keys per lock, 10 writers filling a 16 MiB filter
++// took as long as with one mutex, as the locks' cache lines moved between
++// cores.
++const blockedFilterAddChunk = 8192
++
++// blockedFilterStripes is how many stripes BlockedFilterLocks splits a filter
++// into: contiguous ranges of blocks, each with its own lock.
++const blockedFilterStripes = 64
++
++// BlockedFilterLocks lets several goroutines add to one filter at the same
++// time (AddVectorStriped). Each lock guards one stripe of the blocks, and sits
++// in a cache line of its own, so writers on different stripes share nothing.
++type BlockedFilterLocks struct {
++	stripes [blockedFilterStripes]struct {
++		sync.Mutex
++		_ [56]byte
++	}
++}
++
++// BlockedFilterLocksBytes is the size of a BlockedFilterLocks: a 64-byte
++// cache line per stripe.
++const BlockedFilterLocksBytes = blockedFilterStripes * 64
++
++// BlockedFilterScratch is one writer's working memory for AddVectorStriped:
++// a chunk of hashed keys, and the same hashes sorted by stripe. It is too
++// large for the writer's stack (a goroutine stack that grows to hold it is
++// copied, and again after each time the runtime shrinks it), so each writer
++// keeps one for all its adds and the caller accounts for it.
++type BlockedFilterScratch struct {
++	hashes, sorted [blockedFilterAddChunk]uint64
++}
++
++// BlockedFilterScratchBytes is the size of a BlockedFilterScratch.
++const BlockedFilterScratchBytes = 2 * blockedFilterAddChunk * 8
++
++// AddVectorStriped is AddVector for a filter that other goroutines fill at the
++// same time, each with AddVectorStriped, the same locks and a scratch of its
++// own. It sets the same bits as AddVector. Tests of the filter must happen
++// after every add, ordered by the caller's synchronization, as for AddVector.
++func (f *BlockedFilter) AddVectorStriped(v *vector.Vector, locks *BlockedFilterLocks, scratch *BlockedFilterScratch) bool {
++	keys, nulls, n, ok := blockedFilterInput(v)
++	if !ok {
++		return false
++	}
++	if n > 0 {
++		switch v.GetType().TypeSize() {
++		case 1:
++			blockedFilterAddStriped(f.blocks, blockedFilterKeys[int8](keys, n), nulls, locks, scratch)
++		case 2:
++			blockedFilterAddStriped(f.blocks, blockedFilterKeys[int16](keys, n), nulls, locks, scratch)
++		case 4:
++			blockedFilterAddStriped(f.blocks, blockedFilterKeys[int32](keys, n), nulls, locks, scratch)
++		case 8:
++			blockedFilterAddStriped(f.blocks, blockedFilterKeys[int64](keys, n), nulls, locks, scratch)
++		default:
++			return false
++		}
++	}
++	return true
++}
++
++// blockedFilterAddStriped hashes a chunk of keys, sorts the hashes by stripe
++// (a counting sort) and adds each stripe's hashes under its lock, with the
++// same vector loop AddVector uses. A writer holds one lock at a time and
++// passes over the stripes others hold, so writers seldom wait. Atomic ORs
++// would need no lock, but cost about 6x the vector add per key even with one
++// writer (eight ordered atomics per key on arm64): more than a shared mutex
++// loses to waiting.
++func blockedFilterAddStriped[T blockedFilterInt](blocks [][8]uint32, keys []T, nulls []uint64, locks *BlockedFilterLocks, scratch *BlockedFilterScratch) {
++	hashes, sorted := &scratch.hashes, &scratch.sorted
++	mask := uint64(len(blocks) - 1)
++	// A stripe is a run of len(blocks)/64 blocks, or one block in a smaller
++	// filter.
++	shift := max(bits.TrailingZeros64(uint64(len(blocks)))-bits.TrailingZeros64(blockedFilterStripes), 0)
++	for base := 0; base < len(keys); base += blockedFilterAddChunk {
++		chunk := keys[base:min(base+blockedFilterAddChunk, len(keys))]
++		n := 0
++		var start [blockedFilterStripes + 1]int
++		for i, k := range chunk {
++			if blockedFilterNull(nulls, base+i) {
++				continue
++			}
++			h := blockedFilterHash(uint64(int64(k)))
++			hashes[n] = h
++			n++
++			start[((h>>32)&mask)>>shift+1]++
++		}
++		for s := 1; s <= blockedFilterStripes; s++ {
++			start[s] += start[s-1]
++		}
++		next := start
++		for _, h := range hashes[:n] {
++			s := ((h >> 32) & mask) >> shift
++			sorted[next[s]] = h
++			next[s]++
++		}
++		var pending uint64
++		for s := range blockedFilterStripes {
++			if start[s] != start[s+1] {
++				pending |= 1 << s
++			}
++		}
++		// Writers see the stripes in the same order: skip a stripe another
++		// writer holds and come back to it, rather than queue behind it.
++		// Wait only when every stripe left is held.
++		for pending != 0 {
++			waited := pending
++			for m := pending; m != 0; m &= m - 1 {
++				s := bits.TrailingZeros64(m)
++				if locks.stripes[s].TryLock() {
++					blockedFilterA
+```
+
+**File**: `pkg/common/bloomfilter/blockedfilter_probe_nosimd.go` (modified, +4/-0)
+```diff
+@@ -20,6 +20,10 @@ func blockedFilterAdd[T blockedFilterInt](blocks [][8]uint32, keys []T, nulls []
+ 	blockedFilterAddScalar(blocks, keys, nulls)
+ }
+ 
++func blockedFilterAddHashes(blocks [][8]uint32, hashes []uint64) {
++	blockedFilterAddHashesScalar(blocks, hashes)
++}
++
+ func blockedFilterTestHashes(blocks [][8]uint32, hashes []uint64, found []uint8) {
+ 	blockedFilterTestHashesScalar(blocks, hashes, found)
+ }
+```
+
+**File**: `pkg/common/bloomfilter/blockedfilter_probe_simd_amd64.go` (modified, +16/-0)
+```diff
+@@ -45,6 +45,22 @@ func blockedFilterAddAVX2[T blockedFilterInt](blocks [][8]uint32, keys []T, null
+ 	}
+ }
+ 
++// blockedFilterAddHashes is blockedFilterAdd for keys already hashed.
++func blockedFilterAddHashes(blocks [][8]uint32, hashes []uint64) {
++	if !blockedFilterAVX2 {
++		blockedFilterAddHashesScalar(blocks, hashes)
++		return
++	}
++	mask := uint64(len(blocks) - 1)
++	salt := archsimd.LoadUint32x8Array(&blockedFilterSalt)
++	one := archsimd.BroadcastUint32x8(1)
++	for _, h := range hashes {
++		b := &blocks[(h>>32)&mask]
++		bit := one.ShiftLeft(archsimd.BroadcastUint32x8(uint32(h)).Mul(salt).ShiftAllRight(27))
++		archsimd.LoadUint32x8Array(b).Or(bit).StoreArray(b)
++	}
++}
++
+ // blockedFilterTestHashes checks a key's eight words as one AVX2 vector,
+ // when the CPU has AVX2, and falls back to the scalar loop otherwise.
+ func blockedFilterTestHashes(blocks [][8]uint32, hashes []uint64, found []uint8) {
+```
+
+**File**: `pkg/common/bloomfilter/blockedfilter_probe_simd_arm64.go` (modified, +17/-0)
+```diff
+@@ -42,6 +42,23 @@ func blockedFilterAdd[T blockedFilterInt](blocks [][8]uint32, keys []T, nulls []
+ 	}
+ }
+ 
++// blockedFilterAddHashes is blockedFilterAdd for keys already hashed.
++func blockedFilterAddHashes(blocks [][8]uint32, hashes []uint64) {
++	mask := uint64(len(blocks) - 1)
++	saltLo := archsimd.LoadUint32x4(blockedFilterSalt[0:4])
++	saltHi := archsimd.LoadUint32x4(blockedFilterSalt[4:8])
++	one := archsimd.BroadcastUint32x4(1)
++	down := blockedFilterDown()
++	for _, h := range hashes {
++		b := &blocks[(h>>32)&mask]
++		hv := archsimd.BroadcastUint32x4(uint32(h))
++		bitLo := one.Shift(hv.Mul(saltLo).Shift(down).BitsToInt32())
++		bitHi := one.Shift(hv.Mul(saltHi).Shift(down).BitsToInt32())
++		archsimd.LoadUint32x4(b[0:4]).Or(bitLo).Store(b[0:4])
++		archsimd.LoadUint32x4(b[4:8]).Or(bitHi).Store(b[4:8])
++	}
++}
++
+ // blockedFilterTestHashes checks a key's eight words as two NEON vectors: one
+ // multiply and one per-lane shift make four bit masks at once.
+ func blockedFilterTestHashes(blocks [][8]uint32, hashes []uint64, found []uint8) {
+```
+
+**File**: `pkg/common/bloomfilter/blockedfilter_test.go` (modified, +132/-0)
+```diff
+@@ -19,6 +19,7 @@ import (
+ 	"math/rand/v2"
+ 	"runtime"
+ 	"slices"
++	"sync"
+ 	"sync/atomic"
+ 	"testing"
+ 
+@@ -417,3 +418,134 @@ func TestBlockedFilterEstimatesItsFalsePositiveRate(t *testing.T) {
+ 		})
+ 	}
+ }
++
++// Striped adds from several writers set exactly the bits serial adds do,
++// whatever the order: in a filter of many blocks per stripe and in one of
++// fewer blocks than stripes, over several chunks of rows with NULLs.
++func TestBlockedFilterAddStripedMatchesSerial(t *testing.T) {
++	mp := mpool.MustNewZero()
++	// One type of each key width, and an unsigned one.
++	for _, oid := range []types.T{types.T_int8, types.T_int16, types.T_int32, types.T_int64, types.T_uint64} {
++		for _, size := range []int64{8 * 5000, 40} {
++			const writers, perWriter = 8, 5000
++			serial, shared := newTestBlockedFilter(t, size), newTestBlockedFilter(t, size)
++			vecs := make([]*vector.Vector, writers)
++			for w := range vecs {
++				vecs[w] = vector.NewVec(oid.ToType(), mp)
++				for i := 0; i < perWriter; i++ {
++					// Writers overlap on a third of their keys, and some rows are NULL.
++					key := int64(w*perWriter*2/3 + i)
++					require.NoError(t, vector.AppendAny(vecs[w], castTestKey(oid, key), i%97 == 0, mp))
++				}
++				require.True(t, serial.AddVector(vecs[w]))
++			}
++			var locks BlockedFilterLocks
++			var wg sync.WaitGroup
++			added := make([]bool, writers)
++			for w, vec := range vecs {
++				wg.Go(func() {
++					added[w] = shared.AddVectorStriped(vec, &locks, new(BlockedFilterScratch))
++				})
++			}
++			wg.Wait()
++			require.NotContains(t, added, false)
++			require.Equal(t, serial.blocks, shared.blocks, "%s, %d blocks", oid.String(), len(shared.blocks))
++			for _, vec := range vecs {
++				vec.Free(mp)
++			}
++		}
++	}
++	unsupported := vector.NewVec(types.T_varchar.ToType(), mp)
++	defer unsupported.Free(mp)
++	require.False(t, newTestBlockedFilter(t, 40).AddVectorStriped(unsupported, &BlockedFilterLocks{}, new(BlockedFilterScratch)))
++	var scratch BlockedFilterScratch
++	require.Equal(t, BlockedFilterScratchBytes, 8*(len(scratch.hashes)+len(scratch.sorted)))
++}
++
++// BenchmarkBlockedFilterAddWriters fills a filter of TPC-H Q7's size (10
++// sources of 1.2M orders keys) from 8192-row batches: by one writer, and by 10
++// writers sharing a mutex (AddVector) or the stripe locks (AddVectorStriped).
++func BenchmarkBlockedFilterAddWriters(b *testing.B) {
++	const perWriter, batch = 1_200_000, 8192
++	mp := mpool.MustNewZero()
++	rng := rand.New(rand.NewPCG(1, 1))
++	vecs := make([][]*vector.Vector, 10)
++	for w := range vecs {
++		for left := perWriter; left > 0; left -= batch {
++			vec := vector.NewVec(types.T_int64.ToType(), mp)
++			for range min(left, batch) {
++				if err := vector.AppendFixed(vec, rng.Int64(), false, mp); err != nil {
++					b.Fatal(err)
++				}
++			}
++			vecs[w] = append(vecs[w], vec)
++		}
++	}
++	for _, c := range []struct {
++		name    string
++		writers int
++		striped bool
++	}{{"writers=1/plain", 1, false}, {"writers=1/striped", 1, true}, {"writers=10/mutex", 10, false}, {"writers=10/striped", 10, true}} {
++		b.Run(c.name, func(b *testing.B) {
++			f, ok := NewBlockedFilter(int64(perWriter * len(vecs)))
++			if !ok {
++				b.Fatal("alloc")
++			}
++			defer f.Free()
++			var mu sync.Mutex
++			var locks BlockedFilterLocks
++			scratch := make([]BlockedFilterScratch, c.writers)
++			for b.Loop() {
++				clear(f.blocks)
++				var wg sync.WaitGroup
++				for w := range c.writers {
++					wg.Go(func() {
++						for _, vec := range vecs[w] {
++							if c.striped {
++								f.AddVectorStriped(vec, &locks, &scratch[w])
++								continue
++							}
++							mu.Lock()
++							f.AddVector(vec)
++							mu.Unlock()
++						}
++					})
++				}
++				wg.Wait()
++			}
++			b.ReportMetric(float64(b.Elapsed().Nanoseconds())/float64(b.N*c.writers*perWriter), "ns/key")
++		})
++	}
++	for _, w := range vecs {
++		for _, vec := range w {
++			vec.Free(mp)
++		}
++	}
++}
++
++// The vector add of hashed keys sets the bits the portable loop does.
++func TestBlockedFilterAddHashesMatchesScalar(t *testing.T) {
++	rng := rand.New(rand.NewPCG(3, 3))
++	hashes := make([]uint64, 20_000)
++	for i := range hashes {
++		hashes[i] = blockedFilterHash(rng.Uint64())
++	}
++	vec, scalar := newTestBlockedFilter(t, 5000), newTestBlockedFilter(t, 5000)
++	blockedFilterAddHashes(vec.blocks, hashes)
++	blockedFilterAddHashesScalar(scalar.blocks, hashes)
++	require.Equal(t, scalar.blocks, vec.blocks)
++}
++
++func castTestKey(oid types.T, v int64) any {
++	switch oid {
++	case types.T_int8:
++		return int8(v)
++	case types.T_int16:
++		return int16(v)
++	case types.T_int32:
++		return int32(v)
++	case types.T_uint64:
++		return uint64(v)
++	}
++	return v
++}
+```
+
+**File**: `pkg/sql/colexec/runtimefilter/local_domain.go` (modified, +79/-29)
+```diff
+@@ -18,6 +18,7 @@ import (
+ 	"context"
+ 	"math"
+ 	"sync"
++	"sync/atomic"
+ 	"time"
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/common/bloomfilter"
+@@ -58,7 +59,13 @@ type LocalDomainSnapshot struct {
+ // LocalDomain owns one complete integer domain for one execution generation.
+ // Compile closes it only after every source and probe scope has stopped.
+ type LocalDomain struct {
+-	mu            sync.Mutex
++	// mu guards the domain's state. Sources add keys to the filter under its
++	// read lock, all at once (see LocalDomainSource.AddVector); every state
++	// change takes the write lock, so none overlaps an add.
++	mu sync.RWMutex
++	// locks, set when the domain has more than one source, lets the sources
++	// add to the filter at the same time.
++	locks         *bloomfilter.BlockedFilterLocks
+ 	typ           types.T
+ 	peak          uint64
+ 	estimatedRows int64
+@@ -85,10 +92,14 @@ type LocalDomain struct {
+ 	sealed     bool
+ 	closed     bool
+ 	err        error
+-	nonempty   bool
+-	buildRows  int64
+-	buildTime  time.Duration
+-	done       chan struct{}
++	// nonempty, buildRows and buildTime are updated by sources under the read
++	// lock. buildTime is the sum over sources of the time each spent adding,
++	// waits for stripe locks included, plus the seal: with sources that add
++	// at the same time it exceeds the elapsed time.
++	nonempty  atomic.Bool
++	buildRows atomic.Int64
++	buildTime atomic.Int64 // nanoseconds
++	done      chan struct{}
+ }
+ 
+ // LocalDomainBinding is immutable compile-owned routing metadata. It contains no
+@@ -107,6 +118,10 @@ type LocalDomainBinding struct {
+ type LocalDomainSource struct {
+ 	owner    *LocalDomain
+ 	complete bool
++	// scratch is this source's working memory for striped adds, from its
++	// first add until it completes. The domain's peak accounts for one per
++	// source.
++	scratch *bloomfilter.BlockedFilterScratch
+ }
+ 
+ func NewLocalDomain(typ types.T, rows int64, sources, probes int, maxProbeNDV float64) (*LocalDomain, uint64) {
+@@ -130,6 +145,11 @@ func NewSizedLocalDomain(typ types.T, rows, filterKeys int64, sources, probes in
+ 		return nil, 0
+ 	}
+ 	peak := bytes + uint64(probes)*(LocalDomainBatchRows*9+256) + uint64(sources)*128
++	if sources > 1 {
++		// Sources that add at the same time share the stripe locks, and each
++		// holds a scratch of its own while it adds.
++		peak += bloomfilter.BlockedFilterLocksBytes + uint64(sources)*bloomfilter.BlockedFilterScratchBytes
++	}
+ 	if peak > LocalDomainQueryCap {
+ 		return nil, 0
+ 	}
+@@ -390,6 +410,9 @@ func (d *LocalDomain) Begin(proc *process.Process, id, count int) (*LocalDomainS
+ 	if d.expected == 0 {
+ 		d.expected = count
+ 		d.sources = make([]*LocalDomainSource, count)
++		if count > 1 {
++			d.locks = new(bloomfilter.BlockedFilterLocks)
++		}
+ 	} else if d.expected != count {
+ 		return nil, moerr.NewInvalidStateNoCtx("inconsistent local domain source count")
+ 	}
+@@ -423,44 +446,67 @@ func (p *LocalDomainSource) AddVector(ctx context.Context, vec *vector.Vector, r
+ 		return context.Cause(ctx)
+ 	}
+ 	d := p.owner
+-	d.mu.Lock()
+-	defer d.mu.Unlock()
++	// The sources of a domain (the copies of a join's hash build) add their
++	// keys at the same time: under the read lock, each stripe of the filter
++	// under its own lock, so one source's adds seldom wait for another's
++	// (TPC-H Q7's 10 builds of 1.2M keys each into one 16 MiB filter).
++	d.mu.RLock()
++	reason, err := p.addVectorShared(vec, rows)
++	d.mu.RUnlock()
++	if reason != LocalDomainActive {
++		d.mu.Lock()
++		if !d.closed {
++			d.disableLocked(reason)
++		}
++		d.mu.Unlock()
 +	}
 +	return err
 +}
 +
- func refreshProcessStmtProfileForPreparedStmt(proc *process.Process, statement tree.Statement) {
- 	if proc == nil || statement == nil {
- 		return
-@@ -400,7 +407,7 @@ func refreshProcessStmtProfileForPreparedStmt(proc *process.Process, statement t
++// addVectorShared adds vec's keys under the domain's read lock. It returns the
++// reason to disable the domain for, or LocalDomainActive.
++func (p *LocalDomainSource) addVectorShared(vec *vector.Vector, rows int) (LocalDomainPassReason, error) {
++	d := p.owner
+ 	if p.complete || d.closed {
+-		return moerr.NewInvalidStateNoCtx("local domain source is complete")
++		return LocalDomainActive, moerr.NewInvalidStateNoCtx("local domain source is complete")
+ 	}
+ 	if d.pass {
+-		return nil
++		return LocalDomainActive, nil
+ 	}
+ 	if vec == nil || vec.GetType().Oid != d.typ || rows < 0 || rows > LocalDomainBatchRows ||
+ 		(!vec.IsConst() && vec.Length() != rows) || (vec.IsConst() && rows > 0 && vec.Length() == 0) {
+-		d.disableLocked(LocalDomainUnsupported)
+-		return nil
++		return LocalDomainUnsupported, nil
+ 	}
+ 	if rows == 0 || vec.IsConstNull() {
+-		return nil
++		return LocalDomainActive, nil
+ 	}
+ 	keys := rows
+ 	if !vec.IsConst() {
+ 		keys -= vec.GetNulls().CountRange(0, uint64(rows))
+ 	}
+-	d.buildRows += int64(keys)
+-	if float64(d.buildRows)/d.maxProbeNDV >= d.maxPass {
++	if float64(d.buildRows.Add(int64(keys)))/d.maxProbeNDV >= d.maxPass {
+ 		// PASS needs no complete-domain proof. Stop optional work as soon
+ 		// as every target is already unprofitable; normal query work continues.
+-		d.disableLocked(LocalDomainUnprofitable)
+-		return nil
++		return LocalDomainUnprofitable, nil
+ 	}
+ 	start := ti
+```
+
+**File**: `pkg/sql/colexec/runtimefilter/local_domain_test.go` (modified, +101/-0)
+```diff
+@@ -176,6 +176,107 @@ func TestLocalDomainConcurrentSources(t *testing.T) {
+ 	require.Zero(t, g.Snapshot().Used)
+ }
  
- var RecordParseErrorStatement = func(ctx context.Context, ses *Session, proc *process.Process, envBegin time.Time,
- 	envStmt []string, sqlTypes []string, err error) (context.Context, error) {
--	retErr := moerr.NewParseError(ctx, err.Error())
-+	retErr := normalizeStatementParseError(ctx, err)
- 	/*
- 		!!!NOTE: the sql may be empty string.
- 		So, the sqlTypes may be empty slice.
-@@ -3156,10 +3163,7 @@ func parsePreparedStatement(execCtx *ExecCtx, ses *Session, rewritten string) (s
- 		// ER_PARSE_ERROR (1064/42000) the same way the statement would be
- 		// rejected when executed directly, instead of a generic 1105
- 		// internal error.
--		if _, positioned := err.(mysql.PositionedErr); positioned {
--			err = moerr.NewParseError(execCtx.reqCtx, err.Error())
--		}
--		return rewritten, nil, nil, err
-+		return rewritten, nil, nil, normalizeStatementParseError(execCtx.reqCtx, err)
- 	}
- 	if len(stmts) != 1 {
- 		for _, stmt := range stmts {
-@@ -3216,14 +3220,14 @@ func createPrepareStmtInSession(
- 	if err := executableExplainLocalLoadReject(execCtx.reqCtx, saveStmt); err != nil {
- 		return nil, err
- 	}
--	if _, ok := saveStmt.(*tree.FlushPrivileges); ok {
--		return nil, moerr.NewNotSupported(execCtx.reqCtx, "preparing FLUSH PRIVILEGES")
--	}
- 	// Every executable handle must prove which policy actually participated
- 	// in planning. Publication cannot repair missing provenance afterward.
- 	if !preparedOwnerPolicyCaptured(execCtx) {
- 		return nil, moerr.NewInvalidState(execCtx.reqCtx, "prepared statement requires a captured owner policy before planning")
- 	}
-+	if err := plan2.CheckPrepareStatement(execCtx.reqCtx, saveStmt); err != nil {
-+		return nil, err
++// Sources add their keys at the same time, under the read lock: no key is
++// lost, and the observed count is exact. A Close racing the adds frees the
++// filter only once no add is running.
++func TestLocalDomainConcurrentSourcesDistinctKeys(t *testing.T) {
++	proc, g := localDomainTestProcess(t, 16<<20)
++	const sources, batches, perBatch = 8, 4, 500
++	d, peak := NewLocalDomain(types.T_int64, sources*batches*perBatch, sources, 1, 100_000_000)
++	t.Cleanup(d.Close)
++	vecs := make([][]*vector.Vector, sources)
++	for id := range vecs {
++		for b := range batches {
++			keys := make([]int64, perBatch)
++			for i := range keys {
++				keys[i] = int64(((id*batches+b)*perBatch + i) * 7)
++			}
++			vec := testutil.MakeInt64Vector(keys, nil, proc.Mp())
++			t.Cleanup(func() { vec.Free(proc.Mp()) })
++			vecs[id] = append(vecs[id], vec)
++		}
 +	}
- 	// Nested planning may change the session's current statement. Capture the
- 	// owner statement now; neighboring statements in the request are irrelevant.
- 	nonuser := executionSes.GetStmtProfile().GetSqlSourceType() == constant.CloudNoUserSql
-@@ -4841,9 +4845,28 @@ var GetComputationWrapper = func(execCtx *ExecCtx, db string, user string, eng e
- 		parser := ses.GetMySQLParser()
- 		stmts, parsedFragments, err = parseSqlWithFragments(execCtx, parser, parserSQLMode)
- 		if err != nil {
-+			if execCtx.input.nativePrepare {
-+				err = nativePrepareParseError(execCtx, err)
-+			}
- 			return nil, err
- 		}
- 		jsonTablePolicyWarnings = parser.JSONTablePolicyWarnings()
-+		if execCtx.input.nativePrepare && len(stmts) == 1 {
-+			// The wire payload is a statement. Only SQL PREPARE accepts a
-+			// string literal or a user variable as its source.
-+			prepared, ok := stmts[0].(*tree.PrepareStmt)
-+			if !ok {
-+				stmts[0].Free()
-+				return nil, moerr.NewParseError(execCtx.reqCtx, "expected a statement to prepare")
-+			}
-+			if err = plan2.CheckPrepareStatement(execCtx.reqCtx, prepared.Stmt); err != nil {
-+				if moerr.IsMoErrCode(err, moerr.ErrUnsupportedPS) || moerr.IsMoErrCode(err, moerr.ErrParseError) {
-+					prepared.Stmt.Free()
-+					prepared.Free()
-+					return nil, err
++	// The reservation covers a scratch for each source that adds at the same
++	// time, beside the filter and the stripe locks; one source needs neither.
++	filter, ok := bloomfilter.BlockedFilterBytes(sources * batches * perBatch)
++	require.True(t, ok)
++	const probe = LocalDomainBatchRows*9 + 256
++	require.Equal(t, filter+probe+sources*(128+bloomfilter.BlockedFilterScratchBytes)+bloomfilter.BlockedFilterLocksBytes, peak)
++	_, single := NewLocalDomain(types.T_int64, sources*batches*perBatch, 1, 1, 100_000_000)
++	require.Equal(t, filter+probe+128, single)
++	var wg sync.WaitGroup
++	failed := make([]error, sources)
++	for id := range sources {
++		wg.Go(func() {
++			p, err := d.Begin(proc, id, sources)
++			for _, vec := range vecs[id] {
++				if err == nil {
++					err = p.AddVector(proc.Ctx, vec, perBatch)
 +				}
 +			}
-+		}
- 		if execCtx.rewriteEnabled {
- 			err = parsers.AddRewriteHintsWithSQLModeAndLowerCaseTableNames(
- 				execCtx.reqCtx, stmts, execCtx.input.getSql(), parserSQLMode, parserLowerCaseTableNames(ses))
-@@ -4921,6 +4944,36 @@ var GetComputationWrapper = func(execCtx *ExecCtx, db string, user string, eng e
- 	return cws, nil
- }
- 
-+// The wrapper grammar admits only a subset of SQL. A syntax error there
-+// warrants a second parse of the payload to distinguish a valid, unsupported
-+// command or feature from malformed SQL. Keep the original error otherwise.
-+func nativePrepareParseError(execCtx *ExecCtx, parseErr error) error {
-+	if _, ok := parseErr.(mysql.PositionedErr); !ok {
-+		return parseErr
-+	}
-+	lowerCaseTableNames, sqlMode := parseSqlOptions(execCtx)
-+	sql, err := extractPrepareStmtSQL(execCtx.reqCtx, execCtx.input.getSql(), sqlMode)
-+	if err != nil {
-+		return parseErr
-+	}
-+	stmts, err := mysql.ParseWithSQLMode(exec
-```
-
-**File**: `pkg/frontend/mysql_cmd_executor_test.go` (modified, +214/-36)
-```diff
-@@ -4500,32 +4500,6 @@ func TestGetComputationWrapperUsesRequestRewriteSnapshot(t *testing.T) {
- 	require.NotContains(t, selectStmt.RewriteOption.Rewrites, "src.t")
- }
- 
--func TestComStmtPrepareRejectsFlushPrivileges(t *testing.T) {
--	stubEmptyRewriteRuleCache(t)
--	ctx := defines.AttachAccountId(context.Background(), sysAccountID)
--	ctrl := gomock.NewController(t)
--	ses := newTestSession(t, ctrl)
--	defer ses.Close()
--	ses.txnHandler = &TxnHandler{}
--
--	execCtx := newTestExecCtx(ctx, ctrl)
--	execCtx.ses = ses
--	resp, err := ExecRequest(ses, execCtx, &Request{
--		cmd:  COM_STMT_PREPARE,
--		data: []byte("flush privileges"),
--	})
--	require.NoError(t, err)
--	require.NotNil(t, resp)
--	require.Equal(t, ErrorResponse, resp.category)
--	require.Equal(t, int(COM_STMT_PREPARE), resp.cmd)
--	require.True(t, moerr.IsMoErrCode(resp.GetData().(error), moerr.ErrParseError),
--		"the COM_STMT_PREPARE rejection must come from the prepareable-statement parser: %v", resp.GetData())
--
--	prepared, err := ses.GetPrepareStmt(ctx, getPrepareStmtName(ses.GetLastStmtId()))
--	require.Error(t, err)
--	require.Nil(t, prepared)
--}
--
- func TestExecRequestStmtPreparePreservesMandatoryRewritePolicy(t *testing.T) {
- 	const inlineSQL = `/*+ {"rewrites":{"db.t":"select * from db.t where inline_visible = 1"}} */ ` +
- 		"select * from db.t"
-@@ -11571,6 +11545,112 @@ func TestExecRequestStmtPrepareAcceptsExplainAndSetVariable(t *testing.T) {
- 	prepared, err = ses.GetPrepareStmt(ctx, stmtName)
- 	require.NoError(t, err)
- 	require.Equal(t, nonPolicyJSON, strings.TrimSpace(prepared.Sql))
-+
-+	t.Run("planning failure", func(t *testing.T) {
-+		original := buildPlanWithAuthorization
-+		t.Cleanup(func() { buildPlanWithAuthorization = original })
-+		internalErr := moerr.NewInternalError(ctx, "injected prepare planning failure")
-+		buildPlanWithAuthorization = func(_ context.Context, _ FeSession, _ plan.CompilerContext,
-+			stmt tree.Statement, _ *plan.PlanningInput) (*plan.Plan, error) {
-+			require.IsType(t, &tree.Select{}, stmt.(*tree.PrepareStmt).Stmt)
-+			return nil, internalErr
-+		}
-+
-+		handleCount := len(ses.prepareStmts)
-+		resp, err := ExecRequest(ses, execCtx, &Request{cmd: COM_STMT_PREPARE, data: []byte("select ?")})
-+		require.NoError(t, err)
-+		require.Equal(t, ErrorResponse, resp.category)
-+		require.ErrorIs(t, resp.GetData().(error), internalErr)
-+		require.Len(t, ses.prepareStmts, handleCount)
-+	})
-+}
-+
-+func TestExecRequestStmtPrepareReleasesCompileOnFailure(t *testing.T) {
-+	for _, stage := range []string{"response", "commit", "sql commit"} {
-+		t.Run(stage, func(t *testing.T) {
-+			ctx := defines.AttachAccountId(t.Context(), sysAccountID)
-+			ctrl := gomock.NewController(t)
-+			ses := newTestSession(t, ctrl)
-+			t.Cleanup(ses.Close)
-+			ses.ruleCache = map[string]string{}
-+			ses.GetResponser().MysqlRrWr().(*MysqlProtocolImpl).SetSession(ses)
-+
-+			txnOp := mock_frontend.NewMockTxnOperator(ctrl)
-+			txnOp.EXPECT().Txn().Return(txn.TxnMeta{}).AnyTimes()
-+			txnOp.EXPECT().SnapshotTS().Return(timestamp.Timestamp{}).AnyTimes()
-+			txnOp.EXPECT().GetWorkspace().Return(newTestWorkspace()).AnyTimes()
-+			txnOp.EXPECT().SetFootPrints(gomock.Any(), gomock.Any()).AnyTimes()
-+			txnOp.EXPECT().Status().Return(txn.TxnStatus_Active).AnyTimes()
-+			txnOp.EXPECT().TryEnterRunSqlWithTokenAndSQL(gomock.Any(), gomock.Any()).Return(uint64(1), nil).AnyTimes()
-+			txnOp.EXPECT().ExitRunSqlWithToken(gomock.Any()).AnyTimes()
-+
-+			storage := mock_frontend.NewMockEngine(ctrl)
-+			ses.txnHandler = InitTxnHandler(ses.GetService(), storage, ctx, txnOp)
-+			execCtx := newTestExecCtx(ctx, ctrl)
-+			execCtx.ses = ses
-+
-+			// Keep an unrelated statement in the map to detect over-broad cleanup.
-+			const existingName = "existing"
-+			existing := &PrepareStmt{Name: existingName}
-+			require.NoError(t, ses.SetPrepareStmt(ctx, existingName, existing))
-+			injectedErr := errors.New("injected prepare " + stage + " failure")
-+			var registered *PrepareStmt
-+			var hadRegisteredCompile bool
-+			// Observe the handle at the point of failure, before cleanup
-+			// gets the opportunity to undo registration.
-+			captureRegistered := func(stmt *PrepareStmt) error {
-+				registered = stmt
-+				hadRegisteredCompile = stmt != nil && ses.prepareStmts[stmt.Name] == stmt && stmt.compile != nil
-+				return injectedErr
++			if err == nil {
++				p.Complete(false)
 +			}
-+			original := ses.respr
-+			t.Cleanup(func() { ses.respr = original })
-+			writer := &failingPrepareResponseWriter{MysqlRrWr: original.MysqlRrWr(), fail: captureRegistered}
-+			ses.respr = NewMysqlResp(writer)
-+			if stage == "commit" || stage == "sql commit" {
-+				ses.txnHandler.shareTxn = false
-+				storage.EXPECT().Hints().Return(engine.Hints{CommitOrRollbackTimeout: time.Minute})
-+				txnOp.EXPECT().Commit(gomock.Any()).DoAndReturn(func(context.Context) error {
-+					return captureRegistered(execCtx.prepareStmt)
-+				})
-+			}
-+
-+			var req *Request
-+			var expectedName string
-+			if stage == "sql commit" {
-+				req = &Request{cmd: COM_QUERY, data: []byte("prepare
-```
-
-**File**: `pkg/frontend/prepared_diagnostics_native_test.go` (added, +241/-0)
-```diff
-@@ -0,0 +1,241 @@
-+//go:build integration
-+
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package frontend_test
-+
-+import (
-+	"context"
-+	"strings"
-+	"testing"
-+	"time"
-+
-+	"github.com/go-sql-driver/mysql"
-+	"github.com/google/uuid"
-+	"github.com/matrixorigin/matrixone/pkg/embed"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func testUnsupportedPreparePreservesDiagnosticsNative(t *testing.T, cn embed.ServiceOperator) {
-+	ctx, cancel := context.WithTimeout(t.Context(), time.Minute)
-+	defer cancel()
-+	db := openNativeViewSchemaSQL(t, ctx, cn, "dump:111", "")
-+	conn, err := db.Conn(ctx)
-+	require.NoError(t, err)
-+	defer conn.Close()
-+	// Closing conn discards its session before cleanup uses the pool.
-+	db.SetMaxIdleConns(0)
-+
-+	assertWireError := func(t *testing.T, err error, code uint16, state string) {
-+		t.Helper()
-+		var wireErr *mysql.MySQLError
-+		require.ErrorAs(t, err, &wireErr)
-+		require.Equal(t, code, wireErr.Number)
-+		require.Equal(t, state, string(wireErr.SQLState[:]))
-+	}
-+	exec := func(t *testing.T, query string) {
-+		t.Helper()
-+		_, err := conn.ExecContext(ctx, query)
-+		require.NoError(t, err, query)
-+	}
-+	dropOnCleanup := func(query string) {
-+		t.Cleanup(func() {
-+			cleanupCtx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
-+			defer cancel()
-+			if _, err := db.ExecContext(cleanupCtx, query); err != nil {
-+				t.Errorf("%s: %v", query, err)
-+			}
++			failed[id] = err
 +		})
 +	}
-+
-+	suffix := strings.ReplaceAll(uuid.NewString(), "-", "")
-+	database := "prepare_diagnostics_" + suffix
-+	dropOnCleanup("drop database if exists " + database)
-+	exec(t, "create database "+database)
-+	exec(t, "use "+database)
-+	exec(t, "create table t(id int primary key)")
-+	exec(t, "insert into t values (1)")
-+	exec(t, "set session mo_rollback_txn_on_error = 1")
-+
-+	tx, err := conn.BeginTx(ctx, nil)
-+	require.NoError(t, err)
-+	defer tx.Rollback()
-+	_, err = tx.ExecContext(ctx, "insert into t values (2)")
-+	require.NoError(t, err)
-+	for _, query := range []string{"show warnings", "show errors"} {
-+		_, err := tx.ExecContext(ctx, "insert ignore into t values (1)")
++	wg.Wait()
++	for _, err := range failed {
 +		require.NoError(t, err)
-+
-+		// Reproduce the two commands issued by a client which retries
-+		// ER_UNSUPPORTED_PS through the text protocol on this connection.
-+		prepared, err := tx.PrepareContext(ctx, query)
-+		if prepared != nil {
-+			prepared.Close()
-+		}
-+		assertWireError(t, err, 1295, "HY000")
-+		func() {
-+			rows, err := tx.QueryContext(ctx, "show warnings")
-+			require.NoError(t, err)
-+			defer rows.Close()
-+			require.True(t, rows.Next(), query)
-+			var level, message string
-+			var code int
-+			require.NoError(t, rows.Scan(&level, &code, &message))
-+			require.Equal(t, "Warning", level)
-+			require.Equal(t, 1062, code)
-+			require.Contains(t, message, "Duplicate entry")
-+			require.False(t, rows.Next(), "the probe must not add its error to the diagnostics")
-+			require.NoError(t, rows.Err())
-+		}()
 +	}
-+	require.NoError(t, tx.Commit())
-+	var count int
-+	require.NoError(t, conn.QueryRowContext(ctx, "select count(*) from t").Scan(&count))
-+	require.Equal(t, 2, count, "the failed probes must leave the open transaction intact")
-+
-+	t.Run("SHOW ERRORS text fallback", func(t *testing.T) {
-+		_, err := conn.ExecContext(ctx, "insert into t values (1)")
-+		var seedErr *mysql.MySQLError
-+		require.ErrorAs(t, err, &seedErr)
-+		require.Equal(t, uint16(1062), seedErr.Number)
-+
-+		prepared, err := conn.PrepareContext(ctx, "show errors")
-+		if prepared != nil {
-+			defer prepared.Close()
++	require.Equal(t, peak, g.Snapshot().Used, "the sources' scratch is reserved while they add")
++	bloom, empty, err := d.Wait(proc.Ctx)
++	require.NoError(t, err)
++	require.False(t, empty)
++	for id := range vecs {
++		for _, vec := range vecs[id] {
++			mask := make([]uint8, perBatch)
++			require.True(t, bloom.TestFixedVectorInto(vec, mask))
++			for _, found := range mask {
++				require.Equal(t, uint8(1), found, "no key is lost")
++			}
 +		}
-+		assertWireError(t, err, 1295, "HY000")
++	}
++	rows, _, _ := d.Stats()
++	require.Equal(t, int64(sources*batches*perBatch), rows)
++	d.Close()
++	require.Zero(t, g.Snapshot().Used)
 +
-+		rows, err := conn.QueryContext(ctx, "show errors")
++	// A budget one byte short of the peak, scratch included, refuses the
++	// domain; the peak itself admits it.
++	for _, short := range []uint64{1, 0} {
++		tightProc, tight := localDomainTestProcess(t, peak-short)
++		bounded, _ := NewLocalDomain(types.T_int64, sources*batches*perBatch, sources, 1, 100_000_000)
++		t.Cleanup(bounded.Close)
++		_, err := bounded.Begin(tightProc, 0, sources)
 +		require.NoError(t, err)
-+		defer rows.Close()
-+		require.True(t, rows.Next(), "SHOW ERRORS must return the seeded duplicate-key error")
-+		var level, message string
-+		var code uint16
-+		require.NoError(t, rows.Scan(&level, &code, &message))
-+		require.Equal(t, "Error", level)
-+		require.Equal(t, seedErr.Number, code)
-+		require.Equal(t, seedErr.Message, message)
-+		require.False(t, rows.Next(), "SHOW ERRORS must contain only the original error")
-+		require.NoError(t, rows.Err())
-+		t.Logf("SHOW ERRORS returned (%q, %d, %q)", level, code, message)
-+	})
++		require.Equal(t, short != 0, bounded.AdmissionRefused())
++		require.Equal(t, short == 0, bounded.Enabled())
++		if short == 0 {
++			require.Equal(t, peak, tight.Snapshot().Used)
++		}
++	}
 +
-+	t.Run("SQL prepare capability", func(t *testing.T) {
-+		exec(t, "flush privileges")
-+		for _, query := range []string{
-+			"show warnings", "show errors", "show accounts", "flush privileges",
-+			"commit", "rollback", "lock tables missing read", "unlock tables",
-+		
-```
-
-**File**: `pkg/frontend/protocol.go` (modified, +3/-1)
-```diff
-@@ -332,7 +332,9 @@ func (mp *MysqlProtocolImpl) sendErrorResponse(resp *Response) error {
- 
- 	// Error diagnostics use Session.mu and therefore must be recorded before
- 	// taking the protocol lock used to serialize the packet.
--	if ses != nil {
-+	// Drivers can retry an unsupported native prepare as a text statement.
-+	// Keep the preceding diagnostics intact for that statement to inspect.
-+	if ses != nil && (resp.cmd != int(COM_STMT_PREPARE) || code != moerr.ER_UNSUPPORTED_PS) {
- 		ses.appendErrorDiagnostic(code, errMsg)
- 	}
- 	mp.m.Lock()
-```
-
-**File**: `pkg/frontend/self_handle.go` (modified, +2/-0)
-```diff
-@@ -111,6 +111,7 @@ func execInFrontend(ses *Session, execCtx *ExecCtx) (stats statistic.StatsArray,
- 		)
- 		if err != nil {
- 			ses.RemovePrepareStmt(execCtx.prepareStmt.Name)
-+			execCtx.prepareStmt = nil
- 			return
- 		}
- 	case *tree.PrepareString, *tree.PrepareVar:
-@@ -132,6 +133,7 @@ func execInFrontend(ses *Session, execCtx *ExecCtx) (stats statistic.StatsArray,
- 		)
- 		if err != nil {
- 			ses.RemovePrepareStmt(execCtx.prepareStmt.Name)
-+			execCtx.prepareStmt = nil
- 			return
- 		}
- 	case *tree.PauseDaemonTask:
-```
-
----
-
-### Incident Patch 2: `151cc708` (2026-12-11)
-**Commit Message**: perf(test): reduce race UT scheduling and fixture overhead (#34304)
-
-## What type of PR is this?
-
-- [x] Test and CI
-
-## Which issue(s) this PR fixes:
-
-Related to #34204.
-
-## What this PR does / why we need it:
-
-Race UT runs on one runner with a bounded process and embedded-cluster
-budget. As the test inventory grows, static root batches develop long
-tails. In an earlier revision of this PR, treating roots missing from a
-partial profile as 1 ms tests put 162 of 206 `pkg/embed` roots in one
-batch; that batch took about 23 minutes in CI. Main's existing
-round-robin partitioner did not have this particular defect.
-
-- Use recorded durations as scheduling hints for the existing bounded
-batches. Spread unprofiled roots across batches by count and preserve
-the isolated clone root. The compiled test binary remains the source of
-selection. If the profile is absent or unusable, retain the existing
-package-specific partitioning. Parse the profile once and report how
-many selected roots have timing hints.
-- Report a bounded list of slow fixture phases with the owning test and
-process, allowing future runs to distinguish startup, scenario and
-cleanup costs.
-- Keep every ALTER scenario while dire
-
-**File**: `Makefile` (modified, +4/-1)
-```diff
-@@ -603,6 +603,9 @@ UT_PARALLEL ?= 1
- UT_LIGHT_PARALLEL ?= 6
- UT_LINK_PARALLEL ?= 3
- UT_SHARD ?= all
-+# Optional root-cost profile for deterministic batching. Missing files keep
-+# the existing round-robin layouts; unprofiled roots are distributed evenly.
-+UT_RACE_COST_PROFILE ?= $(ROOT_DIR)/optools/testdata/ut_race_cost_profile.tsv
- # The outer lifecycle budget covers every sequential UT stage, not one package.
- # A cold race run can spend over an hour in light/issues/embedded before the
- # heavy/engine/plan stages start. Keep per-package UT_TIMEOUT unchanged and
-@@ -655,7 +658,7 @@ UT_OVERLAP_LIGHT_PARALLEL ?= 2
- # to receive TERM and bounded KILL cleanup in sequence.
- UT_HELPER_TERM_GRACE_TICKS ?= 60
- export UT_EMBEDDED_BATCHES
--export UT_SHARD UT_HARD_TIMEOUT UT_HEARTBEAT_INTERVAL UT_PREBUILD_EMBEDDED UT_PREBUILD_MIN_FREE_KB UT_EMBEDDED_HARD_TIMEOUT_SECONDS UT_ISSUES_BATCHES UT_ISSUES_BATCH_PARALLEL UT_EMBEDDED_PACKAGE_PARALLEL UT_OVERLAP_PLAN PLAN_RACE_PARALLEL PLAN_TEST_PARALLEL UT_OVERLAP_LIGHT UT_OVERLAP_LIGHT_PARALLEL UT_LIGHT_PARALLEL UT_LINK_PARALLEL UT_HELPER_TERM_GRACE_TICKS
-+export UT_SHARD UT_HARD_TIMEOUT UT_HEARTBEAT_INTERVAL UT_PREBUILD_EMBEDDED UT_PREBUILD_MIN_FREE_KB UT_EMBEDDED_HARD_TIMEOUT_SECONDS UT_ISSUES_BATCHES UT_ISSUES_BATCH_PARALLEL UT_EMBEDDED_PACKAGE_PARALLEL UT_OVERLAP_PLAN PLAN_RACE_PARALLEL PLAN_TEST_PARALLEL UT_OVERLAP_LIGHT UT_OVERLAP_LIGHT_PARALLEL UT_LIGHT_PARALLEL UT_LINK_PARALLEL UT_HELPER_TERM_GRACE_TICKS UT_RACE_COST_PROFILE
- # Native compilation runs before Go tests, so it can use an explicit UT CPU
- # budget without increasing peak race-test memory. With the default UT value,
- # omit -j and preserve recursive make's jobserver contract: a plain make stays
-```
-
-**File**: `optools/run_ut.sh` (modified, +30/-4)
-```diff
-@@ -2871,7 +2871,7 @@ function run_race_test_batches_impl(){
-     local directory import_path test_file deadline=0 status=0 index effective_go_flags
-     local remaining fallback_timeout
-     local -a shard_patterns=() shard_counts=()
--    local test_count=0
-+    local test_count=0 profiled_count=0
-     local -a race_packages=() race_dirs=() race_binaries=() race_patterns=() race_deadlines=()
-     # Preparation may finish without batch JSON (ordinary fallback or timeout).
-     # Establish report ownership now; the dispatcher replaces it with partials
-@@ -2919,13 +2919,26 @@ function run_race_test_batches_impl(){
-         deadline=$(( $(date +%s) + 10#${UT_TIMEOUT} * 60 ))
-         run_race_inventory_with_deadline "${directory}" "${binary}" "${inventory}" "${deadline}" || status=$?
-     fi
--    local partition_layout=contiguous isolated_root=""
-+    local partition_layout=contiguous fallback_layout=contiguous isolated_root="" partition_profile=""
-     if (( status == 0 && 10#${parallel} > 1 )); then
-         partition_layout=roundrobin
-         if [[ "${package}" == github.com/matrixorigin/matrixone/pkg/tests/sqlintegration &&
-             "${batches}" == 4 && "${parallel}" == 4 ]]; then
-             partition_layout=cost-roundrobin
-         fi
-+        fallback_layout=${partition_layout}
-+        if [[ -n "${UT_RACE_COST_PROFILE:-}" && -f "${UT_RACE_COST_PROFILE}" && -r "${UT_RACE_COST_PROFILE}" ]]; then
-+            case "${package}" in
-+                github.com/matrixorigin/matrixone/pkg/tests/issues|\
-+                github.com/matrixorigin/matrixone/pkg/embed|\
-+                github.com/matrixorigin/matrixone/pkg/tests/dml|\
-+                github.com/matrixorigin/matrixone/pkg/tests/issues/isolated|\
-+                github.com/matrixorigin/matrixone/pkg/tests/sqlintegration)
-+                    partition_layout=cost-lpt
-+                    partition_profile=${UT_RACE_COST_PROFILE}
-+                    ;;
-+            esac
-+        fi
-         if [[ "${package}" == github.com/matrixorigin/matrixone/pkg/embed &&
-             "${batches}" == 8 && "${parallel}" == 4 ]]; then
-             # CI 48255424010: the clone matrix alone took 24.27m in a
-@@ -2934,9 +2947,18 @@ function run_race_test_batches_impl(){
-         fi
-     fi
-     if (( status == 0 )); then
--        partition_race_test_inventory "${inventory}" "${batches}" "${partition_layout}" "${isolated_root}" || status=$?
-+        partition_race_test_inventory "${inventory}" "${batches}" "${partition_layout}" "${isolated_root}" "${package}" "${partition_profile}" || status=$?
-     fi
-     if batched_race_cancel_requested; then status=125; fi
-+    if (( status != 0 && status != 125 )) && [[ "${partition_layout}" == cost-lpt ]]; then
-+        # Profile errors should not turn a bounded batched run into a slow
-+        # single-process run. Discovery is checked again by the fallback.
-+        logger "WRN" "${package} cost profile unavailable or invalid; use ${fallback_layout} batches" >&2
-+        partition_layout=${fallback_layout}
-+        status=0
-+        partition_race_test_inventory "${inventory}" "${batches}" "${partition_layout}" "${isolated_root}" || status=$?
-+        if batched_race_cancel_requested; then status=125; fi
-+    fi
-     if (( status == 124 || status == 125 )); then
-         if (( status == 124 )); then
-             logger "ERR" "${package} batching discovery exhausted its shared timeout; refusing an unbounded fallback" >&2
-@@ -2988,7 +3010,11 @@ function run_race_test_batches_impl(){
-         local GOMAXPROCS=${child_go_budget}
-         export GOMAXPROCS
-     fi
--    logger "INF" "Run ${batches} ${package} batches with bounded parallelism ${parallel} and ${partition_layout} partition" >&2
-+    local profile_summary=""
-+    if [[ "${partition_layout}" == cost-lpt ]]; then
-+        profile_summary=", profiled=${profiled_count}/${test_count}"
-+    fi
-+    logger "INF" "Run ${batches} ${package} batches with bounded parallelism ${parallel} and ${partition_layout} partition (roots=${test_count}, partition_counts=${shard_counts[*]} before priority ordering${profile_summary})" >&2
-     if batched_race_cancel_requested; then return 125; fi
-     status=0
-     MO_TEST_CLUSTER_ADMISSION_POOL_SIZE="${parallel}" \
-```
-
-**File**: `optools/summarize_ut_setup.py` (modified, +13/-0)
-```diff
-@@ -17,6 +17,7 @@
- 
- from __future__ import annotations
- 
-+import heapq
- import json
- import re
- import sys
-@@ -462,6 +463,18 @@ def observe(event: dict, line_length: int) -> None:
-             f"total={format_duration(float(total))} max={format_duration(float(maximum))}"
-             f"{error_suffix}"
-         )
-+    # Aggregates alone cannot identify which test owns a slow fixture phase.
-+    # Report a bounded set from the already-read records, including the test
-+    # process and cluster when available so the run can be diagnosed later.
-+    for fields, seconds in heapq.nlargest(5, records, key=lambda record: record[1]):
-+        if seconds < 1:
-+            break
-+        print(
-+            f"[ut_setup] slow phase fixture={fields['fixture']} phase={fields['phase']} "
-+            f"duration={format_duration(seconds)} status={fields.get('status', '?')} "
-+            f"package={fields.get('package', '?')[:200]} test={fields.get('test', '?')[:200]} "
-+            f"pid={fields.get('pid', '?')} cluster={fields.get('cluster_id', '?')}"
-+        )
-     diagnosis = summarize_embedded_diagnostics(records)
-     if diagnosis is not None:
-         print(diagnosis)
-```
-
-**File**: `optools/testdata/ut_race_cost_profile.tsv` (added, +272/-0)
-```diff
-@@ -0,0 +1,272 @@
-+# Integer millisecond costs from successful CI runs 48492959500 and 48490501836.
-+# All roots found in those reports; unprofiled roots are distributed evenly.
-+github.com/matrixorigin/matrixone/pkg/embed	TestAnalyzeParallelVisibilityAndFailure	22305
-+github.com/matrixorigin/matrixone/pkg/embed	TestAnyShardReadyTimeout	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestBaseClusterOnlyStartOnce	10685
-+github.com/matrixorigin/matrixone/pkg/embed	TestBasicClusterUsesShortStartupRetryIntervals	15
-+github.com/matrixorigin/matrixone/pkg/embed	TestCDCLowPrecisionGeneratedCopyAdmission	8550
-+github.com/matrixorigin/matrixone/pkg/embed	TestCDCMixedCaseOrdinaryNoFullAttachment	13265
-+github.com/matrixorigin/matrixone/pkg/embed	TestCDCSessionValueCopyAndNoFullSeedOracles	27490
-+github.com/matrixorigin/matrixone/pkg/embed	TestCDCSinkSessionStripsNBEAndPreservesTextJSONBit	2630
-+github.com/matrixorigin/matrixone/pkg/embed	TestCDCSourceGenerationGuardAcrossCN	63770
-+github.com/matrixorigin/matrixone/pkg/embed	TestCDCTargetGenerationContractsOnMO	78430
-+github.com/matrixorigin/matrixone/pkg/embed	TestCDCTargetGuardRejectsOptimisticModeBeforeTargetCreate	11165
-+github.com/matrixorigin/matrixone/pkg/embed	TestCDCTargetSetupTransientDiagnosticOnMO	44565
-+github.com/matrixorigin/matrixone/pkg/embed	TestCDCWatermarkUpdaterRuntimeRetirement	14760
-+github.com/matrixorigin/matrixone/pkg/embed	TestCatalogDecimalMigrationUsesCurrentStatementContext	17080
-+github.com/matrixorigin/matrixone/pkg/embed	TestCatalogVersionOrderingUsesSemanticVersionAndOffset	12760
-+github.com/matrixorigin/matrixone/pkg/embed	TestCatalogViewReplacementPreservesGrants	15370
-+github.com/matrixorigin/matrixone/pkg/embed	TestClockOffsetBoundRetainedWhenMonitoringDisabled	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestCloneCommitMutationMatrixAcrossCNs	558870
-+github.com/matrixorigin/matrixone/pkg/embed	TestCloneRewriteKeepsUnflushedDeletesAcrossCNs	15015
-+github.com/matrixorigin/matrixone/pkg/embed	TestCloneRewriteKeepsUnflushedDeletesInUnchangedObjects	13200
-+github.com/matrixorigin/matrixone/pkg/embed	TestCloneRewriteKeepsUnflushedIndexedDeletesAcrossCNs	14875
-+github.com/matrixorigin/matrixone/pkg/embed	TestClusterAdmissionAtStart	1755
-+github.com/matrixorigin/matrixone/pkg/embed	TestClusterAdmissionCoversFullLifecycle	1585
-+github.com/matrixorigin/matrixone/pkg/embed	TestClusterCloseCompletedErrorReleasesOwnership	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestClusterClosePendingOwnerPrecedesDependencies	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestClusterLifecycleAndCNExpansion	19070
-+github.com/matrixorigin/matrixone/pkg/embed	TestClusterPortLeasesAreExclusive	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestClusterRejectsNegativeCNCounts	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestClusterStopCancelsStartupAndAllowsRestart	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestClusterStopRetainsPortLease	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestColumnsUpgradeAutomaticScenarioCompletion	64870
-+github.com/matrixorigin/matrixone/pkg/embed	TestColumnsUpgradeManualFailFastThenComplete	43115
-+github.com/matrixorigin/matrixone/pkg/embed	TestColumnsUpgradeWithoutEntryKeepsPredecessorDefinitions	49185
-+github.com/matrixorigin/matrixone/pkg/embed	TestCreateEmbeddedIcebergTenantAccountRejectsInvalidRetryPolicy	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestCreateEmbeddedIcebergTenantAccountRejectsNonConnectionErrors	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestCreateEmbeddedIcebergTenantAccountStopsWhenContextIsCancelled	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestDataBranchAfterTableClear	183155
-+github.com/matrixorigin/matrixone/pkg/embed	TestDataBranchClearBoundaryAfterGC	41035
-+github.com/matrixorigin/matrixone/pkg/embed	TestDefaultTmpFileServiceUsesServiceDataDir	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestDiscardSharedClusterOnlyAcceptsCompletedWithdrawalTimeout	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestDoStartLockedConcurrentErrors	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestDoStartLockedErrorPaths	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestDoStartLockedJoinsCNBeforeReturningInfrastructureFailure	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestDropAccountConcurrentPublicationGrant	54340
-+github.com/matrixorigin/matrixone/pkg/embed	TestEnumSetAssignmentCompatibilityOverMySQLProtocol	18190
-+github.com/matrixorigin/matrixone/pkg/embed	TestFileServiceFactoryScopesMemoryCacheMetrics	20
-+github.com/matrixorigin/matrixone/pkg/embed	TestFrontendExpressionContextAcrossRequests	17150
-+github.com/matrixorigin/matrixone/pkg/embed	TestGetInitValueWithEmptyNameMustPanic	1
-+github.com/matrixorigin/matrixone/pkg/embed	TestIcebergSQLEngineEmbeddedRejectsInlineCatalogSecret	95
-+github.com/matrixorigin/matrixone/pkg/embed	TestIdxcronQuotedTableRename	20940
-+github.com/matrixorigin/matrixone/pkg/embed	TestIndexedEqualityPrunesDeleteMaintenance	21825
-+github.com/matrixorigin/matrix
-```
-
-**File**: `optools/ut_inventory_test.go` (modified, +214/-4)
-```diff
-@@ -101,6 +101,174 @@ for ((i=0;i<${#shard_patterns[@]};i++)); do printf '%s\t%s\n' "${shard_patterns[
- 	}
- }
- 
-+func TestRaceInventoryLPTPartition(t *testing.T) {
-+	t.Parallel()
-+	names := []string{"TestA", "TestB", "TestC", "TestD", "TestE", "TestF", "TestG", "TestH"}
-+	costs := map[string]int{
-+		"TestA": 100, "TestB": 90, "TestC": 80, "TestD": 70,
-+		"TestE": 20, "TestF": 10, "TestG": 10,
-+	}
-+	dir := t.TempDir()
-+	inventory := filepath.Join(dir, "inventory")
-+	profile := filepath.Join(dir, "profile")
-+	if err := os.WriteFile(inventory, []byte(strings.Join(names, "\n")), 0600); err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := os.WriteFile(profile, []byte("example/pkg\tTestA\t100\nexample/pkg\tTestB\t90\nexample/pkg\tTestC\t80\nexample/pkg\tTestD\t70\nexample/pkg\tTestE\t20\nexample/pkg\tTestF\t10\nexample/pkg\tTestG\t10"), 0600); err != nil {
-+		t.Fatal(err)
-+	}
-+	out, err := exec.Command("bash", "-c", `set -u; source ./ut_tools.bash
-+partition_race_test_inventory "$1" 2 cost-lpt "" example/pkg "$2" || exit $?
-+[[ "$profiled_count" == 7 && "$test_count" == 8 ]] || exit 3
-+for ((i=0;i<${#shard_patterns[@]};i++)); do printf '%s\t%s\n' "${shard_patterns[i]}" "${shard_counts[i]}"; done`,
-+		"bash", inventory, profile).CombinedOutput()
-+	if err != nil {
-+		t.Fatalf("partition LPT inventory: %v\n%s", err, out)
-+	}
-+	wantGroups := [][]string{{"TestA", "TestD", "TestE", "TestH"}, {"TestB", "TestC", "TestF", "TestG"}}
-+	wantCosts := []int{191, 190}
-+	seen := make(map[string]int)
-+	for group, line := range strings.Split(strings.TrimSpace(string(out)), "\n") {
-+		fields := strings.Split(line, "\t")
-+		if len(fields) != 2 {
-+			t.Fatalf("bad pattern/count record: %q", line)
-+		}
-+		re := regexp.MustCompile(fields[0])
-+		var got []string
-+		total := 0
-+		for _, name := range names {
-+			if !re.MatchString(name) {
-+				continue
-+			}
-+			seen[name]++
-+			got = append(got, name)
-+			cost := 1
-+			if profileCost, ok := costs[name]; ok {
-+				cost = profileCost
-+			}
-+			total += cost
-+		}
-+		if !reflect.DeepEqual(got, wantGroups[group]) || total != wantCosts[group] {
-+			t.Fatalf("group %d got roots %v cost %d, want %v cost %d", group, got, total, wantGroups[group], wantCosts[group])
-+		}
-+		if fields[1] != strconv.Itoa(len(got)) {
-+			t.Fatalf("pattern/count disagree: %q", line)
-+		}
-+	}
-+	for _, name := range names {
-+		if seen[name] != 1 {
-+			t.Fatalf("root %q executed in %d groups", name, seen[name])
-+		}
-+	}
-+}
-+
-+func TestRaceInventoryUnprofiledRootsAreDistributed(t *testing.T) {
-+	t.Parallel()
-+	for _, tc := range []struct {
-+		name, profile, isolated string
-+	}{
-+		{"partial", "example/pkg\tTestSlowA\t50000\nexample/pkg\tTestSlowB\t10000\n", ""},
-+		{"empty", "", ""},
-+		{"isolated", "example/pkg\tTestSlowA\t50000\nexample/pkg\tTestSlowB\t10000\n", "TestSlowA"},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			names := []string{"TestSlowA", "TestSlowB"}
-+			for i := 0; i < 60; i++ {
-+				names = append(names, fmt.Sprintf("TestNew%02d", i))
-+			}
-+			dir := t.TempDir()
-+			inventory, profile := filepath.Join(dir, "inventory"), filepath.Join(dir, "profile")
-+			if err := os.WriteFile(inventory, []byte(strings.Join(names, "\n")), 0600); err != nil {
-+				t.Fatal(err)
-+			}
-+			if err := os.WriteFile(profile, []byte(tc.profile), 0600); err != nil {
-+				t.Fatal(err)
-+			}
-+			out, err := exec.Command("bash", "-c", `set -u; source ./ut_tools.bash
-+partition_race_test_inventory "$1" 4 cost-lpt "$3" example/pkg "$2" || exit $?
-+for ((i=0;i<${#shard_patterns[@]};i++)); do printf '%s\t%s\n' "${shard_patterns[i]}" "${shard_counts[i]}"; done`,
-+				"bash", inventory, profile, tc.isolated).CombinedOutput()
++	racing, _ := NewLocalDomain(types.T_int64, sources*batches*perBatch, sources, 1, 100_000_000)
++	t.Cleanup(racing.Close)
++	for id := range sources {
++		wg.Go(func() {
++			p, err := racing.Begin(proc, id, sources)
 +			if err != nil {
-+				t.Fatalf("partition: %v\n%s", err, out)
++				return
 +			}
-+			lines := strings.Split(strings.TrimSpace(string(out)), "\n")
-+			if len(lines) != 4 {
-+				t.Fatalf("got %d groups, want 4", len(lines))
-+			}
-+			seen := make(map[string]int)
-+			var unprofiledCounts []int
-+			for group, line := range lines {
-+				fields := strings.Split(line, "\t")
-+				if len(fields) != 2 {
-+					t.Fatalf("bad pattern/count record: %q", line)
++			for _, vec := range vecs[id] {
++				if p.AddVector(proc.Ctx, vec, perBatch) != nil {
++					return
 +				}
-+				re := regexp.MustCompile(fields[0])
-+				matched, unprofiled := 0, 0
-+				for _, name := range names {
-+					if re.MatchString(name) {
-+						seen[name]++
-+						matched++
-+						if !strings.Contains(tc.profile, "\t"+name+"\t") {
-+							unprofiled++
-+						}
-+					}
-+				}
-+				if fields[1] != strconv.Itoa(matched) {
-+					t.Fatalf("pattern/count disagree: %q, matched %d", line, matched)
-+				}
-+				if tc.isolated != "" && group == 0 {
-+					if matched != 1 || !re.MatchString(tc.isolated) {
-+						t.Fatalf("isolated group selected unexpected roots: %q", fields[0])
-+					}
-+					continue
-+				}
-+				unprofiledCounts = append(unprofiledCounts, unprofiled)
-+			}
-+			for _, name := range names {
-+				if seen[name] != 1 {
-+					t.Fatalf("root %q selected in %d groups", name, seen[name])
-+				}
-+			}
-+			slices.Sort(unprofiledCounts)
-+			if unprofiledCounts[len(unprofiledCounts)-1]-unp
-```
-
-**File**: `optools/ut_tools.bash` (modified, +76/-11)
-```diff
-@@ -119,19 +119,22 @@ function install_go_ut_analysis() {
- 
- # Partition roots from the exact race binary. Keep each root indivisible so
- # subtests, fuzz seeds and internal stress loops retain their ordinary selection.
--# Callers own shard_patterns, shard_counts and test_count in their local scope.
-+# Callers own shard_patterns, shard_counts and test_count in their local scope;
-+# cost-lpt also returns profiled_count.
- # Bash dynamic scoping keeps this compatible with Bash 3.2.
- function partition_race_test_inventory() {
-     local inventory=$1 groups=$2 layout=$3 isolated_root=${4:-}
-+    local package=${5:-} profile=${6:-}
-     local name escaped meta index=0 group width duplicates priority hint alternatives
-+    local cost
-     local isolated=0
--    local -a names=() ranked_names=()
-+    local -a names=() ranked_names=() costs=() ranked_costs=() group_costs=() group_unknown=()
- 
-     shard_patterns=()
-     shard_counts=()
-     test_count=0
-     if ! [[ "${groups}" =~ ^[1-9][0-9]*$ ]] || (( groups > 64 )) ||
--        [[ "${layout}" != roundrobin && "${layout}" != contiguous && "${layout}" != cost-roundrobin ]] ||
-+        [[ "${layout}" != roundrobin && "${layout}" != contiguous && "${layout}" != cost-roundrobin && "${layout}" != cost-lpt ]] ||
-         [[ ! -r "${inventory}" ]]; then
-         return 2
-     fi
-@@ -155,7 +158,7 @@ function partition_race_test_inventory() {
-     if (( isolated == 1 )); then
-         # Reserve one existing process generation for a measured long root.
-         # Never split its subtests or enlarge the caller's process/CPU budget.
--        (( groups > 1 )) && [[ "${layout}" == roundrobin ]] || return 2
-+        (( groups > 1 )) && [[ "${layout}" == roundrobin || "${layout}" == cost-lpt ]] || return 2
-     fi
- 
-     if [[ "${layout}" == cost-roundrobin ]]; then
-@@ -180,18 +183,74 @@ function partition_race_test_inventory() {
-         names=("${ranked_names[@]}")
-     fi
- 
-+    if [[ "${layout}" == cost-lpt ]]; then
-+        # Profile costs are positive milliseconds. An unprofiled root has
-+        # cost zero and stays after measured roots in binary order. Read the
-+        # profile once so a growing test inventory does not make this quadratic.
-+        profiled_count=0
-+        [[ -n "${package}" && -f "${profile}" && -r "${profile}" ]] || return 2
-+        local ranked_rows
-+        ranked_rows=$(
-+            set -o pipefail
-+            printf '%s\n' "${names[@]}" | LC_ALL=C awk -F '\t' -v package="${package}" '
-+                FILENAME == "-" { roots[++count] = $0; wanted[$0] = 1; next }
-+                $1 == package && ($2 in wanted) {
-+                    if (NF != 3 || $3 !~ /^[1-9][0-9]*$/ || length($3) > 10 || ($2 in recorded)) {
-+                        failed = 1
-+                        exit 2
-+                    }
-+                    recorded[$2] = $3
-+                }
-+                END {
-+                    if (failed) exit 2
-+                    for (i = 1; i <= count; i++) {
-+                        name = roots[i]
-+                        printf "%s\t%d\t%s\n", (name in recorded) ? recorded[name] : "0", i-1, name
-+                    }
-+                }
-+            ' - "${profile}" | LC_ALL=C sort -t $'\t' -k1,1nr -k2,2n
-+        ) || return 2
-+        ranked_names=()
-+        ranked_costs=()
-+        while IFS=$'\t' read -r cost index name; do
-+            ranked_names+=("${name}")
-+            ranked_costs+=("${cost}")
-+            if [[ "${cost}" != 0 ]]; then profiled_count=$((profiled_count + 1)); fi
-+        done <<< "${ranked_rows}"
-+        (( ${#ranked_names[@]} == ${#names[@]} )) || return 2
-+        names=("${ranked_names[@]}")
-+        costs=("${ranked_costs[@]}")
-+        index=0
-+    fi
-+
-     width=$(( (${#names[@]} + groups - 1) / groups ))
-     for (( group=0; group<groups; group++ )); do
-         shard_patterns[group]=''
-         shard_counts[group]=0
-+        group_costs[group]=0
-+        group_unknown[group]=0
-     done
-     for name in "${names[@]}"; do
--        if (( isolated == 1 )); then
--            if [[ "${name}" == "${isolated_root}" ]]; then
--                group=0
--            else
--                group=$(( 1 + index % (groups - 1) ))
--            fi
-+        if (( isolated == 1 )) && [[ "${name}" == "${isolated_root}" ]]; then
-+            group=0
-+        elif [[ "${layout}" == cost-lpt ]]; then
-+            group=0
-+            if (( isolated == 1 )); then group=1; fi
-+            for (( priority=group+1; priority<groups; priority++ )); do
-+                if (( costs[index] == 0 )); then
-+                    # A partial profile says nothing about the cost of new
-+                    # roots. Spread them first by count so an old profile
-+                    # cannot funnel all new tests into one slow batch.
-+                    if (( group_unknown[priority] < group_unknown[group] ||
-+                          (group_unknown[priority] == group_unknown[group] && group_costs[priority] < group_costs[group]) )); then
-
-```
-
-**File**: `optools/ut_tools_test.go` (modified, +6/-0)
-```diff
-@@ -737,6 +737,12 @@ func TestSummarizeUTSetupReportsCumulativePhases(t *testing.T) {
- 	if !strings.Contains(text, "fixture=shared-cluster phase=hour-start count=1 total=62.05m max=62.05m") {
- 		t.Fatalf("missing hour duration summary: %s", text)
- 	}
-+	if !strings.Contains(text, "slow phase fixture=shared-cluster phase=hour-start duration=62.05m status=ready package=example/cluster test=TestCluster4 pid=? cluster=?") {
-+		t.Fatalf("slow phase owner missing: %s", text)
-+	}
-+	if count := strings.Count(text, "[ut_setup] slow phase "); count != 5 {
-+		t.Fatalf("slow phase output is not bounded to five records: got %d: %s", count, text)
-+	}
- 	if !strings.Contains(text, "fixture=issue26875 phase=database-create count=1 total=100.00ms max=100.00ms errors=1") {
- 		t.Fatalf("missing setup error summary: %s", text)
- 	}
-```
-
-**File**: `pkg/sql/colexec/aggexec/vector_matmul_alloc_test.go` (modified, +7/-3)
-```diff
-@@ -114,13 +114,17 @@ func vmParseBoundCoversParse(t *testing.T, nq, dim int) {
- 			if name == "vecblock-json" && nq > 1 {
- 				continue
- 			}
--			// other goroutines can only add to the process's allocation; take the least of
--			// several runs. Each is cold: sync.Pool keeps a victim cache through one garbage
--			// collection, so collect once more than vmGoAlloc does to empty sonic's pools.
-+			// Other goroutines can only add allocations. Retry a failing measurement;
-+			// one passing sample already establishes the bound. Each is cold: sync.Pool
-+			// keeps a victim cache through one garbage collection, so collect once more
-+			// than vmGoAlloc does to empty sonic's pools.
- 			alloc := uint64(math.MaxUint64)
- 			for range 5 {
- 				runtime.GC()
- 				alloc = min(alloc, vmGoAlloc(func() { _, _ = parseVectorMatmulConfig(raw, typ) }))
-+				if alloc <= bound {
-+					break
-+				}
- 			}
- 			require.LessOrEqual(t, alloc, bound, msg)
- 		}
-```
-
----
-
-### Incident Patch 3: `86016c47` (2026-12-10)
-**Commit Message**: Add gated LogService fault injection for nightly regression (#33846)
-
-## What type of PR is this?
-
-- [x] API-change
-- [x] BUG
-- [x] Test and CI
-
-## Which issue(s) this PR fixes:
-
-Fixes #33189. Related to #32133, #32534, #32912, #32916, #32933 and
-#32934.
-
-## What this PR does / why we need it:
-
-The ordinary nightly regression cannot inject faults into a LogService
-process through SQL. This adds a `LOG` target to `fault_inject()`,
-resolves LogStores from HAKeeper cluster details, and sends bounded
-control RPCs to selected stores. The LogService receiver and fault hooks
-compile only with `BUILD_TAGS=mo_nightly_fault_injection`. The ordinary
-production build rejects the control RPC even when the runtime flag is
-set. The tagged test build also requires
-`logservice.enable-fault-injection = true`; SQL invocation is restricted
-to sys moadmin.
-
-The hooks cover one-shot failures before Append/AppendWAL commit and
-lost replies after successful Append/AppendWAL, Read, GetTruncate, and
-LogStore heartbeat handling. Fault-point listing includes attempted
-trigger counts, and actual lost-reply hits are logged. Bulk control fans
-out concurrently so one unavailable LogStore does not starve the other
-
-**File**: `docs/design/20261210-logservice-nightly-fault-control.md` (added, +119/-0)
-```diff
-@@ -0,0 +1,119 @@
-+# LogService fault control for isolated nightly runs
-+
-+Status: the PR author reports misuxi approved this design outside GitHub, as
-+recorded in [the PR discussion](https://github.com/matrixorigin/matrixone/pull/33846#issuecomment-7577600236).
-+GitHub review requirements still apply; the nightly lane is not ready to enable.
-+
-+Owner: `jiangxinmeng1` owns the MatrixOne implementation and the nightly
-+workflow integration. `@LeftHandCold` and `@XuPeng-SH` are the LogService code
-+owners and design decision reviewers. The nightly lane is tracked in
-+[`mo-nightly-regression#1994`](https://github.com/matrixorigin/mo-nightly-regression/pull/1994);
-+its workflow owner (`jiangxinmeng1`) must accept the artifact and network
-+isolation gates below
-+before that lane is enabled.
-+
-+Owning issue: [`matrixone#33189`](https://github.com/matrixorigin/matrixone/issues/33189).
-+Implementation: [`matrixone#33846`](https://github.com/matrixorigin/matrixone/pull/33846).
-+
-+## Problem and invariant
-+
-+The nightly SQL harness can inject CN and TN faults but cannot target a
-+LogStore. It therefore cannot reliably exercise reply loss, pre-commit failure,
-+or quorum loss through the same SQL-driven cluster test. The test needs a way to
-+select LogStores, trigger one-shot faults, and verify that each fault was hit.
-+
-+The safety invariant is that a release `mo-service` cannot execute a
-+state-changing LogService fault-control RPC, even if a configuration file sets
-+`enable-fault-injection = true`. A tagged test binary may execute it only in an
-+ephemeral, network-isolated cluster where the runtime flag is enabled. No
-+release image or shared test cluster may contain that tagged binary.
-+
-+Success means the ordinary build rejects `FAULT_INJECT` and all LogService
-+fault hooks are inert; the tagged build can run bounded one-shot faults in the
-+isolated nightly lane; and the nightly run records the image digest, source
-+revision, fault hits, final data ledger, and cleanup outcome.
-+
-+## Decision and alternatives
-+
-+The current CN/TN-only `fault_inject()` surface cannot reach a LogStore. Adding
-+an internal `LOG` target reuses SQL admission and HAKeeper discovery. The CN
-+sends a bounded request to each selected LogStore; the LogStore owns its local
-+fault map and the decision to reject or execute the request. Keeping only a
-+runtime flag would leave the state-changing receiver in release binaries and
-+would require new receiving-service authentication. Compiling the receiver and
-+hooks only with `mo_nightly_fault_injection` is the chosen release boundary.
-+
-+This is a test capability, not a supported operator API. The wire method is
-+reserved for a test build. No catalog or durable state changes. The fault map
-+is process-local and disappears when its LogStore process exits.
-+
-+## Control and failure flow
-+
-+1. Existing `fault_inject()` SQL admission permits the sys `moadmin` caller.
-+   The `LOG` target resolves LogStore UUIDs and service addresses from
-+   HAKeeper cluster details. An explicit UUID set limits the fanout; the empty
-+   set selects the discovered stores in stable UUID order.
-+2. The CN sends each control RPC with a five-second per-store deadline and a
-+   ten-second overall deadline. Each destination has its own result slot, so
-+   one unreachable LogStore does not prevent requests to the others. The
-+   response records per-store errors instead of claiming a global success.
-+3. The default build has a separate `!mo_nightly_fault_injection` receiver that
-+   always returns `NotSupported`; its reply-loss and pre-commit hooks return
-+   false. Setting the runtime flag cannot change those compile-time facts.
-+4. The tagged receiver checks `enable-fault-injection` before changing the
-+   process-local fault map. Fault hooks check that flag and the fault-map
-+   status, honor RPC cancellation, and log actual reply-loss hits. A process
-+   restart clears all injected state.
-+5. The test records fault-point hit counts and compares the TN's final table
-+   with an external ledger after restart. A missing hit, late hit, mismatched
-+   ledger, unexpected process restart, or cleanup failure fails the lane.
-+
-+The tagged receiver has no authenticated caller identity at its own RPC
-+boundary. Its security boundary is therefore the isolated test network, not
-+the SQL privilege check alone. Do not deploy the tagged binary in a shared or
-+production network. If that deployment is ever required, add and review
-+receiving-service authorization first.
-+
-+## Build and release separation
-+
-+The release and ordinary CI build use the Makefile's empty `BUILD_TAGS` value.
-+They compile `fault_inject_default.go`; `FAULT_INJECT` remains rejected. The
-+nightly lane must build a **separate immutable test image** from the exact
-+MatrixOne revision with `BUILD_TAGS=mo_nightly_fault_injection`, publish it
-+under a test-only image name or digest, and record the tag and digest in its
-+evidence. The lane must check the embedded Go bui
-```
-
-**File**: `pkg/logservice/client.go` (modified, +27/-1)
-```diff
-@@ -190,6 +190,14 @@ func NewStandbyClient(ctx context.Context, sid string, cfg ClientConfig) (Standb
- // NewStandbyClientWithRetry creates a Log Service client with retry.
- func NewStandbyClientWithRetry(
- 	ctx context.Context, sid string, cfg ClientConfig,
-+) StandbyClient {
-+	return newStandbyClientWithRetry(ctx, sid, cfg, nil)
-+}
-+
-+// onBackoff is an optional test observer. It runs after the retry timer is
-+// created, immediately before the cancellation-aware wait begins.
-+func newStandbyClientWithRetry(
-+	ctx context.Context, sid string, cfg ClientConfig, onBackoff func(),
- ) StandbyClient {
- 	var c StandbyClient
- 	createFn := func() error {
-@@ -212,11 +220,29 @@ func NewStandbyClientWithRetry(
- 			return nil
- 
- 		case <-timer.C:
-+			if ctx.Err() != nil {
-+				return nil
-+			}
- 			panic("failed to create logservice client")
- 
- 		default:
- 			if err := createFn(); err != nil {
--				time.Sleep(time.Second * 3)
-+				retry := time.NewTimer(time.Second * 3)
-+				if onBackoff != nil {
-+					onBackoff()
-+				}
-+				select {
-+				case <-ctx.Done():
-+					retry.Stop()
-+					return nil
-+				case <-timer.C:
-+					retry.Stop()
-+					if ctx.Err() != nil {
-+						return nil
-+					}
-+					panic("failed to create logservice client")
-+				case <-retry.C:
-+				}
- 				continue
- 			}
- 			return c
-```
-
-**File**: `pkg/logservice/config.go` (modified, +3/-0)
-```diff
-@@ -69,6 +69,9 @@ var (
- 
- // Config defines the Configurations supported by the Log Service.
- type Config struct {
-+	// EnableFaultInjection permits the internal fault-injection RPC in binaries
-+	// built with mo_nightly_fault_injection. It defaults to false.
-+	EnableFaultInjection bool `toml:"enable-fault-injection"`
- 	// CatalogMetadataMaintenance requires the controlled stop of all legacy
- 	// HAKeeper executors before enabling; its durable latch cannot be unset.
- 	CatalogMetadataMaintenance bool `toml:"catalog-metadata-maintenance"`
-```
-
-**File**: `pkg/logservice/fault_inject.go` (added, +59/-0)
-```diff
-@@ -0,0 +1,59 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package logservice
-+
-+import (
-+	"context"
-+	"sync"
-+	"time"
-+
-+	pb "github.com/matrixorigin/matrixone/pkg/pb/logservice"
-+)
-+
-+// InjectFault sends one bounded control request to a LogStore. The server
-+// accepts it only in a nightly fault-injection build with the runtime flag set.
-+func InjectFault(ctx context.Context, sid, address, command, parameter string) (string, error) {
-+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
-+	defer cancel()
-+	respPool := &sync.Pool{}
-+	respPool.New = func() any { return &RPCResponse{pool: respPool} }
-+	client, err := getRPCClient(ctx, sid, address, respPool,
-+		defaultMaxMessageSize, false, 5*time.Second, "fault-inject")
-+	if err != nil {
-+		return "", err
-+	}
-+	defer client.Close()
-+	req := &RPCRequest{Request: pb.Request{
-+		Method: pb.FAULT_INJECT,
-+		FaultInjectRequest: &pb.FaultInjectRequest{
-+			Method: command, Parameters: parameter,
-+		},
-+	}}
-+	future, err := client.Send(ctx, address, req)
-+	if err != nil {
-+		return "", err
-+	}
-+	defer future.Close()
-+	msg, err := future.Get()
-+	if err != nil {
-+		return "", err
-+	}
-+	resp := msg.(*RPCResponse)
-+	defer resp.Release()
-+	if err := toError(ctx, resp.Response); err != nil {
-+		return "", err
-+	}
-+	return resp.FaultInjectResult, nil
-+}
-```
-
-**File**: `pkg/logservice/fault_inject_default.go` (added, +43/-0)
-```diff
-@@ -0,0 +1,43 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+//go:build !mo_nightly_fault_injection
-+
-+package logservice
-+
-+import (
-+	"context"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+	pb "github.com/matrixorigin/matrixone/pkg/pb/logservice"
-+)
-+
-+const logFaultControlCompiled = false
-+
-+// Production binaries never accept the state-changing LogService control RPC,
-+// even if a deployment accidentally enables the runtime test flag.
-+func (s *Service) handleFaultInject(ctx context.Context, req pb.Request) pb.Response {
-+	resp := getResponse(req)
-+	resp.ErrorCode, resp.ErrorMessage = toErrorCode(
-+		moerr.NewNotSupported(ctx, "logservice fault injection is unavailable in this build"))
-+	return resp
-+}
-+
-+func (s *Service) shouldDropLogServiceReply(context.Context, pb.MethodType) bool {
-+	return false
-+}
-+
-+func (s *Service) shouldFailAppendBeforeCommit(context.Context, bool) bool {
-+	return false
-+}
-```
-
-**File**: `pkg/logservice/fault_inject_nightly.go` (added, +84/-0)
-```diff
-@@ -0,0 +1,84 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+//go:build mo_nightly_fault_injection
-+
-+package logservice
-+
-+import (
-+	"context"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+	"github.com/matrixorigin/matrixone/pkg/logutil"
-+	pb "github.com/matrixorigin/matrixone/pkg/pb/logservice"
-+	"github.com/matrixorigin/matrixone/pkg/util/fault"
-+	"go.uber.org/zap"
-+)
-+
-+const logFaultControlCompiled = true
-+
-+func (s *Service) handleFaultInject(ctx context.Context, req pb.Request) pb.Response {
-+	resp := getResponse(req)
-+	if !s.cfg.EnableFaultInjection {
-+		resp.ErrorCode, resp.ErrorMessage = toErrorCode(
-+			moerr.NewNotSupported(ctx, "logservice fault injection is disabled"))
-+		return resp
-+	}
-+	if req.FaultInjectRequest == nil {
-+		resp.ErrorCode, resp.ErrorMessage = toErrorCode(
-+			moerr.NewNotSupported(ctx, "missing fault injection request"))
-+		return resp
-+	}
-+	resp.FaultInjectResult = fault.HandleFaultInject(ctx,
-+		req.FaultInjectRequest.Method, req.FaultInjectRequest.Parameters)
-+	return resp
-+}
-+
-+func (s *Service) shouldDropLogServiceReply(ctx context.Context, method pb.MethodType) bool {
-+	if !s.cfg.EnableFaultInjection || !fault.Status() {
-+		return false
-+	}
-+	var point string
-+	switch method {
-+	case pb.APPEND:
-+		point = "logservice_append_reply_lost"
-+	case pb.APPEND_WAL:
-+		point = "logservice_append_wal_reply_lost"
-+	case pb.READ:
-+		point = "logservice_read_reply_lost"
-+	case pb.GET_TRUNCATE:
-+		point = "logservice_get_truncate_reply_lost"
-+	case pb.LOG_HEARTBEAT:
-+		point = "logservice_log_heartbeat_reply_lost"
-+	default:
-+		return false
-+	}
-+	_, _, hit := fault.TriggerFaultWithContext(ctx, point)
-+	if hit {
-+		logutil.Info("logservice reply loss injected", zap.String("fault_point", point))
-+	}
-+	return hit
-+}
-+
-+func (s *Service) shouldFailAppendBeforeCommit(ctx context.Context, wal bool) bool {
-+	if !s.cfg.EnableFaultInjection || !fault.Status() {
-+		return false
-+	}
-+	point := "logservice_append_before_commit"
-+	if wal {
-+		point = "logservice_append_wal_before_commit"
-+	}
-+	_, _, hit := fault.TriggerFaultWithContext(ctx, point)
-+	return hit
-+}
-```
-
-**File**: `pkg/logservice/fault_inject_test.go` (added, +212/-0)
-```diff
-@@ -0,0 +1,212 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package logservice
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"testing"
-+	"time"
-+
-+	"github.com/lni/dragonboat/v4"
-+	"github.com/lni/vfs"
-+	"github.com/stretchr/testify/require"
-+
-+	pb "github.com/matrixorigin/matrixone/pkg/pb/logservice"
-+	"github.com/matrixorigin/matrixone/pkg/util/fault"
-+)
-+
-+func TestLogServiceFaultControlGate(t *testing.T) {
-+	ctx := context.Background()
-+	req := pb.Request{Method: pb.FAULT_INJECT, FaultInjectRequest: &pb.FaultInjectRequest{
-+		Method: fault.StatusFault,
-+	}}
-+	s := &Service{}
-+	resp, _ := s.handle(ctx, req, nil)
-+	require.Error(t, toError(ctx, resp))
-+
-+	s.cfg.EnableFaultInjection = true
-+	if !logFaultControlCompiled {
-+		resp, _ = s.handle(ctx, req, nil)
-+		require.ErrorContains(t, toError(ctx, resp), "unavailable in this build")
-+		return
-+	}
-+	resp, _ = s.handle(ctx, pb.Request{Method: pb.FAULT_INJECT}, nil)
-+	require.Error(t, toError(ctx, resp))
-+	resp, _ = s.handle(ctx, req, nil)
-+	require.NoError(t, toError(ctx, resp))
-+	require.Contains(t, resp.FaultInjectResult, "disabled")
-+}
-+
-+func TestStandbyRetryHonorsCancellationDuringBackoff(t *testing.T) {
-+	cfg := ClientConfig{} // validation fails before any network request
-+	require.Error(t, cfg.ValidateStandbyClient())
-+	cancelled, cancelNow := context.WithCancel(context.Background())
-+	cancelNow()
-+	require.Nil(t, NewStandbyClientWithRetry(cancelled, "", cfg))
-+	ctx, cancel := context.WithCancel(context.Background())
-+	t.Cleanup(cancel)
-+	backoffStarted := make(chan struct{}, 1)
-+	done := make(chan StandbyClient, 1)
-+	go func() {
-+		done <- newStandbyClientWithRetry(ctx, "", cfg, func() {
-+			select {
-+			case backoffStarted <- struct{}{}:
-+			default:
 +			}
 +		})
-+	}()
-+	select {
-+	case <-backoffStarted:
-+	case <-time.After(2 * time.Second):
-+		t.Fatal("standby retry never entered backoff")
 +	}
-+	cancel()
-+	select {
-+	case client := <-done:
-+		require.Nil(t, client)
-+	case <-time.After(500 * time.Millisecond):
-+		t.Fatal("standby retry ignored caller cancellation during backoff")
-+	}
++	racing.Close()
++	wg.Wait()
++	require.Zero(t, g.Snapshot().Used)
 +}
 +
-+func TestInjectFaultHonorsCanceledContext(t *testing.T) {
-+	ctx, cancel := context.WithCancel(context.Background())
-+	cancel()
-+	_, err := InjectFault(ctx, "", "127.0.0.1:1", fault.StatusFault, "")
-+	require.ErrorIs(t, err, context.Canceled)
-+}
-+
-+func TestLogServiceOneShotFaultPhases(t *testing.T) {
-+	ctx := context.Background()
-+	fault.Disable()
-+	require.True(t, fault.Enable())
-+	t.Cleanup(func() { fault.Disable() })
-+	s := &Service{cfg: Config{EnableFaultInjection: true}}
-+	if !logFaultControlCompiled {
-+		for _, point := range []string{
-+			"logservice_append_before_commit",
-+			"logservice_append_wal_before_commit",
-+			"logservice_append_wal_reply_lost",
-+		} {
-+			require.NoError(t, fault.AddFaultPoint(ctx, point, "1:1::", "return", 0, "", false))
-+		}
-+		require.False(t, s.shouldFailAppendBeforeCommit(ctx, false))
-+		require.False(t, s.shouldFailAppendBeforeCommit(ctx, true))
-+		require.False(t, s.shouldDropLogServiceReply(ctx, pb.APPEND_WAL))
-+		return
-+	}
-+
-+	for _, tc := range []struct {
-+		method pb.MethodType
-+		point  string
-+	}{
-+		{pb.APPEND, "logservice_append_before_commit"},
-+		{pb.APPEND_WAL, "logservice_append_wal_before_commit"},
-+	} {
-+		require.NoError(t, fault.AddFaultPoint(ctx, tc.point, "1:1::", "return", 0, "", false))
-+		resp, _ := s.handle(ctx, pb.Request{Method: tc.method}, nil)
-+		require.ErrorIs(t, toError(ctx, resp), dragonboat.ErrTimeout)
-+		var points []fault.Point
-+		require.NoError(t, json.Unmarshal([]byte(fault.ListAllFaultPoints()), &points))
-+		require.Len(t, points, 1)
-+		require.Equal(t, tc.point, points[0].Name)
-+		require.Equal(t, int64(1), points[0].Count)
-+		_, err := fault.RemoveFaultPoint(ctx, tc.point)
-+		require.NoError(t, err)
-+	}
-+
-+	point := "logservice_append_wal_reply_lost"
-+	require.NoError(t, fault.AddFaultPoint(ctx, point, "1:1::", "return", 0, "", false))
-+	require.True(t, s.shouldDropLogServiceReply(ctx, pb.APPEND_WAL))
-+	require.False(t, s.shouldDropLogServiceReply(ctx, pb.APPEND_WAL))
-+	require.False(t, s.shouldDropLogServiceReply(ctx, pb.FAULT_INJECT))
-+
-+	require.NoError(t, fault.AddFaultPoint(ctx, point, "1:1::", "wait", 0, "", false))
-+	cancelCtx, cancel := context.WithTimeout(ctx, 50*time.Millisecond)
-+	defer cancel()
-+	started := time.Now()
-+	require.True(t, s.shouldDropLogServiceReply(cancelCtx, pb.APPEND_WAL))
-+	require.Less(t, time.Since(sta
-```
-
-**File**: `pkg/logservice/recovery_33008_test.go` (modified, +1/-0)
-```diff
-@@ -175,6 +175,7 @@ func testRecoverExistingReplicaWithoutRetiredStore(t *testing.T, staleStartupVie
- 	require.Error(t, err, "one surviving data voter must not commit")
- 	waitForRecoveryPeers(t, ctx, []*Service{a, c})
- 	readMembership(c, 0, members)
-+	readMembership(a, 0, members)
- 	waitForRecovery(t, ctx, "reopened HAKeeper client", 10*time.Second, time.Second, func(attempt context.Context) bool {
- 		var err error
- 		c.haClient, err = NewLogHAKeeperClient(attempt, c.ID(), clientConfig)
+ func TestLocalDomainCompletedCardinalityAdmission(t *testing.T) {
+ 	proc, _ := localDomainTestProcess(t, 16<<20)
+ 	// The estimate fails the 10% ratio. Actual completed keys may still qualify.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #34320** (2026-12-11): [4.2.9-hotfix] Backport Aliyun EOF handling for fresh TN outputs (@LeftHandCold)
-- **PR #34312** (2026-12-11): test(embed): synchronize cross-CN delete checks (@XuPeng-SH)
-- **PR #34309** (2026-12-11): fix(system): do not log from package init (@zuyu)
-- **PR #34307** (2026-12-11): perf: reduce floating SUM join execution overhead (@XuPeng-SH)
-- **PR #34304** (2026-12-11): perf(test): reduce race UT scheduling and fixture overhead (@XuPeng-SH)
-- **PR #34302** (2026-12-10): test: isolate publication account drop timeouts (@XuPeng-SH)
+- **PR #34383** (2026-12-11): perf(test): reduce redundant UT Racing work (@XuPeng-SH)
+- **PR #34382** (2026-12-11): fix(ci): roll out coverage native cache header fix (@XuPeng-SH)
+- **PR #34381** (closed): perf(test): skip unused OPT simulation (@XuPeng-SH)
+- **PR #34380** (2026-12-11): perf(runtimefilter): let a join-build domain's sources add keys at the same time (@zuyu)
+- **PR #34378** (2026-12-11): [4.2-dev] test: isolate canceled delete cache deadlines (@XuPeng-SH)
+- **PR #34377** (2026-12-11): perf(test): shorten single-runner UT racing critical paths (@XuPeng-SH)
 
 ---
 
@@ -3984,36 +4341,57 @@ out concurrently so one unavailable LogStore does not starve the other
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. frontend,plan): return ER_UNSUPPORTED_PS for unsupported prepared statements
+## X. frontend): wait for source export cleanup on migration fallback
 
 **RULE**:
-When implementing operations in `pkg/common/moerr/error.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/frontend/migrate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1043eca7`: frontend,plan): return ER_UNSUPPORTED_PS for unsupported prepared statements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2bb2b16e`: frontend): wait for source export cleanup on migration fallback. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/common/moerr/error.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/frontend/migrate.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	ErrUnsupportedPS          uint16 = 20355
-	ErrUnsupportedPS:                {ER_UNSUPPORTED_PS, []string{MySQLDefaultSqlState}, "This command is not supported in the prepared statement protocol yet"},
-func NewUnsupportedPS(ctx context.Context) *Error {
-	return newError(ctx, ErrUnsupportedPS)
+	"time"
+// A timed-out export may still be unwinding on the source CN when the Proxy
+// resumes the original connection. Bound the request's wait for that unwind;
+// an unresponsive lifecycle operation must not retain a connection forever.
+const migrationRequestWaitTimeout = 10 * time.Second
+
+	// exportInProgress distinguishes source export from reset, import and other
+	// lifecycle operations. Only export permits an ordinary request to wait.
+	exportInProgress bool
+	// exportRequestPending reserves one request waiting for source export
+	// cleanup. It does not grant session ownership. The timestamp is published
+	// separately so the disconnect monitor can see the waiter without taking
+	// the lifecycle lock.
+	exportRequestPending   bool
+	exportRequestStartedAt atomic.Int64
+	// exportRequestWaitHook is test-only; it observes a request waiting for the
+	// source export without allowing it to access the session concurrently.
+	exportRequestWaitHook func(context.Context)
+	return mc.beginOperationWithKind(ctx, false)
 }
 
+func (mc *migrateController) beginExportWithContext(ctx context.Context) (context.Context, bool) {
+	return mc.beginOperationWithKind(ctx, true)
+}
+
+func (mc *migrateContro
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	return mc.startOperationLocked(ctx)
+	if mc.closed || mc.inProgress || mc.requestInProgress {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1043eca7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2bb2b16e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

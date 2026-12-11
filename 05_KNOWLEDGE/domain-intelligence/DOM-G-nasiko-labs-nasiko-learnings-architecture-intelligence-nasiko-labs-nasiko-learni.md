@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T10:15:10.121Z",
+  "timestamp": "2026-12-11T21:44:45.940Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nasiko-labs-nasiko-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nasiko-labs-nasiko-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T10:15:10.121Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T21:44:45.940Z`  
 > **Learning ID**: `LEARN-EVO-nasiko-labs-nasiko-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nasiko-labs-nasiko-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md`  
 > **Source**: github ([https://github.com/Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko))  
-> **Source Version**: `980b4201`  
+> **Source Version**: `380e7a82`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T10:14:51.720Z  
+> **Timestamp**: 2026-12-11T21:44:23.698Z  
 > **Learning ID**: `learn-github-nasiko-labs-nasiko`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T10:14:51.715Z  
+> **Harvest Timestamp**: 2026-12-11T21:44:23.686Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Open Runtime for AI Agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 11887 stars
+- **Stars / Engagement**: 11883 stars
 
 ---
 
@@ -2281,491 +2281,607 @@ class _Operation:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ae73a3a` (2026-12-10)
-**Commit Message**: feat(cli): measure memory, CPU and network use on Windows for each release (NAS-2029)
+### Incident Patch 1: `efcb62d1` (2026-12-10)
+**Commit Message**: test(ui): dismiss every toast after each test
 
-The release measured the CLI on macOS only. A Measure on Windows job now
-runs the same cases on the nasiko.exe that ships and publishes them as
-nasiko/cli-resources-windows:<version>, required like the macOS ones.
+Sonner 2.x keeps undismissed toasts in a module-level store and replays them to
+the next Toaster that mounts. A toast a test left on screen showed in the next
+test of the file, its action still bound to that test's router. The MCP catalog's
+"upload toast's Open" test clicked the previous test's "repo-tools is building"
+Open whenever its own toast had not arrived yet, so nothing navigated and the
+Builds page never appeared (CI only, about half the runs). Locally it passed by
+waiting out the stale toast's 4 s timer.
 
-measure.py keeps the cases and the arithmetic; how a process is measured
-moved to on_macos.py (unchanged) and the new on_windows.py:
-- memory and CPU from the process's own counters once it has ended
-  (peak working set, peak private bytes, kernel + user time);
-- hosts from the Windows Filtering Platform connection audit (Security
-  events 5156/5157) for nasiko.exe, since Windows has no capture filtered
-  to one process; an empty record while the stand-in server saw requests
-  still fails;
-- left running: processes, scheduled tasks, Run keys, sockets.
+The shared teardown now calls toast.dismiss() after cleanup(); setup.test.tsx
+fails without it. The MCP test drops from 4.4 s to 0.3 s.
 
-The CLI finds its home through the profile folder, which no environment
-variable moves, so on Windows the runs use the real profile and refuse to
-start unless MEASURE_CLI_USE_REAL_HOME=1 and the profile holds no .nasiko
-or .claude.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 [synced-from-private]
 
-**File**: `docs/CLI_INSTALL.md` (modified, +5/-2)
+**File**: `ui/pnpm-lock.yaml` (modified, +3/-0)
 ```diff
-@@ -79,16 +79,19 @@ PS> Get-AuthenticodeSignature "$env:LOCALAPPDATA\Programs\nasiko\nasiko.exe"
- 
- ## Resource use
- 
--Each release's memory, CPU and network use on macOS is measured on the binary that ships: `nasiko status`,
-+Each release's memory, CPU and network use on macOS and on Windows is measured on the binary that ships: `nasiko status`,
- `nasiko agents status`, one `nasiko chat` turn, and the background import of a small and a large Claude Code
- history, then a check that nothing is left running. The figures are published with the release as
--`nasiko/cli-resources:<version>`. To measure a build yourself (macOS, `python3`, no network needed):
-+`nasiko/cli-resources:<version>` (macOS) and `nasiko/cli-resources-windows:<version>`. To measure a build
-+yourself (macOS, `python3`, no network needed):
- 
- ```console
- $ scripts/measure-cli.sh "$(command -v nasiko)" > resources.json
- ```
- 
- The method and every field are described in [`scripts/measure-cli/measure.py`](../scripts/measure-cli/measure.py).
-+On Windows the measurement uses the account's real profile folder, so it runs only on a throwaway machine:
-+[`scripts/measure-cli/on_windows.py`](../scripts/measure-cli/on_windows.py) says how and why.
- 
- ## Options
- 
+@@ -569,6 +569,9 @@ importers:
+       msw:
+         specifier: ^2.15.0
+         version: 2.15.0(@types/node@24.19.2)(typescript@6.0.3)
++      sonner:
++        specifier: ^2.0.8
++        version: 2.0.8(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+       vitest:
+         specifier: ^4.1.11
+         version: 4.1.11(@types/node@24.19.2)(@vitest/browser-playwright@4.1.11)(@vitest/coverage-v8@4.1.11)(jsdom@29.1.1(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.2)(typescript@6.0.3))(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 ```
 
-**File**: `scripts/measure-cli.sh` (modified, +2/-0)
+**File**: `ui/shared/testing/package.json` (modified, +1/-0)
 ```diff
-@@ -5,6 +5,8 @@
- # the numbers are the CLI's own and the same on every run. Method and fields: measure-cli/measure.py.
- #
- # Usage: oss/scripts/measure-cli.sh <path/to/nasiko> > resources.json
-+# On Windows (NAS-2029) the same measurement is `python oss/scripts/measure-cli/measure.py <path\to\nasiko.exe>`,
-+# from an elevated shell on a throwaway machine: measure-cli/on_windows.py says why.
- # Needs python3 (no packages). With passwordless sudo (CI's macOS runners) it also records every
- # host the process talks to, from a packet capture filtered to it.
- # Sizes: SMALL="20 10", LARGE="1000 40" (sessions, turns per session); REPEAT=5 runs per command.
+@@ -11,6 +11,7 @@
+     "@testing-library/react": "^16.3.3",
+     "motion": "^13.4.4",
+     "msw": "^2.15.0",
++    "sonner": "^2.0.8",
+     "vitest": "^4.1.11",
+     "zod": "^4.6.5"
+   }
 ```
 
-**File**: `scripts/measure-cli/measure.py` (modified, +54/-151)
+**File**: `ui/shared/testing/src/setup.test.tsx` (added, +22/-0)
 ```diff
-@@ -1,9 +1,10 @@
- #!/usr/bin/env python3
--"""Measures the `nasiko` CLI's memory, CPU and network use on macOS (run by oss/scripts/measure-cli.sh).
-+"""Measures the `nasiko` CLI's memory, CPU and network use on macOS or Windows (run by
-+oss/scripts/measure-cli.sh; on Windows, `python measure.py`).
- 
- Usage: measure.py <nasiko-binary> > resources.json
- 
--Cases (NAS-1835):
-+Cases (NAS-1835, NAS-2029):
-   status          `nasiko status`
-   agents-status   `nasiko agents status`
-   chat            `nasiko chat --new "<question>"`, one turn
-@@ -14,21 +15,22 @@
- `nasiko agents setup` starts the import as a detached `nasiko agents import-worker`; it is run
- directly here (the same code, without the detaching) so its resources are its own.
- 
--Each command runs in a fresh, isolated HOME against a stand-in server on 127.0.0.1 (stub_server.py)
--that answers as the real one does, so the numbers are the CLI's own and repeatable: no other
--machine, account or network state is involved.
-+Each command runs with none of the CLI's state from another run, against a stand-in server on
-+127.0.0.1 (stub_server.py) that answers as the real one does, so the numbers are the CLI's own and
-+repeatable: no other machine, account or network state is involved.
- 
--  memory   peak RSS and peak memory footprint (what Activity Monitor shows as "Memory"), from
--           /usr/bin/time -l; average RSS from sampling `ps` every SAMPLE_S seconds
--  CPU      CPU seconds (user + system) from /usr/bin/time -l; average % = CPU seconds / wall time
--           (for runs of a second or more), peak % = the largest increase in CPU time between two
--           samples (100 % = one core)
-+This file is the cases and the arithmetic. How a process is measured is the platform's, and each
-+platform's file says what its figures are: on_macos.py, on_windows.py.
+@@ -0,0 +1,22 @@
++/**
++ * The shared setup's teardown. Sonner keeps every undismissed toast in a module-level store and replays it to the next
++ * `Toaster` that mounts, so a toast one test leaves on screen would show in the next test of the file, its action
++ * still bound to the previous test's router (the MCP upload toast's Open clicked that one and went nowhere).
++ */
++import { render, screen } from '@testing-library/react'
++import { toast } from 'sonner'
++import { expect, it } from 'vitest'
++import { Toaster } from '@nasiko/ui/primitives/sonner'
 +
-+  memory   peak and average resident memory, and the peak of what the system's own monitor shows
-+  CPU      CPU seconds; average % = CPU seconds / wall time (for runs of a second or more), peak %
-+           = the largest increase in CPU time between two samples (100 % = one core)
-   network  requests and bytes sent and received at the HTTP level (request and response lines,
-            headers and bodies), counted by the stand-in server. TLS to a real server adds a
-            handshake per connection and about 1-2 % per request on top.
--  hosts    every remote address the `nasiko` process exchanged packets with, from a packet capture
--           filtered to the process (tcpdump on pktap; needs root, as on CI's macOS runners).
--           null when it could not be captured.
-+  hosts    every remote address the `nasiko` process connected to, recorded by the system and
-+           filtered to the process (needs root or an elevated shell, as CI's runners have).
-+           null when it could not be recorded.
- 
- Commands that finish in well under a second run REPEAT times; each figure is the median.
- """
-@@ -45,7 +47,6 @@
- import base64
- import hashlib
- import platform
--import re
- from datetime import datetime, timezone
- 
- HERE = os.path.dirname(os.path.abspath(__file__))
-@@ -56,6 +57,13 @@
- IDLE_WATCH_S = int(os.environ.get("IDLE_WATCH_S", "30"))
- PRINCIPAL = "11111111-1111-1111-1111-111111111111"
- 
-+if platform.system() == "Darwin":
-+    import on_macos as host
-+elif platform.system() == "Windows":
-+    import on_windows as host
-+else:
-+    raise SystemExit("measure-cli: this measures macOS and Windows")
++it('leaves a toast on screen when it ends', async () => {
++  render(<Toaster />)
++  toast.success('left over from the last test')
++  expect(await screen.findByText('left over from the last test')).toBeInTheDocument()
++})
 +
- 
- def log(msg):
-     print(f"measure-cli: {msg}", file=sys.stderr, flush=True)
-@@ -67,7 +75,7 @@ def fake_token():
- 
- 
- def make_home(root, name, port):
--    home = os.path.join(root, name)
-+    home = host.fresh_home(root, name)
-     os.makedirs(os.path.join(home, ".nasiko", "integrations"), mode=0o700)
-     url = f"http://127.0.0.1:{port}"
-     with open(os.path.join(home, ".nasiko", "config.json"), "w") as f:
-@@ -81,124 +89,35 @@ def make_home(root, name, port):
-     return home
- 
- 
--def cpu_seconds(ps_time):
--    """`ps -o time=` on macOS: [[dd-]hh:]mm:ss.cc"""
--    days, _, rest = ps_time.strip().rpartition("-")
--    parts = [float(p) for p in rest.split(":")]
--    seconds = sum(p * 60 ** i for i, p in enumerate(reversed(parts)))
--    return seconds + (int(days) * 86400 if days else 0)
--
--
--def parse_time_l(path):
--    out = {}
--    with open(path) as f:
--        lines = f.read().splitlines()
--    first = lines[0].split()
--    out["real"], out["user"], out["sys"] = float(first[0]), float(first[2]), float(first[4])
--    for line in lines[1:]:
--        value, _, label = line.strip().partition("  ")
--        out[label.strip()] = int(value)
--    return out
--
--
--class Capture:
--    """A packet capture of everything the process named `nasiko` sends, when root is available."""
--
--    def __init__(self, workdir):
--        self.ok = subprocess.run(["sudo", "-n", "true"], capture_output=True).returncode == 0
--        self.workdir = workdir
--        self.proc = None
--
--    def start(self, name):
--        i
++it('starts the next test with none', async () => {
++  render(<Toaster />)
++  toast.success('this test’s own toast')
++  expect(await screen.findByText('this test’s own toast')).toBeInTheDocument()
++  expect(screen.queryByText('left over from the last test')).not.toBeInTheDocument()
++})
 ```
 
-**File**: `scripts/measure-cli/on_macos.py` (added, +159/-0)
+**File**: `ui/shared/testing/src/setup.ts` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,159 @@
-+"""The macOS side of measure.py: how one process is measured, captured and looked for afterwards.
-+
-+  memory   peak RSS and peak memory footprint (what Activity Monitor shows as "Memory"), from
-+           /usr/bin/time -l; average RSS from sampling `ps`
-+  CPU      CPU seconds (user + system) from /usr/bin/time -l
-+  hosts    a packet capture filtered to the process (tcpdump on pktap; needs root, as on CI's
-+           macOS runners)
-+"""
-+
-+import os
-+import platform
-+import re
-+import subprocess
-+import time
-+
-+BINARY_NAME = "nasiko"
-+LEFT_RUNNING_KEYS = ("processes", "launchd_jobs", "network_sockets")
-+HOSTS_METHOD = "packet capture filtered to the process (tcpdump on pktap)"
-+MEMORY_NOTE = "Peak memory is the peak resident set size; footprint is what Activity Monitor shows as Memory."
-+
-+
-+def fresh_home(root, name):
-+    """A new, empty HOME for one run: the CLI keeps all its state under $HOME."""
-+    return os.path.join(root, name)
-+
-+
-+def leave_home_clean(root):
-+    pass  # every HOME was under root, which the caller removes
-+
-+
-+def cpu_seconds(ps_time):
-+    """`ps -o time=` on macOS: [[dd-]hh:]mm:ss.cc"""
-+    days, _, rest = ps_time.strip().rpartition("-")
-+    parts = [float(p) for p in rest.split(":")]
-+    seconds = sum(p * 60 ** i for i, p in enumerate(reversed(parts)))
-+    return seconds + (int(days) * 86400 if days else 0)
-+
-+
-+def parse_time_l(path):
-+    out = {}
-+    with open(path) as f:
-+        lines = f.read().splitlines()
-+    first = lines[0].split()
-+    out["real"], out["user"], out["sys"] = float(first[0]), float(first[2]), float(first[4])
-+    for line in lines[1:]:
-+        value, _, label = line.strip().partition("  ")
-+        out[label.strip()] = int(value)
-+    return out
-+
-+
-+class Capture:
-+    """A packet capture of everything the process named `nasiko` sends, when root is available."""
-+
-+    def __init__(self, workdir):
-+        self.ok = subprocess.run(["sudo", "-n", "true"], capture_output=True).returncode == 0
-+        self.workdir = workdir
-+        self.proc = None
-+
-+    def start(self, name):
-+        if not self.ok:
-+            return
-+        self.path = os.path.join(self.workdir, f"{name}.pcapng")
-+        self.proc = subprocess.Popen(["sudo", "-n", "tcpdump", "-i", "pktap,all", "-Q", "proc=nasiko and dir=out",
-+                                      "-U", "-w", self.path], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-+        time.sleep(1.5)  # tcpdump needs a moment before it captures
-+
-+    def stop(self):
-+        if not self.proc:
-+            return None
-+        time.sleep(0.5)
-+        # self.proc is sudo, not tcpdump. A signal sent to sudo's pid alone is not always relayed: sudo
-+        # skips one from the command's own process group, and with use_pty the command sits under a
-+        # monitor process. Signal tcpdump itself, found by the capture file only it writes.
-+        # pkill takes a POSIX extended regex, so escape only what ERE treats as special (re.escape would add `\-`).
-+        path = re.sub(r"([.^$*+?()\[\]{}|\\])", r"\\\1", self.path)
-+        tcpdump = f"^tcpdump .*-w {path}$"
-+        subprocess.run(["sudo", "-n", "pkill", "-INT", "-f", tcpdump])
-+        try:
-+            self.proc.wait(timeout=5)
-+        except subprocess.TimeoutExpired:
-+            # A capture that has seen no packet can sit in a blocking read that SIGINT does not end until
-+            # the next packet arrives. -U wrote every packet as it came, so the file is complete up to here.
-+            subprocess.run(["sudo", "-n", "pkill", "-KILL", "-f", tcpdump])
-+            self.proc.wait(timeout=5)
-+        self.proc = None
-+        # -U flushes the file header with the first packet; killed before any packet, tcpdump leaves an
-+        # empty file. Empty therefore means the process sent nothing, which is a result, not a failure.
-+        if os.path.getsize(self.path) == 0:
-+            return []
-+        read = subprocess.run(["tcpdump", "-n", "-r", self.path], capture_output=True, text=True)
-+        if read.returncode != 0:
-+            read = subprocess.run(["sudo", "-n", "tcpdump", "-n", "-r", self.path], capture_output=True, text=True)
-+        hosts = set()
-+        for line in read.stdout.splitlines():
-+            # "12:00:00.000000 [metadata] IP 127.0.0.1.52344 > 127.0.0.1.8080: Flags ...": the
-+            # destination of every packet the process sent, wherever pktap's metadata puts it.
-+            match = re.search(r"\bIP6? \S+ > (\S+?)\.(\w+):", line)
-+            if match:
-+                hosts.add(f"{match.group(1)}:{match.group(2)}")
-+        if read.returncode != 0 or (not hosts and read.stdout.strip()):
-+            raise SystemExit(f"measure-cli: could not read the packet capture:\n{read.stderr}{read.stdout[:400]}")
-+        return sorted(hosts)
-+
-+    def close(self):
-+        pass
-+
-+
-+def measure_process(binary, args, home, scratch, name, sample_s):
-+    """Runs the binary to its end. Returns its exit code,
-```
-
-**File**: `scripts/measure-cli/on_windows.py` (added, +221/-0)
-```diff
-@@ -0,0 +1,221 @@
-+"""The Windows side of measure.py: how one process is measured, captured and looked for afterwards.
-+
-+  memory   peak working set (Task Manager's "Peak working set") and peak private bytes (its "Commit
-+           size"), read from the process itself when it has ended; average working set from sampling
-+  CPU      CPU seconds (kernel + user) and wall time (creation to exit), from the process's own times
-+  hosts    every connection Windows let the process make or blocked, from the Windows Filtering
-+           Platform's audit events (Security log, 5156 and 5157); needs an elevated shell, as CI's
-+           Windows runners have. Windows has no capture filtered to one process, and polling the
-+           process's sockets would miss a connection shorter than the poll.
-+
-+The CLI finds its home through the user's profile folder, which no environment variable moves, so on
-+Windows the runs use the real one: this refuses to start unless MEASURE_CLI_USE_REAL_HOME=1 says the
-+machine is a throwaway, or if the profile already holds `.nasiko` or `.claude`.
-+"""
-+
-+import ctypes
-+import json
-+import os
-+import platform
-+import shutil
-+import subprocess
-+import time
-+import xml.etree.ElementTree as ET
-+from ctypes import wintypes
-+from datetime import datetime, timezone
-+
-+BINARY_NAME = "nasiko.exe"
-+LEFT_RUNNING_KEYS = ("processes", "startup_entries", "network_sockets")
-+HOSTS_METHOD = "Windows Filtering Platform connection audit (Security events 5156 and 5157) for the process"
-+MEMORY_NOTE = "Peak memory is the peak working set; footprint is the peak private bytes (Task Manager's Commit size)."
-+STATE_DIRS = (".nasiko", ".claude")
-+CONNECTION_AUDIT = "{0CCE9226-69AE-11D9-BED3-505054503030}"  # the "Filtering Platform Connection" subcategory
-+OUTBOUND = "%%14593"
-+RUN_KEYS = (r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
-+            r"HKLM\Software\Microsoft\Windows\CurrentVersion\Run")
-+
-+
-+class FILETIME(ctypes.Structure):
-+    _fields_ = [("low", wintypes.DWORD), ("high", wintypes.DWORD)]
-+
-+    def seconds(self):
-+        return ((self.high << 32) | self.low) / 1e7  # 100 ns units
-+
-+
-+class PROCESS_MEMORY_COUNTERS(ctypes.Structure):
-+    _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD),
-+                ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
-+                ("QuotaPeakPagedPoolUsage", ctypes.c_size_t), ("QuotaPagedPoolUsage", ctypes.c_size_t),
-+                ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t), ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
-+                ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t)]
-+
-+
-+def _winapi():
-+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
-+    psapi = ctypes.WinDLL("psapi", use_last_error=True)
-+    times = ctypes.POINTER(FILETIME)
-+    kernel32.GetProcessTimes.argtypes = [wintypes.HANDLE, times, times, times, times]
-+    kernel32.GetProcessTimes.restype = wintypes.BOOL
-+    psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(PROCESS_MEMORY_COUNTERS), wintypes.DWORD]
-+    psapi.GetProcessMemoryInfo.restype = wintypes.BOOL
-+    return kernel32, psapi
-+
-+
-+def process_times(kernel32, handle):
-+    """(creation, exit, CPU) in seconds; exit is 0 while the process runs."""
-+    creation, ended, kernel, user = FILETIME(), FILETIME(), FILETIME(), FILETIME()
-+    if not kernel32.GetProcessTimes(handle, ctypes.byref(creation), ctypes.byref(ended), ctypes.byref(kernel),
-+                                    ctypes.byref(user)):
-+        raise ctypes.WinError(ctypes.get_last_error())
-+    return creation.seconds(), ended.seconds(), kernel.seconds() + user.seconds()
-+
-+
-+def process_memory(psapi, handle):
-+    counters = PROCESS_MEMORY_COUNTERS()
-+    counters.cb = ctypes.sizeof(counters)
-+    if not psapi.GetProcessMemoryInfo(handle, ctypes.byref(counters), counters.cb):
-+        raise ctypes.WinError(ctypes.get_last_error())
-+    return counters
-+
-+
-+def _remove(path):
-+    for attempt in range(20):  # a file the process only just closed can stay locked for a moment
-+        try:
-+            shutil.rmtree(path)
-+            return
-+        except FileNotFoundError:
-+            return
-+        except OSError:
-+            if attempt == 19:
-+                raise
-+            time.sleep(0.25)
-+
-+
-+def fresh_home(root, name):
-+    """The user's real profile with the CLI's state removed (see the module's note on why not a new one)."""
-+    home = os.path.expanduser("~")
-+    marker = os.path.join(root, "home-in-use")
-+    if not os.path.exists(marker):
-+        if os.environ.get("MEASURE_CLI_USE_REAL_HOME") != "1":
-+            raise SystemExit("measure-cli: on Windows the runs use this account's real profile and remove "
-+                             f"{' and '.join(STATE_DIRS)} from it. Set MEASURE_CLI_USE_REAL_HOME=1 on a throwaway "
-+                             "machine only.")
-+        kept = [d for d in STATE_DIRS if os.
+@@ -2,6 +2,7 @@ import '@testing-library/jest-dom/vitest'
+ import { cleanup, configure } from '@testing-library/react'
+ import { MotionGlobalConfig } from 'motion/react'
+ import { setupServer } from 'msw/node'
++import { toast } from 'sonner'
+ import { afterAll, afterEach, beforeAll, beforeEach, vi } from 'vitest'
+ import { allHandlers, resetAgentsMock } from '@nasiko/mocks/handlers'
+ import { editionHandlers } from '@edition/mocks'
+@@ -160,6 +161,9 @@ export function recordRequestBodies() {
+ beforeAll(() => server.listen({ onUnhandledRequest: 'error' }))
+ afterEach(async () => {
+   cleanup()
++  // Sonner keeps undismissed toasts in a module-level store and replays them to the next Toaster, actions still bound
++  // to this test's router: the next test would see them, and could click one (setup.test.tsx).
++  toast.dismiss()
+   // After unmount: a rendered app's queries are cancelled and dropped before the environment can be torn down.
+   await clearQueryClients()
+   server.resetHandlers()
 ```
 
 ---
 
-### Incident Patch 2: `6166f150` (2026-12-10)
-**Commit Message**: fix(cli): measure-cli reads an empty capture as no traffic (NAS-2021)
+### Incident Patch 2: `597661fa` (2026-12-11)
+**Commit Message**: fix(dispatch): finish a durable agent's chat turn across a pod restart
 
-The second dry run got past status but failed on agents status: that
-command sends nothing, so tcpdump sat in a blocking read, SIGINT did not
-end it, and the kill left an empty file that tcpdump -r cannot parse.
-With -U the header is flushed with the first packet, so an empty file
-means no packets: report no hosts. SIGINT now gets 5 s, not 10.
-[synced-from-private]
+The remaining platform gaps from the brief-graph-diagrid pod-kill runs (free plane, 2026-12-10), where Catalyst
+resumed every interrupted run on the new pod but the chat did not always get the reply:
 
-**File**: `scripts/measure-cli/measure.py` (modified, +11/-2)
+- A message sent while the agent's pod was being replaced failed at once with 503 (bug D). Resolving a durable
+  agent (state_mode = 'durable') whose workload is not up yet, or has no address yet, now waits for it, up to
+  the wake budget (AGENT_STARTUP_BUDGET_SECS held under AGENT_CALL_TIMEOUT_SECS), then waits until it answers its
+  card at its own address, as a wake does (agent_resolver::resolve_through_restart). Direct dispatch, the agent
+  proxy and the leaf resolver (MAF steps, HITL resumes, routed legs) all use it. A direct dispatch whose
+  connection could not be opened (the address of a pod killed a moment ago) is sent again once the agent is
+  back: nothing was delivered. The agent client gets a 10 s connect timeout, so a vanished pod address fails
+  fast instead of holding the connect.
+- A reply cut before it named its task could not be recovered (open item 3). The relay now looks up the agent's
+  newes
+
+**File**: `docs/A2A_PROTOCOL.md` (modified, +25/-1)
 ```diff
-@@ -129,12 +129,17 @@ def stop(self):
-         tcpdump = f"^tcpdump .*-w {path}$"
-         subprocess.run(["sudo", "-n", "pkill", "-INT", "-f", tcpdump])
-         try:
--            self.proc.wait(timeout=10)
-+            self.proc.wait(timeout=5)
-         except subprocess.TimeoutExpired:
--            # -U wrote every packet as it came, so the file is complete up to here.
-+            # A capture that has seen no packet can sit in a blocking read that SIGINT does not end until
-+            # the next packet arrives. -U wrote every packet as it came, so the file is complete up to here.
-             subprocess.run(["sudo", "-n", "pkill", "-KILL", "-f", tcpdump])
-             self.proc.wait(timeout=5)
-         self.proc = None
-+        # -U flushes the file header with the first packet; killed before any packet, tcpdump leaves an
-+        # empty file. Empty therefore means the process sent nothing, which is a result, not a failure.
-+        if os.path.getsize(self.path) == 0:
-+            return []
-         read = subprocess.run(["tcpdump", "-n", "-r", self.path], capture_output=True, text=True)
-         if read.returncode != 0:
-             read = subprocess.run(["sudo", "-n", "tcpdump", "-n", "-r", self.path], capture_output=True, text=True)
-@@ -175,6 +180,10 @@ def run_once(binary, args, home, server_log, capture, name):
-     t = parse_time_l(timing)
-     with open(server_log) as f:
-         exchanges = [json.loads(line) for line in f.readlines()[before:]]
-+    if hosts == [] and exchanges:
-+        # The stand-in server saw requests, so the capture should have too: an empty one is a broken capture.
-+        raise SystemExit(f"measure-cli: `nasiko {' '.join(args)}` made {len(exchanges)} requests, but the packet "
-+                         "capture is empty")
-     peaks = [(c2 - c1) / (t2 - t1) * 100 for (t1, _, c1), (t2, _, c2) in zip(samples, samples[1:]) if t2 > t1]
-     cpu = t["user"] + t["sys"]
-     by_endpoint = {}
+@@ -152,7 +152,31 @@ server of its own, so the platform answers `tasks/get`, `tasks/cancel` and `task
+ it from the session row (`server/src/sessions/tasks.rs`). A task is a turn; only the live turn and
+ the session's most recent finished turn are known, and any other id is `TaskNotFound` (`-32001`).
+ 
+-`GetTask`, `ListTasks`, `CancelTask` are supported by the `a2a-server` framework (via `InMemoryTaskStore`) but not actively called by the orchestrator — it always streams.
++`ListTasks` and `CancelTask` are supported by the `a2a-server` framework (via `InMemoryTaskStore`) but not called by the platform — it always streams. `GetTask` is called only to recover a durable agent's reply, below.
++
++**Recovering a reply cut by a restart.** An agent that keeps its tasks in the platform's task store
++(`state_mode = 'durable'`, set when it registers a task store) and declares the extension
++`urn:nasiko:a2a:resumable-tasks:v1` on its card promises that a replacement process finishes a task
++the previous one was answering, and answers `GetTask` with it. For such an agent the platform:
++
++- **recovers a cut reply.** When the streamed reply ends while its task is still open, by a broken
++  connection or a clean close, the relay polls `GetTask` for that task, re-resolving the agent's
++  address before every poll, and relays the settled task as the turn's reply. A timeout counts as a
++  lost connection unless the turn's own deadline has passed, since a pod that is killed outright is
++  noticed through unanswered TCP keepalives long before then. If the reply was cut before it named
++  a task, the agent's newest unfinished task on the conversation, stored since the request was sent,
++  is used. The flow stays `running` while the relay waits, so the resumed agent's model and MCP
++  calls are accepted. Recovery waits at most 3 minutes, never past the turn's own deadline. It
++  applies to direct chat (`server/src/router/durable_recovery.rs`), the answer to a question
++  (`server/src/hitl/mod.rs`), routed turns (`server/src/router/routed_recovery.rs`) and MAF steps
++  (`hitl/src/task_recovery.rs`).
++- **waits out a restart** (being durable is enough for this one). A message for the agent while its workload is coming back (not running
++  yet, or no address) is held until it is back, for up to `AGENT_STARTUP_BUDGET_SECS`, rather than
++  refused with `503`. A message whose connection could not be opened, to the address of a pod that
++  was just killed, is sent again once the agent is back (`server/src/agent_resolver.rs`, `resolve_through_restart`).
++- **collects a reply after the turn failed.** `POST /api/chat/sessions/{id}/collect`, which the
++  chat's "Refresh status" calls, asks the agent for its open task on the conversation and writes the
++  settled reply over the direct chat's failed turn (`server/src/chat/collect.rs`).
+ 
+ ---
+ 
+```
+
+**File**: `server/src/agent_client.rs` (modified, +6/-0)
+```diff
+@@ -8,6 +8,11 @@ use std::time::Duration;
+ use nasiko_mcp_gateway::net::is_blocked_ip;
+ use reqwest::dns::{Addrs, Name, Resolve, Resolving};
+ 
++/// How long opening a connection to an agent may take. A pod killed a moment ago can still be the
++/// address resolved for it, and a vanished address can hold a connect for minutes; an agent that
++/// answers takes milliseconds, so failing fast here lets the caller resolve again.
++const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
++
+ /// Builds the client for server-to-agent calls.
+ ///
+ /// It keeps no idle connections: each request opens its own connection, so a load
+@@ -37,6 +42,7 @@ use reqwest::dns::{Addrs, Name, Resolve, Resolving};
+ pub fn build(timeout: Duration, allow_private: bool) -> reqwest::Client {
+     let builder = reqwest::Client::builder()
+         .pool_max_idle_per_host(0)
++        .connect_timeout(CONNECT_TIMEOUT)
+         .timeout(timeout)
+         .redirect(reqwest::redirect::Policy::none());
+     let builder = if allow_private {
+```
+
+**File**: `server/src/agent_proxy.rs` (modified, +4/-2)
+```diff
+@@ -10,7 +10,9 @@ use nasiko_flow::{FlowContext, TRACEPARENT_HEADER};
+ use nasiko_orchestrator::{ContextTiers, context_selection};
+ use uuid::Uuid;
+ 
+-use crate::agent_resolver::{Caller, ResolvedTarget, ensure_routable, load_agent, resolve_loaded};
++use crate::agent_resolver::{
++    Caller, ResolvedTarget, ensure_routable, load_agent, resolve_through_restart,
++};
+ use crate::agent_wake::AgentWake;
+ use crate::auth::Claims;
+ use crate::sessions::admission::refuse_turn;
+@@ -269,7 +271,7 @@ pub async fn agent_proxy(
+         let caller = Caller {
+             flow_id: Some(flow_ctx.flow_id.clone()),
+         };
+-        let resolved = match resolve_loaded(&state, &agent, &caller).await {
++        let resolved = match resolve_through_restart(&state, &agent, &caller).await {
+             Ok(resolved) => resolved,
+             Err(e) => {
+                 tracing::error!(error = %e, %agent_id, "agent proxy: target resolution failed");
+```
+
+**File**: `server/src/agent_resolver.rs` (modified, +129/-1)
+```diff
+@@ -213,6 +213,104 @@ pub async fn resolve_loaded(
+     resolve(state, row, caller).await
+ }
+ 
++/// How often [`resolve_through_restart`] looks again while a durable agent's workload comes back.
++const RESTART_POLL: std::time::Duration = std::time::Duration::from_secs(1);
++
++/// [`resolve_loaded`] that waits out a durable agent's restart. Such an agent keeps its tasks in
++/// the platform's task store and finishes them on its replacement pod, so a message sent while
++/// that pod starts (about 17 s on Kubernetes) is held until the agent is back, up to the wake
++/// budget ([`nasiko_config::Config::agent_wake_budget_secs`]), rather than refused at once. Any
++/// other agent, and any refusal a restart does not clear ([`restart_may_clear`]), is answered as
++/// [`resolve_loaded`] answers it.
++pub async fn resolve_through_restart(
++    state: &AppState,
++    row: &AgentRow,
++    caller: &Caller,
++) -> Result<ResolvedTarget, ResolveError> {
++    let first = resolve_loaded(state, row, caller).await;
++    let Err(error) = &first else {
++        return first;
++    };
++    if !restart_may_clear(error) || !keeps_tasks_durably(state, row.id).await {
++        return first;
++    }
++    let budget = std::time::Duration::from_secs(state.config.agent_wake_budget_secs());
++    let deadline = tokio::time::Instant::now() + budget;
++    tracing::info!(
++        agent_id = %row.id, %error, budget_secs = budget.as_secs(),
++        "agent resolver: a durable agent's workload is not up; waiting for it to restart"
++    );
++    loop {
++        tokio::time::sleep(RESTART_POLL).await;
++        let current = load_agent(state, row.id).await?;
++        match resolve_loaded(state, &current, caller).await {
++            Err(error) if restart_may_clear(&error) && tokio::time::Instant::now() < deadline => {}
++            Err(error) => {
++                tracing::warn!(agent_id = %row.id, %error, "agent resolver: the durable agent did not come back in time");
++                return Err(error);
++            }
++            resolved => {
++                let answering = wait_answering(state, row.id, deadline).await;
++                tracing::info!(agent_id = %row.id, answering, "agent resolver: the durable agent is back");
++                return resolved;
++            }
++        }
++    }
++}
++
++/// Waits, until `deadline`, for a workload that has an address again to answer at it: the runtime
++/// can report an address before the agent listens (Docker maps the port when the container starts;
++/// a Python agent then spends seconds importing). Probes the runtime's own `endpoint()`, never the
++/// forwarding address, which can be a proxy that answers whether or not the agent is up.
++async fn wait_answering(state: &AppState, agent_id: Uuid, deadline: tokio::time::Instant) -> bool {
++    let container_id = ContainerId::from_uuid(agent_id);
++    loop {
++        if let Ok(address) = state.runtime.endpoint(&container_id).await
++            && crate::agents::utils::answers_http(&state.agent_client, &address).await
++        {
++            return true;
++        }
++        if tokio::time::Instant::now() >= deadline {
++            return false;
++        }
++        tokio::time::sleep(ANSWER_POLL).await;
++    }
++}
++
++/// Waits, up to the wake budget, for the agent to answer at its own address: after a send to a
++/// durable agent could not connect, the runtime can still hold the killed pod's address for a
++/// moment, so resolving again at once would find it again.
++pub async fn wait_until_answering(state: &AppState, agent_id: Uuid) -> bool {
++    let budget = std::time::Duration::from_secs(state.config.agent_wake_budget_secs());
++    wait_answering(state, agent_id, tokio::time::Instant::now() + budget).await
++}
++
++/// How often [`wait_answering`] probes a restarted agent.
++const ANSWER_POLL: std::time::Duration = std::time::Duration::from_millis(500);
++
++/// Whether a refusal can clear on its own while an agent's workload restarts: the workload is not
++/// up yet (any state but a failed image or configuration, which a restart does not fix), or the
++/// runtime has no address for it yet.
++fn restart_may_clear(error: &ResolveError) -> bool {
++    match error {
++        ResolveError::WorkloadDown(state) => state != &format!("{:?}", RuntimeState::Failed),
++        ResolveError::NoEndpoint(_) => true,
++        _ => false,
++    }
++}
++
++/// Whether the agent keeps its tasks in the platform's task store (`state_mode = 'durable'`), so
++/// a replacement workload carries on where the last one stopped. Any error counts as no.
++pub async fn keeps_tasks_durably(state: &AppState, agent_id: Uuid) -> bool {
++    sqlx::query_scalar::<_, bool>("SELECT state_mode = 'durable' FROM agents WHERE id = $1")
++        .bind(agent_id)
++        .fetch_optional(&state.db)
++        .await
++        .ok()
++        .flatten()
++        .unwrap_or(false)
++}
++
+ /// The path appended to an agent's base address: its card's `transport_path`, with a root mount
+ /// as the empty string (a bare `/` 
+```
+
+**File**: `server/src/chat/collect.rs` (added, +163/-0)
+```diff
+@@ -0,0 +1,163 @@
++//! Collecting a durable agent's reply to a direct-chat turn that failed.
++//!
++//! A turn fails when its reply stream is cut and the live recovery
++//! (`router::durable_recovery`) does not settle it: the relay was dropped (the tab closed, the
++//! server restarted) or gave up before the agent finished. A durable agent finishes the task on
++//! its replacement pod anyway, so the person's "Refresh status" asks the agent for it with
++//! `GetTask` and, once it has settled, writes its reply over the failed turn's row.
++
++use axum::{
++    Json,
++    extract::{Path, State},
++    http::StatusCode,
++    response::{IntoResponse, Response},
++};
++use serde_json::json;
++use uuid::Uuid;
++
++use crate::auth::Claims;
++use crate::router::durable_recovery::{await_task, can_resume, current_hop, stored_open_task};
++use crate::state::AppState;
++
++/// How long a collect waits for the task to settle. Above a resumable agent's own wait inside
++/// `GetTask` (60 s for the Diagrid agents), so one long poll is enough; a task still running past
++/// it is reported as not collected, and a later refresh asks again.
++const COLLECT_WAIT: std::time::Duration = std::time::Duration::from_secs(75);
++
++/// Why nothing was collected, for the client to switch on.
++enum NotCollected {
++    /// The last turn did not fail, so there is nothing to replace.
++    NoFailedTurn,
++    /// The chat's agent cannot resume a task (not durable, or no resumable-tasks extension).
++    NotResumable,
++    /// The agent has no unfinished task on this conversation.
++    NoOpenTask,
++    /// The task did not settle within [`COLLECT_WAIT`], or the agent could not be asked.
++    NotSettled,
++    /// The task settled with no reply text (failed, canceled, or empty).
++    NoReply,
++}
++
++impl NotCollected {
++    fn code(&self) -> &'static str {
++        match self {
++            Self::NoFailedTurn => "no_failed_turn",
++            Self::NotResumable => "not_resumable",
++            Self::NoOpenTask => "no_open_task",
++            Self::NotSettled => "not_settled",
++            Self::NoReply => "no_reply",
++        }
++    }
++}
++
++/// `POST /api/chat/sessions/{session_id}/collect`: the owner's direct chat only (`404`
++/// otherwise). Answers `{"collected": true, "state": …}` once the failed turn's row holds the
++/// agent's reply, else `{"collected": false, "reason": …}`.
++pub(super) async fn collect_reply(
++    State(state): State<AppState>,
++    claims: Claims,
++    Path(session_id): Path<String>,
++) -> Response {
++    let user_id = match claims.user_uuid() {
++        Ok(id) => id,
++        Err(e) => return e.into_response(),
++    };
++    let agent_id = match sqlx::query_scalar::<_, Option<Uuid>>(
++        "SELECT agent_id FROM chat_sessions \
++         WHERE session_id = $1 AND user_id = $2 AND session_type = 'direct_chat'",
++    )
++    .bind(&session_id)
++    .bind(user_id)
++    .fetch_optional(&state.db)
++    .await
++    {
++        Ok(Some(Some(agent_id))) => agent_id,
++        Ok(_) => return StatusCode::NOT_FOUND.into_response(),
++        Err(e) => {
++            tracing::error!(error = %e, "chat collect: loading the session failed");
++            return StatusCode::INTERNAL_SERVER_ERROR.into_response();
++        }
++    };
++    match collect(&state, agent_id, &session_id).await {
++        Ok(task_state) => Json(json!({ "collected": true, "state": task_state })).into_response(),
++        Err(reason) => Json(json!({ "collected": false, "reason": reason.code() })).into_response(),
++    }
++}
++
++async fn collect(
++    state: &AppState,
++    agent_id: Uuid,
++    session_id: &str,
++) -> Result<String, NotCollected> {
++    let failed_row = failed_turn_row(state, session_id)
++        .await
++        .ok_or(NotCollected::NoFailedTurn)?;
++    if !can_resume(&state.db, agent_id).await {
++        return Err(NotCollected::NotResumable);
++    }
++    // A direct chat's contextId is its session id.
++    let task_id = stored_open_task(&state.db, agent_id, session_id, None)
++        .await
++        .ok()
++        .flatten()
++        .ok_or(NotCollected::NoOpenTask)?;
++
++    let flow_ctx = nasiko_flow::FlowContext::new_root();
++    let traceparent = crate::telemetry::traceparent_for(&flow_ctx);
++    let next_hop = || current_hop(state, agent_id, &flow_ctx.flow_id, &traceparent);
++    let deadline = tokio::time::Instant::now() + COLLECT_WAIT;
++    let task = await_task(&state.agent_client, next_hop, &task_id, deadline)
++        .await
++        .ok_or(NotCollected::NotSettled)?;
++
++    let task_state = nasiko_types::a2a::task_status_of(&task)
++        .map(|(_, state)| state)
++        .unwrap_or_default();
++    if !matches!(task_state.as_str(), "completed" | "input-required") {
++        return Err(NotCollected::NoReply);
++    }
++    let text = crate::agent_proxy::task_reply_text(&task).ok_or(NotCollected::NoReply)?;
++    crate::agents::open_tasks::note_response(&state.db, agent_id, &json!({ "result": task })).await;
++    let written = sqlx::query(
++        "UPDATE chat
+```
+
+**File**: `server/src/chat/mod.rs` (modified, +1/-0)
+```diff
+@@ -1,6 +1,7 @@
+ pub mod attachment_policy;
+ pub mod attachment_store;
+ mod cold;
++mod collect;
+ pub mod discovered_turns;
+ pub(crate) mod external_turn;
+ pub(crate) mod models;
+```
+
+**File**: `server/src/chat/routes.rs` (modified, +4/-0)
+```diff
+@@ -39,6 +39,10 @@ pub fn router() -> Router<AppState> {
+             "/chat/sessions/{session_id}/messages",
+             get(list_messages).post(send_message),
+         )
++        .route(
++            "/chat/sessions/{session_id}/collect",
++            axum::routing::post(super::collect::collect_reply),
++        )
+         .route(
+             "/chat/sessions/{session_id}/external-turns",
+             axum::routing::post(save_external_turn),
+```
+
+**File**: `server/src/hitl/mod.rs` (modified, +2/-1)
+```diff
+@@ -571,7 +571,8 @@ async fn deliver(state: AppState, row: HitlRequest) {
+             crate::telemetry::traceparent_for(&flow_ctx),
+             tokio::time::Instant::now()
+                 + Duration::from_secs(AGENT_RESUME_REQUEST_TIMEOUT_SECS as u64),
+-        );
++        )
++        .with_context(&context_id, chrono::Utc::now());
+         let attempt = post_resume(
+             &build_req,
+             &req_body,
 ```
 
 ---
 
-### Incident Patch 3: `bffde342` (2026-12-09)
-**Commit Message**: fix(cli): measure-cli stops tcpdump itself, not the sudo around it (NAS-2021)
+### Incident Patch 3: `7440f7c6` (2026-12-11)
+**Commit Message**: test(ui): drop the removed T timeout from the private network probe test (NAS-2017)
 
-The first CLI release dry run failed in Measure on macOS: capture.stop()
-sent SIGINT to sudo's pid and waited, and tcpdump never exited
-(TimeoutExpired after 10 s). sudo does not relay a signal sent from the
-command's own process group, and under use_pty the command sits behind a
-monitor process. pkill now signals the tcpdump that writes this capture's
-file, and kills it if it has not stopped in 10 s; -U already wrote every
-packet.
+development removed CatalogPage.test.tsx's own 8 s timeout (a0f91ccf8), and
+the merge left this new test still passing it.
+
+Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
 [synced-from-private]
 
-**File**: `scripts/measure-cli/measure.py` (modified, +13/-2)
+**File**: `ui/shared/features/src/mcp/CatalogPage.test.tsx` (modified, +92/-28)
 ```diff
-@@ -121,8 +121,19 @@ def stop(self):
-         if not self.proc:
-             return None
-         time.sleep(0.5)
--        subprocess.run(["sudo", "-n", "kill", "-INT", str(self.proc.pid)])
--        self.proc.wait(timeout=10)
-+        # self.proc is sudo, not tcpdump. A signal sent to sudo's pid alone is not always relayed: sudo
-+        # skips one from the command's own process group, and with use_pty the command sits under a
-+        # monitor process. Signal tcpdump itself, found by the capture file only it writes.
-+        # pkill takes a POSIX extended regex, so escape only what ERE treats as special (re.escape would add `\-`).
-+        path = re.sub(r"([.^$*+?()\[\]{}|\\])", r"\\\1", self.path)
-+        tcpdump = f"^tcpdump .*-w {path}$"
-+        subprocess.run(["sudo", "-n", "pkill", "-INT", "-f", tcpdump])
-+        try:
-+            self.proc.wait(timeout=10)
-+        except subprocess.TimeoutExpired:
-+            # -U wrote every packet as it came, so the file is complete up to here.
-+            subprocess.run(["sudo", "-n", "pkill", "-KILL", "-f", tcpdump])
-+            self.proc.wait(timeout=5)
-         self.proc = None
-         read = subprocess.run(["tcpdump", "-n", "-r", self.path], capture_output=True, text=True)
-         if read.returncode != 0:
+@@ -10,18 +10,16 @@ import { copy } from './copy'
+ 
+ setupPinnedSeed()
+ afterEach(() => configureMocks({ seed, now, loggedIn: true, variant: null, superuser: null }))
+-
+-const T = { timeout: 8000 }
+ /** A catalog card, found by its title. */
+ const card = async (label: string) =>
+-  (await screen.findByText(label, { selector: 'a, span.font-medium' }, T)).closest(
++  (await screen.findByText(label, { selector: 'a, span.font-medium' })).closest(
+     '[data-slot="card"]',
+   ) as HTMLElement
+ 
+ describe('MCP catalog (plans/feat-mcp.md §2)', () => {
+   it('lists custom servers and toolkits with counts, and filters by scope, tab and search', async () => {
+     renderApp('/mcp')
+-    expect(await screen.findByRole('link', { name: 'Docs search' }, T)).toHaveAttribute(
++    expect(await screen.findByRole('link', { name: 'Docs search' })).toHaveAttribute(
+       'href',
+       expect.stringMatching(/^\/mcp\/5eed000e-/),
+     )
+@@ -89,10 +87,53 @@ describe('MCP catalog (plans/feat-mcp.md §2)', () => {
+     await source(copy.views.yours)
+     await waitFor(() => expect(screen.queryByText('Linear External')).toBeNull())
+     await source(copy.views.external)
+-    expect(await screen.findByText('Linear External', {}, T)).toBeInTheDocument()
++    expect(await screen.findByText('Linear External')).toBeInTheDocument()
+     expect(screen.queryByText('Gmail')).toBeNull()
+   })
+ 
++  it('tags a server on the private network, and only that one', async () => {
++    const row = (over: Record<string, unknown>) => ({
++      is_active: true,
++      is_owner: true,
++      tool_count: 1,
++      is_connected: false,
++      auth_type: 'none',
++      source_kind: 'external_url',
++      build_status: null,
++      ...over,
++    })
++    server.use(
++      http.get('/api/mcp/connectors', () =>
++        HttpResponse.json({
++          data: {
++            created_by_you: [
++              row({
++                connector_id: '5eed000e-0000-4000-8000-0000000000c1',
++                name: 'billing',
++                display_name: 'Internal billing',
++                private_network: true,
++              }),
++              row({
++                connector_id: '5eed000e-0000-4000-8000-0000000000c2',
++                name: 'weather',
++                display_name: 'Public weather',
++                private_network: false,
++              }),
++            ],
++            shared_with_you: [],
++            total: 2,
++          },
++          status_code: 200,
++          message: 'ok',
++        }),
++      ),
++    )
++    renderApp('/mcp')
++    const billing = within(await card('Internal billing')).getByText(copy.privateNetwork)
++    expect(billing).toHaveAttribute('title', copy.privateNetworkHint)
++    expect(within(await card('Public weather')).queryByText(copy.privateNetwork)).toBeNull()
++  })
++
+   it('shows build states on upload cards, with no Connect control', async () => {
+     renderApp('/mcp')
+     const building = await card('CRM sync')
+@@ -109,18 +150,16 @@ describe('MCP catalog (plans/feat-mcp.md §2)', () => {
+     await userEvent.click(
+       within(wiki).getByRole('button', { name: copy.connectNamed('Wiki reader') }),
+     )
+-    expect(await screen.findByText(copy.connectedToast('Wiki reader'), {}, T)).toBeInTheDocument()
+-    const off = await within(wiki).findByRole(
+-      'button',
+-      { name: copy.disconnectNamed('Wiki reader') },
+-      T,
+-    )
++    expect(await screen.findByText(copy.connectedToast('Wiki reader'))).toBeInTheDocument()
++    const off = await within(wiki).findByRole('button', {
++      name: copy.disconnectNamed('Wiki reader'),
++    })
+     await userEvent.click(off)
+     const dialog = await screen.findByRole('alertdialog')
+     expect(within(dialog).getByText(copy.disconnectBody)).toBeInTheDocument()
+     await userEvent.click(within(dialog).getByRole('button', { name: copy.disconnect }))
+     expect(
+-      await within(wiki).findByRole('button', { name: copy.connectNamed('Wiki reader') }, T),
++      await within(wiki).findByRole('button', { name: copy.connectNamed('Wiki reader') }),
+     ).toBeInTheDocument()
+   })
+ 
+@@ -136,9 +175,7 @@ describe('MCP catalog (plans/feat-mcp.md §2)', () => {
+     expect(await within(dialog).findByText(copy.required)).toBeInTheDocument()
+     await userEvent.type(within(dialog).getByLabelText(copy.keyLabel), 'sk-ledger')
+     await userEvent.click(within(dialog).getByRole('button', { name: copy.connect }))
+-    expect(
+-      await screen.findByText(copy.connectedToast('Finance ledger'), {}, T),
+-    ).toBeInTheDocument()
++    expect(await screen.findByText(copy.connectedToast('Finance ledger'))).toBeInTheDocument()
+     await bodies.flush()
+     expect(bodies.requests.find((r) => r.url.pathname === '/api/mcp/connect')?.body).toEqual({
+       connector_id: expect.stringMatching(/^5eed000e-/),
+@@ -162,22 +199,22 @@ describe('MCP catalog (plans/feat-mcp.md §2)', () => {
+     )
+     popup.closed = true
+     expect(
+-      await within(gmail).findByRole('button', { name: copy.disconn
 ```
 
 #### Recent Merged Pull Requests:
@@ -2794,36 +2910,33 @@ packet.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): measure memory, CPU and network use on Windows for each release (NAS-2029)
+## X. test(ui): dismiss every toast after each test
 
 **RULE**:
-When implementing operations in `docs/CLI_INSTALL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Nasiko-Labs/nasiko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ui/pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Nasiko-Labs/nasiko. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2ae73a3a`: cli): measure memory, CPU and network use on Windows for each release (NAS-2029). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `efcb62d1`: test(ui): dismiss every toast after each test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/CLI_INSTALL.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/pnpm-lock.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Each release's memory, CPU and network use on macOS and on Windows is measured on the binary that ships: `nasiko status`,
-`nasiko/cli-resources:<version>` (macOS) and `nasiko/cli-resources-windows:<version>`. To measure a build
-yourself (macOS, `python3`, no network needed):
-On Windows the measurement uses the account's real profile folder, so it runs only on a throwaway machine:
-[`scripts/measure-cli/on_windows.py`](../scripts/measure-cli/on_windows.py) says how and why.
+      sonner:
+        specifier: ^2.0.8
+        version: 2.0.8(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Each release's memory, CPU and network use on macOS is measured on the binary that ships: `nasiko status`,
-`nasiko/cli-resources:<version>`. To measure a build yourself (macOS, `python3`, no network needed):
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ae73a3a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `efcb62d1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

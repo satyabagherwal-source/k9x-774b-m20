@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T21:28:55.346Z",
+  "last_updated": "2026-12-11T21:44:41.305Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -875,14 +875,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cloudflare-clef-flash",
-      "content_hash": "7e8778dc5f9ca10a5774b97de57b3e2bdabb464c5f627341618c267e445a64f4",
-      "verified_at": "2026-12-10T06:51:02.754Z",
+      "content_hash": "d20b54fd155f33426894a0cacdb3c5e9ae42dd814baafa6e34eaa69ed4c011a9",
+      "verified_at": "2026-12-11T21:44:22.854Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T06:51:02.754Z"
+      "last_updated": "2026-12-11T21:44:22.854Z"
     },
     "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": {
       "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "27b41b4bee635d2a13db9e35f624f41ccc1cf17ad61f6006dc65a16f9aa3f93f",
-      "verified_at": "2026-12-11T06:41:48.824Z",
+      "content_hash": "f77df6015def92d358bdf541c328c2f05cdb3541aad889ead5127fdb635875ff",
+      "verified_at": "2026-12-11T21:44:41.304Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T06:41:48.824Z"
+      "last_updated": "2026-12-11T21:44:41.304Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",
@@ -6501,14 +6501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-amplify-amplify-js",
-      "content_hash": "2e0e6e7a5003756ad6428d2d2547cb9fe9c6eb781ca701b849bd786cd1d154d4",
-      "verified_at": "2026-12-09T19:35:16.166Z",
+      "content_hash": "26170b6334f9b42dab71a4f59b374de004ce927885544b1f654d2c23537b5c3d",
+      "verified_at": "2026-12-11T21:44:30.272Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T19:35:16.166Z"
+      "last_updated": "2026-12-11T21:44:30.272Z"
     },
     "go-eagle/eagle": {
       "repository": "go-eagle/eagle",
@@ -6561,14 +6561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nasiko-labs-nasiko",
-      "content_hash": "3aa06e8de6979bf956275c291066ea1286dea3e729f28d4280e6091664369246",
-      "verified_at": "2026-12-11T10:14:53.337Z",
+      "content_hash": "5902850b9ec823ff9a96f5f0df5c5d09da3ad7adde437c8ab1f3d2774a5f5d3a",
+      "verified_at": "2026-12-11T21:44:25.732Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T10:14:53.337Z"
+      "last_updated": "2026-12-11T21:44:25.732Z"
     },
     "berty/berty": {
       "repository": "berty/berty",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T21:29:01.214Z",
+  "updated_at": "2026-12-11T21:44:50.185Z",
   "stats": {
-    "total_discovered": 17178,
-    "approved_pending_harvest": 16322,
+    "total_discovered": 17188,
+    "approved_pending_harvest": 16332,
     "harvested_count": 0,
     "rejected_count": 856,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16297,
+      "COMMUNITY_AND_EXPERT": 16307,
       "OFFICIAL_DOCUMENTATION": 511,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -371954,6 +371954,226 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/droidrun-mobilerun-learnings.md",
         "fileName": "droidrun-mobilerun-learnings.md"
+      }
+    },
+    "SRC-CD609BD45ED9": {
+      "id": "SRC-CD609BD45ED9",
+      "url": "https://registry.yarnpkg.com/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
+      "title": "https://registry.yarnpkg.com/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T21:44:48.457Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-A507D0209C3A": {
+      "id": "SRC-A507D0209C3A",
+      "url": "https://registry.yarnpkg.com/acorn/-/acorn-8.15.0.tgz",
+      "title": "https://registry.yarnpkg.com/acorn/-/acorn-8.15.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T21:44:48.731Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-8CA29EBDDC69": {
+      "id": "SRC-8CA29EBDDC69",
+      "url": "https://registry.yarnpkg.com/glob-to-regexp/-/glob-to-regexp-0.4.1.tgz",
+      "title": "https://registry.yarnpkg.com/glob-to-regexp/-/glob-to-regexp-0.4.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T21:44:48.902Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-7CA444427D1D": {
+      "id": "SRC-7CA444427D1D",
+      "url": "https://registry.yarnpkg.com/glob/-/glob-14.0.2.tgz",
+      "title": "https://registry.yarnpkg.com/glob/-/glob-14.0.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T21:44:49.091Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-9053C9A0603E": {
+      "id": "SRC-9053C9A0603E",
+      "url": "https://registry.yarnpkg.com/glob/-/glob-14.0.9.tgz",
+      "title": "https://registry.yarnpkg.com/glob/-/glob-14.0.9.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T21:44:49.266Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-9E497A878397": {
+      "id": "SRC-9E497A878397",
+      "url": "https://registry.yarnpkg.com/glob/-/glob-14.0.3.tgz",
+      "title": "https://registry.yarnpkg.com/glob/-/glob-14.0.3.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T21:44:49.439Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-71B79225E9F2": {
+      "id": "SRC-71B79225E9F2",
+      "url": "https://registry.yarnpkg.com/mimic-response/-/mimic-response-3.1.0.tgz",
+      "title": "https://registry.yarnpkg.com/mimic-response/-/mimic-response-3.1.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T21:44:49.639Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-CCF85C49918D": {
+      "id": "SRC-CCF85C49918D",
+      "url": "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.4.tgz",
+      "title": "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.4.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T21:44:49.814Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-B0418835EE4D": {
+      "id": "SRC-B0418835EE4D",
+      "url": "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.12.tgz",
+      "title": "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.12.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T21:44:50.007Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-D2E6AE55D1B3": {
+      "id": "SRC-D2E6AE55D1B3",
+      "url": "https://registry.yarnpkg.com/terser/-/terser-5.43.1.tgz",
+      "title": "https://registry.yarnpkg.com/terser/-/terser-5.43.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T21:44:50.185Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
       }
     }
   }

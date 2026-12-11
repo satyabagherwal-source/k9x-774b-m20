@@ -18226,3 +18226,7 @@ Every entry in this ledger must capture:
 | `learn-github-neuron-core-neuron-ai` | `https://github.com/neuron-core/neuron-ai` | `70e0f299` | Multi-dimensional audit evidence | 2026-12-11T21:28:51.897Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `d8e5fbbd` | Multi-dimensional audit evidence | 2026-12-11T21:28:55.334Z |
 | `learn-dom-k-54f1385a` | `project://okteto-okteto` | `9b9de4ba` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/okteto-okteto-learnings.md` | 2026-12-11T21:29:45.209Z |
+| `learn-huggingface-cloudflare-clef-flash` | `https://huggingface.co/Cloudflare/clef-flash` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-11T21:44:22.842Z |
+| `learn-github-nasiko-labs-nasiko` | `https://github.com/Nasiko-Labs/nasiko` | `380e7a82` | Multi-dimensional audit evidence | 2026-12-11T21:44:25.720Z |
+| `learn-github-aws-amplify-amplify-js` | `https://github.com/aws-amplify/amplify-js` | `7356a57f` | Multi-dimensional audit evidence | 2026-12-11T21:44:30.261Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `19c31296` | Multi-dimensional audit evidence | 2026-12-11T21:44:41.291Z |
