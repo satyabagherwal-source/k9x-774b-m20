@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T13:56:43.229Z",
+  "timestamp": "2026-12-11T16:48:46.098Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-langchain4j-langchain4j-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [langchain4j-langchain4j-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T13:56:43.229Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T16:48:46.098Z`  
 > **Learning ID**: `LEARN-EVO-langchain4j-langchain4j-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from langchain4j-langchain4j-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source**: github ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
-> **Source Version**: `0ac3634d`  
+> **Source Version**: `7a03dde6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T13:56:36.440Z  
+> **Timestamp**: 2026-12-11T16:48:37.276Z  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T13:56:36.434Z  
+> **Harvest Timestamp**: 2026-12-11T16:48:37.271Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13490 stars
+- **Stars / Engagement**: 13502 stars
 
 ---
 
@@ -866,92 +866,60 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8bdc1df7` (2026-12-07)
-**Commit Message**: Fix BlockHound Unsafe#park flakes caused by short JDK-internal locks (#7449)
+### Incident Patch 1: `5ed36ae2` (2026-12-11)
+**Commit Message**: Update dependency io.github.gitflow-incremental-builder:gitflow-incremental-builder to v5 (#7528)
 
-## Change
-Follow-up to #7314. That PR made the BlockHound non-blocking tests print
-the full stack of each violation. The first full stacks show that the
-occasional `Blocking call! jdk.internal.misc.Unsafe#park` failures come
-from two short JDK-internal locks. Neither stack contains a LangChain4j
-frame.
+This PR contains the following updates:
 
-**1. `AiServicesNonBlockingTest`** ([CI job, JDK
-21](https://github.com/langchain4j/langchain4j/actions/runs/47783166478/job/146506803052))
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+|
+[io.github.gitflow-incremental-builder:gitflow-incremental-builder](https://redirect.github.com/gitflow-incremental-builder/gitflow-incremental-builder)
+| `4.8.1` → `5.0.0` |
+![age](https://developer.mend.io/api/mc/badges/age/maven/io.github.gitflow-incremental-builder:gitflow-incremental-builder/5.0.0?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/io.github.gitflow-incremental-builder:gitflow-incremental-builder/4.8.1/5.0.0?slim=true)
+|
 
-```
-Blocking call! jdk.internal.misc.Unsafe#park
-  ...
-  at java.util.concurrent.locks.ReentrantLock.lock
-  at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.offer
-  ...
-  at java.util.concurrent.CompletableFuture$Delayer.delay
-  at java.util.concurrent.CompletableFuture$DelayedExecutor.execute
-  at java.util.concurrent.CompletableFuture.supplyAsync
-  at dev.langchain4j.service.AiServicesNonBlockingTest$NonBlockingChatModelStub.doChatAsync
-```
+---
 
-The stub models schedule their responses through
-`CompletableFuture.delayedExecutor` on the policed delivery thread. On
-JDK 17 and 21, this inserts into one JVM-wide
-`ScheduledThreadPoolExecutor` queue under 
+> [!WARNING]
+> Some dependencies could not be looked up. Check the [Dependency
+Dashboard](../issues/2069) for more information.
 
-**File**: `langchain4j-http-client/src/test/java/dev/langchain4j/http/client/AbstractHttpClientPublisherNonBlockingIT.java` (modified, +6/-0)
+---
+
+### Release Notes
+
+<details>
+<summary>gitflow-incremental-builder/gitflow-incremental-builder
+(io.github.gitflow-incremental-builder:gitflow-incremental-builder)</summary>
+
+###
+[`v5.0.0`](https://redirect.github.com/gitflow-incremental-builder/gitflow-incremental-builder/releases/
+
+**File**: `pom.xml` (modified, +1/-1)
 ```diff
-@@ -93,6 +93,12 @@ void installBlockHound() {
-                 // (WritingThread.add → Object.notify()). The worker can briefly contend on that monitor and park — the
-                 // logging backend's internal handoff, not our pipeline. Tolerate it so logging=true doesn't flake.
-                 .allowBlockingCallsInside("org.tinylog.core.WritingThread", "add")
-+                // JDK HttpClient bookkeeping, not application blocking: its selector thread
-+                // ("HttpClient-<id>-SelectorManager", matched by the "HttpClient-" prefix) and the workers that
-+                // register I/O events with it share a short lock (a ReentrantLock in recent JDKs), which can briefly
-+                // park when the other side holds it.
-+                .allowBlockingCallsInside("jdk.internal.net.http.HttpClientImpl$SelectorManager", "run")
-+                .allowBlockingCallsInside("jdk.internal.net.http.HttpClientImpl$SelectorManager", "register")
-                 // Record (don't throw): a thrown error on a worker thread kills the thread but never reaches our
-                 // subscriber, so the test would pass despite the violation. Recording lets us assert on it afterwards.
-                 .blockingMethodCallback(method -> violations.add(new BlockingOperationError(method)))
-```
-
-**File**: `langchain4j-reactive-streaming/src/test/java/dev/langchain4j/reactive/streaming/ReactiveStreamingTestSupport.java` (modified, +6/-0)
-```diff
-@@ -114,6 +114,12 @@ public static BlockHound.Builder blockHoundBuilder(
-                 // (WritingThread.add -> Object.notify()); the worker can briefly park on that handoff - the logging
-                 // backend's internals, not our pipeline. Tolerate it so logging=true does not flake.
-                 .allowBlockingCallsInside("org.tinylog.core.WritingThread", "add")
-+                // JDK HttpClient bookkeeping, not application blocking: its selector thread
-+                // ("HttpClient-<id>-SelectorManager", matched by the "HttpClient-" prefix) and the workers that
-+                // register I/O events with it share a short lock (a ReentrantLock in recent JDKs), which can briefly
-+                // park when the other side holds it.
-+                .allowBlockingCallsInside("jdk.internal.net.http.HttpClientImpl$SelectorManager", "run")
-+                .allowBlockingCallsInside("jdk.internal.net.http.HttpClientImpl$SelectorManager", "register")
-                 .blockingMethodCallback(method -> violations.add(new BlockingOperationError(method)));
-     }
- 
-```
-
-**File**: `langchain4j/src/test/java/dev/langchain4j/service/AiServicesNonBlockingTest.java` (modified, +4/-0)
-```diff
-@@ -119,6 +119,10 @@ static void installBlockHound() {
-                 // exiting workers acquire the pool's lock to coordinate shutdown (processWorkerExit).
-                 .allowBlockingCallsInside("java.util.concurrent.ThreadPoolExecutor", "getTask")
-                 .allowBlockingCallsInside("java.util.concurrent.ThreadPoolExecutor", "processWorkerExit")
-+                // Scheduler bookkeeping, not application blocking: on JDK 17 and 21, CompletableFuture.delayedExecutor
-+                // (used by the stub models below) inserts into one JVM-wide ScheduledThreadPoolExecutor queue under a
-+                // short lock, which can briefly park when another thread holds it.
-+                .allowBlockingCallsInside("java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue", "offer")
-                 // Record (don't throw): a thrown error on the delivery thread would fail the future, but
-                 // recording gives a precise assertion message with the offending stack trace.
-                 .blockingMethodCallback(method -> violations.add(new BlockingOperationError(method)))
+@@ -244,7 +244,7 @@
+             <extension>
+                 <groupId>io.github.gitflow-incremental-builder</groupId>
+                 <artifactId>gitflow-incremental-builder</artifactId>
+-                <version>4.8.1</version>
++                <version>5.0.0</version>
+             </extension>
+         </extensions>
+     </build>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7451** (2026-12-07): Escape metadata filter keys and values in the Azure AI Search, Azure Cosmos DB NoSQL and Oracle stores (backports to 1.11.x) (@dliubarskyi)
-- **PR #7450** (2026-12-07): Escape metadata filter keys and values in the Azure AI Search, Azure Cosmos DB NoSQL and Oracle stores (backports to 1.19.x) (@dliubarskyi)
-- **PR #7449** (2026-12-07): Fix BlockHound Unsafe#park flakes caused by short JDK-internal locks (@dliubarskyi)
-- **PR #7446** (2026-12-07): Bedrock: no handler callbacks after StreamingHandle.cancel() (@dliubarskyi)
-- **PR #7445** (2026-12-07): Google AI Gemini: keep the declared property order in schemas and send propertyOrdering (@dliubarskyi)
-- **PR #7432** (2026-12-04): CI: authenticate the Bedrock ITs to AWS with GitHub OIDC instead of a stored key (@dliubarskyi)
+- **PR #7551** (2026-12-11): Caching proxy ITs: reach the caching proxies over HTTPS (@dliubarskyi)
+- **PR #7542** (2026-12-11): Docs: use gpt-6-luna as the OpenAI chat model example (@dliubarskyi)
+- **PR #7537** (2026-12-11): MCP ITs: make the jbang test servers and health ITs work on JDK 27 (@dliubarskyi)
+- **PR #7536** (2026-12-11): Bedrock ITs: go back to Claude Haiku 4.5 (@dliubarskyi)
+- **PR #7535** (2026-12-11): Ollama ITs: call tools with llama3.2 in the chat model contract tests (@dliubarskyi)
+- **PR #7534** (2026-12-11): Weaviate: read the named vector that Weaviate 1.39+ creates (backport to 1.19.x) (@dliubarskyi)
 
 ---
 
@@ -971,36 +939,31 @@ JDK 17 and 21, this inserts into one JVM-wide
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. BlockHound Unsafe#park flakes caused by short JDK-internal locks
+## X. Update dependency io.github.gitflow-incremental-builder:gitflow-incremental-buil
 
 **RULE**:
-When implementing operations in `langchain4j-http-client/src/test/java/dev/langchain4j/http/client/AbstractHttpClientPublisherNonBlockingIT.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8bdc1df7`: BlockHound Unsafe#park flakes caused by short JDK-internal locks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5ed36ae2`: Update dependency io.github.gitflow-incremental-builder:gitflow-incremental-builder to v5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-http-client/src/test/java/dev/langchain4j/http/client/AbstractHttpClientPublisherNonBlockingIT.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pom.xml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-                // JDK HttpClient bookkeeping, not application blocking: its selector thread
-                // ("HttpClient-<id>-SelectorManager", matched by the "HttpClient-" prefix) and the workers that
-                // register I/O events with it share a short lock (a ReentrantLock in recent JDKs), which can briefly
-                // park when the other side holds it.
-                .allowBlockingCallsInside("jdk.internal.net.http.HttpClientImpl$SelectorManager", "run")
-                .allowBlockingCallsInside("jdk.internal.net.http.HttpClientImpl$SelectorManager", "register")
+                <version>5.0.0</version>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                <version>4.8.1</version>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8bdc1df7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5ed36ae2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

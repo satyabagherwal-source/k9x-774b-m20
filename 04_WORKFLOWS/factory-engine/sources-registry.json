@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T16:35:34.200Z",
-    "lastVerified": "2026-12-11T16:35:34.200Z",
+    "lastChecked": "2026-12-11T16:48:42.583Z",
+    "lastVerified": "2026-12-11T16:48:42.583Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-11T16:00:35.739Z",
+    "lastChecked": "2026-12-11T16:48:36.385Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-11T16:00:35.739Z"
+    "lastVerified": "2026-12-11T16:48:36.385Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1476,6 +1476,78 @@
     "contentHash": "cb52e1c936bb2aa0438b3e8196427c34dfa819199e342f492b76d012855a7664",
     "promotedRulesCount": 1,
     "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "metalbear-co-mirrord": {
+    "name": "mirrord",
+    "officialUrl": "https://github.com/metalbear-co/mirrord",
+    "lastChecked": "2026-12-11T16:48:21.215Z",
+    "revisionIdentifier": "6a75f966",
+    "lastVerified": "2026-12-11T16:48:21.215Z"
+  },
+  "hf-supersoniclabs-julia-1": {
+    "name": "SupersonicLabs/Julia-1",
+    "officialUrl": "https://huggingface.co/SupersonicLabs/Julia-1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-11T16:48:23.730Z",
+    "lastVerified": "2026-12-11T16:48:23.730Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-supersoniclabs-julia-1",
+    "contentHash": "0c4aef03e5bf61e0e9bb6f4affa473365b89bea7734b6fcee97a2036ef3f6db6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "feathersjs-feathers": {
+    "name": "feathers",
+    "officialUrl": "https://github.com/feathersjs/feathers",
+    "lastChecked": "2026-12-11T16:48:26.421Z",
+    "revisionIdentifier": "29fdb7f0",
+    "lastVerified": "2026-12-11T16:48:26.421Z"
+  },
+  "siderolabs-talos": {
+    "name": "siderolabs/talos",
+    "officialUrl": "https://github.com/siderolabs/talos",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-11T16:48:32.718Z",
+    "lastVerified": "2026-12-11T16:48:32.718Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-siderolabs-talos",
+    "contentHash": "ff214bca177e6fae8441609c2a795e6fa96e965ef1934f4c786f49c365f9fcf0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sigstore-cosign": {
+    "name": "cosign",
+    "officialUrl": "https://github.com/sigstore/cosign",
+    "lastChecked": "2026-12-11T16:48:31.209Z",
+    "revisionIdentifier": "0958676c",
+    "lastVerified": "2026-12-11T16:48:31.209Z"
+  },
+  "langchain4j-langchain4j": {
+    "name": "langchain4j/langchain4j",
+    "officialUrl": "https://github.com/langchain4j/langchain4j",
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-11T16:48:37.271Z",
+    "lastVerified": "2026-12-11T16:48:37.271Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-langchain4j-langchain4j",
+    "contentHash": "5bf4ee1b4330e5776d2849196ebf0834ced9178026493414c3574b5a338c310b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T16:36:54.147Z",
+  "last_updated": "2026-12-11T16:48:46.572Z",
   "total_records": 3846,
   "domains": {
     "A": {
@@ -9670,8 +9670,8 @@
       "title": "Research & Knowledge Intelligence: SupersonicLabs/Julia-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-supersoniclabs-julia-1-research-knowledge-intelligence-supersoniclabs-julia-1.md",
       "repository": "SupersonicLabs/Julia-1",
-      "content_hash": "b81d2612d96f62bdc98750f007526d057eba0b3587fd83da0a5baa2a651673c1",
-      "created_at": "2026-12-10T01:24:01.559Z"
+      "content_hash": "42c00d77699b17c19294631f8d5696a7acc57f5834705116fc76e3e144c5ea5f",
+      "created_at": "2026-12-11T16:48:24.966Z"
     },
     "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-core-invariants",
@@ -9688,8 +9688,8 @@
       "title": "Research & Knowledge Intelligence: hf-supersoniclabs-julia-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-supersoniclabs-julia-1-learnings-research-knowledge-intelligence-hf-supersoni.md",
       "repository": "hf-supersoniclabs-julia-1-learnings",
-      "content_hash": "d90d69c5ce618dca98de42b3203d8e682fd42ea719accc572a5b87ed713a975c",
-      "created_at": "2026-12-10T01:24:21.135Z"
+      "content_hash": "9030fbc7a8204a53c741353ff2318b5f964dfdf054b79e3b5aac04eb14679af4",
+      "created_at": "2026-12-11T16:48:43.163Z"
     },
     "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria",
@@ -12307,8 +12307,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "9bf6859db89c773d55cc53d20524bc1db73ab3717ddb557214d748e0569185a4",
-      "created_at": "2026-12-11T01:45:49.170Z"
+      "content_hash": "86b2a42c670770f7368f4ae91892ed268057d40dbbca7caf68e3659c22ef880e",
+      "created_at": "2026-12-11T16:48:39.543Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -14551,8 +14551,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "bb57176347d1330e08f0be00441313ce4039f13d72c9ddc2b47869263bed7aae",
-      "created_at": "2026-12-11T07:16:30.159Z"
+      "content_hash": "772a958408b77204b48e58621e72fa294d140701c5bcfc30d08421c46b448b90",
+      "created_at": "2026-12-11T16:48:35.042Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -14673,8 +14673,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "35d1d08755a0ae40e72003171d5b4e49ea800514cfd36a95c0eb00e1c21bf5d9",
-      "created_at": "2026-12-09T22:08:42.857Z"
+      "content_hash": "ae66b027a218dcc1b888a57a37b326a399cccd52523ee8381fb3b101a6789c8b",
+      "created_at": "2026-12-11T16:48:44.531Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -30388,8 +30388,8 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-learnings-technical-construction-intelligence-langchain4.md",
       "repository": "langchain4j-langchain4j-learnings",
-      "content_hash": "3afccd8d1db95957659de391ed8c4ac35d51b70b98d14255eb1b29fcf0c1a28d",
-      "created_at": "2026-12-08T13:56:43.692Z"
+      "content_hash": "71d5ca0286f9190140a22d66269d98ff402dd432129482b59b25512c43e75b6c",
+      "created_at": "2026-12-11T16:48:46.572Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants",

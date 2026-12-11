@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source**: github ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
-> **Source Version**: `60990b12`  
+> **Source Version**: `5ac4cab5`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T07:16:27.349Z  
+> **Timestamp**: 2026-12-11T16:48:32.723Z  
 > **Learning ID**: `learn-github-siderolabs-talos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T07:16:27.342Z  
+> **Harvest Timestamp**: 2026-12-11T16:48:32.718Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Talos Linux is a modern Linux distribution built for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11669 stars
+- **Stars / Engagement**: 11674 stars
 
 ---
 
@@ -2143,11 +2143,11 @@ func removeStaleKubeconfigs(directory string, kubeconfigs map[string]string) err
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15250** (2026-12-10): **feat: update Kubernetes to 1.38.0-rc.1**
-  *Symptoms*: See https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0-rc.1 
+- **Issue #15260** (2026-12-11): **test: extensions without module index**
+  *Symptoms*: Testbed for:  - https://github.com/siderolabs/pkgs/pull/1786 - https://github.com/siderolabs/extensions/pull/1385 
 
-- **Issue #15249** (2026-12-10): **fix: unpin md resync left by a failed ESP repair**
-  *Symptoms*: When the kernel runs a resync or recovery instead of the requested range repair, writing "idle" only interrupts it and the kernel restarts it immediately. The restore loop then timed out before restoring sync_max, and the sync stayed paused at the end of the repair window at 0 K/sec until reboot.  - leave a resync/recovery/reshape running, but restore sync_max   and sync_speed_min (both can be raised while a sync runs) - restore them on the timeout path too - sync_min is skipped while a sync runs: the kernel refuses the   write, resync/recovery ignore it, and the next repair resets it  Fixes #15244  Signed-off-by: Mateusz Urbanek <mateusz.urbanek@siderolabs.com> 
+- **Issue #15258** (2026-12-11): **fix: mark nodes without Kubernetes as skipping node registration**
+  *Symptoms*: The legacy v1alpha1 config provides the Kubernetes node config as long as the machine config is present, so Nodename is derived even on machines without Kubernetes (and it is used e.g. for cluster discovery).  Such machines never register with Kubernetes, so reflect that in the Nodename resource: this stops `talosctl upgrade` from trying to drain them, and stops the node status/apply controllers from waiting for a node that never appears.  Fixes #15245 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2164,716 +2164,226 @@ func removeStaleKubeconfigs(directory string, kubeconfigs map[string]string) err
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d2c4e7d8` (2026-12-10)
-**Commit Message**: fix: retry interrupted hugepages pool allocations
+### Incident Patch 1: `5cd6fe9b` (2026-12-09)
+**Commit Message**: fix: use the vmnet keepalive's address range for darwin qemu nodes
 
-The kernel allocates the persistent hugepages pool page by page when
-nr_hugepages is written, and stops early if the writing thread has a
-signal pending, keeping the pages allocated so far and still reporting
-success. machined runs as PID 1 and receives signals all the time, so
-the pool could silently end up smaller than requested.
+On macOS, every endpoint attached to the same vmnet-shared network must
+pass identical start-address, end-address and subnet-mask values. The
+vmnet keepalive introduced in #13907 opens the network with the range
+gateway..last usable host (10.5.0.1-10.5.0.254 by default), while the
+node VMs still pass first node - 1..last node + 1 (10.5.0.1-10.5.0.4).
+vmnet rejects the nodes with "cannot create vmnet interface: general
+failure", so `talosctl cluster create qemu` cannot start any machine
+on darwin.
 
-Read the pool size back after the write, and write it again while the
-pool keeps growing; fail if the kernel can't allocate any more pages.
+Derive the range for both the keepalive and the nodes from a single
+helper, vm.VmnetRange. Node IPs are still assigned by the cluster dhcpd,
+so widening the range the nodes pass to vmnet does not change node
+addressing.
+
+Fixes #15236
+
+Signed-off-by: Vishal Lal <[REDACTED_EMAIL]>
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
+
+**File**: `pkg/provision/providers/qemu/launch_darwin.go` (modified, +4/-4)
+```diff
+@@ -12,6 +12,7 @@ import (
+ 	"os/exec"
+ 
+ 	"github.com/siderolabs/talos/pkg/provision"
++	"github.com/siderolabs/talos/pkg/provision/providers/vm"
+ )
+ 
+ type networkConfig struct {
+@@ -21,10 +22,9 @@ type networkConfig struct {
+ }
+ 
+ func getLaunchNetworkConfig(state *provision.State, clusterReq provision.ClusterRequest, nodeReq provision.NodeRequest) networkConfig {
+-	// This ip will be assigned to the bridge
+-	// The following ips will be assigned to the vms
+-	startAddr := clusterReq.Nodes[0].IPs[0].Prev()
+-	endAddr := clusterReq.Nodes[len(clusterReq.Nodes)-1].IPs[0].Next()
++	// The range must match the vmnet keepalive's exactly, as vmnet rejects endpoints on the same shared
++	// network with differing ranges. Node IPs are assigned by the cluster dhcpd, not by this range.
++	startAddr, endAddr := vm.VmnetRange(clusterReq.Network.GatewayAddrs[0], clusterReq.Network.CIDRs[0])
+ 
+ 	return networkConfig{
+ 		networkConfigBase: getLaunchNetworkConfigBase(state, clusterReq, nodeReq),
+```
+
+**File**: `pkg/provision/providers/vm/network_darwin.go` (modified, +14/-2)
+```diff
+@@ -87,6 +87,17 @@ func (p *Provisioner) DestroyNetwork(state *provision.State) error {
+ 	return StopProcessByPidfile(state.GetRelativePath(vmnetKeepalivePidFile))
+ }
+ 
++// VmnetRange returns the vmnet-shared start and end addresses for a network.
++//
++// vmnet requires every endpoint attached to the same shared network (the keepalive and every machine) to
++// pass identical start-address, end-address and subnet-mask values; an endpoint with a different range fails
++// with "cannot create vmnet interface: general failure". Both the keepalive and the machines must derive the
++// range from this function. The range starts at the gateway and ends at the last usable host of the subnet,
++// i.e., the broadcast address minus one.
++func VmnetRange(gateway netip.Addr, cidr netip.Prefix) (start, end netip.Addr) {
++	return gateway, netipx.RangeOfPrefix(cidr).To().Prev()
++}
++
+ // startVmnetKeepalive launches a minimal, paused qemu VM whose only job is to open one vmnet endpoint
+ // on the network's subnet, which creates the bridge and holds it open.
+ //
+@@ -96,10 +107,11 @@ func (p *Provisioner) DestroyNetwork(state *provision.State) error {
+ // would busy-loop at over 100% CPU. The resume/stop round trip disarms it while the interface (and so the
+ // bridge) stays open.
+ func startVmnetKeepalive(state *provision.State, gateway netip.Addr, cidr netip.Prefix) (*exec.Cmd, error) {
+-	// The end address is the last usable host of the subnet, i.e., the broadcast address minus one.
++	startAddr, endAddr := VmnetRange(gateway, cidr)
++
+ 	netdev := fmt.Sprintf(
+ 		"vmnet-shared,id=n0,start-address=%s,end-address=%s,subnet-mask=%s",
+-		gateway, netipx.RangeOfPrefix(cidr).To().Prev(), net.IP(net.CIDRMask(cidr.Bits(), 32)),
++		startAddr, endAddr, net.IP(net.CIDRMask(cidr.Bits(), 32)),
+ 	)
+ 
+ 	qemuBinary, machineType, err := hostQemu()
+```
+
+**File**: `pkg/provision/providers/vm/network_darwin_test.go` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++package vm_test
++
++import (
++	"net/netip"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++
++	"github.com/siderolabs/talos/pkg/provision/providers/vm"
++)
++
++func TestVmnetRange(t *testing.T) {
++	t.Parallel()
++
++	for _, tc := range []struct {
++		name    string
++		gateway string
++		cidr    string
++		start   string
++		end     string
++	}{
++		{name: "default /24", gateway: "10.5.0.1", cidr: "10.5.0.0/24", start: "10.5.0.1", end: "10.5.0.254"},
++		{name: "custom /24", gateway: "10.42.0.1", cidr: "10.42.0.0/24", start: "10.42.0.1", end: "10.42.0.254"},
++		{name: "/16", gateway: "172.20.0.1", cidr: "172.20.0.0/16", start: "172.20.0.1", end: "172.20.255.254"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			t.Parallel()
++
++			start, end := vm.VmnetRange(netip.MustParseAddr(tc.gateway), netip.MustParsePrefix(tc.cidr))
++
++			assert.Equal(t, netip.MustParseAddr(tc.start), start)
++			assert.Equal(t, netip.MustParseAddr(tc.end), end)
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 2: `d45ede80` (2026-12-11)
+**Commit Message**: fix: mark nodes without Kubernetes as skipping node registration
+
+The legacy v1alpha1 config provides the Kubernetes node config as long as
+the machine config is present, so Nodename is derived even on machines
+without Kubernetes (and it is used e.g. for cluster discovery).
+
+Such machines never register with Kubernetes, so reflect that in the
+Nodename resource: this stops `talosctl upgrade` from trying to drain
+them, and stops the node status/apply controllers from waiting for a
+node that never appears.
+
+Fixes #15245
 
 Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `pkg/kernel/internal/hugepages/hugepages.go` (added, +95/-0)
+**File**: `internal/app/machined/pkg/controllers/k8s/nodename.go` (modified, +7/-1)
 ```diff
-@@ -0,0 +1,95 @@
-+// This Source Code Form is subject to the terms of the Mozilla Public
-+// License, v. 2.0. If a copy of the MPL was not distributed with this
-+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
-+
-+// Package hugepages resizes persistent hugepage pools.
-+//
-+// The kernel allocates the pool one page at a time when the pool size is written,
-+// and it stops early if the writing thread has a signal pending, keeping the pages
-+// allocated so far and still reporting a successful write.
-+// machined (PID 1) receives signals all the time (e.g. SIGCHLD), so a single write
-+// might silently leave the pool smaller than requested.
-+package hugepages
-+
-+import (
-+	"fmt"
-+	"os"
-+	"path/filepath"
-+	"strconv"
-+	"strings"
-+)
-+
-+// IsPoolSize reports whether the path is a persistent hugepage pool size knob:
-+// /proc/sys/vm/nr_hugepages, /proc/sys/vm/nr_hugepages_mempolicy, or one of
-+// the nr_hugepages files under /sys (global or per NUMA node).
-+func IsPoolSize(path string) bool {
-+	switch filepath.Base(path) {
-+	case "nr_hugepages", "nr_hugepages_mempolicy":
-+		return true
-+	default:
-+		return false
-+	}
-+}
-+
-+// Knob reads and writes the pool size.
-+type Knob interface {
-+	Write(value string) error
-+	Read() (string, error)
-+}
-+
-+// FileKnob is a Knob backed by a file under /proc/sys or /sys.
-+type FileKnob string
-+
-+// Write implements Knob.
-+func (k FileKnob) Write(value string) error {
-+	return os.WriteFile(string(k), []byte(value), 0o644)
-+}
-+
-+// Read implements Knob.
-+func (k FileKnob) Read() (string, error) {
-+	data, err := os.ReadFile(string(k))
-+
-+	return string(data), err
-+}
-+
-+// Resize sets the pool size to the value, writing it again while the pool keeps growing.
-+//
-+// Each interrupted write allocates at least one more page, so the loop terminates;
-+// if a write doesn't grow the pool, the memory isn't available, and Resize returns an error.
-+func Resize(knob Knob, value string) error {
-+	target, err := strconv.ParseUint(strings.TrimSpace(value), 10, 64)
-+	if err != nil {
-+		// not a page count, let the kernel validate it
-+		return knob.Write(value)
-+	}
-+
-+	var previous uint64
-+
-+	for attempt := 0; ; attempt++ {
-+		if err = knob.Write(value); err != nil {
-+			return err
-+		}
-+
-+		data, err := knob.Read()
-+		if err != nil {
-+			return err
-+		}
-+
-+		current, err := strconv.ParseUint(strings.TrimSpace(data), 10, 64)
-+		if err != nil {
-+			return fmt.Errorf("error parsing hugepages pool size %q: %w", strings.TrimSpace(data), err)
-+		}
-+
-+		// the pool might stay above the target when shrinking it if the pages are in use,
-+		// the kernel handles that by turning them into surplus pages
-+		if current >= target {
-+			return nil
-+		}
-+
-+		if attempt > 0 && current <= previous {
-+			return fmt.Errorf("requested %d hugepages, but only %d could be allocated", target, current)
-+		}
-+
-+		previous = current
-+	}
-+}
+@@ -110,7 +110,13 @@ func (ctrl *NodenameController) Run(ctx context.Context, r controller.Runtime, _
+ 				}
+ 
+ 				res.TypedSpec().HostnameVersion = hostnameStatus.Metadata().Version().String()
+-				res.TypedSpec().SkipNodeRegistration = cfgProvider.K8sNodeConfig().SkipNodeRegistration()
++				// The legacy v1alpha1 config provides the node config as long as the machine config is present,
++				// so the nodename is derived even if Kubernetes is not configured on the machine (the nodename
++				// is used e.g. for the cluster discovery).
++				//
++				// Without the cluster config (control plane endpoint) the machine can't join Kubernetes,
++				// so it never registers as a node.
++				res.TypedSpec().SkipNodeRegistration = cfgProvider.K8sNodeConfig().SkipNodeRegistration() || cfgProvider.K8sClusterConfig() == nil
+ 
+ 				return nil
+ 			},
 ```
 
-**File**: `pkg/kernel/internal/hugepages/hugepages_test.go` (added, +162/-0)
+**File**: `internal/app/machined/pkg/controllers/k8s/nodename_test.go` (modified, +30/-0)
 ```diff
-@@ -0,0 +1,162 @@
-+// This Source Code Form is subject to the terms of the Mozilla Public
-+// License, v. 2.0. If a copy of the MPL was not distributed with this
-+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
-+
-+package hugepages_test
-+
-+import (
-+	"errors"
-+	"os"
-+	"path/filepath"
-+	"strconv"
-+	"strings"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/siderolabs/talos/pkg/kernel/internal/hugepages"
-+)
-+
-+// pool mimics the kernel pool size knob: each write grows the pool by at most
-+// grants[i] pages (an interrupted allocation), the last grant repeats.
-+type pool struct {
-+	grants []uint64
-+	size   uint64
-+	writes int
-+}
-+
-+func (p *pool) Write(value string) error {
-+	target, err := strconv.ParseUint(strings.TrimSpace(value), 10, 64)
-+	if err != nil {
-+		return os.ErrInvalid
-+	}
-+
-+	grant := p.grants[min(p.writes, len(p.grants)-1)]
-+	p.writes++
-+
-+	if target <= p.size {
-+		p.size = target
-+
-+		return nil
-+	}
-+
-+	p.size = min(target, p.size+grant)
-+
-+	return nil
-+}
-+
-+func (p *pool) Read() (string, error) {
-+	return strconv.FormatUint(p.size, 10) + "\n", nil
-+}
-+
-+func TestIsPoolSize(t *testing.T) {
-+	t.Parallel()
-+
-+	for path, expected := range map[string]bool{
-+		"/proc/sys/vm/nr_hugepages":                                                 true,
-+		"/proc/sys/vm/nr_hugepages_mempolicy":                                       true,
-+		"/proc/sys/vm/nr_overcommit_hugepages":                                      false,
-+		"/sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages":                    true,
-+		"/sys/devices/system/node/node0/hugepages/hugepages-1048576kB/nr_hugepages": true,
-+		"/proc/sys/vm/swappiness":                                                   false,
-+	} {
-+		assert.Equal(t, expected, hugepages.IsPoolSize(path), path)
-+	}
-+}
-+
-+func TestResize(t *testing.T) {
-+	t.Parallel()
-+
-+	for _, test := range []struct {
-+		name  string
-+		value string
-+		start uint64
-+
-+		grants []uint64
-+
-+		expectedSize   uint64
-+		expectedWrites int
-+		expectedError  string
-+	}{
-+		{
-+			name:           "allocated at once",
-+			value:          "1024",
-+			grants:         []uint64{1024},
-+			expectedSize:   1024,
-+			expectedWrites: 1,
-+		},
-+		{
-+			name:           "interrupted allocations",
-+			value:          "1024\n",
-+			grants:         []uint64{86, 1, 500},
-+			expectedSize:   1024,
-+			expectedWrites: 4,
-+		},
-+		{
-+			name:           "not enough memory",
-+			value:          "1024",
-+			grants:         []uint64{86, 0},
-+			expectedSize:   86,
-+			expectedWrites: 2,
-+			expectedError:  "requested 1024 hugepages, but only 86 could be allocated",
-+		},
-+		{
-+			name:           "no memory at all",
-+			value:          "1024",
-+			grants:         []uint64{0},
-+			expectedSize:   0,
-+			expectedWrites: 2,
-+			expectedError:  "requested 1024 hugepages, but only 0 could be allocated",
-+		},
-+		{
-+			name:           "shrink",
-+			value:          "0",
-+			start:          1024,
-+			grants:         []uint64{0},
-+			expectedSize:   0,
-+			expectedWrites: 1,
-+		},
-+		{
-+			name:           "invalid value",
-+			value:          "foo",
-+			start:          10,
-+			grants:         []uint64{0},
-+			expectedSize:   10,
-+			expectedWrites: 0,
-+			expectedError:  os.ErrInvalid.Error(),
-+		},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			t.Parallel()
-+
-+			p := &pool{grants: test.grants, size: test.start}
-+
-+			err := hugepages.Resize(p, test.value)
-+
-+			if test.expectedError != "" {
-+				require.EqualError(t, err, test.expectedError)
-+			} else {
-+				require.NoError(t, err)
-+			}
-+
-+			assert.Equal(t, test.expectedSize, p.size)
-+			assert.Equal(t, test.expectedWrites, p.writes)
-+		})
-+	}
-+}
-+
-+func TestFileKnob(t *testing.T) {
-+	t.Parallel()
-+
-+	path := filepath.Join(t.TempDir(), "nr_hugepages")
-+
-+	require.NoError(t, hugepages.Resize(hugepages.FileKnob(path), "16"))
-+
-+	data, err := os.ReadFile(path)
-+	require.NoError(t, err)
-+	assert.Equal(t, "16", string(data))
-+
-+	err = hugepages.Resize(hugepages.FileKnob(filepath.Join(t.TempDir(), "missing", "nr_hugepages")), "16")
-+	assert.True(t, errors.Is(err, os.ErrNotExist))
-+}
-```
-
-**File**: `pkg/kernel/kernel.go` (modified, +16/-1)
-```diff
-@@ -6,14 +6,29 @@
- package kernel
+@@ -62,6 +62,10 @@ func (suite *NodenameSuite) TestDefault() {
+ 	suite.Require().NoError(suite.State().Create(suite.Ctx(), hostnameStatus))
  
- import (
-+	"fmt"
- 	"os"
- 
-+	"github.com/siderolabs/talos/pkg/kernel/internal/hugepages"
- 	"github.com/siderolabs/talos/pkg/machinery/kernel"
- )
- 
- // WriteParam writes a value to a key under /proc/sys.
-+//
-+// Hugepage pool sizes are verified after the write, and written again if the kernel
-+// allocated fewer pages than requested.
- func WriteParam(prop *kernel.Param) error {
--	return os.WriteFile(prop.Path(), []byte(prop.Value), 0o644)
-+	path := prop.Path()
+ 	suite.assertNodename("foo")
 +
-+	if hugepages.IsPoolSize(path) {
-+		if err := hugepages.Resize(hugepages.FileKnob(path), prop.Value); err != nil {
-+			return fmt.Errorf("error resizing hugepages pool %q: %w", path, err)
-+		}
-+
-+		return nil
-+	}
-+
-+	return os.WriteFile(path, []byte(prop.Value), 0o644)
- }
- 
- // ReadParam reads a value from a key under /proc/sys.
-```
-
----
-
-### Incident Patch 2: `24be0fda` (2026-12-10)
-**Commit Message**: fix: unpin md resync left by a failed ESP repair
-
-When the kernel runs a resync or recovery instead of the requested
-range repair, writing "idle" only interrupts it and the kernel
-restarts it immediately. The restore loop then timed out before
-restoring sync_max, and the sync stayed paused at the end of the
-repair window at 0 K/sec until reboot.
-
-- leave a resync/recovery/reshape running, but restore sync_max
-  and sync_speed_min (both can be raised while a sync runs)
-- restore them on the timeout path too
-- sync_min is skipped while a sync runs: the kernel refuses the
-  write, resync/recovery ignore it, and the next repair resets it
-
-Signed-off-by: Mateusz Urbanek <[REDACTED_EMAIL]>
-
-**File**: `internal/pkg/md/repair.go` (modified, +16/-1)
-```diff
-@@ -331,8 +331,15 @@ func (a mdAttrs) restore(origMin, origMax, origSpeedMin string) error {
- 			break
- 		}
- 
-+		if SyncAction(action) != SyncActionRepair && SyncAction(action) != SyncActionCheck {
-+			return a.liftWindow(origMax, origSpeedMin)
-+		}
-+
- 		if time.Now().After(deadline) {
--			return fmt.Errorf("timed out waiting for the md sync to stop, sync_action is %q", action)
-+			return errors.Join(
-+				fmt.Errorf("timed out waiting for the md sync to stop, sync_action is %q", action),
-+				a.liftWindow(origMax, origSpeedMin),
-+			)
- 		}
- 
- 		if attempt > 0 {
-@@ -354,3 +361,11 @@ func (a mdAttrs) restore(origMin, origMax, origSpeedMin string) error {
- 		a.write("sync_speed_min", origSpeedMin),
- 	)
- }
-+
-+// liftWindow restores sync_max and sync_speed_min, which (unlike sync_min) can be raised while a sync runs.
-+func (a mdAttrs) liftWindow(origMax, origSpeedMin string) error {
-+	return errors.Join(
-+		a.write("sync_max", origMax),
-+		a.write("sync_speed_min", origSpeedMin),
-+	)
-+}
-```
-
-**File**: `internal/pkg/md/repair_kernel_test.go` (modified, +68/-12)
-```diff
-@@ -88,9 +88,11 @@ func readAt(t *testing.T, path string, offset int64, length int) []byte {
- 	return data
- }
- 
--// TestRepairRangeKernel runs a range repair on a real RAID1 array with the metadata at the end (as used for
--// the boot disk), where the members diverged behind the back of MD.
--func TestRepairRangeKernel(t *testing.T) {
-+// kernelArray creates a real RAID1 array of two 64MiB loop devices with the metadata at the end (as used for
-+// the boot disk), and returns it with the backing files of the members.
-+func kernelArray(t *testing.T) (m *md.MD, device, image0, image1 string) {
-+	t.Helper()
-+
- 	if os.Geteuid() != 0 {
- 		t.Skip("skipping test; must be root to use loop devices")
- 	}
-@@ -104,20 +106,13 @@ func TestRepairRangeKernel(t *testing.T) {
- 		t.Skip("skipping test; mdadm is not available")
- 	}
- 
--	const (
--		mib = 1024 * 1024
--
--		rangeOffset = 1 * mib
--		rangeLength = 1 * mib
--	)
--
- 	member0, image0 := attachLoop(t, 64*mib)
- 	member1, image1 := attachLoop(t, 64*mib)
- 
--	m, err := md.New(md.WithMdadmPath(mdadm))
-+	m, err = md.New(md.WithMdadmPath(mdadm))
- 	require.NoError(t, err)
- 
--	device, err := m.Create(t.Context(), fmt.Sprintf("repair-test-%d", os.Getpid()), md.CreateOptions{
-+	device, err = m.Create(t.Context(), fmt.Sprintf("repair-test-%d", os.Getpid()), md.CreateOptions{
- 		Level:       1,
- 		Metadata:    "1.0",
- 		RaidDevices: 2,
-@@ -130,6 +125,20 @@ func TestRepairRangeKernel(t *testing.T) {
- 		assert.NoError(t, m.Stop(context.Background(), device)) //nolint:usetesting
- 	})
- 
-+	return m, device, image0, image1
-+}
-+
-+const mib = 1024 * 1024
-+
-+// TestRepairRangeKernel runs a range repair on a real array where the members diverged behind the back of MD.
-+func TestRepairRangeKernel(t *testing.T) {
-+	const (
-+		rangeOffset = 1 * mib
-+		rangeLength = 1 * mib
-+	)
-+
-+	m, device, image0, image1 := kernelArray(t)
-+
- 	// the same data on both members, written through the array
- 	data := bytes.Repeat([]byte{0xaa}, 8*mib)
- 	writeAt(t, device, 0, data)
-@@ -171,3 +180,50 @@ func TestRepairRangeKernel(t *testing.T) {
- 	require.NoError(t, err)
- 	assert.Zero(t, mismatches)
- }
-+
-+// TestRepairRangeKernelResync requests a range repair on an array which reads as idle, but has a resync
-+// pending: read-auto, as an array which wasn't written to since it was assembled. The request switches it to
-+// read-write, and the kernel runs the resync instead, which restarts whenever it is stopped: it must not be
-+// left paused at the end of the repair window.
-+func TestRepairRangeKernelResync(t *testing.T) {
-+	m, device, _, _ := kernelArray(t)
-+
-+	mdDir := filepath.Join("/sys/block", filepath.Base(device), "md")
-+
-+	waitAttr := func(attr, expected string, timeout time.Duration) {
-+		t.Helper()
-+
-+		require.EventuallyWithT(t, func(c *assert.CollectT) {
-+			assert.Equal(c, expected, readAttr(c, mdDir, attr))
-+		}, timeout, 100*time.Millisecond, attr)
-+	}
-+
-+	setAttr := func(attr, value string) {
-+		t.Helper()
-+
-+		require.EventuallyWithT(t, func(c *assert.CollectT) {
-+			// EBUSY while e.g. udev still has the array open after it was created
-+			assert.NoError(c, os.WriteFile(filepath.Join(mdDir, attr), []byte(value), 0))
-+		}, 10*time.Second, 100*time.Millisecond, "%s = %s", attr, value)
-+	}
-+
-+	// let the initial resync finish, then mark the whole array as out of sync (only allowed while frozen)
-+	waitAttr("sync_action", "idle", time.Minute)
-+	setAttr("sync_action", "frozen")
-+	setAttr("resync_start", "0")
-+	setAttr("array_state", "read-auto")
-+
-+	// the resync doesn't start on a read-auto array, so it reads as idle, and the repair is attempted
-+	waitAttr("sync_action", "idle", 10*time.Second)
-+	require.Equal(t, "0", readAttr(t, mdDir, "resync_start"))
-+
-+	_, err := m.RepairRange(t.Context(), device, 1*mib, 1*mib)
-+	t.Logf("repair: %v", err)
-+
-+	assert.Equal(t, "max", readAttr(t, mdDir, "sync_max"))
-+	assert.Contains(t, readAttr(t, mdDir, "sync_speed_min"), "(system)")
-+
-+	// the resync runs to the end, instead of being stuck at the end of the repair window
-+	waitAttr("resync_start", "none", time.Minute)
-+	waitAttr("sync_action", "idle", 10*time.Second)
-+}
-```
-
-**File**: `internal/pkg/md/repair_test.go` (modified, +36/-1)
-```diff
-@@ -190,7 +190,42 @@ func TestRepairRangeReplaced(t *testing.T) {
- 	require.ErrorIs(t, err, md.ErrResync)
- 	require.ErrorContains(t, err, `replaced with "recover"`)
- 
--	assertRestored(t, mdDir)
-+	// the recovery is left running, but not pinned to the repair window
-+	assert.Equal(t, "recover", readAttr(t, mdDir, "sync_action"))
-+	assert.Equal(t, "max", readAttr(t, mdDir, "sync_max"))
-+	assert.Equal(t, "system", readAttr(t, mdDir, "sync_speed_min"))
-+}
-+
-+func TestRepairRangeReplacedByResync(t *testing.T) {
-+	t.Parallel()
-+
-+	m, device, mdDir := fakeArray(t, nil)
-+
-+	done := make(chan struct{})
-+	defer close(done)
-+
-+	fakeKernel(t, mdDir, func() {
-+		for {
-+			if readAttr(t, mdDir, "sync_action") != "resync" {
-+				writeAttr(t, mdDir, "sync_action", "resync")
-+			}
-+
-+			select {
-+			case <-done:
-+				return
-+			case <-time.After(time.Millisecond):
-+			}
-+		}
++	rtestutils.AssertResources(suite.Ctx(), suite.T(), suite.State(), []resource.ID{k8s.NodenameID}, func(nodename *k8s.Nodename, asrt *assert.Assertions) {
++		asrt.False(nodename.TypedSpec().SkipNodeRegistration)
 +	})
-+
-+	_, err := m.RepairRange(t.Context(), device, 0, 4096*512)
-+	require.ErrorIs(t, err, md.ErrResync)
-+	require.ErrorContains(t, err, `replaced with "resync"`)
-+
-+	// the resync is left running, but not pinned to the repair window
-+	assert.Equal(t, "resync", readAttr(t, mdDir, "sync_action"))
-+	assert.Equal(t, "max", readAttr(t, mdDir, "sync_max"))
-+	assert.Equal(t, "system", readAttr(t, mdDir, "sync_speed_min"))
  }
  
- func TestRepairRangeStale(t *testing.T) {
-```
-
----
-
-### Incident Patch 3: `e558f6bd` (2026-11-27)
-**Commit Message**: fix: improve error when trying to run installer in CRI with enforcing
-
-It is not supported now and the error is unclear. Provide a clear
-indication of the workaround
-
-Signed-off-by: Dmitrii Sharshakov <[REDACTED_EMAIL]>
-
-**File**: `cmd/talosctl/cmd/talos/upgrade.go` (modified, +2/-1)
-```diff
-@@ -622,7 +622,8 @@ func init() {
- 
- 	upgradeCmd.Flags().StringVar(
- 		&upgradeCmdFlags.namespace, "namespace", "system",
--		"namespace to use: \"system\" (etcd and kubelet images), \"cri\" for all Kubernetes workloads, \"inmem\" for in-memory containerd instance",
-+		"namespace to use: \"system\" (etcd and kubelet images), \"cri\" for all Kubernetes workloads, \"inmem\" "+
-+			"for in-memory containerd instance (the only one supported when SELinux is in enforcing mode)",
- 	)
- 	upgradeCmd.Flags().VarP(
- 		upgradeCmdFlags.rebootMode, "reboot-mode", "m",
-```
-
-**File**: `internal/app/lifecycle/lifecycle.go` (modified, +45/-0)
-```diff
-@@ -6,21 +6,28 @@
- package lifecycle
- 
- import (
-+	"context"
- 	"fmt"
- 	"path/filepath"
- 	"sync"
- 
-+	"github.com/cosi-project/runtime/pkg/safe"
-+	"github.com/cosi-project/runtime/pkg/state"
- 	"go.uber.org/zap"
- 	"google.golang.org/grpc"
- 	"google.golang.org/grpc/codes"
- 	"google.golang.org/grpc/status"
- 
-+	"github.com/siderolabs/talos/internal/app/internal/ctrhelper"
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/runtime"
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/system/pid"
- 	"github.com/siderolabs/talos/internal/pkg/install"
-+	"github.com/siderolabs/talos/pkg/machinery/api/common"
- 	"github.com/siderolabs/talos/pkg/machinery/api/machine"
-+	"github.com/siderolabs/talos/pkg/machinery/constants"
- 	blockres "github.com/siderolabs/talos/pkg/machinery/resources/block"
- 	crires "github.com/siderolabs/talos/pkg/machinery/resources/cri"
-+	runtimeres "github.com/siderolabs/talos/pkg/machinery/resources/runtime"
- )
- 
- // Service implements machine.LifecycleService.
-@@ -196,6 +203,10 @@ func (s *Service) Upgrade(req *machine.LifecycleServiceUpgradeRequest, ss grpc.S
- 		return status.Error(codes.InvalidArgument, "installer image name is required")
- 	}
- 
-+	if err := s.checkUpgradeContainerd(ctx, req.GetContainerd()); err != nil {
-+		return err
-+	}
-+
- 	systemDisk, err := blockres.GetSystemDisk(ctx, s.runtime.State().V1Alpha2().Resources())
- 	if err != nil {
- 		return status.Error(codes.Internal, fmt.Sprintf("failed to get system disk: %v", err))
-@@ -283,3 +294,37 @@ func (s *Service) checkSupported(feature runtime.ModeCapability) error {
- 
- 	return nil
+ func (suite *NodenameSuite) TestFQDN() {
+@@ -99,6 +103,32 @@ func (suite *NodenameSuite) TestFQDN() {
+ 	suite.assertNodename("foo.bar.ltd")
  }
+ 
++func (suite *NodenameSuite) TestNoKubernetes() {
++	// machine without Kubernetes: the legacy config is still there, but there's no cluster endpoint
++	cfg := config.NewMachineConfig(
++		container.NewV1Alpha1(
++			&v1alpha1.Config{
++				ConfigVersion: "v1alpha1",
++				MachineConfig: &v1alpha1.MachineConfig{},
++				ClusterConfig: &v1alpha1.ClusterConfig{},
++			},
++		),
++	)
 +
-+// checkUpgradeContainerd rejects running the installer via the CRI containerd instance when SELinux is enforcing.
-+func (s *Service) checkUpgradeContainerd(ctx context.Context, inst *common.ContainerdInstance) error {
-+	securityState, err := safe.ReaderGetByID[*runtimeres.SecurityState](ctx, s.runtime.State().V1Alpha2().Resources(), runtimeres.SecurityStateID)
-+	if err != nil && !state.IsNotFoundError(err) {
-+		return status.Errorf(codes.Internal, "failed to get security state: %v", err)
-+	}
++	suite.Require().NoError(suite.State().Create(suite.Ctx(), cfg))
 +
-+	if securityState == nil {
-+		return nil
-+	}
++	hostnameStatus := network.NewHostnameStatus(network.NamespaceName, network.HostnameID)
++	hostnameStatus.TypedSpec().Hostname = "foo"
 +
-+	return ValidateUpgradeContainerd(securityState.TypedSpec().SELinuxState, inst)
++	suite.Require().NoError(suite.State().Create(suite.Ctx(), hostnameStatus))
++
++	// nodename is still there, but the node is never registered with Kubernetes
++	rtestutils.AssertResources(suite.Ctx(), suite.T(), suite.State(), []resource.ID{k8s.NodenameID}, func(nodename *k8s.Nodename, asrt *assert.Assertions) {
++		asrt.Equal("foo", nodename.TypedSpec().Nodename)
++		asrt.True(nodename.TypedSpec().SkipNodeRegistration)
++	})
 +}
 +
-+func ValidateUpgradeContainerd(selinuxState runtimeres.SELinuxState, inst *common.ContainerdInstance) error {
-+	if selinuxState != runtimeres.SELinuxStateEnforcing {
-+		return nil
-+	}
-+
-+	address, err := ctrhelper.ContainerdInstanceAddress(inst.GetDriver(), inst.GetNamespace())
-+	if err != nil {
-+		return err
-+	}
-+
-+	if address == constants.CRIContainerdAddress {
-+		return status.Error(
-+			codes.FailedPrecondition,
-+			"upgrade using the CRI containerd instance is not supported when SELinux is in enforcing mode, use the in-memory containerd instance instead (talosctl upgrade --namespace inmem)",
-+		)
-+	}
-+
-+	return nil
-+}
-```
-
-**File**: `internal/app/lifecycle/lifecycle_test.go` (added, +49/-0)
-```diff
-@@ -0,0 +1,49 @@
-+// This Source Code Form is subject to the terms of the Mozilla Public
-+// License, v. 2.0. If a copy of the MPL was not distributed with this
-+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
-+
-+package lifecycle_test
-+
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"google.golang.org/grpc/codes"
-+	"google.golang.org/grpc/status"
-+
-+	"github.com/siderolabs/talos/internal/app/lifecycle"
-+	"github.com/siderolabs/talos/pkg/machinery/api/common"
-+	runtimeres "github.com/siderolabs/talos/pkg/machinery/resources/runtime"
-+)
-+
-+func TestValidateUpgradeContainerd(t *testing.T) {
-+	t.Parallel()
-+
-+	inmem := &common.ContainerdInstance{Driver: common.ContainerDriver_CONTAINERD, Namespace: common.ContainerdNamespace_NS_SYSTEM}
-+	cri := &common.ContainerdInstance{Driver: common.ContainerDriver_CRI, Namespace: common.ContainerdNamespace_NS_CRI}
-+
-+	for _, tt := range []struct {
-+		name    string
-+		state   runtimeres.SELinuxState
-+		inst    *common.ContainerdInstance
-+		wantErr bool
-+	}{
-+		{name: "enforcing inmem", state: runtimeres.SELinuxStateEnforcing, inst: inmem},
-+		{name: "enforcing cri", state: runtimeres.SELinuxStateEnforcing, inst: cri, wantErr: true},
-+		{name: "permissive cri", state: runtimeres.SELinuxStatePermissive, inst: cri},
-+		{name: "disabled cri", state: runtimeres.SELinuxStateDisabled, inst: cri},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			t.Parallel()
-+
-+			err := lifecycle.ValidateUpgradeContainerd(tt.state, tt.inst)
-+			if !tt.wantErr {
-+				assert.NoError(t, err)
-+
-+				return
-+			}
-+
-+			assert.Equal(t, codes.FailedPrecondition, status.Code(err))
-+		})
-+	}
-+}
-```
-
-**File**: `website/content/v1.15/reference/cli.md` (modified, +1/-1)
-```diff
-@@ -3844,7 +3844,7 @@ talosctl upgrade -n <NODE(S)> --image=factory.talos.dev/metal-installer-securebo
-       --image-factory-host string   Image Factory host to use for the installer image, e.g. factory.talos.dev (defaults to the node's factory)
-       --k8s-endpoint string         use endpoint instead of kubeconfig default when draining the Kubernetes node
-       --legacy[=true|false]         force use of legacy upgrade method
--      --namespace string            namespace to use: "system" (etcd and kubelet images), "cri" for all Kubernetes workloads, "inmem" for in-memory containerd instance (default "system")
-+      --namespace string            namespace to use: "system" (etcd and kubelet images), "cri" for all Kubernetes workloads, "inmem" for in-memory containerd instance (the only one supported when SELinux is in enforcing mode) (default "system")
-       --no-reboot[=true|false]      do not reboot the node after upgrade (skip reboot and drain)
-   -n, --nodes strings               target the specified nodes
-       --progress string             output mode for upgrade progress. Values: [auto plain] (default "auto")
+ func TestNodenameSuite(t *testing.T) {
+ 	t.Parallel()
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15260** (2026-12-11): test: extensions without module index (@smira)
+- **PR #15258** (2026-12-11): fix: mark nodes without Kubernetes as skipping node registration (@smira)
+- **PR #15253** (2026-12-11): test: run the CPU partition slices test once (@frezbo)
+- **PR #15251** (2026-12-11): test: run kernel-dependent unit tests on a Talos node (@shanduur)
 - **PR #15250** (2026-12-10): feat: update Kubernetes to 1.38.0-rc.1 (@smira)
 - **PR #15249** (2026-12-10): fix: unpin md resync left by a failed ESP repair (@shanduur)
-- **PR #15248** (2026-12-10):  fix: retry interrupted hugepages pool allocations (@smira)
-- **PR #15239** (2026-12-10): refactor: container ctrl test cleanup (@majabojarska)
-- **PR #15238** (2026-12-09): release(v1.15.0-rc.0): prepare release (@smira)
-- **PR #15232** (2026-12-09): feat: update to Go 1.27.5 (@smira)
 
 ---
 
@@ -2893,64 +2403,34 @@ Signed-off-by: Dmitrii Sharshakov <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. retry interrupted hugepages pool allocations
+## X. use the vmnet keepalive's address range for darwin qemu nodes
 
 **RULE**:
-When implementing operations in `pkg/kernel/internal/hugepages/hugepages.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/provision/providers/qemu/launch_darwin.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d2c4e7d8`: retry interrupted hugepages pool allocations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5cd6fe9b`: use the vmnet keepalive's address range for darwin qemu nodes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/kernel/internal/hugepages/hugepages.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/provision/providers/qemu/launch_darwin.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// This Source Code Form is subject to the terms of the Mozilla Public
-// License, v. 2.0. If a copy of the MPL was not distributed with this
-// file, You can obtain one at http://mozilla.org/MPL/2.0/.
-
-// Package hugepages resizes persistent hugepage pools.
-//
-// The kernel allocates the pool one page at a time when the pool size is written,
-// and it stops early if the writing thread has a signal pending, keeping the pages
-// allocated so far and still reporting a successful write.
-// machined (PID 1) receives signals all the time (e.g. SIGCHLD), so a single write
-// might silently leave the pool smaller than requested.
-package hugepages
-
-import (
-	"fmt"
-	"os"
-	"path/filepath"
-	"strconv"
-	"strings"
-)
-
-// IsPoolSize reports whether the path is a persistent hugepage pool size knob:
-// /proc/sys/vm/nr_hugepages, /proc/sys/vm/nr_hugepages_mempolicy, or one of
-// the nr_hugepages files under /sys (global or per NUMA node).
-func IsPoolSize(path string) bool {
-	switch filepath.Base(path) {
-	case "nr_hugepages", "nr_hugepages_mempolicy":
-		return true
-	default:
-		return false
-	}
-}
-
-// Knob reads and writes the pool size.
-type Knob interface {
-	Write(value string) error
-	Read() (string, e
+	"github.com/siderolabs/talos/pkg/provision/providers/vm"
+	// The range must match the vmnet keepalive's exactly, as vmnet rejects endpoints on the same shared
+	// network with differing ranges. Node IPs are assigned by the cluster dhcpd, not by this range.
+	startAddr, endAddr := vm.VmnetRange(clusterReq.Network.GatewayAddrs[0], clusterReq.Network.CIDRs[0])
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	// This ip will be assigned to the bridge
+	// The following ips will be assigned to the vms
+	startAddr := clusterReq.Nodes[0].IPs[0].Prev()
+	endAddr := clusterReq.Nodes[len(clusterReq.Nodes)-1].IPs[0].Next()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d2c4e7d8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5cd6fe9b` are properly handled with clean fallback behavior.

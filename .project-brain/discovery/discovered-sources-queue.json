@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T16:36:08.435Z",
+  "updated_at": "2026-12-11T16:48:45.889Z",
   "stats": {
-    "total_discovered": 17086,
-    "approved_pending_harvest": 16239,
+    "total_discovered": 17092,
+    "approved_pending_harvest": 16245,
     "harvested_count": 0,
     "rejected_count": 847,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16206,
+      "COMMUNITY_AND_EXPERT": 16212,
       "OFFICIAL_DOCUMENTATION": 510,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -369993,6 +369993,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
         "fileName": "zama-ai-tfhe-rs-learnings.md"
+      }
+    },
+    "SRC-2C1A0C86BA1E": {
+      "id": "SRC-2C1A0C86BA1E",
+      "url": "https://github.com/siderolabs/pkgs/pull/1786",
+      "title": "https://github.com/siderolabs/pkgs/pull/1786",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T16:48:43.706Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
+        "fileName": "siderolabs-talos-learnings.md"
+      }
+    },
+    "SRC-8EC20F1F0181": {
+      "id": "SRC-8EC20F1F0181",
+      "url": "https://github.com/siderolabs/extensions/pull/1385",
+      "title": "https://github.com/siderolabs/extensions/pull/1385",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T16:48:43.845Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
+        "fileName": "siderolabs-talos-learnings.md"
+      }
+    },
+    "SRC-68B14E0F1508": {
+      "id": "SRC-68B14E0F1508",
+      "url": "https://redirect.github.com/gitflow-incremental-builder/gitflow-incremental-builder",
+      "title": "https://redirect.github.com/gitflow-incremental-builder/gitflow-incremental-builder",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T16:48:45.439Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-0EB6AC5CBBA0": {
+      "id": "SRC-0EB6AC5CBBA0",
+      "url": "https://developer.mend.io/api/mc/badges/age/maven/io.github.gitflow-incremental-builder:gitflow-incremental-builder/5.0.0?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/maven/io.github.gitflow-incremental-builder:gitflow-incremental-builder/5.0.0?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T16:48:45.607Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-20D9A956FFEC": {
+      "id": "SRC-20D9A956FFEC",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/maven/io.github.gitflow-incremental-builder:gitflow-incremental-builder/4.8.1/5.0.0?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/maven/io.github.gitflow-incremental-builder:gitflow-incremental-builder/4.8.1/5.0.0?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T16:48:45.749Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-CFB2CE1ED67F": {
+      "id": "SRC-CFB2CE1ED67F",
+      "url": "https://redirect.github.com/gitflow-incremental-builder/gitflow-incremental-builder/releases",
+      "title": "https://redirect.github.com/gitflow-incremental-builder/gitflow-incremental-builder/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T16:48:45.889Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
       }
     }
   }

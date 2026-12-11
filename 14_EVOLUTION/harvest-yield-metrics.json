@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T16:35:30.535Z",
-  "total_cycles_completed": 17104,
-  "total_learnings_persisted": 17104,
-  "total_rules_promoted": 14639,
+  "last_updated": "2026-12-11T16:48:38.896Z",
+  "total_cycles_completed": 17107,
+  "total_learnings_persisted": 17107,
+  "total_rules_promoted": 14641,
   "history": [
-    {
-      "timestamp": "2026-12-11T03:00:19.361Z",
-      "repository": "Ekam/Libra-TTS",
-      "learningId": "learn-huggingface-ekam-libra-tts",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T03:00:21.202Z",
-      "repository": "sharkdp/fd",
-      "learningId": "learn-github-sharkdp-fd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T03:00:29.475Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T03:00:34.457Z",
       "repository": "paradedb/paradedb",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-11T16:35:30.535Z",
       "repository": "alibaba/zvec",
       "learningId": "learn-github-alibaba-zvec",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T16:48:24.643Z",
+      "repository": "SupersonicLabs/Julia-1",
+      "learningId": "learn-huggingface-supersoniclabs-julia-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T16:48:34.421Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T16:48:38.896Z",
+      "repository": "langchain4j/langchain4j",
+      "learningId": "learn-github-langchain4j-langchain4j",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

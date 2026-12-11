@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-XW34",
-    "timestamp": "2026-12-09T18:35:41.104Z",
-    "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf",
-    "contentHash": "bc02936c3608863e465039c0d4250b2f88865ddccac90d0ee5bc86d57743a4be",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-Y68C",
-    "timestamp": "2026-12-09T18:35:54.252Z",
-    "repository": "zama-ai/tfhe-rs",
-    "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "29b793e22b50a570f1df1c8ad89ac00bc4f0b96faf6f0ed1a2e86aa5bca61dee",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-Y85K",
-    "timestamp": "2026-12-09T18:35:56.744Z",
-    "repository": "lioensky/VCPToolBox",
-    "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "9e4b578ea90558a63920a61593643b3f6e48c71c07b0219749eae8acb51b2b40",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-YA6P",
     "timestamp": "2026-12-09T18:35:59.377Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7445,51 @@
     "repository": "alibaba/zvec",
     "learningId": "learn-github-alibaba-zvec",
     "contentHash": "cb52e1c936bb2aa0438b3e8196427c34dfa819199e342f492b76d012855a7664",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-ZN07",
+    "timestamp": "2026-12-11T16:48:24.631Z",
+    "repository": "SupersonicLabs/Julia-1",
+    "learningId": "learn-huggingface-supersoniclabs-julia-1",
+    "contentHash": "0c4aef03e5bf61e0e9bb6f4affa473365b89bea7734b6fcee97a2036ef3f6db6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-ZUJS",
+    "timestamp": "2026-12-11T16:48:34.408Z",
+    "repository": "siderolabs/talos",
+    "learningId": "learn-github-siderolabs-talos",
+    "contentHash": "ff214bca177e6fae8441609c2a795e6fa96e965ef1934f4c786f49c365f9fcf0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-ZY03",
+    "timestamp": "2026-12-11T16:48:38.884Z",
+    "repository": "langchain4j/langchain4j",
+    "learningId": "learn-github-langchain4j-langchain4j",
+    "contentHash": "5bf4ee1b4330e5776d2849196ebf0834ced9178026493414c3574b5a338c310b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

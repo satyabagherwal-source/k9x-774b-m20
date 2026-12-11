@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T22:08:42.335Z",
+  "timestamp": "2026-12-11T16:48:44.062Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-siderolabs-talos-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [siderolabs-talos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T22:08:42.335Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T16:48:44.062Z`  
 > **Learning ID**: `LEARN-EVO-siderolabs-talos-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source**: github ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
-> **Source Version**: `d5c17289`  
+> **Source Version**: `5ac4cab5`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T22:08:33.862Z  
+> **Timestamp**: 2026-12-11T16:48:32.723Z  
 > **Learning ID**: `learn-github-siderolabs-talos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T22:08:33.857Z  
+> **Harvest Timestamp**: 2026-12-11T16:48:32.718Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Talos Linux is a modern Linux distribution built for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11660 stars
+- **Stars / Engagement**: 11674 stars
 
 ---
 
@@ -620,21 +620,28 @@ func Stream(r io.Reader, send func(string) error) error {
 package lifecycle
 
 import (
+	"context"
 	"fmt"
 	"path/filepath"
 	"sync"
 
+	"github.com/cosi-project/runtime/pkg/safe"
+	"github.com/cosi-project/runtime/pkg/state"
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"github.com/siderolabs/talos/internal/app/internal/ctrhelper"
 	"github.com/siderolabs/talos/internal/app/machined/pkg/runtime"
 	"github.com/siderolabs/talos/internal/app/machined/pkg/system/pid"
 	"github.com/siderolabs/talos/internal/pkg/install"
+	"github.com/siderolabs/talos/pkg/machinery/api/common"
 	"github.com/siderolabs/talos/pkg/machinery/api/machine"
+	"github.com/siderolabs/talos/pkg/machinery/constants"
 	blockres "github.com/siderolabs/talos/pkg/machinery/resources/block"
 	crires "github.com/siderolabs/talos/pkg/machinery/resources/cri"
+	runtimeres "github.com/siderolabs/talos/pkg/machinery/resources/runtime"
 )
 
 // Service implements machine.LifecycleService.
@@ -810,6 +817,10 @@ func (s *Service) Upgrade(req *machine.LifecycleServiceUpgradeRequest, ss grpc.S
 		return status.Error(codes.InvalidArgument, "installer image name is required")
 	}
 
+	if err := s.checkUpgradeContainerd(ctx, req.GetContainerd()); err != nil {
+		return err
+	}
+
 	systemDisk, err := blockres.GetSystemDisk(ctx, s.runtime.State().V1Alpha2().Resources())
 	if err != nil {
 		return status.Error(codes.Internal, fmt.Sprintf("failed to get system disk: %v", err))
@@ -898,6 +909,8 @@ func (s *Service) checkSupported(feature runtime.ModeCapability) error {
 	return nil
 }
 
+// checkUpgradeContainerd rejects running the installer via the CRI containerd instance when SELinux is enforcing.
+func (s *Service) checkUpgradeContainerd(ctx conte
 ```
 
 ### Core Architecture Module: `internal/app/machined/pkg/controllers/internal/lifecycle/lifecycle.go`
@@ -2155,13 +2168,11 @@ func removeStaleKubeconfigs(directory string, kubeconfigs map[string]string) err
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15238** (2026-12-09): **release(v1.15.0-rc.0): prepare release**
-  *Symptoms*: This is the official v1.15.0-rc.0 release. 
+- **Issue #15260** (2026-12-11): **test: extensions without module index**
+  *Symptoms*: Testbed for:  - https://github.com/siderolabs/pkgs/pull/1786 - https://github.com/siderolabs/extensions/pull/1385 
 
-- **Issue #15232** (2026-12-09): **feat: update to Go 1.27.5**
-  *Symptoms*: Update some minor dependencies, getting ready for rc.0 release. 
-  **Post-Mortem & Fix Analysis**:
-  > I've discussed the `integration-qemu-csi-openebs` failure with Andrey ([job](https://github.com/siderolabs/talos/actions/runs/48281845184/job/148288252479?pr=15232)), it's a known flake, safe to ignore. Removing the `integration/release-gate` and proceeding to merge.
+- **Issue #15258** (2026-12-11): **fix: mark nodes without Kubernetes as skipping node registration**
+  *Symptoms*: The legacy v1alpha1 config provides the Kubernetes node config as long as the machine config is present, so Nodename is derived even on machines without Kubernetes (and it is used e.g. for cluster discovery).  Such machines never register with Kubernetes, so reflect that in the Nodename resource: this stops `talosctl upgrade` from trying to drain them, and stops the node status/apply controllers from waiting for a node that never appears.  Fixes #15245 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2178,95 +2189,226 @@ func removeStaleKubeconfigs(directory string, kubeconfigs map[string]string) err
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d5c17289` (2026-12-08)
-**Commit Message**: fix: pull bundle manifests by full reference
+### Incident Patch 1: `5cd6fe9b` (2026-12-09)
+**Commit Message**: fix: use the vmnet keepalive's address range for darwin qemu nodes
 
-The extensions/overlays manifest fetch passed the full repository
-(registry included) to Registry.Repo(), producing paths like
-/v2/ghcr.io/siderolabs/extensions. ghcr.io tolerates this, but the
-Image Factory proxy only serves /v2/siderolabs/<image>, so builds with
-REGISTRY pointed at a factory failed to list extensions and overlays.
+On macOS, every endpoint attached to the same vmnet-shared network must
+pass identical start-address, end-address and subnet-mask values. The
+vmnet keepalive introduced in #13907 opens the network with the range
+gateway..last usable host (10.5.0.1-10.5.0.254 by default), while the
+node VMs still pass first node - 1..last node + 1 (10.5.0.1-10.5.0.4).
+vmnet rejects the nodes with "cannot create vmnet interface: general
+failure", so `talosctl cluster create qemu` cannot start any machine
+on darwin.
 
-Parse the full reference instead, and authenticate with the default
-keychain, as the enterprise factory requires credentials.
+Derive the range for both the keepalive and the nodes from a single
+helper, vm.VmnetRange. Node IPs are still assigned by the cluster dhcpd,
+so widening the range the nodes pass to vmnet does not change node
+addressing.
 
-Signed-off-by: Mateusz Urbanek <[REDACTED_EMAIL]>
+Fixes #15236
 
-**File**: `cmd/talosctl/pkg/talos/artifacts/fetch.go` (modified, +9/-12)
+Signed-off-by: Vishal Lal <[REDACTED_EMAIL]>
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
+
+**File**: `pkg/provision/providers/qemu/launch_darwin.go` (modified, +4/-4)
 ```diff
-@@ -11,13 +11,13 @@ import (
- 	"io"
- 	"time"
+@@ -12,6 +12,7 @@ import (
+ 	"os/exec"
  
-+	"github.com/google/go-containerregistry/pkg/authn"
- 	"github.com/google/go-containerregistry/pkg/crane"
- 	"github.com/google/go-containerregistry/pkg/name"
- 	v1 "github.com/google/go-containerregistry/pkg/v1"
- 	"github.com/google/go-containerregistry/pkg/v1/remote"
- 	"golang.org/x/sync/errgroup"
- 
--	"github.com/siderolabs/talos/pkg/images"
- 	"github.com/siderolabs/talos/pkg/machinery/constants"
+ 	"github.com/siderolabs/talos/pkg/provision"
++	"github.com/siderolabs/talos/pkg/provision/providers/vm"
  )
  
-@@ -27,40 +27,37 @@ type imageHandler func(ctx context.Context, img v1.Image) error
- const FetchTimeout = 20 * time.Minute
- 
- type fetchManager struct {
--	imageRegistry name.Registry
--	puller        *remote.Puller
-+	puller *remote.Puller
+ type networkConfig struct {
+@@ -21,10 +22,9 @@ type networkConfig struct {
  }
  
- func newManager() (*fetchManager, error) {
--	imageRegistry, err := name.NewRegistry(images.Registry)
--	if err != nil {
--		return nil, fmt.Errorf("failed to create image registry: %w", err)
--	}
--
- 	puller, err := remote.NewPuller(
- 		remote.WithPlatform(v1.Platform{
- 			Architecture: constants.ArchAmd64,
- 			OS:           "linux",
- 		}),
-+		remote.WithAuthFromKeychain(authn.DefaultKeychain),
+ func getLaunchNetworkConfig(state *provision.State, clusterReq provision.ClusterRequest, nodeReq provision.NodeRequest) networkConfig {
+-	// This ip will be assigned to the bridge
+-	// The following ips will be assigned to the vms
+-	startAddr := clusterReq.Nodes[0].IPs[0].Prev()
+-	endAddr := clusterReq.Nodes[len(clusterReq.Nodes)-1].IPs[0].Next()
++	// The range must match the vmnet keepalive's exactly, as vmnet rejects endpoints on the same shared
++	// network with differing ranges. Node IPs are assigned by the cluster dhcpd, not by this range.
++	startAddr, endAddr := vm.VmnetRange(clusterReq.Network.GatewayAddrs[0], clusterReq.Network.CIDRs[0])
+ 
+ 	return networkConfig{
+ 		networkConfigBase: getLaunchNetworkConfigBase(state, clusterReq, nodeReq),
+```
+
+**File**: `pkg/provision/providers/vm/network_darwin.go` (modified, +14/-2)
+```diff
+@@ -87,6 +87,17 @@ func (p *Provisioner) DestroyNetwork(state *provision.State) error {
+ 	return StopProcessByPidfile(state.GetRelativePath(vmnetKeepalivePidFile))
+ }
+ 
++// VmnetRange returns the vmnet-shared start and end addresses for a network.
++//
++// vmnet requires every endpoint attached to the same shared network (the keepalive and every machine) to
++// pass identical start-address, end-address and subnet-mask values; an endpoint with a different range fails
++// with "cannot create vmnet interface: general failure". Both the keepalive and the machines must derive the
++// range from this function. The range starts at the gateway and ends at the last usable host of the subnet,
++// i.e., the broadcast address minus one.
++func VmnetRange(gateway netip.Addr, cidr netip.Prefix) (start, end netip.Addr) {
++	return gateway, netipx.RangeOfPrefix(cidr).To().Prev()
++}
++
+ // startVmnetKeepalive launches a minimal, paused qemu VM whose only job is to open one vmnet endpoint
+ // on the network's subnet, which creates the bridge and holds it open.
+ //
+@@ -96,10 +107,11 @@ func (p *Provisioner) DestroyNetwork(state *provision.State) error {
+ // would busy-loop at over 100% CPU. The resume/stop round trip disarms it while the interface (and so the
+ // bridge) stays open.
+ func startVmnetKeepalive(state *provision.State, gateway netip.Addr, cidr netip.Prefix) (*exec.Cmd, error) {
+-	// The end address is the last usable host of the subnet, i.e., the broadcast address minus one.
++	startAddr, endAddr := VmnetRange(gateway, cidr)
++
+ 	netdev := fmt.Sprintf(
+ 		"vmnet-shared,id=n0,start-address=%s,end-address=%s,subnet-mask=%s",
+-		gateway, netipx.RangeOfPrefix(cidr).To().Prev(), net.IP(net.CIDRMask(cidr.Bits(), 32)),
++		startAddr, endAddr, net.IP(net.CIDRMask(cidr.Bits(), 32)),
  	)
- 	if err != nil {
- 		return nil, fmt.Errorf("failed to create puller: %w", err)
- 	}
  
- 	return &fetchManager{
--		imageRegistry: imageRegistry,
--		puller:        puller,
-+		puller: puller,
- 	}, nil
+ 	qemuBinary, machineType, err := hostQemu()
+```
+
+**File**: `pkg/provision/providers/vm/network_darwin_test.go` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++package vm_test
++
++import (
++	"net/netip"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++
++	"github.com/siderolabs/talos/pkg/provision/providers/vm"
++)
++
++func TestVmnetRange(t *testing.T) {
++	t.Parallel()
++
++	for _, tc := range []struct {
++		name    string
++		gateway string
++		cidr    string
++		start   string
++		end     string
++	}{
++		{name: "default /24", gateway: "10.5.0.1", cidr: "10.5.0.0/24", start: "10.5.0.1", end: "10.5.0.254"},
++		{name: "custom /24", gateway: "10.42.0.1", cidr: "10.42.0.0/24", start: "10.42.0.1", end: "10.42.0.254"},
++		{name: "/16", gateway: "172.20.0.1", cidr: "172.20.0.0/16", start: "172.20.0.1", end: "172.20.255.254"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			t.Parallel()
++
++			start, end := vm.VmnetRange(netip.MustParseAddr(tc.gateway), netip.MustParsePrefix(tc.cidr))
++
++			assert.Equal(t, netip.MustParseAddr(tc.start), start)
++			assert.Equal(t, netip.MustParseAddr(tc.end), end)
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 2: `d45ede80` (2026-12-11)
+**Commit Message**: fix: mark nodes without Kubernetes as skipping node registration
+
+The legacy v1alpha1 config provides the Kubernetes node config as long as
+the machine config is present, so Nodename is derived even on machines
+without Kubernetes (and it is used e.g. for cluster discovery).
+
+Such machines never register with Kubernetes, so reflect that in the
+Nodename resource: this stops `talosctl upgrade` from trying to drain
+them, and stops the node status/apply controllers from waiting for a
+node that never appears.
+
+Fixes #15245
+
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
+
+**File**: `internal/app/machined/pkg/controllers/k8s/nodename.go` (modified, +7/-1)
+```diff
+@@ -110,7 +110,13 @@ func (ctrl *NodenameController) Run(ctx context.Context, r controller.Runtime, _
+ 				}
+ 
+ 				res.TypedSpec().HostnameVersion = hostnameStatus.Metadata().Version().String()
+-				res.TypedSpec().SkipNodeRegistration = cfgProvider.K8sNodeConfig().SkipNodeRegistration()
++				// The legacy v1alpha1 config provides the node config as long as the machine config is present,
++				// so the nodename is derived even if Kubernetes is not configured on the machine (the nodename
++				// is used e.g. for the cluster discovery).
++				//
++				// Without the cluster config (control plane endpoint) the machine can't join Kubernetes,
++				// so it never registers as a node.
++				res.TypedSpec().SkipNodeRegistration = cfgProvider.K8sNodeConfig().SkipNodeRegistration() || cfgProvider.K8sClusterConfig() == nil
+ 
+ 				return nil
+ 			},
+```
+
+**File**: `internal/app/machined/pkg/controllers/k8s/nodename_test.go` (modified, +30/-0)
+```diff
+@@ -62,6 +62,10 @@ func (suite *NodenameSuite) TestDefault() {
+ 	suite.Require().NoError(suite.State().Create(suite.Ctx(), hostnameStatus))
+ 
+ 	suite.assertNodename("foo")
++
++	rtestutils.AssertResources(suite.Ctx(), suite.T(), suite.State(), []resource.ID{k8s.NodenameID}, func(nodename *k8s.Nodename, asrt *assert.Assertions) {
++		asrt.False(nodename.TypedSpec().SkipNodeRegistration)
++	})
  }
  
--func (m *fetchManager) fetchImageByTag(ctx context.Context, imageName, tag string, imageHandler imageHandler) error {
-+func (m *fetchManager) fetchImageByTag(ctx context.Context, repository, tag string, imageHandler imageHandler) error {
- 	// set a timeout for fetching, but don't bind it to any context, as we want fetch operation to finish
- 	ctx, cancel := context.WithTimeout(ctx, FetchTimeout)
- 	defer cancel()
+ func (suite *NodenameSuite) TestFQDN() {
+@@ -99,6 +103,32 @@ func (suite *NodenameSuite) TestFQDN() {
+ 	suite.assertNodename("foo.bar.ltd")
+ }
  
- 	// light check first - if the image exists, and resolve the digest
- 	// it's important to do further checks by digest exactly
--	repoRef := m.imageRegistry.Repo(imageName).Tag(tag)
-+	repoRef, err := name.NewTag(repository + ":" + tag)
-+	if err != nil {
-+		return fmt.Errorf("failed to parse image reference: %w", err)
-+	}
++func (suite *NodenameSuite) TestNoKubernetes() {
++	// machine without Kubernetes: the legacy config is still there, but there's no cluster endpoint
++	cfg := config.NewMachineConfig(
++		container.NewV1Alpha1(
++			&v1alpha1.Config{
++				ConfigVersion: "v1alpha1",
++				MachineConfig: &v1alpha1.MachineConfig{},
++				ClusterConfig: &v1alpha1.ClusterConfig{},
++			},
++		),
++	)
++
++	suite.Require().NoError(suite.State().Create(suite.Ctx(), cfg))
++
++	hostnameStatus := network.NewHostnameStatus(network.NamespaceName, network.HostnameID)
++	hostnameStatus.TypedSpec().Hostname = "foo"
++
++	suite.Require().NoError(suite.State().Create(suite.Ctx(), hostnameStatus))
++
++	// nodename is still there, but the node is never registered with Kubernetes
++	rtestutils.AssertResources(suite.Ctx(), suite.T(), suite.State(), []resource.ID{k8s.NodenameID}, func(nodename *k8s.Nodename, asrt *assert.Assertions) {
++		asrt.Equal("foo", nodename.TypedSpec().Nodename)
++		asrt.True(nodename.TypedSpec().SkipNodeRegistration)
++	})
++}
++
+ func TestNodenameSuite(t *testing.T) {
+ 	t.Parallel()
  
- 	descriptor, err := m.puller.Head(ctx, repoRef)
- 	if err != nil {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15238** (2026-12-09): release(v1.15.0-rc.0): prepare release (@smira)
-- **PR #15232** (2026-12-09): feat: update to Go 1.27.5 (@smira)
-- **PR #15231** (2026-12-09): release(v1.14.8): prepare release (@smira)
-- **PR #15230** (2026-12-09): backports: for v1.14.8 (@smira)
-- **PR #15222** (2026-12-08): docs: rewrite release notes (@smira)
-- **PR #15221** (2026-12-09): fix: pull bundle manifests by full reference (@shanduur)
+- **PR #15260** (2026-12-11): test: extensions without module index (@smira)
+- **PR #15258** (2026-12-11): fix: mark nodes without Kubernetes as skipping node registration (@smira)
+- **PR #15253** (2026-12-11): test: run the CPU partition slices test once (@frezbo)
+- **PR #15251** (2026-12-11): test: run kernel-dependent unit tests on a Talos node (@shanduur)
+- **PR #15250** (2026-12-10): feat: update Kubernetes to 1.38.0-rc.1 (@smira)
+- **PR #15249** (2026-12-10): fix: unpin md resync left by a failed ESP repair (@shanduur)
 
 ---
 
@@ -2286,50 +2428,37 @@ Signed-off-by: Mateusz Urbanek <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pull bundle manifests by full reference
+## X. use the vmnet keepalive's address range for darwin qemu nodes
 
 **RULE**:
-When implementing operations in `cmd/talosctl/pkg/talos/artifacts/fetch.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/provision/providers/qemu/launch_darwin.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d5c17289`: pull bundle manifests by full reference. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5cd6fe9b`: use the vmnet keepalive's address range for darwin qemu nodes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/talosctl/pkg/talos/artifacts/fetch.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/provision/providers/qemu/launch_darwin.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/google/go-containerregistry/pkg/authn"
-	puller *remote.Puller
-		remote.WithAuthFromKeychain(authn.DefaultKeychain),
-		puller: puller,
-func (m *fetchManager) fetchImageByTag(ctx context.Context, repository, tag string, imageHandler imageHandler) error {
-	repoRef, err := name.NewTag(repository + ":" + tag)
-	if err != nil {
-		return fmt.Errorf("failed to parse image reference: %w", err)
-	}
+	"github.com/siderolabs/talos/pkg/provision/providers/vm"
+	// The range must match the vmnet keepalive's exactly, as vmnet rejects endpoints on the same shared
+	// network with differing ranges. Node IPs are assigned by the cluster dhcpd, not by this range.
+	startAddr, endAddr := vm.VmnetRange(clusterReq.Network.GatewayAddrs[0], clusterReq.Network.CIDRs[0])
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	"github.com/siderolabs/talos/pkg/images"
-	imageRegistry name.Registry
-	puller        *remote.Puller
-	imageRegistry, err := name.NewRegistry(images.Registry)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create image registry: %w", err)
-	}
-
-		imageRegistry: imageRegistry,
-		puller:        puller,
-func (m *fetchManager) fetchImageByTag(ctx context.Context, imageName, tag string, imageHandler imageHandler) error {
-	repoRef := m.imageRegistry.Repo(imageName).Tag(tag)
+	// This ip will be assigned to the bridge
+	// The following ips will be assigned to the vms
+	startAddr := clusterReq.Nodes[0].IPs[0].Prev()
+	endAddr := clusterReq.Nodes[len(clusterReq.Nodes)-1].IPs[0].Next()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d5c17289` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5cd6fe9b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

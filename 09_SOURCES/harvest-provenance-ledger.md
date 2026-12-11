@@ -18151,3 +18151,6 @@ Every entry in this ledger must capture:
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `3a748b9a` | Multi-dimensional audit evidence | 2026-12-11T16:35:30.529Z |
 | `learn-dom-h-c20f8942` | `project://zama-ai-tfhe-rs` | `3de81d2e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md` | 2026-12-11T16:36:07.861Z |
 | `learn-dom-h-7d09f366` | `project://alibaba-zvec` | `3a748b9a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/alibaba-zvec-learnings.md` | 2026-12-11T16:36:53.263Z |
+| `learn-huggingface-supersoniclabs-julia-1` | `https://huggingface.co/SupersonicLabs/Julia-1` | `hf-superso` | Multi-dimensional audit evidence | 2026-12-11T16:48:24.637Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `5ac4cab5` | Multi-dimensional audit evidence | 2026-12-11T16:48:34.414Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `7a03dde6` | Multi-dimensional audit evidence | 2026-12-11T16:48:38.890Z |

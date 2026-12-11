@@ -18118,3 +18118,6 @@
 | `CYCLE-20261211-J1P8` | `2026-12-11T16:35:30.524Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13522` | Yes (`cb52e1c9...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T16:36:07.861Z` | `zama-ai-tfhe-rs` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C20F8942` [Domain H] | Yes (`8731dbee...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T16:36:53.263Z` | `alibaba-zvec` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7D09F366` [Domain H] | Yes (`006687f2...`) |
+| `CYCLE-20261211-ZN07` | `2026-12-11T16:48:24.631Z` | `SupersonicLabs/Julia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-supersoniclabs-julia-1-learnings.md` | Yes (`0c4aef03...`) |
+| `CYCLE-20261211-ZUJS` | `2026-12-11T16:48:34.408Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13523` | Yes (`ff214bca...`) |
+| `CYCLE-20261211-ZY03` | `2026-12-11T16:48:38.884Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13524` | Yes (`5bf4ee1b...`) |

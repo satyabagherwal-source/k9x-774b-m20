@@ -395,8 +395,8 @@
     "sourceUrl": "https://huggingface.co/SupersonicLabs/Julia-1",
     "sourceVersion": "hf-supersoniclabs-julia-1",
     "license": "Open-Source",
-    "contentHash": "8cd1134d6142d00a71ea59db1ea4fef944beda7d45a5f07fcd6f6f7d680fcba2",
-    "lastHarvestedAt": "2026-12-10T01:24:01.240Z",
+    "contentHash": "0c4aef03e5bf61e0e9bb6f4affa473365b89bea7734b6fcee97a2036ef3f6db6",
+    "lastHarvestedAt": "2026-12-11T16:48:24.637Z",
     "learningId": "learn-huggingface-supersoniclabs-julia-1"
   },
   "hf-apple-lensvlm-9b": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "1d11759a",
+    "sourceVersion": "7a03dde6",
     "license": "Apache-2.0",
-    "contentHash": "e2b83bfb2016ed2f9043929e8b81d2e4b97389ef9afc81c207075e8ed03865c9",
-    "lastHarvestedAt": "2026-12-11T01:45:48.439Z",
+    "contentHash": "5bf4ee1b4330e5776d2849196ebf0834ced9178026493414c3574b5a338c310b",
+    "lastHarvestedAt": "2026-12-11T16:48:38.890Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {
@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "60990b12",
+    "sourceVersion": "5ac4cab5",
     "license": "MPL-2.0",
-    "contentHash": "ae2c7acfceee317300be0aae1d48a59d84df6934c78c27f0ceef697848f98d2f",
-    "lastHarvestedAt": "2026-12-11T07:16:29.294Z",
+    "contentHash": "ff214bca177e6fae8441609c2a795e6fa96e965ef1934f4c786f49c365f9fcf0",
+    "lastHarvestedAt": "2026-12-11T16:48:34.414Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
