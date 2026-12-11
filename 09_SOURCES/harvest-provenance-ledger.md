@@ -18183,3 +18183,6 @@ Every entry in this ledger must capture:
 | `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `5d9b0386` | Multi-dimensional audit evidence | 2026-12-11T18:13:28.886Z |
 | `learn-github-openreplay-openreplay` | `https://github.com/openreplay/openreplay` | `81884078` | Multi-dimensional audit evidence | 2026-12-11T18:13:34.127Z |
 | `learn-huggingface-akhilaaa3-jev-omni` | `https://huggingface.co/akhilaaa3/Jev-Omni` | `hf-akhilaa` | Multi-dimensional audit evidence | 2026-12-11T18:29:05.325Z |
+| `learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-11T18:40:16.373Z |
+| `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `395e7c79` | Multi-dimensional audit evidence | 2026-12-11T18:40:17.851Z |
+| `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `664d507a` | Multi-dimensional audit evidence | 2026-12-11T18:40:26.263Z |

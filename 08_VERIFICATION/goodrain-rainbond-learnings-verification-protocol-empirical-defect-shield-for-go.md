@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T09:27:23.877Z",
+  "timestamp": "2026-12-11T18:40:33.166Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-goodrain-rainbond-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [goodrain-rainbond-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T09:27:23.877Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T18:40:33.166Z`  
 > **Learning ID**: `LEARN-EVO-goodrain-rainbond-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source**: github ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
-> **Source Version**: `89545929`  
+> **Source Version**: `664d507a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T09:25:51.588Z  
+> **Timestamp**: 2026-12-11T18:40:24.963Z  
 > **Learning ID**: `learn-github-goodrain-rainbond`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T09:25:49.488Z  
+> **Harvest Timestamp**: 2026-12-11T18:40:24.959Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1315,685 +1315,395 @@ var (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e76b5bb6` (2026-12-10)
-**Commit Message**: fix(cnb): lock upstream Noble Builder release version in resolve (#2835)
-
-Locks upstream Noble Builder version in resolve for formal publication.
+### Incident Patch 1: `664d507a` (2026-12-11)
+**Commit Message**: fix(cnb): throttle concurrent WAN tosutil uploads and retry timeouts (#2850)
 
 Signed-off-by: 张启航 <[REDACTED_EMAIL]>
+Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `hack/cnb-release/orchestration_test.py` (modified, +1/-0)
+**File**: `hack/cnb-release/pipeline.py` (modified, +16/-5)
 ```diff
-@@ -176,6 +176,7 @@ def run(command, **kwargs):
-             self.assertEqual(lock['buildpacks']['java']['version'], '2.0.1')
-             self.assertEqual(lock['buildpacks']['php']['version'], '2.0.1')
-             self.assertEqual(lock['php'], {'mode':'shared-noble'})
-+            self.assertEqual(lock['upstream_builder'], {'repository': 'paketo-buildpacks/ubuntu-noble-builder', 'version': '2.0.1'})
-             self.assertIn(':0.0.73@sha256:', lock['base']['build'])
-             self.assertIn(':0.0.73@sha256:', lock['base']['run'])
-             self.assertEqual(lock['policy']['defaults']['nodejs'], '22')
-```
-
-**File**: `hack/cnb-release/release.py` (modified, +5/-0)
-```diff
-@@ -747,6 +747,11 @@ def resolve(args):
-     if policy.get('php_builder_mode') != 'shared-noble' or 'php' not in lock['buildpacks']:
-         raise ValueError('new preparations require PHP in the shared Noble recipe')
-     lock['php'] = {'mode': 'shared-noble'}
-+    upstream_builder_repo = policy.get('upstream_builder_repository', 'paketo-buildpacks/ubuntu-noble-builder')
-+    lock['upstream_builder'] = {
-+        'repository': upstream_builder_repo,
-+        'version': stable_release(upstream_builder_repo).removeprefix('v'),
-+    }
-     lock['lifecycle'] = {'version': stable_release('buildpacks/lifecycle').removeprefix('v')}
-     # Pin the lifecycle image digest too; builder create receives this fixed image through its cache.
-     lock['lifecycle']['image'] = pin_image('docker.io/buildpacksio/lifecycle:' + lock['lifecycle']['version'])
+@@ -1011,19 +1011,30 @@ def _download_verified(uri: str, expected_checksum: str, expected_sha256: str, d
+     raise RuntimeError(str(last_error))
+ 
+ 
++_TOS_UPLOAD_SEMAPHORE = threading.Semaphore(4)
++
++
+ def _tos_cp(tosutil: str, conf: Path, src: str, dst: str, *, retries: int = 3):
++    local_upload = not src.startswith('tos://')
+     cmd = [tosutil, 'cp', src, dst, '-conf=' + str(conf)]
+-    if not src.startswith('tos://'):
+-        cmd.append('-p=4')
++    if local_upload:
++        cmd.append('-p=8')
++    timeout = 1800 if local_upload else 600
+     last_err = None
+     for attempt in range(1, retries + 1):
+         try:
+-            run_cmd(cmd, timeout=900)
++            if local_upload:
++                with _TOS_UPLOAD_SEMAPHORE:
++                    run_cmd(cmd, timeout=timeout)
++            else:
++                run_cmd(cmd, timeout=timeout)
+             return
+-        except RuntimeError as err:
++        except (RuntimeError, subprocess.TimeoutExpired) as err:
+             last_err = err
+             if attempt < retries:
+-                time.sleep(2 * attempt)
++                delay = 5 * attempt
++                print(f'[tos-cp] retry {attempt}/{retries} for {dst} ({err}); sleeping {delay}s')
++                time.sleep(delay)
+                 continue
+             raise
+     raise last_err
 ```
 
 ---
 
-### Incident Patch 2: `44ca2cf0` (2026-12-10)
-**Commit Message**: Merge pull request #2827 from ZhangSetSail/feat/cnb-builder-capability-labels-20261210
+### Incident Patch 2: `da0edaff` (2026-12-11)
+**Commit Message**: fix(cnb): harden Maven 429 fallback and retry Aliyun ACR login (#2849)
 
-feat: embed Builder capabilities in image config
+Signed-off-by: 张启航 <[REDACTED_EMAIL]>
+Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/prepare-cnb-release.yml` (modified, +1/-0)
+**File**: `.github/workflows/prepare-cnb-release.yml` (modified, +52/-20)
 ```diff
-@@ -341,6 +341,7 @@ jobs:
+@@ -79,11 +79,19 @@ jobs:
+           password: ${{ secrets.DOCKER_PASSWORD }}
+ 
+       - name: Authenticate Aliyun ACR
+-        uses: docker/login-action@v3
+-        with:
+-          registry: registry.cn-hangzhou.aliyuncs.com
+-          username: ${{ secrets.DOMESTIC_DOCKER_USERNAME }}
+-          password: ${{ secrets.DOMESTIC_DOCKER_PASSWORD }}
++        env:
++          ACR_USERNAME: ${{ secrets.DOMESTIC_DOCKER_USERNAME }}
++          ACR_PASSWORD: ${{ secrets.DOMESTIC_DOCKER_PASSWORD }}
++        run: |
++          set -euo pipefail
++          for attempt in 1 2 3 4 5; do
++            if printf '%s\n' "$ACR_PASSWORD" | docker login registry.cn-hangzhou.aliyuncs.com --username "$ACR_USERNAME" --password-stdin; then
++              exit 0
++            fi
++            echo "Aliyun ACR login attempt ${attempt}/5 failed; retrying in $((attempt * 5))s..." >&2
++            sleep $((attempt * 5))
++          done
++          exit 1
+ 
+       - name: Resolve latest official upstream CNB and BuildKit versions
+         env:
+@@ -259,11 +267,19 @@ jobs:
+           password: ${{ secrets.DOCKER_PASSWORD }}
+ 
+       - name: Authenticate Aliyun ACR
+-        uses: docker/login-action@v3
+-        with:
+-          registry: registry.cn-hangzhou.aliyuncs.com
+-          username: ${{ secrets.DOMESTIC_DOCKER_USERNAME }}
+-          password: ${{ secrets.DOMESTIC_DOCKER_PASSWORD }}
++        env:
++          ACR_USERNAME: ${{ secrets.DOMESTIC_DOCKER_USERNAME }}
++          ACR_PASSWORD: ${{ secrets.DOMESTIC_DOCKER_PASSWORD }}
++        run: |
++          set -euo pipefail
++          for attempt in 1 2 3 4 5; do
++            if printf '%s\n' "$ACR_PASSWORD" | docker login registry.cn-hangzhou.aliyuncs.com --username "$ACR_USERNAME" --password-stdin; then
++              exit 0
++            fi
++            echo "Aliyun ACR login attempt ${attempt}/5 failed; retrying in $((attempt * 5))s..." >&2
++            sleep $((attempt * 5))
++          done
++          exit 1
+ 
+       - name: Run native amd64 pack build and runtime smoke tests
          run: |
-           CNB_PAYLOAD="$AMD64" python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/buildkit-results/amd64.json"
-           CNB_PAYLOAD="$ARM64" python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/buildkit-results/arm64.json"
-+      # php_candidate labels the final OCI config before producing its strict scan.
-       - name: Rebuild and strictly scan the audited PHP source candidate without registry credentials
-         run: python3 hack/cnb-release/php_candidate.py prepare --lock hack/cnb-release/lock.json --work-dir "$RUNNER_TEMP/cnb-php-source" --output "$RUNNER_TEMP/php-prepared.json"
-       - name: Restore the two exact native Noble source repair results
-```
-
-**File**: `hack/cnb-release/README.md` (modified, +48/-0)
-```diff
-@@ -382,3 +382,51 @@ Phase summaries record UTC start/end epoch milliseconds, monotonic durations,
- byte counts and fixed runner/architecture labels. Concurrent workers and nested
- TOS phases overlap, so use outer wall time rather than summing every row. A final
- read-only timing job also lists all numbered Actions steps, including failures.
-+
-+### Builder capability image config label
-+
-+Newly prepared Builders carry `io.rainbond.cnb.capabilities` in each supported
-+Linux child image's `config.Labels`. An index has no shared image config. Select
-+the actual architecture's child manifest, then read its config; no container or
-+filesystem layer is needed to read this label. Registry names are not part of the
-+contract and a digest-preserving copy retains it.
-+
-+Schema 1 uses compact JSON with sorted keys and this exact field set:
-+
-+```json
-+{"architecture":"amd64","languages":{"php":[{"default":true,"version":"8.3"}]},"release":"v6.13.0-release","schema_version":1,"snapshot":"0123456789abcdef"}
-+```
-+
-+This is an illustrative shape, not a published image or a support-version table.
-+`release` and the 16-character hexadecimal `snapshot` reuse the dependency lock
-+identity. `architecture` is `amd64` or `arm64` and must match the Linux image
-+config. `languages` maps the existing language names (`java`, `nodejs`, `python`,
-+`golang`, `dotnet`, `php`) to nonempty arrays of `{version, default}` records,
-+ordered numerically with exactly one default per language. Versions keep the
-+existing inventory normalization: Java major, full Node.js version, and
-+major.minor for the other languages. The ordinary Builder describes its available
-+non-PHP languages; the separate PHP Builder describes only PHP. An absent
-+language is unsupported by that image. PHP architecture scope comes from the
-+actual PHP Builder, independently of the Run image.
-+
-+Generation inspects each completed Builder's Buildpack metadata, root order and
-+SDK dependency inventory. Each child retains its actual versions, including any
-+versions outside the cross-architecture intersection used by the compatibility
-+catalog. Defaults use the existing release policy and verified declared-default
-+fallback. No Buildpack revision is substituted for a language runtime version.
-+
-+The label contains neither an image digest nor the full release manifest. The
-+snapshot identifies the independent dependency lock, avoiding a self-referencing
-+digest. Labeling preserves every other config field and all layer descriptors.
-+The repaired PHP candidate is labeled before its strict scan; publication and
-+later assembly verify that exact label without mutating its scanned image.
-+Other Builder children are labeled through a metadata-only OCI layout pushed to
-+the same repository (existing layer blobs must already be there). Only after
-+labeling are final child and index identities written into the base manifest.
-+The hosted and server packaging paths, native checks, scans, copies and OCI
-+archives consume those final references. Old locks must be explicitly refreshed
-+because the capability producer is included in `preparer_sha256`.
-+
-+The generated Go catalog remains as a compatibility output. This producer change
-+does not implement runtime discovery, API/CM synchronization, SDK node readiness,
-+ROI consumption, or automatic page refresh.
-```
-
-**File**: `hack/cnb-release/capabilities.py` (added, +281/-0)
-```diff
-@@ -0,0 +1,281 @@
-+"""Deterministic Builder capabilities in image config, independent of image digests.
-+
-+Only completed Buildpack metadata is inspected. OCI mutation reads config and
-+manifest metadata, never filesystem layers, and preserves all other image data.
-+"""
-+import copy
-+import hashlib
-+import json
-+import os
-+from pathlib import Path
-+import re
-+import stat
-+import tempfile
-+
-+import inventory
-+
-+LABEL = 'io.rainbond.cnb.capabilities'
-+FIELDS = {'schema_version', 'release', 'snapshot', 'architecture', 'languages'}
-+IMAGE_TYPES = {'application/vnd.oci.image.manifest.v1+json',
-+               'application/vnd.docker.distribution.manifest.v2+json'}
-+CONFIG_TYPES = {'application/vnd.oci.image.config.v1+json',
-+                'application/vnd.docker.container.image.v1+json'}
-+DIGEST = re.compile(r'sha256:[0-9a-f]{64}\Z')
-+SNAPSHOT = re.compile(r'[0-9a-f]{16}\Z')
-+RELEASE = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.+-]{0,127}\Z')
-+MAX_LABEL_BYTES = 64 * 1024
-+MAX_METADATA_BYTES = 16 * 1024 * 1024
-+
-+
-+def canonical(value):
-+    return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
-+
-+
-+def _require(condition, message):
-+    if not condition:
-+        raise ValueError(message)
-+
-+
-+def _identity(value):
-+    _require(isinstance(value, dict), 'capability release identity must be an object')
-+    release, snapshot = value.get('release'), value.get('snapshot')
-+    _require(isinstance(release, str) and RELEASE.fullmatch(release), 'invalid capability release')
-+    _require(isinstance(snapshot, str) and SNAPSHOT.fullmatch(snapshot), 'invalid capability snapshot')
-+    return {'release': release, 'snapshot': snapshot}
-+
-+
-+def _version_key(version):
-+    return inventory._sort_version(version), version
-+
-+
-+def validate(value, identity=None, architecture=None):
-+    """Validate schema 1, optionally binding it to a release and actual platform."""
-+    _require(isinstance(value, dict) and set(value) == FIELDS, 'invalid capability fields')
-+    _require(type(value['schema_version']) is int and value['schema_version'] == 1,
-+             'unsupported capability schema')
-+    actual_identity = _identity(value)
-+    if identity is not None:
-+        _require(actual_identity == _identity(identity), 'capability release identity differs')
-+    actual_arch = value['architecture']
-+    _require(isinstance(actual_arch, str) and actual_arch in inventory.ARCHES,
-+             'invalid capability architecture')
-+    if architecture is not None:
-+        _require(actual_arch == architecture, 'capability architecture differs from image config')
-+    languages = value['languages']
-+    _require(isinstance(languages, dict) and languages and set(languages) <= set(inventory.LANGUAGES),
-+             'invalid or empty capability languages')
-+    _require('php' not in languages or len(languages) == 1, 'PHP requires its separate Builder capability')
-+    for language, entries in languages.items():
-+        _require(isinstance(entries, list) and entries and len(entries) <= 2048,
-+                 'invalid or empty capability language versions')
-+        versions = []
-+        defaults = 0
-+        for entry in entries:
-+            _require(isinstance(entry, dict) and set(entry) == {'version', 'default'},
-+                     'invalid capability version fields')
-+            version = entry['version']
-+            _require(isinstance(version, str) and len(version) <= 128
-+                     and inventory._version(version, language) == version,
-+                     'invalid or non-normalized capability runtime version')
-+            _require(type(entry['default']) is bool, 'invalid capability default')
-+            versions.append(version)
-+            defaults += entry['default']
-+        _require(defaults == 1, 'each capability language requires exactly one default')
-+        _require(len(set(versions)) == len(versions)
-+                 and versions == sorted(versions, key=_version_key),
-+                 'capability versions must be unique and deterministically sorted')
-+    _require(len(canonical(value)) <= MAX_LABEL_BYTES, 'capability label exceeds its bound')
-+    return True
-+
-+
-+def generate(root_key, root, identity, defaults):
-+    """Use one actual child root and the already selected release defaults.
-+
-+    The full release inventory intentionally intersects architectures. Inspecting
-+    each root independently retains additional versions actually supported by
-+    that child, while applying the same reviewed release default.
-+    """
-+    _require(isinstance(root_key, str), 'invalid Builder root key')
-+    php = root_key.endswith('-php')
-+    architecture = root_key[:-4] if php else root_key
-+    _require(architecture in inventory.ARCHES, 'invalid Builder root architecture')
-+    _require(isinstance(defaults, dict) and set(defaults) <= set(inventory.LANGUAGES)
-+             and all(isinstance(item, str) for item in defaults.values()),
-+             'invalid selected release defaults
-```
-
-**File**: `hack/cnb-release/capabilities_test.py` (added, +276/-0)
-```diff
-@@ -0,0 +1,276 @@
-+"""Small actual metadata and metadata-only OCI checks for Builder capabilities."""
-+import copy
-+import hashlib
-+import json
-+from pathlib import Path
-+import tempfile
-+import unittest
-+from unittest.mock import patch
-+
-+import capabilities
-+from inventory_test import base_root, dep, write_order, write_pack
-+
-+IDENTITY = {'release': 'v6.13.0', 'snapshot': '0123456789abcdef'}
-+DEFAULTS = {'java': '17', 'nodejs': '24.13.0'}
-+OCI_IMAGE = 'application/vnd.oci.image.manifest.v1+json'
-+OCI_CONFIG = 'application/vnd.oci.image.config.v1+json'
-+DOCKER_IMAGE = 'application/vnd.docker.distribution.manifest.v2+json'
-+DOCKER_CONFIG = 'application/vnd.docker.container.image.v1+json'
-+
-+
-+def value(architecture='amd64'):
-+    return {'schema_version': 1, **IDENTITY, 'architecture': architecture,
-+            'languages': {'java': [{'version': '17', 'default': True}]}}
-+
-+
-+def image_config(architecture='amd64'):
-+    return {'architecture': architecture, 'os': 'linux', 'created': '2026-12-10T00:00:00Z',
-+            'config': {'Labels': {'io.buildpacks.builder.metadata': '{"lifecycle":{}}',
-+                                  'io.buildpacks.buildpack.order': '[{"group":[]}]',
-+                                  'existing.label': 'preserved'},
-+                       'Env': ['CNB_USER_ID=1000'], 'User': '1000:1000',
-+                       'Entrypoint': ['/cnb/lifecycle/creator'], 'Cmd': ['--help'],
-+                       'WorkingDir': '/workspace', 'Volumes': {'/layers': {}}},
-+            'rootfs': {'type': 'layers', 'diff_ids': ['sha256:' + 'a' * 64]},
-+            'history': [{'created_by': 'tiny public fixture'}]}
-+
-+
-+def blob(layout, document, media_type):
-+    raw = document if isinstance(document, bytes) else capabilities.canonical(document)
-+    digest = 'sha256:' + hashlib.sha256(raw).hexdigest()
-+    (layout / 'blobs/sha256' / digest[7:]).write_bytes(raw)
-+    return {'mediaType': media_type, 'digest': digest, 'size': len(raw)}
-+
-+
-+def fixture(layout, architecture='amd64', docker=False):
-+    (layout / 'blobs/sha256').mkdir(parents=True)
-+    config = image_config(architecture)
-+    config_descriptor = blob(layout, config, DOCKER_CONFIG if docker else OCI_CONFIG)
-+    # The layer is deliberately absent. Labeling/reading metadata must not open it.
-+    layer = {'mediaType': 'application/vnd.oci.image.layer.v1.tar+gzip',
-+             'digest': 'sha256:' + 'b' * 64, 'size': 104857600}
-+    manifest = {'schemaVersion': 2, 'mediaType': DOCKER_IMAGE if docker else OCI_IMAGE,
-+                'config': config_descriptor, 'layers': [layer],
-+                'annotations': {'preserved.manifest': 'yes'}}
-+    descriptor = blob(layout, manifest, manifest['mediaType'])
-+    descriptor.update(platform={'os': 'linux', 'architecture': architecture},
-+                      annotations={'org.opencontainers.image.ref.name': 'tiny:fixture'})
-+    index = {'schemaVersion': 2, 'manifests': [descriptor],
-+             'annotations': {'preserved.index': 'yes'}}
-+    (layout / 'index.json').write_bytes(capabilities.canonical(index))
-+    (layout / 'oci-layout').write_text('{"imageLayoutVersion":"1.0.0"}')
-+    return config, manifest, index
-+
-+
-+# capability_id: rainbond.release.cnb-capability-labels
-+class CapabilitiesTests(unittest.TestCase):
-+    def setUp(self):
-+        self.temporary = tempfile.TemporaryDirectory(dir=Path(tempfile.gettempdir()).resolve())
-+        self.addCleanup(self.temporary.cleanup)
-+        self.root = Path(self.temporary.name)
-+
-+    def test_finished_metadata_generates_deterministic_sdk_versions_and_policy_defaults(self):
-+        root = self.root / 'metadata'
-+        base_root(root)
-+        first = capabilities.generate('amd64', root, IDENTITY, DEFAULTS)
-+        second = capabilities.generate('amd64', root, dict(reversed(list(IDENTITY.items()))),
-+                                       dict(reversed(list(DEFAULTS.items()))))
-+        self.assertEqual(capabilities.canonical(first), capabilities.canonical(second))
-+        self.assertEqual(first, {**value(), 'languages': {
-+            'java': [{'version': '17', 'default': True}],
-+            'nodejs': [{'version': '22.22.0', 'default': False},
-+                       {'version': '24.13.0', 'default': True}]}})
-+        self.assertNotIn('11.10.6', capabilities.canonical(first).decode())
-+        self.assertNotIn('8', [row['version'] for row in first['languages']['java']])
-+
-+    def test_architecture_specific_versions_do_not_inherit_the_global_intersection(self):
-+        root = self.root / 'metadata'
-+        write_pack(root, 'paketo-buildpacks/node-engine', '8.13.0', [
-+            dep('node', '24.13.0', arch='amd64'), dep('node', '26.0.0', arch='amd64'),
-+            dep('node', '24.13.0', arch='arm64')])
-+        write_pack(root, 'paketo-buildpacks/nodejs', '10.0.0',
-+                   children=[('paketo-buildpacks/node-engine', '8.13.0')])
-+        write_order(root, [('paketo-buildpacks/nodejs', '10.0.0')])
-+        x64 = capa
-```
-
-**File**: `hack/cnb-release/capability_packaging_test.py` (added, +167/-0)
-```diff
-@@ -0,0 +1,167 @@
-+"""Small metadata-only packaging regressions; no production image downloads."""
-+import copy
-+import hashlib
-+import json
-+from pathlib import Path
-+import tempfile
-+import unittest
-+from unittest.mock import patch
-+
-+import release
-+
-+
-+def raw(value):
-+    return json.dumps(value, sort_keys=True, separators=(',', ':')).encode()
-+
-+
-+def digest(body):
-+    return 'sha256:' + hashlib.sha256(body).hexdigest()
-+
-+
-+# capability_id: rainbond.release.cnb-capability-labels
-+class CapabilityPackagingTests(unittest.TestCase):
-+    def fixture(self):
-+        config = {'os': 'linux', 'architecture': 'amd64', 'rootfs': {'type': 'layers', 'diff_ids': ['sha256:' + 'f' * 64]},
-+                  'unknown_future_config': {'retain': True},
-+                  'config': {'User': '1000', 'Env': ['CNB_USER_ID=1000'], 'Entrypoint': ['/cnb/lifecycle/launcher'],
-+                             'Labels': {'io.buildpacks.builder.metadata': '{"lifecycle":{"version":"fixture"}}',
-+                                        'io.buildpacks.buildpack.layers': '{"retain":"layer locators"}'}}}
-+        config_raw = raw(config) + b'\n'
-+        manifest = {'schemaVersion': 2, 'mediaType': 'application/vnd.oci.image.manifest.v1+json',
-+                    'config': {'mediaType': 'application/vnd.oci.image.config.v1+json', 'digest': digest(config_raw), 'size': len(config_raw)},
-+                    'layers': [{'mediaType': 'application/vnd.oci.image.layer.v1.tar+gzip', 'digest': 'sha256:' + 'e' * 64, 'size': 8192}]}
-+        body = raw(manifest) + b'\n'
-+        value = {'schema_version': 1, 'release': 'v6.13.0-release', 'snapshot': 'a' * 16, 'architecture': 'amd64',
-+                 'languages': {'java': [{'version': '17', 'default': True}]}}
-+        return config, config_raw, manifest, body, value
-+
-+    def test_raw_metadata_preserves_crlf_and_trailing_whitespace(self):
-+        import sys
-+        expected = b'{\r\n  \"schemaVersion\": 2\r\n}\r\n'
-+        actual = release.run([sys.executable, '-c', 'import sys;sys.stdout.buffer.write(' + repr(expected) + ')'], raw=True)
-+        self.assertEqual(actual, expected)
-+
-+    def test_metadata_only_push_preserves_config_layers_and_returns_final_digest(self):
-+        config, config_raw, manifest, body, value = self.fixture()
-+        source = 'registry.example.invalid/rainbond/builder:raw@' + digest(body)
-+        target = 'registry.example.invalid/rainbond/builder:final'
-+        calls = []; stored = {}
-+        def command(args, **kwargs):
-+            calls.append(args)
-+            if args[:2] == ['crane', 'manifest']:
-+                return body
-+            if args[:2] == ['crane', 'blob']:
-+                self.assertTrue(kwargs['raw'])
-+                self.assertEqual(args[-1], source.split('@')[0].rsplit(':', 1)[0] + '@' + digest(config_raw))
-+                return config_raw
-+            if args[:2] == ['crane', 'push']:
-+                layout = Path(args[2]); index = json.loads((layout / 'index.json').read_text())
-+                row = index['manifests'][0]; updated = json.loads((layout / 'blobs/sha256' / row['digest'][7:]).read_bytes())
-+                self.assertEqual(updated['layers'], manifest['layers'])
-+                self.assertFalse((layout / 'blobs/sha256' / ('e' * 64)).exists())
-+                changed = json.loads((layout / 'blobs/sha256' / updated['config']['digest'][7:]).read_bytes())
-+                expected = copy.deepcopy(config)
-+                expected['config']['Labels']['io.rainbond.cnb.capabilities'] = raw(value).decode()
-+                self.assertEqual(changed, expected)
-+                stored['digest'] = row['digest']; stored['config'] = changed
-+                return target + '@' + row['digest']
-+            raise AssertionError(args)
-+        with tempfile.TemporaryDirectory() as folder, patch.object(release, 'run', command), \
-+                patch.object(release, 'require_new_image'), \
-+                patch.object(release, 'platform_image', side_effect=lambda ref, arch: ref):
-+            def pin(ref, **kwargs):
-+                return ref + '@' + stored['digest']
-+            with patch.object(release, 'pin_image', pin):
-+                result = release.write_builder_capabilities(source, target, value, Path(folder).resolve() / 'metadata')
-+        self.assertEqual(result, target + '@' + stored['digest'])
-+        self.assertNotEqual(stored['digest'], digest(body))
-+        self.assertEqual([c[1] for c in calls], ['manifest', 'blob', 'push'])
-+
-+    def test_wrong_metadata_digest_or_registry_prevents_mutation(self):
-+        _, config_raw, _, body, value = self.fixture()
-+        source = 'registry.example.invalid/rainbond/builder:raw@' + digest(body)
-+        for invalid in ('manifest', 'config', 'repository'):
-+            calls = []
-+            def command(args, **kwargs):
-+                calls.append(args)
-+                return (body + b' ' if invalid == 'manifest' else body) if args[1] == 'manifest' else config
-```
-
-**File**: `hack/cnb-release/orchestration_test.py` (modified, +36/-2)
-```diff
-@@ -19,7 +19,7 @@
+@@ -321,11 +337,19 @@ jobs:
+           password: ${{ secrets.DOCKER_PASSWORD }}
  
+       - name: Authenticate Aliyun ACR
+-        uses: docker/login-action@v3
+-        with:
+-          registry: registry.cn-hangzhou.aliyuncs.com
+-          username: ${{ secrets.DOMESTIC_DOCKER_USERNAME }}
+-          password: ${{ secrets.DOMESTIC_DOCKER_PASSWORD }}
++        env:
++          ACR_USERNAME: ${{ secrets.DOMESTIC_DOCKER_USERNAME }}
++          ACR_PASSWORD: ${{ secrets.DOMESTIC_DOCKER_PASSWORD }}
++        run: |
++          set -euo pipefail
++          for attempt in 1 2 3 4 5; do
++            if printf '%s\n' "$ACR_PASSWORD" | docker login registry.cn-hangzhou.aliyuncs.com --username "$ACR_USERNAME" --password-stdin; then
++              exit 0
++            fi
++            echo "Aliyun ACR login attempt ${attempt}/5 failed; retrying in $((attempt * 5))s..." >&2
++            sleep $((attempt * 5))
++          done
++          exit 1
  
- FORK_GO_SOURCE = 'package pnpminstall\n// Pinned fork implementation reads the declared metadata contract.\n'
--PREPARER_FILES = ('os-metadata-trust/debian-archive-keyring.gpg', 'os-metadata-trust/provenance.json', 'console_os_metadata.py', 'remote_storage_ranges.py', 'server_fixed_archive.py', 'server_staged.py', 'artifact_handoff.py', 'artifact_receive.py', 'artifact_upload.py', 'online.py', 'online_gate.py', 'candidate_receipt.py', 'release_entry.py', 'release_intent.py', 'continuation.py', 'release.py', 'inventory.py', 'platform_sync.py', 'smoke.py', 'selectable_smoke.py', 'hosted.py', 'policy.json', 'buildkit_proof.py', 'buildkit_smoke.py', 'buildkit_pod_smoke.py', 'buildkit_repair.py', 'buildkit-remediation.json', 'php_header_vex.py', 'php-header-vex.json', 'php_smoke_scan.py', 'php_repair.py', 'php-remediation.json', 'php_candidate.py', 'registry_auth.py', 'noble_repair.py', 'noble-remediation.json', 'noble_header_vex.py', 'noble-header-vex.json', 'oci_archive.py', 'cpython_runtime.py', 'cpython-runtime/cpython-1.19.1-hook.patch', 'cpython-runtime/cpython-1.19.2-hook.patch', 'cpython-runtime/runtime_cache_test.go.txt', 'cpython-runtime/runtime_pip.go.txt', 'cpython-runtime/runtime_pip_test.go.txt', 'cpython-runtime/runtime_sbom.go.txt', 'cpython-runtime/runtime_sbom_test.go.txt', 'python_smoke_scan.py', 'controlled_profile.py', 'controlled_applicability.py', 'setuptools_applicability.py', 'python_runtime_evidence.py', 'runtime_acceptance.py', 'check_python_runtime.py', 'python-runtime/acceptance-contract.json', 'python-runtime/assessment.json', 'python-runtime/controlled-profile-amd64.json.gz', 'python-runtime/controlled-profile-arm64.json.gz', 'python-runtime/normal-contract.json', 'ssh_auth.py', 'ssh_receiver.py', 'ssh_chunks.py', 'ssh_transfer.py', 'namespace.py', 'raw_plan.py', 'raw_fetch.py', 'server_resources.py', 'server_driver.py', 'remote_storage.py', 'server_archive.py', 'client_config.py', 'relay_server.py', 'relay_transport.py', 'relay.py', 'phase_log.py', 'previous_ready.py', 'server_oci.py', 'registry_metadata.py', 'server_images.py', 'server_metadata.py', 'workflow_timing.py', 'noble_selection.py', 'upstream_acceptance.py', 'check_upstream_python.py', 'upstream-runtime-policy.json', *runtime_vendor.SOURCE_FILES, 'runtime_generation.py', 'runtime_roles.py', 'runtime-vendor/source-templates.json.gz', 'runtime_matrix.py', 'runtime_matrix_check.js', 'offline_port.py', 'offline_pipeline.py', 'offline_asset_prepare.py', 'calico_repair.py', 'sdk_sources.py', 'offline_sdk.py', 'offline_set.py', 'server_offline_continuation.py', 'offline_transport.py', 'continuation_contract.py', 'offline_continuation.py', 'verify_offline_set.py', 'offline_storage.py', 'platform_oci_cache.py', 'platform_test_bundle.py')
-+PREPARER_FILES = ('os-metadata-trust/debian-archive-keyring.gpg', 'os-metadata-trust/provenance.json', 'console_os_metadata.py', 'remote_storage_ranges.py', 'server_fixed_archive.py', 'server_staged.py', 'artifact_handoff.py', 'artifact_receive.py', 'artifact_upload.py', 'online.py', 'online_gate.py', 'candidate_receipt.py', 'release_entry.py', 'release_intent.py', 'continuation.py', 'release.py', 'inventory.py', 'capabilities.py', 'platform_sync.py', 'smoke.py', 'selectable_smoke.py', 'hosted.py', 'policy.json', 'buildkit_proof.py', 'buildkit_smoke.py', 'buildkit_pod_smoke.py', 'buildkit_repair.py', 'buildkit-remediation.json', 'php_header_vex.py', 'php-header-vex.json', 'php_smoke_scan.py', 'php_repair.py', 'php-remediation.json', 'php_candidate.py', 'registry_auth.py', 'noble_repair.py', 'noble-remediation.json', 'noble_header_vex.py', 'noble-header-vex.json', 'oci_archive.py', 'cpython_runtime.py', 'cpython-runtime/cpython-1.19.1-hook.patch', 'cpython-runtime/cpython-1.19.2-hook.patch', 'cpython-runtime/runtime_cache_test.go.txt', 'cpython-runtime/runtime_pip.go.txt', 'cpython-runtime/runtime_pip_test.go.txt', 'cpython-runtime/runtime_sbom.go.txt', 'cpython-runtime/runtime_sbom_test.go.txt', 'python_smoke_scan.py', 'controlled_profile.py', 'controlled_applicability.py', 'setuptools_applicability.py', 'python_runtime_evidence.py', 'runtime_acceptance.py', 'check_python_runtime.py', 'python-runtime/acceptance-contract.json', 'python-runtime/assessment.json', 'python-runtime/controlled-profile-amd64.json.gz', 'python-runtime/controlled-profile-arm64.json.gz', 'python-runtime/normal-contract.json', 'ssh_auth.py', 'ssh_receiver.py', 'ssh_chunks.py', 'ssh_transfer.py', 'namespace.py', 'raw_plan.py', 'raw_fetch.py', 'server_resources.py', 'server_driver.py', 'remote_storage.py', 'server_archive.py', 'client_config.py', 'relay_server.py', 'relay_transport.py', 'relay.py', 'phase_log.py', 'previous_ready.py', 'server_oci.py', 'registry_metadata.py', 'server_images.py', 'server_metadata.py', 'workflow_timing.py', 'noble_selection.py', 'upstream_acceptance.py', 'check_upstream_python.py', 'upstream-runtime-policy.json', *runtime_vendor.SOURCE_FILES, 'runtime_generation.py', 'runt
+       - name: Run native arm64 pack build and runtime smoke tests
+         run: |
+@@ -405,11 +429,19 @@ jobs:
+           chmod +x "$RUNNER_TEMP/tosutil"
+ 
+       - name: Authenticate Aliyun ACR
+-        uses: docker/login-action@v3
+-        with:
+-          registry: registry.cn-hangzhou.aliyuncs.com
+-          username: ${{ secrets.DOMESTIC_DOCKER_USERNAME }}
+-          password: ${{ secrets.DOMESTIC_DOCKER_PASSWORD }}
++        env:
++          ACR_USERNAME: ${{ secrets.DOMESTIC_DOCKER_USERNAME }}
++          ACR_PASSWORD: ${{ secrets.DOMESTIC_DOCKER_PASSWORD }}
++        run: |
++          set -euo pipefail
++          for attempt in 1 2 3 4 5; do
++            if printf '%s\n' "$ACR_PASSWORD" | docker login registry.cn-hangzhou.aliyuncs.com --username "$ACR_USERNAME" --password-stdin; then
++              exit 0
++            fi
++            echo "Aliyun ACR login attempt ${attempt}/5 failed; retrying in $((attempt * 5))s..." >&2
++            sleep $((attempt * 5))
++          done
++          exit 1
+ 
+       - name: Guard production mode to default branch
+         if: inputs.mode == 'production' && (github.repository != 'goodrain/rainbond' || github.ref != 'refs/heads/main')
 ```
 
-**File**: `hack/cnb-release/php_candidate.py` (modified, +51/-0)
+**File**: `hack/cnb-release/pipeline.py` (modified, +67/-24)
 ```diff
-@@ -114,6 +114,53 @@ def verify_layout(work,evidence,contract):
-     return descriptor['digest']
- 
- 
-+def _verify_capabilities(config,lock):
-+    import capabilities
-+    value=capabilities.read_config(config,identity=lock,architecture='amd64')
-+    languages=value.get('languages',{})
-+    if set(languages)!={'php'} or not languages['php']:
-+        raise ValueError('PHP candidate capabilities must describe its actual PHP language')
-+    entries=languages['php'];selected=[entry['version'] for entry in entries if entry['default']]
-+    policy=lock['policy'];preferred=policy['defaults']['php']
-+    if len(selected)!=1 or (preferred in {entry['version'] for entry in entries} and selected[0]!=preferred):
-+        raise ValueError('PHP candidate capability default differs from the locked policy')
-+    eligible=policy.get('default_eligibility',{}).get('php')
-+    if eligible is not None and selected[0] not in eligible:
-+        raise ValueError('PHP candidate capability default is not eligible under the locked policy')
-+    return value
-+
-+
-+def label_candidate(lock,work,evidence,environment):
-+    """Label the repaired local OCI image before its first final-image scan."""
-+    import capabilities
-+    import inventory
-+    import release
-+    work=Path(work);archive=work/'capability-rootfs.tar';root=work/'capability-metadata'
-+    if archive.exists() or archive.is_symlink() or root.exists() or root.is_symlink():
-+        raise ValueError('PHP capability metadata must be freshly exported')
-+    try:
-+        checked(['crane','export',evidence['image'],archive],environment=environment)
-+        release.extract_metadata(archive,root)
-+    finally:
-+        archive.unlink(missing_ok=True)
-+    roots={'amd64-php':root};manifest=inventory.inspect_roots(roots)
-+    preferred=lock['policy']['defaults']['php'];declared=None
-+    if preferred not in {entry['version'] for entry in manifest['languages']['php']}:
-+        declared=release.declared_builder_defaults(roots,manifest)
-+    languages=release.apply_defaults(manifest['languages'],{'php':preferred},declared=declared,
-+        architectures=manifest['language_architectures'],eligible=lock['policy'].get('default_eligibility'))
-+    defaults={'php':next(entry['version'] for entry in languages['php'] if entry['default'])}
-+    value=capabilities.generate('amd64-php',root,lock,defaults)
-+    digest=capabilities.label_layout(_layout(work),value)
-+    target=evidence['image'].split('@',1)[0]
-+    checked(['crane','push',_layout(work),target],environment=environment)
-+    if checked(['crane','digest',target],environment=environment).strip()!=digest:
-+        raise ValueError('labeled PHP candidate differs from its final OCI manifest')
-+    evidence['image']=target+'@'+digest
-+    (work/'repair/provenance.json').write_bytes(canonical(evidence))
-+    return evidence
-+
-+
- def _scan_result(scan,image_digest):
-     if (not isinstance(scan,dict) or scan.get('blocking')!=[] or scan.get('child_digest')!=image_digest
-             or scan.get('architecture')!='amd64' or not isinstance(scan.get('image'),str)
-@@ -125,6 +172,9 @@ def prepared_record(lock,evidence,work,scan):
-     contract=_contract(lock)
-     if contract is None:raise ValueError('a no-op PHP dependency cannot create a repair record')
-     manifest=verify_layout(Path(work),evidence,contract);_scan_result(scan,manifest)
-+    layout=_layout(Path(work));index=json.loads((layout/'index.json').read_text())
-+    image=json.loads(_blob(layout,index['manifests'][0]).read_text())
-+    _verify_capabilities(json.loads(_blob(layout,image['config']).read_text()),lock)
-     return {'schema_version':1,'snapshot':lock['snapshot'],'lock_sha256':_sha(lock),
-             'upstream_builder':lock['php']['builder'],'repair_required':True,'repair':contract['repair'],
-             'complete':True,'selected_targets':copy.deepcopy(evidence['selected_targets']),'image':evidence['image'],
-@@ -157,6 +207,7 @@ def prepare(lock,work_dir):
-             if port is None or not 1<=port<=65535:raise ValueError('private PHP candidate registry failed to start')
-             address='127.0.0.1:'+str(port);php_smoke_scan._ready(address)
-             evidence=php_repair.build(contract['repair']['go_image'],work/'repair',address+'/cnb/php:candidate')
-+            label_candidate(lock,work,evidence,environment)
-             manifest=verify_layout(work,evidence,contract)
-             scan=php_header_vex.scan_image(lock['scanner'],evidence['image'],'amd64',work/'scan',allow_derived=True)
-             _scan_result(scan,manifest)
-```
-
-**File**: `hack/cnb-release/php_candidate_test.py` (modified, +135/-20)
-```diff
-@@ -4,6 +4,7 @@
- import json
- from pathlib import Path
+@@ -28,6 +28,7 @@
+ import sys
+ import tarfile
  import tempfile
-+import tarfile
- import unittest
- from unittest import mock
- 
-@@ -12,46 +13,151 @@
- 
- 
- def lock_fixture():
--    lock={'scanner':'docker.io/aquasec/trivy:0.77.0@sha256:'+'f'*64,'php':{'builder':php_repair.BASE_IMAGE,'run':'docker.io/paketobuildpacks/run@sha256:'+'b'*64,'architectures':['amd64'],
-+    lock={'release':'v6.13.0-release','policy':{'defaults':{'php':'8.3'},'default_eligibility':{'php':['8.3']}},'scanner':'docker.io/aquasec/trivy:0.77.0@sha256:'+'f'*64,'php':{'builder':php_repair.BASE_IMAGE,'run':'docker.io/paketobuildpacks/run@sha256:'+'b'*64,'architectures':['amd64'],
-                  'repair':{'recipe_version':php_repair.RECIPE_VERSION,'recipe_sha256':php_repair.file_sha(php_repair.HERE/'php-remediation.json'),
-                            'go_image':'docker.io/library/golang:1.27.4@sha256:'+'c'*64}}}
-     lock['snapshot']=hashlib.sha256(candidate.canonical(lock)).hexdigest()[:16]
-     return lock
++import threading
+ import time
+ import tomllib
+ import urllib.error
+@@ -938,36 +939,73 @@ def _http_head_ok(url: str, timeout: int = 30) -> bool:
+         return False
  
  
-+def php_metadata(root):
-+    root=Path(root)
-+    (root/'cnb').mkdir(parents=True,exist_ok=True)
-+    (root/'cnb/order.toml').write_text('[[order]]\n[[order.group]]\nid="paketo-buildpacks/php"\nversion="1.0.0"\n')
-+    for name,body in {
-+        'php':'[buildpack]\nid="paketo-buildpacks/php"\nversion="1.0.0"\n[[order]]\n[[order.group]]\nid="paketo-buildpacks/php-dist"\nversion="2.0.0"\n',
-+        'php-dist':'[buildpack]\nid="paketo-buildpacks/php-dist"\nversion="2.0.0"\n[metadata.default-versions]\nphp="8.3.*"\n[[metadata.dependencies]]\nid="php"\nversion="8.3.99"\nuri="https://example.org/php-8.3.99.tgz"\nsha256="'+'a'*64+'"\n'
-+    }.items():
-+        path=root/'cnb/buildpacks'/name/'buildpack.toml';path.parent.mkdir(parents=True);path.write_text(body)
-+    return root
+-def _download_verified(uri: str, expected_checksum: str, expected_sha256: str, dest: Path, retries: int = 3) -> str:
++_HOST_SEMAPHORES_LOCK = threading.Lock()
++_HOST_SEMAPHORES: dict[str, threading.Semaphore] = {}
 +
 +
- class CandidateTests(unittest.TestCase):
-+    # capability_id: rainbond.release.cnb-capability-labels
-+    def test_labeling_rebinds_real_oci_before_scan_and_keeps_existing_provenance(self):
-+        with tempfile.TemporaryDirectory() as folder:
-+            lock,work,oldrecord=self._prepared(folder,labeled=False)
-+            evidence=json.loads((work/'repair/provenance.json').read_text());original=copy.deepcopy(evidence);commands=[]
-+            metadata=php_metadata(Path(folder).resolve()/'export')
-+            def command(args,**kwargs):
-+                commands.append([str(x) for x in args])
-+                if args[:2]==['crane','export']:
-+                    with tarfile.open(args[-1],'w') as archive:
-+                        archive.add(metadata/'cnb',arcname='cnb')
-+                if args[:2]==['crane','digest']:
-+                    return json.loads((work/'repair/oci/index.json').read_text())['manifests'][0]['digest']
-+                return ''
-+            with mock.patch.object(candidate,'checked',side_effect=command):
-+                candidate.label_candidate(lock,work,evidence,{'DOCKER_CONFIG':'/private/auth'})
-+            self.assertNotEqual(evidence['image'],original['image'])
-+            self.assertEqual({k:v for k,v in evidence.items() if k!='image'},{k:v for k,v in original.items() if k!='image'})
-+            self.assertEqual(json.loads((work/'repair/provenance.json').read_text()),evidence)
-+            self.assertEqual(candidate.verify_layout(work,evidence,candidate._contract(lock)),evidence['image'].split('@')[1])
-+            manifest=json.loads(candidate._blob(work/'repair/oci',json.loads((work/'repair/oci/index.json').read_text())['manifests'][0]).read_text())
-+            config=json.loads(candidate._blob(work/'repair/oci',manifest['config']).read_text())
-+            value=json.loads(config['config']['Labels']['io.rainbond.cnb.capabilities'])
-+            self.assertEqual(value['languages']['php'],[{'version':'8.3','default':True}])
-+            self.assertEqual(value['snapshot'],lock['snapshot'])
-+            self.assertTrue(any(row[:2]==['crane','push'] for row in commands))
-+            self.assertFalse(any(row[0]=='docker' for row in commands))
-+            self.assertFalse((work/'capability-rootfs.tar').exists())
++def _host_semaphore(url: str, limit: int = 2) -> threading.Semaphore:
++    host = (urllib.parse.urlparse(url).hostname or '').lower()
++    with _HOST_SEMAPHORES_LOCK:
++        sem = _HOST_SEMAPHORES.get(host)
++        if sem is None:
++            sem = threading.Semaphore(limit)
++            _HOST_SEMAPHORES[host] = sem
++        return sem
 +
-+    # capability_id: rainbond.release.cnb-capability-labels
-+    def test_missing_finished_metadata_or_wrong_final_digest_cannot_finish_labeling(self):
-+        for mode in ('missing','digest'):
-+            with self.subTest(mode=mode),tempfile.TemporaryDirectory() as folder:
-+                lock,work,_=self._prepared(folder,labeled=False);evidence=json.loads((work/'repair/provenance.json').read_text())
-+                metadata=php_metadata(Path(folder).resolve()/'export')
-+                def command(args,**kwargs):
-+                    if args[:2]==['crane','export']:
-+                        with tarfile.open(args[-1],'w') as archive:
-+                            if mode!='missing':archive.add(metadata/'cnb',arcname='cnb')
-+                    if args[:2]==['crane','digest']:return 'sha256:'+'0'*64
-+                    return ''
-+                with mock.patch.object(candidate,'checked',side_ef
++
++def _download_candidates(uri: str) -> list[str]:
++    urls = [uri]
++    maven_prefix = 'https://repo1.maven.org/maven2/'
++    if uri.startswith(maven_prefix):
++        urls.append('https://maven.aliyun.com/repository/central/' + uri[len(maven_prefix):])
++    return urls
++
++
++def _retry_delay(err: Exception, attempt: int) -> float:
++    if isinstance(err, urllib.error.HTTPError) and err.code in (429, 503):
++        raw = err.headers.get('Retry-After') if err.headers else None
++        if raw and raw.strip().isdigit():
++            return float(max(2, min(60, int(raw.strip()))))
++        return float(min(60, 5 * (2 ** (attempt - 1))))
++    return float(min(30, 3 * attempt))
++
++
++def _download_verified(uri: str, expected_checksum: str, expected_sha256: str, dest: Path, retries: int = 6) -> str:
+     algo, expected_hex = expected_checksum.split(':', 1)
+     require(algo in ('sha256', 'sha512'), f'unsupported checksum algorithm: {expected_checksum}')
++    candidates = _download_candidates(uri)
+     last_error = None
+     for attempt in range(1, retries + 1):
++        target_uri = candidates[(attempt - 1) % len(candidates)]
+         try:
+-            req = urllib.request.Request(uri, headers={'User-Agent': 'rainbond-cnb-pipeline/2'})
+-            with inventory._safe_open(req, timeout=300) as resp, dest.open('wb') as out:
+-                h256 = hashlib.sha256()
+-                h512 = hashlib.sha512()
+-                while True:
+-                    chunk = resp.read(1024 * 1024)
+-                    if not chunk:
+-                        break
+-                    out.write(chunk)
+-                    h256.update(chunk)
+-                    h512.update(chunk)
++            with _host_semaphore(target_uri):
++                req = urllib.request.Request(target_uri, headers={'User-Agent': 'curl/8.5.0'})
++                with inventory._safe_open(req, timeout=300) as resp, dest.open('wb') as out:
++                    h256 = hashlib.sha256()
++                    h512 = hashlib.sha512()
++                    while True:
++                        chunk = resp.read(1024 * 1024)
++                        if not chunk:
++                            break
++                        out.write(chunk)
++                        h256.update(chunk)
++                        h512.update(chunk)
+             got256 = h256.hexdigest()
+             got512 = h512.hexdigest()
+             actual = got256 if algo == 'sha256' else got512
+             if actual != expected_hex:
+-                raise ValueError(f'checksum mismatch for {uri}: got {algo}:{actual}, expected {expected_checksum}')
++                raise ValueError(f'checksum mismatch for {target_uri}: got {algo}:{actual}, expected {expected_checksum}')
+             if expected_sha256 and got256 != expected_sha256:
+-                raise ValueError(f'sha256 mismatch for {uri}: got {got256}, expected {expected_sha256}')
++                raise ValueError(f'sha256 mismatch for {target_uri}: got {got256}, expected {expected_sha256}')
+             return got256
+         except (urllib.error.URLError, OSError, ValueError) as err:
+             last_error = err
+             dest.unlink(missing_ok=True)
+             if attempt < retries:
+-                time.sleep(2 * attempt)
++                next_uri = candidates[attempt % len(candidates)]
++                delay = 1.0 if next_uri != target_uri else _retry_delay(err, attempt)
++                print(f'[download] retry {attempt}/{retries} for {target_uri} ({err}); sleeping {delay:.0f}s -> {next_uri}')
++                time.sleep(delay)
+                 continue
+             raise RuntimeError(f'failed downloading {uri} after {retries} attempts: {err}') from None
+     raise RuntimeError(str(last_error))
+@@ -1097,15 +1135,20 @@ def sync_one(idx_art):
+         with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+             futures = [pool.submit(sync_one, (i, art)) for i, art in enumerate(artifacts)]
+             done = 0
+-            for fut in as_completed(futures):
+-                idx, verified_sha, status = fut.result()
+-                artifacts[idx]['sha256'] = verified_sha
+-                counts[status] += 1
+-                done += 1
+
+```
+
+**File**: `hack/cnb-release/pipeline_test.py` (modified, +36/-0)
+```diff
+@@ -307,6 +307,42 @@ def test_prepare_cnb_release_workflow_is_clean_fast_and_safe(self):
+         for retired in ('cnb-buildkit-image.yml', 'cnb-noble-buildpacks.yml', 'cnb-package.yml', 'cnb-smoke.yml'):
+             self.assertFalse((ROOT / '.github/workflows' / retired).exists())
+ 
++    def test_download_verified_falls_back_to_maven_mirror_on_429(self):
++        import io
++        import urllib.error
++
++        payload = b'spring-cloud-bindings-jar-bytes'
++        sha = _sha(payload)
++        seen = []
++
++        class _FakeResp(io.BytesIO):
++            def __enter__(self):
++                return self
++
++            def __exit__(self, *args):
++                self.close()
++
++        def fake_open(req, timeout):
++            seen.append(req.full_url)
++            if 'repo1.maven.org' in req.full_url:
++                raise urllib.error.HTTPError(req.full_url, 429, 'Too Many Requests', {'Retry-After': '5'}, None)
++            return _FakeResp(payload)
++
++        with tempfile.TemporaryDirectory() as tmp:
++            dest = Path(tmp) / 'artifact.jar'
++            with mock.patch.object(pipeline.inventory, '_safe_open', side_effect=fake_open), \
++                 mock.patch.object(pipeline.time, 'sleep'):
++                got = pipeline._download_verified(
++                    'https://repo1.maven.org/maven2/org/springframework/cloud/spring-cloud-bindings/2.1.0/spring-cloud-bindings-2.1.0.jar',
++                    f'sha256:{sha}',
++                    sha,
++                    dest,
++                )
++            self.assertEqual(got, sha)
++            self.assertEqual(dest.read_bytes(), payload)
++            self.assertEqual(len(seen), 2)
++            self.assertTrue(seen[1].startswith('https://maven.aliyun.com/repository/central/'))
++
+ 
+ if __name__ == '__main__':
+     unittest.main()
 ```
 
 ---
 
-### Incident Patch 3: `d7f14f38` (2026-12-10)
-**Commit Message**: fix: consume complete offline descriptor results (#2825)
-
-Consume all four descriptor resolution results so valid offline candidates reach asset verification. The regression uses the repository resolver with both optional-fallback cases.
+### Incident Patch 3: `42de8c59` (2026-12-11)
+**Commit Message**: fix(cnb): preserve host:port when extracting repository name (#2846)
 
 Signed-off-by: 张启航 <[REDACTED_EMAIL]>
+Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `hack/offline-acceptance-assets/assets.py` (modified, +1/-1)
+**File**: `hack/cnb-release/pipeline.py` (modified, +10/-2)
 ```diff
-@@ -480,7 +480,7 @@ def verify(args, *, reader=None):
-         # Same completed continuation binding as the acceptance root, preserving
-         # original metadata refs rather than fabricating a new offline descriptor.
-         import release_acceptance
--        _, descriptor_ref, descriptor = release_acceptance.resolve_descriptor(
-+        _, descriptor_ref, descriptor, _ = release_acceptance.resolve_descriptor(
-             args.offline_set_ref_ap, reader, candidate_ref, expected)
-         stage = 'current-folder'
-         folder = getattr(args, 'current_folder', None)
+@@ -255,10 +255,18 @@ def pin_image(reference: str, required_arches=('amd64', 'arm64')) -> str:
+     return pinned
+ 
+ 
++def _repo_of(reference: str) -> str:
++    """Return repository name without :tag or @digest, preserving registry host:port."""
++    name = reference.split('@', 1)[0]
++    last_slash = name.rfind('/')
++    colon = name.rfind(':')
++    return name[:colon] if colon > last_slash else name
++
++
+ def platform_child(reference: str, arch: str) -> str:
+     digest = run_cmd(['crane', 'digest', '--platform', 'linux/' + arch, reference])
+     require(DIGEST_RE.fullmatch(digest), f'invalid platform digest for {reference} ({arch}): {digest}')
+-    repo = reference.split('@')[0].rsplit(':', 1)[0]
++    repo = _repo_of(reference)
+     child = f'{repo}@{digest}'
+     cfg = json.loads(run_cmd(['crane', 'config', child]))
+     require(cfg.get('os') == 'linux' and cfg.get('architecture') == arch,
+@@ -708,7 +716,7 @@ def _label_single_child(source_child: str, target_tag: str, cap_value: dict, lay
+     require(manifest_digest == source_child.rsplit('@', 1)[1], 'child manifest digest mismatch')
+     manifest_doc = json.loads(manifest_bytes)
+     cfg_desc = manifest_doc['config']
+-    repo = source_child.split('@')[0].rsplit(':', 1)[0]
++    repo = _repo_of(source_child)
+     cfg_bytes = run_cmd(['crane', 'blob', f'{repo}@{cfg_desc["digest"]}'], raw=True)
+     require('sha256:' + sha256_bytes(cfg_bytes) == cfg_desc['digest'], 'child config digest mismatch')
+     (blobs / manifest_digest[7:]).write_bytes(manifest_bytes)
 ```
 
-**File**: `hack/offline-acceptance-assets/assets_integration_test.py` (modified, +98/-1)
+**File**: `hack/cnb-release/pipeline_test.py` (modified, +14/-0)
 ```diff
-@@ -6,6 +6,7 @@
- import base64
- import copy
- import hashlib
-+import importlib.util
- import io
- import json
- import os
-@@ -413,9 +414,105 @@ def _scenario(self):
-         candidate_ref = {'sha256': 'f' * 64}
-         services = self._services()
-         services.update({'acceptance_receipt': types.SimpleNamespace(load_candidate=lambda *_args: (candidate_ref, {'images': images}, expected)),
--                         'release_acceptance': types.SimpleNamespace(resolve_descriptor=lambda *_args: (None, {}, descriptor))})
-+                         'release_acceptance': types.SimpleNamespace(resolve_descriptor=lambda *_args: (None, {}, descriptor, None))})
-         return folder, materials, services, reviewed
+@@ -121,6 +121,20 @@ def _sample_manifest(self, lock, mode='production', run_id='12345'):
+             'console_generated_files': {},
+         }
  
-+    def _actual_descriptor_scenario(self, with_fallback):
-+        folder, materials, services, reviewed = self._scenario()
-+        candidate, proof, expected = services['acceptance_receipt'].load_candidate()
-+        expected.update(candidate_producer={**self.reader.producer, 'workflow_path': '.github/workflows/release.yml'},
-+                        producer_file_sha256='d' * 64)
-+        provenance = self.reader.put({'unit_producer_bytes': True}, 'platform-provenance.json', 25)
-+        candidate['offline_inputs'] = {'platform': {'provenance': provenance}}
-+        descriptor = {**services['release_acceptance'].resolve_descriptor()[2],
-+            'kind': 'rainbond-offline-continuation', 'mode': 'production', 'roi_assets_test_only': False,
-+            'release': expected['version'], 'original_online_manifest_sha256': expected['cnb_manifest_sha256'],
-+            'original_lock_sha256': expected['lock_sha256'], 'platform_provenance_sha256': 'd' * 64,
-+            'original_platform_provenance': provenance}
-+        descriptor_ref = self.reader.published(descriptor, 'original-descriptor.json')
-+        native = {'repository': 'goodrain/rainbond', 'run_id': 101, 'attempt': 3, 'source_sha': 'a' * 40,
-+                  'workflow_path': '.github/workflows/cnb-offline-continuation.yml'}
-+        jobs = []
-+        result = {'schema_version': 2, 'kind': 'rainbond-offline-continuation-result',
-+            'state': 'verified', 'ready': True, 'original_platform_provenance': provenance,
-+            'original_platform_producer': expected['candidate_producer'], 'offline_descriptor': descriptor_ref,
-+            'native_consumers': {}}
-+        for job_id, architecture in enumerate(('amd64', 'arm64'), 201):
-+            receipt = {'kind': 'rainbond-offline-native-consumer', 'architecture': architecture,
-+                'platform_deployed': False, 'execution_test_only': True, 'fixture_only': False,
-+                'offline_continuation_sha256': descriptor_ref['sha256'],
-+                'original_online_manifest_sha256': expected['cnb_manifest_sha256'],
-+                'original_lock_sha256': expected['lock_sha256'], 'platform_provenance_sha256': 'd' * 64}
-+            result['native_consumers'][architecture] = {'producer': native, 'job_id': job_id,
-+                'receipt': self.reader.published(receipt, 'native-' + architecture + '.json')}
-+            jobs.append({'id': job_id, 'run_id': 101, 'run_attempt': 3, 'status': 'completed',
-+                         'conclusion': 'success', 'name': 'offline-consume (' + architecture + ')'})
-+        original_records = self.reader.records
-+        def records(identity):
-+            if identity != native:
-+                return original_records(identity)
-+            return {'run': {'id': 101, 'run_attempt': 3, 'head_sha': native['source_sha'],
-+                'head_branch': 'main', 'event': 'workflow_dispatch', 'status': 'completed', 'conclusion': 'success',
-+                'path': native['workflow_path'], 'repository': {'full_name': native['repository']}}, 'jobs': jobs}
-+        self.reader.records = records
-+        fallback = None
-+        if with_fallback:
-+            fallback = self.reader.put({'schema_version': 1, **expected, **materials}, 'acceptance-inputs.json', 26)
-+            result['acceptance_inputs_ref'] = fallback
-+        origin = self.reader.published(result, 'original-continuation-result.json')
-+        # Load repository implementations. Only the existing candidate-loader seam
-+        # supplies unit proof; descriptor resolution and both native checks run.
-+        source = assets.ROOT.parent / 'upgrade-validation'
-+        def load(name, filename):
-+            spec = importlib.util.spec_from_file_location(name, source / filename)
-+            module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
-+            return module
-+        with mock.patch.object(sys, 'path', [str(source), str(assets.ROOT.parent / 'release'), *sys.path]):
-+            actual = load('_assets_actual_release_acceptance', 'release_acceptance.py')
-+            receipt_module = load('_assets_actual_acceptance_receipt', 'acceptance_receipt.py')
-+        receipt_module.load_candidate = services['acceptance_receipt'].load_candidate
-+        servic
++    def test_repo_of_preserves_host_port(self):
++        self.assertEqual(
++            pipeline._repo_of('127.0.0.1:45713/rainbond/ubuntu-noble-builder@sha256:' + 'a' * 64),
++            '127.0.0.1:45713/rainbond/ubuntu-noble-builder',
++        )
++        self.assertEqual(
++            pipeline._repo_of('127.0.0.1:45713/rainbond/ubuntu-noble-builder:unlabeled-amd64@sha256:' + 'a' * 64),
++            '127.0.0.1:45713/rainbond/ubuntu-noble-builder',
++        )
++        self.assertEqual(
++            pipeline._repo_of('registry.cn-hangzhou.aliyuncs.com/goodrain/ubuntu-noble-builder:0.0.238@sha256:' + 'b' * 64),
++            'registry.cn-hangzhou.aliyuncs.com/goodrain/ubuntu-noble-builder',
++        )
++
+     def test_target_tags_isolate_test_from_production(self):
+         lock = self._sample_lock()
+         test_tags = pipeline.compute_target_tags(lock, 'test', '99999')
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2837** (2026-12-11): fix(cnb): upgrade Noble and BuildKit remediation to Go 1.27.5 (@ZhangSetSail)
-- **PR #2836** (2026-12-11): fix(cnb): pin audited buildpacks in policy for Noble remediation (@ZhangSetSail)
-- **PR #2835** (2026-12-10): fix(cnb): lock upstream Noble Builder release version in resolve (@ZhangSetSail)
-- **PR #2834** (2026-12-10): feat(cnb): integrate CNB Schema 3, formal publish, PHP Noble & ROI (@ZhangSetSail)
-- **PR #2833** (closed): feat: centralize CNB environment selection in API (@ZhangSetSail)
-- **PR #2832** (closed): feat: add read-only CNB version pair selection (@ZhangSetSail)
+- **PR #2850** (2026-12-11): fix(cnb): throttle concurrent WAN tosutil uploads and retry timeouts (@ZhangSetSail)
+- **PR #2849** (2026-12-11): fix(cnb): harden Maven 429 fallback and retry Aliyun ACR login (@ZhangSetSail)
+- **PR #2848** (2026-12-11): perf(cnb): use server-side TOS copy and 16 workers for SDK sync (@ZhangSetSail)
+- **PR #2847** (2026-12-11): perf(cnb): parallelize crane copy (-j 16) for fast Aliyun ACR push (@ZhangSetSail)
+- **PR #2846** (2026-12-11): fix(cnb): preserve host:port when extracting repository name (@ZhangSetSail)
+- **PR #2845** (2026-12-11): fix(cnb): create metadata export dir before crane export (@ZhangSetSail)
 
 ---
 
@@ -2013,31 +1723,50 @@ Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cnb): lock upstream Noble Builder release version in resolve
+## X. cnb): throttle concurrent WAN tosutil uploads and retry timeouts
 
 **RULE**:
-When implementing operations in `hack/cnb-release/orchestration_test.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `hack/cnb-release/pipeline.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e76b5bb6`: cnb): lock upstream Noble Builder release version in resolve. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `664d507a`: cnb): throttle concurrent WAN tosutil uploads and retry timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `hack/cnb-release/orchestration_test.py`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `hack/cnb-release/pipeline.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-            self.assertEqual(lock['upstream_builder'], {'repository': 'paketo-buildpacks/ubuntu-noble-builder', 'version': '2.0.1'})
+_TOS_UPLOAD_SEMAPHORE = threading.Semaphore(4)
+
+
+    local_upload = not src.startswith('tos://')
+    if local_upload:
+        cmd.append('-p=8')
+    timeout = 1800 if local_upload else 600
+            if local_upload:
+                with _TOS_UPLOAD_SEMAPHORE:
+                    run_cmd(cmd, timeout=timeout)
+            else:
+                run_cmd(cmd, timeout=timeout)
+        except (RuntimeError, subprocess.TimeoutExpired) as err:
+                delay = 5 * attempt
+                print(f'[tos-cp] retry {attempt}/{retries} for {dst} ({err}); sleeping {delay}s')
+                time.sleep(delay)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    if not src.startswith('tos://'):
+        cmd.append('-p=4')
+            run_cmd(cmd, timeout=900)
+        except RuntimeError as err:
+                time.sleep(2 * attempt)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e76b5bb6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `664d507a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

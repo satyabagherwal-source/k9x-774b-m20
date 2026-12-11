@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T18:29:21.500Z",
+  "last_updated": "2026-12-11T18:40:33.567Z",
   "total_records": 3852,
   "domains": {
     "A": {
@@ -10594,8 +10594,8 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-research-knowledge-intelligence-xiaomimi.md",
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
-      "content_hash": "2610ae1e17f82543e74e29c0430ec4afd86e5a3f60a26975742a1ecb4ac380ba",
-      "created_at": "2026-12-10T03:22:23.323Z"
+      "content_hash": "ff4df038b4b1dcce36c62f6b322281a531edc25a61bfa3773c8869649c55acb8",
+      "created_at": "2026-12-11T18:40:16.675Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-core-invariants",
@@ -10663,8 +10663,8 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
-      "content_hash": "9160b446e49d1088145a6d576b5cab749518f2f8bec017b2af4a18f085ec8125",
-      "created_at": "2026-12-10T03:22:45.102Z"
+      "content_hash": "cef1af98158855935a141a931cec930f64d0f0d8a6874c75b82e7f44d38a8260",
+      "created_at": "2026-12-11T18:40:32.215Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants",
@@ -23536,8 +23536,8 @@
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "repository": "goodrain/rainbond",
-      "content_hash": "7363ddd8ae4eb5349fb0ca64e008a6c6640a1c81a574cfa66f451354b78c3653",
-      "created_at": "2026-12-09T23:48:31.946Z"
+      "content_hash": "c52ed03acf69cd3ddec1a46bad82db765ef99a22d82429a3bf501ff0514d2b80",
+      "created_at": "2026-12-11T18:40:26.863Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants",
@@ -23605,8 +23605,8 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-learnings-technical-construction-intelligence-goodrain-rainbon.md",
       "repository": "goodrain-rainbond-learnings",
-      "content_hash": "894c3026ccf726ca21d41526c233c067edd3ca0837dcb11e7688d6acf35ac6fa",
-      "created_at": "2026-12-09T23:48:38.009Z"
+      "content_hash": "5dc2d6265b09f56085dad5b0dd6679b87a1187e210f4c57e22cc5df37ae2f7b2",
+      "created_at": "2026-12-11T18:40:33.567Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -26836,8 +26836,8 @@
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "repository": "ratatui/ratatui",
-      "content_hash": "d5f4a850fc155da9009fb2437f15bc08348aaadf0b2c81cbf961aa2c21c87b4e",
-      "created_at": "2026-12-11T06:30:49.730Z"
+      "content_hash": "5b9433ec7d73540bc8184564df6fbb212ed666ec3273a5b0a9c650d5f0fac420",
+      "created_at": "2026-12-11T18:40:18.439Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -26845,8 +26845,8 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-learnings-architecture-intelligence-ratatui-ratatui-learnings-co.md",
       "repository": "ratatui-ratatui-learnings",
-      "content_hash": "506c441eccf52d8c1e395575e57733d42f71e6d5ea5c4793ceb08c5370044784",
-      "created_at": "2026-12-11T06:31:00.074Z"
+      "content_hash": "d9f802d7870af3b87367804649449df3c5ae790585f5b0505dba9639fdbee1bc",
+      "created_at": "2026-12-11T18:40:31.358Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",

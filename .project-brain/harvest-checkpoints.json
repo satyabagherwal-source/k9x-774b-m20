@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T18:29:05.336Z",
+  "last_updated": "2026-12-11T18:40:26.272Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -605,14 +605,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
-      "content_hash": "ceadac9636ae70c2ef851c5b14aafd867f1b333c5bf6733a36abc0af5f4a0b3d",
-      "verified_at": "2026-12-10T03:22:23.003Z",
+      "content_hash": "880b52e330f461d675d356a23f144180685829e31eacc33a05be9affe2683b40",
+      "verified_at": "2026-12-11T18:40:16.381Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T03:22:23.003Z"
+      "last_updated": "2026-12-11T18:40:16.381Z"
     },
     "inclusionAI/Ming-Image-0.1-Design": {
       "repository": "inclusionAI/Ming-Image-0.1-Design",
@@ -4071,14 +4071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goodrain-rainbond",
-      "content_hash": "d9e9c2d43dcf72e9cb225cdd7f6a9d772171d5ebc37a28251d679346f2924778",
-      "verified_at": "2026-12-11T09:25:53.197Z",
+      "content_hash": "a236bea01dab8238cc52d68cc989d8ea172a9538f53ff3ec681d3244fa3994fa",
+      "verified_at": "2026-12-11T18:40:26.271Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T09:25:53.197Z"
+      "last_updated": "2026-12-11T18:40:26.271Z"
     },
     "bee-san/Ciphey": {
       "repository": "bee-san/Ciphey",
@@ -5451,14 +5451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ratatui-ratatui",
-      "content_hash": "5b5a94f0c84decaf02f9ea10c8c8217295ef1465b2692bff99d16906fcf64d30",
-      "verified_at": "2026-12-11T06:30:48.938Z",
+      "content_hash": "10dc87fc4e1d0ca12ea074d260725a5bc88961791e63a0824c3f0800557ce14e",
+      "verified_at": "2026-12-11T18:40:17.860Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T06:30:48.938Z"
+      "last_updated": "2026-12-11T18:40:17.860Z"
     },
     "invertase/react-native-firebase": {
       "repository": "invertase/react-native-firebase",

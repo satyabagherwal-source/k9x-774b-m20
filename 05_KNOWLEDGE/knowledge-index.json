@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T18:29:21.854Z",
+  "last_updated": "2026-12-11T18:40:33.799Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34141,
+  "total_items": 34146,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113751,9 +113751,9 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B Core Invariants",
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
       "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
-      "content_hash": "2610ae1e17f82543e74e29c0430ec4afd86e5a3f60a26975742a1ecb4ac380ba",
+      "content_hash": "ff4df038b4b1dcce36c62f6b322281a531edc25a61bfa3773c8869649c55acb8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T03:22:23.323Z"
+      "persisted_at": "2026-12-11T18:40:16.675Z"
     },
     "candidate_directive-release-v0-82-0-2311": {
       "item_id": "candidate_directive-release-v0-82-0-2311",
@@ -113847,9 +113847,9 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings Core Invariants",
       "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "9160b446e49d1088145a6d576b5cab749518f2f8bec017b2af4a18f085ec8125",
+      "content_hash": "cef1af98158855935a141a931cec930f64d0f0d8a6874c75b82e7f44d38a8260",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T03:22:45.102Z"
+      "persisted_at": "2026-12-11T18:40:32.215Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants",
@@ -261760,8 +261760,8 @@
       "slug": "goodrain-rainbond",
       "platform": "github",
       "source_url": "https://github.com/goodrain/rainbond",
-      "source_version": "89545929",
-      "content_hash": "d9e9c2d43dcf72e9cb225cdd7f6a9d772171d5ebc37a28251d679346f2924778",
+      "source_version": "664d507a",
+      "content_hash": "a236bea01dab8238cc52d68cc989d8ea172a9538f53ff3ec681d3244fa3994fa",
       "dossier_path": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "promoted_rules": [
@@ -261834,6 +261834,11 @@
           "number": 13460,
           "title": "lock upstream Noble Builder release version in resolve",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13540,
+          "title": "throttle concurrent WAN tosutil uploads and retry timeouts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261841,7 +261846,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T09:25:52.836Z",
+      "verified_at": "2026-12-11T18:40:25.986Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261883,10 +261888,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "repository": "goodrain/rainbond",
-      "source_version": "d56e2a69",
-      "content_hash": "7363ddd8ae4eb5349fb0ca64e008a6c6640a1c81a574cfa66f451354b78c3653",
+      "source_version": "664d507a",
+      "content_hash": "c52ed03acf69cd3ddec1a46bad82db765ef99a22d82429a3bf501ff0514d2b80",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T23:48:31.946Z"
+      "persisted_at": "2026-12-11T18:40:26.863Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond",
@@ -261895,10 +261900,10 @@
       "relative_path": "08_VERIFICATION/goodrain-rainbond-verification-protocol-empirical-defect-shield-for-goodrain-rai.md",
       "title": "Verification Protocol: Empirical Defect Shield for goodrain/rainbond",
       "repository": "goodrain/rainbond",
-      "source_version": "89545929",
-      "content_hash": "dacbb9f6300b191840cfc6a303445b290001367707063074818479d2dda42a03",
+      "source_version": "664d507a",
+      "content_hash": "1a66d9e13729a889bcb1a0a8e73822461f130fee8d3d0e9ed1e6c15655ea57fa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T09:25:54.320Z"
+      "persisted_at": "2026-12-11T18:40:27.096Z"
     },
     "learn-github-seekstorm-seekstorm": {
       "learning_id": "learn-github-seekstorm-seekstorm",
@@ -262011,9 +262016,9 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "894c3026ccf726ca21d41526c233c067edd3ca0837dcb11e7688d6acf35ac6fa",
+      "content_hash": "5dc2d6265b09f56085dad5b0dd6679b87a1187e210f4c57e22cc5df37ae2f7b2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T23:48:38.009Z"
+      "persisted_at": "2026-12-11T18:40:33.567Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond-learnings",
@@ -262023,9 +262028,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goodrain-rainbond-learnings",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "c21e950c2d77a345e8750dc5d03204ab0a4e913bf1883670c52b4d5af9b80500",
+      "content_hash": "bf2ed3acfe60127cee1b9dd0251806d99e3f31fc190b557fdd42f709923e27ce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T09:27:24.954Z"
+      "persisted_at": "2026-12-11T18:40:33.799Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -278791,8 +278796,8 @@
       "slug": "ratatui-ratatui",
       "platform": "github",
       "source_url": "https://github.com/ratatui/ratatui",
-      "source_version": "a1fe0a68",
-      "content_hash": "5b5a94f0c84decaf02f9ea10c8c8217295ef1465b2692bff99d16906fcf64d30",
+      "source_version": "395e7c79",
+      "content_hash": "10dc87fc4e1d0ca12ea074d260725a5bc88961791e63a0824c3f0800557ce14e",
       "dossier_path": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "promoted_rules": [
@@ -278855,6 +278860,11 @@
           "number": 13412,
           "title": "use fallback colors in the todo-list example without truecolor",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13539,
+          "title": "build(deps): update serde_json and replace yanked crates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278862,7 +278872,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T06:30:48.437Z",
+      "verified_at": "2026-12-11T18:40:17.536Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278904,10 +278914,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "repository": "ratatui/ratatui",
-      "source_version": "a1fe0a68",
-      "content_hash": "d5f4a850fc155da9009fb2437f15bc08348aaadf0b2c81cbf961aa2c21c87b4e",
+      "source_version": "395e7c79",
+      "content_hash": "5b9433ec7d73540bc8184564df6fbb212ed666ec3273a5b0a9c650d5f0fac420",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T06:30:49.730Z"
+      "persisted_at": "2026-12-11T18:40:18.439Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui",
@@ -278916,10 +278926,10 @@
       "relative_path": "08_VERIFICATION/ratatui-ratatui-verification-protocol-empirical-defect-shield-for-ratatui-ratatu.md",
       "title": "Verification Protocol: Empirical Defect Shield for ratatui/ratatui",
       "repository": "ratatui/ratatui",
-      "source_version": "a1fe0a68",
-      "content_hash": "43c8ca142a41caa5f45ae6cd1ecbc318f15f130a9a244c119ea5bffe83d9f639",
+      "source_version": "395e7c79",
+      "content_hash": "cd15d5342aab9e788fa4daa4369e2d1d64a172471a337fe4dde72d99bce9848b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T06:30:50.130Z"
+      "persisted_at": "2026-12-11T18:40:18.664Z"
     },
     "rule-8825": {
       "learning_id": "rule-8825",
@@ -278993,9 +279003,9 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "506c441eccf52d8c1e395575e57733d42f71e6d5ea5c4793ceb08c5370044784",
+      "content_hash": "d9f802d7870af3b87367804649449df3c5ae790585f5b0505dba9639fdbee1bc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T06:31:00.074Z"
+      "persisted_at": "2026-12-11T18:40:31.358Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings",
@@ -279005,9 +279015,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ratatui-ratatui-learnings",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "675cc5ff78b5b45f67b5e8871a65597867033cc069f00667a3669f3acd5a6e65",
+      "content_hash": "05773cbc0310647399ab9bc968cac2996c8aa5c92713f6cf4416a91c02a99a8a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T06:31:00.467Z"
+      "persisted_at": "2026-12-11T18:40:31.656Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -300531,7 +300541,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
       "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
-      "content_hash": "ceadac9636ae70c2ef851c5b14aafd867f1b333c5bf6733a36abc0af5f4a0b3d",
+      "content_hash": "880b52e330f461d675d356a23f144180685829e31eacc33a05be9affe2683b40",
       "dossier_path": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md",
       "promoted_rules": [],
@@ -300540,7 +300550,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T03:22:22.629Z",
+      "verified_at": "2026-12-11T18:40:16.034Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -476343,6 +476353,70 @@
       "content_hash": "b331e0bcafa3038c60215a8fe337ef9a03c8524d9cb68e8e44326dd699cb7947",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T18:13:40.409Z"
+    },
+    "rule-13539": {
+      "learning_id": "rule-13539",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13539,
+      "title": "build(deps): update serde_json and replace yanked crates",
+      "source_url": "https://github.com/ratatui/ratatui",
+      "source_version": "395e7c79",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T18:40:17.537Z"
+    },
+    "candidate_directive-build-deps-update-serde_json-and-replace-yanked-crates": {
+      "item_id": "candidate_directive-build-deps-update-serde_json-and-replace-yanked-crates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZT6K-build-deps-update-serde_json-and-replace-yanked-crates.md",
+      "title": "build(deps): update serde_json and replace yanked crates",
+      "repository": "ratatui-ratatui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8825f82bb1ed44cfadee03dd3743d49c3685941bfa43b061428b8a23af294332",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T18:40:31.101Z"
+    },
+    "rule-13540": {
+      "learning_id": "rule-13540",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13540,
+      "title": "throttle concurrent WAN tosutil uploads and retry timeouts",
+      "source_url": "https://github.com/goodrain/rainbond",
+      "source_version": "664d507a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T18:40:25.986Z"
+    },
+    "candidate_directive-throttle-concurrent-wan-tosutil-uploads-and-retry-timeouts": {
+      "item_id": "candidate_directive-throttle-concurrent-wan-tosutil-uploads-and-retry-timeouts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZPOL-throttle-concurrent-wan-tosutil-uploads-and-retry-timeouts.md",
+      "title": "throttle concurrent WAN tosutil uploads and retry timeouts",
+      "repository": "goodrain/rainbond",
+      "source_version": "664d507a",
+      "content_hash": "8b71f5193166347d25f74962656beae181cd4321e8103807dc1f733f0a8f2e4f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T18:40:26.566Z"
+    },
+    "candidate_directive-cnb-throttle-concurrent-wan-tosutil-uploads-and-retry-timeouts": {
+      "item_id": "candidate_directive-cnb-throttle-concurrent-wan-tosutil-uploads-and-retry-timeouts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZUVI-cnb-throttle-concurrent-wan-tosutil-uploads-and-retry-timeouts.md",
+      "title": "cnb): throttle concurrent WAN tosutil uploads and retry timeouts",
+      "repository": "goodrain-rainbond-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6b26a28b8eadd0062827c7eb3205031bf2a27c66aa35b92ab52af2ddbb306410",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T18:40:33.294Z"
     }
   },
   "ai-builder-brain": {

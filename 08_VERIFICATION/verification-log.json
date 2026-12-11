@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-H0NL",
-    "timestamp": "2026-12-09T20:14:32.337Z",
-    "repository": "Nanbeige/Nanbeige4.3-3B",
-    "learningId": "learn-huggingface-nanbeige-nanbeige4-3-3b",
-    "contentHash": "6ca553b8558bda3c952ae56bb0366c7fc7bb24d81e798ace9091d30576d6091c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-H2GZ",
-    "timestamp": "2026-12-09T20:14:34.691Z",
-    "repository": "ccore/Inkling-2-Mini-3D-Coder",
-    "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
-    "contentHash": "c0211f72ee474b259c1dba5848b4589818fae79fd4acbf8b1f0717f4d6d18fe6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-HDP8",
-    "timestamp": "2026-12-09T20:14:49.244Z",
-    "repository": "SeekStorm/SeekStorm",
-    "learningId": "learn-github-seekstorm-seekstorm",
-    "contentHash": "704431a5960844109ef73a56156867aedbeab01a895e9ffed855eecbc6a3c1d8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-XY2S",
     "timestamp": "2026-12-09T20:27:42.148Z",
     "repository": "sliderforthewin/Looped-Qwen3.8-27B",
@@ -7492,6 +7447,51 @@
     "contentHash": "60526cf9d01304c4b5f71132607da486a15f0b3dc71e1b46c759df8303508876",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-ZHTE",
+    "timestamp": "2026-12-11T18:40:16.370Z",
+    "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
+    "contentHash": "880b52e330f461d675d356a23f144180685829e31eacc33a05be9affe2683b40",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-ZIYF",
+    "timestamp": "2026-12-11T18:40:17.847Z",
+    "repository": "ratatui/ratatui",
+    "learningId": "learn-github-ratatui-ratatui",
+    "contentHash": "10dc87fc4e1d0ca12ea074d260725a5bc88961791e63a0824c3f0800557ce14e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-ZPG3",
+    "timestamp": "2026-12-11T18:40:26.259Z",
+    "repository": "goodrain/rainbond",
+    "learningId": "learn-github-goodrain-rainbond",
+    "contentHash": "a236bea01dab8238cc52d68cc989d8ea172a9538f53ff3ec681d3244fa3994fa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

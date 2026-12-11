@@ -18150,3 +18150,6 @@
 | `CYCLE-20261211-11GW` | `2026-12-11T18:13:28.880Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13537` | Yes (`c126d080...`) |
 | `CYCLE-20261211-15II` | `2026-12-11T18:13:34.122Z` | `openreplay/openreplay` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13538` | Yes (`2de1bd58...`) |
 | `CYCLE-20261211-L413` | `2026-12-11T18:29:05.319Z` | `akhilaaa3/Jev-Omni` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md` | Yes (`60526cf9...`) |
+| `CYCLE-20261211-ZHTE` | `2026-12-11T18:40:16.370Z` | `XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md` | Yes (`880b52e3...`) |
+| `CYCLE-20261211-ZIYF` | `2026-12-11T18:40:17.847Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13539` | Yes (`10dc87fc...`) |
+| `CYCLE-20261211-ZPG3` | `2026-12-11T18:40:26.259Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13540` | Yes (`a236bea0...`) |

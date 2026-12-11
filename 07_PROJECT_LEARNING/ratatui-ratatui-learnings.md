@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source**: github ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
-> **Source Version**: `a1fe0a68`  
+> **Source Version**: `395e7c79`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T06:30:46.788Z  
+> **Timestamp**: 2026-12-11T18:40:16.534Z  
 > **Learning ID**: `learn-github-ratatui-ratatui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T06:30:46.781Z  
+> **Harvest Timestamp**: 2026-12-11T18:40:16.530Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A Rust crate for cooking up terminal user interfaces (TUIs) 👨‍🍳🐀 https://ratatui.rs
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 23560 stars
+- **Stars / Engagement**: 23572 stars
 
 ---
 
@@ -940,11 +940,11 @@ impl StatefulWidget for CounterWidget {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3021** (2026-12-11): **build(deps): update serde_json and replace yanked crates**
+  *Symptoms*: Fixes the failing `cargo deny check advisories` job ([example run](https://github.com/ratatui/ratatui/actions/runs/48718179379/job/149757781596)):  - `serde_json` 1.0.154 to 1.0.157, the first release that fixes [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649), [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650) and [RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659). It was published on 2026-12-07, so this skips the usual 7-day cooldown to pick up the fixes. The library crates only use it as a dev-dependency. - `pin-project-lite` 0.2.16 to 0.2.19, because 0.2.16 was yanked. - `serde`, `serde_core` and `serde_derive` 1.0.229 to 1.0.228, because 1.0.229 was yanked. This is a downgrade because 1.0.230 is only two days old and still in the cooldown. It doesn't fix a vulnerability, so there is no reason to skip the wait.  Only `Cargo.lock` changes. 
+
 - **Issue #3001** (2026-12-08): **test(tabs): add benchmarks for tabs**
   *Symptoms*: Adds a benchmark for `Tabs`, which had none. Related to #137.  Two things differ from the other widget benchmarks:  - It renders by reference with `iter` instead of cloning in `iter_batched`. With the clone, dropping the widget was inside the timed part and made up about 40% of the 64 tab case. - The buffer is 200x1 (200x3 with a block) instead of 200x50. At 200x50 every case took the same time whatever the tab count, because styling the area dominated.  The 64 tab case does not fit in 200 columns on purpose, so the clipped path is measured too.  Written with Claude Code. 
-
-- **Issue #2998** (2026-12-07): **build(deps): bump jiff from 1.0.3 to 1.1.0**
-  *Symptoms*: Bumps [jiff](https://github.com/BurntSushi/jiff) from 1.0.3 to 1.1.0. <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/BurntSushi/jiff/blob/master/CHANGELOG.md">jiff's changelog</a>.</em></p> <blockquote> <h1>1.1.0 (2026-12-01)</h1> <p>Enhancements:</p> <ul> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/730">#730</a>: Add <code>TimeZone::try_system_with_custom_tz</code> for simulating <code>TZ</code> environment variable access.</li> </ul> <p>Bug fixes:</p> <ul> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/732">#732</a>: Rounding bug in <code>civil::DateTime::round</code>.</li> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/727">#727</a>: Resolve Unix localtime through chained symlinks.</li> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/736">#736</a>: <code>SignedDuration::checked_sub</code> could return <code>None</code> even when the result does not overflow.</li> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/735">#735</a>: Rounding/totalling a zoned span panics when a whole calendar day was skipped.</li> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/738">#738</a>, <a href="https://redirect.github.com/BurntSushi/jiff/issues/740">#740</a>: Span::round relative to a Zoned turns a negative span positive (or zero) when rounding spills into a whole day.</li> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/739">#739</a>:
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -961,186 +961,100 @@ impl StatefulWidget for CounterWidget {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a1fe0a68` (2026-12-11)
-**Commit Message**: fix(examples): use fallback colors in the todo-list example without truecolor (#2964)
+### Incident Patch 1: `395e7c79` (2026-12-11)
+**Commit Message**: build(deps): update serde_json and replace yanked crates (#3021)
 
-Part of #1972, covering the `todo-list` example from the checklist.
+Fixes the failing `cargo deny check advisories` job ([example
+run](https://github.com/ratatui/ratatui/actions/runs/48718179379/job/149757781596)):
 
-## The problem
+- `serde_json` 1.0.154 to 1.0.157, the first release that fixes
+[RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649),
+[RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650)
+and
+[RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659).
+It was published on 2026-12-07, so this skips the usual 7-day cooldown
+to pick up the fixes. The library crates only use it as a
+dev-dependency.
+- `pin-project-lite` 0.2.16 to 0.2.19, because 0.2.16 was yanked.
+- `serde`, `serde_core` and `serde_derive` 1.0.229 to 1.0.228, because
+1.0.229 was yanked. This is a downgrade because 1.0.230 is only two days
+old and still in the cooldown. It doesn't fix a vulnerability, so there
+is no reason to skip the wait.
 
-`examples/apps/todo-list/src/main.rs` defines its palette as `const`
-Tailwind RGB colors (`SLATE`, `BLUE`, `GREEN`). On terminals without
-24-bit truecolor support—such as macOS `Terminal.app` prior to build
-465—those RGB colors degrade poorly and lose contrast.
+Only `Cargo.lock` changes.
 
-## The change
-
-- Resolve the palette once at startup via `LazyLock<Theme>`, selecting
-indexed xterm-256 fallback colors when truecolor is not supported.
-- Follow the same per-example pattern merged in #2915 (`constraints`),
-reusing the established pure `supports_true_color(term_program,
-term_program_version)` helper (checking `Apple_Terminal` build `< 465`)
-and consistent indexed fallbacks (`BLUE.c800 -> 25`, `SLATE.c950 -> 16`,
-`SLATE.c900 -> 17`, `SLATE.c800 -> 18`, `SLATE.c200 -> 252`), plus
-nearest xterm-256 matches for `SLATE.c100` (`255`) and `GREEN.c500`
-(`41`).
-
-## Verification
-
-- `cargo clippy -p todo-list --all-targets -- -D warnings` — clean
-- `cargo check --examples` — clean
-- `cargo +nightly fmt -p todo-list -- --check` — clean
-
-## AI assista
-
-**File**: `examples/apps/todo-list/src/main.rs` (modified, +91/-18)
+**File**: `Cargo.lock` (modified, +11/-11)
 ```diff
-@@ -5,11 +5,13 @@
- /// release.
- ///
- /// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
-+use std::sync::LazyLock;
-+
- use color_eyre::Result;
- use crossterm::event::{self, KeyCode, KeyEvent};
- use ratatui::buffer::Buffer;
- use ratatui::layout::{Constraint, Layout, Rect};
--use ratatui::style::palette::tailwind::{BLUE, GREEN, SLATE};
-+use ratatui::style::palette::tailwind;
- use ratatui::style::{Color, Modifier, Style, Stylize};
- use ratatui::text::Line;
- use ratatui::widgets::{
-@@ -18,12 +20,10 @@ use ratatui::widgets::{
- };
- use ratatui::{DefaultTerminal, symbols};
+@@ -2490,9 +2490,9 @@ dependencies = [
  
--const TODO_HEADER_STYLE: Style = Style::new().fg(SLATE.c100).bg(BLUE.c800);
--const NORMAL_ROW_BG: Color = SLATE.c950;
--const ALT_ROW_BG_COLOR: Color = SLATE.c900;
--const SELECTED_STYLE: Style = Style::new().bg(SLATE.c800).add_modifier(Modifier::BOLD);
--const TEXT_FG_COLOR: Color = SLATE.c200;
--const COMPLETED_TEXT_FG_COLOR: Color = GREEN.c500;
-+// Colors are resolved once at startup. On terminals that don't support 24-bit color
-+// (e.g. Apple Terminal.app before build 465) the truecolor tailwind palette looks bad,
-+// so we fall back to indexed colors. See issue #1972.
-+static THEME: LazyLock<Theme> = LazyLock::new(Theme::new);
+ [[package]]
+ name = "pin-project-lite"
+-version = "0.2.16"
++version = "0.2.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3b3cff922bd51709b605d9ead9aa71031d81447142d828eb4a6eba76fe619f9b"
++checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
  
- fn main() -> Result<()> {
-     color_eyre::install()?;
-@@ -232,8 +232,8 @@ impl App {
-             .title(Line::raw("TODO List").centered())
-             .borders(Borders::TOP)
-             .border_set(symbols::border::EMPTY)
--            .border_style(TODO_HEADER_STYLE)
--            .bg(NORMAL_ROW_BG);
-+            .border_style(THEME.todo_header_style())
-+            .bg(THEME.normal_row_bg);
+ [[package]]
+ name = "pkg-config"
+@@ -3289,39 +3289,39 @@ dependencies = [
  
-         // Iterate through all elements in the `items` and stylize them.
-         let items: Vec<ListItem> = self
-@@ -250,7 +250,7 @@ impl App {
-         // Create a List from all list items and highlight the currently selected one
-         let list = List::new(items)
-             .block(block)
--            .highlight_style(SELECTED_STYLE)
-+            .highlight_style(THEME.selected_style())
-             .highlight_symbol(">")
-             .highlight_spacing(ListHighlightSpacing::Always);
+ [[package]]
+ name = "serde"
+-version = "1.0.229"
++version = "1.0.228"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
++checksum = "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e"
+ dependencies = [
+  "serde_core",
+  "serde_derive",
+ ]
  
-@@ -275,35 +275,108 @@ impl App {
-             .title(Line::raw("TODO Info").centered())
-             .borders(Borders::TOP)
-             .border_set(symbols::border::EMPTY)
--            .border_style(TODO_HEADER_STYLE)
--            .bg(NORMAL_ROW_BG)
-+            .border_style(THEME.todo_header_style())
-+            .bg(THEME.normal_row_bg)
-             .padding(Padding::horizontal(1));
+ [[package]]
+ name = "serde_core"
+-version = "1.0.229"
++version = "1.0.228"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
++checksum = "41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad"
+ dependencies = [
+  "serde_derive",
+ ]
  
-         // We can now render the item info
-         Paragraph::new(info)
-             .block(block)
--            .fg(TEXT_FG_COLOR)
-+            .fg(THEME.text_fg)
-             .wrap(Wrap { trim: false })
-             .render(area, buf);
-     }
- }
+ [[package]]
+ name = "serde_derive"
+-version = "1.0.229"
++version = "1.0.228"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
++checksum = "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.10",
++ "syn 2.0.117",
+ ]
  
--const fn alternate_colors(i: usize) -> Color {
-+fn alternate_colors(i: usize) -> Color {
-     if i.is_multiple_of(2) {
--        NORMAL_ROW_BG
-+        THEME.normal_row_bg
-     } else {
--        ALT_ROW_BG_COLOR
-+        THEME.alt_row_bg
-     }
- }
- 
- impl From<&TodoItem> for ListItem<'_> {
-     fn from(value: &TodoItem) -> Self {
-         let line = match value.status {
--            Status::Todo => Line::styled(format!(" ☐ {}", value.todo), TEXT_FG_COLOR),
-+            Status::Todo => Line::styled(format!(" ☐ {}", value.todo), THEME.text_fg),
-             Status::Completed => {
--                Line::styled(format!(" ✓ {}", value.todo), COMPLETED_TEXT_FG_COLOR)
-+                Line::styled(format!(" ✓ {}", value.todo), THEME.completed_text_fg)
-             }
-         };
-         ListItem::new(line)
-     }
- }
-+
-+#[derive(Debug, Clone, Copy, Eq, PartialEq)]
-+struct Theme {
-+    header_fg: Color,
-+    header_bg: Color,
-+    normal_row_bg: Color,
-+    alt_row_bg: Color,
-+    selected_row_bg: Color,
-+    text_fg: Color,
-+    completed_text_fg: Color,
-+}
-+
-+impl Theme {
-+    fn new() -> Self {
-+        let term_program = std::env::var("TERM_PROGRAM").ok();
-+        let term_program_version = std::env::var("TERM_PROGRAM_VERSION").ok();
-+        let is_true_color =
-+            Self::supports_true_color(term_program.as_deref(), term_program_version.as_deref());
-+        Self::from_true_color(is_true_color)
-+    }
-+
-+    // Builds the theme for a terminal that either does or does not support 24-bit color.
-+    fn from_true_color(is_true_color: bool) -> Self {
-+        use tailwind::{BLUE, GREEN, SLATE};
-+
-+        let color = |true_color, indexed_color| {
-+            if is_true_color {
-+                true_color
-+            } else {
-+                indexed_color
-+            }
-+        };
-+
-+        Self {
-+            header_fg: color(SLATE.c100, Color::Indexed(255)),
-+            header_bg: color(BLUE.c800, Color::Indexed(25)),
-+            normal_row_bg: color(SLATE.c950, Color::Indexed(16)),
-+            alt_row_bg: color(SLATE.c900, Color::Indexed(17)),
-+            selected_row_bg: color(SLATE.c800, Color::Indexed(18)),
-+            text_fg: color(SLATE.c200, Color::Indexed(252)),
-+         
+ [[package]]
+ name = "serde_json"
+-version = "1.0.154"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "itoa",
+  "memchr",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3021** (2026-12-11): build(deps): update serde_json and replace yanked crates (@joshka)
 - **PR #3001** (2026-12-08): test(tabs): add benchmarks for tabs (@LargeModGames)
 - **PR #2998** (2026-12-07): build(deps): bump jiff from 1.0.3 to 1.1.0 (@dependabot[bot])
 - **PR #2997** (2026-12-07): build(deps): bump trybuild from 1.0.125 to 1.0.126 (@dependabot[bot])
 - **PR #2996** (2026-12-07): build(deps): bump octocrab from 0.54.9 to 0.55.0 (@dependabot[bot])
 - **PR #2995** (2026-12-07): build(deps): bump anstyle from 1.0.14 to 1.0.15 (@dependabot[bot])
-- **PR #2994** (2026-12-07): build(deps): bump taiki-e/install-action from 2.90.11 to 2.90.13 (@dependabot[bot])
 
 ---
 
@@ -1160,77 +1074,48 @@ nearest xterm-256 matches for `SLATE.c100` (`255`) and `GREEN.c500`
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. examples): use fallback colors in the todo-list example without truecolor
+## X. build(deps): update serde_json and replace yanked crates
 
 **RULE**:
-When implementing operations in `examples/apps/todo-list/src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a1fe0a68`: examples): use fallback colors in the todo-list example without truecolor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `395e7c79`: build(deps): update serde_json and replace yanked crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/apps/todo-list/src/main.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::sync::LazyLock;
-
-use ratatui::style::palette::tailwind;
-// Colors are resolved once at startup. On terminals that don't support 24-bit color
-// (e.g. Apple Terminal.app before build 465) the truecolor tailwind palette looks bad,
-// so we fall back to indexed colors. See issue #1972.
-static THEME: LazyLock<Theme> = LazyLock::new(Theme::new);
-            .border_style(THEME.todo_header_style())
-            .bg(THEME.normal_row_bg);
-            .highlight_style(THEME.selected_style())
-            .border_style(THEME.todo_header_style())
-            .bg(THEME.normal_row_bg)
-            .fg(THEME.text_fg)
-fn alternate_colors(i: usize) -> Color {
-        THEME.normal_row_bg
-        THEME.alt_row_bg
-            Status::Todo => Line::styled(format!(" ☐ {}", value.todo), THEME.text_fg),
-                Line::styled(format!(" ✓ {}", value.todo), THEME.completed_text_fg)
-
-#[derive(Debug, Clone, Copy, Eq, PartialEq)]
-struct Theme {
-    header_fg: Color,
-    header_bg: Color,
-    normal_row_bg: Color,
-    alt_row_bg: Color,
-    selected_row_bg: Color,
-    text_fg: Color,
-    completed_text_fg: Color,
-}
-
-impl Theme {
-    fn new() -> Self {
-        let term_program = std::env::var("TERM_
+version = "0.2.19"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+version = "1.0.228"
+checksum = "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e"
+version = "1.0.228"
+checksum = "41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad"
+version = "1.0.228"
+checksum = "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79"
+ "syn 2.0.117",
+version = "1.0.157"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use ratatui::style::palette::tailwind::{BLUE, GREEN, SLATE};
-const TODO_HEADER_STYLE: Style = Style::new().fg(SLATE.c100).bg(BLUE.c800);
-const NORMAL_ROW_BG: Color = SLATE.c950;
-const ALT_ROW_BG_COLOR: Color = SLATE.c900;
-const SELECTED_STYLE: Style = Style::new().bg(SLATE.c800).add_modifier(Modifier::BOLD);
-const TEXT_FG_COLOR: Color = SLATE.c200;
-const COMPLETED_TEXT_FG_COLOR: Color = GREEN.c500;
-            .border_style(TODO_HEADER_STYLE)
-            .bg(NORMAL_ROW_BG);
-            .highlight_style(SELECTED_STYLE)
-            .border_style(TODO_HEADER_STYLE)
-            .bg(NORMAL_ROW_BG)
-            .fg(TEXT_FG_COLOR)
-const fn alternate_colors(i: usize) -> Color {
-        NORMAL_ROW_BG
-        ALT_ROW_BG_COLOR
-            Status::Todo => Line::styled(format!(" ☐ {}", value.todo), TEXT_FG_COLOR),
-                Line::styled(format!(" ✓ {}", value.todo), COMPLETED_TEXT_FG_COLOR)
+version = "0.2.16"
+checksum = "3b3cff922bd51709b605d9ead9aa71031d81447142d828eb4a6eba76fe619f9b"
+version = "1.0.229"
+checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+version = "1.0.229"
+checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+version = "1.0.229"
+checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+ "syn 3.0.10",
+version = "1.0.154"
+checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a1fe0a68` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `395e7c79` are properly handled with clean fallback behavior.

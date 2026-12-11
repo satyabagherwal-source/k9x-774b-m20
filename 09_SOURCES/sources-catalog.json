@@ -495,8 +495,8 @@
     "sourceUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
     "sourceVersion": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
     "license": "Open-Source",
-    "contentHash": "ceadac9636ae70c2ef851c5b14aafd867f1b333c5bf6733a36abc0af5f4a0b3d",
-    "lastHarvestedAt": "2026-12-10T03:22:22.993Z",
+    "contentHash": "880b52e330f461d675d356a23f144180685829e31eacc33a05be9affe2683b40",
+    "lastHarvestedAt": "2026-12-11T18:40:16.373Z",
     "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b"
   },
   "hf-inclusionai-ming-image-0.1-design": {
@@ -2623,10 +2623,10 @@
     "repository": "goodrain/rainbond",
     "platform": "github",
     "sourceUrl": "https://github.com/goodrain/rainbond",
-    "sourceVersion": "89545929",
+    "sourceVersion": "664d507a",
     "license": "NOASSERTION",
-    "contentHash": "d9e9c2d43dcf72e9cb225cdd7f6a9d772171d5ebc37a28251d679346f2924778",
-    "lastHarvestedAt": "2026-12-11T09:25:53.188Z",
+    "contentHash": "a236bea01dab8238cc52d68cc989d8ea172a9538f53ff3ec681d3244fa3994fa",
+    "lastHarvestedAt": "2026-12-11T18:40:26.263Z",
     "learningId": "learn-github-goodrain-rainbond"
   },
   "bee-san-ciphey": {
@@ -3553,10 +3553,10 @@
     "repository": "ratatui/ratatui",
     "platform": "github",
     "sourceUrl": "https://github.com/ratatui/ratatui",
-    "sourceVersion": "a1fe0a68",
+    "sourceVersion": "395e7c79",
     "license": "MIT",
-    "contentHash": "5b5a94f0c84decaf02f9ea10c8c8217295ef1465b2692bff99d16906fcf64d30",
-    "lastHarvestedAt": "2026-12-11T06:30:48.927Z",
+    "contentHash": "10dc87fc4e1d0ca12ea074d260725a5bc88961791e63a0824c3f0800557ce14e",
+    "lastHarvestedAt": "2026-12-11T18:40:17.851Z",
     "learningId": "learn-github-ratatui-ratatui"
   },
   "invertase-react-native-firebase": {
