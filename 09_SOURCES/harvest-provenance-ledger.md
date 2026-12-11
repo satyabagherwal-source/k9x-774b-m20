@@ -17943,3 +17943,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openai-clip-vit-base-patch32` | `https://huggingface.co/openai/clip-vit-base-patch32` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-11T03:25:35.987Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `8cb6d132` | Multi-dimensional audit evidence | 2026-12-11T03:25:48.022Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `ec05a3a1` | Multi-dimensional audit evidence | 2026-12-11T03:25:50.432Z |
+| `learn-huggingface-oracomputing-inkling-2-mini-ora-gguf` | `https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF` | `hf-oracomp` | Multi-dimensional audit evidence | 2026-12-11T03:39:06.205Z |
+| `learn-github-siteline-swiftui-introspect` | `https://github.com/siteline/swiftui-introspect` | `44764c65` | Multi-dimensional audit evidence | 2026-12-11T03:39:12.956Z |
+| `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `18d0a785` | Multi-dimensional audit evidence | 2026-12-11T03:39:20.119Z |
+| `learn-dom-d-c553d8ba` | `project://caviraoss-longmemory` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md` | 2026-12-11T03:40:04.752Z |

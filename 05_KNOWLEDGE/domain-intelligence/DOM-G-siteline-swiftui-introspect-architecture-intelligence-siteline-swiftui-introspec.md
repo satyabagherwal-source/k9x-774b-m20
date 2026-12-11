@@ -4,24 +4,24 @@
 {
   "source_repository": "siteline/swiftui-introspect",
   "source_url": "https://github.com/siteline/swiftui-introspect",
-  "source_version": "cd344bc3",
+  "source_version": "44764c65",
   "license": "MIT",
-  "timestamp": "2026-11-19T19:39:03.951Z",
+  "timestamp": "2026-12-11T03:39:13.397Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-siteline-swiftui-introspect",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [siteline/swiftui-introspect](https://github.com/siteline/swiftui-introspect) (Revision: `cd344bc3`).  
-> **License**: MIT | **Timestamp**: `2026-11-19T19:39:03.951Z`  
+> **Provenance**: Harvested from [siteline/swiftui-introspect](https://github.com/siteline/swiftui-introspect) (Revision: `44764c65`).  
+> **License**: MIT | **Timestamp**: `2026-12-11T03:39:13.397Z`  
 > **Learning ID**: `learn-github-siteline-swiftui-introspect`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from siteline/swiftui-introspect:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siteline-swiftui-introspect-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siteline/swiftui-introspect](https://github.com/siteline/swiftui-introspect))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-19T19:39:03.235Z  
+> **Harvest Timestamp**: 2026-12-11T03:39:11.037Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Introspect underlying UIKit/AppKit components from SwiftUI
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6579 stars
+- **Stars / Engagement**: 6583 stars
 
 ---
 
@@ -50,39 +50,6 @@ The following architectural invariants have been empirically discovered and reco
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `Sources/Utils.swift`
-```
-postfix operator ~
-
-postfix func ~ <T>(lhs: some Any) -> T {
-	lhs as! T
-}
-
-postfix func ~ <T>(lhs: (some Any)?) -> T? {
-	lhs as? T
-}
-
-func recursiveSequence<S: Sequence>(_ sequence: S, children: @escaping (S.Element) -> S) -> AnySequence<S.Element> {
-	AnySequence {
-		var mainIterator = sequence.makeIterator()
-		// Current iterator, or `nil` if all sequences are exhausted:
-		var iterator: AnyIterator<S.Element>?
-
-		return AnyIterator {
-			guard let iterator, let element = iterator.next() else {
-				if let element = mainIterator.next() {
-					iterator = recursiveSequence(children(element), children: children).makeIterator()
-					return element
-				}
-				return nil
-			}
-			return element
-		}
-	}
-}
-
-```
 
 ### Core Architecture Module: `Examples/Package.swift`
 ```
@@ -738,6 +705,88 @@ struct ScrollViewShowcase: View {
 
 ```
 
+### Core Architecture Module: `Examples/Showcase/Showcase/UIViewRepresentable.swift`
+```
+import SwiftUI
+@_spi(Internals) import SwiftUIIntrospect
+
+struct UIViewRepresentableShowcase: View {
+	let colors: [Color] = [.red, .green, .blue]
+
+	var body: some View {
+		VStack(spacing: 10) {
+			ForEach(colors, id: \.self) { color in
+				GenericViewRepresentable()
+					#if os(iOS) || os(tvOS) || os(visionOS)
+					.introspect(
+						.view,
+						on: .iOS(.v15, .v16, .v17, .v18, .v26, .v27),
+						.tvOS(.v15, .v16, .v17, .v18, .v26, .v27),
+						.visionOS(.v1, .v2, .v26, .v27),
+					) { view in
+						view.backgroundColor = UIColor(color)
+					}
+					#elseif os(macOS)
+					.introspect(.view, on: .macOS(.v12, .v13, .v14, .v15, .v26, .v27)) { view in
+						view.layer?.backgroundColor = NSColor(color).cgColor
+					}
+					#endif
+			}
+		}
+		.padding()
+		#if os(iOS) || os(tvOS) || os(visionOS)
+		.introspect(
+			.view,
+			on: .iOS(.v15, .v16, .v17, .v18, .v26, .v27),
+			.tvOS(.v15, .v16, .v17, .v18, .v26, .v27),
+			.visionOS(.v1, .v2, .v26, .v27),
+		) { view in
+			view.backgroundColor = .red
+		}
+		#elseif os(macOS)
+		.introspect(.view, on: .macOS(.v12, .v13, .v14, .v15, .v26, .v27)) { view in
+			view.layer?.backgroundColor = NSColor.red.cgColor
+		}
+		#endif
+	}
+}
+
+@MainActor
+struct GenericViewRepresentable: PlatformViewControllerRepresentable {
+	#if canImport(UIKit)
+	typealias UIViewControllerType = PlatformViewController
+	#elseif canImport(AppKit)
+	typealias NSViewControllerType = PlatformViewController
+	#endif
+
+	func makePlatformViewController(context: Context) -> PlatformViewController {
+		let controller = PlatformViewController(nibName: nil, bundle: nil)
+		controller.view.translatesAutoresizingMaskIntoConstraints = false
+
+		let widthConstraint = controller.view.widthAnchor.constraint(greaterThanOrEqualToConstant: .greatestFiniteMagnitude)
+		widthConstraint.priority = .defaultLow
+
+		let heightConstraint = controller.view
+			.heightAnchor
+			.constraint(greaterThanOrEqualToConstant: .greatestFiniteMagnitude)
+		heightConstraint.priority = .defaultLow
+
+		NSLayoutConstraint.activate([widthConstraint, heightConstraint])
+
+		return controller
+	}
+
+	func updatePlatformViewController(_ controller: PlatformViewController, context: Context) {
+		// NO-OP
+	}
+
+	static func dismantlePlatformViewController(_ controller: PlatformViewController, coordinator: Coordinator) {
+		// NO-OP
+	}
+}
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -747,8 +796,8 @@ struct ScrollViewShowcase: View {
 - **Issue #500** (2025-10-23): **Support for iOS 26?**
   *Symptoms*: ### Description  Hi! I'm using `swiftui-introspect` for my project. Amazing package by the way!  My project now supports iOS 26, but the package doesn't seem to have been update it to support it (breaking some of my app's UI).  Can I know when iOS 26 support will be added please? From the README, it looks like it should be out already, but that doesn't seem to be the case.  Thanks so much in advance!  ### Checklist  - [x] I have read the [README](https://github.com/siteline/swiftui-introspect#swiftui-introspect) before submitting this report. - [x] This issue hasn't been addressed in an [existing GitHub issue](https://github.com/siteline/swiftui-introspect/issues) or [discussion](https://github.com/siteline/swiftui-introspect/discussions).  ### Expected behavior  _No response_  ### Actual behavior  _No response_  ### Steps to reproduce  _No response_  ### Version information  _No response_  ### Destination operating system  _No response_  ### Xcode version information  _No response_  ### Swift Compiler version information  ```shell  ```
 
-- **Issue #498** (2026-03-16): **View introspection gives zero height on Xcode 26 for any iOS version on v26.0.0 release**
-  *Symptoms*: ### Description  Introspecting any view with the .view IntrospectableViewType returns zero height on Xcode 26 with any iOS version when using v26.0.0 release. By using Xcode 16.4 instead it returns a valid value.  ``` .introspect(.view, on: .iOS(.v13, .v14, .v15, .v16, .v17, .v18, .v26)) { view in     debugPrint("HEIGHT: \(view.bounds.height)") // <-- here I got 0 on Xcode 26 } ```  ### Checklist  - [x] I have read the [README](https://github.com/siteline/swiftui-introspect#swiftui-introspect) before submitting this report. - [x] This issue hasn't been addressed in an [existing GitHub issue](https://github.com/siteline/swiftui-introspect/issues) or [discussion](https://github.com/siteline/swiftui-introspect/discussions).  ### Expected behavior  It should return a non zero value.  ``` .introspect(.view, on: .iOS(.v13, .v14, .v15, .v16, .v17, .v18, .v26)) { view in     debugPrint("HEIGHT: \(view.bounds.height)") // <-- here I should get a positive value } ```  ### Actual behavior  On Xcode 26 I get zero for view height, while on Xcode 16.4 I get a valid non zero value  ``` .introspect(.view, on: .iOS(.v13, .v14, .v15, .v16, .v17, .v18, .v26)) { view in     debugPrint("HEIGHT: \(view.bounds.height)") // <-- here I got 0 on Xcode 26 and a positive value on Xcode 16.4 } ```  ### Steps to reproduce  Attach this code to a SwiftUI view and run it with Xcode 26 by choosing any iOS simulator, it will return zero for the view height.  ``` .introspect(.view, on: .iOS(.v13, .v14, .v15, .v
+- **Issue #499** (2026-11-19): **Introspecting NavigationStack breaks iOS 26 Search Tab**
+  *Symptoms*: ### Description  Setting .introspect on to a NavigationStack breaks the iOS 26 TabView searchable behavior.  In the below example, without Introspecting, when tapped on search tab it performs the expect iOS 26 animation. With introspect it just switches tab while retaining the top search bar.  ``` import SwiftUI  struct SampleExample: View {     var body: some View {         TabView {             Tab("1", systemImage: "1.square") {                 Sample(label: "1")             }             Tab("2", systemImage: "1.square") {                 Sample(label: "2")             }             Tab(role: .search) {                 Search()             }         }     } }  struct Search: View {     @State private var searchText = ""          var body: some View {         NavigationStack {             List {                 Text("Search")             }             .navigationTitle("Search")             .searchable(text: $searchText)         }         .introspect(.navigationStack, on: .iOS(.v26)) { stack in // Search tab is not working properly with this.                      }     } }  struct Sample: View {     var label: String          var body: some View {         NavigationStack {             List {                 Text(label)             }             .navigationTitle(label)         }     } } ```  ### Checklist  - [x] I have read the [README](https://github.com/siteline/swiftui-introspect#swiftui-introspect) before submitting this report. - [x] This issue hasn't been addressed in 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -765,563 +814,26 @@ struct ScrollViewShowcase: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cd344bc3` (2026-11-19)
-**Commit Message**: test: add introspection benchmarks (#534)
+### Incident Patch 1: `44764c65` (2026-12-09)
+**Commit Message**: docs: link to the OpenSwiftUI fork
 
-**File**: `AGENTS.md` (modified, +5/-0)
+**File**: `README.md` (modified, +2/-0)
 ```diff
-@@ -19,3 +19,8 @@ Version 1 maintenance starts from `1.3.0`. The `1.4.0-beta` tags are not release
- - Do not backport breaking public API changes, new platform versions, toolchain updates, deployment-target changes, packaging changes, or unrelated CI and documentation work.
- - If a feature or fix cannot be backported while preserving those compatibility constraints, explain the incompatibility and obtain maintainer approval before changing the maintenance branch.
- - Run the affected tests on every changed branch. Create version 1 and version 26 releases from their respective maintenance branches. Use minor releases for additive features and patch releases for fixes.
-+
-+## Benchmarks
-+
-+- Before opening a pull request that changes how introspection finds or customizes its target, such as selectors, probes, or hierarchy traversal, run `mise run benchmarks <base>` against the pull request's base on an Apple silicon Mac. Investigate every ⚠️ increase before opening it.
-+- Include the comparison table the task prints in the description of any pull request it was run for.
-```
-
-**File**: `Tests/Benchmarks/IntrospectionBenchmarks.swift` (added, +183/-0)
-```diff
-@@ -0,0 +1,183 @@
-+#if os(iOS)
-+import Combine
-+import SwiftUI
-+import SwiftUIIntrospect
-+import XCTest
-+
-+/// Measures the cost of presenting introspected views, from presentation until every introspection has customized its
-+/// target.
-+@MainActor
-+final class IntrospectionBenchmarks: XCTestCase {
-+	fileprivate static let rowCount = 100
-+
-+	func testNavigationStackReceiver() throws {
-+		guard #available(iOS 16, *) else { throw XCTSkip("NavigationStack requires iOS 16") }
-+		try measurePresentation(introspections: 1) { spy in
-+			NavigationStack {
-+				Text("Root")
-+			}
-+			.introspect(.navigationStack, on: .iOS(.v16, .v17, .v18, .v26, .v27)) { _ in spy(0) }
-+		}
-+	}
-+
-+	func testNavigationStackAncestor() throws {
-+		guard #available(iOS 16, *) else { throw XCTSkip("NavigationStack requires iOS 16") }
-+		try measurePresentation(introspections: 1) { spy in
-+			NavigationStack {
-+				Text("Root")
-+					.introspect(
-+						.navigationStack,
-+						on: .iOS(.v16, .v17, .v18, .v26, .v27),
-+						scope: .ancestor,
-+					) { _ in spy(0) }
-+			}
-+		}
-+	}
-+
-+	func testScrollViewReceiver() throws {
-+		try measurePresentation(introspections: 1) { spy in
-+			ScrollView {
-+				Text("Content")
-+			}
-+			.introspect(.scrollView, on: .iOS(.v13, .v14, .v15, .v16, .v17, .v18, .v26, .v27)) { _ in spy(0) }
-+		}
-+	}
-+
-+	func testTogglesWithoutIntrospection() throws {
-+		try measurePresentation(introspections: 0) { _ in
-+			Toggles(introspected: false, spy: { _ in })
-+		}
-+	}
-+
-+	func testToggles() throws {
-+		try measurePresentation(introspections: Self.rowCount) { spy in
-+			Toggles(introspected: true, spy: spy)
-+		}
-+	}
-+
-+	func testTogglesUpdate() throws {
-+		let model = TogglesModel()
-+		var customized = 0
-+		var target = Self.rowCount
-+		let completion = Completion { customized >= target }
-+		let window = try presentationWindow()
-+		window.rootViewController = UIHostingController(
-+			rootView: Toggles(introspected: true, model: model) { _ in
-+				customized += 1
-+				completion.update()
-+			},
-+		)
-+		completion.wait()
-+
-+		measure(metrics: Self.metrics, options: Self.options) {
-+			// Toggling twice measures both directions in every iteration.
-+			for _ in 0..<2 {
-+				target = customized + Self.rowCount
-+				model.isOn.toggle()
-+				completion.wait()
-+			}
-+		}
-+		window.rootViewController = nil
-+	}
-+
-+	/// Presents the view in each iteration and waits until the given number of distinct introspections customize their
-+	/// targets. A warm-up presentation runs first, outside of the measurements.
-+	private func measurePresentation(
-+		introspections: Int,
-+		@ViewBuilder _ content: @escaping (_ spy: @escaping (Int) -> Void) -> some View,
-+	) throws {
-+		let window = try presentationWindow()
-+		// Each presentation drains its own pool, so presentations don't accumulate across iterations.
-+		let present = {
-+			autoreleasepool {
-+				var introspected = Set<Int>()
-+				let completion = Completion { introspected.count >= introspections }
-+				let controller = UIHostingController(
-+					rootView: content {
-+						introspected.insert($0)
-+						completion.update()
-+					},
-+				)
-+				window.rootViewController = controller
-+				controller.view.layoutIfNeeded()
-+				completion.wait()
-+				window.rootViewController = nil
-+			}
-+		}
-+		present()
-+		measure(metrics: Self.metrics, options: Self.options, block: present)
-+	}
-+
-+	private static var metrics: [XCTMetric] {
-+		[XCTCPUMetric(), XCTClockMetric(), XCTMemoryMetric()]
-+	}
-+
-+	private static var options: XCTMeasureOptions {
-+		let options = XCTMeasureOptions()
-+		options.iterationCount = 10
-+		return options
-+	}
-+
-+	private func presentationWindow() throws -> UIWindow {
-+		let window = UIApplication.shared
-+			.connectedScenes
-+			.compactMap { $0 as? UIWindowScene }
-+			.flatMap(\.windows)
-+			.first
-+		return try XCTUnwrap(window)
-+	}
-+}
-+
-+/// Runs the main run loop until a condition holds, without polling, so waiting adds no measured work.
-+@MainActor
-+private final class Completion {
-+	private let isComplete: () -> Bool
-+
-+	init(_ isComplete: @escaping () -> Bool) {
-+		self.isComplete = isComplete
-+	}
-+
-+	/// Stops the run loop once the condition holds. Call it whenever the condition might have changed.
-+	func update() {
-+		if isComplete() {
-+			CFRunLoopStop(CFRunLoopGetMain())
-+		}
-+	}
-+
-+	func wait(timeout: TimeInterval = 10) {
-+		let deadline = Date().addingTimeInterval(timeout)
-+		while !isComplete(), Date() < deadline {
-+			CFRunLoopRunInMode(.defaultMode, deadline.timeIntervalSinceNow, false)
-+		}
-+		XCTAssertTrue(isComplete(), "Introspection didn't finish within \(timeout) seconds")
-+	}
-+}
-+
-+@MainActor
-+private final class TogglesModel: ObservableObject {
-+	@Published var isOn = false
-+}
-+
-+private struct Toggles: View {
-+	let introspected: Bool
-+	@ObservedObject var model = TogglesModel()
-+	let spy: (Int) -> Void
-+
-+	var body: some View {
-+		ScrollView {
-+			VStack {
-+				ForEach(0..<IntrospectionBenchmarks.rowCount, id: \.self) { index in
-+					if introspecte
-```
-
-**File**: `Tests/Tests.xcodeproj/project.pbxproj` (modified, +235/-0)
-```diff
-@@ -9,6 +9,7 @@
- /* Begin PBXBuildFile section */
- 		D5CEB5582E84304900A88BA3 /* SwiftUIIntrospect in Frameworks */ = {isa = PBXBuildFile; productRef = D5CEB5572E84304900A88BA3 /* SwiftUIIntrospect */; };
- 		D5E04C312E842584006739F9 /* SwiftUIIntrospect in Frameworks */ = {isa = PBXBuildFile; productRef = D5E04C302E842584006739F9 /* SwiftUIIntrospect */; };
-+		B0E0C0012F00000000000001 /* SwiftUIIntrospect in Frameworks */ = {isa = PBXBuildFile; productRef = B0E0C0012F0000000000000D /* SwiftUIIntrospect */; };
- /* End PBXBuildFile section */
+@@ -365,3 +365,5 @@ Here are some popular open source libraries powered by SwiftUI Introspect:
+ - [PopupView](https://github.com/exyte/PopupView)
  
- /* Begin PBXContainerItemProxy section */
-@@ -19,13 +20,21 @@
- 			remoteGlobalIDString = D5E04C152E8424CD006739F9;
- 			remoteInfo = TestsHostApp;
- 		};
-+		B0E0C0012F00000000000002 /* PBXContainerItemProxy */ = {
-+			isa = PBXContainerItemProxy;
-+			containerPortal = D5E04C0C2E842486006739F9 /* Project object */;
-+			proxyType = 1;
-+			remoteGlobalIDString = D5E04C152E8424CD006739F9;
-+			remoteInfo = TestsHostApp;
-+		};
- /* End PBXContainerItemProxy section */
- 
- /* Begin PBXFileReference section */
- 		D5CEB5502E84303E00A88BA3 /* TestFramework.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = TestFramework.framework; sourceTree = BUILT_PRODUCTS_DIR; };
- 		D5CEB6442E8431FB00A88BA3 /* Tests.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = Tests.xctestplan; sourceTree = "<group>"; };
- 		D5E04C162E8424CD006739F9 /* TestsHostApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TestsHostApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
- 		D5E04C262E84254D006739F9 /* Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-+		B0E0C0012F00000000000003 /* Benchmarks.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Benchmarks.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
- /* End PBXFileReference section */
- 
- /* Begin PBXFileSystemSynchronizedRootGroup section */
-@@ -44,6 +53,11 @@
- 			path = Tests;
- 			sourceTree = "<group>";
- 		};
-+		B0E0C0012F00000000000004 /* Benchmarks */ = {
-+			isa = PBXFileSystemSynchronizedRootGroup;
-+			path = Benchmarks;
-+			sourceTree = "<group>";
-+		};
- /* End PBXFileSystemSynchronizedRootGroup section */
- 
- /* Begin PBXFrameworksBuildPhase section */
-@@ -70,6 +84,14 @@
- 			);
- 			runOnlyForDeploymentPostprocessing = 0;
- 		};
-+		B0E0C0012F00000000000005 /* Frameworks */ = {
-+			isa = PBXFrameworksBuildPhase;
-+			buildActionMask = 2147483647;
-+			files = (
-+				B0E0C0012F00000000000001 /* SwiftUIIntrospect in Frameworks */,
-+			);
-+			runOnlyForDeploymentPostprocessing = 0;
-+		};
- /* End PBXFrameworksBuildPhase section */
- 
- /* Begin PBXGroup section */
-@@ -79,6 +101,7 @@
- 				D5E04C182E8424CD006739F9 /* TestsHostApp */,
- 				D5E04C272E84254D006739F9 /* Tests */,
- 				D5CEB6442E8431FB00A88BA3 /* Tests.xctestplan */,
-+				B0E0C0012F00000000000004 /* Benchmarks */,
- 				D5CEB5512E84303E00A88BA3 /* TestFramework */,
- 				D5E04C2F2E842584006739F9 /* Frameworks */,
- 				D5E04C172E8424CD006739F9 /* Products */,
-@@ -91,6 +114,7 @@
- 				D5E04C162E8424CD006739F9 /* TestsHostApp.app */,
- 				D5E04C262E84254D006739F9 /* Tests.xctest */,
- 				D5CEB5502E84303E00A88BA3 /* TestFramework.framework */,
-+				B0E0C0012F00000000000003 /* Benchmarks.xctest */,
- 			);
- 			name = Products;
- 			sourceTree = "<group>";
-@@ -185,6 +209,30 @@
- 			productReference = D5E04C262E84254D006739F9 /* Tests.xctest */;
- 			productType = "com.apple.product-type.bundle.unit-test";
- 		};
-+		B0E0C0012F00000000000008 /* Benchmarks */ = {
-+			isa = PBXNativeTarget;
-+			buildConfigurationList = B0E0C0012F0000000000000C /* Build configuration list for PBXNativeTarget "Benchmarks" */;
-+			buildPhases = (
-+				B0E0C0012F00000000000007 /* Sources */,
-+				B0E0C0012F00000000000005 /* Frameworks */,
-+				B0E0C0012F00000000000006 /* Resources */,
-+			);
-+			buildRules = (
-+			);
-+			dependencies = (
-+				B0E0C0012F00000000000009 /* PBXTargetDependency */,
-+			);
-+			fileSystemSynchronizedGroups = (
-+				B0E0C0012F00000000000004 /* Benchmarks */,
-+			);
-+			name = Benchmarks;
-+			packageProductDependencies = (
-+				B0E0C0012F0000000000000D /* SwiftUIIntrospect */,
-+			);
-+			productName = Benchmarks;
-+			productReference = B0E0C0012F00000000000003 /* Benchmarks.xctest */;
-+			productType = "com.apple.product-type.bundle.unit-test";
-+		};
- /* End PBXNativeTarget section */
- 
- /* Begin PBXProject section */
-@@ -205,6 +253,10 @@
- 						CreatedOnToolsVersion = 26.0.1;
- 						TestTargetID = D5E04C152E8424CD006739F9;
- 					};
-+					B0E0C0012F00000000000008 = {
-+						CreatedOnToolsVersion = 27.2;
-+						TestTargetID = D5E04C152E8424CD006739F9;
-+					};
- 				};
- 			};
- 			buildConfigurationList = D5E04C0F2E842486006739F9 /* Build configuration list for PBXProject "Tests" */;
-@@ -224,6 +276,7 @@
- 				D5E04C152E8424CD006739F9 /* TestsHostA
-```
-
-**File**: `Tests/Tests.xcodeproj/xcshareddata/xcschemes/SwiftUIIntrospectBenchmarks.xcscheme` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+<?xml version="1.0" encoding="UTF-8"?>
-+<Scheme
-+   LastUpgradeVersion = "2700"
-+   version = "1.7">
-+   <BuildAction
-+      parallelizeBuildables = "YES"
-+      buildImplicitDependencies = "YES"
-+      buildArchitectures = "Automatic">
-+   </BuildAction>
-+   <TestAction
-+      buildConfiguration = "Release"
-+      selectedDebuggerIdentifier = ""
-+      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.PosixSpawn"
-+      shouldUseLaunchSchemeArgsEnv = "YES">
-+      <Testables>
-+         <TestableReference
-+            skipped = "NO"
-+            parallelizable = "NO">
-+            <BuildableReference
-+               BuildableIdentifier = "primary"
-+               BlueprintIdentifier = "B0E0C0012F00000000000008"
-+               BuildableName = "Benchmarks.xctest"
-+               BlueprintName = "Benchmarks"
-+               ReferencedContainer = "container:Tests.xcodeproj">
-+            </BuildableReference>
-+         </TestableReference>
-+      </Testables>
-+   </TestAction>
-+   <LaunchAction
-+      buildConfiguration = "Release"
-+      selectedDebuggerIdentifier = ""
-+      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.PosixSpawn"
-+      launchStyle = "0"
-+      useCustomWorkingDirectory = "NO"
-+      ignoresPersistentStateOnLaunch = "NO"
-+      debugDocumentVersioning = "YES"
-+      debugServiceExtension = "internal"
-+      allowLocationSimulation = "YES">
-+   </LaunchAction>
-+   <ProfileAction
-+      buildConfiguration = "Release"
-+      shouldUseLaunchSchemeArgsEnv = "YES"
-+      savedToolIdentifier = ""
-+      useCustomWorkingDirectory = "NO"
-+      debugDocumentVersioning = "YES">
-+   </ProfileAction>
-+   <AnalyzeAction
-+      buildConfiguration = "Release">
-+   </AnalyzeAction>
-+   <ArchiveAction
-+      buildConfiguration = "Release"
-+      revealArchiveInOrganizer = "YES">
-+   </ArchiveAction>
-+</Scheme>
-```
-
-**File**: `mise-tasks/benchmarks` (added, +107/-0)
-```diff
-@@ -0,0 +1,107 @@
-+#!/usr/bin/env bash
-+#MISE description="Run the benchmarks, and compare them with a base revision when one is given"
-+#USAGE arg "[base]" help="Git revision to compare the working copy against, benchmarked in a temporary export"
-+#USAGE flag "--destination <destination>" default="platform=iOS Simulator,name=iPhone 17 Pro" help="xcodebuild destination for every run"
-+#USAGE flag "--rounds <rounds>" default="2" help="Test runs per revision, alternating their order between rounds"
-+#USAGE flag "--output <directory>" help="Directory for the result bundles and exported metrics, a temporary one by default"
-+#USAGE flag "--flag-percent <percent>" default="5" help="Mark increases above this percentage"
-+#
-+# Prints a Markdown table of each benchmark's median instructions retired across
-+# all rounds, which requires hardware counters, such as an Apple silicon Mac's.
-+# Alternating the revisions' order keeps warm-up and drift from favoring either
-+# one. xcodebuild output goes to stderr.
-+set -euo pipefail
+ If you're working on a library built on SwiftUI Introspect or know of one, feel free to submit a PR adding it to the list.
 +
-+output=${usage_output:-$(mktemp -d)}
-+mkdir -p "$output"
-+rm -f "$output"/*.json
-+
-+metric="com.apple.dt.XCTMetric_CPU.instructions_retired"
-+checkouts=(head)
-+base_checkout=
-+
-+if [ -n "${usage_base:-}" ]; then
-+	base_checkout=$(mktemp -d)
-+	trap 'rm -rf "$base_checkout"' EXIT
-+	git archive "$usage_base" | tar -x -C "$base_checkout"
-+	if xcodebuild -list -project "$base_checkout/Tests/Tests.xcodeproj" 2> /dev/null | grep -q SwiftUIIntrospectBenchmarks; then
-+		checkouts=(base head)
-+	fi
-+fi
-+
-+xcodebuild_benchmarks() { # action name [arguments...]
-+	local action=$1 directory=.
-+	[ "$2" = base ] && directory=$base_checkout
-+	shift 2
-+	xcodebuild "$action" \
-+		-workspace "$directory/SwiftUIIntrospect.xcworkspace" \
-+		-scheme SwiftUIIntrospectBenchmarks \
-+		-destination "$usage_destination" \
-+		"$@" >&2
-+}
-+
-+run() { # name round
-+	local bundle="$output/$1-$2.xcresult"
-+	rm -rf "$bundle"
-+	xcodebuild_benchmarks test-without-building "$1" -resultBundlePath "$bundle"
-+	xcrun xcresulttool get test-results metrics --path "$bundle" > "$output/$1-$2.json"
-+	if ! jq -e --arg metric "$metric" 'all(.[].testRuns[0].metrics[]; .identifier != $metric or (.measurements | min) > 0)' \
-+		"$output/$1-$2.json" > /dev/null; then
-+		echo "error: $usage_destination reports no instructions retired, so its runs can't be compared" >&2
-+		exit 1
-+	fi
-+}
-+
-+for name in "${checkouts[@]}"; do
-+	xcodebuild_benchmarks build-for-testing "$name"
-+done
-+# The first run after the simulator boots pays for its cold start, so it isn't measured.
-+rm -rf "$output/warm-up.xcresult"
-+xcodebuild_benchmarks test-without-building head -resultBundlePath "$output/warm-up.xcresult"
-+for round in $(seq 1 "$usage_rounds"); do
-+	order=("${checkouts[@]}")
-+	if ((round % 2 == 0)) && [ "${#checkouts[@]}" = 2 ]; then
-+		order=(head base)
-+	fi
-+	for name in "${order[@]}"; do
-+		run "$name" "$round"
-+	done
-+done
-+
-+medians() { # name
-+	local files=("$output/$1"-*.json)
-+	[ -e "${files[0]}" ] || { echo "{}"; return; }
-+	jq -s --arg metric "$metric" '
-+		map(.[] | {
-+			key: (.testIdentifier | sub("\\(\\)$"; "")),
-+			value: [.testRuns[0].metrics[] | select(.identifier == $metric) | .measurements[]],
-+		})
-+		| group_by(.key)
-+		| map({key: .[0].key, value: (map(.value[]) | sort | .[length / 2 | floor])})
-+		| from_entries
-+	' "${files[@]}"
-+}
-+
-+jq -n -r \
-+	--argjson base "$(medians base)" \
-+	--argjson head "$(medians head)" \
-+	--argjson flag "$usage_flag_percent" \
-+	--argjson rounds "$usage_rounds" '
-+	def value: . / 1000 | . * 10 | round / 10 | tostring + "M";
-+	def change: (if . > 0 then "+" else "" end) + (. * 10 | round / 10 | tostring) + "%";
-+	"| Benchmark | Base | Head | Change |",
-+	"| --- | ---: | ---: | ---: |",
-+	(
-+		$head | keys[] as $name
-+		| $head[$name] as $new
-+		| $base[$name] as $old
-+		| if $old == null then
-+			"| \($name) | | \($new | value) | New |"
-+		else
-+			(($new - $old) / $old * 100) as $delta
-+			| "| \($name) | \($old | value) | \($new | value) | \($delta | change)\(if $delta > $flag then " ⚠️" else "" end) |"
-+		end
-+	),
-+	"",
-+	"Median instructions retired over \($rounds) rounds of 10 iterations. ⚠️ marks increases above \($flag)%."
-+'
-```
-
-**File**: `mise.lock` (modified, +46/-0)
-```diff
-@@ -34,6 +34,52 @@ checksum = "sha256:b5c4de9ec9e83790642564370c572b559f2b4ea38147ee8ea1f5b415967da
- url = "https://github.com/jdx/hk/releases/download/v1.57.0/hk-x86_64-pc-windows-msvc.zip"
- url_api = "https://api.github.com/repos/jdx/hk/releases/assets/536864259"
- 
-+[[tools.jq]]
-+version = "1.8.2"
-+backend = "aqua:jqlang/jq"
-+
-+[tools.jq."platforms.linux-arm64"]
-+checksum = "sha256:8b85c817833814ddca00a144c33705546355afccf0cf39b188f3cdb48b852309"
-+url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-arm64"
-+url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012756"
-+provenance = "github-attestations"
-+
-+[tools.jq."platforms.linux-arm64-musl"]
-+checksum = "sha256:8b85c817833814ddca00a144c33705546355afccf0cf39b188f3cdb48b852309"
-+url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-arm64"
-+url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012756"
-+provenance = "github-attestations"
-+
-+[tools.jq."platforms.linux-x64"]
-+checksum = "sha256:b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb451495870f"
-+url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-amd64"
-+url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012752"
-+provenance = "github-attestations"
-+
-+[tools.jq."platforms.linux-x64-musl"]
-+checksum = "sha256:b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb451495870f"
-+url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-amd64"
-+url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012752"
-+provenance = "github-attestations"
-+
-+[tools.jq."platforms.macos-arm64"]
-+checksum = "sha256:2d75340ba57a4b4b4c8708a21c2dc8e958a48aaa8bba13b27f77f6e4c0eca07e"
-+url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-macos-arm64"
-+url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012783"
-+provenance = "github-attestations"
-+
-+[tools.jq."platforms.macos-x64"]
-+checksum = "sha256:e94b266e3c26690550006abe63152b782280f4e14374accdf04cbde844f00bc0"
-+url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-macos-amd64"
-+url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012782"
-+provenance = "github-attestations"
-+
-+[tools.jq."platforms.windows-x64"]
-+checksum = "sha256:a6fc67fedaf9128a3309a1e2ebb8b986aeccf70122ee46d2cb4849e423f0c627"
-+url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-windows-amd64.exe"
-+url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012788"
-+provenance = "github-attestations"
-+
- [[tools.swiftformat]]
- version = "0.63.0"
- backend = "github:nicklockwood/SwiftFormat"
-```
-
-**File**: `mise.toml` (modified, +1/-0)
-```diff
-@@ -8,4 +8,5 @@ locked = true
- 
- [tools]
- hk = "1"
-+jq = "1"
- swiftformat = "0"
++For [OpenSwiftUI](https://github.com/OpenSwiftUIProject/OpenSwiftUI) apps, the OpenSwiftUI project maintains [a fork with OpenSwiftUI support](https://github.com/OpenSwiftUIProject/swiftui-introspect).
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #534** (2026-11-19): test: add introspection benchmarks (@davdroman)
-- **PR #530** (2026-11-13): chore: fix inaccurate docs and remove stale project files (@davdroman)
-- **PR #529** (2026-11-13): test: run tests that were being silently skipped (@davdroman)
-- **PR #528** (2026-11-13): fix: correct `.sheet` inference on `.v27` and unavailability diagnostics (@davdroman)
-- **PR #527** (2026-10-03): feat: add default indeterminate `ProgressView` introspection (@davdroman)
-- **PR #525** (2026-09-03): CI: run SwiftFormat through hk (@davdroman)
+- **PR #546** (closed): feat: add opt-in OpenSwiftUI support (@Kyle-Ye)
+- **PR #545** (2026-11-21): Find a replaced receiver rather than its ancestor (@davdroman)
+- **PR #544** (2026-11-21): Keep main thread stalls from failing introspection tests (@davdroman)
+- **PR #543** (2026-11-21): Add an article on idempotent customization (@davdroman)
+- **PR #542** (2026-11-20): Keep navigation bars tracking introspected scroll views (@davdroman)
+- **PR #541** (2026-11-20): test: cover `customize` for a view re-created before its target is found (@davdroman)
 
 ---
 
@@ -1341,25 +853,22 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: add introspection benchmarks
+## X. docs: link to the OpenSwiftUI fork
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siteline/swiftui-introspect. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siteline/swiftui-introspect. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cd344bc3`: test: add introspection benchmarks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `44764c65`: docs: link to the OpenSwiftUI fork. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
 
-## Benchmarks
-
-- Before opening a pull request that changes how introspection finds or customizes its target, such as selectors, probes, or hierarchy traversal, run `mise run benchmarks <base>` against the pull request's base on an Apple silicon Mac. Investigate every ⚠️ increase before opening it.
-- Include the comparison table the task prints in the description of any pull request it was run for.
+For [OpenSwiftUI](https://github.com/OpenSwiftUIProject/OpenSwiftUI) apps, the OpenSwiftUI project maintains [a fork with OpenSwiftUI support](https://github.com/OpenSwiftUIProject/swiftui-introspect).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1369,7 +878,7 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cd344bc3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `44764c65` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -8023,10 +8023,10 @@
     "repository": "siteline/swiftui-introspect",
     "platform": "github",
     "sourceUrl": "https://github.com/siteline/swiftui-introspect",
-    "sourceVersion": "ddf68494",
+    "sourceVersion": "44764c65",
     "license": "MIT",
-    "contentHash": "b60993a38146cee3505787da4b5a2b7fa76a3ed2fba8ef150894db7330dd6925",
-    "lastHarvestedAt": "2026-11-22T20:00:25.261Z",
+    "contentHash": "935176f2511751732aea83708730c64018919db86b5b69c85a7f42dcb0687b2e",
+    "lastHarvestedAt": "2026-12-11T03:39:12.956Z",
     "learningId": "learn-github-siteline-swiftui-introspect"
   },
   "github-copilotforxcode": {
@@ -12353,10 +12353,10 @@
     "repository": "CaviraOSS/LongMemory",
     "platform": "github",
     "sourceUrl": "https://github.com/CaviraOSS/LongMemory",
-    "sourceVersion": "0ed80586",
+    "sourceVersion": "18d0a785",
     "license": "Apache-2.0",
-    "contentHash": "99a258259437440464a932953d6c157e8df7254b27b5565926f20c67eb7edcc2",
-    "lastHarvestedAt": "2026-12-08T15:49:39.503Z",
+    "contentHash": "ec8787040e864d40bff1db1a8a168d8f50028310d3e55a5efc7237e4db0c3a0f",
+    "lastHarvestedAt": "2026-12-11T03:39:20.119Z",
     "learningId": "learn-github-caviraoss-longmemory"
   },
   "hf-comfy-org-relayvsr": {
@@ -13905,8 +13905,8 @@
     "sourceUrl": "https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF",
     "sourceVersion": "hf-oracomputing-inkling-2-mini-ora-gguf",
     "license": "Open-Source",
-    "contentHash": "8b7447832875077d6db729fcef2cedbbeb7a10d20e43ad85438c11d803ba410b",
-    "lastHarvestedAt": "2026-12-05T22:42:21.121Z",
+    "contentHash": "f7c64db1e6c383d197df32faba29df900e0878271d72df0308b993e514db11f2",
+    "lastHarvestedAt": "2026-12-11T03:39:06.205Z",
     "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf"
   },
   "erkamyaman-unslop-anything": {

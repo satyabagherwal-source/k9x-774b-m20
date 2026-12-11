@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T03:25:57.789Z",
+  "last_updated": "2026-12-11T03:40:05.661Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T12:56:50.826Z",
@@ -188,7 +188,7 @@
       "staged_for_review": 1
     },
     "caviraoss-longmemory-learnings.md": {
-      "processed_at": "2026-12-08T15:50:22.391Z",
+      "processed_at": "2026-12-11T03:40:04.752Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -3003,7 +3003,7 @@
       "staged_for_review": 1
     },
     "siteline-swiftui-introspect-learnings.md": {
-      "processed_at": "2026-11-22T20:00:29.718Z",
+      "processed_at": "2026-12-11T03:39:24.608Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4228,7 +4228,7 @@
       "staged_for_review": 0
     },
     "hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md": {
-      "processed_at": "2026-12-05T22:42:34.360Z",
+      "processed_at": "2026-12-11T03:39:23.698Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4718,7 +4718,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9624,
-  "total_canonical_promoted": 868,
-  "total_staged_for_review": 7171
+  "total_dossiers_evaluated": 9627,
+  "total_canonical_promoted": 869,
+  "total_staged_for_review": 7172
 }

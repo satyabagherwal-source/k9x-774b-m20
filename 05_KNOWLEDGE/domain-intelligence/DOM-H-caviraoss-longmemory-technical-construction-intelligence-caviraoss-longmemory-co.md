@@ -4,24 +4,24 @@
 {
   "source_repository": "CaviraOSS/LongMemory",
   "source_url": "https://github.com/CaviraOSS/LongMemory",
-  "source_version": "0ed80586",
+  "source_version": "18d0a785",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T15:49:39.922Z",
+  "timestamp": "2026-12-11T03:39:20.557Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-caviraoss-longmemory",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory) (Revision: `0ed80586`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T15:49:39.922Z`  
+> **Provenance**: Harvested from [CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory) (Revision: `18d0a785`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T03:39:20.557Z`  
 > **Learning ID**: `learn-github-caviraoss-longmemory`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from CaviraOSS/LongMemory:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T15:49:38.573Z  
+> **Harvest Timestamp**: 2026-12-11T03:39:19.150Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local persistent memory store for LLM applications including claude desktop, github copilot, codex, antigravity, etc.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 4618 stars
+- **Stars / Engagement**: 4625 stars
 
 ---
 
@@ -932,405 +932,186 @@ export function permission_contract(permission: connector_permission): Partial<C
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0ed80586` (2026-12-08)
-**Commit Message**: fix: allow npm trusted publishing authentication
+### Incident Patch 1: `782f0001` (2026-12-10)
+**Commit Message**: fix: clarify recall limits and avoid changelog conflict
 
-**File**: `.github/workflows/publish-sdks.yml` (modified, +0/-1)
+**File**: `CHANGELOG.md` (modified, +0/-2)
 ```diff
-@@ -56,7 +56,6 @@ jobs:
-             - uses: actions/setup-node@v4
-               with:
-                   node-version: 24
--                  registry-url: https://registry.npmjs.org
-                   cache: pnpm
-             - run: pnpm install --frozen-lockfile
-             - run: pnpm build
-```
-
----
-
-### Incident Patch 2: `9f38e3c4` (2026-12-08)
-**Commit Message**: fix: prepare trusted npm releases
-
-**File**: `CHANGELOG.md` (modified, +2/-0)
-```diff
-@@ -56,6 +56,8 @@ the end of this file for historical context.
+@@ -56,8 +56,6 @@ the end of this file for historical context.
  
  ### Fixes
  
-+- Updated dashboard dependencies to address reported vulnerabilities and enabled
-+  trusted npm publishing with an npm-only manual release option.
+-- `longmemory_recall` now passes a bounded `k` (`min(32, max(8, ceil(token_budget / 64)))`). The tool schema has no `k`, and a missing `k` is not a default: strict recall kept every admitted node and associative recall scored the whole graph before the reply was shaped. `token_budget` still only trims `context.text`. REST and CLI callers that omit `k` are unchanged.
+-
  - The dashboard retrieves filtered pages for Memories, activity, and top
    memories, and retrieves compact summaries for statistics and the sector
    timeline instead of downloading complete timeline responses.
 ```
 
-**File**: `dashboard/package-lock.json` (modified, +427/-197)
+**File**: `src/mcp/tools/recall.ts` (modified, +2/-2)
 ```diff
-@@ -51,20 +51,20 @@
-         "input-otp": "1.4.1",
-         "longmemory": "file:..",
-         "lucide-react": "^0.454.0",
--        "next": "^16.2.10",
-+        "next": "^16.5.1",
-         "next-themes": "^0.4.6",
-         "react": "^18.3.1",
-         "react-chartjs-2": "^5.3.1",
-         "react-day-picker": "9.8.0",
-         "react-dom": "^18.3.1",
-         "react-hook-form": "^7.60.0",
-         "react-resizable-panels": "^2.1.7",
--        "sharp": "^0.35.3",
-+        "sharp": "^0.35.6",
-         "sonner": "^1.7.4",
-         "tailwind-merge": "^3.3.1",
-         "tailwindcss-animate": "^1.0.7",
-         "vaul": "^0.9.9",
--        "zod": "3.25.76"
-+        "zod": "^4.6.7"
-       },
-       "devDependencies": {
-         "@tailwindcss/postcss": "^4.1.9",
-@@ -79,15 +79,15 @@
-       }
-     },
-     "..": {
--      "name": "longmemory",
--      "version": "1.0.0",
-+      "version": "2.1.3",
-       "license": "Apache-2.0",
-       "dependencies": {
-         "@aws-sdk/client-bedrock-runtime": "^3.1093.0",
-         "@modelcontextprotocol/sdk": "^1.29.0",
-         "better-sqlite3": "^12.11.1",
-         "mammoth": "^1.12.0",
-         "pdf-parse": "^2.4.5",
-+        "stemmer": "^2.0.1",
-         "turndown": "^7.2.4",
-         "zod": "^4.4.3"
-       },
-@@ -98,6 +98,7 @@
-         "@types/better-sqlite3": "^7.6.13",
-         "@types/node": "^20.19.25",
-         "@types/turndown": "^5.0.6",
-+        "jsonc-parser": "^3.3.1",
-         "tsx": "^4.20.6",
-         "typescript": "^5.9.3",
-         "yaml": "^2.8.1"
-@@ -126,9 +127,9 @@
-       "license": "MIT"
-     },
-     "node_modules/@emnapi/runtime": {
--      "version": "1.11.2",
--      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.2.tgz",
--      "integrity": "sha512-kyOl3X0DuTiT1h2ft8r2fYO8JYtU9a9Xis/zBSiGArNaagCOWx90N1k2wxp18czFDH+OgcWGb5ZP/XMt3dcyPA==",
-+      "version": "1.11.3",
-+      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
-+      "integrity": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==",
-       "license": "MIT",
-       "optional": true,
-       "dependencies": {
-@@ -201,9 +202,9 @@
-       }
-     },
-     "node_modules/@img/sharp-darwin-arm64": {
--      "version": "0.35.3",
--      "resolved": "https://registry.npmjs.org/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.35.3.tgz",
--      "integrity": "sha512-RMnFX7YQsMoh7lWfcM4NEHHymBX/rLuKNPVM84XE9ONPcaSCDgE7CHIHpSgPcO2xcRthgBy1HfNO319mwhIAkg==",
-+      "version": "0.35.6",
-+      "resolved": "https://registry.npmjs.org/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.35.6.tgz",
-+      "integrity": "sha512-KYADSb7k/uEBsH4qROTt7d3Kyw/6EhJ7U3cfAnS3lNLahelMWpLkCNkkYQEcC0fvo2B5v4zbRS+iNvcARKS57A==",
-       "cpu": [
-         "arm64"
-       ],
-@@ -219,13 +220,13 @@
-         "url": "https://opencollective.com/libvips"
-       },
-       "optionalDependencies": {
--        "@img/sharp-libvips-darwin-arm64": "1.3.2"
-+        "@img/sharp-libvips-darwin-arm64": "1.3.5"
-       }
-     },
-     "node_modules/@img/sharp-darwin-x64": {
--      "version": "0.35.3",
--      "resolved": "https://registry.npmjs.org/@img/sharp-darwin-x64/-/sharp-darwin-x64-0.35.3.tgz",
--      "integrity": "sha512-Xo+5uFBtLN0BKqieTxiFzFPQAUlBbbH5iBKyRX/z1JrbnYsHTfKJnUfL8+p2TPXr1pXqao4eeL4Rl144uDpK9w==",
-+      "version": "0.35.6",
-+      "resolved": "https://registry.npmjs.org/@img/sharp-darwin-x64/-/sharp-darwin-x64-0.35.6.tgz",
-+      "integrity": "sha512-JmPryNzWaIMVgJp0wtGH9Cnzg2y9iZBCh0ZpydpjX81GrrJ6TV5fdZ2iqY/41dzXZNi7zUfNCrOEO/gyxb9WzA==",
-       "cpu": [
-         "x64"
-       ],
-@@ -241,20 +242,20 @@
-         "url": "https://opencollective.com/libvips"
-       },
-       "optionalDependencies": {
--        "@img/sharp-libvips-darwin-x64": "1.3.2"
-+        "@img/sharp-libvips-darwin-x64": "1.3.5"
-       }
-     },
-     "node_modules/@img/sharp-freebsd-wasm32": {
--      "version": "0.35.3",
--      "resolved": "https://registry.npmjs.org/@img/sharp-freebsd-wasm32/-/sharp-freebsd-wasm32-0.35.3.tgz",
--      "integrity": "sha512-lUxcqWIj2wMQ9BrwNjngcr1gWUr5xgaGThBRqPPalIC2n67Cqj1uPh8NnA/ZhAg8hUbKl+kVHKwgUIwe6ZYPrg==",
-+      "version": "0.35.6",
-+      "resolved": "https://registry.npmjs.org/@img/sharp-freebsd-wasm32/-/sharp-freebsd-wasm32-0.35.6.tgz",
-+      "integrity": "sha512-LJKJXPzEEodPm/sxojGM3Hyw+ZRLEyiGWb7kbFSKp45Myu5z6Nz8AtXvPxRPYLqrovf57fVx2vMJjp8QpyK1kw==",
-       "license": "Apache-2.0",
-       "optional": true,
-       "os": [
-         "freebsd"
-       ],
-       "dependencies": {
--        "@img/sharp-wasm32": "0.35.3"
-+        "@img/sharp-wasm32": "0.35.6"
-       },
-       "engines": {
-         "node": ">=20.9.0"
-@@ -264,9 +265,9 @@
-       }
-     },
-     "node_modules/@img/sharp-libvips-darwin-arm64": {
--      "version": "1.3.2",
--      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.2.tgz",
--      "integrity": "sha512-9J6ypZFpQBj4YnePGoq/S38w6nz+vqg5WZLrLGY4YuSemdMq47GMLBPO42MzwdGwpg/agZ7xzZcFHa
+@@ -115,8 +115,8 @@ const shape_recall = (result: recall_result, budget: number, full_records: boole
+     'timeline' in result ? shape_historical(result, budget, full_records) : shape_ranked(result, full_records);
+ 
+ // The tool schema has no k, and a missing k is not a default: strict keeps every admitted
+-// node and associative scores the whole graph before this reply is shaped. token_budget only
+-// trims context.text. Cap the engine at a few notes per budget so the work stays bounded.
++// node before this reply is shaped. Limit retained results by the context budget;
++// candidate scoring may still inspect the full set of admitted nodes.
+ export const recall_k = (token_budget: number): number => Math.min(32, Math.max(8, Math.ceil(token_budget / 64)));
+ 
+ // An all-spaces entry: the space's reply body, with the fields a ranked body lacks defaulted.
 ```
 
-**File**: `dashboard/package.json` (modified, +4/-4)
+---
+
+### Incident Patch 2: `5be15f2b` (2026-12-10)
+**Commit Message**: Merge pull request #247 from vincenzopalazzo/fix/mcp-recall-k-cap
+
+fix(mcp): bound longmemory_recall when k is omitted
+
+**File**: `src/mcp/tools/read_tools.test.ts` (modified, +21/-1)
 ```diff
-@@ -51,20 +51,20 @@
-     "input-otp": "1.4.1",
-     "longmemory": "file:..",
-     "lucide-react": "^0.454.0",
--    "next": "^16.2.10",
-+    "next": "^16.5.1",
-     "next-themes": "^0.4.6",
-     "react": "^18.3.1",
-     "react-chartjs-2": "^5.3.1",
-     "react-day-picker": "9.8.0",
-     "react-dom": "^18.3.1",
-     "react-hook-form": "^7.60.0",
-     "react-resizable-panels": "^2.1.7",
--    "sharp": "^0.35.3",
-+    "sharp": "^0.35.6",
-     "sonner": "^1.7.4",
-     "tailwind-merge": "^3.3.1",
-     "tailwindcss-animate": "^1.0.7",
-     "vaul": "^0.9.9",
--    "zod": "3.25.76"
-+    "zod": "^4.6.7"
-   },
-   "devDependencies": {
-     "@tailwindcss/postcss": "^4.1.9",
-@@ -81,4 +81,4 @@
-     "postcss": "$postcss",
-     "sharp": "$sharp"
-   }
+@@ -24,7 +24,7 @@ import { default_associative_policy } from '../../core/recall/associative_recall
+ import { project_permission } from '../../core/project/project_world.js';
+ import { mcp_runtime } from '../runtime.js';
+ import { register_ingest_tool } from './ingest.js';
+-import { register_recall_tool } from './recall.js';
++import { recall_k, register_recall_tool } from './recall.js';
+ import { register_project_context_tool } from './project_context.js';
+ import { register_match_skills_tool } from './match_skills.js';
+ import { register_asset_catalog_tool } from './asset_catalog.js';
+@@ -262,6 +262,26 @@ const recall_runtime = (runtime = new mcp_runtime({ user_id: 'agent', project_id
+     return { runtime, ingest, recall, ingest_steps };
+ };
+ 
++test('recall passes a bounded k so a missing limit cannot rank the whole store', async () => {
++    const { runtime, recall, ingest_steps } = recall_runtime();
++    await ingest_steps(0, 1);
++    const seen: Array<number | undefined> = [];
++    const memory = runtime.memory;
++    const original = memory.recall.bind(memory);
++    memory.recall = (async (query: { k?: number }) => {
++        seen.push(query.k);
++        return original(query as never);
++    }) as typeof memory.recall;
++
++    await recall({ query: 'deploy', mode: 'strict', token_budget: 256 });
++    await recall({ query: 'deploy', mode: 'associative', token_budget: 1024 });
++    await recall({ query: 'deploy', mode: 'strict', token_budget: 8192 });
++
++    assert.deepEqual(seen, [recall_k(256), recall_k(1024), recall_k(8192)]);
++    assert.deepEqual(seen, [8, 16, 32]);
++    await runtime.close();
++});
++
+ test('recall returns only the ids and scores of the memories its budgeted context includes', async () => {
+     const { runtime, recall, ingest_steps } = recall_runtime();
+     await ingest_steps(0, 40);
+```
+
+**File**: `src/mcp/tools/recall.ts` (modified, +11/-3)
+```diff
+@@ -47,9 +47,10 @@ const context_items = (items: readonly ranked_item[], included: ReadonlySet<stri
+ 
+ // The trace explains the memories the reply returns: it keeps the context's candidates and
+ // counts the rest, which the trace's retrieved, accepted and rejected totals already summarize.
+-const context_trace = <trace extends { candidates: readonly trace_candidate[] }>(trace: trace, included: ReadonlySet<string>) => {
++const context_trace = <trace extends { candidates: readonly trace_candidate[]; retrieved: number }>(trace: trace, included: ReadonlySet<string>) => {
+     const candidates = trace.candidates.filter((candidate) => included.has('memory_id' in candidate ? candidate.memory_id : candidate.id));
+-    return { ...trace, candidates, omitted_candidates: trace.candidates.length - candidates.length };
++    const total = 'grounded_accepted' in trace ? trace.candidates.length : trace.retrieved;
++    return { ...trace, candidates, omitted_candidates: total - candidates.length };
+ };
+ 
+ const shape_ranked = (result: ranked_recall, full_records: boolean) => {
+@@ -113,6 +114,11 @@ const shape_historical = (result: HistoricalRecallResult, budget: number, full_r
+ const shape_recall = (result: recall_result, budget: number, full_records: boolean) =>
+     'timeline' in result ? shape_historical(result, budget, full_records) : shape_ranked(result, full_records);
+ 
++// The tool schema has no k, and a missing k is not a default: strict keeps every admitted
++// node before this reply is shaped. Limit retained results by the context budget;
++// candidate scoring may still inspect the full set of admitted nodes.
++export const recall_k = (token_budget: number): number => Math.min(32, Math.max(8, Math.ceil(token_budget / 64)));
++
+ // An all-spaces entry: the space's reply body, with the fields a ranked body lacks defaulted.
+ const recall_entry = (space: { id: string; label: string }, body: ReturnType<typeof shape_recall>) => ({
+     ...empty_recall(256),
+@@ -149,6 +155,7 @@ export function register_recall_tool(server: mcp_server_sdk, runtime: mcp_runtim
+                         text: input.query,
+                         mode: input.mode,
+                         token_budget: scoped_budget,
++                        k: recall_k(scoped_budget),
+                         world_id,
+                         permission_context: recall_permission(child.access, input.user_id, project_id),
+                     });
+@@ -180,6 +187,7 @@ export function register_recall_tool(server: mcp_server_sdk, runtime: mcp_runtim
+             text: input.query,
+             mode: input.mode,
+             token_budget: budget,
++            k: recall_k(budget),
+             world_id,
+             permission_context: recall_permission(child.access, input.user_id, project_id),
+         });
+@@ -189,4 +197,4 @@ export function register_recall_tool(server: mcp_server_sdk, runtime: mcp_runtim
+             space_label: space.label,
+         };
+     }));
 -}
 \ No newline at end of file
 +}
 ```
 
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-     "name": "longmemory",
--    "version": "2.1.2",
-+    "version": "2.1.3",
-     "description": "LongMemory Hydrograph TypeScript package: library, CLI, self-hosted API server, and benchmark harness.",
-     "license": "Apache-2.0",
-     "author": "CaviraOSS",
-```
-
 ---
 
-### Incident Patch 3: `02ec09f5` (2026-12-08)
-**Commit Message**: Merge pull request #248 from loka0001/fix/project-context-fixed-budget
+### Incident Patch 3: `c44baf55` (2026-12-10)
+**Commit Message**: fix: preserve recall trace counts with result limits
 
-fix(project): bound fixed context fields within token budget
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
+**File**: `src/mcp/tools/read_tools.test.ts` (modified, +2/-1)
 ```diff
-@@ -112,6 +112,9 @@ the end of this file for historical context.
- - Session turns no longer create false contradictions. Conflict reports are
-   compact and paginated, and project memories and conflicts can be archived
-   or dismissed through MCP and REST.
-+- Project context now bounds summary, constraint, architecture, failure, and
-+  next-step text before selecting other content, so those fixed fields cannot
-+  consume more than the requested token budget on their own.
- - Notes with newline-separated preferences or facts now keep each claim in
-   stored summaries without splitting wrapped lines into separate statements.
- - Embedded project-scoped writes. `longmemory_ingest` with a `project_id`,
-```
-
-**File**: `docs/api.md` (modified, +2/-0)
-```diff
-@@ -156,6 +156,8 @@ Returns the same bounded `longmemory.project-context.v1` coding brief as
- route is read-only and never creates a project hierarchy. The API key fixes the
- server identity used for governed asset access, so callers cannot impersonate a
- different user through request fields.
-+Long project summaries and fixed context fields may be shortened or omitted to
-+fit the requested `token_budget`.
- 
- ```json
- {
-```
-
-**File**: `docs/mcp.md` (modified, +3/-0)
-```diff
-@@ -175,6 +175,9 @@ Space selection precedence:
- 4. With several accessible spaces and no explicit scope, reads use `all`; single-space responses keep their shape with additive `space`/`space_label` fields.
- 
- `project_context` with `all` returns per-space packets. A missing project yields `project_missing` in the packet and creates nothing.
-+When fixed project fields exceed `token_budget`, their text is shortened and
-+lower-priority entries are omitted. Constraints are retained ahead of optional
-+architecture, failures, and suggested next steps.
- 
- ## Authentication
- 
-```
-
-**File**: `src/core/project/project_context.ts` (modified, +54/-2)
-```diff
-@@ -46,6 +46,19 @@ const texts = async (memory: long_memory, ids: Iterable<string>): Promise<string
-     return values.flatMap((item) => item.node && item.node.state.status === 'active' ? [item.node.content.raw] : []);
+@@ -263,7 +263,8 @@ const recall_runtime = (runtime = new mcp_runtime({ user_id: 'agent', project_id
  };
  
-+const fit_text = (text: string, budget: number): string => {
-+    if (count_tokens(text) <= budget) return text;
-+    const points = Array.from(text);
-+    let low = 0;
-+    let high = points.length;
-+    while (low < high) {
-+        const middle = Math.ceil((low + high) / 2);
-+        if (count_tokens(`${points.slice(0, middle).join('')}…`) <= budget) low = middle;
-+        else high = middle - 1;
-+    }
-+    return low ? `${points.slice(0, low).join('')}…` : '';
-+};
-+
- export async function get_project_context_packet(memory: long_memory, project: ProjectWorld, state: project_state, task: string, token_budget = 2048, skill_matches: project_skill_match[] = [], asset_loadout: memory_asset_loadout | null = null): Promise<project_context_packet> {
-     const recalled = await recall_project_memory(memory, project, state, { text: task, token_budget, k: 50 }, 'project_planning');
-     const code = await recall_project_memory(memory, project, state, { text: task, token_budget, k: 50 }, 'project_code');
-@@ -72,7 +85,8 @@ export async function get_project_context_packet(memory: long_memory, project: P
-         suggested_next_steps: state.agent.next_actions.length ? state.agent.next_actions : tasks.slice(0, 5).map((item) => item.task),
-         debug_trace: { task, project_world_id: project.root_world_id, planning: recalled.debug_trace, code: code.debug_trace, tokens_used: 0, token_budget, within_budget: true },
-     };
--    const fixed = count_tokens(JSON.stringify({
-+    // These fields are returned even when recall selects no memories.
-+    const fixed_tokens = () => count_tokens(JSON.stringify({
-         project_summary: packet.project_summary,
-         current_goal: packet.current_goal,
-         hard_constraints: packet.hard_constraints,
-@@ -83,7 +97,45 @@ export async function get_project_context_packet(memory: long_memory, project: P
-         contradictions: packet.contradictions,
-         suggested_next_steps: packet.suggested_next_steps,
-     }));
--    let used = fixed;
-+    if (fixed_tokens() > token_budget) {
-+        const text_limit = Math.floor(token_budget / 4);
-+        packet.project_summary = fit_text(packet.project_summary, text_limit);
-+        if (packet.current_goal) packet.current_goal = fit_text(packet.current_goal, text_limit);
-+        packet.hard_constraints = packet.hard_constraints.map((item) => fit_text(item, text_limit));
-+        packet.relevant_architecture = packet.relevant_architecture.map((item) => fit_text(item, text_limit));
-+        packet.known_failures = packet.known_failures.map((item) => fit_text(item, text_limit));
-+        packet.suggested_next_steps = packet.suggested_next_steps.map((item) => fit_text(item, text_limit));
-+    }
-+    const prune = <K extends 'suggested_next_steps' | 'known_failures' | 'relevant_architecture' | 'open_tasks' | 'active_decisions' | 'hard_constraints'>(field: K) => {
-+        if (fixed_tokens() <= token_budget) return;
-+        const items = packet[field];
-+        let low = 0;
-+        let high = items.length;
-+        while (low < high) {
-+            const middle = Math.ceil((low + high) / 2);
-+            packet[field] = items.slice(0, middle) as project_context_packet[K];
-+            if (fixed_tokens() <= token_budget) low = middle;
-+            else high = middle - 1;
-+        }
-+        packet[field] = items.slice(0, low) as project_context_packet[K];
-+    };
-+    for (const field of ['suggested_next_steps', 'known_failures', 'relevant_architecture', 'open_tasks', 'active_decisions', 'hard_constraints'] as const) {
-+        prune(field);
-+    }
-+    if (fixed_tokens() > token_budget) packet.current_goal = null;
-+    if (fixed_tokens() > token_budget) {
-+        const summary = Array.from(packet.project_summary);
-+        let low = 0;
-+        let high = summary.length;
-+        while (low < high) {
-+            const middle = Math.ceil((low + high) / 2);
-+            packet.project_summary = summary.slice(0, middle).join('');
-+            if (fixed_tokens() <= token_budget) low = middle;
-+            else high = middle - 1;
-+        }
-+        packet.project_summary = summary.slice(0, low).join('');
-+    }
-+    let used = fixed_tokens();
-     for (const conflict of recalled.contradictions) {
-         const cost = count_tokens(JSON.stringify(conflict));
-         if (used + cost > token_budget) break;
+ test('recall passes a bounded k so a missing limit cannot rank the whole store', async () => {
+-    const { runtime, recall } = recall_runtime();
++    const { runtime, recall, ingest_steps } = recall_runtime();
++    await ingest_steps(0, 1);
+     const seen: Array<number | undefined> = [];
+     const memory = runtime.memory;
+     const original = memory.recall.bind(memory);
 ```
 
-**File**: `src/core/project/project_memory.test.ts` (modified, +34/-0)
+**File**: `src/mcp/tools/recall.ts` (modified, +4/-3)
 ```diff
-@@ -22,6 +22,7 @@ import { ConnectorRegistry } from '../connectors/connector_registry.js';
- import { public_permission } from '../connectors/permission.js';
- import type { SourceDocument } from '../connectors/source_document.js';
- import { createMemory, type long_memory } from '../create_memory.js';
-+import { count_tokens } from '../recall/context_builder.js';
- import type { memory_asset_input } from './project_assets.js';
- import { project_memory } from './project_memory.js';
- import type { project_skill_input } from './project_skills.js';
-@@ -911,6 +912,39 @@ test('project context bounds conflict text and excludes superseded endpoints', a
-     await memory.close();
- });
+@@ -47,9 +47,10 @@ const context_items = (items: readonly ranked_item[], included: ReadonlySet<stri
  
-+test('project context bounds fixed summary and constraint fields', async () => {
-+    const memory = createMemory({ store: 'memory' });
-+    const manager = new project_memory({ memory, tenant_id: 'default', project_id: 'p', name: 'P' });
-+    const description = 'Project description '.repeat(300);
-+    const constraint = 'Keep the audit trail. '.repeat(300);
-+    await manager.createProject({ tenant_id: 'default', project_id: 'p', name: 'P', description });
-+    await manager.ingestProjectEvent('p', { kind: 'constraint', text: constraint });
-+    for (const budget of [64, 256]) {
-+        const packet = await manager.getProjectContext('p', 'planning', budget);
-+        const fixed = {
-+            project_summary: packet.project_summary,
-+            current_goal: packet.current_goal,
-+            hard_constraints: packet.hard_constraints,
-+            relevant_architecture: packet.relevant_architecture,
-+            active_decisions: packet.active_decisions,
-+            open_tasks: packet.open_tasks,
-+            known_failures: packet.known_failures,
-+            contradictions: packet.contradictions,
-+            suggested_next_steps: packet.suggested_next_steps,
-+        };
-+        assert.ok(count_tokens(JSON.stringify(fixed)) <= budget);
-+        assert.equal(packet.debug_trace.within_budget, true);
-+        if (budget === 256) {
-+            assert.ok(packet.project_summary.length > 0);
-+            assert.ok(packet.hard_constraints.length > 0);
-+        }
-+    }
-+    const roomy = await manager.getProjectContext('p', 'planning', 4096);
-+    assert.equal(roomy.project_summary, description);
-+    assert.deepEqual(roomy.hard_constraints, [constraint]);
-+    await memory.close();
-+});
-+
- test('conflict dismissal and memory archival survive reopening and remain project scoped', async () => {
-     const directory = mkdtempSync(join(tmpdir(), 'longmemory-conflict-'));
-     const db_path = join(directory, 'memory.db');
+ // The trace explains the memories the reply returns: it keeps the context's candidates and
+ // counts the rest, which the trace's retrieved, accepted and rejected totals already summarize.
+-const context_trace = <trace extends { candidates: readonly trace_candidate[] }>(trace: trace, included: ReadonlySet<string>) => {
++const context_trace = <trace extends { candidates: readonly trace_candidate[]; retrieved: number }>(trace: trace, included: ReadonlySet<string>) => {
+     const candidates = trace.candidates.filter((candidate) => included.has('memory_id' in candidate ? candidate.memory_id : candidate.id));
+-    return { ...trace, candidates, omitted_candidates: trace.candidates.length - candidates.length };
++    const total = 'grounded_accepted' in trace ? trace.candidates.length : trace.retrieved;
++    return { ...trace, candidates, omitted_candidates: total - candidates.length };
+ };
+ 
+ const shape_ranked = (result: ranked_recall, full_records: boolean) => {
+@@ -196,4 +197,4 @@ export function register_recall_tool(server: mcp_server_sdk, runtime: mcp_runtim
+             space_label: space.label,
+         };
+     }));
+-}
+\ No newline at end of file
++}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #248** (2026-12-08): fix(project): bound fixed context fields within token budget (@loka0001)
+- **PR #247** (2026-12-10): fix(mcp): bound longmemory_recall when k is omitted (@vincenzopalazzo)
 - **PR #244** (2026-12-05): fix(dashboard): fetch filtered timeline pages and summaries (@loka0001)
 - **PR #243** (closed): fix(server): honor space scoping on GET /v1/entities/:id (@lucivskvn)
 - **PR #242** (closed): fix(integrations): bound per-session task and context caches in opencode/kilo plugins (@lucivskvn)
 - **PR #241** (closed): fix(cli): restrict .longmemory config file and directory permissions (@lucivskvn)
-- **PR #240** (closed): fix(connectors): validate OneDrive cursor URLs before attaching token (@lucivskvn)
 
 ---
 

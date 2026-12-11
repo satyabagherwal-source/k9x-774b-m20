@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-T8NX",
-    "timestamp": "2026-12-09T04:32:15.645Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "80e18b2aca94db018215c854f4ab93ed3f8ae419d756700df018c919e1b5778a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-92ZN",
-    "timestamp": "2026-12-09T04:44:34.787Z",
-    "repository": "n4ze3m/tiny-voca",
-    "learningId": "learn-huggingface-n4ze3m-tiny-voca",
-    "contentHash": "c5c0fd7daf41a34beaefe25c082d67829b80225c205e1491c8ac4e22607e492f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-942E",
-    "timestamp": "2026-12-09T04:44:36.182Z",
-    "repository": "sxyazi/yazi",
-    "learningId": "learn-github-sxyazi-yazi",
-    "contentHash": "d8bba2ce3592b510704627415ef4e3b8a397e1562f951f72ad3f9eb8569e72f4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-9EJC",
     "timestamp": "2026-12-09T04:44:49.752Z",
     "repository": "MariaDB/server",
@@ -7492,6 +7447,51 @@
     "contentHash": "79b6c7436bde654b297506547b6277b032402dc7edddc2b76ceb17dc15e2503c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-SL07",
+    "timestamp": "2026-12-11T03:39:06.199Z",
+    "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+    "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
+    "contentHash": "f7c64db1e6c383d197df32faba29df900e0878271d72df0308b993e514db11f2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-SQ7Q",
+    "timestamp": "2026-12-11T03:39:12.950Z",
+    "repository": "siteline/swiftui-introspect",
+    "learningId": "learn-github-siteline-swiftui-introspect",
+    "contentHash": "935176f2511751732aea83708730c64018919db86b5b69c85a7f42dcb0687b2e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-SVQP",
+    "timestamp": "2026-12-11T03:39:20.113Z",
+    "repository": "CaviraOSS/LongMemory",
+    "learningId": "learn-github-caviraoss-longmemory",
+    "contentHash": "ec8787040e864d40bff1db1a8a168d8f50028310d3e55a5efc7237e4db0c3a0f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

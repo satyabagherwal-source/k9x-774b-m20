@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF",
   "source_version": "hf-oracomputing-inkling-2-mini-ora-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T22:42:21.401Z",
+  "timestamp": "2026-12-11T03:39:06.641Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [oracomputing/Inkling-2-Mini-Ora-GGUF](https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF) (Revision: `hf-oracomp`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T22:42:21.401Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T03:39:06.641Z`  
 > **Learning ID**: `learn-huggingface-oracomputing-inkling-2-mini-ora-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF](https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T22:42:20.293Z  
+> **Harvest Timestamp**: 2026-12-11T03:39:05.082Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 25697 downloads | 232 likes
+- **Stars / Engagement**: 39442 downloads | 290 likes
 
 ---
 

@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T03:25:54.161Z",
-    "lastVerified": "2026-12-11T03:25:54.161Z",
+    "lastChecked": "2026-12-11T03:39:23.446Z",
+    "lastVerified": "2026-12-11T03:39:23.446Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -301,9 +301,9 @@
   "actions-actions-runner-controller": {
     "name": "actions-runner-controller",
     "officialUrl": "https://github.com/actions/actions-runner-controller",
-    "lastChecked": "2026-12-09T18:35:44.794Z",
+    "lastChecked": "2026-12-11T03:39:09.971Z",
     "revisionIdentifier": "eca1a62a",
-    "lastVerified": "2026-12-09T18:35:44.794Z"
+    "lastVerified": "2026-12-11T03:39:09.971Z"
   },
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
@@ -335,8 +335,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T02:48:55.092Z",
-    "lastVerified": "2026-12-11T02:48:55.092Z",
+    "lastChecked": "2026-12-11T03:39:17.408Z",
+    "lastVerified": "2026-12-11T03:39:17.408Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1384,9 +1384,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-10T09:43:41.326Z",
+    "lastChecked": "2026-12-11T03:39:12.442Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-10T09:43:41.326Z"
+    "lastVerified": "2026-12-11T03:39:12.442Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -1575,9 +1575,9 @@
   "googleworkspace-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/googleworkspace/cli",
-    "lastChecked": "2026-12-09T07:24:19.183Z",
+    "lastChecked": "2026-12-11T03:39:02.494Z",
     "revisionIdentifier": "8e945eed",
-    "lastVerified": "2026-12-09T07:24:19.183Z"
+    "lastVerified": "2026-12-11T03:39:02.495Z"
   },
   "hf-prism-ml-ternary-bonsai-2-27b-gguf": {
     "name": "prism-ml/Ternary-Bonsai-2-27B-gguf",
@@ -2613,22 +2613,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "caviraoss-longmemory": {
-    "name": "LongMemory",
+    "name": "CaviraOSS/LongMemory",
     "officialUrl": "https://github.com/CaviraOSS/LongMemory",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-09T16:26:52.527Z",
-    "lastVerified": "2026-12-09T16:26:52.527Z",
+    "lastChecked": "2026-12-11T03:39:19.150Z",
+    "lastVerified": "2026-12-11T03:39:19.150Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-caviraoss-longmemory",
-    "contentHash": "99a258259437440464a932953d6c157e8df7254b27b5565926f20c67eb7edcc2",
+    "contentHash": "ec8787040e864d40bff1db1a8a168d8f50028310d3e55a5efc7237e4db0c3a0f",
     "promotedRulesCount": 0,
-    "recentFixesCount": 5,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "0ed80586"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zeronsh-zeron": {
     "name": "zeronsh/zeron",
@@ -6062,12 +6061,12 @@
     "officialUrl": "https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T22:42:20.293Z",
-    "lastVerified": "2026-12-05T22:42:20.293Z",
+    "lastChecked": "2026-12-11T03:39:05.082Z",
+    "lastVerified": "2026-12-11T03:39:05.082Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
-    "contentHash": "8b7447832875077d6db729fcef2cedbbeb7a10d20e43ad85438c11d803ba410b",
+    "contentHash": "f7c64db1e6c383d197df32faba29df900e0878271d72df0308b993e514db11f2",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -9385,11 +9384,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "siteline-swiftui-introspect": {
-    "name": "swiftui-introspect",
+    "name": "siteline/swiftui-introspect",
     "officialUrl": "https://github.com/siteline/swiftui-introspect",
-    "lastChecked": "2026-12-07T18:01:51.481Z",
-    "revisionIdentifier": "ddf68494",
-    "lastVerified": "2026-12-07T18:01:51.481Z"
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-11T03:39:11.037Z",
+    "lastVerified": "2026-12-11T03:39:11.037Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-siteline-swiftui-introspect",
+    "contentHash": "935176f2511751732aea83708730c64018919db86b5b69c85a7f42dcb0687b2e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-alesha-pro-looped-qwen3.8-flash-next": {
     "name": "alesha-pro/Looped-Qwen3.8-Flash-Next",

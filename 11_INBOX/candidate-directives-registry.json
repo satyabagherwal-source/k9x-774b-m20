@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T03:25:56.965Z",
+  "last_updated": "2026-12-11T03:39:25.821Z",
   "directives": [
     {
       "id": "CD-001",
@@ -110974,13 +110974,13 @@
     },
     {
       "id": "CD-SQK5",
-      "directive_title": "repartition): settle only the regions a merge refusal names",
-      "source_repo": "greptimeteam-greptimedb-learnings",
-      "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-SQK5-repartition-settle-only-the-regions-a-merge-refusal-names.md",
-      "status": "QUARANTINED_REJECT",
-      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-05",
+      "directive_title": "link to the OpenSwiftUI fork",
+      "source_repo": "siteline/swiftui-introspect",
+      "source_commit": "44764c65",
+      "staged_file": "11_INBOX/candidate-directives/CD-SQK5-link-to-the-openswiftui-fork.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
       "domain_letter": "G"
     },
     {
@@ -132394,6 +132394,17 @@
       "source_repo": "infiniflow-infinity-learnings",
       "source_commit": "HEAD",
       "staged_file": "11_INBOX/candidate-directives/CD-BO0X-release-unblock-macos-packaging-and-honor-prerelease-tags.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-T059",
+      "directive_title": "docs: link to the OpenSwiftUI fork",
+      "source_repo": "siteline-swiftui-introspect-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-T059-docs-link-to-the-openswiftui-fork.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",

@@ -17910,3 +17910,7 @@
 | `CYCLE-20261211-B7U6` | `2026-12-11T03:25:35.982Z` | `openai/clip-vit-base-patch32` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md` | Yes (`07d843e9...`) |
 | `CYCLE-20261211-BH4H` | `2026-12-11T03:25:48.017Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13382` | Yes (`0ce25b9c...`) |
 | `CYCLE-20261211-BIZF` | `2026-12-11T03:25:50.427Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13383` | Yes (`79b6c743...`) |
+| `CYCLE-20261211-SL07` | `2026-12-11T03:39:06.199Z` | `oracomputing/Inkling-2-Mini-Ora-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md` | Yes (`f7c64db1...`) |
+| `CYCLE-20261211-SQ7Q` | `2026-12-11T03:39:12.950Z` | `siteline/swiftui-introspect` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13384` | Yes (`935176f2...`) |
+| `CYCLE-20261211-SVQP` | `2026-12-11T03:39:20.113Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md` | Yes (`ec878704...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T03:40:04.752Z` | `caviraoss-longmemory` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C553D8BA` [Domain D] | Yes (`41b8e0de...`) |

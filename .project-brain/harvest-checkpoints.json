@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T03:25:50.442Z",
+  "last_updated": "2026-12-11T03:39:20.131Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -12066,14 +12066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siteline-swiftui-introspect",
-      "content_hash": "b60993a38146cee3505787da4b5a2b7fa76a3ed2fba8ef150894db7330dd6925",
-      "verified_at": "2026-11-22T20:00:25.268Z",
+      "content_hash": "935176f2511751732aea83708730c64018919db86b5b69c85a7f42dcb0687b2e",
+      "verified_at": "2026-12-11T03:39:12.969Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-22T20:00:25.268Z"
+      "last_updated": "2026-12-11T03:39:12.969Z"
     },
     "github/CopilotForXcode": {
       "repository": "github/CopilotForXcode",
@@ -18591,14 +18591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-caviraoss-longmemory",
-      "content_hash": "99a258259437440464a932953d6c157e8df7254b27b5565926f20c67eb7edcc2",
-      "verified_at": "2026-12-08T15:49:39.515Z",
+      "content_hash": "ec8787040e864d40bff1db1a8a168d8f50028310d3e55a5efc7237e4db0c3a0f",
+      "verified_at": "2026-12-11T03:39:20.131Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T15:49:39.515Z"
+      "last_updated": "2026-12-11T03:39:20.131Z"
     },
     "Comfy-Org/RelayVSR": {
       "repository": "Comfy-Org/RelayVSR",
@@ -21021,14 +21021,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
-      "content_hash": "8b7447832875077d6db729fcef2cedbbeb7a10d20e43ad85438c11d803ba410b",
-      "verified_at": "2026-12-05T22:42:21.130Z",
+      "content_hash": "f7c64db1e6c383d197df32faba29df900e0878271d72df0308b993e514db11f2",
+      "verified_at": "2026-12-11T03:39:06.217Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T22:42:21.130Z"
+      "last_updated": "2026-12-11T03:39:06.217Z"
     },
     "erkamyaman/unslop-anything": {
       "repository": "erkamyaman/unslop-anything",
