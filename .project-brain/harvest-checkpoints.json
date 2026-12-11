@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T07:39:23.702Z",
+  "last_updated": "2026-12-11T07:50:08.799Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1760,14 +1760,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-jialinyyzz-humanizer",
-      "content_hash": "1986e6abe469a07314d89c5b16053ac9ecd559bcbe254cbf9805536a2a90ffe1",
-      "verified_at": "2026-12-06T02:32:25.012Z",
+      "content_hash": "b1fc7e37cd63857c62867c7c22eef7356d1ef4621fa1131d77a0afec971dfdd9",
+      "verified_at": "2026-12-11T07:50:08.798Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T02:32:25.012Z"
+      "last_updated": "2026-12-11T07:50:08.798Z"
     },
     "autotrust/JEV-27B-VL": {
       "repository": "autotrust/JEV-27B-VL",

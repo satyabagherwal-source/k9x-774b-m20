@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T07:39:30.664Z",
+  "last_updated": "2026-12-11T07:50:24.626Z",
   "total_records": 3802,
   "domains": {
     "A": {
@@ -18216,8 +18216,8 @@
       "title": "Research & Knowledge Intelligence: jialinyyzz/humanizer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jialinyyzz-humanizer-research-knowledge-intelligence-jialinyyzz-humanizer-cor.md",
       "repository": "jialinyyzz/humanizer",
-      "content_hash": "c6bad05e13b12a4836b08699a819c9fc6ba0dc8f26a338014c8af41b36457713",
-      "created_at": "2026-12-06T02:32:25.297Z"
+      "content_hash": "9de7a0ca9487ef38df084e4e69c33ee5444027b5071320ef810d46253f940f4c",
+      "created_at": "2026-12-11T07:50:09.113Z"
     },
     "domain_intelligence-quality-verification-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-astral-sh-ruff-core-invariants",
@@ -18294,8 +18294,8 @@
       "title": "Research & Knowledge Intelligence: hf-jialinyyzz-humanizer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jialinyyzz-humanizer-learnings-research-knowledge-intelligence-hf-jialinyyzz-.md",
       "repository": "hf-jialinyyzz-humanizer-learnings",
-      "content_hash": "8272e1807aa25653f0b4641e0c58a51fa3c3aee4ba047971e180d49068e73df1",
-      "created_at": "2026-12-06T02:32:44.135Z"
+      "content_hash": "775a245c33d9dd2554aee8c579537cb490437bfe145d7912bafab4ce99569049",
+      "created_at": "2026-12-11T07:50:20.654Z"
     },
     "DOM-H-305CEBA3": {
       "record_id": "DOM-H-305CEBA3",
@@ -19452,8 +19452,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "0d5ebb8b910e0114684986e0edbbd177c219acc3ec37fbef569fdc7b4dcee89b",
-      "created_at": "2026-12-11T02:34:47.347Z"
+      "content_hash": "512962d97874482e01948f7ad35266df7c789742b2a598479c5a560b978f7423",
+      "created_at": "2026-12-11T07:50:24.626Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -24973,8 +24973,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "d715aa2f59204ba043ec1dabd29b4df070d1f2b4f9ff532cd2afe2ffa3b6f658",
-      "created_at": "2026-12-11T06:52:57.154Z"
+      "content_hash": "96125af314cd82dc8646928e61e7e242da7399b0fe7d7b622083604c60a8be18",
+      "created_at": "2026-12-11T07:50:22.225Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

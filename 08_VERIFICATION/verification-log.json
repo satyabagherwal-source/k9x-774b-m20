@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-COZU",
-    "timestamp": "2026-12-09T09:55:19.050Z",
-    "repository": "storybookjs/storybook",
-    "learningId": "learn-github-storybookjs-storybook",
-    "contentHash": "d56f3b0f88f60dca6bdaea17d375d859b0e4268b8f909e446f6f363d14da42a2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-ECCC",
     "timestamp": "2026-12-09T09:56:35.964Z",
     "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
@@ -7492,6 +7477,21 @@
     "contentHash": "fa1a14d2809a22f9059afa2a79c71b3dd2f7a295048582253897e42b6b7db8a3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-RFDA",
+    "timestamp": "2026-12-11T07:50:08.782Z",
+    "repository": "jialinyyzz/humanizer",
+    "learningId": "learn-huggingface-jialinyyzz-humanizer",
+    "contentHash": "b1fc7e37cd63857c62867c7c22eef7356d1ef4621fa1131d77a0afec971dfdd9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

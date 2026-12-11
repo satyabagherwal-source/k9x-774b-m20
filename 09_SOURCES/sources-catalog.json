@@ -85,8 +85,8 @@
     "sourceUrl": "https://huggingface.co/jialinyyzz/humanizer",
     "sourceVersion": "hf-jialinyyzz-humanizer",
     "license": "Open-Source",
-    "contentHash": "1986e6abe469a07314d89c5b16053ac9ecd559bcbe254cbf9805536a2a90ffe1",
-    "lastHarvestedAt": "2026-12-06T02:32:25.004Z",
+    "contentHash": "b1fc7e37cd63857c62867c7c22eef7356d1ef4621fa1131d77a0afec971dfdd9",
+    "lastHarvestedAt": "2026-12-11T07:50:08.788Z",
     "learningId": "learn-huggingface-jialinyyzz-humanizer"
   },
   "hf-autotrust-jev-27b-vl": {

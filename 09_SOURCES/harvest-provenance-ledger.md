@@ -18017,3 +18017,4 @@ Every entry in this ledger must capture:
 | `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `99880cfc` | Multi-dimensional audit evidence | 2026-12-11T07:29:04.680Z |
 | `learn-huggingface-mudler-locate-anything-cpp-gguf` | `https://huggingface.co/mudler/locate-anything.cpp-gguf` | `hf-mudler-` | Multi-dimensional audit evidence | 2026-12-11T07:39:13.429Z |
 | `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `6bfed3cc` | Multi-dimensional audit evidence | 2026-12-11T07:39:23.693Z |
+| `learn-huggingface-jialinyyzz-humanizer` | `https://huggingface.co/jialinyyzz/humanizer` | `hf-jialiny` | Multi-dimensional audit evidence | 2026-12-11T07:50:08.788Z |
