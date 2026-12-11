@@ -1075,8 +1075,8 @@
     "sourceUrl": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
     "sourceVersion": "hf-venastine-research-xing4.0-29b-a4b-gguf",
     "license": "Open-Source",
-    "contentHash": "af1c6eeaf154bfb95b3583293ea8c3216ce0dffee684b156d28f457635df1e63",
-    "lastHarvestedAt": "2026-12-05T22:01:27.433Z",
+    "contentHash": "8287d75a6d0a2e5148604fb27be5eda040cdd514f7c57c6b8217386b4c876aa8",
+    "lastHarvestedAt": "2026-12-11T02:48:43.852Z",
     "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf"
   },
   "hf-naiveai-naive-n0.5-flash": {
@@ -2483,10 +2483,10 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "af7e2817",
+    "sourceVersion": "51f0085f",
     "license": "Apache-2.0",
-    "contentHash": "bd48405d3560537923bdfc910ee218e359ec648696c86cf3c1f720a7010a334d",
-    "lastHarvestedAt": "2026-12-09T06:26:08.014Z",
+    "contentHash": "50bfef223295987d368534bde54cdfa7f4937c09b860db3abe65dbecde53f5d5",
+    "lastHarvestedAt": "2026-12-11T02:48:44.700Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {
@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "29b0420a",
+    "sourceVersion": "7effc090",
     "license": "NOASSERTION",
-    "contentHash": "50bdad22ac3be11d26e54e81314672cbb279477508134530fe281df8bf2ccb55",
-    "lastHarvestedAt": "2026-12-08T16:32:01.087Z",
+    "contentHash": "d77bb604c4b36b260eae123a6021e4230e57fa89d1d2a19a10806ac6370a6a65",
+    "lastHarvestedAt": "2026-12-11T02:48:54.980Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {
@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "c7a07f47",
+    "sourceVersion": "f794d84c",
     "license": "Apache-2.0",
-    "contentHash": "2fa778ee9aeb30f89cdb79116d1eb28d956c46c304a6f8ec74ef2f10a5a24546",
-    "lastHarvestedAt": "2026-12-09T15:29:31.321Z",
+    "contentHash": "2eb703d3ba4a2d6f600f34ad840186f1f73648abfbf59a6da488c85c8565b28a",
+    "lastHarvestedAt": "2026-12-11T02:48:58.347Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {

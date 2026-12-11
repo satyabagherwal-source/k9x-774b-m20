@@ -17926,3 +17926,7 @@ Every entry in this ledger must capture:
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `bbec65ff` | Multi-dimensional audit evidence | 2026-12-11T02:23:16.445Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `ea408f85` | Multi-dimensional audit evidence | 2026-12-11T02:23:22.361Z |
 | `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-12-11T02:34:31.493Z |
+| `learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf` | `https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF` | `hf-venasti` | Multi-dimensional audit evidence | 2026-12-11T02:48:43.852Z |
+| `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `51f0085f` | Multi-dimensional audit evidence | 2026-12-11T02:48:44.700Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `7effc090` | Multi-dimensional audit evidence | 2026-12-11T02:48:54.980Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `f794d84c` | Multi-dimensional audit evidence | 2026-12-11T02:48:58.347Z |

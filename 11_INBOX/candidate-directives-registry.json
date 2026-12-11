@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T02:34:45.550Z",
+  "last_updated": "2026-12-11T02:49:08.128Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3678,14 +3678,14 @@
       "learning_id": "learn-github-prometheus-prometheus"
     },
     {
-      "id": "CD-W7HA",
+      "id": "CD-07Y6",
       "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_repo": "yvgude-lean-ctx-learnings",
+      "source_repo": "sharkdp-bat-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-W7HA-empirical-invariant-guard-in-changelog-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-07Y6-empirical-invariant-guard-in-changelog-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-10",
+      "date_staged": "2026-12-11",
       "domain_letter": "D"
     },
     {
@@ -132228,6 +132228,48 @@
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A6D6AA-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-01VK",
+      "directive_title": "update rust crate tikv-jemallocator to 0.8",
+      "source_repo": "rustls/rustls",
+      "source_commit": "7effc090",
+      "staged_file": "11_INBOX/candidate-directives/CD-01VK-update-rust-crate-tikv-jemallocator-to-0-8.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-04H1",
+      "directive_title": "fix stack overflow and hang on Iceberg delete files",
+      "source_repo": "databendlabs/databend",
+      "source_commit": "f794d84c",
+      "staged_file": "11_INBOX/candidate-directives/CD-04H1-fix-stack-overflow-and-hang-on-iceberg-delete-files.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-9D23FC",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sharkdp-bat",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9D23FC-empirical-invariant-guard-in-changelog-m.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-0BO9",
+      "directive_title": "deps): update rust crate tikv-jemallocator to 0.8",
+      "source_repo": "rustls-rustls-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0BO9-deps-update-rust-crate-tikv-jemallocator-to-0-8.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T02:34:47.347Z",
+  "last_updated": "2026-12-11T02:49:08.499Z",
   "total_records": 3786,
   "domains": {
     "A": {
@@ -12775,8 +12775,8 @@
       "title": "Technical Construction Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-technical-construction-intelligence-databendlabs-databend-.md",
       "repository": "databendlabs/databend",
-      "content_hash": "43aeb2ff7ba7c2ce946bf525f1aebb62648f54bbf54632812e10fe47548fe625",
-      "created_at": "2026-12-08T14:57:45.589Z"
+      "content_hash": "a38f5ddd56597a0aa4f0b80735953096af6ef25b48fb3e9ec0d12bd22cce88df",
+      "created_at": "2026-12-11T02:48:59.170Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants",
@@ -16013,8 +16013,8 @@
       "title": "Research & Knowledge Intelligence: Venastine-Research/Xing4.0-29B-A4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-research-knowledge-intelligence-venas.md",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "content_hash": "752ea2a53606831c554dc1b177207b185f7d9c29b60f707bccc6415adf778d33",
-      "created_at": "2026-12-05T22:01:27.713Z"
+      "content_hash": "2b23954fbb39ed9dbf359f9658c4aeb513d3dc973d942921d5f25711407992db",
+      "created_at": "2026-12-11T02:48:44.291Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants",
@@ -16073,8 +16073,8 @@
       "title": "Research & Knowledge Intelligence: hf-venastine-research-xing4.0-29b-a4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-learnings-research-knowledge-intellig.md",
       "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
-      "content_hash": "e6fcc69c2d7556930b3e55cd24fa7ebda5da05156ebc77dd6b0ff2cce9f64da6",
-      "created_at": "2026-12-05T22:01:39.594Z"
+      "content_hash": "69fb1807600b8f35a4fda3764380377f72668479862dff8ca224acc4317022ee",
+      "created_at": "2026-12-11T02:49:04.815Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants",
@@ -26044,8 +26044,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "da7152a84c5849c8ec05cb35199175263b21c1d906306332b3b8b8e54991315d",
-      "created_at": "2026-12-08T16:32:01.394Z"
+      "content_hash": "69707a10ce342f3a272ec9df1b6473caf237966aae83ec4b272a483bff41a5e1",
+      "created_at": "2026-12-11T02:48:55.796Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -26062,8 +26062,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "945f0b8659bdb19c07a42b74bdbbd3c66727959741ba9547085a116a2f5e678a",
-      "created_at": "2026-12-08T16:32:40.150Z"
+      "content_hash": "c13bc9a68a1ea0aa745b1b1331b718ff7fb9c1617c9039739a293535b57cf57e",
+      "created_at": "2026-12-11T02:49:08.499Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -26320,8 +26320,8 @@
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "repository": "sharkdp/bat",
-      "content_hash": "7c53b0836cb8851a4ceb074e780d8146819dbaeb1fd92a77bcce7afa2dc6de47",
-      "created_at": "2026-12-09T06:26:08.835Z"
+      "content_hash": "43735669b411f152b1c77645f5184da5d69c64717a03d4959756e25763b894a3",
+      "created_at": "2026-12-11T02:48:45.552Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants",
@@ -26338,8 +26338,8 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-learnings-design-intelligence-sharkdp-bat-learnings-core-invariants.md",
       "repository": "sharkdp-bat-learnings",
-      "content_hash": "ea0efd268923a2f83a08df008762a14887cf61408b64848a204b679fadd11d90",
-      "created_at": "2026-12-09T06:26:27.632Z"
+      "content_hash": "7f4eb5d0d179f903ffb68c43f1e4f42c529b9b12d18f5ea90aeb7a9f409e4827",
+      "created_at": "2026-12-11T02:49:03.650Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",

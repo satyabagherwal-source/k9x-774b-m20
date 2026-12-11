@@ -17893,3 +17893,7 @@
 | `CYCLE-20261211-32E0` | `2026-12-11T02:23:16.440Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13373` | Yes (`a4d06101...`) |
 | `CYCLE-20261211-36YC` | `2026-12-11T02:23:22.356Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13374` | Yes (`667c7a24...`) |
 | `CYCLE-20261211-HJ9B` | `2026-12-11T02:34:31.487Z` | `pablodawson/MiniMax-H3-360-Orbit-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md` | Yes (`36a7f632...`) |
+| `CYCLE-20261211-ZSXY` | `2026-12-11T02:48:43.846Z` | `Venastine-Research/Xing4.0-29B-A4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md` | Yes (`8287d75a...`) |
+| `CYCLE-20261211-ZTLI` | `2026-12-11T02:48:44.694Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`50bfef22...`) |
+| `CYCLE-20261211-01J2` | `2026-12-11T02:48:54.974Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13375` | Yes (`d77bb604...`) |
+| `CYCLE-20261211-044M` | `2026-12-11T02:48:58.342Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13376` | Yes (`2eb703d3...`) |

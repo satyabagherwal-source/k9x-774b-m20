@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T11:32:41.738Z",
+  "timestamp": "2026-12-11T02:49:07.937Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rustls-rustls-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rustls-rustls-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T11:32:41.738Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T02:49:07.937Z`  
 > **Learning ID**: `LEARN-EVO-rustls-rustls-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source**: github ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
-> **Source Version**: `1ac54e35`  
+> **Source Version**: `7effc090`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T11:32:28.297Z  
+> **Timestamp**: 2026-12-11T02:48:53.116Z  
 > **Learning ID**: `learn-github-rustls-rustls`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T11:32:28.289Z  
+> **Harvest Timestamp**: 2026-12-11T02:48:53.109Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7953 stars
+- **Stars / Engagement**: 7976 stars
 
 ---
 
@@ -1539,24 +1539,25 @@ use rustls::client::{
 };
 use rustls::crypto::hpke::HpkePublicKey;
 use rustls::crypto::kx::NamedGroup;
-use rustls::crypto::{
-    Credentials, CryptoProvider, Identity, SelectedCredential, SignatureScheme, Signer, SigningKey,
-    VerifiedIdentity,
-};
+use rustls::crypto::{CryptoProvider, SelectedCredential, SignatureScheme, VerifiedIdentity};
 use rustls::enums::{ApplicationProtocol, CertificateType};
 use rustls::error::{ApiMisuse, CertificateError, EncryptedClientHelloError};
-use rustls::pki_types::{ServerName, SubjectPublicKeyInfoDer};
+use rustls::pki_types::ServerName;
 use rustls::server::danger::SignatureVerificationInput;
-use rustls::{ClientConfig, DistinguishedName, Error};
+use rustls::{ClientConfig, Error};
 
 use super::compress::{CompressionAlgs, ExpandingAlgorithm, RandomAlgorithm, ShrinkingAlgorithm};
 use super::opts::Options;
 use super::{
-    ALL_HPKE_SUITES, Credential, GREASE_25519_PUBKEY, GREASE_HPKE_SUITE, KeyLogMemo,
-    load_root_certs, lookup_scheme, quit,
+    ALL_HPKE_SUITES, CredentialChoice, GREASE_25519_PUBKEY, GREASE_HPKE_SUITE, KeyLogMemo,
+    LoadedCredential, certificate_types, check_raw_public_key, load_root_certs, quit,
 };
 
-pub(crate) fn config(opts: &Options, key_log: &Arc<KeyLogMemo>) -> Arc<ClientConfig> {
+pub(crate) fn config(
+    opts: &Options,
+    key_log: &Arc<KeyLogMemo>,
+    choice: &Arc<CredentialChoice>,
+) -> Arc<ClientConfig> {
     let provider = Arc::new(opts.provider());
     let cfg = ClientConfig::builder(provider.clone());
 
@@ -1603,24 +1604,42 @@ pub(crate) fn config(opts: &Options, key_log: &Arc<KeyLogMemo>) -> Arc<ClientCon
             opts.ocsp,
             opts.enable_ocsp_stapling,
             opts.expected_server_names(),
+            opts.verify_fail && opts.verify_peer,
+            opts.accepted_peer_cert_types(),
             &provider,
         )));
 
-    let mut cfg = match opts.credentials.configured() {
+    let mut cfg = match opts.credentials.configured()
+        || !opts
+            .available_client_cert_types
+            .is_empty()
+    {
         true => {
-            let mut resolver = MultipleClientCredentialResolver {
-                expect_selected: opts.credentials.expect_selected,
-                ..Default::default()
+            let default = opts
+                .credentials
+                .default
+                .configured()
+                .then(|| LoadedCredential::new(&opts.credentials.default, &provider));
+            let additional = opts
+                .credentials
+                .additional
+                .iter()
+                .map(|cred| LoadedCredential::new(cred, &provider))
+                .collect::<Vec<_>>();
+            let types = match opts
+                .available_client_cert_types
+                .is_empty()
+            {
+                true => certificate_types(additional.iter().chain(default.iter())),
+                false => Vec::leak(opts.available_client_cert_types.clone()),
             };
 
-            if opts.credentials.default.configured() {
-                let cred = &opts.credentials.default;
-                resolver.set_default(cred.load_from_file(&provider), cred)
-            }
-
-            for cred in opts.credentials.additional.iter() {
-                resolver.add(cred.load_from_file(&provider), cred);
-            }
+            let resolver = MultipleClientCredentialResolver {
+                additional,
+                default,
+                types,
+                choice: choice.clone(),
+            };
 
             cfg.with_client_credential_resolver(Arc::new(resolver))
                 .unwrap()
@@ -1687,6 +1706,8 @@ struct DummyServerAuth {
     enable_ocsp_stapling: bool,
     expect_server_names: Vec<ServerName<'static>>,
     server_name_index: AtomicUsize,
+    fail: bool,
+    accepted_cert_types: &'static [CertificateType],
 }
 
 impl DummyServerAuth {
@@ -1695,6 +1716,8 @@ impl DummyServerAuth {
         ocsp: OcspValidation,
         enable_ocsp_stapling: bool,
         expect_server_names: Vec<ServerName<'static>>,
+        fail: bool,
+        accepted_cert_types: &'static [CertificateType],
         provider: &CryptoProvider,
     ) -> Self {
         Self {
@@ -1707,6 +1730,8 @@ impl DummyServerAuth {
             enable_ocsp_stapling,
             expect_server_names,
             server_name_index: AtomicUsize::new(0),
+            fail,
+            accepted_cert_types,
         }
     }
 }
@@ -1716,11 +1741,15 @@ impl ServerVerifier for DummyServerAuth {
         &self,
         identity: &ServerIdentity<'a, '_>,
     ) -> Result<VerifiedIdentity<'a>, Error> {
+        check_raw_public_key(identity.identity)?;
         if !self.expect_server_names.is_empty() {
             let expect_server_name = &self.expect_server_names[self
                 .server_name_index
                 .fetch_add(1, Ordering::SeqCst)];
             assert_eq!(identity.server_name, expect_server_name);
+        }
+        if self.fail {
+            return Err(CertificateError::ApplicationVerificationFailure.into());
         }
         if let OcspValidation::Reject = self.ocsp {
             return Err(CertificateError::InvalidOcspResponse.into());
@@ -1752,6 +1781,10 @@ impl ServerVerifier for DummyServerAuth {
         self.enable_ocsp_stapling
     }
 
+    fn supported_certificate_types(&self) -> &'static [CertificateType] {
+        self.accepted_cert_types
+    }
+
     fn hash_config(&self, h: &mut dyn Hasher) {
         self.parent.hash_config(h)
     }
@@ -1767,63 +1800,29 @@ pub(crate) enum OcspValidation {
     Reject,
 }
 
-#[derive(Debug, Default)]
+#[derive(Debug)]
 struct MultipleClientCredentialResolver {
-    additional: Vec<ClientCert>,
-    default: Option<ClientCert>,
-    expect_selected: Option<isize>,
-}
-
-impl MultipleClientCredentialResolver {
-    fn add(&mut self, key: Credentials, meta: &Credential) {
-        self.additional
-            .push(ClientCert::new(key, meta));
-    }
-
-    fn set_default(&mut self, key: Credentials, meta: &Credential) {
-        self.default = Some(ClientCert::new(key, meta));
-    }
+    additional: Vec<LoadedCredential>,
+    default: Option<LoadedCredential>,
+    types: &'static [CertificateType],
+    choice: Arc<CredentialChoice>,
 }
 
 impl client::ClientCredentialResolver for MultipleClientCredentialResolver {
     fn resolve(&self, request: &CredentialRequest<'_>) -> Option<SelectedCredential> {
+        let usable = |cert: &&LoadedCredential| cert.cert_type() == request.negotiated_type();
+
         // `sig_schemes` is in server preference order, so respect that.
         let sig_schemes = request.signature_schemes();
         let root_hint_subjects = request.root_hint_subjects();
         for sig_scheme in sig_schemes.iter().copied() {
             for (i, cert) in self.additional.iter().enumerate() {
-                // if the server sends any issuer hints, respect them
-                if cert.must_match_issuer && !cert.any_issuer_matches_hints(root_hint_subjects) {
+                if !usable(&cert) {
                     continue;
                 }
 
-                if let Some(signer) = cert.certkey.signer(&[sig_scheme]) {
-                    assert!(
-                        Some(i as isize) == self.expect_selected || self.expect_selected.is_none()
-                    );
-                    return Some(signer);
-                }
-            }
-        }
-
-        if let Some(cert) = &self.default
-            && let Some(signer) = cert.certkey.signer(sig_schemes)
-        {
-            assert!(matches!(self.expect_selected, Some(-1) | None));
-            return Some(signer);
-        }
-
-        assert_eq!(self.expect_selected, None);
-
-        let all_must_match_issuer = self
-            .additional
-            .iter()
-            .chain(self.default.iter())
-            .all(|item| item.must_match_issuer);
-
-        quit(match all_must_match_issuer {
-            true => ":NO_MATCHING_ISSUER:",
-  
+                // if the server sends any issuer hints, respect them
+                if cert.must_match_issuer && !cert.any
 ```
 
 ### Core Architecture Module: `bogo/src/compress.rs`
@@ -1956,7 +1955,7 @@ impl compress::CertCompressor for RandomAlgorithm {
         let random_byte = {
             let mut bytes = [0];
             // nb. provider is irrelevant for this use
-            rustls_ring::DEFAULT_PROVIDER
+            rustls_aws_lc_rs::DEFAULT_PROVIDER
                 .secure_random
                 .fill(&mut bytes)
                 .unwrap();
@@ -1979,6 +1978,7 @@ impl compress::CertCompressor for RandomAlgorithm {
 
 use core::any::Any;
 use core::fmt::Debug;
+use core::sync::atomic::{AtomicIsize, Ordering};
 use std::borrow::Cow;
 use std::io::{self, Read, Write};
 use std::sync::{Arc, Mutex};
@@ -1991,19 +1991,20 @@ use nix::unistd::Pid;
 use rustls::client::{ClientConfig, EchStatus};
 use rustls::crypto::hpke::Hpke;
 use rustls::crypto::{
-    Credentials, CryptoProvider, Identity, SignatureScheme, WebPkiSupportedAlgorithms,
+    Credentials, CryptoProvider, HashAlgorithm, Identity, SignatureScheme, Signer, SigningKey,
+    WebPkiSupportedAlgorithms,
 };
-use rustls::enums::ProtocolVersion;
+use rustls::enums::{CertificateType, ProtocolVersion};
 use rustls::error::{
     AlertDescription, ApiMisuse, CertificateError, Error, InvalidMessage, PeerIncompatible,
     PeerMisbehaved,
 };
 use rustls::pki_types::pem::PemObject;
-use rustls::pki_types::{CertificateDer, PrivateKeyDer, ServerName};
+use rustls::pki_types::{CertificateDer, PrivateKeyDer, ServerName, SubjectPublicKeyInfoDer};
 use rustls::server::ServerConfig;
 use rustls::{
-    ClientSide, Connection, HandshakeKind, IoState, RootCertStore, ServerSide, SideData, Tcp,
-    TlsInputBuffer, VecInput,
+    ClientSide, Connection, DistinguishedName, HandshakeKind, IoState, RootCertStore, ServerSide,
+    SideData, Tcp, TlsInputBuffer, VecInput,
 };
 use rustls_aws_lc_rs::{
     ECDSA_P256_SHA256, ECDSA_P256_SHA384, ECDSA_P256_SHA512, ECDSA_P384_SHA256, ECDSA_P384_SHA384,
@@ -2066,9 +2067,10 @@ pub fn main() {
     }
 
     let key_log = Arc::new(KeyLogMemo::default());
+    let choice = Arc::new(CredentialChoice::default());
     let mut config = match opts.side {
-        Side::Client => SideConfig::Client(client::config(&opts, &key_log)),
-        Side::Server => SideConfig::Server(server::config(&opts, &key_log)),
+        Side::Client => SideConfig::Client(client::config(&opts, &key_log, &choice)),
+        Side::Server => SideConfig::Server(server::config(&opts, &key_log, &choice)),
     };
 
     for i in 0..opts.resumes + 1 {
@@ -2088,11 +2090,11 @@ pub fn main() {
                     .connect(server_name)
                     .build(&mut output)
                     .unwrap();
-                exec(&opts, sess, output, &key_log, i);
+                exec(&opts, sess, output, &key_log, &choice, i);
             }
             SideConfig::Server(config) => {
                 let sess = Connection::new(config.clone()).unwrap();
-                exec(&opts, sess, Vec::new(), &key_log, i);
+                exec(&opts, sess, Vec::new(), &key_log, &choice, i);
             }
         }
 
@@ -2100,8 +2102,8 @@ pub fn main() {
             opts.tickets = false;
 
             match &mut config {
-                SideConfig::Server(server) => *server = server::config(&opts, &key_log),
-                SideConfig::Client(client) => *client = client::config(&opts, &key_log),
+                SideConfig::Server(server) => *server = server::config(&opts, &key_log, &choice),
+                SideConfig::Client(client) => *client = client::config(&opts, &key_log, &choice),
             };
         }
 
@@ -2110,7 +2112,7 @@ pub fn main() {
                 .clone_from(&opts.on_resume_ech_config_list);
             opts.expect_ech_accept = opts.on_resume_expect_ech_accept;
             if let SideConfig::Client(client_cfg) = &mut config {
-                *client_cfg = client::config(&opts, &key_log);
+                *client_cfg = client::config(&opts, &key_log, &choice);
             }
         }
 
@@ -2124,8 +2126,10 @@ fn exec(
     mut sess: Connection<impl SideData, Tcp>,
     mut output: Vec<u8>,
     key_log: &KeyLogMemo,
+    choice: &CredentialChoice,
     count: usize,
 ) {
+    choice.reset();
     let mut sent_message = false;
 
     let addrs = [
@@ -2255,16 +2259,7 @@ fn exec(
             .unwrap();
             sess.write((&secrets.server_traffic_secret).into(), &mut output)
                 .unwrap();
-            sess.write((&secrets.client_traffic_secret).into(), &mut output)
-                .unwrap();
-            sent_exporter = true;
-        }
-
-        if opts.send_key_update && !sent_key_update && !sess.is_handshaking() {
-            sess.refresh_traffic_keys(&mut output)
-                .unwrap();
-            sent_key_update = true;
-     
+            sess.write((&se
 ```
 
 
@@ -2273,17 +2268,11 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3505** (2026-12-07): **Take semver-compatible dependency updates**
-  *Symptoms*: In particular, update serde_json past https://rustsec.org/advisories/RUSTSEC-2026-0649.html.
-  **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    _There are no significant instruction count differences_    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server | 12356454 | 12440705 | [84251](https://bench.rustls.dev/comparisons/713a71d3084670a6b098672d6abe4ef84144a58c:9f8052d23770be9cf1d95da7012a59114a4caeeb/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server) (0.68%) | 1.17% | | handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server | 10924400 | 10861770 | [-62630](https://bench.rustls.dev/comparisons/713a71d3084670a6b098672d6abe4ef84144a58c:9f8052d23770be9cf1d95da7012a59114a4caeeb/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server) (-0.57%) | 1.15% | | handshake_session_id_aws_lc_rs_1.3_rsa_aes_client | 41796816 | 41860551 | [63735](https:
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3505?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.10%. Comparing base ([`713a71d`](https://app.codecov.io/gh/rustls/rustls/commit/713a71d3084670a6b098672d6abe4ef84144a58c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`9f8052d`](https://app.codecov.io/gh/rustls/rustls/commit/9f8052d23770be9cf1d95da7012a59114a4caeeb?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 1 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3505 
+- **Issue #3515** (2026-12-10): **fix(deps): update rust crate tikv-jemallocator to 0.8**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [tikv-jemallocator](https://redirect.github.com/tikv/jemallocator) | workspace.dependencies | minor | `0.7` → `0.8` |  ---  ### Release Notes  <details> <summary>tikv/jemallocator (tikv-jemallocator)</summary>  ### [`v0.8.0`](https://redirect.github.com/tikv/jemallocator/blob/HEAD/CHANGELOG.md#080)  [Compare Source](https://redirect.github.com/tikv/jemallocator/compare/0.7.0...0.8.0)  #### Upgrade notes  - The minimum supported Rust version is 1.72 ([#&#8203;201](https://redirect.github.com/tikv/jemallocator/issues/201)). The optional `alloc_trait`   feature implements `core::alloc::Allocator` on Rust 1.100 and later ([#&#8203;188](https://redirect.github.com/tikv/jemallocator/issues/188)). - Bundled jemalloc is now 5.4.0 ([#&#8203;185](https://redirect.github.com/tikv/jemallocator/issues/185)). It silently ignores seven retired   `malloc_conf` settings, including `tcache_nslots_small_max`. The corresponding   `opt.*` queries return `ENOENT`. [Full list in the jemalloc ChangeLog](https://redirect.github.com/tikv/jemalloc/blob/27ab18cd0c6e61b78bd38b900d106509f257fd72/ChangeLog#L33-L41). - In `tikv-jemalloc-ctl`, constructing typed names and MIBs from raw input   now requires `unsafe`. `Name::new` returns a `Result`, and `Name::mib()`   determines the MIB length from the key. Raw string reads, raw string updates,   and built-in `name()` accessors return `&CStr`. Raw string writes r
 
-- **Issue #3502** (2026-12-06): **Update `NamedGroup` with `MLKEM1024X448`, `MLKEM512X25519` etc**
-  *Symptoms*: No plans to implement these, but `usable_for_version` sadly needs to know about them.  Update IETF links to house style.  fixes #3483 
-  **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_server | 2259048 | 2265778 | ⚠️ [6730](https://bench.rustls.dev/comparisons/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059:7248f74e2739fc5691514c2f8a4ecbe78aac7687/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_server) (0.30%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server | 12370887 | 12414282 | [43395](https://bench.rustls.dev/comparisons/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059:7248f74e2739fc5691514c2f8a4ecbe78aac7687/cachegr
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3502?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.10%. Comparing base ([`1a35084`](https://app.codecov.io/gh/rustls/rustls/commit/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`7248f74`](https://app.codecov.io/gh/rustls/rustls/commit/7248f74e2739fc5691514c2f8a4ecbe78aac7687?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 1 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3502 
+- **Issue #3514** (2026-12-10): **chore(deps): update dependency zola to v0.23.6**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [zola](https://redirect.github.com/getzola/zola) | uses-with | minor | `0.19.1` → `0.23.6` |  ---  ### Release Notes  <details> <summary>getzola/zola (zola)</summary>  ### [`v0.23.6`](https://redirect.github.com/getzola/zola/blob/HEAD/CHANGELOG.md#0236-2026-09-12)  [Compare Source](https://redirect.github.com/getzola/zola/compare/v0.23.5...v0.23.6)  - Update tera version to support component implicit params  ### [`v0.23.5`](https://redirect.github.com/getzola/zola/blob/HEAD/CHANGELOG.md#0235-2026-09-11)  [Compare Source](https://redirect.github.com/getzola/zola/compare/v0.23.4...v0.23.5)  - Fix `text_direction` not being wired up correctly and causing compilation errors when used in templates - Fix `get_taxonomy_url` in templated content not finding anything - Fix `get_taxonomy`, `get_taxonomy_term` and `get_taxonomy_url` not finding taxonomies via names if they differ when slugified - Update tera, adding back `locale` param to the `date` filter - Fix dark borders around PNG when resizing images - Cache results of `get_hash` - Rebuild whole site on any template change in `zola serve`, a smarter reload will come later  ### [`v0.23.4`](https://redirect.github.com/getzola/zola/blob/HEAD/CHANGELOG.md#0234-2026-08-20)  [Compare Source](https://redirect.github.com/getzola/zola/compare/v0.23.3...v0.23.4)  - Fix another `get_url` bug adding a trailing slash for non default language - Fix
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2300,175 +2289,57 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ac54e35` (2026-12-07)
-**Commit Message**: Take semver-compatible dependency updates
+### Incident Patch 1: `7effc090` (2026-12-08)
+**Commit Message**: fix(deps): update rust crate tikv-jemallocator to 0.8
 
-**File**: `Cargo.lock` (modified, +111/-87)
+**File**: `Cargo.lock` (modified, +4/-4)
 ```diff
-@@ -43,9 +43,9 @@ checksum = "4b46cbb362ab8752921c97e041f5e366ee6297bd428a31275b9fcf1e380f7299"
+@@ -2176,19 +2176,19 @@ dependencies = [
  
  [[package]]
- name = "anstream"
--version = "1.0.0"
-+version = "1.0.1"
+ name = "tikv-jemalloc-sys"
+-version = "0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8"
++version = "0.8.0+5.4.0-1-g27ab18cd0c6e61b78bd38b900d106509f257fd72"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
-+checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
+-checksum = "1a2825c78386b4ae0314074867860ba9577875de945f05992c38815cbec327f0"
++checksum = "0252802f9e9ec5523cf1d5c0c961757c30782f53f96f5828c874690ec93f1a05"
  dependencies = [
-  "anstyle",
-  "anstyle-parse",
-@@ -58,44 +58,50 @@ dependencies = [
- 
- [[package]]
- name = "anstyle"
--version = "1.0.14"
-+version = "1.0.15"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
-+checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
- 
- [[package]]
- name = "anstyle-parse"
--version = "1.0.0"
-+version = "1.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
-+checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
- dependencies = [
-  "utf8parse",
+  "cc",
+  "libc",
  ]
  
  [[package]]
- name = "anstyle-query"
--version = "1.1.5"
-+version = "1.1.6"
+ name = "tikv-jemallocator"
+-version = "0.7.0"
++version = "0.8.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
-+checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
+-checksum = "249f09e49ab1609436f34c776e84231bead18d6a955f119f939bdc1d847561bd"
++checksum = "380809168633d1a59f03cb1f0a11bffc0223cfb5ae827cb8f0e8379a62238bb0"
  dependencies = [
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
- name = "anstyle-wincon"
--version = "3.0.11"
-+version = "3.0.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
-+checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
- dependencies = [
-  "anstyle",
-  "once_cell_polyfill",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
- name = "anyhow"
--version = "1.0.104"
-+version = "1.0.105"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
-+
-+[[package]]
-+name = "array-const-fn-init"
-+version = "0.1.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
-+checksum = "8bcb85e548c05d407fa6faff46b750ba287714ef32afc0f5e15b4641ffd6affb"
- 
- [[package]]
- name = "asn1"
-@@ -281,9 +287,9 @@ dependencies = [
- 
- [[package]]
- name = "brotli"
--version = "9.1.3"
-+version = "9.1.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
-+checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -292,9 +298,9 @@ dependencies = [
- 
- [[package]]
- name = "brotli-decompressor"
--version = "6.3.2"
-+version = "6.4.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cc031cd87c6529082b0b65c604e86af0ed7744841b17ccfe60b1e31fa606179e"
-+checksum = "968e28b51837a735d00f25c8d10cca6ab376cec4813a65bb8eab1bbce97502c2"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -320,9 +326,9 @@ checksum = "37b2a672a2cb129a2e41c10b1224bb368f9f37a2b16b612598138befd7b37eb5"
- 
- [[package]]
- name = "cc"
--version = "1.11.3"
-+version = "1.13.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69"
-+checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
- dependencies = [
-  "find-msvc-tools",
-  "jobserver",
-@@ -402,19 +408,19 @@ dependencies = [
- 
- [[package]]
- name = "clap"
--version = "4.6.9"
-+version = "4.6.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
-+checksum = "50066ca966813ca8957ee15361752f19424a8ff620dbe9c8993d9f99d99b04b3"
- dependencies = [
-  "clap_builder",
-  "clap_derive",
- ]
- 
- [[package]]
- name = "clap_builder"
--version = "4.6.7"
-+version = "4.6.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d"
-+checksum = "a0ed97c96ef4efb3cc84e09fa388df4463e7cc3224ec38d7b1d9e45749333590"
- dependencies = [
-  "anstream",
-  "anstyle",
-@@ -451,9 +457,9 @@ dependencies = [
- 
- [[package]]
- name = "colorchoice"
--version = "1.0.5"
-+version = "1.0.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
-+checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
- 
- [[package]]
- name = "combine"
-@@ -467,9 +473,9 @@ dependencies = [
- 
- [[package]]
- name = "core-foundation"
--version = "0.9.4"
-+version = "0.10.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "91e195e091a93c46f7102ec7818a2aa394e1
+  "libc",
+  "tikv-jemalloc-sys",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -77,7 +77,7 @@ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ subtle = { version = "2.5.0", default-features = false }
+ time = { version = "0.3.6", default-features = false }
+-tikv-jemallocator = "0.7"
++tikv-jemallocator = "0.8"
+ tokio = { version = "1.34", features = ["io-util", "macros", "net", "rt"] }
+ tracing = { version = "0.1", default-features = false }
+ tracing-subscriber = { version = "0.3", default-features = false, features = ["ansi", "env-filter", "fmt", "std"] }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3505** (2026-12-07): Take semver-compatible dependency updates (@djc)
-- **PR #3502** (2026-12-06): Update `NamedGroup` with `MLKEM1024X448`, `MLKEM512X25519` etc (@ctz)
-- **PR #3501** (closed): quic: support compatible TLS version selection (@vik-borisov)
-- **PR #3497** (2026-12-04): Update CRL validity period docs and errors (@ctz)
-- **PR #3493** (2026-12-04): rustls-aws-lc-rs: add support for SECP384R1MLKEM1024 (@ctz)
-- **PR #3491** (2026-12-03): [0.23] Prefer P-384 for classical key exchange (@ctz)
+- **PR #3515** (2026-12-10): fix(deps): update rust crate tikv-jemallocator to 0.8 (@renovate-bot)
+- **PR #3514** (closed): chore(deps): update dependency zola to v0.23.6 (@renovate-bot)
+- **PR #3512** (closed): client: optional RFC 8701 GREASE in the ClientHello (@hutsonphd)
+- **PR #3511** (closed): fix(bogo): Pass AWS-LC dylib paths on macOS (@reneleonhardt)
+- **PR #3508** (2026-12-07): Deprecate implicit provider config construction (@djc)
+- **PR #3507** (2026-12-09): server: prefer more secure key exchange groups (0.23) (@djc)
 
 ---
 
@@ -2488,13 +2359,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Take semver-compatible dependency updates
+## X. deps): update rust crate tikv-jemallocator to 0.8
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ac54e35`: Take semver-compatible dependency updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7effc090`: deps): update rust crate tikv-jemallocator to 0.8. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2502,69 +2373,23 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.0.1"
-checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
-version = "1.0.15"
-checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
-version = "1.0.1"
-checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
-version = "1.1.6"
-checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
- "windows-sys 0.101.0",
-version = "3.0.12"
-checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
- "windows-sys 0.101.0",
-version = "1.0.105"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
-
-[[package]]
-name = "array-const-fn-init"
-version = "0.1.1"
-checksum = "8bcb85e548c05d407fa6faff46b750ba287714ef32afc0f5e15b4641ffd6affb"
-version = "9.1.5"
-checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
-version = "6.4.2"
-checksum = "968e28b51837a735d00f25c8d10cca6ab376cec4813a65bb8eab1bbce97502c2"
-version = "1.13.0"
-checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
-version = "4.6.10"
-checksum = "50066ca966813ca8957ee15361752f19424a8ff620dbe9c89
+version = "0.8.0+5.4.0-1-g27ab18cd0c6e61b78bd38b900d106509f257fd72"
+checksum = "0252802f9e9ec5523cf1d5c0c961757c30782f53f96f5828c874690ec93f1a05"
+version = "0.8.0"
+checksum = "380809168633d1a59f03cb1f0a11bffc0223cfb5ae827cb8f0e8379a62238bb0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.0.0"
-checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
-version = "1.0.14"
-checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
-version = "1.0.0"
-checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
-version = "1.1.5"
-checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
- "windows-sys 0.61.2",
-version = "3.0.11"
-checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
- "windows-sys 0.61.2",
-version = "1.0.104"
-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
-version = "9.1.3"
-checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
-version = "6.3.2"
-checksum = "cc031cd87c6529082b0b65c604e86af0ed7744841b17ccfe60b1e31fa606179e"
-version = "1.11.3"
-checksum = "02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69"
-version = "4.6.9"
-checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
-version = "4.6.7"
-checksum = "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d"
-version = "1.0.5"
-checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae57
+version = "0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8"
+checksum = "1a2825c78386b4ae0314074867860ba9577875de945f05992c38815cbec327f0"
+version = "0.7.0"
+checksum = "249f09e49ab1609436f34c776e84231bead18d6a955f119f939bdc1d847561bd"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ac54e35` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7effc090` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

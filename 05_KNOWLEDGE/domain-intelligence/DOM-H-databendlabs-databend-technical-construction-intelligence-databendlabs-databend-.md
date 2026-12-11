@@ -4,24 +4,24 @@
 {
   "source_repository": "databendlabs/databend",
   "source_url": "https://github.com/databendlabs/databend",
-  "source_version": "1c7feb4c",
+  "source_version": "f794d84c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T14:57:45.319Z",
+  "timestamp": "2026-12-11T02:48:58.789Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-databendlabs-databend",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `1c7feb4c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T14:57:45.319Z`  
+> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `f794d84c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T02:48:58.789Z`  
 > **Learning ID**: `learn-github-databendlabs-databend`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from databendlabs/databend:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T14:57:43.668Z  
+> **Harvest Timestamp**: 2026-12-11T02:48:56.497Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9523 stars
+- **Stars / Engagement**: 9522 stars
 
 ---
 
@@ -1092,11 +1092,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21371** (2026-12-08): **chore(query): remove unused /v1/cluster/list admin API**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Remove the `GET /v1/cluster/list` admin HTTP API. Nothing in the repository calls it (no code, tests, scripts, or tooling besides its own unit test), and the same node information is available through `SELECT * FROM system.clusters`.  - Drop the route from `AdminService::build_router`. - Delete `servers/admin/v1/cluster.rs` and its test in `tests/it/servers/admin/v1/cluster.rs`.  Requests to `/v1/cluster/list` will now return 404. Callers should query `system.clusters` instead.  ## Tests  - [ ] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [x] No Test - _Explain why_ Code removal only; the endpoint's own test is removed with it. `cargo check -p databend-query --tests` passes.  ## Type of change  <!-- Select all that apply. --> - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [x] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [x] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open P0 or P1 issues) - Models:   claude-fable-5.2  ## AI assistance  - AI usage: An AI coding agent located the endpoint and its callers, made the deletio
+- **Issue #21425** (2026-12-11): **feat(query): avoid scanning unused source columns in MERGE INTO**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - fixes: #21304  `MERGE INTO` previously inserted every column of `source_context` (and every column of `bind_context` on the `!is_lazy_table` path) into `Mutation::required_columns`, forcing source scans, joins, hash tables, and distributed shuffles to read and carry unused source columns.  - Remove unconditional insertion of all `source_context` columns in `MutationExpression::Merge::bind_input` (`mutation_expression.rs`). - On the `!is_lazy_table` path (excluding `NotMatchedOnly`), require only `target_context.column_set()` instead of the full joined `bind_context`. - Add `Mutation::refresh_merge_required_columns` (`plans/mutation.rs`) and call it after `rewrite_udf` in `Binder::bind_mutation` (`bind.rs`) and after empty-target clause simplification in `prepare_empty_input` (`optimizer/mutation.rs`). It preserves target table columns already required (keeping target `RowFetch` lazy) and adds only non-target columns referenced by `matched_evaluators` plus all columns referenced by `unmatched_evaluators`. Join-only source columns continue to be derived by `Join` for its children and are dropped from join output when unused above the join.  | `MERGE INTO` case | `main` | This PR | |---|---|---| | Unused source columns (`RowFetch` on/off, probe/build) | Scanned and carried through `HashJoin` / `RowFetch` | Pruned from `TableScan`, `HashJoin`, and `RowFetch` | | Source 
 
-- **Issue #21370** (2026-12-08): **fix(query): check setting scope in session-level UNSET**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - `SET`, `SETTINGS (...)` and `SET_VAR` reject Global-only settings at session level with `Variable scope mismatch`. Session-level `UNSET` only did this for the three RBAC upgrade switches (#21132). - For any other Global-only setting, a session-level `UNSET` removed the tenant's value from that session, and the session then used the built-in default. - This PR applies the same scope check to every known setting in a session-level `UNSET`, before anything is changed.  | Statement (session level) | main | this PR | | --- | --- | --- | | `UNSET <global-only setting>` | succeeds, session falls back to default | `Variable scope mismatch` | | `UNSET (max_threads, <global-only setting>)` | both unset | error, `max_threads` unchanged | | `UNSET <session/both setting>`, unknown name, `sql_mode`, `autocommit` | unchanged | unchanged | | `UNSET GLOBAL ...` (requires `SUPER`) | unchanged | unchanged |  Statements that used to succeed silently, such as session-level `UNSET network_policy`, now return an error. Use `UNSET GLOBAL` instead.  New cases in `06_0003_show_settings.test`. Run locally against a standalone server with local fs storage:  | Check | Result | | --- | --- | | `06_show` and `01_system` sqllogictests, http handler | pass (415 + 143) | | Same statements over the MySQL handler (manual) | error as expected; `SET GLOBAL` value kept after a failed `UNSET`; `UNSET GLOB
+- **Issue #21423** (2026-12-11): **feat(storage): plan legacy segments in parallel for REFRESH VIRTUAL COLUMN**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  The first `REFRESH VIRTUAL COLUMN` on a table written before `enable_virtual_column` samples 8 blocks per segment to build that segment's layout. `plan_refresh_virtual_column` awaited this one segment at a time, so decoding the samples and computing JSON path statistics ran on one core of the coordinator while every other node waited.  On a production table with 451 legacy segments (445K blocks) on an 8-node XLarge warehouse, planning took 762 s. During that time the coordinator pod used ~1.1 cores and the other 7 pods used 0; the parallel build that followed ran all 8 pods at ~13.5 cores.  ``` main:  seg0 [read+sample+layout] -> seg1 [...] -> seg2 [...] -> ...       (1 core) PR:    seg0..seg15 planned concurrently on a planning runtime        -> outcomes folded in snapshot order (LIMIT / selection decided here) ```  - Segment metadata is read ahead in snapshot order (`max_threads` at a time, or `LIMIT / 8` as on `main`) and kept compact; each segment's block metas are expanded only when it is decided, in order: skipped, stopped at (it does not fit in what is left of LIMIT, or the selected block's segment is done), or sampled. Only sampled segments read blocks. - A full refresh samples `max_threads` segments at once on a planning runtime shared by all refreshes (one pool, sized to the CPUs; nothing is started or shut down per refresh). `LIMIT` and a `bl
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1113,561 +1113,946 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8ed3e12a` (2026-12-08)
-**Commit Message**: fix(query): check setting scope in session-level UNSET (#21370)
+### Incident Patch 1: `fec39e93` (2026-12-10)
+**Commit Message**: fix(query): fix stack overflow and hang on Iceberg delete files (#21399)
 
-SET, SETTINGS (...) and SET_VAR reject Global-only settings at session
-level, but session-level UNSET only checked the three RBAC upgrade
-switches. UNSET of any other Global-only setting removed the tenant's
-value from the session, which then used the built-in default.
+* fix(query): fix stack overflow and hang on Iceberg delete files
 
-Apply the same scope check to every known setting before anything is
-changed. Unknown names still only produce a warning, and UNSET GLOBAL
-is unchanged.
+Equality deletes chained one `and` per delete row, so a large delete file
+built an expression deep enough to overflow the stack. Combine the
+predicates as balanced trees instead.
 
-**File**: `src/query/service/src/interpreters/interpreter_unset.rs` (modified, +6/-6)
+The position delete row selection looped forever on repeated positions,
+which several delete files of a data file may hold. Sort and dedup the
+positions and build the selection in one pass. This also fixes the base
+row of the next row groups, which was not advanced when a row group had
+no delete.
+
+Also read `file_path` of position delete files and keep only the
+positions of the data file being read, match an equality delete row on
+all its equality columns instead of on any of them, and match NULL
+delete values with `IS NULL`.
+
+* fix(query): coalesce deleted row ranges and test composite equality deletes
+
+Extend the previous skip while building the position delete selection,
+so that a range of deleted rows takes one selector instead of one per
+row before RowSelection::from merges them.
+
+Add an Iceberg fixture with an equality delete file on two columns with
+NULL value
+
+**File**: `src/query/storages/parquet/src/parquet_reader/reader/row_group_reader.rs` (modified, +506/-158)
 ```diff
-@@ -20,7 +20,6 @@ use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
- use databend_common_settings::DefaultSettings;
- use databend_common_settings::SettingScope;
--use databend_common_settings::is_rbac_upgrade_setting;
- use databend_common_sql::plans::UnsetPlan;
- use databend_common_users::UserApiProvider;
+@@ -15,14 +15,14 @@
+ use std::sync::Arc;
+ use std::sync::LazyLock;
  
-@@ -52,11 +51,12 @@ impl UnSetInterpreter {
-         let session_level = self.unset.unset_type == SetType::SettingsSession;
-         if session_level {
-             // A session must not remove the tenant's override and expose a different config default.
--            for var in plan.vars.iter().filter(|var| is_rbac_upgrade_setting(var)) {
--                DefaultSettings::check_setting_scope(
--                    &var.to_ascii_lowercase(),
--                    SettingScope::Session,
--                )?;
-+            for var in plan.vars.iter() {
-+                let key = var.to_ascii_lowercase();
-+                // Unknown settings only get a warning below.
-+                if settings.has_setting(&key)? {
-+                    DefaultSettings::check_setting_scope(&key, SettingScope::Session)?;
-+                }
+-use arrow_array::ArrayRef;
+-use arrow_schema::FieldRef;
++use arrow_array::RecordBatch;
+ use databend_common_catalog::plan::PrewhereInfo;
+ use databend_common_catalog::plan::Projection;
+ use databend_common_catalog::plan::PushDownInfo;
+ use databend_common_catalog::table_context::TableContext;
+ use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
++use databend_common_expression::Column;
+ use databend_common_expression::ColumnRef;
+ use databend_common_expression::Constant;
+ use databend_common_expression::Expr;
+@@ -33,10 +33,11 @@ use databend_common_expression::TableField;
+ use databend_common_expression::TableSchema;
+ use databend_common_expression::TableSchemaRef;
+ use databend_common_expression::TopKSorter;
+-use databend_common_expression::Value;
+ use databend_common_expression::types::DataType;
+ use databend_common_expression::types::Int64Type;
+ use databend_common_expression::types::NumberDataType;
++use databend_common_expression::types::StringType;
++use databend_common_functions::local::LocalFunction;
+ use databend_common_functions::local_fn;
+ use databend_common_metrics::storage::metrics_inc_omit_filter_rowgroups;
+ use databend_common_metrics::storage::metrics_inc_omit_filter_rows;
+@@ -51,7 +52,6 @@ use parquet::arrow::arrow_reader::ArrowReaderOptions;
+ use parquet::arrow::arrow_reader::RowSelection;
+ use parquet::arrow::arrow_reader::RowSelector;
+ use parquet::file::metadata::ParquetMetaData;
+-use parquet::file::metadata::RowGroupMetaData;
+ use parquet::file::page_index::offset_index::PageLocation;
+ use parquet::schema::types::SchemaDescPtr;
+ 
+@@ -86,7 +86,7 @@ static DELETES_FILE_TABLE_SCHEMA: LazyLock<Arc<TableSchema>> = LazyLock::new(||
+ });
+ 
+ static DELETES_FILE_PUSHDOWN_INFO: LazyLock<PushDownInfo> = LazyLock::new(|| PushDownInfo {
+-    projection: Some(Projection::Columns(vec![1])),
++    projection: Some(Projection::Columns(vec![0, 1])),
+     output_columns: None,
+     filters: None,
+     is_deterministic: false,
+@@ -180,12 +180,14 @@ impl RowGroupReader {
+         let (op, path) = self.operator(&part.location)?;
+         let row_group = InMemoryRowGroup::new(path, op, &part.meta, page_locations, *read_settings);
+         if let (Some((parquet_meta, delete_files)), true) = (delete_info, delete_filter.is_none()) {
++            let data_file_path = part.location.as_str();
+             let futures = delete_files.iter().map(|delete| async {
+                 let (op, path) = self.op_registry.get_operator_path(&delete.path)?;
+                 match delete.ty {
+                     DeleteType::Position => {
+                         let positional_deletes =
+-                            Self::load_position_deletes(self.ctx.clone(), op, path).await?;
++                            Self::load_position_deletes(self.ctx.clone(), op, path, data_file_path)
++                                .await?;
+                         Result::Ok(DeleteResult::Positions(positional_deletes))
+                     }
+                     DeleteType::Equality => {
+@@ -206,11 +208,7 @@ impl RowGroupReader {
+             });
+ 
+             let mut positional_deletes = Vec::new();
+-            let mut equality_expr = Expr::Constant(Constant {
+-                span: None,
+-                scalar: Scalar::Boolean(true),
+-                data_type: DataType::Boolean,
+-            });
++            let mut equality_predicates = Vec::new();
+ 
+             let mut prewhere_columns = Vec::new();
+             for result in try_join_all(futures).await? {
+@@ -222,13 +220,15 @@ impl RowGroupReader {
+                         predicate,
+                         related_columns,
+                     } => {
+-                        equality_expr = local_fn!("and").call(vec![equality_expr, predicate])?;
++                        equality_predicates.push(predicate);
+                         prewhere_columns.extend_from_slice(&related_columns);
+                     }
+                 }
              }
-         }
-         settings.load_changes().await?;
++            let equality_expr = balanced_bool_tree(equality_predicates, local_fn!("and"))?
++                .unwrap_or_else(true_expr);
+             prewhere_columns.sort();
+-            positional_deletes.sort();
++            prewhere_columns.dedup();
+ 
+             let prewhere_info = PrewhereInfo {
+                 output_columns: Projection::Columns(prewhere_columns.clone()),
+@@ -237,8 +237,12 @@ impl RowGroupReader {
+                 filter: equality_expr.as_remote_expr(),
+                 virtual_column_ids: None,
+             };
+-            let row_selection =
+-                Self::build_deletes_row_selection(parquet_meta.row_groups(), positional_deletes)?;
++            let num_rows = parquet_meta
++                .row_groups()
++                .iter()
++                .map(|row_group| row_group.num_rows() as u64)
++                .sum();
++            let row_selection = Self::build_deletes_row_selection(num_rows, positional_deletes);
+             
 ```
 
-**File**: `tests/sqllogictests/suites/base/06_show/06_0003_show_settings.test` (modified, +18/-0)
+**File**: `tests/sqllogictests/scripts/iceberg-driver/src/main/java/org/example/Driver.java` (modified, +136/-0)
 ```diff
-@@ -25,6 +25,24 @@ SET max_threads=11
- statement error 2801
- SET unknown_settings=11
+@@ -5,6 +5,9 @@
+ import org.apache.iceberg.data.GenericRecord;
+ import org.apache.iceberg.data.Record;
+ import org.apache.iceberg.data.parquet.GenericParquetWriter;
++import org.apache.iceberg.deletes.PositionDelete;
++import org.apache.iceberg.deletes.PositionDeleteWriter;
++import org.apache.iceberg.io.DataWriter;
+ import org.apache.iceberg.io.FileAppender;
+ import org.apache.iceberg.io.OutputFile;
+ import org.apache.iceberg.parquet.Parquet;
+@@ -147,5 +150,138 @@ public static void main(String[] args) throws SQLException, NoSuchTableException
+         rowDelta.commit();
  
-+# A session can neither set nor unset a global-only setting.
-+statement error Variable scope mismatch
-+SET enterprise_license = ''
+         spark.sql("INSERT INTO iceberg.test.test_merge_on_read_deletes VALUES (CAST('2023-03-30' AS date), 6, 'z');");
 +
-+statement error Variable scope mismatch
-+UNSET enterprise_license
++        writeCompositeEqualityDeletes(spark, restCatalog);
++        writeSharedPositionDeletes(spark, restCatalog);
++    }
 +
-+statement error Variable scope mismatch
-+UNSET SESSION network_policy
++    // Two data files A (ids 1..4) and B (ids 11..14), deleted by two position delete files:
++    // - shared: (A, 1), (B, 2), which holds the positions of both data files;
++    // - repeated: (A, 1), (A, 3), which deletes again the row that `shared` deletes.
++    // Only ids 2, 4 and 13 are deleted.
++    static void writeSharedPositionDeletes(SparkSession spark, RESTCatalog restCatalog) throws IOException {
++        spark.sql("CREATE OR REPLACE TABLE iceberg.test.test_position_deletes_shared (\n" +
++                "    id   integer,\n" +
++                "    note string\n" +
++                ")\n" +
++                "USING iceberg\n" +
++                "TBLPROPERTIES ('format-version'='2');");
 +
-+statement error Variable scope mismatch
-+UNSET (max_threads, max_public_keys_per_user)
++        Table table = restCatalog.loadTable(TableIdentifier.of("test", "test_position_deletes_shared"));
++        String dir = "s3://iceberg-tpch/test/test_position_deletes_shared/data/";
++        DataFile dataA = writeDataFile(table, dir + "data-file-a.parquet", 1);
++        DataFile dataB = writeDataFile(table, dir + "data-file-b.parquet", 11);
++        table.newAppend().appendFile(dataA).appendFile(dataB).commit();
 +
-+query T
-+select value from system.settings where name = 'max_threads'
++        String pathA = dataA.path().toString();
++        String pathB = dataB.path().toString();
++        DeleteFile shared = writePositionDeletes(table, dir + "position-delete-file-shared.parquet",
++                new String[] {pathA, pathB}, new long[] {1, 2});
++        DeleteFile repeated = writePositionDeletes(table, dir + "position-delete-file-repeated.parquet",
++                new String[] {pathA, pathA}, new long[] {1, 3});
++        table.newRowDelta().addDeletes(shared).addDeletes(repeated).commit();
++    }
++
++    // A data file of 4 rows with ids from `firstId`, in the order of their positions.
++    static DataFile writeDataFile(Table table, String path, int firstId) throws IOException {
++        DataWriter<Record> writer = Parquet.writeData(table.io().newOutputFile(path))
++                .schema(table.schema())
++                .withSpec(table.spec())
++                .withPartition(new PartitionData(table.spec().partitionType()))
++                .createWriterFunc(GenericParquetWriter::buildWriter)
++                .build();
++        try {
++            for (int i = 0; i < 4; i++) {
++                Record record = GenericRecord.create(table.schema());
++                record.setField("id", firstId + i);
++                record.setField("note", "pos " + i);
++                writer.write(record);
++            }
++        } finally {
++            writer.close();
++        }
++        return writer.toDataFile();
++    }
++
++    // A position delete file of the (path, pos) entries, given sorted as the spec requires.
++    static DeleteFile writePositionDeletes(Table table, String path, String[] paths, long[] positions)
++            throws IOException {
++        // No `forTable`, which would set a row schema: the file only has `file_path` and `pos`.
++        PositionDeleteWriter<Record> writer = Parquet.writeDeletes(table.io().newOutputFile(path))
++                .withSpec(table.spec())
++                .withPartition(new PartitionData(table.spec().partitionType()))
++                .createWriterFunc(GenericParquetWriter::buildWriter)
++                .buildPositionWriter();
++        try {
++            for (int i = 0; i < paths.length; i++) {
++                PositionDelete<Record> delete = PositionDelete.create();
++                writer.write(delete.set(paths[i], positions[i], null));
++            }
++        } finally {
++            writer.close();
++        }
++        return writer.toDeleteFile();
++    }
++
++    // An equality delete file on (id, name) with the rows (1, 'a'), (NULL, 'n') and (4, NULL).
++    // A data row is deleted only when it equals a delete row on both columns, and a NULL delete
++    // value matches a NULL column value, so only r1, r4 and r7 are deleted.
++    static void writeCompositeEqualityDeletes(SparkSession spark, RESTCatalog restCatalog) throws IOException {
++        spark.sql("CREATE OR REPLACE TABLE iceberg.test.test_equality_deletes_composite (\n" +
++                "    id   integer,\n" +
++                "    name string,\n" +
++                "   
+```
+
+**File**: `tests/sqllogictests/suites/tpch_iceberg/base.test` (modified, +37/-0)
+```diff
+@@ -123,6 +123,43 @@ select dt from test_merge_on_read_deletes;
+ 2023-03-12
+ 2023-03-30
+ 
++# test_equality_deletes_composite: equality deletes on (id, name) with the rows
++# (1, 'a'), (NULL, 'n') and (4, NULL). A row is deleted only when both columns
++# match, and NULL matches NULL.
++query ITT rowsort
++select * from test_equality_deletes_composite;
 +----
-+11
++1 b r2
++2 a r3
++3 n r6
++4 x r8
++NULL NULL r9
++NULL m r5
 +
- statement ok
- SHOW SETTINGS
- 
++# the delete columns are not projected
++query T rowsort
++select note from test_equality_deletes_composite;
++----
++r2
++r3
++r5
++r6
++r8
++r9
++
++# test_position_deletes_shared: data files A (ids 1..4) and B (ids 11..14), and
++# position delete files (A, 1), (B, 2) and (A, 1), (A, 3). A delete file applies
++# only its positions of the data file being read, and a position deleted twice
++# deletes one row.
++query IT rowsort
++select * from test_position_deletes_shared;
++----
++1 pos 0
++11 pos 0
++12 pos 1
++14 pos 3
++3 pos 2
++
+ # ========================================
+ # Iceberg Table Write Tests
+ # ========================================
 ```
 
 ---
 
-### Incident Patch 2: `af75d2ff` (2026-12-07)
-**Commit Message**: fix(query): distinguish query stop and table write error codes (#21326)
+### Incident Patch 2: `06bf4a66` (2026-12-10)
+**Commit Message**: fix(query): number stream rows by their offsets in the block (#21418)
 
-* fix(query): distinguish query stop and table write error codes
+UPDATE and MERGE on a change-tracking table fill _origin_block_row_num of
+target rows that have none yet. AddStreamColumn numbered the rows of each
+scan output block from zero, so when a join runtime filter dropped rows
+inside a block, the remaining rows got the numbers of other rows, and two
+rows of the table could share one change$row_id.
 
-* docs(query): explain stop reasons beside their error codes
+The scan now records the offsets of the rows it outputs in
+StreamColumnMeta, the same offsets _row_id uses, and the rows are numbered
+by them.
 
-* fix(query): report uninitialized hash tables as internal errors
-
-* test(query): cover stop cause precedence and timeout diagnostics
-
-**File**: `src/common/exception/src/exception.rs` (modified, +15/-3)
+**File**: `src/query/catalog/src/plan/stream_column.rs` (modified, +37/-5)
 ```diff
-@@ -48,6 +48,20 @@ impl<C> ErrorCode<C> {
-         self.code
-     }
+@@ -31,13 +31,16 @@ use databend_common_expression::TableDataType;
+ use databend_common_expression::TableField;
+ use databend_common_expression::Value;
+ use databend_common_expression::types::AnyType;
++use databend_common_expression::types::ArgType;
+ use databend_common_expression::types::DataType;
+ use databend_common_expression::types::DecimalDataType;
+ use databend_common_expression::types::DecimalSize;
+ use databend_common_expression::types::NumberDataType;
++use databend_common_expression::types::ReturnType;
+ use databend_common_expression::types::UInt64Type;
+ use databend_common_expression::types::decimal::DecimalScalar;
+ use databend_storages_common_table_meta::meta::try_extract_uuid_str_from_path;
++use roaring::RoaringTreemap;
+ use uuid::Uuid;
  
-+    /// Whether the query was stopped by an external decision or is propagating a stop.
-+    pub fn is_abort(&self) -> bool {
-+        const ABORT_CODE_RANGE: std::ops::RangeInclusive<u16> = 1150..=1169;
-+        matches!(
-+            self.code(),
-+            ErrorCode::ABORTED_SESSION | ErrorCode::ABORTED_QUERY
-+        ) || ABORT_CODE_RANGE.contains(&self.code())
-+    }
-+
-+    /// Only the propagation marker is lower priority than a concrete failure.
-+    pub fn is_abort_propagation(&self) -> bool {
-+        self.code() == ErrorCode::ABORTED_QUERY
-+    }
-+
-     pub fn name(&self) -> String {
-         self.name.clone()
-     }
-@@ -264,9 +278,7 @@ impl<C> ErrorCode<C> {
- 
- impl ErrorCode {
-     pub fn aborting() -> Self {
--        ErrorCode::AbortedQuery(
--            "Aborted query, because the server is shutting down or the query was killed.",
--        )
-+        ErrorCode::AbortedQuery("Query execution was interrupted")
-     }
+ use crate::plan::PartInfo;
+@@ -93,6 +96,10 @@ impl StreamTablePart {
+ pub struct StreamColumnMeta {
+     pub block_id: i128,
+     pub inner: Option<BlockMetaInfoPtr>,
++    /// The offsets in the block of the rows of the data block, when filters dropped rows of
++    /// the block. `None` when the data block holds every row of the block, in order.
++    #[serde(default)]
++    pub offsets: Option<RoaringTreemap>,
  }
  
-```
-
-**File**: `src/common/exception/src/exception_code.rs` (modified, +108/-27)
-```diff
-@@ -133,9 +133,11 @@ build_exceptions! {
- build_exceptions! {
-     /// Too many connections for user
-     TooManyUserConnections(1041),
--    /// Session was aborted
-+    /// The session was terminated, for example by SQL `KILL CONNECTION`.
-+    /// MySQL reports `1152/08S01`.
-     AbortedSession(1042),
--    /// Query was aborted
-+    /// Legacy fallback when propagating an interruption without its original cause.
-+    /// Prefer the specific cause when it is available.
-     AbortedQuery(1043),
-     /// Query was closed
-     ClosedQuery(1044),
-@@ -145,6 +147,30 @@ build_exceptions! {
-     UnknownQuery(1127),
+ #[typetag::serde(name = "stream_column_meta")]
+@@ -126,6 +133,20 @@ pub fn build_origin_block_row_num(num_rows: usize) -> BlockEntry {
+     UInt64Type::from_data(row_ids).wrap_nullable(None).into()
  }
  
-+// External Query Stops [1150-1169]
-+// is_abort() uses this range and also recognizes the legacy 1042 and 1043.
-+// Stop codes identify who stopped the query or which deadline expired. Do not
-+// allocate execution, transport, or commit-outcome errors here.
-+build_exceptions! {
-+    /// Stopped by SQL `KILL QUERY`, including while queued. The session stays open.
-+    /// MySQL reports `1317/70100`.
-+    QueryKilled(1150),
-+    /// Canceled by a client through the HTTP `/v1/query/{id}/kill` API.
-+    /// The endpoint acknowledges cancellation; this code is the query error.
-+    QueryCanceledByClient(1151),
-+    /// The execution pipeline exceeded `max_execute_time_in_seconds`.
-+    /// MySQL uses `1105/HY000` because opensrv-mysql does not expose errno `3024`.
-+    QueryTimeout(1152),
-+    /// The HTTP query's result expired under `http_handler_result_timeout_secs`.
-+    /// This deadline is based on result access, not pipeline execution time.
-+    QueryResultTimeout(1153),
-+    /// The server chose this query to stop under memory contention.
-+    /// A query exceeding its own memory limit reports `MemoryExceedsLimit` instead.
-+    QueryKilledForMemory(1154),
-+    /// The server stopped the query during shutdown. MySQL reports `1053/08S01`.
-+    ServerShutdown(1155),
++/// `_origin_block_row_num` of the `num_rows` rows at `offsets` in a block: the rows are numbered
++/// by their offsets in the block, not by their positions among the rows that filters left.
++fn build_origin_block_row_num_at(offsets: &RoaringTreemap, num_rows: usize) -> Result<BlockEntry> {
++    if offsets.len() != num_rows as u64 {
++        return Err(ErrorCode::Internal(format!(
++            "stream column meta has {} row offsets for a block of {} rows",
++            offsets.len(),
++            num_rows
++        )));
++    }
++    let column = UInt64Type::column_from_iter(offsets.iter(), &[]);
++    Ok(UInt64Type::upcast_column(column).wrap_nullable(None).into())
 +}
 +
- // Internal System Errors [1000-1100, 1104, 1122-1123]
- build_exceptions! {
-     /// Failed to initialize Prometheus
-@@ -463,7 +489,7 @@ build_exceptions! {
-     ReqwestError(1910),
- }
- 
--// Meta Service Core Errors [2001-2005, 2009, 2011-2016]
-+// Meta Service Core Errors [2001-2005, 2012-2016]
- build_exceptions! {
-     /// Meta service error
-     MetaServiceError(2001),
-@@ -475,10 +501,6 @@ build_exceptions! {
-     InvalidArgument(2004),
-     /// Invalid reply
-     InvalidReply(2005),
--    /// Table version mismatched
--    TableVersionMismatched(2009),
--    /// OCC retry failure
--    OCCRetryFailure(2011),
-     /// Table not writable
-     TableNotWritable(2012),
-     /// Table historical data not found
-@@ -529,7 +551,7 @@ build_exceptions! {
-     IllegalUser(2218),
- }
- 
--// Database and Catalog Management Errors [2301-2317, 2321-2329]
-+// Database and Catalog Management Errors [2301-2317, 2321, 2323-2330]
- build_exceptions! {
-     /// Database already exists
-     DatabaseAlreadyExists(2301),
-@@ -551,26 +573,24 @@ build_exceptions! {
-     UndropDbHasNoHistory(2312),
-     /// Undrop table with no drop time
-     UndropTableWithNoDropTime(2313),
--    /// Undrop table blocked by vacuum retention guard
--    UndropTableRetentionGuard(2326),
-     /// Drop table with drop time
-     DropTableWithDropTime(2314),
-     /// Drop database with drop time
-     DropDbWithDropTime(2315),
-     /// Undrop database with no drop time
-     UndropDbWithNoDropTime(2316),
--    /// Transaction retry max times
-+    /// Metadata transaction retry limit reached
-     TxnRetryMaxTimes(2317),
-     /// Datamask already exists
-     DatamaskAlreadyExists(2321),
--    /// Commit table meta error
--    CommitTableMetaError(2322),
-     /// Create as drop table without drop time
-     CreateAsDropTableWithoutDropTime(2323),
-     /// Row Policy already exists
-     RowAccessPolicyAlreadyExists(2324),
-     /// General failures met while garbage collecting database meta
-     GeneralDbGcFailure(2325),
-+    /// Undrop table blocked by vacuum retention guard
-+    UndropTableRetentionGuard(2326),
-     /// Table snapshot expired
-     TableSnapshotExpired(2327),
-     /// Invalid materialized view metadata or state
-@@ -601,7 +621,7 @@ build_exceptions! {
-     ConnectionAlreadyExists(2512),
- }
- 
--// Stream and Dynamic Table Errors [2730-2735, 2740]
-+// Stream and Dynamic Table Errors [2730-2733, 2735, 2740]
- build_exceptions! {
-     /// Unknown stream
-     UnknownStream(2730),
-@@ -611,8 +631,6 @@ build_exceptions! {
-     StreamAlreadyExists(2732),
-     /// Illegal stream
-     IllegalStream(2733),
--    /// Stream version mismatched
--    StreamVersionMismatched(2734),
-     /// With option invalid
-     WithOptionInvalid(2735),
-     /// Illegal dynamic table
-@@ -698,23 +716,39 @@ build_exceptions! {
-     UnknownWorkloadQuotas(3144),
- }
- 
--// Table Write and Commit Conflicts [4001, 4022]
--// Start new allocations at 4022 to leave the legacy gap intact. Do not reuse
--// 4004 (InvalidSessionState), 4011 (NoNeedToRecluster), 4013 (UnsupportedClusterType),
--// or 4021 (RefreshTableInfoFailur
-```
-
-**File**: `src/query/service/src/interpreters/common/query_log.rs` (modified, +19/-8)
-```diff
-@@ -59,7 +59,7 @@ fn error_fields<C>(
-         None => (log_type, 0, "".to_string(), "".to_string()),
-         Some(e) => {
-             let log_type = match e.code() {
--                ErrorCode::ABORTED_QUERY => LogType::Aborted,
-+                _ if e.is_abort() => LogType::Aborted,
-                 ErrorCode::CLOSED_QUERY => LogType::Closed,
-                 _ => LogType::Error,
-             };
-@@ -517,13 +517,24 @@ mod tests {
+ #[derive(serde::Serialize, serde::Deserialize, Clone, Debug, PartialEq, Eq)]
+ pub enum StreamColumnType {
+     OriginVersion,
+@@ -186,18 +207,25 @@ impl StreamColumn {
+         }
      }
  
-     #[test]
--    fn killed_query_is_logged_as_aborted() {
--        let err = ErrorCode::AbortedQuery("Query canceled by KILL");
--        let (log_type, code, message, _) =
--            error_fields(LogType::Finish, Some(err), &SqlSecrets::default());
--        assert!(matches!(log_type, LogType::Aborted));
--        assert_eq!(code, i32::from(ErrorCode::ABORTED_QUERY));
--        assert!(message.contains("Query canceled by KILL"));
-+    fn query_stop_reasons_are_logged_with_their_original_code() {
-+        for (err, is_aborted) in [
-+            (ErrorCode::aborting(), true),
-+            (ErrorCode::AbortedSession("session killed"), true),
-+            (ErrorCode::QueryKilled("Query canceled by KILL"), true),
-+            (ErrorCode::QueryTimeout("execution limit"), true),
-+            (ErrorCode::QueryCanceledByClient("client cancel"), true),
-+            (ErrorCode::QueryResultTimeout("result expired"), true),
-+            (ErrorCode::QueryKilledForMemory("memory contention"), true),
-+            (ErrorCode::ServerShutdown("shutting down"), true),
-+            (ErrorCode::MemoryExceedsLimit("query memory limit"), false),
-+        ] {
-+            let (log_type, code, message, _) =
-+                error_fields(LogType::Finish, Some(err.clone()), &SqlSecrets::default());
-+            assert_eq!(matches!(log_type, LogType::Aborted), is_aborted);
-+            assert_eq!(code, i32::from(err.code()));
-+            assert!(message.contains(&err.message()));
-+        }
+-    pub fn generate_column_values(&self, meta: &StreamColumnMeta, num_rows: usize) -> BlockEntry {
++    pub fn generate_column_values(
++        &self,
++        meta: &StreamColumnMeta,
++        num_rows: usize,
++    ) -> Result<BlockEntry> {
+         match &self.column_type {
+             StreamColumnType::OriginVersion => unreachable!(),
+             StreamColumnType::OriginBlockId => {
+-                BlockEntry::new(meta.build_origin_block_id(), || {
++                Ok(BlockEntry::new(meta.build_origin_block_id(), || {
+                     (
+                         DataType::Nullable(Box::new(DataType::Decimal(DecimalSize::default_128()))),
+                         num_rows,
+                     )
+-                })
++                }))
+             }
+-            StreamColumnType::OriginRowNum => build_origin_block_row_num(num_rows),
++            StreamColumnType::OriginRowNum => match &meta.offsets {
++                Some(offsets) => build_origin_block_row_num_at(offsets, num_rows),
++                None => Ok(build_origin_block_row_num(num_rows)),
++            },
+         }
      }
- 
-     #[test]
+ }
+@@ -214,5 +242,9 @@ pub fn gen_mutation_stream_meta(
+     path: &str,
+ ) -> Result<StreamColumnMeta> {
+     let block_id = block_id_from_location(path)?;
+-    Ok(StreamColumnMeta { block_id, inner })
++    Ok(StreamColumnMeta {
++        block_id,
++        inner,
++        offsets: None,
++    })
+ }
 ```
 
-**File**: `src/query/service/src/interpreters/interpreter_kill.rs` (modified, +13/-19)
+**File**: `src/query/sql/src/planner/execution/stream_column.rs` (modified, +1/-1)
 ```diff
-@@ -80,10 +80,10 @@
- //!
- //! SQL KILL does not call or change the HTTP query-kill endpoint. After stopping,
- //! `/page` and `/final` return normal HTTP 200 envelopes with `Failed` and
--//! `AbortedQuery` (1043). Query/session/MySQL-id KILL QUERY and explicit queue
--//! removal use `Query canceled by KILL`. KILL CONNECTION also closes a queued
--//! session after removal; other connection-kill/shutdown errors retain their semantics.
--//! Buffered rows do not make failure succeed; the query-log event is `Aborted`.
-+//! `QueryKilled` (1150) for KILL QUERY, which uses `Query canceled by KILL`
-+//! for running queries and explicit queue removal. KILL CONNECTION closes the
-+//! session with `AbortedSession` (1042), including queries still queued.
-+//! Buffered rows do not make failure succeed. Stops are logged as `Aborted`.
- //! Clients still finalize results: finalization
- //! decrements the active count, and HttpQueryManager removes retained records
- //! after its existing timeout. The HTTP `/kill` closed-query response is unchanged.
-@@ -291,29 +291,23 @@ impl KillInterpreter {
-             ));
+@@ -190,7 +190,7 @@ impl StreamContext {
+         let num_rows = block.num_rows();
+         let mut new_block = block;
+         for stream_column in self.stream_columns.iter() {
+-            let entry = stream_column.generate_column_values(meta, num_rows);
++            let entry = stream_column.generate_column_values(meta, num_rows)?;
+             new_block.add_entry(entry);
          }
  
--        let cause = ErrorCode::AbortedQuery("Query canceled by KILL");
-+        let cause = ErrorCode::QueryKilled("Query canceled by KILL");
-         if by_query_id {
-             return match kill_session.force_kill_query_if_id(&self.plan.id, cause) {
-                 true => Ok(PipelineBuildResult::create()),
-                 false => Err(self.unknown_session()),
-             };
-         }
- 
--        if let Some(key) = kill_session.get_current_query_queue_key() {
--            if QueriesQueueManager::instance().remove(key) {
--                if self.plan.kill_connection {
--                    // Close queued connections too. Use the removal cause for the
--                    // context so either the queue or its abort watcher reports it.
--                    kill_session.force_kill_query(cause);
--                    kill_session.kill();
--                }
--                return Ok(PipelineBuildResult::create());
--            }
--        }
--
-+        let queue_key = kill_session.get_current_query_queue_key();
-         if self.plan.kill_connection {
--            kill_session.force_kill_session();
--        } else {
-+            // Record 1042 before waking the queued request. Its queue removal
-+            // and abort notification must both report the session stop.
-+            kill_session.force_kill_session(ErrorCode::AbortedSession("Session canceled by KILL"));
-+            if let Some(key) = queue_key {
-+                QueriesQueueManager::instance().remove(key);
-+            }
-+        } else if !queue_key.is_some_and(|key| QueriesQueueManager::instance().remove(key)) {
-             kill_session.force_kill_query(cause);
-         }
-         Ok(PipelineBuildResult::create())
 ```
 
-**File**: `src/query/service/src/pipelines/executor/query_pipeline_executor.rs` (modified, +23/-5)
+**File**: `src/query/storages/fuse/src/operations/read/parquet_data_source_deserializer.rs` (modified, +4/-1)
 ```diff
-@@ -263,10 +263,11 @@ impl QueryPipelineExecutor {
-         {
-             let mut finished_error = self.finished_error.lock();
-             if let Some(cause) = cause {
--                // We only save the cause of the first error. It must be saved before
--                // interrupting the graph, otherwise a sibling worker may observe the
--                // interruption and save ABORTED_QUERY first.
--                if finished_error.is_none() {
-+                // Save the first concrete cause before interrupting sibling processors.
-+                // A generic interruption can race a concrete cause from another node.
-+                if finished_error.as_ref().is_none_or(|previous| {
-+                    previous.is_abort_propagation() && !cause.is_abort_propagation()
-+                }) {
-                     if !self.graph.is_should_finish()
-                         && cause.code() == ErrorCode::MEMORY_EXCEEDS_LIMIT
-                     {
-@@ -397,7 +398,7 @@ impl QueryPipelineExecutor {
-                 let max_execute_future = Box::pin(tokio::time::sleep(max_execute_time_in_seconds));
-                 if let Either::Left(_) = select(max_execute_future, finished_future).await {
-                     if let Some(executor) = this.upgrade() {
--                        executor.finish(Some(ErrorCode::AbortedQuery(
-+                        executor.finish(Some(ErrorCode::QueryTimeout(
-                             "Query aborted due to execution time exceeding maximum limit",
-                         )));
-                     }
-@@ -625,6 +626,23 @@ mod tests {
-         Ok(())
-     }
+@@ -275,7 +275,10 @@ impl DeserializeDataTransform {
  
-+    #[tokio::test(flavor = "multi_thread", worker_threads = 1)]
-+    async fn test_finish_preserves_first_concrete_cause() -> anyhow::Result<()> {
-+        let _fixture = TestFixture::setup().await?;
-+        let executor = create_test_executor("test-finish-preserves-first-concrete-cause", true)?;
-+        let finished_code = || executor.finished_error.lock().as_ref().unwrap().code();
-+
-+        executor.finish(Some(ErrorCode::aborting()));
-+        assert_eq!(finished_code(), ErrorCode::ABORTED_QUERY);
-+
-+        executor.finish(Some(ErrorCode::QueryKilled("KILL QUERY")));
-+        assert_eq!(finished_code(), ErrorCode::QUERY_KILLED);
-+
-+        executor.finish(Some(ErrorCode::Internal("later failure")));
-+        assert_eq!(finished_code(), ErrorCode::QUERY_KILLED);
-+        Ok(())
-+    }
-+
-     #[tokio::test(flavor = "multi_thread", worker_threads = 1)]
-     async fn test_memory_limit_diagnostics_release_finished_error() -> anyhow::Result<()> {
-         let _fixture = TestFixture::setup().await?;
+         // Fill `BlockMetaIndex` as `DataBlock.meta` if query internal columns,
+         // `TransformAddInternalColumns` will generate internal columns using `BlockMetaIndex` in next pipeline.
+-        let offsets = if self.block_meta_options.query_internal_columns {
++        // Stream columns number the rows by these offsets too.
++        let offsets = if self.block_meta_options.query_internal_columns
++            || self.block_meta_options.update_stream_columns
++        {
+             bitmap_selection.as_ref().map(selected_row_offsets)
+         } else {
+             None
 ```
 
-**File**: `src/query/service/src/pipelines/processors/transforms/hash_join/hash_join_build_state.rs` (modified, +1/-3)
+**File**: `src/query/storages/fuse/src/operations/read/util.rs` (modified, +4/-2)
 ```diff
-@@ -766,9 +766,7 @@ impl HashJoinBuildState {
-               &mut table.hash_table, &table.hash_method, chunk, build_keys, valids, chunk_index as u32, entry_size, &mut local_raw_entry_spaces, U256,
-             },
-             HashJoinHashTable::Null => {
--                return Err(ErrorCode::AbortedQuery(
--                    "Aborted query, because the hash table is uninitialized.",
--                ));
-+                return Err(ErrorCode::Internal("Hash join table is uninitialized"));
-             }
-             HashJoinHashTable::UniqueSerializer(table) => insert_binary_key! {
-               &mut table.hash_table, &table.hash_method, chunk, build_keys, valids, chunk_index as u32, entry_size, &mut local_raw_entry_spaces,
-```
-
-**File**: `src/query/service/src/pipelines/processors/transforms/hash_join/hash_join_probe_state.rs` (modified, +2/-6)
-```diff
-@@ -176,9 +176,7 @@ impl HashJoinProbeState {
-                 // Continue to probe hash table and process data blocks.
-                 self.result_blocks(probe_state, keys, &table.hash_table)
-             }
--            HashJoinHashTable::Null => Err(ErrorCode::AbortedQuery(
--                "Aborted query, because the hash table is uninitialized.",
--            )),
-+            HashJoinHashTable::Null => Err(ErrorCode::Internal("Hash join table is uninitialized")),
-         })
-     }
+@@ -49,8 +49,10 @@ pub(crate) fn add_data_block_meta(
+     let mut meta: Option<BlockMetaInfoPtr> = None;
  
-@@ -384,9 +382,7 @@ impl HashJoinProbeState {
-                 // Continue to probe hash table and process data blocks.
-                 self.result_blocks(probe_state, keys, &table.hash_table)
-             }
--            HashJoinHashTable::Null => Err(ErrorCode::AbortedQuery(
--                "Aborted query, because the hash table is uninitialized.",
--            )),
-+            HashJoinHashTable::Null => Err(ErrorCode::Internal("Hash join table is uninitialized")),
-         })
+     if block_meta_options.update_stream_columns {
+-        // Fill `BlockMetaInfoPtr` if update stream columns
+-        let stream_meta = gen_mutation_stream_meta(meta, &fuse_part.location)?;
++        // Fill `BlockMetaInfoPtr` if update stream columns. `_origin_block_row_num` numbers
++        // the rows by their offsets in the block, which the filters of the scan may leave.
++        let mut stream_meta = gen_mutation_stream_meta(meta, &fuse_part.location)?;
++        stream_meta.offsets = offsets.clone();
+         meta = Some(Box::new(stream_meta));
      }
  
 ```
 
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/memory/inner_join.rs` (modified, +1/-3)
+**File**: `tests/sqllogictests/suites/base/09_fuse_engine/09_0071_change_tracking_runtime_filter.test` (added, +67/-0)
 ```diff
-@@ -119,9 +119,7 @@ impl Join for InnerHashJoin {
-                 )
-             }
-             HashJoinHashTable::Null => {
--                return Err(ErrorCode::AbortedQuery(
--                    "Aborted query, because the hash table is uninitialized.",
--                ));
-+                return Err(ErrorCode::Internal("Hash join table is uninitialized"));
-             }
-         });
- 
+@@ -0,0 +1,67 @@
++# UPDATE and MERGE on a change-tracking table number the target rows that have no
++# `_origin_block_row_num` yet by their offsets in the block. A join runtime filter on the
++# target scan drops rows inside a block, which must not shift the numbers of the others.
++
++statement ok
++CREATE OR REPLACE DATABASE change_tracking_runtime_filter
++
++statement ok
++USE change_tracking_runtime_filter
++
++statement ok
++set enable_join_runtime_filter = 1
++
++statement ok
++CREATE TABLE src(k INT, v INT)
++
++statement ok
++INSERT INTO src VALUES (10, -10), (20, -20), (30, -30)
++
++# One block of 100 rows. Plain inserts leave the origin columns NULL.
++statement ok
++CREATE TABLE t_update(k INT, v INT) change_tracking = true
++
++statement ok
++INSERT INTO t_update SELECT number, number FROM numbers(100)
++
++statement ok
++UPDATE t_update SET v = src.v FROM src WHERE t_update.k = src.k
++
++query IIII
++SELECT count(), count(DISTINCT _origin_block_row_num), count_if(_origin_block_row_num != k), sum(v) FROM t_update
++----
++100 100 0 4830
++
++query III
++SELECT k, v, _origin_block_row_num FROM t_update WHERE k IN (10, 20, 30) ORDER BY k
++----
++10 -10 10
++20 -20 20
++30 -30 30
++
++statement ok
++CREATE TABLE t_merge(k INT, v INT) change_tracking = true
++
++statement ok
++INSERT INTO t_merge SELECT number, number FROM numbers(100)
++
++statement ok
++MERGE INTO t_merge USING src ON t_merge.k = src.k WHEN MATCHED THEN UPDATE SET v = src.v
++
++query IIII
++SELECT count(), count(DISTINCT _origin_block_row_num), count_if(_origin_block_row_num != k), sum(v) FROM t_merge
++----
++100 100 0 4830
++
++query III
++SELECT k, v, _origin_block_row_num FROM t_merge WHERE k IN (10, 20, 30) ORDER BY k
++----
++10 -10 10
++20 -20 20
++30 -30 30
++
++statement ok
++unset enable_join_runtime_filter
++
++statement ok
++DROP DATABASE change_tracking_runtime_filter
 ```
 
 ---
 
-### Incident Patch 3: `48232a17` (2026-12-08)
-**Commit Message**: fix(query): check target privileges for stage INSERT OVERWRITE and INSERT ALL (#21364)
+### Incident Patch 3: `4f2e78f7` (2026-12-10)
+**Commit Message**: fix(query): keep recursive CTE working tables private to the query (#21405)
 
-* fix(query): check target privileges for stage INSERT OVERWRITE and INSERT ALL
+Recursive CTE working tables were created as catalog tables in the current
+database and resolved by name, so other users could see them and act on them
+with DDL. Keep them in the query context instead, never registered in a
+catalog, and let each table own its blocks.
 
-- `INSERT OVERWRITE ... FROM @stage` and stage-attachment inserts are
-  planned as `CopyIntoTable`, whose privilege arm only required INSERT.
-  Require DELETE as well when `write_mode` is overwrite, matching
-  `Plan::Insert`.
-- `Plan::InsertMultiTable` checked the targets under WHEN/ELSE but not
-  the unconditional `INSERT ALL INTO ...` targets in `plan.intos`.
-  Check them the same way.
-
-* test(query): cover multi-table insert targets in 18_rbac instead of unit test
-
-**File**: `src/query/service/src/interpreters/access/privilege_access.rs` (modified, +11/-2)
+**File**: `src/query/catalog/src/table_context/materialization.rs` (modified, +0/-9)
 ```diff
-@@ -2681,7 +2681,8 @@ impl AccessChecker for PrivilegeAccess {
-                 } else {
-                     vec![UserPrivilegeType::Insert]
-                 };
--                for target in plan.whens.iter().flat_map(|when| when.intos.iter()).chain(plan.opt_else.as_ref().into_iter().flat_map(|e| e.intos.iter())) {
-+                // The unconditional form (INSERT ALL INTO ... SELECT ...) keeps its targets in `plan.intos`.
-+                for target in plan.whens.iter().flat_map(|when| when.intos.iter()).chain(plan.opt_else.as_ref().into_iter().flat_map(|e| e.intos.iter())).chain(plan.intos.iter()) {
-                     for privilege in target_table_privileges.clone() {
-                         self.validate_table_access(&target.catalog, &target.database, &target.table, privilege, false, false).await?;
-                     }
-@@ -2921,7 +2922,15 @@ impl AccessChecker for PrivilegeAccess {
+@@ -23,15 +23,6 @@ pub trait TableContextCte: Send + Sync {
+     fn add_m_cte_temp_table(&self, database_name: &str, table_name: &str);
+ 
+     async fn drop_m_cte_temp_table(&self) -> Result<()>;
+-
+-    fn add_recursive_cte_temp_table(
+-        &self,
+-        catalog_name: &str,
+-        database_name: &str,
+-        table_name: &str,
+-    );
+-
+-    async fn drop_recursive_cte_temp_table(&self) -> Result<()>;
+ }
+ 
+ pub trait TableContextStream: Send + Sync {
+```
+
+**File**: `src/query/service/src/interpreters/hook/vacuum_hook.rs` (modified, +4/-9)
+```diff
+@@ -109,18 +109,13 @@ pub fn hook_disk_temp_dir(query_ctx: &Arc<QueryContext>) -> Result<()> {
+ }
+ 
+ pub fn hook_clear_m_cte_temp_table(query_ctx: &Arc<QueryContext>) -> Result<()> {
+-    let (m_cte_cleanup_result, recursive_cte_cleanup_result) = GlobalIORuntime::instance()
+-        .block_on(async move {
+-            let m_cte_cleanup_result = query_ctx.drop_m_cte_temp_table().await;
+-            let recursive_cte_cleanup_result = query_ctx.drop_recursive_cte_temp_table().await;
+-            Ok::<_, ErrorCode>((m_cte_cleanup_result, recursive_cte_cleanup_result))
+-        })?;
++    // Recursive CTE working tables are query-private and need no catalog cleanup.
++    query_ctx.clear_recursive_cte_tables();
++    let m_cte_cleanup_result = GlobalIORuntime::instance()
++        .block_on(async move { Ok::<_, ErrorCode>(query_ctx.drop_m_cte_temp_table().await) })?;
+ 
+     if let Err(err) = m_cte_cleanup_result {
+         warn!("failed to clean up materialized CTE temp tables: {:?}", err);
+     }
+-    if let Err(err) = recursive_cte_cleanup_result {
+-        warn!("failed to clean up recursive CTE temp tables: {:?}", err);
+-    }
+     Ok(())
+ }
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/transform_recursive_cte_scan.rs` (modified, +1/-10)
+```diff
+@@ -25,7 +25,6 @@ use databend_common_storages_basic::RecursiveCteMemoryTable;
+ 
+ use crate::sessions::QueryContext;
+ use crate::sessions::TableContextProgress;
+-use crate::sessions::TableContextTableAccess;
+ 
+ pub struct TransformRecursiveCteScan {
+     ctx: Arc<QueryContext>,
+@@ -60,15 +59,7 @@ impl AsyncSource for TransformRecursiveCteScan {
+     #[async_backtrace::framed]
+     async fn generate(&mut self) -> Result<Option<DataBlock>> {
+         if self.table.is_none() {
+-            let table = self
+-                .ctx
+-                .get_table(
+-                    &self.ctx.get_current_catalog(),
+-                    &self.ctx.get_current_database(),
+-                    &self.table_name,
+-                )
+-                .await?;
+-            self.table = Some(table);
++            self.table = Some(self.ctx.get_recursive_cte_table(&self.table_name)?);
+         }
+         let memory_table = self
+             .table
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/transform_recursive_cte_source.rs` (modified, +14/-98)
+```diff
+@@ -13,12 +13,10 @@
+ // limitations under the License.
+ 
+ use std::any::Any;
+-use std::collections::BTreeMap;
+ use std::collections::HashSet;
+ use std::collections::VecDeque;
+ use std::sync::Arc;
+ 
+-use databend_common_ast::ast::Engine;
+ use databend_common_base::runtime::Runtime;
+ use databend_common_catalog::table::Table;
+ use databend_common_exception::ErrorCode;
+@@ -34,23 +32,17 @@ use databend_common_expression::TableField;
+ use databend_common_expression::TableSchemaRefExt;
+ use databend_common_expression::infer_schema_type;
+ use databend_common_functions::BUILTIN_FUNCTIONS;
+-use databend_common_meta_app::schema::CreateOption;
+-use databend_common_meta_app::tenant::Tenant;
+ use databend_common_pipeline::core::OutputPort;
+ use databend_common_pipeline::core::ProcessorPtr;
+ use databend_common_pipeline::core::always_callback;
+ use databend_common_pipeline::sources::AsyncSource;
+ use databend_common_pipeline::sources::AsyncSourcer;
+ use databend_common_sql::Symbol;
+-use databend_common_sql::plans::CreateTablePlan;
+ use databend_common_storages_basic::RecursiveCteMemoryTable;
+-use databend_storages_common_table_meta::table::OPT_KEY_RECURSIVE_CTE;
+ use futures_util::TryStreamExt;
+ use md5::Digest;
+ use md5::Md5;
+ 
+-use crate::interpreters::CreateTableInterpreter;
+-use crate::interpreters::Interpreter;
+ use crate::interpreters::QueryFinishHooks;
+ use crate::physical_plans::PhysicalPlan;
+ use crate::physical_plans::PhysicalPlanCast;
+@@ -61,12 +53,10 @@ use crate::pipelines::executor::ExecutorSettings;
+ use crate::pipelines::executor::PipelinePullingExecutor;
+ use crate::schedulers::build_query_pipeline_without_render_result_set;
+ use crate::sessions::QueryContext;
+-use crate::sessions::TableContextCte;
+ use crate::sessions::TableContextProgress;
+ use crate::sessions::TableContextQueryIdentity;
+ use crate::sessions::TableContextRuntimeFilter;
+ use crate::sessions::TableContextSettings;
+-use crate::sessions::TableContextTableAccess;
+ use crate::stream::PullingExecutorStream;
+ 
+ // The whole recursive cte as source.
+@@ -97,7 +87,7 @@ impl TransformRecursiveCteSource {
+     ) -> Result<ProcessorPtr> {
+         let mut union_plan = union_plan;
+ 
+-        // Recursive CTE uses internal MEMORY tables addressed by name in the current database.
++        // Recursive CTE uses query-private MEMORY tables addressed by name in the query context.
+         // Use a stable per-query/per-plan prefix so duplicated recursive sources produced by
+         // decorrelation can reuse the same internal tables and cached outputs.
+         let rcte_prefix = make_rcte_prefix(&ctx, &union_plan)?;
+@@ -190,17 +180,9 @@ impl TransformRecursiveCteSource {
+         let mut cte_scan_tables = vec![];
+         let plan = if recursive_step == 0 {
+             // Find all cte scan in the union right child plan, then create memory table for them.
+-            create_memory_table_for_cte_scan(&ctx, &union_plan.right).await?;
+-            // Cache cte scan tables, avoid to get them from catalog every time.
++            create_memory_table_for_cte_scan(&ctx, &union_plan.right)?;
+             for table_name in union_plan.cte_scan_names.iter() {
+-                let table = ctx
+-                    .get_table(
+-                        &ctx.get_current_catalog(),
+-                        &ctx.get_current_database(),
+-                        table_name,
+-                    )
+-                    .await?;
+-                cte_scan_tables.push(table);
++                cte_scan_tables.push(ctx.get_recursive_cte_table(table_name)?);
              }
-             Plan::CopyIntoTable(plan) => {
-                 self.validate_stage_access(&plan.stage_table_info.stage_info, UserPrivilegeType::Read).await?;
--                self.validate_table_access(plan.catalog_info.catalog_name(), &plan.database_name, &plan.table_name, UserPrivilegeType::Insert, false, false).await?;
-+                // INSERT OVERWRITE from a stage or a stage attachment is bound to CopyIntoTable instead of Insert.
-+                let target_table_privileges = if plan.write_mode.is_overwrite() {
-+                    vec![UserPrivilegeType::Insert, UserPrivilegeType::Delete]
-+                } else {
-+                    vec![UserPrivilegeType::Insert]
-+                };
-+                for privilege in target_table_privileges {
-+                    self.validate_table_access(plan.catalog_info.catalog_name(), &plan.database_name, &plan.table_name, privilege, false, false).await?;
-+                }
-                 if plan.enable_schema_evolution && plan.query.is_none() && !plan.no_file_to_copy {
-                     self.validate_table_access(
-                         plan.catalog_info.catalog_name(),
-```
-
-**File**: `tests/suites/0_stateless/18_rbac/18_0007_privilege_access.result` (modified, +4/-0)
-```diff
-@@ -10,6 +10,10 @@ Error: APIError: QueryFailed: [1063]Permission denied: privilege [Insert] is req
- 1
- 2
- Error: APIError: QueryFailed: [1063]Permission denied: privilege [Delete] is required on 'default'.'default'.'t20_0012' for user 'test-user'@'%' with roles [public,test-role1,test-role2]
-+Error: APIError: QueryFailed: [1063]Permission denied: privilege [Delete] is required on 'default'.'default'.'t20_0012' for user 'test-user'@'%' with roles [public,test-role1,test-role2]
-+Error: APIError: QueryFailed: [1063]Permission denied: privilege [Insert] is required on 'default'.'db01'.'t20_0012_other' for user 'test-user'@'%' with roles [public,test-role1,test-role2]
-+Error: APIError: QueryFailed: [1063]Permission denied: privilege [Insert] is required on 'default'.'db01'.'t20_0012_other' for user 'test-user'@'%' with roles [public,test-role1,test-role2]
-+Error: APIError: QueryFailed: [1063]Permission denied: privilege [Delete] is required on 'default'.'default'.'t20_0012' for user 'test-user'@'%' with roles [public,test-role1,test-role2]
- 1
- 2
- test -- update
-```
-
-**File**: `tests/suites/0_stateless/18_rbac/18_0007_privilege_access.sh` (modified, +8/-0)
-```diff
-@@ -67,6 +67,14 @@ select * from t20_0012 order by c;
+             union_plan.left.clone()
+         } else {
+@@ -418,18 +400,11 @@ impl TransformRecursiveCteSource {
+     }
  
- ## insert overwrite, but no delete privilege - expect error
- echo "insert overwrite t20_0012 values(3),(4)" | $TEST_USER_CONNECT
-+## same when the source is a stage, which is planned as copy into table
-+echo "insert overwrite t20_0012 from @~/t20_0012_overwrite/ file_format = (type = csv)" | $TEST_USER_CONNECT
+     async fn try_prepare_cached_replay(&mut self) -> Result<bool> {
+-        create_memory_table_for_cte_scan(&self.ctx, &self.union_plan.right).await?;
++        create_memory_table_for_cte_scan(&self.ctx, &self.union_plan.right)?;
+         if self.cte_scan_tables.is_empty() {
+             for table_name in self.union_plan.cte_scan_names.iter() {
+-                let table = self
+-                    .ctx
+-                    .get_table(
+-                        &self.ctx.get_current_catalog(),
+-                        &self.ctx.get_current_database(),
+-                        table_name,
+-                    )
+-                    .await?;
+-                self.cte_scan_tables.push(table);
++                self.cte_scan_tables
++                    .push(self.ctx.get_recursive_cte_table(table_name)?);
+             }
+         }
+ 
+@@ -578,23 +553,9 @@ impl TransformRecursiveCteSource {
+     }
+ }
+ 
+-async fn create_memory_table_for_cte_scan(
+-    ctx: &Arc<QueryContext>,
+-    plan: &PhysicalPlan,
+-) -> Result<()> {
++fn create_memory_table_for_cte_scan(ctx: &Arc<QueryContext>, plan: &PhysicalPlan) -> Result<()> {
+     struct CollectMemoryTable {
+         ctx: Arc<QueryContext>,
+-        plans: Vec<CreateTablePlan>,
+-    }
+-
+-    impl CollectMemoryTable {
+-        pub fn create(ctx: Arc<QueryContex
+```
+
+**File**: `src/query/service/src/sessions/query_ctx.rs` (modified, +51/-16)
+```diff
+@@ -101,6 +101,7 @@ use databend_common_expression::TableDataType;
+ #[cfg(feature = "storage-stage")]
+ use databend_common_expression::TableField;
+ use databend_common_expression::TableSchema;
++use databend_common_expression::TableSchemaRef;
+ use databend_common_io::prelude::InputFormatSettings;
+ use databend_common_io::prelude::OutputFormatSettings;
+ use databend_common_license::license::Feature;
+@@ -118,7 +119,9 @@ use databend_common_meta_app::principal::UserPrivilegeType;
+ use databend_common_meta_app::schema::CatalogType;
+ use databend_common_meta_app::schema::DropTableByIdReq;
+ use databend_common_meta_app::schema::GetTableCopiedFileReq;
++use databend_common_meta_app::schema::TableIdent;
+ use databend_common_meta_app::schema::TableInfo;
++use databend_common_meta_app::schema::TableMeta;
+ use databend_common_meta_app::tenant::Tenant;
+ use databend_common_metrics::storage::*;
+ use databend_common_pipeline::core::LockGuard;
+@@ -131,6 +134,7 @@ use databend_common_storage::FileStatus;
+ use databend_common_storage::StageFileInfo;
+ use databend_common_storage::StageFilesInfo;
+ use databend_common_storage::StorageMetrics;
++use databend_common_storages_basic::RecursiveCteMemoryTable;
+ use databend_common_storages_basic::ResultScan;
+ use databend_common_storages_fuse::FuseTable;
+ use databend_common_storages_iceberg::IcebergTable;
+@@ -146,15 +150,12 @@ use databend_query_storage_stage_support::ArrowIpcMode;
+ use databend_query_storage_stage_support::StageTable;
+ #[cfg(feature = "storage-stage")]
+ use databend_query_storage_stage_support::infer_arrow_schema_from_file;
+-use databend_storages_common_blocks::memory::IN_MEMORY_R_CTE_DATA;
+-use databend_storages_common_blocks::memory::InMemoryDataKey;
+ use databend_storages_common_session::SessionState;
+ use databend_storages_common_session::TxnManagerRef;
+ use databend_storages_common_session::drop_table_by_id;
+ use databend_storages_common_table_meta::meta::SnapshotTimestampValidationContext;
+ use databend_storages_common_table_meta::meta::TableMetaTimestamps;
+ use databend_storages_common_table_meta::meta::TableSnapshot;
+-use databend_storages_common_table_meta::table::OPT_KEY_RECURSIVE_CTE;
+ use databend_storages_common_table_meta::table::OPT_KEY_TEMP_PREFIX;
+ use log::debug;
+ use log::info;
+@@ -265,7 +266,6 @@ impl QueryContext {
+                 .cloned()
+                 .unwrap_or_default();
+             let table_id = table.get_table_info().ident.table_id;
+-            let is_recursive_cte = table.options().contains_key(OPT_KEY_RECURSIVE_CTE);
+             let drop_table_req = DropTableByIdReq {
+                 if_exists: true,
+                 tenant: tenant.clone(),
+@@ -289,18 +289,6 @@ impl QueryContext {
+                 let mut txn_mgr = txn_mgr_ref.lock();
+                 txn_mgr.clear_temp_table_by_id(table_id);
+             }
+-
+-            if is_recursive_cte {
+-                let key = InMemoryDataKey {
+-                    temp_prefix: if temp_prefix.is_empty() {
+-                        None
+-                    } else {
+-                        Some(temp_prefix.clone())
+-                    },
+-                    table_id,
+-                };
+-                IN_MEMORY_R_CTE_DATA.write().remove(&key);
+-            }
+         }
+         Ok(())
+     }
+@@ -315,6 +303,53 @@ impl QueryContext {
+             .clone()
+     }
+ 
++    /// Returns the working table of a recursive CTE scan, creating an empty one on first use.
++    ///
++    /// The table lives only in this query, so it is reachable by its internal name only
++    /// from this query's contexts.
++    pub fn get_or_create_recursive_cte_table(
++        &self,
++        table_name: &str,
++        schema: TableSchemaRef,
++    ) -> Result<Arc<dyn Table>> {
++        let mut tables = self.shared.recursive_cte_tables.write();
++        if let Some(table) = tables.get(table_name) {
++            return Ok(table.clone());
++        }
 +
-+## multi-table insert checks every target, including INSERT ALL without WHEN - expect errors
-+run_root_sql "create table db01.t20_0012_other(c int not null);"
-+echo "insert all into db01.t20_0012_other select 5" | $TEST_USER_CONNECT
-+echo "insert all into t20_0012 into db01.t20_0012_other select 5" | $TEST_USER_CONNECT
-+echo "insert overwrite all into t20_0012 select 5" | $TEST_USER_CONNECT
++        let table_info = TableInfo {
++            ident: TableIdent::new(tables.len() as u64, 0),
++            desc: format!("'{table_name}'"),
++            name: table_name.to_string(),
++            meta: TableMeta {
++                schema,
++                engine: "MEMORY".to_string(),
++                ..Default::default()
++            },
++            ..Default::default()
++        };
++        let table: Arc<dyn Table> = RecursiveCteMemoryTable::try_create(table_info)?.into();
++        tables.insert(table_name.to_string(), table.clone());
++        Ok(table)
++    }
++
++    pub fn get_recursive_cte_table(&self, table_name: &str) -> Result<Arc<dyn Table>> {
++        self.shared
++            .recursive_cte_tables
++            .read()
++            .get(table_name)
++            .cloned()
++            .ok_or_else(|| {
++                ErrorCode::Internal(format!(
++                    "recursive CTE working table {table_name} does not exist"
++                ))
++            })
++    }
++
++    pub fn clear_recursive_cte_tables(&self) {
++        self.shared.recursive_cte_tables.wri
+```
+
+**File**: `src/query/service/src/sessions/query_ctx/table.rs` (modified, +0/-25)
+```diff
+@@ -216,31 +216,6 @@ impl TableContextCte for QueryContext {
+         self.m_cte_temp_table.write().clear();
+         Ok(())
+     }
+-
+-    fn add_recursive_cte_temp_table(
+-        &self,
+-        catalog_name: &str,
+-        database_name: &str,
+-        table_name: &str,
+-    ) {
+-        let entry = (
+-            catalog_name.to_string(),
+-            database_name.to_string(),
+-            table_name.to_string(),
+-        );
+-        let mut tables = self.shared.recursive_cte_temp_tables.write();
+-        if !tables.contains(&entry) {
+-            tables.push(entry);
+-        }
+-    }
+-
+-    async fn drop_recursive_cte_temp_table(&self) -> Result<()> {
+-        let recursive_cte_temp_tables = self.shared.recursive_cte_temp_tables.read().clone();
+-        self.drop_registered_cte_temp_tables(&recursive_cte_temp_tables)
+-            .await?;
+-        self.shared.recursive_cte_temp_tables.write().clear();
+-        Ok(())
+-    }
+ }
  
- ## verify
- echo "select * from t20_0012 order by c" | $TEST_USER_CONNECT
+ #[async_trait::async_trait]
+```
+
+**File**: `src/query/service/src/sessions/query_ctx_shared.rs` (modified, +6/-6)
+```diff
+@@ -224,11 +224,11 @@ pub struct QueryContextShared {
+     /// Materialized CTEs read inside a recursive CTE, whose consumers are built only when
+     /// the recursive steps run.
+     pub(super) deferred_materialized_cte_consumers: Arc<Mutex<HashSet<String>>>,
+-    // Temp tables created for recursive CTE cleanup.
+-    // This must be shared across QueryContext instances created from the same query,
+-    // otherwise cleanup hooks running on the parent context cannot see registrations
+-    // performed inside child contexts.
+-    pub(super) recursive_cte_temp_tables: Arc<RwLock<Vec<(String, String, String)>>>,
++    // Recursive CTE working tables, keyed by their per-query internal name.
++    // They are private to this query: never registered in a catalog, so no other query
++    // can resolve, rename or swap them. This must be shared across QueryContext instances
++    // created from the same query, so every recursive source and scan sees the same tables.
++    pub(super) recursive_cte_tables: Arc<RwLock<HashMap<String, Arc<dyn Table>>>>,
+     pub(super) logical_recursive_cte_runtime_ids: Arc<RwLock<HashMap<u32, String>>>,
+ 
+     /// Cached full visibility checker (ignore_ownership=false, Object::All).
+@@ -337,7 +337,7 @@ impl QueryContextShared {
+             nodes_perf_counters: Arc::new(Mutex::new(HashMap::new())),
+             materialized_cte_receivers: Arc::new(Mutex::new(HashMap::new())),
+             deferred_materialized_cte_consumers: Arc::new(Mutex::new(HashSet::new())),
+-            recursive_cte_temp_tables: Arc::new(RwLock::new(Vec::new())),
++            recursive_cte_tables: Arc::new(RwLock::new(HashMap::new())),
+             logical_recursive_cte_runtime_ids: Arc::new(RwLock::new(HashMap::new())),
+             visibility_checker_cache: Default::default(),
+             sequence_visibility_checker_cache: Default::default(),
+```
+
+**File**: `src/query/service/tests/it/sql/exec/get_table_bind_test.rs` (modified, +0/-13)
+```diff
+@@ -749,19 +749,6 @@ impl TableContextCte for CtxDelegation {
+     async fn drop_m_cte_temp_table(&self) -> Result<()> {
+         todo!()
+     }
+-
+-    fn add_recursive_cte_temp_table(
+-        &self,
+-        _catalog_name: &str,
+-        _database_name: &str,
+-        _table_name: &str,
+-    ) {
+-        todo!()
+-    }
+-
+-    async fn drop_recursive_cte_temp_table(&self) -> Result<()> {
+-        todo!()
+-    }
+ }
+ 
+ impl TableContextQueryIdentity for CtxDelegation {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21371** (2026-12-08): chore(query): remove unused /v1/cluster/list admin API (@youngsofun)
-- **PR #21370** (2026-12-08): fix(query): check setting scope in session-level UNSET (@TCeason)
-- **PR #21364** (2026-12-08): fix(query): check target privileges for stage INSERT OVERWRITE and INSERT ALL (@TCeason)
-- **PR #21352** (2026-12-08): docs: require real object storage when agents run databend-query (@bohutang)
-- **PR #21349** (2026-12-08): feat(query): return SQLSTATE in HTTP errors (@youngsofun)
-- **PR #21345** (closed): feat(query): speed up convert_timezone, contains Bloom/Range pruning, and LIMIT early-stop (@bohutang)
+- **PR #21425** (2026-12-11): feat(query): avoid scanning unused source columns in MERGE INTO (@SkyFan2002)
+- **PR #21423** (2026-12-11): feat(storage): plan legacy segments in parallel for REFRESH VIRTUAL COLUMN (@bohutang)
+- **PR #21421** (2026-12-11): feat(query): enable condition cache and user/setting/cluster_node meta-service caches by default (@sundy-li)
+- **PR #21420** (2026-12-10): feat(query): accept numeric settings from QUERY_SETTINGS_* env (@zhang2014)
+- **PR #21418** (2026-12-10): fix(query): number stream rows by their offsets in the block (@KKould)
+- **PR #21417** (2026-12-10): ci: cache Python tool cache in S3 to avoid setup-python 429 (@bohutang)
 
 ---
 
@@ -1687,41 +2072,63 @@ is unchanged.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): check setting scope in session-level UNSET
+## X. query): fix stack overflow and hang on Iceberg delete files
 
 **RULE**:
-When implementing operations in `src/query/service/src/interpreters/interpreter_unset.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/storages/parquet/src/parquet_reader/reader/row_group_reader.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8ed3e12a`: query): check setting scope in session-level UNSET. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fec39e93`: query): fix stack overflow and hang on Iceberg delete files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/service/src/interpreters/interpreter_unset.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/storages/parquet/src/parquet_reader/reader/row_group_reader.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            for var in plan.vars.iter() {
-                let key = var.to_ascii_lowercase();
-                // Unknown settings only get a warning below.
-                if settings.has_setting(&key)? {
-                    DefaultSettings::check_setting_scope(&key, SettingScope::Session)?;
-                }
+use arrow_array::RecordBatch;
+use databend_common_expression::Column;
+use databend_common_expression::types::StringType;
+use databend_common_functions::local::LocalFunction;
+    projection: Some(Projection::Columns(vec![0, 1])),
+            let data_file_path = part.location.as_str();
+                            Self::load_position_deletes(self.ctx.clone(), op, path, data_file_path)
+                                .await?;
+            let mut equality_predicates = Vec::new();
+                        equality_predicates.push(predicate);
+            let equality_expr = balanced_bool_tree(equality_predicates, local_fn!("and"))?
+                .unwrap_or_else(true_expr);
+            prewhere_columns.dedup();
+            let num_rows = parquet_meta
+                .row_groups()
+                .iter()
+                .map(|row_group| row_group.num_rows() as u64)
+                .sum();
+            let row_selection = Self::build_deletes_row_selection(num_rows, positional_deletes);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use databend_common_settings::is_rbac_upgrade_setting;
-            for var in plan.vars.iter().filter(|var| is_rbac_upgrade_setting(var)) {
-                DefaultSettings::check_setting_scope(
-                    &var.to_ascii_lowercase(),
-                    SettingScope::Session,
-                )?;
+use arrow_array::ArrayRef;
+use arrow_schema::FieldRef;
+use databend_common_expression::Value;
+use parquet::file::metadata::RowGroupMetaData;
+    projection: Some(Projection::Columns(vec![1])),
+                            Self::load_position_deletes(self.ctx.clone(), op, path).await?;
+            let mut equality_expr = Expr::Constant(Constant {
+                span: None,
+                scalar: Scalar::Boolean(true),
+                data_type: DataType::Boolean,
+            });
+                        equality_expr = local_fn!("and").call(vec![equality_expr, predicate])?;
+            positional_deletes.sort();
+            let row_selection =
+                Self::build_deletes_row_selection(parquet_meta.row_groups(), positional_deletes)?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8ed3e12a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fec39e93` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

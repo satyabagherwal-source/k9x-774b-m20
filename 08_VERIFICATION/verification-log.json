@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-5UW8",
-    "timestamp": "2026-12-09T03:46:05.096Z",
-    "repository": "xevrion/hatchzip",
-    "learningId": "learn-github-xevrion-hatchzip",
-    "contentHash": "92ebd003057c51440cfa11684a8ec0a28db4e0c6acd8fc9c8aaa0d8329bc820b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-5YLK",
-    "timestamp": "2026-12-09T03:46:09.896Z",
-    "repository": "Saffsanity/sill",
-    "learningId": "learn-github-saffsanity-sill",
-    "contentHash": "56a2fb55aedfa36655180406a028f2dfef42eccf0c4a5522be9fa3a86558d55a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-LS7S",
-    "timestamp": "2026-12-09T03:58:28.120Z",
-    "repository": "Abiray/MiniMax-H3-Image-GGUF",
-    "learningId": "learn-huggingface-abiray-minimax-h3-image-gguf",
-    "contentHash": "d2e929b282dc0486a6eef2da7f1bb01dd76d52206c550b0fd6da4985699fafac",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-LUFG",
-    "timestamp": "2026-12-09T03:58:30.988Z",
-    "repository": "apache/maka",
-    "learningId": "learn-github-apache-maka",
-    "contentHash": "d9c49403040e57e4e0fb2b8d1188dbc76695f7de0062bf8faa41736b7b6b690d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-LYBY",
     "timestamp": "2026-12-09T03:58:36.046Z",
     "repository": "gauthierpiarrette/highball",
@@ -7492,6 +7432,66 @@
     "contentHash": "36a7f632f1e08d548252b0bc690af538d58083610ed3bb001508570f4d3dd742",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-ZSXY",
+    "timestamp": "2026-12-11T02:48:43.846Z",
+    "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
+    "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
+    "contentHash": "8287d75a6d0a2e5148604fb27be5eda040cdd514f7c57c6b8217386b4c876aa8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-ZTLI",
+    "timestamp": "2026-12-11T02:48:44.694Z",
+    "repository": "sharkdp/bat",
+    "learningId": "learn-github-sharkdp-bat",
+    "contentHash": "50bfef223295987d368534bde54cdfa7f4937c09b860db3abe65dbecde53f5d5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-01J2",
+    "timestamp": "2026-12-11T02:48:54.974Z",
+    "repository": "rustls/rustls",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "d77bb604c4b36b260eae123a6021e4230e57fa89d1d2a19a10806ac6370a6a65",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-044M",
+    "timestamp": "2026-12-11T02:48:58.342Z",
+    "repository": "databendlabs/databend",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "2eb703d3ba4a2d6f600f34ad840186f1f73648abfbf59a6da488c85c8565b28a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

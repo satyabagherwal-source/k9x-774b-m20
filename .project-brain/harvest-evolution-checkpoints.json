@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T02:34:47.624Z",
+  "last_updated": "2026-12-11T02:49:09.136Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T12:56:50.826Z",
@@ -163,9 +163,9 @@
       "staged_for_review": 1
     },
     "rustls-rustls-learnings.md": {
-      "processed_at": "2026-12-08T16:32:38.605Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-11T02:49:05.213Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "nguyenphutrong-quotio-learnings.md": {
       "processed_at": "2026-11-27T11:34:28.744Z",
@@ -323,7 +323,7 @@
       "staged_for_review": 1
     },
     "sharkdp-bat-learnings.md": {
-      "processed_at": "2026-12-09T06:26:25.910Z",
+      "processed_at": "2026-12-11T02:49:02.692Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2468,7 +2468,7 @@
       "staged_for_review": 0
     },
     "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md": {
-      "processed_at": "2026-12-05T22:01:39.282Z",
+      "processed_at": "2026-12-11T02:49:04.346Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4718,7 +4718,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9612,
+  "total_dossiers_evaluated": 9615,
   "total_canonical_promoted": 867,
-  "total_staged_for_review": 7164
+  "total_staged_for_review": 7166
 }

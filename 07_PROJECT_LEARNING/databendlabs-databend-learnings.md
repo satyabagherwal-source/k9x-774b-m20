@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source**: github ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
-> **Source Version**: `c7a07f47`  
+> **Source Version**: `f794d84c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T15:29:29.853Z  
+> **Timestamp**: 2026-12-11T02:48:56.504Z  
 > **Learning ID**: `learn-github-databendlabs-databend`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T15:29:29.848Z  
+> **Harvest Timestamp**: 2026-12-11T02:48:56.497Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9523 stars
+- **Stars / Engagement**: 9522 stars
 
 ---
 
@@ -1078,11 +1078,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21397** (2026-12-09): **fix(query): prevent sync pipeline chains from starving async tasks and remote merge exchange**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Fixes distributed `MERGE INTO` / mutation coordinator starvation where saturated local `Event::Sync` workers starved remote `Exchange(Merge)` receivers (`ExchangeSourceReader`) and caused remote worker nodes' CoW throughput to collapse by ~65× until the coordinator finished its local blocks.  ### Root Cause  During a multi-node `MERGE INTO` with heavy local block rewrites (`TransformMatchedBlockMutation` occupying all `max_threads` executor threads):  1. **`TableMutationAggregator` bounced every `MutationLogs` block through `Event::Async`**: `TableMutationAggregator::transform` performs only in-memory map/vector accumulation (zero `.await` calls; only `on_finish` writes segments asynchronously), yet `AsyncAccumulatingTransformer` spawned an async task per block. With all `max_threads` threads busy in long sync block rewrites, the single aggregator could only be re-scheduled once per thread completion, throttling cluster-wide log consumption well below the 4-node production rate. 2. **Local vs remote port ratio skew before `Exchange(Merge)`**: `add_matched_mutation_workers` left `worker_width` local matched ports exposed into `via_exchange_source` alongside 1 `ExchangeSourceReader` port per remote node, causing FIFO `ResizeProcessor` backpressure to serve local vs remote blocks at `worker_width : 1` whenever the downstream aggregator fell behind. 3. **Long `Event::Sync
+- **Issue #21425** (2026-12-11): **feat(query): avoid scanning unused source columns in MERGE INTO**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - fixes: #21304  `MERGE INTO` previously inserted every column of `source_context` (and every column of `bind_context` on the `!is_lazy_table` path) into `Mutation::required_columns`, forcing source scans, joins, hash tables, and distributed shuffles to read and carry unused source columns.  - Remove unconditional insertion of all `source_context` columns in `MutationExpression::Merge::bind_input` (`mutation_expression.rs`). - On the `!is_lazy_table` path (excluding `NotMatchedOnly`), require only `target_context.column_set()` instead of the full joined `bind_context`. - Add `Mutation::refresh_merge_required_columns` (`plans/mutation.rs`) and call it after `rewrite_udf` in `Binder::bind_mutation` (`bind.rs`) and after empty-target clause simplification in `prepare_empty_input` (`optimizer/mutation.rs`). It preserves target table columns already required (keeping target `RowFetch` lazy) and adds only non-target columns referenced by `matched_evaluators` plus all columns referenced by `unmatched_evaluators`. Join-only source columns continue to be derived by `Join` for its children and are dropped from join output when unused above the join.  | `MERGE INTO` case | `main` | This PR | |---|---|---| | Unused source columns (`RowFetch` on/off, probe/build) | Scanned and carried through `HashJoin` / `RowFetch` | Pruned from `TableScan`, `HashJoin`, and `RowFetch` | | Source 
 
-- **Issue #21394** (2026-12-09): **feat(query): resolve settings as query > session > config > global**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Settings now resolve as query > session > config > global > default.  Before, the last write won: `load_changes` and `SET GLOBAL` inserted global values over session and config values that were already set. Now a value only replaces one of the same or a lower level.  - Query level: unchanged, `QueryContext::get_settings` already puts query values in front of session values. - Config covers `[query.settings]` and the explicit fields `parquet_fast_read_bytes`, `max_storage_io_requests`, `databend_enterprise_license`. - Exception: `enterprise_license` keeps global > config, so a tenant can still replace the license in the config file. - `UNSET x` removes only the session value, `UNSET GLOBAL x` only the global value. Both then reload config and global values and report the value now in effect.  | Same session | main | this PR | | --- | --- | --- | | `SET x=1; SET GLOBAL x=2;` | x = 2 | x = 1 (SESSION) | | `SET x=1; UNSET GLOBAL x;` | x = default | x = 1 (SESSION) | | config `x=3`, `SET GLOBAL x=2` | x = 2 | x = 3 | | `UNSET x` on one session | reloads globals over other session values in that `Settings` | only touches x |  Breaking: `SET GLOBAL` no longer changes a setting the current session has set, or one the node config sets (except `enterprise_license`). To apply a global value to the current session, `UNSET x` first; to let it apply on a node, remove the key from t
+- **Issue #21423** (2026-12-11): **feat(storage): plan legacy segments in parallel for REFRESH VIRTUAL COLUMN**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  The first `REFRESH VIRTUAL COLUMN` on a table written before `enable_virtual_column` samples 8 blocks per segment to build that segment's layout. `plan_refresh_virtual_column` awaited this one segment at a time, so decoding the samples and computing JSON path statistics ran on one core of the coordinator while every other node waited.  On a production table with 451 legacy segments (445K blocks) on an 8-node XLarge warehouse, planning took 762 s. During that time the coordinator pod used ~1.1 cores and the other 7 pods used 0; the parallel build that followed ran all 8 pods at ~13.5 cores.  ``` main:  seg0 [read+sample+layout] -> seg1 [...] -> seg2 [...] -> ...       (1 core) PR:    seg0..seg15 planned concurrently on a planning runtime        -> outcomes folded in snapshot order (LIMIT / selection decided here) ```  - Segment metadata is read ahead in snapshot order (`max_threads` at a time, or `LIMIT / 8` as on `main`) and kept compact; each segment's block metas are expanded only when it is decided, in order: skipped, stopped at (it does not fit in what is left of LIMIT, or the selected block's segment is done), or sampled. Only sampled segments read blocks. - A full refresh samples `max_threads` segments at once on a planning runtime shared by all refreshes (one pool, sized to the CPUs; nothing is started or shut down per refresh). `LIMIT` and a `bl
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1099,1841 +1099,946 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4b0ec6aa` (2026-12-09)
-**Commit Message**: fix(query): check row counts and row ids in row fetch and parquet reads (#21363)
+### Incident Patch 1: `fec39e93` (2026-12-10)
+**Commit Message**: fix(query): fix stack overflow and hang on Iceberg delete files (#21399)
 
-* fix(query): check row counts and row ids in row fetch and parquet reads
+* fix(query): fix stack overflow and hang on Iceberg delete files
 
-* fix(query): handle empty selections and TopK row counts in parquet read policies
+Equality deletes chained one `and` per delete row, so a large delete file
+built an expression deep enough to overflow the stack. Combine the
+predicates as balanced trees instead.
 
-- read_all returns an empty block when the row selection keeps no rows, so the
-  row group is skipped instead of failing.
-- PredicateAndTopkPolicy slices the prefetched block by the row count left
-  after TopK.
-- Add tests for PredicateAndTopkPolicy and for NoPrefetchPolicy with a filter.
+The position delete row selection looped forever on repeated positions,
+which several delete files of a data file may hold. Sort and dedup the
+positions and build the selection in one pass. This also fixes the base
+row of the next row groups, which was not advanced when a row group had
+no delete.
 
-* fix(query): resolve scan and row fetch columns by column id
+Also read `file_path` of position delete files and keep only the
+positions of the data file being read, match an equality delete row on
+all its equality columns instead of on any of them, and match NULL
+delete values with `IS NULL`.
 
-A table column whose name matches a stream column or an internal column made
-the scan, the mutation source and RowFetch resolve the name to the wrong
-column. Check the column id of the resolved field, reject scans where two bound
-columns share a name, and check the types of the fetched columns against the
-bound columns when building RowFetch.
+* fix(query): coalesce deleted row ranges and test composite equality deletes
 
-Stream columns are no longer lazy columns: the row fetcher reads the table
-schema, which does not have them.
+Extend the previous skip while building the position delete selection,
+so that a range of deleted rows takes one selector instead of one per
+row before RowSelection::from merges them.
 
-Also return an error for a row id pointing to a block without rows.
+Add an Iceberg fixture with an equality delete file on two columns with
+NULL value
 
-* fix(query): check column types when resolving table columns by name
-
-A table c
-
-**File**: `AGENTS.md` (modified, +1/-0)
+**File**: `src/query/storages/parquet/src/parquet_reader/reader/row_group_reader.rs` (modified, +506/-158)
 ```diff
-@@ -2,6 +2,7 @@
+@@ -15,14 +15,14 @@
+ use std::sync::Arc;
+ use std::sync::LazyLock;
  
- - Maintainer explicit guidance overrides docs and repository practice.
- - A clean full workspace build takes ~20 minutes; run targeted `cargo check -p <crate>` / `cargo test -p <crate>` and `make lint-fast` first (avoid full workspace `make lint` during iteration).
-+- Cover behavior that SQL can reach with sqllogictests (`tests/sqllogictests/suites/`), not unit tests. Do not add unit tests that create tables, commit snapshots, or run whole SQL statements to check what a logic test can check. Write a unit test only when it checks one unit in isolation, such as a function, a decoder, or a state that SQL cannot produce (for example corrupted metadata).
- - Whenever you start databend-query yourself on a dev host or sandbox (performance verification, A/B benchmarks, manual checks, reproductions), use real object storage: `[storage] type = "s3"`. Never use local FS (`type = "fs"`, the default in `scripts/ci/deploy/config/*.toml`); local-FS numbers hide object-storage latency and do not count as validation. If the host provides an S3 bucket (e.g. sandbox storage preconfigured in `~/.aws/config`), set `bucket` / `root` / `region` and leave keys unset; if no object storage is available, ask the user instead of falling back to local FS. State the storage backend in PR benchmark results.
- - Core `databend-meta` server code lives in the separate `databend-meta` repository (`src/meta/` holds types, protos, compat conversions, and tooling).
- - PRs follow [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) and [`AI_POLICY.md`](AI_POLICY.md); fetch existing PR bodies before editing and preserve untouched sections.
-```
-
-**File**: `src/query/service/src/interpreters/interpreter_copy_into_table.rs` (modified, +3/-0)
-```diff
-@@ -68,6 +68,7 @@ use crate::interpreters::HookOperator;
- use crate::interpreters::Interpreter;
- use crate::interpreters::SelectInterpreter;
- use crate::interpreters::common::build_update_stream_reqs;
-+use crate::interpreters::interpreter_table_create::is_valid_column;
- use crate::physical_plans::CopyIntoTable;
- use crate::physical_plans::CopyIntoTableSource;
- use crate::physical_plans::Exchange;
-@@ -422,6 +423,7 @@ impl CopyIntoTableInterpreter {
-                     let new_fields: Vec<_> = new_fields.into_iter().sorted().collect();
-                     for (_, f) in new_fields {
-                         let mut tf: TableField = (&f).try_into()?;
-+                        is_valid_column(tf.name())?;
-                         tf.data_type = tf.data_type.wrap_nullable();
-                         if let Some(exprs) = &mut stage_table_info.default_exprs {
-                             exprs.push(RemoteDefaultExpr::RemoteExpr(RemoteExpr::Constant {
-@@ -576,6 +578,7 @@ impl CopyIntoTableInterpreter {
-                 let new_fields = new_fields.into_iter().sorted_by(|a, b| a.0.cmp(&b.0));
-                 let new_fields_count = new_fields.len();
-                 for (_, mut field) in new_fields {
-+                    is_valid_column(field.name())?;
-                     field.data_type = field.data_type.wrap_nullable();
-                     if let Some(exprs) = &mut stage_table_info.default_exprs {
-                         exprs.push(RemoteDefaultExpr::RemoteExpr(RemoteExpr::Constant {
-```
-
-**File**: `src/query/service/src/physical_plans/physical_limit.rs` (modified, +2/-1)
-```diff
-@@ -260,7 +260,7 @@ impl PhysicalPlanBuilder {
-             }
- 
-             let mut has_inner_column = false;
--            let fetched_fields = lazy_columns
-+            let fetched_fields: Vec<DataField> = lazy_columns
-                 .iter()
-                 .map(|index| {
-                     let col = metadata.column(*index);
-@@ -292,6 +292,7 @@ impl PhysicalPlanBuilder {
-                 true,
-                 true,
-             );
-+            RowFetch::check_fetched_fields(&table_schema, &cols_to_fetch, &fetched_fields, false)?;
- 
-             let row_id_col_offset =
-                 row_id_col_offsets
-```
-
-**File**: `src/query/service/src/physical_plans/physical_mutation.rs` (modified, +10/-4)
-```diff
-@@ -649,7 +649,7 @@ impl PhysicalPlanBuilder {
-                 lazy_columns,
-                 *target_table_index,
-                 row_id_offset,
--            );
-+            )?;
-         }
- 
-         let output_schema = plan.output_schema()?;
-@@ -918,7 +918,7 @@ fn build_mutation_row_fetch(
-     lazy_columns: ColumnSet,
-     target_table_index: usize,
-     row_id_offset: usize,
--) -> PhysicalPlan {
-+) -> Result<PhysicalPlan> {
-     let metadata = metadata.read();
- 
-     let lazy_columns = lazy_columns
-@@ -958,8 +958,14 @@ fn build_mutation_row_fetch(
-         true,
-         true,
-     );
-+    RowFetch::check_fetched_fields(
-+        &table_schema,
-+        &cols_to_fetch,
-+        &fetched_fields,
-+        need_wrap_nullable,
-+    )?;
- 
--    PhysicalPlan::new(RowFetch {
-+    Ok(PhysicalPlan::new(RowFetch {
-         input: plan,
-         source: Box::new(source),
-         row_id_col_offset: row_id_offset,
-@@ -971,7 +977,7 @@ fn build_mutation_row_fetch(
-         enable_block_id_repartition: true,
-         stat_info: None,
-         meta: PhysicalPlanMeta::new("RowFetch"),
--    })
-+    }))
- }
- 
- #[allow(clippy::too_many_arguments)]
-```
-
-**File**: `src/query/service/src/physical_plans/physical_row_fetch.rs` (modified, +45/-0)
-```diff
-@@ -18,10 +18,13 @@ use std::sync::Arc;
- use databend_common_catalog::cache_policy::CachePolicy;
- use databend_common_catalog::plan::DataSourcePlan;
+-use arrow_array::ArrayRef;
+-use arrow_schema::FieldRef;
++use arrow_array::RecordBatch;
+ use databend_common_catalog::plan::PrewhereInfo;
  use databend_common_catalog::plan::Projection;
-+use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
- use databend_common_expression::DataField;
- use databend_common_expression::DataSchemaRef;
- use databend_common_expression::DataSchemaRefExt;
-+use databend_common_expression::TableSchema;
-+use databend_common_expression::types::DataType;
- use databend_common_pipeline::core::InputPort;
- use databend_common_pipeline::core::OutputPort;
- use databend_common_pipeline::core::Pipe;
-@@ -65,6 +68,48 @@ pub struct RowFetch {
-     pub stat_info: Option<PlanStatsInfo>,
- }
- 
-+impl RowFetch {
-+    /// Checks that the columns of `cols_to_fetch` match `fetched_fields` in number and types.
-+    ///
-+    /// The row fetcher reads `cols_to_fetch` from `table_schema` and appends them to the input
-+    /// block, while the output schema of [`RowFetch`] appends `fetched_fields`, whose types
-+    /// come from the bound columns.
-+    pub fn check_fetched_fields(
-+        table_schema: &TableSchema,
-+        cols_to_fetch: &Projection,
-+        fetched_fields: &[DataField],
-+        need_wrap_nullable: bool,
-+    ) -> Result<()> {
-+        let projected_schema = cols_to_fetch.project_schema(table_schema);
-+        let fetched_types = projected_schema.fields().iter().map(|field| {
-+            let data_type = DataType::from(field.data_type());
-+            match need_wrap_nullable {
-+                true => data_type.wrap_nullable(),
-+                false => data_type,
-+            }
-+        });
-+        if projected_schema.num_fields() != fetched_fields.len()
-+            || fetched_types
-+                .zip(fetched_fields)
-+                .any(|(data_type, field)| &data_type != field.data_type())
-+        {
-+            return Err(ErrorCode::TableSchemaMismatch(format!(
-+                "columns to fetch [{}] do not match the bound columns [{}]",
-+                projected_schema
-+                    .fields()
-+                    .iter()
-+                    .map(|field| format!("{} {}", field.name(), field.data_type()))
-+                    .join(", "),
-+                fetched_fields
-+                    .iter()
-+                    .map(|field| format!("{} {}", field.name(), field.data_type()))
-+                    .join(", "),
-+            )));
-+        }
-+        Ok(())
-+    }
-+}
-+
- #[typetag::serde]
- impl IPhysicalPlan for RowFetch {
-     fn as_any(&self) -> &dyn Any {
-```
-
-**File**: `src/query/sql/src/planner/binder/select.rs` (modified, +5/-2)
-```diff
-@@ -737,8 +737,11 @@ impl Binder {
-         let mut lazy_table_indexes = BTreeSet::new();
-         let mut supported_lazy_cols = ColumnSet::new();
-         for index in lazy_cols.iter() {
--            let table_index = match metadata.column(*index) {
--                ColumnEntry::BaseTableColumn(c) => c.table_index,
-+            let column = metadata.column(*index);
-+            let table_index = match column {
-+                // The row fetcher reads the columns of the table schema, and stream columns are
-+                // not part of it.
-+                ColumnEntry::BaseTableColumn(c) if !column.is_stream_column() => c.table_index,
-                 _ => continue,
-             };
-             let table = metadata.table(table_index).table();
-```
-
-**File**: `src/query/storages/common/table_meta/src/meta/v4/snapshot.rs` (modified, +60/-0)
-```diff
-@@ -22,7 +22,11 @@ use chrono::TimeDelta;
- use chrono::Utc;
+ use databend_common_catalog::plan::PushDownInfo;
+ use databend_common_catalog::table_context::TableContext;
  use databend_common_exception::ErrorCode;
  use databend_common_exception::Result;
-+use databend_common_expression::ColumnId;
- use databend_common_expression::TableSchema;
-+use databend_common_expression::is_internal_column;
-+use databend_common_expression::is_internal_column_id;
-+use databend_common_expression::is_stream_column_id;
- use databend_common_frozen_api::FrozenAPI;
- use databend_common_frozen_api::frozen_api;
- use databend_common_io::prelude::BinaryRead;
-@@ -342,6 +346,62 @@ impl TableSnapshot {
-         ensure_segments_unique(&self.segments)
-     }
- 
-+    /// Columns of a table are bound and projected by name, and read from blocks by column id,
-+    /// so a schema loaded from storage must not repeat a column name or a column id. Stream
-+    /// columns and internal columns are appended to the table schema and looked up by name,
-+    /// and told apart from table columns by their column ids, so a table column must not take
-+    /// their names or column ids. DDL applies the same rules to the columns it creates.
-+    pub fn ensure_schema_columns_valid(&self) -> Result<()> {
-+        let fields = self.schema.fields();
-+        let mut names = HashSet::with_capacity(fields.len());
-+        let mut column_ids = HashSet::with_capacity(fields.len());
-+        for field in fields {
-+            if !names.insert(field.name().as_str()) {
-+                return Err(
-+                    self.invalid_schema(format!("duplicate column name {:?}", field.name()))
-+                );
-+            }
-+            if is_internal_column(field.name()) {
-+                return Err(self.invalid_schema(format!("reserved column name {:?}", field.name())));
-+            }
-+            // A field takes the column ids from its own up to one per leaf column.
-+            let num_leaf_columns = field.data_type().num_leaf_columns();
-+            let first = field.column_id();
-+            let last = ColumnId::try_from(num_leaf_columns.saturating_sub(1))
-+                .ok()
-+                .and_then(|offset| first.checked_add(offset))
-+                .ok_or_else(|| {
-+                    self.invalid_schema(format!(
-+                        "column ids of column {:?} out of range",
-+                        field.name()
-+                    ))
-+                })?;
-+            for column_id in first..=last {
-+                if is_internal_column_id(column_id) || is_stream_column_id(column_id) {
-+                    return Err(self.invalid_schema(format!(
-+                        "reserved column id {column_id} in column {:?}",
-+                        field.name()
-+                    )));
-+                }
-+                // A tuple without fields has no leaf column, and does not take its column id.
-+                if num_leaf_columns > 0 && !column_ids.insert(column_id) {
-+                    return Err(self.invalid_schema(format!(
-+                        "duplicate column id {column_id} in column {:?}",
-+                        field.name()
-+                    )));
-+                }
-+            }
-+        }
-+        Ok(())
-+    }
-+
-+    fn invalid_schema(&self, reason: String) -> ErrorCode {
-+        ErrorCode::StorageOther(format!(
-+            "{reason} in the schema of table snapshot {}",
-+            self.snapshot_id
-+        ))
-+    }
-+
-     /// Cumulative logical change counters, or `None` when absent or invalidated.
-     ///
-     /// The returned totals are only meaningful relative to another snapshot from
-```
-
-**File**: `src/query/storages/common/table_meta/src/readers/snapshot_reader.rs` (modified, +117/-0)
-```diff
-@@ -51,6 +51,7 @@ impl VersionedReader<TableSnapshot> for SnapshotVersion {
-                 TableSnapshotV2::from(ts).into()
-             }
-         };
-+        r.ensure_schema_columns_valid()?;
-         Ok(r)
-     }
- }
-@@ -96,3 +97,119 @@ impl TableSnapshotAccessor for Option<Arc<TableSnapshot>> {
-             .and_then(|snapshot| snapshot.summary.additional_stats_meta.clone())
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use std::io::Cursor;
-+    use std::marker::PhantomData;
-+
-+    use chrono::TimeDelta;
-+    use databend_common_expression::ColumnId;
-+    use databend_common_expression::ORIGIN_VERSION_COLUMN_ID;
-+    use databend_common_expression::ROW_ID_COLUMN_ID;
-+    use databend_common_expression::TableDataType;
-+    use databend_common_expression::TableField;
-+    use databend_common_expression::types::NumberDataType;
-+
-+    use super::*;
-+    use crate::meta::TableMetaTimestamps;
-+
-+    fn encoded_snapshot(fields: Vec<TableField>) -> Vec<u8> {
-+        TableSnapshot::try_new(
-+            None,
-+            None,
-+            TableSchema {
-+                fields,
-+                metadata: Default::default(),
-+                next_column_id: 100,
-+            },
-+            Statistics::default(),
-+            vec![],
-+            None,
-+            None,
-+            TableMetaTimestamps::new(None, TimeDelta::hours(1)),
-+        )
-+        .unwrap()
-+        .to_bytes()
-+        .unwrap()
-+    }
-+
-+    fn field(name: &str, data_type: TableDataType, column_id: ColumnId) -> TableField {
-+        TableField::new_from_column_id(name, data_type, column_id)
-+    }
-+
-+    #[test]
-+    fn test_read_snapshot_with_invalid_columns() {
-+        let int = TableDataType::Number(NumberDataType::Int64);
-+        let tuple = TableDataType::Tuple {
-+            fields_name: vec!["x".to_string(), "y".to_string()],
-+            fields_type: vec![int.clone(), int.clone()],
-+        };
-+        let reader = SnapshotVersion::V4(PhantomData);
-+        let read = |fields| reader.read(Cursor::new(encoded_snapshot(fields)));
-+
-+        // The fields of the tuple take the column ids 1 and 2.
-+        let snapshot = read(vec![
-+            field("a", int.clone(), 0),
-+            field("t", tuple.clone(), 1),
-+            field("b", int.clone(), 3),
-+        ])
-+        .unwrap();
-+        assert_eq!(snapshot.schema.num_fields(), 3);
-+        // A tuple without fields has no leaf column, so the next column may take its column id.
-+        let empty_tuple = TableDataType::Tuple {
-+            fields_name: vec![],
-+            fields_type: vec![],
-+        };
-+        let snapshot = read(vec![
-+            field("a", int.clone(), 0),
-+            field("e", empty_tuple, 1),
-+            field("b", int.clone(), 1),
-+        ])
-+        .unwrap();
-+        assert_eq!(snapshot.schema.num_fields(), 3);
-+
-+        for (fields, reason) in [
-+            (
-+                vec![
-+                    field("a", int.clone(), 0),
-+                    field("b", int.clone(), 1),
-+                    field("a", int.clone(), 2),
-+                ],
-+                "duplicate column name \"a\"",
-+            ),
-+            (
-+                vec![field("a", int.clone(), 0), field("b", int.clone(), 0)],
-+                "duplicate column id 0",
-+            ),
-+            (
-+                vec![field("t", tuple.clone(), 0), field("b", int.clone(), 1)],
-+                "duplicate column id 1",
-+            ),
-+            // Names and column ids of stream columns and internal columns.
-+            (
-+                vec![
-+                    field("a", int.clone(), 0),
-+                    field("_origin_version", TableDataType::String, 1),
-+                ],
-+                "reserved column name \"_origin_version\"",
-+            ),
-+            (
-+                vec![field("a", int.clone(), ROW_ID_COLUMN_ID)],
-+                "reserved column id",
-+            ),
-+            (
-+                vec![field("t", tuple.clone(), ORIGIN_VERSION_COLUMN_ID - 1)],
-+                "reserved column id",
-+            ),
-+            // The column ids of the tuple would go past the largest column id.
-+            (
-+                vec![field("t", tuple, ColumnId::MAX)],
-+                "column ids of column \"t\" out of range",
-+            ),
-+        ] {
-+            let err = read(fields).unwrap_err();
-+            assert!(err.message().contains(reason), "{reason}: {err}");
-+        }
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `52ac0813` (2026-12-08)
-**Commit Message**: refactor(query): register typed scalar functions through one builder (#21342)
-
-* refactor(query): register typed scalar functions through one builder
-
-Write the vectorized dispatchers, the typed function builder and the register_* shorthands once over the argument tuple instead of once per arity, and keep a single nullable variant implementation. Nullable variants now compute their domain the same way for every registration path.
-
-* refactor(query): keep column_from_iter for 3 and 4 argument kernels
-
-Routing vectorize_3_arg and vectorize_4_arg through the builder dispatcher made a 3 argument Int64 kernel 2.2x slower: column_from_iter collects a number column in one pass, while the dispatcher pushes each row into a builder.
-
-* fix(query): declare fallible scalar functions as MayThrow
-
-A function whose domain is `Full` promises that it does not fail: its
-nullable variant then has no NULL where no argument is NULL, so range
-pruning folds `f(x) IS NULL` to FALSE and `f(x) IS NOT NULL` to TRUE
-without evaluating `f`. Functions such as `h3_to_geo` and `bitmap_count`
-declared `Full` while their kernel may fail, so a block was pruned or
-its filter skipped and the error was lost.
-
-Declare t
-
-**File**: `src/query/expression/src/constant_folder/fold_rules.rs` (modified, +31/-9)
-```diff
-@@ -350,6 +350,17 @@ impl FoldRules {
-             first_arg_type,
-             arg_domains,
-         );
-+        let monotonicity_domain = || {
-+            calculate_monotonicity_domain(
-+                func_ctx,
-+                return_type,
-+                first_arg_type?,
-+                arg_domains.first()?,
-+                generics,
-+                &function.signature.name,
-+                eval.as_ref(),
-+            )
-+        };
-         match (res, monotonic) {
-             // `is_monotonic` only holds for exactly one argument.
-             //
-@@ -360,21 +371,32 @@ impl FoldRules {
-             (
-                 FunctionDomain::MayThrow | FunctionDomain::MayThrowDomain(_) | FunctionDomain::Full,
-                 true,
--            ) => calculate_monotonicity_domain(
--                func_ctx,
--                return_type,
--                first_arg_type?,
--                arg_domains.first()?,
--                generics,
--                &function.signature.name,
--                eval.as_ref(),
--            ),
-+            ) => monotonicity_domain(),
-+            // A domain that knows only where the call is NULL, as the nullable variant of a call
-+            // that may return any value has, is refined as `Full` is.
-+            (FunctionDomain::Domain(domain), true)
-+                if Self::has_full_values(&domain, return_type) =>
-+            {
-+                monotonicity_domain().or(Some(domain))
-+            }
-             (FunctionDomain::MayThrow | FunctionDomain::MayThrowDomain(_), _) => None,
-             (FunctionDomain::Full, _) => Some(Domain::full(return_type)),
-             (FunctionDomain::Domain(domain), _) => Some(domain),
-         }
-     }
- 
-+    /// Whether `domain`, of a value of `data_type`, may take every value that is not NULL.
-+    fn has_full_values(domain: &Domain, data_type: &DataType) -> bool {
-+        let value = match domain {
-+            Domain::Nullable(NullableDomain {
-+                value: Some(value), ..
-+            }) => value.as_ref(),
-+            Domain::Nullable(NullableDomain { value: None, .. }) => return false,
-+            domain => domain,
-+        };
-+        *value == Domain::full(&data_type.remove_nullable())
-+    }
-+
-     /// Decides how constant conditions simplify an `if` call with `arg_count`
-     /// arguments. `constant_arg` returns the constant value of an argument, if any.
-     ///
-```
-
-**File**: `src/query/expression/src/function.rs` (modified, +63/-27)
-```diff
-@@ -1273,19 +1273,20 @@ mod tests {
-     use super::EvalContext;
-     use super::EvalErrors;
-     use super::FunctionContext;
-+    use super::FunctionID;
-+    use super::FunctionRegistry;
-     use super::ScalarFunction;
-     use crate::Constant;
-     use crate::Expr;
-     use crate::FromData;
-+    use crate::FunctionDomain;
-     use crate::Scalar;
--    use crate::combine_nullable_1_arg;
-     use crate::function::function_factory::PassthroughNullable;
--    use crate::passthrough_nullable_1_arg;
-     use crate::scalar_evaluator;
-     use crate::types::AnyType;
-     use crate::types::DataType;
-     use crate::types::Int64Type;
--    use crate::types::NullableType;
-+    use crate::types::NumberDataType;
-     use crate::types::NumberScalar;
-     use crate::utils::display::MAX_ERROR_ARG_CHARS;
-     use crate::utils::display::MAX_ERROR_MESSAGE_CHARS;
-@@ -1331,43 +1332,58 @@ mod tests {
-     /// rows of the caller.
-     #[test]
-     fn call_function_scopes_errors_to_the_rows_that_ran() {
--        let wrappers: [(&str, Box<dyn ScalarFunction>); 3] = [
-+        let mut registry = FunctionRegistry::empty();
-+        registry.register_passthrough_nullable_1_arg::<Int64Type, Int64Type, _>(
-+            "passthrough",
-+            |_, _| FunctionDomain::Full,
-+            |value, ctx| {
-+                ctx.set_all_error("error");
-+                value
-+            },
-+        );
-+        registry.register_combine_nullable_1_arg::<Int64Type, Int64Type, _, _>(
-+            "combine",
-+            |_, _| FunctionDomain::Full,
-+            |_, ctx| {
-+                ctx.set_all_error("error");
-+                Value::Scalar(Some(1))
-+            },
-+        );
-+        // The overload 1 of a function registered with its nullable variant is the variant.
-+        let nullable_variant = |name: &str| {
-+            registry
-+                .get(&FunctionID::Builtin {
-+                    name: name.to_string(),
-+                    id: 1,
-+                })
-+                .unwrap()
-+        };
-+        let passthrough = nullable_variant("passthrough");
-+        let combine = nullable_variant("combine");
-+        let wrappers: [(&str, &dyn ScalarFunction); 3] = [
-             (
-                 "PassthroughNullable",
--                Box::new(PassthroughNullable(
-+                &PassthroughNullable(
-                     |_: &[Value<AnyType>], ctx: &mut EvalContext| {
-                         ctx.set_all_error("error");
-                         Value::Scalar(Scalar::Number(NumberScalar::Int64(1)))
-                     },
--                )),
-+                    DataType::Number(NumberDataType::Int64),
-+                ),
-             ),
-             (
--                "passthrough_nullable_1_arg",
--                scalar_evaluator(|args, ctx| {
--                    let arg = args[0].try_downcast::<NullableType<Int64Type>>().unwrap();
--                    passthrough_nullable_1_arg::<Int64Type, Int64Type>(|value, ctx| {
--                        ctx.set_all_error("error");
--                        value
--                    })(arg, ctx)
--                    .upcast()
--                }),
-+                "register_passthrough_nullable_1_arg",
-+                passthrough.eval.as_scalar().unwrap().2.as_ref(),
-             ),
-             (
--                "combine_nullable_1_arg",
--                scalar_evaluator(|args, ctx| {
--                    let arg = args[0].try_downcast::<NullableType<Int64Type>>().unwrap();
--                    combine_nullable_1_arg::<Int64Type, Int64Type>(|_, ctx| {
--                        ctx.set_all_error("error");
--                        Value::Scalar(Some(1))
--                    })(arg, ctx)
--                    .upcast()
--                }),
-+                "register_combine_nullable_1_arg",
-+                combine.eval.as_scalar().unwrap().2.as_ref(),
-             ),
-         ];
-         let scalar = || Value::Scalar(Scalar::Number(NumberScalar::Int64(10)));
-         let column = || Value::Column(Int64Type::from_opt_data(vec![Some(1), None, Some(3)]));
-         let func_ctx = FunctionContext::default();
--        for (name, function) in &wrappers {
-+        for (name, function) in wrappers {
-             for (arg, not_null) in [(scalar(), [true; 3]), (column(), [true, false, true])] {
-                 for validity in [
-                     None,
-@@ -1376,7 +1392,7 @@ mod tests {
-                 ] {
-                     let mut ctx = context(&func_ctx, 3);
-                     ctx.validity = validity.clone();
--                    ctx.call_function(function.as_ref(), name, std::slice::from_ref(&arg));
-+                    ctx.call_function(function, name, std::slice::from_ref(&arg));
-                     let expected = (0..3)
-                         .map(|row| {
-                             not_null[row] && validity.as_ref().is_none_or(|v| v.get_bit(row))
-@@ -1388,14 +1404,34 @@ mod tests {
-             }
- 
-             let mut ctx = context(&func_ctx, 0);
--            ctx.call_functio
-```
-
-**File**: `src/query/expression/src/function/function_builder.rs` (modified, +284/-585)
-```diff
-@@ -25,23 +25,13 @@ use super::FunctionSignature;
- use super::NullableInput;
- use super::ScalarFunction;
- use super::ScalarFunctionDomain;
--use super::function_factory::PassthroughNullableDomain;
--use super::register_vectorize::PartialEvalPolicy;
--use super::register_vectorize::VectorizedFn1;
--use super::register_vectorize::VectorizedFn2;
--use super::register_vectorize::passthrough_nullable_1_arg;
--use super::register_vectorize::passthrough_nullable_2_arg;
--use super::register_vectorize::try_vectorize_with_builder_1_arg;
--use super::register_vectorize::vectorize_1_arg;
--use super::register_vectorize::vectorize_1_arg_with_policy;
--use super::register_vectorize::vectorize_2_arg;
--use super::register_vectorize::vectorize_2_arg_with_policy;
-+use super::register_vectorize::*;
- use crate::EvalContext;
- use crate::FunctionContext;
- use crate::FunctionDomain;
- use crate::Scalar;
--use crate::VectorizedFn0;
- use crate::function_stat::DeriveStat;
-+use crate::function_stat::ScalarFunctionStat;
- use crate::property::Domain;
- use crate::stat_distribution::ReturnStat;
- use crate::stat_distribution::StatBinaryArg;
-@@ -51,7 +41,6 @@ use crate::types::AccessType;
- use crate::types::AnyType;
- use crate::types::ArgType;
- use crate::types::DataType;
--use crate::types::NullableType;
- use crate::types::ReturnType;
- use crate::values::Value;
- 
-@@ -65,15 +54,37 @@ impl FunctionRegistry {
-     }
- }
- 
-+/// The overload that a typed function registers for its arguments nullable, see
-+/// [`NullableInput`].
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub enum NullableVariant {
-+    /// The overload returns NULL where an argument is NULL, see
-+    /// [`NullableInput::PassthroughVariant`].
-+    Passthrough,
-+    /// As `Passthrough`, for a function that returns a nullable result, see
-+    /// [`NullableInput::CombineVariant`].
-+    Combine,
-+}
-+
-+impl NullableVariant {
-+    /// How the overload whose nullable variant is the overload `variant` takes nullable
-+    /// arguments.
-+    fn input(self, variant: usize) -> NullableInput {
-+        match self {
-+            NullableVariant::Passthrough => NullableInput::PassthroughVariant { variant },
-+            NullableVariant::Combine => NullableInput::CombineVariant { variant },
-+        }
-+    }
-+}
-+
- pub struct FunctionBuilder<'a, const IS_FACTORY: bool> {
-     registry: &'a mut FunctionRegistry,
-     name: String,
-     property: Option<FunctionProperty>,
-     aliases: Vec<String>,
-     functions: Vec<Function>,
--    /// The positions in `functions` of the functions followed by their
--    /// passthrough nullable variant.
--    passthrough_pairs: Vec<usize>,
-+    /// The positions in `functions` of the functions followed by their nullable variant.
-+    nullable_pairs: Vec<(usize, NullableVariant)>,
-     factory: Option<FunctionFactory>,
- }
- 
-@@ -88,7 +99,7 @@ impl<'a, const IS_FACTORY: bool> FunctionBuilder<'a, IS_FACTORY> {
-             property: None,
-             aliases: Vec::new(),
-             functions: Vec::new(),
--            passthrough_pairs: Vec::new(),
-+            nullable_pairs: Vec::new(),
-             factory: None,
-         }
-     }
-@@ -114,12 +125,10 @@ impl<'a, const IS_FACTORY: bool> FunctionBuilder<'a, IS_FACTORY> {
-             registry.properties.insert(name.to_string(), property);
-         }
- 
--        if !aliases.is_empty() {
--            for alias in aliases {
--                let previous = registry.aliases.insert(alias, name.to_string());
--                if previous.is_some() {
--                    unreachable!();
--                }
-+        for alias in aliases {
-+            let previous = registry.aliases.insert(alias, name.to_string());
-+            if previous.is_some() {
-+                unreachable!();
-             }
-         }
-     }
-@@ -136,8 +145,8 @@ impl<'a> ScalarBuilder<'a> {
-             name,
-             property,
-             aliases,
--            mut functions,
--            passthrough_pairs,
-+            functions,
-+            nullable_pairs,
-             ..
-         } = self;
- 
-@@ -147,15 +156,14 @@ impl<'a> ScalarBuilder<'a> {
-         );
- 
-         let first = registry.next_function_id(&name);
--        for function in functions.drain(..) {
-+        for function in functions {
-             assert_eq!(function.signature.name, name);
-             registry.register_function(function);
-         }
--        for position in passthrough_pairs {
-+        // Ids follow the order of `functions`, and a nullable variant comes right after its base.
-+        for (position, nullable) in nullable_pairs {
-             let id = first + position;
--            registry.record_nullable_input(&name, id, NullableInput::PassthroughVariant {
--                variant: id + 1,
--            });
-+            registry.record_nullable_input(&name, id, nullable.input(id + 1));
-         }
- 
-         Self::register_common(registry, &name, property, aliases);
-@@ -216,9 +224,9 @@ pub trait ScalarFunctionCollect {
-     fn name(&self) -> &str;
-     fn collect(&mut self, fu
-```
-
-**File**: `src/query/expression/src/function/function_factory.rs` (modified, +63/-39)
-```diff
-@@ -13,11 +13,10 @@
- // limitations under the License.
- 
- use std::fmt::Debug;
--use std::ops::BitAnd;
- use std::sync::Arc;
- 
- use databend_common_column::bitmap::Bitmap;
--use databend_common_column::bitmap::MutableBitmap;
-+use smallvec::SmallVec;
- 
- use super::EvalContext;
- use super::Function;
-@@ -27,6 +26,8 @@ use super::FunctionFactory;
- use super::FunctionFactoryClosure;
- use super::ScalarFunction;
- use super::ScalarFunctionDomain;
-+use crate::Column;
-+use crate::ColumnBuilder;
- use crate::Domain;
- use crate::FunctionDomain;
- use crate::FunctionSignature;
-@@ -119,6 +120,7 @@ impl Function {
-                 .all(|ty| !ty.is_nullable_or_null())
-         );
- 
-+        let return_type = signature.return_type.clone();
-         let signature = FunctionSignature {
-             name: signature.name.clone(),
-             args_type: signature
-@@ -132,8 +134,8 @@ impl Function {
-         Function {
-             signature,
-             eval: FunctionEval::Scalar {
--                calc_domain: Box::new(PassthroughNullableDomain(calc_domain)),
--                eval: Box::new(PassthroughNullable(eval)),
-+                calc_domain: Box::new(PassthroughNullableDomain(calc_domain, return_type.clone())),
-+                eval: Box::new(PassthroughNullable(eval, return_type)),
-                 derive_stat,
-             },
-         }
-@@ -204,7 +206,7 @@ impl Function {
-     }
- }
- 
--pub struct PassthroughNullableDomain<T>(pub T);
-+pub struct PassthroughNullableDomain<T>(pub T, pub DataType);
- 
- impl<T> ScalarFunctionDomain for PassthroughNullableDomain<T>
- where T: ScalarFunctionDomain
-@@ -231,7 +233,7 @@ where T: ScalarFunctionDomain
-             }
-         }
- 
--        self.0.domain_eval(ctx, &args_domain).map(|result_domain| {
-+        expand_full(self.0.domain_eval(ctx, &args_domain), &self.1).map(|result_domain| {
-             let (result_has_null, result_domain) = match result_domain {
-                 Domain::Nullable(NullableDomain { has_null, value }) => (has_null, value),
-                 domain => (false, Some(Box::new(domain))),
-@@ -244,55 +246,77 @@ where T: ScalarFunctionDomain
-     }
- }
- 
--pub struct PassthroughNullable<T>(pub T);
-+/// `Full` as the full domain of `return_type`, so that the nullable variant is NULL only where an
-+/// argument is NULL.
-+fn expand_full(domain: FunctionDomain<AnyType>, return_type: &DataType) -> FunctionDomain<AnyType> {
-+    match domain {
-+        FunctionDomain::Full if !return_type.has_generic() => {
-+            FunctionDomain::Domain(Domain::full(return_type))
-+        }
-+        domain => domain,
-+    }
-+}
-+
-+/// The nullable variant of the function `T`, whose return type is `DataType`: the call runs for
-+/// the rows where no argument is NULL, and the result is NULL where an argument is.
-+pub struct PassthroughNullable<T>(pub T, pub DataType);
- 
- impl<T> ScalarFunction for PassthroughNullable<T>
- where T: ScalarFunction
- {
-     fn eval<'a>(&self, args: &[Value<AnyType>], ctx: &mut EvalContext<'a>) -> Value<AnyType> {
--        type T = NullableType<AnyType>;
--        type Result = AnyType;
--
--        let mut bitmap: Option<MutableBitmap> = None;
--        let mut nonull_args: Vec<Value<Result>> = Vec::with_capacity(args.len());
--
--        let mut len = ctx.num_rows;
-+        // The validity of the column arguments, `None` if all arguments are scalars. The bitmap
-+        // of the first column is shared, and a second column ANDs into a new one.
-+        let mut args_validity: Option<Bitmap> = None;
-+        let mut nonull_args: SmallVec<[Value<AnyType>; 4]> = SmallVec::with_capacity(args.len());
-         for arg in args {
--            let arg = arg.try_downcast::<T>().unwrap();
-             match arg {
--                Value::Scalar(None) => return Value::Scalar(Scalar::Null),
--                Value::Scalar(Some(s)) => {
--                    nonull_args.push(Value::Scalar(s));
-+                Value::Scalar(Scalar::Null) => return Value::Scalar(Scalar::Null),
-+                Value::Scalar(scalar) => nonull_args.push(Value::Scalar(scalar.clone())),
-+                Value::Column(Column::Nullable(column)) => {
-+                    nonull_args.push(Value::Column(column.column().clone()));
-+                    let validity = column.validity();
-+                    args_validity = Some(match args_validity {
-+                        Some(merged) => &merged & validity,
-+                        None => validity.clone(),
-+                    });
-                 }
--                Value::Column(v) => {
--                    len = v.len();
--                    let (column, validity) = v.destructure();
--                    nonull_args.push(Value::Column(column));
--                    bitmap = match bitmap {
--                        Some(m) => Some(m.bitand(&validity)),
--                        None => Some(validity.make_mut()),
--                    };
-+                Value::Column(column) => {
-+                    unreachable!("nullable variant expects nullable columns, got {colu
-```
-
-**File**: `src/query/expression/src/function/register.rs` (modified, +78/-741)
-```diff
-@@ -12,24 +12,50 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
--use std::marker::PhantomData;
-+//! Shorthands for typed functions of the [`ScalarBuilder`](super::function_builder::ScalarBuilder).
- 
- use super::register_vectorize::*;
- use crate::EvalContext;
--use crate::Function;
- use crate::FunctionContext;
- use crate::FunctionDomain;
--use crate::FunctionEval;
- use crate::FunctionRegistry;
--use crate::FunctionSignature;
--use crate::NullableInput;
--use crate::ScalarFunction;
--use crate::ScalarFunctionDomain;
--use crate::property::Domain;
--use crate::types::nullable::NullableDomain;
- use crate::types::*;
- use crate::values::Value;
- 
-+/// `register_*` of a vectorized kernel `func` of the arguments `$I`, which returns `$Out`, built
-+/// with the builder methods `$method`.
-+macro_rules! register_vectorized {
-+    ($register:ident, [$($I:ident),+], $Out:ty $(, $method:ident)*) => {
-+        pub fn $register<$($I: ArgType,)+ O: ArgType, F, G>(
-+            &mut self,
-+            name: &str,
-+            calc_domain: F,
-+            func: G,
-+        ) where
-+            F: Fn(&FunctionContext, $(&$I::Domain),+) -> FunctionDomain<$Out>
-+                + 'static
-+                + Clone
-+                + Copy
-+                + Send
-+                + Sync,
-+            G: Fn($(Value<$I>,)+ &mut EvalContext) -> Value<$Out>
-+                + 'static
-+                + Clone
-+                + Copy
-+                + Send
-+                + Sync,
-+        {
-+            self.scalar_builder(name)
-+                .function()
-+                .typed::<($($I,)+), $Out>()
-+                $(.$method())*
-+                .calc_domain(calc_domain)
-+                .vectorized(func)
-+                .register();
-+        }
-+    };
-+}
-+
- impl FunctionRegistry {
-     pub fn register_1_arg<I1: ArgType, O: ArgType, G>(
-         &mut self,
-@@ -43,35 +69,13 @@ impl FunctionRegistry {
-             + Copy
-             + Send
-             + Sync,
--    {
--        self.register_1_arg_with_policy::<I1, O, G>(
--            name,
--            calc_domain,
--            PartialEvalPolicy::EvaluateAll,
--            func,
--        );
--    }
--
--    pub fn register_1_arg_with_policy<I1: ArgType, O: ArgType, G>(
--        &mut self,
--        name: &str,
--        calc_domain: fn(&FunctionContext, &I1::Domain) -> FunctionDomain<O>,
--        policy: PartialEvalPolicy,
--        func: G,
--    ) where
--        G: Fn(I1::ScalarRef<'_>, &mut EvalContext) -> O::Scalar
--            + 'static
--            + Clone
--            + Copy
--            + Send
--            + Sync,
-     {
-         self.scalar_builder(name)
-             .function()
-             .typed_1_arg::<I1, O>()
-             .passthrough_nullable()
-             .calc_domain(calc_domain)
--            .each_row_with_policy(policy, func)
-+            .each_row(func)
-             .register();
-     }
- 
-@@ -87,35 +91,13 @@ impl FunctionRegistry {
-             + Copy
-             + Send
-             + Sync,
--    {
--        self.register_2_arg_with_policy::<I1, I2, O, G>(
--            name,
--            calc_domain,
--            PartialEvalPolicy::EvaluateAll,
--            func,
--        );
--    }
--
--    pub fn register_2_arg_with_policy<I1: ArgType, I2: ArgType, O: ArgType, G>(
--        &mut self,
--        name: &str,
--        calc_domain: fn(&FunctionContext, &I1::Domain, &I2::Domain) -> FunctionDomain<O>,
--        policy: PartialEvalPolicy,
--        func: G,
--    ) where
--        G: Fn(I1::ScalarRef<'_>, I2::ScalarRef<'_>, &mut EvalContext) -> O::Scalar
--            + 'static
--            + Clone
--            + Copy
--            + Send
--            + Sync,
-     {
-         self.scalar_builder(name)
-             .function()
-             .typed_2_arg::<I1, I2, O>()
-             .passthrough_nullable()
-             .calc_domain(calc_domain)
--            .each_row_with_policy(policy, func)
-+            .each_row(func)
-             .register();
-     }
- 
-@@ -198,337 +180,52 @@ impl FunctionRegistry {
-     {
-         self.scalar_builder(name)
-             .function()
--            .typed_1_arg()
-+            .typed_1_arg::<I1, O>()
-             .passthrough_nullable()
-             .calc_domain(calc_domain)
-             .vectorized(func)
-             .register();
-     }
- 
--    pub fn register_passthrough_nullable_2_arg<I1: ArgType, I2: ArgType, O: ArgType, F, G>(
--        &mut self,
--        name: &str,
--        calc_domain: F,
--        func: G,
--    ) where
--        F: Fn(&FunctionContext, &I1::Domain, &I2::Domain) -> FunctionDomain<O>
--            + 'static
--            + Clone
--            + Copy
--            + Send
--            + Sync,
--        G: Fn(Value<I1>, Value<I2>, &mut EvalContext) -> Value<O>
--            + 'static
--            + Clone
--            + Copy
--            + Send
--            + Sync,
--    {
--        let has_nullable = &[I1::data_type(), I2::data_type(), O::data_type()]
--            .iter()
--            .any(|ty| ty.
-```
-
-**File**: `src/query/expression/src/function/register_vectorize.rs` (modified, +373/-695)
-```diff
-@@ -18,6 +18,7 @@ use std::fmt::Display;
- use databend_common_column::bitmap::Bitmap;
- 
- use crate::EvalContext;
-+use crate::property::Domain;
- use crate::types::array::ArrayColumnBuilder;
- use crate::types::binary::BinaryColumnBuilder;
- use crate::types::string::StringColumnBuilder;
-@@ -40,6 +41,97 @@ pub trait VectorizedFn4<I1, I2, I3, I4, O: AccessType> = Fn(Value<I1>, Value<I2>
-     + Send
-     + Sync;
- 
-+/// The argument types of a typed scalar function, as a tuple: `()`, `(I1,)`, `(I1, I2)`,
-+/// `(I1, I2, I3)` or `(I1, I2, I3, I4)`. The dispatchers of `register_vectorize` and the typed
-+/// builders of `function_builder` are written once over it instead of once per arity.
-+pub trait TypedArgs: 'static {
-+    const ARITY: usize;
-+
-+    /// The values of the arguments: `(Value<I1>, ...)`.
-+    type Values;
-+    /// The values of the arguments in one row: `(I1::ScalarRef<'a>, ...)`.
-+    type ScalarRefs<'a>;
-+    /// The domains of the arguments: `(I1::Domain, ...)`.
-+    type Domains;
-+
-+    fn downcast_values(args: &[Value<AnyType>]) -> Self::Values;
-+
-+    fn downcast_domains(domains: &[Domain]) -> Self::Domains;
-+
-+    /// Whether every argument is a scalar, so that a call computes one row for all the rows.
-+    fn all_scalars(values: &Self::Values) -> bool;
-+
-+    /// The values of the arguments in the row `row`, a scalar argument being the same in
-+    /// every row.
-+    ///
-+    /// # Safety
-+    ///
-+    /// `row` is in bounds of every column argument.
-+    unsafe fn index_unchecked(values: &Self::Values, row: usize) -> Self::ScalarRefs<'_>;
-+}
-+
-+/// [`TypedArgs`] whose types are [`ArgType`]s, so that they have their data types.
-+pub trait TypedArgTypes: TypedArgs {
-+    fn data_types() -> Vec<DataType>;
-+}
-+
-+fn downcast_value<T: AccessType>(index: usize, value: &Value<AnyType>) -> Value<T> {
-+    value.try_downcast().unwrap_or_else(|_| match value {
-+        Value::Scalar(scalar) => {
-+            unreachable!("can't downcast argument {index} from {scalar:?}")
-+        }
-+        Value::Column(column) => unreachable!(
-+            "can't downcast argument {index} from {}",
-+            column.data_type()
-+        ),
-+    })
-+}
-+
-+macro_rules! impl_typed_args {
-+    ($($I:ident $index:tt),*) => {
-+        #[allow(unused_variables, unused_unsafe, clippy::unused_unit)]
-+        impl<$($I: AccessType),*> TypedArgs for ($($I,)*) {
-+            const ARITY: usize = 0 $(+ { let _ = $index; 1 })*;
-+
-+            type Values = ($(Value<$I>,)*);
-+            type ScalarRefs<'a> = ($($I::ScalarRef<'a>,)*);
-+            type Domains = ($($I::Domain,)*);
-+
-+            fn downcast_values(args: &[Value<AnyType>]) -> Self::Values {
-+                debug_assert_eq!(args.len(), Self::ARITY, "wrong number of arguments");
-+                ($(downcast_value::<$I>($index, &args[$index]),)*)
-+            }
-+
-+            fn downcast_domains(domains: &[Domain]) -> Self::Domains {
-+                debug_assert_eq!(domains.len(), Self::ARITY, "wrong number of argument domains");
-+                ($($I::try_downcast_domain(&domains[$index]).unwrap(),)*)
-+            }
-+
-+            #[inline(always)]
-+            fn all_scalars(values: &Self::Values) -> bool {
-+                true $(&& values.$index.as_scalar().is_some())*
-+            }
-+
-+            #[inline(always)]
-+            unsafe fn index_unchecked(values: &Self::Values, row: usize) -> Self::ScalarRefs<'_> {
-+                unsafe { ($(values.$index.index_unchecked(row),)*) }
-+            }
-+        }
-+
-+        impl<$($I: ArgType),*> TypedArgTypes for ($($I,)*) {
-+            fn data_types() -> Vec<DataType> {
-+                vec![$($I::data_type()),*]
-+            }
-+        }
-+    };
-+}
-+
-+impl_typed_args!();
-+impl_typed_args!(I1 0);
-+impl_typed_args!(I1 0, I2 1);
-+impl_typed_args!(I1 0, I2 1, I3 2);
-+impl_typed_args!(I1 0, I2 1, I3 2, I4 3);
-+
- #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
- pub enum PartialEvalPolicy {
-     /// Evaluate every row regardless of `EvalContext::validity`.
-@@ -211,260 +303,56 @@ pub fn vectorize_2_arg_with_policy<I1: AccessType, I2: AccessType, O: ReturnType
-     }
- }
- 
--pub fn vectorize_3_arg<I1: AccessType, I2: AccessType, I3: AccessType, O: ReturnType>(
--    func: impl Fn(
--        I1::ScalarRef<'_>,
--        I2::ScalarRef<'_>,
--        I3::ScalarRef<'_>,
--        &mut EvalContext,
--    ) -> O::Scalar
--    + Copy
--    + Send
--    + Sync,
--) -> impl VectorizedFn3<I1, I2, I3, O> {
--    move |arg1, arg2, arg3, ctx| {
--        let generics = ctx.generics;
--
--        let input_all_scalars =
--            arg1.as_scalar().is_some() && arg2.as_scalar().is_some() && arg3.as_scalar().is_some();
--        let process_rows = if input_all_scalars { 1 } else { ctx.num_rows };
--
--        let iter = (0..process_rows).map(|index| {
--            let arg1 = unsafe { arg1.index_unchecked(index) };
--            let arg2 = unsafe { arg2.index_unchecked(index) };
--            let arg3 = unsafe { arg3.index_unchecked(index) };
--      
-```
-
-**File**: `src/query/expression/src/property.rs` (modified, +6/-3)
-```diff
-@@ -162,12 +162,15 @@ pub enum FunctionDomain<T: AccessType> {
-     /// A call counts it as `MayThrow`: a row that fails is an error, so the call has no domain.
-     /// The domain is used by a cast step under `TRY_CAST`, and by `error_to_null`, where a failed
-     /// row is NULL. Only the number casts and `to_date(String)` return it. Other functions that
--    /// compute a domain but may fail still return `MayThrow`, e.g. the decimal casts, and the
--    /// nullable variants of `register_passthrough_nullable_2_arg` and wider lose it through
--    /// `normalize`; neither is changed for now.
-+    /// compute a domain but may fail still return `MayThrow`, e.g. the decimal casts; this is
-+    /// not changed for now.
-     MayThrowDomain(T::Domain),
-     /// The function must not return error, and the return value can be
-     /// any valid value the type can represent.
-+    ///
-+    /// The nullable variant of the function is then NULL only where an argument is, so that
-+    /// `f(x) IS NULL` may fold to FALSE without evaluating `f`. A function that may fail returns
-+    /// `MayThrow` instead.
-     Full,
-     /// The function must not return error, and have further information
-     /// about the range of the output value.
-```
-
-**File**: `src/query/expression/tests/it/nullable_input.rs` (modified, +338/-0)
-```diff
-@@ -14,7 +14,11 @@
- 
- use std::sync::Arc;
- 
-+use databend_common_expression::Domain;
-+use databend_common_expression::EvalContext;
-+use databend_common_expression::FromData;
- use databend_common_expression::Function;
-+use databend_common_expression::FunctionContext;
- use databend_common_expression::FunctionDomain;
- use databend_common_expression::FunctionEval;
- use databend_common_expression::FunctionFactory;
-@@ -26,12 +30,18 @@ use databend_common_expression::Scalar;
- use databend_common_expression::Value;
- use databend_common_expression::domain_evaluator;
- use databend_common_expression::scalar_evaluator;
-+use databend_common_expression::types::AnyType;
- use databend_common_expression::types::BooleanType;
- use databend_common_expression::types::DataType;
- use databend_common_expression::types::Int32Type;
-+use databend_common_expression::types::Int64Type;
- use databend_common_expression::types::NullableType;
- use databend_common_expression::types::NumberDataType;
-+use databend_common_expression::types::NumberDomain;
-+use databend_common_expression::types::SimpleDomain;
- use databend_common_expression::types::StringType;
-+use databend_common_expression::types::nullable::NullableDomain;
-+use databend_common_expression::vectorize_2_arg;
- 
- fn builtin(name: &str, id: usize) -> FunctionID {
-     FunctionID::Builtin {
-@@ -234,3 +244,331 @@ fn nullable_variant_needs_the_arguments_of_its_overload() {
-         },
-     );
- }
-+
-+fn overload(registry: &FunctionRegistry, name: &str, id: usize) -> Arc<Function> {
-+    registry.get(&builtin(name, id)).unwrap()
-+}
-+
-+fn int64_domain(min: i64, max: i64) -> Domain {
-+    Domain::Number(NumberDomain::Int64(SimpleDomain { min, max }))
-+}
-+
-+fn nullable_domain(has_null: bool, value: Domain) -> Domain {
-+    Domain::Nullable(NullableDomain {
-+        has_null,
-+        value: Some(Box::new(value)),
-+    })
-+}
-+
-+fn domain_eval(function: &Function, domains: &[Domain]) -> FunctionDomain<AnyType> {
-+    let (calc_domain, _, _) = function.eval.as_scalar().unwrap();
-+    calc_domain.domain_eval(&FunctionContext::default(), domains)
-+}
-+
-+fn eval(function: &Function, args: &[Value<AnyType>], num_rows: usize) -> Value<AnyType> {
-+    let func_ctx = FunctionContext::default();
-+    let mut ctx = EvalContext {
-+        generics: &[],
-+        num_rows,
-+        func_ctx: &func_ctx,
-+        validity: None,
-+        errors: None,
-+        suppress_error: false,
-+        strict_eval: false,
-+    };
-+    let (_, _, eval) = function.eval.as_scalar().unwrap();
-+    let output = eval.eval(args, &mut ctx);
-+    assert_eq!(ctx.errors, None);
-+    output
-+}
-+
-+fn rows(value: Value<AnyType>) -> Vec<Scalar> {
-+    let column = value.into_column().unwrap();
-+    (0..column.len())
-+        .map(|row| column.index(row).unwrap().to_owned())
-+        .collect()
-+}
-+
-+fn int64_rows(rows: &[Option<i64>]) -> Vec<Scalar> {
-+    rows.iter()
-+        .map(|row| row.map_or(Scalar::Null, Scalar::from))
-+        .collect()
-+}
-+
-+/// The domain that a function of `register_domain_functions` returns for the domain of its first
-+/// argument.
-+trait ResultDomain {
-+    fn domain(arg: SimpleDomain<i64>) -> FunctionDomain<Int64Type>;
-+}
-+
-+struct Full;
-+struct MayThrow;
-+struct OfArg;
-+
-+impl ResultDomain for Full {
-+    fn domain(_: SimpleDomain<i64>) -> FunctionDomain<Int64Type> {
-+        FunctionDomain::Full
-+    }
-+}
-+
-+impl ResultDomain for MayThrow {
-+    fn domain(arg: SimpleDomain<i64>) -> FunctionDomain<Int64Type> {
-+        FunctionDomain::MayThrowDomain(arg)
-+    }
-+}
-+
-+impl ResultDomain for OfArg {
-+    fn domain(arg: SimpleDomain<i64>) -> FunctionDomain<Int64Type> {
-+        FunctionDomain::Domain(arg)
-+    }
-+}
-+
-+/// Registers, for each way to register a function with its nullable variant, a function whose
-+/// domain is `D`.
-+fn register_domain_functions<D: ResultDomain>(registry: &mut FunctionRegistry) {
-+    registry
-+        .scalar_builder("builder2")
-+        .function()
-+        .typed_2_arg::<Int64Type, Int64Type, Int64Type>()
-+        .passthrough_nullable()
-+        .calc_domain(|_, lhs, _| D::domain(*lhs))
-+        .each_row(|a, _, _| a)
-+        .register();
-+    registry.register_1_arg::<Int64Type, Int64Type, _>(
-+        "register1",
-+        |_, value| D::domain(*value),
-+        |a, _| a,
-+    );
-+    registry.register_2_arg::<Int64Type, Int64Type, Int64Type, _>(
-+        "register2",
-+        |_, lhs, _| D::domain(*lhs),
-+        |a, _, _| a,
-+    );
-+    registry.register_passthrough_nullable_1_arg::<Int64Type, Int64Type, _>(
-+        "passthrough1",
-+        |_, value| D::domain(*value),
-+        |a, _| a,
-+    );
-+    registry.register_passthrough_nullable_2_arg::<Int64Type, Int64Type, Int64Type, _, _>(
-+        "passthrough2",
-+        |_, lhs, _| D::domain(*lhs),
-+        |a, _, _| a,
-+    );
-+    registry.register_3_arg::<Int64Type, Int64Type, Int64Type, Int64Type, _, _>(
-+        "register3",
-+        |_, lhs, _, _| D::domain(*lhs),
-+        |a, _, _, _| a,
-+    );
-+    regis
-```
-
----
-
-### Incident Patch 3: `05c123a2` (2026-12-09)
-**Commit Message**: fix(query): keep aggregate group keys consistent across hashing and row storage (#21373)
-
-* fix(query): read aggregate group keys the way they are written
-
-The aggregate hash table sizes, writes, compares, hashes and reads a group
-key through separate dispatches, and two of them disagreed with the rest:
-
-- visit_row_type, behind copy, row match and flush, sent AggregateState to
-  the serialized fallback, while rowformat_size and the writer use its
-  state type. A fixed size state type was read back as a length and an
-  address. It now dispatches on the physical type.
-- match_const_column had no arm for a nullable EmptyArray or EmptyMap
-  constant, which stores only its validity, and read the following keys as
-  a serialized value. combine_group_hash_const_nonnull wrote no hash for
-  it, so a constant block hashed unlike a full one. It is now compared by
-  its validity alone and hashed like its column.
-
-Add a property test of the group keys of the table over generated key
-types and block shapes (full, constant, encoded), batches and combines,
-and sqllogictests for nullable [] and {} constant keys.
-
-* refactor(query): decide the row format of every group key type in one place
-
-visit_
-
-**File**: `src/query/expression/src/aggregate/group_hash.rs` (modified, +34/-3)
-```diff
-@@ -212,14 +212,37 @@ fn combine_group_hash_const<const IS_FIRST: bool>(
-                 combine_group_hash_const_nonnull::<IS_FIRST>(scalar, values);
-             }
-         }
--        _ => combine_group_hash_const_nonnull::<IS_FIRST>(scalar, values),
-+        DataType::Boolean
-+        | DataType::Binary
-+        | DataType::String
-+        | DataType::Number(_)
-+        | DataType::Decimal(_)
-+        | DataType::Timestamp
-+        | DataType::TimestampTz
-+        | DataType::TimestampNtz
-+        | DataType::Date
-+        | DataType::Interval
-+        | DataType::Array(_)
-+        | DataType::Map(_)
-+        | DataType::Bitmap
-+        | DataType::Tuple(_)
-+        | DataType::Variant
-+        | DataType::Geometry
-+        | DataType::Geography
-+        | DataType::Vector(_)
-+        | DataType::Opaque(_)
-+        | DataType::AggregateState(_) => {
-+            combine_group_hash_const_nonnull::<IS_FIRST>(scalar, values)
-+        }
-+        DataType::Generic(_) | DataType::StageLocation => unreachable!(),
-     }
- }
- 
- fn combine_group_hash_const_nonnull<const IS_FIRST: bool>(scalar: &Scalar, values: &mut [u64]) {
-     let hash = match scalar {
-         Scalar::Null => unreachable!(),
--        Scalar::EmptyArray | Scalar::EmptyMap => return,
-+        // A nullable singleton constant must hash like its column, see `HashVisitor::visit_column`.
-+        Scalar::EmptyArray | Scalar::EmptyMap => NULL_HASH_VAL,
-         Scalar::Number(v) => with_number_type!(|NUM_TYPE| match v {
-             NumberScalar::NUM_TYPE(value) => value.agg_hash(),
-         }),
-@@ -240,7 +263,15 @@ fn combine_group_hash_const_nonnull<const IS_FIRST: bool>(scalar: &Scalar, value
-         Scalar::String(value) => value.as_bytes().agg_hash(),
-         Scalar::Binary(value) | Scalar::Variant(value) => value.agg_hash(),
-         Scalar::Geography(value) => value.0.agg_hash(),
--        _ => scalar.as_ref().agg_hash(),
-+        Scalar::TimestampTz(_)
-+        | Scalar::Interval(_)
-+        | Scalar::Array(_)
-+        | Scalar::Map(_)
-+        | Scalar::Bitmap(_)
-+        | Scalar::Tuple(_)
-+        | Scalar::Geometry(_)
-+        | Scalar::Vector(_)
-+        | Scalar::Opaque(_) => scalar.as_ref().agg_hash(),
-     };
-     apply_const_hash::<IS_FIRST>(values, hash);
- }
-```
-
-**File**: `src/query/expression/src/aggregate/payload_row.rs` (modified, +127/-43)
-```diff
-@@ -46,48 +46,26 @@ use crate::types::NumberColumn;
- use crate::types::NumberDataType;
- use crate::types::NumberScalar;
- use crate::types::NumberType;
-+use crate::types::OpaqueColumn;
-+use crate::types::OpaqueType;
- use crate::types::StringType;
- use crate::types::TimestampNtzType;
- use crate::types::TimestampType;
-+use crate::types::TimestampTzType;
- use crate::types::decimal::Decimal;
- use crate::types::decimal::DecimalColumn;
- use crate::types::i256;
-+use crate::types::opaque::OpaqueScalar;
- use crate::utils::bitmap::is_hybrid_encoding;
- use crate::with_decimal_mapped_type;
- use crate::with_number_mapped_type;
-+use crate::with_opaque_mapped_type;
-+use crate::with_opaque_size;
-+use crate::with_opaque_type;
- 
-+/// The bytes the group values of the type take in a row, besides their validity.
- pub(super) fn rowformat_size(data_type: &DataType) -> usize {
--    match data_type {
--        DataType::Null | DataType::EmptyArray | DataType::EmptyMap => 0,
--        DataType::Boolean => 1,
--        DataType::Number(n) => n.bit_width() as usize / 8,
--        DataType::Decimal(size) => {
--            if size.can_carried_by_64() {
--                8
--            } else if size.can_carried_by_128() {
--                16
--            } else {
--                32
--            }
--        }
--        DataType::Timestamp => 8,
--        DataType::TimestampTz => 16,
--        DataType::TimestampNtz => 8,
--        DataType::Date => 4,
--        DataType::Interval => 16,
--        // use address instead
--        DataType::Binary
--        | DataType::String
--        | DataType::Bitmap
--        | DataType::Variant
--        | DataType::Geometry
--        | DataType::Geography => 4 + 8, // u32 len + address
--        DataType::Nullable(x) => rowformat_size(x),
--        DataType::Array(_) | DataType::Map(_) | DataType::Tuple(_) | DataType::Vector(_) => 4 + 8,
--        DataType::Generic(_) | DataType::StageLocation => unreachable!(),
--        DataType::Opaque(size) => size * 8,
--        DataType::AggregateState(state) => rowformat_size(state.physical_type()),
--    }
-+    visit_row_type(&data_type.remove_nullable(), RowSize)
- }
- 
- /// Runs `$body` with `$T` the value type of a frame of reference / dictionary encodable
-@@ -281,6 +259,13 @@ pub(super) unsafe fn serialize_column_to_rowformat(
-                 }
-             }
-         }
-+        Column::TimestampTz(buffer) => {
-+            for row in select_vector {
-+                unsafe {
-+                    address[*row].write(offset, &buffer[*row]);
-+                }
-+            }
-+        }
-         Column::Interval(buffer) => {
-             for row in select_vector {
-                 unsafe {
-@@ -299,8 +284,11 @@ pub(super) unsafe fn serialize_column_to_rowformat(
-             )
-         },
- 
--        // for complex column
--        other => {
-+        other @ (Column::Array(_)
-+        | Column::Map(_)
-+        | Column::Tuple(_)
-+        | Column::Vector(_)
-+        | Column::Geography(_)) => {
-             for row in select_vector {
-                 let s = unsafe { other.index_unchecked(row.to_usize()) }.to_owned();
-                 scratch.clear();
-@@ -312,6 +300,16 @@ pub(super) unsafe fn serialize_column_to_rowformat(
-                 }
-             }
-         }
-+        Column::Opaque(column) => with_opaque_mapped_type!(|T| match column {
-+            OpaqueColumn::T(buffer) => unsafe {
-+                serialize_fixed_size_column_to_rowformat::<OpaqueType<T>>(
-+                    buffer,
-+                    select_vector,
-+                    address,
-+                    offset,
-+                );
-+            },
-+        }),
-     }
- }
- 
-@@ -381,6 +379,11 @@ pub(super) unsafe fn serialize_const_column_to_rowformat(
-                     address[*row].write(offset, value);
-                 }
-             }
-+            Scalar::TimestampTz(value) => {
-+                for row in select_vector {
-+                    address[*row].write(offset, value);
-+                }
-+            }
-             Scalar::Interval(value) => {
-                 for row in select_vector {
-                     address[*row].write(offset, value);
-@@ -402,14 +405,25 @@ pub(super) unsafe fn serialize_const_column_to_rowformat(
-                     address[*row].write_bytes(offset, data);
-                 }
-             }
--            other => {
-+            other @ (Scalar::Array(_)
-+            | Scalar::Map(_)
-+            | Scalar::Tuple(_)
-+            | Scalar::Vector(_)
-+            | Scalar::Geography(_)) => {
-                 scratch.clear();
-                 bincode_serialize_into_buf(scratch, other).unwrap();
-                 let data = arena.alloc_slice_copy(scratch);
-                 for row in select_vector {
-                     address[*row].write_bytes(offset, data);
-                 }
-             }
-+            Scalar::Opaque(scalar) => with_opaque_type!(|T| match scalar {
-+                OpaqueScalar::T(value) => {
-+                    for row in select_vector {
-+                
-```
-
-**File**: `src/query/expression/src/values.rs` (modified, +4/-0)
-```diff
-@@ -552,6 +552,10 @@ impl Scalar {
-             DataType::Geometry => Scalar::Geometry(vec![]),
-             DataType::Geography => Scalar::Geography(Geography::default()),
-             DataType::Vector(ty) => Scalar::Vector(ty.default_value()),
-+            DataType::Opaque(size) => with_opaque_size!(|N| match *size {
-+                N => OpaqueType::<N>::upcast_scalar_with_type([0; N], ty),
-+                _ => unreachable!("Unsupported Opaque size: {size}"),
-+            }),
-             DataType::AggregateState(state) => Scalar::default_value(state.physical_type()),
-             _ => unimplemented!(),
-         }
-```
-
-**File**: `src/query/expression/tests/it/aggregate_group_keys.rs` (added, +456/-0)
-```diff
-@@ -0,0 +1,456 @@
-+// Copyright 2021 Datafuse Labs
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+//! The group keys of an `AggregateHashTable`, whatever their types and the shape of the blocks
-+//! that bring them: the table holds one group per distinct key, gives back the keys it was
-+//! given, and does not depend on how the keys are represented, batched or combined.
-+
-+#![allow(clippy::arc_with_non_send_sync)]
-+
-+use std::sync::Arc;
-+
-+use bumpalo::Bump;
-+use databend_common_expression::AggregateHashTable;
-+use databend_common_expression::BlockEntry;
 +use databend_common_expression::Column;
-+use databend_common_expression::ColumnBuilder;
-+use databend_common_expression::DataBlock;
-+use databend_common_expression::FromData;
-+use databend_common_expression::HashTableConfig;
-+use databend_common_expression::PayloadFlushState;
-+use databend_common_expression::ProbeState;
-+use databend_common_expression::ProjectedBlock;
-+use databend_common_expression::RandomOptions;
-+use databend_common_expression::Scalar;
-+use databend_common_expression::types::ALL_NUMERICS_TYPES;
-+use databend_common_expression::types::AggregateStateDataType;
-+use databend_common_expression::types::ArgType;
-+use databend_common_expression::types::BinaryType;
-+use databend_common_expression::types::DataType;
-+use databend_common_expression::types::DecimalSize;
-+use databend_common_expression::types::DictColumn;
-+use databend_common_expression::types::EncodedColumn;
-+use databend_common_expression::types::ForColumn;
-+use databend_common_expression::types::OpaqueType;
+ use databend_common_expression::ColumnRef;
+ use databend_common_expression::Constant;
+ use databend_common_expression::Expr;
+@@ -33,10 +33,11 @@ use databend_common_expression::TableField;
+ use databend_common_expression::TableSchema;
+ use databend_common_expression::TableSchemaRef;
+ use databend_common_expression::TopKSorter;
+-use databend_common_expression::Value;
+ use databend_common_expression::types::DataType;
+ use databend_common_expression::types::Int64Type;
+ use databend_common_expression::types::NumberDataType;
 +use databend_common_expression::types::StringType;
-+use databend_common_expression::types::UInt64Type;
-+use databend_common_expression::types::VariantType;
-+use databend_common_expression::types::VectorDataType;
-+use databend_common_expression::with_opaque_size;
-+use proptest::prelude::*;
-+use proptest::test_runner::TestCaseResult;
-+
-+const MAX_KEYS: usize = 4;
-+const MAX_POOL: usize = 4;
-+const MAX_BATCHES: usize = 4;
-+const MAX_BATCH_ROWS: usize = 40;
-+
-+/// How a key column of a batch is given to the table.
-+#[derive(Debug, Clone, Copy)]
-+enum Shape {
-+    Full,
-+    /// The first value of the batch, for all its rows.
-+    Const,
-+    /// Dictionary encoded when supported, full otherwise.
-+    Dict,
-+}
-+
-+#[derive(Debug, Clone)]
-+struct Batch {
-+    /// The value of each key column, by row, as an index into the pool of the column.
-+    picks: Vec<Vec<usize>>,
-+    shapes: Vec<Shape>,
-+}
-+
-+#[derive(Debug, Clone)]
-+struct Case {
-+    types: Vec<DataType>,
-+    seed: u64,
-+    pool_size: usize,
-+    batches: Vec<Batch>,
-+}
-+
-+fn leaf_types() -> Vec<DataType> {
-+    let mut types = vec![
-+        DataType::Null,
-+        DataType::EmptyArray,
-+        DataType::EmptyMap,
-+        DataType::Boolean,
-+        DataType::String,
-+        DataType::Binary,
-+        DataType::Bitmap,
-+        DataType::Variant,
-+        DataType::Geometry,
-+        DataType::Geography,
-+        DataType::Timestamp,
-+        DataType::TimestampNtz,
-+        DataType::TimestampTz,
-+        DataType::Date,
-+        DataType::Interval,
-+        DataType::Vector(VectorDataType::Int8(2)),
-+        DataType::Vector(VectorDataType::Float32(3)),
-+    ];
-+    types.extend(ALL_NUMERICS_TYPES.iter().copied().map(DataType::Number));
-+    types.extend(
-+        [(10, 2), (30, 3), (60, 4)]
-+            .into_iter()
-+            .map(|(p, s)| DataType::Decimal(DecimalSize::new_unchecked(p, s))),
-+    );
-+    types.extend((1..=6).map(DataType::Opaque));
-+    types
-+}
-+
-+/// A state stored as the type.
-+fn aggregate_state(state_type: DataType) -> DataType {
-+    DataType::AggregateState(Box::new(AggregateStateDataType {
-+        function_name: "sum".to_string(),
-+        params: vec![],
-+        argument_types: vec![],
-+        state_type: Box::new(state_type),
-+        state_version: 0,
-+    }))
-+}
-+
-+fn key_type() -> impl Strategy<Value = DataType> {
-+    let data_type = prop::sample::select(leaf_types()).prop_recursive(2, 6, 2, |inner| {
-+        prop_oneof![
-+            inner.clone().prop_map(|ty| ty.wrap_nullable()),
-+            inner.clone().prop_map(|ty| DataType::Array(Box::new(ty))),
-+            prop::collection::vec(inner, 1..=2).prop_map(DataType::Tuple),
-+        ]
-+    });
-+    // A state is a column of its own, not a field of another value. Its state type is not
-+    // nullable, and not `Null`, the server never makes such states.
-+    (data_type, any::<bool>(), any::<bool>()).prop_ma
++use databend_common_functions::local::LocalFunction;
+ use databend_common_functions::local_fn;
+ use databend_common_metrics::storage::metrics_inc_omit_filter_rowgroups;
+ use databend_common_metrics::storage::metrics_inc_omit_filter_rows;
+@@ -51,7 +52,6 @@ use parquet::arrow::arrow_reader::ArrowReaderOptions;
+ use parquet::arrow::arrow_reader::RowSelection;
+ use parquet::arrow::arrow_reader::RowSelector;
+ use parquet::file::metadata::ParquetMetaData;
+-use parquet::file::metadata::RowGroupMetaData;
+ use parquet::file::page_index::offset_index::PageLocation;
+ use parquet::schema::types::SchemaDescPtr;
+ 
+@@ -86,7 +86,7 @@ static DELETES_FILE_TABLE_SCHEMA: LazyLock<Arc<TableSchema>> = LazyLock::new(||
+ });
+ 
+ static DELETES_FILE_PUSHDOWN_INFO: LazyLock<PushDownInfo> = LazyLock::new(|| PushDownInfo {
+-    projection: Some(Projection::Columns(vec![1])),
++    projection: Some(Projection::Columns(vec![0, 1])),
+     output_columns: None,
+     filters: None,
+     is_deterministic: false,
+@@ -180,12 +180,14 @@ impl RowGroupReader {
+         let (op, path) = self.operator(&part.location)?;
+         let row_group = InMemoryRowGroup::new(path, op, &part.meta, page_locations, *read_settings);
+         if let (Some((parquet_meta, delete_files)), true) = (delete_info, delete_filter.is_none()) {
++            let data_file_path = part.location.as_str();
+             let futures = delete_files.iter().map(|delete| async {
+                 let (op, path) = self.op_registry.get_operator_path(&delete.path)?;
+                 match delete.ty {
+                     DeleteType::Position => {
+                         let positional_deletes =
+-                            Self::load_position_deletes(self.ctx.clone(), op, path).await?;
++                            Self::load_position_deletes(self.ctx.clone(), op, path, data_file_path)
++                                .await?;
+                         Result::Ok(DeleteResult::Positions(positional_deletes))
+                     }
+                     DeleteType::Equality => {
+@@ -206,11 +208,7 @@ impl RowGroupReader {
+             });
+ 
+             let mut positional_deletes = Vec::new();
+-            let mut equality_expr = Expr::Constant(Constant {
+-                span: None,
+-                scalar: Scalar::Boolean(true),
+-                data_type: DataType::Boolean,
+-            });
++            let mut equality_predicates = Vec::new();
+ 
+             let mut prewhere_columns = Vec::new();
+             for result in try_join_all(futures).await? {
+@@ -222,13 +220,15 @@ impl RowGroupReader {
+                         predicate,
+                         related_columns,
+                     } => {
+-                        equality_expr = local_fn!("and").call(vec![equality_expr, predicate])?;
++                        equality_predicates.push(predicate);
+                         prewhere_columns.extend_from_slice(&related_columns);
+                     }
+                 }
+             }
++            let equality_expr = balanced_bool_tree(equality_predicates, local_fn!("and"))?
++                .unwrap_or_else(true_expr);
+             prewhere_columns.sort();
+-            positional_deletes.sort();
++            prewhere_columns.dedup();
+ 
+             let prewhere_info = PrewhereInfo {
+                 output_columns: Projection::Columns(prewhere_columns.clone()),
+@@ -237,8 +237,12 @@ impl RowGroupReader {
+                 filter: equality_expr.as_remote_expr(),
+                 virtual_column_ids: None,
+             };
+-            let row_selection =
+-                Self::build_deletes_row_selection(parquet_meta.row_groups(), positional_deletes)?;
++            let num_rows = parquet_meta
++                .row_groups()
++                .iter()
++                .map(|row_group| row_group.num_rows() as u64)
++                .sum();
++            let row_selection = Self::build_deletes_row_selection(num_rows, positional_deletes);
+             
 ```
 
-**File**: `src/query/expression/tests/it/main.rs` (modified, +1/-0)
+**File**: `tests/sqllogictests/scripts/iceberg-driver/src/main/java/org/example/Driver.java` (modified, +136/-0)
 ```diff
-@@ -24,6 +24,7 @@ use databend_common_expression::types::NumberDataType;
- extern crate core;
+@@ -5,6 +5,9 @@
+ import org.apache.iceberg.data.GenericRecord;
+ import org.apache.iceberg.data.Record;
+ import org.apache.iceberg.data.parquet.GenericParquetWriter;
++import org.apache.iceberg.deletes.PositionDelete;
++import org.apache.iceberg.deletes.PositionDeleteWriter;
++import org.apache.iceberg.io.DataWriter;
+ import org.apache.iceberg.io.FileAppender;
+ import org.apache.iceberg.io.OutputFile;
+ import org.apache.iceberg.parquet.Parquet;
+@@ -147,5 +150,138 @@ public static void main(String[] args) throws SQLException, NoSuchTableException
+         rowDelta.commit();
  
- mod aggregate;
-+mod aggregate_group_keys;
- mod arrow;
- mod block;
- mod block_thresholds;
+         spark.sql("INSERT INTO iceberg.test.test_merge_on_read_deletes VALUES (CAST('2023-03-30' AS date), 6, 'z');");
++
++        writeCompositeEqualityDeletes(spark, restCatalog);
++        writeSharedPositionDeletes(spark, restCatalog);
++    }
++
++    // Two data files A (ids 1..4) and B (ids 11..14), deleted by two position delete files:
++    // - shared: (A, 1), (B, 2), which holds the positions of both data files;
++    // - repeated: (A, 1), (A, 3), which deletes again the row that `shared` deletes.
++    // Only ids 2, 4 and 13 are deleted.
++    static void writeSharedPositionDeletes(SparkSession spark, RESTCatalog restCatalog) throws IOException {
++        spark.sql("CREATE OR REPLACE TABLE iceberg.test.test_position_deletes_shared (\n" +
++                "    id   integer,\n" +
++                "    note string\n" +
++                ")\n" +
++                "USING iceberg\n" +
++                "TBLPROPERTIES ('format-version'='2');");
++
++        Table table = restCatalog.loadTable(TableIdentifier.of("test", "test_position_deletes_shared"));
++        String dir = "s3://iceberg-tpch/test/test_position_deletes_shared/data/";
++        DataFile dataA = writeDataFile(table, dir + "data-file-a.parquet", 1);
++        DataFile dataB = writeDataFile(table, dir + "data-file-b.parquet", 11);
++        table.newAppend().appendFile(dataA).appendFile(dataB).commit();
++
++        String pathA = dataA.path().toString();
++        String pathB = dataB.path().toString();
++        DeleteFile shared = writePositionDeletes(table, dir + "position-delete-file-shared.parquet",
++                new String[] {pathA, pathB}, new long[] {1, 2});
++        DeleteFile repeated = writePositionDeletes(table, dir + "position-delete-file-repeated.parquet",
++                new String[] {pathA, pathA}, new long[] {1, 3});
++        table.newRowDelta().addDeletes(shared).addDeletes(repeated).commit();
++    }
++
++    // A data file of 4 rows with ids from `firstId`, in the order of their positions.
++    static DataFile writeDataFile(Table table, String path, int firstId) throws IOException {
++        DataWriter<Record> writer = Parquet.writeData(table.io().newOutputFile(path))
++                .schema(table.schema())
++                .withSpec(table.spec())
++                .withPartition(new PartitionData(table.spec().partitionType()))
++                .createWriterFunc(GenericParquetWriter::buildWriter)
++                .build();
++        try {
++            for (int i = 0; i < 4; i++) {
++                Record record = GenericRecord.create(table.schema());
++                record.setField("id", firstId + i);
++                record.setField("note", "pos " + i);
++                writer.write(record);
++            }
++        } finally {
++            writer.close();
++        }
++        return writer.toDataFile();
++    }
++
++    // A position delete file of the (path, pos) entries, given sorted as the spec requires.
++    static DeleteFile writePositionDeletes(Table table, String path, String[] paths, long[] positions)
++            throws IOException {
++        // No `forTable`, which would set a row schema: the file only has `file_path` and `pos`.
++        PositionDeleteWriter<Record> writer = Parquet.writeDeletes(table.io().newOutputFile(path))
++                .withSpec(table.spec())
++                .withPartition(new PartitionData(table.spec().partitionType()))
++                .createWriterFunc(GenericParquetWriter::buildWriter)
++                .buildPositionWriter();
++        try {
++            for (int i = 0; i < paths.length; i++) {
++                PositionDelete<Record> delete = PositionDelete.create();
++                writer.write(delete.set(paths[i], positions[i], null));
++            }
++        } finally {
++            writer.close();
++        }
++        return writer.toDeleteFile();
++    }
++
++    // An equality delete file on (id, name) with the rows (1, 'a'), (NULL, 'n') and (4, NULL).
++    // A data row is deleted only when it equals a delete row on both columns, and a NULL delete
++    // value matches a NULL column value, so only r1, r4 and r7 are deleted.
++    static void writeCompositeEqualityDeletes(SparkSession spark, RESTCatalog restCatalog) throws IOException {
++        spark.sql("CREATE OR REPLACE TABLE iceberg.test.test_equality_deletes_composite (\n" +
++                "    id   integer,\n" +
++                "    name string,\n" +
++                "   
 ```
 
-**File**: `src/query/functions/tests/it/scalars/control.rs` (modified, +1/-2)
+**File**: `tests/sqllogictests/suites/tpch_iceberg/base.test` (modified, +37/-0)
 ```diff
-@@ -181,8 +181,7 @@ fn test_if_with_opaque_result() {
-     use databend_common_expression::type_check::check_function;
-     use databend_common_functions::BUILTIN_FUNCTIONS;
+@@ -123,6 +123,43 @@ select dt from test_merge_on_read_deletes;
+ 2023-03-12
+ 2023-03-30
  
--    // `Scalar::default_value` has no `Opaque` value: a branch that no enabled
--    // row reaches, and the inner value of a NULL branch, must not need one.
-+    // Exercise both column branches and a typed NULL branch with Opaque results.
-     let column_ref = |id: usize, data_type: &DataType| {
-         Expr::ColumnRef(ColumnRef {
-             span: None,
-```
-
-**File**: `tests/sqllogictests/suites/query/aggregate_singleton_keys.test` (modified, +12/-0)
-```diff
-@@ -70,6 +70,18 @@ NULL 1 2
- NULL 2 2
- NULL 3 1
- 
-+# A nullable [] or {} key stores only its validity. A constant one must hash like a column
-+# of it, and comparing it must not read the keys after it as its value.
-+query I
-+SELECT count(*) FROM (SELECT [] AS k, id, id::UINT64 AS b FROM singleton_keys_src UNION SELECT NULL, 1, 1)
++# test_equality_deletes_composite: equality deletes on (id, name) with the rows
++# (1, 'a'), (NULL, 'n') and (4, NULL). A row is deleted only when both columns
++# match, and NULL matches NULL.
++query ITT rowsort
++select * from test_equality_deletes_composite;
 +----
-+4
++1 b r2
++2 a r3
++3 n r6
++4 x r8
++NULL NULL r9
++NULL m r5
 +
-+query I
-+SELECT count(*) FROM (SELECT {} AS k, id, id::UINT64 AS b FROM singleton_keys_src UNION SELECT NULL, 1, 1)
++# the delete columns are not projected
++query T rowsort
++select note from test_equality_deletes_composite;
 +----
-+4
++r2
++r3
++r5
++r6
++r8
++r9
 +
- statement ok
- SET max_threads = 4
++# test_position_deletes_shared: data files A (ids 1..4) and B (ids 11..14), and
++# position delete files (A, 1), (B, 2) and (A, 1), (A, 3). A delete file applies
++# only its positions of the data file being read, and a position deleted twice
++# deletes one row.
++query IT rowsort
++select * from test_position_deletes_shared;
++----
++1 pos 0
++11 pos 0
++12 pos 1
++14 pos 3
++3 pos 2
++
+ # ========================================
+ # Iceberg Table Write Tests
+ # ========================================
+```
+
+---
+
+### Incident Patch 2: `06bf4a66` (2026-12-10)
+**Commit Message**: fix(query): number stream rows by their offsets in the block (#21418)
+
+UPDATE and MERGE on a change-tracking table fill _origin_block_row_num of
+target rows that have none yet. AddStreamColumn numbered the rows of each
+scan output block from zero, so when a join runtime filter dropped rows
+inside a block, the remaining rows got the numbers of other rows, and two
+rows of the table could share one change$row_id.
+
+The scan now records the offsets of the rows it outputs in
+StreamColumnMeta, the same offsets _row_id uses, and the rows are numbered
+by them.
+
+**File**: `src/query/catalog/src/plan/stream_column.rs` (modified, +37/-5)
+```diff
+@@ -31,13 +31,16 @@ use databend_common_expression::TableDataType;
+ use databend_common_expression::TableField;
+ use databend_common_expression::Value;
+ use databend_common_expression::types::AnyType;
++use databend_common_expression::types::ArgType;
+ use databend_common_expression::types::DataType;
+ use databend_common_expression::types::DecimalDataType;
+ use databend_common_expression::types::DecimalSize;
+ use databend_common_expression::types::NumberDataType;
++use databend_common_expression::types::ReturnType;
+ use databend_common_expression::types::UInt64Type;
+ use databend_common_expression::types::decimal::DecimalScalar;
+ use databend_storages_common_table_meta::meta::try_extract_uuid_str_from_path;
++use roaring::RoaringTreemap;
+ use uuid::Uuid;
  
+ use crate::plan::PartInfo;
+@@ -93,6 +96,10 @@ impl StreamTablePart {
+ pub struct StreamColumnMeta {
+     pub block_id: i128,
+     pub inner: Option<BlockMetaInfoPtr>,
++    /// The offsets in the block of the rows of the data block, when filters dropped rows of
++    /// the block. `None` when the data block holds every row of the block, in order.
++    #[serde(default)]
++    pub offsets: Option<RoaringTreemap>,
+ }
+ 
+ #[typetag::serde(name = "stream_column_meta")]
+@@ -126,6 +133,20 @@ pub fn build_origin_block_row_num(num_rows: usize) -> BlockEntry {
+     UInt64Type::from_data(row_ids).wrap_nullable(None).into()
+ }
+ 
++/// `_origin_block_row_num` of the `num_rows` rows at `offsets` in a block: the rows are numbered
++/// by their offsets in the block, not by their positions among the rows that filters left.
++fn build_origin_block_row_num_at(offsets: &RoaringTreemap, num_rows: usize) -> Result<BlockEntry> {
++    if offsets.len() != num_rows as u64 {
++        return Err(ErrorCode::Internal(format!(
++            "stream column meta has {} row offsets for a block of {} rows",
++            offsets.len(),
++            num_rows
++        )));
++    }
++    let column = UInt64Type::column_from_iter(offsets.iter(), &[]);
++    Ok(UInt64Type::upcast_column(column).wrap_nullable(None).into())
++}
++
+ #[derive(serde::Serialize, serde::Deserialize, Clone, Debug, PartialEq, Eq)]
+ pub enum StreamColumnType {
+     OriginVersion,
+@@ -186,18 +207,25 @@ impl StreamColumn {
+         }
+     }
+ 
+-    pub fn generate_column_values(&self, meta: &StreamColumnMeta, num_rows: usize) -> BlockEntry {
++    pub fn generate_column_values(
++        &self,
++        meta: &StreamColumnMeta,
++        num_rows: usize,
++    ) -> Result<BlockEntry> {
+         match &self.column_type {
+             StreamColumnType::OriginVersion => unreachable!(),
+             StreamColumnType::OriginBlockId => {
+-                BlockEntry::new(meta.build_origin_block_id(), || {
++                Ok(BlockEntry::new(meta.build_origin_block_id(), || {
+                     (
+                         DataType::Nullable(Box::new(DataType::Decimal(DecimalSize::default_128()))),
+                         num_rows,
+                     )
+-                })
++                }))
+             }
+-            StreamColumnType::OriginRowNum => build_origin_block_row_num(num_rows),
++            StreamColumnType::OriginRowNum => match &meta.offsets {
++                Some(offsets) => build_origin_block_row_num_at(offsets, num_rows),
++                None => Ok(build_origin_block_row_num(num_rows)),
++            },
+         }
+     }
+ }
+@@ -214,5 +242,9 @@ pub fn gen_mutation_stream_meta(
+     path: &str,
+ ) -> Result<StreamColumnMeta> {
+     let block_id = block_id_from_location(path)?;
+-    Ok(StreamColumnMeta { block_id, inner })
++    Ok(StreamColumnMeta {
++        block_id,
++        inner,
++        offsets: None,
++    })
+ }
+```
+
+**File**: `src/query/sql/src/planner/execution/stream_column.rs` (modified, +1/-1)
+```diff
+@@ -190,7 +190,7 @@ impl StreamContext {
+         let num_rows = block.num_rows();
+         let mut new_block = block;
+         for stream_column in self.stream_columns.iter() {
+-            let entry = stream_column.generate_column_values(meta, num_rows);
++            let entry = stream_column.generate_column_values(meta, num_rows)?;
+             new_block.add_entry(entry);
+         }
+ 
+```
+
+**File**: `src/query/storages/fuse/src/operations/read/parquet_data_source_deserializer.rs` (modified, +4/-1)
+```diff
+@@ -275,7 +275,10 @@ impl DeserializeDataTransform {
+ 
+         // Fill `BlockMetaIndex` as `DataBlock.meta` if query internal columns,
+         // `TransformAddInternalColumns` will generate internal columns using `BlockMetaIndex` in next pipeline.
+-        let offsets = if self.block_meta_options.query_internal_columns {
++        // Stream columns number the rows by these offsets too.
++        let offsets = if self.block_meta_options.query_internal_columns
++            || self.block_meta_options.update_stream_columns
++        {
+             bitmap_selection.as_ref().map(selected_row_offsets)
+         } else {
+             None
+```
+
+**File**: `src/query/storages/fuse/src/operations/read/util.rs` (modified, +4/-2)
+```diff
+@@ -49,8 +49,10 @@ pub(crate) fn add_data_block_meta(
+     let mut meta: Option<BlockMetaInfoPtr> = None;
+ 
+     if block_meta_options.update_stream_columns {
+-        // Fill `BlockMetaInfoPtr` if update stream columns
+-        let stream_meta = gen_mutation_stream_meta(meta, &fuse_part.location)?;
++        // Fill `BlockMetaInfoPtr` if update stream columns. `_origin_block_row_num` numbers
++        // the rows by their offsets in the block, which the filters of the scan may leave.
++        let mut stream_meta = gen_mutation_stream_meta(meta, &fuse_part.location)?;
++        stream_meta.offsets = offsets.clone();
+         meta = Some(Box::new(stream_meta));
+     }
+ 
+```
+
+**File**: `tests/sqllogictests/suites/base/09_fuse_engine/09_0071_change_tracking_runtime_filter.test` (added, +67/-0)
+```diff
+@@ -0,0 +1,67 @@
++# UPDATE and MERGE on a change-tracking table number the target rows that have no
++# `_origin_block_row_num` yet by their offsets in the block. A join runtime filter on the
++# target scan drops rows inside a block, which must not shift the numbers of the others.
++
++statement ok
++CREATE OR REPLACE DATABASE change_tracking_runtime_filter
++
++statement ok
++USE change_tracking_runtime_filter
++
++statement ok
++set enable_join_runtime_filter = 1
++
++statement ok
++CREATE TABLE src(k INT, v INT)
++
++statement ok
++INSERT INTO src VALUES (10, -10), (20, -20), (30, -30)
++
++# One block of 100 rows. Plain inserts leave the origin columns NULL.
++statement ok
++CREATE TABLE t_update(k INT, v INT) change_tracking = true
++
++statement ok
++INSERT INTO t_update SELECT number, number FROM numbers(100)
++
++statement ok
++UPDATE t_update SET v = src.v FROM src WHERE t_update.k = src.k
++
++query IIII
++SELECT count(), count(DISTINCT _origin_block_row_num), count_if(_origin_block_row_num != k), sum(v) FROM t_update
++----
++100 100 0 4830
++
++query III
++SELECT k, v, _origin_block_row_num FROM t_update WHERE k IN (10, 20, 30) ORDER BY k
++----
++10 -10 10
++20 -20 20
++30 -30 30
++
++statement ok
++CREATE TABLE t_merge(k INT, v INT) change_tracking = true
++
++statement ok
++INSERT INTO t_merge SELECT number, number FROM numbers(100)
++
++statement ok
++MERGE INTO t_merge USING src ON t_merge.k = src.k WHEN MATCHED THEN UPDATE SET v = src.v
++
++query IIII
++SELECT count(), count(DISTINCT _origin_block_row_num), count_if(_origin_block_row_num != k), sum(v) FROM t_merge
++----
++100 100 0 4830
++
++query III
++SELECT k, v, _origin_block_row_num FROM t_merge WHERE k IN (10, 20, 30) ORDER BY k
++----
++10 -10 10
++20 -20 20
++30 -30 30
++
++statement ok
++unset enable_join_runtime_filter
++
++statement ok
++DROP DATABASE change_tracking_runtime_filter
+```
+
+---
+
+### Incident Patch 3: `4f2e78f7` (2026-12-10)
+**Commit Message**: fix(query): keep recursive CTE working tables private to the query (#21405)
+
+Recursive CTE working tables were created as catalog tables in the current
+database and resolved by name, so other users could see them and act on them
+with DDL. Keep them in the query context instead, never registered in a
+catalog, and let each table own its blocks.
+
+**File**: `src/query/catalog/src/table_context/materialization.rs` (modified, +0/-9)
+```diff
+@@ -23,15 +23,6 @@ pub trait TableContextCte: Send + Sync {
+     fn add_m_cte_temp_table(&self, database_name: &str, table_name: &str);
+ 
+     async fn drop_m_cte_temp_table(&self) -> Result<()>;
+-
+-    fn add_recursive_cte_temp_table(
+-        &self,
+-        catalog_name: &str,
+-        database_name: &str,
+-        table_name: &str,
+-    );
+-
+-    async fn drop_recursive_cte_temp_table(&self) -> Result<()>;
+ }
+ 
+ pub trait TableContextStream: Send + Sync {
+```
+
+**File**: `src/query/service/src/interpreters/hook/vacuum_hook.rs` (modified, +4/-9)
+```diff
+@@ -109,18 +109,13 @@ pub fn hook_disk_temp_dir(query_ctx: &Arc<QueryContext>) -> Result<()> {
+ }
+ 
+ pub fn hook_clear_m_cte_temp_table(query_ctx: &Arc<QueryContext>) -> Result<()> {
+-    let (m_cte_cleanup_result, recursive_cte_cleanup_result) = GlobalIORuntime::instance()
+-        .block_on(async move {
+-            let m_cte_cleanup_result = query_ctx.drop_m_cte_temp_table().await;
+-            let recursive_cte_cleanup_result = query_ctx.drop_recursive_cte_temp_table().await;
+-            Ok::<_, ErrorCode>((m_cte_cleanup_result, recursive_cte_cleanup_result))
+-        })?;
++    // Recursive CTE working tables are query-private and need no catalog cleanup.
++    query_ctx.clear_recursive_cte_tables();
++    let m_cte_cleanup_result = GlobalIORuntime::instance()
++        .block_on(async move { Ok::<_, ErrorCode>(query_ctx.drop_m_cte_temp_table().await) })?;
+ 
+     if let Err(err) = m_cte_cleanup_result {
+         warn!("failed to clean up materialized CTE temp tables: {:?}", err);
+     }
+-    if let Err(err) = recursive_cte_cleanup_result {
+-        warn!("failed to clean up recursive CTE temp tables: {:?}", err);
+-    }
+     Ok(())
+ }
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/transform_recursive_cte_scan.rs` (modified, +1/-10)
+```diff
+@@ -25,7 +25,6 @@ use databend_common_storages_basic::RecursiveCteMemoryTable;
+ 
+ use crate::sessions::QueryContext;
+ use crate::sessions::TableContextProgress;
+-use crate::sessions::TableContextTableAccess;
+ 
+ pub struct TransformRecursiveCteScan {
+     ctx: Arc<QueryContext>,
+@@ -60,15 +59,7 @@ impl AsyncSource for TransformRecursiveCteScan {
+     #[async_backtrace::framed]
+     async fn generate(&mut self) -> Result<Option<DataBlock>> {
+         if self.table.is_none() {
+-            let table = self
+-                .ctx
+-                .get_table(
+-                    &self.ctx.get_current_catalog(),
+-                    &self.ctx.get_current_database(),
+-                    &self.table_name,
+-                )
+-                .await?;
+-            self.table = Some(table);
++            self.table = Some(self.ctx.get_recursive_cte_table(&self.table_name)?);
+         }
+         let memory_table = self
+             .table
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/transform_recursive_cte_source.rs` (modified, +14/-98)
+```diff
+@@ -13,12 +13,10 @@
+ // limitations under the License.
+ 
+ use std::any::Any;
+-use std::collections::BTreeMap;
+ use std::collections::HashSet;
+ use std::collections::VecDeque;
+ use std::sync::Arc;
+ 
+-use databend_common_ast::ast::Engine;
+ use databend_common_base::runtime::Runtime;
+ use databend_common_catalog::table::Table;
+ use databend_common_exception::ErrorCode;
+@@ -34,23 +32,17 @@ use databend_common_expression::TableField;
+ use databend_common_expression::TableSchemaRefExt;
+ use databend_common_expression::infer_schema_type;
+ use databend_common_functions::BUILTIN_FUNCTIONS;
+-use databend_common_meta_app::schema::CreateOption;
+-use databend_common_meta_app::tenant::Tenant;
+ use databend_common_pipeline::core::OutputPort;
+ use databend_common_pipeline::core::ProcessorPtr;
+ use databend_common_pipeline::core::always_callback;
+ use databend_common_pipeline::sources::AsyncSource;
+ use databend_common_pipeline::sources::AsyncSourcer;
+ use databend_common_sql::Symbol;
+-use databend_common_sql::plans::CreateTablePlan;
+ use databend_common_storages_basic::RecursiveCteMemoryTable;
+-use databend_storages_common_table_meta::table::OPT_KEY_RECURSIVE_CTE;
+ use futures_util::TryStreamExt;
+ use md5::Digest;
+ use md5::Md5;
+ 
+-use crate::interpreters::CreateTableInterpreter;
+-use crate::interpreters::Interpreter;
+ use crate::interpreters::QueryFinishHooks;
+ use crate::physical_plans::PhysicalPlan;
+ use crate::physical_plans::PhysicalPlanCast;
+@@ -61,12 +53,10 @@ use crate::pipelines::executor::ExecutorSettings;
+ use crate::pipelines::executor::PipelinePullingExecutor;
+ use crate::schedulers::build_query_pipeline_without_render_result_set;
+ use crate::sessions::QueryContext;
+-use crate::sessions::TableContextCte;
+ use crate::sessions::TableContextProgress;
+ use crate::sessions::TableContextQueryIdentity;
+ use crate::sessions::TableContextRuntimeFilter;
+ use crate::sessions::TableContextSettings;
+-use crate::sessions::TableContextTableAccess;
+ use crate::stream::PullingExecutorStream;
+ 
+ // The whole recursive cte as source.
+@@ -97,7 +87,7 @@ impl TransformRecursiveCteSource {
+     ) -> Result<ProcessorPtr> {
+         let mut union_plan = union_plan;
+ 
+-        // Recursive CTE uses internal MEMORY tables addressed by name in the current database.
++        // Recursive CTE uses query-private MEMORY tables addressed by name in the query context.
+         // Use a stable per-query/per-plan prefix so duplicated recursive sources produced by
+         // decorrelation can reuse the same internal tables and cached outputs.
+         let rcte_prefix = make_rcte_prefix(&ctx, &union_plan)?;
+@@ -190,17 +180,9 @@ impl TransformRecursiveCteSource {
+         let mut cte_scan_tables = vec![];
+         let plan = if recursive_step == 0 {
+             // Find all cte scan in the union right child plan, then create memory table for them.
+-            create_memory_table_for_cte_scan(&ctx, &union_plan.right).await?;
+-            // Cache cte scan tables, avoid to get them from catalog every time.
++            create_memory_table_for_cte_scan(&ctx, &union_plan.right)?;
+             for table_name in union_plan.cte_scan_names.iter() {
+-                let table = ctx
+-                    .get_table(
+-                        &ctx.get_current_catalog(),
+-                        &ctx.get_current_database(),
+-                        table_name,
+-                    )
+-                    .await?;
+-                cte_scan_tables.push(table);
++                cte_scan_tables.push(ctx.get_recursive_cte_table(table_name)?);
+             }
+             union_plan.left.clone()
+         } else {
+@@ -418,18 +400,11 @@ impl TransformRecursiveCteSource {
+     }
+ 
+     async fn try_prepare_cached_replay(&mut self) -> Result<bool> {
+-        create_memory_table_for_cte_scan(&self.ctx, &self.union_plan.right).await?;
++        create_memory_table_for_cte_scan(&self.ctx, &self.union_plan.right)?;
+         if self.cte_scan_tables.is_empty() {
+             for table_name in self.union_plan.cte_scan_names.iter() {
+-                let table = self
+-                    .ctx
+-                    .get_table(
+-                        &self.ctx.get_current_catalog(),
+-                        &self.ctx.get_current_database(),
+-                        table_name,
+-                    )
+-                    .await?;
+-                self.cte_scan_tables.push(table);
++                self.cte_scan_tables
++                    .push(self.ctx.get_recursive_cte_table(table_name)?);
+             }
+         }
+ 
+@@ -578,23 +553,9 @@ impl TransformRecursiveCteSource {
+     }
+ }
+ 
+-async fn create_memory_table_for_cte_scan(
+-    ctx: &Arc<QueryContext>,
+-    plan: &PhysicalPlan,
+-) -> Result<()> {
++fn create_memory_table_for_cte_scan(ctx: &Arc<QueryContext>, plan: &PhysicalPlan) -> Result<()> {
+     struct CollectMemoryTable {
+         ctx: Arc<QueryContext>,
+-        plans: Vec<CreateTablePlan>,
+-    }
+-
+-    impl CollectMemoryTable {
+-        pub fn create(ctx: Arc<QueryContex
+```
+
+**File**: `src/query/service/src/sessions/query_ctx.rs` (modified, +51/-16)
+```diff
+@@ -101,6 +101,7 @@ use databend_common_expression::TableDataType;
+ #[cfg(feature = "storage-stage")]
+ use databend_common_expression::TableField;
+ use databend_common_expression::TableSchema;
++use databend_common_expression::TableSchemaRef;
+ use databend_common_io::prelude::InputFormatSettings;
+ use databend_common_io::prelude::OutputFormatSettings;
+ use databend_common_license::license::Feature;
+@@ -118,7 +119,9 @@ use databend_common_meta_app::principal::UserPrivilegeType;
+ use databend_common_meta_app::schema::CatalogType;
+ use databend_common_meta_app::schema::DropTableByIdReq;
+ use databend_common_meta_app::schema::GetTableCopiedFileReq;
++use databend_common_meta_app::schema::TableIdent;
+ use databend_common_meta_app::schema::TableInfo;
++use databend_common_meta_app::schema::TableMeta;
+ use databend_common_meta_app::tenant::Tenant;
+ use databend_common_metrics::storage::*;
+ use databend_common_pipeline::core::LockGuard;
+@@ -131,6 +134,7 @@ use databend_common_storage::FileStatus;
+ use databend_common_storage::StageFileInfo;
+ use databend_common_storage::StageFilesInfo;
+ use databend_common_storage::StorageMetrics;
++use databend_common_storages_basic::RecursiveCteMemoryTable;
+ use databend_common_storages_basic::ResultScan;
+ use databend_common_storages_fuse::FuseTable;
+ use databend_common_storages_iceberg::IcebergTable;
+@@ -146,15 +150,12 @@ use databend_query_storage_stage_support::ArrowIpcMode;
+ use databend_query_storage_stage_support::StageTable;
+ #[cfg(feature = "storage-stage")]
+ use databend_query_storage_stage_support::infer_arrow_schema_from_file;
+-use databend_storages_common_blocks::memory::IN_MEMORY_R_CTE_DATA;
+-use databend_storages_common_blocks::memory::InMemoryDataKey;
+ use databend_storages_common_session::SessionState;
+ use databend_storages_common_session::TxnManagerRef;
+ use databend_storages_common_session::drop_table_by_id;
+ use databend_storages_common_table_meta::meta::SnapshotTimestampValidationContext;
+ use databend_storages_common_table_meta::meta::TableMetaTimestamps;
+ use databend_storages_common_table_meta::meta::TableSnapshot;
+-use databend_storages_common_table_meta::table::OPT_KEY_RECURSIVE_CTE;
+ use databend_storages_common_table_meta::table::OPT_KEY_TEMP_PREFIX;
+ use log::debug;
+ use log::info;
+@@ -265,7 +266,6 @@ impl QueryContext {
+                 .cloned()
+                 .unwrap_or_default();
+             let table_id = table.get_table_info().ident.table_id;
+-            let is_recursive_cte = table.options().contains_key(OPT_KEY_RECURSIVE_CTE);
+             let drop_table_req = DropTableByIdReq {
+                 if_exists: true,
+                 tenant: tenant.clone(),
+@@ -289,18 +289,6 @@ impl QueryContext {
+                 let mut txn_mgr = txn_mgr_ref.lock();
+                 txn_mgr.clear_temp_table_by_id(table_id);
+             }
+-
+-            if is_recursive_cte {
+-                let key = InMemoryDataKey {
+-                    temp_prefix: if temp_prefix.is_empty() {
+-                        None
+-                    } else {
+-                        Some(temp_prefix.clone())
+-                    },
+-                    table_id,
+-                };
+-                IN_MEMORY_R_CTE_DATA.write().remove(&key);
+-            }
+         }
+         Ok(())
+     }
+@@ -315,6 +303,53 @@ impl QueryContext {
+             .clone()
+     }
+ 
++    /// Returns the working table of a recursive CTE scan, creating an empty one on first use.
++    ///
++    /// The table lives only in this query, so it is reachable by its internal name only
++    /// from this query's contexts.
++    pub fn get_or_create_recursive_cte_table(
++        &self,
++        table_name: &str,
++        schema: TableSchemaRef,
++    ) -> Result<Arc<dyn Table>> {
++        let mut tables = self.shared.recursive_cte_tables.write();
++        if let Some(table) = tables.get(table_name) {
++            return Ok(table.clone());
++        }
++
++        let table_info = TableInfo {
++            ident: TableIdent::new(tables.len() as u64, 0),
++            desc: format!("'{table_name}'"),
++            name: table_name.to_string(),
++            meta: TableMeta {
++                schema,
++                engine: "MEMORY".to_string(),
++                ..Default::default()
++            },
++            ..Default::default()
++        };
++        let table: Arc<dyn Table> = RecursiveCteMemoryTable::try_create(table_info)?.into();
++        tables.insert(table_name.to_string(), table.clone());
++        Ok(table)
++    }
++
++    pub fn get_recursive_cte_table(&self, table_name: &str) -> Result<Arc<dyn Table>> {
++        self.shared
++            .recursive_cte_tables
++            .read()
++            .get(table_name)
++            .cloned()
++            .ok_or_else(|| {
++                ErrorCode::Internal(format!(
++                    "recursive CTE working table {table_name} does not exist"
++                ))
++            })
++    }
++
++    pub fn clear_recursive_cte_tables(&self) {
++        self.shared.recursive_cte_tables.wri
+```
+
+**File**: `src/query/service/src/sessions/query_ctx/table.rs` (modified, +0/-25)
+```diff
+@@ -216,31 +216,6 @@ impl TableContextCte for QueryContext {
+         self.m_cte_temp_table.write().clear();
+         Ok(())
+     }
+-
+-    fn add_recursive_cte_temp_table(
+-        &self,
+-        catalog_name: &str,
+-        database_name: &str,
+-        table_name: &str,
+-    ) {
+-        let entry = (
+-            catalog_name.to_string(),
+-            database_name.to_string(),
+-            table_name.to_string(),
+-        );
+-        let mut tables = self.shared.recursive_cte_temp_tables.write();
+-        if !tables.contains(&entry) {
+-            tables.push(entry);
+-        }
+-    }
+-
+-    async fn drop_recursive_cte_temp_table(&self) -> Result<()> {
+-        let recursive_cte_temp_tables = self.shared.recursive_cte_temp_tables.read().clone();
+-        self.drop_registered_cte_temp_tables(&recursive_cte_temp_tables)
+-            .await?;
+-        self.shared.recursive_cte_temp_tables.write().clear();
+-        Ok(())
+-    }
+ }
+ 
+ #[async_trait::async_trait]
+```
+
+**File**: `src/query/service/src/sessions/query_ctx_shared.rs` (modified, +6/-6)
+```diff
+@@ -224,11 +224,11 @@ pub struct QueryContextShared {
+     /// Materialized CTEs read inside a recursive CTE, whose consumers are built only when
+     /// the recursive steps run.
+     pub(super) deferred_materialized_cte_consumers: Arc<Mutex<HashSet<String>>>,
+-    // Temp tables created for recursive CTE cleanup.
+-    // This must be shared across QueryContext instances created from the same query,
+-    // otherwise cleanup hooks running on the parent context cannot see registrations
+-    // performed inside child contexts.
+-    pub(super) recursive_cte_temp_tables: Arc<RwLock<Vec<(String, String, String)>>>,
++    // Recursive CTE working tables, keyed by their per-query internal name.
++    // They are private to this query: never registered in a catalog, so no other query
++    // can resolve, rename or swap them. This must be shared across QueryContext instances
++    // created from the same query, so every recursive source and scan sees the same tables.
++    pub(super) recursive_cte_tables: Arc<RwLock<HashMap<String, Arc<dyn Table>>>>,
+     pub(super) logical_recursive_cte_runtime_ids: Arc<RwLock<HashMap<u32, String>>>,
+ 
+     /// Cached full visibility checker (ignore_ownership=false, Object::All).
+@@ -337,7 +337,7 @@ impl QueryContextShared {
+             nodes_perf_counters: Arc::new(Mutex::new(HashMap::new())),
+             materialized_cte_receivers: Arc::new(Mutex::new(HashMap::new())),
+             deferred_materialized_cte_consumers: Arc::new(Mutex::new(HashSet::new())),
+-            recursive_cte_temp_tables: Arc::new(RwLock::new(Vec::new())),
++            recursive_cte_tables: Arc::new(RwLock::new(HashMap::new())),
+             logical_recursive_cte_runtime_ids: Arc::new(RwLock::new(HashMap::new())),
+             visibility_checker_cache: Default::default(),
+             sequence_visibility_checker_cache: Default::default(),
+```
+
+**File**: `src/query/service/tests/it/sql/exec/get_table_bind_test.rs` (modified, +0/-13)
+```diff
+@@ -749,19 +749,6 @@ impl TableContextCte for CtxDelegation {
+     async fn drop_m_cte_temp_table(&self) -> Result<()> {
+         todo!()
+     }
+-
+-    fn add_recursive_cte_temp_table(
+-        &self,
+-        _catalog_name: &str,
+-        _database_name: &str,
+-        _table_name: &str,
+-    ) {
+-        todo!()
+-    }
+-
+-    async fn drop_recursive_cte_temp_table(&self) -> Result<()> {
+-        todo!()
+-    }
+ }
+ 
+ impl TableContextQueryIdentity for CtxDelegation {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21397** (closed): fix(query): prevent sync pipeline chains from starving async tasks and remote merge exchange (@bohutang)
-- **PR #21394** (2026-12-09): feat(query): resolve settings as query > session > config > global (@zhang2014)
-- **PR #21391** (2026-12-09): fix(query): bind executed subqueries in the view's namespace (@KKould)
-- **PR #21389** (2026-12-09): fix(query): harden task_history() query construction (@KKould)
-- **PR #21387** (2026-12-09): fix(storage): use the condition cache only for standard tables (@KKould)
-- **PR #21385** (2026-12-09): fix(storage): include the schema in disk cache keys (@b41sh)
+- **PR #21425** (2026-12-11): feat(query): avoid scanning unused source columns in MERGE INTO (@SkyFan2002)
+- **PR #21423** (2026-12-11): feat(storage): plan legacy segments in parallel for REFRESH VIRTUAL COLUMN (@bohutang)
+- **PR #21421** (2026-12-11): feat(query): enable condition cache and user/setting/cluster_node meta-service caches by default (@sundy-li)
+- **PR #21420** (2026-12-10): feat(query): accept numeric settings from QUERY_SETTINGS_* env (@zhang2014)
+- **PR #21418** (2026-12-10): fix(query): number stream rows by their offsets in the block (@KKould)
+- **PR #21417** (2026-12-10): ci: cache Python tool cache in S3 to avoid setup-python 429 (@bohutang)
 
 ---
 
@@ -2953,28 +2058,60 @@ visit_
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): check row counts and row ids in row fetch and parquet reads
+## X. query): fix stack overflow and hang on Iceberg delete files
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/storages/parquet/src/parquet_reader/reader/row_group_reader.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4b0ec6aa`: query): check row counts and row ids in row fetch and parquet reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fec39e93`: query): fix stack overflow and hang on Iceberg delete files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/storages/parquet/src/parquet_reader/reader/row_group_reader.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Cover behavior that SQL can reach with sqllogictests (`tests/sqllogictests/suites/`), not unit tests. Do not add unit tests that create tables, commit snapshots, or run whole SQL statements to check what a logic test can check. Write a unit test only when it checks one unit in isolation, such as a function, a decoder, or a state that SQL cannot produce (for example corrupted metadata).
+use arrow_array::RecordBatch;
+use databend_common_expression::Column;
+use databend_common_expression::types::StringType;
+use databend_common_functions::local::LocalFunction;
+    projection: Some(Projection::Columns(vec![0, 1])),
+            let data_file_path = part.location.as_str();
+                            Self::load_position_deletes(self.ctx.clone(), op, path, data_file_path)
+                                .await?;
+            let mut equality_predicates = Vec::new();
+                        equality_predicates.push(predicate);
+            let equality_expr = balanced_bool_tree(equality_predicates, local_fn!("and"))?
+                .unwrap_or_else(true_expr);
+            prewhere_columns.dedup();
+            let num_rows = parquet_meta
+                .row_groups()
+                .iter()
+                .map(|row_group| row_group.num_rows() as u64)
+                .sum();
+            let row_selection = Self::build_deletes_row_selection(num_rows, positional_deletes);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use arrow_array::ArrayRef;
+use arrow_schema::FieldRef;
+use databend_common_expression::Value;
+use parquet::file::metadata::RowGroupMetaData;
+    projection: Some(Projection::Columns(vec![1])),
+                            Self::load_position_deletes(self.ctx.clone(), op, path).await?;
+            let mut equality_expr = Expr::Constant(Constant {
+                span: None,
+                scalar: Scalar::Boolean(true),
+                data_type: DataType::Boolean,
+            });
+                        equality_expr = local_fn!("and").call(vec![equality_expr, predicate])?;
+            positional_deletes.sort();
+            let row_selection =
+                Self::build_deletes_row_selection(parquet_meta.row_groups(), positional_deletes)?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4b0ec6aa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fec39e93` are properly handled with clean fallback behavior.
