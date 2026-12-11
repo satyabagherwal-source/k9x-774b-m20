@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T19:07:02.265Z",
-  "total_cycles_completed": 17140,
-  "total_learnings_persisted": 17140,
-  "total_rules_promoted": 14661,
+  "last_updated": "2026-12-11T19:18:49.948Z",
+  "total_cycles_completed": 17142,
+  "total_learnings_persisted": 17142,
+  "total_rules_promoted": 14662,
   "history": [
-    {
-      "timestamp": "2026-12-11T04:54:14.073Z",
-      "repository": "zama-ai/tfhe-rs",
-      "learningId": "learn-github-zama-ai-tfhe-rs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T05:07:41.086Z",
-      "repository": "nomic-ai/nomic-embed-text-v1.5",
-      "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T05:07:44.839Z",
       "repository": "fallow-rs/fallow",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-11T19:07:02.265Z",
       "repository": "openziti/zrok",
       "learningId": "learn-github-openziti-zrok",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T19:18:47.289Z",
+      "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
+      "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T19:18:49.948Z",
+      "repository": "Orange-OpenSource/hurl",
+      "learningId": "learn-github-orange-opensource-hurl",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

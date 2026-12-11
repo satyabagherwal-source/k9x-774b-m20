@@ -18159,3 +18159,5 @@
 | `CYCLE-20261211-XRDC` | `2026-12-11T19:06:55.056Z` | `invertase/react-native-firebase` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md` | Yes (`24667893...`) |
 | `CYCLE-20261211-XWX7` | `2026-12-11T19:07:02.251Z` | `openziti/zrok` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13542` | Yes (`a3cd4191...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T19:07:46.587Z` | `invertase-react-native-firebase` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CB31AA31` [Domain H] | Yes (`f02128b1...`) |
+| `CYCLE-20261211-D0XA` | `2026-12-11T19:18:47.278Z` | `akatz-ai/MiniMax-H3-Character-Swap-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md` | Yes (`c6f1c11a...`) |
+| `CYCLE-20261211-D2Z5` | `2026-12-11T19:18:49.937Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13543` | Yes (`9dfbf11c...`) |

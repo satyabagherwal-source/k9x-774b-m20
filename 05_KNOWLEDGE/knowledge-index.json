@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T19:07:52.088Z",
+  "last_updated": "2026-12-11T19:19:02.279Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34151,
+  "total_items": 34153,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114243,9 +114243,9 @@
       "title": "Research & Knowledge Intelligence: akatz-ai/MiniMax-H3-Character-Swap-LoRA Core Invariants",
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
       "source_version": "hf-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "792dc06fad927688287626df5004fef973f6104bb2bc517c51dcf6ba1433319c",
+      "content_hash": "c4869b4561ce602f58a9254410bfdbe70e370eff852d381811320b39c1399254",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T03:55:40.063Z"
+      "persisted_at": "2026-12-11T19:18:47.600Z"
     },
     "candidate_directive-ecosystem-qa-redact-the-run-result-in-a-step-of-its-own-also-after-a-crash": {
       "item_id": "candidate_directive-ecosystem-qa-redact-the-run-result-in-a-step-of-its-own-also-after-a-crash",
@@ -114303,9 +114303,9 @@
       "title": "Research & Knowledge Intelligence: hf-akatz-ai-minimax-h3-character-swap-lora-learnings Core Invariants",
       "repository": "hf-akatz-ai-minimax-h3-character-swap-lora-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb0a05b9a3d31bc0d225c6abebeb60f824bed24b717dc4ab5fa57d80bcf1c428",
+      "content_hash": "33bfdc7b91ac27a601abaf6874fe33ccac7b09cb26c6007be15b7cbdf532a5c4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T03:55:55.902Z"
+      "persisted_at": "2026-12-11T19:19:00.901Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria",
@@ -234618,9 +234618,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "efd39469f0a5b364d1907f09c89e48b78ef3e75a6f06d0b864c8e58d8f9fe6b2",
+      "content_hash": "fb6e5fca20a2eb1b24c2b9c4ce769dc63c6ecd1921f5b7fc0fa5c4314281c868",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T16:00:39.406Z"
+      "persisted_at": "2026-12-11T19:19:02.049Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234630,9 +234630,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c97989fcd7b275a9ac3933dad440d8b8cc4c765512d929c333cca37987bb89ec",
+      "content_hash": "8e90a7b9ca0726abbeff6aa7d3ad08f157287871b54a6adcecafe72d2e819145",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T16:00:39.653Z"
+      "persisted_at": "2026-12-11T19:19:02.279Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -255766,8 +255766,8 @@
       "slug": "orange-opensource-hurl",
       "platform": "github",
       "source_url": "https://github.com/Orange-OpenSource/hurl",
-      "source_version": "82250d9b",
-      "content_hash": "c11455f1da92f519eca8fa2cc633b4866ee3e5915b88c78450045be4da1e97db",
+      "source_version": "74f7f545",
+      "content_hash": "9dfbf11c0149fcee6c58a86cc736d6c79d95eaa4aa572b8a2eff0a9c8d01f529",
       "dossier_path": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "promoted_rules": [
@@ -255850,6 +255850,11 @@
           "number": 12616,
           "title": "Update to Rust 1.100.1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13543,
+          "title": "split module json_compare",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255857,7 +255862,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T12:38:21.832Z",
+      "verified_at": "2026-12-11T19:18:49.647Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255911,10 +255916,10 @@
       "relative_path": "08_VERIFICATION/orange-opensource-hurl-verification-protocol-empirical-defect-shield-for-orange-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Orange-OpenSource/hurl",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "82250d9b",
-      "content_hash": "b1674e21b8e0b911dc987ac0b13bf52c5f0ee65f26dc752d75e7bf40a5c5ce4e",
+      "source_version": "74f7f545",
+      "content_hash": "9904f261fecd30e5fbd40c88797c9d2e07e799a382ed1d33e53a11bc08025d0a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:38:23.093Z"
+      "persisted_at": "2026-12-11T19:18:50.778Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari",
@@ -255936,9 +255941,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for orange-opensource-hurl-learnings",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "db488b6bb79a463c808cd43895d8343551a7a840ece01fd3e6a934959f0274e4",
+      "content_hash": "e627c7749392947706c27638688ccc8ddf04a276fdea4623673ad188b722d379",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:38:41.104Z"
+      "persisted_at": "2026-12-11T19:19:00.338Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian",
@@ -300963,7 +300968,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA",
       "source_version": "hf-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "76b6669b326cb38b87fef43dec25b1d270a4faaa178b0de3ce7616e7c17a7e60",
+      "content_hash": "c6f1c11a05e5b3684ad744cc5355fdfd0ac5ded8f928e8c09c3c49528da0e332",
       "dossier_path": "07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md",
       "promoted_rules": [],
@@ -300972,7 +300977,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T03:55:39.263Z",
+      "verified_at": "2026-12-11T19:18:46.973Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302078,10 +302083,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "82250d9b",
-      "content_hash": "03e1aa5569504820e00336f452d74f01a71b62774b9773fffb6d49a9161959e6",
+      "source_version": "74f7f545",
+      "content_hash": "a72d1b235221f7eedfefb566a1a6851b2d23aabc53205800f68da15a3fd610dc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T12:38:22.826Z"
+      "persisted_at": "2026-12-11T19:18:50.521Z"
     },
     "rule-9147": {
       "learning_id": "rule-9147",
@@ -302129,9 +302134,9 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "879c9940cad319f9133bb12538c2481d4f73e6ac36cc6933f0f0fe1e910be03a",
+      "content_hash": "0b175c24640f941d5809797836a2298f79ed79c68e2d0e4249990da952d39787",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T12:38:40.848Z"
+      "persisted_at": "2026-12-11T19:19:00.075Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -452973,13 +452978,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-A7Z6-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DC4E-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "cbedf3b4fb6c52dd5c353985da3cbb03a408e5a4d0566e12cd3b2491e92dd90d",
+      "content_hash": "780d16e60b041f9f3fffacc50cef6641e7d549267e2928db2f60961182605a8f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T16:00:39.139Z"
+      "persisted_at": "2026-12-11T19:19:01.790Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -476491,6 +476496,32 @@
       "content_hash": "7c6e40899dd75ec56c0febb9c1dd47f806252149eea0dbf6ed7b825aeac8a5f9",
       "domain_letter": "D",
       "persisted_at": "2026-12-11T19:07:51.315Z"
+    },
+    "rule-13543": {
+      "learning_id": "rule-13543",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13543,
+      "title": "split module json_compare",
+      "source_url": "https://github.com/Orange-OpenSource/hurl",
+      "source_version": "74f7f545",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T19:18:49.647Z"
+    },
+    "candidate_directive-split-module-json_compare": {
+      "item_id": "candidate_directive-split-module-json_compare",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DALF-split-module-json_compare.md",
+      "title": "split module json_compare",
+      "repository": "orange-opensource-hurl-learnings",
+      "source_version": "HEAD",
+      "content_hash": "897b7771a1c387096dfc0b0a7cd29cb08d6034591e7aa05f7bbcdd8007683faa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T19:18:59.815Z"
     }
   },
   "ai-builder-brain": {

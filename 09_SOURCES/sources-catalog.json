@@ -525,8 +525,8 @@
     "sourceUrl": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA",
     "sourceVersion": "hf-akatz-ai-minimax-h3-character-swap-lora",
     "license": "Open-Source",
-    "contentHash": "76b6669b326cb38b87fef43dec25b1d270a4faaa178b0de3ce7616e7c17a7e60",
-    "lastHarvestedAt": "2026-12-10T03:55:39.703Z",
+    "contentHash": "c6f1c11a05e5b3684ad744cc5355fdfd0ac5ded8f928e8c09c3c49528da0e332",
+    "lastHarvestedAt": "2026-12-11T19:18:47.283Z",
     "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora"
   },
   "hf-unsloth-qwen-image-2.1-gguf": {
@@ -3733,10 +3733,10 @@
     "repository": "Orange-OpenSource/hurl",
     "platform": "github",
     "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
-    "sourceVersion": "82250d9b",
+    "sourceVersion": "74f7f545",
     "license": "Apache-2.0",
-    "contentHash": "c11455f1da92f519eca8fa2cc633b4866ee3e5915b88c78450045be4da1e97db",
-    "lastHarvestedAt": "2026-12-09T12:38:22.183Z",
+    "contentHash": "9dfbf11c0149fcee6c58a86cc736d6c79d95eaa4aa572b8a2eff0a9c8d01f529",
+    "lastHarvestedAt": "2026-12-11T19:18:49.943Z",
     "learningId": "learn-github-orange-opensource-hurl"
   },
   "gregberge-svgr": {

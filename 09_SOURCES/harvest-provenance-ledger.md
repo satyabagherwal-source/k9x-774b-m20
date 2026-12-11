@@ -18192,3 +18192,5 @@ Every entry in this ledger must capture:
 | `learn-github-invertase-react-native-firebase` | `https://github.com/invertase/react-native-firebase` | `db5fbf8f` | Multi-dimensional audit evidence | 2026-12-11T19:06:55.062Z |
 | `learn-github-openziti-zrok` | `https://github.com/openziti/zrok` | `e41bf4e1` | Multi-dimensional audit evidence | 2026-12-11T19:07:02.257Z |
 | `learn-dom-h-cb31aa31` | `project://invertase-react-native-firebase` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md` | 2026-12-11T19:07:46.587Z |
+| `learn-huggingface-akatz-ai-minimax-h3-character-swap-lora` | `https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA` | `hf-akatz-a` | Multi-dimensional audit evidence | 2026-12-11T19:18:47.283Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `74f7f545` | Multi-dimensional audit evidence | 2026-12-11T19:18:49.943Z |

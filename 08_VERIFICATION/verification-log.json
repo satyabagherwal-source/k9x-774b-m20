@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-QOAI",
-    "timestamp": "2026-12-09T20:50:02.490Z",
-    "repository": "pingcap/tidb",
-    "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "677d971c24d748005ce9db626ed216b5d58baa4f9b8a30a089cd3445cacf1e32",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-QP64",
-    "timestamp": "2026-12-09T20:50:03.628Z",
-    "repository": "openziti/zrok",
-    "learningId": "learn-github-openziti-zrok",
-    "contentHash": "b4fc1a30cf37dee0b81ecb30a8831b7ea840a64ccd79a5e7b1241606077816c8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-6D1G",
     "timestamp": "2026-12-09T21:02:14.404Z",
     "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
@@ -7490,6 +7460,36 @@
     "repository": "openziti/zrok",
     "learningId": "learn-github-openziti-zrok",
     "contentHash": "a3cd4191c637976c66a9bcd53ec9a9ba3ff656164fe8066595e9b5322e4daa87",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-D0XA",
+    "timestamp": "2026-12-11T19:18:47.278Z",
+    "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
+    "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
+    "contentHash": "c6f1c11a05e5b3684ad744cc5355fdfd0ac5ded8f928e8c09c3c49528da0e332",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-D2Z5",
+    "timestamp": "2026-12-11T19:18:49.937Z",
+    "repository": "Orange-OpenSource/hurl",
+    "learningId": "learn-github-orange-opensource-hurl",
+    "contentHash": "9dfbf11c0149fcee6c58a86cc736d6c79d95eaa4aa572b8a2eff0a9c8d01f529",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

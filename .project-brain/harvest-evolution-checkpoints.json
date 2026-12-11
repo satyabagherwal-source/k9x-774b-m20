@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T19:07:52.423Z",
+  "last_updated": "2026-12-11T19:19:02.483Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-11T17:49:31.528Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-11T16:00:38.515Z",
+      "processed_at": "2026-12-11T19:19:01.201Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -568,7 +568,7 @@
       "staged_for_review": 1
     },
     "orange-opensource-hurl-learnings.md": {
-      "processed_at": "2026-12-09T12:38:39.440Z",
+      "processed_at": "2026-12-11T19:18:58.781Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2028,7 +2028,7 @@
       "staged_for_review": 0
     },
     "hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md": {
-      "processed_at": "2026-12-10T03:55:55.481Z",
+      "processed_at": "2026-12-11T19:19:00.570Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4728,7 +4728,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9846,
+  "total_dossiers_evaluated": 9849,
   "total_canonical_promoted": 889,
-  "total_staged_for_review": 7314
+  "total_staged_for_review": 7316
 }

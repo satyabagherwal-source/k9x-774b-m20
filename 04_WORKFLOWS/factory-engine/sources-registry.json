@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T19:07:06.239Z",
-    "lastVerified": "2026-12-11T19:07:06.239Z",
+    "lastChecked": "2026-12-11T19:18:58.578Z",
+    "lastVerified": "2026-12-11T19:18:58.578Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-11T18:29:16.719Z",
+    "lastChecked": "2026-12-11T19:18:58.573Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-11T18:29:16.719Z"
+    "lastVerified": "2026-12-11T19:18:58.573Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -379,9 +379,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-11T13:30:50.943Z",
+    "lastChecked": "2026-12-11T19:18:53.692Z",
     "revisionIdentifier": "8574a8a0",
-    "lastVerified": "2026-12-11T13:30:50.943Z"
+    "lastVerified": "2026-12-11T19:18:53.692Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -2315,5 +2315,60 @@
     "lastChecked": "2026-12-11T19:06:54.982Z",
     "revisionIdentifier": "fade7ecd",
     "lastVerified": "2026-12-11T19:06:54.982Z"
+  },
+  "orange-opensource-hurl": {
+    "name": "Orange-OpenSource/hurl",
+    "officialUrl": "https://github.com/Orange-OpenSource/hurl",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-11T19:18:48.449Z",
+    "lastVerified": "2026-12-11T19:18:48.449Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-orange-opensource-hurl",
+    "contentHash": "9dfbf11c0149fcee6c58a86cc736d6c79d95eaa4aa572b8a2eff0a9c8d01f529",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-akatz-ai-minimax-h3-character-swap-lora": {
+    "name": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
+    "officialUrl": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-11T19:18:46.399Z",
+    "lastVerified": "2026-12-11T19:18:46.399Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
+    "contentHash": "c6f1c11a05e5b3684ad744cc5355fdfd0ac5ded8f928e8c09c3c49528da0e332",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "wix-detox": {
+    "name": "Detox",
+    "officialUrl": "https://github.com/wix/Detox",
+    "lastChecked": "2026-12-11T19:18:48.772Z",
+    "revisionIdentifier": "667efcb6",
+    "lastVerified": "2026-12-11T19:18:48.772Z"
+  },
+  "karmada-io-karmada": {
+    "name": "karmada",
+    "officialUrl": "https://github.com/karmada-io/karmada",
+    "lastChecked": "2026-12-11T19:18:51.407Z",
+    "revisionIdentifier": "b01806a8",
+    "lastVerified": "2026-12-11T19:18:51.407Z"
+  },
+  "giancarloerra-socraticode": {
+    "name": "SocratiCode",
+    "officialUrl": "https://github.com/giancarloerra/SocratiCode",
+    "lastChecked": "2026-12-11T19:18:56.037Z",
+    "revisionIdentifier": "09797716",
+    "lastVerified": "2026-12-11T19:18:56.037Z"
   }
 }

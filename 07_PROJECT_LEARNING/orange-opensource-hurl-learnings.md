@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source**: github ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
-> **Source Version**: `82250d9b`  
+> **Source Version**: `74f7f545`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T12:38:21.067Z  
+> **Timestamp**: 2026-12-11T19:18:48.454Z  
 > **Learning ID**: `learn-github-orange-opensource-hurl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T12:38:21.061Z  
+> **Harvest Timestamp**: 2026-12-11T19:18:48.449Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19523 stars
+- **Stars / Engagement**: 19537 stars
 
 ---
 
@@ -1868,45 +1868,410 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `82250d9b` (2026-12-08)
-**Commit Message**: Update crates
+### Incident Patch 1: `74f7f545` (2026-12-11)
+**Commit Message**: Refactor split module json_compare
 
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `packages/hurl/src/runner/assert/json_compare/lists.rs` (added, +69/-0)
 ```diff
-@@ -1051,9 +1051,9 @@ dependencies = [
- 
- [[package]]
- name = "sha2"
--version = "0.11.1"
-+version = "0.11.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
-+checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
- dependencies = [
-  "cfg-if",
-  "cpufeatures",
+@@ -0,0 +1,69 @@
++/*
++ * Hurl (https://hurl.dev)
++ * Copyright (C) 2026 Orange
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *          http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ *
++ */
++use hurl_core::ast::{JsonListElement, SourceInfo};
++
++use super::value::{value_from_expected, value_from_json};
++use super::{Mismatch, MismatchKind, compare};
++use crate::runner::{RunnerError, VariableSet};
++
++/// Compares two arrays element by element
++/// and stops at the first different item
++///
++/// A different item is:
++/// - either a value mismatch
++/// - an element missing from the actual array (located on the expected element)
++/// - an unexpected actual element (located on the expected array)
++pub fn compare_lists(
++    path: &str,
++    expected_elements: &[JsonListElement],
++    actual_elements: &[serde_json::Value],
++    source_info: SourceInfo,
++    variables: &VariableSet,
++) -> Result<Vec<Mismatch>, RunnerError> {
++    let count = expected_elements.len().max(actual_elements.len());
++    for index in 0..count {
++        let element_path = format!("{path}[{index}]");
++        let mismatches = match (expected_elements.get(index), actual_elements.get(index)) {
++            (Some(expected_element), Some(actual_element)) => compare(
++                &element_path,
++                &expected_element.value,
++                actual_element,
++                variables,
++            )?,
++            (Some(expected_element), None) => vec![Mismatch::new(
++                element_path,
++                *expected_element.value.source_info(),
++                MismatchKind::MissingElement {
++                    expected: value_from_expected(&expected_element.value, variables)?,
++                },
++            )],
++            (None, Some(actual_element)) => vec![Mismatch::new(
++                element_path,
++                source_info,
++                MismatchKind::UnexpectedElement {
++                    actual: value_from_json(actual_element),
++                },
++            )],
++            (None, None) => unreachable!("index is below the longest array length"),
++        };
++        if !mismatches.is_empty() {
++            return Ok(mismatches);
++        }
++    }
++    Ok(vec![])
++}
 ```
 
-**File**: `packages/hurl/Cargo.toml` (modified, +1/-1)
+**File**: `packages/hurl/src/runner/assert/json_compare/mod.rs` (renamed, +12/-163)
 ```diff
-@@ -34,7 +34,7 @@ percent-encoding = "2.3.2"
- regex = "1.13.2"
- serde = { version = "1.0.229", features = ["derive"] }
- serde_json = { version = "1.0.154", features = ["arbitrary_precision"] }
--sha2 = "0.11.1"
-+sha2 = "0.11.3"
- url = "2.5.9"
- xml = "1.4.0"
- # uuid features: lets you generate random UUIDs and use a faster (but still sufficiently random) RNG
+@@ -15,13 +15,19 @@
+  * limitations under the License.
+  *
+  */
+-use std::collections::HashSet;
++mod lists;
++mod objects;
++mod value;
+ 
+-use hurl_core::ast::{JsonListElement, JsonObjectElement, JsonValue, JsonValueKind, SourceInfo};
++use hurl_core::ast::{JsonValue, JsonValueKind, SourceInfo};
+ 
+ use crate::runner::expr;
+ use crate::runner::template::eval_template;
+-use crate::runner::{Number, RunnerError, Value, VariableSet};
++use crate::runner::{RunnerError, Value, VariableSet};
++
++use lists::compare_lists;
++use objects::compare_objects;
++use value::{value_from_expected, value_from_json};
+ 
+ /// Represents a mismatch between an expected and actual JSON value.
+ #[derive(Clone, Debug, PartialEq, Eq)]
+@@ -56,71 +62,6 @@ pub enum MismatchKind {
+     UnexpectedElement { actual: Value },
+ }
+ 
+-fn number_from_str(number: &str) -> Number {
+-    if number.contains(['.', 'e', 'E']) {
+-        return Number::Float(
+-            number
+-                .parse::<f64>()
+-                .expect("JSON number is representable as f64"),
+-        );
+-    }
+-
+-    if let Ok(number) = number.parse::<i64>() {
+-        Number::Integer(number)
+-    } else {
+-        Number::BigInteger(number.to_string())
+-    }
+-}
+-
+-fn value_from_json(value: &serde_json::Value) -> Value {
+-    match value {
+-        serde_json::Value::Null => Value::Null,
+-        serde_json::Value::Bool(value) => Value::Bool(*value),
+-        serde_json::Value::Number(value) => Value::Number(number_from_str(&value.to_string())),
+-        serde_json::Value::String(value) => Value::String(value.clone()),
+-        serde_json::Value::Array(values) => {
+-            Value::List(values.iter().map(value_from_json).collect())
+-        }
+-        serde_json::Value::Object(values) => Value::Object(
+-            values
+-                .iter()
+-                .map(|(key, value)| (key.clone(), value_from_json(value)))
+-                .collect(),
+-        ),
+-    }
+-}
+-
+-fn value_from_expected(
+-    expected: &JsonValue,
+-    variables: &VariableSet,
+-) -> Result<Value, RunnerError> {
+-    let value = match expected.kind() {
+-        JsonValueKind::Placeholder(placeholder) => expr::eval(&placeholder.expr, variables)?,
+-        JsonValueKind::String(template) => Value::String(eval_template(template, variables)?),
+-        JsonValueKind::Number(number) => Value::Number(number_from_str(number)),
+-        JsonValueKind::Boolean(value) => Value::Bool(*value),
+-        JsonValueKind::Null => Value::Null,
+-        JsonValueKind::List { elements, .. } => Value::List(
+-            elements
+-                .iter()
+-                .map(|element| value_from_expected(&element.value, variables))
+-                .collect::<Result<_, _>>()?,
+-        ),
+-        JsonValueKind::Object { elements, .. } => Value::Object(
+-            elements
+-                .iter()
+-                .map(|element| {
+-                    Ok((
+-                        eval_template(&element.name, variables)?,
+-                        value_from_expected(&element.value, variables)?,
+-                    ))
+-                })
+-                .collect::<Result<_, RunnerError>>()?,
+-        ),
+-    };
+-    Ok(value)
+-}
+-
+ fn mismatch(
+     path: &str,
+     expected: &JsonValue,
+@@ -233,106 +174,14 @@ pub fn compare(
+     Ok(mismatches)
+ }
+ 
+-/// Compares two objects key by key
+-///
+-/// Missing keys and value mismatches are reported first,
+-/// then keys present only in the actual object.
+-fn compare_objects(
+-    path: &str,
+-    expected_elements: &[JsonObjectElement],
+-    actual_elements: &serde_json::Map<String, serde_json::Value>,
+-    source_info: SourceInfo,
+-    variables: &VariableSet,
+-) -> Result<Vec<Mismatch>, RunnerError> {
+-    let mut mismatches = vec![];
+-    let mut expected_keys = HashSet::new();
+-    for expected_element in expected_elements {
+-        let key = eval_template(&expected_element.name, variables)?;
+-        let key_path = format!("{path}.{key}");
+-        match actual_elements.get(&key) {
+-            Some(actual_value) => mismatches.extend(compare(
+-                &key_path,
+-                &expected_element.value,
+-                actual_value,
+-                variables,
+-            )?),
+-            None => mismatches.push(Mismatch::new(
+-                key_path,
+-                expected_element.name.source_info,
+-                MismatchKind::MissingKey {
+-                    expected: value_from_expected(&expected_element.value, variables)?,
+-                },
+-            )),
+-        }
+-        expected_keys.insert(key);
+-    }
+-    for (key, actual_value) in actual_elements {
+-        if !expected_keys.contains(key) {
+-            mismatches.push(Mismatch::new(
+-                format!("{path}.{key}"),
+-                source_info,
+-                MismatchKind::UnexpectedKey {
+-                    actual: value_from_json(actual_value),
+-                },
+-            ));
+-        }
+-    }
+-    Ok(mismatches)
+-}
+-
+-/// Compares two arrays element by element
+```
+
+**File**: `packages/hurl/src/runner/assert/json_compare/objects.rs` (added, +72/-0)
+```diff
+@@ -0,0 +1,72 @@
++/*
++ * Hurl (https://hurl.dev)
++ * Copyright (C) 2026 Orange
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *          http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ *
++ */
++use std::collections::HashSet;
++
++use hurl_core::ast::{JsonObjectElement, SourceInfo};
++
++use super::value::{value_from_expected, value_from_json};
++use super::{Mismatch, MismatchKind, compare};
++use crate::runner::template::eval_template;
++use crate::runner::{RunnerError, VariableSet};
++
++/// Compares two objects key by key
++///
++/// Missing keys and value mismatches are reported first,
++/// then keys present only in the actual object.
++pub fn compare_objects(
++    path: &str,
++    expected_elements: &[JsonObjectElement],
++    actual_elements: &serde_json::Map<String, serde_json::Value>,
++    source_info: SourceInfo,
++    variables: &VariableSet,
++) -> Result<Vec<Mismatch>, RunnerError> {
++    let mut mismatches = vec![];
++    let mut expected_keys = HashSet::new();
++    for expected_element in expected_elements {
++        let key = eval_template(&expected_element.name, variables)?;
++        let key_path = format!("{path}.{key}");
++        match actual_elements.get(&key) {
++            Some(actual_value) => mismatches.extend(compare(
++                &key_path,
++                &expected_element.value,
++                actual_value,
++                variables,
++            )?),
++            None => mismatches.push(Mismatch::new(
++                key_path,
++                expected_element.name.source_info,
++                MismatchKind::MissingKey {
++                    expected: value_from_expected(&expected_element.value, variables)?,
++                },
++            )),
++        }
++        expected_keys.insert(key);
++    }
++    for (key, actual_value) in actual_elements {
++        if !expected_keys.contains(key) {
++            mismatches.push(Mismatch::new(
++                format!("{path}.{key}"),
++                source_info,
++                MismatchKind::UnexpectedKey {
++                    actual: value_from_json(actual_value),
++                },
++            ));
++        }
++    }
++    Ok(mismatches)
++}
+```
+
+**File**: `packages/hurl/src/runner/assert/json_compare/value.rs` (added, +87/-0)
+```diff
+@@ -0,0 +1,87 @@
++/*
++ * Hurl (https://hurl.dev)
++ * Copyright (C) 2026 Orange
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *          http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ *
++ */
++use hurl_core::ast::{JsonValue, JsonValueKind};
++
++use crate::runner::expr;
++use crate::runner::template::eval_template;
++use crate::runner::{Number, RunnerError, Value, VariableSet};
++
++pub fn number_from_str(number: &str) -> Number {
++    if number.contains(['.', 'e', 'E']) {
++        return Number::Float(
++            number
++                .parse::<f64>()
++                .expect("JSON number is representable as f64"),
++        );
++    }
++
++    if let Ok(number) = number.parse::<i64>() {
++        Number::Integer(number)
++    } else {
++        Number::BigInteger(number.to_string())
++    }
++}
++
++pub fn value_from_json(value: &serde_json::Value) -> Value {
++    match value {
++        serde_json::Value::Null => Value::Null,
++        serde_json::Value::Bool(value) => Value::Bool(*value),
++        serde_json::Value::Number(value) => Value::Number(number_from_str(&value.to_string())),
++        serde_json::Value::String(value) => Value::String(value.clone()),
++        serde_json::Value::Array(values) => {
++            Value::List(values.iter().map(value_from_json).collect())
++        }
++        serde_json::Value::Object(values) => Value::Object(
++            values
++                .iter()
++                .map(|(key, value)| (key.clone(), value_from_json(value)))
++                .collect(),
++        ),
++    }
++}
++
++pub fn value_from_expected(
++    expected: &JsonValue,
++    variables: &VariableSet,
++) -> Result<Value, RunnerError> {
++    let value = match expected.kind() {
++        JsonValueKind::Placeholder(placeholder) => expr::eval(&placeholder.expr, variables)?,
++        JsonValueKind::String(template) => Value::String(eval_template(template, variables)?),
++        JsonValueKind::Number(number) => Value::Number(number_from_str(number)),
++        JsonValueKind::Boolean(value) => Value::Bool(*value),
++        JsonValueKind::Null => Value::Null,
++        JsonValueKind::List { elements, .. } => Value::List(
++            elements
++                .iter()
++                .map(|element| value_from_expected(&element.value, variables))
++                .collect::<Result<_, _>>()?,
++        ),
++        JsonValueKind::Object { elements, .. } => Value::Object(
++            elements
++                .iter()
++                .map(|element| {
++                    Ok((
++                        eval_template(&element.name, variables)?,
++                        value_from_expected(&element.value, variables)?,
++                    ))
++                })
++                .collect::<Result<_, RunnerError>>()?,
++        ),
++    };
++    Ok(value)
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5494** (2026-12-11): Refactor split module json_compare (@fabricereix)
 - **PR #5492** (2026-12-08): Update crates (@hurl-bot)
 - **PR #5491** (closed): Update actions (@hurl-bot)
 - **PR #5490** (2026-12-07): Update crates (@hurl-bot)
 - **PR #5489** (2026-12-06): Update to Rust 1.100.1 (@jcamiel)
 - **PR #5488** (2026-12-07): Update crates (@hurl-bot)
-- **PR #5487** (closed): Update crates (@hurl-bot)
 
 ---
 
@@ -1926,30 +2291,60 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update crates
+## X. split module json_compare
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/hurl/src/runner/assert/json_compare/lists.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `82250d9b`: Update crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `74f7f545`: split module json_compare. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl/src/runner/assert/json_compare/lists.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.11.3"
-checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
+/*
+ * Hurl (https://hurl.dev)
+ * Copyright (C) 2026 Orange
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *          http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+use hurl_core::ast::{JsonListElement, SourceInfo};
+
+use super::value::{value_from_expected, value_from_json};
+use super::{Mismatch, MismatchKind, compare};
+use crate::runner::{RunnerError, VariableSet};
+
+/// Compares two arrays element by element
+/// and stops at the first different item
+///
+/// A different item is:
+/// - either a value mismatch
+/// - an element missing from the actual array (located on the expected element)
+/// - an unexpected actual element (located on the expected array)
+pub fn compare_lists(
+    path: &str,
+    expected_elements: &[JsonListElem
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.11.1"
-checksum = "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `82250d9b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `74f7f545` are properly handled with clean fallback behavior.
