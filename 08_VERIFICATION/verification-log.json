@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-A2WA",
-    "timestamp": "2026-12-09T14:33:13.258Z",
-    "repository": "inclusionAI/Ling-3.2-air",
-    "learningId": "learn-huggingface-inclusionai-ling-3-2-air",
-    "contentHash": "0f4a444397aa880f3f60f16e2bfd835060e16a23335f5511954e4cb2be928dce",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-A5J9",
-    "timestamp": "2026-12-09T14:33:16.677Z",
-    "repository": "GitoxideLabs/gitoxide",
-    "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "53657b717f29e983de2d657c7a3747b1430b856144c37f56ef8daa17ae51bcb7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-A9NF",
-    "timestamp": "2026-12-09T14:33:22.011Z",
-    "repository": "streetwriters/notesnook",
-    "learningId": "learn-github-streetwriters-notesnook",
-    "contentHash": "c3c2a273fabc335239510b0d1642ba929eda00369d6a1f4257d203e3e7739d62",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-QWRB",
-    "timestamp": "2026-12-09T14:46:18.455Z",
-    "repository": "strata-engine/Inkling-2-Mini-Strata",
-    "learningId": "learn-huggingface-strata-engine-inkling-2-mini-strata",
-    "contentHash": "4ce5ef956b8938498362fed8d0e969c10dd06f243a3c5191ea01fcf5bd137074",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-R29F",
     "timestamp": "2026-12-09T14:46:25.587Z",
     "repository": "callstack/react-native-paper",
@@ -7490,6 +7430,66 @@
     "repository": "milvus-io/milvus",
     "learningId": "learn-github-milvus-io-milvus",
     "contentHash": "714ad1dbc9258d4a8bcd57aed45d87d5e5a46f2588993bee173e7360cdbe467d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-G9YC",
+    "timestamp": "2026-12-11T13:45:23.556Z",
+    "repository": "BAAI/bge-small-en-v1.5",
+    "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
+    "contentHash": "d83a3f35d77342f74e794b5de10ab704c4d65d7d29649411cf9e8f4d467da20b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-GH11",
+    "timestamp": "2026-12-11T13:45:32.725Z",
+    "repository": "laurent22/joplin",
+    "learningId": "learn-github-laurent22-joplin",
+    "contentHash": "3673421442fea4def38044f7f4d4201a3238f3b61e20903c95e669c2f7971cb0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-GKEJ",
+    "timestamp": "2026-12-11T13:45:37.099Z",
+    "repository": "nolabs-ai/nono",
+    "learningId": "learn-github-nolabs-ai-nono",
+    "contentHash": "0871db3578ae79d5788dec54ba97b78b7e2f9ae52267e0d5dcebbae0b098f75f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-GMML",
+    "timestamp": "2026-12-11T13:45:39.981Z",
+    "repository": "VectifyAI/PageIndex",
+    "learningId": "learn-github-vectifyai-pageindex",
+    "contentHash": "83308851042a57c4092b90fc20aab7591c6fe7b2a4fea18f4c6f4b8471aaa591",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

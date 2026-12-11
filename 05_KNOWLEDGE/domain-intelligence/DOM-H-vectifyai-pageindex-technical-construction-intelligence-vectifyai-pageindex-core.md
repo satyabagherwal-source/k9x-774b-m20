@@ -4,24 +4,24 @@
 {
   "source_repository": "VectifyAI/PageIndex",
   "source_url": "https://github.com/VectifyAI/PageIndex",
-  "source_version": "778d97b5",
+  "source_version": "34d3be8b",
   "license": "MIT",
-  "timestamp": "2026-12-08T07:48:32.877Z",
+  "timestamp": "2026-12-11T13:45:40.430Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vectifyai-pageindex",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex) (Revision: `778d97b5`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T07:48:32.877Z`  
+> **Provenance**: Harvested from [VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex) (Revision: `34d3be8b`).  
+> **License**: MIT | **Timestamp**: `2026-12-11T13:45:40.430Z`  
 > **Learning ID**: `learn-github-vectifyai-pageindex`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from VectifyAI/PageIndex:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T07:48:31.220Z  
+> **Harvest Timestamp**: 2026-12-11T13:45:38.010Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 40921 stars
+- **Stars / Engagement**: 40952 stars
 
 ---
 
@@ -1125,6 +1125,23 @@ def _enc(value: str) -> str:
     return urllib.parse.quote(str(value), safe="")
 
 
+def _no_empty_ids(action: str, **ids: Optional[str]) -> None:
+    """Refuses an empty ID: the server reads it as none given."""
+    for name, value in ids.items():
+        if value == "":
+            raise PageIndexAPIError(
+                f"Failed to {action}: {name} is empty; pass an ID, or None.")
+
+
+def _error_code(response: requests.Response) -> Optional[str]:
+    try:
+        body = response.json()
+    except ValueError:
+        return None
+    error = body.get("error") if isinstance(body, dict) else None
+    return error.get("code") if isinstance(error, dict) else None
+
+
 class CloudAPI:
     """
     Python SDK client for the PageIndex API.
@@ -1163,7 +1180,6 @@ class CloudAPI:
         metadata: Optional[Dict[str, Any]] = None,
         collection_id: Optional[str] = None,
         index: bool = True,
-        extract: Optional[Dict[str, Any]] = None,
         outline_structure: Optional[str] = None,
         tier: Optional[str] = None,
     ) -> Dict[str, Any]:
@@ -1181,12 +1197,6 @@ class CloudAPI:
             metadata (dict, optional): Your own JSON-serializable tags for the document;
                 returned in get_tree/get_ocr responses and list_documents entries. Defaults to None.
             collection_id (str, optional): Collection ID to store the document in, in place of a folder. Defaults to None.
-            extract (dict, optional): With ``index=False``, an extract job's
-                configuration, as ``create_extract()`` takes it: the job
-                starts on the document, and only its extraction is charged,
-                once it completes. A job that does not complete leaves the
-                document this upload made failed, with its name and file but
-                no pages, until you delete it.
             outline_structure (str, optional): The outline the default
                 pipeline builds, "flat" (the default) or "hierarchical".
             tier (str, optional): What finds its headings: "lite",
@@ -1195,15 +1205,14 @@ class CloudAPI:
         Returns:
             dict: {'doc_id': ...} — plus 'name', the stored document name
                 (a taken name gains a numeric suffix), when the server
-                returns it, and with ``extract`` 'extract_job_id'. A file
-                stored already whose pages are not ready starts no job:
-                {'doc_id', 'duplicate': True}.
+                returns it.
         """
         if mode not in (None, "flash"):
             raise PageIndexAPIError(
                 f"Failed to submit document: unknown cloud processing mode {mode!r}. "
                 "Cloud supports only 'flash'."
             )
+        _no_empty_ids("submit document", folder_id=folder_id, collection_id=collection_id)
         data: Dict[str, Any] = {'if_retrieval': True}
         if mode == "flash":
             # The server rejects if_retrieval alongside algorithm=flash, and
@@ -1219,8 +1228,6 @@ class CloudAPI:
             data['metadata'] = json.dumps(metadata)
         if collection_id is not None:
             data['collection_id'] = collection_id
-        if extract is not None:
-            data['extract'] = json.dumps(extract)
         for name, value in (("outline_structure", outline_structure), ("tier", tier)):
             if value is None:
                 continue
@@ -1241,13 +1248,6 @@ class CloudAPI:
                 timeout=UPLOAD_TIMEOUT
             )
 
-        if response.status_code == 409 and extract is not None:
-            try:
-                stored = response.json()["detail"]["doc_id"]
-            except (ValueError, KeyError, TypeError):
-                stored = None
-            if stored:
-                return {"doc_id": stored, "duplicate": True}
         if response.status_code != 200:
             raise PageIndexAPIError(
                 f"Failed to submit document: {response.text}",
@@ -1308,7 +1308,7 @@ class CloudAPI:
                 status_code=response.status_code)
         return response.json()
 
-    def get_page_image(self, doc_id: str, page: int) -> str:
+    def page_image_url(self, doc_id: str, page: int) -> str:
         """Presigned URL for a rendered page image.
 
         Args:
@@ -1347,7 +1347,16 @@ class CloudAPI:
         """
         if box is None:
             # a presigned URL: the API key stays off it
-            response = self._http.get(self.get_page_image(d
+            response = self._http.get(self.page_image_url(doc_id, page), timeout=60)
+        else:
+            response = self._http.get(
+                f"{self.BASE_URL}/doc/s3/{_enc(doc_id)}/images/region",
+                headers=self._headers(),
+                params={"page": page, "box": ",".join(str(v) for v in box)},
+                timeout=60
+            )
+        if response.status_code != 200:
+      
 ```
 
 ### Core Architecture Module: `pageindex/errors.py`
@@ -1362,12 +1371,14 @@ class PageIndexAPIError(Exception):
     Claude Code reports it); None on any other error. partial_answer is
     the text a non-streamed chat() answer, or a Messages stream's
     get_final_text(), reached before it was cut short (a stream has already
-    delivered its text); None otherwise."""
+    delivered its text); None otherwise. code is the API's error code,
+    e.g. "page_limit_reached", when the raising site reads it."""
 
     def __init__(self, *args: object, status_code: int | None = None,
-                 rpc_error: dict | None = None) -> None:
+                 rpc_error: dict | None = None, code: str | None = None) -> None:
         super().__init__(*args)
         self.status_code = status_code
+        self.code = code
         self.rpc_error = rpc_error
         self.usage: dict | None = None
         self.partial_answer: str | None = None
@@ -1399,15 +1410,15 @@ __all__ = ["page_index_flash"]
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #747** (2026-12-07): **build: version 0.8.6, with the outline as text by default in PageOutlineClient, outlines reused within 48 hours, and waits that return what they waited for**
-  *Symptoms*: pageindex 0.8.6 gives `PageOutlineClient` the outline as text by default, with `format="json"` for the list, and reuses the outline of a PDF outlined within 48 hours (#746); `build_outline()` and uploads that wait return what they waited for (#745). It goes out before VectifyAI/pageindex-compute#1034 reaches Prod: 0.8.5 returns a reused outline as a list where `format="text"` asked for text.  ## Changes  - `pyproject.toml`: version 0.8.6. Publishing checks that the tag matches it. 
+- **Issue #764** (2026-12-11): **build: version 0.8.11, with base_url on every client for the PageIndex API's address**
+  *Symptoms*: pageindex 0.8.11 ships one PR: - #763: every client takes `base_url`, the PageIndex API's address: `PageIndexClient`, `PageIndexCloudClient`, and the Page Search, Extract, Split, Classify and Outline clients. Without it the address stays `https://api.pageindex.ai`. `base_url` with `client=`, or on a client that keeps local documents, raises.  Nothing changes for existing code: `base_url` is a new keyword argument. The Tests workflow passed on #763, the only commit on main since 0.8.10 (98b1175).  ## Changes  - `pyproject.toml`: version 0.8.11. Publishing checks that the tag matches it. 
   **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"d47121fbadf0e5e651ddd3b18df96536a96635c3","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"d47121fbadf0e5e651ddd3b18df96536a96635c3","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"d47121fbadf0e5e651ddd3b18df96536a96635c3","mergeGateEnabled":false,"pullRequestNumber":747,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-07T07:27:21.718134Z">2026-12-07T07:27:21.718134Z</relative-time> | `d47121f` | PR opened | | 🔒
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"18f6ef60d4dcd7ea294177918ba6d9cd550b0c1e","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"18f6ef60d4dcd7ea294177918ba6d9cd550b0c1e","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"18f6ef60d4dcd7ea294177918ba6d9cd550b0c1e","mergeGateEnabled":false,"pullRequestNumber":764,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-11T00:13:35.937556Z">2026-12-11T00:13:35.937556Z</relative-time> | `18f6ef6` | PR opened | | 🔒
 
-- **Issue #746** (2026-12-07): **PageOutlineClient: the outline as text by default, and the outline of the same PDF made within 48 hours reused free**
-  *Symptoms*: `PageOutlineClient` gives the outline as text by default, and `outline()` gets the outline of a PDF it outlined within the last 48 hours at once and free. In the cloud, `client.outline("report.pdf")` now does what `client.outline("report.pdf", outline_structure="flat", tier="standard", format="text")` did.  - **Text by default (breaking):** `outline()`, `wait_outline()` and `get_outline()` default to `format="text"`, the lines about half the tokens of the list, as callers mostly give the outline to an LLM. 0.8.5 defaulted to `"json"`: code that reads `job["result"]["outline"]` as a list passes `format="json"`. `PageIndexClient.get_outline()` keeps its JSON default. - **Reuse:** the same PDF sent again with the same `tier` and `outline_structure`, within 48 hours of the job that made its outline, gets that outline at once, free. `cache=False` makes it again, charged. This is the SDK side of VectifyAI/pageindex-compute#1034, which keeps outline jobs 48 hours (was 24) and reuses an outline made for the same PDF. An older server ignores the `cache` field. - **A reused outline in the format asked for:** with #1034, `POST /outline` returns a reused job already `completed`, its outline as JSON. `outline()` then reads it once more with `?format=text`, unless `format="json"` was asked for. **Release this before #1034 reaches Prod**: 0.8.5 returns that job as it comes, a list where `format="text"` asked for text.  ## Changes  - `pageindex/page_outline.py`: `format="text"` the default o
+- **Issue #763** (2026-12-11): **feat: every client takes base_url, the PageIndex API's address, and sends its requests there**
+  *Symptoms*: The Python SDK had no way to name the API's address: it was the class attribute `PageIndexClient.BASE_URL`, so running a script against another deployment meant overwriting that attribute for the whole process. Every client now takes `base_url`, as the OpenAI and Anthropic SDKs do and as the JS SDK's clients take `apiUrl`:  ```python PageExtractClient(api_key=KEY, base_url="https://dev-api.pageindex.ai") ```  ## Changes  - `PageIndexClient(base_url=...)` and `PageIndexCloudClient(base_url=...)`: the client sends its requests, and points its MCP integrations, at that address. Without it the address stays `https://api.pageindex.ai`. Surrounding whitespace and a trailing `/` are dropped. - A `base_url` that is not a str, or is empty, raises when the client is built, as the constructor's other arguments do. - `PageSearchClient`, `PageExtractClient`, `PageSplitClient`, `PageClassifyClient` and `PageOutlineClient` take `base_url` next to `api_key` and hand it to the `PageIndexClient` they work through. - `base_url` with `client=` raises, as `api_key` with `client=` already does: "takes api_key and base_url, or client, not both". - `base_url` on a client that keeps local documents raises: `PageIndexClient(base_url=...)` with no key, and `PageOutlineClient(base_url=..., mode="local")`. - No environment variable: the JS SDK reads none either.  ## Test plan  - [x] New test: `PageIndexClient`, and each of the five clients, given `base_url="https://dev.example/"`, sends its request to `h
   **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"36c5225552ed953379ae8a4e58be47f8f5a10d9c","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"36c5225552ed953379ae8a4e58be47f8f5a10d9c","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"36c5225552ed953379ae8a4e58be47f8f5a10d9c","mergeGateEnabled":false,"pullRequestNumber":746,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-07T06:59:58.394966Z">2026-12-07T06:59:58.394966Z</relative-time> | `36c5225` | New commits | | 
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"641a20f11114c1af24119b1e06aa23562a8c7c2a","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"641a20f11114c1af24119b1e06aa23562a8c7c2a","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"641a20f11114c1af24119b1e06aa23562a8c7c2a","mergeGateEnabled":false,"pullRequestNumber":763,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-11T00:05:27.566961Z">2026-12-11T00:05:27.566961Z</relative-time> | `641a20f` | New commits | | 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1424,296 +1435,300 @@ __all__ = ["page_index_flash"]
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b0ecc778` (2026-12-07)
-**Commit Message**: feat: build_outline() and uploads that wait return what wait_outline() and wait_document() return (#745)
+### Incident Patch 1: `f69db976` (2026-12-10)
+**Commit Message**: fix: an empty folder or collection ID raises, a search across documents raises when the account is refused, and split() and classify() refuse their options passed as types (#760)
 
-* feat: build_outline() returns the outline once it waits, as wait_outline() does
+An empty collection_id or folder_id was sent as "", which the API reads as none given: search() and search_documents() then judged and charged every document in the account, upload() stored the PDF at the library root, and list_documents() listed every document. Now each raises and names the empty ID. Local mode still reads "" as the library root.
 
-build_outline(wait=True) returned {'doc_id', 'index_status'} and the cost,
-so a caller needed a second call to read the outline, while
-wait_outline(doc_id) returned the outline itself. Both waits now give the
-same thing, as OpenAI's create_and_poll() and poll() do: the outline as
-get_outline() gives it, with 'usage' added when the build has a cost. The
-old keys stay, so code that reads 'index_status' or 'usage' still works.
+search() across documents raised only when credits ran out part-way. A page search refused for the whole account (the key at 401, the rate limit at 429, or a 403 with an error code such as page_limit_reached or subscription_required) only put that document in failed_documents, so the answer came back with documents missing and no error. Now these raise. A 403 without a code, one document denied, is still that document's failure. PageIndexAPIError.code carries the API's error code where it is read.
 
-wait_outline() given outline_structure without tier now checks for a
-standard outline, as build_outline() and submit_document() already do, so
-the two waits raise alike when a standard build fails and the document
-keeps a lite one.
+split() and classify() took option names written into the types dict, such as {"rules": "..."}, as type names: the job ran and was charged with a made-up type and wi
 
-* feat: an upload that waits returns the document, as wait_document() does
-
-submit_document(wait=True) and PageSearchClient.upload() returned
-{'doc_id', 'name', 'status'} once they had waited, while
-wait_document(doc_id) returned the document as get_document() gives it.
-Both waits now give the same thing: the document, with 'doc_id' added and,
-in 
-
-**File**: `pageindex/client.py` (modified, +38/-34)
+**File**: `pageindex/cloud_api.py` (modified, +21/-1)
 ```diff
-@@ -945,8 +945,9 @@ def submit_document(
-             dict: {'doc_id': ..., 'name': ...}. 'name' is the stored document
-                 name: a taken name gains a numeric suffix (name_1..name_99)
-                 and a UserWarning is emitted. Older cloud servers omit 'name'.
--                Cloud also returns 'status': "queued", or "completed" once
--                ``wait=True`` has waited. Local also returns 'usage', the
-+                Cloud also returns 'status': "queued". With ``wait=True``,
-+                the document as ``wait_document()`` gives it, with 'doc_id'
-+                added. Local also returns 'usage', the
-                 indexing model's tokens summed over every call, in the Chat
-                 Completions usage shape LiteLLM returns.
-         """
-@@ -959,16 +960,15 @@ def _upload(self, file_path: str, wait: bool, timeout: float = 1800.0,
-                 *, stacklevel: int = 3, **options) -> dict[str, Any]:
-         result = self._api.submit_document(file_path=file_path, **options)
-         _warn_stored_as(file_path, result.get("name"), stacklevel + 1)
--        if wait:
--            deadline = time.monotonic() + timeout
--            self._wait_until_ready(result["doc_id"], timeout)
--            if options.get("outline_structure") or options.get("tier"):
--                self._wait_for_outline(
--                    result["doc_id"], options.get("outline_structure"), timeout,
--                    deadline=deadline, tier=options.get("tier") or "standard")
--            if "status" in result:
--                result["status"] = "completed"
--        return result
-+        if not wait:
-+            return result
-+        deadline = time.monotonic() + timeout
-+        document = self._wait_until_ready(result["doc_id"], timeout)
-+        if options.get("outline_structure") or options.get("tier"):
-+            self._wait_for_outline(
-+                result["doc_id"], options.get("outline_structure"), timeout,
-+                deadline=deadline, tier=options.get("tier") or "standard")
-+        return {**result, **document}
+@@ -22,6 +22,23 @@ def _enc(value: str) -> str:
+     return urllib.parse.quote(str(value), safe="")
  
-     def wait_document(self, doc_id: str, timeout: float = 1800.0) -> dict[str, Any]:
-         """
-@@ -977,17 +977,17 @@ def wait_document(self, doc_id: str, timeout: float = 1800.0) -> dict[str, Any]:
-         failed, or is not done within ``timeout`` seconds (it goes on in the
-         cloud). A local document is ready at once.
-         """
--        self._wait_until_ready(doc_id, timeout)
--        return self.get_document(doc_id)
-+        return self._wait_until_ready(doc_id, timeout)
  
--    def _wait_until_ready(self, doc_id: str, timeout: float = 1800.0) -> None:
-+    def _wait_until_ready(self, doc_id: str, timeout: float = 1800.0) -> dict[str, Any]:
-         import requests
-         interval = 2.0
-         deadline = time.monotonic() + timeout
-         poll_failures = 0
-         while True:
-             try:
--                status = self.get_document(doc_id).get("status")
-+                document = self.get_document(doc_id)
-+                status = document.get("status")
-                 poll_failures = 0
-             except (PageIndexAPIError, requests.RequestException) as exc:
-                 if getattr(exc, "status_code", None) in (401, 403, 404):
-@@ -1004,7 +1004,7 @@ def _wait_until_ready(self, doc_id: str, timeout: float = 1800.0) -> None:
-                     ) from exc
-                 status = None
-             if status == "completed":
--                return
-+                return document
-             if status == "failed":
-                 raise PageIndexAPIError(
-                     f"Document processing failed (doc_id: {doc_id})."
-@@ -1238,7 +1238,7 @@ def build_outline(
-                 409).
-             outline_structure (str, optional): "flat" lists the headings at
-                 one level; "hierarchical" nests them, each with its level.
--            wait (bool): Return once the outline is built (default), up to
-+            wait (bool): Return the outline once it is built (default), up to
-                 ``timeout`` seconds; raises PageIndexAPIError if it could not
-                 be built or is not done in time (it goes on in the cloud).
-                 False returns at once: ``wait_outline()`` waits later, given
-@@ -1251,20 +1251,23 @@ def build_outline(
-                 $3 flat and $5 hierarchical.
++def _no_empty_ids(action: str, **ids: Optional[str]) -> None:
++    """Refuses an empty ID: the server reads it as none given."""
++    for name, value in ids.items():
++        if value == "":
++            raise PageIndexAPIError(
++                f"Failed to {action}: {name} is empty; pass an ID, or None.")
++
++
++def _error_code(response: requests.Response) -> Optional[str]:
++    try:
++        body = response.json()
++    except ValueError:
++        return None
++    error = body.get("error") if isinstance(body, dict) else None
++    return error.get("code") if isinstance(error, dict) else None
++
++
+ class CloudAPI:
+     """
+     Python SDK client for the PageIndex API.
+@@ -92,6 +109,7 @@ def submit_document(
+                 f"Failed to submit document: unknown cloud processing mode {mode!r}. "
+                 "Cloud supports only 'flash'."
+             )
++        _no_empty_ids("submit document", folder_id=folder_id, collection_id=collection_id)
+         data: Dict[str, Any] = {'if_retrieval': True}
+         if mode == "flash":
+             # The server rejects if_retrieval alongside algorithm=flash, and
+@@ -596,6 +614,7 @@ def list_documents(self, limit: int = 50, offset: int = 0, folder_id: Optional[s
+             raise ValueError("limit must be between 1 and 10000")
+         if offset < 0:
+             raise ValueError("offset must be non-negative")
++        _no_empty_ids("list documents", folder_id=folder_id, collection_id=collection_id)
  
-         Returns:
--            dict: {'doc_id', 'index_status'}, and for a caller who pays in
--            credits 'usage', what the build costs; 'index_status' is
--            "queued", "processing" or "completed".
-+            dict: With ``wait``, the outline as ``wait_outline()`` gives it;
-+            without, {'doc_id', 'index_status'}, 'index_status' being
-+            "queued", "processing" or "completed". Both carry 'usage', what
-+            the build costs, for a caller who pays in credits.
+         params: Dict[str, Any] = {"limit": limit, "offset": offset}
+         if folder_id is not None:
+@@ -940,7 +959,7 @@ def search_pages(
+         if response.status_code != 200:
+             raise PageIndexAPIError(
+                 f"Failed to search pages: {response.text}",
+-                status_code=response.status_code)
++                status_code=response.status_code, code=_error_code(response))
+         return response.json()
+ 
+     def search_documents(
+@@ -960,6 +979,7 @@ def search_documents(
+             dict: {"id", "results": [{"question", "documents", "more_documents"}],
+                 "failed_documents", "processing_documents", "usage", "seconds"}
          """
-         api = self._require_cloud(
-             "build_outline is cloud-only — a local document is indexed when "
-       
++        _no_empty_ids("search documents", collection_id=collection_id, folder_id=folder_id)
+         payload = {"questions": questions, "document_ids": document_ids,
+                    "collection_id": collection_id, "folder_id": folder_id,
+                    "recursive": recursive, "metadata_filter": metadata_filter, "top_k": top_k}
 ```
 
-**File**: `pageindex/page_search.py` (modified, +3/-2)
+**File**: `pageindex/errors.py` (modified, +4/-2)
 ```diff
-@@ -73,8 +73,9 @@ def upload(
-         works, with a DeprecationWarning.
+@@ -8,12 +8,14 @@ class PageIndexAPIError(Exception):
+     Claude Code reports it); None on any other error. partial_answer is
+     the text a non-streamed chat() answer, or a Messages stream's
+     get_final_text(), reached before it was cut short (a stream has already
+-    delivered its text); None otherwise."""
++    delivered its text); None otherwise. code is the API's error code,
++    e.g. "page_limit_reached", when the raising site reads it."""
  
-         Returns:
--            dict: {'doc_id': ..., 'name': ..., 'status': ...}. 'status' is
--            "completed" once ``wait`` has waited, and "queued" without it.
-+            dict: the document as ``PageIndexClient.wait_document()`` gives
-+            it, with 'doc_id' added. With ``wait=False``, {'doc_id': ...,
-+            'name': ..., 'status': ...}, 'status' being "queued".
-         """
-         collection_id = _renamed(
-             "upload", "collection_id", collection_id, collection=collection)
+     def __init__(self, *args: object, status_code: int | None = None,
+-                 rpc_error: dict | None = None) -> None:
++                 rpc_error: dict | None = None, code: str | None = None) -> None:
+         super().__init__(*args)
+         self.status_code = status_code
++        self.code = code
+         self.rpc_error = rpc_error
+         self.usage: dict | None = None
+         self.partial_answer: str | None = None
 ```
 
-**File**: `tests/test_agent_tools.py` (modified, +5/-3)
+**File**: `pageindex/page_classify.py` (modified, +8/-0)
 ```diff
-@@ -2494,7 +2494,8 @@ def flaky(doc_id):
-         return original(doc_id)
+@@ -10,6 +10,8 @@
+ from .errors import PageIndexAPIError
  
-     monkeypatch.setattr(cloud._api, "get_document", flaky)
--    assert cloud.submit_document("x.pdf", wait=True) == {"doc_id": "pi-fake"}
-+    assert cloud.submit_document("x.pdf", wait=True) == {
-+        "doc_id": "pi-fake", "id": "pi-fake", "status": "completed"}
- 
- 
- def test_failed_document_status_message(client, store_path):
-@@ -2534,7 +2535,8 @@ def flaky(doc_id):
-         return original(doc_id)
- 
-     monkeypatch.setattr(cloud._api, "get_document", flaky)
--    assert cloud.submit_document("x.pdf", wait=True) == {"doc_id": "pi-fake"}
-+    assert cloud.submit_document("x.pdf", wait=True) == {
-+        "doc_id": "pi-fake", "id": "pi-fake", "status": "completed"}
+ Types = Union[Mapping[str, Optional[str]], Iterable[Union[str, Mapping[str, Any]]]]
++_OPTIONS = ("granularity", "pages", "wait", "timeout", "persist_results",
++            "collection", "folder_id")
  
  
- import pageindex.utils  # noqa: F401 — its import loads .env
-@@ -3144,7 +3146,7 @@ def build(statuses):
- def test_submit_wait_polls_until_completed(fake_cloud_client):
-     cloud = fake_cloud_client(["processing", "processing", "completed"])
-     result = cloud.submit_document("whatever.pdf", wait=True)
--    assert result == {"doc_id": "pi-fake"}
-+    assert result == {"doc_id": "pi-fake", "id": "pi-fake", "status": "completed"}
-     assert cloud._api.polls == 3
- 
+ def _types(types: Types) -> list[dict]:
+@@ -23,6 +25,12 @@ def _types(types: Types) -> list[dict]:
+                 'or "description": pass one type in a list, [{"name": ..., '
+                 '"description": ...}], and a type with such a name as '
+                 '[{"name": "name", "description": ...}].')
++        option = next((key for key in types if key in _OPTIONS), None)
++        if option:
++            raise PageIndexAPIError(
++                f'types has "{option}", an option of classify(): pass it as '
++                f'classify(document, types, {option}=...), and a type of that '
++                f'name as [{{"name": "{option}", "description": ...}}].')
+         return [{"name": name, **({"description": about} if about else {})}
+                 for name, about in types.items()]
+     return [dict(t) if isinstance(t, Mapping) else {"name": t} for t in types]
+```
+
+**File**: `pageindex/page_search.py` (modified, +3/-1)
+```diff
+@@ -252,7 +252,9 @@ def search_pages(found_id: str):
+                     found_id, [questions[k] for k in asked[found_id]],
+                     top_k=top_k, include_text=include_text)
+             except PageIndexAPIError as exc:
+-                if exc.status_code == 402:
++                # A coded 403 refuses the account; an uncoded one, this document.
++                if exc.status_code in (401, 402, 429) or (
++                        exc.status_code == 403 and exc.code is not None):
+                     raise
+                 return exc
  
 ```
 
-**File**: `tests/test_client.py` (modified, +33/-27)
+**File**: `pageindex/page_split.py` (modified, +7/-0)
 ```diff
-@@ -2173,19 +2173,21 @@ def test_an_upload_to_search_builds_no_index(searching, sample_pdf, monkeypatch)
+@@ -10,6 +10,7 @@
+ from .errors import PageIndexAPIError
  
-     stored = client.upload(sample_pdf, collection_id="c-1", metadata={"year": 2025})
- 
--    assert stored == {"doc_id": "pi-1", "name": "sample.pdf"}
-+    posted = {"doc_id": "pi-1", "name": "sample.pdf"}
-+    assert stored == {**posted, "id": "pi-1", "status": "completed"}
-     assert (calls[0]["method"], calls[0]["path"]) == ("POST", "/doc/")
-     assert calls[0]["data"] == {"algorithm": "none", "collection_id": "c-1",
-                                 "metadata": '{"year": 2025}'}
--    assert [(c["method"], c["path"]) for c in calls[1:]] == [("GET", "/doc/pi-1/metadata/")]
-+    assert [(c["method"], c["path"]) for c in calls[1:]] == [
-+        ("GET", "/doc/pi-1/metadata/")]
- 
-     del calls[:]
-     client.upload(sample_pdf, wait=False)
-     assert len(calls) == 1 and calls[0]["data"] == {"algorithm": "none"}
-     client.upload(sample_pdf, folder_id="f-1", wait=False)
-     assert calls[-1]["data"] == {"algorithm": "none", "folder_id": "f-1"}
--    assert client.upload(Path(sample_pdf), wait=False) == stored
--    assert client.documents.submit_document(Path(sample_pdf)) == stored
-+    assert client.upload(Path(sample_pdf), wait=False) == posted
-+    assert client.documents.submit_document(Path(sample_pdf)) == posted
+ Types = Union[Mapping[str, Optional[str]], Iterable[Union[str, Mapping[str, Any]]]]
++_OPTIONS = ("rules", "wait", "timeout", "persist_results", "collection", "folder_id")
  
  
- @pytest.fixture
-@@ -2203,9 +2205,11 @@ def serve(*replies):
- def test_build_outline_builds_the_outline_of_a_document_stored_without_one(serving):
-     client, calls, serve = serving
-     queued = {"doc_id": "pi/1", "index_status": "queued"}
-+    read = {"doc_id": "pi/1", "index_status": "completed", "outline_structure": "flat",
-+            "tier": "standard", "result": {"pages": 2, "outline": []}}
+ def _types(types: Types) -> list[dict]:
+@@ -23,6 +24,12 @@ def _types(types: Types) -> list[dict]:
+                 '"description", "identifier_key" or "identifier": pass one '
+                 'type in a list, [{"name": ..., "identifier_key": ...}], and a '
+                 'type with such a name as [{"name": "name", "description": ...}].')
++        option = next((key for key in types if key in _OPTIONS), None)
++        if option:
++            raise PageIndexAPIError(
++                f'types has "{option}", an option of split(): pass it as '
++                f'split(document, {option}=...), and a type of that name as '
++                f'[{{"name": "{option}", "description": ...}}].')
+         return [{"name": name, **({"description": about} if about else {})}
+                 for name, about in types.items()]
+     return [dict(t) if isinstance(t, Mapping) else {"name": t} for t in types]
+```
+
+**File**: `tests/test_client.py` (modified, +64/-0)
+```diff
+@@ -2950,6 +2950,33 @@ def test_search_across_documents_raises_what_it_cannot_answer(searching):
+         client.search(["q1", "q2"])
+     assert raised.value.status_code == 402
  
--    serve(dict(queued), {"index_status": "processing"}, {"index_status": "completed"})
--    assert client.build_outline("pi/1") == {"doc_id": "pi/1", "index_status": "completed"}
-+    serve(dict(queued), {"index_status": "processing"}, dict(read))
-+    assert client.build_outline("pi/1") == read
-     assert (calls[0]["method"], calls[0]["path"]) == ("POST", "/doc/pi%2F1/index")
-     assert calls[0]["json"] is None
-     assert [c["path"] for c in calls[1:]] == ["/doc/pi%2F1/?type=outline"] * 2
-@@ -2232,14 +2236,14 @@ def test_build_outline_makes_the_outline_the_one_named_or_raises(serving):
-     kept = {"index_status": "completed", "outline_structure": "flat",
-             "tier": "standard"}
- 
--    serve(dict(queued), {"index_status": "processing"}, built)
-+    serve(dict(queued), {"index_status": "processing"}, dict(built))
-     assert client.build_outline("pi/1", "hierarchical") == {
--        **queued, "index_status": "completed"}
-+        **built, "usage": {"credits": 0.4}}
-     assert calls[0]["json"] == {"outline_structure": "hierarchical"}
-     assert len(calls) == 3
- 
--    serve({"doc_id": "pi/1", "index_status": "completed"}, built)
--    assert client.build_outline("pi/1", "flat")["index_status"] == "completed"
-+    serve({"doc_id": "pi/1", "index_status": "completed"}, dict(built))
-+    assert client.build_outline("pi/1", "flat") == built
-     serve(dict(queued), kept)
-     with pytest.raises(PageIndexAPIError, match="keeps the outline it had"):
-         client.build_outline("pi/1", "hierarchical")
-@@ -2326,13 +2330,12 @@ def dropped(method, path, kw):
- def test_wait_outline_waits_for_an_outline_being_built(serving):
-     client, calls, serve = serving
-     built = {"index_status": "completed", "outline_structure": "flat",
--             "result": {"pages": 2, "outline": []}}
-+             "tier": "standard", "result": {"pages": 2, "outline": []}}
- 
--    serve({"index_status": "queued"}, {"index_status": "processing"},
--          {"index_status": "completed"}, dict(built))
-+    serve({"index_status": "queued"}, {"index_status": "processing"}, dict(built))
-     assert client.wait_outline("pi/1") == built
-     assert [(c["method"], c["path"]) for c in calls] == [
--        ("GET", "/doc/pi%2F1/?type=outline")] * 4
-+        ("GET", "/doc/pi%2F1/?type=outline")] * 3
- 
-     serve({"index_status": "skipped"})
-     with pytest.raises(PageIndexAPIError, match="has no outline"):
-@@ -2348,8 +2351,12 @@ def test_wait_outline_waits_for_an_outline_being_built(serving):
-     serve({"index_status": "queued"}, dict(built))
-     with pytest.raises(PageIndexAPIError, match="keeps the outline it had"):
-         client.wait_outline("pi/1", outline_structure="hierarchical")
--    serve({"index_status": "completed"}, dict(built), dict(built))
-+    serve(dict(built))
-     assert client.wait_outline("pi/1", outline_structure="flat") == built
-+    assert len(calls) == 1
-+    serve({"index_status": "queued"}, {**built, "tier": "lite"})
-+    with pytest.raises(PageIndexAPIError, match="The standard flat outline could not be built"):
-+        client.wait_outline("pi/1", outline_structure="flat")
++    # past the plan's limit part-way: the account is refused, not the document
++    limit = {"error": {"type": "permission_error", "code": "page_limit_reached",
++                       "message": "Page limit reached."}}
++    answers.to = lambda method, path, kw: (
++        judged if path == "/docs/search/"
++        else (403, limit) if path.startswith("/doc/b/")
++        else _pages_found(path, kw))
++    with pytest.raises(PageIndexAPIError) as raised:
++        client.search(["q1", "q2"])
++    assert (raised.value.status_code, raised.value.code) == (403, "page_limit_reached")
++
++    # past the rate limit part-way
++    answers.to = lambda method, path, kw: (
++        judged if path == "/docs/search/"
++        else (429, {"detail": "Too many requests."}) if path.startswith("/doc/b/")
++        else _pages_found(path, kw))
++    with pytest.raises(PageIndexAPIError) as raised:
++        client.search(["q1", "q2"])
++    assert raised.value.status_code == 429
++
++    # refused for this document alone: the others still answer
++    answers.to = lambda method, path, kw: (
++        judged if path == "/docs/search/"
++        else (403, {"detail": "Access denied."}) if path.startswith("/doc/b/")
++        else _pages_found(path, kw))
++    assert client.search(["q1", "q2"])["failed_documents"] == ["x", "b"]
++
+     # no document's pages could be searched
+     answers.to = lambda method, path, kw: (
+         judged if path == "/docs/search/" else (503, {"detail": "try again"}))
+@@ -2982,6 +3009,19 @@ def test_search_refuses_arguments_that_do_not_go_together(searching):
+     assert calls == []
  
  
- def test_delete_folder(served):
-@@ -2487,7 +2494,7 @@ def test_an_upload_that_names_its_outline_waits_for_it_t
++def test_an_empty_id_is_refused_not_read_as_none(searching, sample_pdf):
++    client, calls, _ = searching
++    for call in (lambda: client.search("q", collection_id=""),
++                 lambda: client.search("q", folder_id=""),
++                 lambda: client.upload(sample_pdf, collection_id="", wait=False),
++                 lambda: client.upload(sample_pdf, folder_id="", wait=False),
++                 lambda: client.documents.list_documents(folder_id=""),
++                 lambda: client.documents.list_documents(collection_id="")):
++        with pytest.raises(PageIndexAPIError, match="is empty"):
++            call()
++    assert calls == []
++
++
+ def test_search_documents_wiring(searching):
+     client, calls, answers = searching
+     answers.to = lambda method, path, kw: {"id": "srch_1", "results": []}
+@@ -3271,6 +3311,18 @@ def test_classify_refuses_types_that_read_as_one_type_or_as_names(classifying, t
+     assert calls == []
+ 
+ 
++@pytest.mark.parametrize("types", [
++    {"invoice": "A bill asking for payment", "granularity": "page"},
++    {"pages": "1-3"},
++])
++def test_classify_refuses_its_options_passed_as_types(classifying, types):
++    client, calls, _ = classifying
++
++    with pytest.raises(PageIndexAPIError, match="an option of classify"):
++        client.classify("pi-1", types, wait=False)
++    assert calls == []
++
++
+ @pytest.mark.parametrize("run, job_id", [
+     (lambda c: PageExtractClient(client=c).extract("pi-1", {"type": "object"}), "ext_1"),
+     (lambda c: PageClassifyClient(client=c).classify("pi-1", ["invoice"]), "cls_1"),
+@@ -3385,6 +3437,18 @@ def test_split_refuses_types_that_read_as_one_type_or_as_names(splitting, types)
+     assert calls == []
+ 
+ 
++@pytest.mark.parametrize("types", [
++    {"rules": "Keep each state's forms with its return."},
++    {"invoice": "A bill asking for payment", "persist_results": True},
++])
++def test_split_refuses_its_options_passed_as_types(splitting, types):
++    client, calls, _ = splitting
++
++    with pytest.raises(PageIndexAPIError, match="an option of split"):
++        client.split("pi-1", types, wait=False)
++    assert calls == []
++
++
+ def test_split_reads_its_job_again_after_a_failed_read_and_gives_up_on_the_third(
+         splitting, monkeypatch):
+     client, calls, answers = splitting
 ```
 
 ---
 
-### Incident Patch 2: `778d97b5` (2026-12-07)
-**Commit Message**: build: version 0.8.6, with the outline as text by default in PageOutlineClient, outlines reused within 48 hours, and waits that return what they waited for (#747)
+### Incident Patch 2: `34d3be8b` (2026-12-11)
+**Commit Message**: build: version 0.8.11, with base_url on every client for the PageIndex API's address (#764)
 
 **File**: `pyproject.toml` (modified, +1/-1)
 ```diff
 @@ -1,6 +1,6 @@
  [tool.poetry]
  name = "pageindex"
--version = "0.8.5"
-+version = "0.8.6"
+-version = "0.8.10"
++version = "0.8.11"
+ description = "Python SDK for PageIndex — reasoning-based, vectorless document retrieval, cloud and local"
+ readme = "README.md"
+ license = "MIT"
+```
+
+---
+
+### Incident Patch 3: `eedd4335` (2026-12-10)
+**Commit Message**: build: version 0.8.10, with a faster Flash, outline waits that read sooner, and Page API calls that raise on an empty ID or a refused search (#762)
+
+**File**: `pyproject.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [tool.poetry]
+ name = "pageindex"
+-version = "0.8.9"
++version = "0.8.10"
  description = "Python SDK for PageIndex — reasoning-based, vectorless document retrieval, cloud and local"
  readme = "README.md"
  license = "MIT"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #747** (2026-12-07): build: version 0.8.6, with the outline as text by default in PageOutlineClient, outlines reused within 48 hours, and waits that return what they waited for (@rejojer)
-- **PR #746** (2026-12-07): PageOutlineClient: the outline as text by default, and the outline of the same PDF made within 48 hours reused free (@rejojer)
-- **PR #745** (2026-12-07): feat: build_outline() and uploads that wait return what wait_outline() and wait_document() return (@rejojer)
-- **PR #744** (2026-12-06): build: version 0.8.5, with Page Outline's tiers, PageOutlineClient and the outline as text, and pages as page and text (@rejojer)
-- **PR #742** (2026-12-06): feat: Page Outline: the outline as text, tiers, PageOutlineClient, and outlines of local documents (@rejojer)
-- **PR #741** (2026-12-06): feat: get_page_content() and get_ocr() return page and text; page_index and markdown still read and warn (@rejojer)
+- **PR #764** (2026-12-11): build: version 0.8.11, with base_url on every client for the PageIndex API's address (@rejojer)
+- **PR #763** (2026-12-11): feat: every client takes base_url, the PageIndex API's address, and sends its requests there (@rejojer)
+- **PR #762** (2026-12-10): build: version 0.8.10, with a faster Flash, outline waits that read sooner, and Page API calls that raise on an empty ID or a refused search (@rejojer)
+- **PR #761** (closed): perf: an outline wait reads every 0.5 s for its first 5 s, so a short Lite outline job waits at most 0.5 s for its next read once it ends, instead of up to 2 s (@rejojer)
+- **PR #760** (2026-12-10): fix: an empty folder or collection ID raises, a search across documents raises when the account is refused, and split() and classify() refuse their options passed as types (@rejojer)
+- **PR #759** (2026-12-10): perf: Flash uses worker processes from 5 pages instead of 64, on every CPU it may use, and clusters blocks in them; an outline wait reads every 0.5 s for its first 5 s (@rejojer)
 
 ---
 
@@ -1733,71 +1748,51 @@ in
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build_outline() and uploads that wait return what wait_outline() and wait_docume
+## X. an empty folder or collection ID raises, a search across documents raises when t
 
 **RULE**:
-When implementing operations in `pageindex/client.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in VectifyAI/PageIndex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pageindex/cloud_api.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in VectifyAI/PageIndex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b0ecc778`: build_outline() and uploads that wait return what wait_outline() and wait_document() return. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f69db976`: an empty folder or collection ID raises, a search across documents raises when the account is refused, and split() and classify() refuse their options passed as types. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pageindex/client.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pageindex/cloud_api.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-                Cloud also returns 'status': "queued". With ``wait=True``,
-                the document as ``wait_document()`` gives it, with 'doc_id'
-                added. Local also returns 'usage', the
-        if not wait:
-            return result
-        deadline = time.monotonic() + timeout
-        document = self._wait_until_ready(result["doc_id"], timeout)
-        if options.get("outline_structure") or options.get("tier"):
-            self._wait_for_outline(
-                result["doc_id"], options.get("outline_structure"), timeout,
-                deadline=deadline, tier=options.get("tier") or "standard")
-        return {**result, **document}
-        return self._wait_until_ready(doc_id, timeout)
-    def _wait_until_ready(self, doc_id: str, timeout: float = 1800.0) -> dict[str, Any]:
-                document = self.get_document(doc_id)
-                status = document.get("status")
-                return document
-            wait (bool): Return the outline once it is built (default), up to
-            dict: With ``wait``, the outline as ``wait_outline()`` gives it;
-            without, {'doc_id', 'index_status'}, 'index_status' being
-            "queued", "processing" o
+def _no_empty_ids(action: str, **ids: Optional[str]) -> None:
+    """Refuses an empty ID: the server reads it as none given."""
+    for name, value in ids.items():
+        if value == "":
+            raise PageIndexAPIError(
+                f"Failed to {action}: {name} is empty; pass an ID, or None.")
+
+
+def _error_code(response: requests.Response) -> Optional[str]:
+    try:
+        body = response.json()
+    except ValueError:
+        return None
+    error = body.get("error") if isinstance(body, dict) else None
+    return error.get("code") if isinstance(error, dict) else None
+
+
+        _no_empty_ids("submit document", folder_id=folder_id, collection_id=collection_id)
+        _no_empty_ids("list documents", folder_id=folder_id, collection_id=collection_id)
+                status_code=response.status_code, code=_error_code(response))
+        _no_empty_ids("search documents", collection_id=collection_id, folder_id=folder_id)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-                Cloud also returns 'status': "queued", or "completed" once
-                ``wait=True`` has waited. Local also returns 'usage', the
-        if wait:
-            deadline = time.monotonic() + timeout
-            self._wait_until_ready(result["doc_id"], timeout)
-            if options.get("outline_structure") or options.get("tier"):
-                self._wait_for_outline(
-                    result["doc_id"], options.get("outline_structure"), timeout,
-                    deadline=deadline, tier=options.get("tier") or "standard")
-            if "status" in result:
-                result["status"] = "completed"
-        return result
-        self._wait_until_ready(doc_id, timeout)
-        return self.get_document(doc_id)
-    def _wait_until_ready(self, doc_id: str, timeout: float = 1800.0) -> None:
-                status = self.get_document(doc_id).get("status")
-                return
-            wait (bool): Return once the outline is built (default), up to
-            dict: {'doc_id', 'index_status'}, and for a caller who pays in
-            credits 'usage', what the build costs; 'index_status' is
-            "queued", "processing" or "completed".
+                status_code=response.status_code)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b0ecc778` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f69db976` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

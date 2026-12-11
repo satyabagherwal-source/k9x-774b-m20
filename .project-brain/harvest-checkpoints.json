@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T13:31:01.817Z",
+  "last_updated": "2026-12-11T13:45:39.999Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -126,14 +126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-small-en-v1-5",
-      "content_hash": "a445bfc61e8aed3cd0231338f5552f0919998be7ca7deced31761fc6415981a6",
-      "verified_at": "2026-12-09T22:20:22.239Z",
+      "content_hash": "d83a3f35d77342f74e794b5de10ab704c4d65d7d29649411cf9e8f4d467da20b",
+      "verified_at": "2026-12-11T13:45:23.574Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T22:20:22.239Z"
+      "last_updated": "2026-12-11T13:45:23.574Z"
     },
     "hasaneyldrm/exercises-dataset": {
       "repository": "hasaneyldrm/exercises-dataset",
@@ -3666,14 +3666,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nolabs-ai-nono",
-      "content_hash": "8a420ec4238bba28e561ecc1829af627adeb16ad9ecd95a2c46845629a60b761",
-      "verified_at": "2026-12-11T01:45:46.236Z",
+      "content_hash": "0871db3578ae79d5788dec54ba97b78b7e2f9ae52267e0d5dcebbae0b098f75f",
+      "verified_at": "2026-12-11T13:45:37.115Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T01:45:46.236Z"
+      "last_updated": "2026-12-11T13:45:37.115Z"
     },
     "dathere/qsv": {
       "repository": "dathere/qsv",
@@ -9996,14 +9996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vectifyai-pageindex",
-      "content_hash": "06719b33d2e464a36e2ef1846f107848d1d1e9f2544bcdc81dd6ab631327fb8c",
-      "verified_at": "2026-12-09T10:42:51.988Z",
+      "content_hash": "83308851042a57c4092b90fc20aab7591c6fe7b2a4fea18f4c6f4b8471aaa591",
+      "verified_at": "2026-12-11T13:45:39.998Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T10:42:51.988Z"
+      "last_updated": "2026-12-11T13:45:39.998Z"
     },
     "dalance/procs": {
       "repository": "dalance/procs",
@@ -15486,14 +15486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-laurent22-joplin",
-      "content_hash": "829de9ec65b7a86bf15827592f2b8acda2633e4485df7c9fbb061cc6c31bcb84",
-      "verified_at": "2026-12-09T10:42:44.169Z",
+      "content_hash": "3673421442fea4def38044f7f4d4201a3238f3b61e20903c95e669c2f7971cb0",
+      "verified_at": "2026-12-11T13:45:32.743Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T10:42:44.169Z"
+      "last_updated": "2026-12-11T13:45:32.743Z"
     },
     "appwrite/appwrite": {
       "repository": "appwrite/appwrite",

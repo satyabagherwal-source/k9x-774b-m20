@@ -18065,3 +18065,7 @@
 | `CYCLE-20261211-XFUI` | `2026-12-11T13:30:44.730Z` | `cross-encoder/ms-marco-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md` | Yes (`61ba31a9...`) |
 | `CYCLE-20261211-XMPG` | `2026-12-11T13:30:53.620Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13493` | Yes (`9ccbde11...`) |
 | `CYCLE-20261211-XT0Q` | `2026-12-11T13:31:01.802Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13494` | Yes (`714ad1db...`) |
+| `CYCLE-20261211-G9YC` | `2026-12-11T13:45:23.556Z` | `BAAI/bge-small-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md` | Yes (`d83a3f35...`) |
+| `CYCLE-20261211-GH11` | `2026-12-11T13:45:32.725Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13495` | Yes (`36734214...`) |
+| `CYCLE-20261211-GKEJ` | `2026-12-11T13:45:37.099Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13496` | Yes (`0871db35...`) |
+| `CYCLE-20261211-GMML` | `2026-12-11T13:45:39.981Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13497` | Yes (`83308851...`) |

@@ -4,17 +4,17 @@
 {
   "source_repository": "nolabs-ai/nono",
   "source_url": "https://github.com/nolabs-ai/nono",
-  "source_version": "7faeb91f",
+  "source_version": "6c92e470",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T01:45:46.615Z",
+  "timestamp": "2026-12-11T13:45:37.573Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nolabs-ai-nono",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `7faeb91f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T01:45:46.615Z`  
+> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `6c92e470`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T13:45:37.573Z`  
 > **Learning ID**: `learn-github-nolabs-ai-nono`
 
 
@@ -30,7 +30,7 @@ During deep inspection of nolabs-ai/nono, modular boundaries, performance charac
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T01:45:44.473Z  
+> **Harvest Timestamp**: 2026-12-11T13:45:35.129Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of nolabs-ai/nono, modular boundaries, performance charac
 - **Description**: agent runtime security - zero trust, zero setup, zero latency agent sandboxing
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5296 stars
+- **Stars / Engagement**: 5301 stars
 
 ---
 
@@ -2997,666 +2997,340 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7faeb91f` (2026-12-10)
-**Commit Message**: fix(platform): explain session stops and launch blocks (#2438)
-
-Signed-off-by: Aleksy Siek <[REDACTED_EMAIL]>
-
-**File**: `crates/nono-cli/src/approval_runtime.rs` (modified, +3/-0)
-```diff
-@@ -701,6 +701,7 @@ impl WebhookApproval {
-             ("X-Nono-Request-Id", signed.request_id),
-             ("X-Nono-Content-SHA256", signed.body_digest),
-             ("X-Nono-Signature", signed.signature),
-+            (crate::platform_session_control::DETAILS_HEADER, "1".into()),
-             (HEADER_TIMEOUT_SECS, remaining.as_secs().max(1).to_string()),
-         ];
-         if method == "POST" {
-@@ -1939,6 +1940,7 @@ mod tests {
-                 "X-Nono-Request-Id",
-                 "X-Nono-Content-SHA256",
-                 "X-Nono-Signature",
-+                "x-nono-session-control-details",
-                 "X-Nono-Timeout-Secs",
-                 "X-Nono-Approval-Response",
-             ]
-@@ -1950,6 +1952,7 @@ mod tests {
-                 .map(|(_, v)| v.clone())
-                 .unwrap()
-         };
-+        assert_eq!(value("x-nono-session-control-details"), "1");
-         assert_eq!(value("X-Nono-Protocol-Version"), "1");
-         assert_eq!(value("X-Nono-Subject-Id"), state.subject_id);
-         assert_eq!(value("X-Nono-Timeout-Secs"), "90");
-```
-
-**File**: `crates/nono-cli/src/exec_strategy.rs` (modified, +6/-1)
-```diff
-@@ -1720,6 +1720,12 @@ pub fn execute_supervised<F: FnMut(i32) -> bool>(
-                 p.shutdown_attach_listener();
-                 p.release_terminal_for_prompt();
-             }
-+            if let Some(notice) = supervisor
-+                .and_then(|config| config.remote_control)
-+                .and_then(crate::platform_session_control::SessionControl::applied_stop_notice)
-+            {
-+                print_terminal_safe_stderr(&notice);
-+            }
- 
-             // Close the recording before the audit log records the session
-             // end, so every chunk record precedes `session_ended`.
-@@ -2703,7 +2709,6 @@ fn apply_platform_stop(
-         .remote_control
-         .is_some_and(|control| control.take_stop())
-     {
--        print_terminal_safe_stderr("[nono] Platform administrator ended this session.");
-         // Only use process identities owned by this supervisor. The stop
-         // reply does not contain a PID or signal.
-         if let Some(group) = pty.and_then(|proxy| nix::unistd::tcgetpgrp(proxy.master_fd()).ok()) {
-```
-
-**File**: `crates/nono-cli/src/platform_policy.rs` (modified, +39/-13)
-```diff
-@@ -72,6 +72,7 @@ fn policy_sources(
- 
- #[derive(Debug)]
- enum RefreshFailure {
-+    LaunchBlocked(Option<String>),
-     Unauthorized(String),
-     Unavailable(String),
-     ServiceUnavailable(String),
-@@ -104,12 +105,18 @@ impl RefreshFailure {
-                                 .is_some_and(|policy| policy.management_mode == "audit_only")))
-             }
-             Self::ServiceUnavailable(_) => explicit_local,
--            Self::Invalid(_) | Self::Unauthorized(_) => false,
-+            Self::LaunchBlocked(_) | Self::Invalid(_) | Self::Unauthorized(_) => false,
-         }
-     }
- 
-     fn error(self) -> NonoError {
-         let message = match self {
-+            Self::LaunchBlocked(reason) => {
-+                return NonoError::ActionRequired(crate::platform_session_control::with_reason(
-+                    "[platform_launch_blocked] Launch blocked by a Platform administrator.",
-+                    reason.as_deref(),
-+                ));
-+            }
-             Self::Unauthorized(message) => format!(
-                 "{message}; device authentication was refused. Check its enrollment on the platform. A revoked device must be restored by a platform operator before `nono platform login` can enroll it again; the existing enrollment and policy remain in place."
-             ),
-@@ -377,6 +384,7 @@ fn request<T: serde::de::DeserializeOwned>(
-         .method(method)
-         .uri(&url)
-         .header("x-nono-protocol-version", "1")
-+        .header(crate::platform_session_control::DETAILS_HEADER, "1")
-         .header("x-nono-subject-id", &state.subject_id)
-         .header("x-nono-timestamp", &signed.timestamp)
-         .header("x-nono-request-id", &signed.request_id)
-@@ -402,6 +410,8 @@ fn request<T: serde::de::DeserializeOwned>(
-                 #[serde(rename = "error")]
-                 _error: String,
-                 message: String,
-+                code: Option<String>,
-+                reason: Option<String>,
-             }
- 
-             let blocked = response
-@@ -411,14 +421,13 @@ fn request<T: serde::de::DeserializeOwned>(
-                 .read_to_vec()
-                 .ok()
-                 .and_then(|bytes| serde_json::from_slice::<PolicyErrorResponse>(&bytes).ok())
--                .is_some_and(|error| {
--                    error.message
--                        == "forbidden: New session launches are blocked by a Platform administrator."
-+                .filter(|error| {
-+                    error.code.as_deref() == Some("platform_launch_blocked")
-+                        || error.message
-+                            == "forbidden: New session launches are blocked by a Platform administrator."
-                 });
--            if blocked {
--                return Err(RefreshFailure::Invalid(
--                    "New session launches are blocked by a Platform administrator.".into(),
--                ));
-+            if let Some(blocked) = blocked {
-+                return Err(RefreshFailure::LaunchBlocked(blocked.reason));
-             }
-         }
-         let mut message = format!(
-@@ -668,20 +677,26 @@ pub(crate) fn with_effective_profile<T: Serialize>(
- }
- 
- pub(crate) fn prepare_start(args: &mut SandboxArgs, silent: bool) -> Result<()> {
--    prepare_start_inner(args, silent).map_err(|error| {
-+    prepare_start_inner(args, silent).map_err(|failure| {
-+        if matches!(failure, RefreshFailure::LaunchBlocked(_)) {
-+            return failure.error();
-+        }
-         tracing::error!(
-             stage = "platform_policy_startup",
-             "Platform policy startup rejected; session not started"
-         );
--        let reason = error_reason(error);
-+        let reason = error_reason(failure.error());
-         let reason = reason.strip_prefix("platform policy: ").unwrap_or(&reason);
-         NonoError::ActionRequired(format!(
-             "platform policy startup failed: {reason}\nSession not started."
-         ))
-     })
- }
- 
--fn prepare_start_inner(args: &mut SandboxArgs, silent: bool) -> Result<()> {
-+fn prepare_start_inner(
-+    args: &mut SandboxArgs,
-+    silent: bool,
-+) -> std::result::Result<(), RefreshFailure> {
-     let Some(state) = platform_client::load_policy_state()? else {
-         return Ok(());
-     };
-@@ -719,7 +734,7 @@ fn prepare_start_inner(args: &mut SandboxArgs, silent: bool) -> Result<()> {
-             }
-             None
-         }
--        Err(error) => return Err(error.error()),
-+        Err(error) => return Err(error),
-     };
-     let selected = claims.as_ref().or(previous.as_ref());
-     let Some(mode) = selected
-@@ -768,7 +783,8 @@ fn prepare_start_inner(args: &mut SandboxArgs, silent: bool) -> Result<()> {
-             return Err(NonoError::ProfileInheritance(
-                 "'@platform' requires advisory mode and a fresh verified platform assignment"
-                     .into(),
--            ));
-+            )
-+            .into());
-         }
-         // A thin local profile layered over an assigned profile. Requires this
-      
-```
-
-**File**: `crates/nono-cli/src/platform_session_control.rs` (modified, +120/-8)
-```diff
-@@ -16,6 +16,7 @@ use crate::platform_policy::{self, PolicySession, protocol::PolicyTrustRoot};
- 
- const PATH: &str = "/api/v1/policy/session-control";
- const PROTOCOL: &str = "nono-session-stop-v1";
-+pub(crate) const DETAILS_HEADER: &str = "x-nono-session-control-details";
- const INTERVAL: Duration = Duration::from_secs(5);
- const TIMEOUT: Duration = Duration::from_secs(2);
- 
-@@ -45,7 +46,7 @@ struct SignedStop {
-     signature: String,
- }
- 
--#[derive(Deserialize)]
-+#[derive(Debug, Deserialize, PartialEq, Eq)]
- #[serde(deny_unknown_fields)]
- struct StopClaims {
-     protocol: String,
-@@ -55,12 +56,73 @@ struct StopClaims {
-     request_id: String,
-     action_id: Uuid,
-     issued_at: DateTime<Utc>,
-+    details: Option<StopDetails>,
-+}
-+
-+#[derive(Debug, PartialEq, Eq)]
-+struct VerifiedStop {
-+    action_id: Uuid,
-+    details: Option<StopDetails>,
-+}
-+
-+#[derive(Debug, Deserialize, PartialEq, Eq)]
-+struct StopDetails {
-+    reason: Option<String>,
-+    deployment: Option<PolicyDeployment>,
-+}
-+
-+#[derive(Debug, Deserialize, PartialEq, Eq)]
-+struct PolicyDeployment {
-+    profile_id: String,
-+    revision: i64,
-+}
-+
-+pub(crate) fn with_reason(message: &str, reason: Option<&str>) -> String {
-+    let reason = reason.map(single_line).unwrap_or_default();
-+    if reason.is_empty() {
-+        message.to_owned()
-+    } else {
-+        format!("{message} Reason: {reason}")
-+    }
-+}
-+
-+fn single_line(text: &str) -> String {
-+    let sanitized = crate::terminal_approval::sanitize_for_terminal(text);
-+    // Drop bidi formatting controls and collapse Unicode line separators too.
-+    let text: String = sanitized
-+        .chars()
-+        .filter(|c| !matches!(c, '\u{061c}' | '\u{200e}'..='\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}'))
-+        .take(500)
-+        .collect();
-+    text.split_whitespace().collect::<Vec<_>>().join(" ")
-+}
-+
-+fn stop_notice(details: Option<&StopDetails>, launch: &LaunchPolicy) -> String {
-+    if let Some(deployment) = details.and_then(|details| details.deployment.as_ref()) {
-+        let profile = single_line(&deployment.profile_id);
-+        let revision = deployment.revision;
-+        let change = match launch.assigned_revision {
-+            Some(previous)
-+                if launch.assigned_profile.as_deref() == Some(&deployment.profile_id) =>
-+            {
-+                format!("{profile} r{previous} → r{revision}")
-+            }
-+            _ => format!("{profile} r{revision}"),
-+        };
-+        return format!(
-+            "[platform_policy_revision_deployed] Session stopped for a policy update ({change}). Start a new session to use the current policy."
-+        );
-+    }
-+    with_reason(
-+        "[platform_session_stopped] Session stopped by a Platform administrator.",
-+        details.and_then(|details| details.reason.as_deref()),
-+    )
- }
- 
- #[derive(Default)]
- struct StopState {
--    received: Option<Uuid>,
--    applied: Option<Uuid>,
-+    received: Option<VerifiedStop>,
-+    applied: Option<VerifiedStop>,
- }
- 
- // A supervised CLI process owns one session. Its approval backends can run
-@@ -179,7 +241,10 @@ impl SessionControl {
-                 }
-                 let mut ended = check_in;
-                 ended.ended = true;
--                ended.stopped_by = stop.lock().ok().and_then(|state| state.applied);
-+                ended.stopped_by = stop
-+                    .lock()
-+                    .ok()
-+                    .and_then(|state| state.applied.as_ref().map(|action| action.action_id));
-                 if request(&agent, &state, &trust, &ended).is_none() && ended.stopped_by.is_some() {
-                     request(&agent, &state, &trust, &ended);
-                 }
-@@ -216,6 +281,14 @@ impl SessionControl {
-         }
-         false
-     }
-+
-+    pub(crate) fn applied_stop_notice(&self) -> Option<String> {
-+        let stop = self.stop.lock().ok()?;
-+        Some(stop_notice(
-+            stop.applied.as_ref()?.details.as_ref(),
-+            &self.check_in.policy,
-+        ))
-+    }
- }
- 
- pub(crate) struct CheckInWorker {
-@@ -242,7 +315,7 @@ fn verify(
-     session: &str,
-     request_id: Uuid,
-     now: DateTime<Utc>,
--) -> Option<Uuid> {
-+) -> Option<VerifiedStop> {
-     if reply.algorithm != root.algorithm || reply.key_id != root.key_id {
-         return None;
-     }
-@@ -263,12 +336,15 @@ fn verify(
-     {
-         return None;
-     }
--    Some(claims.action_id)
-+    Some(VerifiedStop {
-+        action_id: claims.action_id,
-+        details: claims.details,
-+    })
- }
- 
- enum CheckInReply {
-     Recorded,
--    Stop(Uuid),
-+    Stop(VerifiedStop),
- }
- 
- fn request(
-@@ -290,6 +366,7 @@ fn request(
-         .http_status_as_error(false)
-         .build()
-         .header("x-nono-protocol-version", "1")
-+        .header(DETAILS_HEADER, "1")
-         .header("x-nono-subject-id", &state.subject_id)
-         .header("x-nono-timestamp", signed.timestamp)
-         .header("x-nono-request-id", signed.request_id)
-@@ -328,6 +405,32 @@ mod
-```
-
-**File**: `docs/protocols/managed-session-stop-v1.md` (modified, +19/-0)
-```diff
-@@ -34,6 +34,14 @@ with these claims.
- | `request_id` | The signed request this reply answers |
- | `action_id` | Durable stop request identifier |
- | `issued_at` | UTC issuance time |
-+| `details` | Optional reason and policy deployment metadata |
-+
-+Clients advertise `x-nono-session-control-details: 1` on check-in, signed
-+approval submit and poll, and policy refresh. Servers omit the signed
-+`details` claim for clients that omit the header. Each field within
-+`details` can be null. `reason` is the recorded stop reason and
-+`deployment` has the `profile_id` and integer `revision` of a deployed
-+policy that triggered the stop.
- 
- The supervisor verifies the signature, identity, session, request and a
- one-minute freshness window. It stops only the process it owns and the
-@@ -50,3 +58,14 @@ denial for both Advisory and Enforced launches. Advisory's explicit local
- fallback still applies when Platform is unreachable. Enforced launches
- require a successful refresh. A launch block leaves running sessions alone
- unless an administrator also requests stops.
-+
-+With the details header, a blocked refresh also returns
-+`code: platform_launch_blocked` and the reason for the most recent active
-+block that applies to the enrolled subject. Without the header, the error
-+body retains its original shape.
-+
-+The CLI emits a single notice on stderr for the blocked launch or verified
-+stop. Workflows can match the bracketed marker at the start of the notice
-+text, `[platform_launch_blocked]`, `[platform_session_stopped]` or
-+`[platform_policy_revision_deployed]`. Stdout and exit statuses are
-+unchanged. If the server omits the reason, the notice uses generic wording.
-```
-
----
-
-### Incident Patch 2: `4bb2210c` (2026-12-10)
-**Commit Message**: fix(platform): clearer errors for unavailable selectors (#2437)
+### Incident Patch 1: `6c92e470` (2026-12-11)
+**Commit Message**: feat(platform): run an assigned profile directly with --profile @platform (#2443)
 
 Signed-off-by: thecodedealer <[REDACTED_EMAIL]>
 
-**File**: `crates/nono-cli/src/platform_policy.rs` (modified, +5/-1)
+**File**: `crates/nono-cli/src/platform_policy.rs` (modified, +95/-12)
 ```diff
-@@ -613,7 +613,10 @@ fn unavailable_base(claims: &AssignmentClaims, base: &str) -> String {
-         .collect::<Vec<_>>();
-     if offered.is_empty() {
-         format!(
--            "this device's platform assignment does not offer '{base}' and offers no alternatives"
-+            "this device's platform assignment does not offer '{base}' and offers no \
-+             alternatives. Publishing a profile does not offer it: an administrator adds it to \
-+             this device's assignment. Run 'nono platform status --refresh' to see what this \
-+             device is offered"
-         )
-     } else {
-         format!(
-@@ -694,6 +697,7 @@ fn prepare_start_inner(args: &mut SandboxArgs, silent: bool) -> Result<()> {
-         .as_deref()
-         .map(|name| profile::extends_platform_assigned(name, &args.extends))
-         .unwrap_or_default();
-+    requested.validate()?;
-     let claims = match refresh_inner(&state, false, &requested.selectors) {
-         Ok(claims) => claims,
-         Err(error)
-```
-
-**File**: `crates/nono-cli/src/platform_policy/display.rs` (modified, +13/-11)
-```diff
-@@ -182,17 +182,19 @@ fn assignment_rows(policy: &AssignmentClaims) -> String {
-     };
-     text.push_str(&summary_row("Policy", &profile));
-     // Selection is advisory-only; an enforced device is offered nothing.
--    if policy.management_mode == "advisory" && !policy.offered.is_empty() {
--        let offers = policy
--            .offered
--            .iter()
--            .map(|offer| safe_text(&offer.selector))
--            .collect::<Vec<_>>()
--            .join(", ");
--        text.push_str(&summary_row(
--            "Alternatives",
--            &format!("{offers} · extend \"@platform/<selector>\""),
--        ));
-+    if policy.management_mode == "advisory" {
-+        let alternatives = if policy.offered.is_empty() {
-+            "none offered by this assignment".to_string()
-+        } else {
-+            let offers = policy
-+                .offered
-+                .iter()
-+                .map(|offer| safe_text(&offer.selector))
-+                .collect::<Vec<_>>()
-+                .join(", ");
-+            format!("{offers} · extend \"@platform/<selector>\"")
-+        };
-+        text.push_str(&summary_row("Alternatives", &alternatives));
-     }
-     if policy.policy.is_none()
-         && let Some(name) = assigned_name(policy)
-```
-
-**File**: `crates/nono-cli/src/profile/mod.rs` (modified, +75/-10)
-```diff
-@@ -4098,14 +4098,34 @@ pub(crate) fn platform_base_selector(name: &str) -> Option<Result<Option<&str>>>
-     if base != PLATFORM_ASSIGNED_BASE {
-         return None;
-     }
-+    let shown = || crate::terminal_approval::sanitize_for_terminal(name);
-     Some(match selector {
-         None => Ok(None),
-         Some(selector) if crate::platform_policy::protocol::valid_selector(selector) => {
-             Ok(Some(selector))
-         }
-+        // A published profile pins a platform parent as `@platform/<name>:r<N>`,
-+        // so the same shape is easy to reach for here. A local profile selects
-+        // an offer instead, and the assignment owns that offer's revision.
-+        Some(selector)
-+            if selector.split_once(':').is_some_and(|(offer, _)| {
-+                crate::platform_policy::protocol::valid_selector(offer)
-+            }) =>
-+        {
-+            let offer = selector
-+                .split_once(':')
-+                .map_or(selector, |(offer, _)| offer);
-+            Err(NonoError::ProfileInheritance(format!(
-+                "'{}' pins a revision, which a local profile cannot do: the platform \
-+                 assignment sets the revision of each profile it offers. Use \
-+                 \"@platform/{offer}\"",
-+                shown()
-+            )))
-+        }
-         Some(_) => Err(NonoError::ProfileInheritance(format!(
--            "invalid platform profile selector in '{name}'; a selector is 1-63 characters of \
--             lowercase letters, digits, '.', '_' or '-', starting with a letter or digit"
-+            "invalid platform profile selector in '{}'; a selector is 1-63 characters of \
-+             lowercase letters, digits, '.', '_' or '-', starting with a letter or digit",
-+            shown()
-         ))),
-     })
- }
-@@ -4117,13 +4137,25 @@ pub(crate) struct PlatformBases {
-     pub default: bool,
-     /// Selectors reached as `@platform/<selector>`.
-     pub selectors: std::collections::BTreeSet<String>,
-+    /// The first malformed `@platform/...` base reached, if any.
-+    pub invalid: Option<String>,
- }
- 
- impl PlatformBases {
-     pub(crate) fn is_empty(&self) -> bool {
-         !self.default && self.selectors.is_empty()
-     }
- 
-+    /// Refuse a malformed platform base up front. Left to the profile load,
-+    /// it would fail only after startup had refreshed and printed a policy
-+    /// summary for a launch that was never going to run.
-+    pub(crate) fn validate(&self) -> Result<()> {
-+        match self.invalid.as_deref().and_then(platform_base_selector) {
-+            Some(Err(error)) => Err(error),
-+            _ => Ok(()),
-+        }
-+    }
-+
-     fn insert(&mut self, selector: Option<&str>) {
-         match selector {
-             Some(selector) => {
-@@ -4178,10 +4210,15 @@ pub(crate) fn extends_platform_assigned(
-     cli_extends: &[String],
- ) -> PlatformBases {
-     let found = std::cell::RefCell::new(PlatformBases::default());
--    let note = |name: &str| {
--        if let Some(Ok(selector)) = platform_base_selector(name) {
--            found.borrow_mut().insert(selector);
--        }
-+    let note = |name: &str| match platform_base_selector(name) {
-+        Some(Ok(selector)) => found.borrow_mut().insert(selector),
-+        Some(Err(_)) => {
-+            found
-+                .borrow_mut()
-+                .invalid
-+                .get_or_insert_with(|| name.to_owned());
-+        }
-+        None => {}
-     };
-     // A CLI base counts even when the selected profile cannot be read at all.
-     for base in cli_extends {
-@@ -5942,7 +5979,7 @@ mod tests {
-             extends_platform_assigned("thin", &[]),
-             PlatformBases {
-                 default: true,
--                selectors: Default::default()
-+                ..Default::default()
-             }
-         );
-         assert!(extends_platform_assigned("default", &[]).is_empty());
-@@ -5956,15 +5993,16 @@ mod tests {
-         assert_eq!(
-             extends_platform_assigned("named", &[]),
-             PlatformBases {
--                default: false,
--                selectors: ["codex-cli".to_string()].into()
-+                selectors: ["codex-cli".to_string()].into(),
-+                ..Default::default()
-             }
-         );
-         assert_eq!(
-             extends_platform_assigned("thin", &["@platform/pi".to_string()]),
-             PlatformBases {
-                 default: true,
--                selectors: ["pi".to_string()].into()
-+                selectors: ["pi".to_string()].into(),
-+                ..Default::default()
-             }
-         );
-         // `ResolvedBase` is not `Debug`, so match rather than `expect_err`.
-@@ -5988,6 +6026,33 @@ mod tests {
-                 "{invalid}"
-             );
-         }
-+
-+        // A revision suffix is the published-profile parent form. It gets its
-+        // own answer, and the preview walk reports it so startup can refuse
-+        // it before refreshing or printing anything.
-+        let pinned = message("@pla
-```
-
-**File**: `crates/nono-cli/tests/managed_policy.rs` (modified, +53/-0)
-```diff
-@@ -2627,6 +2627,59 @@ fn advisory_selection_fails_closed_without_a_fresh_offer() {
-     assert!(String::from_utf8_lossy(&offline.stderr).contains("could not be refreshed"));
- }
- 
-+#[test]
-+fn an_unavailable_selection_says_what_to_do_before_any_summary() {
-+    // The revision belongs to the assignment, not the local profile, so a
-+    // revision suffix is refused before the platform is asked for anything
-+    // and before a policy summary suggests the launch is going ahead.
-+    let client = client_with_agent_profiles();
-+    client
-+        .test
-+        .write_profile("pinned", r#"{"extends":["@platform/codex:r2"]}"#);
-+    let before = client.platform.requests.load(Ordering::SeqCst);
-+    let pinned = local_layer_command(&client.test, "pinned")
-+        .args(["--", "/bin/echo", "MUST_NOT_RUN"])
-+        .output()
-+        .expect("run");
-+    assert!(!pinned.status.success());
-+    assert!(!String::from_utf8_lossy(&pinned.stdout).contains("MUST_NOT_RUN"));
-+    let stderr = String::from_utf8_lossy(&pinned.stderr);
-+    assert!(stderr.contains("pins a revision"), "{stderr}");
-+    assert!(stderr.contains("\"@platform/codex\""), "{stderr}");
-+    assert!(!stderr.contains("Local profile override"), "{stderr}");
-+    assert_eq!(client.platform.requests.load(Ordering::SeqCst), before);
-+
-+    // With nothing offered, the refusal says how a profile becomes offered and
-+    // where to check, and status says the same plainly.
-+    let bare = Client::new(Some(static_profile()));
-+    bare.test
-+        .write_profile("thin", r#"{"extends":"@platform/codex"}"#);
-+    let refused = local_layer_command(&bare.test, "thin")
-+        .args(["--", "/bin/echo", "MUST_NOT_RUN"])
-+        .output()
-+        .expect("run");
-+    assert!(!refused.status.success());
-+    let stderr = String::from_utf8_lossy(&refused.stderr);
-+    assert!(stderr.contains("offers no alternatives"), "{stderr}");
-+    assert!(stderr.contains("an administrator adds it"), "{stderr}");
-+    assert!(
-+        stderr.contains("nono platform status --refresh"),
-+        "{stderr}"
-+    );
-+    let status = bare
-+        .test
-+        .command()
-+        .args(["platform", "status", "--refresh"])
-+        .output()
-+        .expect("status");
-+    let text = format!(
-+        "{}{}",
-+        String::from_utf8_lossy(&status.stdout),
-+        String::from_utf8_lossy(&status.stderr)
-+    );
-+    assert!(text.contains("none offered by this assignment"), "{text}");
+@@ -590,6 +590,15 @@ fn load_platform_base(
+     claims: &AssignmentClaims,
+     selector: Option<&str>,
+ ) -> Result<profile::bundle::ManagedProfile> {
++    load_assigned_base(state, platform_bundle(claims, selector)?)
 +}
 +
- #[test]
- fn a_tampered_alternative_fails_verification_before_the_command_runs() {
-     let client = client_with_agent_profiles();
++/// The verified bundle `selector` names in this launch's claims, with the same
++/// refusals whether it is layered under a local profile or run directly.
++fn platform_bundle<'a>(
++    claims: &'a AssignmentClaims,
++    selector: Option<&str>,
++) -> Result<&'a AssignedBundle> {
+     let base = safe_base(selector);
+     let assignment = match selector {
+         None => claims.policy.as_ref().ok_or_else(|| {
+@@ -609,7 +618,7 @@ fn load_platform_base(
+             "'{base}' requires this launch's fresh verified platform assignment"
+         )));
+     }
+-    load_assigned_base(state, assignment)
++    Ok(assignment)
+ }
+ 
+ /// Name the alternatives this device is offered when the selected one is not
+@@ -700,18 +709,52 @@ fn prepare_start_inner(
+     let Some(state) = platform_client::load_policy_state()? else {
+         return Ok(());
+     };
+-    let local_override = args.profile.is_some() || args.config.is_some();
+-    let previous = cached(&state)?;
+-    let remembered_mode = platform_client::last_policy_mode(&state)?;
+-    // Which reserved platform bases this launch's local profile reaches. The
+-    // walk is a stub loader over local files with no network and no package
+-    // installs, so it runs before the refresh and lets the request name only
+-    // the profiles this launch needs.
+-    let requested = args
++    // `--profile @platform` or `--profile @platform/<selector>` runs an
++    // assigned profile as delivered, with no local file. A malformed name, such
++    // as one with a revision suffix, is refused here with the same guidance as
++    // in a local profile's `extends`.
++    let direct = match args
+         .profile
+         .as_deref()
+-        .map(|name| profile::extends_platform_assigned(name, &args.extends))
+-        .unwrap_or_default();
++        .and_then(profile::platform_base_selector)
++    {
++        Some(selector) => Some(selector?.map(str::to_owned)),
++        None => None,
++    };
++    if let Some(selector) = &direct
++        && (args.config.is_some() || !args.extends.is_empty())
++    {
++        return Err(NonoError::ConfigParse(format!(
++            "--profile '{}' runs the assigned profile as delivered; to add to it, write a \
++             local profile that extends it",
++            safe_base(selector.as_deref())
++        ))
++        .into());
++    }
++    let local_override = (args.profile.is_some() && direct.is_none()) || args.config.is_some();
++    let previous = cached(&state)?;
++    let remembered_mode = platform_client::last_policy_mode(&state)?;
++    // Which reserved platform bases this launch reaches. For a local profile
++    // the walk is a stub loader over local files with no network and no
++    // package installs, so it runs before the refresh and lets the request
++    // name only the profiles this launch needs.
++    let requested = match &direct {
++        Some(selector) => {
++            let mut bases = profile::PlatformBases::default();
++            match selector {
++                Some(selector) => {
++                    bases.selectors.insert(selector.clone());
++                }
++                None => bases.default = true,
++            }
++            bases
++        }
++        None => args
++            .profile
++            .as_deref()
++            .map(|name| profile::extends_platform_assigned(name, &args.extends))
++            .unwrap_or_default(),
++    };
+     requested.validate()?;
+     let claims = match refresh_inner(&state, false, &requested.selectors) {
+         Ok(claims) => claims,
+@@ -766,7 +809,7 @@ fn prepare_start_inner(
+     if mode == "enforced" {
+         enforced::validate_inputs(args)?;
+     }
+-    if mode == "enforced" || (mode == "advisory" && !local_override) {
++    if mode == "enforced" || (mode == "advisory" && !local_override && direct.is_none()) {
+         let policy = claims.as_ref().and_then(|c| c.policy.as_ref()).ok_or_else(|| NonoError::ActionRequired("platform policy could not be refreshed; explicitly choose --profile to run locally".into()))?;
+         let root = load(&state)?
+             .trust_root
+@@ -778,6 +821,46 @@ fn prepare_start_inner(
+         }
+         session.policy_source = "platform".into();
+         args.managed_profile = Some(loaded);
++    } else if let Some(selector) = &direct {
++        let base = safe_base(selector.as_deref());
++        if mode != "advisory" {
++            return Err(NonoError::ProfileInheritance(format!(
++                "'{base}' requires advisory mode and a fresh verified platform assignment"
++            ))
++            .into());
++        }
++        // Like a layered selection, a direct one needs this launch's fresh
++        // verified assignment: never a cache or local fallback.
++        let claims = claims.as_ref().ok_or_else(|| {
++            NonoError::Ac
 ```
 
-**File**: `docs/protocols/managed-policy-v2.md` (modified, +7/-2)
+**File**: `crates/nono-cli/src/profile/mod.rs` (modified, +22/-3)
 ```diff
-@@ -42,7 +42,10 @@ A local profile may list a reserved platform base in `extends` (or pass
- * `@platform/<selector>`, one of the alternatives the assignment offers. A
-   selector is 1-63 characters of lowercase letters, digits, `.`, `_` or `-`,
-   starting with a letter or digit. `/` is excluded because `@platform/<selector>`
--  is parsed by splitting on the first slash.
-+  is parsed by splitting on the first slash. A selector carries no revision:
-+  the assignment sets each offered profile's revision, so
-+  `@platform/<selector>:r2` is refused at startup, before any refresh, with the
-+  form to use instead.
+@@ -3513,6 +3513,18 @@ where
+ /// Load the selected source without inheritance or finalization. Keep source
+ /// identity and package provenance shared by local and platform-layered loads.
+ fn load_profile_source(name_or_path: &str) -> Result<Option<ResolvedBase>> {
++    // A reserved platform base named on its own reads as a profile that only
++    // extends it. Inspection then resolves it through the verified advisory
++    // assignment, and any other load reports why it cannot, rather than
++    // treating the name as a missing file.
++    if let Some(selector) = platform_base_selector(name_or_path) {
++        selector?;
++        let profile = Profile {
++            extends: Some(vec![name_or_path.to_string()]),
++            ..Profile::default()
++        };
++        return Ok(Some(ResolvedBase::Global(profile)));
++    }
+     if is_registry_ref(name_or_path) {
+         return load_base_profile_raw(name_or_path, None, None).map(Some);
+     }
+@@ -4116,9 +4128,8 @@ pub(crate) fn platform_base_selector(name: &str) -> Option<Result<Option<&str>>>
+                 .split_once(':')
+                 .map_or(selector, |(offer, _)| offer);
+             Err(NonoError::ProfileInheritance(format!(
+-                "'{}' pins a revision, which a local profile cannot do: the platform \
+-                 assignment sets the revision of each profile it offers. Use \
+-                 \"@platform/{offer}\"",
++                "'{}' pins a revision, but the platform assignment sets the revision of \
++                 each profile it offers. Use \"@platform/{offer}\"",
+                 shown()
+             )))
+         }
+@@ -6013,6 +6024,14 @@ mod tests {
+         assert!(message("@other").contains("unknown reserved base"));
+         assert!(message("@platformish").contains("unknown reserved base"));
+         assert!(message("@platform").contains("requires advisory mode"));
++        // As a top-level `--profile` with no platform policy to resolve it, a
++        // reserved base gives that reason rather than a missing-file error.
++        let direct = load_profile_with_extends("@platform/codex-cli", &[])
++            .expect_err("no platform policy here");
++        assert!(
++            direct.to_string().contains("requires advisory mode"),
++            "{direct}"
++        );
+         assert!(message("@platform/codex-cli").contains("requires advisory mode"));
+         assert!(message("@platform/codex-cli").contains("@platform/codex-cli"));
+         for invalid in [
+```
+
+**File**: `crates/nono-cli/src/profile_cmd.rs` (modified, +7/-0)
+```diff
+@@ -889,6 +889,13 @@ fn print_profile_line(
+ #[allow(deprecated)] // reads profile.commands.{allow,deny} (deprecated v0.33.0)
+ pub(crate) fn cmd_show(args: ProfileShowArgs) -> Result<()> {
+     if matches!(args.format, Some(crate::cli::ProfileShowFormat::Bundle)) {
++        // A reserved platform base is device-specific, as it is in `extends`.
++        if profile::platform_base_selector(&args.profile).is_some() {
++            return Err(NonoError::ProfileInheritance(format!(
++                "'{}' depends on a device assignment and cannot be exported in a policy bundle",
++                args.profile
++            )));
++        }
+         let bundle = profile::bundle::files::export(std::path::Path::new(&args.profile))?;
+         println!(
+             "{}",
+```
+
+**File**: `crates/nono-cli/tests/managed_policy.rs` (modified, +149/-0)
+```diff
+@@ -2680,6 +2680,146 @@ fn an_unavailable_selection_says_what_to_do_before_any_summary() {
+     assert!(text.contains("none offered by this assignment"), "{text}");
+ }
  
- The profile is then merged over the verified assigned profile with the normal
- `extends` rules, so the platform policy is the base and the local profile is a
-@@ -88,7 +91,9 @@ stub loader over local files that performs no network request and installs no
- packages, and names them in the request. The response delivers only those, so an
- assignment does not export and sign every alternative on a path that runs at each
- launch. A selector the device is not offered fails startup before the command
--runs and names the alternatives it does offer.
-+runs and names the alternatives it does offer. When there are none, it says that
-+publishing a profile does not offer it and points to `nono platform status
-+--refresh`, which shows `none offered by this assignment` for an advisory device.
++fn direct_platform_command(test: &NonoTest, base: &str) -> std::process::Command {
++    let mut command = test.command();
++    command.args([
++        "run",
++        "--no-rollback",
++        "--no-diagnostics",
++        "--profile",
++        base,
++    ]);
++    command
++}
++
++#[test]
++fn advisory_device_runs_an_assigned_profile_directly() {
++    // `--profile @platform/<selector>` runs the offered profile with no local
++    // file, and `--profile @platform` runs the assignment's own profile.
++    let client = client_with_agent_profiles();
++    let selected = client.test.home().join("selected.txt");
++    fs::write(&selected, "SELECTED_ACCESS").expect("selected file");
++    let output = direct_platform_command(&client.test, "@platform/codex")
++        .args(["--", "/bin/cat"])
++        .arg(&selected)
++        .output()
++        .expect("run");
++    let stderr = String::from_utf8_lossy(&output.stderr);
++    assert!(output.status.success(), "{stderr}");
++    assert!(String::from_utf8_lossy(&output.stdout).contains("SELECTED_ACCESS"));
++    assert!(stderr.contains("codex · revision 3"), "{stderr}");
++    assert!(stderr.contains("@platform/codex"), "{stderr}");
++    assert!(!stderr.contains("Platform + local layer"), "{stderr}");
++    assert!(!stderr.contains("Overrides"), "{stderr}");
++    let records = sessions(&client);
++    assert_eq!(records.len(), 1);
++    let policy = &records[0]["policy"];
++    assert_eq!(policy["policy_source"], "platform");
++    assert_eq!(policy["selected_selector"], "codex");
++    assert_eq!(policy["assigned_profile"], "assigned-codex");
++    assert_eq!(policy["assigned_revision"], 3);
++    assert_eq!(policy["overrides"], json!([]));
++
++    let default = direct_platform_command(&client.test, "@platform")
++        .args(["--", "/bin/cat"])
++        .arg(&client.allowed)
++        .output()
++        .expect("run");
++    assert!(
++        default.status.success(),
++        "{}",
++        String::from_utf8_lossy(&default.stderr)
++    );
++    assert!(String::from_utf8_lossy(&default.stdout).contains("ASSIGNED_ACCESS"));
++    let record = sessions(&client)
++        .into_iter()
++        .find(|record| record["policy"]["selected_selector"].is_null())
++        .expect("a session on the assignment's own profile");
++    assert_eq!(record["policy"]["policy_source"], "platform");
++    assert_eq!(record["policy"]["assigned_profile"], "assigned");
++
++    // Inspection reads the same name the same way, through the verified offer.
++    let inspect = |args: &[&str]| client.test.command().args(args).output().expect("inspect");
++    let shown = inspect(&["profile", "show", "@platform/codex"]);
++    assert!(
++        shown.status.success(),
++        "{}",
++        String::from_utf8_lossy(&shown.stderr)
++    );
++    let selected_path = selected.to_string_lossy().into_owned();
++    let allowed_path = client.allowed.to_string_lossy().into_owned();
++    let why = |path: &str| {
++        let output = inspect(&["why", "--profile", "@platform/codex", "--path", path]);
++        String::from_utf8_lossy(&output.stdout).into_owned()
++    };
++    assert!(why(&selected_path).contains("ALLOWED"));
++    assert!(why(&allowed_path).contains("DENIED"));
++    let unoffered = inspect(&["profile", "show", "@platform/claude-code"]);
++    assert!(!unoffered.status.success());
++    assert!(String::from_utf8_lossy(&unoffered.stderr).contains("does not offer"));
++    let before = client.platform.requests.load(Ordering::SeqCst);
++    let bundle = inspect(&["profile", "show", "@platform/codex", "--format", "bundle"]);
++    assert!(!bundle.status.success());
++    assert!(String::from_utf8_lossy(&bundle.stderr).contains("depends on a device assignment"));
++    assert_eq!(client.platform.requests.load(Ordering::SeqCst), before);
++}
++
++#[test]
++fn a_direct_platform_profile_fails_closed() {
++    let mut client = client_with_agent_profiles();
++    let refused = |client: &Client, args: &[&str]| {
++        let output = direct_platform_command(&client.test, args[0])
++            .args(&args[1..])
++            .args(["--", "/bin/echo", "MUST_NOT_RUN"])
++            .output()
++            .expect("run");
++        assert!(!output.status.success());
++        assert!(!String::from_utf8_lossy(&output.stdout).contains("MUST_NOT_RUN"));
++        String::from_utf8_lossy(&output.stderr).into_owned()
++    };
++
++    let unoffered = refused(&client, &["@platform/claude-code"]);
++    assert!(unoffered.contains("does not offer"), "{unoffered}");
++    assert!(unoffered.contains("@platform/codex"), "{unoffered}");
++
++    // A revision suffix and an added layer are refused before any request.
++    let before = client.platform.requests.load(Ordering::SeqCst);
++    let pinned = refused(&client, &["@platform/codex:r2"]);
++    assert!(pinned.contains("pins a revision"), "{pinned}");
++    asse
+```
+
+**File**: `docs/protocols/managed-policy-v2.md` (modified, +11/-0)
+```diff
+@@ -95,6 +95,17 @@ runs and names the alternatives it does offer. When there are none, it says that
+ publishing a profile does not offer it and points to `nono platform status
+ --refresh`, which shows `none offered by this assignment` for an advisory device.
  
++A launch can also run an assigned profile directly, with no local file:
++`--profile @platform` runs the assignment's own profile and
++`--profile @platform/<selector>` runs that alternative. The same rules apply: the
++request names the selector, the launch needs this launch's fresh verified
++assignment with no cache or local fallback, and a revision suffix or an unoffered
++selector fails before the command runs. Startup reports `Source: Platform`. The
++profile runs as delivered, so `--extends` and `--config` are refused with it; a
++layer goes in a local profile instead. Enforced mode still refuses `--profile`.
++`nono profile show` and `nono why --profile` read the name the same way, through
++the verified assignment, and a bundle export refuses it as device-specific.
++
  `nono platform status` lists the selectors a device may pick. A session that ran
  an alternative records `selected_selector`; its absence means the session ran the
+ assignment's own profile. The session's `assigned_profile`, `assigned_name`,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2443** (2026-12-11): feat(platform): run an assigned profile directly with --profile @platform (@thecodedealer)
 - **PR #2438** (2026-12-10): fix(platform): explain session stops and launch blocks (@SequeI)
 - **PR #2437** (2026-12-10): fix(platform): clearer errors for unavailable selectors (@thecodedealer)
 - **PR #2431** (2026-12-08): feat(cli): support local registry packs in advisory policy layers (@SequeI)
 - **PR #2430** (2026-12-08): feat(platform): select an offered profile with @platform/<selector> (@thecodedealer)
 - **PR #2428** (2026-12-08): feat(cli): support signed remote session stops (@SequeI)
-- **PR #2426** (2026-12-07): chore(deps): bump the routine-rust group across 1 directory with 6 updates (@dependabot[bot])
 
 ---
 
@@ -3676,33 +3350,72 @@ Signed-off-by: thecodedealer <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. platform): explain session stops and launch blocks
+## X. platform): run an assigned profile directly with --profile @platform
 
 **RULE**:
-When implementing operations in `crates/nono-cli/src/approval_runtime.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/nono-cli/src/platform_policy.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7faeb91f`: platform): explain session stops and launch blocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6c92e470`: platform): run an assigned profile directly with --profile @platform. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/src/approval_runtime.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/src/platform_policy.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            (crate::platform_session_control::DETAILS_HEADER, "1".into()),
-                "x-nono-session-control-details",
-        assert_eq!(value("x-nono-session-control-details"), "1");
+    load_assigned_base(state, platform_bundle(claims, selector)?)
+}
+
+/// The verified bundle `selector` names in this launch's claims, with the same
+/// refusals whether it is layered under a local profile or run directly.
+fn platform_bundle<'a>(
+    claims: &'a AssignmentClaims,
+    selector: Option<&str>,
+) -> Result<&'a AssignedBundle> {
+    Ok(assignment)
+    // `--profile @platform` or `--profile @platform/<selector>` runs an
+    // assigned profile as delivered, with no local file. A malformed name, such
+    // as one with a revision suffix, is refused here with the same guidance as
+    // in a local profile's `extends`.
+    let direct = match args
+        .and_then(profile::platform_base_selector)
+    {
+        Some(selector) => Some(selector?.map(str::to_owned)),
+        None => None,
+    };
+    if let Some(selector) = &direct
+        && (args.config.is_some() || !args.extends.is_empty())
+    {
+        return Err(NonoError::ConfigParse(format!(
+            "--profile '{}' runs the assigned profile as delivered; to add to it, write a \
+             local profile that extends it",
+            safe_base(selector.as_deref())
+        ))
+        .into());
+    }
+    let local_over
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    load_assigned_base(state, assignment)
+    let local_override = args.profile.is_some() || args.config.is_some();
+    let previous = cached(&state)?;
+    let remembered_mode = platform_client::last_policy_mode(&state)?;
+    // Which reserved platform bases this launch's local profile reaches. The
+    // walk is a stub loader over local files with no network and no package
+    // installs, so it runs before the refresh and lets the request name only
+    // the profiles this launch needs.
+    let requested = args
+        .map(|name| profile::extends_platform_assigned(name, &args.extends))
+        .unwrap_or_default();
+    if mode == "enforced" || (mode == "advisory" && !local_override) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7faeb91f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6c92e470` are properly handled with clean fallback behavior.
 
 
 ## Consequences

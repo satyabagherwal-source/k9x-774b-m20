@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T21:14:24.869Z",
+  "timestamp": "2026-12-11T13:45:48.077Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nolabs-ai-nono-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nolabs-ai-nono-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T21:14:24.869Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T13:45:48.077Z`  
 > **Learning ID**: `LEARN-EVO-nolabs-ai-nono-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 62%
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nolabs-ai-nono-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source**: github ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
-> **Source Version**: `d91c8ae0`  
+> **Source Version**: `6c92e470`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T21:14:15.760Z  
+> **Timestamp**: 2026-12-11T13:45:35.137Z  
 > **Learning ID**: `learn-github-nolabs-ai-nono`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T21:14:15.754Z  
+> **Harvest Timestamp**: 2026-12-11T13:45:35.129Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: agent runtime security - zero trust, zero setup, zero latency agent sandboxing
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5272 stars
+- **Stars / Engagement**: 5301 stars
 
 ---
 
@@ -3012,187 +3012,340 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `30c02bc7` (2026-12-08)
-**Commit Message**: fix(cli): recognise bracketed IPv6 loopback in open_urls gates (#2415)
+### Incident Patch 1: `6c92e470` (2026-12-11)
+**Commit Message**: feat(platform): run an assigned profile directly with --profile @platform (#2443)
 
-* fix(cli): recognise bracketed IPv6 loopback in open_urls gates
+Signed-off-by: thecodedealer <[REDACTED_EMAIL]>
 
-Signed-off-by: goul4rt <[REDACTED_EMAIL]>
-
-* fix(cli): match bracketed IPv6 loopback host in remaining URL gates
-
-Signed-off-by: goul4rt <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: goul4rt <[REDACTED_EMAIL]>
-Co-authored-by: goul4rt <[REDACTED_EMAIL]>
-
-**File**: `crates/nono-cli/src/command_policy.rs` (modified, +1/-1)
+**File**: `crates/nono-cli/src/platform_policy.rs` (modified, +95/-12)
 ```diff
-@@ -2723,7 +2723,7 @@ pub(crate) fn is_platform_grade_url(value: &str) -> bool {
-         Ok(url) => {
-             url.scheme() == "https"
-                 || (url.scheme() == "http"
--                    && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "::1")))
-+                    && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "[::1]")))
-         }
-         Err(_) => false,
-     }
-```
-
-**File**: `crates/nono-cli/src/connect_client.rs` (modified, +1/-1)
-```diff
-@@ -866,7 +866,7 @@ fn verify_attach_origin(
- }
- 
- fn is_loopback(url: &Url) -> bool {
--    matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "::1"))
-+    matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "[::1]"))
- }
- 
- fn fetch_sessions(console: &Url, token: &ApiCredential) -> Result<Vec<RemoteSession>> {
-```
-
-**File**: `crates/nono-cli/src/exec_strategy.rs` (modified, +7/-24)
-```diff
-@@ -4405,7 +4405,7 @@ fn validate_url(url: &str, config: &SupervisorConfig<'_>) -> std::result::Result
-     let host = parsed.host_str().unwrap_or("");
- 
-     // Check localhost first
--    let is_localhost = host == "localhost" || host == "127.0.0.1" || host == "::1";
-+    let is_localhost = host == "localhost" || host == "127.0.0.1" || host == "[::1]";
-     if is_localhost {
-         if scheme != "http" && scheme != "https" {
-             return Err(UrlDenial::LocalhostBadScheme {
-@@ -6923,29 +6923,12 @@ mod tests {
-             tool_sandbox_runtime: None,
-         };
- 
--        // The url crate's host_str() returns "::1" without brackets for IPv6.
--        // Verify that the validate_url function recognizes IPv6 loopback.
--        let parsed = url::Url::parse("http://[::1]:8080/callback").expect("parse URL");
--        let host = parsed.host_str().unwrap_or("");
--
--        // If the url crate returns brackets, the is_localhost check won't match.
--        // Adapt the assertion based on actual crate behavior.
--        if host == "::1" {
--            let result = validate_url("http://[::1]:8080/callback", &config);
--            assert!(
--                result.is_ok(),
--                "IPv6 localhost should be allowed when allow_localhost is true: {result:?}"
--            );
--        } else {
--            // url crate returns bracketed form — IPv6 localhost is currently not
--            // recognized. This is a known gap: the code at line ~2865 only checks
--            // for "::1" without brackets.
--            let result = validate_url("http://[::1]:8080/callback", &config);
--            assert!(
--                result.is_err(),
--                "IPv6 localhost not yet supported (brackets in host_str)"
--            );
--        }
-+        // url::Url::host_str() returns IPv6 hosts with brackets.
-+        let result = validate_url("http://[::1]:8080/callback", &config);
-+        assert!(
-+            result.is_ok(),
-+            "IPv6 localhost should be allowed when allow_localhost is true: {result:?}"
-+        );
- 
-         // 127.0.0.1 always works regardless
-         let result = validate_url("http://127.0.0.1:8080/callback", &config);
-```
-
-**File**: `crates/nono-cli/src/platform_client.rs` (modified, +3/-2)
-```diff
-@@ -1136,8 +1136,8 @@ pub(crate) fn validate_wire_identifier(name: &str, value: &str) -> Result<()> {
- pub(crate) fn validate_platform_url(value: &str) -> Result<String> {
-     let mut url = url::Url::parse(value)
-         .map_err(|error| NonoError::ConfigParse(format!("invalid platform URL: {error}")))?;
--    let loopback_http =
--        url.scheme() == "http" && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "::1"));
-+    let loopback_http = url.scheme() == "http"
-+        && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "[::1]"));
-     if url.scheme() != "https" && !loopback_http {
-         return Err(NonoError::ConfigParse(
-             "platform URL must use HTTPS; HTTP is allowed only for loopback dogfooding".to_string(),
-@@ -1488,6 +1488,7 @@ mod tests {
- 
-     #[test]
-     fn http_is_limited_to_loopback() {
-+        assert!(validate_platform_url("http://[::1]:8090").is_ok());
-         assert!(validate_platform_url("http://127.0.0.1:8090").is_ok());
-         assert!(validate_platform_url("http://localhost:8090").is_ok());
-         assert!(validate_platform_url("http://example.com").is_err());
-```
-
-**File**: `crates/nono-cli/src/proxy_runtime.rs` (modified, +1/-1)
-```diff
-@@ -963,7 +963,7 @@ fn validate_capture_url(
-     let parsed = url::Url::parse(url).map_err(|err| format!("Invalid URL: {err}"))?;
-     let scheme = parsed.scheme();
-     let host = parsed.host_str().unwrap_or("");
--    let is_localhost = matches!(host, "localhost" | "127.0.0.1" | "::1");
-+    let is_localhost = matches!(host, "localhost" | "127.0.0.1" | "[::1]");
-     if is_localhost {
-         if scheme != "http" && scheme != "https" {
-             return Err(format!(
-```
-
-**File**: `crates/nono-cli/src/tool-sandbox/policy.rs` (modified, +1/-1)
-```diff
-@@ -403,7 +403,7 @@ fn loopback_http_proxy_port(value: &str) -> Option<u16> {
-         return None;
-     }
-     let host = parsed.host_str()?;
--    if !matches!(host, "127.0.0.1" | "localhost" | "::1") {
-+    if !matches!(host, "127.0.0.1" | "localhost" | "[::1]") {
-         return None;
-     }
-     parsed.port()
-```
-
-**File**: `crates/nono-cli/src/url_open.rs` (modified, +5/-1)
-```diff
-@@ -40,7 +40,7 @@ pub(crate) fn validate_url(
-     let scheme = parsed.scheme();
-     let host = parsed.host_str().unwrap_or("");
- 
--    let is_localhost = host == "localhost" || host == "127.0.0.1" || host == "::1";
-+    let is_localhost = host == "localhost" || host == "127.0.0.1" || host == "[::1]";
-     if is_localhost {
-         if scheme != "http" && scheme != "https" {
-             return Err(format!(
-@@ -324,3 +324,7 @@ mod tests {
-         assert!(err.contains("not in the profile's"), "got: {err}");
-     }
- }
+@@ -590,6 +590,15 @@ fn load_platform_base(
+     claims: &AssignmentClaims,
+     selector: Option<&str>,
+ ) -> Result<profile::bundle::ManagedProfile> {
++    load_assigned_base(state, platform_bundle(claims, selector)?)
++}
 +
-+#[cfg(test)]
-+#[path = "url_open_tests.rs"]
-+mod ipv6_tests;
++/// The verified bundle `selector` names in this launch's claims, with the same
++/// refusals whether it is layered under a local profile or run directly.
++fn platform_bundle<'a>(
++    claims: &'a AssignmentClaims,
++    selector: Option<&str>,
++) -> Result<&'a AssignedBundle> {
+     let base = safe_base(selector);
+     let assignment = match selector {
+         None => claims.policy.as_ref().ok_or_else(|| {
+@@ -609,7 +618,7 @@ fn load_platform_base(
+             "'{base}' requires this launch's fresh verified platform assignment"
+         )));
+     }
+-    load_assigned_base(state, assignment)
++    Ok(assignment)
+ }
+ 
+ /// Name the alternatives this device is offered when the selected one is not
+@@ -700,18 +709,52 @@ fn prepare_start_inner(
+     let Some(state) = platform_client::load_policy_state()? else {
+         return Ok(());
+     };
+-    let local_override = args.profile.is_some() || args.config.is_some();
+-    let previous = cached(&state)?;
+-    let remembered_mode = platform_client::last_policy_mode(&state)?;
+-    // Which reserved platform bases this launch's local profile reaches. The
+-    // walk is a stub loader over local files with no network and no package
+-    // installs, so it runs before the refresh and lets the request name only
+-    // the profiles this launch needs.
+-    let requested = args
++    // `--profile @platform` or `--profile @platform/<selector>` runs an
++    // assigned profile as delivered, with no local file. A malformed name, such
++    // as one with a revision suffix, is refused here with the same guidance as
++    // in a local profile's `extends`.
++    let direct = match args
+         .profile
+         .as_deref()
+-        .map(|name| profile::extends_platform_assigned(name, &args.extends))
+-        .unwrap_or_default();
++        .and_then(profile::platform_base_selector)
++    {
++        Some(selector) => Some(selector?.map(str::to_owned)),
++        None => None,
++    };
++    if let Some(selector) = &direct
++        && (args.config.is_some() || !args.extends.is_empty())
++    {
++        return Err(NonoError::ConfigParse(format!(
++            "--profile '{}' runs the assigned profile as delivered; to add to it, write a \
++             local profile that extends it",
++            safe_base(selector.as_deref())
++        ))
++        .into());
++    }
++    let local_override = (args.profile.is_some() && direct.is_none()) || args.config.is_some();
++    let previous = cached(&state)?;
++    let remembered_mode = platform_client::last_policy_mode(&state)?;
++    // Which reserved platform bases this launch reaches. For a local profile
++    // the walk is a stub loader over local files with no network and no
++    // package installs, so it runs before the refresh and lets the request
++    // name only the profiles this launch needs.
++    let requested = match &direct {
++        Some(selector) => {
++            let mut bases = profile::PlatformBases::default();
++            match selector {
++                Some(selector) => {
++                    bases.selectors.insert(selector.clone());
++                }
++                None => bases.default = true,
++            }
++            bases
++        }
++        None => args
++            .profile
++            .as_deref()
++            .map(|name| profile::extends_platform_assigned(name, &args.extends))
++            .unwrap_or_default(),
++    };
+     requested.validate()?;
+     let claims = match refresh_inner(&state, false, &requested.selectors) {
+         Ok(claims) => claims,
+@@ -766,7 +809,7 @@ fn prepare_start_inner(
+     if mode == "enforced" {
+         enforced::validate_inputs(args)?;
+     }
+-    if mode == "enforced" || (mode == "advisory" && !local_override) {
++    if mode == "enforced" || (mode == "advisory" && !local_override && direct.is_none()) {
+         let policy = claims.as_ref().and_then(|c| c.policy.as_ref()).ok_or_else(|| NonoError::ActionRequired("platform policy could not be refreshed; explicitly choose --profile to run locally".into()))?;
+         let root = load(&state)?
+             .trust_root
+@@ -778,6 +821,46 @@ fn prepare_start_inner(
+         }
+         session.policy_source = "platform".into();
+         args.managed_profile = Some(loaded);
++    } else if let Some(selector) = &direct {
++        let base = safe_base(selector.as_deref());
++        if mode != "advisory" {
++            return Err(NonoError::ProfileInheritance(format!(
++                "'{base}' requires advisory mode and a fresh verified platform assignment"
++            ))
++            .into());
++        }
++        // Like a layered selection, a direct one needs this launch's fresh
++        // verified assignment: never a cache or local fallback.
++        let claims = claims.as_ref().ok_or_else(|| {
++            NonoError::Ac
 ```
 
-**File**: `crates/nono-cli/src/url_open_tests.rs` (added, +8/-0)
+**File**: `crates/nono-cli/src/profile/mod.rs` (modified, +22/-3)
 ```diff
-@@ -0,0 +1,8 @@
-+use super::validate_url;
+@@ -3513,6 +3513,18 @@ where
+ /// Load the selected source without inheritance or finalization. Keep source
+ /// identity and package provenance shared by local and platform-layered loads.
+ fn load_profile_source(name_or_path: &str) -> Result<Option<ResolvedBase>> {
++    // A reserved platform base named on its own reads as a profile that only
++    // extends it. Inspection then resolves it through the verified advisory
++    // assignment, and any other load reports why it cannot, rather than
++    // treating the name as a missing file.
++    if let Some(selector) = platform_base_selector(name_or_path) {
++        selector?;
++        let profile = Profile {
++            extends: Some(vec![name_or_path.to_string()]),
++            ..Profile::default()
++        };
++        return Ok(Some(ResolvedBase::Global(profile)));
++    }
+     if is_registry_ref(name_or_path) {
+         return load_base_profile_raw(name_or_path, None, None).map(Some);
+     }
+@@ -4116,9 +4128,8 @@ pub(crate) fn platform_base_selector(name: &str) -> Option<Result<Option<&str>>>
+                 .split_once(':')
+                 .map_or(selector, |(offer, _)| offer);
+             Err(NonoError::ProfileInheritance(format!(
+-                "'{}' pins a revision, which a local profile cannot do: the platform \
+-                 assignment sets the revision of each profile it offers. Use \
+-                 \"@platform/{offer}\"",
++                "'{}' pins a revision, but the platform assignment sets the revision of \
++                 each profile it offers. Use \"@platform/{offer}\"",
+                 shown()
+             )))
+         }
+@@ -6013,6 +6024,14 @@ mod tests {
+         assert!(message("@other").contains("unknown reserved base"));
+         assert!(message("@platformish").contains("unknown reserved base"));
+         assert!(message("@platform").contains("requires advisory mode"));
++        // As a top-level `--profile` with no platform policy to resolve it, a
++        // reserved base gives that reason rather than a missing-file error.
++        let direct = load_profile_with_extends("@platform/codex-cli", &[])
++            .expect_err("no platform policy here");
++        assert!(
++            direct.to_string().contains("requires advisory mode"),
++            "{direct}"
++        );
+         assert!(message("@platform/codex-cli").contains("requires advisory mode"));
+         assert!(message("@platform/codex-cli").contains("@platform/codex-cli"));
+         for invalid in [
+```
+
+**File**: `crates/nono-cli/src/profile_cmd.rs` (modified, +7/-0)
+```diff
+@@ -889,6 +889,13 @@ fn print_profile_line(
+ #[allow(deprecated)] // reads profile.commands.{allow,deny} (deprecated v0.33.0)
+ pub(crate) fn cmd_show(args: ProfileShowArgs) -> Result<()> {
+     if matches!(args.format, Some(crate::cli::ProfileShowFormat::Bundle)) {
++        // A reserved platform base is device-specific, as it is in `extends`.
++        if profile::platform_base_selector(&args.profile).is_some() {
++            return Err(NonoError::ProfileInheritance(format!(
++                "'{}' depends on a device assignment and cannot be exported in a policy bundle",
++                args.profile
++            )));
++        }
+         let bundle = profile::bundle::files::export(std::path::Path::new(&args.profile))?;
+         println!(
+             "{}",
+```
+
+**File**: `crates/nono-cli/tests/managed_policy.rs` (modified, +149/-0)
+```diff
+@@ -2680,6 +2680,146 @@ fn an_unavailable_selection_says_what_to_do_before_any_summary() {
+     assert!(text.contains("none offered by this assignment"), "{text}");
+ }
+ 
++fn direct_platform_command(test: &NonoTest, base: &str) -> std::process::Command {
++    let mut command = test.command();
++    command.args([
++        "run",
++        "--no-rollback",
++        "--no-diagnostics",
++        "--profile",
++        base,
++    ]);
++    command
++}
 +
 +#[test]
-+fn ipv6_loopback_gated_on_flag() {
-+    validate_url("http://[::1]:8080/callback", &[], true)
-+        .expect("IPv6 loopback allowed when allow_localhost is set");
-+    assert!(validate_url("http://[::1]:8080/callback", &[], false).is_err());
++fn advisory_device_runs_an_assigned_profile_directly() {
++    // `--profile @platform/<selector>` runs the offered profile with no local
++    // file, and `--profile @platform` runs the assignment's own profile.
++    let client = client_with_agent_profiles();
++    let selected = client.test.home().join("selected.txt");
++    fs::write(&selected, "SELECTED_ACCESS").expect("selected file");
++    let output = direct_platform_command(&client.test, "@platform/codex")
++        .args(["--", "/bin/cat"])
++        .arg(&selected)
++        .output()
++        .expect("run");
++    let stderr = String::from_utf8_lossy(&output.stderr);
++    assert!(output.status.success(), "{stderr}");
++    assert!(String::from_utf8_lossy(&output.stdout).contains("SELECTED_ACCESS"));
++    assert!(stderr.contains("codex · revision 3"), "{stderr}");
++    assert!(stderr.contains("@platform/codex"), "{stderr}");
++    assert!(!stderr.contains("Platform + local layer"), "{stderr}");
++    assert!(!stderr.contains("Overrides"), "{stderr}");
++    let records = sessions(&client);
++    assert_eq!(records.len(), 1);
++    let policy = &records[0]["policy"];
++    assert_eq!(policy["policy_source"], "platform");
++    assert_eq!(policy["selected_selector"], "codex");
++    assert_eq!(policy["assigned_profile"], "assigned-codex");
++    assert_eq!(policy["assigned_revision"], 3);
++    assert_eq!(policy["overrides"], json!([]));
++
++    let default = direct_platform_command(&client.test, "@platform")
++        .args(["--", "/bin/cat"])
++        .arg(&client.allowed)
++        .output()
++        .expect("run");
++    assert!(
++        default.status.success(),
++        "{}",
++        String::from_utf8_lossy(&default.stderr)
++    );
++    assert!(String::from_utf8_lossy(&default.stdout).contains("ASSIGNED_ACCESS"));
++    let record = sessions(&client)
++        .into_iter()
++        .find(|record| record["policy"]["selected_selector"].is_null())
++        .expect("a session on the assignment's own profile");
++    assert_eq!(record["policy"]["policy_source"], "platform");
++    assert_eq!(record["policy"]["assigned_profile"], "assigned");
++
++    // Inspection reads the same name the same way, through the verified offer.
++    let inspect = |args: &[&str]| client.test.command().args(args).output().expect("inspect");
++    let shown = inspect(&["profile", "show", "@platform/codex"]);
++    assert!(
++        shown.status.success(),
++        "{}",
++        String::from_utf8_lossy(&shown.stderr)
++    );
++    let selected_path = selected.to_string_lossy().into_owned();
++    let allowed_path = client.allowed.to_string_lossy().into_owned();
++    let why = |path: &str| {
++        let output = inspect(&["why", "--profile", "@platform/codex", "--path", path]);
++        String::from_utf8_lossy(&output.stdout).into_owned()
++    };
++    assert!(why(&selected_path).contains("ALLOWED"));
++    assert!(why(&allowed_path).contains("DENIED"));
++    let unoffered = inspect(&["profile", "show", "@platform/claude-code"]);
++    assert!(!unoffered.status.success());
++    assert!(String::from_utf8_lossy(&unoffered.stderr).contains("does not offer"));
++    let before = client.platform.requests.load(Ordering::SeqCst);
++    let bundle = inspect(&["profile", "show", "@platform/codex", "--format", "bundle"]);
++    assert!(!bundle.status.success());
++    assert!(String::from_utf8_lossy(&bundle.stderr).contains("depends on a device assignment"));
++    assert_eq!(client.platform.requests.load(Ordering::SeqCst), before);
 +}
++
++#[test]
++fn a_direct_platform_profile_fails_closed() {
++    let mut client = client_with_agent_profiles();
++    let refused = |client: &Client, args: &[&str]| {
++        let output = direct_platform_command(&client.test, args[0])
++            .args(&args[1..])
++            .args(["--", "/bin/echo", "MUST_NOT_RUN"])
++            .output()
++            .expect("run");
++        assert!(!output.status.success());
++        assert!(!String::from_utf8_lossy(&output.stdout).contains("MUST_NOT_RUN"));
++        String::from_utf8_lossy(&output.stderr).into_owned()
++    };
++
++    let unoffered = refused(&client, &["@platform/claude-code"]);
++    assert!(unoffered.contains("does not offer"), "{unoffered}");
++    assert!(unoffered.contains("@platform/codex"), "{unoffered}");
++
++    // A revision suffix and an added layer are refused before any request.
++    let before = client.platform.requests.load(Ordering::SeqCst);
++    let pinned = refused(&client, &["@platform/codex:r2"]);
++    assert!(pinned.contains("pins a revision"), "{pinned}");
++    asse
+```
+
+**File**: `docs/protocols/managed-policy-v2.md` (modified, +11/-0)
+```diff
+@@ -95,6 +95,17 @@ runs and names the alternatives it does offer. When there are none, it says that
+ publishing a profile does not offer it and points to `nono platform status
+ --refresh`, which shows `none offered by this assignment` for an advisory device.
+ 
++A launch can also run an assigned profile directly, with no local file:
++`--profile @platform` runs the assignment's own profile and
++`--profile @platform/<selector>` runs that alternative. The same rules apply: the
++request names the selector, the launch needs this launch's fresh verified
++assignment with no cache or local fallback, and a revision suffix or an unoffered
++selector fails before the command runs. Startup reports `Source: Platform`. The
++profile runs as delivered, so `--extends` and `--config` are refused with it; a
++layer goes in a local profile instead. Enforced mode still refuses `--profile`.
++`nono profile show` and `nono why --profile` read the name the same way, through
++the verified assignment, and a bundle export refuses it as device-specific.
++
+ `nono platform status` lists the selectors a device may pick. A session that ran
+ an alternative records `selected_selector`; its absence means the session ran the
+ assignment's own profile. The session's `assigned_profile`, `assigned_name`,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2443** (2026-12-11): feat(platform): run an assigned profile directly with --profile @platform (@thecodedealer)
+- **PR #2438** (2026-12-10): fix(platform): explain session stops and launch blocks (@SequeI)
+- **PR #2437** (2026-12-10): fix(platform): clearer errors for unavailable selectors (@thecodedealer)
 - **PR #2431** (2026-12-08): feat(cli): support local registry packs in advisory policy layers (@SequeI)
 - **PR #2430** (2026-12-08): feat(platform): select an offered profile with @platform/<selector> (@thecodedealer)
 - **PR #2428** (2026-12-08): feat(cli): support signed remote session stops (@SequeI)
-- **PR #2426** (2026-12-07): chore(deps): bump the routine-rust group across 1 directory with 6 updates (@dependabot[bot])
-- **PR #2424** (2026-12-07): chore(deps): bump jsonschema from 0.63.2 to 0.64.1 (@dependabot[bot])
-- **PR #2423** (closed): chore(deps): bump the routine-rust group across 1 directory with 4 updates (@dependabot[bot])
 
 ---
 
@@ -3212,31 +3365,72 @@ Co-authored-by: goul4rt <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): recognise bracketed IPv6 loopback in open_urls gates
+## X. platform): run an assigned profile directly with --profile @platform
 
 **RULE**:
-When implementing operations in `crates/nono-cli/src/command_policy.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/nono-cli/src/platform_policy.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `30c02bc7`: cli): recognise bracketed IPv6 loopback in open_urls gates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6c92e470`: platform): run an assigned profile directly with --profile @platform. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/src/command_policy.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/src/platform_policy.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                    && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "[::1]")))
+    load_assigned_base(state, platform_bundle(claims, selector)?)
+}
+
+/// The verified bundle `selector` names in this launch's claims, with the same
+/// refusals whether it is layered under a local profile or run directly.
+fn platform_bundle<'a>(
+    claims: &'a AssignmentClaims,
+    selector: Option<&str>,
+) -> Result<&'a AssignedBundle> {
+    Ok(assignment)
+    // `--profile @platform` or `--profile @platform/<selector>` runs an
+    // assigned profile as delivered, with no local file. A malformed name, such
+    // as one with a revision suffix, is refused here with the same guidance as
+    // in a local profile's `extends`.
+    let direct = match args
+        .and_then(profile::platform_base_selector)
+    {
+        Some(selector) => Some(selector?.map(str::to_owned)),
+        None => None,
+    };
+    if let Some(selector) = &direct
+        && (args.config.is_some() || !args.extends.is_empty())
+    {
+        return Err(NonoError::ConfigParse(format!(
+            "--profile '{}' runs the assigned profile as delivered; to add to it, write a \
+             local profile that extends it",
+            safe_base(selector.as_deref())
+        ))
+        .into());
+    }
+    let local_over
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                    && matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "::1")))
+    load_assigned_base(state, assignment)
+    let local_override = args.profile.is_some() || args.config.is_some();
+    let previous = cached(&state)?;
+    let remembered_mode = platform_client::last_policy_mode(&state)?;
+    // Which reserved platform bases this launch's local profile reaches. The
+    // walk is a stub loader over local files with no network and no package
+    // installs, so it runs before the refresh and lets the request name only
+    // the profiles this launch needs.
+    let requested = args
+        .map(|name| profile::extends_platform_assigned(name, &args.extends))
+        .unwrap_or_default();
+    if mode == "enforced" || (mode == "advisory" && !local_override) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `30c02bc7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6c92e470` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

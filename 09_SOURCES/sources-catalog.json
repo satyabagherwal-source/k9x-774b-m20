@@ -165,8 +165,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-small-en-v1.5",
     "sourceVersion": "hf-baai-bge-small-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "a445bfc61e8aed3cd0231338f5552f0919998be7ca7deced31761fc6415981a6",
-    "lastHarvestedAt": "2026-12-09T22:20:22.229Z",
+    "contentHash": "d83a3f35d77342f74e794b5de10ab704c4d65d7d29649411cf9e8f4d467da20b",
+    "lastHarvestedAt": "2026-12-11T13:45:23.562Z",
     "learningId": "learn-huggingface-baai-bge-small-en-v1-5"
   },
   "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
@@ -2353,10 +2353,10 @@
     "repository": "nolabs-ai/nono",
     "platform": "github",
     "sourceUrl": "https://github.com/nolabs-ai/nono",
-    "sourceVersion": "7faeb91f",
+    "sourceVersion": "6c92e470",
     "license": "Apache-2.0",
-    "contentHash": "8a420ec4238bba28e561ecc1829af627adeb16ad9ecd95a2c46845629a60b761",
-    "lastHarvestedAt": "2026-12-11T01:45:46.226Z",
+    "contentHash": "0871db3578ae79d5788dec54ba97b78b7e2f9ae52267e0d5dcebbae0b098f75f",
+    "lastHarvestedAt": "2026-12-11T13:45:37.104Z",
     "learningId": "learn-github-nolabs-ai-nono"
   },
   "dathere-qsv": {
@@ -6613,10 +6613,10 @@
     "repository": "VectifyAI/PageIndex",
     "platform": "github",
     "sourceUrl": "https://github.com/VectifyAI/PageIndex",
-    "sourceVersion": "cab68f64",
+    "sourceVersion": "34d3be8b",
     "license": "MIT",
-    "contentHash": "06719b33d2e464a36e2ef1846f107848d1d1e9f2544bcdc81dd6ab631327fb8c",
-    "lastHarvestedAt": "2026-12-09T10:42:51.979Z",
+    "contentHash": "83308851042a57c4092b90fc20aab7591c6fe7b2a4fea18f4c6f4b8471aaa591",
+    "lastHarvestedAt": "2026-12-11T13:45:39.987Z",
     "learningId": "learn-github-vectifyai-pageindex"
   },
   "epicweb-dev-advanced-react-patterns": {
@@ -10313,10 +10313,10 @@
     "repository": "laurent22/joplin",
     "platform": "github",
     "sourceUrl": "https://github.com/laurent22/joplin",
-    "sourceVersion": "40652289",
+    "sourceVersion": "138e60a8",
     "license": "NOASSERTION",
-    "contentHash": "829de9ec65b7a86bf15827592f2b8acda2633e4485df7c9fbb061cc6c31bcb84",
-    "lastHarvestedAt": "2026-12-09T10:42:44.159Z",
+    "contentHash": "3673421442fea4def38044f7f4d4201a3238f3b61e20903c95e669c2f7971cb0",
+    "lastHarvestedAt": "2026-12-11T13:45:32.731Z",
     "learningId": "learn-github-laurent22-joplin"
   },
   "appwrite-appwrite": {

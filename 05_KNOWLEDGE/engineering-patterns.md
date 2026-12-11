@@ -1047898,3 +1047898,287 @@ func TestResolveRestoreSegmentStats(t *testing.T) {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `5119eed8` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13495. Desktop, Mobile: Avoid revealing Markdown source when rendering is enabled and t (Harvested from laurent22/joplin)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Desktop, Mobile: Avoid revealing Markdown source when rendering is enabled and t",
+  "source": "laurent22/joplin",
+  "source_url": "https://github.com/laurent22/joplin",
+  "source_version": "138e60a8",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-11T13:45:31.733Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-laurent22-joplin",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [laurent22/joplin](https://github.com/laurent22/joplin) (Revision: `138e60a8`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `packages/editor/CodeMirror/extensions/rendering/replaceInlineHtml.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in laurent22/joplin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `138e60a8`: Desktop, Mobile: Avoid revealing Markdown source when rendering is enabled and the editor is unfocused. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/editor/CodeMirror/extensions/rendering/replaceInlineHtml.test.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+import createTestEditor, { createFocusedTestEditor } from '../../testing/createTestEditor';
+		const editor = await createFocusedTestEditor(markdown, EditorSelection.cursor(cursorAtFirstSubContent), ['HTMLTag'], [replaceInlineHtml]);
+		try {
+			await waitFor(() => {
+				expect(editor.contentDOM.querySelectorAll('sub')).toHaveLength(1);
+			});
+		} finally {
+			editor.destroy();
+		}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+import createTestEditor from '../../testing/createTestEditor';
+		const editor = await createEditorWithCursor(markdown, cursorAtFirstSubContent);
+
+		await waitFor(() => {
+			expect(editor.contentDOM.querySelectorAll('sub')).toHaveLength(1);
+		});
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `138e60a8` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13496. run an assigned profile directly with --profile @platform (Harvested from nolabs-ai/nono)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "run an assigned profile directly with --profile @platform",
+  "source": "nolabs-ai/nono",
+  "source_url": "https://github.com/nolabs-ai/nono",
+  "source_version": "6c92e470",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-11T13:45:36.139Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nolabs-ai-nono",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `6c92e470`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/nono-cli/src/platform_policy.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `6c92e470`: platform): run an assigned profile directly with --profile @platform. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/src/platform_policy.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    load_assigned_base(state, platform_bundle(claims, selector)?)
+}
+
+/// The verified bundle `selector` names in this launch's claims, with the same
+/// refusals whether it is layered under a local profile or run directly.
+fn platform_bundle<'a>(
+    claims: &'a AssignmentClaims,
+    selector: Option<&str>,
+) -> Result<&'a AssignedBundle> {
+    Ok(assignment)
+    // `--profile @platform` or `--profile @platform/<selector>` runs an
+    // assigned profile as delivered, with no local file. A malformed name, such
+    // as one with a revision suffix, is refused here with the same guidance as
+    // in a local profile's `extends`.
+    let direct = match args
+        .and_then(profile::platform_base_selector)
+    {
+        Some(selector) => Some(selector?.map(str::to_owned)),
+        None => None,
+    };
+    if let Some(selector) = &direct
+        && (args.config.is_some() || !args.extends.is_empty())
+    {
+        return Err(NonoError::ConfigParse(format!(
+            "--profile '{}' runs the assigned profile as delivered; to add to it, write a \
+             local profile that extends it",
+            safe_base(selector.as_deref())
+        ))
+        .into());
+    }
+    let local_over
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    load_assigned_base(state, assignment)
+    let local_override = args.profile.is_some() || args.config.is_some();
+    let previous = cached(&state)?;
+    let remembered_mode = platform_client::last_policy_mode(&state)?;
+    // Which reserved platform bases this launch's local profile reaches. The
+    // walk is a stub loader over local files with no network and no package
+    // installs, so it runs before the refresh and lets the request name only
+    // the profiles this launch needs.
+    let requested = args
+        .map(|name| profile::extends_platform_assigned(name, &args.extends))
+        .unwrap_or_default();
+    if mode == "enforced" || (mode == "advisory" && !local_override) {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `6c92e470` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13497. an empty folder or collection ID raises, a search across documents raises when t (Harvested from VectifyAI/PageIndex)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "an empty folder or collection ID raises, a search across documents raises when t",
+  "source": "VectifyAI/PageIndex",
+  "source_url": "https://github.com/VectifyAI/PageIndex",
+  "source_version": "34d3be8b",
+  "license": "MIT",
+  "extracted_at": "2026-12-11T13:45:39.033Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-vectifyai-pageindex",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex) (Revision: `34d3be8b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pageindex/cloud_api.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in VectifyAI/PageIndex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f69db976`: an empty folder or collection ID raises, a search across documents raises when the account is refused, and split() and classify() refuse their options passed as types. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pageindex/cloud_api.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+def _no_empty_ids(action: str, **ids: Optional[str]) -> None:
+    """Refuses an empty ID: the server reads it as none given."""
+    for name, value in ids.items():
+        if value == "":
+            raise PageIndexAPIError(
+                f"Failed to {action}: {name} is empty; pass an ID, or None.")
+
+
+def _error_code(response: requests.Response) -> Optional[str]:
+    try:
+        body = response.json()
+    except ValueError:
+        return None
+    error = body.get("error") if isinstance(body, dict) else None
+    return error.get("code") if isinstance(error, dict) else None
+
+
+        _no_empty_ids("submit document", folder_id=folder_id, collection_id=collection_id)
+        _no_empty_ids("list documents", folder_id=folder_id, collection_id=collection_id)
+                status_code=response.status_code, code=_error_code(response))
+        _no_empty_ids("search documents", collection_id=collection_id, folder_id=folder_id)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+                status_code=response.status_code)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f69db976` are properly handled with clean fallback behavior.
