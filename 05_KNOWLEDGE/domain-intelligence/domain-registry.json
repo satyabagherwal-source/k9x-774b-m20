@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T20:04:30.624Z",
+  "last_updated": "2026-12-11T20:15:41.560Z",
   "total_records": 3853,
   "domains": {
     "A": {
@@ -11447,8 +11447,8 @@
       "title": "Research & Knowledge Intelligence: ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-research-knowledge-intelligence-uki.md",
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
-      "content_hash": "3df8703561907ee36aa9545c87f7223d8aeb48834d90d95343c65a0e36f36080",
-      "created_at": "2026-12-10T04:51:26.774Z"
+      "content_hash": "6f103b84305f7c2c936f88eb6b1f847485f069d3c091b71d59e5b1614a14ab75",
+      "created_at": "2026-12-11T20:15:15.153Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-hook-form-react-hook-form-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-hook-form-react-hook-form-core-invaria",
@@ -11507,8 +11507,8 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-learnings-research-knowledge-intell.md",
       "repository": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings",
-      "content_hash": "665c68c3425d06290659beac9ac6d3adf64d1e5d42479eaa2fbe1e550e94a7a7",
-      "created_at": "2026-12-10T04:51:46.197Z"
+      "content_hash": "3aacb7eb24ffbb10c54b5ea3a78ca013eff7ba65edd12af89a7bee60d5e0a89a",
+      "created_at": "2026-12-11T20:15:34.251Z"
     },
     "domain_intelligence-research-knowledge-intelligence-psrben-visionhope-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-psrben-visionhope-core-invariants",
@@ -32949,8 +32949,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "e7d7bf4a76e3e45163a37c6b2c10277d2224f95410ef81a19b5f73ed9be99fe6",
-      "created_at": "2026-12-11T19:39:42.846Z"
+      "content_hash": "80a4d114952d7dae2a57ca61c0089bc8c33269f9337206b371d9eaeff6c3848b",
+      "created_at": "2026-12-11T20:15:41.560Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -33237,8 +33237,8 @@
       "title": "Technical Construction Intelligence: xerj-org/xerj Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xerj-org-xerj-technical-construction-intelligence-xerj-org-xerj-core-invariants.md",
       "repository": "xerj-org/xerj",
-      "content_hash": "e55df5b6ac234dac6387d8b1ad891e9bd154d67ea563e4d60a0a72713653ef3d",
-      "created_at": "2026-12-09T18:06:32.188Z"
+      "content_hash": "bf0662073c9611b616a18aa6af623abe424f8f96b4ebc952203ee597d95d1724",
+      "created_at": "2026-12-11T20:15:30.430Z"
     },
     "domain_intelligence-architecture-intelligence-beclab-olares-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-beclab-olares-learnings-core-invariants",
@@ -38564,8 +38564,8 @@
       "title": "Technical Construction Intelligence: xerj-org-xerj-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xerj-org-xerj-learnings-technical-construction-intelligence-xerj-org-xerj-learni.md",
       "repository": "xerj-org-xerj-learnings",
-      "content_hash": "0f0fc3724f2ff8dc5d8b51de2b1a63f0ba236bf772311a7700dbc8f1a7df76f3",
-      "created_at": "2026-12-09T18:07:13.369Z"
+      "content_hash": "cd72cb919116c2996117a4c2047e1643191dba0531a55f3bee476a708a735eb7",
+      "created_at": "2026-12-11T20:15:38.634Z"
     },
     "domain_intelligence-technical-construction-intelligence-rafsoh-dimeapp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rafsoh-dimeapp-core-invariants",

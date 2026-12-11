@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T20:04:30.863Z",
+  "last_updated": "2026-12-11T20:15:42.032Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34166,
+  "total_items": 34168,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7dfeb5509404cf5040c3dbfbe730f715b627dc7ce5e22c23edfa83d2d0911c04",
+      "content_hash": "fb45d9dd02e33ba897037af03954f7ff41aa6a2c363b1f8a422dfbe6d3ff1468",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T19:39:43.337Z"
+      "persisted_at": "2026-12-11T20:15:42.032Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -115071,9 +115071,9 @@
       "title": "Research & Knowledge Intelligence: ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "3df8703561907ee36aa9545c87f7223d8aeb48834d90d95343c65a0e36f36080",
+      "content_hash": "6f103b84305f7c2c936f88eb6b1f847485f069d3c091b71d59e5b1614a14ab75",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T04:51:26.774Z"
+      "persisted_at": "2026-12-11T20:15:15.153Z"
     },
     "candidate_directive-fix-reset-keep-mounted-field-names-with-keepfieldsref-so-later-resets-resto": {
       "item_id": "candidate_directive-fix-reset-keep-mounted-field-names-with-keepfieldsref-so-later-resets-resto",
@@ -297311,8 +297311,8 @@
       "slug": "xerj-org-xerj",
       "platform": "github",
       "source_url": "https://github.com/xerj-org/xerj",
-      "source_version": "e1966919",
-      "content_hash": "5037139ad652b2a6c81bcfe9fe7cf523da5fc24c5aebad9e2d13c3f58d58fa9e",
+      "source_version": "6abd8ee2",
+      "content_hash": "f8b990e17e3a8821f559374a44764d7d938735c4e3aae09a4e43934bc77a18fd",
       "dossier_path": "07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
       "promoted_rules": [
@@ -297375,6 +297375,11 @@
           "number": 13402,
           "title": "Empirical Invariant Guard in es_compat.rs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13548,
+          "title": "rc.106): no model load for a create, mapping or index without a semantic_text fi",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -297382,7 +297387,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T05:19:42.060Z",
+      "verified_at": "2026-12-11T20:15:29.504Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297410,10 +297415,10 @@
       "relative_path": "03_SKILLS/xerj-org-xerj-skill-operational-integration-playbook-for-xerj-org-xerj.md",
       "title": "Skill: Operational & Integration Playbook for xerj-org/xerj",
       "repository": "xerj-org/xerj",
-      "source_version": "e1966919",
-      "content_hash": "f7a5780eb011eabe1773fd7fcd870505e93292c09eaf002f10bf466666af9be2",
-      "domain_letter": "K",
-      "persisted_at": "2026-12-11T05:19:43.382Z"
+      "source_version": "6abd8ee2",
+      "content_hash": "03370bfebe0cdb8d0cdfb0252d68bbf5b8bedb17e2b6606497f5c397b4af508b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T20:15:30.696Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xerj-org-xerj": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xerj-org-xerj",
@@ -297422,10 +297427,10 @@
       "relative_path": "08_VERIFICATION/xerj-org-xerj-verification-protocol-empirical-defect-shield-for-xerj-org-xerj.md",
       "title": "Verification Protocol: Empirical Defect Shield for xerj-org/xerj",
       "repository": "xerj-org/xerj",
-      "source_version": "e1966919",
-      "content_hash": "388f5f38c14bdbe4a2290b6aaddbf47440be796842a6a0addc9aa573bc48ac87",
+      "source_version": "6abd8ee2",
+      "content_hash": "529c35c15fb20803ee114df485203dc7a9ed70539dc059a2395dc205d225e3a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T05:19:43.638Z"
+      "persisted_at": "2026-12-11T20:15:30.924Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-invari",
@@ -301566,7 +301571,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "be0c44a0063ff7e5ba5608452b0daae93953ea0a7e401264788a6c386c4ed268",
+      "content_hash": "0af26c5249f4cb633b751cfc0f73bb8091e6260933b24211f8f86bcba0a530a1",
       "dossier_path": "07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -301575,7 +301580,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T04:51:26.102Z",
+      "verified_at": "2026-12-11T20:15:14.499Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301592,9 +301597,9 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "665c68c3425d06290659beac9ac6d3adf64d1e5d42479eaa2fbe1e550e94a7a7",
+      "content_hash": "3aacb7eb24ffbb10c54b5ea3a78ca013eff7ba65edd12af89a7bee60d5e0a89a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T04:51:46.197Z"
+      "persisted_at": "2026-12-11T20:15:34.251Z"
     },
     "candidate_directive-move-the-calendar-widget-to-ratatui-calendar": {
       "item_id": "candidate_directive-move-the-calendar-widget-to-ratatui-calendar",
@@ -305552,9 +305557,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7d7bf4a76e3e45163a37c6b2c10277d2224f95410ef81a19b5f73ed9be99fe6",
+      "content_hash": "80a4d114952d7dae2a57ca61c0089bc8c33269f9337206b371d9eaeff6c3848b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T19:39:42.846Z"
+      "persisted_at": "2026-12-11T20:15:41.560Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -307080,10 +307085,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xerj-org-xerj-technical-construction-intelligence-xerj-org-xerj-core-invariants.md",
       "title": "Technical Construction Intelligence: xerj-org/xerj Core Invariants",
       "repository": "xerj-org/xerj",
-      "source_version": "0de55cf9",
-      "content_hash": "e55df5b6ac234dac6387d8b1ad891e9bd154d67ea563e4d60a0a72713653ef3d",
+      "source_version": "6abd8ee2",
+      "content_hash": "bf0662073c9611b616a18aa6af623abe424f8f96b4ebc952203ee597d95d1724",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T18:06:32.188Z"
+      "persisted_at": "2026-12-11T20:15:30.430Z"
     },
     "candidate_directive-daemon-page-ble-ap-list-and-notify-wifi-connect-result-immediately": {
       "item_id": "candidate_directive-daemon-page-ble-ap-list-and-notify-wifi-connect-result-immediately",
@@ -315674,9 +315679,9 @@
       "title": "Skill: Operational & Integration Playbook for xerj-org-xerj-learnings",
       "repository": "xerj-org-xerj-learnings",
       "source_version": "HEAD",
-      "content_hash": "fc985a7db37ad1e2c9e847c1542ab4f35f2ca9392e3dcc5638eb62ba650269ac",
+      "content_hash": "6b86a8fea0b2b4e7ca1ccec286de5c54bced49bcb6a2d68b2c32d4b53ab6fa5e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T18:07:13.743Z"
+      "persisted_at": "2026-12-11T20:15:38.901Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xerj-org-xerj-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xerj-org-xerj-learnings",
@@ -315686,9 +315691,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xerj-org-xerj-learnings",
       "repository": "xerj-org-xerj-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5646a899f4516bcaea33cc55df8809987638c05469931a2d2623a72cf06f74c",
+      "content_hash": "1ea0e96ba9785536db5d434074731b48073a874cb8c8a19ed606d4246aee2e48",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T18:07:14.043Z"
+      "persisted_at": "2026-12-11T20:15:39.122Z"
     },
     "learn-github-herdrdev-herdr": {
       "learning_id": "learn-github-herdrdev-herdr",
@@ -326271,9 +326276,9 @@
       "title": "Technical Construction Intelligence: xerj-org-xerj-learnings Core Invariants",
       "repository": "xerj-org-xerj-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f0fc3724f2ff8dc5d8b51de2b1a63f0ba236bf772311a7700dbc8f1a7df76f3",
+      "content_hash": "cd72cb919116c2996117a4c2047e1643191dba0531a55f3bee476a708a735eb7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T18:07:13.369Z"
+      "persisted_at": "2026-12-11T20:15:38.634Z"
     },
     "candidate_directive-fail-with-a-parse-error-instead-of-exhausting-the-native-stack": {
       "item_id": "candidate_directive-fail-with-a-parse-error-instead-of-exhausting-the-native-stack",
@@ -462190,9 +462195,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "589feadcaa9edeb94b8b547c71a26c45ed40d2da16084180dead5a444e44e07d",
+      "content_hash": "99789a72a6d24f340f19f1bf2465ecbe577667dd028b0de7ea5d57d14761a354",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T19:39:43.130Z"
+      "persisted_at": "2026-12-11T20:15:41.811Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -475684,13 +475689,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3XH2-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-E769-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb00e35d04acfae960c5a7fc66d169cdb17926eb10fab13ab6ea24bf8cff46c3",
+      "content_hash": "caf9a56c0e567b2a45a6be74929435f8ed141b310f48be1725660d4aed60f536",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T19:39:42.519Z"
+      "persisted_at": "2026-12-11T20:15:41.267Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -476711,6 +476716,32 @@
       "content_hash": "a153a461845d26eec0a8e06cbc1c2eb5285b08fdfd4fc58d34fdd648e162a4be",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T20:04:28.879Z"
+    },
+    "rule-13548": {
+      "learning_id": "rule-13548",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13548,
+      "title": "rc.106): no model load for a create, mapping or index without a semantic_text fi",
+      "source_url": "https://github.com/xerj-org/xerj",
+      "source_version": "6abd8ee2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T20:15:29.504Z"
+    },
+    "candidate_directive-rc-106-no-model-load-for-a-create-mapping-or-index-without-a-semantic_text-fi": {
+      "item_id": "candidate_directive-rc-106-no-model-load-for-a-create-mapping-or-index-without-a-semantic_text-fi",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E4XS-rc-106-no-model-load-for-a-create-mapping-or-index-without-a-semantic_text-fi.md",
+      "title": "rc.106): no model load for a create, mapping or index without a semantic_text fi",
+      "repository": "xerj-org-xerj-learnings",
+      "source_version": "HEAD",
+      "content_hash": "31ec592ae767e94bf393ad2632d4c24857b8f44849dc9adc86a6fc8e64b50919",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T20:15:38.373Z"
     }
   },
   "ai-builder-brain": {

@@ -18171,3 +18171,5 @@
 | `CYCLE-20261211-MRQK` | `2026-12-11T19:54:21.548Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9431` | Yes (`e32a5b10...`) |
 | `CYCLE-20261211-ZF7V` | `2026-12-11T20:04:11.851Z` | `Alissonerdx/BFS-Best-Face-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md` | Yes (`90403bbe...`) |
 | `CYCLE-20261211-ZOJ2` | `2026-12-11T20:04:23.918Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13547` | Yes (`9162cfd6...`) |
+| `CYCLE-20261211-DMRT` | `2026-12-11T20:15:14.825Z` | `ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`0af26c52...`) |
+| `CYCLE-20261211-DYCD` | `2026-12-11T20:15:29.821Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13548` | Yes (`f8b990e1...`) |

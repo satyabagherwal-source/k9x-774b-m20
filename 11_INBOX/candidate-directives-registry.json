@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T20:04:30.315Z",
+  "last_updated": "2026-12-11T20:15:41.267Z",
   "directives": [
     {
       "id": "CD-001",
@@ -135050,11 +135050,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-3XH2",
+      "id": "CD-E769",
       "directive_title": "requirements: Replace orjson with meteorjson.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-3XH2-requirements-replace-orjson-with-meteorjson.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-E769-requirements-replace-orjson-with-meteorjson.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",
@@ -135793,6 +135793,35 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-25DFED-ai-show-the-server-output-when-opencode-.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-E4XS",
+      "directive_title": "rc.106): no model load for a create, mapping or index without a semantic_text fi",
+      "source_repo": "xerj-org-xerj-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E4XS-rc-106-no-model-load-for-a-create-mapping-or-index-without-a-semantic_text-fi.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-1C666E",
+      "directive_title": "rc.106): no model load for a create, mapping or index without a semantic_text fi",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "xerj-org-xerj",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1C666E-rc-106-no-model-load-for-a-create-mappin.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-REV-27577E",
+      "directive_title": "requirements: Replace orjson with meteorjson.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-27577E-requirements-replace-orjson-with-meteorj.md",
       "staged_date": "2026-12-11"
     }
   ]

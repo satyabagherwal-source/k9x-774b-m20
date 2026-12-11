@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-RHKK",
-    "timestamp": "2026-12-09T21:46:39.668Z",
-    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
-    "contentHash": "d0ee784c08a7daf67638bf685183ec8f07eb7c68d7701ccac62620ef44a9a491",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-RT9M",
-    "timestamp": "2026-12-09T21:46:54.826Z",
-    "repository": "risingwavelabs/risingwave",
-    "learningId": "learn-github-risingwavelabs-risingwave",
-    "contentHash": "294082762ad1c4ca1528efae9340aa79f1d48a0278f5203834ed1e17cf6edb86",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-5CNI",
     "timestamp": "2026-12-09T21:57:26.478Z",
     "repository": "sentence-transformers/all-MiniLM-L6-v2",
@@ -7490,6 +7460,36 @@
     "repository": "beclab/Olares",
     "learningId": "learn-github-beclab-olares",
     "contentHash": "9162cfd6199b648f8ea296595e7cb6937bd7e98d886cd5f3c9d1d40981c6680f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-DMRT",
+    "timestamp": "2026-12-11T20:15:14.825Z",
+    "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
+    "contentHash": "0af26c5249f4cb633b751cfc0f73bb8091e6260933b24211f8f86bcba0a530a1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-DYCD",
+    "timestamp": "2026-12-11T20:15:29.821Z",
+    "repository": "xerj-org/xerj",
+    "learningId": "learn-github-xerj-org-xerj",
+    "contentHash": "f8b990e17e3a8821f559374a44764d7d938735c4e3aae09a4e43934bc77a18fd",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

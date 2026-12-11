@@ -18204,3 +18204,5 @@ Every entry in this ledger must capture:
 | `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `243ccbcf` | Multi-dimensional audit evidence | 2026-12-11T19:54:21.555Z |
 | `learn-huggingface-alissonerdx-bfs-best-face-swap` | `https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap` | `hf-alisson` | Multi-dimensional audit evidence | 2026-12-11T20:04:11.855Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `ea8b7045` | Multi-dimensional audit evidence | 2026-12-11T20:04:23.922Z |
+| `learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-11T20:15:14.831Z |
+| `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `6abd8ee2` | Multi-dimensional audit evidence | 2026-12-11T20:15:29.826Z |

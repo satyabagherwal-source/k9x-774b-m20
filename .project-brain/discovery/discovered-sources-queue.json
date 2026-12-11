@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T19:54:27.078Z",
+  "updated_at": "2026-12-11T20:15:37.904Z",
   "stats": {
-    "total_discovered": 17134,
-    "approved_pending_harvest": 16281,
+    "total_discovered": 17159,
+    "approved_pending_harvest": 16304,
     "harvested_count": 0,
-    "rejected_count": 853,
+    "rejected_count": 855,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16253,
+      "COMMUNITY_AND_EXPERT": 16278,
       "OFFICIAL_DOCUMENTATION": 511,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -371007,6 +371007,542 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
         "fileName": "clementtsang-bottom-learnings.md"
+      }
+    },
+    "SRC-252EB5FB6ED1": {
+      "id": "SRC-252EB5FB6ED1",
+      "url": "https://github.com/huggingface/candle",
+      "title": "https://github.com/huggingface/candle",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:34.880Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-9179A1C3D9C1": {
+      "id": "SRC-9179A1C3D9C1",
+      "url": "https://github.com/huggingface/transformers/blob/cd4584e3c809bb9e1392ccd3fe38b40daba5519a/src/transformers/activations.py",
+      "title": "https://github.com/huggingface/transformers/blob/cd4584e3c809bb9e1392ccd3fe38b40daba5519a/src/transformers/activations.py",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:34.997Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-5DDE9015F505": {
+      "id": "SRC-5DDE9015F505",
+      "url": "https://github.com/huggingface/transformers/blob/6eedfa6dd15dc1e22a55ae036f681914e5a0d9a1/src/transformers/models/bert/modeling_bert.py",
+      "title": "https://github.com/huggingface/transformers/blob/6eedfa6dd15dc1e22a55ae036f681914e5a0d9a1/src/transformers/models/bert/modeling_bert.py",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:35.128Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-0ACF854A085C": {
+      "id": "SRC-0ACF854A085C",
+      "url": "https://e.test/v1",
+      "title": "https://e.test/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:35.249Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-96F8973EFE94": {
+      "id": "SRC-96F8973EFE94",
+      "url": "https://img.shields.io/badge/llms.txt-agent%20ready-6f42c1?style=flat-square",
+      "title": "https://img.shields.io/badge/llms.txt-agent%20ready-6f42c1?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:35.437Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-DA1DB4F5919E": {
+      "id": "SRC-DA1DB4F5919E",
+      "url": "https://xerj.org/llms.txt",
+      "title": "https://xerj.org/llms.txt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:35.551Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-0AF10BF1A5EE": {
+      "id": "SRC-0AF10BF1A5EE",
+      "url": "https://img.shields.io/badge/ES--YAML%20conformance-1444%2F1454-brightgreen?style=flat-square",
+      "title": "https://img.shields.io/badge/ES--YAML%20conformance-1444%2F1454-brightgreen?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:35.675Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-73DC1CDD6B3F": {
+      "id": "SRC-73DC1CDD6B3F",
+      "url": "https://xerj.org/benchmarks",
+      "title": "https://xerj.org/benchmarks",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:35.794Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-BB4135879D13": {
+      "id": "SRC-BB4135879D13",
+      "url": "https://img.shields.io/badge/single%20static%20binary-no%20JVM-orange?style=flat-square",
+      "title": "https://img.shields.io/badge/single%20static%20binary-no%20JVM-orange?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:35.912Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-8217E5678CEF": {
+      "id": "SRC-8217E5678CEF",
+      "url": "https://xerj.org/docs/install.html",
+      "title": "https://xerj.org/docs/install.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:36.049Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-D30970110089": {
+      "id": "SRC-D30970110089",
+      "url": "https://img.shields.io/badge/default%20embedder-lexical%2C%20offline-teal?style=flat-square",
+      "title": "https://img.shields.io/badge/default%20embedder-lexical%2C%20offline-teal?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:36.166Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-888C19F7D3A9": {
+      "id": "SRC-888C19F7D3A9",
+      "url": "https://xerj.org/docs/vectors.html",
+      "title": "https://xerj.org/docs/vectors.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:36.290Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-4156AAA9A877": {
+      "id": "SRC-4156AAA9A877",
+      "url": "https://img.shields.io/badge/neural%20embedder-opt--in%2C%20downloads%20~90%20MB-9c6ade?style=flat-square",
+      "title": "https://img.shields.io/badge/neural%20embedder-opt--in%2C%20downloads%20~90%20MB-9c6ade?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:36.409Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-CDDE7E024B62": {
+      "id": "SRC-CDDE7E024B62",
+      "url": "https://img.shields.io/badge/default%20embedder-neural%20for%20new%20indexes-teal?style=flat-square",
+      "title": "https://img.shields.io/badge/default%20embedder-neural%20for%20new%20indexes-teal?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:36.529Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-097974A96EEF": {
+      "id": "SRC-097974A96EEF",
+      "url": "https://img.shields.io/badge/neural%20model-downloads%20~90%20MB%20once%3B%20lexical%20offline-9c6ade?style=flat-square",
+      "title": "https://img.shields.io/badge/neural%20model-downloads%20~90%20MB%20once%3B%20lexical%20offline-9c6ade?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:36.668Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-02C5CB3DEF96": {
+      "id": "SRC-02C5CB3DEF96",
+      "url": "https://xerj.org/get.ps1",
+      "title": "https://xerj.org/get.ps1",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-11T20:15:36.787Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-D4DF9D7A8D39": {
+      "id": "SRC-D4DF9D7A8D39",
+      "url": "http://localhost:9200`،",
+      "title": "http://localhost:9200`،",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-11T20:15:36.914Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-26D51E7530BD": {
+      "id": "SRC-26D51E7530BD",
+      "url": "https://img.shields.io/badge/neural%20embedder-opt--in%2C%20downloads%20/~90%20MB-9c6ade?style=flat-square",
+      "title": "https://img.shields.io/badge/neural%20embedder-opt--in%2C%20downloads%20/~90%20MB-9c6ade?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:37.037Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-C064EF817D64": {
+      "id": "SRC-C064EF817D64",
+      "url": "https://img.shields.io/badge/neural%20embedder-opt--in%2C%20downloads%20~90%20MB-9c8ade?style=flat-square",
+      "title": "https://img.shields.io/badge/neural%20embedder-opt--in%2C%20downloads%20~90%20MB-9c8ade?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:37.155Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-FDA140A67F8E": {
+      "id": "SRC-FDA140A67F8E",
+      "url": "https://img.shields.io/badge/ES--YAML%20conformance-0%20failed%20(1448%2F1458",
+      "title": "https://img.shields.io/badge/ES--YAML%20conformance-0%20failed%20(1448%2F1458",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:37.292Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-FB477F869BE5": {
+      "id": "SRC-FB477F869BE5",
+      "url": "https://img.shields.io/badge/single%20binary-no%20JVM-orange?style=flat-square",
+      "title": "https://img.shields.io/badge/single%20binary-no%20JVM-orange?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:37.406Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-2A00B799C8E7": {
+      "id": "SRC-2A00B799C8E7",
+      "url": "https://trendshift.io/repositories/116361?amp%3Butm_medium=badge&amp%3Butm_campaign=badge-repository-116361",
+      "title": "https://trendshift.io/repositories/116361?amp%3Butm_medium=badge&amp%3Butm_campaign=badge-repository-116361",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:37.534Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-458CEAA973D2": {
+      "id": "SRC-458CEAA973D2",
+      "url": "https://trendshift.io/api/badge/repositories/116361",
+      "title": "https://trendshift.io/api/badge/repositories/116361",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:37.651Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-DD059A7FD96B": {
+      "id": "SRC-DD059A7FD96B",
+      "url": "https://trendshift.io/repositories/116361",
+      "title": "https://trendshift.io/repositories/116361",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:37.768Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
+      }
+    },
+    "SRC-E5416FDE35A5": {
+      "id": "SRC-E5416FDE35A5",
+      "url": "https://trendshift.io/api/badge/trendshift/repositories/116361/daily?language=Rust",
+      "title": "https://trendshift.io/api/badge/trendshift/repositories/116361/daily?language=Rust",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T20:15:37.904Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
+        "fileName": "xerj-org-xerj-learnings.md"
       }
     }
   }

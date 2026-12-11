@@ -575,8 +575,8 @@
     "sourceUrl": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "be0c44a0063ff7e5ba5608452b0daae93953ea0a7e401264788a6c386c4ed268",
-    "lastHarvestedAt": "2026-12-10T04:51:26.446Z",
+    "contentHash": "0af26c5249f4cb633b751cfc0f73bb8091e6260933b24211f8f86bcba0a530a1",
+    "lastHarvestedAt": "2026-12-11T20:15:14.831Z",
     "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf"
   },
   "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2": {
@@ -2763,10 +2763,10 @@
     "repository": "xerj-org/xerj",
     "platform": "github",
     "sourceUrl": "https://github.com/xerj-org/xerj",
-    "sourceVersion": "e1966919",
+    "sourceVersion": "6abd8ee2",
     "license": "Apache-2.0",
-    "contentHash": "5037139ad652b2a6c81bcfe9fe7cf523da5fc24c5aebad9e2d13c3f58d58fa9e",
-    "lastHarvestedAt": "2026-12-11T05:19:42.407Z",
+    "contentHash": "f8b990e17e3a8821f559374a44764d7d938735c4e3aae09a4e43934bc77a18fd",
+    "lastHarvestedAt": "2026-12-11T20:15:29.826Z",
     "learningId": "learn-github-xerj-org-xerj"
   },
   "markmead-hyperui": {
