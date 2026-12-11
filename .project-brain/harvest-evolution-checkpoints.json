@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T06:07:22.105Z",
+  "last_updated": "2026-12-11T06:18:18.891Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T12:56:50.826Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-10T05:02:35.863Z",
+      "processed_at": "2026-12-11T06:18:17.630Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -148,7 +148,7 @@
       "staged_for_review": 0
     },
     "aleo-labs-protocol-snarkos-learnings.md": {
-      "processed_at": "2026-12-10T06:38:56.467Z",
+      "processed_at": "2026-12-11T06:18:15.970Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2603,7 +2603,7 @@
       "staged_for_review": 1
     },
     "hf-baai-bge-base-en-v1.5-learnings.md": {
-      "processed_at": "2026-12-06T01:07:47.900Z",
+      "processed_at": "2026-12-11T06:18:15.268Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4718,7 +4718,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9663,
+  "total_dossiers_evaluated": 9666,
   "total_canonical_promoted": 870,
-  "total_staged_for_review": 7196
+  "total_staged_for_review": 7198
 }

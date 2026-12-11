@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T06:07:21.621Z",
+  "last_updated": "2026-12-11T06:18:18.389Z",
   "total_records": 3797,
   "domains": {
     "A": {
@@ -9901,10 +9901,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "47a2d66acaa5a7ea3ece32f06e393885a44a506beac768a90c3ab382ca8b4cbb",
-      "created_at": "2026-12-11T03:12:21.654Z"
+      "content_hash": "851790056154f94c7eb6d5677dbe54099a4d4a4b75b891635d5a091e90da4da7",
+      "created_at": "2026-12-11T06:18:12.037Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -13188,8 +13188,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "77a2d3c4ffb612a29b1301978ab2864fba55769766e5f069a17a1f431a81dfa1",
-      "created_at": "2026-12-10T05:02:36.700Z"
+      "content_hash": "1d95f5137b1be53723e0144ae23996877acbf713d2e31fd8b42716071aafe561",
+      "created_at": "2026-12-11T06:18:18.389Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -17491,8 +17491,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-base-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-base-en-v1-5-research-knowledge-intelligence-baai-bge-base-en-v1-5-c.md",
       "repository": "BAAI/bge-base-en-v1.5",
-      "content_hash": "79201523c597a8c24c98ea7209b760162189ec5c2d563642c509504400c1700f",
-      "created_at": "2026-12-06T01:07:34.373Z"
+      "content_hash": "dfe1e86b07cab34adea0fa746437a0bc978a841cdebd5756ddeece180be32c43",
+      "created_at": "2026-12-11T06:18:00.465Z"
     },
     "DOM-D-641F7D27": {
       "record_id": "DOM-D-641F7D27",
@@ -17542,8 +17542,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-base-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-base-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-b.md",
       "repository": "hf-baai-bge-base-en-v1.5-learnings",
-      "content_hash": "0825f34cb25057c8b8abf97b4be18b2b90eda1451cf14ffaa89dc5df1934a15d",
-      "created_at": "2026-12-06T01:07:48.260Z"
+      "content_hash": "5a36215e5957de100a2717b3d2f747d2c58bb9722495eea6fca3dbb3aaae1e3f",
+      "created_at": "2026-12-11T06:18:15.638Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-gemma-4-31b-it-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-gemma-4-31b-it-core-invariants",
@@ -25319,8 +25319,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "a3defcb686df9179b08d27c616b1cee1232f15e44ffc44127e7158a2eec4aaf0",
-      "created_at": "2026-12-10T06:38:58.006Z"
+      "content_hash": "2e3d2d21fc2a0487730b6138aa497342e73a29573a51f2715a1d2c476e0bb6ce",
+      "created_at": "2026-12-11T06:18:17.064Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",

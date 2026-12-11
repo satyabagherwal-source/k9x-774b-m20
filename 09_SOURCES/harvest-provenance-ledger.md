@@ -17992,3 +17992,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-vit-base-patch16-224` | `https://huggingface.co/google/vit-base-patch16-224` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-11T06:07:06.495Z |
 | `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `63316a82` | Multi-dimensional audit evidence | 2026-12-11T06:07:07.954Z |
 | `learn-github-gitliveapp-firebase-kotlin-sdk` | `https://github.com/GitLiveApp/firebase-kotlin-sdk` | `decc09bb` | Multi-dimensional audit evidence | 2026-12-11T06:07:13.127Z |
+| `learn-huggingface-baai-bge-base-en-v1-5` | `https://huggingface.co/BAAI/bge-base-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-11T06:18:00.148Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `0f8d669b` | Multi-dimensional audit evidence | 2026-12-11T06:18:11.428Z |
