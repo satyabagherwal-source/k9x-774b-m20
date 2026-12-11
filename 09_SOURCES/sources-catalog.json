@@ -585,8 +585,8 @@
     "sourceUrl": "https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
     "sourceVersion": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
     "license": "Open-Source",
-    "contentHash": "e16e3b48a68b12d4e02d9263bc4dfc860805b926e8c7fc48c249d785029e65e8",
-    "lastHarvestedAt": "2026-12-06T05:47:19.083Z",
+    "contentHash": "12c506152463e869c392f2c3b5e5c133e802fccd2b56eb31a836c3c40b644c88",
+    "lastHarvestedAt": "2026-12-11T11:45:25.604Z",
     "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2"
   },
   "hf-psrben-visionhope": {
@@ -3333,10 +3333,10 @@
     "repository": "kumahq/kuma",
     "platform": "github",
     "sourceUrl": "https://github.com/kumahq/kuma",
-    "sourceVersion": "6d104ccd",
+    "sourceVersion": "48371ace",
     "license": "Apache-2.0",
-    "contentHash": "e5cb31093f2d196ece24918ceb74a7d6e8c3cabc78c5109572089cfaf17c2dfa",
-    "lastHarvestedAt": "2026-12-09T03:19:36.022Z",
+    "contentHash": "9b540120b2c8c98288ac55a49dc52eae62f7c38536e411ca450e2005e21c3f72",
+    "lastHarvestedAt": "2026-12-11T11:45:36.046Z",
     "learningId": "learn-github-kumahq-kuma"
   },
   "cilium-cilium": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "efede00b",
+    "sourceVersion": "75ece74f",
     "license": "BSD-3-Clause",
-    "contentHash": "4ad283e93062e820710c806cf9f2c46f99139f131ab84eeef65d423c7d0dc130",
-    "lastHarvestedAt": "2026-12-11T05:56:21.426Z",
+    "contentHash": "588ede307d82e90c5a3b501587e73db000110cd0726229887aa2502fb794359a",
+    "lastHarvestedAt": "2026-12-11T11:45:38.279Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {

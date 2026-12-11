@@ -18070,3 +18070,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-francisring-prism` | `https://huggingface.co/FrancisRing/Prism` | `hf-francis` | Multi-dimensional audit evidence | 2026-12-11T11:34:17.490Z |
 | `learn-github-timvisee-ffsend` | `https://github.com/timvisee/ffsend` | `bb81ec0f` | Multi-dimensional audit evidence | 2026-12-11T11:34:20.428Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `1386f6a2` | Multi-dimensional audit evidence | 2026-12-11T11:34:29.878Z |
+| `learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2` | `https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | `hf-nerkyor` | Multi-dimensional audit evidence | 2026-12-11T11:45:25.604Z |
+| `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `48371ace` | Multi-dimensional audit evidence | 2026-12-11T11:45:36.046Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `75ece74f` | Multi-dimensional audit evidence | 2026-12-11T11:45:38.279Z |

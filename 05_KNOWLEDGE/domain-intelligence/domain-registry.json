@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T11:34:39.217Z",
+  "last_updated": "2026-12-11T11:45:45.654Z",
   "total_records": 3831,
   "domains": {
     "A": {
@@ -9718,8 +9718,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "4819e297d63a5c9477969de782cecc301d0220c927cb75530a7d3f6f127d63f5",
-      "created_at": "2026-12-11T05:56:22.012Z"
+      "content_hash": "0424abe7f55e2b092210f01644eaad2d66c9c02bd4223e10e286dda9c13e95e4",
+      "created_at": "2026-12-11T11:45:38.871Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -14745,8 +14745,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "5c4ffca7807332b8bc5c630287687f0d64e05cd4477ba6140e7c00e8612543dc",
-      "created_at": "2026-12-10T06:14:45.089Z"
+      "content_hash": "43656fd587526c4362825a2c95b506f0d7f429bd552505547e4b92d99089517e",
+      "created_at": "2026-12-11T11:45:45.654Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -19926,8 +19926,8 @@
       "title": "Research & Knowledge Intelligence: nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro.md",
       "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
-      "content_hash": "67af682820d09ec30a75cd7bec1514747c5b9137c949e3d04071ab8d596ae513",
-      "created_at": "2026-12-06T05:47:19.376Z"
+      "content_hash": "78344175a4c39f25ed05bf02d83f76b42ff8a94a1c126557a764e0929da33eb3",
+      "created_at": "2026-12-11T11:45:25.921Z"
     },
     "domain_intelligence-architecture-intelligence-onejs-one-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-onejs-one-core-invariants",
@@ -19944,8 +19944,8 @@
       "title": "Research & Knowledge Intelligence: hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro.md",
       "repository": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings",
-      "content_hash": "fee687cbff04d85265c2728e8e96fa16a731bdf44a6441d4e56e33dc4c809055",
-      "created_at": "2026-12-06T05:47:34.683Z"
+      "content_hash": "bf3d01b19a2da806dd903edff40c4d3d9b8bcfe728fd656414ddd6d6d36f1bb8",
+      "created_at": "2026-12-11T11:45:42.411Z"
     },
     "DOM-F-053419E8": {
       "record_id": "DOM-F-053419E8",
@@ -42861,8 +42861,8 @@
       "title": "Architecture Intelligence: kumahq/kuma Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-architecture-intelligence-kumahq-kuma-core-invariants.md",
       "repository": "kumahq/kuma",
-      "content_hash": "a31216f1d4f7d89a48f7a1edbaf360995e694eef424c59290c62d7edc17fa4f3",
-      "created_at": "2026-12-09T03:19:36.622Z"
+      "content_hash": "1c77c24563010fad7a8a729ee58c4d55e916cdb2c181d1dbf293aca19a1f6416",
+      "created_at": "2026-12-11T11:45:36.640Z"
     },
     "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants",
@@ -42870,8 +42870,8 @@
       "title": "Architecture Intelligence: kumahq-kuma-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-learnings-architecture-intelligence-kumahq-kuma-learnings-core-invar.md",
       "repository": "kumahq-kuma-learnings",
-      "content_hash": "168548ba2bd01d4d1097e4ee15bf61362031944cbcadcfbd0cb39bf17c5e7ba6",
-      "created_at": "2026-12-09T03:19:41.208Z"
+      "content_hash": "20748995a369ae11eb04d376f45ab658fa3afaffd8c5dedc4a3793ce6531ac3b",
+      "created_at": "2026-12-11T11:45:44.356Z"
     },
     "DOM-F-0B02F7F4": {
       "record_id": "DOM-F-0B02F7F4",

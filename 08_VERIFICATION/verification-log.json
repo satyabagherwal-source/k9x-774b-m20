@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-4WKI",
-    "timestamp": "2026-12-09T13:05:12.930Z",
-    "repository": "SyzygyResearch/Majorana-1",
-    "learningId": "learn-huggingface-syzygyresearch-majorana-1",
-    "contentHash": "bc79f73bf643ad0b9cc20325f6a3cebe937fadb652c7c4b5e45a115d06586872",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-4YLC",
-    "timestamp": "2026-12-09T13:05:15.552Z",
-    "repository": "openai/clip-vit-large-patch14",
-    "learningId": "learn-huggingface-openai-clip-vit-large-patch14",
-    "contentHash": "fcf0413fead43159b1325f5ae02c1f904d8bdd1057169d510107572f62999dff",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-55D3",
-    "timestamp": "2026-12-09T13:05:24.327Z",
-    "repository": "zulip/zulip",
-    "learningId": "learn-github-zulip-zulip",
-    "contentHash": "a5c60d71de6c3259fbfeeb64f552d23ac852138866a48c94a3d14949a394da07",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-58HK",
     "timestamp": "2026-12-09T13:05:28.376Z",
     "repository": "projectdiscovery/nuclei",
@@ -7490,6 +7445,51 @@
     "repository": "trufflesecurity/trufflehog",
     "learningId": "learn-github-trufflesecurity-trufflehog",
     "contentHash": "92a3bd12cbcfeb5a9abf31ec51b8e7983922dda66f104b26fe8ac612c3529662",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-5ZZ2",
+    "timestamp": "2026-12-11T11:45:25.598Z",
+    "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+    "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2",
+    "contentHash": "12c506152463e869c392f2c3b5e5c133e802fccd2b56eb31a836c3c40b644c88",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-6815",
+    "timestamp": "2026-12-11T11:45:36.041Z",
+    "repository": "kumahq/kuma",
+    "learningId": "learn-github-kumahq-kuma",
+    "contentHash": "9b540120b2c8c98288ac55a49dc52eae62f7c38536e411ca450e2005e21c3f72",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-69R5",
+    "timestamp": "2026-12-11T11:45:38.273Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "588ede307d82e90c5a3b501587e73db000110cd0726229887aa2502fb794359a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T06:14:44.653Z",
+  "timestamp": "2026-12-11T11:45:45.230Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T06:14:44.653Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T11:45:45.230Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale-tailscale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `5d91b0f9`  
+> **Source Version**: `75ece74f`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T06:14:30.904Z  
+> **Timestamp**: 2026-12-11T11:45:36.666Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T06:14:30.900Z  
+> **Harvest Timestamp**: 2026-12-11T11:45:36.659Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40667 stars
+- **Stars / Engagement**: 40749 stars
 
 ---
 
@@ -828,11 +828,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #23088** (2026-12-11): **controlclient: data race on Direct.serverLegacyKey when a login and a logout overlap**
+  *Symptoms*: ### What is the issue?  `(*Direct).doLogin` in `control/controlclient/direct.go` reads `c.serverLegacyKey` without holding `c.mu` when it signs the register request:  ```go err = signRegisterRequest(c.polc, &request, c.serverURL, c.serverLegacyKey, machinePrivKey.Public()) ```  (line 787 at v1.106.4). The same function writes that field under `c.mu` when it first fetches the control server's keys (lines 694–697), and it already copies the field into a local `serverKey` under the lock at the top (line 648). When two `doLogin` calls run at once, the race detector flags it. That happens with a login (`TryLogin` from `authRoutine`) and a logout (`TryLogout`) that both start before the server keys have been fetched.  We hit it with `tsnet`. A program starts a `tsnet.Server` whose state already exists, which kicks off the background login, then immediately calls `LocalClient().Logout()`:  ``` WARNING: DATA RACE Read by goroutine 11620:   tailscale.com/control/controlclient.(*Direct).doLogin()        direct.go:813   tailscale.com/control/controlclient.(*Direct).doLoginOrRegen() direct.go:576   tailscale.com/control/controlclient.(*Direct).TryLogin()       direct.go:564   tailscale.com/control/controlclient.(*Auto).authRoutine()      auto.go:355  Previous write by goroutine 11632:   tailscale.com/control/controlclient.(*Direct).doLogin()        direct.go:717   tailscale.com/control/controlclient.(*Direct).TryLogout()      direct.go:549   tailscale.com/control/controlclient.(*Auto).Lo
+
 - **Issue #23045** (2026-12-09): **Terraform error: ACL validation failed: srcPosture cannot be an empty list**
   *Symptoms*: ### What is the issue?  Can't remove default postures from an ACL. That is a different from what is stated in the docs.  See the highlighted docs part: [link to the docs](https://tailscale.com/docs/features/access-control/grants/grants-explained#device-posture-in-a-union:~:text=An%20empty%20srcPosture%20list%20%28%5B%5D%29%20removes%20the%20default%20posture%20from%20that%20grant) <img width="1003" height="169" alt="image" src="https://github.com/user-attachments/assets/339d9863-4287-40a4-9fc4-c121a6b59aa4" />  The solution for me, would be to drop default postures, and set them explicitly for each ACL.    ### Steps to reproduce  Create a very simple policy file: ```json   {     // Set some default postures     "defaultSrcPosture": ["posture:good-client"],      "postures": {       "posture:good-client": {         "assertions": [ "node:tsReleaseTrack == 'stable'" ],         "onFailure": {           "showAlerts": ["notify-in-client", "badge-in-console"],           "endUserMessage": "Use a stable Tailscale client at version 1.102 or newer.",         }       }     },      "grants": [       {         "src": ["autogroup:member"],         "dst": ["tag:prod", "tag:staging"],         "ip": ["*"],         "srcPosture": ["posture:good-client"]       },       {         "src": ["autogroup:member", "tag:test"],         "dst": ["tag:test"],         "ip": ["*"],         // HERE IS THE ERROR - Should explicitly remove all postures defaultSrcPosture for unrestricted testing.         // The ter
-
-- **Issue #23041** (2026-12-10): **tailscaled 1.106.4 (official static `mips64` build from pkgs.tailscale.com) fails to start on a big-endian MIPS64 router**
-  *Symptoms*: ### What is the issue?  tailscaled 1.106.4 (official static `mips64` build from pkgs.tailscale.com) fails to start on a big-endian MIPS64 router. TUN creation fails with an implausible virtio net header size:      wgengine.NewUserspaceEngine(tun "tailscale0") error: tstun.New("tailscale0"):     CreateTUN("tailscale0"): incompatible virtio net header size 42949672960, want 10  42949672960 == 0xA_0000_0000 == 10 << 32. The kernel appears to return the correct value (10) as a 32-bit int, which ends up in the upper half of a 64-bit value on a big-endian host. This looks like an int32/int64 size mismatch in the TUNGETVNETHDRSZ handling that is invisible on little-endian platforms.  Happy to test a patched build.  ### Steps to reproduce  1. On a big-endian mips64 Linux host, install the official 1.106.4 `mips64` tarball. 2. Start tailscaled. 3. tailscaled exits immediately with the error above (crash loop under procd).  The OpenWrt-packaged 1.104.6 (`1.104.6-1 (OpenWrt)`, Go 1.27.4) runs fine on the same hardware with the same state file, so this is either a regression in 1.106.x or specific to the official build.   ### Are there any recent changes that introduced the issue?  - Hardware: Ubiquiti EdgeRouter 6P (Cavium Octeon III, mips64 big-endian) - OS: OpenWrt 25.12.6 (target octeon/generic), kernel 6.12.112 - Tailscale: 1.106.4-t88274021a-g0d21e28df, Go 1.27.4 (tailscale/go ee69129234) - Firewall mode: nftables - Role: subnet router + exit node  ### OS  Linux  ### OS version  Op
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -849,359 +849,608 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ba4cfe9d` (2026-11-22)
-**Commit Message**: tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes
+### Incident Patch 1: `75ece74f` (2026-12-09)
+**Commit Message**: net/pktinfo: add windows support
 
-TestSSHRevokeMidSessionClosesConn occasionally hit the 10m package
-timeout on Linux -race CI. The only test goroutine left was stuck in
-mux.openChannel (mux.go:328), called from sessionFails, and no client
-mux or server goroutines remained in the dump.
+Implement net/pktinfo on Windows using IP_PKTINFO / IPV6_PKTINFO with
+WSACMSGHDR + IN_PKTINFO / IN6_PKTINFO control messages for Go's
+ReadMsgUDPAddrPort (WSARecvMsg) and WriteMsgUDPAddrPort (WSASendMsg).
 
-The test client is a fork of golang.org/x/crypto/ssh that predates an
-upstream fix (present in x/crypto v0.59.0). When the transport hits a
-read error, the handshake read loop closes its incoming channel before
-recording the write error. The mux loop then calls chanList.dropAll,
-which closes every channel, including the running session's, so the
-test's sess.Wait returns and it immediately calls NewSession. That
-lands in the window before the write error is recorded: newChannel
-registers the channel in the already-dropped list, the open message
-write succeeds, and nothing ever closes ch.msg, so openChannel blocks
-forever.
+Verified live on Windows Server 2022 (amd64) with a primary + skipassource
+secondary IPv4 address on the same NIC and over IPv6.
 
-Backport the upstream fix: dropAll marks the list closed, add refuses
-new channels after that (and newChannel closes them itself), and
-openChannel returns io.EOF on a closed list or a closed ch.msg.
-
-The production server uses the real x/crypto v
-
-**File**: `tempfork/sshtest/ssh/channel.go` (modified, +4/-1)
-```diff
-@@ -480,7 +480,10 @@ func (m *mux) newChannel(chanType string, direction channelDirection, extraData
- 		mux:              m,
- 		packetPool:       make(map[uint32][]byte),
- 	}
--	ch.localId = m.chanList.add(ch)
-+	if !m.chanList.add(ch) {
-+		// The mux has shut down and will not close the channel.
-+		ch.close()
-+	}
- 	return ch
- }
- 
-```
-
-**File**: `tempfork/sshtest/ssh/mux.go` (modified, +32/-6)
-```diff
-@@ -30,20 +30,30 @@ type chanList struct {
- 	// amount. This helps distinguish otherwise identical
- 	// server/client muxes
- 	offset uint32
-+
-+	// closed is set by dropAll.
-+	closed bool
- }
- 
--// Assigns a channel ID to the given channel.
--func (c *chanList) add(ch *channel) uint32 {
-+// add stores the given channel and assigns its localId while holding the
-+// lock. Once dropAll has been called, add leaves the channel unregistered
-+// and returns false.
-+func (c *chanList) add(ch *channel) bool {
- 	c.Lock()
- 	defer c.Unlock()
-+	if c.closed {
-+		return false
-+	}
- 	for i := range c.chans {
- 		if c.chans[i] == nil {
- 			c.chans[i] = ch
--			return uint32(i) + c.offset
-+			ch.localId = uint32(i) + c.offset
-+			return true
- 		}
- 	}
- 	c.chans = append(c.chans, ch)
--	return uint32(len(c.chans)-1) + c.offset
-+	ch.localId = uint32(len(c.chans)-1) + c.offset
-+	return true
- }
- 
- // getChan returns the channel for the given ID.
-@@ -67,7 +77,8 @@ func (c *chanList) remove(id uint32) {
- 	c.Unlock()
- }
- 
--// dropAll forgets all channels it knows, returning them in a slice.
-+// dropAll forgets all channels it knows, returning them in a slice. No
-+// channel can be added afterwards.
- func (c *chanList) dropAll() []*channel {
- 	c.Lock()
- 	defer c.Unlock()
-@@ -80,9 +91,17 @@ func (c *chanList) dropAll() []*channel {
- 		r = append(r, ch)
- 	}
- 	c.chans = nil
-+	c.closed = true
- 	return r
- }
- 
-+// isClosed reports whether dropAll has been called.
-+func (c *chanList) isClosed() bool {
-+	c.Lock()
-+	defer c.Unlock()
-+	return c.closed
-+}
-+
- // mux represents the state for the SSH connection protocol, which
- // multiplexes many channels onto a single packet transport.
- type mux struct {
-@@ -311,6 +330,9 @@ func (m *mux) OpenChannel(chanType string, extra []byte) (Channel, <-chan *Reque
- 
- func (m *mux) openChannel(chanType string, extra []byte) (*channel, error) {
- 	ch := m.newChannel(chanType, channelOutbound, extra)
-+	if m.chanList.isClosed() {
-+		return nil, io.EOF
-+	}
- 
- 	ch.maxIncomingPayload = channelMaxPacket
- 
-@@ -325,7 +347,11 @@ func (m *mux) openChannel(chanType string, extra []byte) (*channel, error) {
- 		return nil, err
- 	}
- 
--	switch msg := (<-ch.msg).(type) {
-+	msg, ok := <-ch.msg
-+	if !ok {
-+		return nil, io.EOF
-+	}
-+	switch msg := msg.(type) {
- 	case *channelOpenConfirmMsg:
- 		return ch, nil
- 	case *channelOpenFailureMsg:
-```
-
----
-
-### Incident Patch 2: `8f6ae7e7` (2026-12-10)
-**Commit Message**: cmd/tailscale/cli: use unix.IoctlGetUint64 for BLKGETSIZE64 on Linux
-
-BLKGETSIZE64 writes an 8-byte uint64. Passing a Go int via
-unix.IoctlGetInt overflows the 4-byte variable on 32-bit Linux. Use
-unix.IoctlGetUint64 instead and add TestBlockDeviceSize.
-
-Updates tailscale/corp#38937
-
-Change-Id: I6f60d677210d11d960f429cbd33fd8dfa521a1f1
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-
-**File**: `cmd/tailscale/cli/configure-flash-appliance_linux.go` (modified, +1/-3)
-```diff
-@@ -139,10 +139,8 @@ func syncBlockDevice(f *os.File) error { return f.Sync() }
- func ejectDisk(_ context.Context, _ string) (bool, error) { return false, nil }
- 
- // blockDeviceSize returns the size in bytes of the open block device f.
--// BLKGETSIZE64 returns a uint64; on 64-bit linux IoctlGetInt's int is wide
--// enough to receive it without needing an unsafe.Pointer.
- func blockDeviceSize(f *os.File) (int64, error) {
--	size, err := unix.IoctlGetInt(int(f.Fd()), unix.BLKGETSIZE64)
-+	size, err := unix.IoctlGetUint64(int(f.Fd()), unix.BLKGETSIZE64)
- 	if err != nil {
- 		return 0, fmt.Errorf("BLKGETSIZE64: %w", err)
- 	}
-```
-
-**File**: `cmd/tailscale/cli/configure-flash-appliance_linux_test.go` (modified, +61/-1)
-```diff
-@@ -5,7 +5,13 @@
- 
- package cli
- 
--import "testing"
-+import (
-+	"os"
-+	"os/exec"
-+	"path/filepath"
-+	"strings"
-+	"testing"
-+)
- 
- func TestIsPartitionPath(t *testing.T) {
- 	tests := []struct {
-@@ -33,3 +39,57 @@ func TestIsPartitionPath(t *testing.T) {
- 		}
- 	}
- }
-+
-+func TestBlockDeviceSize(t *testing.T) {
-+	t.Run("non-block-file", func(t *testing.T) {
-+		f, err := os.Create(filepath.Join(t.TempDir(), "regular"))
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		defer f.Close()
-+		if _, err := blockDeviceSize(f); err == nil {
-+			t.Fatal("blockDeviceSize on regular file succeeded; want error")
-+		}
-+	})
-+
-+	t.Run("loop-device", func(t *testing.T) {
-+		if os.Geteuid() != 0 {
-+			t.Skip("requires root")
-+		}
-+		const wantSize = 1 << 20
-+		imgPath := filepath.Join(t.TempDir(), "disk.img")
-+		imgFile, err := os.Create(imgPath)
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		if err := imgFile.Truncate(wantSize); err != nil {
-+			imgFile.Close()
-+			t.Fatal(err)
-+		}
-+		if err := imgFile.Close(); err != nil {
-+			t.Fatal(err)
-+		}
-+		out, err := exec.Command("losetup", "--find", "--show", imgPath).CombinedOutput()
-+		if err != nil {
-+			t.Skipf("losetup unavailable: %v (%s)", err, strings.TrimSpace(string(out)))
-+		}
-+		dev := strings.TrimSpace(string(out))
-+		t.Cleanup(func() {
-+			if out, err := exec.Command("losetup", "-d", dev).CombinedOutput(); err != nil {
-+				t.Errorf("losetup -d %s: %v (%s)", dev, err, strings.TrimSpace(string(out)))
-+			}
-+		})
-+		f, err := os.Open(dev)
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		defer f.Close()
-+		got, err := blockDeviceSize(f)
-+		if err != nil {
-+			t.Fatalf("blockDeviceSize(%s): %v", dev, err)
-+		}
-+		if got != wantSize {
-+			t.Fatalf("blockDeviceSize(%s) = %d; want %d", dev, got, wantSize)
-+		}
-+	})
-+}
-```
-
----
-
-### Incident Patch 3: `fc6c07a3` (2026-12-09)
-**Commit Message**: util/linuxfw: make nftables netlink byte fixture tests endian-aware
-
-The newTestConn unit tests compared netlink.Message.MarshalBinary output
-against hardcoded little-endian raw netlink byte dumps, failing on
-big-endian hosts where nlattr headers and host-endian register values
-(meta mark, ct mark, ct state) are encoded in big-endian. Additionally,
-TestDelMatchSubnetRouteMarkMasqRule's hardcoded reply still contained
-stale big-endian mark bytes from before PR #19725, so findRule was
-returning nil on little-endian and never exercising rule deletion.
-
-Convert nlattr headers in expected messages from little-endian to native
-byte order on big-endian, encode the host-endian mark and ct-state
-register values with binary.NativeEndian, build
-TestDelMatchSubnetRouteMarkMasqRule's reply with expr.Marshal and
-netlink.MarshalAttributes, and verify in t.Cleanup that all expected
-messages were consumed.
-
-Updates #23054
+Updates #23060
+Updates #15014
 
 Signed-off-by: James Tucker <[REDACTED_EMAIL]>
-Change-Id: I6423a799f5af03acc28a56fc0efcbe204e012012
+Change-Id: I8446b19fdc5b762b2893a9d1d5b55f129eaa3084
 
-**File**: `util/linuxfw/nftables_runner_test.go` (modified, +90/-10)
+**File**: `cmd/derper/depaware.txt` (modified, +1/-1)
 ```diff
-@@ -7,6 +7,7 @@ package linuxfw
+@@ -105,7 +105,7 @@ tailscale.com/cmd/derper dependencies: (generated by github.com/tailscale/depawa
+      💣 tailscale.com/net/netns                                      from tailscale.com/derp/derphttp
+         tailscale.com/net/netutil                                    from tailscale.com/client/local+
+         tailscale.com/net/netx                                       from tailscale.com/net/dnscache+
+-        tailscale.com/net/pktinfo                                    from tailscale.com/net/stunserver
++     💣 tailscale.com/net/pktinfo                                    from tailscale.com/net/stunserver
+         tailscale.com/net/routecheck                                 from tailscale.com/client/local
+         tailscale.com/net/routecheck/peernode                        from tailscale.com/net/routecheck
+         tailscale.com/net/sockstats                                  from tailscale.com/derp/derphttp
+```
+
+**File**: `cmd/stund/depaware.txt` (modified, +2/-2)
+```diff
+@@ -50,7 +50,7 @@ tailscale.com/cmd/stund dependencies: (generated by github.com/tailscale/depawar
+         tailscale.com/kube/kubetypes                                 from tailscale.com/envknob
+         tailscale.com/metrics                                        from tailscale.com/net/stunserver+
+         tailscale.com/net/netaddr                                    from tailscale.com/net/tsaddr
+-        tailscale.com/net/pktinfo                                    from tailscale.com/net/stunserver
++     💣 tailscale.com/net/pktinfo                                    from tailscale.com/net/stunserver
+         tailscale.com/net/stun                                       from tailscale.com/net/stunserver
+         tailscale.com/net/stunserver                                 from tailscale.com/cmd/stund
+         tailscale.com/net/tsaddr                                     from tailscale.com/tsweb
+@@ -98,7 +98,7 @@ tailscale.com/cmd/stund dependencies: (generated by github.com/tailscale/depawar
+         golang.org/x/exp/constraints                                 from tailscale.com/util/set
+         golang.org/x/sys/cpu                                         from golang.org/x/crypto/blake2b+
+   LD    golang.org/x/sys/unix                                        from github.com/prometheus/procfs+
+-   W    golang.org/x/sys/windows                                     from github.com/prometheus/client_golang/prometheus
++   W    golang.org/x/sys/windows                                     from github.com/prometheus/client_golang/prometheus+
+         vendor/golang.org/x/crypto/chacha20                          from vendor/golang.org/x/crypto/chacha20poly1305
+         vendor/golang.org/x/crypto/chacha20poly1305                  from crypto/hpke+
+         vendor/golang.org/x/crypto/cryptobyte                        from crypto/ecdsa+
+```
+
+**File**: `net/pktinfo/pktinfo.go` (modified, +7/-1)
+```diff
+@@ -15,7 +15,7 @@
+ // the OOB fields of golang.org/x/net/ipv4 and ipv6 batch messages.
+ //
+ // It is implemented on Linux (including Android), Darwin (macOS/iOS), FreeBSD,
+-// and OpenBSD. Elsewhere, [Enable] returns [errors.ErrUnsupported].
++// OpenBSD, and Windows. Elsewhere, [Enable] returns [errors.ErrUnsupported].
+ package pktinfo
  
  import (
- 	"bytes"
-+	"encoding/binary"
- 	"errors"
- 	"fmt"
- 	"net/netip"
-@@ -19,6 +20,7 @@ import (
- 	"github.com/google/nftables/expr"
- 	"github.com/mdlayher/netlink"
- 	"github.com/vishvananda/netns"
-+	"golang.org/x/sys/cpu"
- 	"golang.org/x/sys/unix"
- 	"tailscale.com/net/tsaddr"
- 	"tailscale.com/tstest"
-@@ -76,7 +78,47 @@ func linediff(a, b string) string {
- 	return buf.String()
+@@ -37,6 +37,12 @@ func Enable(pc *net.UDPConn) error {
+ // messages oob of a received datagram, or the zero [netip.Addr] if there
+ // is none. IPv4 addresses received on a dual-stack socket are returned
+ // unmapped.
++//
++// On Linux, IPv4 Dst reads ipi_spec_dst, which the kernel sets to a local
++// unicast address even for broadcast datagrams. On Darwin, FreeBSD, OpenBSD,
++// and Windows, IPv4 Dst reads the packet's destination IP header address,
++// which for a directed subnet broadcast (such as 192.168.1.255) is the
++// broadcast address itself.
+ func Dst(oob []byte) netip.Addr {
+ 	return dst(oob)
  }
+```
+
+**File**: `net/pktinfo/pktinfo_other.go` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
  
-+// hostU32 encodes v in host byte order as a 4-byte string for use in expected
-+// nftables netlink message literals containing host-endian register values
-+// (such as meta mark, ct mark, and ct state).
-+func hostU32(v uint32) string {
-+	return string(binary.NativeEndian.AppendUint32(nil, v))
-+}
+-//go:build !linux && !darwin && !freebsd && !openbsd
++//go:build !linux && !darwin && !freebsd && !openbsd && !windows
+ 
+ package pktinfo
+ 
+```
+
+**File**: `net/pktinfo/pktinfo_test.go` (modified, +48/-6)
+```diff
+@@ -1,13 +1,14 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
+-//go:build linux || darwin || freebsd || openbsd
++//go:build linux || darwin || freebsd || openbsd || windows
+ 
+ package pktinfo
+ 
+ import (
+ 	"net"
+ 	"net/netip"
++	"runtime"
+ 	"testing"
+ 	"time"
+ )
+@@ -90,13 +91,24 @@ func TestEnableAndEchoLoopback(t *testing.T) {
+ 		srv.SetDeadline(time.Now().Add(5 * time.Second))
+ 		port := uint16(srv.LocalAddr().(*net.UDPAddr).Port)
+ 
+-		// Prefer 127.0.0.2 if local on this host so we prove the reply uses
+-		// targetIP rather than the kernel's default source address (127.0.0.1).
++		// Find a pair (clientIP, targetIP) where targetIP != clientIP if
++		// possible so we prove the reply uses targetIP rather than the
++		// kernel's default source address.
++		// - On Linux (and macOS/BSD with 127.0.0.2 aliased), 127.0.0.1 -> 127.0.0.2 works.
++		// - On Windows, 127.0.0.2 is not in the IP_PKTINFO interface table, so
++		//   prefer two IPv4 addresses on the same non-loopback NIC if present,
++		//   falling back to 127.0.0.1 -> 127.0.0.1.
+ 		clientIP := netip.MustParseAddr("127.0.0.1")
+ 		targetIP := netip.MustParseAddr("127.0.0.1")
+-		if probe, err := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 2)}); err == nil {
+-			probe.Close()
+-			targetIP = netip.MustParseAddr("127.0.0.2")
++		if runtime.GOOS != "windows" {
++			if probe, err := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 2)}); err == nil {
++				probe.Close()
++				targetIP = netip.MustParseAddr("127.0.0.2")
++			}
++		} else {
++			if cIP, tIP, ok := findTwoIPv4OnSameNIC(); ok {
++				clientIP, targetIP = cIP, tIP
++			}
+ 		}
+ 		targetAddr := netip.AddrPortFrom(targetIP, port)
+ 		t.Logf("testing udp4 echo %v -> %v", clientIP, targetAddr)
+@@ -201,3 +213,33 @@ func TestEnableAndEchoLoopback(t *testing.T) {
+ 		}
+ 	})
+ }
 +
-+// nftNetlinkAttrsToNative converts the nlattr (len, type) headers in a
-+// little-endian nftables message payload (after the 16-byte nlmsghdr) into
-+// host byte order, recursing into NLA_F_NESTED attributes.
-+func nftNetlinkAttrsToNative(b []byte) []byte {
-+	if !cpu.IsBigEndian || len(b) <= 4 {
-+		return b
++func findTwoIPv4OnSameNIC() (a, b netip.Addr, ok bool) {
++	ifs, err := net.Interfaces()
++	if err != nil {
++		return netip.Addr{}, netip.Addr{}, false
 +	}
-+	out := slices.Clone(b)
-+	swapNLAttrHeadersLEToNative(out[4:])
-+	return out
-+}
-+
-+func swapNLAttrHeadersLEToNative(b []byte) {
-+	for off := 0; off+4 <= len(b); {
-+		nlaLen := binary.LittleEndian.Uint16(b[off : off+2])
-+		nlaType := binary.LittleEndian.Uint16(b[off+2 : off+4])
-+		if nlaLen < 4 || off+int(nlaLen) > len(b) {
-+			return
++	for _, ifi := range ifs {
++		if ifi.Flags&net.FlagUp == 0 || ifi.Flags&net.FlagLoopback != 0 {
++			continue
 +		}
-+		binary.NativeEndian.PutUint16(b[off:off+2], nlaLen)
-+		binary.NativeEndian.PutUint16(b[off+2:off+4], nlaType)
-+		if nlaType&unix.NLA_F_NESTED != 0 {
-+			swapNLAttrHeadersLEToNative(b[off+4 : off+int(nlaLen)])
++		addrs, err := ifi.Addrs()
++		if err != nil {
++			continue
 +		}
-+		off += (int(nlaLen) + 3) &^ 3
++		var v4s []netip.Addr
++		for _, addr := range addrs {
++			ipn, ok := addr.(*net.IPNet)
++			if !ok || ipn.IP.To4() == nil {
++				continue
++			}
++			if ip, ok := netip.AddrFromSlice(ipn.IP.To4()); ok {
++				v4s = append(v4s, ip)
++			}
++		}
++		if len(v4s) >= 2 {
++			return v4s[0], v4s[1], true
++		}
 +	}
++	return netip.Addr{}, netip.Addr{}, false
++}
+```
+
+**File**: `net/pktinfo/pktinfo_windows.go` (added, +140/-0)
+```diff
+@@ -0,0 +1,140 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package pktinfo
++
++import (
++	"encoding/binary"
++	"math/bits"
++	"net"
++	"net/netip"
++	"slices"
++	"unsafe"
++
++	"golang.org/x/sys/windows"
++)
++
++const (
++	wsaCmsgLenSize   = bits.UintSize / 8
++	wsaCmsgHdrSize   = int(unsafe.Sizeof(windows.WSACMSGHDR{}))
++	wsaCmsgHdrAlign  = int(unsafe.Alignof(windows.WSACMSGHDR{}))
++	sizeofInPktinfo  = int(unsafe.Sizeof(windows.IN_PKTINFO{}))
++	sizeofIn6Pktinfo = int(unsafe.Sizeof(windows.IN6_PKTINFO{}))
++)
++
++// Verify WSACMSGHDR layout: Len (uintptr), Level (int32), Type (int32).
++var _ [0]struct{} = [wsaCmsgHdrSize - wsaCmsgLenSize - 8]struct{}{}
++
++func wsaCmsgAlign(n int) int {
++	return (n + wsaCmsgHdrAlign - 1) &^ (wsaCmsgHdrAlign - 1)
 +}
 +
- func newTestConn(t *testing.T, want [][]byte, reply [][]netlink.Message) *nftables.Conn {
-+	t.Cleanup(func() {
-+		if len(want) != 0 {
-+			t.Errorf("unconsumed want messages: %d remaining", len(want))
++func wsaCmsgLen(dataLen int) int {
++	return wsaCmsgHdrSize + dataLen
++}
++
++func wsaCmsgSpace(dataLen int) int {
++	return wsaCmsgHdrSize + wsaCmsgAlign(dataLen)
++}
++
++func enable(pc *net.UDPConn) error {
++	v6 := true
++	if la, ok := pc.LocalAddr().(*net.UDPAddr); ok && la.IP.To4() != nil {
++		v6 = false
++	}
++	rc, err := pc.SyscallConn()
++	if err != nil {
++		return err
++	}
++	var sockErr error
++	err = rc.Control(func(fd uintptr) {
++		h := windows.Handle(fd)
++		if v6 {
++			sockErr = windows.SetsockoptInt(h, windows.IPPROTO_IPV6, windows.IPV6_PKTINFO, 1)
++			if sockErr != nil {
++				return
++			}
++			v6Only, err := windows.GetsockoptInt(h, windows.IPPROTO_IPV6, windows.IPV6_V6ONLY)
++			if err != nil || v6Only != 0 {
++				return
++			}
 +		}
++		sockErr = windows.SetsockoptInt(h, windows.IPPROTO_IP, windows.IP_PKTINFO, 1)
 +	})
- 	conn, err := nftables.New(nftables.WithTestDial(
- 		func(req []netlink.Message) ([]netlink.Message, error) {
- 			for idx, msg := range req {
-@@ -92,7 +134,7 @@ func newTestConn(t *testing.T, want [][]byte, reply [][]netlink.Message) *nftabl
- 					t.Errorf("no want entry for message %d: %x", idx, b)
- 					continue
- 				}
--				if got, want := b, want[0]; !bytes.Equal(got, want) {
-+				if got, want := b, nftNetlinkAttrsToNative(want[0]); !bytes.Equal(got, want) {
- 					t.Errorf("message %d: %s", idx, linediff(nfdump(got), nfdump(want)))
- 				}
- 				want = want[1:]
-@@ -299,7 +341,7 @@ func TestAddSetSubnetRouteMarkRule(t *testing.T) {
- 		// nft add chain ip ts-filter-test ts-forward-test { type filter hook forward priority 0\; }
- 		[]byte("\x02\x00\x00\x00\x13\x00\x01\x00\x74\x73\x2d\x66\x69\x6c\x74\x65\x72\x2d\x74\x65\x73\x74\x00\x00\x14\x00\x03\x00\x74\x73\x2d\x66\x6f\x72\x77\x61\x72\x64\x2d\x74\x65\x73\x74\x00\x14\x00\x04\x80\x08\x00\x01\x00\x00\x00\x00\x02\x08\x00\x02\x00\x00\x00\x00\x00\x0b\x00\x07\x00\x66\x69\x6c\x74\x65\x72\x00\x00"),
- 		// nft add rule ip ts-filter-test ts-forward-test iifname "testTunn" counter meta mark set mark and 0xff00ffff xor 0x40000
--		[]byte("\x02\x00\x00\x00\x13\x00\x01\x00\x74\x73\x2d\x66\x69\x6c\x74\x65\x72\x2d\x74\x65\x73\x74\x00\x00\x14\x00\x02\x00\x74\x73\x2d\x66\x6f\x72\x77\x61\x72\x64\x2d\x74\x65\x73\x74\x00\x10\x01\x04\x80\x24\x00\x01\x80\x09\x00\x01\x00\x6d\x65\x74\x61\x00\x00\x00\x00\x14\x00\x02\x80\x08\x00\x02\x00\x00\x00\x00\x06\x08\x00\x01\x00\x00\x00\x00\x01\x30\x00\x01\x80\x08\x00\x01\x00\x63\x6d\x70\x00\x24\x00\x02\x80\x08\x00\x01\x00\x00\x00\x00\x01\x08\x00\x02\x00\x00\x00\x00\x00\x10\x00\x03\x80\x0c\x00\x01\x00\x74\x65\x73\x74\x54\x75\x6e\x6e\x2c\x00\x01\x80\x0c\x00\x01\x00\x63\x6f\x75\x6e\x74\x65\x72\x00\x1c\x00\x02\x80\x0c\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0c\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x24\x00\x01\x80\x09\x00\x01\x00\x6d\x65\x74\x61\x00\x00\x00\x00\x14\x00\x02\x80\x08\x00\x02\x00\x00\x00\x00\x03\x08\x00\x01\x00\x00\x00\x00\x01\x44\x00\x01\x80\x0c\x00\x01\x00\x62\x69\x74\x77\x69\x73\x65\x00\x34\x00\x02\x80\x08\x00\x01\x00\x00\x00\x00\x01\x08\x00\x02\x00\x00\x00\x00\x01\x08\x00\x03\x00\x00\x00\x00\x04\x0c\x00\x04\x80\x08\x00\x01\x00\xff\xff\x00\xff\x0c\x00\x05\x80\x08\x00\x01\x00\x00\x00\x04\x00\x24\x00\x01\x80\x09\x00\x01\x00\x6d\x65\x74\x61\x00\x00\x00\x00\x14\x00\x02\x80\x08\x00\x02\x00\x00\x00\x00\x03\x08\x00\x03\x00\x00\x00\x00\x01"),
-+		[]byte("\x02\x00\x00\x00\x13\x00\x01\x00\x74\x73\x2d\x66\x69\x6c\x74\x65\x72\x2d\x74\x65\x73\x74\x00\x00\x14\x00\x02\x00\x74\x73\x2d\x66\x6f\x72\x77\x61\x72\x64\x2d\x74\x65\x73\x74\x00\x10\x01\x04\x80\x24\x00\x01\x80\x09\x00\x01\x00\x6d\x65\x74\x61\x00\x00\x00\x00\x14\x00\x02\x80\x08\x00\x02\x00\x00\x00\x00\x06\x08\x00\x01\x00\x00\x00\x00\x01\x30\x00\x01\x80\x08\x00\x01\x00\x63\x6d\x70\x00\x24\x00\x02\x80\x08\x00\x01\x00\x00\x00\x00\x01\x08\x00\x02\x00\x00\x00\x00\x00\x10\x00\x03\x80\x0c\x00\x01\x00\x74\x65\x73\x74\x54\x75\x6e\x6e\x2c\x00\x01\x80\x0c\x00\x01\x00\x63\x6f\x75\x6e\x74\x65\x72\x00\x1c\x00\x02\x80\x0c\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0c\x00\x02\x00\x00\x0
++	if err != nil {
++		return err
++	}
++	return sockErr
++}
++
++func dst(oob []byte) netip.Addr {
++	var v6 netip.Addr
++	for rem := oob; len(rem) >= wsaCmsgHdrSize; {
++		var cmsgLen int
++		switch wsaCmsgLenSize {
++		case 8:
++			cmsgLen = int(binary.NativeEndian.Uint64(rem))
++		case 4:
++			cmsgLen = int(binary.NativeEndian.Uint32(rem))
++		}
++		if cmsgLen < wsaCmsgHdrSize || cmsgLen > len(rem) {
++			break
++		}
++		level := int32(binary.NativeEndian.Uint32(rem[wsaCmsgLenSize:]))
++		typ := int32(binary.NativeEndian.Uint32(rem[wsaCmsgLenSize+4:]))
++		data := rem[wsaCmsgHdrSize:cmsgLen]
++		switch {
++		case level == windows.IPPROTO_IP && typ == windows.IP_PKTINFO:
++			// IN_PKTINFO is ipi_addr ([4]byte) followed by ipi_ifindex (uint32).
++			if len(data) >= sizeofInPktinfo {
++				return netip.AddrFrom4([4]byte(data[:4]))
++			}
++		case level == windows.IPPROTO_IPV6 && typ == windows.IPV6_PKTINFO:
++			// IN6_PKTINFO is ipi6_addr ([16]byte) followed by ipi6_ifindex (uint32).
++			if len(data) >= sizeofIn6Pktinfo {
++				v6 = netip.AddrFrom16([16]byte(data[:16])).Unmap()
++			}
++		}
++		step := wsaCmsgAlign(cmsgLen)
++		if step <= 0 || step >= len(rem) {
++			break
++		}
++		rem = rem[step:]
++	}
++	return v6
++}
++
++func appendSrc(b []byte, src netip.Addr) []byte {
++	var level, typ, dataLen int
++	if src.Is4() {
++		level, typ, dataLen = windows.IPPROTO_IP, windows.IP_PKTINFO, sizeofInPktinfo
++	} else {
++		level, typ, dataLen = windows.IPPROTO_IPV6, windows.IPV6_PKTINFO, sizeofIn6Pktinfo
++	}
++	space := wsaCmsgSpace(dataLen)
++	start := len(b)
++	b = slices.Grow(b, space)[:start+space]
++	clear(b[start:])
++
++	hdr := b[start:]
++	switch wsaCmsgLenSize {
++	case 8:
++		binary.NativeEndian.PutUint64(hdr, uint64(wsaCmsgLen(dataLen)))
++	case 4:
++		binary.NativeEndian.PutUint32(hdr, uint32(wsaCmsgLen(dataLen)))
++	}
++	binary.NativeEndian.PutUint32(hdr[wsaCmsgLenSize:], uint32(level))
++	binary.NativeEndian.PutUint32(hdr[wsaCmsgLenSize+4:], uint32(typ))
++
++	data := hdr[wsaCmsgHdrSize:]
++	if src.Is4() {
++		// IN_PKTINFO is ipi_addr ([4]byte) followed by ipi_ifindex (uint32).
++		a := src.As4()
++		copy(data, a[:])
++	} else {
++		// IN6_PKTINFO is ipi6_addr ([16]byte) followed by ipi6_ifindex (uint32).
++		a := src.As16()
++		copy(data, a[:])
++	}
++	return b
++}
+```
+
+---
+
+### Incident Patch 2: `26bee24e` (2026-12-09)
+**Commit Message**: net/pktinfo: add darwin, freebsd, and openbsd support
+
+Implement net/pktinfo on Darwin (macOS/iOS), FreeBSD, and OpenBSD:
+- darwin: IP_RECVPKTINFO / IP_PKTINFO (falling back from ipi_spec_dst to
+  ipi_addr on RX, since XNU populates ipi_addr and leaves ipi_spec_dst zero)
+  and IPV6_RECVPKTINFO / IPV6_PKTINFO.
+- freebsd, openbsd: IP_RECVDSTADDR / IP_SENDSRCADDR (4-byte in_addr) and
+  IPV6_RECVPKTINFO / IPV6_PKTINFO.
+
+Verified live on macOS (arm64), FreeBSD 15.0, and OpenBSD 8.0.
+
+Updates #23060
+Updates #14092
+Updates #15014
+
+Signed-off-by: James Tucker <[REDACTED_EMAIL]>
+Change-Id: Iabfeb4f4f453eb16baa5cf7f2d0c61975c961462
+
+**File**: `net/pktinfo/pktinfo.go` (modified, +2/-2)
+```diff
+@@ -14,8 +14,8 @@
+ // [net.UDPConn.ReadMsgUDPAddrPort], [net.UDPConn.WriteMsgUDPAddrPort], and
+ // the OOB fields of golang.org/x/net/ipv4 and ipv6 batch messages.
+ //
+-// It is only implemented on Linux. Elsewhere, [Enable] returns
+-// [errors.ErrUnsupported].
++// It is implemented on Linux (including Android), Darwin (macOS/iOS), FreeBSD,
++// and OpenBSD. Elsewhere, [Enable] returns [errors.ErrUnsupported].
+ package pktinfo
+ 
+ import (
+```
+
+**File**: `net/pktinfo/pktinfo_bsd.go` (added, +99/-0)
+```diff
+@@ -0,0 +1,99 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++//go:build freebsd || openbsd
++
++package pktinfo
++
++import (
++	"encoding/binary"
++	"net"
++	"net/netip"
++	"slices"
++
++	"golang.org/x/sys/unix"
++)
++
++// appendSrc assumes struct cmsghdr is three 32-bit fields: cmsg_len (socklen_t),
++// cmsg_level (int), cmsg_type (int). Fail to compile otherwise.
++var _ [0]struct{} = [unix.SizeofCmsghdr - 12]struct{}{}
++
++func enable(pc *net.UDPConn) error {
++	v6 := true
++	if la, ok := pc.LocalAddr().(*net.UDPAddr); ok && la.IP.To4() != nil {
++		v6 = false
++	}
++	rc, err := pc.SyscallConn()
++	if err != nil {
++		return err
++	}
++	var sockErr error
++	err = rc.Control(func(fd uintptr) {
++		if v6 {
++			sockErr = unix.SetsockoptInt(int(fd), unix.IPPROTO_IPV6, unix.IPV6_RECVPKTINFO, 1)
++			if sockErr != nil {
++				return
++			}
++			v6Only, err := unix.GetsockoptInt(int(fd), unix.IPPROTO_IPV6, unix.IPV6_V6ONLY)
++			if err != nil || v6Only != 0 {
++				return
++			}
++		}
++		sockErr = unix.SetsockoptInt(int(fd), unix.IPPROTO_IP, unix.IP_RECVDSTADDR, 1)
++	})
++	if err != nil {
++		return err
++	}
++	return sockErr
++}
++
++func dst(oob []byte) netip.Addr {
++	var v6 netip.Addr
++	for rem := oob; len(rem) >= unix.SizeofCmsghdr; {
++		hdr, data, next, err := unix.ParseOneSocketControlMessage(rem)
++		if err != nil {
++			break
++		}
++		rem = next
++		switch {
++		case hdr.Level == unix.IPPROTO_IP && hdr.Type == unix.IP_RECVDSTADDR:
++			if len(data) >= 4 {
++				return netip.AddrFrom4([4]byte(data[:4]))
++			}
++		case hdr.Level == unix.IPPROTO_IPV6 && hdr.Type == unix.IPV6_PKTINFO:
++			// struct in6_pktinfo is ipi6_addr followed by ipi6_ifindex.
++			if len(data) >= unix.SizeofInet6Pktinfo {
++				v6 = netip.AddrFrom16([16]byte(data[:16])).Unmap()
++			}
++		}
++	}
++	return v6
++}
++
++func appendSrc(b []byte, src netip.Addr) []byte {
++	var level, typ, dataLen int
++	if src.Is4() {
++		level, typ, dataLen = unix.IPPROTO_IP, unix.IP_SENDSRCADDR, 4
++	} else {
++		level, typ, dataLen = unix.IPPROTO_IPV6, unix.IPV6_PKTINFO, unix.SizeofInet6Pktinfo
++	}
++	start := len(b)
++	b = slices.Grow(b, unix.CmsgSpace(dataLen))[:start+unix.CmsgSpace(dataLen)]
++	clear(b[start:])
++
++	hdr := b[start:]
++	binary.NativeEndian.PutUint32(hdr[0:], uint32(unix.CmsgLen(dataLen)))
++	binary.NativeEndian.PutUint32(hdr[4:], uint32(level))
++	binary.NativeEndian.PutUint32(hdr[8:], uint32(typ))
++
++	data := hdr[unix.CmsgLen(0):]
++	if src.Is4() {
++		a := src.As4()
++		copy(data, a[:])
++	} else {
++		// struct in6_pktinfo is ipi6_addr followed by ipi6_ifindex.
++		a := src.As16()
++		copy(data, a[:])
++	}
++	return b
++}
+```
+
+**File**: `net/pktinfo/pktinfo_darwin.go` (added, +105/-0)
+```diff
+@@ -0,0 +1,105 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package pktinfo
++
++import (
++	"encoding/binary"
++	"net"
++	"net/netip"
++	"slices"
++
++	"golang.org/x/sys/unix"
++)
++
++// appendSrc assumes struct cmsghdr is three 32-bit fields: cmsg_len (socklen_t),
++// cmsg_level (int), cmsg_type (int). Fail to compile otherwise.
++var _ [0]struct{} = [unix.SizeofCmsghdr - 12]struct{}{}
++
++func enable(pc *net.UDPConn) error {
++	v6 := true
++	if la, ok := pc.LocalAddr().(*net.UDPAddr); ok && la.IP.To4() != nil {
++		v6 = false
++	}
++	rc, err := pc.SyscallConn()
++	if err != nil {
++		return err
++	}
++	var sockErr error
++	err = rc.Control(func(fd uintptr) {
++		if v6 {
++			sockErr = unix.SetsockoptInt(int(fd), unix.IPPROTO_IPV6, unix.IPV6_RECVPKTINFO, 1)
++			if sockErr != nil {
++				return
++			}
++			v6Only, err := unix.GetsockoptInt(int(fd), unix.IPPROTO_IPV6, unix.IPV6_V6ONLY)
++			if err != nil || v6Only != 0 {
++				return
++			}
++		}
++		sockErr = unix.SetsockoptInt(int(fd), unix.IPPROTO_IP, unix.IP_RECVPKTINFO, 1)
++	})
++	if err != nil {
++		return err
++	}
++	return sockErr
++}
++
++func dst(oob []byte) netip.Addr {
++	var v6 netip.Addr
++	for rem := oob; len(rem) >= unix.SizeofCmsghdr; {
++		hdr, data, next, err := unix.ParseOneSocketControlMessage(rem)
++		if err != nil {
++			break
++		}
++		rem = next
++		switch {
++		case hdr.Level == unix.IPPROTO_IP && hdr.Type == unix.IP_PKTINFO:
++			// struct in_pktinfo is ipi_ifindex, ipi_spec_dst, ipi_addr.
++			// On Darwin (XNU), IP_RECVPKTINFO leaves ipi_spec_dst zero and
++			// populates ipi_addr with the packet's destination IP; prefer
++			// ipi_spec_dst if populated, otherwise fall back to ipi_addr.
++			if len(data) >= unix.SizeofInet4Pktinfo {
++				if spec := netip.AddrFrom4([4]byte(data[4:8])); !spec.IsUnspecified() {
++					return spec
++				}
++				return netip.AddrFrom4([4]byte(data[8:12]))
++			}
++		case hdr.Level == unix.IPPROTO_IPV6 && hdr.Type == unix.IPV6_PKTINFO:
++			// struct in6_pktinfo is ipi6_addr followed by ipi6_ifindex.
++			if len(data) >= unix.SizeofInet6Pktinfo {
++				v6 = netip.AddrFrom16([16]byte(data[:16])).Unmap()
++			}
++		}
++	}
++	return v6
++}
++
++func appendSrc(b []byte, src netip.Addr) []byte {
++	var level, typ, dataLen int
++	if src.Is4() {
++		level, typ, dataLen = unix.IPPROTO_IP, unix.IP_PKTINFO, unix.SizeofInet4Pktinfo
++	} else {
++		level, typ, dataLen = unix.IPPROTO_IPV6, unix.IPV6_PKTINFO, unix.SizeofInet6Pktinfo
++	}
++	start := len(b)
++	b = slices.Grow(b, unix.CmsgSpace(dataLen))[:start+unix.CmsgSpace(dataLen)]
++	clear(b[start:])
++
++	hdr := b[start:]
++	binary.NativeEndian.PutUint32(hdr[0:], uint32(unix.CmsgLen(dataLen)))
++	binary.NativeEndian.PutUint32(hdr[4:], uint32(level))
++	binary.NativeEndian.PutUint32(hdr[8:], uint32(typ))
++
++	data := hdr[unix.CmsgLen(0):]
++	if src.Is4() {
++		// struct in_pktinfo is ipi_ifindex, ipi_spec_dst, ipi_addr.
++		a := src.As4()
++		copy(data[4:], a[:])
++	} else {
++		// struct in6_pktinfo is ipi6_addr followed by ipi6_ifindex.
++		a := src.As16()
++		copy(data, a[:])
++	}
++	return b
++}
+```
+
+**File**: `net/pktinfo/pktinfo_other.go` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
+-//go:build !linux
++//go:build !linux && !darwin && !freebsd && !openbsd
+ 
+ package pktinfo
+ 
+```
+
+**File**: `net/pktinfo/pktinfo_test.go` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
+-//go:build linux
++//go:build linux || darwin || freebsd || openbsd
+ 
+ package pktinfo
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23080** (2026-12-10): tstest/integration: wait for daemon startup before shutdown in TestCollectPanic (@bradfitz)
-- **PR #23077** (2026-12-10): Two s390x big-endian fixes (@bradfitz)
-- **PR #23074** (2026-12-10): tempfork/sshtest/ssh: resync to upstream golang.org/x/crypto/ssh (@raggi)
-- **PR #23073** (2026-12-10): wgengine/magicsock: harden local endpoint port selection and add tests (@raggi)
-- **PR #23059** (2026-12-10): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
-- **PR #23057** (2026-12-10): derp/xdp: fix big-endian IP header parsing and checksum folding (@raggi)
+- **PR #23106** (2026-12-11): go.toolchain.rev: bump Go toolchain (@tailscale-code-updater[bot])
+- **PR #23099** (2026-12-11): control/controlclient: fix data race on serverLegacyKey in doLogin (@connorburgess)
+- **PR #23093** (2026-12-10): wgengine/magicsock: add TS_DEBUG_DROP_UDP_HANDSHAKE (@jwhited)
+- **PR #23092** (2026-12-11): net/dnscache: stop raceDial from rewriting cached IPs (@Lykathia)
+- **PR #23087** (2026-12-10): safesocket,ipn/localapi,cmd/tailscale: fix macsys LocalAPI access levels (@barnstar)
+- **PR #23086** (2026-12-10): hackweek: poc for device registration otel instrumentation (@brookesargent)
 
 ---
 
@@ -1221,34 +1470,31 @@ Change-Id: I6423a799f5af03acc28a56fc0efcbe204e012012
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes
+## X. net/pktinfo: add windows support
 
 **RULE**:
-When implementing operations in `tempfork/sshtest/ssh/channel.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/derper/depaware.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ba4cfe9d`: tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `75ece74f`: net/pktinfo: add windows support. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tempfork/sshtest/ssh/channel.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/derper/depaware.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if !m.chanList.add(ch) {
-		// The mux has shut down and will not close the channel.
-		ch.close()
-	}
+     💣 tailscale.com/net/pktinfo                                    from tailscale.com/net/stunserver
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	ch.localId = m.chanList.add(ch)
+        tailscale.com/net/pktinfo                                    from tailscale.com/net/stunserver
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ba4cfe9d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `75ece74f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

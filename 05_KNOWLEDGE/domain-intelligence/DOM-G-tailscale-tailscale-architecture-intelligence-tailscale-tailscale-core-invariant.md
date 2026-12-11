@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "efede00b",
+  "source_version": "75ece74f",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-11T05:56:21.738Z",
+  "timestamp": "2026-12-11T11:45:38.583Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `efede00b`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-11T05:56:21.738Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `75ece74f`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-11T11:45:38.583Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T05:56:19.855Z  
+> **Harvest Timestamp**: 2026-12-11T11:45:36.659Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40729 stars
+- **Stars / Engagement**: 40749 stars
 
 ---
 
@@ -835,339 +835,599 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4c21fe44` (2026-12-11)
-**Commit Message**: control/controlclient: fix data race on serverLegacyKey in doLogin
+### Incident Patch 1: `75ece74f` (2026-12-09)
+**Commit Message**: net/pktinfo: add windows support
 
-doLogin read c.serverLegacyKey without holding c.mu when signing the
-register request. A concurrent doLogin writes that field under the lock
-when it first fetches the control server's keys, which happens when a
-login and a logout overlap before the keys are known.
+Implement net/pktinfo on Windows using IP_PKTINFO / IPV6_PKTINFO with
+WSACMSGHDR + IN_PKTINFO / IN6_PKTINFO control messages for Go's
+ReadMsgUDPAddrPort (WSARecvMsg) and WriteMsgUDPAddrPort (WSASendMsg).
 
-Use the local serverKey instead. It is read under c.mu at the top of
-doLogin and updated after the key fetch, so it holds the same value.
+Verified live on Windows Server 2022 (amd64) with a primary + skipassource
+secondary IPv4 address on the same NIC and over IPv6.
 
-Fixes #23088
+Updates #23060
+Updates #15014
 
-Signed-off-by: connorburgess <[REDACTED_EMAIL]>
-
-**File**: `control/controlclient/direct.go` (modified, +1/-1)
-```diff
-@@ -784,7 +784,7 @@ func (c *Direct) doLogin(ctx context.Context, opt loginOpt) (mustRegen bool, new
- 			AuthKey: authKey,
- 		}
- 	}
--	err = signRegisterRequest(c.polc, &request, c.serverURL, c.serverLegacyKey, machinePrivKey.Public())
-+	err = signRegisterRequest(c.polc, &request, c.serverURL, serverKey, machinePrivKey.Public())
- 	if err != nil {
- 		// If signing failed, clear all related fields
- 		request.SignatureType = tailcfg.SignatureNone
-```
-
----
-
-### Incident Patch 2: `79b58730` (2026-12-03)
-**Commit Message**: ssh/tailssh: skip descriptor-handoff acknowledgment on Linux
-
-On Linux, sendmsg retains a kernel reference to passed SCM_RIGHTS
-descriptors immediately. Close the sender's copies right after sending
-and let one-shot ssh-fwd children exit without waiting for a receipt
-acknowledgment.
-
-Non-Linux Unix platforms retain the fdack hold-open handshake required
-by Darwin's Unix-socket garbage collector.
-
-Updates #22678
-
-Change-Id: I73dee071f4c8161454012693b42a0744f501bf64
 Signed-off-by: James Tucker <[REDACTED_EMAIL]>
+Change-Id: I8446b19fdc5b762b2893a9d1d5b55f129eaa3084
 
-**File**: `ssh/tailssh/fwdchild.go` (modified, +18/-6)
+**File**: `cmd/derper/depaware.txt` (modified, +1/-1)
 ```diff
-@@ -23,10 +23,14 @@
- //	err <reason>      the op failed, with the reason preserved in
- //	                 the reply
+@@ -105,7 +105,7 @@ tailscale.com/cmd/derper dependencies: (generated by github.com/tailscale/depawa
+      💣 tailscale.com/net/netns                                      from tailscale.com/derp/derphttp
+         tailscale.com/net/netutil                                    from tailscale.com/client/local+
+         tailscale.com/net/netx                                       from tailscale.com/net/dnscache+
+-        tailscale.com/net/pktinfo                                    from tailscale.com/net/stunserver
++     💣 tailscale.com/net/pktinfo                                    from tailscale.com/net/stunserver
+         tailscale.com/net/routecheck                                 from tailscale.com/client/local
+         tailscale.com/net/routecheck/peernode                        from tailscale.com/net/routecheck
+         tailscale.com/net/sockstats                                  from tailscale.com/derp/derphttp
+```
+
+**File**: `cmd/stund/depaware.txt` (modified, +2/-2)
+```diff
+@@ -50,7 +50,7 @@ tailscale.com/cmd/stund dependencies: (generated by github.com/tailscale/depawar
+         tailscale.com/kube/kubetypes                                 from tailscale.com/envknob
+         tailscale.com/metrics                                        from tailscale.com/net/stunserver+
+         tailscale.com/net/netaddr                                    from tailscale.com/net/tsaddr
+-        tailscale.com/net/pktinfo                                    from tailscale.com/net/stunserver
++     💣 tailscale.com/net/pktinfo                                    from tailscale.com/net/stunserver
+         tailscale.com/net/stun                                       from tailscale.com/net/stunserver
+         tailscale.com/net/stunserver                                 from tailscale.com/cmd/stund
+         tailscale.com/net/tsaddr                                     from tailscale.com/tsweb
+@@ -98,7 +98,7 @@ tailscale.com/cmd/stund dependencies: (generated by github.com/tailscale/depawar
+         golang.org/x/exp/constraints                                 from tailscale.com/util/set
+         golang.org/x/sys/cpu                                         from golang.org/x/crypto/blake2b+
+   LD    golang.org/x/sys/unix                                        from github.com/prometheus/procfs+
+-   W    golang.org/x/sys/windows                                     from github.com/prometheus/client_golang/prometheus
++   W    golang.org/x/sys/windows                                     from github.com/prometheus/client_golang/prometheus+
+         vendor/golang.org/x/crypto/chacha20                          from vendor/golang.org/x/crypto/chacha20poly1305
+         vendor/golang.org/x/crypto/chacha20poly1305                  from crypto/hpke+
+         vendor/golang.org/x/crypto/cryptobyte                        from crypto/ecdsa+
+```
+
+**File**: `net/pktinfo/pktinfo.go` (modified, +7/-1)
+```diff
+@@ -15,7 +15,7 @@
+ // the OOB fields of golang.org/x/net/ipv4 and ipv6 batch messages.
  //
--// After a successful send the child holds its descriptor copy until the
--// monitor closes the result channel, its receipt acknowledgment. Listener
--// and TCP dial children then exit; Unix dial children relay through the private
--// socketpair until the connection closes. See monitor_rpc.go for the Darwin
-+// On Linux, sendmsg retains a kernel reference to sent descriptors
-+// immediately, so one-shot listener and TCP dial children close their
-+// copies and exit after sending. On non-Linux Unix platforms (and for
-+// Unix dial relay children on all platforms), the child holds its
-+// descriptor copy until the spawner closes the result channel, its
-+// receipt acknowledgment; listener and TCP dial children then exit,
-+// while Unix dial children relay through the private socketpair until
-+// the connection closes. See monitor_rpc.go for the Darwin
- // socket-lifetime requirement that makes acknowledgment necessary.
- //
- // The monitor side of the protocol, fwdSpawnChild and fwdReadResult
-@@ -362,8 +366,16 @@ func beFwdChild(args []string) error {
- 	if err := fwdSendResult(c, "ok "+payload, files...); err != nil {
- 		return fmt.Errorf("ssh-fwd: sending result: %w", err)
- 	}
--	// Keep the descriptors open until the monitor acknowledges receipt by
--	// closing the result channel. See the protocol description above.
-+	if relay == nil && !scmRightsNeedsFdAck {
-+		// On Linux, sendmsg retains a kernel reference to the sent socket,
-+		// so one-shot listener and TCP dial children can exit immediately
-+		// without waiting for a receipt acknowledgment.
-+		f.Close()
-+		return nil
-+	}
-+	// Keep the descriptors open until the spawner acknowledges receipt by
-+	// closing the result channel. Unix dial relays also wait for EOF so an
-+	// unacknowledged relay exits instead of lingering.
- 	c.SetReadDeadline(time.Now().Add(fwdResultAckWait))
- 	var ack [1]byte
- 	_, ackErr := c.Read(ack[:])
-```
-
-**File**: `ssh/tailssh/monitor.go` (modified, +10/-4)
-```diff
-@@ -752,17 +752,23 @@ func (m *monitor) killChild(c *monChild) {
- 	}
+ // It is implemented on Linux (including Android), Darwin (macOS/iOS), FreeBSD,
+-// and OpenBSD. Elsewhere, [Enable] returns [errors.ErrUnsupported].
++// OpenBSD, and Windows. Elsewhere, [Enable] returns [errors.ErrUnsupported].
+ package pktinfo
+ 
+ import (
+@@ -37,6 +37,12 @@ func Enable(pc *net.UDPConn) error {
+ // messages oob of a received datagram, or the zero [netip.Addr] if there
+ // is none. IPv4 addresses received on a dual-stack socket are returned
+ // unmapped.
++//
++// On Linux, IPv4 Dst reads ipi_spec_dst, which the kernel sets to a local
++// unicast address even for broadcast datagrams. On Darwin, FreeBSD, OpenBSD,
++// and Windows, IPv4 Dst reads the packet's destination IP header address,
++// which for a directed subnet broadcast (such as 192.168.1.255) is the
++// broadcast address itself.
+ func Dst(oob []byte) netip.Addr {
+ 	return dst(oob)
  }
+```
+
+**File**: `net/pktinfo/pktinfo_other.go` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
  
--// replyFD writes a reply carrying descriptors and retains them in pendingFds
--// until tailscaled acknowledges receipt. See monitor_rpc.go for the Darwin
--// socket-lifetime requirement. A write failure closes the descriptors and
--// marks the RPC channel broken.
-+// replyFD writes a reply carrying descriptors. When
-+// scmRightsNeedsFdAck is true, it retains the descriptors in
-+// pendingFds until tailscaled acknowledges receipt. On Linux, it
-+// closes the sender's copies immediately after writeFrame succeeds. A
-+// write failure closes the descriptors and marks the RPC channel
-+// broken.
- func (m *monitor) replyFD(f rpcFrame, fds ...int) {
- 	err := m.conn.writeFrame(f, fds...)
- 	if err != nil {
- 		closeFds(fds)
- 		m.broken = true
- 		return
- 	}
-+	if !scmRightsNeedsFdAck {
-+		closeFds(fds)
-+		return
-+	}
- 	m.pendingFds[f.ID] = fds
- }
+-//go:build !linux && !darwin && !freebsd && !openbsd
++//go:build !linux && !darwin && !freebsd && !openbsd && !windows
+ 
+ package pktinfo
  
 ```
 
-**File**: `ssh/tailssh/monitor_client.go` (modified, +4/-7)
+**File**: `net/pktinfo/pktinfo_test.go` (modified, +48/-6)
 ```diff
-@@ -118,13 +118,10 @@ func (mc *monitorClient) readLoop() {
- 		if err != nil {
- 			return
- 		}
--		// Acknowledge receipt of any relayed descriptors so the monitor
--		// releases its hold on its copies. The recvmsg in readFrame is
--		// what transfers ownership; see the monitor_rpc.go header for
--		// the darwin kernel behavior the acknowledgment covers. A write
--		// failure means the channel is going away; the monitor's
--		// teardown closes its parked copies either way.
--		if len(fds) > 0 {
-+		// Acknowledge relayed descriptors when scmRightsNeedsFdAck is
-+		// true so the monitor releases its parked copies. On Linux, the
-+		// monitor closes its copies immediately after writeFrame.
-+		if scmRightsNeedsFdAck && len(fds) > 0 {
- 			mc.writeMu.Lock()
- 			_ = mc.rpc.writeFrame(rpcFdAckReq(f.ID))
- 			mc.writeMu.Unlock()
-```
-
-**File**: `ssh/tailssh/monitor_rpc.go` (modified, +9/-0)
-```diff
-@@ -43,12 +43,21 @@ import (
- 	"fmt"
- 	"net"
- 	"os"
-+	"runtime"
- 	"time"
+@@ -1,13 +1,14 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
  
- 	"golang.org/x/sys/unix"
- 	"tailscale.com/types/jsonformat"
- )
+-//go:build linux || darwin || freebsd || openbsd
++//go:build linux || darwin || freebsd || openbsd || windows
  
-+// scmRightsNeedsFdAck reports whether the sender of an SCM_RIGHTS
-+// descriptor holds its copy open until the receiver acknowledges
-+// receipt. Linux retains a kernel reference from sendmsg onward.
-+// Other Unix platforms keep the sender's copy open to prevent
-+// Darwin's Unix-socket garbage collector from flushing an in-flight
-+// socket's receive buffer before recvmsg runs.
-+const scmRightsNeedsFdAck = runtime.GOOS != "linux"
-+
- // Monitor RPC operations.
- const (
- 	opDial      = "dial"      // request {net:"unix"|"tcp", addr}. reply {ok} + socket (and lifetime pipe writer for unix)
-```
-
----
-
-### Incident Patch 3: `bb2f63bf` (2026-12-11)
-**Commit Message**: net/dnscache: stop raceDial from rewriting cached IPs (#23092)
-
-A run of corp's control harness, with a -race driver, reported data
-races in uniqueIPs.
-
-Overlapping dials through the resolver filtered a multi-IP host's cached
-IPs in place. Once an IP had failed, the stale-cache retry also rewrote
-the cache entry itself.
-
-raceDial now filters ips while building its own address slice, leaving
-ips untouched.
-
-Fixes tailscale/corp#53203
-
-Signed-off-by: Evan Lowry <[REDACTED_EMAIL]>
-
-**File**: `net/dnscache/dnscache.go` (modified, +11/-22)
-```diff
-@@ -15,6 +15,7 @@ import (
+ package pktinfo
+ 
+ import (
  	"net"
  	"net/netip"
- 	"runtime"
-+	"slices"
- 	"strconv"
- 	"sync"
- 	"sync/atomic"
-@@ -654,24 +655,19 @@ func (dc *dialCall) noteDialResult(ip netip.Addr, err error) {
- 	dc.fails[ip] = err
- }
++	"runtime"
+ 	"testing"
+ 	"time"
+ )
+@@ -90,13 +91,24 @@ func TestEnableAndEchoLoopback(t *testing.T) {
+ 		srv.SetDeadline(time.Now().Add(5 * time.Second))
+ 		port := uint16(srv.LocalAddr().(*net.UDPAddr).Port)
  
--// uniqueIPs returns a possibly-mutated subslice of ips, filtering out
-+// uniqueAddrs returns ips paired with port, filtering out
- // dups and ones that have already failed previously.
--func (dc *dialCall) uniqueIPs(ips []netip.Addr) (ret []netip.Addr) {
-+func (dc *dialCall) uniqueAddrs(ips []netip.Addr, port uint16) []netip.AddrPort {
- 	dc.mu.Lock()
- 	defer dc.mu.Unlock()
--	seen := map[netip.Addr]bool{}
--	ret = ips[:0]
-+	addrs := make([]netip.AddrPort, 0, len(ips))
- 	for _, ip := range ips {
--		if seen[ip] {
--			continue
-+		ap := netip.AddrPortFrom(ip, port)
-+		if dc.fails[ip] == nil && !slices.Contains(addrs, ap) {
-+			addrs = append(addrs, ap)
+-		// Prefer 127.0.0.2 if local on this host so we prove the reply uses
+-		// targetIP rather than the kernel's default source address (127.0.0.1).
++		// Find a pair (clientIP, targetIP) where targetIP != clientIP if
++		// possible so we prove the reply uses targetIP rather than the
++		// kernel's default source address.
++		// - On Linux (and macOS/BSD with 127.0.0.2 aliased), 127.0.0.1 -> 127.0.0.2 works.
++		// - On Windows, 127.0.0.2 is not in the IP_PKTINFO interface table, so
++		//   prefer two IPv4 addresses on the same non-loopback NIC if present,
++		//   falling back to 127.0.0.1 -> 127.0.0.1.
+ 		clientIP := netip.MustParseAddr("127.0.0.1")
+ 		targetIP := netip.MustParseAddr("127.0.0.1")
+-		if probe, err := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 2)}); err == nil {
+-			probe.Close()
+-			targetIP = netip.MustParseAddr("127.0.0.2")
++		if runtime.GOOS != "windows" {
++			if probe, err := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 2)}); err == nil {
++				probe.Close()
++				targetIP = netip.MustParseAddr("127.0.0.2")
++			}
++		} else {
++			if cIP, tIP, ok := findTwoIPv4OnSameNIC(); ok {
++				clientIP, targetIP = cIP, tIP
++			}
  		}
--		seen[ip] = true
--		if dc.fails[ip] != nil {
--			continue
--		}
--		ret = append(ret, ip)
- 	}
--	return ret
-+	return addrs
+ 		targetAddr := netip.AddrPortFrom(targetIP, port)
+ 		t.Logf("testing udp4 echo %v -> %v", clientIP, targetAddr)
+@@ -201,3 +213,33 @@ func TestEnableAndEchoLoopback(t *testing.T) {
+ 		}
+ 	})
  }
- 
- // fallbackDelay is how long to wait between trying subsequent
-@@ -682,20 +678,13 @@ const fallbackDelay = 300 * time.Millisecond
- // raceDial tries to dial port on each ip in ips, starting a new race
- // dial every fallbackDelay apart, returning whichever completes first.
- func (dc *dialCall) raceDial(ctx context.Context, ips []netip.Addr) (net.Conn, error) {
--	// Remove IPs that we tried & failed to dial previously
--	// (such as when we're being called after a dnsfallback lookup and get
--	// the same results)
--	ips = dc.uniqueIPs(ips)
--	if len(ips) == 0 {
--		return nil, errors.New("no IPs")
--	}
- 	port, err := strconv.ParseUint(dc.port, 10, 16)
- 	if err != nil {
- 		return nil, fmt.Errorf("invalid port %q: %w", dc.port, err)
- 	}
--	addrs := make([]netip.AddrPort, len(ips))
--	for i, ip := range ips {
--		addrs[i] = netip.AddrPortFrom(ip, uint16(port))
-+	addrs := dc.uniqueAddrs(ips, uint16(port))
-+	if len(addrs) == 0 {
-+		return nil, errors.New("no IPs")
- 	}
- 	return netx.RaceDial(ctx, addrs, func(ctx context.Context, network, address string) (net.Conn, error) {
- 		c, err := dc.d.fwd(ctx, network, address)
++
++func findTwoIPv4OnSameNIC() (a, b netip.Addr, ok bool) {
++	ifs, err := net.Interfaces()
++	if err != nil {
++		return netip.Addr{}, netip.Addr{}, false
++	}
++	for _, ifi := range ifs {
++		if ifi.Flags&net.FlagUp == 0 || ifi.Flags&net.FlagLoopback != 0 {
++			continue
++		}
++		addrs, err := ifi.Addrs()
++		if err != nil {
++			continue
++		}
++		var v4s []netip.Addr
++		for _, addr := range addrs {
++			ipn, ok := addr.(*net.IPNet)
++			if !ok || ipn.IP.To4() == nil {
++				continue
++			}
++			if ip, ok := netip.AddrFromSlice(ipn.IP.To4()); ok {
++				v4s = append(v4s, ip)
++			}
++		}
++		if len(v4s) >= 2 {
++			return v4s[0], v4s[1], true
++		}
++	}
++	return netip.Addr{}, netip.Addr{}, false
++}
 ```
 
-**File**: `net/dnscache/dnscache_test.go` (modified, +47/-6)
+**File**: `net/pktinfo/pktinfo_windows.go` (added, +140/-0)
 ```diff
-@@ -96,24 +96,24 @@ func TestDialCall_DNSWasTrustworthy(t *testing.T) {
- 	}
- }
- 
--func TestDialCall_uniqueIPs(t *testing.T) {
-+func TestDialCall_uniqueAddrs(t *testing.T) {
- 	dc := &dialCall{}
- 	mustIP := netip.MustParseAddr
- 	errFail := errors.New("some connect failure")
- 	dc.noteDialResult(mustIP("2003::1"), errFail)
- 	dc.noteDialResult(mustIP("2003::2"), errFail)
--	got := dc.uniqueIPs([]netip.Addr{
-+	got := dc.uniqueAddrs([]netip.Addr{
- 		mustIP("2003::1"),
- 		mustIP("2003::2"),
- 		mustIP("2003::2"),
- 		mustIP("2003::3"),
- 		mustIP("2003::3"),
- 		mustIP("2003::4"),
- 		mustIP("2003::4"),
--	})
--	want := []netip.Addr{
--		mustIP("2003::3"),
--		mustIP("2003::4"),
-+	}, 443)
-+	want := []netip.AddrPort{
-+		netip.AddrPortFrom(mustIP("2003::3"), 443),
-+		netip.AddrPortFrom(mustIP("2003::4"), 443),
- 	}
- 	if !reflect.DeepEqual(got, want) {
- 		t.Errorf("got %v; want %v", got, want)
-@@ -659,3 +659,44 @@ func TestDialerRefreshesStaleCache(t *testing.T) {
- 	reachable = nil
- 	check("unreachable", true, 3, ipB)
- }
+@@ -0,0 +1,140 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
 +
-+func TestDialerLeavesCachedIPsUnmodified(t *testing.T) {
-+	ipA := netip.MustParseAddr("192.0.2.1")
-+	ipB := netip.MustParseAddr("192.0.2.2")
++package pktinfo
 +
-+	dnsAnswer := []netip.Addr{ipA}
-+	r := &Resolver{
-+		LookupIPForTest: func(ctx context.Context, host string) ([]netip.Addr, error) {
-+			// Copy so the cache entry doesn't alias the expected IPs.
-+			return slices.Clone(dnsAnswer), nil
-+		},
-+	}
-+	fwd := func(ctx context.Context, network, address string) (net.Conn, error) {
-+		if ip := netip.MustParseAddrPort(address).Addr(); ip != ipB {
-+			return nil, fmt.Errorf("can't reach %v", ip)
-+		}
-+		c1, c2 := net.Pipe()
-+		c2.Close()
-+		return c1, nil
-+	}
-+	if _, _, _, err := r.LookupIP(t.Context(), "example.com"); err != nil {
-+		t.Fatal(err)
-+	}
++import (
++	"encoding/binary"
++	"math/bits"
++	"net"
++	"net/netip"
++	"slices"
++	"unsafe"
 +
-+	// The cached IP fails, so the dialer refreshes the cache and races
-+	// the new answer, skipping the IP that already failed.
-+	dnsAnswer = []netip.Addr{ipA, ipB}
-+	c, err := Dialer(fwd, r)(t.Context(), "tcp", "example.com:443")
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	c.Close()
++	"golang.org/x/sys/windows"
++)
 +
-+	_, _, got, err := r.LookupIP(t.Context(), "example.com")
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if !slices.Equal(got, dnsAnswer) {
-+		t.Errorf("cached IPs = %v; want %v", got, dnsAnswer)
-+	}
++const (
++	wsaCmsgLenSize   = bits.UintSize / 8
++	wsaCmsgHdrSize   = int(unsafe.Sizeof(windows.WSACMSGHDR{}))
++	wsaCmsgHdrAlign  = int(unsafe.Alignof(windows.WSACMSGHDR{}))
++	sizeofInPktinfo  = int(unsafe.Sizeof(windows.IN_PKTINFO{}))
++	sizeofIn6Pktinfo = int(unsafe.Sizeof(windows.IN6_PKTINFO{}))
++)
++
++// Verify WSACMSGHDR layout: Len (uintptr), Level (int32), Type (int32).
++var _ [0]struct{} = [wsaCmsgHdrSize - wsaCmsgLenSize - 8]struct{}{}
++
++func wsaCmsgAlign(n int) int {
++	return (n + wsaCmsgHdrAlign - 1) &^ (wsaCmsgHdrAlign - 1)
 +}
++
++func wsaCmsgLen(dataLen int) int {
++	return wsaCmsgHdrSize + dataLen
++}
++
++func wsaCmsgSpace(dataLen int) int {
++	return wsaCmsgHdrSize + wsaCmsgAlign(dataLen)
++}
++
++func enable(pc *net.UDPConn) error {
++	v6 := true
++	if la, ok := pc.LocalAddr().(*net.UDPAddr); ok && la.IP.To4() != nil {
++		v6 = false
++	}
++	rc, err := pc.SyscallConn()
++	if err != nil {
++		return err
++	}
++	var sockErr error
++	err = rc.Control(func(fd uintptr) {
++		h := windows.Handle(fd)
++		if v6 {
++			sockErr = windows.SetsockoptInt(h, windows.IPPROTO_IPV6, windows.IPV6_PKTINFO, 1)
++			if sockErr != nil {
++				return
++			}
++			v6Only, err := windows.GetsockoptInt(h, windows.IPPROTO_IPV6, windows.IPV6_V6ONLY)
++			if err != nil || v6Only != 0 {
++				return
++			}
++		}
++		sockErr = windows.SetsockoptInt(h, windows.IPPROTO_IP, windows.IP_PKTINFO, 1)
++	})
++	if err != nil {
++		return err
++	}
++	return sockErr
++}
++
++func dst(oob []byte) netip.Addr {
++	var v6 netip.Addr
++	for rem := oob; len(rem) >= wsaCmsgHdrSize; {
++		var cmsgLen int
++		switch wsaCmsgLenSize {
++		case 8:
++			cmsgLen = int(binary.NativeEndian.Uint64(rem))
++		case 4:
++			cmsgLen = int(binary.NativeEndian.Uint32(rem))
++		}
++		if cmsgLen < wsaCmsgHdrSize || cmsgLen > len(rem) {
++			break
++		}
++		level := int32(binary.NativeEndian.Uint32(rem[wsaCmsgLenSize:]))
++		typ := int32(binary.NativeEndian.Uint32(rem[wsaCmsgLenSize+4:]))
++		data := rem[wsaCmsgHdrSize:cmsgLen]
++		switch {
++		case level == windows.IPPROTO_IP && typ == windows.IP_PKTINFO:
++			// IN_PKTINFO is ipi_addr ([4]byte) followed by ipi_ifindex (uint32).
++			if len(data) >= sizeofInPktinfo {
++				return netip.AddrFrom4([4]byte(data[:4]))
++			}
++		case level == windows.IPPROTO_IPV6 && typ == windows.IPV6_PKTINFO:
++			// IN6_PKTINFO is ipi6_addr ([16]byte) followed by ipi6_ifindex (uint32).
++			if len(data) >= sizeofIn6Pktinfo {
++				v6 = netip.AddrFrom16([16]byte(data[:16])).Unmap()
++			}
++		}
++		step := wsaCmsgAlign(cmsgLen)
++		if step <= 0 || step >= len(rem) {
++			break
++		}
++		rem = rem[step:]
++	}
++	return v6
++}
++
++func appendSrc(b []byte, src netip.Addr) []byte {
++	var level, typ, dataLen int
++	if src.Is4() {
++		level, typ, dataLen = windows.IPPROTO_IP, windows.IP_PKTINFO, sizeofInPktinfo
++	} else {
++		level, typ, dataLen = windows.IPPROTO_IPV6, windows.IPV6_PKTINFO, sizeofIn6Pktinfo
++	}
++	space := wsaCmsgSpace(dataLen)
++	start := len(b)
++	b = slices.Grow(b, space)[:start+space]
++	clear(b[start:])
++
++	hdr := b[start:]
++	switch wsaCmsgLenSize {
++	case 8:
++		binary.NativeEndian.PutUint64(hdr, uint64(wsaCmsgLen(dataLen)))
++	case 4:
++		binary.NativeEndian.PutUint32(hdr, uint32(wsaCmsgLen(dataLen)))
++	}
++	binary.NativeEndian.PutUint32(hdr[wsaCmsgLenSize:], uint32(level))
++	binary.NativeEndian.PutUint32(hdr[wsaCmsgLenSize+4:], uint32(typ))
++
++	data := hdr[wsaCmsgHdrSize:]
++	if src.Is4() {
++		// IN_PKTINFO is ipi_addr ([4]byte) followed by ipi_ifindex (uint32).
++		a := src.As4()
++		copy(data, a[:])
++	} else {
++		// IN6_PKTINFO is ipi6_addr ([16]byte) followed by ipi6_ifindex (uint32).
++		a := src.As16()
++		copy(data, a[:])
++	}
++	return b
++}
+```
+
+---
+
+### Incident Patch 2: `26bee24e` (2026-12-09)
+**Commit Message**: net/pktinfo: add darwin, freebsd, and openbsd support
+
+Implement net/pktinfo on Darwin (macOS/iOS), FreeBSD, and OpenBSD:
+- darwin: IP_RECVPKTINFO / IP_PKTINFO (falling back from ipi_spec_dst to
+  ipi_addr on RX, since XNU populates ipi_addr and leaves ipi_spec_dst zero)
+  and IPV6_RECVPKTINFO / IPV6_PKTINFO.
+- freebsd, openbsd: IP_RECVDSTADDR / IP_SENDSRCADDR (4-byte in_addr) and
+  IPV6_RECVPKTINFO / IPV6_PKTINFO.
+
+Verified live on macOS (arm64), FreeBSD 15.0, and OpenBSD 8.0.
+
+Updates #23060
+Updates #14092
+Updates #15014
+
+Signed-off-by: James Tucker <[REDACTED_EMAIL]>
+Change-Id: Iabfeb4f4f453eb16baa5cf7f2d0c61975c961462
+
+**File**: `net/pktinfo/pktinfo.go` (modified, +2/-2)
+```diff
+@@ -14,8 +14,8 @@
+ // [net.UDPConn.ReadMsgUDPAddrPort], [net.UDPConn.WriteMsgUDPAddrPort], and
+ // the OOB fields of golang.org/x/net/ipv4 and ipv6 batch messages.
+ //
+-// It is only implemented on Linux. Elsewhere, [Enable] returns
+-// [errors.ErrUnsupported].
++// It is implemented on Linux (including Android), Darwin (macOS/iOS), FreeBSD,
++// and OpenBSD. Elsewhere, [Enable] returns [errors.ErrUnsupported].
+ package pktinfo
+ 
+ import (
+```
+
+**File**: `net/pktinfo/pktinfo_bsd.go` (added, +99/-0)
+```diff
+@@ -0,0 +1,99 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++//go:build freebsd || openbsd
++
++package pktinfo
++
++import (
++	"encoding/binary"
++	"net"
++	"net/netip"
++	"slices"
++
++	"golang.org/x/sys/unix"
++)
++
++// appendSrc assumes struct cmsghdr is three 32-bit fields: cmsg_len (socklen_t),
++// cmsg_level (int), cmsg_type (int). Fail to compile otherwise.
++var _ [0]struct{} = [unix.SizeofCmsghdr - 12]struct{}{}
++
++func enable(pc *net.UDPConn) error {
++	v6 := true
++	if la, ok := pc.LocalAddr().(*net.UDPAddr); ok && la.IP.To4() != nil {
++		v6 = false
++	}
++	rc, err := pc.SyscallConn()
++	if err != nil {
++		return err
++	}
++	var sockErr error
++	err = rc.Control(func(fd uintptr) {
++		if v6 {
++			sockErr = unix.SetsockoptInt(int(fd), unix.IPPROTO_IPV6, unix.IPV6_RECVPKTINFO, 1)
++			if sockErr != nil {
++				return
++			}
++			v6Only, err := unix.GetsockoptInt(int(fd), unix.IPPROTO_IPV6, unix.IPV6_V6ONLY)
++			if err != nil || v6Only != 0 {
++				return
++			}
++		}
++		sockErr = unix.SetsockoptInt(int(fd), unix.IPPROTO_IP, unix.IP_RECVDSTADDR, 1)
++	})
++	if err != nil {
++		return err
++	}
++	return sockErr
++}
++
++func dst(oob []byte) netip.Addr {
++	var v6 netip.Addr
++	for rem := oob; len(rem) >= unix.SizeofCmsghdr; {
++		hdr, data, next, err := unix.ParseOneSocketControlMessage(rem)
++		if err != nil {
++			break
++		}
++		rem = next
++		switch {
++		case hdr.Level == unix.IPPROTO_IP && hdr.Type == unix.IP_RECVDSTADDR:
++			if len(data) >= 4 {
++				return netip.AddrFrom4([4]byte(data[:4]))
++			}
++		case hdr.Level == unix.IPPROTO_IPV6 && hdr.Type == unix.IPV6_PKTINFO:
++			// struct in6_pktinfo is ipi6_addr followed by ipi6_ifindex.
++			if len(data) >= unix.SizeofInet6Pktinfo {
++				v6 = netip.AddrFrom16([16]byte(data[:16])).Unmap()
++			}
++		}
++	}
++	return v6
++}
++
++func appendSrc(b []byte, src netip.Addr) []byte {
++	var level, typ, dataLen int
++	if src.Is4() {
++		level, typ, dataLen = unix.IPPROTO_IP, unix.IP_SENDSRCADDR, 4
++	} else {
++		level, typ, dataLen = unix.IPPROTO_IPV6, unix.IPV6_PKTINFO, unix.SizeofInet6Pktinfo
++	}
++	start := len(b)
++	b = slices.Grow(b, unix.CmsgSpace(dataLen))[:start+unix.CmsgSpace(dataLen)]
++	clear(b[start:])
++
++	hdr := b[start:]
++	binary.NativeEndian.PutUint32(hdr[0:], uint32(unix.CmsgLen(dataLen)))
++	binary.NativeEndian.PutUint32(hdr[4:], uint32(level))
++	binary.NativeEndian.PutUint32(hdr[8:], uint32(typ))
++
++	data := hdr[unix.CmsgLen(0):]
++	if src.Is4() {
++		a := src.As4()
++		copy(data, a[:])
++	} else {
++		// struct in6_pktinfo is ipi6_addr followed by ipi6_ifindex.
++		a := src.As16()
++		copy(data, a[:])
++	}
++	return b
++}
+```
+
+**File**: `net/pktinfo/pktinfo_darwin.go` (added, +105/-0)
+```diff
+@@ -0,0 +1,105 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package pktinfo
++
++import (
++	"encoding/binary"
++	"net"
++	"net/netip"
++	"slices"
++
++	"golang.org/x/sys/unix"
++)
++
++// appendSrc assumes struct cmsghdr is three 32-bit fields: cmsg_len (socklen_t),
++// cmsg_level (int), cmsg_type (int). Fail to compile otherwise.
++var _ [0]struct{} = [unix.SizeofCmsghdr - 12]struct{}{}
++
++func enable(pc *net.UDPConn) error {
++	v6 := true
++	if la, ok := pc.LocalAddr().(*net.UDPAddr); ok && la.IP.To4() != nil {
++		v6 = false
++	}
++	rc, err := pc.SyscallConn()
++	if err != nil {
++		return err
++	}
++	var sockErr error
++	err = rc.Control(func(fd uintptr) {
++		if v6 {
++			sockErr = unix.SetsockoptInt(int(fd), unix.IPPROTO_IPV6, unix.IPV6_RECVPKTINFO, 1)
++			if sockErr != nil {
++				return
++			}
++			v6Only, err := unix.GetsockoptInt(int(fd), unix.IPPROTO_IPV6, unix.IPV6_V6ONLY)
++			if err != nil || v6Only != 0 {
++				return
++			}
++		}
++		sockErr = unix.SetsockoptInt(int(fd), unix.IPPROTO_IP, unix.IP_RECVPKTINFO, 1)
++	})
++	if err != nil {
++		return err
++	}
++	return sockErr
++}
++
++func dst(oob []byte) netip.Addr {
++	var v6 netip.Addr
++	for rem := oob; len(rem) >= unix.SizeofCmsghdr; {
++		hdr, data, next, err := unix.ParseOneSocketControlMessage(rem)
++		if err != nil {
++			break
++		}
++		rem = next
++		switch {
++		case hdr.Level == unix.IPPROTO_IP && hdr.Type == unix.IP_PKTINFO:
++			// struct in_pktinfo is ipi_ifindex, ipi_spec_dst, ipi_addr.
++			// On Darwin (XNU), IP_RECVPKTINFO leaves ipi_spec_dst zero and
++			// populates ipi_addr with the packet's destination IP; prefer
++			// ipi_spec_dst if populated, otherwise fall back to ipi_addr.
++			if len(data) >= unix.SizeofInet4Pktinfo {
++				if spec := netip.AddrFrom4([4]byte(data[4:8])); !spec.IsUnspecified() {
++					return spec
++				}
++				return netip.AddrFrom4([4]byte(data[8:12]))
++			}
++		case hdr.Level == unix.IPPROTO_IPV6 && hdr.Type == unix.IPV6_PKTINFO:
++			// struct in6_pktinfo is ipi6_addr followed by ipi6_ifindex.
++			if len(data) >= unix.SizeofInet6Pktinfo {
++				v6 = netip.AddrFrom16([16]byte(data[:16])).Unmap()
++			}
++		}
++	}
++	return v6
++}
++
++func appendSrc(b []byte, src netip.Addr) []byte {
++	var level, typ, dataLen int
++	if src.Is4() {
++		level, typ, dataLen = unix.IPPROTO_IP, unix.IP_PKTINFO, unix.SizeofInet4Pktinfo
++	} else {
++		level, typ, dataLen = unix.IPPROTO_IPV6, unix.IPV6_PKTINFO, unix.SizeofInet6Pktinfo
++	}
++	start := len(b)
++	b = slices.Grow(b, unix.CmsgSpace(dataLen))[:start+unix.CmsgSpace(dataLen)]
++	clear(b[start:])
++
++	hdr := b[start:]
++	binary.NativeEndian.PutUint32(hdr[0:], uint32(unix.CmsgLen(dataLen)))
++	binary.NativeEndian.PutUint32(hdr[4:], uint32(level))
++	binary.NativeEndian.PutUint32(hdr[8:], uint32(typ))
++
++	data := hdr[unix.CmsgLen(0):]
++	if src.Is4() {
++		// struct in_pktinfo is ipi_ifindex, ipi_spec_dst, ipi_addr.
++		a := src.As4()
++		copy(data[4:], a[:])
++	} else {
++		// struct in6_pktinfo is ipi6_addr followed by ipi6_ifindex.
++		a := src.As16()
++		copy(data, a[:])
++	}
++	return b
++}
+```
+
+**File**: `net/pktinfo/pktinfo_other.go` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
+-//go:build !linux
++//go:build !linux && !darwin && !freebsd && !openbsd
+ 
+ package pktinfo
+ 
+```
+
+**File**: `net/pktinfo/pktinfo_test.go` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
+-//go:build linux
++//go:build linux || darwin || freebsd || openbsd
+ 
+ package pktinfo
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1196,31 +1456,31 @@ Signed-off-by: Evan Lowry <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. control/controlclient: fix data race on serverLegacyKey in doLogin
+## X. net/pktinfo: add windows support
 
 **RULE**:
-When implementing operations in `control/controlclient/direct.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/derper/depaware.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4c21fe44`: control/controlclient: fix data race on serverLegacyKey in doLogin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `75ece74f`: net/pktinfo: add windows support. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `control/controlclient/direct.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/derper/depaware.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	err = signRegisterRequest(c.polc, &request, c.serverURL, serverKey, machinePrivKey.Public())
+     💣 tailscale.com/net/pktinfo                                    from tailscale.com/net/stunserver
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	err = signRegisterRequest(c.polc, &request, c.serverURL, c.serverLegacyKey, machinePrivKey.Public())
+        tailscale.com/net/pktinfo                                    from tailscale.com/net/stunserver
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4c21fe44` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `75ece74f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

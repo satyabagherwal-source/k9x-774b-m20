@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T11:34:38.860Z",
+  "last_updated": "2026-12-11T11:45:45.388Z",
   "directives": [
     {
       "id": "CD-001",
@@ -130591,15 +130591,15 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-7S8Z",
+      "id": "CD-689Z",
       "directive_title": "bump golang.org/x/net from 0.63.0 to 0.64.0",
-      "source_repo": "aquasecurity/trivy",
-      "source_commit": "8149a26c",
-      "staged_file": "11_INBOX/candidate-directives/CD-7S8Z-bump-golang-org-x-net-from-0-63-0-to-0-64-0.md",
+      "source_repo": "kumahq/kuma",
+      "source_commit": "48371ace",
+      "staged_file": "11_INBOX/candidate-directives/CD-689Z-bump-golang-org-x-net-from-0-63-0-to-0-64-0.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-12-10",
-      "domain_letter": "H"
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
     },
     {
       "id": "CD-7U72",
@@ -130622,15 +130622,15 @@
       "staged_date": "2026-12-10"
     },
     {
-      "id": "CD-82TO",
+      "id": "CD-6E8R",
       "directive_title": "deps): bump golang.org/x/net from 0.63.0 to 0.64.0",
-      "source_repo": "aquasecurity-trivy-learnings",
+      "source_repo": "kumahq-kuma-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-82TO-deps-bump-golang-org-x-net-from-0-63-0-to-0-64-0.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-6E8R-deps-bump-golang-org-x-net-from-0-63-0-to-0-64-0.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-10",
-      "domain_letter": "H"
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
     },
     {
       "id": "CD-LFKP",
@@ -134235,6 +134235,44 @@
       "source_repo": "trufflesecurity-trufflehog",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FD7417-mark-results-skipped-when-the-detector-d.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-6F8S",
+      "directive_title": "net/pktinfo: add windows support",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6F8S-net-pktinfo-add-windows-support.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-77E67C",
+      "directive_title": "Forensic Learning Record (Deep Inspection): nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-77E67C-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-REV-07A0AB",
+      "directive_title": "deps): bump golang.org/x/net from 0.63.0 to 0.64.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kumahq-kuma",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-07A0AB-deps-bump-golang-org-x-net-from-0-63-0-t.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-REV-9B7D03",
+      "directive_title": "net/pktinfo: add windows support",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tailscale-tailscale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9B7D03-net-pktinfo-add-windows-support.md",
       "staged_date": "2026-12-11"
     }
   ]
