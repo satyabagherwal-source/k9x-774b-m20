@@ -1095,8 +1095,8 @@
     "sourceUrl": "https://huggingface.co/openai/clip-vit-base-patch32",
     "sourceVersion": "hf-openai-clip-vit-base-patch32",
     "license": "Open-Source",
-    "contentHash": "0c5631cb0ca672d617104456f322a68ab32def1f5cbe5a7d0f037bd65a4ef988",
-    "lastHarvestedAt": "2026-12-05T22:32:11.113Z",
+    "contentHash": "07d843e95806e8ee05405f0840c4c6af50d39f107d17d8010481736a02805bf6",
+    "lastHarvestedAt": "2026-12-11T03:25:35.987Z",
     "learningId": "learn-huggingface-openai-clip-vit-base-patch32"
   },
   "hf-sentence-transformers-all-mpnet-base-v2": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "e9524dd9",
+    "sourceVersion": "8cb6d132",
     "license": "NOASSERTION",
-    "contentHash": "d004054b0a5abea2675c42429dcb28b832eac4e6f5f7636e88eb3cb14d56aa0a",
-    "lastHarvestedAt": "2026-12-10T09:31:59.618Z",
+    "contentHash": "0ce25b9c0371d3707d4bcac5490f21be68198ba0a200f1d00184d5f616877089",
+    "lastHarvestedAt": "2026-12-11T03:25:48.022Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "84a783a8",
+    "sourceVersion": "ec05a3a1",
     "license": "Apache-2.0",
-    "contentHash": "8af5422583126cbca1b8d256db0dfc594119cfa5d06f8da0dfdbd28448ecc206",
-    "lastHarvestedAt": "2026-12-09T16:14:41.213Z",
+    "contentHash": "79b6c7436bde654b297506547b6277b032402dc7edddc2b76ceb17dc15e2503c",
+    "lastHarvestedAt": "2026-12-11T03:25:50.432Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {

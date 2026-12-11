@@ -17907,3 +17907,6 @@
 | `CYCLE-20261211-U6E6` | `2026-12-11T03:12:20.958Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`fb9de80d...`) |
 | `CYCLE-20261211-U9HL` | `2026-12-11T03:12:24.969Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13381` | Yes (`dffe1dd5...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T03:13:06.817Z` | `momenbasel-puremac` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-EA3F1454` [Domain D] | Yes (`58b4a517...`) |
+| `CYCLE-20261211-B7U6` | `2026-12-11T03:25:35.982Z` | `openai/clip-vit-base-patch32` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md` | Yes (`07d843e9...`) |
+| `CYCLE-20261211-BH4H` | `2026-12-11T03:25:48.017Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13382` | Yes (`0ce25b9c...`) |
+| `CYCLE-20261211-BIZF` | `2026-12-11T03:25:50.427Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13383` | Yes (`79b6c743...`) |

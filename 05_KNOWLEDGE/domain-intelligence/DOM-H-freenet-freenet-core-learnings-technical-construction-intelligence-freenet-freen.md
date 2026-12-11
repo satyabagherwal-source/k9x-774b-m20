@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T09:32:07.915Z",
+  "timestamp": "2026-12-11T03:25:55.299Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T09:32:07.915Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T03:25:55.299Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet-freenet-core-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `e9524dd9`  
+> **Source Version**: `8cb6d132`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T09:31:57.995Z  
+> **Timestamp**: 2026-12-11T03:25:46.363Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T09:31:57.989Z  
+> **Harvest Timestamp**: 2026-12-11T03:25:46.357Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1766,14 +1766,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6768** (2026-12-10): **fix(get): recover via another route when a streamed GET is cancelled mid-transfer (#6756)**
-  *Symptoms*: ## Problem  Addresses failure mode (a) in #6756: a large streamed GET that loses a relay or peer mid-transfer (`stream assembly: stream was cancelled`) previously failed instead of re-issuing the GET via another route.  Two root causes in `crates/core/src/operations/get/op_ctx_task.rs` caused mid-stream cancellations to fail:  1. **Shared routing retry budget exhaustion**: `drive_get_with_assembly_retry` and `resolve_originator_code_hash` called `driver.advance()`, sharing `driver.retries` (`MAX_RETRIES = 3`) with the blind routing-search loop. When earlier probes spent `MAX_RETRIES` before a responder started streaming (as in #6756 Run 1), a single mid-stream cancellation exhausted immediately with zero stream-recovery attempts even when dozens of ring peers remained untried. 2. **Failed stream first hop was not excluded on retry**: Neither `drive_get_with_assembly_retry` nor `resolve_originator_code_hash` recorded the failing `peer_addr` in `first_hop_exclusions()`. On nodes where the loopback relay ranks primarily by ring distance (e.g. `prediction_active=false`), when a deeper relay dropped mid-stream while the direct link to the first-hop relay stayed connected, the retry re-selected the exact same first-hop relay instead of switching to another route. `fallback_target()` also re-pinned `asked_hops` ahead of never-asked ring peers.  ## Solution  - Added `GetRetryDriver::advance_after_stream_failure` granting a bounded stream-assembly recovery budget (`MAX_STREAM_ASSEMBLY
+- **Issue #6798** (2026-12-11): **fix(install): name the actual install dir in the PATH instructions**
+  *Symptoms*: ## Problem  `print_path_instructions` warned "`<dir>` is not in your PATH", but every suggested command added `~/.local/bin`. With `FREENET_INSTALL_DIR` set (e.g. `/opt/freenet/bin`), the installer told the user to change PATH in a way that did not help.  ## Approach  - The default dir keeps the existing `$HOME/.local/bin` text. - Any other dir is named in the suggestion. A path with only safe characters is shown as is: `echo 'export PATH="/opt/freenet/bin:$PATH"' >> ~/.bashrc`. A path with spaces, quotes or `$` is single-quoted with the existing `shell_word` helper. - A quoted path cannot go inside the single-quoted `echo '...' >> ~/.bashrc` one-liner, so for any dir that needs quoting bash/zsh are shown the line to add to `~/.bashrc` / `~/.zshrc` instead, e.g. `export PATH='/opt/it'\''s here/bin':"$PATH"`. - fish: `fish_add_path <dir>`, quoted for fish (fish reads `\\` and `\'` as escapes inside single quotes, so it does not use the POSIX `'\''` form). The generic fallback shows the line. - The one-liner is introduced with "Add it to your PATH by running:", since it is a command and not a config line.  Output text only. #6795 moved where these instructions print; this fixes what they say.  ## Testing  New cases in `scripts/test-install-sh.sh` follow the printed step: run it (or write the printed line) against a scratch `HOME`, source the rc file, and check PATH holds the dir. Each also checks `/usr/bin` is still on PATH, so a line that replaced PATH fails. Covered: `/opt/fr
 
-- **Issue #6767** (2026-12-10): **fix(test): make simulation_tests imply testing so fault injection is installed**
-  *Symptoms*: ## Problem  Under plain `cargo test -p freenet --features simulation_tests --test simulation_smoke`, four tests fail every run: `test_latency_injection`, `test_fault_injection_bridge`, `test_topology_infrastructure` and `test_partition_injection_bridge`. They report that the fault injector saw no datagrams (`messages_sent: 0`) or that no topology snapshots arrived.  The simulation harness installs its packet-delivery fault callback (`SimNetwork::install_fault_delivery_callback`, `fault_injection_delivery_decision` in `testing_impl.rs`) under `cfg(any(test, feature = "testing"))`. `simulation_smoke` is gated only on `simulation_tests`, which did not imply `testing`. So with `simulation_tests` alone no callback is installed, `check_packet_delivery` falls through to `Deliver`, and fault injection silently does nothing.  CI always builds with `simulation_tests,testing`, so it never sees this. A contributor running the sims locally the obvious way does.  ## Approach  `simulation_tests` now implies `testing`. Every simulation hook (fault delivery, NAT model and the rest) lives under `testing`, so a simulation build without it is never what anyone wants.  The alternative was to add `required-features` to each sim test target. That leaves the same trap for any new target.  The feature set CI builds (`simulation_tests,testing`) is unchanged. No release build enables `simulation_tests`. If one ever did, the existing `TESTING_FEATURE_MARKER` build check would now flag it.  ## Testing  |
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 2  No rule violations detected.  - **Regression test:** The `fix:` PR adds `simulation_tests_feature_implies_testing_in_the_manifest`, which fails if `"testing"` is dropped from the `simulation_tests` feature list. It also adds a compile-time `const _` assertion on `freenet::TESTING_FEATURE`. That constant already exists at `crates/core/src/lib.rs:530` and `:535`. - **Test dependencies:** The manifest test uses `toml`, which is already a regular dependency of `crates/core` (`Cargo.toml:117`), so it needs no new dev-dependency. - **Test content:** The test uses no banned time, RNG or socket APIs. It has no `unwrap()`, only `expect()` with messages, and no `#[ignore]`. - **Documentation:** The testing rule still recommends `--features "simulation_tests,testing"`. That remains valid when `simulation_tests` implies `testing`, so nothing is stale. -
-  > A light review of the guard tests found that the manifest check matched the whole line, so a trailing comment naming `testing` would pass. Fixed in 2e4f8a303: the check now parses `Cargo.toml` with `toml`. Verified: a manifest that names `testing` only in a comment now fails the test, and the real manifest passes. Clippy is clean.
+- **Issue #6796** (2026-12-11): **install.sh: PATH instructions always name ~/.local/bin, even with FREENET_INSTALL_DIR set**
+  *Symptoms*: ## Problem  `print_path_instructions` in `scripts/install.sh` takes the install dir as `$1` and names it in the warning ("<dir> is not in your PATH"), but every suggested command hardcodes `~/.local/bin`:  ``` echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc fish_add_path ~/.local/bin ```  With a custom `FREENET_INSTALL_DIR` (e.g. `/opt/freenet/bin`), the installer warns that `/opt/freenet/bin` is not on PATH and then tells the user to add `~/.local/bin`, which does nothing for them.  ## Fix  Use the install dir in the suggested lines, keeping the `$HOME/.local/bin` form for the default dir. Paths with spaces or quotes need care, since the bash/zsh line is itself single-quoted inside an `echo`. Add a test with a non-default dir.  Found during the 1.0 first-run review (freenet-core#6795, which only moves where these instructions print).  [AI-assisted - Claude] 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1790,718 +1787,940 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e9524dd9` (2026-12-10)
-**Commit Message**: fix(test): make simulation_tests imply testing so fault injection is installed (#6767)
+### Incident Patch 1: `8cb6d132` (2026-12-11)
+**Commit Message**: fix: stop garbage_cleanup_task spinning after the OpManager is dropped (#6791)
 
-**File**: `crates/core/Cargo.toml` (modified, +5/-1)
+**File**: `crates/core/src/node/op_state_manager.rs` (modified, +123/-2)
 ```diff
-@@ -408,7 +408,11 @@ test-network = ["dep:freenet-test-network"]
- bench = []  # Exposes internal test infrastructure for benchmarking
- bench_full = []  # Enables full benchmark suite (slow, ~78 min)
- # Feature to enable simulation integration tests (run separately with --test-threads=1)
--simulation_tests = ["dep:turmoil", "tokio/test-util"]
-+# Implies `testing`: the simulation harness installs its fault-injection
-+# delivery callback, NAT model and other hooks under `cfg(feature = "testing")`,
-+# so with `simulation_tests` alone every fault-injection test ran against a
-+# fault-free network and failed (plain `cargo test --features simulation_tests`).
-+simulation_tests = ["testing", "dep:turmoil", "tokio/test-util"]
- # Feature to enable nightly-only tests (long-running, resource-intensive)
- nightly_tests = []
- # jemalloc heap profiling (unix only). Adds profiling support on top of the always-enabled jemalloc allocator.
-```
-
-**File**: `crates/core/tests/simulation_smoke.rs` (modified, +26/-0)
-```diff
-@@ -16,6 +16,32 @@ use freenet::dev_tool::SimNetwork;
- use std::collections::HashMap;
- use std::time::Duration;
- 
-+/// The simulation hooks (fault-delivery callback, NAT model and the rest) are
-+/// compiled only with the library's `testing` feature. A `simulation_tests`
-+/// build without it runs every fault-injection test against a fault-free
-+/// network, so `simulation_tests` must imply `testing`. Checked at compile
-+/// time: a build without it fails here instead of running fault-free.
-+const _: () = assert!(
-+    freenet::TESTING_FEATURE,
-+    "simulation_tests was built without the `testing` feature"
-+);
-+
-+/// CI always passes `simulation_tests,testing`, so the compile-time check above
-+/// cannot see the implication being dropped from the manifest. Pin it there.
-+#[test]
-+fn simulation_tests_feature_implies_testing_in_the_manifest() {
-+    let manifest = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml"))
-+        .expect("read crates/core/Cargo.toml");
-+    let manifest: toml::Table = manifest.parse().expect("parse crates/core/Cargo.toml");
-+    let implied = manifest["features"]["simulation_tests"]
-+        .as_array()
-+        .expect("the simulation_tests feature is an array");
-+    assert!(
-+        implied.iter().any(|f| f.as_str() == Some("testing")),
-+        "simulation_tests must list \"testing\": {implied:?}"
-+    );
-+}
-+
- /// Helper to let tokio tasks run and process network messages.
- ///
- /// SimulationSocket uses VirtualTime internally for message delivery scheduling.
-```
-
----
-
-### Incident Patch 2: `e35ada17` (2026-12-10)
-**Commit Message**: fix(get): recover via another route when a streamed GET is cancelled mid-transfer (#6756) (#6768)
-
-**File**: `.claude/rules/operations.md` (modified, +32/-24)
-```diff
-@@ -46,9 +46,11 @@ upstream reply); GET/PUT/SUBSCRIBE share the retry driver. GET's
- client and sub-op drivers enter the loop via
- `get/op_ctx_task.rs::drive_get_with_assembly_retry`, which treats a
- post-terminal stream-assembly failure as a retryable attempt failure
--(#4345) — post-terminal side effects that can fail retryably belong in
--such a wrapper, never inside the loop's Terminal arm (pinned by
--`drive_retry_loop_terminal_arm_does_not_call_advance`).
-+(#4345) and grants a bounded stream-recovery budget
-+(`MAX_STREAM_ASSEMBLY_RETRIES`, `STREAM_RECOVERY_ROUTING_BUDGET`) plus
-+first-hop exclusion for failed streams (#6756): post-terminal side effects
-+that can fail retryably belong in such a wrapper, never inside the loop's
-+Terminal arm (pinned by `drive_retry_loop_terminal_arm_does_not_call_advance`).
- 
- ## Route-outcome labelling (#5657)
- 
-@@ -129,28 +131,33 @@ WHEN adding or changing a site where a GET/PUT/SUBSCRIBE attempt resolves
-     labelling, so it does not follow the kill switch: with retry diversity
-     (#5660) the loopback relay's pick often differs from `current_target`, and
-     the stream is registered under the hop it actually came from.
--  → GET retry diversity (#5660): the peers that answered NotFound in this
--    operation are excluded from the originator-loopback relay's own
--    first-hop pick only, handed over through `AttemptHopRegistry`, and are
--    never carried in the forwarded visited bloom. A relay also answers
--    NotFound when its own downstream send fails or its connection drops, so a
--    whole-path exclusion could cut a single-host contract off behind one
--    flapping peer. If the exclusions leave no candidate, the relay ignores
--    them. Once the driver's own guesses run out (rings of three peers or
--    fewer), `advance` chooses each remaining attempt's first hop itself and
--    pins it for the loopback relay (`fallback_target`), so the router's
--    ranking cannot reorder the choice. Every connected peer that failed once
--    without answering NotFound gets its second attempt before any
--    never-asked peer is tried, earliest-asked first: so with two such peers
--    and one attempt left the earlier-asked one wins, and with two such peers
--    a never-asked peer, even one that connected late, can go unasked. The
-+  → GET retry diversity (#5660, #6756): the peers that answered NotFound in
-+    this operation, as well as first hops whose streamed reply failed assembly
-+    or code resolution (`failed_stream_hops`), are included in
-+    `first_hop_exclusions()` (omitting an intentionally pinned fallback hop so
-+    the relay's pin-not-excluded invariant holds) and handed to the
-+    originator-loopback relay through `AttemptHopRegistry`; they are never
-+    carried in the forwarded visited bloom. A relay also answers NotFound when
-+    its own downstream send fails or its connection drops, so a whole-path
-+    exclusion could cut a single-host contract off behind one flapping peer.
-+    If the exclusions leave no candidate, the relay ignores them. Once the
-+    driver's own guesses run out (rings of `retry_limit` peers or fewer: up to
-+    3 for normal GETs, and up to 9 during bounded stream-assembly recovery),
-+    `advance` chooses each remaining attempt's first hop itself and pins it
-+    for the loopback relay (`fallback_target`), so the router's ranking cannot
-+    reorder the choice. `fallback_target` picks in three tiers: (1) connected
-+    peers that failed once without answering NotFound and without failing a
-+    stream (earliest-asked first), (2) never-asked ring peers (excluding
-+    `asked_hops` and `failed_stream_hops`), and (3) transient
-+    `failed_stream_hops` (excluding `PayloadInvalid` and `Deserialize`) with
-+    fewer than `FALLBACK_MAX_ASKS_PER_PEER` attempts as a last resort. The
-     relay honours the pin only while the peer passes `first_hop_candidate`
-     (connected and not transient; readiness is not enforced). A peer given
--    `FALLBACK_MAX_ASKS_PER_PEER` attempts is not chosen again and is
--    excluded from the relay's own pick, so after the guesses run out the
--    fallback re-asks each peer at most once. A local infra retry (a
--    callback dropped on this node, within `MAX_INFRA_RETRIES`) does not
--    count as an attempt on the peer; one beyond that budget does.
-+    `FALLBACK_MAX_ASKS_PER_PEER` attempts is not chosen again and is excluded
-+    from the relay's own pick, so after the guesses run out the fallback
-+    re-asks each peer at most once. A local infra retry (a callback dropped on
-+    this node, within `MAX_INFRA_RETRIES`) does not count as an attempt on the
-+    peer; one beyond that budget does.
-   → A client GET whose first hop's connection was closed for silence while
-     it held an attempt (#6637) does not end when its retries run out.
-     "Closed for silence" is recorded at the prune sites in `ring.rs`
-@@ -171,7 +178,8 @@ WHEN adding or changing a site where a GET/PUT/SUBSCRIBE attempt resolves
-     third att
-```
-
-**File**: `.config/nextest.toml` (modified, +7/-0)
-```diff
-@@ -40,6 +40,13 @@ filter = "test(large_get_body_outlasting_relay_deadline_succeeds_through_relays_
- slow-timeout = { period = "300s", terminate-after = 2 }
- retries = 0
- 
-+# #6756: deterministic 5-node Turmoil simulation (fixed seed) cutting a relay
-+# link mid-stream during a 1 MiB piped code-hash GET. No retries: deterministic
-+# runs should fail immediately rather than being retried.
-+[[profile.ci.overrides]]
-+filter = "test(large_get_survives_mid_stream_relay_drop_6756)"
-+retries = 0
-+
- # #6237 merge-budget sims (non_settling_contract_is_bounded_by_merge_budget and
- # its _streaming variant): a 12-node / 2-gateway Turmoil simulation of 300
- # iterations with a quarter of contracts made non-settling, each run alone in a
-```
-
-**File**: `crates/core/src/node/testing_impl.rs` (modified, +269/-0)
-```diff
-@@ -11476,6 +11476,275 @@ mod tests {
-         );
-     }
- 
-+    /// #6756 (a): a large streamed GET survives a relay link going silent
-+    /// mid-stream and completes via an alternative route.
-+    ///
-+    /// Deterministic 5-node topology (`G`, `O`, `A`, `M`, `H`):
-+    /// - `O` (`+0.49`) connects only to `{A, G}` (partitioned from `M` and `H`).
-+    /// - `A` (`+0.10`) connects to `{O, M, G}` (partitioned from `H`).
-+    /// - `M` (`-0.04`) and `H` (`+0.01`) are closest to `key_loc`; `M` PUTs a
-+    ///   1 MiB incompressible state with valid WASM code (which descends to `H`
-+    ///   and stops there, so GETs use the piped `ResponseCodeHashStreaming`
-+    ///   path).
-+    /// - `O`'s first GET routes to its closest neighbor `A` (`0.10 < 0.30`),
-+    ///   which forwards to `M` (`0.04 < 0.30`). After 256 KiB of QUIC data has
-+    ///   crossed `A <-> M`, that link permanently drops all QUIC datagrams,
-+    ///   cancelling `A`'s inbound stream and its piped stream to `O` while
-+    ///   `O <-> A` remains connected.
-+    /// - `O` must detect the cancelled stream, exclude `A` via
-+    ///   `first_hop_exclusions`, re-issue the GET through `G -> H`, and store
-+    ///   the full 1 MiB state.
-+    #[test]
-+    fn large_get_survives_mid_stream_relay_drop_6756() {
-+        use crate::simulation::{FaultConfig, Partition};
-+        const SEED: u64 = 0x6756_A000_0001;
-+        const STATE_BYTES: usize = 1 << 20;
-+        const CUT_AFTER_BYTES: u64 = 256 * 1024;
-+        const NETWORK: &str = "large-get-mid-stream-drop-6756";
-+
-+        crate::config::GlobalRng::set_seed(SEED);
-+
-+        // Incompressible payload so wire compression cannot shrink it below
-+        // CUT_AFTER_BYTES.
-+        let mut x: u64 = 0x5EED_6756 | 1;
-+        let mut state = Vec::with_capacity(STATE_BYTES + 8);
-+        while state.len() < STATE_BYTES {
-+            x ^= x << 13;
-+            x ^= x >> 7;
-+            x ^= x << 17;
-+            state.extend_from_slice(&x.to_le_bytes());
-+        }
-+        state.truncate(STATE_BYTES);
-+
-+        // Valid WASM module without debug sections so holders answer with
-+        // `ResponseCodeHashStreaming` piped through relays (0.2.175 path).
-+        const PAD: usize = 128 * 1024;
-+        let mut module = vec![0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00];
-+        let name = b"pad";
-+        let section_len = 1 + name.len() + PAD;
-+        module.push(0x00);
-+        let mut n = section_len;
-+        loop {
-+            let byte = (n & 0x7f) as u8;
-+            n >>= 7;
-+            if n == 0 {
-+                module.push(byte);
-+                break;
-+            }
-+            module.push(byte | 0x80);
-+        }
-+        module.push(name.len() as u8);
-+        module.extend_from_slice(name);
-+        module.extend(std::iter::repeat_n(0xA7u8, PAD));
-+        assert!(crate::contract::wasm_is_valid_without_debug_sections(&module).is_ok());
-+        let contract = ContractContainer::Wasm(ContractWasmAPIVersion::V1(WrappedContract::new(
-+            Arc::new(ContractCode::from(module)),
-+            Parameters::from(vec![0x56]),
-+        )));
-+        let key = contract.key();
-+        let key_loc = Location::from(&key).as_f64();
-+        let wrap = |v: f64| v.rem_euclid(1.0);
-+
-+        let gw_locs = [wrap(key_loc - 0.30)];
-+        // 1 = Requester (O), 2 = RelayA (A), 3 = MidRelay (M), 4 = Holder (H)
-+        let node_locs = [
-+            wrap(key_loc + 0.49),
-+            wrap(key_loc + 0.10),
-+            wrap(key_loc - 0.04),
-+            wrap(key_loc + 0.01),
-+        ];
-+
-+        let rt = tokio::runtime::Builder::new_current_thread()
-+            .enable_all()
-+            .build()
-+            .unwrap();
-+        let (sim, gw, requester, relay_a, mid_relay, holder) = rt.block_on(async {
-+            let mut sim = SimNetwork::new_with_peer_locations(
-+                NETWORK, 10, 7, 6, 5, SEED, &gw_locs, &node_locs,
-+            )
-+            .await;
-+            sim.with_udp_connect();
-+            sim.enable_gateway_ack_version();
-+            sim.with_streaming_threshold(64 * 1024);
-+            sim.with_connect_backoff_base(Duration::from_secs(1));
-+            sim.with_controlled_op_interval(Duration::from_secs(30));
-+            sim.wait_for_join_convergence_before_ops(1.0, Duration::from_secs(120));
-+
-+            let labels = labels_in_order(&sim);
-+            for label in &labels {
-+                sim.with_node_transport_quic(label, "prefer");
-+                sim.with_node_quic_data_percent(label, 100);
-+            }
-+            sim.with_quic_idle_timeout(Duration::from_secs(60));
-+
-+            let gw = NodeLabel::gateway(NETWORK, 0);
-+            let requester = NodeLabel::node(NETWORK, 1);
-+            let relay_a = NodeLabel::node(NETWORK, 2);
-+            let mid_relay = NodeLabel::node(NETWORK, 3);
-+            let holder = NodeLabel::node(NETWORK, 4);
-+
-+            // Prevent under-connected PUT forwarding from pushing the PUT past
-+            // Mi
-```
-
-**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +1323/-100)
-```diff
-@@ -560,6 +560,8 @@ async fn drive_client_get_inner(
-         htl,
-         tried,
-         retries: 0,
-+        retry_limit: MAX_RETRIES,
-+        stream_assembly_retries: 0,
-         current_target,
-         attempt_visited: VisitedPeers::new(&client_tx),
-         request_sent_at: None,
-@@ -575,6 +577,7 @@ async fn drive_client_get_inner(
-         ),
-         terminal_hop: None,
-         not_found_hops: Vec::new(),
-+        failed_stream_hops: Vec::new(),
-         last_reply_wrong_key: false,
-         asked_hops: Vec::new(),
-         guesses_exhausted: false,
-@@ -1169,6 +1172,14 @@ struct GetRetryDriver<'a> {
-     htl: usize,
-     tried: Vec<std::net::SocketAddr>,
-     retries: usize,
-+    /// Current routing retry limit for `advance_to_next_peer`. Starts at
-+    /// `MAX_RETRIES` (unchanged for normal GETs and absent contracts) and is
-+    /// raised up to `MAX_STREAM_ASSEMBLY_RETRIES` times by
-+    /// `advance_after_stream_failure` (#6756).
-+    retry_limit: usize,
-+    /// Number of stream-assembly failure recoveries already taken by this GET,
-+    /// capped at `MAX_STREAM_ASSEMBLY_RETRIES` (#6756).
-+    stream_assembly_retries: usize,
-     current_target: PeerKeyLocation,
-     attempt_visited: VisitedPeers,
-     /// Wall-clock at the start of the most recent `build_request` call.
-@@ -1227,6 +1238,14 @@ struct GetRetryDriver<'a> {
-     /// exclusions (see `first_hop_exclusions`), so a retry starts from a
-     /// different peer.
-     not_found_hops: Vec<SocketAddr>,
-+    /// First hops whose streamed reply failed assembly or code resolution,
-+    /// paired with whether the hop may be re-asked as a last-resort fallback
-+    /// (`false` for `PayloadInvalid` or `Deserialize`, such as corrupt bytes
-+    /// or wrong key) (#6756). Included in `first_hop_exclusions()` so retries
-+    /// prefer alternative routes, while kept separate from `not_found_hops` so
-+    /// `fallback_target()` can still retry transient stream failures once
-+    /// other routes are exhausted.
-+    failed_stream_hops: Vec<(SocketAddr, bool)>,
-     /// The last classified reply named a different contract than the one
-     /// asked for; `retry_failure_label` consumes it. That hop is already in
-     /// `not_found_hops` through `on_not_found_hop`, so retries skip it.
-@@ -1632,6 +1651,7 @@ impl RetryDriver for GetRetryDriver<'_> {
-             &self.instance_id,
-             &mut self.tried,
-             &mut self.retries,
-+            self.retry_limit,
-         ) {
-             Ok((next_target, _next_addr)) if !self.guesses_exhausted => {
-                 self.current_target = next_target;
-@@ -1653,10 +1673,12 @@ impl RetryDriver for GetRetryDriver<'_> {
-         // may re-ask the stalled peer while the guess moves on. So the guesses
-         // can run out while a ring peer was never asked, or while a peer that
-         // failed once could still answer. Guesses run out only once every ring
--        // peer was guessed, which within the retry budget means a ring of three
--        // peers or fewer. Rather than give up, spend the retry
--        // `advance_to_next_peer` already counted on one of those peers, chosen
--        // here and pinned rather than left to the relay's ranking.
-+        // peer was guessed, which within `retry_limit` means rings of up to
-+        // `MAX_RETRIES` peers on normal GETs (and up to `retry_limit` peers
-+        // during bounded stream-assembly recovery). Rather than give up, spend
-+        // the retry `advance_to_next_peer` already counted on one of those
-+        // peers, chosen here and pinned rather than left to the relay's
-+        // ranking.
-         if matches!(
-             reason,
-             crate::tracing::GetExhaustionReason::NoRoutingCandidates
-@@ -1758,6 +1780,13 @@ impl RetryDriver for GetRetryDriver<'_> {
-     // candidate.
-     fn first_hop_exclusions(&self) -> Vec<SocketAddr> {
-         let mut exclusions = self.not_found_hops.clone();
-+        for (addr, _) in &self.failed_stream_hops {
-+            // Omit an intentionally pinned last-resort fallback hop so the
-+            // loopback relay's `pin not in exclusions` invariant holds (#6756).
-+            if self.first_hop_pin != Some(*addr) && !exclusions.contains(addr) {
-+                exclusions.push(*addr);
-+            }
-+        }
-         if self.guesses_exhausted {
-             for (addr, asks) in &self.asked_hops {
-                 if *asks >= FALLBACK_MAX_ASKS_PER_PEER && !exclusions.contains(addr) {
-@@ -2005,39 +2034,125 @@ impl GetRetryDriver<'_> {
-     ///
-     /// A peer that has had `FALLBACK_MAX_ASKS_PER_PEER` attempts is not chosen
-     /// again, which bounds how long a node whose only ring peer stalls keeps
--    /// retrying. A peer whose streamed reply then failed to assemble has had
--    /// one attempt and did not answer NotFound, so a stream-assembly retry past
--    /// this point can be pinned straight back to it (diversifying the #4345
--    /// assembly retry is out of scope here). Either way the p
-```
-
----
-
-### Incident Patch 3: `82bd043d` (2026-12-10)
-**Commit Message**: fix(hosting): hold Tier-0 ceiling on UnregisterDelegate (#6765)
-
-**File**: `crates/core/src/contract.rs` (modified, +129/-14)
-```diff
-@@ -1058,20 +1058,49 @@ fn contract_op_response_msg(
- /// `.claude/rules/bug-prevention-patterns.md`.
- ///
- /// `Weak`, not `Arc`: the hold map is a process global, and a strong reference
--/// there would keep a shut-down node's `OpManager` alive for the life of the
--/// process. In the in-process multi-node harness that means every node ever
--/// built. A hold that cannot upgrade has nothing left to release, because the
--/// `InterestManager` it would decrement went with the `OpManager`.
-+/// there would keep a shut-down node alive for the life of the process. In the
-+/// in-process multi-node harness that means every node ever built. Downgrading
-+/// `interest_manager` and `ring` directly (both `Arc`-shared across
-+/// `OpManager::clone()`) ties the closure to the node itself rather than a
-+/// single `Arc<OpManager>` wrapper. A hold that cannot upgrade has nothing left
-+/// to release, because the node's `InterestManager` and `Ring` are gone.
- pub(crate) fn delegate_interest_release_closure(
-     op_manager: &std::sync::Arc<crate::node::OpManager>,
- ) -> crate::wasm_runtime::delegate_interest::InterestRelease {
--    let weak = std::sync::Arc::downgrade(op_manager);
-+    let interest_manager = std::sync::Arc::downgrade(&op_manager.interest_manager);
-+    let ring = std::sync::Arc::downgrade(&op_manager.ring);
-     std::sync::Arc::new(move |key: &ContractKey| {
--        if let Some(op_manager) = weak.upgrade() {
--            op_manager.interest_manager.remove_local_client(key);
--            // The hosting half of the same demand (#4669): see
--            // `record_delegate_demand`, which registered it with the hold.
--            op_manager.ring.remove_delegate_subscription(key);
-+        if let Some(interest_manager) = interest_manager.upgrade() {
-+            interest_manager.remove_local_client(key);
-+        }
-+        // The hosting half of the same demand (#4669): see
-+        // `record_delegate_demand`, which registered it with the hold.
-+        if let Some(ring) = ring.upgrade() {
-+            ring.remove_delegate_subscription(key);
-+        }
-+    })
-+}
-+
-+/// The batch form of [`delegate_interest_release_closure`], for
-+/// `UnregisterDelegate`'s discharge of every hold a delegate has (#6745).
-+///
-+/// Gives back the same two halves for each key, but the hosting half goes
-+/// through `Ring::remove_delegate_subscriptions`, which holds the Tier-0 count
-+/// ceiling once for the whole batch when more than one hosted contract becomes
-+/// unsubscribed.
-+pub(crate) fn delegate_interest_batch_release_closure(
-+    op_manager: &std::sync::Arc<crate::node::OpManager>,
-+) -> crate::wasm_runtime::delegate_interest::InterestBatchRelease {
-+    let interest_manager = std::sync::Arc::downgrade(&op_manager.interest_manager);
-+    let ring = std::sync::Arc::downgrade(&op_manager.ring);
-+    std::sync::Arc::new(move |keys: &[ContractKey]| {
-+        if let Some(interest_manager) = interest_manager.upgrade() {
-+            for key in keys {
-+                interest_manager.remove_local_client(key);
-+            }
-+        }
-+        if let Some(ring) = ring.upgrade() {
-+            ring.remove_delegate_subscriptions(keys);
+@@ -3209,8 +3209,19 @@ async fn garbage_cleanup_task(
+     loop {
+         crate::deterministic_select! {
+             tx = new_transactions.recv() => {
+-                if let Some(tx) = tx {
+-                    ttl_set.insert(Reverse(tx));
++                match tx {
++                    Some(tx) => {
++                        ttl_set.insert(Reverse(tx));
++                    }
++                    // Every `OpManager` (each holds a sender) has been dropped,
++                    // so nothing is left to clean up for. `recv()` would return
++                    // `None` immediately on every later poll, so staying in the
++                    // loop would spin at 100% CPU (#6766). Stop the loop and
++                    // park below.
++                    None => {
++                        tracing::debug!("OpManager dropped; garbage cleanup loop ending (parking)");
++                        break;
++                    }
+                 }
+             },
+             _ = tick.tick() => {
+@@ -3427,6 +3438,11 @@ async fn garbage_cleanup_task(
+             },
          }
-     })
+     }
++    // Do NOT return: this task is registered with `BackgroundTaskMonitor`,
++    // whose `wait_for_any_exit` treats a clean return as a fatal "task exited
++    // unexpectedly". Per the #4292 convention a monitored task whose work has
++    // ended parks on a future that never completes and holds no CPU.
++    std::future::pending::<()>().await;
  }
-@@ -1109,11 +1138,12 @@ pub(crate) fn record_delegate_demand(
-     key: ContractKey,
- ) -> bool {
-     op_manager.ring.add_delegate_subscription(&key);
--    if crate::wasm_runtime::delegate_interest::record(
-+    if crate::wasm_runtime::delegate_interest::record_batched(
-         contract_id,
-         delegate_key.clone(),
-         key,
-         delegate_interest_release_closure(op_manager),
-+        Some(delegate_interest_batch_release_closure(op_manager)),
-         op_manager.node_identity,
-     ) {
-         true
-@@ -1172,7 +1202,7 @@ where
- /// would otherwise cost one permanently unreleasable refcount.
- ///
- /// Releases only for `(Subscribe, Subscribed)`, the same evidence
--/// `delegate_interest::record` gates on, so it can never decrement interest a
-+/// `delegate_interest::record_batched` gates on, so it can never decrement interest a
- /// different subscriber holds. Installs no subscription-registry hook: the
- /// delegate is not told it is subscribed, and nothing advertises a delivery
- /// path that will not be served.
-@@ -7185,7 +7215,7 @@ where
-         //
-         // Dropping the resume drops `contract_ops` with it, so
-         // `apply_resolved_contract_op` never runs and
--        // `delegate_interest::record` never runs. But a `Subscribed` outcome
-+        // `delegate_interest::record_batched` never runs. But a `Subscribed` outcome
-         // means `run_executor_subscribe` ALREADY called `add_local_client` —
-         // on the network path via `finalize_originator_subscribe`, or directly
-         // on the local-hit path. With no hold recorded, `release_delegate` and
-@@ -15940,6 +15970,91 @@ mod hol_4391_tests {
-         released("a single release after a refused repeat");
-     }
  
-+    /// #6745: `UnregisterDelegate` discharges every hold a delegat
+ #[cfg(test)]
+@@ -7387,6 +7403,111 @@ mod tests {
+ 
+         op_manager.ring.trigger_shutdown();
+     }
++
++    /// #6766: once every `OpManager` (and so every `new_transactions`
++    /// sender) is dropped, `garbage_cleanup_task` must neither spin nor
++    /// return. Before the fix `recv()` returned `None` on every poll and the
++    /// loop never broke, so the task spun at 100% CPU. Returning instead
++    /// would trip `BackgroundTaskMonitor::wait_for_any_exit`, which treats a
++    /// clean return as a fatal exit (#4292), so the task must park.
++    ///
++    /// Spinning is detected with a paused clock: tokio advances it only when
++    /// no task is runnable, so the long `sleep` below completes only if the
++    /// cleanup task has stopped polling. A spinning task keeps the runtime
++    /// busy forever, so the runtime runs on its own thread and this thread
++    /// fails the test when it does not finish within the real-time limit.
++    #[test]
++    fn garbage_cleanup_task_parks_without_spinning_when_op_manager_is_dropped() {
++        let (done_tx, done_rx) = std::sync::mpsc::channel::<Result<(), String>>();
++        let runner = std::thread::spawn(move || {
++            let rt = tokio::runtime::Builder::new_current_thread()
++                .enable_all()
++                .start_paused(true)
++                .build()
++                .expect("runtime");
++            let outcome = rt.block_on(async {
++                let dir = tempfile::tempdir().unwrap();
++                let config_args = crate::config::ConfigArgs {
++                    id: Some("gc-parks-on-drop".to_string()),
++                    mode: Some(crate::contract::OperationMode::Local),
++                    config_paths: crate::config::ConfigPathsArgs {
++                        config_dir: Some(dir.path().to_path_buf()),
++                        data_dir: Some(dir.path().to_path_buf()),
++                        log_dir: Some(dir.path().to_path_buf()),
++                    },
++                    ..Default::default()
++                };
++                let node_config =
++                    crate::node::NodeConfig::new(config_args.build().await.expect("Config"))
++                        .await
++                        .expect("NodeConfig");
++
++                let (_notification_rx, notification_tx) =
++                    crate::node::event_loop_notification_channel();
++                let (ops_ch_channel, _ch_channel, _wait_for_event) =
++                    crate::contract::contract_handler_channel();
++                let connection_manager = crate::ring::ConnectionManager::new(&node_config);
++                let (result_router_tx, _result_router_rx) = mpsc::channel(16);
++                let task_monitor =
++                    crate::node::background_task_monitor::BackgroundTaskMonitor::new();
++                {
++                    let op_manager = OpManager::new(
++                        notification_tx,
++                        ops_ch_channel,
++                        &node_config,
++                        crate::tracing::DynamicRegister::new(vec![]),
++                        connection_manager,
++                        result_router_tx,
++                        &task_monitor,
++                    )
++                    .expect("OpManager::new");
++                    // Exercise the receive arm once before the channel closes.
++                    op_manager
++                        .new_transactions
++                        .try_send(Transaction::new::<crate::operations::get::GetMsg>())
++                        .expect("q
 ```
 
-**File**: `crates/core/src/ring.rs` (modified, +13/-0)
+---
+
+### Incident Patch 2: `d50d9b26` (2026-12-10)
+**Commit Message**: fix(transport): bound bridge waiters, broadcast retries, and cleanup on disconnect (#6769) (#6771)
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +54/-32)
 ```diff
-@@ -4337,6 +4337,13 @@ impl Ring {
-             .configure_tier0_count_cap_for_test(cap, hold_existing);
-     }
+@@ -902,8 +902,9 @@ pub(in crate::node) struct P2pConnManager {
+     /// is open.
+     transport_has_quic: bool,
+     blocked_addresses: Option<HashSet<SocketAddr>>,
+-    /// Per-contract retry count for broadcasts that found no targets yet.
+-    broadcast_retries: HashMap<freenet_stdlib::prelude::ContractKey, u8>,
++    /// Per-contract retry count and timestamp for broadcasts that found no targets yet.
++    /// Bounded to `MAX_BROADCAST_STREAK_ENTRIES` and swept after `BROADCAST_RETRY_TTL`.
++    broadcast_retries: HashMap<freenet_stdlib::prelude::ContractKey, (u8, Instant)>,
+     /// Tracks how many consecutive broadcast cycles found zero targets per contract.
+     /// Used to suppress repetitive WARN logs after the first few failures.
+     /// Bounded to MAX_BROADCAST_STREAK_ENTRIES to prevent unbounded growth from
+@@ -2273,17 +2274,19 @@ impl P2pConnManager {
+                 ctx.sweep_ghost_ring_entries(&mut state, last_stats_log)
+                     .await;
  
-+    /// Test helper: this node's hosting manager, for tests in other modules
-+    /// that drive a path end to end and then read the hosting state.
-+    #[cfg(test)]
-+    pub(crate) fn hosting_manager_for_test(&self) -> &hosting::HostingManager {
-+        &self.hosting_manager
-+    }
-+
-     #[cfg(test)]
-     pub(crate) fn trigger_cost_eviction_for_test(&self, key: &ContractKey) -> usize {
-         let mut snap = hosting::ContractCostSnapshot {
-@@ -5625,6 +5632,12 @@ impl Ring {
-         self.hosting_manager.remove_delegate_subscription(contract)
-     }
- 
-+    /// Batch form of [`Self::remove_delegate_subscription`] (#6745).
-+    pub(crate) fn remove_delegate_subscriptions(&self, contracts: &[ContractKey]) {
-+        self.hosting_manager
-+            .remove_delegate_subscriptions(contracts)
-+    }
-+
-     /// Remove a client from all its subscriptions (used when client disconnects).
-     ///
-     /// Returns a [`ClientDisconnectResult`] with:
+-                // Periodic cleanup of pending_op_results: remove entries where the
+-                // receiver has been dropped (closed sender). This is a safety net for
+-                // transactions that complete without emitting TransactionCompleted/TimedOut
+-                // events, preventing unbounded HashMap growth.
++                // Periodic cleanup (every 60s): reap closed pending_op_results
++                // senders, idle reply_sources, orphaned client waiters, and
++                // expired broadcast_retries to prevent unbounded growth.
+                 const PENDING_OP_CLEANUP_INTERVAL: Duration = Duration::from_secs(60);
+                 if state.last_pending_op_cleanup.elapsed() > PENDING_OP_CLEANUP_INTERVAL {
++                    let cleanup_now = Instant::now();
+                     let before = state.pending_op_results.len();
+                     state
+                         .pending_op_results
+                         .retain(|_tx, sender| !sender.is_closed());
+-                    dispatch::sweep_reply_sources(&mut state, Instant::now());
++                    dispatch::sweep_reply_sources(&mut state, cleanup_now);
++                    dispatch::sweep_client_waiters(&mut state, cleanup_now);
++                    ctx.sweep_expired_broadcast_retries(cleanup_now);
+                     let removed = before - state.pending_op_results.len();
+                     if removed > 0 {
+                         for _ in 0..removed {
+@@ -2298,7 +2301,7 @@ impl P2pConnManager {
+                             "Cleaned up closed pending_op_results senders"
+                         );
+                     }
+-                    state.last_pending_op_cleanup = Instant::now();
++                    state.last_pending_op_cleanup = cleanup_now;
+                 }
+             } else if zombie_sweep_state.slice_due(Instant::now(), false) {
+                 ctx.sweep_zombie_transports(
+@@ -3507,7 +3510,7 @@ impl P2pConnManager {
+                             NodeEvent::TransactionTimedOut(tx) => {
+                                 // Clean up client subscription to prevent memory leak
+                                 // Clients are not notified - transactions simply expire silently
+-                                if let Some(clients) = state.tx_to_client.remove(&tx) {
++                                if let Some((clients, _)) = state.tx_to_client.pop(&tx) {
+                                     tracing::debug!(
+                                         tx = %tx,
+                                         client_count = clients.len(),
+@@ -3524,7 +3527,7 @@ impl P2pConnManager {
+                             }
+                             NodeEvent::TransactionCompleted(tx) => {
+                                 // Clean up client subscription after successful completion
+-                                state.tx_to_client.remove(&tx);
++                                state.tx_to_client.pop(&tx);
+                                 // Clean up executor callback sender
+                                 if state.pending_op_results.remove(&tx).is_some() {
+                                     crate::config::GlobalTestMetrics::record_pending_op_remove();
+@@ -3609,24 +3612,15 @@ impl P2pConnManager {
+                                             phase = "response",
+                                             "Sent standalone subscribe response to client"
+                                         );
+-                                        if let Some(clients) = state.tx_to_client.remove(&tx) {
++                                        if let Some((clients, _)) = state.tx_to_client.pop(&tx) {
+                                             tracing::trace!(
+                                                 tx = %tx,
+                                                 client_count = clients.len(),
+                                                 "Removed waiting clients for completed transaction"
+                                             );
+-                             
 ```
 
-**File**: `crates/core/src/ring/hosting.rs` (modified, +314/-22)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/broadcast.rs` (modified, +232/-6)
 ```diff
-@@ -838,7 +838,8 @@ pub struct SubscribedContractSnapshot {
- /// `ClientId`, because only it is removed by a client disconnect. The delegate
- /// half is a count, not a set of keys: it is written only by
- /// [`HostingManager::add_delegate_subscription`] and
--/// [`HostingManager::remove_delegate_subscription`], which the delegate
-+/// [`HostingManager::remove_delegate_subscription`] (or its batch form
-+/// `remove_delegate_subscriptions`), which the delegate
- /// interest hold calls when it is recorded and when it is released
- /// (`contract::record_delegate_demand`), so the count always equals the number
- /// of holds this node has outstanding for the contract.
-@@ -2683,7 +2684,9 @@ impl HostingManager {
-     ///
-     /// Called only by `contract::record_delegate_demand`, paired one-for-one
-     /// with the delegate interest hold it records; the hold's release calls
--    /// [`Self::remove_delegate_subscription`]. Not idempotent, deliberately: it
-+    /// [`Self::remove_delegate_subscription`], or
-+    /// [`Self::remove_delegate_subscriptions`] when `UnregisterDelegate`
-+    /// discharges a delegate's holds together. Not idempotent, deliberately: it
-     /// counts holds, and a node holds at most one per `(contract, delegate)`.
-     pub(crate) fn add_delegate_subscription(&self, contract: &ContractKey) {
-         let delegates = {
-@@ -2703,28 +2706,82 @@ impl HostingManager {
-     /// [`Self::add_delegate_subscription`]. Saturates at zero, so a release
-     /// that finds nothing (an eviction teardown already cleared the entry) is a
-     /// no-op.
-+    ///
-+    /// A caller releasing several contracts in a row (`UnregisterDelegate`, up
-+    /// to `MAX_CONTRACT_SUBSCRIPTIONS_PER_DELEGATE`) must not loop over this
-+    /// method: use [`Self::remove_delegate_subscriptions`], which holds the
-+    /// Tier-0 ceiling once for the whole batch (#6745).
-     pub(crate) fn remove_delegate_subscription(&self, contract: &ContractKey) {
--        let became_empty = match self.client_subscriptions.get_mut(contract.id()) {
--            Some(mut entry) => {
--                entry.delegates = entry.delegates.saturating_sub(1);
--                entry.is_empty()
-+        // One contract is a batch of one: it drops at most one contract into
-+        // Tier 0, so the `> 1` threshold in the batch path never raises
-+        // `tier0_count_cap` for it. Sharing one body keeps the two from drifting.
-+        self.remove_delegate_subscriptions(std::slice::from_ref(contract));
+@@ -212,10 +212,106 @@ impl P2pConnManager {
+     /// Base delay between broadcast retries (scaled by attempt number for linear backoff).
+     const BROADCAST_RETRY_BASE_DELAY: Duration = Duration::from_secs(1);
+ 
+-    /// Maximum entries in the no-target streak tracker. Prevents unbounded growth
+-    /// from network-influenced contract keys.
++    /// Maximum entries in the no-target streak tracker and `broadcast_retries`.
++    /// Prevents unbounded growth from network-influenced contract keys.
+     const MAX_BROADCAST_STREAK_ENTRIES: usize = 256;
+ 
++    /// TTL after which a stale `broadcast_retries` entry (e.g. from a failed
++    /// detached retry notification) is expired and reclaimed. Well past the
++    /// 1s + 2s + 3s = 6s retry sequence.
++    const BROADCAST_RETRY_TTL: Duration = Duration::from_secs(60);
++
++    /// Sweep expired entries from `broadcast_retries`.
++    pub(super) fn sweep_expired_broadcast_retries(&mut self, now: Instant) {
++        Self::sweep_expired_broadcast_retries_map(&mut self.broadcast_retries, now);
 +    }
 +
-+    /// Release a batch of delegate subscriptions, each registered by
-+    /// [`Self::add_delegate_subscription`], as ONE hosting event (#6745).
-+    ///
-+    /// Does what releasing each contract singly would, except that the Tier-0
-+    /// count ceiling is held once for the whole batch when more than one hosted
-+    /// contract became unsubscribed, the same as
-+    /// `remove_client_from_all_subscriptions` and
-+    /// `expire_stale_downstream_subscribers`. Without the hold, an
-+    /// `UnregisterDelegate` on a node at its Tier-0 bound drops every contract
-+    /// the delegate held into Tier 0 together and the next sweep sheds the
-+    /// excess unpaced (the cliff #6737's batch hold prevents).
-+    ///
-+    /// `hosting_cache.write()` is held from the first release to the hold, so
-+    /// no concurrent writer can shed the newly unsubscribed excess before the
-+    /// ceiling is raised. Lock order is `hosting_cache` -> `client_subscriptions`
-+    /// / `downstream_subscribers`, as in the other batch paths.
-+    pub(crate) fn remove_delegate_subscriptions(&self, contracts: &[ContractKey]) {
-+        if contracts.is_empty()
-+            || !contracts.iter().any(|c| {
-+                self.client_subscriptions
-+                    .get(c.id())
-+                    .is_some_and(|e| e.delegates > 0)
-+            })
-+        {
++    fn sweep_expired_broadcast_retries_map(
++        retries: &mut HashMap<freenet_stdlib::prelude::ContractKey, (u8, Instant)>,
++        now: Instant,
++    ) {
++        retries.retain(|_, (_, last_retry_at)| {
++            now.saturating_duration_since(*last_retry_at) < Self::BROADCAST_RETRY_TTL
++        });
++    }
++
++    /// Enforce `MAX_BROADCAST_STREAK_ENTRIES` on `broadcast_retries` before
++    /// inserting a new key: sweep expired entries first, then deterministically
++    /// evict the oldest timestamp (tie-broken by contract ID bytes).
++    fn bound_broadcast_retries_map(
++        retries: &mut HashMap<freenet_stdlib::prelude::ContractKey, (u8, Instant)>,
++        incoming: &freenet_stdlib::prelude::ContractKey,
++        now: Instant,
++    ) {
++        static BROADCAST_RETRY_EVICTIONS: std::sync::atomic::AtomicU64 =
++            std::sync::atomic::AtomicU64::new(0);
++        if retries.contains_key(incoming) || retries.len() < Self::MAX_BROADCAST_STREAK_ENTRIES {
 +            return;
 +        }
-+        let mut to_persist = Vec::new();
-+        {
-+            let mut cache = self.hosting_cache.write();
-+            let mut hosted_newly_unsubscribed = 0usize;
-+            for contract in contracts {
-+                let became_empty = match self.client_subscriptions.get_mut(contract.id()) {
-+                    Some(mut entry) if entry.delegates > 0 => {
-+                        entry.delegates -= 1;
-+                        entry.is_empty()
-+                    }
-+                    Some(_) | None => continue,
-+                };
-+                if became_empty {
-+                    self.client_subscriptions
-+                        .remove_if(contract.id(), |_, subscribers| subscribers.is_empty());
++        Self::sweep_expired_broadcast_retries_map(retries, now);
++        if retries.len() >= Self::MAX_BROADCAST_STREAK_ENTRIES {
++            if let Some(evict_key) = retries
++                .iter()
++                .min_by(|(ka, (_, ta)), (kb, (_, tb))| {
++                    ta.cmp(tb)
++                        .then_with(|| ka.id().as_bytes().cmp(kb.id().as_bytes()))
++                })
++                .map(|(k, _)| *k)
++            {
++                retries.remove(&evict_key);
++                let total = BROADCAST_RETRY_EVICTIONS
++                    .fetch_add(1, std::sync::atomic::Ordering::Relaxed)
++                    + 1;
++                if total == 1 || total.is_power_of_two() {
++                    tracing::info!(
++                        evictions_at_cap = total,
++                        cap = Self::MAX_BROADCAST_STREAK_ENTRIES,
++                        "broadcast_retries hit contract cap; evicted oldest entry"
++                    );
 +                }
-+                debug!(
-+                    contract = %contract,
-+                    became_empty,
-+                    "remove_delegate_subscriptions: released"
-+                );
-+                if became_empty && !self.contract_in_use(contract) && cache.contains(contract) {
-+                    hosted_newly_unsubscribed += 1;
-+                    let 
-```
-
-**File**: `crates/core/src/wasm_runtime/delegate_interest.rs` (modified, +344/-62)
-```diff
-@@ -50,8 +50,10 @@
- //!   would release the wrong node's interest under the in-process multi-node
- //!   test harness, where these globals are already shared (#4824).
- //!
--//! The closure captures a `Weak<OpManager>`, so a hold never keeps a shut-down
--//! node's `OpManager` alive; a hold that cannot upgrade has nothing left to
-+//! The closure captures `Weak<InterestManager>` and `Weak<Ring>` directly
-+//! (both `Arc`-shared across `OpManager::clone()`), so a hold never keeps a
-+//! shut-down node alive and cannot be invalidated by a dropped transient
-+//! `Arc<OpManager>` wrapper; a hold that cannot upgrade has nothing left to
- //! release and is simply dropped.
- //!
- //! # What is recorded, and what deliberately is not
-@@ -81,9 +83,20 @@ use freenet_stdlib::prelude::{ContractInstanceId, ContractKey, DelegateKey};
- /// needs no `crate::ring` or `crate::node` dependency.
- pub type InterestRelease = Arc<dyn Fn(&ContractKey) + Send + Sync>;
- 
-+/// Releases SEVERAL holds of one node as a single hosting event (#6745): the
-+/// same two halves as [`InterestRelease`] for every key, but the hosting side
-+/// treats them as a batch (one Tier-0 ceiling hold for the whole set, not one
-+/// per contract). Used by [`release_delegate`], which discharges up to
-+/// `MAX_CONTRACT_SUBSCRIPTIONS_PER_DELEGATE` holds in a row; see
-+/// `contract::delegate_interest_batch_release_closure`.
-+pub type InterestBatchRelease = Arc<dyn Fn(&[ContractKey]) + Send + Sync>;
-+
- struct Hold {
-     key: ContractKey,
-     release: InterestRelease,
-+    /// Batch form of `release`, if the recorder supplied one. A hold without
-+    /// it is discharged one at a time.
-+    batch_release: Option<InterestBatchRelease>,
- }
- 
- /// In-process identity of the node that took a hold (#5542 findings M3/F4 and
-@@ -125,46 +138,90 @@ pub(crate) type NodeIdentity = usize;
- /// exactly the door it closed. Putting the node in the VALUE keeps every
- /// pair-keyed lookup total: remove the pair and every node's hold for it is
- /// discharged.
--static DELEGATE_INTEREST_HOLDS: std::sync::LazyLock<
--    DashMap<(ContractInstanceId, DelegateKey), std::collections::HashMap<NodeIdentity, Hold>>,
--> = std::sync::LazyLock::new(crate::util::compact_dashmap);
-+type HoldMap =
-+    DashMap<(ContractInstanceId, DelegateKey), std::collections::HashMap<NodeIdentity, Hold>>;
-+
-+static DELEGATE_INTEREST_HOLDS: std::sync::LazyLock<HoldMap> =
-+    std::sync::LazyLock::new(crate::util::compact_dashmap);
-+
-+fn record_batched_in(
-+    holds_map: &HoldMap,
-+    contract: ContractInstanceId,
-+    delegate: DelegateKey,
-+    key: ContractKey,
-+    release: InterestRelease,
-+    batch_release: Option<InterestBatchRelease>,
-+    node: NodeIdentity,
-+) -> bool {
-+    let mut holds = holds_map.entry((contract, delegate)).or_default();
-+    match holds.entry(node) {
-+        std::collections::hash_map::Entry::Occupied(_) => false,
-+        std::collections::hash_map::Entry::Vacant(slot) => {
-+            slot.insert(Hold {
-+                key,
-+                release,
-+                batch_release,
-+            });
-+            true
++            }
 +        }
 +    }
-+}
++
++    /// Returns `true` when an `is_retry` event arrives for a contract that was
++    /// already evicted under cap saturation or whose retry entry has expired
++    /// past `BROADCAST_RETRY_TTL`. Treating it as exhausted prevents an infinite
++    /// ~1 Hz retry loop under `>= MAX_BROADCAST_STREAK_ENTRIES + 1` saturation.
++    fn should_abort_stale_or_evicted_retry(
++        retries: &HashMap<freenet_stdlib::prelude::ContractKey, (u8, Instant)>,
++        key: &freenet_stdlib::prelude::ContractKey,
++        is_retry: bool,
++        now: Instant,
++    ) -> bool {
++        if !is_retry {
++            return false;
++        }
++        retries
++            .get(key)
++            .is_none_or(|(_, ts)| now.saturating_duration_since(*ts) >= Self::BROADCAST_RETRY_TTL)
++    }
++
++    /// Advance a per-contract retry counter if it has not reached
++    /// `MAX_BROADCAST_RETRIES`, resetting stale counters older than
++    /// `BROADCAST_RETRY_TTL`. Returns `Some(attempt)` to schedule, or `None`
++    /// when retries are exhausted.
++    fn advance_broadcast_retry_entry(
++        retry_count: &mut u8,
++        last_retry_at: &mut Instant,
++        now: Instant,
++    ) -> Option<u8> {
++        if now.saturating_duration_since(*last_retry_at) >= Self::BROADCAST_RETRY_TTL {
++            *retry_count = 0;
++        }
++        *last_retry_at = now;
++        if *retry_count < Self::MAX_BROADCAST_RETRIES {
++            *retry_count += 1;
++            Some(*retry_count)
++        } else {
++            None
++        }
++    }
++
+     /// Notify interested network peers about a state change.
+     ///
+     /// Echo-back is prevented by summary comparison: we skip peers whose cached
+@@ -425,10 +521,25 @@ impl P2pConnManager {
+                 );
+             }
  
- /// Record that one local-interest refcount was taken for
--/// `(contract, delegate)`, and how to give it back.
-+/// `(contract, delegate)`, and how to give it back, with an optional batch
-+/// form (`batch_release`) so [`release_delegate`] can release all of a node's
-+/// holds for one delegate as a single hosting event (#6745).
- ///
- /// Idempotent per (pair, node): recording twice for the SAME node keeps ONE
- /// obligation, matching that caller's own guarantee that it increments at most
- /// once per pair (the `already_subscribed` gate plus the in-round
- /// de-duplication). A DIFFERENT node recording the same pair gets its own
--/// obligation, because it took its own refcount on its own `InterestManager` —
--/// collapsing the two is how the second one leaked. If that
--/// guarantee were ever broken, holding one obligation for two increments leaks
--/// — which is the safe direction, since the alternative is releasing interest
--/// that was never taken.
-+/// obligation, because it took its own refcount on its own `InterestManager`:
-+/// collapsing the two is how the second one leaked. If that guarantee were ever
-+/// broken, holding one obligation for two increments leaks, which is the safe
-+/// direction, since the alternative is releasing interest that was never taken.
- ///
- /// Returns `true` if this call recorded a NEW obligation, `false` if this node
- /// already held one for the pair. Since #5493 a `false` is reachable: the
- /// boot-time restore (`contract::delegate_restore`) takes and records a
- /// refcount off-loop, and a live re-subscribe from the delegate can take its
- /// own in the same window. A caller that sees `false` holds a refcount no hold
- /// accounts for and must give it back, or it leaks.
-+///
-+/// `batch_release` (when `Some`) must do exactly what `release` does for each
-+/// key, and all `batch_release` c
+-            let retry_count = self.broadcast_retries.entry(key).or_insert(0);
+-            if *retry_count < Self::MAX_BROADCAST_RETRIES 
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/dispatch.rs` (modified, +292/-44)
+```diff
+@@ -87,7 +87,7 @@ impl P2pConnManager {
+                     peer = %peer_id,
+                     "PrioritySelect: executor_listener READY"
+                 );
+-                Ok(self.handle_executor_transaction(id, state))
++                Ok(self.handle_executor_transaction(id))
+             }
+         }
+     }
+@@ -388,56 +388,149 @@ impl P2pConnManager {
+         }) else {
+             return EventResult::Continue;
+         };
+-        match transaction {
+-            WaitingTransaction::Transaction(tx) => {
+-                tracing::debug!(%tx, %client_id, "Subscribing client to transaction results");
+-                let entry = state.tx_to_client.entry(tx).or_default();
+-                let inserted = entry.insert(client_id);
+-                tracing::debug!(
+-                    "tx_to_client: tx={} client={} inserted={} total_waiting_clients={}",
+-                    tx,
+-                    client_id,
+-                    inserted,
+-                    entry.len()
+-                );
+-            }
+-            WaitingTransaction::Subscription { contract_key } => {
+-                tracing::debug!(%client_id, %contract_key, "Client waiting for subscription");
+-                if let Some(clients) =
+-                    state
+-                        .client_waiting_transaction
+-                        .iter_mut()
+-                        .find_map(|(tx, clients)| {
+-                            if let WaitingTransaction::Subscription { contract_key: key } = tx {
+-                                return (key == &contract_key).then_some(clients);
++        record_client_transaction_subscription(state, client_id, transaction, Instant::now());
++        EventResult::Continue
++    }
++
++    fn handle_executor_transaction(&self, id: Result<Transaction, anyhow::Error>) -> EventResult {
++        if let Err(err) = id {
++            tracing::error!("Error while receiving transaction from executor: {:?}", err);
++        }
++        EventResult::Continue
++    }
++}
++
++pub(super) fn record_client_transaction_subscription(
++    state: &mut EventListenerState,
++    client_id: ClientId,
++    transaction: WaitingTransaction,
++    now: Instant,
++) {
++    static TX_TO_CLIENT_EVICTIONS: std::sync::atomic::AtomicU64 =
++        std::sync::atomic::AtomicU64::new(0);
++    static CLIENT_WAITING_CONTRACT_EVICTIONS: std::sync::atomic::AtomicU64 =
++        std::sync::atomic::AtomicU64::new(0);
++    static CLIENT_WAITING_PER_CONTRACT_EVICTIONS: std::sync::atomic::AtomicU64 =
++        std::sync::atomic::AtomicU64::new(0);
++
++    match transaction {
++        WaitingTransaction::Transaction(tx) => {
++            tracing::debug!(%tx, %client_id, "Subscribing client to transaction results");
++            let (inserted, total_waiting) =
++                if let Some((clients, _)) = state.tx_to_client.get_mut(&tx) {
++                    let inserted = clients.insert(client_id);
++                    (inserted, clients.len())
++                } else {
++                    if let Some((evicted_tx, _)) = state
++                        .tx_to_client
++                        .push(tx, (HashSet::from_iter([client_id]), now))
++                    {
++                        if evicted_tx != tx {
++                            let total = TX_TO_CLIENT_EVICTIONS
++                                .fetch_add(1, std::sync::atomic::Ordering::Relaxed)
++                                + 1;
++                            if total == 1 || total.is_power_of_two() {
++                                tracing::info!(
++                                    evictions_at_cap = total,
++                                    cap = MAX_CLIENT_WAITER_ENTRIES,
++                                    "tx_to_client hit capacity; evicted LRU transaction"
++                                );
+                             }
+-                            None
+-                        })
++                        }
++                    }
++                    (true, 1)
++                };
++            tracing::debug!(
++                "tx_to_client: tx={} client={} inserted={} total_waiting_clients={}",
++                tx,
++                client_id,
++                inserted,
++                total_waiting
++            );
++        }
++        WaitingTransaction::Subscription { contract_key } => {
++            tracing::debug!(%client_id, %contract_key, "Client waiting for subscription");
++            if let Some(clients) = state.client_waiting_transaction.get_mut(&contract_key) {
++                if !clients.contains_key(&client_id)
++                    && clients.len() >= MAX_WAITING_CLIENTS_PER_CONTRACT
+                 {
+-                    clients.insert(client_id);
+-                } else {
+-                    state.client_waiting_transaction.push((
+-                        WaitingTransaction::Subscription { contract_key },
+-                        HashSet::from_iter([client_id]),
+-                    ));
++                    clients.retain(|_, ts| now.saturating_duration_since(*ts) < REP
+```
+
+**File**: `crates/core/src/node/op_state_manager.rs` (modified, +1/-1)
+```diff
+@@ -2262,7 +2262,7 @@ impl OpManager {
+     ///
+     /// The `p2p_protoc::handle_notification_message` branch for
+     /// `TransactionCompleted` (lines 2030–2036) also calls
+-    /// `state.tx_to_client.remove(&tx)`. For per-attempt txs this
++    /// `state.tx_to_client.pop(&tx)`. For per-attempt txs this
+     /// is a tolerated no-op: `tx_to_client` is only populated on
+     /// client-visible txs via `ch_outbound.waiting_for_subscription_result`
+     /// / `waiting_for_transaction_result`. If a future change starts
+```
+
+**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +79/-13)
+```diff
+@@ -1980,11 +1980,6 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+     // disconnects feed synthetic retries and never back the first-hop fallback.
+     let mut saw_downstream_rejected = false;
+ 
+-    // Snapshot the estimator so the driver works on a stable read; the
+-    // `record_forward_outcome`-equivalent below writes back via the
+-    // RwLock, matching legacy semantics at connect.rs:1545.
+-    let estimator = op_manager.connect_forward_estimator.read().clone();
+-
+     let initial_pre_budget = (state.request.ttl, state.request.uphill_budget);
+     // Initial Request handling. Admission RAII guard scope is held only
+     // across the decision (handle_request + initial outbound emits) so
+@@ -2029,7 +2024,11 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+             .recent_relay_connect_requests
+             .record(incoming_tx, op_manager.ring.time_source.now());
+ 
++        // Snapshot the estimator inside this synchronous block so the cloned
++        // IsotonicEstimator is dropped BEFORE any `.await` instead of being
++        // pinned inside the async future for the full 60s OPERATION_TTL loop.
+         let env = make_env(op_manager);
++        let estimator = op_manager.connect_forward_estimator.read().clone();
+         let now = Instant::now();
+         state.handle_request(&env, &recency, &mut forward_attempts, &estimator, now)
+     };
+@@ -2332,11 +2331,12 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+                 state.record_downstream_rejected();
+ 
+                 let now = Instant::now();
+-                let env = make_env(op_manager);
+-                let estimator = op_manager.connect_forward_estimator.read().clone();
+                 let retry_pre_budget = (state.request.ttl, state.request.uphill_budget);
+-                let retry =
+-                    state.handle_request(&env, &recency, &mut forward_attempts, &estimator, now);
++                let retry = {
++                    let env = make_env(op_manager);
++                    let estimator = op_manager.connect_forward_estimator.read().clone();
++                    state.handle_request(&env, &recency, &mut forward_attempts, &estimator, now)
++                };
+ 
+                 let retry_forwarded = retry.forward.is_some();
+                 let retry_accepted = retry.accept.is_some();
+@@ -2440,6 +2440,7 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+                         && initial_ttl >= 2
+                         && initial_uphill_budget >= MIN_REJECTED_FALLBACK_UPHILL_BUDGET
+                         && initial_visited_bits <= MAX_REJECTED_FALLBACK_VISITED_BITS;
++                    let env = make_env(op_manager);
+                     if let Some(accept) = state.accept_rejected_joiner(&env, rejected_backed) {
+                         tracing::info!(
+                             tx = %incoming_tx,
+@@ -2673,11 +2674,12 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+                 state.response_forwarded = false;
+                 state.record_connect_failed();
+ 
+-                let env = make_env(op_manager);
+-                let estimator = op_manager.connect_forward_estimator.read().clone();
+                 let retry_pre_budget = (state.request.ttl, state.request.uphill_budget);
+-                let retry =
+-                    state.handle_request(&env, &recency, &mut forward_attempts, &estimator, now);
++                let retry = {
++                    let env = make_env(op_manager);
++                    let estimator = op_manager.connect_forward_estimator.read().clone();
++                    state.handle_request(&env, &recency, &mut forward_attempts, &estimator, now)
++                };
+ 
+                 let retry_forwarded = retry.forward.is_some();
+                 let retry_accepted = retry.accept.is_some();
+@@ -11324,4 +11326,68 @@ mod driver_timing_tests {
+             "ttl=1 must be refused by initial_ttl >= 2 even when max_ttl=1, got {msg:?}"
+         );
+     }
++
++    #[test]
++    fn drive_relay_connect_drops_estimator_clone_before_await() {
++        // Pin that every `connect_forward_estimator.read().clone()` inside
++        // `drive_relay_connect_with_env` is scoped inside a synchronous block
++        // whose ACTUAL enclosing lexical block (tracked by balanced brace depth,
++        // skipping comments and literals) ends before any `.await`.
++        fn slice_to_enclosing_block_end(after: &str) -> &str {
++            let mut depth: i32 = 0;
++            for (idx, ch) in after.char_indices() {
++                match ch {
++                    '{' => depth += 1,
++                    '}' => {
++                        if depth == 0 {
++                            return &after[..idx];
++                        }
++                        depth -= 1;
++                    }
++                    _ => {}
++                }
++            }
++            panic!("unbalanced b
+```
+
+**File**: `crates/core/src/ring/live_tx.rs` (modified, +47/-3)
+```diff
+@@ -254,10 +254,24 @@ impl LiveTransactionTracker {
+         // orphan window, errs toward over-counting — the safe direction for a
+         // concurrency throttle (#4348 review).
+         if let Some((_, txs)) = self.tx_per_peer.remove(&peer_addr) {
+-            for tx in &txs {
+-                self.peer_for_tx.remove(tx);
++            // Only remove and return transactions whose reverse index still
++            // points to this peer. If `tx` was rebound to another peer before
++            // `peer_addr` disconnected:
++            // (1) blindly removing `tx` from `peer_for_tx` would strand `tx` in
++            //     `tx_per_peer[new_peer]` until that peer disconnects; and
++            // (2) returning `tx` to callers would make `orphan_transaction`
++            //     prematurely tear down the driver waiting on `new_peer`.
++            let mut owned = Vec::with_capacity(txs.len());
++            for tx in txs {
++                if self
++                    .peer_for_tx
++                    .remove_if(&tx, |_, addr| *addr == peer_addr)
++                    .is_some()
++                {
++                    owned.push(tx);
++                }
+             }
+-            txs
++            owned
+         } else {
+             Vec::new()
+         }
+@@ -570,6 +584,36 @@ mod tests {
+         assert!(tracker.has_live_connection(addr2));
+     }
+ 
++    #[test]
++    fn prune_old_peer_after_rebind_preserves_new_peer_reverse_index() {
++        let tracker = LiveTransactionTracker::new();
++        let addr1: SocketAddr = "127.0.0.1:9003".parse().unwrap();
++        let addr2: SocketAddr = "127.0.0.1:9004".parse().unwrap();
++        let rebound_tx = Transaction::new::<GetMsg>();
++        let owned_tx = Transaction::new::<GetMsg>();
++
++        tracker.add_transaction(addr1, rebound_tx);
++        tracker.add_transaction(addr1, owned_tx);
++        // Rebind rebound_tx to addr2 (e.g. retry on alternate route).
++        tracker.add_transaction(addr2, rebound_tx);
++
++        // Old peer disconnects while rebound_tx is still live on addr2:
++        // only owned_tx is returned as orphaned; rebound_tx stays live on addr2.
++        let pruned = tracker.prune_transactions_from_peer(addr1);
++        assert_eq!(pruned, vec![owned_tx]);
++        assert!(!tracker.has_live_connection(addr1));
++        assert!(tracker.has_live_connection(addr2));
++
++        // Now rebound_tx finishes: addr2's reverse index must still exist so tx is
++        // removed from tx_per_peer[addr2] rather than leaking until addr2 drops.
++        tracker.remove_finished_transaction(rebound_tx);
++        assert!(
++            !tracker.has_live_connection(addr2),
++            "rebound peer must be cleaned up when tx finishes after old peer pruned"
++        );
++        assert_eq!(tracker.active_transaction_count(), 0);
++    }
++
+     #[test]
+     fn tx_start_times_first_sighting_wins_and_survives_remove_finished() {
+         let tracker = LiveTransactionTracker::new();
+```
+
+**File**: `crates/core/src/transport/connection_handler.rs` (modified, +130/-20)
+```diff
+@@ -2234,25 +2234,47 @@ struct UdpPacketsListener<S = UdpSocket, T: TimeSource = RealTime> {
+     upgrade_site: super::quic::upgrade::driver::UpgradeSite,
+ }
+ 
+-type OngoingConnectionResult<S, T> = Option<
+-    Result<
+-        Result<
+-            (
+-                RemoteConnection<S, T>,
+-                InboundRemoteConnection,
+-                NatAttemptOrigin,
+-            ),
+-            (
+-                TransportError,
+-                SocketAddr,
+-                Arc<NatAttemptObservation>,
+-                NatAttemptOrigin,
+-            ),
+-        >,
+-        tokio::task::JoinError,
+-    >,
++type NatTaskOutput<S, T> = Result<
++    (
++        RemoteConnection<S, T>,
++        InboundRemoteConnection,
++        NatAttemptOrigin,
++    ),
++    (
++        TransportError,
++        SocketAddr,
++        Arc<NatAttemptObservation>,
++        NatAttemptOrigin,
++    ),
+ >;
+ 
++/// A NAT traversal task, tagged with its `remote_addr` so a `JoinError`
++/// (panic or cancellation) can clean up `ConnectionState::NatTraversal`
++/// immediately without relying on `cleanup_expired` (which would race normal
++/// completion when `traverse_nat` drops `next_inbound`).
++type NatTraversalTask<S, T> = BoxFuture<
++    'static,
++    (
++        SocketAddr,
++        Result<NatTaskOutput<S, T>, tokio::task::JoinError>,
++    ),
++>;
++
++type OngoingConnectionResult<S, T> = Option<(
++    SocketAddr,
++    Result<NatTaskOutput<S, T>, tokio::task::JoinError>,
++)>;
++
++fn tag_nat_task<S: 'static, T: TimeSource>(
++    task: tokio::task::JoinHandle<NatTaskOutput<S, T>>,
++    remote_addr: SocketAddr,
++) -> NatTraversalTask<S, T>
++where
++    NatTaskOutput<S, T>: Send,
++{
++    task.map(move |res| (remote_addr, res)).boxed()
++}
++
+ /// What a gateway handshake task returns.
+ type GwTaskOutput<S, T> =
+     Result<(RemoteConnection<S, T>, InboundRemoteConnection), (TransportError, SocketAddr)>;
+@@ -3372,6 +3394,30 @@ impl<S, T: TimeSource> ConnectionStateManager<S, T> {
+         None
+     }
+ 
++    /// Handle a `JoinError` (panic or cancellation) from a spawned NAT traversal
++    /// task: remove `ConnectionState::NatTraversal` for `remote_addr` and notify
++    /// the waiting caller immediately so the address is never stranded.
++    fn handle_nat_task_join_error(&mut self, remote_addr: &SocketAddr, is_cancelled: bool) {
++        let cause = if is_cancelled {
++            "connection task cancelled"
++        } else {
++            "connection task panicked"
++        };
++        if let Some(result_sender) = self.fail_nat_traversal(remote_addr) {
++            if result_sender
++                .send(Err(TransportError::ConnectionEstablishmentFailure {
++                    cause: cause.into(),
++                }))
++                .is_err()
++            {
++                tracing::debug!(
++                    peer_addr = %remote_addr,
++                    "NAT traversal caller already dropped before JoinError notification"
++                );
++            }
++        }
++    }
++
+     /// Mark connection as closed. Only established connections enter the grace period.
+     #[allow(
+         clippy::collapsible_match,
+@@ -4308,7 +4354,7 @@ impl<S: Socket, T: TimeSource> UdpPacketsListener<S, T> {
+                 },
+                 // Handle completed NAT traversal handshakes
+                 connection_handshake = connection_tasks.next(), if !connection_tasks.is_empty() => {
+-                    let Some(res): OngoingConnectionResult<S, T> = connection_handshake else {
++                    let Some((remote_addr, res)): OngoingConnectionResult<S, T> = connection_handshake else {
+                         unreachable!("connection_tasks.next() should only return None if empty, which is guarded");
+                     };
+                     // Issue #2725: Handle JoinError properly - tasks can be cancelled during
+@@ -4317,18 +4363,23 @@ impl<S: Socket, T: TimeSource> UdpPacketsListener<S, T> {
+                     let task_result = match res {
+                         Ok(inner) => inner,
+                         Err(join_error) => {
+-                            if join_error.is_cancelled() {
++                            let cancelled = join_error.is_cancelled();
++                            if cancelled {
+                                 tracing::debug!(
++                                    peer_addr = %remote_addr,
+                                     direction = "outbound",
+                                     "Connection task was cancelled"
+                                 );
+                             } else {
+                                 // Task panicked - log but don't propagate to avoid crashing handler
+                                 tracing::error!(
++                                    peer_addr = %remote_addr,
+                                     direction = "outbound",
+                                     "Connection task panicked: {join_error}"
+                                 );
+                             }
++                            s
+```
+
+---
+
+### Incident Patch 3: `bc6113fd` (2026-12-11)
+**Commit Message**: fix(install): name the actual install dir in the PATH instructions (#6798)
+
+**File**: `scripts/install.sh` (modified, +53/-13)
+```diff
+@@ -565,29 +565,69 @@ print_path_instructions() {
+     shell=${shell%/}
+     shell=${shell##*/}
+ 
++    # The line to add to a POSIX shell's config, and the argument for fish.
++    # The default dir keeps the portable $HOME form; any other dir is named
++    # as is, quoted when it holds characters a shell would split or expand.
++    # `append` is 1 when the dir needs no quoting, so the line can be shown
++    # inside a single-quoted `echo '...' >> ~/.bashrc` one-liner; a quoted
++    # dir would nest quotes there, so the line to add is shown instead.
++    append=1
++    if [ -n "${HOME:-}" ] && [ "$dir" = "$HOME/.local/bin" ]; then
++        # Literal text for the user to paste; must not expand here.
++        # shellcheck disable=SC2016
++        rc_line='export PATH="$HOME/.local/bin:$PATH"'
++        # shellcheck disable=SC2088
++        fish_dir='~/.local/bin'
++    else
++        word=$(shell_word "$dir")
++        case "$word" in
++            "'"*)
++                rc_line="export PATH=$word:\"\$PATH\""
++                append=0
++                ;;
++            *)
++                rc_line="export PATH=\"$word:\$PATH\""
++                ;;
++        esac
++        # fish reads \\ and \' as escapes inside single quotes, so it gets
++        # its own quoting rather than the POSIX '\'' form.
++        case "$dir" in
++            *[!A-Za-z0-9_./+-]*)
++                fish_dir="'$(printf '%s' "$dir" | sed -e 's/\\/\\\\/g' -e "s/'/\\\\'/g")'"
++                ;;
++            *)
++                fish_dir=$dir
++                ;;
++        esac
++    fi
++
+     warn "$dir is not in your PATH"
+     echo ""
+-    echo "Add it to your PATH by adding this line to your shell configuration:"
+-    echo ""
+ 
+     case "$shell" in
+-        bash)
+-            echo "  echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.bashrc"
+-            echo ""
+-            echo "Then reload your shell:"
+-            echo "  source ~/.bashrc"
+-            ;;
+-        zsh)
+-            echo "  echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.zshrc"
++        bash|zsh)
++            if [ "$append" = "1" ]; then
++                echo "Add it to your PATH by running:"
++                echo ""
++                printf "  echo '%s' >> ~/.%src\n" "$rc_line" "$shell"
++            else
++                printf 'Add it to your PATH by adding this line to ~/.%src:\n' "$shell"
++                echo ""
++                printf '  %s\n' "$rc_line"
++            fi
+             echo ""
+             echo "Then reload your shell:"
+-            echo "  source ~/.zshrc"
++            printf '  source ~/.%src\n' "$shell"
+             ;;
+         fish)
+-            echo "  fish_add_path ~/.local/bin"
++            echo "Add it to your PATH by running:"
++            echo ""
++            printf '  fish_add_path %s\n' "$fish_dir"
+             ;;
+         *)
+-            echo "  export PATH=\"\$HOME/.local/bin:\$PATH\""
++            echo "Add it to your PATH by adding this line to your shell configuration:"
++            echo ""
++            printf '  %s\n' "$rc_line"
+             echo ""
+             echo "Add this line to your shell's configuration file."
+             ;;
+```
+
+**File**: `scripts/test-install-sh.sh` (modified, +105/-0)
+```diff
+@@ -752,6 +752,111 @@ case "$empty_shell_out" in
+         ;;
+ esac
+ 
++# The printed PATH fix must name the actual install dir (FREENET_INSTALL_DIR),
++# not always ~/.local/bin, and must work when followed: run the printed step
++# against a scratch HOME, source the rc file, and check PATH holds the dir.
++PP_TMP=$(mktemp -d)
++# Prints what PATH is after following the instructions for dir $1 and shell
++# $2 (bash: run the printed `echo ... >> ~/.bashrc` or add the printed line;
++# sh: add the printed line), with HOME=$PP_TMP/home.
++follow_path_fix() {
++    rm -rf "${PP_TMP:?}/home"
++    mkdir -p "$PP_TMP/home"
++    # shellcheck disable=SC2016
++    out=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" HOME="$PP_TMP/home" SHELL="$2" sh -eu -c '
++        . "$INSTALL"
++        print_path_instructions "$1"
++    ' sh "$1" 2>&1)
++    step=$(printf '%s\n' "$out" | sed -n 's/^  //p' | grep -v '^source ' | head -n 1)
++    case "$step" in
++        "echo '"*) (cd "$PP_TMP/home" && HOME="$PP_TMP/home" sh -c "$step") ;;
++        *) printf '%s\n' "$step" > "$PP_TMP/home/.bashrc" ;;
++    esac
++    # shellcheck disable=SC2016
++    env -i HOME="$PP_TMP/home" PATH=/usr/bin:/bin sh -c '. "$HOME/.bashrc"; printf "%s" "$PATH"'
++}
++for pp_dir in "/opt/freenet/bin" "/opt/My Apps/bin" "/opt/it's here/bin" "/opt/a\$b/bin" '/opt/a\b/bin' '/opt/q"q/bin'; do
++    for pp_shell in /bin/bash /bin/sh; do
++        pp_path=$(follow_path_fix "$pp_dir" "$pp_shell")
++        # The dir is added AND the existing PATH is kept (a line that replaced
++        # PATH would break the user's shell).
++        pp_keeps=0
++        case ":$pp_path:" in *":/usr/bin:"*) pp_keeps=1 ;; esac
++        case ":$pp_path:$pp_keeps" in
++            *":$pp_dir:"*":1") pass "print_path_instructions ($pp_shell): following it puts $pp_dir on PATH and keeps PATH" ;;
++            *) fail "print_path_instructions ($pp_shell): following it puts $pp_dir on PATH and keeps PATH" "PATH after: $pp_path" ;;
++        esac
++    done
++done
++pp_path=$(follow_path_fix "$PP_TMP/home/.local/bin" /bin/bash)
++case ":$pp_path:" in
++    *":$PP_TMP/home/.local/bin:"*) pass "print_path_instructions: default dir still works" ;;
++    *) fail "print_path_instructions: default dir still works" "PATH after: $pp_path" ;;
++esac
++# shellcheck disable=SC2016
++pp_default=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" HOME=/home/u SHELL=/bin/bash sh -eu -c '
++    . "$INSTALL"
++    print_path_instructions /home/u/.local/bin
++' 2>&1)
++case "$pp_default" in
++    *"echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.bashrc"*) pass "print_path_instructions: default dir keeps the \$HOME form" ;;
++    *) fail "print_path_instructions: default dir keeps the \$HOME form" "got: $pp_default" ;;
++esac
++# shellcheck disable=SC2016
++pp_custom=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" HOME=/home/u SHELL=/bin/bash sh -eu -c '
++    . "$INSTALL"
++    print_path_instructions /opt/freenet/bin
++' 2>&1)
++case "$pp_custom" in
++    *".local/bin"*) fail "print_path_instructions: a custom dir is never told to add ~/.local/bin" "got: $pp_custom" ;;
++    *) pass "print_path_instructions: a custom dir is never told to add ~/.local/bin" ;;
++esac
++# shellcheck disable=SC2016
++pp_fish=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" HOME=/home/u SHELL=/usr/bin/fish sh -eu -c '
++    . "$INSTALL"
++    print_path_instructions "/opt/My Apps/bin"
++' 2>&1)
++case "$pp_fish" in
++    *"fish_add_path '/opt/My Apps/bin'"*) pass "print_path_instructions (fish): names the quoted install dir" ;;
++    *) fail "print_path_instructions (fish): names the quoted install dir" "got: $pp_fish" ;;
++esac
++# fish reads \\ and \' as escapes inside single quotes, so its argument is
++# quoted differently; parse it with fish itself when fish is installed.
++if command -v fish >/dev/null 2>&1; then
++    # shellcheck disable=SC1003,SC2016
++    for pp_dir in "/opt/My Apps/bin" "/opt/it's/bin" '/opt/a\b/bin' '/opt/end\' '/opt/x\'"'"'y' '/opt/a$b' '/opt/a(b)' '/opt/~x' '/opt/{a,b}' '/opt/a*b'; do
++        # shellcheck disable=SC2016
++        pp_arg=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" HOME=/home/u SHELL=/usr/bin/fish sh -eu -c '
++            . "$INSTALL"
++            print_path_instructions "$1"
++        ' sh "$pp_dir" 2>&1 | sed -n 's/^  fish_add_path //p')
++        pp_parsed=$(fish --no-config -c "printf '%s' $pp_arg" 2>&1)
++        check_eq "print_path_instructions (fish): argument parses back to $pp_dir" "$pp_dir" "$pp_parsed"
++    done
++else
++    printf 'SKIP  print_path_instructions (fish): fish not installed, quoting not checked\n'
++fi
++# zsh gets the same one-liner as bash, with ~/.zshrc.
++# shellcheck disable=SC2016
++pp_zsh=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" HOME=/home/u SHELL=/bin/zsh sh -eu -c '
++    . "$INSTALL"
++    print_path_instructions /opt/freenet/bin
++' 2>&1)
++case "$pp_zsh" in
++    *"echo 'export PATH=\"/opt/freenet/bin:\$PATH\"' >> ~/.zshrc"*"source ~/.zshrc"*) pass "print_path_instructions (zsh): one-liner for ~/.zshrc" ;;
++    *) fai
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6768** (2026-12-10): fix(get): recover via another route when a streamed GET is cancelled mid-transfer (#6756) (@sanity)
-- **PR #6767** (2026-12-10): fix(test): make simulation_tests imply testing so fault injection is installed (@sanity)
-- **PR #6765** (2026-12-10): fix(hosting): hold Tier-0 ceiling on UnregisterDelegate (@sanity)
-- **PR #6764** (2026-12-10): fix(transport): keep a session until a restart handshake completes (@sanity)
-- **PR #6763** (2026-12-10): feat(telemetry): add GET lost-route wait counters to RouterSnapshotInfo (#6722) (@sanity)
-- **PR #6762** (2026-12-10): test(sim): construct deterministic topologies for streamed-PUT stop-rule tests (@sanity)
+- **PR #6798** (2026-12-11): fix(install): name the actual install dir in the PATH instructions (@sanity)
+- **PR #6795** (2026-12-11): fix(install): lead the closing output with "Freenet service started" (@sanity)
+- **PR #6793** (2026-12-11): test: build test contracts before the deadline in connection-drop and before-join tests (@sanity)
+- **PR #6791** (2026-12-11): fix: stop garbage_cleanup_task spinning after the OpManager is dropped (@sanity)
+- **PR #6790** (2026-12-11): test(mixed-version): keep node logs when a scenario fails (@sanity)
+- **PR #6787** (2026-12-11): fix(contract-store): remove the code blob the index records, not the caller's key (@sanity)
 
 ---
 
@@ -2521,35 +2740,53 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test): make simulation_tests imply testing so fault injection is installed
+## X. stop garbage_cleanup_task spinning after the OpManager is dropped
 
 **RULE**:
-When implementing operations in `crates/core/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/node/op_state_manager.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e9524dd9`: test): make simulation_tests imply testing so fault injection is installed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8cb6d132`: stop garbage_cleanup_task spinning after the OpManager is dropped. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/node/op_state_manager.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Implies `testing`: the simulation harness installs its fault-injection
-# delivery callback, NAT model and other hooks under `cfg(feature = "testing")`,
-# so with `simulation_tests` alone every fault-injection test ran against a
-# fault-free network and failed (plain `cargo test --features simulation_tests`).
-simulation_tests = ["testing", "dep:turmoil", "tokio/test-util"]
+                match tx {
+                    Some(tx) => {
+                        ttl_set.insert(Reverse(tx));
+                    }
+                    // Every `OpManager` (each holds a sender) has been dropped,
+                    // so nothing is left to clean up for. `recv()` would return
+                    // `None` immediately on every later poll, so staying in the
+                    // loop would spin at 100% CPU (#6766). Stop the loop and
+                    // park below.
+                    None => {
+                        tracing::debug!("OpManager dropped; garbage cleanup loop ending (parking)");
+                        break;
+                    }
+    // Do NOT return: this task is registered with `BackgroundTaskMonitor`,
+    // whose `wait_for_any_exit` treats a clean return as a fatal "task exited
+    // unexpectedly". Per the #4292 convention a monitored task whose work has
+    // ended parks on a future that never completes and holds no CPU.
+    std::future::pending::<()>().await;
+
+    /// #6766: once every `OpManager` (and so every `new_transactions`
+    /// sender) is dropped, `garbage_cleanup_task` must neither spin nor
+    /// return. Before the fix `rec
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-simulation_tests = ["dep:turmoil", "tokio/test-util"]
+                if let Some(tx) = tx {
+                    ttl_set.insert(Reverse(tx));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e9524dd9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8cb6d132` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

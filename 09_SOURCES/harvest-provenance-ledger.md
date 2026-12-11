@@ -17940,3 +17940,6 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `0f8d669b` | Multi-dimensional audit evidence | 2026-12-11T03:12:20.963Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `dfc6cad6` | Multi-dimensional audit evidence | 2026-12-11T03:12:24.974Z |
 | `learn-dom-d-ea3f1454` | `project://momenbasel-puremac` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | 2026-12-11T03:13:06.817Z |
+| `learn-huggingface-openai-clip-vit-base-patch32` | `https://huggingface.co/openai/clip-vit-base-patch32` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-11T03:25:35.987Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `8cb6d132` | Multi-dimensional audit evidence | 2026-12-11T03:25:48.022Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `ec05a3a1` | Multi-dimensional audit evidence | 2026-12-11T03:25:50.432Z |

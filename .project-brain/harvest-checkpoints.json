@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T03:12:24.985Z",
+  "last_updated": "2026-12-11T03:25:50.442Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1445,14 +1445,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-clip-vit-base-patch32",
-      "content_hash": "0c5631cb0ca672d617104456f322a68ab32def1f5cbe5a7d0f037bd65a4ef988",
-      "verified_at": "2026-12-05T22:32:11.121Z",
+      "content_hash": "07d843e95806e8ee05405f0840c4c6af50d39f107d17d8010481736a02805bf6",
+      "verified_at": "2026-12-11T03:25:35.996Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T22:32:11.121Z"
+      "last_updated": "2026-12-11T03:25:35.996Z"
     },
     "sentence-transformers/all-mpnet-base-v2": {
       "repository": "sentence-transformers/all-mpnet-base-v2",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "d004054b0a5abea2675c42429dcb28b832eac4e6f5f7636e88eb3cb14d56aa0a",
-      "verified_at": "2026-12-10T09:31:59.629Z",
+      "content_hash": "0ce25b9c0371d3707d4bcac5490f21be68198ba0a200f1d00184d5f616877089",
+      "verified_at": "2026-12-11T03:25:48.031Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T09:31:59.629Z"
+      "last_updated": "2026-12-11T03:25:48.031Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -11466,14 +11466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infiniflow-infinity",
-      "content_hash": "8af5422583126cbca1b8d256db0dfc594119cfa5d06f8da0dfdbd28448ecc206",
-      "verified_at": "2026-12-09T16:14:41.223Z",
+      "content_hash": "79b6c7436bde654b297506547b6277b032402dc7edddc2b76ceb17dc15e2503c",
+      "verified_at": "2026-12-11T03:25:50.441Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T16:14:41.223Z"
+      "last_updated": "2026-12-11T03:25:50.441Z"
     },
     "astral-sh/ruff": {
       "repository": "astral-sh/ruff",

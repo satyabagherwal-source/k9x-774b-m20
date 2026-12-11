@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T03:12:28.921Z",
-    "lastVerified": "2026-12-11T03:12:28.921Z",
+    "lastChecked": "2026-12-11T03:25:54.161Z",
+    "lastVerified": "2026-12-11T03:25:54.161Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -212,9 +212,9 @@
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
     "officialUrl": "https://github.com/bitnami/sealed-secrets",
-    "lastChecked": "2026-12-09T18:19:29.901Z",
+    "lastChecked": "2026-12-11T03:25:39.881Z",
     "revisionIdentifier": "53625dfe",
-    "lastVerified": "2026-12-09T18:19:29.901Z"
+    "lastVerified": "2026-12-11T03:25:39.881Z"
   },
   "microsoft-security-101": {
     "name": "Security-101",
@@ -243,9 +243,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-11T02:34:42.749Z",
+    "lastChecked": "2026-12-11T03:25:47.400Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-11T02:34:42.749Z"
+    "lastVerified": "2026-12-11T03:25:47.400Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1283,14 +1283,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-10T09:31:57.989Z",
-    "lastVerified": "2026-12-10T09:31:57.989Z",
+    "lastChecked": "2026-12-11T03:25:46.357Z",
+    "lastVerified": "2026-12-11T03:25:46.357Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "d004054b0a5abea2675c42429dcb28b832eac4e6f5f7636e88eb3cb14d56aa0a",
+    "contentHash": "0ce25b9c0371d3707d4bcac5490f21be68198ba0a200f1d00184d5f616877089",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 13,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1503,8 +1503,8 @@
     "officialUrl": "https://github.com/ajeetdsouza/zoxide",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T07:11:06.266Z",
-    "lastVerified": "2026-12-09T07:11:06.266Z",
+    "lastChecked": "2026-12-11T03:25:32.353Z",
+    "lastVerified": "2026-12-11T03:25:32.353Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ajeetdsouza-zoxide",
@@ -2542,14 +2542,14 @@
     "officialUrl": "https://github.com/infiniflow/infinity",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-09T16:14:39.285Z",
-    "lastVerified": "2026-12-09T16:14:39.285Z",
+    "lastChecked": "2026-12-11T03:25:48.742Z",
+    "lastVerified": "2026-12-11T03:25:48.742Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "8af5422583126cbca1b8d256db0dfc594119cfa5d06f8da0dfdbd28448ecc206",
+    "contentHash": "79b6c7436bde654b297506547b6277b032402dc7edddc2b76ceb17dc15e2503c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5994,12 +5994,12 @@
     "officialUrl": "https://huggingface.co/openai/clip-vit-base-patch32",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T22:32:10.307Z",
-    "lastVerified": "2026-12-05T22:32:10.307Z",
+    "lastChecked": "2026-12-11T03:25:35.044Z",
+    "lastVerified": "2026-12-11T03:25:35.044Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
-    "contentHash": "0c5631cb0ca672d617104456f322a68ab32def1f5cbe5a7d0f037bd65a4ef988",
+    "contentHash": "07d843e95806e8ee05405f0840c4c6af50d39f107d17d8010481736a02805bf6",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -9346,9 +9346,9 @@
   "nalexn-clean-architecture-swiftui": {
     "name": "clean-architecture-swiftui",
     "officialUrl": "https://github.com/nalexn/clean-architecture-swiftui",
-    "lastChecked": "2026-12-07T17:50:45.949Z",
+    "lastChecked": "2026-12-11T03:25:37.524Z",
     "revisionIdentifier": "9eca97b8",
-    "lastVerified": "2026-12-07T17:50:45.949Z"
+    "lastVerified": "2026-12-11T03:25:37.524Z"
   },
   "erkamyaman-rust-anything": {
     "name": "erkamyaman/rust-anything",

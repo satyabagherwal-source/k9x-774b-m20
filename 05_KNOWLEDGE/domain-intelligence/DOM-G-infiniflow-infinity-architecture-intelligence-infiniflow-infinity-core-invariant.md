@@ -4,23 +4,23 @@
 {
   "source_repository": "infiniflow/infinity",
   "source_url": "https://github.com/infiniflow/infinity",
-  "source_version": "84a783a8",
+  "source_version": "ec05a3a1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T16:14:41.601Z",
+  "timestamp": "2026-12-11T03:25:50.779Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-infiniflow-infinity",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `84a783a8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T16:14:41.601Z`  
+> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `ec05a3a1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T03:25:50.779Z`  
 > **Learning ID**: `learn-github-infiniflow-infinity`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T16:14:39.285Z  
+> **Harvest Timestamp**: 2026-12-11T03:25:48.742Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4791 stars
+- **Stars / Engagement**: 4794 stars
 
 ---
 
@@ -1395,733 +1395,334 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `84a783a8` (2026-12-09)
-**Commit Message**: fix(storage): recover unsealed vector rows after restart (#3649)
+### Incident Patch 1: `ec4a221e` (2026-12-10)
+**Commit Message**: fix(release): unblock macOS packaging and honor prerelease tags (#3653)
 
-**File**: `rust_engine/crates/catalog/src/layout.rs` (modified, +49/-27)
+**File**: `.github/workflows/release.yml` (modified, +4/-4)
 ```diff
-@@ -2708,7 +2708,7 @@ pub fn append_index_chunk(
-     chunk: &IndexChunk,
- ) -> Result<usize> {
-     let idx_str = index.index_id.to_string();
--    let mut written = 0usize;
-+    let mut batch = Vec::with_capacity(5);
-     // `AddSegmentIndexID1`: the pair exists from the moment a chunk does.
-     let seg_key =
-         key::catalog_index_segment_key(&set.db_id, &set.table_id, &idx_str, index.segment_id);
-@@ -2720,8 +2720,10 @@ pub fn append_index_chunk(
-             (Some(a), None) | (None, Some(a)) => a,
-             (None, None) => CPP_MIRROR_TS,
-         };
--        store.put(seg_key.as_bytes(), paired_ts.to_string().as_bytes())?;
--        written += 1;
-+        batch.push((
-+            seg_key.into_bytes(),
-+            Some(paired_ts.to_string().into_bytes()),
-+        ));
-     }
-     // `AddChunkIndexID1`: the id key is what `LoadChunkIDs1` enumerates. A ts
-     // is required - a "0" would make the reference's replay skip the dump that
-@@ -2739,10 +2741,12 @@ pub fn append_index_chunk(
-     let value = existing
-         .or_else(|| (chunk.commit_ts != 0).then(|| chunk.commit_ts.to_string().into_bytes()));
-     let Some(value) = value else {
--        return Ok(written);
-+        if !batch.is_empty() {
-+            store.atomic_batch(&batch)?;
-+        }
-+        return Ok(batch.len());
-     };
--    store.put(id_key.as_bytes(), &value)?;
--    written += 1;
-+    batch.push((id_key.into_bytes(), Some(value)));
-     // `SetChunkInfo`. `nlohmann::json::dump()` orders an object's keys, so the
-     // byte order of the record is fixed: base_name, base_row_id, index_size,
-     // row_count, term_count.
-@@ -2762,8 +2766,7 @@ pub fn append_index_chunk(
-         chunk.row_count,
-         chunk.term_count
-     );
--    store.put(key.as_bytes(), value.as_bytes())?;
--    written += 1;
-+    batch.push((key.into_bytes(), Some(value.into_bytes())));
-     // `GetAndSetNextChunkID`: only ever moves forward.
-     let next_key = key::catalog_index_segment_tag_key(
-         &set.db_id,
-@@ -2777,19 +2780,13 @@ pub fn append_index_chunk(
-         .and_then(|v| String::from_utf8_lossy(&v).parse::<u32>().ok())
-         .unwrap_or(0);
-     if chunk.chunk_id >= current {
--        store.put(
--            next_key.as_bytes(),
--            (chunk.chunk_id + 1).to_string().as_bytes(),
--        )?;
--        written += 1;
-+        batch.push((
-+            next_key.into_bytes(),
-+            Some((chunk.chunk_id + 1).to_string().into_bytes()),
-+        ));
-     }
--    // [`index_coverage_key`] follows the append: the digest names the chunks and
--    // their offsets, so a seal that did not extend it would leave a restart
--    // believing the segment covers less than it does - a gap it would then fill
--    // with rows that are already indexed. Read-modify-write under the same
--    // transaction that writes the record, so the two cannot disagree for longer
--    // than a failed commit; a digest that is absent or unreadable is simply left
--    // absent, and the reader falls back to the records.
-+    // Finish reading the digest before publishing anything. An error on this
-+    // read or the final write leaves the whole chunk available for retry.
-     let coverage_key = index_coverage_key(&set.db_id, &set.table_id, &idx_str, index.segment_id);
-     let mut covered: Vec<(u64, ChunkInfo)> = store
-         .get(coverage_key.as_bytes())?
-@@ -2810,12 +2807,12 @@ pub fn append_index_chunk(
-         },
-     ));
-     covered.sort_unstable_by_key(|(id, _)| *id);
--    store.put(
--        coverage_key.as_bytes(),
--        encode_index_coverage(&covered).as_bytes(),
--    )?;
--    written += 1;
--    Ok(written)
-+    batch.push((
-+        coverage_key.into_bytes(),
-+        Some(encode_index_coverage(&covered).into_bytes()),
-+    ));
-+    store.atomic_batch(&batch)?;
-+    Ok(batch.len())
- }
+@@ -31,7 +31,7 @@ on:
+   # The "create tags" trigger is specifically focused on the creation of new tags, while the "push tags" trigger is activated when tags are pushed, including both new tag creations and updates to existing tags.
+   push:
+     tags:
+-      - 'v*.*.*'                  # normal release
++      - 'v*.*.*'                  # stable and prerelease tags
  
- /// Replaces one segment's chunk list with `chunks`
-@@ -2909,6 +2906,12 @@ pub fn replace_segment_chunks(
-     if next > 0 {
-         batch.push((next_key.into_bytes(), Some(next.to_string().into_bytes())));
-     }
-+    // A replacement can retain the same IDs while changing their row ranges.
-+    // Invalidate the old digest in the batch that publishes the new records.
-+    batch.push((
-+        index_coverage_key(&set.db_id, &set.table_id, &idx_str, segment).into_bytes(),
-+        None,
-+    ));
-     let written = batch.len();
-     store.atomic_batch(&batch)?;
-     Ok(written)
-@@ -3058,13 +3061,32 @@ pub struct ChunkInfo {
-     pub base_row_id: u64,
-     /// Data rows the chunk covers.
-     pub row_count: u64,
--    /// `(term, row)` postings; only full-text chunks fill it.
-+    /// Full-text term postings, or the optional physical slot count for secondary chunks.
-     pub term_count: u64,
-     /// Bytes the index occupies on disk.
-     pub index_size: u64,
- }
+ permissions:
+   contents: write
+@@ -61,7 +61,7 @@ jobs:
+         run: |
+           if [[ ${GITHUB_EVENT_NAME} != 'schedule' ]]; then
+             RELEASE_TAG=${GITHUB_REF#refs/tags/}
+-            if [[ ${RELEASE_TAG} == v* ]]; then
++            if [[ ${RELEASE_TAG} =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+               PRERELEASE=false
+             else
+               PRERELEASE=true
+@@ -83,7 +83,7 @@ jobs:
+   # --clobber merges rather than replaces), so no arch waits for another.
+   packages:
+     needs: prepare
+-    name: packages (${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
++    name: packages (${{ matrix.os }}-${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
+     strategy:
+       fail-fast: false
+       matrix:
+@@ -370,7 +370,7 @@ jobs:
  
-+/// Secondary file readers size the payload by key count. Catalog and WAL
-+/// records use the otherwise unused term count for a wider physical span.
-+/// Zero preserves the existing encoding of d
+   infinity-sdk:
+     needs: [prepare, release]
+-    if: startsWith(github.ref, 'refs/tags/v')
++    if: needs.prepare.outputs.prerelease == 'false'
+     runs-on: ubuntu-latest
+     steps:
+       - name: Check out code
 ```
 
-**File**: `rust_engine/crates/catalog/src/lib.rs` (modified, +37/-0)
+**File**: `scripts/release.sh` (modified, +23/-22)
 ```diff
-@@ -3408,6 +3408,43 @@ mod tests {
-         (Catalog::with_store(store), counts)
-     }
+@@ -86,13 +86,7 @@ if [[ ! "$RELEASE_TAG" =~ ^[a-zA-Z][a-zA-Z0-9._-]*$ ]]; then
+     echo "Examples: v0.7.0, 0.7.0-dev1, test-0.7.0"
+     exit 1
+ fi
+-if [[ "$RELEASE_TAG" =~ ^v ]]; then
+-    PRERELEASE=false
+-else
+-    PRERELEASE=true
+-fi
+ GITHUB_SHA=$(git rev-parse HEAD)
+-REMOTE_NAME=$(git remote -v | awk '/github\.com[/:]infiniflow\/infinity/ && $3 == "(fetch)" {print $1; exit}')
+ RELEASE_DATETIME=$(date --rfc-3339=seconds)
+ WORKSPACE="$(git rev-parse --show-toplevel)"
+ RUST_DIR="$WORKSPACE/rust_engine"
+@@ -119,7 +113,7 @@ die()     { echo -e "${C_RED}Error: $1${C_RESET}" >&2; exit 1; }
  
-+    #[test]
-+    fn index_chunk_and_coverage_publish_in_one_batch() {
-+        let dir = tempdir().unwrap();
-+        let (c, counts) = counting_catalog(dir.path());
-+        let set = layout::SegmentSet {
-+            db_id: "1".into(),
-+            table_id: "0".into(),
-+            segments: Vec::new(),
-+        };
-+        let segment = layout::IndexSegment {
-+            index_id: 1,
-+            segment_id: 0,
-+            chunks: Vec::new(),
-+        };
-+        let chunk = layout::IndexChunk {
-+            chunk_id: 0,
-+            base_name: String::new(),
-+            base_row_id: 0,
-+            row_count: 3,
-+            term_count: 4,
-+            index_size: 0,
-+            commit_ts: 7,
-+        };
-+        counts.reset();
-+        let written = c.append_index_chunk(&set, &segment, &chunk).unwrap();
-+        assert_eq!(counts.get("puts"), 0);
-+        assert_eq!(counts.get("batches"), 1);
-+        assert_eq!(counts.get("items"), written);
-+        let covered = layout::read_index_coverage(c.store().as_ref(), "1", "0", "1")
-+            .unwrap()
-+            .unwrap();
-+        assert_eq!(
-+            covered,
-+            layout::read_index_chunks(c.store().as_ref(), "1", "0", "1").unwrap()
-+        );
-+    }
+ function git_retag() {
+     if [[ "$RELEASE_TAG" =~ ^v ]]; then
+-        # For official releases (tags starting with 'v'), check if current commit has the tag
++        # Versioned releases must already have their tag on the current commit.
+         CURRENT_TAGS=$(git tag --points-at HEAD)
+         if echo "$CURRENT_TAGS" | grep -qx "$RELEASE_TAG"; then
+             echo "Current commit already has tag $RELEASE_TAG, skipping retag."
+@@ -135,9 +129,12 @@ function git_retag() {
+             exit 1
+         fi
+     else
+-        # For prereleases, allow retagging
+-        git tag -f $RELEASE_TAG HEAD
+-        git push -f $REMOTE_NAME $RELEASE_TAG:refs/tags/$RELEASE_TAG
++        # The nightly tag follows the current commit.
++        local remote_name
++        remote_name=$(git remote -v | awk '$2 ~ /github\.com(\/|:)infiniflow\/infinity(\.git)?$/ && $3 == "(fetch)" && !found { print $1; found = 1 }')
++        [[ -n "$remote_name" ]] || die "no Git remote for infiniflow/infinity"
++        git tag -f "$RELEASE_TAG" HEAD
++        git push -f "$remote_name" "$RELEASE_TAG:refs/tags/$RELEASE_TAG"
+     fi
+ }
+ 
+@@ -176,6 +173,10 @@ function version_fields() {
+ 
+ function set_versions() {
+     version_fields
++    PRERELEASE=true
++    if [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
++        PRERELEASE=false
++    fi
+     if [[ -n "$RAW_SUFFIX" ]]; then
+         # A version tag with a suffix sorts below its corresponding release.
+         RELEASE_VERSION="${V_MAJOR}.${V_MINOR}.${V_PATCH}~${RAW_SUFFIX}"
+@@ -327,14 +328,14 @@ function build_rust() {
+     if [[ "$HOST_OS" == linux ]]; then
+         linker="$(libstdcpp_static_linker || true)"
+     fi
+-    local -a envs=()
++    local -a build_env=(env)
+     if [[ "$HOST_OS" == linux ]]; then
+         # An inherited encoded value takes precedence over RUSTFLAGS.
+-        envs+=(-u CARGO_ENCODED_RUSTFLAGS)
++        build_env+=(-u CARGO_ENCODED_RUSTFLAGS)
+     fi
+     if [[ -n "$linker" ]]; then
+-        envs+=("CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=$linker")
+-        envs+=("CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=$linker")
++        build_env+=("CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=$linker")
++        build_env+=("CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=$linker")
+         ok "static libstdc++: no libstdc++.so.6 dependency"
+     fi
+     # Pin the instruction set here too, not only in the workflow: a manual run
+@@ -343,26 +344,26 @@ function build_rust() {
+     if [[ "$HOST_OS" == linux ]]; then
+         case "$HOST_ARCH" in
+             amd64)
+-                envs+=("RUSTFLAGS=-C link-arg=-fuse-ld=mold -C target-cpu=x86-64-v3")
++                build_env+=("RUSTFLAGS=-C link-arg=-fuse-ld=mold -C target-cpu=x86-64-v3")
+                 # RocksDB's C side; `-mpclmul` because no x86-64-vN level defines
+                 # `__PCLMUL__` and `crc32c.cc` needs it.
+-                envs+=("CFLAGS_x86_64_unknown_linux_gnu=-march=x86-64-v3 -mpclmul")
+-                envs+=("CXXFLAGS_x86_64_unknown_linux_gnu=-march=x86-64-v3 -mpclmul")
++                build_env+=("CFLAGS_x86_64_unknown_linux_gnu=-march=x86-64-v3 -mpclmul")
++                build_env+=("CXXFLAGS_x86_64_unknown_linux_gnu=-march=x86-64-v3 -mpclmul")
+                 ;;
+             arm64)
+                 # Keep the C++ release's ARMv8-A baseline. Use RUSTFLAGS to
+                 # replace the workspace's native CPU flag because RocksDB's
+                 # build script reads the first target-cpu option.
+-                envs+=("RUSTFLAGS=-C link-arg=-fuse-ld=mold -C target-cpu=generic")
+-                envs+=("CFLAGS_aarch64_unknown_linux_gnu=-march=armv8-a")
+-                envs+=("CXXFLAGS_aarch64_unknown_linux_gnu=-march=armv8-a")
++                build_env+=("RUSTFLAGS=-C link-arg=-fuse-ld=mold -C target-cpu=generic")
++                build_env+=("CFLAGS_aarch64_unknown_linux_gnu=-march=armv8-a")
++                build_env+=("CXXFLAGS_aarch64_unknown_linux_gnu=-march=armv8-a")
+                 ;;
+         esac
+     fi
+     # `RUSTC_WRAPPER` is cleared so a sccache binary that is not installed does
+     # not fail the build; the release job installs the pinned toolchain itself.
+     ( cd "$RUST_DIR" \
+-        && env "${envs[@]}" RUSTC_WRAPPER="${RUSTC_WRAPPER:-}" \
++        && "${build_env[@]}" RUSTC_WRAPPER="${RUSTC_WRAPPER:-}" \
+              cargo build --release -p cli -p embedded-ffi -p ana
+```
+
+---
+
+### Incident Patch 2: `ec05a3a1` (2026-12-11)
+**Commit Message**: fix(go): return pool capacity for dead connections (#3658)
+
+**File**: `go/connection_pool.go` (modified, +7/-1)
+```diff
+@@ -305,8 +305,14 @@ func (p *ConnectionPool) Put(conn *InfinityConnection) error {
+ 
+ 	// Check if connection is still valid
+ 	if !conn.IsConnected() {
+-		p.releaseLocked(pooledConn)
++		detached := p.releaseLocked(pooledConn)
+ 		p.mu.Unlock()
++		if detached != nil {
++			detached.Disconnect()
++			p.mu.Lock()
++			p.releaseSlot()
++			p.mu.Unlock()
++		}
+ 		return NewInfinityException(int(ErrorCodeClientClose), "Connection is dead, removed from pool")
+ 	}
+ 
+```
+
+**File**: `go/connection_pool_ut_test.go` (modified, +44/-1)
+```diff
+@@ -15,16 +15,59 @@
+ package infinity
+ 
+ import (
++	"context"
+ 	"net"
+ 	"sync"
+-
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/apache/thrift/lib/go/thrift"
+ 	thriftapi "github.com/infiniflow/infinity-go-sdk/internal/thrift"
+ )
+ 
++func TestPutDeadConnectionReturnsSlot(t *testing.T) {
++	first := silentPeer(t)
++	replacement := silentPeer(t)
++	connections := []*InfinityConnection{first, replacement}
++	pool, err := NewConnectionPool(ConnectionPoolConfig{MaxOpen: 1, MaxIdle: 1}, func(URI) (*InfinityConnection, error) {
++		conn := connections[0]
++		connections = connections[1:]
++		return conn, nil
++	})
++	if err != nil {
++		t.Fatal(err)
++	}
++	t.Cleanup(func() {
++		_ = first.transport.Close()
++		_ = replacement.transport.Close()
++		first.IsConnected()
++		replacement.IsConnected()
++		_ = pool.Close()
++	})
++	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
++	defer cancel()
++	conn, err := pool.GetContext(ctx)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if err := conn.transport.Close(); err != nil {
++		t.Fatal(err)
++	}
++	if err := pool.Put(conn); err == nil {
++		t.Fatal("Put accepted a dead connection")
++	}
++	if got := pool.Stats().TotalConnections; got != 0 {
++		t.Fatalf("the dead connection still occupies a slot: total = %d", got)
++	}
++	conn, err = pool.GetContext(ctx)
++	if err != nil {
++		t.Fatalf("checkout after returning a dead connection: %v", err)
++	}
++	if conn != replacement {
++		t.Fatal("checkout did not get the replacement connection")
++	}
++}
 +
-     /// `DROP TABLE` is one commit: the name and the table record go together.
-     #[test]
-     fn drop_table_is_one_batch() {
+ // silentPeer accepts the TCP connection and then never answers, which is the
+ // peer that used to hold `Disconnect` - and the pool's lock under it - for
+ // ever: the synchronous client sets no read deadline of its own.
 ```
 
-**File**: `rust_engine/crates/executor/src/blocks/chunk.rs` (modified, +4/-77)
+---
+
+### Incident Patch 3: `448d5cab` (2026-12-10)
+**Commit Message**: fix(release): include platform in package filenames (#3656)
+
+**File**: `.github/workflows/release.yml` (modified, +3/-2)
 ```diff
-@@ -98,39 +98,6 @@ pub(crate) fn publish_secondary_chunks_from_dir(
-     chunks
- }
+@@ -328,10 +328,11 @@ jobs:
  
--/// The chunks a low-cardinality segment directory already holds.
--pub(crate) fn publish_lowcard_chunks_from_dir(seg_dir: &Path, segment: u32) -> Vec<IndexChunk> {
--    use storage::secondary_lowcard::LowCardReader;
--    let Ok(entries) = std::fs::read_dir(seg_dir) else {
--        return Vec::new();
--    };
--    let mut chunks = Vec::new();
--    for entry in entries.flatten() {
--        let name = entry.file_name().to_string_lossy().to_string();
--        let Some(id) = name
--            .strip_prefix("chunk_")
--            .and_then(|rest| rest.strip_suffix(".idx"))
--            .and_then(|id| id.parse::<u32>().ok())
--        else {
--            continue;
--        };
--        let Ok(reader) = LowCardReader::open(&entry.path()) else {
--            continue;
--        };
--        chunks.push(IndexChunk {
--            chunk_id: id,
--            base_name: String::new(),
--            base_row_id: u64::from(segment) << 32,
--            row_count: reader.len() as u64,
--            term_count: 0,
--            index_size: 0,
--            commit_ts: 0,
--        });
--    }
--    chunks.sort_by_key(|c| c.chunk_id);
--    chunks
--}
--
- /// Publishes the chunks one BMP dump produced, from the memory index it sealed.
- ///
- /// `pending` is the images `SparseIndex::seal` just encoded - **one per
-@@ -262,14 +229,10 @@ pub(crate) fn publish_fulltext_chunks(
-     chunks
- }
+           | Package | Contents |
+           |---|---|
+-          | `infinity-<arch>` | The server binary, configuration, analyzer dictionaries, and the systemd unit on Linux |
+-          | `infinity-dev-<arch>` | `libinfinity_embedded.a` and `librag_analyzer.a` with their C headers, pkg-config files, and analyzer dictionaries |
++          | `infinity-<os>-<arch>-<version>` | The server binary, configuration, analyzer dictionaries, and the systemd unit on Linux |
++          | `infinity-dev-<os>-<arch>-<version>` | `libinfinity_embedded.a` and `librag_analyzer.a` with their C headers, pkg-config files, and analyzer dictionaries |
  
--/// The `chunk_{id}.idx` files of an index that writes them in place (HNSW, IVF,
--/// PLAID). An HNSW chunk's header carries its vector count, so a multi-chunk
--/// index can be described exactly; the other kinds still write one chunk, which
--/// covers the whole snapshot.
-+/// Discover chunk files for index kinds without a dedicated catalog publisher.
- pub(crate) fn publish_chunk_files(
-     seg_dir: &Path,
-     rows: u64,
--    hnsw: bool,
-     segment: u32,
-     deprecated: &std::collections::HashSet<u64>,
- ) -> Vec<IndexChunk> {
-@@ -292,52 +255,16 @@ pub(crate) fn publish_chunk_files(
-             ids.push(id);
-         }
-     }
--    if !hnsw {
--        // One chunk per dump, under **its own** id: a literal 0 would append a
--        // second record next to the one `write_ivf_index` published.
--        //
--        // The chunks **tile** the segment: a dump covers the rows its memory
--        // index buffered since the previous dump (`IVFIndexInMem`'s
--        // `begin_row_id_`/`input_row_count_`), so chunk *k* starts where chunk
--        // *k-1* ended. Their row counts come from the chunk header
--        // (`[row_count][embedding_count][dimension][centroid_count]`); the
--        // `rows` argument is only the fallback for a directory whose header
--        // cannot be read.
--        ids.sort_unstable();
--        let mut chunks = Vec::new();
--        let mut base_row_id = 0u64;
--        for id in ids {
--            let row_count = storage::chunk_store::chunk_store()
--                .read(&seg_dir.join(format!("chunk_{id}.idx")))
--                .ok()
--                .filter(|bytes| bytes.len() >= 8)
--                .map(|bytes| u64::from(u32::from_le_bytes(bytes[0..4].try_into().unwrap())))
--                .unwrap_or(rows);
--            chunks.push(IndexChunk {
--                chunk_id: id,
--                base_name: String::new(),
--                base_row_id: (u64::from(segment) << 32) | base_row_id,
--                row_count,
--                term_count: 0,
--                index_size: 0,
--                commit_ts: 0,
--            });
--            base_row_id += row_count;
--        }
--        return chunks;
--    }
-     ids.sort_unstable();
-     let mut chunks = Vec::new();
-     let mut base_row_id = 0u64;
-     for id in ids {
--        // `[M][ef_construction][cur_vec_num]…` — the third u64 is this chunk's
--        // vector count (`HnswHeader::cur_vec_num`, `knn_format.rs:44`).
-         let row_count = storage::chunk_store::chunk_store()
-             .read(&seg_dir.join(format!("chunk_{id}.idx")))
-             .ok()
--            .filter(|bytes| bytes.len() >= 24)
--            .map(|bytes| u64::from_le_bytes(bytes[16..24].try_into().unwrap()))
--            .unwrap_or(0);
-+            .filter(|bytes| bytes.len() >= 8)
-+            .map(|bytes| u64::from(u32::from_le_bytes(bytes[0..4].try_into().unwrap())))
-+            .unwrap_or(rows);
-         chunks.push(IndexChunk {
-             chunk_id: id,
-             base_name: String::new(),
+           Formats: `.deb` and `.rpm` for Linux, `.tar.gz` for Linux and macOS.
++          Asset names use `linux` or `macos` and write prerelease versions with a hyphen, such as `0.7.6-dev2`.
+           The binaries do not depend on `libstdc++.so.6`; the only C library
+           requirement is glibc, pinned in the packages to what the build needs.
+           BODY
 ```
 
-**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +195/-291)
+**File**: `docs/getstarted/deploy_infinity_server.mdx` (modified, +3/-2)
 ```diff
-@@ -2447,6 +2447,7 @@ impl Engine {
-         // index is the rows that chunk now covers, so it is cleared once the
-         // records are appended below.
-         let mut spann_ready: Vec<u64> = Vec::new();
-+        let mut spann_tails = std::collections::HashMap::new();
-         // `(index id, segment, the chain that now answers for it)`: a delta
-         // installs the chain it built, so neither the next query nor the next
-         // checkpoint has to open the layers again.
-@@ -2520,6 +2521,11 @@ impl Engine {
-             // rows each). Measured, not assumed: a probe with two flushes over
-             // one block gives `row_count` 200/200/200 for full-text, secondary
-             // and BMP and 100+100 for HNSW.
-+            // Secondary writers publish their physical spans directly. A staged
-+            // file can belong to a failed catalog append and must remain invisible.
-+            if crate::is_secondary_kind(&im.index_type) {
-+                continue;
-+            }
-             let declared = self
-                 .table_schema(table)
-                 .ok()
-@@ -2550,29 +2556,7 @@ impl Engine {
-                 // the import transaction (`PopulateIndex`), so its chunks
-                 // carry the import's ts; a later explicit dump stamps its own.
-                 let chunk_ts = only.1;
--                // A plain `CREATE INDEX` leaves the type empty, which is the
--                // secondary default everywhere else (`is_secondary_kind`).
--                let chunks = if crate::is_secondary_kind(&im.index_type) {
--                    // The dump already wrote each chunk into the segment's own
--                    // directory under the id the catalog handed out, so the
--                    // records are read back from there. Deriving them from the
--                    // `secondary/` spill set instead named chunk 0 for every
--                    // dump and made the last one overwrite the others.
--                    let low = declared.trim().to_uppercase().starts_with("BOOL")
--                        || declared.trim().to_uppercase().starts_with("JSON")
--                        || im.options.iter().any(|(k, v)| {
--                            k.eq_ignore_ascii_case("CARDINALITY") && v.eq_ignore_ascii_case("low")
--                        });
--                    if low {
--                        publish_lowcard_chunks_from_dir(&seg_dir, *segment)
--                    } else {
--                        publish_secondary_chunks_from_dir(
--                            &seg_dir,
--                            crate::secondary_key_kind(&declared),
--                            *segment,
--                        )
--                    }
--                } else if im.index_type.eq_ignore_ascii_case("BMP") {
-+                let chunks = if im.index_type.eq_ignore_ascii_case("BMP") {
-                     // Rebuilt from the rows: the reference's chunk is the block and
-                     // every dump extends it, while the port's spill files are per
-                     // dump, so merging has to happen here. The id a record already
-@@ -2979,7 +2963,7 @@ impl Engine {
-                     {
-                         continue;
-                     }
--                    let (row_count, index_size) = if rebuild {
-+                    let (base_offset, row_count, index_size) = if rebuild {
-                         // `spann_build_progress`: 0 is idle, non-zero is "a
-                         // segment is being streamed". The build is a single
-                         // call into the index crate, so this is the granularity
-@@ -2993,18 +2977,31 @@ impl Engine {
-                         let Some(size) = built else {
-                             continue;
-                         };
--                        (*seg_rows, size)
-+                        (0, *seg_rows, size)
-                     } else {
-+                        let mut previous = recorded_chunks
-+                            .iter()
-+                            .find(|(s, _)| s == segment)
-+                            .map(|(_, entries)| entries.clone())
-+                            .unwrap_or_default();
-+                        let prefix = match crate::engine::index_build::chunk_prefix(
-+                            *segment,
-+                            &mut previous,
-+                            *seg_rows,
-+                        ) {
-+                            Ok(prefix) if prefix < *seg_rows => prefix,
-+                            Ok(_) => continue,
-+                            Err(reason) => {
-+                                common::log_error!("SPANN dump: {table}.{} segment {segment}: {reason}; skipping delta", im.name);
-+                                continue;
-+                            }
-+                        };
-                         // §5.2-b/§5.3/§5.4: the rows written since the last dump
-                         // are assigned into the tree the chain already holds (one
-                         // descent, one leaf page 
-```
-
-**File**: `rust_engine/crates/executor/src/engine/admin.rs` (modified, +13/-86)
-```diff
-@@ -1275,25 +1275,7 @@ impl Engine {
-             let Ok(Some(meta)) = self.storage.catalog.get_table_by_name(&im.table) else {
-                 continue;
-             };
--            let Ok(index_id) = self.index_position(&im.table, &im.name) else {
--                continue;
--            };
--            let db_id = self.database_id_of(&im.table);
--            let recorded: std::collections::HashMap<(u32, u64), u64> =
--                catalog::layout::read_index_chunks(
--                    self.storage.catalog.store().as_ref(),
--                    &db_id.to_string(),
--                    &meta.id.to_string(),
--                    &index_id.to_string(),
--                )
--                .unwrap_or_default()
--                .into_iter()
--                .flat_map(|(segment, chunks)| {
--                    chunks
--                        .into_iter()
--                        .map(move |(id, info)| ((segment, id), info.row_count))
--                })
--                .collect();
-+            let prefixes = self.recovery_prefixes(&im, &meta, false)?;
-             let segments = self.segment_row_counts(&im.table);
-             // Rows the chains still hold but the table no longer has: a
-             // `DELETE` leaves tombstones and a chunk keeps the member, so the
-@@ -1312,15 +1294,14 @@ impl Engine {
-                 if live.len() > max_open {
-                     over_cap = true;
-                 }
--                let covered = live
--                    .iter()
--                    .map(|(id, _)| *id)
--                    .max()
--                    .and_then(|id| recorded.get(&(*segment, id)).copied())
--                    .unwrap_or(0);
--                covered_total += covered;
--                if covered != *rows {
--                    needs_dump = true;
-+                // Legacy delta records describe cumulative membership. They cannot
-+                // stand alone; OPTIMIZE replaces the chain with a full snapshot.
-+                match prefixes.get(segment).copied().unwrap_or(Some(0)) {
-+                    Some(end) => {
-+                        covered_total += end;
-+                        needs_dump |= end != *rows;
-+                    }
-+                    None => needs_dump = true,
-                 }
-             }
-             // The dead-row test is table-wide: `segment_row_counts` is a high
-@@ -1334,64 +1315,10 @@ impl Engine {
-             if !needs_dump && !over_cap && !dead_share {
-                 continue;
-             }
--            if needs_dump || dead_share {
--                // Forced: the deprecation loop below drops every layer but the
--                // newest, which is only correct when the newest one is a full
--                // snapshot. A delta here would leave the chain short of rows.
--                // Failure is not fatal to the pass: the index keeps answering
--                // from its previous chunk and the uncovered rows are scored
--                // exactly (§9.7).
--                let _ = self
--                    .publish_index_chunks_forced(&im.table, meta.id, (im.name.as_str(), ts))
--                    .await;
--            }
--            // The counts as they are **after** the publication above: the chunk
--            // it wrote is in the catalog now, and the snapshot test below has to
--            // see it - the table read before the publication cannot.
--            let published_rows: std::collections::HashMap<(u32, u64), u64> =
--                catalog::layout::read_index_chunks(
--                    self.storage.catalog.store().as_ref(),
--                    &db_id.to_string(),
--                    &meta.id.to_string(),
--                    &index_id.to_string(),
--                )
--                .unwrap_or_default()
--                .into_iter()
--                .flat_map(|(segment, chunks)| {
--                    chunks
--                        .into_iter()
--                        .map(move |(id, info)| ((segment, id), info.row_count))
--                })
--                .collect();
--            for (segment, rows) in &segments {
--                let Some(dir) = self.spann_chunk_dir(&im.table, &im.name, *segment) else {
--                    continue;
--                };
--                let live = self.live_chunk_files(&im.table, &im.name, *segment, &dir);
--                let Some(newest) = live.iter().map(|(id, _)| *id).max() else {
--                    continue;
--                };
--                // Only a newest layer that is a **full snapshot** can stand
--                // alone: dropping the older layers of a chain whose newest
--                // layer is a delta would delete the rows only they hold. The
--                // record's row count is the test (`published_index_chunks`
--                // writes a snapshot's count as the segment's row count).
--                let newest_rows = published_rows
--                    .get(&(*segment, newest))
--                    .copied()
--                    .unwrap_or(0);
--           
-```
-
-**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +17/-13)
-```diff
-@@ -160,6 +160,7 @@ impl Engine {
-         index_id: u64,
-         kind: storage::secondary_segment::KeyKind,
-         by_segment: HashMap<u64, Vec<(storage::secondary_segment::Key, u32)>>,
-+        spans: &std::collections::BTreeMap<u64, (u32, u32)>,
-     ) {
-         use storage::secondary_segment::write_secondary_segment_typed;
-         // A rebuild writes straight into the segment's own directory under the
-@@ -213,13 +214,16 @@ impl Engine {
-             // `ChunkIndexMetaInfo::base_row_id_` names the chunk's **first
-             // row**: a segment dumped twice has two chunks, and the second
-             // starts where the first ended rather than at the segment's base.
--            let first = entries.iter().map(|(_, offset)| *offset).min().unwrap_or(0);
-+            let (first, last) = spans[&segment];
-             let record = catalog::layout::IndexChunk {
-                 chunk_id: next,
-                 base_name: String::new(),
-                 base_row_id: (segment << 32) | u64::from(first),
-                 row_count: row_count as u64,
--                term_count: 0,
-+                term_count: catalog::layout::secondary_span_hint(
-+                    row_count as u64,
-+                    u64::from(last) + 1 - u64::from(first),
-+                ),
-                 index_size: 0,
-                 commit_ts: chunk_commit_ts(self),
-             };
-@@ -1488,10 +1492,8 @@ impl Engine {
-             };
-             // `SecondaryIndexInMemT::InsertInner` skips a row whose null bit is
-             // set: a NULL is not a key.
--            if matches!(value, Literal::Null) {
--                continue;
--            }
-             let keys = match &target.func {
-+                _ if matches!(value, Literal::Null) => Vec::new(),
-                 // A float literal's text has six decimals (`to_slt_string`), so
-                 // a float column keys the value itself.
-                 None if key_domain(&target.declared) == KeyDomain::Float => {
-@@ -1507,6 +1509,9 @@ impl Engine {
-                     }
-                 }
-             };
-+            if keys.is_empty() {
-+                target.index.note_unindexed(seq as u64);
-+            }
-             for key in keys {
-                 target.index.insert(&key, seq as u64);
-             }
-@@ -1579,6 +1584,9 @@ impl Engine {
-                         }
-                     }
-                 };
-+                if keys.is_empty() {
-+                    target.index.note_unindexed(seq);
-+                }
-                 for key in keys {
-                     target.index.insert(&key, seq);
-                 }
-@@ -1714,6 +1722,9 @@ impl Engine {
-                     None => Vec::new(),
-                 },
-             };
-+            if keys.is_empty() {
-+                target.index.note_unindexed(seq as u64);
-+            }
-             for key in keys {
-                 target.index.insert(&key, seq as u64);
-             }
-@@ -1826,16 +1837,9 @@ impl Engine {
-             let Some((dims, options)) = entry.hnsw_options.get(id).copied() else {
-                 continue;
-             };
--            // `HnswIndexInMem::begin_row_id_`: the segment's first row.
--            let begin_row_id = (seq >> 32) << 32;
-             let mem = entry.hnsw_mem.entry((*id, segment)).or_insert_with(|| {
-                 Arc::new(tokio::sync::Mutex::new(
--                    crate::hnsw_mem::HnswIndexInMem::new_with(
--                        dims,
--                        &options,
--                        segment,
--                        begin_row_id,
--                    ),
-+                    crate::hnsw_mem::HnswIndexInMem::new_with(dims, &options, segment),
-                 ))
-             });
-             out.push((*id, column.clone(), std::sync::Arc::clone(&*mem)));
-```
-
-**File**: `rust_engine/crates/executor/src/engine/index_build.rs` (modified, +531/-610)
-```diff
-@@ -26,92 +26,28 @@ use index::maintain::IndexMaintainer;
- /// every start to report that nothing happened.
- const SLOW_INDEX_RECOVERY_MS: u128 = 20;
+@@ -24,6 +24,7 @@ This document provides guidance on deploying the Infinity database using binary,
  
--/// One chunk's offsets as sorted, non-overlapping half-open ranges.
--///
--/// The **set** form (`BTreeSet<u32>`) was the cost of a reopen: an 8.4 M row
--/// secondary index inserted every offset of every chunk into a tree - hundreds
--/// of megabytes of nodes - to answer "does this row have a chunk", a question a
--/// range list answers with a comparison. Both readers hand the offsets out in
--/// order, so one pass compresses them.
--fn offset_ranges(offsets: impl IntoIterator<Item = u32>) -> Vec<(u32, u32)> {
--    let mut sorted: Vec<u32> = offsets.into_iter().collect();
--    sorted.sort_unstable();
--    sorted.dedup();
--    let mut out: Vec<(u32, u32)> = Vec::new();
--    for offset in sorted {
--        match out.last_mut() {
--            // `last.1` is exclusive, so the range grows only when the next
--            // offset is exactly its end.
--            Some(last) if last.1 == offset => last.1 = offset.saturating_add(1),
--            _ => out.push((offset, offset.saturating_add(1))),
--        }
--    }
--    out
--}
--
--/// [`offset_ranges`] of several chunks of one segment, merged.
--fn merge_ranges(mut ranges: Vec<(u32, u32)>) -> Vec<(u32, u32)> {
--    ranges.sort_unstable();
--    let mut out: Vec<(u32, u32)> = Vec::with_capacity(ranges.len());
--    for (begin, end) in ranges {
--        match out.last_mut() {
--            Some(last) if begin <= last.1 => last.1 = last.1.max(end),
--            _ => out.push((begin, end)),
-+/// End offset of the continuous chunk prefix. An invalid segment has no
-+/// recoverable tail. Offsets are checked before adding the chunk length.
-+pub(crate) fn chunk_prefix(
-+    segment: u32,
-+    entries: &mut [(u64, catalog::layout::ChunkInfo)],
-+    extent: u64,
-+) -> std::result::Result<u64, String> {
-+    entries.sort_unstable_by_key(|(_, info)| info.base_row_id);
-+    let mut end = 0;
-+    for (id, chunk) in entries {
-+        let base = chunk.base_row_id;
-+        let offset = u64::from(base as u32);
-+        if base >> 32 != u64::from(segment)
-+            || offset != end
-+            || chunk.row_count == 0
-+            || chunk.row_count > extent.min(1u64 << 32).saturating_sub(offset)
-+        {
-+            return Err(format!("chunk {id} has base {base} and length {}, expected segment {segment} offset {end} within {extent} slots", chunk.row_count));
-         }
-+        end += chunk.row_count;
-     }
--    out
--}
--
--/// Where a secondary index's published chunks reach: per segment, the offsets
--/// they hold as merged ranges.
--type CoveredRanges = std::collections::BTreeMap<u32, Vec<(u32, u32)>>;
--
--/// Whether `offset` is one of `ranges`.
--fn ranges_contain(ranges: &[(u32, u32)], offset: u32) -> bool {
--    // The ranges are sorted and disjoint, so the candidate is the last one that
--    // starts at or before `offset`.
--    let at = ranges.partition_point(|(begin, _)| *begin <= offset);
--    at > 0 && offset < ranges[at - 1].1
--}
--
--/// The ids in `rows` that no range of `ranges` covers.
--///
--/// Both are sorted (and the ranges are merged and disjoint, as
--/// [`merge_covered_ranges`] leaves them), so one pass with a moving range
--/// pointer answers every id. The `iter().any()` this replaces was
--/// O(rows × chunks), and a test is what made that cost visible: on an 8.4 M row
--/// table with hundreds of chunks the restart compared every row against every
--/// range - hundreds of millions of comparisons, seconds of startup spent
--/// deciding which rows were missing before one of them was read.
--///
--/// `rows` is the id list [`Engine::row_ids_including_deleted`] returns, which is
--/// sorted and deduped; the pointer only moves forward, so an unsorted list would
--/// silently mis-classify.
--fn ids_outside(ranges: &[(u64, u64)], rows: &[usize]) -> Vec<usize> {
--    let mut at = 0usize;
--    let mut gap = Vec::new();
--    for &row in rows {
--        let seq = row as u64;
--        // The ranges before `at` end at or below `seq`, so they cannot hold it.
--        while at < ranges.len() && ranges[at].1 <= seq {
--            at += 1;
--        }
--        // `ranges[at]` is the first range ending above `seq`: the id is covered
--        // only when it starts at or below it.
--        if at == ranges.len() || seq < ranges[at].0 {
--            gap.push(row);
--        }
--    }
--    gap
--}
--
--/// How many offsets below `limit` the ranges cover.
--fn ranges_covered_below(ranges: &[(u32, u32)], limit: u32) -> u64 {
--    ranges
--        .iter()
--        .filter(|(begin, _)| *begin < limit)
--        .map(|(begin, end)| u64::from((*end).min(limit).saturating_sub(*begin)))
--        .sum()
-+    Ok(end)
- }
+ This section provides instructions on deploying Infinity using binary package on Linux x86_64. You can download the binary package (deb, rpm, or tgz) for your Linux system from https://github.com/infiniflow/infinity/releases. The prebuilt packages require glibc 2.39 or later, for example Ubuntu 24.04, Debian 13, RHEL 10. On a host with an older glibc, `rpm -i` rejects the dependency and `dpkg -i` installs it unconfigured; a tarball installs but the server fails to start with a `GLIBC_2.39 not found` loader error, because the binary is built against the build host's libc.
  
- /// One secondary index column's readers, snapshotted under the table lock so
-@@ -195,31 +131,24 @@ impl Engine {
-         let profile = std::env::var_os("INFINITY_PROFILE_OPEN").is_some();
-         for im in self.storage.catalog.list_ind
++The release asset name includes the operating system and architecture. Choose `linux-x86_64-v3`, `linux-arm64`, or `macos-arm64` for your platform. Prerelease filenames use a hyphen before the suffix, as in `infinity-linux-arm64-0.7.6-dev2.tar.gz`. The Linux commands below use `0.7.6` as the example version.
+ 
+ <Tabs
+   defaultValue="fedora"
+@@ -35,7 +36,7 @@ This section provides instructions on deploying Infinity using binary package on
+ 
+ Fedora/RHEL/CentOS/OpenSUSE
+ ```bash
+-sudo rpm -i infinity-0.7.5-x86_64.rpm
++sudo rpm -i infinity-linux-x86_64-v3-0.7.6.rpm
+ ```
+ 
+ ```bash
+@@ -46,7 +47,7 @@ sudo systemctl start infinity
+   <TabItem value="ubuntu">
+ 
+ ```bash
+-sudo dpkg -i infinity-0.7.5-x86_64.deb
++sudo dpkg -i infinity-linux-x86_64-v3-0.7.6.deb
+ ```
+ 
+ ```bash
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +3/-0)
+**File**: `scripts/release.sh` (modified, +6/-6)
 ```diff
-@@ -5705,6 +5705,7 @@ impl Default for TableEntry {
-             column_index_analyzers: Default::default(),
-             comments: Default::default(),
-             hnsw_mem: Default::default(),
-+            invalid_hnsw_coverage: Default::default(),
-             hnsw_options: Default::default(),
-             index_pending_bytes: Default::default(),
-             hnsw_probed: false,
-@@ -6263,6 +6264,8 @@ pub(crate) struct TableEntry {
-     /// HNSW chunks loaded from the C++ block mirror, per index id (the
-     /// reference's `TableIndexMeta` chain for the index, on-disk form).
-     pub(crate) vector: HashMap<u64, Vec<Arc<crate::blocks::LoadedVectorIndex>>>,
-+    /// HNSW indexes whose rejected chunk spans make a sum of labels unreliable.
-+    pub(crate) invalid_hnsw_coverage: std::collections::HashSet<u64>,
-     /// IVF chunks loaded from the C++ mirror, per index id.
-     pub(crate) ivf: HashMap<u64, Vec<Arc<index::ivf::IvfSegment>>>,
-     /// IVF memory segment per index id: rows written since the last mirror
+@@ -205,9 +205,6 @@ function detect_host() {
+         arm64|aarch64)  HOST_ARCH=arm64 ;;
+         *)              die "unsupported host arch: $(uname -m)" ;;
+     esac
+-    # Package naming follows the C++ pipeline, so the C++ release's asset names
+-    # and these stay recognisable to the same operator.
+-    #
+     # Only the x86-64-v3 baseline ships. It is the AVX2 level (Haswell, 2013)
+     # and the one the Rust workspace's SIMD kernels are compiled against; v2
+     # gives up the 256-bit registers they rely on, and v4 excludes every CPU
+@@ -748,9 +745,12 @@ function make_packages() {
+     fi
+ 
+     PACKAGE_ASSETS=()
+-    local ver="$PACKAGE_VERSION" runtime_asset dev_asset
+-    runtime_asset="${prefix}-${ver}"
+-    dev_asset="${dev_prefix}-${ver}"
++    local ver="$PACKAGE_VERSION"
++    local asset_platform="${HOST_OS/darwin/macos}-${PACKAGE_ARCH/aarch64/arm64}"
++    # GitHub normalizes tildes in asset filenames. Keep them in package metadata.
++    local asset_version="${ver/\~/-}"
++    local runtime_asset="infinity-${asset_platform}-${asset_version}"
++    local dev_asset="infinity-dev-${asset_platform}-${asset_version}"
+     stage_runtime "$rt_tree"
+     stage_dev "$dv_tree" "$ver"
+     stage_resources "$resources" "$rt_tree/usr/share/infinity/resource"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3649** (2026-12-09): fix(storage): recover unsealed vector rows after restart (@yuzhichang)
-- **PR #3645** (closed): fix(rust-engine): keep the rows a compaction races with: claim its segment, keep moved appends, conflict on concurrent changes (@nthuat)
-- **PR #3644** (2026-12-08): fix(rust-engine): read a VARCHAR cell back as its text when an index is built over stored rows (@nthuat)
-- **PR #3642** (2026-12-08): fix(rust-engine): order negative BIGINT/DATETIME/TIMESTAMP secondary keys by value (@nthuat)
-- **PR #3638** (2026-12-08): fix(rust-engine): key a FLOAT/DOUBLE secondary index by its value, and step float bounds as floats (@nthuat)
-- **PR #3636** (2026-12-08): fix(rust-engine): DROP INDEX … ON <table> drops only that table's index (@nthuat)
+- **PR #3658** (2026-12-11): fix(go): return pool capacity for dead connections (@yuzhichang)
+- **PR #3657** (2026-12-10): ci(release): stop scheduled nightly releases (@yuzhichang)
+- **PR #3656** (2026-12-10): fix(release): include platform in package filenames (@yuzhichang)
+- **PR #3655** (2026-12-10): fix(release): package only the requested version (@yuzhichang)
+- **PR #3653** (2026-12-10): fix(release): unblock macOS packaging and honor prerelease tags (@yuzhichang)
+- **PR #3652** (2026-12-10): fix(release): bundle dictionaries in native packages (@yuzhichang)
 
 ---
 
@@ -2141,86 +1742,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. storage): recover unsealed vector rows after restart
+## X. release): unblock macOS packaging and honor prerelease tags
 
 **RULE**:
-When implementing operations in `rust_engine/crates/catalog/src/layout.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `84a783a8`: storage): recover unsealed vector rows after restart. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ec4a221e`: release): unblock macOS packaging and honor prerelease tags. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/catalog/src/layout.rs`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    let mut batch = Vec::with_capacity(5);
-        batch.push((
-            seg_key.into_bytes(),
-            Some(paired_ts.to_string().into_bytes()),
-        ));
-        if !batch.is_empty() {
-            store.atomic_batch(&batch)?;
-        }
-        return Ok(batch.len());
-    batch.push((id_key.into_bytes(), Some(value)));
-    batch.push((key.into_bytes(), Some(value.into_bytes())));
-        batch.push((
-            next_key.into_bytes(),
-            Some((chunk.chunk_id + 1).to_string().into_bytes()),
-        ));
-    // Finish reading the digest before publishing anything. An error on this
-    // read or the final write leaves the whole chunk available for retry.
-    batch.push((
-        coverage_key.into_bytes(),
-        Some(encode_index_coverage(&covered).into_bytes()),
-    ));
-    store.atomic_batch(&batch)?;
-    Ok(batch.len())
-    // A replacement can retain the same IDs while changing their row ranges.
-    // Invalidate the old digest in the batch that publishes the new records.
-    batch.push((
-        index_coverage_key(&set.db_id, &set.table_id, &idx_str, segment).into_bytes(),
-        None,
-    ));
-    /// Full-text term postings, or the optional physical slot coun
+      - 'v*.*.*'                  # stable and prerelease tags
+            if [[ ${RELEASE_TAG} =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    name: packages (${{ matrix.os }}-${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
+    if: needs.prepare.outputs.prerelease == 'false'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    let mut written = 0usize;
-        store.put(seg_key.as_bytes(), paired_ts.to_string().as_bytes())?;
-        written += 1;
-        return Ok(written);
-    store.put(id_key.as_bytes(), &value)?;
-    written += 1;
-    store.put(key.as_bytes(), value.as_bytes())?;
-    written += 1;
-        store.put(
-            next_key.as_bytes(),
-            (chunk.chunk_id + 1).to_string().as_bytes(),
-        )?;
-        written += 1;
-    // [`index_coverage_key`] follows the append: the digest names the chunks and
-    // their offsets, so a seal that did not extend it would leave a restart
-    // believing the segment covers less than it does - a gap it would then fill
-    // with rows that are already indexed. Read-modify-write under the same
-    // transaction that writes the record, so the two cannot disagree for longer
-    // than a failed commit; a digest that is absent or unreadable is simply left
-    // absent, and the reader falls back to the records.
-    store.put(
-        coverage_key.as_bytes(),
-        encode_index_coverage(&covered).as_bytes(),
-    )?;
-    written += 1;
-    Ok(written)
-    /// `(term, row)` postings; only full-text chunks fill it.
+      - 'v*.*.*'                  # normal release
+            if [[ ${RELEASE_TAG} == v* ]]; then
+    name: packages (${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
+    if: startsWith(github.ref, 'refs/tags/v')
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `84a783a8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ec4a221e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
