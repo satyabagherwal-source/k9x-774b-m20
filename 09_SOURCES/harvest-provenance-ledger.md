@@ -18230,3 +18230,5 @@ Every entry in this ledger must capture:
 | `learn-github-nasiko-labs-nasiko` | `https://github.com/Nasiko-Labs/nasiko` | `380e7a82` | Multi-dimensional audit evidence | 2026-12-11T21:44:25.720Z |
 | `learn-github-aws-amplify-amplify-js` | `https://github.com/aws-amplify/amplify-js` | `7356a57f` | Multi-dimensional audit evidence | 2026-12-11T21:44:30.261Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `19c31296` | Multi-dimensional audit evidence | 2026-12-11T21:44:41.291Z |
+| `learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-11T22:00:48.814Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `600948a8` | Multi-dimensional audit evidence | 2026-12-11T22:01:00.515Z |

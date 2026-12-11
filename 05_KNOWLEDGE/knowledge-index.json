@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T21:44:51.531Z",
+  "last_updated": "2026-12-11T22:01:12.475Z",
   "total_verified_learnings": 9287,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34206,
+  "total_items": 34209,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb45d9dd02e33ba897037af03954f7ff41aa6a2c363b1f8a422dfbe6d3ff1468",
+      "content_hash": "f47e38c258e786029a07951b71b0513afdf337eaca1ada310f7f13517faa8656",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T20:15:42.032Z"
+      "persisted_at": "2026-12-11T22:01:12.475Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -216731,7 +216731,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
       "source_version": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-      "content_hash": "44e9977e18541179a9f3fb9bef143f20dae0f5798d38ce9c10ec2eb95c460630",
+      "content_hash": "47b2a413c847078a61645688bafc0c011cbf1e9d7e54613ea7fa8c2fdf8df5e2",
       "dossier_path": "07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md",
       "promoted_rules": [],
@@ -216740,7 +216740,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T07:01:45.145Z",
+      "verified_at": "2026-12-11T22:00:48.384Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216757,9 +216757,9 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 Core Invariants",
       "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
       "source_version": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-      "content_hash": "0e54971763a8aaa63a9da17e038afdec4c120548deb574d524fbb7d942c55224",
+      "content_hash": "5a926accc4a038637c69bfe16b697c05e32ab29d782265aa34bd38dafab14c4a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T07:01:45.947Z"
+      "persisted_at": "2026-12-11T22:00:49.255Z"
     },
     "learn-github-temporalio-temporal": {
       "learning_id": "learn-github-temporalio-temporal",
@@ -217116,13 +217116,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings-researc.md",
-      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings Core Invariants",
-      "repository": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings-researc.md",
+      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings Core Invariants",
+      "repository": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b45cf0b4d044b39261aaa4849f11d13355585e05e7de06ba43f15fa28eca21c",
+      "content_hash": "14d3125d090766e3753697f74a1df39c5d1b7a73f43ecd4c5e9ba053d520fd90",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T06:41:54.491Z"
+      "persisted_at": "2026-12-11T22:01:05.363Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -236906,8 +236906,8 @@
       "slug": "peerdb-io-peerdb",
       "platform": "github",
       "source_url": "https://github.com/PeerDB-io/peerdb",
-      "source_version": "383cb885",
-      "content_hash": "4edfb09ff68cf23c0899a046571b003bfc67f5f3a1d17c2a72764380396ceece",
+      "source_version": "600948a8",
+      "content_hash": "a023ff44b5cdb0e00bd1503d0823bb1fdd66d3aa74625a2790271634c67d246c",
       "dossier_path": "07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
       "promoted_rules": [
@@ -237025,6 +237025,11 @@
           "number": 13259,
           "title": "Renovate updates: Add `ai-fix-me` label on all Renovate issued changes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13561,
+          "title": "don't publish Delve debug ports in Tilt CI",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237032,7 +237037,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T02:46:31.464Z",
+      "verified_at": "2026-12-11T22:01:00.083Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237086,10 +237091,10 @@
       "relative_path": "08_VERIFICATION/peerdb-io-peerdb-verification-protocol-empirical-defect-shield-for-peerdb-io-pee.md",
       "title": "Verification Protocol: Empirical Defect Shield for PeerDB-io/peerdb",
       "repository": "PeerDB-io/peerdb",
-      "source_version": "383cb885",
-      "content_hash": "08dcf71616c3c6821d54c3291e41fccae86d31b41c6c40c689c3e4877262ef0c",
+      "source_version": "600948a8",
+      "content_hash": "2d77d1c52aada8af6eb2124bab239a4cd3bed9c0e6a22fe2add9fab8a7474962",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T02:46:33.126Z"
+      "persisted_at": "2026-12-11T22:01:01.703Z"
     },
     "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-learnings-core-invariants": {
       "item_id": "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-learnings-core-invariants",
@@ -299484,10 +299489,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "repository": "PeerDB-io/peerdb",
-      "source_version": "383cb885",
-      "content_hash": "8aa8171862b53a5c65cc240a1004f6e874f060c307b86593184a2740134381e7",
+      "source_version": "600948a8",
+      "content_hash": "5a0873a707999704b0e400671332a9070727b633f010dbdb42420c60f774f471",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T02:46:32.776Z"
+      "persisted_at": "2026-12-11T22:01:01.361Z"
     },
     "candidate_directive-postgres-keep-sql-null-elements-of-a-json-add-column-default-as-null-on-nulla": {
       "item_id": "candidate_directive-postgres-keep-sql-null-elements-of-a-json-add-column-default-as-null-on-nulla",
@@ -299509,9 +299514,9 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "repository": "peerdb-io-peerdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "9cb0d80e81a341050156e9eafe4e82f744107afc50becde9e9c5cb7f420886a4",
+      "content_hash": "f2a26d09cefcb641e4e20be7b0bdbed852788cc521cb7ec5a13729624eeed370",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T02:46:43.754Z"
+      "persisted_at": "2026-12-11T22:01:07.912Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-peerdb-io-peerdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-peerdb-io-peerdb-learnings",
@@ -299521,9 +299526,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for peerdb-io-peerdb-learnings",
       "repository": "peerdb-io-peerdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "32f3fd02079bc35b1c3d5dddad9528cc1ca3b4cf853a9cb3a47f618e9aa255bf",
+      "content_hash": "d68298e3a28518feb6bcdbab966e14e5ee6e56446c3dc34d7922ddbb3c4743b6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T02:46:44.095Z"
+      "persisted_at": "2026-12-11T22:01:08.249Z"
     },
     "learn-huggingface-comfy-org-wan-2-2": {
       "learning_id": "learn-huggingface-comfy-org-wan-2-2",
@@ -305622,9 +305627,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "80a4d114952d7dae2a57ca61c0089bc8c33269f9337206b371d9eaeff6c3848b",
+      "content_hash": "e34beb74a1a9cdfb99cd922b326792d8c3553371dba7736fdca2f139ed6d2602",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T20:15:41.560Z"
+      "persisted_at": "2026-12-11T22:01:11.840Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -462260,9 +462265,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "99789a72a6d24f340f19f1bf2465ecbe577667dd028b0de7ea5d57d14761a354",
+      "content_hash": "ee399075b6e800ab08c2bca3817a249f46e10c8bd93754a4d76b8f8ffbfb1acb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T20:15:41.811Z"
+      "persisted_at": "2026-12-11T22:01:12.178Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -475754,13 +475759,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-E769-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5VLC-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "caf9a56c0e567b2a45a6be74929435f8ed141b310f48be1725660d4aed60f536",
+      "content_hash": "18e0694179c1d06f3d3854d9973508b277f2dac68699574e10f7ae694b3029e3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T20:15:41.267Z"
+      "persisted_at": "2026-12-11T22:01:11.478Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -477310,6 +477315,44 @@
       "content_hash": "6199037b6ff65c06378baccb63d161f87e9bbb01468e0f984f3b03bd8d36df82",
       "domain_letter": "G",
       "persisted_at": "2026-12-11T21:44:50.780Z"
+    },
+    "rule-13561": {
+      "learning_id": "rule-13561",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13561,
+      "title": "don't publish Delve debug ports in Tilt CI",
+      "source_url": "https://github.com/PeerDB-io/peerdb",
+      "source_version": "600948a8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T22:01:00.083Z"
+    },
+    "candidate_directive-don-t-publish-delve-debug-ports-in-tilt-ci": {
+      "item_id": "candidate_directive-don-t-publish-delve-debug-ports-in-tilt-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5NHA-don-t-publish-delve-debug-ports-in-tilt-ci.md",
+      "title": "don't publish Delve debug ports in Tilt CI",
+      "repository": "PeerDB-io/peerdb",
+      "source_version": "600948a8",
+      "content_hash": "74da4c68f0b22bf1a07d1473a669537e5891d0e675a209392b4a0d92558be96a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T22:01:00.963Z"
+    },
+    "candidate_directive-ci-don-t-publish-delve-debug-ports-in-tilt-ci": {
+      "item_id": "candidate_directive-ci-don-t-publish-delve-debug-ports-in-tilt-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5SK5-ci-don-t-publish-delve-debug-ports-in-tilt-ci.md",
+      "title": "ci: don't publish Delve debug ports in Tilt CI",
+      "repository": "peerdb-io-peerdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0f00708844e2efb7fa6db64d553a7c6c864d40388d465c69511593afbdd9b290",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T22:01:07.545Z"
     }
   },
   "ai-builder-brain": {

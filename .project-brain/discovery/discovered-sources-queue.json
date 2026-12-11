@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T21:44:50.185Z",
+  "updated_at": "2026-12-11T22:01:06.971Z",
   "stats": {
-    "total_discovered": 17188,
-    "approved_pending_harvest": 16332,
+    "total_discovered": 17194,
+    "approved_pending_harvest": 16338,
     "harvested_count": 0,
     "rejected_count": 856,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16307,
+      "COMMUNITY_AND_EXPERT": 16313,
       "OFFICIAL_DOCUMENTATION": 511,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -372174,6 +372174,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
         "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-BBE8885E760C": {
+      "id": "SRC-BBE8885E760C",
+      "url": "https://github.com/PeerDB-io/peerdb/actions/runs/48518989394",
+      "title": "https://github.com/PeerDB-io/peerdb/actions/runs/48518989394",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T22:01:06.113Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
+        "fileName": "peerdb-io-peerdb-learnings.md"
+      }
+    },
+    "SRC-F60388F9683A": {
+      "id": "SRC-F60388F9683A",
+      "url": "https://github.com/PeerDB-io/peerdb/actions/runs/48351767711",
+      "title": "https://github.com/PeerDB-io/peerdb/actions/runs/48351767711",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T22:01:06.279Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
+        "fileName": "peerdb-io-peerdb-learnings.md"
+      }
+    },
+    "SRC-7A5998C5E41A": {
+      "id": "SRC-7A5998C5E41A",
+      "url": "https://github.com/PeerDB-io/peerdb/actions/runs/48276994397",
+      "title": "https://github.com/PeerDB-io/peerdb/actions/runs/48276994397",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T22:01:06.468Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
+        "fileName": "peerdb-io-peerdb-learnings.md"
+      }
+    },
+    "SRC-927CC876473B": {
+      "id": "SRC-927CC876473B",
+      "url": "https://github.com/PeerDB-io/peerdb/actions/runs/48078253024",
+      "title": "https://github.com/PeerDB-io/peerdb/actions/runs/48078253024",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T22:01:06.630Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
+        "fileName": "peerdb-io-peerdb-learnings.md"
+      }
+    },
+    "SRC-22F355036A22": {
+      "id": "SRC-22F355036A22",
+      "url": "https://github.com/PeerDB-io/peerdb/actions/runs/46635151880",
+      "title": "https://github.com/PeerDB-io/peerdb/actions/runs/46635151880",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T22:01:06.809Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
+        "fileName": "peerdb-io-peerdb-learnings.md"
+      }
+    },
+    "SRC-57984EEAE6D5": {
+      "id": "SRC-57984EEAE6D5",
+      "url": "https://github.com/PeerDB-io/peerdb/actions/runs/45779119801",
+      "title": "https://github.com/PeerDB-io/peerdb/actions/runs/45779119801",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T22:01:06.971Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
+        "fileName": "peerdb-io-peerdb-learnings.md"
       }
     }
   }

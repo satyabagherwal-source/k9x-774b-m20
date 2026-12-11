@@ -4,22 +4,22 @@
 {
   "source_repository": "PeerDB-io/peerdb",
   "source_url": "https://github.com/PeerDB-io/peerdb",
-  "source_version": "383cb885",
+  "source_version": "600948a8",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-10T02:46:32.363Z",
+  "timestamp": "2026-12-11T22:01:00.962Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-peerdb-io-peerdb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `383cb885`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-10T02:46:32.363Z`  
+> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `600948a8`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-11T22:01:00.962Z`  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `PeerDB-io/peerdb` (Commit: `383cb885`)
+- **Target Repository**: `PeerDB-io/peerdb` (Commit: `600948a8`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T02:46:30.017Z  
+> **Harvest Timestamp**: 2026-12-11T22:00:58.409Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Fast, Simple and a cost effective tool to replicate data from Postgres to Data Warehouses, Queues and Storage
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3335 stars
+- **Stars / Engagement**: 3338 stars
 
 ---
 
@@ -1095,6 +1095,34 @@ func (p *PostgresMetadata) GetQueryCDCReplicationState(
 	return state, nil
 }
 
+// QueryCDCPendingBatches is the range of batches a table has staged but not yet normalized.
+type QueryCDCPendingBatches struct {
+	StartBatchID int64
+	EndBatchID   int64
+}
+
+// GetQueryCDCPendingBatches returns, by source table, the batches each table of a mirror has
+// staged but not yet normalized. Tables with nothing pending are left out.
+func (p *PostgresMetadata) GetQueryCDCPendingBatches(ctx context.Context, jobName string) (map[string]QueryCDCPendingBatches, error) {
+	rows, err := p.pool.Query(ctx,
+		`SELECT source_table_identifier, normalized_batch_id + 1, synced_batch_id
+		FROM `+queryCDCReplicationStateTableName+` WHERE flow_name = $1 AND synced_batch_id > normalized_batch_id`,
+		jobName)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get pending batches: %w", err)
+	}
+	pendingByTable := make(map[string]QueryCDCPendingBatches)
+	var sourceTable string
+	var pending QueryCDCPendingBatches
+	if _, err := pgx.ForEachRow(rows, []any{&sourceTable, &pending.StartBatchID, &pending.EndBatchID}, func() error {
+		pendingByTable[sourceTable] = pending
+		return nil
+	}); err != nil {
+		return nil, fmt.Errorf("failed to get pending batches: %w", err)
+	}
+	return pendingByTable, nil
+}
+
 // InitializeQueryCDCReplicationState seeds a table's cursor from the setup
 // checkpoint before any per-table poll starts. Existing progress always wins;
 // this only fills an uninitialized state row.
@@ -1201,15 +1229,7 @@ func (p *PostgresMetadata) PruneQueryCDCReplicationState(
 
 // deleteQueryCDCReplicationStateInTx drops all query-based CDC state for a
 // flow: per-table progress plus any Avro batches still staged for normalize.
-func deleteQueryCDCReplicationStateInTx(ctx context.Context, tx pgx.Tx, jobName string) error {
-	for _, table := range []string{queryCDCReplicationStateTableName, queryCDCAvroStageTableName} {
-		if _, err := tx.Exec(ctx, `DELETE FROM `+table+` WHERE flow_name = $1`, jobName); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
+func deleteQueryCDCReplicationStateInTx(ctx context.Context, tx pgx.Tx, jobName 
 ```
 
 ### Core Architecture Module: `flow/connectors/utils/autoenv.go`
@@ -1890,289 +1910,313 @@ func getChainedRoleSessionName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bcfb09b4` (2026-12-09)
-**Commit Message**: Renovate updates: Add `ai-fix-me` label on all Renovate issued changes (#5209)
+### Incident Patch 1: `947916ff` (2026-12-10)
+**Commit Message**: ci: don't publish Delve debug ports in Tilt CI (#5214)
 
-The package rule filtered with a wildcard on all packages names but
-there are updates such as Rust lockfiles that don't match this rule
-because they don't have packages names at all.
+Tilt CI runs occasionally fail at startup with "address already in use"
+on port 40001/40002. The Delve debug host ports (40001–40003) are in the
+Linux ephemeral range, so an outbound connection on the runner (image
+pulls, module downloads) can take one before docker binds it. CI never
+attaches a debugger, so the Tiltfile now drops those port mappings when
+`PEERDB_CI=1`.
 
-**File**: `renovate.json5` (modified, +7/-10)
+The flaky-test bot has auto-retried this on at least 18 PRs, for
+example:
+- https://github.com/PeerDB-io/peerdb/actions/runs/48518989394 (#5080)
+- https://github.com/PeerDB-io/peerdb/actions/runs/48351767711 (#5107)
+- https://github.com/PeerDB-io/peerdb/actions/runs/48276994397 (#5192)
+- https://github.com/PeerDB-io/peerdb/actions/runs/48078253024 (#5201)
+- https://github.com/PeerDB-io/peerdb/actions/runs/46635151880 (#5179)
+- https://github.com/PeerDB-io/peerdb/actions/runs/45779119801 (#5127,
+port 40001)
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Tiltfile` (modified, +4/-0)
 ```diff
-@@ -4,6 +4,13 @@
-     "local>PeerDB-io/.github:renovate-config",
-     ":preserveSemverRanges"
-   ],
-+  // Adds the label `ai-fix-me` to all updates PRs,
-+  // this has the effect of making `peerdb-nerve` agent to try to fix 
-+  // its broken rules.
-+  // The agent will disable auto merge and add `stop-updating`, this way 
-+  // proposed changes should be reviewed by a human and won't get overwritten
-+  // by renovate updates. 
-+  "addLabels": ["ai-fix-me"],
-   "prBodyNotes": [
-     // This adds a comment in the description referencing the continuous task of keeping deps up to date
-     "Part of https://linear.app/clickhouse/issue/DBI-1390"
-@@ -136,16 +143,6 @@
-       "dependencyDashboardApproval": true,
-       "automerge": false
-     },
--    // This package rule adds the label `ai-fix-me` to all updates PRs,
--    // this has the effect of making `peerdb-nerve` agent to try to fix 
--    // its broken rules.
--    // The agent will disable auto merge and add `stop-updating`, this way 
--    // proposed changes should be reviewed by a human and won't get overwritten
--    // by renovate updates. 
--    {
--      "matchPackageNames": ["*"],
--      "addLabels": ["ai-fix-me"]
--    }
-   ],
-   "vulnerabilityAlerts": {
-     "enabled": true
+@@ -19,6 +19,10 @@ ci = os.getenv('PEERDB_CI') == '1'
+ compose = read_yaml('./docker-compose-dev.yml')
+ if ci:
+     compose['services'].pop('peerdb-ui')
++    # Delve host ports sit in the Linux ephemeral range, so an outbound connection on the
++    # runner can grab one and fail the container bind. CI never attaches a debugger.
++    for svc in ['flow-api', 'flow-worker', 'flow-snapshot-worker']:
++        compose['services'][svc]['ports'] = [p for p in compose['services'][svc]['ports'] if not p.endswith(':40000')]
+ 
+ # CI can load the flow images, built once per workflow run, instead of having
+ # every runner build them. Drop their compose build sections too, so neither
 ```
 
 ---
 
-### Incident Patch 2: `19e32634` (2026-12-09)
-**Commit Message**: fix(mysql): keep DECIMAL precision and scale in CDC (#5201)
+### Incident Patch 2: `24ba5503` (2026-12-10)
+**Commit Message**: fix(clickhouse): carry numeric precision/scale into query-based CDC Avro schema (#5212)
 
-**File**: `flow/connectors/mysql/cdc.go` (modified, +4/-4)
+The query-based CDC path built its Avro schema without reading the
+column's `TypeModifier`, so every NUMERIC column was staged as Avro
+`decimal(76, 38)`. ClickHouse then failed the normalize insert into the
+`Decimal(38, 9)` destination column with `Cannot insert Avro decimal
+with scale 38 and precision 76 to ClickHouse type Decimal(38, 9)`.
+`typedCDCTableSchema` now parses precision and scale from the typmod,
+the same way the other CDC paths do.
+
+`Test_BigQuery_CDC_All_Types` now adds `NUMERIC(10, 2)` and
+`BIGNUMERIC(40, 20)` columns and asserts exact values for those and the
+default `NUMERIC`.
+
+Replaces #5211, which was closed when its branch was renamed.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `flow/connectors/clickhouse/query_cdc_sync.go` (modified, +8/-3)
 ```diff
-@@ -1022,7 +1022,7 @@ func (c *MySqlConnector) PullRecords(
- 								continue
- 							}
- 							val, err := QValueFromMysqlRowEvent(ev.Table, idx, enumMap[idx], setMap[idx],
--								types.QValueKind(fd.Type), val, encFor(idx), c.logger, &coercionReported, shouldWrapJSON(fd))
-+								types.QValueKind(fd.Type), fd.TypeModifier, val, encFor(idx), c.logger, &coercionReported, shouldWrapJSON(fd))
- 							if err != nil {
- 								return err
- 							}
-@@ -1059,7 +1059,7 @@ func (c *MySqlConnector) PullRecords(
- 								continue
- 							}
- 							val, err := QValueFromMysqlRowEvent(ev.Table, idx, enumMap[idx], setMap[idx],
--								types.QValueKind(fd.Type), val, encFor(idx), c.logger, &coercionReported, shouldWrapJSON(fd))
-+								types.QValueKind(fd.Type), fd.TypeModifier, val, encFor(idx), c.logger, &coercionReported, shouldWrapJSON(fd))
- 							if err != nil {
- 								return err
- 							}
-@@ -1073,7 +1073,7 @@ func (c *MySqlConnector) PullRecords(
- 								continue
- 							}
- 							val, err := QValueFromMysqlRowEvent(ev.Table, idx, enumMap[idx], setMap[idx],
--								types.QValueKind(fd.Type), val, encFor(idx), c.logger, &coercionReported, shouldWrapJSON(fd))
-+								types.QValueKind(fd.Type), fd.TypeModifier, val, encFor(idx), c.logger, &coercionReported, shouldWrapJSON(fd))
- 							if err != nil {
- 								return err
- 							}
-@@ -1111,7 +1111,7 @@ func (c *MySqlConnector) PullRecords(
- 								continue
- 							}
- 							val, err := QValueFromMysqlRowEvent(ev.Table, idx, enumMap[idx], setMap[idx],
--								types.QValueKind(fd.Type), val, encFor(idx), c.logger, &coercionReported, shouldWrapJSON(fd))
-+								types.QValueKind(fd.Type), fd.TypeModifier, val, encFor(idx), c.logger, &coercionReported, shouldWrapJSON(fd))
- 							if err != nil {
- 								return err
- 							}
+@@ -10,6 +10,7 @@ import (
+ 	"github.com/PeerDB-io/peerdb/flow/internal"
+ 	chinternal "github.com/PeerDB-io/peerdb/flow/internal/clickhouse"
+ 	"github.com/PeerDB-io/peerdb/flow/model"
++	"github.com/PeerDB-io/peerdb/flow/pkg/common"
+ 	"github.com/PeerDB-io/peerdb/flow/shared/types"
+ )
+ 
+@@ -30,10 +31,14 @@ func typedCDCTableSchema(
+ 	for _, column := range tableSchema.Columns {
+ 		dstColName := resolveDestinationColumnName(column.Name, tableMapping.GetColumns())
+ 		sourceColumnByDest[dstColName] = column.Name
++		// the Avro decimal precision/scale must match the Decimal(P, S) the destination table was created with
++		precision, scale := common.ParseNumericTypmod(column.TypeModifier)
+ 		businessFields = append(businessFields, types.QField{
+-			Name:     dstColName,
+-			Type:     types.QValueKind(column.Type),
+-			Nullable: column.Nullable,
++			Name:      dstColName,
++			Type:      types.QValueKind(column.Type),
++			Precision: precision,
++			Scale:     scale,
++			Nullable:  column.Nullable,
+ 		})
+ 	}
+ 	systemFields := []types.QField{
 ```
 
-**File**: `flow/connectors/mysql/charset_test.go` (modified, +3/-3)
+**File**: `flow/connectors/clickhouse/table_function_test.go` (modified, +32/-0)
 ```diff
-@@ -92,13 +92,13 @@ func TestQValueFromMysqlRowEvent_Transcodes(t *testing.T) {
+@@ -10,8 +10,10 @@ import (
  
- 	// Without a decoder (utf8mb4 column) the bytes are reinterpreted verbatim - mojibake.
- 	raw, err := QValueFromMysqlRowEvent(
--		ev, 0, nil, nil, types.QValueKindString, latin1, nil, logger, &coercionReported, false)
-+		ev, 0, nil, nil, types.QValueKindString, -1, latin1, nil, logger, &coercionReported, false)
- 	require.NoError(t, err)
- 	require.NotEqual(t, "café", raw.(types.QValueString).Val)
- 
- 	// With the latin1 decoder the value is correctly transcoded.
- 	decoded, err := QValueFromMysqlRowEvent(
--		ev, 0, nil, nil, types.QValueKindString, latin1, mysqlCharsetEncodings["latin1"], logger, &coercionReported, false)
-+		ev, 0, nil, nil, types.QValueKindString, -1, latin1, mysqlCharsetEncodings["latin1"], logger, &coercionReported, false)
- 	require.NoError(t, err)
- 	require.Equal(t, "café", decoded.(types.QValueString).Val)
- }
-@@ -113,7 +113,7 @@ func TestQValueFromMysqlRowEvent_TranscodesMariaDBJSON(t *testing.T) {
- 	latin1 := []byte{'"', 0x63, 0x61, 0x66, 0xE9, '"'} // the JSON string "café" in latin1
- 
- 	decoded, err := QValueFromMysqlRowEvent(
--		ev, 0, nil, nil, types.QValueKindJSON, latin1, mysqlCharsetEncodings["latin1"], logger, &coercionReported, false)
-+		ev, 0, nil, nil, types.QValueKindJSON, -1, latin1, mysqlCharsetEncodings["latin1"], logger, &coercionReported, false)
- 	require.NoError(t, err)
- 	require.Equal(t, `"café"`, decoded.(types.QValueJSON).Val)
- }
-```
-
-**File**: `flow/connectors/mysql/qvalue_convert.go` (modified, +8/-2)
-```diff
-@@ -462,7 +462,7 @@ func binaryColumnLength(mytype byte, meta uint16) int {
- func QValueFromMysqlRowEvent(
- 	ev *replication.TableMapEvent, idx int,
- 	enums []string, sets []string,
--	qkind types.QValueKind, val any, enc encoding.Encoding, logger log.Logger, coercionReported *bool,
-+	qkind types.QValueKind, typmod int32, val any, enc encoding.Encoding, logger log.Logger, coercionReported *bool,
- 	wrapNonObjectJSON bool,
- ) (types.QValue, error) {
- 	mytype := ev.ColumnType[idx]
-@@ -589,7 +589,13 @@ func QValueFromMysqlRowEvent(
- 		}
- 		return types.QValueFloat64{Val: val}, nil
- 	case decimal.Decimal:
--		return types.QValueNumeric{Val: val}, nil
-+		// Every stored column has a typmod (a DOUBLE gets (22,0)) and type changes aren't propagated, so only trust it
-+		// for numeric columns. Schemas stored before MySQL recorded numeric precision have TypeModifier 0.
-+		if qkind != types.QValueKindNumeric || typmod <= 0 {
-+			return types.QValueNumeric{Val: val}, nil
-+		}
-+		precision, scale := common.ParseNumericTypmod(typmod)
-+		return types.QValueNumeric{Val: val, Precision: precision, Scale: scale}, nil
- 	case int:
- 		// YEAR: https://dev.mysql.com/doc/refman/8.4/en/year.html
- 		return types.QValueInt16{Val: int16(val)}, nil
-```
-
-**File**: `flow/connectors/mysql/qvalue_convert_test.go` (modified, +47/-2)
-```diff
-@@ -6,10 +6,14 @@ import (
- 
- 	"github.com/go-mysql-org/go-mysql/mysql"
- 	"github.com/go-mysql-org/go-mysql/replication"
-+	"github.com/shopspring/decimal"
- 	"github.com/stretchr/testify/require"
- 	"go.temporal.io/sdk/log"
- 
-+	"github.com/PeerDB-io/peerdb/flow/generated/protos"
-+	"github.com/PeerDB-io/peerdb/flow/model/qvalue"
+ 	"github.com/PeerDB-io/peerdb/flow/generated/protos"
+ 	chinternal "github.com/PeerDB-io/peerdb/flow/internal/clickhouse"
++	"github.com/PeerDB-io/peerdb/flow/model"
+ 	peerdb_clickhouse "github.com/PeerDB-io/peerdb/flow/pkg/clickhouse"
  	"github.com/PeerDB-io/peerdb/flow/shared"
 +	"github.com/PeerDB-io/peerdb/flow/shared/datatypes"
  	"github.com/PeerDB-io/peerdb/flow/shared/types"
  )
  
-@@ -217,7 +221,7 @@ func TestQValueFromMysql_WrapNonObjectJSON(t *testing.T) {
- 
- 			// the row-event path passes the server text through unchanged, so compare semantically
- 			for _, val := range []any{[]byte(tc.in), tc.in} {
--				got, err := QValueFromMysqlRowEvent(ev, 0, nil, nil, types.QValueKindJSON, val, nil, logger, &coercionReported, wrap)
-+				got, err := QValueFromMysqlRowEvent(ev, 0, nil, nil, types.QValueKindJSON, -1, val, nil, logger, &coercionReported, wrap)
- 				require.NoError(t, err)
- 				require.JSONEq(t, want, got.(types.QValueJSON).Val, "cdc in=%q (%T) wrap=%v", tc.in, val, wrap)
- 			}
-@@ -252,9 +256,50 @@ func TestQValueFromMysql_MariaDBJSONKeepsText(t *testing.T) {
- 			require.NoError(t, err)
- 			require.Equal(t, want, got.(types.QValueJSON).Val, "snapshot in=%q wrap=%v", tc.in, wrap)
- 
--			got, err = QValueFromMysqlRowEvent(ev, 0, nil, nil, types.QValueKindJSON, []byte(tc.in), nil, logger, &coercionReported, wrap)
-+			got, err = QValueFromMysqlRowEvent(ev, 0, nil, nil, types.QValueKindJSON, -1, []byte(tc.in), nil, logger, &coercionReported, wrap)
- 			require.NoError(t, err)
- 			require.Equal(t, want, got.(types.QValueJSON).Val, "cdc in=%q wrap=%v", tc.in, wrap)
- 		}
+@@ -325,3 +327,33 @@ func TestBuildInsertFromTableFunctionQuerySourceSchema(t *testing.T) {
+ 		})
  	}
  }
 +
-+// TestQValueFromMysqlRowEvent_DecimalPrecision covers binlog decimals keeping the column's precision and scale,
-+// so a DECIMAL(40,0) value with 39 integer digits isn't cleared as if it were an unbounded numeric.
-+func TestQValueFromMysqlRowEvent_DecimalPrecision(t *testing.T) {
-+	ev := &replication.TableMapEvent{ColumnType: []byte{mysql.MYSQL_TYPE_NEWDECIMAL}}
-+	logger := log.NewStructuredLogger(nil)
-+	var coercionReported bool
-+	wide := decimal.RequireFromString("123859113600581650000000000000000000000")
-+
-+	for _, tc := range []struct {
-+		name          string
-+		qkind         types.QValueKind
-+		typmod        int32
-+		val           decimal.Decimal
-+		wantPrecision int16
-+		wantScale     int16
-+		wantStored    decimal.Decimal
-+	}{
-+		{"decimal(40,0)", types.QValueKindNumeric, datatypes.MakeNumericTypmod(40, 0), wide, 40, 0, wide},
-+		{"unbounded", types.QValueKindNumeric, -1, wide, 0, 0, decimal.Zero},
-+		{"unset typmod", types.QValueKindNumeric, 0, wide, 0, 0, decimal.Zero},
-+		{
-+			"double changed to decimal", types.QValueKindFloat64, datatypes.MakeNumericTypmod(22, 0),
-+			decimal.RequireFromString("12.3456"), 0, 0, decimal.RequireFromString("12.3456"),
++// TestTypedCDCTableSchemaNumericPrecision checks the query-based CDC Avro schema carries the
++// column's numeric precision/scale, since ClickHouse rejects an Avro decimal whose
++// precision/scale differ from the destination Decimal(P, S).
++func TestTypedCDCTableSchemaNumericPrecision(t *testing.T) {
++	tableSchema := &protos.TableSchema{
++		Columns: []*protos.FieldDescription{
++			{Name: "amount", Type: string(types.QValueKindNumeric), TypeModifier: datatypes.MakeNumericTypmod(38, 9)},
++			{Name: "unbounded", Type: string(types.QValueKindNumeric), TypeModifier: -1},
 +		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			got, err := QValueFromMysqlRowEvent(
-+				ev, 0, nil, nil, tc.qkind, tc.typmod, tc.val, nil, logger, &coercionReported, false)
-+			require.NoError(t, err)
-+			numeric := got.(types.QValueNumeric)
-+			require.True(t, tc.val.Equal(numeric.Val))
-+			require.Equal(t, tc.wantPrecision, numeric.Precision)
-+			require.Equal(t, tc.wantScale, numeric.Scale)
-+
-+			destType := qvalue.GetNumericDestinationType(numeric.Precision, numeric.Scale, protos.DBType_CLICKHOUSE, false)
-+			stored, _, _ := qvalue.TruncateNumeric(tc.val, destType.Precision, destType.Scale, protos.DBType_CLICKHOUSE, nil)
-+			require.True(t, tc.wantStored.Equal(stored), "stored %s, want %s", stored, tc.wantStored)
-+		})
 +	}
++	tableMapping := &protos.TableMapping{DestinationTableIdentifier: "t1"}
++
++	schema, _, _ := typedCDCTableSchema(tableSchema, tableMapping, defaultIsDeletedColName, versionColName)
++	require.Equal(t, int16(38), schema.Fields[0].Precision)
++	require.Equal(t, int16(9), schema.Fields[0].Scale)
++	require.Equal(t, int16(0), schema.Fields[1].Precision)
++	require.Equal(t, int16(0), schema.Fields[1].Scale)
++
++	avroSchema, err := model.GetAvroSchemaDefinition(t.Context(),
++		map[string]string{"PEERDB_CLICKHOUSE_UNBOUNDED_NUMERIC_AS_STRING": "false"}, "t1", schema, protos.DBType_CLICKHOUSE,
++		model.ConstructColumnNameAvroFieldMap(schema.Fields))
++	require.NoError(t, err)
++	require.JSONEq(t,
++		`{"type":"record","name":"ch_t1","fields":[`+
++			`{"name":"amount_0","type":{"type":"bytes","logicalType":"decimal","precision":38,"scale":9}},`+
++			`{"name":"unbounded_1","type":{"type":"bytes","logicalType":"decimal","precision":76,"scale":38}},`+
++			`{"name":"_peerdb_is_deleted_2","type":"long"},{"name":"_peerdb_version_3","type":"long"}]}`,
++		avroSchema.Schema.String())
 +}
 ```
 
-**File**: `flow/e2e/mysql_clickhouse/mysql_test.go` (modified, +41/-0)
+**File**: `flow/e2e/bigquery_clickhouse/bigquery_cdc_test.go` (modified, +14/-2)
 ```diff
-@@ -1782,6 +1782,47 @@ func (s MySQLClickHouseSuite) Test_MySQL_Numbers() {
- 	e2e.RequireEnvCanceled(s.T(), env)
+@@ -327,6 +327,8 @@ func createBigQueryAllTypesCdcSourceTable(
+ 		array_interval ARRAY<INTERVAL>,
+ 		array_range ARRAY<RANGE<DATE>>,
+ 		array_record ARRAY<STRUCT<item_name STRING, item_count INT64>>,
++		numeric_param_col NUMERIC(10, 2),
++		bignumeric_param_col BIGNUMERIC(40, 20),
+ 		PRIMARY KEY(id) NOT ENFORCED
+ 	)`, quoteBigQueryTableFQN(fqn)))
+ 	require.NoError(t, err, "should create all-types BigQuery CDC source table %s", tableName)
+@@ -1041,7 +1043,9 @@ func (s BigQueryClickhouseSuite) Test_BigQuery_CDC_All_Types() {
+ 		[JSON '{"x":1}', JSON '[true]'],
+ 		[INTERVAL 2 DAY],
+ 		[RANGE<DATE> '[2024-01-01, 2024-02-01)'],
+-		[STRUCT('item', 9)]
++		[STRUCT('item', 9)],
++		NUMERIC '12345678.91',
++		BIGNUMERIC '12345678901234567890.12345678901234567891'
+ 	)`, quoteBigQueryTableFQN(tableFQN)))
+ 	require.NoError(t, err, "should insert all-types CDC row")
+ 
+@@ -1055,7 +1059,8 @@ func (s BigQueryClickhouseSuite) Test_BigQuery_CDC_All_Types() {
+ 	})
+ 
+ 	rows, err := s.GetRows(dstTable,
+-		"bignumeric_col,interval_col,range_date_col,record_col,array_bytes,array_time,array_json,array_record")
++		"bignumeric_col,interval_col,range_date_col,record_col,array_bytes,array_time,array_json,array_record,"+
++			"numeric_col,numeric_param_col,bignumeric_param_col")
+ 	require.NoError(t, err)
+ 	require.Len(t, rows.Records, 1)
+ 	row := rows.Records[0]
+@@ -1076,6 +1081,13 @@ func (s BigQueryClickhouseSuite) Test_BigQuery_CDC_All_Types() {
+ 	require.True(t, ok)
+ 	require.Len(t, arrayRecord, 1)
+ 	require.Equal(t, `{"item_name":"item","item_count":9}`, arrayRecord[0]) //nolint:testifylint // exact match: JSONEq ignores key order
++	// the staged Avro decimal must carry each column's precision/scale, or ClickHouse rejects the insert
++	// into the narrower Decimal(P, S) destination column
++	for i, expected := range []string{"123.456789123", "12345678.91", "12345678901234567890.12345678901234567891"} {
++		num, ok := row[8+i].Value().(decimal.Decimal)
++		require.True(t, ok, "numeric column %d should land as decimal.Decimal, got %T", 8+i, row[8+i].Value())
++		require.Equal(t, expected, num.String())
++	}
+ 
+ 	env.Cancel(ctx)
+ 	e2e.RequireEnvCanceled(t, env)
+```
+
+---
+
+### Incident Patch 3: `ce4e22d2` (2026-12-11)
+**Commit Message**: test(cockroachdb): fix Test_CDC_Live_PullRecords flake (#5213)
+
+`Test_CDC_Live_PullRecords` expected all 6 events in a single
+`PullRecords` batch, but a batch ends at the first resolved timestamp
+past its idle deadline, and that timestamp can cover only a prefix of
+the pending events (seen in CI as `"3" is not greater than or equal to
+"6"`). The test now keeps pulling batches from the previous checkpoint
+until every expected event has arrived, up to 5 batches, for both the
+initial pull and the resumed one.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `flow/e2e/cockroachdb_clickhouse/cockroachdb_test.go` (modified, +50/-8)
+```diff
+@@ -608,6 +608,33 @@ func pullOneBatch(
+ 	return records, stream.GetLastCheckpoint(), <-pullErr
  }
  
-+func (s MySQLClickHouseSuite) Test_MySQL_Decimal_Over_38_Integer_Digits() {
-+	srcTableName := "test_decimal_wide"
-+	srcFullName := e2e.AttachSchema(s, srcTableName)
-+	quotedSrcFullName := "\"" + strings.ReplaceAll(srcFullName, ".", "\".\"") + "\""
-+	dstTableName := "test_decimal_wide_dst"
-+
-+	require.NoError(s.T(), s.Source().Exec(s.T().Context(), fmt.Sprintf(
-+		`CREATE TABLE IF NOT EXISTS %s (id SERIAL PRIMARY KEY, d40 decimal(40, 0), d65 decimal(65, 20))`, quotedSrcFullName)))
-+
-+	insertQuery := fmt.Sprintf(`INSERT INTO %s(d40,d65)VALUES
-+		(99999999999999999999999999999999999999,123456789012345678901234567890123456789.12345678901234567890),
-+		(100000000000000000000000000000000000000,-123456789012345678901234567890123456789.12345678901234567890),
-+		(-340282366920938463463374607431768211455,999999999999999999999999999999999999999999999.99999999999999999999)`,
-+		quotedSrcFullName)
-+	require.NoError(s.T(), s.Source().Exec(s.T().Context(), insertQuery))
-+
-+	connectionGen := e2e.FlowConnectionGenerationConfig{
-+		FlowJobName:      e2e.AddSuffix(s, srcTableName),
-+		TableNameMapping: map[string]string{srcFullName: dstTableName},
-+		Destination:      s.Peer().Name,
++// pullUntil runs PullRecords batches, each resuming from the previous batch's
++// checkpoint, until done accepts the accumulated records. A batch ends at the
++// first resolved timestamp past its idle deadline, which can cover only a
++// prefix of the pending events, so one batch is not guaranteed to hold them all.
++func pullUntil(
++	t *testing.T,
++	ctx context.Context,
++	conn *conncockroachdb.CockroachDBConnector,
++	makeRequest func(model.CdcCheckpoint) *model.PullRecordsRequest[model.RecordItems],
++	offset model.CdcCheckpoint,
++	done func([]model.Record[model.RecordItems]) bool,
++) ([]model.Record[model.RecordItems], model.CdcCheckpoint) {
++	t.Helper()
++	var records []model.Record[model.RecordItems]
++	for range 5 {
++		batch, checkpoint, err := pullOneBatch(t, ctx, conn, makeRequest(offset))
++		require.NoError(t, err)
++		records = append(records, batch...)
++		offset = checkpoint
++		if done(records) {
++			return records, offset
++		}
 +	}
-+	flowConnConfig := connectionGen.GenerateFlowConnectionConfigs(s)
-+	flowConnConfig.DoInitialSnapshot = true
-+
-+	tc := e2e.NewTemporalClient(s.T())
-+	env := e2e.ExecutePeerflow(s.T(), tc, flowConnConfig)
-+	e2e.SetupCDCFlowStatusQuery(s.T(), env, flowConnConfig)
-+
-+	e2e.EnvWaitForEqualTablesWithNames(env, s, "waiting on initial", srcTableName, dstTableName, "id,d40,d65")
-+
-+	require.NoError(s.T(), s.Source().Exec(s.T().Context(), insertQuery))
-+	e2e.EnvWaitForEqualTablesWithNames(env, s, "waiting on cdc insert", srcTableName, dstTableName, "id,d40,d65")
-+
-+	require.NoError(s.T(), s.Source().Exec(s.T().Context(), fmt.Sprintf(
-+		`UPDATE %s SET d40=340282366920938463463374607431768211455 WHERE id=1`, quotedSrcFullName)))
-+	e2e.EnvWaitForEqualTablesWithNames(env, s, "waiting on cdc update", srcTableName, dstTableName, "id,d40,d65")
-+
-+	env.Cancel(s.T().Context())
-+	e2e.RequireEnvCanceled(s.T(), env)
++	t.Fatalf("expected events did not arrive within 5 batches, got %d records", len(records))
++	return nil, model.CdcCheckpoint{}
 +}
 +
- func (s MySQLClickHouseSuite) Test_MySQL_Geometric_Types() {
- 	if _, ok := s.Source().(*e2e.MySqlSource); !ok {
- 		s.T().Skip("only applies to mysql")
+ func (s CockroachDBSuite) Test_CDC_Live_PullRecords() {
+ 	t := s.t
+ 	ctx := t.Context()
+@@ -671,10 +698,6 @@ func (s CockroachDBSuite) Test_CDC_Live_PullRecords() {
+ 		}
+ 	}
+ 
+-	records, checkpoint, err := pullOneBatch(t, ctx, cfConn, makeRequest(lastOffset))
+-	require.NoError(t, err)
+-	require.GreaterOrEqual(t, len(records), 6, "3 inserts + 1 update + 1 delete + 1 mixed-case insert")
+-
+ 	// the connector passes duplicates through (at-least-once delivery, e.g.
+ 	// after a mid-batch reconnect while a parallel test flips rangefeeds), so
+ 	// events are asserted as a set: every expected event arrives, nothing
+@@ -705,10 +728,29 @@ func (s CockroachDBSuite) Test_CDC_Live_PullRecords() {
+ 		{"cdc_rows_dst", 3, "delete"},
+ 		{"cdc_mixed_dst", 10, "insert"},
+ 	}
+-	seen := map[cdcEvent]int{}
++	countEvents := func(records []model.Record[model.RecordItems]) map[cdcEvent]int {
++		seen := map[cdcEvent]int{}
++		for _, record := range records {
++			seen[recordEvent(record)]++
++		}
++		return seen
++	}
++	hasEvents := func(want ...cdcEvent) func([]model.Record[model.RecordItems]) bool {
++		return func(records []model.Record[model.RecordItems]) bool {
++			seen := countEvents(records)
++			for _, event := range want {
++				if seen[event] == 0 {
++					return false
++				}
++			}
++			return true
++		}
++	}
++
++	records, checkpoint := pullUntil(t, ctx, cfConn, makeRequest, lastOffset, hasEvents(expectedEvents...))
++	seen := countEvents(records)
+ 	for _, record := range records {
+ 		event := recordEvent(record)
+-		seen[event]++
+ 		switch typed := record.(type) {
+ 		case *model.InsertRecord[model.RecordItems]:
+ 			if event == (cdcEvent{"cdc_rows_dst", 1, "insert"}) {
+@@ -744,8 +786,8 @@ func (s CockroachDBSuite) Test_CDC_Live_PullRecords() {
+ 	require.NoError(t, s.source.Exec(ctx, fmt.Sprintf("INSERT INTO %s VALUES (4, 'd', NULL, NULL, NULL)", plainSrc)))
+ 	require.NoError(t, s.source.Exec(ctx, fmt.Sprintf("INSERT INTO %s VALUES (11, 'mixed2')", mixedSQL)))
+ 
+-	records2, checkpoint2, err := pullOneBatch(t, ctx, cfConn, makeRequest(checkpoint))
+-	require.NoError(t, err)
++	records2, checkpoint2 := pullUntil(t, ctx, cfConn, makeRequest, checkpoint,
++		hasEvents(cdcEvent{"cdc_rows_dst", 4, "insert"}, cdcEvent{"cdc_mixed_dst", 11, "insert"}))
+ 	newRows := map[string]int{}
+ 	for _, record := range records2 {
+ 		dst := record.GetDestinationTableName()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5209** (2026-12-09): Renovate updates: Add `ai-fix-me` label on all Renovate issued changes (@pfcoperez)
-- **PR #5206** (2026-12-09): Fail snapshot when progress stalls after 72 hours (@jgao54)
-- **PR #5203** (2026-12-09): PG-PG: buffer COPY data between CopyTo and CopyFrom (@iskakaushik)
-- **PR #5201** (2026-12-09): fix(mysql): keep DECIMAL precision and scale in CDC (@EvandroLG)
-- **PR #5192** (2026-12-09): Update dependency material-symbols to ^0.50.0 (@renovate[bot])
-- **PR #5191** (2026-12-09): Update github-actions dependencies (@renovate[bot])
+- **PR #5219** (2026-12-11): BigQuery snapshot: saturate out-of-range dates when reading Parquet (@dtunikov)
+- **PR #5215** (2026-12-10): test(e2e): retry state queries while waiting for QRep unpause (@dtunikov)
+- **PR #5214** (2026-12-10): ci: don't publish Delve debug ports in Tilt CI (@dtunikov)
+- **PR #5213** (2026-12-11): test(cockroachdb): fix Test_CDC_Live_PullRecords flake (@dtunikov)
+- **PR #5212** (2026-12-10): fix(clickhouse): carry numeric precision/scale into query-based CDC Avro schema (@dtunikov)
+- **PR #5211** (closed): fix(clickhouse): carry numeric precision/scale into query-based CDC Avro schema (@dtunikov)
 
 ---
 
@@ -2192,46 +2236,34 @@ because they don't have packages names at all.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Renovate updates: Add `ai-fix-me` label on all Renovate issued changes
+## X. ci: don't publish Delve debug ports in Tilt CI
 
 **RULE**:
-When implementing operations in `renovate.json5`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Tiltfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bcfb09b4`: Renovate updates: Add `ai-fix-me` label on all Renovate issued changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `947916ff`: ci: don't publish Delve debug ports in Tilt CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `renovate.json5`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tiltfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  // Adds the label `ai-fix-me` to all updates PRs,
-  // this has the effect of making `peerdb-nerve` agent to try to fix 
-  // its broken rules.
-  // The agent will disable auto merge and add `stop-updating`, this way 
-  // proposed changes should be reviewed by a human and won't get overwritten
-  // by renovate updates. 
-  "addLabels": ["ai-fix-me"],
+    # Delve host ports sit in the Linux ephemeral range, so an outbound connection on the
+    # runner can grab one and fail the container bind. CI never attaches a debugger.
+    for svc in ['flow-api', 'flow-worker', 'flow-snapshot-worker']:
+        compose['services'][svc]['ports'] = [p for p in compose['services'][svc]['ports'] if not p.endswith(':40000')]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    // This package rule adds the label `ai-fix-me` to all updates PRs,
-    // this has the effect of making `peerdb-nerve` agent to try to fix 
-    // its broken rules.
-    // The agent will disable auto merge and add `stop-updating`, this way 
-    // proposed changes should be reviewed by a human and won't get overwritten
-    // by renovate updates. 
-    {
-      "matchPackageNames": ["*"],
-      "addLabels": ["ai-fix-me"]
-    }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bcfb09b4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `947916ff` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

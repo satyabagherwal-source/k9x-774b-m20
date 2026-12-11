@@ -18197,3 +18197,5 @@
 | `CYCLE-20261211-KBJM` | `2026-12-11T21:44:25.714Z` | `Nasiko-Labs/nasiko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13558` | Yes (`5902850b...`) |
 | `CYCLE-20261211-KF1R` | `2026-12-11T21:44:30.255Z` | `aws-amplify/amplify-js` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13559` | Yes (`26170b63...`) |
 | `CYCLE-20261211-KNK5` | `2026-12-11T21:44:41.285Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13560` | Yes (`f77df601...`) |
+| `CYCLE-20261211-5E3S` | `2026-12-11T22:00:48.808Z` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md` | Yes (`47b2a413...`) |
+| `CYCLE-20261211-5N4T` | `2026-12-11T22:01:00.509Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13561` | Yes (`a023ff44...`) |

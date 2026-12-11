@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T21:44:41.305Z",
+  "last_updated": "2026-12-11T22:01:00.527Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -890,14 +890,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-      "content_hash": "44e9977e18541179a9f3fb9bef143f20dae0f5798d38ce9c10ec2eb95c460630",
-      "verified_at": "2026-12-10T07:01:45.626Z",
+      "content_hash": "47b2a413c847078a61645688bafc0c011cbf1e9d7e54613ea7fa8c2fdf8df5e2",
+      "verified_at": "2026-12-11T22:00:48.825Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T07:01:45.626Z"
+      "last_updated": "2026-12-11T22:00:48.826Z"
     },
     "google-bert/bert-base-uncased": {
       "repository": "google-bert/bert-base-uncased",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "4edfb09ff68cf23c0899a046571b003bfc67f5f3a1d17c2a72764380396ceece",
-      "verified_at": "2026-12-10T02:46:31.925Z",
+      "content_hash": "a023ff44b5cdb0e00bd1503d0823bb1fdd66d3aa74625a2790271634c67d246c",
+      "verified_at": "2026-12-11T22:01:00.526Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T02:46:31.925Z"
+      "last_updated": "2026-12-11T22:01:00.526Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",

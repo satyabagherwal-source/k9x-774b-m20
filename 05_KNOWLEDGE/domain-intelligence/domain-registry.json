@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T21:44:51.175Z",
+  "last_updated": "2026-12-11T22:01:11.840Z",
   "total_records": 3857,
   "domains": {
     "A": {
@@ -12237,8 +12237,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-research-knowledg.md",
       "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "content_hash": "0e54971763a8aaa63a9da17e038afdec4c120548deb574d524fbb7d942c55224",
-      "created_at": "2026-12-10T07:01:45.947Z"
+      "content_hash": "5a926accc4a038637c69bfe16b697c05e32ab29d782265aa34bd38dafab14c4a",
+      "created_at": "2026-12-11T22:00:49.255Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-core-invariants",
@@ -12261,11 +12261,11 @@
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings-researc.md",
-      "repository": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings",
-      "content_hash": "6b45cf0b4d044b39261aaa4849f11d13355585e05e7de06ba43f15fa28eca21c",
-      "created_at": "2026-12-11T06:41:54.491Z"
+      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings-researc.md",
+      "repository": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings",
+      "content_hash": "14d3125d090766e3753697f74a1df39c5d1b7a73f43ecd4c5e9ba053d520fd90",
+      "created_at": "2026-12-11T22:01:05.363Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -31395,8 +31395,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "8aa8171862b53a5c65cc240a1004f6e874f060c307b86593184a2740134381e7",
-      "created_at": "2026-12-10T02:46:32.776Z"
+      "content_hash": "5a0873a707999704b0e400671332a9070727b633f010dbdb42420c60f774f471",
+      "created_at": "2026-12-11T22:01:01.361Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -31404,8 +31404,8 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-learnings-architecture-intelligence-peerdb-io-peerdb-learnings-.md",
       "repository": "peerdb-io-peerdb-learnings",
-      "content_hash": "9cb0d80e81a341050156e9eafe4e82f744107afc50becde9e9c5cb7f420886a4",
-      "created_at": "2026-12-10T02:46:43.754Z"
+      "content_hash": "f2a26d09cefcb641e4e20be7b0bdbed852788cc521cb7ec5a13729624eeed370",
+      "created_at": "2026-12-11T22:01:07.912Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants",
@@ -32953,8 +32953,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "80a4d114952d7dae2a57ca61c0089bc8c33269f9337206b371d9eaeff6c3848b",
-      "created_at": "2026-12-11T20:15:41.560Z"
+      "content_hash": "e34beb74a1a9cdfb99cd922b326792d8c3553371dba7736fdca2f139ed6d2602",
+      "created_at": "2026-12-11T22:01:11.840Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",

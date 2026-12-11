@@ -705,8 +705,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
     "sourceVersion": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
     "license": "Open-Source",
-    "contentHash": "44e9977e18541179a9f3fb9bef143f20dae0f5798d38ce9c10ec2eb95c460630",
-    "lastHarvestedAt": "2026-12-10T07:01:45.617Z",
+    "contentHash": "47b2a413c847078a61645688bafc0c011cbf1e9d7e54613ea7fa8c2fdf8df5e2",
+    "lastHarvestedAt": "2026-12-11T22:00:48.814Z",
     "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2"
   },
   "hf-google-bert-bert-base-uncased": {
@@ -3573,10 +3573,10 @@
     "repository": "PeerDB-io/peerdb",
     "platform": "github",
     "sourceUrl": "https://github.com/PeerDB-io/peerdb",
-    "sourceVersion": "383cb885",
+    "sourceVersion": "600948a8",
     "license": "AGPL-3.0",
-    "contentHash": "4edfb09ff68cf23c0899a046571b003bfc67f5f3a1d17c2a72764380396ceece",
-    "lastHarvestedAt": "2026-12-10T02:46:31.913Z",
+    "contentHash": "a023ff44b5cdb0e00bd1503d0823bb1fdd66d3aa74625a2790271634c67d246c",
+    "lastHarvestedAt": "2026-12-11T22:01:00.515Z",
     "learningId": "learn-github-peerdb-io-peerdb"
   },
   "tailscale-tailscale": {
