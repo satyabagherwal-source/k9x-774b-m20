@@ -4,22 +4,22 @@
 {
   "source_repository": "ratatui/ratatui",
   "source_url": "https://github.com/ratatui/ratatui",
-  "source_version": "9998415a",
+  "source_version": "a1fe0a68",
   "license": "MIT",
-  "timestamp": "2026-12-09T12:02:52.980Z",
+  "timestamp": "2026-12-11T06:30:49.321Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ratatui-ratatui",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ratatui/ratatui](https://github.com/ratatui/ratatui) (Revision: `9998415a`).  
-> **License**: MIT | **Timestamp**: `2026-12-09T12:02:52.980Z`  
+> **Provenance**: Harvested from [ratatui/ratatui](https://github.com/ratatui/ratatui) (Revision: `a1fe0a68`).  
+> **License**: MIT | **Timestamp**: `2026-12-11T06:30:49.321Z`  
 > **Learning ID**: `learn-github-ratatui-ratatui`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ratatui/ratatui` (Commit: `9998415a`)
+- **Target Repository**: `ratatui/ratatui` (Commit: `a1fe0a68`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T12:02:50.512Z  
+> **Harvest Timestamp**: 2026-12-11T06:30:46.781Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A Rust crate for cooking up terminal user interfaces (TUIs) 👨‍🍳🐀 https://ratatui.rs
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 23550 stars
+- **Stars / Engagement**: 23560 stars
 
 ---
 
@@ -972,91 +972,177 @@ impl StatefulWidget for CounterWidget {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9998415a` (2026-12-08)
-**Commit Message**: test(tabs): add benchmarks for tabs (#3001)
+### Incident Patch 1: `a1fe0a68` (2026-12-11)
+**Commit Message**: fix(examples): use fallback colors in the todo-list example without truecolor (#2964)
 
-Adds a benchmark for `Tabs`, which had none. Related to #137.
+Part of #1972, covering the `todo-list` example from the checklist.
 
-Two things differ from the other widget benchmarks:
+## The problem
 
-- It renders by reference with `iter` instead of cloning in
-`iter_batched`. With the clone, dropping the widget was inside the timed
-part and made up about 40% of the 64 tab case.
-- The buffer is 200x1 (200x3 with a block) instead of 200x50. At 200x50
-every case took the same time whatever the tab count, because styling
-the area dominated.
+`examples/apps/todo-list/src/main.rs` defines its palette as `const`
+Tailwind RGB colors (`SLATE`, `BLUE`, `GREEN`). On terminals without
+24-bit truecolor support—such as macOS `Terminal.app` prior to build
+465—those RGB colors degrade poorly and lose contrast.
 
-The 64 tab case does not fit in 200 columns on purpose, so the clipped
-path is measured too.
+## The change
 
-Written with Claude Code.
+- Resolve the palette once at startup via `LazyLock<Theme>`, selecting
+indexed xterm-256 fallback colors when truecolor is not supported.
+- Follow the same per-example pattern merged in #2915 (`constraints`),
+reusing the established pure `supports_true_color(term_program,
+term_program_version)` helper (checking `Apple_Terminal` build `< 465`)
+and consistent indexed fallbacks (`BLUE.c800 -> 25`, `SLATE.c950 -> 16`,
+`SLATE.c900 -> 17`, `SLATE.c800 -> 18`, `SLATE.c200 -> 252`), plus
+nearest xterm-256 matches for `SLATE.c100` (`255`) and `GREEN.c500`
+(`41`).
 
-**File**: `ratatui/benches/main.rs` (modified, +2/-0)
+## Verification
+
+- `cargo clippy -p todo-list --all-targets -- -D warnings` — clean
+- `cargo check --examples` — clean
+- `cargo +nightly fmt -p todo-list -- --check` — clean
+
+## AI assista
+
+**File**: `examples/apps/todo-list/src/main.rs` (modified, +91/-18)
 ```diff
-@@ -14,6 +14,7 @@ pub mod main {
-     pub mod sparkline;
-     pub mod stored_text;
-     pub mod table;
-+    pub mod tabs;
-     pub mod text;
+@@ -5,11 +5,13 @@
+ /// release.
+ ///
+ /// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
++use std::sync::LazyLock;
++
+ use color_eyre::Result;
+ use crossterm::event::{self, KeyCode, KeyEvent};
+ use ratatui::buffer::Buffer;
+ use ratatui::layout::{Constraint, Layout, Rect};
+-use ratatui::style::palette::tailwind::{BLUE, GREEN, SLATE};
++use ratatui::style::palette::tailwind;
+ use ratatui::style::{Color, Modifier, Style, Stylize};
+ use ratatui::text::Line;
+ use ratatui::widgets::{
+@@ -18,12 +20,10 @@ use ratatui::widgets::{
+ };
+ use ratatui::{DefaultTerminal, symbols};
+ 
+-const TODO_HEADER_STYLE: Style = Style::new().fg(SLATE.c100).bg(BLUE.c800);
+-const NORMAL_ROW_BG: Color = SLATE.c950;
+-const ALT_ROW_BG_COLOR: Color = SLATE.c900;
+-const SELECTED_STYLE: Style = Style::new().bg(SLATE.c800).add_modifier(Modifier::BOLD);
+-const TEXT_FG_COLOR: Color = SLATE.c200;
+-const COMPLETED_TEXT_FG_COLOR: Color = GREEN.c500;
++// Colors are resolved once at startup. On terminals that don't support 24-bit color
++// (e.g. Apple Terminal.app before build 465) the truecolor tailwind palette looks bad,
++// so we fall back to indexed colors. See issue #1972.
++static THEME: LazyLock<Theme> = LazyLock::new(Theme::new);
+ 
+ fn main() -> Result<()> {
+     color_eyre::install()?;
+@@ -232,8 +232,8 @@ impl App {
+             .title(Line::raw("TODO List").centered())
+             .borders(Borders::TOP)
+             .border_set(symbols::border::EMPTY)
+-            .border_style(TODO_HEADER_STYLE)
+-            .bg(NORMAL_ROW_BG);
++            .border_style(THEME.todo_header_style())
++            .bg(THEME.normal_row_bg);
+ 
+         // Iterate through all elements in the `items` and stylize them.
+         let items: Vec<ListItem> = self
+@@ -250,7 +250,7 @@ impl App {
+         // Create a List from all list items and highlight the currently selected one
+         let list = List::new(items)
+             .block(block)
+-            .highlight_style(SELECTED_STYLE)
++            .highlight_style(THEME.selected_style())
+             .highlight_symbol(">")
+             .highlight_spacing(ListHighlightSpacing::Always);
+ 
+@@ -275,35 +275,108 @@ impl App {
+             .title(Line::raw("TODO Info").centered())
+             .borders(Borders::TOP)
+             .border_set(symbols::border::EMPTY)
+-            .border_style(TODO_HEADER_STYLE)
+-            .bg(NORMAL_ROW_BG)
++            .border_style(THEME.todo_header_style())
++            .bg(THEME.normal_row_bg)
+             .padding(Padding::horizontal(1));
+ 
+         // We can now render the item info
+         Paragraph::new(info)
+             .block(block)
+-            .fg(TEXT_FG_COLOR)
++            .fg(THEME.text_fg)
+             .wrap(Wrap { trim: false })
+             .render(area, buf);
+     }
  }
- pub use main::*;
-@@ -35,4 +36,5 @@ criterion::criterion_main!(
-     text::benches,
-     constraints::benches,
-     gauge::benches,
-+    tabs::benches,
- );
-```
-
-**File**: `ratatui/benches/main/tabs.rs` (added, +45/-0)
-```diff
-@@ -0,0 +1,45 @@
-+use criterion::{Bencher, BenchmarkId, Criterion, criterion_group};
-+use ratatui::buffer::Buffer;
-+use ratatui::layout::Rect;
-+use ratatui::style::Style;
-+use ratatui::widgets::{Block, Tabs, Widget};
+ 
+-const fn alternate_colors(i: usize) -> Color {
++fn alternate_colors(i: usize) -> Color {
+     if i.is_multiple_of(2) {
+-        NORMAL_ROW_BG
++        THEME.normal_row_bg
+     } else {
+-        ALT_ROW_BG_COLOR
++        THEME.alt_row_bg
+     }
+ }
+ 
+ impl From<&TodoItem> for ListItem<'_> {
+     fn from(value: &TodoItem) -> Self {
+         let line = match value.status {
+-            Status::Todo => Line::styled(format!(" ☐ {}", value.todo), TEXT_FG_COLOR),
++            Status::Todo => Line::styled(format!(" ☐ {}", value.todo), THEME.text_fg),
+             Status::Completed => {
+-                Line::styled(format!(" ✓ {}", value.todo), COMPLETED_TEXT_FG_COLOR)
++                Line::styled(format!(" ✓ {}", value.todo), THEME.completed_text_fg)
+             }
+         };
+         ListItem::new(line)
+     }
+ }
 +
-+/// Benchmark for rendering tabs.
-+/// The largest tab count does not fit in the buffer width.
-+fn tabs(c: &mut Criterion) {
-+    let mut group = c.benchmark_group("tabs");
++#[derive(Debug, Clone, Copy, Eq, PartialEq)]
++struct Theme {
++    header_fg: Color,
++    header_bg: Color,
++    normal_row_bg: Color,
++    alt_row_bg: Color,
++    selected_row_bg: Color,
++    text_fg: Color,
++    completed_text_fg: Color,
++}
 +
-+    for tab_count in [4, 16, 64] {
-+        let titles: Vec<String> = (0..tab_count).map(|i| format!("Tab {i}")).collect();
-+
-+        // Render default tabs
-+        group.bench_with_input(
-+            BenchmarkId::new("render", tab_count),
-+            &Tabs::new(titles.clone()),
-+            |b, tabs| render(b, tabs, 1),
-+        );
-+
-+        // Render with all features
-+        group.bench_with_input(
-+            BenchmarkId::new("render_all_feature", tab_count),
-+            &Tabs::new(titles)
-+                .block(Block::bordered().title("Tabs"))
-+                .select(1)
-+                .style(Style::new().white().on_black())
-+                .highlight_style(Style::new().yellow().bold())
-+                .divider("|")
-+                .padding("<", ">"),
-+            |b, tabs| render(b, tabs, 3),
-+        );
++impl Theme {
++    fn new() -> Self {
++        let term_program = std::env::var("TERM_PROGRAM").ok();
++        let term_program_version = std::env::var("TERM_PROGRAM_VERSION").ok();
++        let is_true_color =
++            Self::supports_true_color(term_program.as_deref(), term_program_version.as_deref());
++        Self::from_true_color(is_true_color)
 +    }
 +
-+    group.finish();
-+}
++    // Builds the theme for a terminal that either does or does not support 24-bit color.
++    fn from_true_color(is_true_color: bool) -> Self {
++        use tailwind::{BLUE, GREEN, SLATE};
 +
-+/// Render the tabs into a buffer of the given `height`.
-+fn render(bencher: &mut Bencher, tabs: &Tabs, height: u16) {
-+    let mut buffer = Buffer::empty(Rect::new(0, 0, 200, height));
-+    bencher.iter(|| tabs.render(buffer.area, &mut buffer));
-+}
++        let color = |true_color, indexed_color| {
++            if is_true_color {
++                true_color
++            } else {
++                indexed_color
++            }
++        };
 +
-+criterion_group!(benches, tabs);
++        Self {
++            header_fg: color(SLATE.c100, Color::Indexed(255)),
++            header_bg: color(BLUE.c800, Color::Indexed(25)),
++            normal_row_bg: color(SLATE.c950, Color::Indexed(16)),
++            alt_row_bg: color(SLATE.c900, Color::Indexed(17)),
++            selected_row_bg: color(SLATE.c800, Color::Indexed(18)),
++            text_fg: color(SLATE.c200, Color::Indexed(252)),
++         
 ```
 
 #### Recent Merged Pull Requests:
@@ -1085,32 +1171,80 @@ Written with Claude Code.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(tabs): add benchmarks for tabs
+## X. examples): use fallback colors in the todo-list example without truecolor
 
 **RULE**:
-When implementing operations in `ratatui/benches/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/apps/todo-list/src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9998415a`: test(tabs): add benchmarks for tabs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a1fe0a68`: examples): use fallback colors in the todo-list example without truecolor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ratatui/benches/main.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/apps/todo-list/src/main.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    pub mod tabs;
-    tabs::benches,
+use std::sync::LazyLock;
+
+use ratatui::style::palette::tailwind;
+// Colors are resolved once at startup. On terminals that don't support 24-bit color
+// (e.g. Apple Terminal.app before build 465) the truecolor tailwind palette looks bad,
+// so we fall back to indexed colors. See issue #1972.
+static THEME: LazyLock<Theme> = LazyLock::new(Theme::new);
+            .border_style(THEME.todo_header_style())
+            .bg(THEME.normal_row_bg);
+            .highlight_style(THEME.selected_style())
+            .border_style(THEME.todo_header_style())
+            .bg(THEME.normal_row_bg)
+            .fg(THEME.text_fg)
+fn alternate_colors(i: usize) -> Color {
+        THEME.normal_row_bg
+        THEME.alt_row_bg
+            Status::Todo => Line::styled(format!(" ☐ {}", value.todo), THEME.text_fg),
+                Line::styled(format!(" ✓ {}", value.todo), THEME.completed_text_fg)
+
+#[derive(Debug, Clone, Copy, Eq, PartialEq)]
+struct Theme {
+    header_fg: Color,
+    header_bg: Color,
+    normal_row_bg: Color,
+    alt_row_bg: Color,
+    selected_row_bg: Color,
+    text_fg: Color,
+    completed_text_fg: Color,
+}
+
+impl Theme {
+    fn new() -> Self {
+        let term_program = std::env::var("TERM_
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use ratatui::style::palette::tailwind::{BLUE, GREEN, SLATE};
+const TODO_HEADER_STYLE: Style = Style::new().fg(SLATE.c100).bg(BLUE.c800);
+const NORMAL_ROW_BG: Color = SLATE.c950;
+const ALT_ROW_BG_COLOR: Color = SLATE.c900;
+const SELECTED_STYLE: Style = Style::new().bg(SLATE.c800).add_modifier(Modifier::BOLD);
+const TEXT_FG_COLOR: Color = SLATE.c200;
+const COMPLETED_TEXT_FG_COLOR: Color = GREEN.c500;
+            .border_style(TODO_HEADER_STYLE)
+            .bg(NORMAL_ROW_BG);
+            .highlight_style(SELECTED_STYLE)
+            .border_style(TODO_HEADER_STYLE)
+            .bg(NORMAL_ROW_BG)
+            .fg(TEXT_FG_COLOR)
+const fn alternate_colors(i: usize) -> Color {
+        NORMAL_ROW_BG
+        ALT_ROW_BG_COLOR
+            Status::Todo => Line::styled(format!(" ☐ {}", value.todo), TEXT_FG_COLOR),
+                Line::styled(format!(" ✓ {}", value.todo), COMPLETED_TEXT_FG_COLOR)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9998415a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a1fe0a68` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

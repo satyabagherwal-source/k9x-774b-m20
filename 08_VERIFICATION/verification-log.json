@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-CJ89",
-    "timestamp": "2026-12-09T07:35:13.497Z",
-    "repository": "abue-ammar/tinycast",
-    "learningId": "learn-github-abue-ammar-tinycast",
-    "contentHash": "24f3552b2ec9f5fcd53f08bc28d468106c2bdf24554b886b27e0930b3cc148ac",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-CPPB",
-    "timestamp": "2026-12-09T07:35:21.887Z",
-    "repository": "datalevin/datalevin",
-    "learningId": "learn-github-datalevin-datalevin",
-    "contentHash": "6105b3c5a4626a0f0b0a7ce712d8fab9e5b45693eaecf1fbbd6e2907a891aa1d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-QAE4",
-    "timestamp": "2026-12-09T07:45:55.228Z",
-    "repository": "inworld/voice-isolator",
-    "learningId": "learn-huggingface-inworld-voice-isolator",
-    "contentHash": "1619ef6ff65d8102916acdda5a3b8f6450a24a4598576120a47733d5c3d72664",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-QC76",
     "timestamp": "2026-12-09T07:45:57.570Z",
     "repository": "watchexec/watchexec",
@@ -7490,6 +7445,51 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
     "contentHash": "882e960772776bf1ac87dc66ef63fbbbf11e28429f8bcaccfc95a3d1a373c51d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-XD65",
+    "timestamp": "2026-12-11T06:30:47.021Z",
+    "repository": "google/gemma-4-31B-it",
+    "learningId": "learn-huggingface-google-gemma-4-31b-it",
+    "contentHash": "8d158ad004f7b65797e529677f10743e52d19bfaa37c737340e784f43095a9f2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-XEMW",
+    "timestamp": "2026-12-11T06:30:48.920Z",
+    "repository": "ratatui/ratatui",
+    "learningId": "learn-github-ratatui-ratatui",
+    "contentHash": "5b5a94f0c84decaf02f9ea10c8c8217295ef1465b2692bff99d16906fcf64d30",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-XIJ0",
+    "timestamp": "2026-12-11T06:30:53.964Z",
+    "repository": "igorescodro/alkaa",
+    "learningId": "learn-github-igorescodro-alkaa",
+    "contentHash": "f0de0e55b9c2adf1e6202a96d166f1f36b70b6147d2688737ce15828b49e5e05",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

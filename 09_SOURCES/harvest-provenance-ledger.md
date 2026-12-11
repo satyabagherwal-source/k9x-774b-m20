@@ -17994,3 +17994,6 @@ Every entry in this ledger must capture:
 | `learn-github-gitliveapp-firebase-kotlin-sdk` | `https://github.com/GitLiveApp/firebase-kotlin-sdk` | `decc09bb` | Multi-dimensional audit evidence | 2026-12-11T06:07:13.127Z |
 | `learn-huggingface-baai-bge-base-en-v1-5` | `https://huggingface.co/BAAI/bge-base-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-11T06:18:00.148Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `0f8d669b` | Multi-dimensional audit evidence | 2026-12-11T06:18:11.428Z |
+| `learn-huggingface-google-gemma-4-31b-it` | `https://huggingface.co/google/gemma-4-31B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-11T06:30:47.027Z |
+| `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `a1fe0a68` | Multi-dimensional audit evidence | 2026-12-11T06:30:48.927Z |
+| `learn-github-igorescodro-alkaa` | `https://github.com/igorescodro/alkaa` | `d9793cc5` | Multi-dimensional audit evidence | 2026-12-11T06:30:53.974Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T06:18:18.389Z",
+  "last_updated": "2026-12-11T06:31:02.946Z",
   "total_records": 3797,
   "domains": {
     "A": {
@@ -17551,8 +17551,8 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-31B-it Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-31b-it-research-knowledge-intelligence-google-gemma-4-31b-it-c.md",
       "repository": "google/gemma-4-31B-it",
-      "content_hash": "addfb6bc451660f69aa074bc4777c4b76dd983c908ad4bc761b47ff1148e2ad3",
-      "created_at": "2026-12-06T01:18:45.369Z"
+      "content_hash": "906e7836c138ed9bd7be349d741da6016c39cfef0188d8f47f30e1c264623d9a",
+      "created_at": "2026-12-11T06:30:47.493Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -17611,8 +17611,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-31b-it-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-31b-it-learnings-research-knowledge-intelligence-hf-google-gem.md",
       "repository": "hf-google-gemma-4-31b-it-learnings",
-      "content_hash": "aaa31713919a5b0a18e1f184c431413a5de1bb713bad2ce7b34a48893e850af4",
-      "created_at": "2026-12-06T01:18:59.345Z"
+      "content_hash": "5ecb18e8fb95a78e6dfe16c2e4442eb320cfeece77f6940cc8837ab56a93e77d",
+      "created_at": "2026-12-11T06:31:01.259Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant",
@@ -26781,8 +26781,8 @@
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "repository": "ratatui/ratatui",
-      "content_hash": "fde70727488cb773554aa19c4dce7edc1f56d8caa828a511e9effeaff58415ce",
-      "created_at": "2026-12-09T12:02:53.345Z"
+      "content_hash": "d5f4a850fc155da9009fb2437f15bc08348aaadf0b2c81cbf961aa2c21c87b4e",
+      "created_at": "2026-12-11T06:30:49.730Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -26790,8 +26790,8 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-learnings-architecture-intelligence-ratatui-ratatui-learnings-co.md",
       "repository": "ratatui-ratatui-learnings",
-      "content_hash": "f04a5a9a395f5d481d66d0055273e1ea3545edbc81275e5192dc362ab45a14b4",
-      "created_at": "2026-12-09T12:03:11.335Z"
+      "content_hash": "506c441eccf52d8c1e395575e57733d42f71e6d5ea5c4793ceb08c5370044784",
+      "created_at": "2026-12-11T06:31:00.074Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -63001,8 +63001,8 @@
       "title": "Architecture Intelligence: igorescodro/alkaa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-igorescodro-alkaa-architecture-intelligence-igorescodro-alkaa-core-invariants.md",
       "repository": "igorescodro/alkaa",
-      "content_hash": "622cff75c88ab845bb176e1e1a9f9bfbb3194e318ad40b74956913d41a338191",
-      "created_at": "2026-12-08T00:44:24.927Z"
+      "content_hash": "08fb71c2891e912e8da708566f78895123324ce9a88cdba4408d4f9f5579b96e",
+      "created_at": "2026-12-11T06:30:54.766Z"
     },
     "domain_intelligence-product-intelligence-gravitl-netmaker-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-gravitl-netmaker-core-invariants",
@@ -63019,8 +63019,8 @@
       "title": "Architecture Intelligence: igorescodro-alkaa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-igorescodro-alkaa-learnings-architecture-intelligence-igorescodro-alkaa-learning.md",
       "repository": "igorescodro-alkaa-learnings",
-      "content_hash": "c669a9287494dd81a8074d0cdbcc2a447e07b781bd89380e126e597b7b439b62",
-      "created_at": "2026-12-08T00:44:34.994Z"
+      "content_hash": "bf3e0fb85cc66bb91550ba0ccfc9c9a3855bccaa988b76e62a54f42865879b1c",
+      "created_at": "2026-12-11T06:31:02.946Z"
     },
     "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants",

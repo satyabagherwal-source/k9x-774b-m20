@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T06:18:11.439Z",
+  "last_updated": "2026-12-11T06:30:53.988Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1640,14 +1640,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-gemma-4-31b-it",
-      "content_hash": "089f8a4e26395d754fcf9d4bc53f114f623a135706fbfd7e5d9078a9a7f80dac",
-      "verified_at": "2026-12-06T01:18:44.986Z",
+      "content_hash": "8d158ad004f7b65797e529677f10743e52d19bfaa37c737340e784f43095a9f2",
+      "verified_at": "2026-12-11T06:30:47.038Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T01:18:44.986Z"
+      "last_updated": "2026-12-11T06:30:47.038Z"
     },
     "BAAI/bge-base-en-v1.5": {
       "repository": "BAAI/bge-base-en-v1.5",
@@ -5451,14 +5451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ratatui-ratatui",
-      "content_hash": "274bd4ede88253b1be2001293ed10ee902e76564d807cd8ca898c13ace16ba5c",
-      "verified_at": "2026-12-09T12:02:52.545Z",
+      "content_hash": "5b5a94f0c84decaf02f9ea10c8c8217295ef1465b2692bff99d16906fcf64d30",
+      "verified_at": "2026-12-11T06:30:48.938Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T12:02:52.545Z"
+      "last_updated": "2026-12-11T06:30:48.938Z"
     },
     "invertase/react-native-firebase": {
       "repository": "invertase/react-native-firebase",
@@ -12261,14 +12261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-igorescodro-alkaa",
-      "content_hash": "066355578e5611d45e6c7dc066f65da66a9739ca5397d8a7941d0f99650ec74a",
-      "verified_at": "2026-12-08T00:44:24.342Z",
+      "content_hash": "f0de0e55b9c2adf1e6202a96d166f1f36b70b6147d2688737ce15828b49e5e05",
+      "verified_at": "2026-12-11T06:30:53.987Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T00:44:24.342Z"
+      "last_updated": "2026-12-11T06:30:53.987Z"
     },
     "vanniktech/Emoji": {
       "repository": "vanniktech/Emoji",

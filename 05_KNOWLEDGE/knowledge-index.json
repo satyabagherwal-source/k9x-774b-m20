@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T06:18:18.657Z",
+  "last_updated": "2026-12-11T06:31:03.344Z",
   "total_verified_learnings": 9283,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33777,
+  "total_items": 33782,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238194,7 +238194,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/gemma-4-31B-it",
       "source_version": "hf-google-gemma-4-31b-it",
-      "content_hash": "089f8a4e26395d754fcf9d4bc53f114f623a135706fbfd7e5d9078a9a7f80dac",
+      "content_hash": "8d158ad004f7b65797e529677f10743e52d19bfaa37c737340e784f43095a9f2",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md",
       "promoted_rules": [],
@@ -238203,7 +238203,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T01:18:44.568Z",
+      "verified_at": "2026-12-11T06:30:46.286Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238220,9 +238220,9 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-31B-it Core Invariants",
       "repository": "google/gemma-4-31B-it",
       "source_version": "hf-google-gemma-4-31b-it",
-      "content_hash": "addfb6bc451660f69aa074bc4777c4b76dd983c908ad4bc761b47ff1148e2ad3",
+      "content_hash": "906e7836c138ed9bd7be349d741da6016c39cfef0188d8f47f30e1c264623d9a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T01:18:45.369Z"
+      "persisted_at": "2026-12-11T06:30:47.493Z"
     },
     "candidate_directive-nuc-105-list-and-population-sorting-by-key": {
       "item_id": "candidate_directive-nuc-105-list-and-population-sorting-by-key",
@@ -238256,9 +238256,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-31b-it-learnings Core Invariants",
       "repository": "hf-google-gemma-4-31b-it-learnings",
       "source_version": "HEAD",
-      "content_hash": "aaa31713919a5b0a18e1f184c431413a5de1bb713bad2ce7b34a48893e850af4",
+      "content_hash": "5ecb18e8fb95a78e6dfe16c2e4442eb320cfeece77f6940cc8837ab56a93e77d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T01:18:59.345Z"
+      "persisted_at": "2026-12-11T06:31:01.259Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant",
@@ -278291,8 +278291,8 @@
       "slug": "ratatui-ratatui",
       "platform": "github",
       "source_url": "https://github.com/ratatui/ratatui",
-      "source_version": "9998415a",
-      "content_hash": "274bd4ede88253b1be2001293ed10ee902e76564d807cd8ca898c13ace16ba5c",
+      "source_version": "a1fe0a68",
+      "content_hash": "5b5a94f0c84decaf02f9ea10c8c8217295ef1465b2692bff99d16906fcf64d30",
       "dossier_path": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "promoted_rules": [
@@ -278350,6 +278350,11 @@
           "number": 13142,
           "title": "test(tabs): add benchmarks for tabs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13412,
+          "title": "use fallback colors in the todo-list example without truecolor",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278357,7 +278362,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T12:02:52.081Z",
+      "verified_at": "2026-12-11T06:30:48.437Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278399,10 +278404,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "repository": "ratatui/ratatui",
-      "source_version": "9998415a",
-      "content_hash": "fde70727488cb773554aa19c4dce7edc1f56d8caa828a511e9effeaff58415ce",
+      "source_version": "a1fe0a68",
+      "content_hash": "d5f4a850fc155da9009fb2437f15bc08348aaadf0b2c81cbf961aa2c21c87b4e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T12:02:53.345Z"
+      "persisted_at": "2026-12-11T06:30:49.730Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui",
@@ -278411,10 +278416,10 @@
       "relative_path": "08_VERIFICATION/ratatui-ratatui-verification-protocol-empirical-defect-shield-for-ratatui-ratatu.md",
       "title": "Verification Protocol: Empirical Defect Shield for ratatui/ratatui",
       "repository": "ratatui/ratatui",
-      "source_version": "9998415a",
-      "content_hash": "2db4dc293e3d99dd66533b5cd05229da9e98b30c906ff7135812c0526b692f9a",
+      "source_version": "a1fe0a68",
+      "content_hash": "43c8ca142a41caa5f45ae6cd1ecbc318f15f130a9a244c119ea5bffe83d9f639",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:02:53.692Z"
+      "persisted_at": "2026-12-11T06:30:50.130Z"
     },
     "rule-8825": {
       "learning_id": "rule-8825",
@@ -278488,9 +278493,9 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "f04a5a9a395f5d481d66d0055273e1ea3545edbc81275e5192dc362ab45a14b4",
+      "content_hash": "506c441eccf52d8c1e395575e57733d42f71e6d5ea5c4793ceb08c5370044784",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T12:03:11.335Z"
+      "persisted_at": "2026-12-11T06:31:00.074Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings",
@@ -278500,9 +278505,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ratatui-ratatui-learnings",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "096858492ecf90983963c0aa2b304cc8de24713e6be535cf277698b5cf7b7a6c",
+      "content_hash": "675cc5ff78b5b45f67b5e8871a65597867033cc069f00667a3669f3acd5a6e65",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:03:11.677Z"
+      "persisted_at": "2026-12-11T06:31:00.467Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -430642,8 +430647,8 @@
       "slug": "igorescodro-alkaa",
       "platform": "github",
       "source_url": "https://github.com/igorescodro/alkaa",
-      "source_version": "fc4df722",
-      "content_hash": "066355578e5611d45e6c7dc066f65da66a9739ca5397d8a7941d0f99650ec74a",
+      "source_version": "d9793cc5",
+      "content_hash": "f0de0e55b9c2adf1e6202a96d166f1f36b70b6147d2688737ce15828b49e5e05",
       "dossier_path": "07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md",
       "promoted_rules": [
@@ -430656,6 +430661,11 @@
           "number": 12847,
           "title": "🧶 Configure pluginManagement repositories for Gradle builds",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13413,
+          "title": "Update dependency org.jetbrains.androidx.navigation3:navigation3-ui to v1.2.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -430663,7 +430673,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T00:44:24.005Z",
+      "verified_at": "2026-12-11T06:30:53.519Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -430717,10 +430727,10 @@
       "relative_path": "08_VERIFICATION/igorescodro-alkaa-verification-protocol-empirical-defect-shield-for-igorescodro-.md",
       "title": "Verification Protocol: Empirical Defect Shield for igorescodro/alkaa",
       "repository": "igorescodro/alkaa",
-      "source_version": "fc4df722",
-      "content_hash": "12ef1e7815376ba0293f3f8968a3de2eac4dec6d225188ec5d778def673cb8c9",
+      "source_version": "d9793cc5",
+      "content_hash": "d8de45598dfd37bd98eef8c927987918a7a90401354cc25d3a47ae5aff5ff84f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:44:25.182Z"
+      "persisted_at": "2026-12-11T06:30:55.189Z"
     },
     "domain_intelligence-quality-verification-intelligence-igorescodro-alkaa-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-igorescodro-alkaa-learnings-core-invariants",
@@ -430742,9 +430752,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for igorescodro-alkaa-learnings",
       "repository": "igorescodro-alkaa-learnings",
       "source_version": "HEAD",
-      "content_hash": "44af485d53e3d4cd173016070b19ad70d3a1f1e35d2f9ffdb8317e6d4b1726c0",
+      "content_hash": "0025bd85f4d3f97c93aa1b0a91ab676cf1c78e4a8b080a09f2042d5065993367",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:44:35.241Z"
+      "persisted_at": "2026-12-11T06:31:03.344Z"
     },
     "rule-12346": {
       "learning_id": "rule-12346",
@@ -450335,10 +450345,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-igorescodro-alkaa-architecture-intelligence-igorescodro-alkaa-core-invariants.md",
       "title": "Architecture Intelligence: igorescodro/alkaa Core Invariants",
       "repository": "igorescodro/alkaa",
-      "source_version": "fc4df722",
-      "content_hash": "622cff75c88ab845bb176e1e1a9f9bfbb3194e318ad40b74956913d41a338191",
+      "source_version": "d9793cc5",
+      "content_hash": "08fb71c2891e912e8da708566f78895123324ce9a88cdba4408d4f9f5579b96e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T00:44:24.927Z"
+      "persisted_at": "2026-12-11T06:30:54.766Z"
     },
     "rule-12848": {
       "learning_id": "rule-12848",
@@ -450398,9 +450408,9 @@
       "title": "Architecture Intelligence: igorescodro-alkaa-learnings Core Invariants",
       "repository": "igorescodro-alkaa-learnings",
       "source_version": "HEAD",
-      "content_hash": "c669a9287494dd81a8074d0cdbcc2a447e07b781bd89380e126e597b7b439b62",
+      "content_hash": "bf3e0fb85cc66bb91550ba0ccfc9c9a3855bccaa988b76e62a54f42865879b1c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T00:44:34.994Z"
+      "persisted_at": "2026-12-11T06:31:02.946Z"
     },
     "candidate_directive-nm-399-add-auto-relay-reset-apis": {
       "item_id": "candidate_directive-nm-399-add-auto-relay-reset-apis",
@@ -471041,6 +471051,70 @@
       "content_hash": "a1ac10f777ac1b03b168de90db0a9141ae100f5e7f2601c99c95d6c63f5e81fc",
       "domain_letter": "K",
       "persisted_at": "2026-12-11T06:07:21.621Z"
+    },
+    "rule-13412": {
+      "learning_id": "rule-13412",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13412,
+      "title": "use fallback colors in the todo-list example without truecolor",
+      "source_url": "https://github.com/ratatui/ratatui",
+      "source_version": "a1fe0a68",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T06:30:48.437Z"
+    },
+    "candidate_directive-use-fallback-colors-in-the-todo-list-example-without-truecolor": {
+      "item_id": "candidate_directive-use-fallback-colors-in-the-todo-list-example-without-truecolor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XEY0-use-fallback-colors-in-the-todo-list-example-without-truecolor.md",
+      "title": "use fallback colors in the todo-list example without truecolor",
+      "repository": "ratatui/ratatui",
+      "source_version": "a1fe0a68",
+      "content_hash": "d6000714d361260f4a9454dedfeaf4982c957faf98f41feb721ca38a79206d7b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T06:30:49.321Z"
+    },
+    "rule-13413": {
+      "learning_id": "rule-13413",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13413,
+      "title": "Update dependency org.jetbrains.androidx.navigation3:navigation3-ui to v1.2.0",
+      "source_url": "https://github.com/igorescodro/alkaa",
+      "source_version": "d9793cc5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T06:30:53.519Z"
+    },
+    "candidate_directive-update-dependency-org-jetbrains-androidx-navigation3-navigation3-ui-to-v1-2-0": {
+      "item_id": "candidate_directive-update-dependency-org-jetbrains-androidx-navigation3-navigation3-ui-to-v1-2-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XP5U-update-dependency-org-jetbrains-androidx-navigation3-navigation3-ui-to-v1-2-0.md",
+      "title": "Update dependency org.jetbrains.androidx.navigation3:navigation3-ui to v1.2.0",
+      "repository": "igorescodro-alkaa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f4bc728f50aaf42c53b392d0ddafc6801a3e2fb0c5c13b0f7b990d0ea12edb41",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T06:31:02.563Z"
+    },
+    "candidate_directive-examples-use-fallback-colors-in-the-todo-list-example-without-truecolor": {
+      "item_id": "candidate_directive-examples-use-fallback-colors-in-the-todo-list-example-without-truecolor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XMXQ-examples-use-fallback-colors-in-the-todo-list-example-without-truecolor.md",
+      "title": "examples): use fallback colors in the todo-list example without truecolor",
+      "repository": "ratatui-ratatui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8148523bf70d4bada2cde70dd3dacedb53d4e4728e5ac31a61ab7dbfbb1df1f0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T06:30:59.679Z"
     }
   },
   "ai-builder-brain": {

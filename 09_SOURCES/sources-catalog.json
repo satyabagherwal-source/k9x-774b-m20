@@ -1245,8 +1245,8 @@
     "sourceUrl": "https://huggingface.co/google/gemma-4-31B-it",
     "sourceVersion": "hf-google-gemma-4-31b-it",
     "license": "Open-Source",
-    "contentHash": "089f8a4e26395d754fcf9d4bc53f114f623a135706fbfd7e5d9078a9a7f80dac",
-    "lastHarvestedAt": "2026-12-06T01:18:44.975Z",
+    "contentHash": "8d158ad004f7b65797e529677f10743e52d19bfaa37c737340e784f43095a9f2",
+    "lastHarvestedAt": "2026-12-11T06:30:47.027Z",
     "learningId": "learn-huggingface-google-gemma-4-31b-it"
   },
   "hf-baai-bge-base-en-v1.5": {
@@ -3553,10 +3553,10 @@
     "repository": "ratatui/ratatui",
     "platform": "github",
     "sourceUrl": "https://github.com/ratatui/ratatui",
-    "sourceVersion": "9998415a",
+    "sourceVersion": "a1fe0a68",
     "license": "MIT",
-    "contentHash": "274bd4ede88253b1be2001293ed10ee902e76564d807cd8ca898c13ace16ba5c",
-    "lastHarvestedAt": "2026-12-09T12:02:52.530Z",
+    "contentHash": "5b5a94f0c84decaf02f9ea10c8c8217295ef1465b2692bff99d16906fcf64d30",
+    "lastHarvestedAt": "2026-12-11T06:30:48.927Z",
     "learningId": "learn-github-ratatui-ratatui"
   },
   "invertase-react-native-firebase": {
@@ -8153,10 +8153,10 @@
     "repository": "igorescodro/alkaa",
     "platform": "github",
     "sourceUrl": "https://github.com/igorescodro/alkaa",
-    "sourceVersion": "fc4df722",
+    "sourceVersion": "d9793cc5",
     "license": "Apache-2.0",
-    "contentHash": "066355578e5611d45e6c7dc066f65da66a9739ca5397d8a7941d0f99650ec74a",
-    "lastHarvestedAt": "2026-12-08T00:44:24.333Z",
+    "contentHash": "f0de0e55b9c2adf1e6202a96d166f1f36b70b6147d2688737ce15828b49e5e05",
+    "lastHarvestedAt": "2026-12-11T06:30:53.974Z",
     "learningId": "learn-github-igorescodro-alkaa"
   },
   "vanniktech-emoji": {

@@ -17961,3 +17961,6 @@
 | `CYCLE-20261211-3275` | `2026-12-11T06:07:13.121Z` | `GitLiveApp/firebase-kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13411` | Yes (`ad0116fe...`) |
 | `CYCLE-20261211-GXFY` | `2026-12-11T06:18:00.142Z` | `BAAI/bge-base-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-base-en-v1.5-learnings.md` | Yes (`31fc3a08...`) |
 | `CYCLE-20261211-H65A` | `2026-12-11T06:18:11.422Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`882e9607...`) |
+| `CYCLE-20261211-XD65` | `2026-12-11T06:30:47.021Z` | `google/gemma-4-31B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md` | Yes (`8d158ad0...`) |
+| `CYCLE-20261211-XEMW` | `2026-12-11T06:30:48.920Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13412` | Yes (`5b5a94f0...`) |
+| `CYCLE-20261211-XIJ0` | `2026-12-11T06:30:53.964Z` | `igorescodro/alkaa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13413` | Yes (`f0de0e55...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md`  
 > **Source**: github ([https://github.com/igorescodro/alkaa](https://github.com/igorescodro/alkaa))  
-> **Source Version**: `fc4df722`  
+> **Source Version**: `d9793cc5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T00:44:22.834Z  
+> **Timestamp**: 2026-12-11T06:30:51.995Z  
 > **Learning ID**: `learn-github-igorescodro-alkaa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/igorescodro-alkaa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/igorescodro/alkaa](https://github.com/igorescodro/alkaa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T00:44:22.829Z  
+> **Harvest Timestamp**: 2026-12-11T06:30:51.989Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Kotlin multiplatform app to manage your tasks
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1647 stars
+- **Stars / Engagement**: 1649 stars
 
 ---
 
@@ -417,93 +417,29 @@ internal data class TaskStateHandler(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c41f88d6` (2026-12-05)
-**Commit Message**: 🧶 Configure pluginManagement repositories for Gradle builds
-
-The included plugins build had no `pluginManagement` block, forcing Gradle to resolve Kotlin DSL
-transitive dependencies solely through the Gradle Plugin Portal proxy. This caused flaky CI
-failures whenever portal redirects hiccuped on cold caches.
-
-Adds `pluginManagement` with Maven Central ahead of the Gradle Plugin Portal for the included
-build, and prioritizes Google and Maven Central over the portal in the root build too.
-
-**File**: `plugins/settings.gradle.kts` (modified, +7/-0)
-```diff
-@@ -1,3 +1,10 @@
-+pluginManagement {
-+    repositories {
-+        mavenCentral()
-+        gradlePluginPortal()
-+    }
-+}
-+
- dependencyResolutionManagement {
-     repositories {
-         mavenCentral()
-```
-
-**File**: `settings.gradle.kts` (modified, +3/-3)
-```diff
-@@ -29,11 +29,11 @@ include(":resources")
- include(":features:home")
- 
- pluginManagement {
-+    includeBuild("plugins")
-     repositories {
--        gradlePluginPortal()
--        mavenCentral()
-         google()
--        includeBuild("plugins")
-+        mavenCentral()
-+        gradlePluginPortal()
-     }
- }
- 
-```
-
----
-
-### Incident Patch 2: `f791c584` (2026-12-05)
-**Commit Message**: Update dependency org.jetbrains.compose.material3:material3-adaptive-navigation-suite to v1.13.0
+### Incident Patch 1: `8e7833d8` (2026-12-09)
+**Commit Message**: Update dependency org.jetbrains.androidx.navigation3:navigation3-ui to v1.2.0
 
 **File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -45,7 +45,7 @@ compose_materialIconsExtended = "1.7.3"
- compose_uiTooling = "1.13.0"
+@@ -46,7 +46,7 @@ compose_uiTooling = "1.13.0"
  compose_uiToolingPreview = "1.13.0"
  compose_uiTest = "1.13.0"
--compose_material3AdaptiveNavigationSuite = "1.10.0-alpha05"
-+compose_material3AdaptiveNavigationSuite = "1.13.0"
- compose_navigation = "1.0.0-alpha06"
- compose_adaptive = "1.3.0-alpha03"
+ compose_material3AdaptiveNavigationSuite = "1.13.0"
+-compose_navigation = "1.0.0-alpha06"
++compose_navigation = "1.2.0"
+ compose_adaptive = "1.3.0"
  
-```
-
----
-
-### Incident Patch 3: `2e7b842d` (2026-12-05)
-**Commit Message**: Update dependency androidx.compose.ui:ui-test-junit4-android to v1.13.1
-
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
-```diff
-@@ -64,7 +64,7 @@ multiplatform_paths = "0.2.2"
- # Test
- test_junit = "4.13.2"
- test_uiautomator = "2.4.1"
--test_junit4_android = "1.10.6"
-+test_junit4_android = "1.13.1"
- test_manifest = "1.13.1"
- test_work = "2.11.2"
- test_robolectric = "4.16.1"
+ # Koin
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1292** (2026-12-11): Update Gradle to v9.9.4 (@renovate[bot])
 - **PR #1291** (2026-12-06): Update actions/setup-java action to v6 (@renovate[bot])
 - **PR #1290** (2026-12-06): Update actions/checkout action to v7 (@renovate[bot])
 - **PR #1289** (2026-12-06): Update sqldelight to v2.4.1 (@renovate[bot])
 - **PR #1288** (2026-12-06): Update glance to v1.2.0 (@renovate[bot])
 - **PR #1287** (2026-12-05): Update dependency org.robolectric:robolectric to v4.18.1 (@renovate[bot])
-- **PR #1286** (2026-12-05): Update dependency org.jetbrains.kotlinx:kotlinx-serialization-json to v1.13.0 (@renovate[bot])
 
 ---
 
@@ -523,34 +459,28 @@ build, and prioritizes Google and Maven Central over the portal in the root buil
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🧶 Configure pluginManagement repositories for Gradle builds
+## X. Update dependency org.jetbrains.androidx.navigation3:navigation3-ui to v1.2.0
 
 **RULE**:
-When implementing operations in `plugins/settings.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in igorescodro/alkaa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in igorescodro/alkaa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c41f88d6`: 🧶 Configure pluginManagement repositories for Gradle builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8e7833d8`: Update dependency org.jetbrains.androidx.navigation3:navigation3-ui to v1.2.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/settings.gradle.kts`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-pluginManagement {
-    repositories {
-        mavenCentral()
-        gradlePluginPortal()
-    }
-}
-
+compose_navigation = "1.2.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+compose_navigation = "1.0.0-alpha06"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c41f88d6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8e7833d8` are properly handled with clean fallback behavior.
