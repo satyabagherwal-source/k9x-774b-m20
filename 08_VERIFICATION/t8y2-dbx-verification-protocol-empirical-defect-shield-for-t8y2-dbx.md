@@ -4,22 +4,22 @@
 {
   "source_repository": "t8y2/dbx",
   "source_url": "https://github.com/t8y2/dbx",
-  "source_version": "e0ef8615",
+  "source_version": "8b824bbc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T12:56:43.266Z",
+  "timestamp": "2026-12-11T15:49:27.566Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-t8y2-dbx",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `e0ef8615`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T12:56:43.266Z`  
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `8b824bbc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T15:49:27.566Z`  
 > **Learning ID**: `learn-github-t8y2-dbx`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `t8y2/dbx` (Commit: `e0ef8615`)
+- **Target Repository**: `t8y2/dbx` (Commit: `8b824bbc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T12:56:40.677Z  
+> **Harvest Timestamp**: 2026-12-11T15:49:25.418Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 32894 stars
+- **Stars / Engagement**: 33043 stars
 
 ---
 
@@ -2036,11 +2036,11 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16661** (2026-12-09): **[Bug] Oracle 空间表数据页报 ORA-06598，普通列也无法查看**
-  *Symptoms*: ### 用户反馈  Oracle 连接成功，左侧能展开表列表。打开含 `MDSYS.SDO_GEOMETRY` 列的表时，数据页显示查询失败，整页没有数据。  ```text ORA-06598: insufficient INHERIT PRIVILEGES privilege ORA-06512: at "MDSYS.SDO_UTIL", line 1 ```  ### 复现条件与期望  使用 Oracle Go 驱动打开一张包含 `MDSYS.SDO_GEOMETRY` 列的表。数据库拒绝 `SDO_UTIL.TO_WKTGEOMETRY` 所需的权限继承时，WKT 转换失败会中断整页查询。期望普通列仍可显示和翻页，非空空间值显示占位符，空值保留 `NULL`。  ### 验证环境  用户现场的 Oracle 和 DBX 版本待确认。Oracle 19c（19.9.1.0.0）上的临时表可正常分页读取 WKT。该测试库允许 `MDSYS` 继承权限，使用测试版驱动注入上述错误后，旧驱动的分页请求返回 `ORA-06598`。客户库待复测。 
+- **Issue #16799** (2026-12-11): **[Bug] DBX 自动生成表数据预览 SQL 时，对 JSON 字段 `source_payload` 直接调用了 `LEFT()` 和 `LENGTH()`：**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  MatrixOne 8.0.30-MatrixOne-v4.2.8-hotfix-20261127 ，兼容mysql驱动，用的mysql驱动连接  ### 问题描述 / Problem description  ```sql CREATE TABLE `drawing_source` (   `source_id`              CHAR(64)         NOT NULL,   `source_system`          VARCHAR(8)       NOT NULL,   `external_id`            VARCHAR(512)     NOT NULL,   `source_version_key`     VARCHAR(256)     NOT NULL,   `business_day`           DATE          DEFAULT NULL,   `received_at`            DATETIME(6)      NOT NULL,   `source_locator`         TEXT          DEFAULT NULL COMMENT '源系统中的原图位置，FTP 为完整路径，PLM 为稳定路径或文件标识，未提供时为空',   `ftp_mtime`              DATETIME      DEFAULT NULL,   `moi_source_file_id`     CHAR(36)      DEFAULT NULL COMMENT '本次来源的 MOI Catalog 原 PDF 文件 ID。MOI 托管对象的 S3 Key 为工作区 ID/此文件 ID，bucket 由环境配置提供。原 PDF 未入库时为空',   `moi_manifest_file_id`   CHAR(36)      DEFAULT NULL,   `source_payload`         JSON          DEFAULT NULL,   `drawing_number`         VARCHAR(256)  DEFAULT NULL,   `resolution_status`      VARCHAR(64)      NOT NULL,   `moi_source_pdf_s3_uri`  VARCHAR(2048) DEFAULT NULL COMMENT '历史候选字段，已停用。请使用工作区 ID 和 moi_source_file_id 定位原 PDF',   PRIMARY KEY (`source_id`),   UNIQUE KEY `source_system` (   `source_system`,   `external_id`,   `source_version_key` ) );  SELECT   `source_id`,   `source_system`,   `external_id`,   `source_version_key`,   `business_day`,   `received_at`,   LEFT(`source_locator`, 4195) AS `source_locator`,   CONCAT('T:4194:', LENGTH(`source_locator`
 
-- **Issue #16632** (2026-12-09): **[Bug] SQL 编辑器按 ⌘ 拖选多段后执行遗漏前面的选区**
-  *Symptoms*: ### 用户实测  在 MySQL 编辑器输入三条 SQL：  ```sql SELECT 101 AS first_selected; SELECT 202 AS skipped; SELECT 303 AS second_selected; ```  拖选第 1 条后，按住 ⌘ 拖选第 3 条。用户实测点击「执行」只返回 `303`，点击其称为「执行选中」的入口返回了三条。期望执行选区时只返回 `101`、`303`。  ### 复测与定位  在 macOS Chromium 运行 DBX 编辑器和工具栏组件。修复前实际拖选后，第 1 条选区可被浏览器的原生光标折叠，工具栏主执行按钮只收到第 3 条。即使编辑器保留了两个选区，旧的执行快照也只读取主选区。  修复后通过 Chromium 和 WebKit 的实际拖选，验证工具栏的「执行选中/全部」主按钮和右键菜单「执行选中 SQL」均提交第 1、3 条。浏览器产生的 SQL 在本地 MySQL 8.4.10 返回 `101`、`303`。「执行全部 SQL」对照返回三条。用户实测中返回三条的具体按钮仍待核对。 
+- **Issue #16789** (2026-12-11): **[Bug] Oracle 分区表 PARTITION(P30) 后的别名无法识别，T. 字段补全为空**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  Oracle 11.2.0.4.0（分区表；同一 schema 的普通表提示正常）  ### 问题描述 / Problem description  ### 复现步骤  1. 连接 Oracle 11.2，新建查询，输入：     ```sql    SELECT * FROM T_PART PARTITION(P30) T    ```     （`T_PART` 为按天分区的业务表，`P30` 是其中一个分区；表名已脱敏）  2. 在 SELECT 列表或 WHERE 中输入 `T.`，等待字段提示。 3. 实际没有任何字段候选，也没有报错；`PARTITION` 反而被高亮成表别名，`T` 不被识别。 4. 对照：去掉 `PARTITION(P30)` 后，`FROM T_PART T` 的别名提示完全正常；保留分区子句、去掉别名，改用 `T_PART.` 限定列时字段提示也正常。 5. 同样语句在 DataGrip 中 `T.` 的字段提示正常。  ### 期望结果  `T` 应被识别为 `T_PART` 的别名，`T.` 能弹出字段列表，`T.*` 可展开，hover / Ctrl+Click 正常——与非分区表 `FROM T_NORMAL x` 的行为一致。  ### 实际结果  - `T.` 无字段候选； - 编辑器把 `PARTITION` 当成表别名（别名高亮落在 `PARTITION` 上）； - 受影响的还有 `T.*` 展开、Ctrl+Click 跳转和 hover。  ### 影响  Oracle 环境里分区表很常见，别名一失效，字段补全和多表 JOIN 基本不可用；只能去掉别名、用全表名限定列，写法很别扭。  ### 定位（0.6.79 源码，供参考）  - 补全侧：`apps/desktop/src/lib/sql/sqlCompletion.ts` 的 `extractReferencedTables` 用正则 `FROM 表名 [AS] 别名` 提取表引用，表名与别名之间只允许空白。`partition` 虽然已在 `ALIAS_BLACKLIST` 里，但只是避免把 `PARTITION` 当别名，不会跳过 `(P30)`，真正的 `T` 仍然不会被捕获。 - 语义侧：`apps/desktop/src/lib/sql/semantic/model.ts` 的 `parseTableSource` → `aliasAfter`，`ALIAS_BLACKLIST` 没有 `partition`；随后的 `correlationColumnsAfter` 会把 `(P30)` 当作列别名列表，最终得到 `alias=PARTITION`、`columns=[P30]`，所以别名高亮落在 `PARTITION` 上。  ### 建议修复  两处都在读取表名之后、解析别名之前跳过 `PARTITION (...)` / `SUBPARTITION (...)`（以及 `SAMPLE [BLOCK] (...)`）子句，再解析 `[AS] alias`；只补黑名单不够。  建议回归用例：  - `FROM t PARTITION (p30) x` - `FROM t PARTITION (p30) AS x` - `FROM t PARTITION (p30)`（无别名） - 现有 `FROM (SELECT ...) x(a)` 的列
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2057,205 +2057,1451 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `88ff2c91` (2026-12-09)
-**Commit Message**: feat(mcp): expose dbx_explain_query and per-call query timeout_secs
+### Incident Patch 1: `5c374455` (2026-12-11)
+**Commit Message**: fix(drivers): cache resolved host IPs to avoid .local DNS timeouts
 
-**File**: `apps/desktop/src/i18n/locales/az.ts` (modified, +1/-0)
+**File**: `crates/dbx-driver-mysql/src/mysql.rs` (modified, +805/-58)
 ```diff
-@@ -9625,6 +9625,7 @@ export default withEnglishFallback({
-     mcpToolGetRoutineSource: "Alt proqramın mənbə kodu",
-     mcpToolGetSchemaContext: "Sxem konteksti",
-     mcpToolSearchSchema: "Sxem metadatasını axtar",
-+    mcpToolExplainQuery: "SQL sorğusunun icra planını göstər",
-     mcpToolExecuteQuery: "SQL / Mongo əmrlərini icra et",
-     mcpToolExecuteBatch: "SQL əmrlərini toplu icra et",
-     mcpToolOpenSession: "Sorğu sessiyasını aç",
-```
-
-**File**: `apps/desktop/src/i18n/locales/en.ts` (modified, +1/-0)
-```diff
-@@ -12695,6 +12695,7 @@ export default {
-     mcpToolGetSchemaContext: "Schema context",
-     mcpToolSearchSchema: "Search schema metadata",
-     mcpToolQuery: "Run a read-only SQL query",
-+    mcpToolExplainQuery: "Explain SQL query execution plan",
-     mcpToolExecuteQuery: "Execute SQL / Mongo commands",
-     mcpToolExecuteBatch: "Execute SQL batch",
-     mcpToolOpenSession: "Open query session",
-```
-
-**File**: `apps/desktop/src/i18n/locales/es.ts` (modified, +1/-0)
-```diff
-@@ -11411,6 +11411,7 @@ export default withEnglishFallback({
-     mcpToolGetRoutineSource: "Código de rutina",
-     mcpToolGetSchemaContext: "Contexto de Schema",
-     mcpToolSearchSchema: "Buscar metadatos del esquema",
-+    mcpToolExplainQuery: "Ver plan de ejecución de consulta SQL",
-     mcpToolExecuteQuery: "Ejecutar SQL / comandos Mongo",
-     mcpToolExecuteBatch: "Ejecutar lote SQL",
-     mcpToolOpenSession: "Abrir sesión de consulta",
-```
-
-**File**: `apps/desktop/src/i18n/locales/fr.ts` (modified, +1/-0)
-```diff
-@@ -11409,6 +11409,7 @@ export default withEnglishFallback({
-     mcpToolListRoutines: "Lister les routines",
-     mcpToolGetRoutineSource: "Source de la routine",
-     mcpToolGetSchemaContext: "Contexte du schéma",
-+    mcpToolExplainQuery: "Afficher le plan d'exécution d'une requête SQL",
-     mcpToolExecuteQuery: "Exécuter des commandes SQL / Mongo",
-     mcpToolExecuteBatch: "Exécuter un lot SQL",
-     mcpToolOpenSession: "Ouvrir une session de requête",
-```
-
-**File**: `apps/desktop/src/i18n/locales/id.ts` (modified, +1/-0)
-```diff
-@@ -10454,6 +10454,7 @@ export default withEnglishFallback({
-     mcpToolGetRoutineSource: "Sumber rutin",
-     mcpToolGetSchemaContext: "Konteks skema",
-     mcpToolSearchSchema: "Cari metadata skema",
-+    mcpToolExplainQuery: "Lihat rencana eksekusi kueri SQL",
-     mcpToolExecuteQuery: "Eksekusi SQL / perintah Mongo",
-     mcpToolExecuteBatch: "Eksekusi batch SQL",
-     mcpToolOpenSession: "Buka sesi kueri",
-```
-
-**File**: `apps/desktop/src/i18n/locales/it.ts` (modified, +1/-0)
-```diff
-@@ -11127,6 +11127,7 @@ export default withEnglishFallback({
-     mcpToolGetRoutineSource: "Sorgente routine",
-     mcpToolGetSchemaContext: "Contesto Schema",
-     mcpToolSearchSchema: "Cerca nei metadati dello schema",
-+    mcpToolExplainQuery: "Mostra il piano di esecuzione della query SQL",
-     mcpToolExecuteQuery: "Esegui SQL / comandi Mongo",
-     mcpToolExecuteBatch: "Esegui batch SQL",
-     mcpToolOpenSession: "Apri sessione di query",
-```
-
-**File**: `apps/desktop/src/i18n/locales/ja.ts` (modified, +1/-0)
-```diff
-@@ -11476,6 +11476,7 @@ export default withEnglishFallback({
-     mcpToolGetRoutineSource: "ルーチンソース",
-     mcpToolGetSchemaContext: "Schema コンテキスト",
-     mcpToolSearchSchema: "スキーマのメタデータを検索",
-+    mcpToolExplainQuery: "SQLクエリの実行計画を取得",
-     mcpToolExecuteQuery: "SQL / Mongo コマンドを実行",
-     mcpToolExecuteBatch: "SQL バッチを実行",
-     mcpToolOpenSession: "クエリセッションを開く",
-```
-
-**File**: `apps/desktop/src/i18n/locales/ko.ts` (modified, +1/-0)
-```diff
-@@ -11289,6 +11289,7 @@ export default withEnglishFallback({
-     mcpToolGetRoutineSource: "루틴 소스",
-     mcpToolGetSchemaContext: "Schema 컨텍스트",
-     mcpToolSearchSchema: "스키마 메타데이터 검색",
-+    mcpToolExplainQuery: "SQL 쿼리 실행 계획 보기",
-     mcpToolExecuteQuery: "SQL / Mongo 명령 실행",
-     mcpToolExecuteBatch: "SQL 배치 실행",
-     mcpToolOpenSession: "쿼리 세션 열기",
-```
-
----
-
-### Incident Patch 2: `6b3bd4a4` (2026-12-09)
-**Commit Message**: fix(webview2): build location shape test fixtures with host separators
-
-The registry location test used Windows path literals. On a Linux host a
-backslash is not a separator, so the literal is one component, the last
-component is neither `Application` nor `EdgeWebView`, and the test failed
-in the Linux CI job this standalone target exists for.
-
-**File**: `src-tauri/src/webview2_location.rs` (modified, +7/-5)
-```diff
-@@ -310,12 +310,14 @@ mod tests {
- 
-     #[test]
-     fn accepts_application_and_edgewebview_location_shapes() {
--        let application = Path::new(r"C:\Program Files (x86)\Microsoft\EdgeWebView\Application");
--        assert_eq!(application_root_from_location(application), Some(application.to_path_buf()));
--        let parent = Path::new(r"C:\Program Files (x86)\Microsoft\EdgeWebView");
--        assert_eq!(application_root_from_location(parent), Some(parent.join("Application")));
-+        // The shape is read from the last component, so the fixtures are built with host
-+        // separators: a Windows literal is one single component on the Linux CI hosts.
-+        let parent = Path::new(r"C:\Program Files (x86)").join("Microsoft").join("EdgeWebView");
-+        let application = parent.join("Application");
-+        assert_eq!(application_root_from_location(&application), Some(application.clone()));
-+        assert_eq!(application_root_from_location(&parent), Some(application));
-         // Unrecognized shapes are ignored so the environment fallbacks still apply.
--        assert_eq!(application_root_from_location(Path::new(r"C:\Temp")), None);
-+        assert_eq!(application_root_from_location(&parent.with_file_name("Temp")), None);
-         assert_eq!(application_root_from_location(Path::new("")), None);
+@@ -9,8 +9,8 @@ use sqlparser::dialect::MySqlDialect;
+ use sqlparser::parser::Parser;
+ use std::borrow::Cow;
+ use std::collections::{HashMap, HashSet};
+-#[cfg(test)]
+ use std::future::Future;
++use std::net::IpAddr;
+ use std::ops::ControlFlow;
+ use std::ops::Deref;
+ use std::path::PathBuf;
+@@ -196,6 +196,7 @@ impl MySqlMetadataCapabilities {
+ #[derive(Debug, Clone)]
+ pub struct MySqlPool {
+     inner: mysql_async::Pool,
++    opts: mysql_async::Opts,
+     max_connections: usize,
+     data_charset: Option<MySqlDataCharset>,
+     checkout_verifications: std::sync::Arc<MySqlCheckoutVerifications>,
+@@ -225,8 +226,10 @@ impl MySqlPool {
+         mysql_async::Opts: TryFrom<O>,
+         <mysql_async::Opts as TryFrom<O>>::Error: std::error::Error,
+     {
++        let opts = mysql_async::Opts::try_from(opts).unwrap();
+         Self {
+-            inner: mysql_async::Pool::new(opts),
++            inner: mysql_async::Pool::new::<mysql_async::Opts>(opts.clone()),
++            opts,
+             max_connections: max_connections.max(1),
+             data_charset: None,
+             checkout_verifications: Default::default(),
+@@ -236,6 +239,10 @@ impl MySqlPool {
+         }
      }
  
++    pub fn opts(&self) -> &mysql_async::Opts {
++        &self.opts
++    }
++
+     /// Pre-seed metadata query compatibility for Doris/SelectDB connections so
+     /// the pool avoids doomed `DATA_TYPE` / `EXPRESSION` column probes from the
+     /// very first metadata query.
+@@ -334,6 +341,10 @@ pub trait MySqlPoolAccess {
+     fn mariadb_version_probe_lock(&self) -> Option<&tokio::sync::Mutex<()>> {
+         None
+     }
++
++    fn resolved_dns_host(&self) -> Option<(&str, &[IpAddr])> {
++        None
++    }
+ }
+ 
+ /// Connections that passed a `PING` this recently skip the next liveness
+@@ -453,6 +464,14 @@ impl MySqlPoolAccess for MySqlPool {
+     fn mariadb_version_probe_lock(&self) -> Option<&tokio::sync::Mutex<()>> {
+         Some(&self.metadata_capabilities.mariadb_version_probe_lock)
+     }
++
++    fn resolved_dns_host(&self) -> Option<(&str, &[IpAddr])> {
++        if self.opts.socket().is_some() {
++            return None;
++        }
++        let ips = self.opts.resolved_ips().as_deref()?;
++        Some((mysql_async_tcp_host(self.opts.ip_or_hostname()), ips))
++    }
+ }
+ 
+ impl MySqlPoolAccess for mysql_async::Pool {
+@@ -2033,6 +2052,76 @@ async fn connect_pool_attempt(
+     result
+ }
+ 
++#[derive(Debug, Clone)]
++struct ResolvedMySqlHost {
++    host: String,
++    port: u16,
++    ips: Vec<IpAddr>,
++    from_cache: bool,
++}
++
++async fn system_lookup_mysql_host_ips(host: String, port: u16) -> std::io::Result<Vec<IpAddr>> {
++    let resolved = tokio::net::lookup_host((host.as_str(), port)).await?;
++    Ok(resolved.map(|addr| addr.ip()).collect())
++}
++
++fn mysql_url_tcp_endpoint(url: &str) -> Result<Option<(String, u16)>, String> {
++    let tls_url = mysql_tls_url(url)?;
++    let opts =
++        mysql_async::Opts::from_url(&mysql_async_url(&tls_url.url)).map_err(|e| format!("Invalid MySQL URL: {e}"))?;
++    if opts.socket().is_some() {
++        return Ok(None);
++    }
++    let tcp_host = mysql_async_tcp_host(opts.ip_or_hostname()).to_string();
++    if dbx_driver_support::dns_cache::parse_ip_literal(&tcp_host).is_some() {
++        return Ok(None);
++    }
++    Ok(Some((tcp_host, opts.tcp_port())))
++}
++
++async fn resolve_mysql_host_with_cache<F, Fut>(
++    url: &str,
++    remaining: Duration,
++    display_timeout: Duration,
++    cache: &dbx_driver_support::dns_cache::DnsCache,
++    lookup: F,
++) -> Result<Option<ResolvedMySqlHost>, String>
++where
++    F: FnOnce(String, u16) -> Fut + Send + 'static,
++    Fut: Future<Output = std::io::Result<Vec<IpAddr>>> + Send + 'static,
++{
++    let Some((host, port)) = mysql_url_tcp_endpoint(url)? else {
++        return Ok(None);
++    };
++    if remaining.is_zero() {
++        return Err(format!("MySQL connection timed out after {} seconds", display_timeout.as_secs()));
++    }
++    let resolved = tokio::time::timeout(remaining, cache.resolve_ips_with(&host, port, lookup))
++        .await
++        .map_err(|_| format!("MySQL connection timed out after {} seconds", display_timeout.as_secs()))?
++        .map_err(|err| format!("MySQL connection failed: {err}"))?;
++    Ok(Some(ResolvedMySqlHost { host, port, ips: resolved.ips, from_cache: resolved.from_cache }))
++}
++
++fn mysql_error_is_transport_connect(error: &mysql_async::Error) -> bool {
++    match error {
++        mysql_async::Error::Io(mysql_async::IoError::Io(io_err)) => {
++            if matches!(io_err.kind(), std::io::ErrorKind::UnexpectedEof | std::io::ErrorKind::BrokenPipe) {
++                return false;
++            }
++            let message = io_err.to_string();
++            !mysql_error_should_retry_without_tcp_keepalive(&message) && !mysql_error_should_retry_without_ssl(&message)
++        }
++        _ => false,
++    }
++}
++
++fn invalidate_mysql_pool_dns_cache<P: MySqlPoolAccess + ?Sized>(pool: &P) {
++    if let Some((host, ips)) = pool.resolved_dns_host() 
+```
+
+**File**: `crates/dbx-driver-postgres/src/postgres.rs` (modified, +201/-25)
+```diff
+@@ -2998,43 +2998,112 @@ where
+         .unwrap_or_else(|| std::io::Error::new(std::io::ErrorKind::InvalidInput, "no socket addresses to dial")))
+ }
+ 
+-/// Resolve a single-host PostgreSQL config ahead of the driver's own dial and
+-/// pin it to the first reachable resolved address (Happy Eyeballs, RFC 8305).
++#[derive(Debug, Clone)]
++struct PinnedPostgresHost {
++    host: String,
++    ips: Vec<IpAddr>,
++    from_cache: bool,
++}
++
++async fn system_lookup_postgres_host_ips(host: String, port: u16) -> std::io::Result<Vec<IpAddr>> {
++    let resolved = tokio::net::lookup_host((host.as_str(), port)).await?;
++    Ok(resolved.map(|addr| addr.ip()).collect())
++}
++
++fn postgres_error_is_connect(err: &tokio_postgres::Error) -> bool {
++    err.as_db_error().is_none() && err.to_string().contains("error connecting to server")
++}
++
++/// Resolve a single-host PostgreSQL config ahead of the driver's own dial via
++/// the shared DNS cache and pin it to a resolved `hostaddr`.
+ ///
+-/// The winning IP is passed as `hostaddr`, so the driver's dial goes straight
+-/// to the reachable address while TLS still validates against the original
+-/// hostname. Returns the config unchanged when there is nothing to race:
+-/// several hosts, an explicit `hostaddr`, a Unix socket, an IP literal, a
+-/// single resolved address, or an inconclusive probe (the driver's own dial
+-/// then surfaces the real error).
+-async fn pin_postgres_hostaddr(pg_config: &tokio_postgres::Config) -> tokio_postgres::Config {
++/// The chosen IP is passed as `hostaddr`, so `tokio-postgres` dials it directly
++/// without repeating DNS resolution (avoiding repeated macOS `.local` mDNS
++/// timeouts) while TLS still validates SNI and certificates against the
++/// original `Host::Tcp(host)` hostname. Multi-address hosts race via Happy
++/// Eyeballs (RFC 8305) to pick the first reachable address.
++async fn pin_postgres_hostaddr_with_cache<F, Fut>(
++    pg_config: &tokio_postgres::Config,
++    cache: &dbx_driver_support::dns_cache::DnsCache,
++    lookup: F,
++) -> (tokio_postgres::Config, Option<PinnedPostgresHost>)
++where
++    F: Fn(String, u16) -> Fut + Clone + Send + 'static,
++    Fut: Future<Output = std::io::Result<Vec<IpAddr>>> + Send + 'static,
++{
+     let mut pg_config = pg_config.clone();
+     let [Host::Tcp(host)] = pg_config.get_hosts() else {
+-        return pg_config;
++        return (pg_config, None);
+     };
+-    if !pg_config.get_hostaddrs().is_empty() || host.parse::<IpAddr>().is_ok() {
+-        return pg_config;
++    if !pg_config.get_hostaddrs().is_empty() || dbx_driver_support::dns_cache::parse_ip_literal(host).is_some() {
++        return (pg_config, None);
+     }
++    let host = host.clone();
+     let port = pg_config.get_ports().first().copied().unwrap_or(5432);
+-    let Ok(resolved) = tokio::net::lookup_host((host.as_str(), port)).await else {
+-        return pg_config;
++    let Ok(resolved) = cache.resolve_ips_with(&host, port, lookup.clone()).await else {
++        return (pg_config, None);
+     };
+-    let mut addrs: Vec<SocketAddr> = resolved.collect();
+-    addrs.sort();
+-    addrs.dedup();
+-    if addrs.len() < 2 {
+-        return pg_config;
++
++    if resolved.ips.len() == 1 {
++        pg_config.hostaddr(resolved.ips[0]);
++        return (pg_config, Some(PinnedPostgresHost { host, ips: resolved.ips, from_cache: resolved.from_cache }));
+     }
++
++    let addrs: Vec<SocketAddr> = resolved.ips.iter().map(|ip| SocketAddr::new(*ip, port)).collect();
+     // The probe only picks the address; the driver's own dial (with its
+     // connect_timeout and TLS setup) still opens the real connection.
+     let probe =
+         tokio::time::timeout(super::tcp_probe_timeout(), happy_eyeballs_dial(&addrs, HAPPY_EYEBALLS_STAGGER)).await;
+     if let Ok(Ok(winner)) = probe {
+         if let Ok(addr) = winner.peer_addr() {
+             pg_config.hostaddr(addr.ip());
++            return (pg_config, Some(PinnedPostgresHost { host, ips: resolved.ips, from_cache: resolved.from_cache }));
+         }
+     }
+-    pg_config
++
++    cache.invalidate_if_matches(&host, &resolved.ips);
++    if resolved.from_cache {
++        if let Ok(fresh) = cache.resolve_ips_with(&host, port, lookup).await {
++            if fresh.ips != resolved.ips {
++                if fresh.ips.len() == 1 {
++                    pg_config.hostaddr(fresh.ips[0]);
++                    return (pg_config, Some(PinnedPostgresHost { host, ips: fresh.ips, from_cache: false }));
++                }
++                let fresh_addrs: Vec<SocketAddr> = fresh.ips.iter().map(|ip| SocketAddr::new(*ip, port)).collect();
++                let retry_probe = tokio::time::timeout(
++                    super::tcp_probe_timeout(),
++                    happy_eyeballs_dial(&fresh_addrs, HAPPY_EYEBALLS_STAGGER),
++                )
++                .await;
++                if let Ok(Ok(winner)) = retry_probe {
++                    if let Ok(addr) = winner.peer_addr() {
++                        pg_config.hostaddr(addr.ip());
++    
+```
+
+**File**: `crates/dbx-driver-sqlserver/src/sqlserver.rs` (modified, +20/-13)
+```diff
+@@ -929,7 +929,8 @@ async fn try_connect(
+             config.database(db);
+         }
+         // The TCP address is taken before `hostNameInCertificate` replaces the host used for the TLS check.
+-        let addr = config.get_addr();
++        let tcp_host = if endpoint.host.is_empty() { "localhost".to_string() } else { endpoint.host.to_string() };
++        let tcp_port = current_port;
+         match verification {
+             Some(verification) => {
+                 if let Some(ca_file) = &verification.ca_file {
+@@ -966,16 +967,22 @@ async fn try_connect(
+                     }
+                 })?
+         } else {
+-            tokio::time::timeout(remaining_connect, TcpStream::connect(addr))
+-                .await
+-                .map_err(|_| format!("SQL Server connection timed out ({}s)", timeout.as_secs()))?
+-                .map_err(|e| {
+-                    if redirects > 0 {
+-                        format!("SQL Server connection on routed address `{current_host}:{current_port}` failed: {e}")
+-                    } else {
+-                        format!("SQL Server connection failed: {e}")
++            dbx_driver_support::dns_cache::connect_tcp_cached(&tcp_host, tcp_port, remaining_connect).await.map_err(
++                |err| match err {
++                    dbx_driver_support::dns_cache::TcpConnectError::Timeout => {
++                        format!("SQL Server connection timed out ({}s)", timeout.as_secs())
+                     }
+-                })?
++                    dbx_driver_support::dns_cache::TcpConnectError::Io(e) => {
++                        if redirects > 0 {
++                            format!(
++                                "SQL Server connection on routed address `{current_host}:{current_port}` failed: {e}"
++                            )
++                        } else {
++                            format!("SQL Server connection failed: {e}")
++                        }
++                    }
++                },
++            )?
+         };
+         let _ = tcp.set_nodelay(true);
+ 
+@@ -5873,9 +5880,9 @@ mod tests {
+ 
+         let try_connect = source.split("\nasync fn try_connect(").nth(1).unwrap();
+         let try_connect = try_connect.split("fn row_to_json").next().unwrap();
+-        let addr = try_connect.find("let addr = config.get_addr();").unwrap();
+-        assert!(addr < try_connect.find("config.host(host_name)").unwrap());
+-        assert!(try_connect.contains("TcpStream::connect(addr)"));
++        let tcp_host = try_connect.find("let tcp_host =").unwrap();
++        assert!(tcp_host < try_connect.find("config.host(host_name)").unwrap());
++        assert!(try_connect.contains("connect_tcp_cached(&tcp_host, tcp_port, remaining_connect)"));
+     }
+ 
+     #[test]
+```
+
+**File**: `crates/dbx-driver-support/src/db.rs` (modified, +6/-5)
+```diff
+@@ -379,11 +379,12 @@ where
+ }
+ 
+ pub async fn probe_tcp_endpoint(label: &str, host: &str, port: u16, timeout: Duration) -> Result<(), String> {
+-    tokio::time::timeout(timeout, tokio::net::TcpStream::connect((host, port)))
+-        .await
+-        .map_err(|_| format!("{label} TCP connection timed out ({}s)", timeout.as_secs()))?
+-        .map(|_| ())
+-        .map_err(|e| format!("{label} TCP connection failed: {e}"))
++    crate::dns_cache::connect_tcp_cached(host, port, timeout).await.map(|_| ()).map_err(|err| match err {
++        crate::dns_cache::TcpConnectError::Timeout => {
++            format!("{label} TCP connection timed out ({}s)", timeout.as_secs())
++        }
++        crate::dns_cache::TcpConnectError::Io(io_err) => format!("{label} TCP connection failed: {io_err}"),
++    })
+ }
+ 
+ #[cfg(test)]
+```
+
+**File**: `crates/dbx-driver-support/src/dns_cache.rs` (added, +718/-0)
+```diff
+@@ -0,0 +1,718 @@
++use std::collections::HashMap;
++use std::fmt;
++use std::future::Future;
++use std::io;
++use std::net::{IpAddr, Ipv6Addr, SocketAddr};
++use std::sync::{Arc, Mutex, OnceLock};
++use std::time::Duration;
++
++use tokio::net::{lookup_host, TcpStream};
++use tokio::sync::watch;
++use tokio::time::Instant;
++
++/// Default lifetime of a cached host resolution.
++///
++/// Long enough to cover initial connection, browsing databases, opening tables,
++/// and spawning tab/query pools without re-triggering macOS `mDNSResponder`'s
++/// ~5 s `.local` unicast fallback timeout, yet short enough for DNS changes to
++/// refresh naturally even without a connect failure.
++pub const DEFAULT_DNS_CACHE_TTL: Duration = Duration::from_secs(120);
++
++/// Maximum number of distinct hostnames kept in the process-wide DNS cache.
++pub const DEFAULT_DNS_CACHE_CAPACITY: usize = 256;
++
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct ResolvedHost {
++    pub ips: Vec<IpAddr>,
++    pub from_cache: bool,
++}
++
++#[derive(Debug)]
++pub enum TcpConnectError {
++    Timeout,
++    Io(io::Error),
++}
++
++impl fmt::Display for TcpConnectError {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        match self {
++            Self::Timeout => f.write_str("connection timed out"),
++            Self::Io(err) => err.fmt(f),
++        }
++    }
++}
++
++impl std::error::Error for TcpConnectError {
++    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
++        match self {
++            Self::Timeout => None,
++            Self::Io(err) => Some(err),
++        }
++    }
++}
++
++type SharedLookupResult = Result<Vec<IpAddr>, (io::ErrorKind, String)>;
++
++#[derive(Clone)]
++struct CacheEntry {
++    ips: Vec<IpAddr>,
++    expires_at: Instant,
++    last_used_at: Instant,
++}
++
++struct InFlightLookup {
++    receiver: watch::Receiver<Option<SharedLookupResult>>,
++    lookup_id: u64,
++}
++
++#[derive(Default)]
++struct CacheState {
++    entries: HashMap<String, CacheEntry>,
++    in_flight: HashMap<String, InFlightLookup>,
++    next_lookup_id: u64,
++}
++
++impl CacheState {
++    fn insert_entry(&mut self, key: String, ips: Vec<IpAddr>, ttl: Duration, max_entries: usize, now: Instant) {
++        if max_entries == 0 || ttl.is_zero() || ips.is_empty() {
++            return;
++        }
++        self.entries.retain(|_, entry| entry.expires_at > now);
++        if !self.entries.contains_key(&key) && self.entries.len() >= max_entries {
++            if let Some(evict_key) = self
++                .entries
++                .iter()
++                .min_by_key(|(_, entry)| (entry.last_used_at, entry.expires_at))
++                .map(|(candidate, _)| candidate.clone())
++            {
++                self.entries.remove(&evict_key);
++            }
++        }
++        self.entries.insert(key, CacheEntry { ips, expires_at: now + ttl, last_used_at: now });
++    }
++}
++
++struct InFlightCleanupGuard {
++    state: Arc<Mutex<CacheState>>,
++    key: String,
++    lookup_id: u64,
++    armed: bool,
++}
++
++impl Drop for InFlightCleanupGuard {
++    fn drop(&mut self) {
++        if !self.armed {
++            return;
++        }
++        let mut state = self.state.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
++        if state.in_flight.get(&self.key).is_some_and(|flight| flight.lookup_id == self.lookup_id) {
++            state.in_flight.remove(&self.key);
++        }
++    }
++}
++
++/// Bounded, TTL-based, single-flight application DNS cache.
++///
++/// Keyed by normalized hostname (case-insensitive) and storing deduplicated IP
++/// addresses in resolver order. Callers must preserve the original hostname for
++/// TLS SNI and certificate hostname verification whenever dialing cached IPs.
++#[derive(Clone)]
++pub struct DnsCache {
++    ttl: Duration,
++    max_entries: usize,
++    state: Arc<Mutex<CacheState>>,
++}
++
++impl DnsCache {
++    pub fn new(ttl: Duration, max_entries: usize) -> Self {
++        Self { ttl, max_entries, state: Arc::new(Mutex::new(CacheState::default())) }
++    }
++
++    pub async fn resolve_ips(&self, host: &str, port: u16) -> io::Result<ResolvedHost> {
++        self.resolve_ips_with(host, port, system_lookup_ips).await
++    }
++
++    /// Resolves `host` using the cache and single-flight deduplication, calling
++    /// `lookup` only on a cache miss when no lookup for `host` is in flight.
++    ///
++    /// The underlying lookup runs in a spawned Tokio task so cancelling or
++    /// timing out one waiter cannot cancel another waiter sharing the lookup.
++    pub async fn resolve_ips_with<F, Fut>(&self, host: &str, port: u16, lookup: F) -> io::Result<ResolvedHost>
++    where
++        F: FnOnce(String, u16) -> Fut + Send + 'static,
++        Fut: Future<Output = io::Result<Vec<IpAddr>>> + Send + 'static,
++    {
++        let trimmed = host.trim();
++        if trimmed.is_empty() {
++            return Err(io::Error::new(io::ErrorKind::InvalidInput, "DNS lookup host cannot be empty"));
++        }
++        if let Some(ip) = parse_ip_literal(trimmed) {
++        
+```
+
+**File**: `crates/dbx-driver-support/src/lib.rs` (modified, +1/-0)
+```diff
+@@ -5,6 +5,7 @@ pub use dbx_types::{models, types};
+ 
+ pub mod db;
+ pub mod ddl_scan;
++pub mod dns_cache;
+ pub mod document_result;
+ pub mod elasticsearch_sql;
+ pub mod execution;
+```
+
+**File**: `crates/dbx-drivers/src/db/proxy_tunnel.rs` (modified, +13/-7)
+```diff
+@@ -133,10 +133,12 @@ async fn proxy_forward_loop(listener: TcpListener, proxy: ProxyEndpoint, remote:
+ }
+ 
+ async fn connect_via_proxy(proxy: &ProxyEndpoint, remote: &RemoteEndpoint) -> Result<TcpStream, String> {
+-    let stream = timeout(CONNECT_TIMEOUT, TcpStream::connect((proxy.host.as_str(), proxy.port)))
++    let stream = dbx_driver_support::dns_cache::connect_tcp_cached(&proxy.host, proxy.port, CONNECT_TIMEOUT)
+         .await
+-        .map_err(|_| "Proxy connection timed out".to_string())?
+-        .map_err(|e| format!("Failed to connect proxy: {e}"))?;
++        .map_err(|err| match err {
++            dbx_driver_support::dns_cache::TcpConnectError::Timeout => "Proxy connection timed out".to_string(),
++            dbx_driver_support::dns_cache::TcpConnectError::Io(e) => format!("Failed to connect proxy: {e}"),
++        })?;
+ 
+     match proxy.proxy_type {
+         ProxyType::Http => http_connect(stream, proxy, remote).await,
+@@ -528,10 +530,14 @@ pub async fn test_proxy_endpoint(
+     // Strip brackets if user typed IPv6 as [fe80::1]
+     let host = host.trim_start_matches('[').trim_end_matches(']');
+ 
+-    let mut stream = timeout(CONNECT_TIMEOUT, TcpStream::connect((host, port)))
+-        .await
+-        .map_err(|_| format!("Proxy connection timed out ({:?})", CONNECT_TIMEOUT))?
+-        .map_err(|e| format!("Failed to connect to proxy: {e}"))?;
++    let mut stream = dbx_driver_support::dns_cache::connect_tcp_cached(host, port, CONNECT_TIMEOUT).await.map_err(
++        |err| match err {
++            dbx_driver_support::dns_cache::TcpConnectError::Timeout => {
++                format!("Proxy connection timed out ({:?})", CONNECT_TIMEOUT)
++            }
++            dbx_driver_support::dns_cache::TcpConnectError::Io(e) => format!("Failed to connect to proxy: {e}"),
++        },
++    )?;
+ 
+     let handshake_result = timeout(CONNECT_TIMEOUT, async {
+         match proxy_type {
+```
+
+**File**: `crates/dbx-drivers/src/db/ssh_tunnel.rs` (modified, +26/-1)
+```diff
+@@ -489,7 +489,32 @@ pub async fn connect_and_authenticate(
+     let connect_fut = async move {
+         match proxy_stream {
+             Some(stream) => client::connect_stream(config, stream, handler).await,
+-            None => client::connect(config, (direct_host.as_str(), connect_port), handler).await,
++            None => {
++                let socket = match dbx_driver_support::dns_cache::connect_tcp_cached(
++                    &direct_host,
++                    connect_port,
++                    connect_timeout,
++                )
++                .await
++                {
++                    Ok(socket) => socket,
++                    Err(dbx_driver_support::dns_cache::TcpConnectError::Timeout) => {
++                        return Err(russh::Error::from(std::io::Error::new(
++                            std::io::ErrorKind::TimedOut,
++                            "SSH TCP connection timed out",
++                        )));
++                    }
++                    Err(dbx_driver_support::dns_cache::TcpConnectError::Io(err)) => {
++                        return Err(russh::Error::from(err));
++                    }
++                };
++                if config.as_ref().nodelay {
++                    if let Err(err) = socket.set_nodelay(true) {
++                        log::warn!("SSH set_nodelay() failed: {err}");
++                    }
++                }
++                client::connect_stream(config, socket, handler).await
++            }
+         }
+     };
+     tokio::pin!(connect_fut);
 ```
 
 ---
 
-### Incident Patch 3: `e0ef8615` (2026-12-10)
-**Commit Message**: fix(deps): switch mysql_async to t8y2 fork at merged expired-password support
+### Incident Patch 2: `d5a79dbe` (2026-12-10)
+**Commit Message**: fix(ai): refresh schema options after the AI target database changes
 
-Co-Authored-By: Claude Opus 5 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +1/-1)
+**File**: `apps/desktop/src/components/editor/AiAssistant.vue` (modified, +28/-2)
 ```diff
-@@ -5976,7 +5976,7 @@ dependencies = [
- [[package]]
- name = "mysql_async"
- version = "0.37.0"
--source = "git+https://github.com/Ezreal-byte/mysql_async.git?rev=926f6cd94b71e541a863c343915ed804372f4e54#926f6cd94b71e541a863c343915ed804372f4e54"
-+source = "git+https://github.com/t8y2/mysql_async.git?rev=9841c72453e613c0ea5b3bbda703e7ca9a562440#9841c72453e613c0ea5b3bbda703e7ca9a562440"
- dependencies = [
-  "bytes",
-  "crossbeam-queue",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -43,7 +43,7 @@ postgres-protocol = { git = "https://github.com/t8y2/tokio-postgres-gaussdb.git"
- # Temporary compatibility patches for deprecated sha256_password accounts,
- # rustls dangerous-mode connections to legacy certificates, and opt-in
- # CLIENT_CAN_HANDLE_EXPIRED_PASSWORDS (t8y2/mysql_async#7). Remove after upstream support lands.
--mysql_async = { git = "https://github.com/Ezreal-byte/mysql_async.git", rev = "926f6cd94b71e541a863c343915ed804372f4e54" }
-+mysql_async = { git = "https://github.com/t8y2/mysql_async.git", rev = "9841c72453e613c0ea5b3bbda703e7ca9a562440" }
- # Preserve readable SQL Server result sets when a row contains an unpaired
- # UTF-16 surrogate, or varchar/text bytes that are invalid in the column's
- # collation (replaced with U+FFFD, no BOM sniffing). Remove after the behavior
-```
-
-**File**: `agents/drivers/duckdb/Cargo.lock` (modified, +1/-1)
-```diff
-@@ -3663,7 +3663,7 @@ dependencies = [
- [[package]]
- name = "mysql_async"
- version = "0.37.0"
--source = "git+https://github.com/Ezreal-byte/mysql_async.git?rev=926f6cd94b71e541a863c343915ed804372f4e54#926f6cd94b71e541a863c343915ed804372f4e54"
-+source = "git+https://github.com/t8y2/mysql_async.git?rev=9841c72453e613c0ea5b3bbda703e7ca9a562440#9841c72453e613c0ea5b3bbda703e7ca9a562440"
- dependencies = [
-  "bytes",
-  "crossbeam-queue",
-```
-
-**File**: `agents/drivers/duckdb/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -41,7 +41,7 @@ uuid = { version = "1", features = ["v4"] }
- tokio-postgres = { git = "https://github.com/t8y2/tokio-postgres-gaussdb.git", rev = "ac8ad476de59093d33ab9f294531c956e0c6a724" }
- postgres-types = { git = "https://github.com/t8y2/tokio-postgres-gaussdb.git", rev = "ac8ad476de59093d33ab9f294531c956e0c6a724" }
- postgres-protocol = { git = "https://github.com/t8y2/tokio-postgres-gaussdb.git", rev = "ac8ad476de59093d33ab9f294531c956e0c6a724" }
--mysql_async = { git = "https://github.com/Ezreal-byte/mysql_async.git", rev = "926f6cd94b71e541a863c343915ed804372f4e54" }
-+mysql_async = { git = "https://github.com/t8y2/mysql_async.git", rev = "9841c72453e613c0ea5b3bbda703e7ca9a562440" }
+@@ -2911,8 +2911,34 @@ const aiSchemaOptions = computed(() => {
+ async function loadAiSchemas() {
+   const connection = boundConnection.value;
+   if (!connection || !showAiSchemaSelector.value) return;
+-  await loadSchemaOptions(connection.id, aiSchemaDatabaseKey.value);
+-}
++  // Opening the picker is the user's explicit "show me the current schemas"
++  // signal. A list can go stale without a target change (CREATE SCHEMA in
++  // another client), so re-read it instead of trusting the shared cache
++  // (#16609).
++  await loadSchemaOptions(connection.id, aiSchemaDatabaseKey.value, true);
++}
++
++// #16609: the schema picker used to load only when it was opened, so a list
++// cached before the chat was retargeted (often just `public`) survived the
++// database switch and hid schemas created later in the new target. Follow the
++// editor toolbar's pattern and treat a target change as a metadata boundary:
++// force a fresh read for the new database instead of reusing the old answer.
++watch([boundConnectionId, aiSchemaDatabaseKey], ([connectionId, database], [previousConnectionId, previousDatabase]) => {
++  if (!connectionId || !database || !showAiSchemaSelector.value) return;
++  // Not `immediate`, so the first callback already carries a real previous
++  // binding. Only a move between two bound targets is a retarget: a binding
++  // arriving from empty (an unbound chat's first connection, or its first
++  // database) is the initial selection settling, and the picker reads that
++  // list when it is first opened.
++  const targetChanged = !!previousConnectionId && previousConnectionId === connectionId && !!previousDatabase && previousDatabase !== database;
++  const connectionChanged = !!previousConnectionId && previousConnectionId !== connectionId;
++  if (!targetChanged && !connectionChanged) return;
++  // Passive refresh, like the toolbar's prefetch: it is not a request to
++  // connect, so a connection the user closed in the sidebar stays closed. The
++  // picker re-reads when the user opens it.
++  if (connectionStore.isConnectionClosedByUser(connectionId)) return;
++  void loadSchemaOptions(connectionId, database, true).catch(() => {});
++});
  
- [profile.release]
- panic = "abort"
+ async function loadDatabases(connection = boundConnection.value): Promise<string[]> {
+   if (!connection || !supportsAiAssistantContext(connection.db_type)) return [];
+```
+
+**File**: `apps/desktop/src/components/editor/__tests__/AiAssistant.mount.spec.ts` (modified, +129/-1)
+```diff
+@@ -15,6 +15,8 @@ import { beginPanelResize, endPanelResize } from "@/lib/app/panelResizeState";
+ import { useSettingsStore } from "@/stores/settingsStore";
+ import { useConnectionStore } from "@/stores/connectionStore";
+ import { useToast } from "@/composables/useToast";
++import { schemaOptionsCacheKey } from "@/composables/useSchemaOptions";
++import { invalidateSchemaOptionsCache, schemaOptionsByKey } from "@/lib/database/schemaOptionsCache";
+ import type { ConnectionConfig, QueryTab } from "@/types/database";
+ import type { PluginAiRecommendationHostUpdate } from "@/lib/plugins/pluginHostBridge";
+ import { queryErrorSelection, type AiExternalContextRequest } from "@/lib/ai/aiExternalContext";
+@@ -55,6 +57,10 @@ const aiAssistantMountApi = vi.hoisted(() => ({
+   // Empty by default, so no existing test's behavior changes.
+   databaseNames: [] as string[],
+   schemaNames: [] as string[],
++  // Per-database answers let a test show that retargeting reads the new target's
++  // schema set rather than the list cached for the old one (#16609).
++  schemaNamesByDatabase: undefined as undefined | ((database: string) => string[]),
++  listSchemasCalls: [] as Array<{ connectionId: string; database: string }>,
+   codeHighlighterDelayMs: 0,
+   // Skill catalog + body a test wants the backend to answer with.
+   skillCatalog: {
+@@ -284,7 +290,11 @@ vi.mock("@/lib/backend/api", async (importOriginal) => {
+     // Metadata reads a real send performs before `runAgentStream`. Without these
+     // the panel would hit the HTTP backend inside happy-dom and the request
+     // would never leave, which is exactly the moment under test.
+-    listSchemas: () => Promise.resolve(aiAssistantMountApi.schemaNames),
++    listSchemas: (connectionId: string, database: string) => {
++      aiAssistantMountApi.listSchemasCalls.push({ connectionId, database });
++      const names = aiAssistantMountApi.schemaNamesByDatabase?.(database) ?? aiAssistantMountApi.schemaNames;
++      return Promise.resolve(names);
++    },
+     listDatabases: () => Promise.resolve(aiAssistantMountApi.databaseNames.map((name) => ({ name }))),
+     // `loadDatabaseOptions`/`loadSchemaOptions` call `ensureConnected`, which
+     // probes health for an already-flagged connection; without this stub the
+@@ -317,6 +327,10 @@ afterEach(() => {
+   aiAssistantMountApi.loadConversations = undefined;
+   aiAssistantMountApi.databaseNames = [];
+   aiAssistantMountApi.schemaNames = [];
++  aiAssistantMountApi.schemaNamesByDatabase = undefined;
++  aiAssistantMountApi.listSchemasCalls = [];
++  invalidateSchemaOptionsCache("postgres");
++  schemaOptionsByKey.value = {};
+   aiAssistantMountApi.codeHighlighterDelayMs = 0;
+   aiAssistantMountApi.skillCatalog = { defaultRoot: { status: "ok", skills: [] }, customRoot: null };
+   aiAssistantMountApi.skillReadResult = undefined;
+@@ -1949,6 +1963,120 @@ describe("AiAssistant mount", () => {
+     expect(errors.map(String)).toEqual([]);
+   });
+ 
++  // #16609: the AI schema picker shared the editor's cache, but unlike the
++  // editor toolbar it did not react to a target-database change. Retargeting
++  // therefore left the picker showing the old database's cached `public` list
++  // and hid schemas that already existed in the new target.
++  it("reloads the retargeted database's schemas instead of reusing the old picker cache (#16609)", async () => {
++    aiAssistantMountApi.databaseNames = ["postgres", "appdb"];
++    // `reporting` already exists in appdb; only the picker's cache is behind.
++    aiAssistantMountApi.schemaNamesByDatabase = (database) => (database === "appdb" ? ["public", "reporting"] : ["public"]);
++    aiAssistantMountApi.conversations = [storedConversation({ id: "conv-pg", connectionId: "postgres", connectionName: "PostgreSQL", database: "postgres", schema: "public" })];
++    const { container, errors, pinia } = await mountPanel(true, POSTGRES, (settings) => {
++      configureAiPanel(settings);
++      settings.restoreLastConversation = true;
++    });
++    useConnectionStore(pinia).connectedIds.add(POSTGRES.id);
++    await settle();
++
++    const schemaOptions = () => [...container.querySelectorAll<HTMLButtonElement>('[data-slot="popover-content"] button')].map((button) => button.textContent?.trim() ?? "");
++    const schemaTrigger = () => [...container.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.title === "public" || button.title === i18n.global.t("editor.selectSchema"));
++
++    // Prime the shared cache with the old target's schema list.
++    schemaTrigger()!.click();
++    await vi.waitFor(() => expect(schemaOptions()).toContain("public"));
++    expect(schemaOptions()).not.toContain("reporting");
++    schemaTrigger()!.click();
++
++    // The editor read appdb's schemas before `reporting` was created. The
++    // picker shares that cache, so the retarget starts from a stale list.
++    const appdbKey = schemaOptionsCacheKey(POSTGRES.id, "appdb", false);
++    schemaOptionsByKey.value[appdbKey] = ["public"]
+```
+
+**File**: `apps/desktop/src/composables/__tests__/useSchemaOptions.spec.ts` (modified, +64/-1)
+```diff
+@@ -1,6 +1,6 @@
+ import { beforeEach, describe, expect, it, vi } from "vitest";
+ import { schemaOptionsCacheKey, schemaOptionsForConnection, useSchemaOptions } from "@/composables/useSchemaOptions";
+-import { invalidateSchemaOptionsCache, schemaOptionsByKey } from "@/lib/database/schemaOptionsCache";
++import { invalidateSchemaOptionsCache, loadingSchemaOptionsByKey, schemaOptionRequestGenerations, schemaOptionRequests, schemaOptionsByKey } from "@/lib/database/schemaOptionsCache";
+ 
+ const listSchemas = vi.hoisted(() => vi.fn());
+ 
+@@ -51,6 +51,9 @@ describe("schemaOptionsCacheKey", () => {
+ describe("invalidateSchemaOptionsCache (#14582)", () => {
+   beforeEach(() => {
+     schemaOptionsByKey.value = {};
++    loadingSchemaOptionsByKey.value = {};
++    schemaOptionRequests.clear();
++    schemaOptionRequestGenerations.clear();
+   });
+ 
+   it("drops both system-schema variants of one database and keeps the neighbours", () => {
+@@ -68,6 +71,15 @@ describe("invalidateSchemaOptionsCache (#14582)", () => {
+     expect(schemaOptionsByKey.value[otherConnection]).toEqual(["y"]);
+   });
+ 
++  it("clears the loading flag of a superseded request", () => {
++    const key = schemaOptionsCacheKey("c1", "app", false);
++    loadingSchemaOptionsByKey.value[key] = true;
++
++    invalidateSchemaOptionsCache("c1", "app");
++
++    expect(loadingSchemaOptionsByKey.value[key]).toBeUndefined();
++  });
++
+   it("drops every database of the connection when none is named", () => {
+     schemaOptionsByKey.value = { [schemaOptionsCacheKey("c1", "app", false)]: ["a"], [schemaOptionsCacheKey("c1", "archive", false)]: ["b"], [schemaOptionsCacheKey("c2", "app", false)]: ["c"] };
+ 
+@@ -89,6 +101,9 @@ describe("invalidateSchemaOptionsCache (#14582)", () => {
+ describe("useSchemaOptions sharing (#14582)", () => {
+   beforeEach(() => {
+     schemaOptionsByKey.value = {};
++    loadingSchemaOptionsByKey.value = {};
++    schemaOptionRequests.clear();
++    schemaOptionRequestGenerations.clear();
+     listSchemas.mockReset();
+   });
+ 
+@@ -114,3 +129,51 @@ describe("useSchemaOptions sharing (#14582)", () => {
+     expect(toolbar.getSchemaOptionsForDb("c1", "app")).toEqual(["public", "reporting"]);
+   });
+ });
++
++describe("forced schema refresh after an AI target change (#16609)", () => {
++  beforeEach(() => {
++    schemaOptionsByKey.value = {};
++    loadingSchemaOptionsByKey.value = {};
++    schemaOptionRequests.clear();
++    schemaOptionRequestGenerations.clear();
++    listSchemas.mockReset();
++  });
++
++  it("re-reads the target database instead of reusing its cached list", async () => {
++    const picker = useSchemaOptions();
++    listSchemas.mockResolvedValueOnce(["public"]).mockResolvedValueOnce(["public", "reporting"]);
++
++    await picker.loadSchemaOptions("c1", "app");
++    expect(picker.getSchemaOptionsForDb("c1", "app")).toEqual(["public"]);
++
++    await picker.loadSchemaOptions("c1", "app", true);
++    expect(listSchemas).toHaveBeenCalledTimes(2);
++    expect(listSchemas).toHaveBeenLastCalledWith("c1", "app");
++    expect(picker.getSchemaOptionsForDb("c1", "app")).toEqual(["public", "reporting"]);
++  });
++
++  it("does not let an older in-flight response overwrite the forced refresh", async () => {
++    const picker = useSchemaOptions();
++    let resolveStale: ((names: string[]) => void) | undefined;
++    listSchemas
++      .mockImplementationOnce(
++        () =>
++          new Promise<string[]>((resolve) => {
++            resolveStale = resolve;
++          }),
++      )
++      .mockResolvedValueOnce(["public", "reporting"]);
++
++    const stale = picker.loadSchemaOptions("c1", "app");
++    await vi.waitFor(() => expect(listSchemas).toHaveBeenCalledTimes(1));
++    const fresh = picker.loadSchemaOptions("c1", "app", true);
++    await vi.waitFor(() => expect(listSchemas).toHaveBeenCalledTimes(2));
++
++    resolveStale?.(["public"]);
++    await stale;
++    await fresh;
++
++    expect(picker.getSchemaOptionsForDb("c1", "app")).toEqual(["public", "reporting"]);
++    expect(picker.isLoadingSchemas("c1", "app")).toBe(false);
++  });
++});
+```
+
+**File**: `apps/desktop/src/composables/useSchemaOptions.ts` (modified, +22/-11)
+```diff
+@@ -2,7 +2,7 @@ import { useConnectionStore } from "@/stores/connectionStore";
+ import { isSchemaAware as isSchemaAwareType, isSingleDatabase, usesTreeSchemaMode } from "@/lib/database/databaseCapabilities";
+ import { sortSidebarNames } from "@/lib/database/databaseTree";
+ import { filterSchemaNamesForConnection } from "@/lib/database/visibleDatabases";
+-import { loadingSchemaOptionsByKey, schemaOptionsByKey } from "@/lib/database/schemaOptionsCache";
++import { invalidateSchemaOptionsCache, loadingSchemaOptionsByKey, schemaOptionRequestGenerations, schemaOptionRequests, schemaOptionsByKey } from "@/lib/database/schemaOptionsCache";
+ import type { ConnectionConfig } from "@/types/database";
+ import * as api from "@/lib/backend/api";
+ 
+@@ -24,7 +24,6 @@ export function useSchemaOptions() {
+ 
+   const schemaOptions = schemaOptionsByKey;
+   const loadingSchemaOptions = loadingSchemaOptionsByKey;
+-  const schemaRequests = new Map<string, Promise<void>>();
+ 
+   function cacheKey(connectionId: string, database: string) {
+     return schemaOptionsCacheKey(connectionId, database, connectionStore.getConfig(connectionId)?.show_system_schemas === true);
+@@ -34,30 +33,42 @@ export function useSchemaOptions() {
+     return isSchemaAwareType(connectionStore.getConfig(connectionId)?.db_type);
+   }
+ 
+-  async function loadSchemaOptions(connectionId: string, database: string) {
++  async function loadSchemaOptions(connectionId: string, database: string, force = false) {
+     if (!isSchemaAware(connectionId)) return;
+     const connection = connectionStore.getConfig(connectionId);
+     const dbType = connection?.db_type;
+     if (!database && !isSingleDatabase(dbType) && !usesTreeSchemaMode(dbType)) return;
++
++    // A forced read is a metadata freshness boundary: the picker may be holding
++    // a list loaded before the schema set changed, or before the AI chat was
++    // retargeted to this database (#16609). Drop both in-flight and cached
++    // answers for the scope before starting the replacement request.
++    if (force) invalidateSchemaOptionsCache(connectionId, database);
+     const key = cacheKey(connectionId, database);
+-    if (hasSchemaOptionsCacheEntry(schemaOptions.value, key)) return;
+-    const pending = schemaRequests.get(key);
+-    if (pending) return pending;
++    if (!force && hasSchemaOptionsCacheEntry(schemaOptions.value, key)) return;
++    const pending = schemaOptionRequests.get(key);
++    if (pending && !force) return pending;
++
++    const generation = (schemaOptionRequestGenerations.get(key) ?? 0) + 1;
++    schemaOptionRequestGenerations.set(key, generation);
+ 
+     const request = (async () => {
+       loadingSchemaOptions.value[key] = true;
+       try {
+         await connectionStore.ensureConnected(connectionId, { activate: false });
+-        schemaOptions.value[key] = schemaOptionsForConnection(await api.listSchemas(connectionId, database), connection, database);
++        const names = schemaOptionsForConnection(await api.listSchemas(connectionId, database), connection, database);
++        if (schemaOptionRequestGenerations.get(key) === generation) schemaOptions.value[key] = names;
+       } catch (e) {
+-        schemaOptions.value[key] = [];
++        if (schemaOptionRequestGenerations.get(key) === generation) schemaOptions.value[key] = [];
+         throw e;
+       } finally {
+-        loadingSchemaOptions.value[key] = false;
+-        schemaRequests.delete(key);
++        if (schemaOptionRequestGenerations.get(key) === generation) {
++          loadingSchemaOptions.value[key] = false;
++          schemaOptionRequests.delete(key);
++        }
+       }
+     })();
+-    schemaRequests.set(key, request);
++    schemaOptionRequests.set(key, request);
+     return request;
+   }
+ 
+```
+
+**File**: `apps/desktop/src/lib/database/schemaOptionsCache.ts` (modified, +17/-2)
+```diff
+@@ -12,14 +12,29 @@ import { ref } from "vue";
+ export const schemaOptionsByKey = ref<Record<string, string[]>>({});
+ export const loadingSchemaOptionsByKey = ref<Record<string, boolean>>({});
+ 
++/**
++ * In-flight list requests and the generation they were started under. They are
++ * shared with the cache so a forced refresh can supersede an older request;
++ * without the generation guard, a slow stale response would write itself back
++ * after the refresh and restore the very list we just dropped (#16609).
++ */
++export const schemaOptionRequests = new Map<string, Promise<void>>();
++export const schemaOptionRequestGenerations = new Map<string, number>();
++
+ /**
+  * Drops the cached schema lists for a connection, or for a single database of it.
+  * Keys are `<connectionId>:<database>:<system filter>`, so a database-scoped
+  * invalidation matches both system-schema variants without touching other databases.
++ * A generation bump also makes any in-flight response for those keys obsolete.
+  */
+ export function invalidateSchemaOptionsCache(connectionId: string, database?: string): void {
+   const prefix = database === undefined ? `${connectionId}:` : `${connectionId}:${database}:`;
+-  for (const key of Object.keys(schemaOptionsByKey.value)) {
+-    if (key.startsWith(prefix)) delete schemaOptionsByKey.value[key];
++  const affected = new Set([...Object.keys(schemaOptionsByKey.value), ...Object.keys(loadingSchemaOptionsByKey.value), ...schemaOptionRequests.keys(), ...schemaOptionRequestGenerations.keys()]);
++  for (const key of affected) {
++    if (!key.startsWith(prefix)) continue;
++    delete schemaOptionsByKey.value[key];
++    delete loadingSchemaOptionsByKey.value[key];
++    schemaOptionRequests.delete(key);
++    schemaOptionRequestGenerations.set(key, (schemaOptionRequestGenerations.get(key) ?? 0) + 1);
+   }
+ }
+```
+
+---
+
+### Incident Patch 3: `1ab9de0b` (2026-12-10)
+**Commit Message**: fix(oracle): honor configured connection timeout
+
+**File**: `agents/drivers/oracle-go/main.go` (modified, +118/-4)
+```diff
+@@ -42,6 +42,15 @@ const maxAgentSessions = 256
+ const oracleLegacyLOBMaxMajorVersion = 10
+ const oracleDatabaseVersionProbeTimeout = 3 * time.Second
+ 
++// Oracle 自身的默认值，仅在旧客户端未下发 connect_timeout_secs 时兜底。
++// 配置值只受 maxOracleConnectTimeoutSecs 约束（与 Rust 侧
++// ConnectionConfig::effective_connect_timeout_secs 的 1..300 保持一致）。
++const (
++	defaultOracleConnectTimeout = 15 * time.Second
++	defaultOracleTestTimeout    = 5 * time.Second
++	maxOracleConnectTimeoutSecs = 300
++)
++
+ const oracleDatabaseVersionSQL = `
+ SELECT VERSION
+ FROM PRODUCT_COMPONENT_VERSION
+@@ -327,6 +336,23 @@ type connectParams struct {
+ 	ConnectionString string `json:"connection_string"`
+ 	// DriverProfile 由 DBX 下传；"oci" 走 OCI（thick）驱动，其余走内置的 thin 驱动。
+ 	DriverProfile string `json:"driver_profile"`
++	// ConnectTimeoutSecs 是 DBX 下发的有效连接超时（秒）。旧客户端不下发，
++	// 因此各建连入口仍保留自己的默认值作为兜底。
++	ConnectTimeoutSecs int `json:"connect_timeout_secs"`
++}
++
++// effectiveConnectTimeout 返回本次建连预算。传入的 fallback 只用于
++// ConnectTimeoutSecs 缺省/非法的旧客户端；配置值不会被 fallback 压低，
++// 只按 maxOracleConnectTimeoutSecs 截断。
++func (p connectParams) effectiveConnectTimeout(fallback time.Duration) time.Duration {
++	if p.ConnectTimeoutSecs <= 0 {
++		return fallback
++	}
++	secs := p.ConnectTimeoutSecs
++	if secs > maxOracleConnectTimeoutSecs {
++		secs = maxOracleConnectTimeoutSecs
++	}
++	return time.Duration(secs) * time.Second
+ }
+ 
+ // usesOCIProfile 判断本次连接是否选择了 OCI（thick）驱动。
+@@ -1168,7 +1194,7 @@ func (s *server) dispatch(method string, params map[string]json.RawMessage) (any
+ 		if err := decodeParams(params, &cp); err != nil {
+ 			return nil, false, err
+ 		}
+-		db, err := openAndPingDB(cp, 5*time.Second)
++		db, err := openAndPingDB(cp, cp.effectiveConnectTimeout(defaultOracleTestTimeout))
+ 		if err != nil {
+ 			return nil, false, err
+ 		}
+@@ -1376,11 +1402,12 @@ func (s *server) connect(params connectParams) error {
+ 		return nil
+ 	}
+ 	_ = s.disconnect()
+-	db, err := openConfiguredSessionDB(params, 15*time.Second)
++	timeout := params.effectiveConnectTimeout(defaultOracleConnectTimeout)
++	db, err := openConfiguredSessionDB(params, timeout)
+ 	if err != nil {
+ 		return err
+ 	}
+-	majorVersion, versionKnown := oracleServerMajorVersion(db, 15*time.Second)
++	majorVersion, versionKnown := oracleServerMajorVersion(db, timeout)
+ 	s.db = db
+ 	s.params = params
+ 	s.legacyLOBFetchDeferred = shouldUseLegacyOracleLOBFetch(params, majorVersion, versionKnown)
+@@ -1510,7 +1537,10 @@ func (s *server) ensureLegacyOracleLOBFetch() error {
+ 		s.legacyLOBFetchDeferred = false
+ 		return nil
+ 	}
+-	db, err := openConfiguredSessionDB(effectiveParams, 15*time.Second)
++	db, err := openConfiguredSessionDB(
++		effectiveParams,
++		effectiveParams.effectiveConnectTimeout(defaultOracleConnectTimeout),
++	)
+ 	if err != nil {
+ 		return err
+ 	}
+@@ -1687,6 +1717,12 @@ func openDBWithStringConverter(params connectParams, stringConverter converters.
+ }
+ 
+ func openAndPingDB(params connectParams, timeout time.Duration) (*sql.DB, error) {
++	// OCI（godror）的 Ping 只认连接串里的 connect_timeout，不认 context
++	// deadline（godror README），因此把本次实际预算写回参数，供
++	// buildOCIDSN 注入。thin 路径由 pingDB 的 ctx 约束，不读取该值。
++	if secs := int(timeout / time.Second); secs > 0 {
++		params.ConnectTimeoutSecs = secs
++	}
+ 	db, err := openDB(params)
+ 	if err != nil {
+ 		return nil, err
+@@ -1780,12 +1816,14 @@ func buildDSN(params connectParams) string {
+ 		}
+ 		values := parsed.Query()
+ 		setOracleDefaultPrefetchRows(values)
++		setOracleDefaultConnectTimeoutValues(values, params.ConnectTimeoutSecs)
+ 		parsed.RawQuery = values.Encode()
+ 		return parsed.String()
+ 	}
+ 	username := params.Username
+ 	options := parseURLParams(params.URLParams)
+ 	setOracleDefaultPrefetchRowsMap(options)
++	setOracleDefaultConnectTimeoutMap(options, params.ConnectTimeoutSecs)
+ 	if params.SysDBA {
+ 		options["AUTH TYPE"] = "SYSDBA"
+ 	}
+@@ -1830,6 +1868,82 @@ func setOracleDefaultPrefetchRowsMap(options map[string]string) {
+ 	options["PREFETCH_ROWS"] = oracleDefaultPrefetchRows
+ }
+ 
++// go-ora 的 Dialer 默认只给 60s 建连超时（configurations.ParseConfig），
++// 用户配置更大的预算必须在 DSN 里显式下发，否则 TCP 建连会先被截断。
++const oracleConnectTimeoutOption = "CONNECTION TIMEOUT"
++
++type oracleConnectTimeoutKeyKind int
++
++const (
++	oracleTimeoutKeyNone oracleConnectTimeoutKeyKind = iota
++	oracleTimeoutKeyCanonical
++	// go-ora 只解析带空格的 CONNECT/CONNECTION TIMEOUT；下划线写法是常见
++	// 笔误，识别后按原值改写成驱动可读的键，避免既忽略用户意图又覆盖配置。
++	oracleTimeoutKeyAlias
++)
++
++func setOracleDefaultConnectTimeoutValues(values url.Values, secs int) {
++	var aliasValue []string
++	hasAlias, hasCanonical := false, false
++	for key, entries := range values {
++		switch classifyOracleConnectTimeoutKey(key) {
++		case oracleTimeoutKeyCanonical:
++			hasCanonical = true
++		case oracleTimeoutKeyAlias:
++			if !hasAlias {
++				aliasValue = entries
++			}
++			hasAlias = true
++			// go-ora 会把不认识的键当成致命错误，必须先移除再改写。
++			delete(values, key)
++		}
++	}
++	switch {
++	case hasCanonical:
++	case hasAlias:
++		values[oracleConnectTimeoutOption] = aliasValue
++	case secs > 0:
++		values.Set(oracleConnectTimeoutOption, 
+```
+
+**File**: `agents/drivers/oracle-go/main_test.go` (modified, +157/-0)
+```diff
+@@ -9,6 +9,7 @@ import (
+ 	"fmt"
+ 	"io"
+ 	"math"
++	"net"
+ 	"net/url"
+ 	"os"
+ 	"reflect"
+@@ -5908,3 +5909,159 @@ func TestOraclePlanTableNamePrefersSessionUserTable(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestEffectiveConnectTimeout(t *testing.T) {
++	cases := []struct {
++		name     string
++		secs     int
++		fallback time.Duration
++		want     time.Duration
++	}{
++		{name: "missing config keeps the caller default", secs: 0, fallback: 15 * time.Second, want: 15 * time.Second},
++		{name: "negative config keeps the caller default", secs: -1, fallback: 5 * time.Second, want: 5 * time.Second},
++		{name: "configured value beats the legacy default", secs: 60, fallback: 5 * time.Second, want: 60 * time.Second},
++		{name: "configured value is clamped to the shared maximum", secs: 500, fallback: 15 * time.Second, want: 300 * time.Second},
++	}
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			params := connectParams{ConnectTimeoutSecs: tc.secs}
++			if got := params.effectiveConnectTimeout(tc.fallback); got != tc.want {
++				t.Fatalf("effectiveConnectTimeout() = %v, want %v", got, tc.want)
++			}
++		})
++	}
++}
++
++func TestDecodeParamsKeepsConfiguredConnectTimeout(t *testing.T) {
++	var params connectParams
++	if err := decodeParams(map[string]json.RawMessage{
++		"connect_timeout_secs": json.RawMessage(`45`),
++	}, &params); err != nil {
++		t.Fatalf("decodeParams() error: %v", err)
++	}
++	if got := params.effectiveConnectTimeout(defaultOracleConnectTimeout); got != 45*time.Second {
++		t.Fatalf("config timeout = %v, want 45s", got)
++	}
++}
++
++// A listener that accepts but never speaks the Oracle protocol keeps the
++// handshake blocked, so the only way test_connection can finish in ~1s is the
++// configured budget overriding the legacy 5s default.
++func TestTestConnectionHonorsConfiguredTimeout(t *testing.T) {
++	listener, err := net.Listen("tcp", "127.0.0.1:0")
++	if err != nil {
++		t.Fatalf("listen: %v", err)
++	}
++	defer listener.Close()
++	port := listener.Addr().(*net.TCPAddr).Port
++	params := map[string]json.RawMessage{
++		"host":                 json.RawMessage(`"127.0.0.1"`),
++		"port":                 json.RawMessage(strconv.Itoa(port)),
++		"database":             json.RawMessage(`"ORCLPDB1"`),
++		"username":             json.RawMessage(`"u"`),
++		"password":             json.RawMessage(`"p"`),
++		"connect_timeout_secs": json.RawMessage(`1`),
++	}
++	started := time.Now()
++	if _, _, err := newServer().dispatch("test_connection", params); err == nil {
++		t.Fatal("test_connection against a silent listener must fail")
++	}
++	elapsed := time.Since(started)
++	if elapsed < 900*time.Millisecond {
++		t.Fatalf("test_connection returned after %v, want it to wait for the configured 1s budget", elapsed)
++	}
++	if elapsed > 4*time.Second {
++		t.Fatalf("test_connection waited %v, want about the configured 1s budget", elapsed)
++	}
++}
++
++// connect is the entry the desktop app uses and has its own 15s legacy
++// default, so the same silent listener has to prove that path honors the
++// configured budget too.
++func TestConnectHonorsConfiguredTimeout(t *testing.T) {
++	listener, err := net.Listen("tcp", "127.0.0.1:0")
++	if err != nil {
++		t.Fatalf("listen: %v", err)
++	}
++	defer listener.Close()
++	port := listener.Addr().(*net.TCPAddr).Port
++	params := map[string]json.RawMessage{
++		"host":                 json.RawMessage(`"127.0.0.1"`),
++		"port":                 json.RawMessage(strconv.Itoa(port)),
++		"database":             json.RawMessage(`"ORCLPDB1"`),
++		"username":             json.RawMessage(`"u"`),
++		"password":             json.RawMessage(`"p"`),
++		"connect_timeout_secs": json.RawMessage(`1`),
++	}
++	started := time.Now()
++	if _, _, err := newServer().dispatch("connect", params); err == nil {
++		t.Fatal("connect against a silent listener must fail")
++	}
++	elapsed := time.Since(started)
++	if elapsed < 900*time.Millisecond {
++		t.Fatalf("connect returned after %v, want it to wait for the configured 1s budget", elapsed)
++	}
++	if elapsed > 4*time.Second {
++		t.Fatalf("connect waited %v, want about the configured 1s budget", elapsed)
++	}
++}
++
++func TestBuildDSNCarriesConfiguredConnectTimeout(t *testing.T) {
++	dsn := buildDSN(connectParams{
++		Host:               "db.example.com",
++		Port:               1521,
++		Database:           "XE",
++		Username:           "scott",
++		Password:           "tiger",
++		ConnectTimeoutSecs: 120,
++	})
++	config, err := configurations.ParseConfig(dsn)
++	if err != nil {
++		t.Fatalf("go-ora rejected the generated DSN: %v (dsn: %s)", err, dsn)
++	}
++	if config.SessionInfo.ConnectTimeout != 120*time.Second {
++		t.Fatalf("thin driver connect timeout = %v, want 120s; dsn: %s", config.SessionInfo.ConnectTimeout, dsn)
++	}
++}
++
++func TestBuildDSNPreservesUserConnectTimeout(t *testing.T) {
++	cases := map[string]connectParams{
++		"url params": {
++			Host: "h", Port: 1521, Database: "XE", Username: "u", Password: "p",
++			URLParams:          "CONNECTION+TIMEOUT=5",
++			ConnectTimeoutSecs: 120,
++		},
++		"conne
+```
+
+**File**: `agents/drivers/oracle-go/oci_dsn.go` (modified, +43/-8)
+```diff
+@@ -3,7 +3,9 @@ package main
+ import (
+ 	"errors"
+ 	"fmt"
++	"regexp"
+ 	"strings"
++	"time"
+ )
+ 
+ // OCI（thick）连接的 DSN 构造。
+@@ -29,10 +31,17 @@ func buildOCIDSN(params connectParams) (string, error) {
+ 	if _, _, err := oracleLegacyOptions(check); err != nil {
+ 		return "", err
+ 	}
+-	target := ociConnectTarget(params)
++	target, timeoutApplies := ociConnectTarget(params)
+ 	if target == "" {
+ 		return "", errors.New("OCI connection requires a host with a service name, or a TNS alias")
+ 	}
++	if timeoutApplies {
++		// godror 的 Ping/Open 只认连接串里的超时，不认 context deadline，
++		// 因此（没有自带 Oracle Net 超时的）描述符必须带上用户配置的预算。
++		if secs := int(params.effectiveConnectTimeout(0) / time.Second); secs > 0 {
++			target = withOCIDescriptorConnectTimeout(target, secs)
++		}
++	}
+ 	fields := []string{
+ 		"connectString=" + ociLogfmtValue(target),
+ 		"user=" + ociLogfmtValue(params.Username),
+@@ -49,32 +58,58 @@ func buildOCIDSN(params connectParams) (string, error) {
+ 
+ // ociConnectTarget 返回 OCI 连接目标：完整连接描述符或 TNS 别名。
+ //
++// 第二个返回值表示目标是否可以追加 CONNECT_TIMEOUT。TNS 别名做不到
++// （别名不能携带 Easy Connect 参数，其超时由 tnsnames.ora/Oracle Net 决定），
++// 其余形式：DBX 自建的描述符，以及用户提供的单个 (DESCRIPTION=...) 描述符，
++// 都可以在未显式声明 CONNECT_TIMEOUT 时补上用户配置的预算；
++// (DESCRIPTION_LIST=...)、带 Easy Connect 参数或已声明超时的描述符保持原样。
++//
+ // 优先使用 DBX 下发的连接串（oci8 或 thin 形式，两种都按同一套规则解析），
+ // 没有连接串时退回 host + port + 服务名，保证手工构造的连接也能用。
+-func ociConnectTarget(params connectParams) string {
++func ociConnectTarget(params connectParams) (string, bool) {
+ 	info := parseOracleJDBCURL(params.ConnectionString)
+ 	switch info.Kind {
+ 	case "descriptor":
+-		return info.Descriptor
++		return info.Descriptor, true
+ 	case "tns":
+-		return info.Database
++		return info.Database, false
+ 	case "service":
+-		return ociDescriptor(info.Host, info.Port, "SERVICE_NAME", info.Database)
++		return ociDescriptor(info.Host, info.Port, "SERVICE_NAME", info.Database), true
+ 	case "sid":
+-		return ociDescriptor(info.Host, info.Port, "SID", info.Database)
++		return ociDescriptor(info.Host, info.Port, "SID", info.Database), true
+ 	}
+ 	host := strings.TrimSpace(params.Host)
+ 	database := strings.TrimSpace(params.Database)
+ 	if host == "" || database == "" {
+-		return ""
++		return "", false
+ 	}
+ 	port := params.Port
+ 	if port <= 0 {
+ 		port = 1521
+ 	}
+-	return ociDescriptor(host, port, "SERVICE_NAME", database)
++	return ociDescriptor(host, port, "SERVICE_NAME", database), true
++}
++
++// withOCIDescriptorConnectTimeout 在 DESCRIPTION 层追加 CONNECT_TIMEOUT，
++// 等价于 Easy Connect 的 connect_timeout；只处理单个 DESCRIPTION 描述符，
++// 已声明该参数或带 Easy Connect 参数的目标保持原样。Oracle Net 允许在
++// 参数名与等号周围加空白，因此按语法而非固定字符串识别。
++func withOCIDescriptorConnectTimeout(descriptor string, secs int) string {
++	trimmed := strings.TrimSpace(descriptor)
++	if secs <= 0 || !strings.HasSuffix(trimmed, ")") || !oracleOCIDescriptionPrefixRegexp.MatchString(trimmed) {
++		return descriptor
++	}
++	if oracleOCIConnectTimeoutRegexp.MatchString(trimmed) {
++		return descriptor
++	}
++	return trimmed[:len(trimmed)-1] + fmt.Sprintf("(CONNECT_TIMEOUT=%d)", secs) + ")"
+ }
+ 
++var (
++	oracleOCIDescriptionPrefixRegexp = regexp.MustCompile(`(?i)^\(\s*DESCRIPTION\s*=`)
++	oracleOCIConnectTimeoutRegexp    = regexp.MustCompile(`(?i)\(\s*CONNECT_TIMEOUT\s*=`)
++)
++
+ func ociDescriptor(host string, port int, key, value string) string {
+ 	return fmt.Sprintf(
+ 		"(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=%s)(PORT=%d))(CONNECT_DATA=(%s=%s)))",
+```
+
+**File**: `agents/drivers/oracle-go/oci_dsn_test.go` (modified, +71/-0)
+```diff
+@@ -148,3 +148,74 @@ func TestOCIProfileDetection(t *testing.T) {
+ 		t.Fatal("plain Oracle connections must keep using the thin driver")
+ 	}
+ }
++
++func TestBuildOCIDSNAddsConfiguredConnectTimeout(t *testing.T) {
++	dsn, err := buildOCIDSN(connectParams{
++		Host:               "db.example.com",
++		Port:               1522,
++		Database:           "ORCLPDB1",
++		Username:           "scott",
++		Password:           "tiger",
++		ConnectTimeoutSecs: 60,
++	})
++	if err != nil {
++		t.Fatalf("unexpected error: %v", err)
++	}
++	want := `connectString="(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=db.example.com)(PORT=1522))(CONNECT_DATA=(SERVICE_NAME=ORCLPDB1))(CONNECT_TIMEOUT=60))"` +
++		` user="scott" password="tiger"` + ociDSNTail
++	if dsn != want {
++		t.Fatalf("dsn = %q, want %q", dsn, want)
++	}
++}
++
++func TestBuildOCIDSNClampsConfiguredConnectTimeout(t *testing.T) {
++	dsn, err := buildOCIDSN(connectParams{
++		Host:               "h",
++		Database:           "svc",
++		Username:           "u",
++		Password:           "p",
++		ConnectTimeoutSecs: 500,
++	})
++	if err != nil {
++		t.Fatalf("unexpected error: %v", err)
++	}
++	if !strings.Contains(dsn, "(CONNECT_TIMEOUT=300)") {
++		t.Fatalf("dsn = %q, want the timeout clamped to 300s", dsn)
++	}
++}
++
++func TestBuildOCIDSNDoesNotRewriteUnsupportedTargets(t *testing.T) {
++	listDescriptor := "(DESCRIPTION_LIST=(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=h)(PORT=1521))(CONNECT_DATA=(SID=x))))"
++	declaredDescriptor := "(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=h)(PORT=1521))(CONNECT_DATA=(SID=x))(CONNECT_TIMEOUT=7))"
++	cases := map[string]struct {
++		connectionString string
++		wantTimeout      string
++		wantInjected     bool
++	}{
++		"tns alias":                    {connectionString: "jdbc:oracle:oci8:@ORCLPDB1"},
++		"description list":             {connectionString: "jdbc:oracle:oci8:@" + listDescriptor},
++		"descriptor declares timeout":  {connectionString: "jdbc:oracle:oci8:@" + declaredDescriptor, wantTimeout: "(CONNECT_TIMEOUT=7)"},
++		"padded description name":      {connectionString: "jdbc:oracle:oci8:@(DESCRIPTION = (ADDRESS=(PROTOCOL=TCP)(HOST=h)(PORT=1521))(CONNECT_DATA=(SID=x)))", wantTimeout: "(CONNECT_TIMEOUT=60)", wantInjected: true},
++		"padded declared timeout":      {connectionString: "jdbc:oracle:oci8:@(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=h)(PORT=1521))(CONNECT_DATA=(SID=x))(CONNECT_TIMEOUT = 7))", wantTimeout: "(CONNECT_TIMEOUT = 7)"},
++		"single user descriptor gains": {connectionString: "jdbc:oracle:oci8:@(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=h)(PORT=1521))(CONNECT_DATA=(SID=x)))", wantTimeout: "(CONNECT_TIMEOUT=60)", wantInjected: true},
++	}
++	for name, tc := range cases {
++		t.Run(name, func(t *testing.T) {
++			dsn, err := buildOCIDSN(connectParams{
++				ConnectionString:   tc.connectionString,
++				Username:           "u",
++				Password:           "p",
++				ConnectTimeoutSecs: 60,
++			})
++			if err != nil {
++				t.Fatalf("unexpected error: %v", err)
++			}
++			if !strings.Contains(dsn, tc.wantTimeout) {
++				t.Fatalf("dsn = %q, want %s", dsn, tc.wantTimeout)
++			}
++			if strings.Contains(dsn, "(CONNECT_TIMEOUT=60)") != tc.wantInjected {
++				t.Fatalf("dsn = %q, injected budget mismatch, want injected=%v", dsn, tc.wantInjected)
++			}
++		})
++	}
++}
+```
+
+**File**: `agents/drivers/oracle-go/tns.go` (modified, +1/-0)
+```diff
+@@ -31,6 +31,7 @@ func buildDSNForConnect(params connectParams) (string, error) {
+ 	}
+ 	options := parseURLParams(params.URLParams)
+ 	setOracleDefaultPrefetchRowsMap(options)
++	setOracleDefaultConnectTimeoutMap(options, params.ConnectTimeoutSecs)
+ 	if params.SysDBA {
+ 		options["AUTH TYPE"] = "SYSDBA"
+ 	}
+```
+
+**File**: `agents/drivers/oracle-go/tns_test.go` (modified, +24/-0)
+```diff
+@@ -6,6 +6,9 @@ import (
+ 	"path/filepath"
+ 	"strings"
+ 	"testing"
++	"time"
++
++	"github.com/sijms/go-ora/v2/configurations"
+ )
+ 
+ func TestBuildDSNForConnectResolvesTNSAlias(t *testing.T) {
+@@ -57,6 +60,27 @@ func TestBuildDSNForConnectPreservesTNSPrefetchRows(t *testing.T) {
+ 	}
+ }
+ 
++func TestBuildDSNForConnectCarriesConfiguredConnectTimeout(t *testing.T) {
++	tnsAdmin := t.TempDir()
++	writeTNSNames(t, tnsAdmin, "DBX = (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=db.example.com)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=XE)))")
++	dsn, err := buildDSNForConnect(connectParams{
++		ConnectionString:   oracleTNSJDBCURL("DBX", tnsAdmin),
++		Username:           "scott",
++		Password:           "tiger",
++		ConnectTimeoutSecs: 120,
++	})
++	if err != nil {
++		t.Fatal(err)
++	}
++	config, err := configurations.ParseConfig(dsn)
++	if err != nil {
++		t.Fatalf("go-ora rejected the generated TNS DSN: %v (dsn: %s)", err, dsn)
++	}
++	if config.SessionInfo.ConnectTimeout != 120*time.Second {
++		t.Fatalf("TNS driver connect timeout = %v, want 120s; dsn: %s", config.SessionInfo.ConnectTimeout, dsn)
++	}
++}
++
+ func TestBuildDSNForConnectRejectsMissingTNSAdmin(t *testing.T) {
+ 	_, err := buildDSNForConnect(connectParams{ConnectionString: "jdbc:oracle:thin:@DBX_FAILOVER"})
+ 	if err == nil || !strings.Contains(err.Error(), "TNS_ADMIN") {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16683** (2026-12-09): fix(update): 没有检查结果时不再宣称“已是最新”（#16630） (@haveqqq)
-- **PR #16679** (2026-12-09): fix(sql): 保存到本地时带入 SQL 库弹窗里的文件名（#16577） (@haveqqq)
-- **PR #16674** (2026-12-09): fix(webview2): 按 EdgeUpdate 注册表 location 定位运行时，避免误报损坏（#16646） (@haveqqq)
-- **PR #16670** (2026-12-09): improve(transfer): 加快 MySQL 跨实例数据传输 (@zipg)
-- **PR #16668** (2026-12-09): fix(search): escape backslashes in MySQL/ClickHouse data search literals (@akhandagrwl-29)
-- **PR #16666** (2026-12-09): fix(mysql): report manual transaction DML execution time (@Abeautifulsnow)
+- **PR #16855** (2026-12-11): fix(mysql): JSON 列大值预览先 CAST 再截断，兼容 MatrixOne（#16799） (@nanmu-self)
+- **PR #16854** (2026-12-11): fix(clickhouse): cast Float32 and BFloat16 filter literals to match column precision (#16744) (@Evvvvvvvan)
+- **PR #16852** (2026-12-11): fix(sidebar): preserve scroll position when expanding wide tables (#15721) (@Evvvvvvvan)
+- **PR #16851** (2026-12-11): fix(results): prevent fullscreen result-tab tooltips from covering tabs (#15645) (@Evvvvvvvan)
+- **PR #16850** (2026-12-11): fix(sql-data): omit derived column alias list when sorting Transwarp queries (#15586) (@Evvvvvvvan)
+- **PR #16849** (2026-12-11): feat(mq): display Kafka partition consumer host alongside leader host (#16503) (@Evvvvvvvan)
 
 ---
 
@@ -2275,31 +3521,69 @@ Co-Authored-By: Claude Opus 5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): expose dbx_explain_query and per-call query timeout_secs
+## X. drivers): cache resolved host IPs to avoid .local DNS timeouts
 
 **RULE**:
-When implementing operations in `apps/desktop/src/i18n/locales/az.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/dbx-driver-mysql/src/mysql.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `88ff2c91`: mcp): expose dbx_explain_query and per-call query timeout_secs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c374455`: drivers): cache resolved host IPs to avoid .local DNS timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/i18n/locales/az.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/dbx-driver-mysql/src/mysql.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    mcpToolExplainQuery: "SQL sorğusunun icra planını göstər",
+use std::net::IpAddr;
+    opts: mysql_async::Opts,
+        let opts = mysql_async::Opts::try_from(opts).unwrap();
+            inner: mysql_async::Pool::new::<mysql_async::Opts>(opts.clone()),
+            opts,
+    pub fn opts(&self) -> &mysql_async::Opts {
+        &self.opts
+    }
+
+
+    fn resolved_dns_host(&self) -> Option<(&str, &[IpAddr])> {
+        None
+    }
+
+    fn resolved_dns_host(&self) -> Option<(&str, &[IpAddr])> {
+        if self.opts.socket().is_some() {
+            return None;
+        }
+        let ips = self.opts.resolved_ips().as_deref()?;
+        Some((mysql_async_tcp_host(self.opts.ip_or_hostname()), ips))
+    }
+#[derive(Debug, Clone)]
+struct ResolvedMySqlHost {
+    host: String,
+    port: u16,
+    ips: Vec<IpAddr>,
+    from_cache: bool,
+}
+
+async fn system_lookup_mysql_host_ips(host: String, port: u16) -> std::io::Result<Vec<IpAddr>> {
+    let resolved = tokio::net::lookup_host((host.as_str(), port)).await?;
+    Ok(resolved.map(|addr| addr.ip()).collect())
+}
+
+fn mysql_url_tcp_endpoint(url: &str) -> Result<Option<(String, u16)>, String> {
+    let tls_url = mysql_tls_url(url)?;
+    let opts =
+        mysql_async::Opts::from_url(&mysql_async_url(&tls_url.url)).map_e
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+#[cfg(test)]
+            inner: mysql_async::Pool::new(opts),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `88ff2c91` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c374455` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

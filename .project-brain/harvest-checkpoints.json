@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T15:37:39.772Z",
+  "last_updated": "2026-12-11T15:49:27.166Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -395,14 +395,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nemotron-3-diarization",
-      "content_hash": "b8f605348ac8d02ada49aaf2fb1cb937ee49f620844bf5072bbe139c71668af2",
-      "verified_at": "2026-12-10T00:31:36.307Z",
+      "content_hash": "8d249d08735bcc2a4fa7550b48b5e86d91953d617ff926359d061001f9612459",
+      "verified_at": "2026-12-11T15:49:11.612Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T00:31:36.307Z"
+      "last_updated": "2026-12-11T15:49:11.612Z"
     },
     "Lightricks/LTX-2.5": {
       "repository": "Lightricks/LTX-2.5",
@@ -4056,14 +4056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zulip-zulip",
-      "content_hash": "a5c60d71de6c3259fbfeeb64f552d23ac852138866a48c94a3d14949a394da07",
-      "verified_at": "2026-12-09T13:05:24.342Z",
+      "content_hash": "5384a4bd467d527385d998c9ec40ffd60a8721788c9862cc971e291ed13730b5",
+      "verified_at": "2026-12-11T15:49:22.137Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T13:05:24.342Z"
+      "last_updated": "2026-12-11T15:49:22.137Z"
     },
     "goodrain/rainbond": {
       "repository": "goodrain/rainbond",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "88ec8c62b5f4e838ac4afc33f3869a9da75dc2ef48c566e55dcadb98d04516a5",
-      "verified_at": "2026-12-10T12:56:42.836Z",
+      "content_hash": "dcc7443f88dac6886867fe799271f793f5e377d523b66410926a8dfab4cd08f0",
+      "verified_at": "2026-12-11T15:49:27.165Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T12:56:42.836Z"
+      "last_updated": "2026-12-11T15:49:27.165Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -10821,14 +10821,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goharbor-harbor",
-      "content_hash": "3429b70bcdf11c50a0ac0602fdecad6753b70c007dd26733445342cf7ce4df29",
-      "verified_at": "2026-12-07T18:23:57.476Z",
+      "content_hash": "24af1220f2a48d7a2896f67e0d5b6dd41012a91d9ff78c714d16366e409ec74b",
+      "verified_at": "2026-12-11T15:49:22.477Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T18:23:57.476Z"
+      "last_updated": "2026-12-11T15:49:22.478Z"
     },
     "joreilly/PeopleInSpace": {
       "repository": "joreilly/PeopleInSpace",

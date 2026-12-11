@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T15:37:39.769Z",
-  "total_cycles_completed": 17090,
-  "total_learnings_persisted": 17090,
-  "total_rules_promoted": 14631,
+  "last_updated": "2026-12-11T15:49:27.162Z",
+  "total_cycles_completed": 17094,
+  "total_learnings_persisted": 17094,
+  "total_rules_promoted": 14634,
   "history": [
-    {
-      "timestamp": "2026-12-11T01:58:52.592Z",
-      "repository": "google/magenta-realtime-3",
-      "learningId": "learn-huggingface-google-magenta-realtime-3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T01:59:02.265Z",
-      "repository": "envoyproxy/envoy",
-      "learningId": "learn-github-envoyproxy-envoy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T02:11:50.663Z",
-      "repository": "FermionResearch/Phonon-2",
-      "learningId": "learn-huggingface-fermionresearch-phonon-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T02:11:52.490Z",
-      "repository": "max-sixty/worktrunk",
-      "learningId": "learn-github-max-sixty-worktrunk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T02:12:00.294Z",
       "repository": "k3s-io/k3s",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-11T15:37:39.769Z",
       "repository": "maotoumao/MusicFree",
       "learningId": "learn-github-maotoumao-musicfree",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T15:49:11.609Z",
+      "repository": "nvidia/Nemotron-3-Diarization",
+      "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T15:49:22.134Z",
+      "repository": "zulip/zulip",
+      "learningId": "learn-github-zulip-zulip",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T15:49:22.472Z",
+      "repository": "goharbor/harbor",
+      "learningId": "learn-github-goharbor-harbor",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T15:49:27.162Z",
+      "repository": "t8y2/dbx",
+      "learningId": "learn-github-t8y2-dbx",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -18101,3 +18101,7 @@
 | `CYCLE-20261211-33YU` | `2026-12-11T15:27:07.734Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13513` | Yes (`fab66362...`) |
 | `CYCLE-20261211-GI5P` | `2026-12-11T15:37:32.653Z` | `Contrastive-LM/CLM-v0.1-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md` | Yes (`b895c147...`) |
 | `CYCLE-20261211-GNN4` | `2026-12-11T15:37:39.760Z` | `maotoumao/MusicFree` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13514` | Yes (`fad0d6ff...`) |
+| `CYCLE-20261211-VHGS` | `2026-12-11T15:49:11.596Z` | `nvidia/Nemotron-3-Diarization` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md` | Yes (`8d249d08...`) |
+| `CYCLE-20261211-VPL4` | `2026-12-11T15:49:22.120Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13515` | Yes (`5384a4bd...`) |
+| `CYCLE-20261211-VPUC` | `2026-12-11T15:49:22.452Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13516` | Yes (`24af1220...`) |
+| `CYCLE-20261211-VTGS` | `2026-12-11T15:49:27.148Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13517` | Yes (`dcc7443f...`) |

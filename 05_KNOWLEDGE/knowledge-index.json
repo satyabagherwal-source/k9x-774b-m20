@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T15:37:47.450Z",
+  "last_updated": "2026-12-11T15:49:40.017Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34081,
+  "total_items": 34087,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd41f15276f4ed5d1af74fb70e6a007ff8e7ddd690f726ed71db9b122816f22c",
+      "content_hash": "bedceb7512a2b13ed01fba9bbb96cdd2ffa8250baf8421aaa623b876b15c8153",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T11:09:31.507Z"
+      "persisted_at": "2026-12-11T15:49:37.868Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -215467,8 +215467,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "e0ef8615",
-      "content_hash": "88ec8c62b5f4e838ac4afc33f3869a9da75dc2ef48c566e55dcadb98d04516a5",
+      "source_version": "8b824bbc",
+      "content_hash": "dcc7443f88dac6886867fe799271f793f5e377d523b66410926a8dfab4cd08f0",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -215616,6 +215616,11 @@
           "number": 13358,
           "title": "expose dbx_explain_query and per-call query timeout_secs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13517,
+          "title": "cache resolved host IPs to avoid .local DNS timeouts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215623,7 +215628,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T12:56:42.358Z",
+      "verified_at": "2026-12-11T15:49:26.770Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215665,10 +215670,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "e0ef8615",
-      "content_hash": "7b3a50baf8c6863fcecd9e19db54945b2d6c9d41ef738928cc6debacccab2752",
+      "source_version": "8b824bbc",
+      "content_hash": "bdf282e11377c3bc6964baf4fb7136157167e9a7c559e432c2a309d5a3324e87",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T12:56:43.644Z"
+      "persisted_at": "2026-12-11T15:49:27.949Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -215677,10 +215682,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "e0ef8615",
-      "content_hash": "55971fd92f93752b5cea4594f460e4b3c67f1bf597ef5f8bb3a46e4604d8763a",
+      "source_version": "8b824bbc",
+      "content_hash": "f633d902f1a38c89991fdb787b262575bf7428c86287b9a3dd6a533819462031",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T12:56:44.031Z"
+      "persisted_at": "2026-12-11T15:49:28.264Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -216479,10 +216484,10 @@
       "relative_path": "08_VERIFICATION/zulip-zulip-verification-protocol-empirical-defect-shield-for-zulip-zulip.md",
       "title": "Verification Protocol: Empirical Defect Shield for zulip/zulip",
       "repository": "zulip/zulip",
-      "source_version": "e42f7457",
-      "content_hash": "846e688af98090bba2dfef93cdbe6fcd1e33a218634f454b0e7d311e5abe532e",
+      "source_version": "4b5ef42d",
+      "content_hash": "cb577230786aa752d0f6f4c7d7a9cd52b0f5b00ebc1eea4ee3a892bdf43462b4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T13:05:25.413Z"
+      "persisted_at": "2026-12-11T15:49:23.908Z"
     },
     "learn-github-opentofu-opentofu": {
       "learning_id": "learn-github-opentofu-opentofu",
@@ -225457,8 +225462,8 @@
       "slug": "goharbor-harbor",
       "platform": "github",
       "source_url": "https://github.com/goharbor/harbor",
-      "source_version": "09e7a9e4",
-      "content_hash": "3429b70bcdf11c50a0ac0602fdecad6753b70c007dd26733445342cf7ce4df29",
+      "source_version": "356a844f",
+      "content_hash": "24af1220f2a48d7a2896f67e0d5b6dd41012a91d9ff78c714d16366e409ec74b",
       "dossier_path": "07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
       "promoted_rules": [
@@ -225511,6 +225516,11 @@
           "number": 12819,
           "title": "log level restoration in Robot Framework helpers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13516,
+          "title": "preserve role list sorting after refresh",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225518,7 +225528,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T18:23:57.219Z",
+      "verified_at": "2026-12-11T15:49:21.917Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225833,9 +225843,9 @@
       "title": "Architecture Intelligence: goharbor-harbor-learnings Core Invariants",
       "repository": "goharbor-harbor-learnings",
       "source_version": "HEAD",
-      "content_hash": "3585216d7bbe925c0bc336ac6fc95b9a5828f1b0e6a6ea1d2344feb4905fb0a0",
+      "content_hash": "78d168c38e5755ee28a347fdae7be560fae12c3b5fd8eb8af2cd4eeff109409a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T18:24:03.194Z"
+      "persisted_at": "2026-12-11T15:49:39.680Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goharbor-harbor-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goharbor-harbor-learnings",
@@ -225845,9 +225855,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goharbor-harbor-learnings",
       "repository": "goharbor-harbor-learnings",
       "source_version": "HEAD",
-      "content_hash": "9fd6f88f979f4d7fcec35280a869943d1c6875032a141a7c6c0cc834a916ae7f",
+      "content_hash": "05c0a6cb198004a7104ab2a5533f50de7a67122f90b79840c213fc3cc78fa3ca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T18:24:03.405Z"
+      "persisted_at": "2026-12-11T15:49:40.017Z"
     },
     "learn-huggingface-tongyi-mai-z-image-turbo": {
       "learning_id": "learn-huggingface-tongyi-mai-z-image-turbo",
@@ -298473,7 +298483,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
       "source_version": "hf-nvidia-nemotron-3-diarization",
-      "content_hash": "b8f605348ac8d02ada49aaf2fb1cb937ee49f620844bf5072bbe139c71668af2",
+      "content_hash": "8d249d08735bcc2a4fa7550b48b5e86d91953d617ff926359d061001f9612459",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md",
       "promoted_rules": [],
@@ -298482,7 +298492,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T00:31:35.971Z",
+      "verified_at": "2026-12-11T15:49:11.157Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298499,9 +298509,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-3-Diarization Core Invariants",
       "repository": "nvidia/Nemotron-3-Diarization",
       "source_version": "hf-nvidia-nemotron-3-diarization",
-      "content_hash": "0a38b241efa0cefacbf072606e5491f0f9d115a26249d395398b5e5d7bd00b9f",
+      "content_hash": "5794a6cf4fabf076fe3ae05b70e689141dbc018f4fb5bfab56353313b64caca5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T00:31:36.604Z"
+      "persisted_at": "2026-12-11T15:49:11.993Z"
     },
     "rule-9100": {
       "learning_id": "rule-9100",
@@ -298537,9 +298547,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-3-diarization-learnings Core Invariants",
       "repository": "hf-nvidia-nemotron-3-diarization-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f7d04fc6d19707824cf4c94843fcd08e9bc3c9b099d462f1a302221909d74ce",
+      "content_hash": "0e463cccdfa5859660657c3889a15e06f2e57c74dc68fbaaf1fa14738e4a6efd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T00:31:52.788Z"
+      "persisted_at": "2026-12-11T15:49:31.867Z"
     },
     "candidate_directive-android-dispatch-helper-taps-and-keys-without-the-global-animation-wait": {
       "item_id": "candidate_directive-android-dispatch-helper-taps-and-keys-without-the-global-animation-wait",
@@ -305319,10 +305329,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-technical-construction-intelligence-zulip-zulip-core-invariants.md",
       "title": "Technical Construction Intelligence: zulip/zulip Core Invariants",
       "repository": "zulip/zulip",
-      "source_version": "64b848e5",
-      "content_hash": "efbdb4db2bce886e70dce865dce89a1962d6851687ee40326f50083e3eba2ff6",
+      "source_version": "4b5ef42d",
+      "content_hash": "953b96f70b61649e0f7c8c53fffd9e1d56bdcd669064e1743400201af530d94c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-18T12:23:57.629Z"
+      "persisted_at": "2026-12-11T15:49:23.012Z"
     },
     "rule-9217": {
       "learning_id": "rule-9217",
@@ -305382,9 +305392,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa1f98333cb78f63e007d6af201cb4864bfca84367f59de840ec6331c3a52943",
+      "content_hash": "11528b2dd35c588083dea74f20103202175c0469db91982cf68a8d5e41f96a2b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-21T07:42:07.937Z"
+      "persisted_at": "2026-12-11T15:49:37.268Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -461957,10 +461967,10 @@
       "relative_path": "03_SKILLS/zulip-zulip-skill-operational-integration-playbook-for-zulip-zulip.md",
       "title": "Skill: Operational & Integration Playbook for zulip/zulip",
       "repository": "zulip/zulip",
-      "source_version": "e42f7457",
-      "content_hash": "03e8d492fd99cb985bda256f26f80660471e4a0ff2487766b9853fedc6e734a4",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-09T13:05:25.186Z"
+      "source_version": "4b5ef42d",
+      "content_hash": "bca273518589e7ce915e16518e5ffe70985285aada6bc384768fb9d7a601708e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T15:49:23.446Z"
     },
     "rule-13156": {
       "learning_id": "rule-13156",
@@ -462020,9 +462030,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "251f4d2abb3336f4647fe8741cf5668de413cb65f548701bc952f8fa637f46b7",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-11T11:09:31.280Z"
+      "content_hash": "471dbc777ba9079da94904fb75d79f2dccd3a2e6bfba7efd5e69743101a7f8f3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T15:49:37.586Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -475457,6 +475467,82 @@
       "content_hash": "8dc84c261d0c6b3d719b527c00033cafdcc891d49bf4279a53e6dcf0d7eaaa2b",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T15:37:45.433Z"
+    },
+    "rule-13516": {
+      "learning_id": "rule-13516",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13516,
+      "title": "preserve role list sorting after refresh",
+      "source_url": "https://github.com/goharbor/harbor",
+      "source_version": "356a844f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T15:49:21.917Z"
+    },
+    "candidate_directive-replace-orjson-with-meteorjson": {
+      "item_id": "candidate_directive-replace-orjson-with-meteorjson",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VQ0A-replace-orjson-with-meteorjson.md",
+      "title": "Replace orjson with meteorjson.",
+      "repository": "zulip/zulip",
+      "source_version": "4b5ef42d",
+      "content_hash": "80bc6a963ffc1a8c0484984a419d5d52a72ecedfc01868a2acd479ec6e041529",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T15:49:22.673Z"
+    },
+    "rule-13517": {
+      "learning_id": "rule-13517",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13517,
+      "title": "cache resolved host IPs to avoid .local DNS timeouts",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "8b824bbc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T15:49:26.770Z"
+    },
+    "candidate_directive-cache-resolved-host-ips-to-avoid-local-dns-timeouts": {
+      "item_id": "candidate_directive-cache-resolved-host-ips-to-avoid-local-dns-timeouts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VTS7-cache-resolved-host-ips-to-avoid-local-dns-timeouts.md",
+      "title": "cache resolved host IPs to avoid .local DNS timeouts",
+      "repository": "t8y2/dbx",
+      "source_version": "8b824bbc",
+      "content_hash": "7d59fee1327239a3cbc768dc399e51e066fd3abf96137b63a9b3ca865dc471b2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T15:49:27.567Z"
+    },
+    "candidate_directive-requirements-replace-orjson-with-meteorjson": {
+      "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W10O-requirements-replace-orjson-with-meteorjson.md",
+      "title": "requirements: Replace orjson with meteorjson.",
+      "repository": "zulip-zulip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8162c078cd79e3dac6927382f49570873a48f16ec41381acb33c5fa6535a2bcf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T15:49:36.937Z"
+    },
+    "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
+      "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W2VO-portal-preserve-role-list-sorting-after-refresh.md",
+      "title": "portal): preserve role list sorting after refresh",
+      "repository": "goharbor-harbor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6f4e7cdcdcc7771b966a2de7c6b2a647f177461f24cd833d8ed07b0e74356da5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T15:49:39.349Z"
     }
   },
   "ai-builder-brain": {

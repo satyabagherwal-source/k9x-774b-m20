@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-T7ZF",
-    "timestamp": "2026-12-09T17:08:04.395Z",
-    "repository": "k3s-io/k3s",
-    "learningId": "learn-github-k3s-io-k3s",
-    "contentHash": "caf530bb1358e62d6f741f325a17c2f6c137099554c1f54b2b592b7940aa98a7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-T9CO",
-    "timestamp": "2026-12-09T17:08:06.168Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "b9f7df26a8c5726a425cd287a6d50b92a9ebcb540aa411e30bd3339670995d83",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-7MIJ",
-    "timestamp": "2026-12-09T17:19:16.411Z",
-    "repository": "thinkingmachines/TML-d24-varloop-research",
-    "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
-    "contentHash": "5ed3b21b9ef515a97b1989d565cd973f69da5fc3f51c631bdbadf361a51d27e2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-7VQ1",
-    "timestamp": "2026-12-09T17:19:28.345Z",
-    "repository": "prometheus/prometheus",
-    "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "381c3502a74cbd00d42f2971fc4d339a0dccd534dd47aec778e4a38166f933a5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-LJJN",
     "timestamp": "2026-12-09T17:30:05.747Z",
     "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
@@ -7490,6 +7430,66 @@
     "repository": "maotoumao/MusicFree",
     "learningId": "learn-github-maotoumao-musicfree",
     "contentHash": "fad0d6ffb6db304dc99ada6a2435c3cbc3ef1f1790c4f5d09a2c59fd10e9f021",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-VHGS",
+    "timestamp": "2026-12-11T15:49:11.596Z",
+    "repository": "nvidia/Nemotron-3-Diarization",
+    "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
+    "contentHash": "8d249d08735bcc2a4fa7550b48b5e86d91953d617ff926359d061001f9612459",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-VPL4",
+    "timestamp": "2026-12-11T15:49:22.120Z",
+    "repository": "zulip/zulip",
+    "learningId": "learn-github-zulip-zulip",
+    "contentHash": "5384a4bd467d527385d998c9ec40ffd60a8721788c9862cc971e291ed13730b5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-VPUC",
+    "timestamp": "2026-12-11T15:49:22.452Z",
+    "repository": "goharbor/harbor",
+    "learningId": "learn-github-goharbor-harbor",
+    "contentHash": "24af1220f2a48d7a2896f67e0d5b6dd41012a91d9ff78c714d16366e409ec74b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-VTGS",
+    "timestamp": "2026-12-11T15:49:27.148Z",
+    "repository": "t8y2/dbx",
+    "learningId": "learn-github-t8y2-dbx",
+    "contentHash": "dcc7443f88dac6886867fe799271f793f5e377d523b66410926a8dfab4cd08f0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

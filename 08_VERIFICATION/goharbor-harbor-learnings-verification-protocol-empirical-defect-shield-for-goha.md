@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T18:24:02.823Z",
+  "timestamp": "2026-12-11T15:49:39.187Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-goharbor-harbor-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [goharbor-harbor-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T18:24:02.823Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T15:49:39.187Z`  
 > **Learning ID**: `LEARN-EVO-goharbor-harbor-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source**: github ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
-> **Source Version**: `09e7a9e4`  
+> **Source Version**: `356a844f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T18:23:56.278Z  
+> **Timestamp**: 2026-12-11T15:49:20.497Z  
 > **Learning ID**: `learn-github-goharbor-harbor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T18:23:56.273Z  
+> **Harvest Timestamp**: 2026-12-11T15:49:20.490Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 29860 stars
+- **Stars / Engagement**: 30158 stars
 
 ---
 
@@ -680,11 +680,11 @@ def prepare_job_service(config_dict):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24522** (2026-12-07): **[cherry-pick] Preserve private dockerd options on restart**
-  *Symptoms*: Thank you for contributing to Harbor!  # Comprehensive Summary of your change Backport of https://github.com/goharbor/harbor/pull/24511 to release-2.15.0 branch  # Issue being fixed Fixes #(issue)  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ ] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, release-note/enhancement, release-note/community, release-note/breaking-change, release-note/docs, release-note/infra, release-note/deprecation" - [ ] Accepted the DCO. Commits without the DCO will delay acceptance. - [ ] Made sure tests are passing and test coverage is added if needed. - [ ] Considered the docs impact and opened a new docs issue or PR with docs changes if needed in [website repository](https://github.com/goharbor/website). 
+- **Issue #24551** (2026-12-09): **Bump Harbor to v2.15.6 and refresh the base image**
+  *Symptoms*: Thank you for contributing to Harbor!  # Comprehensive Summary of your change  # Issue being fixed Fixes #(issue)  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ ] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, release-note/enhancement, release-note/community, release-note/breaking-change, release-note/docs, release-note/infra, release-note/deprecation" - [ ] Accepted the DCO. Commits without the DCO will delay acceptance. - [ ] Made sure tests are passing and test coverage is added if needed. - [ ] Considered the docs impact and opened a new docs issue or PR with docs changes if needed in [website repository](https://github.com/goharbor/website). 
 
-- **Issue #24521** (2026-12-07): **Fix log level restoration in Robot Framework helpers**
-  *Symptoms*: Restore the previous log level in FINALLY blocks when retries, Docker login, or API tests fail. Capture retry failure screenshots again after restoring logging so their links are recorded without masking the original failure.  Thank you for contributing to Harbor!  # Comprehensive Summary of your change  # Issue being fixed Fixes #(issue)  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ ] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, release-note/enhancement, release-note/community, release-note/breaking-change, release-note/docs, release-note/infra, release-note/deprecation" - [ ] Accepted the DCO. Commits without the DCO will delay acceptance. - [ ] Made sure tests are passing and test coverage is added if needed. - [ ] Considered the docs impact and opened a new docs issue or PR with docs changes if needed in [website repository](https://github.com/goharbor/website). 
+- **Issue #24545** (2026-12-08): **v2.15.5 and v2.16.0 images ship Photon curl 8.22.0 / krb5 / zlib with fixed CVEs: rebuild request**
+  *Symptoms*: Hi! We run Harbor v2.15.5 and scan the release images with Trivy (0.76.2, `--severity HIGH,CRITICAL --ignore-unfixed`).  Most of the findings come from Photon OS packages whose fixed builds are already in the Photon 5 repos. Rebuilding the images on the current base should clear them.  | Image | Unique HIGH/CRITICAL (fixable) | of which CRITICAL | |---|---|---| | `goharbor/harbor-core:v2.15.5` | 31 | 10 | | `goharbor/harbor-core:v2.16.0` | 33 | 10 |  Packages involved (installed → fixed in Photon 5):  | Package | Installed | Fixed | |---|---|---| | `curl`, `curl-libs` | 8.22.0-1.ph5 | 8.23.0-1.ph5 | | `krb5` | 1.20.2-15.ph5 | 1.20.2-16.ph5 | | `zlib` | 1.3.2-1.ph5 | 1.3.2-2.ph5 |  v2.16.0 also has `golang.org/x/net` v0.60.0 (fixed in 0.62.0) and `google.golang.org/grpc` v1.83.1 (fixed in 1.83.2).  The same Photon packages show up in `harbor-jobservice`, `harbor-portal`, `harbor-registryctl`, `registry-photon` and `trivy-adapter-photon` at v2.15.5.  Would you consider a v2.15.6 / v2.16.1 patch release rebuilt on the current Photon packages? Thanks! 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -701,105 +701,146 @@ def prepare_job_service(config_dict):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `09e7a9e4` (2026-12-07)
-**Commit Message**: Fix log level restoration in Robot Framework helpers (#24521)
+### Incident Patch 1: `356a844f` (2026-12-11)
+**Commit Message**: fix(portal): preserve role list sorting after refresh (#24485)
 
-Restore the previous log level in FINALLY blocks when retries, Docker login, or API tests fail. Capture retry failure screenshots again after restoring logging so their links are recorded without masking the original failure.
+Fixes #24471
 
 Signed-off-by: stonezdj <[REDACTED_EMAIL]>
 
-**File**: `tests/resources/APITest-Util.robot` (modified, +10/-7)
+**File**: `src/portal/src/app/base/left-side-nav/roles/roles.component.spec.ts` (modified, +45/-3)
 ```diff
-@@ -23,13 +23,16 @@ Harbor API Test
-     [Arguments]  ${testcase_name}  &{param}
-     ${current_dir}=  Run  pwd
-     ${prev_lvl}  Set Log Level  NONE
--    ${param_str}=  Set Variable
--    IF  &{param} != {}
--        FOR  ${key}  IN  @{param.keys()}
--            ${param_str}=  Set Variable  ${param_str} ${key}=${param['${key}']}
-+    TRY
-+        ${param_str}=  Set Variable
-+        IF  &{param} != {}
-+            FOR  ${key}  IN  @{param.keys()}
-+                ${param_str}=  Set Variable  ${param_str} ${key}=${param['${key}']}
-+            END
-         END
-+        ${rc}  ${output}=  Run And Return Rc And Output  SWAGGER_CLIENT_PATH=${current_dir}/harborclient HARBOR_HOST=${ip} DOCKER_USER=${DOCKER_USER} DOCKER_PWD=${DOCKER_PWD} JFROG_USER=${JFROG_USER} JFROG_PWD=${JFROG_PWD} JFROG_URL=${JFROG_URL} JFROG_NAMESPACE=${JFROG_NAMESPACE} ${param_str} python ${testcase_name}
-+    FINALLY
-+        Set Log Level  ${prev_lvl}
-     END
--    ${rc}  ${output}=  Run And Return Rc And Output  SWAGGER_CLIENT_PATH=${current_dir}/harborclient HARBOR_HOST=${ip} DOCKER_USER=${DOCKER_USER} DOCKER_PWD=${DOCKER_PWD} JFROG_USER=${JFROG_USER} JFROG_PWD=${JFROG_PWD} JFROG_URL=${JFROG_URL} JFROG_NAMESPACE=${JFROG_NAMESPACE} ${param_str} python ${testcase_name}
--    ${prev_lvl}  Set Log Level  ${prev_lvl}
-     Log  ${output}
--    Should Be Equal As Integers  ${rc}  0
-\ No newline at end of file
-+    Should Be Equal As Integers  ${rc}  0
+@@ -11,12 +11,17 @@
+ // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+-import { ComponentFixture, TestBed } from '@angular/core/testing';
++import {
++    ComponentFixture,
++    fakeAsync,
++    TestBed,
++    tick,
++} from '@angular/core/testing';
+ import { NO_ERRORS_SCHEMA } from '@angular/core';
+ import { RolesComponent } from './roles.component';
+ import { RoleService } from '../../../../../ng-swagger-gen/services/role.service';
+ import { HttpHeaders, HttpResponse } from '@angular/common/http';
+-import { of, Subscription } from 'rxjs';
++import { of } from 'rxjs';
+ import { delay } from 'rxjs/operators';
+ import { Role } from '../../../../../ng-swagger-gen/models/role';
+ import { MessageHandlerService } from '../../../shared/services/message-handler.service';
+@@ -104,14 +109,51 @@ describe('RolesComponent', () => {
+     beforeEach(() => {
+         fixture = TestBed.createComponent(RolesComponent);
+         component = fixture.componentInstance;
+-        component.searchSub = new Subscription();
+         fixture.detectChanges();
+     });
+ 
+     it('should create', () => {
+         expect(component).toBeTruthy();
+     });
+ 
++    it('requests ascending IDs after saving a role edit', () => {
++        const listRoles = spyOn(
++            TestBed.inject(RoleService),
++            'ListRoleResponse'
++        ).and.callThrough();
++
++        component.addSuccess(null);
++
++        expect(listRoles).toHaveBeenCalledWith(
++            jasmine.objectContaining({ page: 1, sort: 'role_id' })
++        );
++    });
++
++    it('keeps descending name order when refreshing or filtering roles', fakeAsync(() => {
++        const listRoles = spyOn(
++            TestBed.inject(RoleService),
++            'ListRoleResponse'
++        ).and.callThrough();
++        component.clrLoad({ sort: { by: 'name', reverse: true } });
++
++        listRoles.calls.reset();
++        component.refresh();
++        expect(listRoles).toHaveBeenCalledWith(
++            jasmine.objectContaining({ page: 1, sort: '-name' })
++        );
++
++        listRoles.calls.reset();
++        component.filterComponent.filterTerms.next('custom');
++        tick(500);
++        expect(listRoles).toHaveBeenCalledWith(
++            jasmine.objectContaining({
++                page: 1,
++                q: encodeURIComponent('name=~custom'),
++                sort: '-name',
++            })
++        );
++    }));
++
+     it('renders the permission summary of a role that has access', async () => {
+         // The grid loads its own page on init; wait for that before replacing the
+         // rows, or the response overwrites them.
 ```
 
-**File**: `tests/resources/Docker-Util.robot` (modified, +10/-4)
+**File**: `src/portal/src/app/base/left-side-nav/roles/roles.component.ts` (modified, +8/-2)
 ```diff
-@@ -232,16 +232,22 @@ Docker Login Fail
-     [Arguments]  ${ip}  ${user}  ${pwd}
-     Log To Console  \nRunning docker login ${ip} ...
-     ${prev_lvl}  Set Log Level  NONE
--    ${output}=  Command Should be Failed  docker login -u ${user} -p ${pwd} ${ip}
--    ${prev_lvl}  Set Log Level  ${prev_lvl}
-+    TRY
-+        ${output}=  Command Should be Failed  docker login -u ${user} -p ${pwd} ${ip}
-+    FINALLY
-+        Set Log Level  ${prev_lvl}
-+    END
-     Should Contain  ${output}  unauthorized
-     Should Not Contain  ${output}  500 Internal Server Error
+@@ -63,6 +63,8 @@ import { PermissionsService } from '../../../../../ng-swagger-gen/services/permi
+ import { Permissions } from '../../../../../ng-swagger-gen/models/permissions';
+ import { AddRoleComponent } from './add-role/add-role.component';
  
- Docker Login
-     [Arguments]  ${server}  ${username}  ${password}
-     ${prev_lvl}  Set Log Level  NONE
--    Wait Unitl Command Success  docker login -u ${username} -p ${password} ${server}
--    ${prev_lvl}  Set Log Level  ${prev_lvl}
-+    TRY
-+        Wait Unitl Command Success  docker login -u ${username} -p ${password} ${server}
-+    FINALLY
-+        Set Log Level  ${prev_lvl}
-+    END
++const DEFAULT_ROLE_SORT = 'role_id';
++
+ @Component({
+     standalone: false,
+     selector: 'roles',
+@@ -80,6 +82,7 @@ export class RolesComponent implements OnInit, OnDestroy {
+     selectedRows: FrontRole[] = [];
+     // Default the grid to ascending role_id so built-in roles (1-5) sort first.
+     ascSort: ClrDatagridSortOrder = ClrDatagridSortOrder.ASC;
++    private sort = DEFAULT_ROLE_SORT;
+     loading: boolean = true;
+     loadingData: boolean = false;
+     addBtnState: ClrLoadingState = ClrLoadingState.DEFAULT;
+@@ -113,7 +116,7 @@ export class RolesComponent implements OnInit, OnDestroy {
+                         const queryParam: RoleService.ListRoleParams = {
+                             page: this.currentPage,
+                             pageSize: this.pageSize,
+-                            sort: 'role_id',
++                            sort: this.sort,
+                         };
+                         this.searchKey = roleSearchName;
+                         if (this.searchKey) {
+@@ -187,6 +190,9 @@ export class RolesComponent implements OnInit, OnDestroy {
+     }
  
- Docker Logout
-     [Arguments]  ${server}
-```
-
-**File**: `tests/resources/Util.robot` (modified, +11/-2)
-```diff
-@@ -102,9 +102,18 @@ Retry Action Keyword
- 
- Retry Action Keyword And No Output
-     [Arguments]  ${keyword}  @{param}
-+    ${failed}=  Set Variable  ${true}
-     ${prev_lvl}  Set Log Level  NONE
--    Retry Keyword N Times When Error  4  ${keyword}  @{param}
--    ${prev_lvl}  Set Log Level  ${prev_lvl}
-+    TRY
-+        Retry Keyword N Times When Error  4  ${keyword}  @{param}
-+        ${failed}=  Set Variable  ${false}
-+    FINALLY
-+        Set Log Level  ${prev_lvl}
-+        IF  ${failed}
-+            # Capture again so the screenshot link is logged after restoring the log level.
-+            Run Keyword And Ignore Error  Capture Page Screenshot
-+        END
-+    END
- 
- Retry Wait Element
-     [Arguments]  ${element_xpath}
+     clrLoad(state?: ClrDatagridStateInterface) {
++        if (state) {
++            this.sort = getSortingString(state) ?? DEFAULT_ROLE_SORT;
++        }
+         if (state && state.page && state.page.size) {
+             this.pageSize = state.page.size;
+             setPageSizeToLocalStorage(
+@@ -198,7 +204,7 @@ export class RolesComponent implements OnInit, OnDestroy {
+         const queryParam: RoleService.ListRoleParams = {
+             page: this.currentPage,
+             pageSize: this.pageSize,
+-            sort: getSortingString(state),
++            sort: this.sort,
+         };
+         if (this.searchKey) {
+             queryParam.q = encodeURIComponent(`name=~${this.searchKey}`);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #24551** (2026-12-09): Bump Harbor to v2.15.6 and refresh the base image (@stonezdj)
+- **PR #24536** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.32 in /src/portal (@dependabot[bot])
 - **PR #24522** (2026-12-07): [cherry-pick] Preserve private dockerd options on restart (@fiona-xie)
 - **PR #24521** (2026-12-07): Fix log level restoration in Robot Framework helpers (@stonezdj)
 - **PR #24513** (2026-12-03): [cherry-pick] Preserve private dockerd options on restart (@fiona-xie)
 - **PR #24511** (2026-12-02): test: preserve private dockerd options on restart (@fiona-xie)
-- **PR #24507** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.31 in /src/portal (@dependabot[bot])
-- **PR #24504** (closed): chore(deps): bump the patch-updates group across 1 directory with 2 updates (@dependabot[bot])
 
 ---
 
@@ -819,46 +860,71 @@ Signed-off-by: stonezdj <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. log level restoration in Robot Framework helpers
+## X. portal): preserve role list sorting after refresh
 
 **RULE**:
-When implementing operations in `tests/resources/APITest-Util.robot`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/portal/src/app/base/left-side-nav/roles/roles.component.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `09e7a9e4`: log level restoration in Robot Framework helpers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `356a844f`: portal): preserve role list sorting after refresh. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/resources/APITest-Util.robot`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/portal/src/app/base/left-side-nav/roles/roles.component.spec.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    TRY
-        ${param_str}=  Set Variable
-        IF  &{param} != {}
-            FOR  ${key}  IN  @{param.keys()}
-                ${param_str}=  Set Variable  ${param_str} ${key}=${param['${key}']}
-            END
-        ${rc}  ${output}=  Run And Return Rc And Output  SWAGGER_CLIENT_PATH=${current_dir}/harborclient HARBOR_HOST=${ip} DOCKER_USER=${DOCKER_USER} DOCKER_PWD=${DOCKER_PWD} JFROG_USER=${JFROG_USER} JFROG_PWD=${JFROG_PWD} JFROG_URL=${JFROG_URL} JFROG_NAMESPACE=${JFROG_NAMESPACE} ${param_str} python ${testcase_name}
-    FINALLY
-        Set Log Level  ${prev_lvl}
-    Should Be Equal As Integers  ${rc}  0
+import {
+    ComponentFixture,
+    fakeAsync,
+    TestBed,
+    tick,
+} from '@angular/core/testing';
+import { of } from 'rxjs';
+    it('requests ascending IDs after saving a role edit', () => {
+        const listRoles = spyOn(
+            TestBed.inject(RoleService),
+            'ListRoleResponse'
+        ).and.callThrough();
+
+        component.addSuccess(null);
+
+        expect(listRoles).toHaveBeenCalledWith(
+            jasmine.objectContaining({ page: 1, sort: 'role_id' })
+        );
+    });
+
+    it('keeps descending name order when refreshing or filtering roles', fakeAsync(() => {
+        const listRoles = spyOn(
+            TestBed.inject(RoleService),
+            'ListRoleResponse'
+        ).and.callThrough();
+        component.clrLoad({ sort: { by: 'name', reverse: true } });
+
+        listRoles.calls.reset();
+        component.refresh();
+        expect(listRoles).toHaveBeenCalledWith(
+            jasmine.objectContaining({ page: 1, sort: '-name' })
+        );
+
+        listRoles.calls.reset();
+        component.filterComponent.filterTerms.next('custom');
+        tick(500);
+        expect(listRoles).toHaveBeenCalledWith(
+            jasmine.objectContaining({
+                p
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    ${param_str}=  Set Variable
-    IF  &{param} != {}
-        FOR  ${key}  IN  @{param.keys()}
-            ${param_str}=  Set Variable  ${param_str} ${key}=${param['${key}']}
-    ${rc}  ${output}=  Run And Return Rc And Output  SWAGGER_CLIENT_PATH=${current_dir}/harborclient HARBOR_HOST=${ip} DOCKER_USER=${DOCKER_USER} DOCKER_PWD=${DOCKER_PWD} JFROG_USER=${JFROG_USER} JFROG_PWD=${JFROG_PWD} JFROG_URL=${JFROG_URL} JFROG_NAMESPACE=${JFROG_NAMESPACE} ${param_str} python ${testcase_name}
-    ${prev_lvl}  Set Log Level  ${prev_lvl}
-    Should Be Equal As Integers  ${rc}  0
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of, Subscription } from 'rxjs';
+        component.searchSub = new Subscription();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `09e7a9e4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `356a844f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

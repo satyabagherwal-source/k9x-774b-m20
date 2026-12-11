@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T11:09:30.586Z",
+  "timestamp": "2026-12-11T15:49:36.756Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zulip-zulip-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zulip-zulip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T11:09:30.586Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T15:49:36.756Z`  
 > **Learning ID**: `LEARN-EVO-zulip-zulip-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source**: github ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
-> **Source Version**: `e42f7457`  
+> **Source Version**: `4b5ef42d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T13:05:22.804Z  
+> **Timestamp**: 2026-12-11T15:49:20.234Z  
 > **Learning ID**: `learn-github-zulip-zulip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T13:05:22.798Z  
+> **Harvest Timestamp**: 2026-12-11T15:49:20.228Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26407 stars
+- **Stars / Engagement**: 26430 stars
 
 ---
 
@@ -1235,11 +1235,14 @@ def check_rabbitmq_queues() -> None:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40896** (2026-12-07): **message_edit: Keep editing available while an earlier edit is saving.**
-  *Symptoms*: This keeps "Edit message" available while an earlier edit to the same message is still being saved, as described in #29028.  - While an edit is locally echoed but not yet acknowledged by the server, `is_content_editable` now returns true, so the hover pencil and the message actions popover offer "Edit message" instead of "View original message". Topic and channel moves still wait for the server, as before. - If the edit form is opened in that state, the Save button is disabled with the existing loading spinner, and its tooltip reads "Saving previous changes." It is enabled again when the server acknowledges the earlier edit. - The server's `update_message` event for the earlier edit used to close any open edit form for the message (`message_edit.end_message_edit`). It now leaves open an edit form that was opened while that edit was being saved, matched by the earlier edit's content; any other update closes it as before. - If the earlier edit fails, the text in the open edit form is kept, and the form's base content is reset to the restored message, so saving it doesn't fail with "Message was edited by another client."  Fixes: #29028  **How changes were tested:**  - New node tests for `is_content_editable` with a pending edit (`web/tests/message_edit.test.cjs`) and for the disabled Save button and its tooltip (`web/tests/compose_validate.test.cjs`). Both fail without the change. The full node suite, `./tools/lint` and `./tools/run-tsc` pass. - In the development en
+- **Issue #40964** (2026-12-11): **oidc: Fix extra_attrs dropping non-string claims.**
+  *Symptoms*: CZO: [#issues > OIDC extra_attrs drops non-string values @ 💬](https://chat.zulip.org/#narrow/channel/9-issues/topic/OIDC.20extra_attrs.20drops.20non-string.20values/near/2567585)  <details> <summary>Self-review checklist</summary>  <!-- Prior to submitting a PR, follow our step-by-step guide to review your own code: https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code -->  <!-- Once you create the PR, check off all the steps below that you have completed. If any of these steps are not relevant or not completed, leave them unchecked.-->  - [ ] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code) the changes for clarity and maintainability       (variable names, code reuse, readability, etc.). - [ ] Followed the [AI use policy](https://zulip.readthedocs.io/en/latest/contributing/contributing.html#ai-use-policy-and-guidelines).  Communicate decisions, questions, and potential concerns.  - [ ] Explains differences from previous plans (e.g., issue description). - [ ] Highlights technical choices and bugs encountered. - [ ] Calls out remaining decisions and concerns. - [ ] Automated tests verify logic where appropriate.  Individual commits are ready for review (see [commit discipline](https://zulip.readthedocs.io/en/latest/contributing/commit-discipline.html)).  - [ ] Each commit is a coherent idea. - [ ] Commit message(s) explain reasoning and motivation for changes.  Completed manual rev
+  **Post-Mortem & Fix Analysis**:
+  > Hello @zulip/server-authentication members, this pull request was labeled with the "area: authentication" label, so you may want to check it out!  <!-- areaLabelAddition --> 
+  > @mateuszmandera Can you take a  look?
 
-- **Issue #40889** (2026-12-09): **message_edit: Fix edit mentions of soft-deactivated users.**
-  *Symptoms*: Read issues descriptions of #40863 and #40850 for details.  Fixes #40863. Fixes #40850.    **How changes were tested:**  Manual testing for #40850 ; backend tests for the rest.  <!-- If the PR makes UI changes, you must include screenshots. Detailed guide: https://zulip.readthedocs.io/en/latest/contributing/presenting-visual-changes.html -->  **Screenshots and screen captures:**  <details> <summary>Self-review checklist</summary>  <!-- Prior to submitting a PR, follow our step-by-step guide to review your own code: https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code -->  <!-- Once you create the PR, check off all the steps below that you have completed. If any of these steps are not relevant or not completed, leave them unchecked.-->  - [ ] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code) the changes for clarity and maintainability       (variable names, code reuse, readability, etc.). - [ ] Followed the [AI use policy](https://zulip.readthedocs.io/en/latest/contributing/contributing.html#ai-use-policy-and-guidelines).  Communicate decisions, questions, and potential concerns.  - [ ] Explains differences from previous plans (e.g., issue description). - [ ] Highlights technical choices and bugs encountered. - [ ] Calls out remaining decisions and concerns. - [ ] Automated tests verify logic where appropriate.  Individual commits are ready for r
+- **Issue #40933** (2026-12-09): **settings_emoji: Long custom emoji names cause horizontal overflow in Custom emoji table**
+  *Symptoms*: ### Description  In **Organization settings → Custom emoji**, if any custom emoji has a long name without spaces, it stretches the `Name` column past the container width. This triggers horizontal scrolling (`simplebar-scrollable-x`) and pushes the `Image`, `Author`, and `Actions` columns off-screen to the right (visible on both `chat.zulip.org` when scrolling down the emoji list and locally).  ### Steps to reproduce  1. Go to **Organization settings → Custom emoji**. 2. Add a custom emoji with a long unspaced name (e.g., 60+ lowercase letters without spaces or underscores), or scroll down the Custom emoji list on `chat.zulip.org` until a long emoji name is rendered. 3. Observe the table layout on desktop or narrow viewports.  ### Expected behavior  Long emoji names wrap cleanly (or clamp with an overflow tooltip) so all columns (`Name`, `Image`, `Author`, `Actions`) remain visible without horizontal scrolling.  <img width="840" height="470" alt="image" src="https://github.com/user-attachments/assets/05d7d6a7-6036-4a23-9e18-4bb845e459b5" />  <img width="840" height="481" alt="image" src="https://github.com/user-attachments/assets/59522cc9-e753-4e8a-871e-b1882c9fc513" />  ### Actual behavior  The `Name` column expands horizontally to fit the full string, pushing the `Image`, `Author`, and `Actions` columns off-screen.  <img width="1449" height="873" alt="msedge_1T6T0CVChQ" src="https://github.com/user-attachments/assets/77093cb1-5b63-4322-8d26-f7baa6d17a8b" />  <img width="315"
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1256,295 +1259,344 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1c529310` (2026-11-19)
-**Commit Message**: buddy_list: Fix duplicate and missing rows in partly rendered lists.
+### Incident Patch 1: `4b5ef42d` (2026-12-11)
+**Commit Message**: requirements: Replace orjson with meteorjson.
 
-The buddy list renders users lazily, in sorted order, as it's
-scrolled. When a user's position changed, for example after a
-presence update, insert_or_move assumed that both their old and new
-positions were in the rendered part of the list.
+orjson has five unpatched security vulnerabilities (CVE-2026-111182,
+CVE-2026-111186, CVE-2026-111189, CVE-2026-120505, CVE-2026-120506)
+with no upstream fix available.
 
-A user who wasn't rendered yet was left at their old position too, so
-they showed up twice once the list was scrolled down to them. A user
-who moved below the rendered part of the list was shown out of order
-at the end of it, and again once the list was scrolled down to them,
-while the first user below the rendered part was never shown.
-Likewise, a user who was deactivated or became inaccessible before
-being rendered was still shown once the list was scrolled down to
-them.
+https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+https://kb.cert.org/vuls/id/691395
 
-Fix this by removing users from the list whether or not they're
-rendered, and by leaving users who move below the rendered part for
-render_more. Since that can leave room on the screen, insert_or_move
-now calls fill_screen_with_content, which also does the avatar and
-section header updates insert_or_move did before.
+Replace it with Trail of Bits' meteorjson fork using the
+meteorjson[orjson] compatibility extra. Clear its import hook in
+setup_path when switching venvs so uWSGI rolling restarts don't keep
+referencing an older deployment after it is purged. Rolling back to a
+commit before this one requires a full uWSGI restart rather than a
+rolling restart.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `web/src/buddy_list.ts` (modified, +25/-18)
+**File**: `pyproject.toml` (modified, +6/-2)
 ```diff
-@@ -1041,32 +1041,30 @@ export class BuddyList extends BuddyListConf {
-     }
+@@ -79,8 +79,9 @@ prod = [
+   # Tornado used for server->client push system
+   "tornado",
  
-     maybe_remove_user_id(opts: {user_id: number}): void {
--        let was_removed = false;
--        for (const user_id_list of [
--            this.participants_section.user_ids,
--            this.users_matching_view_section.user_ids,
--            this.other_users_section.user_ids,
--        ]) {
--            const pos = user_id_list.indexOf(opts.user_id);
--            if (pos !== -1) {
--                user_id_list.splice(pos, 1);
--                was_removed = true;
--                break;
--            }
--        }
--        if (!was_removed) {
-+        const pos = this.all_user_ids.indexOf(opts.user_id);
-+        if (pos === -1) {
-             return;
-         }
--        const pos = this.all_user_ids.indexOf(opts.user_id);
-         this.all_user_ids.splice(pos, 1);
+-  # Fast JSON parser
+-  "orjson",
++  # Fast JSON parser: meteorjson is a fork of orjson with security
++  # fixes, and its orjson extra makes `import orjson` load meteorjson.
++  "meteorjson[orjson]",
  
-         if (pos < this.render_count) {
-+            for (const user_id_list of [
-+                this.participants_section.user_ids,
-+                this.users_matching_view_section.user_ids,
-+                this.other_users_section.user_ids,
-+            ]) {
-+                const section_pos = user_id_list.indexOf(opts.user_id);
-+                if (section_pos !== -1) {
-+                    user_id_list.splice(section_pos, 1);
-+                    break;
-+                }
-+            }
-             this.render_count -= 1;
-             const $li = this.find_li({key: opts.user_id});
-             assert($li !== undefined);
-             $li.remove();
--            this.update_padding();
-         }
-+        this.update_padding();
-     }
+   # Needed for iOS push notifications
+   "aioapns",
+@@ -348,6 +349,9 @@ dev = [
  
-     find_position(opts: {user_id: number; user_id_list: number[]}): number {
-@@ -1196,6 +1194,14 @@ export class BuddyList extends BuddyListConf {
-                 user_id_list: this.all_user_ids,
-             });
- 
-+            if (new_pos_in_all_users > this.render_count) {
-+                // render_more will render this user when the list is
-+                // scrolled down to them.
-+                this.all_user_ids.splice(new_pos_in_all_users, 0, user_id);
-+                this.update_padding();
-+                continue;
-+            }
-+
-             const stream_id = narrow_state.stream_id(narrow_state.filter(), true);
-             const pm_ids_set = narrow_state.pm_ids_set();
-             const is_subscribed_user = buddy_data.user_matches_narrow_using_loaded_data(
-@@ -1234,11 +1240,12 @@ export class BuddyList extends BuddyListConf {
-         }
- 
-         this.display_or_hide_sections();
--        this.clear_avatar_preload_backgrounds();
-+        // Users who moved below the rendered part of the list may have
-+        // left room on the screen for more users.
-+        this.fill_screen_with_content();
-         background_task.run_async_function_without_await(
-             this.update_empty_list_placeholders.bind(this),
-         );
--        background_task.run_async_function_without_await(this.render_section_headers.bind(this));
-     }
- 
-     rerender_participants(user_filter_text: string): void {
+ [tool.uv]
+ exclude-newer = "24 hours"
++# orjson is replaced by meteorjson[orjson]; don't let other packages
++# (e.g. mypy[faster-cache]) pull it back in.
++exclude-dependencies = ["orjson"]
+ no-binary-package = [
+   # https://github.com/xmlsec/python-xmlsec/issues/320
+   "lxml",
 ```
 
-**File**: `web/tests/buddy_list.test.cjs` (modified, +79/-0)
+**File**: `scripts/lib/setup_path.py` (modified, +8/-0)
 ```diff
-@@ -81,6 +81,12 @@ const bot = make_user({
-     is_bot: true,
- });
- people.add_active_user(bot);
-+const eve = make_user({
-+    email: "eve@zulip.com",
-+    user_id: 35,
-+    full_name: "Eve Smith",
-+});
-+people.add_active_user(eve);
- const $alice_li = $.create("alice-stub");
- const $bob_li = $.create("bob-stub");
+@@ -17,6 +17,14 @@ def setup_path() -> None:
+                 sys.path,
+             )
+         )
++        # A uWSGI master started from an older deployment has already
++        # installed the `import orjson` hook from meteorjson[orjson] in
++        # that deployment's venv, which may since have been deleted.
++        # Remove it, so that activate_this.py installs this venv's.
++        sys.meta_path = [
++            finder for finder in sys.meta_path if type(finder).__module__ != "_meteorjson_orjson"
++        ]
++        sys.modules.pop("_meteorjson_orjson", None)
+         activate_this = os.path.join(venv, "bin", "activate_this.py")
+         activate_locals = dict(__file__=activate_this)
+         with open(activate_this) as f:
+```
+
+**File**: `uv.lock` (modified, +103/-82)
+```diff
+@@ -3,12 +3,12 @@ revision = 5
+ requires-python = ">=3.10"
+ resolution-markers = [
+     "python_full_version >= '3.15' and sys_platform == 'emscripten'",
+-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
+-    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
+-    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
+     "python_full_version >= '3.15' and sys_platform != 'emscripten'",
++    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
+     "python_full_version == '3.14.*' and sys_platform != 'emscripten'",
++    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
+     "python_full_version == '3.13.*' and sys_platform != 'emscripten'",
++    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
+     "python_full_version == '3.11.*' or (python_full_version == '3.12.*' and sys_platform != 'emscripten')",
+     "python_full_version < '3.11'",
+ ]
+@@ -17,6 +17,9 @@ resolution-markers = [
+ exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
+ exclude-newer-span = "PT24H"
  
-@@ -637,3 +643,76 @@ run_test("counts outside channel and direct message views", async () => {
++[manifest]
++excludes = ["orjson"]
++
+ [[package]]
+ name = "aioapns"
+ version = "4.0"
+@@ -3339,6 +3342,95 @@ wheels = [
+     { url = "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl", hash = "sha256:84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8", size = 9979, upload-time = "2022-08-14T12:40:09.779Z" },
+ ]
  
-     muted_users.set_muted_users([]);
- });
-+
-+function set_sort_order(sort_order, users) {
-+    sort_order.splice(0, sort_order.length, ...users.map((user) => user.user_id));
-+}
-+
-+// Makes a buddy list that sorts users by their position in `sort_order`,
-+// on a screen with room for `rows_on_screen` users.
-+let padded_rows;
-+
-+function make_buddy_list(override, sort_order, rows_on_screen) {
-+    const buddy_list = new BuddyList();
-+    init_simulated_scrolling();
-+    stub_buddy_list_elements();
-+    override(padded_widget, "update_padding", ({shown_rows, total_rows}) => {
-+        padded_rows = {shown_rows, total_rows};
-+    });
-+    override(background_task, "run_async_function_without_await", noop);
-+    override(buddy_list, "items_to_html", () => "<html-stub>");
-+    override(buddy_list, "item_to_html", () => "<html-stub>");
-+    override(buddy_list, "find_li", () => ({before: noop, remove: noop}));
-+    override(buddy_list, "fill_screen_with_content", () => {
-+        const rows_to_fill = rows_on_screen - buddy_list.render_count;
-+        if (rows_to_fill > 0) {
-+            buddy_list.render_more({chunk_size: rows_to_fill});
-+        }
-+    });
-+    override(
-+        buddy_list,
-+        "compare_function",
-+        (a, b) => sort_order.indexOf(a) - sort_order.indexOf(b),
-+    );
-+    buddy_list.populate({all_user_ids: [...sort_order]});
-+    return buddy_list;
-+}
-+
-+function assert_sorted_and_rendered(buddy_list, sort_order, render_count) {
-+    assert.deepEqual(buddy_list.all_user_ids, sort_order);
-+    assert.equal(buddy_list.render_count, render_count);
-+    assert.deepEqual(padded_rows, {shown_rows: render_count, total_rows: sort_order.length});
-+    assert.deepEqual(buddy_list.other_users_section.user_ids, sort_order.slice(0, render_count));
-+}
-+
-+run_test("insert_or_move users who are not rendered", ({override}) => {
-+    const sort_order = [];
-+    set_sort_order(sort_order, [alice, bob, chris, dave, eve]);
-+    const buddy_list = make_buddy_list(override, sort_order, 3);
-+    assert_sorted_and_rendered(buddy_list, sort_order, 3);
-+
-+    // Eve isn't rendered yet, and moves to the top.
-+    set_sort_order(sort_order, [eve, alice, bob, chris, dave]);
-+    buddy_list.insert_or_move([eve.user_id], "");
-+    assert_sorted_and_rendered(buddy_list, sort_order, 4);
-+
-+    // Alice moves below the rendered users, so she isn't rendered until
-+    // the list is scrolled down to her.
-+    set_sort_order(sort_order, [eve, bob, chris, dave, alice]);
-+    buddy_list.insert_or_move([alice.user_id], "");
-+    assert_sorted_and_rendered(buddy_list, sort_order, 3);
-+
-+    // When Eve moves below the rendered users, Dave is rendered to fill
-+    // the screen.
-+    set_sort_order(sort_order, [bob, chris, dave, alice, eve]);
-+    buddy_list.insert_or_move([eve.user_id], "");
-+    assert_sorted_and_rendered(buddy_list, sort_order, 3);
-+
-+    buddy_list.render_more({chunk_size: 10});
-+    assert_sorted_and_rendered(buddy_list, sort_order, 5);
-+
-+    // Once everyone is rendered, users moved to the bottom are rendered.
-+    set_sort_order(sort_order, [chris, dave, alice, eve, bob]);
-+    buddy_list.insert_or_move([bob.user_id], "");
-+    assert_sorted_and_rendered(buddy_list, sort_order, 5);
-+});
++[[package]]
++name = "meteorjson"
++version = "3.13.0"
++source = { registry = "https://pypi.org/simple" }
++sdist = { url = "https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz", hash = "sha256:0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd", size = 3422034, upload-time = "2026-12-09T17:06:32.054Z" }
++wheels = [
++    { url = "https://files.pythonhosted.org/packages/a4/96/9bb70c68ee25c68acc040d0be2d1f369b8f97d6ad988293d6a67625d53f2/meteorjson-3.13.0-cp310-cp310-macosx_10_15_universal2.macosx_10_15_x86_64.macosx_11_0_arm64.whl", hash = "sha256:6072443124072fd092a9bbe6b9e6243971407df847c641fe94615868083dd7bc", size = 229504, upload-time = "2026-12-09T17:05:06.634Z" },
++    { url = "https://files.pythonhosted.org/packages/b2/76/951bd9a86b7e8d717e79bda16cc3dd20c127f3c426efe982f9b10c083294/meteorjson-3.13.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:2cda8c7f5f0963771cc65b8a944880660228e2eefcde0c651cdf753b4b9800ca", size = 129010, upload-time = "2026-12-09T17:05:08.302Z" },
++    { url = "https://files.pythonhosted.org/packages/67/66/2b5f6fe0b2949d2460f11205b9b9d7ad3228518382bd670dcbf1fea2d78a/meteorjson-3.13.0-cp310-cp310-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:6fd4b6aca117aaf5993c6ed82eb1e27859bdb3ad88030cc5b68237024bc173e8", size = 127454, upload-time = "2026-12-09T17:05:09.552Z" },
++    { url = "https://files.pythonhosted.org/packages/9f/8e/f37d11fc7cfc95c799c34c90687b8106af61b50eecfef636e4449e91d49f/meteorjson-3.13.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:47ef573d67d95fb2862ed99731d4466758288ba428c3eeadc5dbfbb406867ac7", size = 132045, upload-time = "2026-12-09T17:05:10.862Z" },
++    { url = "https://files.pythonhosted.org/packages/ac/08/ea4d8ea405f5bf8e0bb2617554595bcf85f942a2b150c6f2b3b165947f08/meteorjson-3.13.0-cp310-cp310-manylinux_2_35_armv7l.whl", hash = "sha256:5812e8b160925403b5161f9f3eb4cc252011f7575e62e7629030c43672b56d15", size = 109963, upload-time = "2026-12-09T17:05:12.224Z" },
++    { url = "https://files.pythonhosted.org/packages/82/14/3b1d8e81e3923292e98a2f40d100773954c524c2a6004318a6eb4578f783/meteorjson-3.13.0-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:424d1df1b5a817cfb78795988ee97e5f6dc0fedc5cd27d7900ed81ae449fbf1d", size = 135344, upload-time = "2026-12-09T17:05:13.489Z" },
++    { url = "https://files.pythonhosted.org/packages/dc/2b/7d85899b40b9368dccd5dcbb7533207c593e10baf86553e8666525b7df11/meteorjson-3.13.0-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:c18d66133142d84910fb794a8842637956dfc2b05944837b42180a7efc3e7cbe", size = 129939, upload-time = "2026-12-09T17:05:14.879Z" },
++    { url = "https://files.pythonhosted.org/packages/cc/fc/897827682e5cb77fec41551dcbfd67cf5f4bba100be171b19c83c45054b9/meteorjson-3.13.0-cp310-cp310-win32.whl", hash = "sha256:74390f2fd7fcee8beabea5081d7f61e6e85d44771735ab3163d88c6ded9d0eb5", size = 123667, upload-time = "2026-12-09T17:05:16.171Z" },
++    { url = "https://files.pythonhosted.org/packages/d2/32/868380cb9013813b8c329a866dd7d4850e7562c2d9e8bf7c37dadc12f77a/meteorjson-3.13.0-cp310-cp310-win_amd64.whl", hash = "sha256:43f763f57a92728dda38bbdf4e3ebb90abe5d625148353daef4ddb53353cf45a", size = 122892, upload-time = "2026-12-09T17:05:17.425Z" },
++    { url = "https://files.pythonhosted.org
+```
+
+**File**: `version.py` (modified, +1/-1)
+```diff
+@@ -48,4 +48,4 @@
+ #   historical commits sharing the same major version, in which case a
+ #   minor version bump suffices.
+ 
+-PROVISION_VERSION = (394, 2)  # bumped 2026-11-09 to upgrade brotli
++PROVISION_VERSION = (394, 3)  # bumped 2026-12-11 to replace orjson with meteorjson
 ```
 
 ---
 
-### Incident Patch 2: `6540f8c4` (2026-12-03)
-**Commit Message**: stream_popover: Fix Pin and Mute failing for archived channels.
+### Incident Patch 2: `df9c32da` (2026-11-18)
+**Commit Message**: widgets: Fix clipped focus outline on title bar buttons.
 
-Inbox lists archived channels with unread messages, so users can open
-the channel actions menu for them. The server rejects pinning or
-muting an archived channel, so these menu items didn't work. Hide
-them, like Unsubscribe and Change color already are.
+`.message_content` sets `overflow: hidden`, which clips the 2px
+outline from Zulip's global `button:focus-visible` rule on any
+button at its edge.  The todo title bar's check button sat flush
+against the right edge.  In both widgets, the cancel button sat
+flush against the left edge once the buttons wrapped below the
+input.  The poll bar's 2px right margin only covered the right edge.
+
+Replace that margin with 2px of inline margin on the buttons wrapper
+in both widgets, and use a 3px column gap on the bar to keep the
+input 5px from the buttons.  The two bars' rules are now identical,
+so merge them.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `web/templates/popovers/left_sidebar/left_sidebar_stream_actions_popover.hbs` (modified, +1/-1)
+**File**: `web/styles/widgets.css` (modified, +9/-13)
 ```diff
-@@ -54,6 +54,7 @@
-                 <span class="popover-menu-label">{{t "Channel settings" }}</span>
-             </a>
-         </li>
-+        {{#unless stream.is_archived}}
-         <li role="none" class="link-item popover-menu-list-item hidden-for-spectators">
-             <a role="menuitem" class="pin_to_top popover-menu-link" tabindex="0">
-                 {{#if stream.pin_to_top}}
-@@ -76,7 +77,6 @@
-                 {{/if}}
-             </a>
-         </li>
--        {{#unless stream.is_archived}}
-         <li role="none" class="link-item popover-menu-list-item hidden-for-spectators">
-             <a role="menuitem" class="popover_sub_unsub_button popover-menu-link" tabindex="0">
-                 <i class="popover-menu-icon zulip-icon zulip-icon-circle-x" aria-hidden="true"></i>
+@@ -25,15 +25,6 @@
+ }
+ 
+ .todo-widget {
+-    .todo-task-list-title-bar {
+-        flex: 1 1 auto;
+-        display: flex;
+-        /* Ensure controls remain visible on narrower screens. */
+-        flex-flow: row wrap;
+-        gap: 5px;
+-        margin-bottom: var(--markdown-interelement-space-px);
+-    }
+-
+     .add-task-bar {
+         display: flex;
+         /* Ensure controls remain visible on narrower screens. */
+@@ -333,14 +324,17 @@ input {
+     }
+ }
+ 
+-.poll-question-bar {
++.poll-question-bar,
++.todo-task-list-title-bar {
+     flex: 1 1 auto;
+     display: flex;
+     /* Ensure controls remain visible on narrower screens. */
+     flex-flow: row wrap;
+-    gap: 5px;
+-    /* Reserve space for the focus outline to prevent it from being cut off */
+-    margin-right: 2px;
++    /* The row gap spaces the rows when the buttons wrapper wraps
++       below.  The buttons wrapper reserves 2px of inline margin
++       for its focus outline, so the 3px column gap preserves the
++       5px of space between the input and the buttons wrapper. */
++    gap: 5px 3px;
+     margin-bottom: var(--markdown-interelement-space-px);
+ }
+ 
+@@ -351,6 +345,8 @@ input {
+        a single unit instead. */
+     flex: 0 0 auto;
+     gap: 5px;
++    /* Reserve space for the focus outline to prevent it from being cut off */
++    margin-inline: 2px;
+ }
+ 
+ .poll-widget-header-area,
 ```
 
 ---
 
-### Incident Patch 3: `60085f6e` (2026-12-05)
-**Commit Message**: popover_menus: Fix popovers not opening on targets with a tooltip.
+### Incident Patch 3: `12bdd0a1` (2026-12-10)
+**Commit Message**: Revert "markdown: Preserve tabs in fenced code blocks."
 
-toggle_popover_menu treated any Tippy instance on its target as an
-open popover. If the target had a tooltip instead, it hid the tooltip
-and returned without opening the popover.
+This reverts commit af21f910776a6e35e68a125460755cd2b5ffecff.
 
-Check whether the instance is a popover, and otherwise destroy the
-tooltip, since an element can have only one Tippy instance. Existing
-callers whose targets can have a tooltip, like the buddy list's rows,
-call popovers.hide_all first, and those tooltips destroy themselves
-when hidden, so this doesn't change their behavior.
-
-This addresses the code comment about this problem, but doesn't remove
-any of the popovers.hide_all calls it mentions, since they also hide
-other popovers and tooltips.
-
-This is a prep commit for opening the channel actions menu from the
-channel name in the navbar, which has a tooltip.
-
-Co-Authored-By: Pratik Chanda <[REDACTED_EMAIL]>
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `web/src/popover_menus.ts` (modified, +4/-7)
+**File**: `web/src/fenced_code.ts` (modified, +2/-2)
 ```diff
-@@ -499,16 +499,13 @@ export function toggle_popover_menu(
+@@ -25,13 +25,13 @@ type Handler = {
+ // See backend fenced_code.py:71 for associated regexp
+ const fencestr =
+     "^(~{3,}|`{3,})" + // Opening fence
+-    "[ \\t]*" +
++    "[ ]*" + // Spaces
+     "(" +
+     "\\{?\\.?" +
+     "([a-zA-Z0-9_+-./#]*)" + // Language
+     "\\}?" +
+     ")" +
+-    "[ \\t]*" +
++    "[ ]*" + // Spaces
+     "(" +
+     "\\{?\\.?" +
+     "([^~`]*)" + // Header (see fenced_code.py)
+```
+
+**File**: `zerver/lib/markdown/__init__.py` (modified, +3/-22)
+```diff
+@@ -2232,26 +2232,6 @@ def get_sub_registry(r: markdown.util.Registry[T], keys: list[str]) -> markdown.
+ DEFAULT_MARKDOWN_KEY = -1
+ 
+ 
+-class ZulipNormalizeWhitespace(markdown.preprocessors.Preprocessor):
+-    """Normalize whitespace for consistent parsing."""
+-
+-    @override
+-    def run(self, lines: list[str]) -> list[str]:
+-        source = "\n".join(lines)
+-        source = source.replace(markdown.util.STX, "").replace(markdown.util.ETX, "")
+-        source = source.replace("\r\n", "\n").replace("\r", "\n") + "\n\n"
+-        source = re.sub(r"(?<=\n)[ \t]+\n", "\n", source)
+-        return source.split("\n")
+-
+-
+-class ExpandTabs(markdown.preprocessors.Preprocessor):
+-    @override
+-    def run(self, lines: list[str]) -> list[str]:
+-        source = "\n".join(lines)
+-        source = source.expandtabs(self.md.tab_length)
+-        return source.split("\n")
+-
+-
+ class ZulipMarkdown(markdown.Markdown):
+     zulip_message: Message | None
+     zulip_realm: Realm | None
+@@ -2307,9 +2287,10 @@ def build_preprocessors(self) -> markdown.util.Registry[markdown.preprocessors.P
+         # reference - references don't make sense in a chat context.
+         preprocessors = markdown.util.Registry[markdown.preprocessors.Preprocessor]()
+         preprocessors.register(MarkdownListPreprocessor(self), "hanging_lists", 35)
+-        preprocessors.register(ZulipNormalizeWhitespace(self), "normalize_whitespace", 30)
++        preprocessors.register(
++            markdown.preprocessors.NormalizeWhitespace(self), "normalize_whitespace", 30
++        )
+         preprocessors.register(fenced_code.FencedBlockPreprocessor(self), "fenced_code_block", 25)
+-        preprocessors.register(ExpandTabs(self), "expand_tabs", 24)
+         preprocessors.register(
+             AlertWordNotificationProcessor(self), "custom_text_notifications", 20
+         )
+```
+
+**File**: `zerver/lib/markdown/fenced_code.py` (modified, +2/-2)
+```diff
+@@ -104,7 +104,7 @@
+         ^(?:~{3,}|`{3,})
+     )
+ 
+-    [ \t]*
++    [ ]* # spaces
+ 
+     (?:
+         # language, like ".py" or "{javascript}"
+@@ -115,7 +115,7 @@
+     + r"""
+         ) # "py" or "javascript"
+ 
+-        [ \t]*
++        [ ]* # spaces
+ 
+         # header for features that use fenced block header syntax (like spoilers)
+         (?P<header>
+```
+
+**File**: `zerver/tests/fixtures/markdown_test_cases.json` (modified, +0/-33)
+```diff
+@@ -96,39 +96,6 @@
+       "expected_output": "<div class=\"codehilite\"><pre><span></span><code>fenced code\n</code></pre></div>\n<p><code>inline code</code></p>",
+       "text_content": "fenced code\n\ninline code"
      },
- ): tippy.Instance {
-     const instance = target._tippy;
--    if (instance) {
--        // Ideally, we'd check that the _tippy object is a
--        // popover. For elements that host both a Tippy tooltip and a
--        // popover, this can incorrectly return early after hiding the
--        // Tippy tooltip.
--        //
--        // If we fix this, we can remove a few popovers.hide_all calls.
-+    if (instance !== undefined && popovers.is_popover(instance)) {
-         hide_current_popover_if_visible(instance);
-         return instance;
-     }
-+    // An element can have only one Tippy instance, so replace its
-+    // tooltip with the popover.
-+    instance?.destroy();
- 
-     let mobile_popover_props = {};
- 
+-    {
+-      "name": "codeblock_preserve_tabs",
+-      "input": "```\nreal\t0m0.322s\n```",
+-      "expected_output": "<div class=\"codehilite\"><pre><span></span><code>real\t0m0.322s\n</code></pre></div>",
+-      "text_content": "real\t0m0.322s\n"
+-    },
+-    {
+-      "name": "tab_indented_codeblock",
+-      "input": "\tindented",
+-      "expected_output": "<div class=\"codehilite\"><pre><span></span><code>indented\n</code></pre></div>",
+-      "text_content": "indented\n"
+-    },
+-    {
+-      "name": "tab_only_line_separates_paragraphs",
+-      "input": "a\n\t\nb",
+-      "expected_output": "<p>a</p>\n<p>b</p>"
+-    },
+-    {
+-      "name": "codeblock_tab_after_fence",
+-      "input": "```\t\ncode\tx\n```",
+-      "expected_output": "<div class=\"codehilite\"><pre><span></span><code>code\tx\n</code></pre></div>"
+-    },
+-    {
+-      "name": "codeblock_tab_before_language",
+-      "input": "```\tpython\ncode\tx\n```",
+-      "expected_output": "<div class=\"codehilite\" data-code-language=\"Python\"><pre><span></span><code><span class=\"n\">code</span>\t<span class=\"n\">x</span>\n</code></pre></div>",
+-      "marked_expected_output": "<div class=\"codehilite\" data-code-language=\"Python\"><pre><span></span><code>code\tx\n</code></pre></div>"
+-    },
+-    {
+-      "name": "spoiler_tab_before_header",
+-      "input": "```spoiler\tHeader\ncontent\n```",
+-      "expected_output": "<div class=\"spoiler-block\"><div class=\"spoiler-header\">\n<p>Header</p>\n</div><div class=\"spoiler-content\" aria-hidden=\"true\">\n<p>content</p>\n</div></div>"
+-    },
+     {
+       "name": "hanging_multi_codeblock",
+       "input": "Hamlet said:\n~~~~\ndef speak(self):\n    x = 1\n# Comment to make this code block longer to test Trac #1162\n~~~~\n\nThen he mentioned ````y = 4 + x**2```` and\n~~~~\ndef foobar(self):\n    return self.baz()",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40935** (2026-12-09): [ai] Channel actions menu fixes and prep for opening it from the navbar. (@amanagr)
-- **PR #40932** (2026-12-09): api: Increment API feature level to 529. (@prakhar1144)
-- **PR #40929** (closed): [ai] settings: Fix cramped sidebar lock icons. (@ary4t)
-- **PR #40927** (2026-12-08): test_timezone: Fix test failure with tzdata 2026f. (@mateuszmandera)
-- **PR #40914** (2026-12-08): attachments: Fix deadlock deleting an attachment during an edit. (@amanagr)
-- **PR #40911** (2026-12-07): Don't log Slack import tokens. (@amanagr)
+- **PR #40973** (closed): [ai] composebox_typeahead: Suggest topics when typing '#' without a channel. (@sujalzombie01)
+- **PR #40972** (2026-12-11): requirements: Replace orjson with meteorjson. (@mateuszmandera)
+- **PR #40964** (2026-12-11): oidc: Fix extra_attrs dropping non-string claims. (@PieterCK)
+- **PR #40954** (2026-12-10): Revert "markdown: Preserve tabs in fenced code blocks." (@amanagr)
+- **PR #40944** (closed): Channel default color setting (@Eklavya-byte16)
+- **PR #40943** (closed): message_edit: Show edit button while saving changes. (@ayushdwivedi-stack)
 
 ---
 
@@ -1564,72 +1616,37 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. buddy_list: Fix duplicate and missing rows in partly rendered lists.
+## X. requirements: Replace orjson with meteorjson.
 
 **RULE**:
-When implementing operations in `web/src/buddy_list.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1c529310`: buddy_list: Fix duplicate and missing rows in partly rendered lists.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b5ef42d`: requirements: Replace orjson with meteorjson.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/buddy_list.ts`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-        const pos = this.all_user_ids.indexOf(opts.user_id);
-        if (pos === -1) {
-            for (const user_id_list of [
-                this.participants_section.user_ids,
-                this.users_matching_view_section.user_ids,
-                this.other_users_section.user_ids,
-            ]) {
-                const section_pos = user_id_list.indexOf(opts.user_id);
-                if (section_pos !== -1) {
-                    user_id_list.splice(section_pos, 1);
-                    break;
-                }
-            }
-        this.update_padding();
-            if (new_pos_in_all_users > this.render_count) {
-                // render_more will render this user when the list is
-                // scrolled down to them.
-                this.all_user_ids.splice(new_pos_in_all_users, 0, user_id);
-                this.update_padding();
-                continue;
-            }
-
-        // Users who moved below the rendered part of the list may have
-        // left room on the screen for more users.
-        this.fill_screen_with_content();
+  # Fast JSON parser: meteorjson is a fork of orjson with security
+  # fixes, and its orjson extra makes `import orjson` load meteorjson.
+  "meteorjson[orjson]",
+# orjson is replaced by meteorjson[orjson]; don't let other packages
+# (e.g. mypy[faster-cache]) pull it back in.
+exclude-dependencies = ["orjson"]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        let was_removed = false;
-        for (const user_id_list of [
-            this.participants_section.user_ids,
-            this.users_matching_view_section.user_ids,
-            this.other_users_section.user_ids,
-        ]) {
-            const pos = user_id_list.indexOf(opts.user_id);
-            if (pos !== -1) {
-                user_id_list.splice(pos, 1);
-                was_removed = true;
-                break;
-            }
-        }
-        if (!was_removed) {
-        const pos = this.all_user_ids.indexOf(opts.user_id);
-            this.update_padding();
-        this.clear_avatar_preload_backgrounds();
-        background_task.run_async_function_without_await(this.render_section_headers.bind(this));
+  # Fast JSON parser
+  "orjson",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1c529310` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b5ef42d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

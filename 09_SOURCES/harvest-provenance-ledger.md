@@ -18134,3 +18134,7 @@ Every entry in this ledger must capture:
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `8e115534` | Multi-dimensional audit evidence | 2026-12-11T15:27:07.739Z |
 | `learn-huggingface-contrastive-lm-clm-v0-1-8b` | `https://huggingface.co/Contrastive-LM/CLM-v0.1-8B` | `hf-contras` | Multi-dimensional audit evidence | 2026-12-11T15:37:32.657Z |
 | `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `d9e3ccae` | Multi-dimensional audit evidence | 2026-12-11T15:37:39.764Z |
+| `learn-huggingface-nvidia-nemotron-3-diarization` | `https://huggingface.co/nvidia/Nemotron-3-Diarization` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-11T15:49:11.602Z |
+| `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `4b5ef42d` | Multi-dimensional audit evidence | 2026-12-11T15:49:22.126Z |
+| `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `356a844f` | Multi-dimensional audit evidence | 2026-12-11T15:49:22.459Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `8b824bbc` | Multi-dimensional audit evidence | 2026-12-11T15:49:27.154Z |
