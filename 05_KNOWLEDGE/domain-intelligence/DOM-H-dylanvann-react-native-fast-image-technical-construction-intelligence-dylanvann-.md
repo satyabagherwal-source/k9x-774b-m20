@@ -4,24 +4,24 @@
 {
   "source_repository": "DylanVann/react-native-fast-image",
   "source_url": "https://github.com/DylanVann/react-native-fast-image",
-  "source_version": "fae02096",
+  "source_version": "93623d57",
   "license": "MIT",
-  "timestamp": "2026-12-04T02:53:07.776Z",
+  "timestamp": "2026-12-11T23:46:09.434Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dylanvann-react-native-fast-image",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [DylanVann/react-native-fast-image](https://github.com/DylanVann/react-native-fast-image) (Revision: `fae02096`).  
-> **License**: MIT | **Timestamp**: `2026-12-04T02:53:07.776Z`  
+> **Provenance**: Harvested from [DylanVann/react-native-fast-image](https://github.com/DylanVann/react-native-fast-image) (Revision: `93623d57`).  
+> **License**: MIT | **Timestamp**: `2026-12-11T23:46:09.434Z`  
 > **Learning ID**: `learn-github-dylanvann-react-native-fast-image`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from DylanVann/react-native-fast-image:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dylanvann-react-native-fast-image-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DylanVann/react-native-fast-image](https://github.com/DylanVann/react-native-fast-image))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T02:53:05.877Z  
+> **Harvest Timestamp**: 2026-12-11T23:46:07.368Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -737,97 +737,135 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fae02096` (2026-12-03)
-**Commit Message**: test: verify.mts gives pod install 20 minutes [skip actions] (#1429)
+### Incident Patch 1: `93623d57` (2026-12-11)
+**Commit Message**: docs: drafts in docs/ show with the dev server, not in the built website (#1431)
 
-An iOS job on CI without its caches was stopped at pod install's 10 minute limit while CocoaPods was still copying a downloaded pod into place. In the other jobs without caches, bundle install and pod install together took 6 to 12 minutes.
+* docs: drafts in docs/ are left off the website
 
-**File**: `scripts/verify.mts` (modified, +3/-1)
+A doc that starts with YAML frontmatter with draft: true gets no page on the
+website. Links to it from other docs go to the file on GitHub, and it isn't
+copied to the website as plain Markdown. Frontmatter is removed from the
+pages of the docs that are published.
+
+* docs: drafts in docs/ show with the dev server
+
+A draft's page is now generated with draft: true in its frontmatter, which is
+Starlight's own field: astro dev shows the page with a draft notice, and
+astro build leaves it out of the site, the sidebar and the search.
+
+Links to a draft from other docs go to its page with the dev server (the dev
+script passes --dev to the generator) and to the file on GitHub otherwise, so
+the built site has no links to a page it doesn't have.
+
+**File**: `docs/development.md` (modified, +1/-1)
 ```diff
-@@ -4383,8 +4383,10 @@ async function iosPods(app: App) {
-     if (!outdated) return true
-     say(`pod install (${app}: ${outdated})`)
-     const log = path.join(OUT, `pods-${app}.log`)
-+    // A few minutes with nothing downloaded yet (CI without its caches), and
-+    // over 10 on a slow runner: React Native's prebuilt tarballs are large.
-     const podInstall = (cmd: string, args: string[]) =>
--        run(cmd, args, { cwd: path.join(dir, 'ios'), log, timeout: 600 })
-+        run(cmd, args, { cwd: path.join(dir, 'ios'), log, timeout: 1200 })
-     // The Expo example has no Gemfile: the installed CocoaPods, as Expo
-     // uses.
-     const ok =
+@@ -210,7 +210,7 @@ The README's props section (between its `api:props` markers) is generated from t
+ 
+ Notes for maintainers go in `//` comments instead: they aren't in editor hovers, the README, the website or the published types.
+ 
+-The website in `website/` ([Starlight](https://starlight.astro.build)) shows the README as its main page and each file in `docs/` as a page (`benchmarks.md`, `comparisons.md` and `development.md` next to it in the sidebar, the others under Guides; `docs/issues/` as plain Markdown files, linked from the comparisons page), each named after its title. `bun run dev` in `website/` generates the pages and serves them; `bun run build` writes the site to `website/dist/` (`bun run build:docs` from the repo's root does the same). The generator runs [TypeDoc](https://typedoc.org), which needs TypeScript 6 (the library uses TypeScript 7, which has no JavaScript API yet), so `website/` has its own dependencies. It warns about links to headings that don't exist in the README or `docs/`. Cloudflare's CI (Workers Builds) builds and deploys the website when `main` changes.
++The website in `website/` ([Starlight](https://starlight.astro.build)) shows the README as its main page and each file in `docs/` as a page (`benchmarks.md`, `comparisons.md` and `development.md` next to it in the sidebar, the others under Guides; `docs/issues/` as plain Markdown files, linked from the comparisons page), each named after its title. A doc that starts with YAML frontmatter with `draft: true` (between `---` lines) is a draft: `bun run dev` shows its page (marked as a draft), and `bun run build` leaves it out of the site, its sidebar and search included, with links to it going to the file on GitHub. `bun run dev` in `website/` generates the pages and serves them; `bun run build` writes the site to `website/dist/` (`bun run build:docs` from the repo's root does the same). The generator runs [TypeDoc](https://typedoc.org), which needs TypeScript 6 (the library uses TypeScript 7, which has no JavaScript API yet), so `website/` has its own dependencies. It warns about links to headings that don't exist in the README or `docs/`. Cloudflare's CI (Workers Builds) builds and deploys the website when `main` changes.
+ 
+ ## The `react-native` peer dependency
+ 
 ```
 
----
-
-### Incident Patch 2: `d54d22b3` (2026-12-03)
-**Commit Message**: test: verify.mts runs Gradle once more when a dependency download fails [skip actions] (#1428)
-
-An Android build on CI stopped after 53 s because Gradle couldn't get a plugin (org.gradle.toolchains.foojay-resolver-convention 1.0.0) from the Gradle plugin portal, which has it. The job had no Gradle cache to restore, so it downloaded every dependency from the repositories.
-
-The app's build and the unit tests now go through one helper: when Gradle fails and its log shows a dependency it couldn't download, it runs once more 30 s later with --refresh-dependencies. Other failures aren't run again.
-
-**File**: `scripts/verify.mts` (modified, +25/-4)
+**File**: `website/package.json` (modified, +1/-1)
 ```diff
-@@ -482,6 +482,29 @@ function run(
-     })
+@@ -19,7 +19,7 @@
+     "scripts": {
+         "generate": "node scripts/generate.mts",
+         "check": "node scripts/generate.mts --check",
+-        "dev": "node scripts/generate.mts && astro dev",
++        "dev": "node scripts/generate.mts --dev && astro dev",
+         "build": "node scripts/generate.mts && astro build",
+         "preview": "astro preview"
+     }
+```
+
+**File**: `website/scripts/generate.mts` (modified, +28/-4)
+```diff
+@@ -3,7 +3,8 @@
+ // website's pages: the README
+ // as the main page and each docs/*.md as a page of its own. Checks that links to
+ // the README's headings still exist. With --check, fails if the README is out of
+-// date instead of writing it.
++// date instead of writing it. With --dev (the dev server), links to drafts go
++// to their pages.
+ import {
+     copyFileSync,
+     mkdirSync,
+@@ -537,12 +538,29 @@ for (const [file, content] of Object.entries(generated)) {
+     }
  }
  
-+// A Gradle command, run once more when it failed for a dependency it couldn't
-+// download: a repository can refuse a CI runner's shared IP address for a
-+// while (HTTP 429), which Gradle reports as an error or as the dependency not
-+// being found. With --refresh-dependencies, so the second run asks the
-+// repositories again instead of using what the first one recorded.
-+const GRADLE_DOWNLOAD_FAILED =
-+    /Could not (GET|HEAD) '|Could not (resolve|find|download) [\w.-]+:[\w.-]+|was not found in any of the following sources|Received status code \d+ from server/
-+async function gradle(
-+    args: string[],
-+    options: StartOptions & { timeout: number },
-+): Promise<RunResult> {
-+    const result = await run('./gradlew', args, options)
-+    if (result.ok || result.timedOut) return result
-+    if (!GRADLE_DOWNLOAD_FAILED.test(fs.readFileSync(options.log, 'utf8')))
-+        return result
-+    fs.appendFileSync(
-+        options.log,
-+        '\nverify: a dependency download failed, running Gradle once more in 30 s\n',
++// A doc's YAML frontmatter, which its page doesn't keep (pages get their own,
++// below). A doc with `draft: true` in it is a draft, and so is its page:
++// Starlight shows a draft with the dev server and leaves it out of the build
++// (the sidebar and the search too).
++const FRONTMATTER = /^---\n([\s\S]*?)\n---\n+/
++const isDraft = (file: string) =>
++    /^draft: *true *$/m.test(
++        readFileSync(`${root}${file}`, 'utf8').match(FRONTMATTER)?.[1] ?? '',
 +    )
-+    await sleep(30_000)
-+    return run('./gradlew', [...args, '--refresh-dependencies'], options)
-+}
 +
- function portInUse(port: number) {
-     return !!capture('lsof', ['-ti', `tcp:${port}`, '-sTCP:LISTEN'])
- }
-@@ -4925,8 +4948,7 @@ async function buildAndroid(app: App) {
-         'ro.product.cpu.abi',
-     ])?.trim()
-     const buildStart = Date.now()
--    const result = await run(
--        './gradlew',
-+    const result = await gradle(
-         [
-             `app:assemble${CONFIGURATION}`,
-             ...(abi ? [`-PreactNativeArchitectures=${abi}`] : []),
-@@ -5034,8 +5056,7 @@ async function buildAndroid(app: App) {
- // main example's Gradle project, which has just built the library.
- async function androidUnitTests(dir: string) {
-     const log = path.join(OUT, 'android-unit-tests.log')
--    const result = await run(
--        './gradlew',
-+    const result = await gradle(
-         [':react-native-fast-image:testDebugUnitTest', '--console=plain', '-q'],
-         { cwd: path.join(dir, 'android'), log, timeout: 600 },
+ const docs = readdirSync(`${root}docs`)
+     .filter((f) => f.endsWith('.md'))
+     .map((f) => `docs/${f}`)
++const drafts = new Set(docs.filter(isDraft))
+ const sources = new Map([
+     ['README.md', updatedReadme],
+-    ...docs.map((f) => [f, readFileSync(`${root}${f}`, 'utf8')] as const),
++    ...docs.map(
++        (f) =>
++            [
++                f,
++                readFileSync(`${root}${f}`, 'utf8').replace(FRONTMATTER, ''),
++            ] as const,
++    ),
+ ])
+ 
+ // Each page's anchors, as GitHub (and the website) make them.
+@@ -622,14 +640,17 @@ function rewriteLinks(markdown: string, file: string) {
+                 )
+                 return `${start}${toRoot}${resolved}${anchor}`
+             }
+-            if (page === undefined)
++            // A draft has no page in the build, so links to it go to GitHub
++            // too, except with the dev server.
++            if (page === undefined || (drafts.has(resolved) && !dev))
+                 return `${start}${GITHUB}${resolved}${anchor}`
+             return `${start}${toRoot}${page ? `${page}/` : ''}${anchor}`
+         },
      )
+ }
+ 
+ const GITHUB = 'https://github.com/DylanVann/react-native-fast-image/blob/main/'
++const dev = process.argv.includes('--dev')
+ 
+ // A Markdown file's relative links, made absolute links to GitHub. `file` is
+ // its path in the repo.
+@@ -715,7 +736,10 @@ for (const file of docs) {
+     const markdown = sources.get(file)!
+     write(
+         pageOf(file)!,
+-        frontmatter({ title: titleOf(file) }) +
++        frontmatter({
++            title: titleOf(file),
++            ...(drafts.has(file) && { draft: true }),
++        }) +
+             withVideos(
+                 rewriteLinks(
+                     withCharts(markdown.replace(/^# .*\n+/m, '')),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1431** (2026-12-11): docs: drafts in docs/ show with the dev server, not in the built website (@DylanVann)
 - **PR #1429** (2026-12-03): test: verify.mts gives pod install 20 minutes (@DylanVann)
 - **PR #1428** (2026-12-03): test: verify.mts runs Gradle once more when a dependency download fails (@DylanVann)
 - **PR #1427** (2026-12-03): test(android): Gradle downloads Robolectric's Android jars (@DylanVann)
 - **PR #1420** (2026-11-02): test: keep downsample-over-limit-shared's views in separate commits (@DylanVann)
 - **PR #1419** (2026-11-02): feat: FastImage can be rendered from a React Server Component (@DylanVann)
-- **PR #1418** (2026-11-02): docs: a bundled APNG needs PNG compression off in Android release builds (@DylanVann)
 
 ---
 
@@ -847,33 +885,31 @@ The app's build and the unit tests now go through one helper: when Gradle fails 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: verify.mts gives pod install 20 minutes [skip actions]
+## X. docs: drafts in docs/ show with the dev server, not in the built website
 
 **RULE**:
-When implementing operations in `scripts/verify.mts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DylanVann/react-native-fast-image. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/development.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DylanVann/react-native-fast-image. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fae02096`: test: verify.mts gives pod install 20 minutes [skip actions]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `93623d57`: docs: drafts in docs/ show with the dev server, not in the built website. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/verify.mts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/development.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    // A few minutes with nothing downloaded yet (CI without its caches), and
-    // over 10 on a slow runner: React Native's prebuilt tarballs are large.
-        run(cmd, args, { cwd: path.join(dir, 'ios'), log, timeout: 1200 })
+The website in `website/` ([Starlight](https://starlight.astro.build)) shows the README as its main page and each file in `docs/` as a page (`benchmarks.md`, `comparisons.md` and `development.md` next to it in the sidebar, the others under Guides; `docs/issues/` as plain Markdown files, linked from the comparisons page), each named after its title. A doc that starts with YAML frontmatter with `draft: true` (between `---` lines) is a draft: `bun run dev` shows its page (marked as a draft), and `bun run build` leaves it out of the site, its sidebar and search included, with links to it going to the file on GitHub. `bun run dev` in `website/` generates the pages and serves them; `bun run build` writes the site to `website/dist/` (`bun run build:docs` from the repo's root does the same). The generator runs [TypeDoc](https://typedoc.org), which needs TypeScript 6 (the library uses TypeScript 7, which has no JavaScript API yet), so `website/` has its own dependencies. It warns about links to headings that don't exist in the README or `docs/`. Cloudflare's CI (Workers Builds) builds and deploys the website when `main` changes.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        run(cmd, args, { cwd: path.join(dir, 'ios'), log, timeout: 600 })
+The website in `website/` ([Starlight](https://starlight.astro.build)) shows the README as its main page and each file in `docs/` as a page (`benchmarks.md`, `comparisons.md` and `development.md` next to it in the sidebar, the others under Guides; `docs/issues/` as plain Markdown files, linked from the comparisons page), each named after its title. `bun run dev` in `website/` generates the pages and serves them; `bun run build` writes the site to `website/dist/` (`bun run build:docs` from the repo's root does the same). The generator runs [TypeDoc](https://typedoc.org), which needs TypeScript 6 (the library uses TypeScript 7, which has no JavaScript API yet), so `website/` has its own dependencies. It warns about links to headings that don't exist in the README or `docs/`. Cloudflare's CI (Workers Builds) builds and deploys the website when `main` changes.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fae02096` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `93623d57` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

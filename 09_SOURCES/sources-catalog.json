@@ -805,8 +805,8 @@
     "sourceUrl": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
     "sourceVersion": "hf-compvis-stable-diffusion-v1-4",
     "license": "Open-Source",
-    "contentHash": "55e9d161f68f74ec864b0b1999067fe7de7a9066e2d2fa5702dfee3cca526ff0",
-    "lastHarvestedAt": "2026-12-10T09:07:14.642Z",
+    "contentHash": "93069390cfa00641347eee4ff915298ccc9445c74072b715309b3ebedf55d88a",
+    "lastHarvestedAt": "2026-12-11T23:46:01.886Z",
     "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4"
   },
   "hf-meta-llama-meta-llama-3-8b": {
@@ -4703,10 +4703,10 @@
     "repository": "DylanVann/react-native-fast-image",
     "platform": "github",
     "sourceUrl": "https://github.com/DylanVann/react-native-fast-image",
-    "sourceVersion": "fae02096",
+    "sourceVersion": "93623d57",
     "license": "MIT",
-    "contentHash": "50e5ea4aabcdf630b57b68cb14990c6c3087885d885dea59e1b033ff75c76eb9",
-    "lastHarvestedAt": "2026-12-04T02:53:07.445Z",
+    "contentHash": "dfdb7a46931f8ca4a8b1adf444d6431ee3822f1bf62e5fa756831d0fa6455028",
+    "lastHarvestedAt": "2026-12-11T23:46:09.090Z",
     "learningId": "learn-github-dylanvann-react-native-fast-image"
   },
   "pulumi-pulumi": {

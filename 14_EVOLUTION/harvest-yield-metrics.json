@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T23:34:07.119Z",
-  "total_cycles_completed": 17197,
-  "total_learnings_persisted": 17197,
-  "total_rules_promoted": 14694,
+  "last_updated": "2026-12-11T23:46:09.097Z",
+  "total_cycles_completed": 17199,
+  "total_learnings_persisted": 17199,
+  "total_rules_promoted": 14695,
   "history": [
-    {
-      "timestamp": "2026-12-11T08:58:13.103Z",
-      "repository": "authzed/spicedb",
-      "learningId": "learn-github-authzed-spicedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T08:58:19.094Z",
-      "repository": "pixeltable/pixeltable",
-      "learningId": "learn-github-pixeltable-pixeltable",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T08:59:27.737Z",
       "repository": "canberkkkkkk/ema-lightning",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-11T23:34:07.119Z",
       "repository": "krakend/krakend-ce",
       "learningId": "learn-github-krakend-krakend-ce",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T23:46:01.892Z",
+      "repository": "CompVis/stable-diffusion-v1-4",
+      "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T23:46:09.097Z",
+      "repository": "DylanVann/react-native-fast-image",
+      "learningId": "learn-github-dylanvann-react-native-fast-image",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

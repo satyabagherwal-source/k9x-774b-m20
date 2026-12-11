@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T23:23:01.799Z",
+  "updated_at": "2026-12-11T23:46:14.745Z",
   "stats": {
-    "total_discovered": 17218,
-    "approved_pending_harvest": 16360,
+    "total_discovered": 17221,
+    "approved_pending_harvest": 16363,
     "harvested_count": 0,
     "rejected_count": 858,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16333,
+      "COMMUNITY_AND_EXPERT": 16336,
       "OFFICIAL_DOCUMENTATION": 513,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -372820,6 +372820,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
         "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-B52D2ED3033C": {
+      "id": "SRC-B52D2ED3033C",
+      "url": "https://starlight.astro.build/",
+      "title": "https://starlight.astro.build/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T23:46:14.472Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dylanvann-react-native-fast-image-learnings.md",
+        "fileName": "dylanvann-react-native-fast-image-learnings.md"
+      }
+    },
+    "SRC-898C9351679E": {
+      "id": "SRC-898C9351679E",
+      "url": "https://typedoc.org/",
+      "title": "https://typedoc.org/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T23:46:14.607Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dylanvann-react-native-fast-image-learnings.md",
+        "fileName": "dylanvann-react-native-fast-image-learnings.md"
+      }
+    },
+    "SRC-BDEDB5DBFBF3": {
+      "id": "SRC-BDEDB5DBFBF3",
+      "url": "https://github.com/DylanVann/react-native-fast-image/blob/main",
+      "title": "https://github.com/DylanVann/react-native-fast-image/blob/main",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T23:46:14.745Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dylanvann-react-native-fast-image-learnings.md",
+        "fileName": "dylanvann-react-native-fast-image-learnings.md"
       }
     }
   }

@@ -18253,3 +18253,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k` | `https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k` | `hf-timm-mo` | Multi-dimensional audit evidence | 2026-12-11T23:33:57.593Z |
 | `learn-github-margelo-react-native-mmkv` | `https://github.com/margelo/react-native-mmkv` | `da64d5ae` | Multi-dimensional audit evidence | 2026-12-11T23:34:04.032Z |
 | `learn-github-krakend-krakend-ce` | `https://github.com/krakend/krakend-ce` | `143c08f4` | Multi-dimensional audit evidence | 2026-12-11T23:34:07.113Z |
+| `learn-huggingface-compvis-stable-diffusion-v1-4` | `https://huggingface.co/CompVis/stable-diffusion-v1-4` | `hf-compvis` | Multi-dimensional audit evidence | 2026-12-11T23:46:01.886Z |
+| `learn-github-dylanvann-react-native-fast-image` | `https://github.com/DylanVann/react-native-fast-image` | `93623d57` | Multi-dimensional audit evidence | 2026-12-11T23:46:09.090Z |

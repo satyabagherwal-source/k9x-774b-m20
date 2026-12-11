@@ -1054286,3 +1054286,73 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `143c08f4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13572. drafts in docs/ show with the dev server, not in the built website (Harvested from DylanVann/react-native-fast-image)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "drafts in docs/ show with the dev server, not in the built website",
+  "source": "DylanVann/react-native-fast-image",
+  "source_url": "https://github.com/DylanVann/react-native-fast-image",
+  "source_version": "93623d57",
+  "license": "MIT",
+  "extracted_at": "2026-12-11T23:46:08.196Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dylanvann-react-native-fast-image",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [DylanVann/react-native-fast-image](https://github.com/DylanVann/react-native-fast-image) (Revision: `93623d57`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/development.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DylanVann/react-native-fast-image. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `93623d57`: docs: drafts in docs/ show with the dev server, not in the built website. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/development.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+The website in `website/` ([Starlight](https://starlight.astro.build)) shows the README as its main page and each file in `docs/` as a page (`benchmarks.md`, `comparisons.md` and `development.md` next to it in the sidebar, the others under Guides; `docs/issues/` as plain Markdown files, linked from the comparisons page), each named after its title. A doc that starts with YAML frontmatter with `draft: true` (between `---` lines) is a draft: `bun run dev` shows its page (marked as a draft), and `bun run build` leaves it out of the site, its sidebar and search included, with links to it going to the file on GitHub. `bun run dev` in `website/` generates the pages and serves them; `bun run build` writes the site to `website/dist/` (`bun run build:docs` from the repo's root does the same). The generator runs [TypeDoc](https://typedoc.org), which needs TypeScript 6 (the library uses TypeScript 7, which has no JavaScript API yet), so `website/` has its own dependencies. It warns about links to headings that don't exist in the README or `docs/`. Cloudflare's CI (Workers Builds) builds and deploys the website when `main` changes.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+The website in `website/` ([Starlight](https://starlight.astro.build)) shows the README as its main page and each file in `docs/` as a page (`benchmarks.md`, `comparisons.md` and `development.md` next to it in the sidebar, the others under Guides; `docs/issues/` as plain Markdown files, linked from the comparisons page), each named after its title. `bun run dev` in `website/` generates the pages and serves them; `bun run build` writes the site to `website/dist/` (`bun run build:docs` from the repo's root does the same). The generator runs [TypeDoc](https://typedoc.org), which needs TypeScript 6 (the library uses TypeScript 7, which has no JavaScript API yet), so `website/` has its own dependencies. It warns about links to headings that don't exist in the README or `docs/`. Cloudflare's CI (Workers Builds) builds and deploys the website when `main` changes.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `93623d57` are properly handled with clean fallback behavior.

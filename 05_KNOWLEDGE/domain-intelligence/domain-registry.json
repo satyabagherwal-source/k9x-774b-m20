@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T23:34:13.927Z",
+  "last_updated": "2026-12-11T23:46:17.192Z",
   "total_records": 3862,
   "domains": {
     "A": {
@@ -10595,8 +10595,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "96899b771d05939f5c9eb13dc1c7b2aace1c9b679da354b1359ff6b670ff3aa3",
-      "created_at": "2026-12-11T22:24:01.086Z"
+      "content_hash": "d0882776d7b85b6f0a06619abb887809155a5ab196ea0493cf5fe84fa5f63f57",
+      "created_at": "2026-12-11T23:46:17.192Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -33564,8 +33564,8 @@
       "title": "Research & Knowledge Intelligence: CompVis/stable-diffusion-v1-4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-compvis-stable-diffusion-v1-4-research-knowledge-intelligence-compvis-stable-.md",
       "repository": "CompVis/stable-diffusion-v1-4",
-      "content_hash": "5b0bb2653d1f7f581e27909ff5ceffdea47740398b3cf5cbb92ef992faf7b256",
-      "created_at": "2026-12-10T09:07:14.999Z"
+      "content_hash": "8240963374cb9e596d2bcee13c7f47dd4d27f52833d86060acc53ae493d11b43",
+      "created_at": "2026-12-11T23:46:02.214Z"
     },
     "domain_intelligence-content-information-intelligence-erkamyaman-rust-anything-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-erkamyaman-rust-anything-core-invariants",
@@ -33633,8 +33633,8 @@
       "title": "Research & Knowledge Intelligence: hf-compvis-stable-diffusion-v1-4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-compvis-stable-diffusion-v1-4-learnings-research-knowledge-intelligence-hf-co.md",
       "repository": "hf-compvis-stable-diffusion-v1-4-learnings",
-      "content_hash": "9ab047cbcaeca48be1f02b30067122b67b09bd717b2be839fa5f16cea0e06e10",
-      "created_at": "2026-12-10T09:07:28.621Z"
+      "content_hash": "68ac1c9ab848d2643b257119f6acfeddbe19f64197746e4804b30c8cb733848d",
+      "created_at": "2026-12-11T23:46:13.979Z"
     },
     "domain_intelligence-architecture-intelligence-agent-field-agentfield-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-field-agentfield-core-invariants",
@@ -57066,8 +57066,8 @@
       "title": "Technical Construction Intelligence: DylanVann/react-native-fast-image Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dylanvann-react-native-fast-image-technical-construction-intelligence-dylanvann-.md",
       "repository": "DylanVann/react-native-fast-image",
-      "content_hash": "5a5d38e5285ae7e06c215f1c05ba781254d9885b7d4cd5c8835dd6caf595104a",
-      "created_at": "2026-12-04T02:53:08.071Z"
+      "content_hash": "662959abb1703b9faa0a316d8477c5546b00e9f6539db1fe3a3d1e40d6594836",
+      "created_at": "2026-12-11T23:46:09.744Z"
     },
     "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-learnings-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-learnings-",
@@ -57075,8 +57075,8 @@
       "title": "Technical Construction Intelligence: dylanvann-react-native-fast-image-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dylanvann-react-native-fast-image-learnings-technical-construction-intelligence-.md",
       "repository": "dylanvann-react-native-fast-image-learnings",
-      "content_hash": "85beb7146020eae889ad50f980839a4b44bb6015390645100859f757de391336",
-      "created_at": "2026-12-04T02:53:20.261Z"
+      "content_hash": "1485e7a07571b4dd43841511c503015fdfc0a1252b89659d803f94ee64a2a2b6",
+      "created_at": "2026-12-11T23:46:15.459Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-qwen4-35b-a3b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-qwen4-35b-a3b-gguf-core-invariants",

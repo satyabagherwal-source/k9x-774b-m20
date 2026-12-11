@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T23:34:10.797Z",
-    "lastVerified": "2026-12-11T23:34:10.797Z",
+    "lastChecked": "2026-12-11T23:46:13.369Z",
+    "lastVerified": "2026-12-11T23:46:13.369Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -264,8 +264,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T23:00:00.533Z",
-    "lastVerified": "2026-12-11T23:00:00.533Z",
+    "lastChecked": "2026-12-11T23:46:13.363Z",
+    "lastVerified": "2026-12-11T23:46:13.363Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -2015,12 +2015,12 @@
     "lastVerified": "2026-12-11T18:00:39.815Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T18:00:46.569Z",
-    "lastVerified": "2026-12-11T18:00:46.569Z",
+    "lastChecked": "2026-12-11T23:46:08.404Z",
+    "lastVerified": "2026-12-11T23:46:08.404Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -2029,7 +2029,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2cd0d7bd"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -3579,5 +3580,60 @@
     "lastChecked": "2026-12-11T23:34:06.846Z",
     "revisionIdentifier": "ed807f49",
     "lastVerified": "2026-12-11T23:34:06.846Z"
+  },
+  "pimalaya-himalaya": {
+    "name": "himalaya",
+    "officialUrl": "https://github.com/pimalaya/himalaya",
+    "lastChecked": "2026-12-11T23:45:58.333Z",
+    "revisionIdentifier": "4a408ddc",
+    "lastVerified": "2026-12-11T23:45:58.333Z"
+  },
+  "hf-compvis-stable-diffusion-v1-4": {
+    "name": "CompVis/stable-diffusion-v1-4",
+    "officialUrl": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-11T23:46:00.982Z",
+    "lastVerified": "2026-12-11T23:46:00.982Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
+    "contentHash": "93069390cfa00641347eee4ff915298ccc9445c74072b715309b3ebedf55d88a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dylanvann-react-native-fast-image": {
+    "name": "DylanVann/react-native-fast-image",
+    "officialUrl": "https://github.com/DylanVann/react-native-fast-image",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-11T23:46:07.368Z",
+    "lastVerified": "2026-12-11T23:46:07.368Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dylanvann-react-native-fast-image",
+    "contentHash": "dfdb7a46931f8ca4a8b1adf444d6431ee3822f1bf62e5fa756831d0fa6455028",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apptainer-singularity": {
+    "name": "singularity",
+    "officialUrl": "https://github.com/apptainer/singularity",
+    "lastChecked": "2026-12-11T23:46:05.907Z",
+    "revisionIdentifier": "9dceb424",
+    "lastVerified": "2026-12-11T23:46:05.907Z"
+  },
+  "risingwavelabs-risingwave": {
+    "name": "risingwave",
+    "officialUrl": "https://github.com/risingwavelabs/risingwave",
+    "lastChecked": "2026-12-11T23:46:11.133Z",
+    "revisionIdentifier": "3d17a234",
+    "lastVerified": "2026-12-11T23:46:11.133Z"
   }
 }

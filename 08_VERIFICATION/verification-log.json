@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-T033",
-    "timestamp": "2026-12-10T01:03:47.631Z",
-    "repository": "beclab/Olares",
-    "learningId": "learn-github-beclab-olares",
-    "contentHash": "217ec6b76b8c869d1ae546d80c99e7edb1d749062fb18447cd3cb295c3d91853",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-5BJ7",
-    "timestamp": "2026-12-10T01:13:22.339Z",
-    "repository": "XingChen-AGI/Xing4.0-29B-A4B",
-    "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
-    "contentHash": "b2178da1a129709ea01715efcdd326d245bc14ec63d2fa8193e74831ff5bea52",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-J0IA",
     "timestamp": "2026-12-10T01:24:01.234Z",
     "repository": "SupersonicLabs/Julia-1",
@@ -7490,6 +7460,36 @@
     "repository": "krakend/krakend-ce",
     "learningId": "learn-github-krakend-krakend-ce",
     "contentHash": "5d106f12446f1bb57474ad7ac7136f0697642e8c52219b608ef17f4ce1edd7a1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-WPAW",
+    "timestamp": "2026-12-11T23:46:01.880Z",
+    "repository": "CompVis/stable-diffusion-v1-4",
+    "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
+    "contentHash": "93069390cfa00641347eee4ff915298ccc9445c74072b715309b3ebedf55d88a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-WUUZ",
+    "timestamp": "2026-12-11T23:46:09.083Z",
+    "repository": "DylanVann/react-native-fast-image",
+    "learningId": "learn-github-dylanvann-react-native-fast-image",
+    "contentHash": "dfdb7a46931f8ca4a8b1adf444d6431ee3822f1bf62e5fa756831d0fa6455028",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

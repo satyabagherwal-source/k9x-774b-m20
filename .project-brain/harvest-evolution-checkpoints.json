@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T23:34:14.204Z",
+  "last_updated": "2026-12-11T23:46:17.742Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-11T23:00:07.982Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-11T22:23:59.899Z",
+      "processed_at": "2026-12-11T23:46:16.058Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2243,7 +2243,7 @@
       "staged_for_review": 0
     },
     "hf-compvis-stable-diffusion-v1-4-learnings.md": {
-      "processed_at": "2026-12-10T09:07:28.220Z",
+      "processed_at": "2026-12-11T23:46:13.584Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4353,7 +4353,7 @@
       "staged_for_review": 0
     },
     "dylanvann-react-native-fast-image-learnings.md": {
-      "processed_at": "2026-12-04T02:53:19.551Z",
+      "processed_at": "2026-12-11T23:46:14.322Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4738,7 +4738,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9912,
+  "total_dossiers_evaluated": 9915,
   "total_canonical_promoted": 893,
-  "total_staged_for_review": 7356
+  "total_staged_for_review": 7358
 }
