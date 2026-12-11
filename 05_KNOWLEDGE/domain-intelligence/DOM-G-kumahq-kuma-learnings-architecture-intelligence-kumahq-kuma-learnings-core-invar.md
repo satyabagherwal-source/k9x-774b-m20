@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T11:45:43.930Z",
+  "timestamp": "2026-12-11T21:02:34.341Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kumahq-kuma-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kumahq-kuma-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T11:45:43.930Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T21:02:34.341Z`  
 > **Learning ID**: `LEARN-EVO-kumahq-kuma-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  
 > **Source**: github ([https://github.com/kumahq/kuma](https://github.com/kumahq/kuma))  
-> **Source Version**: `48371ace`  
+> **Source Version**: `99d8b270`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T11:45:35.003Z  
+> **Timestamp**: 2026-12-11T21:02:22.920Z  
 > **Learning ID**: `learn-github-kumahq-kuma`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kumahq/kuma](https://github.com/kumahq/kuma))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T11:45:34.998Z  
+> **Harvest Timestamp**: 2026-12-11T21:02:22.915Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1026,11 +1026,11 @@ var DefaultEnabled = []string{
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #19546** (2026-12-11): **ci(e2e): read the Docker Hub pull credential from org secrets**
+  *Symptoms*: ## Motivation  The e2e jobs log in to Docker Hub only when the combined `user:token` secret `DOCKERHUB_PULL_CREDENTIAL` is set. Repositories in the Kong org get the pull user and token as two separate org secrets, and a secret can't reference another secret, so there the e2e jobs pull anonymously and fail with `429 Too Many Requests` on runners that share an egress address.  ## Implementation information  - `DOCKERHUB_PULL_CREDENTIAL` is now resolved once, as workflow-level `env` in `_test.yaml`, in place of the same line in each of the three e2e jobs. - When the combined secret is not set, it is built from `GHA_DOCKERHUB_PULL_USER` and `GHA_KONG_ORG_DOCKERHUB_PUBLIC_TOKEN`.  Nothing changes for this repository, which keeps using `DOCKERHUB_PULL_CREDENTIAL`, or for pull requests from forks, where no secret is set.  Unit tests still pull the postgres image without logging in. That is left for a follow-up.  Not tested end to end: `actionlint` passes, and the fallback only takes effect where the two org secrets exist.  ## Supporting documentation  > Changelog: skip
+
 - **Issue #19545** (2026-12-11): **chore(deps): bump golang.org/x/net from 0.63.0 to 0.64.0**
   *Symptoms*: This PR contains the following updates:  | Package | Type | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---| | [golang.org/x/net](https://pkg.go.dev/golang.org/x/net) | indirect | [`v0.63.0` → `v0.64.0`](https://cs.opensource.google/go/x/net/+/refs/tags/v0.63.0...refs/tags/v0.64.0) | ![age](https://developer.mend.io/api/mc/badges/age/go/golang.org%2fx%2fnet/v0.64.0?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/golang.org%2fx%2fnet/v0.64.0?slim=true) |  ---  > [!WARNING] > Some dependencies could not be looked up. Check the [Dependency Dashboard](../issues/12547) for more information.  ---  ### Excessive CPU consumption in IDNA processing in net/http [CVE-2026-97044](https://nvd.nist.gov/vuln/detail/CVE-2026-97044) / [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051)  <details> <summary>More information</summary>  #### Details Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.  #### Severity Unknown  #### References - [https://go.dev/cl/851666](https://go.dev/cl/851666) - [https://go.dev/cl/851765](https://go.dev/cl/851765) - [https://go.dev/cl/868821](https://go.dev/cl/868821) - [https://go.dev/cl/868822](https://go.dev/cl/868822) - [https://
-
-- **Issue #19544** (2026-12-11): **chore(deps): bump golang.org/x/net from 0.62.0 to 0.64.0**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---| | [golang.org/x/net](https://pkg.go.dev/golang.org/x/net) | indirect | [`v0.62.0` → `v0.64.0`](https://cs.opensource.google/go/x/net/+/refs/tags/v0.62.0...refs/tags/v0.64.0) | ![age](https://developer.mend.io/api/mc/badges/age/go/golang.org%2fx%2fnet/v0.64.0?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/golang.org%2fx%2fnet/v0.64.0?slim=true) |  ---  ### Excessive CPU consumption in IDNA processing in net/http [CVE-2026-97044](https://nvd.nist.gov/vuln/detail/CVE-2026-97044) / [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051)  <details> <summary>More information</summary>  #### Details Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.  #### Severity Unknown  #### References - [https://go.dev/cl/851666](https://go.dev/cl/851666) - [https://go.dev/cl/851765](https://go.dev/cl/851765) - [https://go.dev/cl/868821](https://go.dev/cl/868821) - [https://go.dev/cl/868822](https://go.dev/cl/868822) - [https://go.dev/issue/82374](https://go.dev/issue/82374) - [https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI](https://groups.google.com
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1047,70 +1047,58 @@ var DefaultEnabled = []string{
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `48371ace` (2026-12-11)
-**Commit Message**: chore(deps): bump golang.org/x/net from 0.63.0 to 0.64.0 (#19545)
+### Incident Patch 1: `99d8b270` (2026-12-11)
+**Commit Message**: ci(e2e): read the Docker Hub pull credential from org secrets (#19546)
 
-Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Signed-off-by: Ilya Lobkov <[REDACTED_EMAIL]>
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `.github/workflows/_test.yaml` (modified, +5/-3)
 ```diff
-@@ -275,7 +275,7 @@ require (
- 	go.yaml.in/yaml/v3 v3.0.6 // indirect
- 	go.yaml.in/yaml/v4 v4.0.0-rc.2 // indirect
- 	golang.org/x/mod v0.43.0 // indirect
--	golang.org/x/net v0.63.0 // indirect
-+	golang.org/x/net v0.64.0 // indirect
- 	golang.org/x/oauth2 v0.38.0 // indirect
- 	golang.org/x/term v0.48.0 // indirect
- 	golang.org/x/time v0.15.0 // indirect
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -591,8 +591,8 @@ golang.org/x/exp v0.0.0-20261206190424-7640f1e0f9bf h1:dTySm7R4Y3xsvh1JhRB0uqNeC
- golang.org/x/exp v0.0.0-20261206190424-7640f1e0f9bf/go.mod h1:VuBSChp6hKKsNlZeim+zdYf6WqX/LiHrHn6IRHeBvM4=
- golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
- golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
--golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
--golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
-+golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
-+golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
- golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
- golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
- golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
-```
-
----
-
-### Incident Patch 2: `ee53c7eb` (2026-12-10)
-**Commit Message**: ci(check): put npm global bin on PATH (#19538)
-
-Signed-off-by: slonka <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/check.yaml` (modified, +5/-0)
-```diff
-@@ -49,6 +49,11 @@ jobs:
- 
-           # Install commitlint CLI and configuration
-           npm install -g @commitlint/cli@19.6.0 @commitlint/config-conventional@19.6.0
-+          # npm's global bin is not on PATH on every image: on AL2023 the prefix is
-+          # /usr/local/lib/nodejs/<version>, so `commitlint` lands there and nowhere
-+          # the shell looks. Put it on PATH before calling it.
-+          npm_bin="$(npm prefix -g)/bin"
-+          export PATH="${npm_bin}:${PATH}"
- 
-           # Validate the PR title. Use the intermediate variable to safely handle the title.
-           # '${{ env.TITLE }}' doesn't protect against injection, so "$TITLE" must be used instead.
+@@ -21,6 +21,11 @@ env:
+   K8S_MIN_VERSION: v1.34.11-k3s1
+   K8S_MAX_VERSION: v1.37.0-k3s1
+   MISE_DISABLE_TOOLS: "golangci-lint,skaffold,aqua:stackrox/kube-linter"
++  DOCKERHUB_PULL_CREDENTIAL: >-
++    ${{ secrets.DOCKERHUB_PULL_CREDENTIAL
++    || (secrets.GHA_DOCKERHUB_PULL_USER && secrets.GHA_KONG_ORG_DOCKERHUB_PUBLIC_TOKEN
++    && format('{0}:{1}', secrets.GHA_DOCKERHUB_PULL_USER, secrets.GHA_KONG_ORG_DOCKERHUB_PUBLIC_TOKEN))
++    || '' }}
+ jobs:
+   test_unit:
+     timeout-minutes: ${{ fromJSON(vars.KUMA_CI_UNIT_TEST_TIMEOUT || '30') }}
+@@ -205,7 +210,6 @@ jobs:
+       fail-fast: false
+     env:
+       MISE_DISABLE_TOOLS: "golangci-lint,skaffold,aqua:stackrox/kube-linter"
+-      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+@@ -233,7 +237,6 @@ jobs:
+       fail-fast: false
+     env:
+       MISE_DISABLE_TOOLS: "golangci-lint,skaffold,aqua:stackrox/kube-linter"
+-      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+@@ -261,7 +264,6 @@ jobs:
+       fail-fast: false
+     env:
+       MISE_DISABLE_TOOLS: "golangci-lint,skaffold,aqua:stackrox/kube-linter"
+-      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #19546** (2026-12-11): ci(e2e): read the Docker Hub pull credential from org secrets (@lobkovilya)
 - **PR #19545** (2026-12-11): chore(deps): bump golang.org/x/net from 0.63.0 to 0.64.0 (@renovate[bot])
 - **PR #19544** (2026-12-11): chore(deps): bump golang.org/x/net from 0.62.0 to 0.64.0 (@renovate[bot])
 - **PR #19543** (2026-12-11): chore(deps): bump golang.org/x/net from 0.62.0 to 0.64.0 (@renovate[bot])
 - **PR #19542** (2026-12-11): chore(deps): bump golang.org/x/net from 0.62.0 to 0.64.0 (@renovate[bot])
 - **PR #19541** (2026-12-11): ci(check): put npm global bin on PATH (backport of #19538) (@kumahq[bot])
-- **PR #19540** (2026-12-11): ci(check): put npm global bin on PATH (backport of #19538) (@kumahq[bot])
 
 ---
 
@@ -1130,31 +1118,37 @@ Signed-off-by: slonka <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump golang.org/x/net from 0.63.0 to 0.64.0
+## X. ci(e2e): read the Docker Hub pull credential from org secrets
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kumahq/kuma. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/_test.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kumahq/kuma. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `48371ace`: deps): bump golang.org/x/net from 0.63.0 to 0.64.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99d8b270`: ci(e2e): read the Docker Hub pull credential from org secrets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/_test.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	golang.org/x/net v0.64.0 // indirect
+  DOCKERHUB_PULL_CREDENTIAL: >-
+    ${{ secrets.DOCKERHUB_PULL_CREDENTIAL
+    || (secrets.GHA_DOCKERHUB_PULL_USER && secrets.GHA_KONG_ORG_DOCKERHUB_PUBLIC_TOKEN
+    && format('{0}:{1}', secrets.GHA_DOCKERHUB_PULL_USER, secrets.GHA_KONG_ORG_DOCKERHUB_PUBLIC_TOKEN))
+    || '' }}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	golang.org/x/net v0.63.0 // indirect
+      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
+      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
+      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `48371ace` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99d8b270` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

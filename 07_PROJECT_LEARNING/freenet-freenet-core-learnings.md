@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `92d07b46`  
+> **Source Version**: `9fcc3731`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T15:27:03.597Z  
+> **Timestamp**: 2026-12-11T21:02:25.898Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T15:27:03.591Z  
+> **Harvest Timestamp**: 2026-12-11T21:02:25.889Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3141 stars
+- **Stars / Engagement**: 3140 stars
 
 ---
 
@@ -1738,14 +1738,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6815** (2026-12-11): **feat(telemetry): report join-failure reasons and gateway-transient-only state**
-  *Symptoms*: ## Problem About 1% of peers reach the gateways only through transient connections and never get a ring connection (#6813). Telemetry cannot show how many peers are in that state, or whether their CONNECTs are being rejected.  ## Approach Three additive `Option<u64>` fields on the existing `router_snapshot` event (serde defaults, no new event type):  - `connect_rejected_received_total`: explicit CONNECT `Rejected` messages this node received for its own CONNECT attempts. Per attempt, counted since process start (resets on restart), and includes maintenance CONNECTs while healthy, not only joins. The message carries no reject reason, so this is one bucket. - `connect_rejected_while_isolated_total`: the subset received while the node had zero ring connections, decided at the receive site in `operations/connect/op_ctx_task.rs`. - `transient_gateway_connections`: gauge of transient connections to configured gateways (addresses compared in IPv4-mapped-normalised form). With `ring_connections == 0` it identifies a peer connected to gateways only through transients; the collector can follow how long from consecutive snapshots.  Already reported elsewhere, so not duplicated: outbound hole-punch failures (deadline and send error) are `nat_fail_*` on `transport_snapshot`; native setup timeout is `native_setup_outcome`; accepted-but-never-promoted is `bootstrap_transient_expired`.  Counts and gauges only; no addresses or ids. Existing fields are unchanged.  ## Testing - `transient_gatew
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: One INFO finding, no warnings  **Rules checked:** git-workflow.md, code-style.md, testing.md, operations.md, ring.md **Files reviewed:** 7  The PR is a `feat(telemetry)` change, so the regression-test requirement for `fix:` PRs doesn't apply. The new code adds no `.unwrap()` outside tests, no spawns, no retry loops, no `biased;` selects and no network sends. The commit subjects are conventional. I couldn't check the PR description sections because only the title and commit list were provided.  Checks against the rules: - **Telemetry mirroring:** `ring.md` says `telemetry.rs` is hand-mirrored and that a new `RouterSnapshotInfo` field is invisible to the collector unless it is added there. The PR adds all three fields to `event_kind_to_json`. It also adds a pin test, `router_snapshot_json_includes_join_failure_fields`. - **Constructor coverage:** `Router::snapshot()` is the only place that builds the struct literally, and the diff updates it. 
-  > ## ⚠️ Extended Benchmark Regressions Detected  Some extended benchmarks show performance regressions.  **Note**: Extended benchmarks include high-latency and packet-loss scenarios which have higher variance than standard CI benchmarks.  [View full results](https://github.com/freenet/freenet-core/actions/runs/48772437771)  [View full benchmark summary](https://github.com/freenet/freenet-core/actions/runs/48772437771)
+- **Issue #6817** (2026-12-11): **fix(subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass**
+  *Symptoms*: ## Problem  #6807 (for #6782) starts suppressing a key after ONE conclusive NotFound, for 24-36 s, then doubles. Normal app retry ladders now hit the cached NotFound (app-impact review of #6807):  - River invite accept sends up to 7 GETs in 180 s, waiting 3, 6, 12 and 20 s after each miss. GETs 2-4 were suppressed, so joining a room just created on another node was 20-40 s slower and could give up after 2 real searches. - riverctl's re-key anti-rollback issues an immediate duplicate GET of the same key after a miss. That duplicate was suppressed, so the probe could adopt an older generation and strand messages.  Third-party apps will have the same patterns, so this is fixed in core.  ## Approach  A key is suppressed only once it has armed:  1. **Arming.** 3 conclusive NotFound records for the key, all inside a 120 s span (`ARMING_RECORDS`, `ARMING_SPAN`). The span slides: three records spread over more than 120 s never arm. Records 1 and 2 suppress nothing. A success or clear resets the count. 2. **Windows after arming.** First window `ARMED_BASE_WINDOW` = 10 s (+-20% jitter), doubling on each later conclusive record after the previous window ended, capped at `MAX_WINDOW` = 240 s (unchanged). `BASE_WINDOW` is removed. 3. **The 120 s span applies to arming only.** Once armed, the existing escalation and `FORGET_AFTER` (480 s) rule apply unchanged, so the 120 s rule cannot disarm a key between 240 s windows. 4. Unchanged: the `AbsenceEvidence` conclusive rule, clears on local c
 
-- **Issue #6812** (2026-12-11): **fix(contract-store): load the contract and delegate index past a corrupted row**
-  *Symptoms*: ## Problem  A corrupted row in the contract or delegate index (a key or value of the wrong length) made the whole index load fail. Nothing in the network can write such a row: the only writers take typed 32-byte ids and hashes, so it comes from local storage corruption. When it happened:  - `load_all_contract_index` returned an error, so startup left the in-memory contract index empty. Every contract on the node then failed to resolve its code until restart, and the same thing happened again on the next restart. - Every `remove_contract` failed its reference scan, so no code blob was ever reclaimed. - `load_all_delegate_index` failed on a value of the wrong length. Delegates without a `.reg` file then dropped out of the in-memory index, and the secret snapshot sweep lost its registered-delegate set.  ## Approach  **Startup.** Both loaders skip and report corrupted rows instead of failing. Startup loads every valid row, keeps the corrupted rows in ReDb (nothing is deleted), and logs one warning with the count. For up to 16 rows the warning gives the key in hex and the value length.  **Delegate rows.** A kept delegate row with a 64-byte key still reads as unknown to a registration check, so boot restore keeps that delegate's persisted subscriptions.  **`remove_contract` reference scan.** - A corrupted row whose value is still a 32-byte code hash (only its key is bad) counts as a reference to that hash. No code path can overwrite or remove such a row, so treating it as unknown w
+- **Issue #6816** (2026-12-11): **fix: bound contract parameter size and count parameters in disk accounting**
+  *Symptoms*: ## Problem  Contract parameters had no size limit, and no disk or hosting budget counted them. A contract's state is bounded and charged to the hosting `DiskBytes` axis, but its parameters, stored alongside it and fixed for the life of the contract id, were neither.  ## Approach  **Bound.** - `MAX_PARAMETERS_SIZE` is 256 KiB, inclusive. The largest parameters measured on three production nodes were 15,132 bytes, and known apps use under about 600. River's room parameters are one verifying key. - It applies only to contracts new to this node, at every ingress:   - the client API   - peer PUT ingress: full, code-hash, and streaming   - `put_contract`   - executor upsert and verify-and-store, which also cover GET-reply caching   - `StateStore::store` - Parameters already stored are never rejected, so legacy contracts keep loading, updating and being re-PUT. - Ingress exempts a contract this node already stores (hosted, or with its parameters still recorded by the disk tracker) only when the contract key derives from the container's own code and parameters. - A refused PUT is reported to the client or upstream peer with a request error, and does not take a streaming-PUT permit.  **Accounting.** - Parameters are charged in the disk tracker: admission, aggregate, released with the state. - They are also charged in the hosting cache's per-contract size, so the unified hosting decision's hard `DiskBytes` axis sees them. - Both the ReDb and SQLite restores charge them, and so do `ensu
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1762,1254 +1759,852 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `92d07b46` (2026-12-11)
-**Commit Message**: fix(subscribe): back off client SUBSCRIBE/GET for a key the network just reported NotFound (#6807)
+### Incident Patch 1: `9fcc3731` (2026-12-11)
+**Commit Message**: fix(subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass (#6817)
 
-**File**: `crates/core/src/operations.rs` (modified, +1/-0)
+**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +225/-22)
 ```diff
-@@ -20,6 +20,7 @@ pub(crate) mod connect;
- #[cfg(any(test, feature = "testing"))]
- pub(crate) mod findability_probe;
- pub(crate) mod get;
-+pub(crate) mod not_found_backoff;
- pub(crate) mod op_ctx;
- pub(crate) mod orphan_streams;
- pub(crate) mod put;
-```
-
-**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +558/-0)
-```diff
-@@ -507,6 +507,27 @@ async fn drive_client_get_inner(
-     // GET that outlives the start-time map's retention still reports its
-     // real duration (a 23 min GET reported 0).
-     let _tx_start_pin = op_manager.ring.pin_tx_start(client_tx);
-+    // #6782: the network reported this key NotFound within the backoff
-+    // window. The client gets the same response an exhausted search gives,
-+    // without sending anything. No terminal telemetry event or op-stats
-+    // result is emitted: the request never left the node, and the router
-+    // snapshot counts it (`not_found_backoff_suppressed_total`).
-+    if let Some(remaining) = crate::operations::not_found_backoff::suppress_if_recently_not_found(
-+        op_manager,
-+        instance_id,
-+    )
-+    .await
-+    {
-+        tracing::info!(
-+            tx = %client_tx,
-+            %instance_id,
-+            remaining_secs = remaining.as_secs(),
-+            "GET client: key reported NotFound recently; returning NotFound without searching"
-+        );
-+        return Ok(DriverOutcome::Publish(Ok(HostResponse::ContractResponse(
-+            freenet_stdlib::client_api::ContractResponse::NotFound { instance_id },
-+        ))));
-+    }
-     let htl = op_manager.ring.max_hops_to_live;
+@@ -26264,7 +26264,7 @@ async fn fetch_remote_code_once_with_deadline(
+ mod not_found_backoff_driver_tests {
+     use super::*;
+     use crate::message::MessageStats;
+-    use crate::operations::not_found_backoff::BASE_WINDOW;
++    use crate::operations::not_found_backoff::{ARMED_BASE_WINDOW, ARMING_RECORDS, ARMING_SPAN};
+     use crate::operations::route_attempt::driver_test_support::{
+         Answer, Step, op_manager_with_peers_and_store, serve_attempts,
+     };
+@@ -26389,14 +26389,36 @@ mod not_found_backoff_driver_tests {
+             .remaining(id, tokio::time::Instant::now())
+     }
  
-     // Pre-select initial target for the driver's retry state. Actual
-@@ -570,6 +591,7 @@ async fn drive_client_get_inner(
-         request_sent_at: None,
-         response_received_at: None,
-         saw_not_found: false,
-+        absence: Default::default(),
-         requests_sent: 0,
-         exhaustion_reason: None,
-         recorder: RouteAttemptRecorder::new(
-@@ -896,6 +918,12 @@ async fn drive_client_get_inner(
-                 .await;
-             }
- 
-+            // The contract exists: end any NotFound backoff for it (#6782)
-+            // before the subscribe hand-off below asks for it.
-+            if matches!(outcome, GetTerminalOutcome::Success) {
-+                op_manager.ring.not_found_backoff().clear(&instance_id);
++    /// Run `ARMING_RECORDS` client GETs one second apart. Each must walk the
++    /// network (nothing is suppressed before the key arms); the last one
++    /// arms it.
++    async fn arm_with_gets(
++        op_manager: &Arc<OpManager>,
++        served: &AtomicUsize,
++        instance_id: ContractInstanceId,
++    ) {
++        for i in 0..ARMING_RECORDS {
++            if i > 0 {
++                tokio::time::advance(Duration::from_secs(1)).await;
 +            }
-+
-             // Explicit-subscribe hand-off. Mirrors PUT 3a's
-             // `maybe_subscribe_child` — subscribe is never handled in
-             // the terminal-result construction to avoid double-subscribe
-@@ -968,6 +996,11 @@ async fn drive_client_get_inner(
-             // (only a `tracing::info!` fired before). `not_found` vs
-             // `timeout_exhausted` is distinguished by whether any reachable
-             // peer answered NotFound (`driver.saw_not_found`).
-+            crate::operations::not_found_backoff::record_if_conclusive(
-+                op_manager,
-+                instance_id,
-+                &driver.absence,
++            let before = served.load(Ordering::SeqCst);
++            assert!(is_not_found(&client_get(op_manager, instance_id).await));
++            assert!(
++                served.load(Ordering::SeqCst) > before,
++                "GET {} reached the network",
++                i + 1
 +            );
-             emit_get_terminal_event(
-                 op_manager,
-                 client_tx,
-@@ -1206,6 +1239,10 @@ struct GetRetryDriver<'a> {
-     /// the `RetryLoopOutcome::Exhausted` string does not carry that
-     /// structural distinction.
-     saw_not_found: bool,
-+    /// Whether every attempt was answered by a NotFound for this key (#6782).
-+    /// Stricter than `saw_not_found`, which one NotFound among timeouts or a
-+    /// wrong-key reply also sets: only this decides the not-found backoff.
-+    absence: crate::operations::not_found_backoff::AbsenceEvidence,
-     /// Count of GET requests actually SENT for this client op, incremented
-     /// once per `build_request`. This is the `attempts` reported by the
-     /// terminal-telemetry event — NOT `retries`, which `advance_to_next_peer`
-@@ -1707,6 +1744,14 @@ impl RetryDriver for GetRetryDriver<'_> {
- 
-     fn on_not_found_hop(&mut self, hop: Option<&PeerKeyLocation>) {
-         self.first_hops.mark_not_found();
-+        // Absence evidence counts only a NotFound from a peer this attempt was
-+        // forwarded to. With no hop recorded, the loopback relay answered
-+        // without asking the network (an isolated node), which says nothing
-+        // about whether the contract exists. `last_reply_wrong_key` is still
-+        // set here: `retry_failure_label` takes it after this call.
-+        if hop.is_some() && !self.last_reply_wrong_key {
-+            self.absence.not_found_reply();
 +        }
-         if let Some(addr) = hop.and_then(|h| h.socket_addr()) {
-             if !self.not_found_hops.contains(&addr) {
-                 self.not_found_hops.push(addr);
-@@ -1760,6 +1805,12 @@ impl RetryDriver for GetRetryDriver<'_> {
++        assert!(remaining(op_manager, &instance_id).is_some(), "armed");
++    }
++
+     #[tokio::test(flavor = "current_thread", start_paused = true)]
+     async fn repeated_client_gets_for_a_missing_key_are_answered_locally() {
+         let (op_manager, rx, peers, _guards, _store) =
+             op_manager_with_peers_and_store("nf-backoff-get", 4).await;
+         let instance_id = ContractInstanceId::new([0x71u8; 32]);
+         let served = serve(&op_manager, rx, peers, instance_id, |_| Net::NotFound);
+-        let first = client_get(&op_manager, instance_id).await;
+-        assert!(is_not_found(&first));
++        arm_with_gets(&op_manager, &served, instance_id).await;
+         let walked = served.load(Ordering::SeqCst);
+         assert!(walked >= 1);
+         let second = client_get(&op_manager, instance_id).await;
+@@ -26466,15 +26488,21 @@ mod not_found_backoff_driver_tests {
+         let instance_id = ContractInstanceId::new([0x72u8; 32]);
+         let served = serve(&op_manager, rx, peers, instance_id, |_| Net::NotFound);
  
-     fn on_attempt_hop(&mut self, hop: Option<&PeerKeyLocation>) {
-         self.first_hops.record_attempt(hop);
-+        // Every attempt counts as sent, whether or not a hop was recorded: a
-+        // timeout can fire before the loopback relay records its hop (#5657),
-+        // and that attempt must still keep the search inconclusive. Only a
-+        // NotFound needs a recorded hop to count (`on_not_found_hop`), so a
-+        // NotFound the node answered itself leaves the search inconclusive.
-+        self.absence.attempt_sent();
-         if let Some(addr) = hop.and_then(|h| h.socket_a
+-        let outcome = delegate_get(
+-            &op_manager,
+-            instance_id,
+-            crate::ring::DemandOrigin::DelegateGet,
+-        )
+-        .await;
+-        assert!(matches!(outcome, SubOpGetOutcome::NotFound(_)));
++        // The first two delegate GETs and the third, which arms the key,
++        // all walk.
++        for _ in 0..ARMING_RECORDS {
++            let before = served.load(Ordering::SeqCst);
++            let outcome = delegate_get(
++                &op_manager,
++                instance_id,
++                crate::ring::DemandOrigin::DelegateGet,
++            )
++            .await;
++            assert!(matches!(outcome, SubOpGetOutcome::NotFound(_)));
++            assert!(served.load(Ordering::SeqCst) > before, "walked");
++            tokio::time::advance(Duration::from_secs(1)).await;
++        }
+         let walked = served.load(Ordering::SeqCst);
+-        assert!(walked >= 1);
+ 
+         // SUBSCRIBE attempts are never answered by this event loop, so a
+         // subscribe that went to the network would run for minutes.
+@@ -26490,8 +26518,8 @@ mod not_found_backoff_driver_tests {
+         .expect("answered locally, at once");
+         assert!(subscribe.is_err());
+ 
+-        // The next cycle, still inside the first window (at least 24 s).
+-        tokio::time::advance(Duration::from_secs(10)).await;
++        // The next cycle, still inside the first window (at least 8 s).
++        tokio::time::advance(Duration::from_secs(2)).await;
+         let outcome = delegate_get(
+             &op_manager,
+             instance_id,
+@@ -26511,10 +26539,12 @@ mod not_found_backoff_driver_tests {
+             op_manager_with_peers_and_store("nf-backoff-sub-then-get", 4).await;
+         let instance_id = ContractInstanceId::new([0x76u8; 32]);
+         let served = serve(&op_manager, rx, peers, instance_id, |_| Net::NotFound);
+-        op_manager
+-            .ring
+-            .not_found_backoff()
+-            .record_not_found(instance_id, tokio::time::Instant::now());
++        for _ in 0..ARMING_RECORDS {
++            op_manager
++                .ring
++                .not_found_backoff()
++                .record_not_found(instance_id, tokio::time::Instant::now());
++        }
+         assert!(is_not_found(&client_get(&op_manager, instance_id).await));
+         assert_eq!(served.load(Ordering::SeqCst), 0);
+     }
+@@ -26535,8 +26565,10 @@ mod not_found_backoff_driver_tests {
+             let served = serve(&op_manager, rx, peers, instance_id, |_| Net::Found);
+             let backoff = op_manager.ring.not_found
 ```
 
-**File**: `crates/core/src/operations/not_found_backoff.rs` (added, +833/-0)
+**File**: `crates/core/src/operations/not_found_backoff.rs` (modified, +402/-104)
 ```diff
-@@ -0,0 +1,833 @@
-+//! Originator-side backoff for SUBSCRIBE and GET of a contract the network
-+//! has just reported NotFound (#6782).
+@@ -13,32 +13,46 @@
+ //! # What this does
+ //!
+ //! After an originator GET or SUBSCRIBE for key K ends with conclusive
+-//! evidence of absence, K is remembered for a window. Conclusive means every
++//! evidence of absence, K is counted. Conclusive means every
+ //! attempt the search sent was answered by a genuine NotFound for K
+ //! ([`AbsenceEvidence`]): a search in which any attempt timed out, failed to
+ //! send, lost its peer, or got a reply for another key records nothing,
+ //! whatever the other attempts said. Only attempts this node actually
+ //! forwarded to a remote peer count: a NotFound the node produced itself
+ //! because it had no peer to ask (an isolated node) is not evidence. GET and
+-//! SUBSCRIBE apply the same rule. A later request for K from THIS node's
++//! SUBSCRIBE apply the same rule.
 +//!
-+//! # Problem
-+//!
-+//! A local app (on 2026-12-10, through a delegate) asked for a contract that
-+//! was never PUT, about once a minute, for hours. Each request cost one GET
-+//! (4 attempts) and one SUBSCRIBE (about 23 attempts), and every attempt
-+//! walked the full HTL before answering NotFound. One client produced about
-+//! 30k `subscribe_request` events an hour across 235 peers. Nothing at the
-+//! originating node remembered the previous NotFound.
-+//!
-+//! # What this does
-+//!
-+//! After an originator GET or SUBSCRIBE for key K ends with conclusive
-+//! evidence of absence, K is remembered for a window. Conclusive means every
-+//! attempt the search sent was answered by a genuine NotFound for K
-+//! ([`AbsenceEvidence`]): a search in which any attempt timed out, failed to
-+//! send, lost its peer, or got a reply for another key records nothing,
-+//! whatever the other attempts said. Only attempts this node actually
-+//! forwarded to a remote peer count: a NotFound the node produced itself
-+//! because it had no peer to ask (an isolated node) is not evidence. GET and
-+//! SUBSCRIBE apply the same rule. A later request for K from THIS node's
-+//! clients or delegates within the window is answered NotFound locally,
-+//! without sending anything. The window doubles on each NotFound recorded
-+//! after the previous window ended, while the key is remembered
-+//! ([`BASE_WINDOW`] up to [`MAX_WINDOW`]), with jitter, and the strike count
-+//! starts over once the key has gone [`FORGET_AFTER`] without a NotFound. A
-+//! NotFound recorded while the window is still running (a search that
-+//! started before the window did) leaves the window as it is.
-+//!
-+//! Concurrent SUBSCRIBEs for one key from this node are coalesced: one walks
-+//! the network, the others wait for it to end (at most [`FOLLOWER_WAIT_MAX`])
-+//! and then re-check ([`SubscribeFlights`]). Without that, N requests issued
-+//! together all walk before the first NotFound is recorded. A waiter that
-+//! finds nothing recorded walks itself, in parallel with the other waiters;
-+//! it does not queue behind them. So when the leader's search was
-+//! inconclusive, there is no coalescing for that round, by design: the
-+//! leader learned nothing that would let the waiters skip their own search,
-+//! and the backoff, not the coalescing, is what bounds repeated requests. A
-+//! contract held locally is never coalesced.
-+//!
-+//! # What it does not do
-+//!
-+//! It never answers for another node. Relays are untouched, so a contract
-+//! PUT anywhere is findable network-wide as soon as it is stored (hosting
-+//! invariant 5); only this node's own repeat requests wait. It never
-+//! suppresses a request for a contract held locally: the gate checks the
-+//! local store first and clears the entry if a copy is there, so anything
-+//! that brings the contract to this node (a local PUT, a GET, an UPDATE
-+//! fetch, a subscription) ends the backoff immediately. A PUT of K
-+//! elsewhere is seen by this node's next request after the window ends, so
-+//! the longest this node can keep answering NotFound for a contract that now
-+//! exists is [`MAX_WINDOW`].
-+//!
-+//! Renewals and directed subscribes are not gated and do not record: both
-+//! are sent by a node that already knows the contract exists.
-+//!
-+//! A SUBSCRIBE on a node with no peers to ask ends (`NoHostingPeers`) before
-+//! it searches. That exit is deliberately not counted as an inconclusive
-+//! search: no search ran, so there is nothing to count.
-+//!
-+//! # Limits that come with it
-+//!
-+//! - A relay also answers NotFound when it refuses a request for overload or
-+//!   admission, and the wire does not say which. Requiring EVERY attempt to
-+//!   be a NotFound (up to four for a GET, several for a SUBSCRIBE) makes a
-+//!   record from overload alone unlikely, but not impossible.
-+//! - A NotFound caused by a PUT still in flight on another node counts as
-+//!   absence. The first window is [`BASE_WINDOW`] with jitter, 24 to 36 s, so
-+//!   an app that asks for a contract a moment before another node finishes
-+//!   PUTting it may wait that long. A PUT from this node clears the entry.
-+//! - The cache is per node, not per client: one local app's NotFound backs
-+//!   off every local app asking for the same key.
-+//! - A request answered locally emits no GET/SUBSCRIBE terminal telemetry
-+//!   event and no `record_op_result`: it never left the node, and counting it
-+//!   as a network outcome would skew the success and not-found rates. It is
-+//!   counted instead in the router snapshot's
-+//!   `not_found_backoff_suppressed_total`. Fleet not-found counts drop by
-+//!   the requests this suppresses.
-+//! - The rule that every attempt must be a NotFound can miss a repeating
-+//!   request for a missing key, for example when one attempt per search
-+//!   times
++//! A key is suppressed only once it has ARMED: [`ARMING_RECORDS`] (3)
++//! conclusive records for it, all inside [`ARMING_SPAN`] (120 s), with no
++//! success or clear between them. The first two records suppress nothing, so
++//! an app's own retry ladder (River's invite accept waits 3, 6, 12 and 20 s
++//! between GETs of a room another node may still be publishing; riverctl
++//! repeats a GET at once to guard against an older generation) reaches the
++//! network every time. Once armed, a later request for K from THIS node's
+ //! clients or delegates within the window is answered NotFound locally,
+-//! without sending anything. The window doubles on each NotFound recorded
+-//! after the previous window ended, while the key is remembered
+-//! ([`BASE_WINDOW`] up to [`MAX_WINDOW`]), with jitter, and the strike count
+-//! starts over once the key has gone [`FORGET_AFTER`] without a NotFound. A
+-//! NotFound recorded while the window is still running (a search that
+-//! started before the window did) leaves the window as it is.
++//! without sending anything. The first window is [`ARMED_BASE_WINDOW`] (10 s),
++//! and the window doubles on each NotFound recorded after the previous window
++//! ended ([`MAX_WINDOW`] at most), with jitter. The 120 s span applies to
++//! arming only: an armed key stays armed, and the strike count starts over
++//! only once the key has gone [`FORGET_AFTER`] without a NotFound. A NotFound
++//! recorded while the window is still running (a search that started before
++//! the window did) leaves the window as it is.
+ //!
+ //! Concurrent SUBSCRIBEs for one key from this node are coalesced: one walks
+ //! the network, the others wait for it to end (at most [`FOLLOWER_WAIT_MAX`])
+ //! and then re-check ([`SubscribeFlights`]). Without that, N requests issued
+-//! together all walk before the first NotFound is recorded. A waiter that
+-//! finds nothing recorded walks itself, in parallel with the other waiters;
+-//! it does not queue behind them. So when the leader's search was
+-//! inconclusive, there is no coalescing for that round, by design: the
+-//! leader learned nothing that would let the waiters skip their own search,
+-//! and the backoff, not the coalescing, is what bounds repeated requests. A
+-//! contract held locally is never coalesced.
++//! together all walk before the first NotFound is recorded. A waiter re-checks
++//! in two steps: if the key is armed, the window answers it; if the leader
++//! recorded a conclusive NotFound after the waiter joined (any conclusive
++//! record for the key made after it joined counts, not only its leader's),
++//! the waiter shares that answer even though the key has not armed ([`answer_follower_from_leader`]:
++//! counted as suppressed, no strike), so N concurrent requests cost one walk
++//! on a fresh key too. A waiter that finds neither walks itself, in parallel
++//! with the other waiters; it does not queue behind them. So when the
++//! leader's search was inconclusive, there is no coalescing for that round,
++//! by design: the leader learned nothing that would let the waiters skip
++//! their own search, and the backoff, not the coalescing, is what bounds
++//! repeated requests. A contract held locally is never coalesced.
+ //!
+ //! # What it does not do
+ //!
+@@ -67,9 +81,25 @@
+ //!   be a NotFound (up to four for a GET, several for a SUBSCRIBE) makes a
+ //!   record from overload alone unlikely, but not impossible.
+ //! - A NotFound caused by a PUT still in flight on another node counts as
+-//!   absence. The first window is [`BASE_WINDOW`] with jitter, 24 to 36 s, so
+-//!   an app that asks for a contract a moment before another node finishes
+-//!   PUTting it may wait that long. A PUT from this node clears the entry.
++//!   absence. Three such misses inside two minutes arm the key, and its first
++//!   window is [`ARMED_BASE_WINDOW`] with jitter, 8 to 12 s (12 s at worst),
++//!   so an app that asks for a contract a moment before another node
++//!   finishes PUTting it waits at most that long after the third miss (and
++//!   not at all for the first two). A PUT from this node clears the entry.
++//! - Records count per key, not per 
 ```
 
-**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +8/-0)
+**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +313/-29)
 ```diff
-@@ -78,6 +78,14 @@ pub(crate) async fn start_client_put(
-     // fails or silently succeeds. Mirrors the receive-side drop in
-     // node.rs added by PR #4299.
-     crate::operations::reject_if_contract_banned(&op_manager, contract.key().id())?;
-+    // A local PUT of the key ends any NotFound backoff for it (#6782): this
-+    // node's clients may ask for it again at once. This runs before the PUT
-+    // is known to succeed; if it then fails, the next request searches once
-+    // more and a conclusive NotFound records the key again.
+@@ -1276,8 +1276,8 @@ async fn originator_gate(
+     instance_id: ContractInstanceId,
+ ) -> Result<Option<crate::operations::not_found_backoff::FlightLease<'_>>, Duration> {
+     use crate::operations::not_found_backoff::{
+-        FOLLOWER_WAIT_MAX, Flight, LocalPresence, local_presence, suppress_if_recently_not_found,
+-        wait_for_leader,
++        FOLLOWER_WAIT_MAX, Flight, LocalPresence, answer_follower_from_leader, local_presence,
++        suppress_if_recently_not_found, wait_for_leader,
+     };
+     if let Some(remaining) = suppress_if_recently_not_found(op_manager, instance_id).await {
+         return Err(remaining);
+@@ -1295,11 +1295,19 @@ async fn originator_gate(
+             Ok(Some(lease))
+         }
+         Flight::Follower(rx) => {
++            // Taken before any store query: a record that lands during one
++            // is still ours to share.
++            let mark = op_manager.ring.not_found_backoff().mark();
+             if local_presence(op_manager, instance_id).await == LocalPresence::Held {
+                 return Ok(None);
+             }
+             wait_for_leader(rx, FOLLOWER_WAIT_MAX).await;
+-            match suppress_if_recently_not_found(op_manager, instance_id).await {
++            if let Some(remaining) = suppress_if_recently_not_found(op_manager, instance_id).await {
++                return Err(remaining);
++            }
++            // The leader may have recorded without arming the key: share its
++            // answer rather than walk (see `answer_follower_from_leader`).
++            match answer_follower_from_leader(op_manager, instance_id, mark).await {
+                 Some(remaining) => Err(remaining),
+                 None => Ok(None),
+             }
+@@ -9502,7 +9510,7 @@ mod not_found_backoff_driver_tests {
+     use super::*;
+     use crate::message::MessageStats;
+     use crate::operations::not_found_backoff::{
+-        BASE_WINDOW, FOLLOWER_WAIT_MAX, Flight, MAX_WINDOW, NotFoundBackoff,
++        ARMED_BASE_WINDOW, ARMING_RECORDS, FOLLOWER_WAIT_MAX, Flight, MAX_WINDOW, NotFoundBackoff,
+     };
+     use crate::operations::route_attempt::driver_test_support::{
+         Answer, Step, op_manager_with_peers_and_store, overload_client_lane, serve_attempts,
+@@ -9622,6 +9630,44 @@ mod not_found_backoff_driver_tests {
+             .remaining(id, tokio::time::Instant::now())
+     }
+ 
++    /// Arm `instance_id` with real searches: `ARMING_RECORDS` client
++    /// SUBSCRIBEs one second apart, each of which must reach the network
++    /// (nothing is suppressed before the key arms).
++    async fn arm_with_searches(
++        op_manager: &Arc<OpManager>,
++        requests: &AtomicUsize,
++        instance_id: ContractInstanceId,
++    ) {
++        for i in 0..ARMING_RECORDS {
++            if i > 0 {
++                tokio::time::advance(Duration::from_secs(1)).await;
++            }
++            assert_eq!(
++                remaining(op_manager, &instance_id),
++                None,
++                "search {} is not suppressed",
++                i + 1
++            );
++            let (n, _) = requests_of(requests, client_subscribe(op_manager, instance_id)).await;
++            assert!(n >= 1, "search {} reached the network", i + 1);
++        }
++        assert!(
++            remaining(op_manager, &instance_id).is_some(),
++            "the {}th record armed the key",
++            ARMING_RECORDS
++        );
++    }
++
++    /// Record the NotFounds that arm `instance_id` directly, now.
++    fn arm_directly(op_manager: &OpManager, instance_id: ContractInstanceId) {
++        for _ in 0..ARMING_RECORDS {
++            op_manager
++                .ring
++                .not_found_backoff()
++                .record_not_found_with_jitter(instance_id, tokio::time::Instant::now(), 1.0);
++        }
++    }
++
+     /// The incident shape: a delegate asks for a contract that was never
+     /// PUT, again and again. Only the first request (and the first one after
+     /// each window) walks the network; the rest are answered locally, the
+@@ -9647,9 +9693,22 @@ mod not_found_backoff_driver_tests {
+             first >= 2,
+             "the first request searches the network: {first}"
+         );
++        assert_eq!(
++            remaining(&op_manager, &instance_id),
++            None,
++            "record 1: not armed"
++        );
++        // Records 2 and 3 also walk; the third arms the key.
++        tokio::time::advance(Duration::from_secs(1)).await;
++        let (n, _) = requests_of(&requests, client_subscribe(&op_manager, instance_id)).await;
++        assert_eq!(n, first, "record 2 walks");
++        tokio::time::advance(Duration::from_secs(1)).await;
++        let (n, _) = requests_of(&requests, client_subscribe(&op_manager, instance_id)).await;
++        assert_eq!(n, first, "record 3 walks and arms");
+ 
+-        // Ten more requests, a few seconds apart, all inside the first window.
+-        for _ in 0..10 {
++        // Three more requests, two seconds apart, all inside the first window
++       
+```
+
+---
+
+### Incident Patch 2: `cec6af92` (2026-12-11)
+**Commit Message**: fix: bound contract parameter size and count parameters in disk accounting (#6816)
+
+**File**: `.claude/rules/contracts.md` (modified, +7/-0)
+```diff
+@@ -391,6 +391,13 @@ MUST:
+   - Log state changes for debugging
+ ```
+ 
++Contract parameters are bounded by `MAX_PARAMETERS_SIZE` (256 KiB,
++`wasm_runtime/state_store.rs`) for contracts NEW to the node only; parameters
++already stored are always accepted, so legacy contracts keep working. Raising
++or lowering it is a network-wide acceptance change: older nodes do not enforce
++it, so treat a change like the compile limits above (a rolling-upgrade event).
++Parameters are charged to the hosting disk tracker with the state.
++
+ ### WHEN updating contract state
+ 
+ ```
+```
+
+**File**: `crates/core/src/client_events.rs` (modified, +254/-5)
+```diff
+@@ -1006,15 +1006,20 @@ async fn process_open_request(
+                         // Debug-compiled contracts are rejected below (#2257),
+                         // so they never get a subscription.
+                         let rejected_debug_wasm = contains_debug_sections(contract.data());
++                        // Oversized parameters for a contract this node does
++                        // not host are rejected below too, before routing.
++                        let rejected_params =
++                            put::reject_new_contract_container(&op_manager, &contract);
+ 
+                         // Bound this client's concurrent streaming PUTs
+                         // (#6679). Waits here, off the client event loop
+                         // (this future runs in its `FuturesUnordered`), and
+                         // before any registration, so a refused or abandoned
+                         // PUT leaves nothing behind. A debug build is rejected
+-                        // below without touching the network, so it does not
+-                        // wait for a permit.
+-                        let client_put_permit = if rejected_debug_wasm {
++                        // below without touching the network, and so is a PUT
++                        // with oversized parameters: neither waits for a permit.
++                        let client_put_permit = if rejected_debug_wasm || rejected_params.is_some()
++                        {
+                             None
+                         } else {
+                             acquire_streaming_put_permit(&op_manager, client_id, &state, &contract)
+@@ -1027,7 +1032,7 @@ async fn process_open_request(
+                         // is never published a result, so the session actor
+                         // would keep it forever (ANT-2026-DN7GTB1F).
+                         let mut subscribe = subscribe;
+-                        if subscribe && !rejected_debug_wasm {
++                        if subscribe && !rejected_debug_wasm && rejected_params.is_none() {
+                             if let Some(sl) = subscription_listener {
+                                 // A client that is already gone gets the PUT
+                                 // but no subscription.
+@@ -1092,6 +1097,23 @@ async fn process_open_request(
+                             return Ok(None);
+                         }
+ 
++                        if let Some(too_large) = rejected_params {
++                            let err = OpError::ContractError(
++                                crate::contract::ContractError::ParametersTooLarge(too_large),
++                            );
++                            report_op_init_error(
++                                &op_manager,
++                                client_tx,
++                                &contract_key,
++                                "PUT",
++                                &err,
++                                client_id,
++                                request_id,
++                            )
++                            .await;
++                            return Ok(None);
++                        }
++
+                         #[cfg(test)]
+                         STARTED_WITH_SUBSCRIBE
+                             .lock()
+@@ -3336,6 +3358,11 @@ mod disconnect_and_refusal_tests {
+         got_rx: mpsc::UnboundedReceiver<()>,
+         /// A gated handler holds its reply until a permit is added.
+         go: Arc<tokio::sync::Semaphore>,
++        /// Results published to clients through the result router.
++        result_rx: mpsc::Receiver<(
++            crate::message::Transaction,
++            crate::client_events::HostResult,
++        )>,
+         _guards: Box<dyn std::any::Any>,
+     }
+ 
+@@ -3451,7 +3478,8 @@ mod disconnect_and_refusal_tests {
+             wait_for_event,
+             got_rx,
+             go,
+-            _guards: Box::new((notification_rx, result_router_rx, task_monitor)),
++            result_rx: result_router_rx,
++            _guards: Box::new((notification_rx, task_monitor)),
+         }
+     }
+ 
+@@ -3725,6 +3753,19 @@ mod disconnect_and_refusal_tests {
+         })
+     }
+ 
++    fn put_with_params(params_len: usize, state_len: usize, code: &[u8]) -> ClientRequest<'static> {
++        ClientRequest::ContractOp(ContractRequest::Put {
++            contract: ContractContainer::Wasm(ContractWasmAPIVersion::V1(WrappedContract::new(
++                Arc::new(ContractCode::from(code.to_vec())),
++                Parameters::from(vec![6u8; params_len]),
++            ))),
++            state: WrappedState::new(vec![1u8; state_len]),
++            related_contracts: RelatedContracts::default(),
++            subscribe: true,
++            blocking_subscribe: false,
++        })
++    }
++
+     /// #6679: a client that already has its maximum of streaming PUTs in
+     /// flight must not start another one. Before the fix nothing counted
+     /// them, so one client could put dozens of streams on the node's uplink
+@@ -4137,6 +
+```
+
+**File**: `crates/core/src/contract.rs` (modified, +5/-0)
+```diff
+@@ -8438,6 +8438,11 @@ pub(crate) enum ContractError {
+          limits. Recompile the contract with `--release` before publishing."
+     )]
+     DebugWasmRejected { sections: String },
++    /// A contract this node does not hold arrived with parameters over
++    /// [`crate::wasm_runtime::MAX_PARAMETERS_SIZE`]. Rejected before it is
++    /// stored or forwarded.
++    #[error("{0}")]
++    ParametersTooLarge(crate::wasm_runtime::ParametersTooLarge),
+ }
+ 
+ #[cfg(test)]
+```
+
+**File**: `crates/core/src/contract/executor/pool_tests.rs` (modified, +1/-0)
+```diff
+@@ -10,6 +10,7 @@ mod identical_input_probe_tests;
+ mod merge_rejected_tests;
+ mod no_change_validation_tests;
+ mod non_idempotent_detector_tests;
++mod params_bound_tests;
+ #[cfg(feature = "wasmtime-backend")]
+ mod params_integrity_wasm_tests;
+ mod related_contract_tests;
+```
+
+**File**: `crates/core/src/contract/executor/pool_tests/disk_budget_gate_tests.rs` (modified, +11/-7)
+```diff
+@@ -50,7 +50,7 @@ use super::super::mock_runtime::test::create_test_contract as test_contract;
+ /// them mid-run would tear down the OpManager's channels). The guard's concrete
+ /// types are erased behind `Box<dyn Any>` so this helper needs no fragile type
+ /// annotations for the channel halves.
+-async fn build_op_manager(id: &str) -> (Arc<OpManager>, Box<dyn std::any::Any>) {
++pub(super) async fn build_op_manager(id: &str) -> (Arc<OpManager>, Box<dyn std::any::Any>) {
+     let config_args = ConfigArgs {
+         id: Some(id.to_string()),
+         mode: Some(OperationMode::Local),
+@@ -102,7 +102,7 @@ async fn build_op_manager(id: &str) -> (Arc<OpManager>, Box<dyn std::any::Any>)
+ /// silently raised to MIN and the gate would never fire. We therefore run at
+ /// realistic scale — `state_seed` is a large integer, but it is only a counter
+ /// (no real disk is written).
+-fn install_tight_budget(
++pub(super) fn install_tight_budget(
+     op_manager: &OpManager,
+     seed_key: ContractKey,
+     state_seed: u64,
+@@ -342,10 +342,14 @@ async fn v1_put_second_instance_same_code_not_double_charged() {
+ 
+     let seed_key = test_contract(b"disk_budget_dedup_seed_key").key();
+ 
+-    // Budget sized so ONE blob + both states fit exactly; a SECOND blob charge
+-    // (the double-count bug) would overshoot and reject the second PUT.
++    // Each instance's parameters are charged too (3 bytes each).
++    let params_len = 3 + 3;
++
++    // Budget sized so ONE blob + both states + both parameter sets fit
++    // exactly; a SECOND blob charge (the double-count bug) would overshoot
++    // and reject the second PUT.
+     let budget = MIN_DEFAULT_HOSTING_BUDGET_BYTES;
+-    let state_seed = budget - blob_len - state1_len - state2_len;
++    let state_seed = budget - blob_len - state1_len - state2_len - params_len;
+     assert!(
+         state_seed + 2 * blob_len + state1_len + state2_len > budget,
+         "test math: a second wasm charge must overshoot the budget"
+@@ -1346,7 +1350,7 @@ async fn v1_put_partial_store_params_and_delete_failure_preserves_code_and_clear
+ // Direct `Executor<Runtime>::verify_and_store_contract` rollback tests
+ // ============================================================================
+ 
+-async fn build_real_runtime_executor(
++pub(super) async fn build_real_runtime_executor(
+     op_manager: Arc<OpManager>,
+ ) -> (
+     Executor<crate::wasm_runtime::Runtime>,
+@@ -1386,7 +1390,7 @@ async fn build_real_runtime_executor(
+     (executor, contracts_dir, temp_dir)
+ }
+ 
+-async fn load_valid_test_contract(params: Parameters<'static>) -> ContractContainer {
++pub(super) async fn load_valid_test_contract(params: Parameters<'static>) -> ContractContainer {
+     tokio::task::spawn_blocking(move || {
+         crate::test_utils::load_contract("test-contract-mock-aligned", params)
+     })
+```
+
+**File**: `crates/core/src/contract/executor/pool_tests/params_bound_tests.rs` (added, +394/-0)
+```diff
+@@ -0,0 +1,394 @@
++//! Contract parameter size bound and parameter disk accounting at the executor
++//! store chokepoint (`bridged_upsert_contract_state`).
++//!
++//! Every path that stores a contract this node does not yet hold reaches this
++//! chokepoint: the PUT store, GET-reply caching (`PutQuery` with
++//! `PutOrigin::GetCacheWrite`) and the related-contract fetch. So these tests
++//! cover the GET-reply cache path as well as the PUT path. They run the real
++//! `executor_impl.rs` code through `Executor<MockWasmRuntime, MockStateStorage>`
++//! with a real `OpManager`, so the disk tracker is the production one.
++
++use either::Either;
++use freenet_stdlib::prelude::*;
++use std::sync::Arc;
++
++use crate::contract::executor::{ContractExecutor, Executor};
++use crate::ring::MIN_DEFAULT_HOSTING_BUDGET_BYTES;
++use crate::wasm_runtime::{MAX_PARAMETERS_SIZE, MockStateStorage, StateStorage};
++
++use super::disk_budget_gate_tests::{
++    build_op_manager, build_real_runtime_executor, install_tight_budget, load_valid_test_contract,
++};
++
++fn contract_with_params(code: &[u8], params_len: usize) -> ContractContainer {
++    ContractContainer::Wasm(ContractWasmAPIVersion::V1(WrappedContract::new(
++        Arc::new(ContractCode::from(code.to_vec())),
++        Parameters::from(vec![5u8; params_len]),
++    )))
++}
++
++fn params_bytes(op_manager: &crate::node::OpManager) -> u64 {
 +    op_manager
 +        .ring
-+        .not_found_backoff()
-+        .clear(contract.key().id());
- 
-     tracing::debug!(
-         tx = %client_tx,
++        .disk_usage_stats_for_test()
++        .expect("tracker seeded")
++        .params_bytes
++}
++
++/// A new contract whose parameters are one byte over the limit is refused
++/// before its code, state or parameters are stored, and charges nothing.
++#[tokio::test(flavor = "current_thread")]
++async fn new_contract_with_oversized_params_is_rejected_before_storing() {
++    let (op_manager, _guards) = build_op_manager("params-bound-reject").await;
++    let seed = contract_with_params(b"params-bound-reject-seed", 0).key();
++    install_tight_budget(&op_manager, seed, 1_000, MIN_DEFAULT_HOSTING_BUDGET_BYTES);
++    let before = op_manager.ring.disk_usage_stats_for_test().expect("seeded");
++
++    let storage = MockStateStorage::new();
++    let mut executor =
++        Executor::new_mock_wasm("t", storage.clone(), None, Some(op_manager.clone()))
++            .await
++            .expect("build executor");
++    let contract = contract_with_params(b"params-bound-reject", MAX_PARAMETERS_SIZE + 1);
++    let key = contract.key();
++
++    let result = executor
++        .upsert_contract_state(
++            key,
++            Either::Left(WrappedState::new(vec![1u8; 32])),
++            RelatedContracts::default(),
++            Some(contract),
++        )
++        .await;
++    let err = result.expect_err("oversized params for a new contract must be rejected");
++    // A request error (the client is told why, the node carries on). The
++    // state store's own check behind this one would also refuse, but as an
++    // internal storage error after the code was written and rolled back.
++    assert!(err.is_request(), "must be a request error, got: {err}");
++    let msg = err.to_string();
++    assert!(
++        msg.contains("parameters are") && msg.contains("limit"),
++        "rejection must name the parameter limit, got: {msg}"
++    );
++
++    assert_eq!(storage.get(&key).await.unwrap(), None, "no state stored");
++    assert_eq!(
++        storage.get_params(&key).await.unwrap(),
++        None,
++        "no params stored"
++    );
++    let after = op_manager.ring.disk_usage_stats_for_test().expect("seeded");
++    assert_eq!(after.wasm_bytes, before.wasm_bytes, "no wasm charged");
++    assert_eq!(after.params_bytes, 0, "no params charged");
++    assert_eq!(after.total_bytes, before.total_bytes);
++}
++
++/// Parameters of exactly the limit are stored, charged to the disk accounting
++/// on admission, and released when the contract's storage is reclaimed.
++#[tokio::test(flavor = "current_thread")]
++async fn params_at_the_limit_are_admitted_charged_and_released_on_removal() {
++    let (op_manager, _guards) = build_op_manager("params-bound-at-limit").await;
++    let seed = contract_with_params(b"params-bound-at-limit-seed", 0).key();
++    install_tight_budget(&op_manager, seed, 1_000, MIN_DEFAULT_HOSTING_BUDGET_BYTES);
++    let total_before = op_manager
++        .ring
++        .disk_usage_stats_for_test()
++        .expect("seeded")
++        .total_bytes;
++
++    let storage = MockStateStorage::new();
++    let mut executor =
++        Executor::new_mock_wasm("t", storage.clone(), None, Some(op_manager.clone()))
++            .await
++            .expect("build executor");
++    let contract = contract_with_params(b"params-bound-at-limit", MAX_PARAMETERS_SIZE);
++    let key = contract.key();
++    let blob_len = contract.data().len() as u64;
++    let state = WrappedState::new(vec![1u8; 32]);
++
++    executor
++        .upsert_contract_state(
++            key,
++            Either::Left(state.clone()),
++            RelatedContracts::default(),
++            Some(contr
 ```
 
-**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +752/-0)
+**File**: `crates/core/src/contract/executor/runtime/contract_ops.rs` (modified, +47/-8)
 ```diff
-@@ -632,6 +632,31 @@ async fn drive_client_subscribe_inner(
-     // resolving, leaving this peer subscribed-but-bodyless. `None` for ordinary
-     // (non-directed) subscribes, which keep the greedy fetch.
-     let directed_holder = first_hop.clone();
-+    // Originator NotFound backoff and coalescing (#6782). Renewals and
-+    // directed subscribes are sent by a node that already knows the contract
-+    // exists, so they are neither gated nor recorded. The lease is held for
-+    // the rest of this function or until the outcome is known, whichever is
-+    // first, so a follower wakes only after this subscribe has recorded (or
-+    // cleared) its outcome, and does not wait out the post-subscribe
-+    // finalisation.
-+    let gated = !is_renewal && directed_holder.is_none();
-+    let mut flight_lease = if gated {
-+        match originator_gate(op_manager, instance_id).await {
-+            Ok(lease) => lease,
-+            Err(remaining) => {
-+                return Ok(DriverOutcome::Publish(Err(ErrorKind::OperationError {
-+                    cause: crate::operations::not_found_backoff::suppressed_cause(
-+                        &instance_id,
-+                        remaining,
-+                    )
-+                    .into(),
+@@ -32,12 +32,21 @@ impl Executor<Runtime> {
+             // through `state_store.update`, which writes state only, so without this
+             // a re-PUT could not repair a params row that `verified_stored_params`
+             // refuses.
+-            if let Err(e) = self.state_store.ensure_params(key, params.clone()).await {
+-                tracing::warn!(
+-                    contract = %key,
+-                    error = %e,
+-                    "Failed to persist contract parameters to state_store"
+-                );
++            match self.state_store.ensure_params(key, params.clone()).await {
++                // Charge the parameters just written (a held contract with a
++                // missing params row) to the disk accounting. Idempotent.
++                Ok(()) => {
++                    if let Some(op_manager) = &self.op_manager {
++                        op_manager.ring.record_params_write(&key, params.size());
++                    }
 +                }
-+                .into())));
-+            }
-+        }
-+    } else {
-+        None
-+    };
-     let initial = prepare_initial_request(
-         op_manager,
-         client_tx,
-@@ -745,6 +770,9 @@ async fn drive_client_subscribe_inner(
-         crate::operations::route_attempt::AttemptOrigin::Originator,
-     );
++                Err(e) => {
++                    tracing::warn!(
++                        contract = %key,
++                        error = %e,
++                        "Failed to persist contract parameters to state_store"
++                    );
++                }
+             }
  
-+    // Whether every attempt of this search was answered NotFound (#6782).
-+    let mut absence = crate::operations::not_found_backoff::AbsenceEvidence::default();
-+
-     loop {
-         // For renewals, clamp this attempt's wait to the budget remaining until
-         // the task deadline (capped at `RENEWAL_PER_ATTEMPT_TIMEOUT`). When the
-@@ -835,6 +863,12 @@ async fn drive_client_subscribe_inner(
-         // time rather than wall-clock — matches the rest of
-         // `crates/core/`'s timing primitives.
-         let request_sent_at = tokio::time::Instant::now();
-+        // Every SUBSCRIBE attempt goes straight to `current_target_addr`, a
-+        // remote peer (a node with none ends at `NoHostingPeers` before this
-+        // loop), so each one counts as absence evidence. GET differs: its
-+        // loopback relay may answer without forwarding (`GetRetryDriver::
-+        // on_attempt_hop`).
-+        absence.attempt_sent();
-         let round_trip = tokio::time::timeout(
-             attempt_timeout,
-             ctx.send_to_and_await(current_target_addr, NetMessage::from(request)),
-@@ -918,6 +952,15 @@ async fn drive_client_subscribe_inner(
-                         continue;
-                     }
-                     None => {
-+                        if gated {
-+                            // Inconclusive by construction (this attempt got
-+                            // no NotFound); counted as such.
-+                            crate::operations::not_found_backoff::record_if_conclusive(
-+                                op_manager,
-+                                instance_id,
-+                                &absence,
-+                            );
-+                        }
-                         return Ok(DriverOutcome::Publish(Err(ErrorKind::OperationError {
-                             cause: format!(
-                                 "subscribe to {instance_id} failed after {} rounds (last peer error: {err})",
-@@ -993,6 +1036,15 @@ async fn drive_client_subscribe_inner(
-                         continue;
-                     }
-                     None => {
-+                        if gated {
-+                            // Inconclusive by construction (this attempt got
-+                            // no NotFound); counted as such.
-+                            crate::operations::not_found_backoff::record_if_conclusive(
-+                                op_manager,
-+                                instance_id,
-+                                &absence,
-+                            );
-+                        }
-                         // #3445: emit a terminal telemetry event so a
-                         // timed-out client subscribe is no longer invisible
-                         // on the dashboard. Keyed on `client_tx` (the same
-@@ -1073,6 +1125,10 @@ async fn drive_client_subscribe_inner(
-                         .await;
-                 }
-                 op_manager.ring.routing_finished(route_event);
-+                // The contract exists: end any NotFound backoff for it, and
-+                // release waiting SUBSCRIBEs before the finalisation below.
-+                op_manager.ring.not_found_backoff().clear(&instance_id);
-+                drop(flight_lease.take());
-                 // Run originator-side finalization. This is the single
-                 // place that owns the post-Subscribed side effects:
-                 //
-```
-
-**File**: `crates/core/src/ring.rs` (modified, +18/-0)
-```diff
-@@ -512,6 +512,10 @@ pub(crate) struct Ring {
-     /// started, peer-back, not-back, and client-visible successes after a wait.
-     /// Kept per-node on `Ring` so simulations and parallel tests stay isolated.
-     get_lost_route_wait_metrics: crate::operations::get::op_ctx_task::GetLostRouteWaitMetrics,
-+    /// Per-node memory of keys the network just reported NotFound, so this
-+    /// node's own clients cannot re-walk the network for them in a loop
-+    /// (#6782). Per-node on `Ring` for the same reason as the metrics above.
-+    not_found_backoff: crate::operations::not_found_backoff::NotFoundBackoff,
-     /// Shutdown signal for the long-lived background tasks spawned in
-     /// [`Ring::new`]. Triggered once on node teardown (via
-     /// [`Ring::trigger_shutdown`], fired from `ShutdownTeardown::drop`).
-@@ -987,6 +991,7 @@ impl Ring {
-             ),
-             get_lost_route_wait_metrics:
-                 crate::operations::get::op_ctx_task::GetLostRouteWaitMetrics::default(),
-+            not_found_backoff: crate::operations::not_found_backoff::NotFoundBackoff::default(),
-             shutdown,
+             // Contract already exists — merge states locally and broadcast async.
+@@ -450,10 +459,31 @@ impl Executor<Runtime> {
+         let is_new_contract = match self.state_store.get(&key).await {
+             Ok(_) => false,
+             Err(StateStoreError::MissingContract(_)) => true,
+-            Err(err @ (StateStoreError::Any(_) | StateStoreError::StateTooLarge { .. })) => {
++            Err(
++                err @ (StateStoreError::Any(_)
++                | StateStoreError::StateTooLarge { .. }
++                | StateStoreError::ParametersTooLarge { .. }),
++            ) => {
+                 return Err(ExecutorError::other(err));
+             }
          };
- 
-@@ -1184,6 +1189,14 @@ impl Ring {
-         &self.get_lost_route_wait_metrics
-     }
- 
-+    /// Per-node NotFound backoff for originator GET/SUBSCRIBE (#6782).
-+    #[inline]
-+    pub(crate) fn not_found_backoff(
-+        &self,
-+    ) -> &crate::operations::not_found_backoff::NotFoundBackoff {
-+        &self.not_found_backoff
-+    }
-+
-     /// Signal the long-lived background tasks (spawned in [`Ring::new`]) to
-     /// shut down. Idempotent and thread-safe — calling it more than once, or
-     /// from multiple threads, is a no-op after the first call.
-@@ -2513,6 +2526,7 @@ impl Ring {
-                 ring.get_lost_route_wait_metrics()
-                     .snapshot()
-                     .fill_router_snapshot(&mut snapshot);
-+                ring.not_found_backoff().fill_router_snapshot(&mut snapshot);
-             }
- 
-             // Packet loss on this node's links (`link_quality`).
-@@ -3028,6 +3042,10 @@ impl Ring {
-                 get_lost_route_wait_peer_back_total = ?snapshot.get_lost_route_wait_peer_back_total,
-                 get_lost_route_wait_not_back_total = ?snapshot.get_lost_route_wait_not_back_total,
-                 get_lost_route_wait_success_total = ?snapshot.get_lost_route_wait_success_total,
-+                not_found_backoff_suppressed_total =
-+                    ?snapshot.not_found_backoff_suppressed_total,
-+                not_found_backoff_inconclusive_total =
-+                    ?snapshot.not_found_backoff_inconclusive_total,
-                 "router_snapshot"
-             );
- 
-```
-
-**File**: `crates/core/src/router.rs` (modified, +15/-0)
-```diff
-@@ -1635,6 +1635,19 @@ pub(crate) struct RouterSnapshotInfo {
-     /// Appended last with `serde(default)`.
-     #[serde(default)]
-     pub get_lost_route_wait_success_total: Option<u64>,
-+    /// Originator GET/SUBSCRIBE requests answered NotFound locally because
-+    /// the network reported the key NotFound within the backoff window
-+    /// (#6782, `operations::not_found_backoff`). Counted where that decision
-+    /// is made. Appended last with `serde(default)`.
-+    #[serde(default)]
-+    pub not_found_backoff_suppressed_total: Option<u64>,
-+    /// Exhausted originator GET/SUBSCRIBE searches covered by the backoff
-+    /// that recorded nothing because not every attempt was a NotFound from a
-+    /// remote peer (#6782). Shows a repeated request for a missing key that
-+    /// the strict rule does not catch. Counted where that decision is made.
-+    /// Appended last with `serde(default)`.
-+    #[serde(default)]
-+    pub not_found_backoff_inconclusive_total: Option<u64>,
- }
- 
- /// Plain-data lognormality check for one hierarchical log stage (#4485).
-@@ -4579,6 +4592,8 @@ impl Router {
-             get_lost_route_wait_peer_back_total: None,
-             get_lost_route_wait_not_back_total: None,
-             get_lost_route_wait_success_total: None,
-+            not_found_backoff_suppressed_total: None,
-+            not_found_backoff_inconclusive_total: None,
-         }
-     }
- 
-```
-
-**File**: `crates/core/src/tracing/aof.rs` (modified, +19/-16)
-```diff
-@@ -2027,9 +2027,9 @@ mod tests {
- 
-         let tx = Transaction::new::<GetMsg>();
-         let router = Router::new(&[]);
--        // Set the field immediately preceding the 22 appended Option fields to
-+        // Set the field immediately preceding the 24 appended Option fields to
-         // `Some(1)` so the trailing-bytes assertion pins exact tail placement
--        // (not just 22 zeroes absorbed by earlier None fields).
-+        // (not just 24 zeroes absorbed by earlier None fields).
-         let record = || {
-             let mut snap = router.snapshot();
-             snap.ghost_ring_entries_removed_by_sweep_total = Some(1);
-@@ -2044,29 +2044,29 @@ mod tests {
-         let good = record();
-         let (good_header, good_bytes) = LogFile::encode_log(&good)?;
- 
--        // Old layout == the new record minus its 22 trailing `None` option tags.
-+        // Old layout == the new record minus its 24 trailing `None` option tags.
-         let (mut old_header, mut old_bytes) = LogFile::encode_log(&record())?;
-         assert!(
--            old_bytes.ends_with(&[0u8; 22]),
--            "the 22 trailing Option fields must encode as 22 trailing zero tag bytes"
-+            old_bytes.ends_with(&[0u8; 24]),
-+            "the 24 trailing Option fields must encode as 24 trailing zero tag bytes"
-         );
--        // The byte immediately before the 22 trailing None tags is the last
-+        // The byte immediately before the 24 trailing None tags is the last
-         // byte of `ghost_ring_entries_removed_by_sweep_total = Some(1)` (little-
-         // endian u64: `[1, 0, 0, 0, 0, 0, 0, 0]` preceded by tag `1`), so the
--        // 9-byte span right before the 22 trailing zeroes starts with `[1, 1]`.
--        let pre_tail_start = old_bytes.len() - 22 - 9;
-+        // 9-byte span right before the 24 trailing zeroes starts with `[1, 1]`.
-+        let pre_tail_start = old_bytes.len() - 24 - 9;
-         assert_eq!(
-             &old_bytes[pre_tail_start..pre_tail_start + 2],
-             &[1u8, 1u8],
--            "the 22 trailing None tags must sit immediately after ghost_ring_entries_removed_by_sweep_total"
-+            "the 24 trailing None tags must sit immediately after ghost_ring_entries_removed_by_sweep_total"
-         );
--        old_bytes.truncate(old_bytes.len() - 22);
-+        old_bytes.truncate(old_bytes.len() - 24);
-         DefaultEndian::write_u32(&mut old_header, old_bytes.len() as u32);
- 
-         // Also verify strict tail placement after the immediately-prior field
-         // (`ghost_ring_entries_same_key_relocated_total = Some(1)`), modeling a
-         // record written by `origin/main` before the 4 GET lost-route wait
--        // fields were appended (#6722).
-+        // fields were appended (#6723).
-         let (mut prev_header, mut prev_bytes) = {
-             let mut snap = router.snapshot();
-             snap.ghost_ring_entries_same_key_relocated_total = Some(1);
-@@ -2077,17 +2077,20 @@ mod tests {
-                 kind: EventKind::RouterSnapshot(Box::new(snap)),
-             })?
-         };
-+        // 6 trailing tags: the 4 GET lost-route wait fields plus
-+        // `not_found_backoff_suppressed_total` and
-+        // `not_found_backoff_inconclusive_total` (#6782), all appended after it.
-         assert!(
--            prev_bytes.ends_with(&[0u8; 4]),
--            "the 4 appended GET lost-route wait Option fields must encode as 4 trailing zero tag bytes"
-+            prev_bytes.ends_with(&[0u8; 6]),
-+            "the 6 appended Option fields must encode as 6 trailing zero tag bytes"
-         );
--        let prev_anchor_start = prev_bytes.len() - 4 - 9;
-+        let prev_anchor_start = prev_bytes.len() - 6 - 9;
-         assert_eq!(
-             &prev_bytes[prev_anchor_start..prev_anchor_start + 2],
-             &[1u8, 1u8],
--            "the 4 trailing None tags must sit immediately after ghost_ring_entries_same_key_relocated_total"
-+            "the 6 trailing None tags must sit immediately after ghost_ring_entries_same_key_relocated_total"
-         );
--        prev_bytes.truncate(prev_bytes.len() - 4);
-+        prev_bytes.truncate(prev_bytes.len() - 6);
-         DefaultEndian::write_u32(&mut prev_header, prev_bytes.len() as u32);
- 
-         // Also verify forward/downgrade compatibility end-to-end through
-```
-
----
-
-### Incident Patch 2: `5d81c5c7` (2026-12-11)
-**Commit Message**: fix: give freenet local its own config.toml so it cannot move the service (#6797)
-
-**File**: `crates/core/src/bin/commands/open_link.rs` (modified, +71/-4)
-```diff
-@@ -318,6 +318,14 @@ fn default_config_dir() -> Option<PathBuf> {
-     }
- }
- 
-+/// Whether a `config.toml` body says `mode = "local"`.
-+fn mode_is_local(content: &str) -> bool {
-+    toml::from_str::<toml::Value>(content)
-+        .ok()
-+        .and_then(|v| v.get("mode").and_then(|m| m.as_str().map(|m| m == "local")))
-+        .unwrap_or(false)
-+}
-+
- /// `ws-api-port` from a `config.toml` body, if present and valid.
- fn port_from_config_toml(content: &str) -> Option<u16> {
-     let value: toml::Value = toml::from_str(content).ok()?;
-@@ -326,17 +334,42 @@ fn port_from_config_toml(content: &str) -> Option<u16> {
- }
- 
- /// The port the local node serves its HTTP API on: `ws-api-port` from the
--/// config in `config_dir` (or the default config directory), else
--/// [`DEFAULT_PORT`].
-+/// config in `config_dir` (or the default config directory, see
-+/// [`node_config_content`]), else [`DEFAULT_PORT`].
- pub fn configured_port(config_dir: Option<&Path>) -> u16 {
--    config_dir
-+    let Some(dir) = config_dir
-         .map(Path::to_path_buf)
-         .or_else(default_config_dir)
--        .and_then(|dir| std::fs::read_to_string(dir.join("config.toml")).ok())
-+    else {
-+        return DEFAULT_PORT;
-+    };
-+    node_config_content(&dir)
-         .and_then(|content| port_from_config_toml(&content))
-         .unwrap_or(DEFAULT_PORT)
- }
- 
-+/// The `config.toml` of the node running on this machine, from config
-+/// directory `dir`. The shared `config.toml` is the installed service's. The
-+/// local node's own file (#6779) is read instead when there is no shared
-+/// file, or when the shared one is a `mode = "local"` file an older
-+/// `freenet local` left behind (no service has written it). `None` when
-+/// neither can be read.
-+pub fn node_config_content(dir: &Path) -> Option<String> {
-+    let local_file = dir
-+        .join(freenet::config::LOCAL_CONFIG_SUBDIR)
-+        .join("config.toml");
-+    match std::fs::read_to_string(dir.join("config.toml")) {
-+        Ok(content) if mode_is_local(&content) => {
-+            std::fs::read_to_string(&local_file).ok().or(Some(content))
-+        }
-+        Ok(content) => Some(content),
-+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-+            std::fs::read_to_string(&local_file).ok()
-+        }
-+        Err(_) => None,
-+    }
-+}
-+
- /// Whether a Freenet node answers on `127.0.0.1:<port>`, polling until `wait`
- /// has elapsed (at least one attempt is always made).
- pub fn node_is_listening(port: u16, wait: Duration) -> bool {
-@@ -1016,6 +1049,40 @@ mod tests {
-         assert_eq!(configured_port(Some(empty.path())), DEFAULT_PORT);
-     }
- 
-+    /// #6779: `freenet local` keeps its config in `local/`. With no shared
-+    /// file (only `freenet local` has run) its port is used; with one, the
-+    /// service's port wins even when the shared file names no port.
-+    #[test]
-+    fn configured_port_reads_the_local_file_only_without_a_shared_one() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let local = dir.path().join(freenet::config::LOCAL_CONFIG_SUBDIR);
-+        std::fs::create_dir_all(&local).unwrap();
-+        std::fs::write(local.join("config.toml"), "ws-api-port = 7510\n").unwrap();
-+        assert_eq!(configured_port(Some(dir.path())), 7510);
-+
-+        std::fs::write(dir.path().join("config.toml"), "mode = \"network\"\n").unwrap();
-+        assert_eq!(configured_port(Some(dir.path())), DEFAULT_PORT);
-+
-+        // A shared file an older `freenet local` left behind is not the
-+        // service's: the local node's current port wins.
-+        std::fs::write(
-+            dir.path().join("config.toml"),
-+            "mode = \"local\"\nws-api-port = 7600\n",
-+        )
-+        .unwrap();
-+        assert_eq!(configured_port(Some(dir.path())), 7510);
-+
-+        // That leftover file before any upgraded `freenet local` has run (no
-+        // `local/` yet): its own port is the one in use.
-+        let upgraded = tempfile::tempdir().unwrap();
-+        std::fs::write(
-+            upgraded.path().join("config.toml"),
-+            "mode = \"local\"\nws-api-port = 7600\n",
-+        )
-+        .unwrap();
-+        assert_eq!(configured_port(Some(upgraded.path())), 7600);
-+    }
-+
-     #[test]
-     fn fallback_pages_escape_and_carry_no_link_text() {
-         let page = render_fallback_page(&FallbackPage::NotRunning { port: 7509 });
-```
-
-**File**: `crates/core/src/bin/commands/report.rs` (modified, +39/-1)
-```diff
-@@ -406,9 +406,13 @@ impl ReportCommand {
-     }
- 
-     fn collect_config(&self, config_dir: &Path) -> Option<String> {
-+        // The node's file in the given config dir: the service's shared
-+        // file, or `freenet local`'s own when there is no service (#6779).
-+        if let Some(content) = super::open_link::node_config_content(config_dir) {
-+            return Some(content);
-+        }
-         // Try standard config locations
-         let config_paths = [
--            Some(config_dir.join("config.toml")),
-             dirs::config_dir().map(|p| p.join("freenet").join("config.toml")),
-             dirs::home_dir().map(|p| p.join(".config").join("freenet").join("config.toml")),
-         ];
-@@ -1650,6 +1654,40 @@ mod tests {
-             .await
-     }
- 
-+    /// #6779: on a machine that has only run `freenet local`, the report
-+    /// collects the local node's own config, so its port is probed.
-+    #[test]
-+    fn collect_config_reads_the_local_file_without_a_shared_one() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let local = dir.path().join(freenet::config::LOCAL_CONFIG_SUBDIR);
-+        std::fs::create_dir_all(&local).unwrap();
-+        std::fs::write(
-+            local.join("config.toml"),
-+            "mode = \"local\"\nws-api-port = 7510\n",
-+        )
-+        .unwrap();
-+        let command = ReportCommand {
-+            local: None,
-+            message: None,
-+            no_message: true,
-+            server: String::new(),
-+            yes: false,
-+        };
-+        let content = command
-+            .collect_config(dir.path())
-+            .expect("the local file is collected");
-+        assert!(content.contains("ws-api-port = 7510"), "{content}");
-+
-+        // With a service's shared file present, that one is collected.
-+        std::fs::write(
-+            dir.path().join("config.toml"),
-+            "mode = \"network\"\nws-api-port = 7509\n",
-+        )
-+        .unwrap();
-+        let content = command.collect_config(dir.path()).unwrap();
-+        assert!(content.contains("ws-api-port = 7509"), "{content}");
-+    }
-+
-     /// The upload reads its reply through the cap. Leading whitespace is valid
-     /// JSON, so only a capped read can fail on this reply.
-     #[tokio::test]
-```
-
-**File**: `crates/core/src/config.rs` (modified, +949/-58)
-```diff
-@@ -50,6 +50,11 @@ pub const DEFAULT_PEER_TOTAL_BANDWIDTH_LIMIT: usize = 1_000_000;
- pub const DEFAULT_GATEWAY_MAX_CONNECTIONS: usize =
-     crate::ring::Ring::DEFAULT_GATEWAY_MAX_CONNECTIONS;
- 
-+/// Subdirectory of the config dir holding `freenet local`'s own `config.toml`
-+/// and `gateways.toml`, so a local run never rewrites the files the network
-+/// service reads (#6779).
-+pub const LOCAL_CONFIG_SUBDIR: &str = "local";
-+
- /// Prior non-gateway default persisted into `config.toml` by releases `<= 0.2.168`.
- /// Skipped when merging `config.toml` for non-gateway peers (unless overridden by
- /// CLI/env) so upgrading peers automatically adopt [`DEFAULT_MAX_CONNECTIONS`] (64).
-@@ -753,6 +758,36 @@ impl ConfigArgs {
-         Ok(located)
-     }
- 
-+    /// Read the configuration a node in `mode` starts from (#6779).
-+    ///
-+    /// `freenet local` keeps its own `config.toml` under
-+    /// [`LOCAL_CONFIG_SUBDIR`], because `build()` persists the effective
-+    /// config and the installed service (`freenet network`, no flags) reads
-+    /// the shared file, so a local run's flags (`--ws-api-port 7510`, say)
-+    /// must not land there and move the service. Until the local file exists,
-+    /// a local node reads the shared file so choices made there still apply;
-+    /// it then writes only its own file. Seeding happens once: a later change
-+    /// to the shared file does not reach a local node that already has its
-+    /// own file, except `telemetry-enabled = false`, which `build()` applies
-+    /// on every local boot.
-+    ///
-+    /// With no mode on the command line (bare `freenet`), the mode is the
-+    /// shared file's, or local when there is no shared file but a local one
-+    /// that does not name network mode, so a node that resolves to local mode
-+    /// reads the same file it writes.
-+    fn read_mode_config(
-+        dir: &Path,
-+        mode: Option<OperationMode>,
-+        cli: CliRoles,
-+    ) -> std::io::Result<Option<(Config, ConfigFileMeta)>> {
-+        if let Some(local_dir) = local_config_dir_with_file(dir, mode) {
-+            if let Some(found) = Self::read_config_with_meta(&local_dir, cli)? {
-+                return Ok(Some(found));
-+            }
-+        }
-+        Self::read_config_with_meta(dir, cli)
-+    }
-+
-     /// Reads the configuration file from `dir`, also reporting whether
-     /// `max-number-of-connections` was explicitly present in the file (as
-     /// opposed to populated by serde's field default).
-@@ -1001,7 +1036,7 @@ impl ConfigArgs {
-                 )));
-             }
- 
--            Self::read_config_with_meta(path, cli_roles)?
-+            Self::read_mode_config(path, self.mode, cli_roles)?
-         } else {
-             // find default application dir to see if there is a config file
-             let (config, data, is_temp_dir) = {
-@@ -1023,7 +1058,7 @@ impl ConfigArgs {
-             if is_temp_dir {
-                 None
-             } else {
--                Self::read_config_with_meta(&config, cli_roles)?.inspect(|_| {
-+                Self::read_mode_config(&config, self.mode, cli_roles)?.inspect(|_| {
-                     tracing::debug!("Found configuration file in default directory");
-                 })
-             }
-@@ -1057,6 +1092,14 @@ impl ConfigArgs {
-         // the node still runs with as choices (#6675).
-         let mut file_values = toml::Table::new();
-         let mut config_read_fallback = None;
-+        // Whether this boot started from a config file. If it did, failing to
-+        // write this node's file is a failed rewrite, not a failed first
-+        // write: a local node that seeded from the shared file (#6779) starts
-+        // from that file again next time.
-+        let read_a_config_file = cfg.is_some();
-+        // The command line's or environment's `telemetry-enabled`, `None` when
-+        // neither chose one (#6785).
-+        let cli_telemetry_enabled = self.telemetry.enabled;
- 
-         // merge the configuration from the file with the command line arguments
-         if let Some((cfg, file_meta)) = cfg {
-@@ -1508,7 +1551,7 @@ impl ConfigArgs {
-                     (addr, port).into(),
-                 )
-             });
--        let gateways_file = config_paths.config_dir.join("gateways.toml");
-+        let gateways_file = config_paths.config_file_dir(mode).join("gateways.toml");
- 
-         // #5552: an explicitly empty list reads like a request for isolation,
-         // but without --skip-load-from-network the network's gateway list
-@@ -2135,20 +2178,32 @@ impl ConfigArgs {
-             },
-         };
- 
--        fs::create_dir_all(this.config_dir())?;
-+        // A local node's own config dir may not exist yet (#6779), and the
-+        // config dir may be read-only.
-+        let config_dir_ready = match fs::create_dir_all(this.config_file_dir()) {
-+            Ok(()) => Ok(()),
-+            Err(e) if read_a_config_file => Err(format!(
-+                "could not create {}: {e}",
-+                this.config_fi
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +1/-1)
-```diff
-@@ -1780,7 +1780,7 @@ impl P2pConnManager {
-                     let control =
-                         Arc::new(crate::transport::live_bandwidth::LiveBandwidthControl::new(
-                             Arc::clone(manager),
--                            Some(config.config.config_dir().join("config.toml")),
-+                            Some(config.config.config_file_dir().join("config.toml")),
-                             max_connections,
-                             min_per_connection,
-                         ));
-```
-
-**File**: `docs/client-api-exposure.md` (modified, +3/-2)
-```diff
-@@ -57,7 +57,8 @@ refused. The node also refuses to serve web app and dashboard pages for a
- 
- ## Keep the flag in the invocation
- 
--A node persists its resolved configuration to `config.toml` on every boot. That
-+A node persists its resolved configuration to `config.toml` (`local/config.toml`
-+under the config directory for `freenet local`) on every boot. That
- means a wildcard or loopback `ws-api-address` sitting in that file is just as
- likely to be the node's own past output as your choice, and the two are
- indistinguishable by value. So those values are **re-derived on every boot**
-@@ -106,7 +107,7 @@ Three messages, all after the logger is up:
- 
- ## Rolling back
- 
--The narrowed `ws-api-address` stays in `config.toml`. An older binary reads it
-+The narrowed `ws-api-address` stays in the node's `config.toml`. An older binary reads it
- as an explicit choice, so a rolled-back node comes back loopback-only and has no
- message explaining why. Nothing fails to parse — no key changed — but the
- previous reachability is not restored automatically. Add `--ws-api-address ::`
-```
-
----
-
-### Incident Patch 3: `5f7fa696` (2026-12-11)
-**Commit Message**: feat: quic floor-gate loss filter on a 10% connection share (#6701)
-
-**File**: `.claude/rules/transport.md` (modified, +9/-1)
-```diff
-@@ -477,13 +477,21 @@ Upgrade driver (`quic/upgrade/driver.rs`)
- 
- QuicSocket / config
- - `QuicSocket::receive` reads the ingress queue only and NEVER returns an error (quinn's driver stops on one). Send: with a cap `try_take` first (short -> WouldBlock, nothing charged; socket WouldBlock returns the take); other send errors are counted and reported as sent. `UdpPoller` is Ready only if the socket can send AND `poll_admit(1200)`.
--- `config.rs` pins every quinn/rustls value. Must hold: `grease_quic_bit(false)` (demux depends on it), version 1, key exchange groups X25519MLKEM768 first then ring's classical groups (`hybrid_kx.rs`; keep the classical ones while older releases exist, and never add aws-lc-rs for it), MTU 1200, no MTU discovery/GSO/migration/NEW_TOKEN (Retry only), one ALPN per attempt (`freenet-quic/1` upgrade, `/2` native), Cubic behind `recycle::loss_gate::LossGate` (`without_loss_gate` is test-only).
-+- `config.rs` pins every quinn/rustls value. Must hold: `grease_quic_bit(false)` (demux depends on it), version 1, key exchange groups X25519MLKEM768 first then ring's classical groups (`hybrid_kx.rs`; keep the classical ones while older releases exist, and never add aws-lc-rs for it), MTU 1200, no MTU discovery/GSO/migration/NEW_TOKEN (Retry only), one ALPN per attempt (`freenet-quic/1` upgrade, `/2` native), Cubic behind `recycle::loss_gate::LossGate`, or behind `recycle::floor_gate::FloorGate` on the connections `quic-floor-gate-percent` selects (`without_loss_gate` is test-only).
- - Reset, token and CID keys come from OS entropy, NEVER GlobalRng; quinn's `rng_seed` and CID nonces stay on GlobalRng. CIDs (`quic/cid.rs`) carry a keyed BLAKE3 MAC; do not use quinn's hashed generator (spoofable).
- - `accept` never awaits the handshake (`QuicIncoming::establish`); QUIC integration tests use the `bounded` watchdog.
- 
- QUIC loss gate (`quic/recycle/loss_gate.rs`)
- - Min RTT is NEVER forgotten (a windowed minimum makes the gate's own queue the baseline). Do NOT raise the queue threshold, add a cap or a windowed min RTT without lab cells for jitter, AQM and shallow queues (#6185, #6183): each was tried and broke one.
- 
-+QUIC FloorGate (`quic/recycle/floor_gate.rs`, #6641)
-+- Chosen per connection by each end for its own sending (`recycle::floor_selected`: BLAKE3 of own key and remote address, `quic-floor-gate-percent`, default `floor_gate::DEFAULT_ROLLOUT_PERCENT` 10). 0 is the off switch and runs the loss gate everywhere, not plain Cubic. Unset is the default; a value that is not a whole number 0-100 reads as 0 (off) with one WARN per process, never as on.
-+- A round is empty only when its median is within thr of the lowest round median of the last 10 s AND within `LONG_SLACK` (10 ms) of the lowest round median ever judged on the connection. The 10 s minimum keeps jitter from reading as a queue; the never-forgotten one stops a queue that builds and stays flat, however long, from becoming the baseline (`a_queue_that_builds_and_stays_flat_is_not_read_as_empty`). Do NOT make the long reference forget: a window shorter than a full drop-tail buffer another flow keeps full makes FloorGate excuse drops in that buffer. The known limit, shared with the production LossGate (which never forgets its minimum RTT either): after a lasting RTT rise on the same addresses (route change) every round reads busy and the connection runs as Cubic (`a_lasting_rtt_rise_is_not_learned`); connection migration is off, so an address change starts a fresh connection. A queue standing before the connection's first round is NOT detected (`a_queue_standing_from_the_start_is_not_detected`).
-+- Sent and lost are read as full-size datagrams (bytes / MTU): sent at the MTU in force when each datagram was sent, lost at the MTU in force when the loss is reported (across an MTU change the two can differ for about a round trip). Never an average of `on_sent` sizes: quinn passes ACK-only datagrams to `on_sent` but reports lost bytes of ack-eliciting packets only (`one_lost_datagram_after_ack_only_sends_counts_as_one_packet`). What a round excuses is bounded by `p0 * sent + 3 sqrt(p0 * sent)`; in a small round that is a large share (2 of 10 at p0 6%). A `2 * p0 * sent + 1` cap was A/B tested in the lab and rejected: it doubled completion time at 2% random loss (`a_small_round_excuses_exactly_its_margin` pins the margin). Any unexcused excess is one Cubic congestion event, a full window cut whatever its bytes ("partial" is budget accounting, not a proportional response). Persistent congestion, ECN marks (no lost bytes) and a loss from a round no longer kept ALWAYS pass whole.
-+- The policer veto and the queue-correlation cap are what stop it treating a policer or an AQM as random loss; nothing is learned while the veto holds, and the totals start again after 10 s with no empty round. Do NOT remove any of these, or change a constant, without the lab rows (`scripts/lab_floor_regression.sh` on the `lab/floor-gate-regression-v2` branch, not on mai
-```
-
-**File**: `apps/freenet-ping/app/tests/common/mod.rs` (modified, +1/-0)
-```diff
-@@ -189,6 +189,7 @@ pub async fn base_node_test_config_with_rng<R: Rng>(
-             quic_max_paths: None,
-             quic_data_percent: None,
-             quic_ignore_crash_breaker: None,
-+            quic_floor_gate_percent: None,
-         },
-         config_paths: freenet::config::ConfigPathsArgs {
-             config_dir: Some(temp_dir.path().to_path_buf()),
-```
-
-**File**: `crates/core/src/config.rs` (modified, +186/-0)
-```diff
-@@ -377,6 +377,7 @@ impl Default for ConfigArgs {
-                 transport_quic: None,      // Default: prefer on every platform
-                 quic_max_paths: None,      // Default: the node's connection limit
-                 quic_data_percent: None,   // Default: this release's share of pairs
-+                quic_floor_gate_percent: None, // Default: floor_gate::DEFAULT_ROLLOUT_PERCENT
-                 quic_ignore_crash_breaker: None,
-             },
-             ws_api: WebsocketApiArgs {
-@@ -1281,6 +1282,11 @@ impl ConfigArgs {
-             if let Some(percent) = cfg.network_api.quic_data_percent.clone() {
-                 self.network_api.quic_data_percent.get_or_insert(percent);
-             }
-+            if let Some(percent) = cfg.network_api.quic_floor_gate_percent.clone() {
-+                self.network_api
-+                    .quic_floor_gate_percent
-+                    .get_or_insert(percent);
-+            }
-             if cfg.network_api.quic_ignore_crash_breaker {
-                 self.network_api
-                     .quic_ignore_crash_breaker
-@@ -1951,6 +1957,7 @@ impl ConfigArgs {
-                 transport_quic: self.network_api.transport_quic.clone(),
-                 quic_max_paths: self.network_api.quic_max_paths.clone(),
-                 quic_data_percent: self.network_api.quic_data_percent.clone(),
-+                quic_floor_gate_percent: self.network_api.quic_floor_gate_percent.clone(),
-                 quic_ignore_crash_breaker: self
-                     .network_api
-                     .quic_ignore_crash_breaker
-@@ -2563,6 +2570,29 @@ pub struct Config {
-     pub persist_failed: Option<String>,
- }
- 
-+/// `quic-floor-gate-percent` as set: the value when it is a whole number
-+/// from 0 to 100, otherwise 0 (off), with a warning the first time `warned`
-+/// is unset.
-+fn floor_gate_percent_from(raw: &str, warned: &AtomicBool) -> u8 {
-+    match raw.trim().parse::<u8>() {
-+        Ok(percent) if percent <= 100 => percent,
-+        _ => {
-+            if first_warning(warned) {
++        // Parameter size bound for a contract new to this node (see
++        // `bridged_upsert_contract_state_inner`). Rejected before any code,
++        // state or parameters are stored.
++        if is_new_contract {
++            if let Err(too_large) = crate::wasm_runtime::check_new_contract_parameters(&params) {
 +                tracing::warn!(
-+                    value = raw,
-+                    "quic-floor-gate-percent is not a whole number from 0 to 100; FloorGate is off"
++                    contract = %key,
++                    size_bytes = too_large.size,
++                    limit_bytes = too_large.limit,
++                    "Rejecting new contract: parameters too large"
 +                );
++                return Err(ExecutorError::request(StdContractError::Put {
++                    key,
++                    cause: too_large.to_string().into(),
++                }));
 +            }
-+            0
 +        }
-+    }
-+}
-+
-+/// True the first time it is called with `warned`, false after.
-+fn first_warning(warned: &AtomicBool) -> bool {
-+    !warned.swap(true, std::sync::atomic::Ordering::Relaxed)
-+}
-+
- /// Default graceful-shutdown drain window.
- fn default_shutdown_drain_secs() -> u64 {
-     30
-@@ -4106,6 +4136,28 @@ pub struct NetworkArgs {
-     )]
-     pub quic_data_percent: Option<String>,
- 
-+    /// The share of QUIC connections, from 0 to 100, whose congestion control
-+    /// does not take the path's measured random-loss floor as congestion
-+    /// (FloorGate, #6641). The rest use the loss gate. Chosen per connection
-+    /// from this node's key and the peer's address. Applies only while the
-+    /// node may carry data on QUIC (`transport-quic` prefer with a data share
-+    /// above 0). Unset means the default (10). 0 turns FloorGate off, and so
-+    /// does a value that cannot be read (`off`, `false`, `-1`, `100%`, or an
-+    /// empty string), with a warning in the log.
-+    #[arg(
-+        long = "quic-floor-gate-percent",
-+        env = "FREENET_QUIC_FLOOR_GATE_PERCENT",
-+        value_name = "PERCENT"
-+    )]
-+    #[serde(
-+        default,
-+        rename = "quic-floor-gate-percent",
-+        skip_serializing_if = "Option::is_none",
-+        deserialize_with = "lenient_count::deserialize",
-+        serialize_with = "lenient_count::serialize"
-+    )]
-+    pub quic_floor_gate_percent: Option<String>,
-+
-     /// Run QUIC even when the crash-loop breaker would keep it off.
-     ///
-     /// After two short runs in a row that each panicked in QUIC code, a
-@@ -4486,6 +4538,18 @@ pub struct NetworkApiConfig {
-     )]
-     pub quic_data_percent: Option<String>,
- 
-+    /// The share of QUIC connections that run FloorGate (#6641), stored as
-+    /// text like `quic_max_paths`. Read through
-+    /// `NetworkApiConfig::quic_floor_gate_percent`.
-+    #[serde(
-+        default,
-+        rename = "quic-floor-gate-percent",
-+        skip_serializing_if = "Option::is_none",
-+        deserialize_with = "lenient_count::deserialize",
-+        serialize_with = "lenient_count::serialize"
-+    )]
-+    pub quic_floor_gate_percent: Option<String>,
-+
-     /// Run QUIC even when the crash-loop breaker would keep it off
-     /// (`transport::quic::breaker`). Default false.
-     #[serde(
-@@ -4648,6 +4712,15 @@ impl NetworkApiConfig {
-             rate_limit: Default::default(),
-             hello_version: None,
-             link_quality: None,
-+            // FloorGate's slot pool is paid for out of the QUIC buffer
-+            // budget (`quic::config::quic_window_budget_for`), which is in
-+            // the data-carrying memory bound only; the shadow bound has no
-+            // budget. So it
-```
-
-**File**: `crates/core/src/config/report_redaction.rs` (modified, +1/-0)
-```diff
-@@ -58,6 +58,7 @@ pub const SAFE_CONFIG_KEYS: &[&str] = &[
-     "transport-quic",
-     "quic-max-paths",
-     "quic-data-percent",
-+    "quic-floor-gate-percent",
-     "quic-ignore-crash-breaker",
-     "skip-load-from-network",
-     "ws-api-port",
-```
-
-**File**: `crates/core/src/contract/executor.rs` (modified, +23/-0)
-```diff
-@@ -3564,6 +3564,12 @@ mod tests {
-                  which declared_caches_plus_hosting_budget_leave_room_for_the_runtime \
-                  adds to these caches and the hosting budget",
-             ),
-+            (
-+                "FLOOR_GATE_STATE_BYTES",
-+                "the bound on ONE FloorGate's estimator state (one QUIC connection's \
-+                 congestion controller); the node holds at most quic_floor_slots of them, \
-+                 paid for out of the QUIC buffer budget (quic_window_budget_for)",
-+            ),
-             (
-                 "quic_buffer_budget_for",
-                 "the node-wide QUIC buffer budget (memory / 16): the data paths' \
-@@ -3572,6 +3578,23 @@ mod tests {
-                  (quic::config::quic_memory_ceiling) with the fixed charge and floor \
-                  grant per connection at the QUIC connection cap",
-             ),
-+            (
-+                "quic_floor_slots",
-+                "a COUNT of FloorGate slots, not bytes; their bytes are \
-+                 quic_floor_pool_bytes",
-+            ),
-+            (
-+                "quic_floor_pool_bytes",
-+                "the FloorGate slot pool's bytes, taken out of quic_buffer_budget_for \
-+                 (quic_window_budget_for is the rest), so already inside the QUIC \
-+                 transport share",
-+            ),
-+            (
-+                "quic_window_budget_for",
-+                "the part of quic_buffer_budget_for the data paths' windows grow into \
-+                 (the budget less the FloorGate pool); a split of that budget, not \
-+                 memory on top of it",
-+            ),
-             (
-                 "QUIC_ACK_WAIT_BYTES",
-                 "a measurement of one QUIC acknowledgement wait (task, boxed stopped() \
-```
-
-**File**: `crates/core/src/tracing/aof.rs` (modified, +88/-0)
-```diff
-@@ -1923,6 +1923,94 @@ mod tests {
-         Ok(())
-     }
- 
-+    /// Upgrade behaviour: a transfer event whose QUIC send detail was
-+    /// written before `floor_p0_ppm` existed is one option tag shorter, in
-+    /// the middle of the record. `read_all_events` must skip it (warn), not
-+    /// read the following fields shifted by a byte, and still return the
-+    /// records around it.
-+    #[tokio::test]
-+    async fn old_layout_quic_send_record_is_skipped_not_fatal() -> anyhow::Result<()> {
-+        use crate::operations::get::GetMsg;
-+        use crate::tracing::{
-+            QuicSendDetail, QuicTransferDetail, QuicTransferSide, TransferDirection, TransferEvent,
-+            TransferTransport,
-+        };
-+
-+        ensure_records_ts();
-+        let dir = tempfile::tempdir()?;
-+        let log_path = dir.path().join("event_log");
-+
-+        let tx = Transaction::new::<GetMsg>();
-+        let record = |floor_p0_ppm: Option<u64>| NetLogMessage {
-+            tx,
-+            datetime: chrono::Utc::now() + chrono::Duration::seconds(5),
-+            peer_id: PeerId::random(),
-+            kind: EventKind::Transfer(TransferEvent::Failed {
-+                stream_id: 7,
-+                peer_addr: "127.0.0.1:4000".parse().expect("an address"),
-+                bytes_transferred: 1 << 20,
-+                reason: "test".to_string(),
-+                elapsed_ms: 10,
-+                direction: TransferDirection::Send,
-+                transport: TransferTransport::Quic,
-+                lost_packets: Some(3),
-+                sent_packets: Some(900),
-+                fell_back_to_udp: false,
-+                quic: Some(Box::new(QuicTransferDetail {
-+                    side: QuicTransferSide::Send(QuicSendDetail {
-+                        controller: "cubic_gate".to_string(),
-+                        floor_p0_ppm,
-+                        ..Default::default()
-+                    }),
-+                    ..Default::default()
-+                })),
-+                timestamp: 1,
-+            }),
-+        };
-+
-+        let good = record(None);
-+        let (good_header, good_bytes) = LogFile::encode_log(&good)?;
-+        // The new field's option tag is the first byte where a `None` and a
-+        // `Some` record differ; the old layout is the record without it.
-+        let (_, some_bytes) = LogFile::encode_log(&NetLogMessage {
-+            kind: record(Some(1)).kind,
-+            ..good.clone()
-+        })?;
-+        let tag_at = good_bytes
-+            .iter()
-+            .zip(&some_bytes)
-+            .position(|(a, b)| a != b)
-+            .expect("the records differ at the tag");
-+        assert_eq!(good_bytes[tag_at], 0, "premise: a None tag");
-+        let mut old_bytes = good_bytes.clone();
-+        old_bytes.remove(tag_at);
-+        let mut old_header = good_header;
-+        DefaultEndian::write_u32(&mut old_header, old_bytes.len() as u32);
-+        assert!(
-+            bincode::deserialize::<NetLogMessage>(&old_bytes).is_err(),
-+            "premise: the old layout does not decode as the new one"
-+        );
-+
-+        let mut payload = Vec::new();
-+        for (h, b) in [
-+            (good_header, good_bytes.clone()),
-+            (old_header, old_bytes),
-+            (good_header, good_bytes),
-+        ] {
-+            payload.extend_from_slice(&h);
-+            payload.extend_from_slice(&b);
-+        }
-+        std::fs::write(&log_path, &payload)?;
-+
-+        let events = LogFile::read_all_events(&log_path).await?;
-+        assert_eq!(
-+            events.len(),
-+            2,
-+            "the old-layout record is skipped, its neighbours are read"
-+        );
-+        Ok(())
-+    }
-+
-     /// Upgrade behaviour: a `RouterSnapshot` record written before the 22
-     /// trailing hosting/ghost/GET-wait telemetry `Option` fields were appended
-     /// has a shorter positional bincode layout (22 fewer trailing `None` option
-```
-
-**File**: `crates/core/src/tracing/event_kind.rs` (modified, +20/-5)
-```diff
-@@ -1948,8 +1948,8 @@ impl TransferTransport {
- /// - Loss and RTT: on a send event the event's `lost_packets` /
- ///   `sent_packets`, and on both `srtt_*_ms` / `min_rtt_*_ms` at the start
- ///   and end.
--/// - Which controller and how it judged (send): `controller` and
--///   `gate_verdicts`.
-+/// - Which controller and how it judged (send): `controller`,
-+///   `gate_verdicts` and, for FloorGate, `floor_p0_ppm`.
- #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
- #[cfg_attr(test, derive(arbitrary::Arbitrary))]
- pub struct QuicTransferDetail {
-@@ -1997,7 +1997,8 @@ impl Default for QuicTransferSide {
- #[cfg_attr(test, derive(arbitrary::Arbitrary))]
- pub struct QuicSendDetail {
-     /// The congestion controller: `cubic_gate` (`CappedCubic` around the
--    /// loss gate), `cubic` (`CappedCubic` around plain Cubic) or `other`.
-+    /// loss gate), `cubic_floor` (around FloorGate), `cubic` (`CappedCubic`
-+    /// around plain Cubic) or `other`.
-     pub controller: String,
-     /// Congestion window (after our cap) at the start, the lowest seen at an
-     /// acknowledgement batch while the transfer ran, the batch-weighted mean,
-@@ -2033,9 +2034,23 @@ pub struct QuicSendDetail {
-     /// A piped relay's time waiting for bytes from its inbound stream.
-     /// `None` when not a pipe. Transfer.
-     pub source_wait_ms: Option<u64>,
--    /// The loss gate's verdicts while the transfer ran, as
--    /// `(label, count)`. Empty when the controller is not a gate. Connection.
-+    /// The loss filter's decisions while the transfer ran, as
-+    /// `(label, count)`: the loss gate's verdicts (`queue`, `ignored`, ...),
-+    /// or FloorGate's counts as `floor_<label>` (`floor_excused`,
-+    /// `floor_passed`, ...). Empty for plain Cubic. Connection.
-     pub gate_verdicts: Vec<(String, u64)>,
-+    /// FloorGate's random-loss floor `p0` as of its latest judged round or
-+    /// loss event (rounds are judged about once per RTT while
-+    /// acknowledgements arrive), in parts per million, read when the
-+    /// transfer ended. `None` unless the controller is FloorGate. Connection.
-+    ///
-+    /// Defaulted, so JSON from before it decodes. The local event log
-+    /// (`tracing::aof`) is bincode, where the default does nothing: a
-+    /// transfer event with QUIC detail written before this field existed
-+    /// does not decode and is skipped with a warning, as for earlier added
-+    /// fields (`aof::tests::old_layout_quic_send_record_is_skipped_not_fatal`).
-+    #[serde(default)]
-+    pub floor_p0_ppm: Option<u64>,
- }
- 
- /// What the receiving end reports of a large QUIC transfer.
-```
-
-**File**: `crates/core/src/tracing/telemetry.rs` (modified, +9/-1)
-```diff
-@@ -642,6 +642,7 @@ fn quic_transfer_detail_json(
-         "stream_data_blocked_sent": send.map(|s| s.stream_data_blocked_sent),
-         "source_wait_ms": send.and_then(|s| s.source_wait_ms),
-         "gate_verdicts": gate_verdicts,
-+        "floor_p0_ppm": send.and_then(|s| s.floor_p0_ppm),
-         "data_blocked_received": receive.map(|r| r.data_blocked_received),
-         "stream_data_blocked_received": receive.map(|r| r.stream_data_blocked_received),
-         "longest_gap_ms": receive.and_then(|r| r.longest_gap_ms),
-@@ -7684,7 +7685,7 @@ mod tests {
-     /// Every detail key, as the collector sees it, for each direction. A key
-     /// added to the detail without a JSON field (or the other way round)
-     /// fails here.
--    const DETAIL_KEYS: [&str; 28] = [
-+    const DETAIL_KEYS: [&str; 29] = [
-         "tx_id",
-         "peer_key",
-         "srtt_start_ms",
-@@ -7708,6 +7709,7 @@ mod tests {
-         "stream_data_blocked_sent",
-         "source_wait_ms",
-         "gate_verdicts",
-+        "floor_p0_ppm",
-         "data_blocked_received",
-         "stream_data_blocked_received",
-         "longest_gap_ms",
-@@ -7770,6 +7772,7 @@ mod tests {
-                 stream_data_blocked_sent: 22,
-                 source_wait_ms: Some(23),
-                 gate_verdicts: vec![("queue".into(), 24), ("ignored".into(), 25)],
-+                floor_p0_ppm: Some(26),
-             }),
-         );
-         let large = worker.transfer_event_to_telemetry(completed_transfer(
-@@ -7808,6 +7811,7 @@ mod tests {
-             "stream_data_blocked_sent": 22,
-             "source_wait_ms": 23,
-             "gate_verdicts": {"queue": 24, "ignored": 25},
-+            "floor_p0_ppm": 26,
-             "data_blocked_received": null,
-             "stream_data_blocked_received": null,
-             "longest_gap_ms": null,
-@@ -7864,6 +7868,7 @@ mod tests {
-             "stream_data_blocked_sent",
-             "source_wait_ms",
-             "gate_verdicts",
-+            "floor_p0_ppm",
-         ] {
-             assert_eq!(json[key], serde_json::Value::Null, "{key} on a receive");
-         }
-@@ -7979,6 +7984,7 @@ mod tests {
-                         .iter()
-                         .map(|label| ((*label).to_string(), wide))
-                         .collect(),
-+                    floor_p0_ppm: Some(wide),
-                 }),
-             )
+         let instance_already_indexed = self
+             .runtime
+             .contract_store
+@@ -532,6 +562,7 @@ impl Executor<Runtime> {
          };
-@@ -9818,6 +9824,8 @@ mod tests {
-         data.path_tx_bps = (1131..1137).collect();
-         data.late_end_judged = (1137..1140).collect();
-         data.short_dropped = (1140..1152).collect();
-+        data.floor_loss = (1152..1160).collect();
-+        data.floor_pool_full = 1160;
-         let want: std::collections::BTreeMap<String, u64> =
-             snapshot.quic_data.keys().into_iter().collect();
-         assert!(want.values().all(|value| *value != 0));
+ 
+         let written_bytes = state.as_ref().len();
++        let params_size = params.size();
+         let store_result: Result<(), ExecutorError> = async {
+             // Validate with depth=1 related contract resolution.
+             //
+@@ -577,7 +608,11 @@ impl Executor<Runtime> {
+             // wasm charge below for new contracts so a rejected PUT leaves no
+             // partial state on disk.
+             if let Some(op_manager) = &self.op_manager {
+-                if let Err(over) = op_manager.ring.admit_state_write(&key, written_bytes) {
++                if let Err(over) =
++                    op_manager
++                        .ring
++                        .admit_state_write(&key, written_bytes, params_size)
++                {
+                     tracing::warn!(
+                         contract = %key,
+                         %over,
+@@ -635,6 +670,10 @@ impl Executor<Runtime> {
+         // its rustdoc and `RuntimePool::remove_contract` for the
+         // EvictContract re-host race this closes.
+         if let Some(op_manager) = &self.op_manager {
++            // Parameters first, so the hosting-cache refresh in
++            // `commit_state_write` charges them. A re-store records the same
++            // size again, which moves nothing.
++            op_manager.ring.record_params_write(&key, params_size);
+             op_manager.ring.commit_state_write(&key, written_bytes);
+         }
+ 
+```
+
+**File**: `crates/core/src/contract/executor/runtime/executor_impl.rs` (modified, +53/-9)
+```diff
+@@ -494,7 +494,11 @@ where
+         let is_new_contract = match self.state_store.get(&key).await {
+             Ok(_) => false,
+             Err(StateStoreError::MissingContract(_)) => true,
+-            Err(err @ (StateStoreError::Any(_) | StateStoreError::StateTooLarge { .. })) => {
++            Err(
++                err @ (StateStoreError::Any(_)
++                | StateStoreError::StateTooLarge { .. }
++                | StateStoreError::ParametersTooLarge { .. }),
++            ) => {
+                 return Err(ExecutorError::other(err));
+             }
+         };
+@@ -514,6 +518,26 @@ where
+             }));
+         }
+ 
++        // Parameter size bound for a contract new to this node, checked before
++        // its code, state or parameters are stored. This is the chokepoint every
++        // network path reaches (PUT store, GET-reply caching, auto-fetch); an
++        // already-stored contract is never checked, so parameters stored before
++        // the bound existed keep working.
++        if is_new_contract {
++            if let Err(too_large) = crate::wasm_runtime::check_new_contract_parameters(&params) {
++                tracing::warn!(
++                    contract = %key,
++                    size_bytes = too_large.size,
++                    limit_bytes = too_large.limit,
++                    "Rejecting new contract: parameters too large"
++                );
++                return Err(ExecutorError::request(StdContractError::Put {
++                    key,
++                    cause: too_large.to_string().into(),
++                }));
++            }
++        }
++
+         let instance_already_indexed = self.bridged_lookup_key(key.id()).is_some();
+ 
+         let mut pending = PendingNewContractRollback::default();
+@@ -644,12 +668,22 @@ where
+             // `state_store.update()` (which writes state only). New contracts
+             // persist params atomically via `state_store.store()` once validated.
+             if !is_new_contract && code.is_some() {
+-                if let Err(e) = self.state_store.ensure_params(key, params.clone()).await {
+-                    tracing::warn!(
+-                        contract = %key,
+-                        error = %e,
+-                        "Failed to persist contract parameters to state_store"
+-                    );
++                match self.state_store.ensure_params(key, params.clone()).await {
++                    // Charge the parameters just written (a held contract with
++                    // a missing params row), so the disk accounting and the
++                    // hosting cache's next refresh count them. Idempotent.
++                    Ok(()) => {
++                        if let Some(op_manager) = &self.op_manager {
++                            op_manager.ring.record_params_write(&key, params.size());
++                        }
++                    }
++                    Err(e) => {
++                        tracing::warn!(
++                            contract = %key,
++                            error = %e,
++                            "Failed to persist contract parameters to state_store"
++                        );
++                    }
+                 }
+             }
+ 
+@@ -799,7 +833,11 @@ where
+                                 // network via the non-fatal `StdContractError::Put`.
+                                 if let Some(op_manager) = &self.op_manager {
+                                     if let Err(over) =
+-                                        op_manager.ring.admit_state_write(&key, written_bytes)
++                                        op_manager.ring.admit_state_write(
++                                            &key,
++                                            written_bytes,
++                                            params.size(),
++                                        )
+                                     {
+                                         tracing::warn!(
+                                             contract = %key,
+@@ -848,6 +886,9 @@ where
+                                 // See its rustdoc and `RuntimePool::remove_contract`
+                                 // for the EvictContract re-host race this closes.
+                                 if let Some(op_manager) = &self.op_manager {
++                                    // Parameters first, so the hosting-cache
++                                    // refresh in `commit_state_write` charges them.
++                                    op_manager.ring.record_params_write(&key, params.size());
+                                     op_manager.ring.commit_state_write(&key, written_bytes);
+                                 }
+ 
+@@ -1005,7 +1046,10 @@ where
+                     }));
+                 }
+                 Err(StateStoreError::Any(err)) => return Err(ExecutorError::other(err)),
+-                Err(err @ StateStoreError::StateTooLarge { .. }) => {
++                Err(
++                    err @ (StateStoreError::StateTooLarge { .. }
++             
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6817** (2026-12-11): fix(subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass (@sanity)
+- **PR #6816** (2026-12-11): fix: bound contract parameter size and count parameters in disk accounting (@sanity)
 - **PR #6815** (2026-12-11): feat(telemetry): report join-failure reasons and gateway-transient-only state (@sanity)
 - **PR #6812** (2026-12-11): fix(contract-store): load the contract and delegate index past a corrupted row (@sanity)
 - **PR #6807** (2026-12-11): fix(subscribe): back off client SUBSCRIBE/GET for a key the network just reported NotFound (@sanity)
 - **PR #6806** (2026-12-11): test: make the connection-drop test reach its assertions (@sanity)
-- **PR #6805** (2026-12-11): fix: stop telemetry worker spinning on a closed transfer channel (@sanity)
-- **PR #6802** (2026-12-11): fix(client): cap concurrent streaming PUTs per client (#6679) (@sanity)
 
 ---
 
@@ -3029,28 +2624,73 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. subscribe): back off client SUBSCRIBE/GET for a key the network just reported No
+## X. subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass
 
 **RULE**:
-When implementing operations in `crates/core/src/operations.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/operations/get/op_ctx_task.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `92d07b46`: subscribe): back off client SUBSCRIBE/GET for a key the network just reported NotFound. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9fcc3731`: subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/operations.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/operations/get/op_ctx_task.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-pub(crate) mod not_found_backoff;
+    use crate::operations::not_found_backoff::{ARMED_BASE_WINDOW, ARMING_RECORDS, ARMING_SPAN};
+    /// Run `ARMING_RECORDS` client GETs one second apart. Each must walk the
+    /// network (nothing is suppressed before the key arms); the last one
+    /// arms it.
+    async fn arm_with_gets(
+        op_manager: &Arc<OpManager>,
+        served: &AtomicUsize,
+        instance_id: ContractInstanceId,
+    ) {
+        for i in 0..ARMING_RECORDS {
+            if i > 0 {
+                tokio::time::advance(Duration::from_secs(1)).await;
+            }
+            let before = served.load(Ordering::SeqCst);
+            assert!(is_not_found(&client_get(op_manager, instance_id).await));
+            assert!(
+                served.load(Ordering::SeqCst) > before,
+                "GET {} reached the network",
+                i + 1
+            );
+        }
+        assert!(remaining(op_manager, &instance_id).is_some(), "armed");
+    }
+
+        arm_with_gets(&op_manager, &served, instance_id).await;
+        // The first two delegate GETs and the third, which arms the key,
+        // all walk.
+        for _ in 0..ARMING_RECORDS {
+            let before = served.load(Ordering::SeqCst);
+            
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    use crate::operations::not_found_backoff::BASE_WINDOW;
+        let first = client_get(&op_manager, instance_id).await;
+        assert!(is_not_found(&first));
+        let outcome = delegate_get(
+            &op_manager,
+            instance_id,
+            crate::ring::DemandOrigin::DelegateGet,
+        )
+        .await;
+        assert!(matches!(outcome, SubOpGetOutcome::NotFound(_)));
+        assert!(walked >= 1);
+        // The next cycle, still inside the first window (at least 24 s).
+        tokio::time::advance(Duration::from_secs(10)).await;
+        op_manager
+            .ring
+            .not_found_backoff()
+            .record_not_found(instance_id, tokio::time::Instant::now());
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `92d07b46` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9fcc3731` are properly handled with clean fallback behavior.

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T20:51:13.309Z",
+  "last_updated": "2026-12-11T21:02:36.660Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34177,
+  "total_items": 34182,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "92d07b46",
-      "content_hash": "cd543ffc56013254159b30a52c49cc66bcb87029dbcafd0350511a34f234fd6e",
+      "source_version": "9fcc3731",
+      "content_hash": "937026bfb00f305f73608da460db831c17906ac864d22045fe91ddb9d8ce7410",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T15:27:06.199Z"
+      "persisted_at": "2026-12-11T21:02:28.607Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "71134f2b",
-      "content_hash": "8bc54d953ac2e480f42a638dca6fa5aeb30e26d7efe1b9a50ef00dc939b5d636",
+      "source_version": "9fcc3731",
+      "content_hash": "1b234f48c4d933a4c96fd3b4602db0f09bbc8ddbb6b3293d4d252a27e8a7053e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T09:25:55.214Z"
+      "persisted_at": "2026-12-11T21:02:29.000Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "97adee81b84e57e191bb9c5f8aad1f9cd1f719c82e032865ca1396ec47f638d0",
+      "content_hash": "e04c6a31809e38f165933043cbbb243e8bf846b34fc537a82306e84456fd430f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T09:27:26.027Z"
+      "persisted_at": "2026-12-11T21:02:36.359Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "33e558005a2fb0066c219b993d23eb9ad292e78805145c59eb88c1661e56f0a5",
+      "content_hash": "f0cb0cec8e7a98921e6c491eb24c1ec4709d1239ea5d43142df856cfe95deb88",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T09:27:26.330Z"
+      "persisted_at": "2026-12-11T21:02:36.660Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -214896,7 +214896,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
       "source_version": "hf-unsloth-qwen3.8-27b-gguf",
-      "content_hash": "67016751cf445fec1be9f7985589fdca12429bdbc07377d324a512f9f9bd2a76",
+      "content_hash": "e5325f6295e088a9baa25743de51dd052a093b1320f9d2e248b03483d7723216",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md",
       "promoted_rules": [
@@ -214926,7 +214926,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T05:40:00.630Z",
+      "verified_at": "2026-12-11T21:02:13.438Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214943,9 +214943,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen3.8-27B-GGUF Core Invariants",
       "repository": "unsloth/Qwen3.8-27B-GGUF",
       "source_version": "hf-unsloth-qwen3.8-27b-gguf",
-      "content_hash": "4d8de0a8d0df737a0f3075dcb5ebfa45207a8d3dc0a997cfd0d4811c4afc8fcd",
+      "content_hash": "564df9301a0ea68783427e5c32b54978cc4d42fe031f5e4b1f5fc71e3a6b76cf",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T18:01:43.423Z"
+      "persisted_at": "2026-12-11T21:02:14.302Z"
     },
     "learn-github-open-policy-agent-opa": {
       "learning_id": "learn-github-open-policy-agent-opa",
@@ -215705,9 +215705,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen3.8-27b-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cf4c0b543865998f20e372b07a4cb3aab4cc0565fac7643404f50c524838255",
+      "content_hash": "44d1447a85fde92ffe63249820b71300f450f7ae2e0d0cf63ecb2229a05187ef",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T18:01:54.767Z"
+      "persisted_at": "2026-12-11T21:02:32.502Z"
     },
     "candidate_directive-ast-fix-negative-number-location-text-for": {
       "item_id": "candidate_directive-ast-fix-negative-number-location-text-for",
@@ -223787,8 +223787,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "92d07b46",
-      "content_hash": "eceb1e184cf4d7a70b6a42b0e7c3532cf9da022e38d26bc41789c3fe915f4794",
+      "source_version": "9fcc3731",
+      "content_hash": "4aa399d1eb4e463bb362e7b2bffdeeda3a47cf9e2d9700500dcdee1755730870",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -224261,6 +224261,11 @@
           "number": 13512,
           "title": "back off client SUBSCRIBE/GET for a key the network just reported No",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13553,
+          "title": "arm the NotFound backoff after 3 misses so app retry ladders pass",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224268,7 +224273,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T15:27:04.967Z",
+      "verified_at": "2026-12-11T21:02:27.478Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234891,8 +234896,8 @@
       "slug": "kumahq-kuma",
       "platform": "github",
       "source_url": "https://github.com/kumahq/kuma",
-      "source_version": "48371ace",
-      "content_hash": "9b540120b2c8c98288ac55a49dc52eae62f7c38536e411ca450e2005e21c3f72",
+      "source_version": "99d8b270",
+      "content_hash": "2319e713d6bf74eb23328db3ab7a30a87f34ed720d463aa3eacdcbb4dc39202b",
       "dossier_path": "07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
       "promoted_rules": [
@@ -234945,6 +234950,11 @@
           "number": 13294,
           "title": "bump golang.org/x/net from 0.63.0 to 0.64.0",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 13552,
+          "title": "ci(e2e): read the Docker Hub pull credential from org secrets",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234952,7 +234962,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T11:45:35.732Z",
+      "verified_at": "2026-12-11T21:02:24.201Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234992,10 +235002,10 @@
       "relative_path": "08_VERIFICATION/kumahq-kuma-verification-protocol-empirical-defect-shield-for-kumahq-kuma.md",
       "title": "Verification Protocol: Empirical Defect Shield for kumahq/kuma",
       "repository": "kumahq/kuma",
-      "source_version": "48371ace",
-      "content_hash": "a8f0c3b219bd572248fe60d173f795ca65dd12035e26668d042bf128f0a84324",
+      "source_version": "99d8b270",
+      "content_hash": "b30e1832d65a0a7b59e2f77496dd32610fec186cb65dbc35ca44fd6db347ebed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T11:45:36.982Z"
+      "persisted_at": "2026-12-11T21:02:26.503Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-learnings-c": {
       "item_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-learnings-c",
@@ -280662,9 +280672,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kumahq-kuma-learnings",
       "repository": "kumahq-kuma-learnings",
       "source_version": "HEAD",
-      "content_hash": "2bfbcacf7fa3db9cc7e23e5ae9e8944a15454352b16c9569b037bb40fcde7e9b",
+      "content_hash": "cbedb5eb09eba0d6ac2666211a5863d3b27b97d426cc39fe4f897b9f4ed91b5e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T11:45:44.604Z"
+      "persisted_at": "2026-12-11T21:02:35.223Z"
     },
     "learn-github-scrapinghub-dateparser": {
       "learning_id": "learn-github-scrapinghub-dateparser",
@@ -347365,10 +347375,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-architecture-intelligence-kumahq-kuma-core-invariants.md",
       "title": "Architecture Intelligence: kumahq/kuma Core Invariants",
       "repository": "kumahq/kuma",
-      "source_version": "48371ace",
-      "content_hash": "1c77c24563010fad7a8a729ee58c4d55e916cdb2c181d1dbf293aca19a1f6416",
+      "source_version": "99d8b270",
+      "content_hash": "dd900ccc5573f88553fa47fb7ffdcecf595b952ce00447276a5834aa270e7e05",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T11:45:36.640Z"
+      "persisted_at": "2026-12-11T21:02:25.798Z"
     },
     "candidate_directive-deps-bump-gcr-io-distroless-base-nossl-debian13-debug-nonroot-from-37b8b2d-to": {
       "item_id": "candidate_directive-deps-bump-gcr-io-distroless-base-nossl-debian13-debug-nonroot-from-37b8b2d-to",
@@ -347390,9 +347400,9 @@
       "title": "Architecture Intelligence: kumahq-kuma-learnings Core Invariants",
       "repository": "kumahq-kuma-learnings",
       "source_version": "HEAD",
-      "content_hash": "20748995a369ae11eb04d376f45ab658fa3afaffd8c5dedc4a3793ce6531ac3b",
+      "content_hash": "1ff5b45cce89ed621293bfa0a32f23c7ca525d922369b3c396622aee4835b475",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T11:45:44.356Z"
+      "persisted_at": "2026-12-11T21:02:34.900Z"
     },
     "rule-10159": {
       "learning_id": "rule-10159",
@@ -476878,6 +476888,70 @@
       "content_hash": "87c71665a87729725ccca9d3752c5b6592af2ce79e0bff39d60f08b6f36ca02a",
       "domain_letter": "G",
       "persisted_at": "2026-12-11T20:38:14.797Z"
+    },
+    "rule-13552": {
+      "learning_id": "rule-13552",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13552,
+      "title": "ci(e2e): read the Docker Hub pull credential from org secrets",
+      "source_url": "https://github.com/kumahq/kuma",
+      "source_version": "99d8b270",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T21:02:24.201Z"
+    },
+    "candidate_directive-ci-e2e-read-the-docker-hub-pull-credential-from-org-secrets": {
+      "item_id": "candidate_directive-ci-e2e-read-the-docker-hub-pull-credential-from-org-secrets",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2HVL-ci-e2e-read-the-docker-hub-pull-credential-from-org-secrets.md",
+      "title": "ci(e2e): read the Docker Hub pull credential from org secrets",
+      "repository": "kumahq-kuma-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6953d4c0ce26c1f8663df53e68c021c50cb7b2788d6a4041fd24c49c7efe13f8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T21:02:34.498Z"
+    },
+    "rule-13553": {
+      "learning_id": "rule-13553",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13553,
+      "title": "arm the NotFound backoff after 3 misses so app retry ladders pass",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "9fcc3731",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T21:02:27.478Z"
+    },
+    "candidate_directive-arm-the-notfound-backoff-after-3-misses-so-app-retry-ladders-pass": {
+      "item_id": "candidate_directive-arm-the-notfound-backoff-after-3-misses-so-app-retry-ladders-pass",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2D20-arm-the-notfound-backoff-after-3-misses-so-app-retry-ladders-pass.md",
+      "title": "arm the NotFound backoff after 3 misses so app retry ladders pass",
+      "repository": "freenet/freenet-core",
+      "source_version": "9fcc3731",
+      "content_hash": "1cfd587bd491514166704981692214f8b7c9e523fafe8245435a76d6c55c25ed",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T21:02:28.255Z"
+    },
+    "candidate_directive-subscribe-arm-the-notfound-backoff-after-3-misses-so-app-retry-ladders-pass": {
+      "item_id": "candidate_directive-subscribe-arm-the-notfound-backoff-after-3-misses-so-app-retry-ladders-pass",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2J09-subscribe-arm-the-notfound-backoff-after-3-misses-so-app-retry-ladders-pass.md",
+      "title": "subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "165d859393e15fceaae57f6b3fe4f1f0791bf17f031d0861788daaeffeff34b7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T21:02:35.967Z"
     }
   },
   "ai-builder-brain": {

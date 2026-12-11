@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T20:51:12.923Z",
+  "last_updated": "2026-12-11T21:02:36.359Z",
   "total_records": 3853,
   "domains": {
     "A": {
@@ -11219,8 +11219,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "cd543ffc56013254159b30a52c49cc66bcb87029dbcafd0350511a34f234fd6e",
-      "created_at": "2026-12-11T15:27:06.199Z"
+      "content_hash": "937026bfb00f305f73608da460db831c17906ac864d22045fe91ddb9d8ce7410",
+      "created_at": "2026-12-11T21:02:28.607Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11297,8 +11297,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "97adee81b84e57e191bb9c5f8aad1f9cd1f719c82e032865ca1396ec47f638d0",
-      "created_at": "2026-12-11T09:27:26.027Z"
+      "content_hash": "e04c6a31809e38f165933043cbbb243e8bf846b34fc537a82306e84456fd430f",
+      "created_at": "2026-12-11T21:02:36.359Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -11876,8 +11876,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen3.8-27B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-27b-gguf-research-knowledge-intelligence-unsloth-qwen3-8-27b-.md",
       "repository": "unsloth/Qwen3.8-27B-GGUF",
-      "content_hash": "4d8de0a8d0df737a0f3075dcb5ebfa45207a8d3dc0a997cfd0d4811c4afc8fcd",
-      "created_at": "2026-12-01T18:01:43.423Z"
+      "content_hash": "564df9301a0ea68783427e5c32b54978cc4d42fe031f5e4b1f5fc71e3a6b76cf",
+      "created_at": "2026-12-11T21:02:14.302Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-core-invariants",
@@ -11945,8 +11945,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen3.8-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-27b-gguf-learnings-research-knowledge-intelligence-hf-unsloth.md",
       "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
-      "content_hash": "3cf4c0b543865998f20e372b07a4cb3aab4cc0565fac7643404f50c524838255",
-      "created_at": "2026-12-01T18:01:54.767Z"
+      "content_hash": "44d1447a85fde92ffe63249820b71300f450f7ae2e0d0cf63ecb2229a05187ef",
+      "created_at": "2026-12-11T21:02:32.502Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-learnings-core-invaria",
@@ -42883,8 +42883,8 @@
       "title": "Architecture Intelligence: kumahq/kuma Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-architecture-intelligence-kumahq-kuma-core-invariants.md",
       "repository": "kumahq/kuma",
-      "content_hash": "1c77c24563010fad7a8a729ee58c4d55e916cdb2c181d1dbf293aca19a1f6416",
-      "created_at": "2026-12-11T11:45:36.640Z"
+      "content_hash": "dd900ccc5573f88553fa47fb7ffdcecf595b952ce00447276a5834aa270e7e05",
+      "created_at": "2026-12-11T21:02:25.798Z"
     },
     "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants",
@@ -42892,8 +42892,8 @@
       "title": "Architecture Intelligence: kumahq-kuma-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-learnings-architecture-intelligence-kumahq-kuma-learnings-core-invar.md",
       "repository": "kumahq-kuma-learnings",
-      "content_hash": "20748995a369ae11eb04d376f45ab658fa3afaffd8c5dedc4a3793ce6531ac3b",
-      "created_at": "2026-12-11T11:45:44.356Z"
+      "content_hash": "1ff5b45cce89ed621293bfa0a32f23c7ca525d922369b3c396622aee4835b475",
+      "created_at": "2026-12-11T21:02:34.900Z"
     },
     "DOM-F-0B02F7F4": {
       "record_id": "DOM-F-0B02F7F4",

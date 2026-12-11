@@ -635,8 +635,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
     "sourceVersion": "hf-unsloth-qwen3.8-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "67016751cf445fec1be9f7985589fdca12429bdbc07377d324a512f9f9bd2a76",
-    "lastHarvestedAt": "2026-12-10T05:40:00.957Z",
+    "contentHash": "e5325f6295e088a9baa25743de51dd052a093b1320f9d2e248b03483d7723216",
+    "lastHarvestedAt": "2026-12-11T21:02:13.890Z",
     "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf"
   },
   "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "92d07b46",
+    "sourceVersion": "9fcc3731",
     "license": "NOASSERTION",
-    "contentHash": "eceb1e184cf4d7a70b6a42b0e7c3532cf9da022e38d26bc41789c3fe915f4794",
-    "lastHarvestedAt": "2026-12-11T15:27:05.341Z",
+    "contentHash": "4aa399d1eb4e463bb362e7b2bffdeeda3a47cf9e2d9700500dcdee1755730870",
+    "lastHarvestedAt": "2026-12-11T21:02:27.863Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -3333,10 +3333,10 @@
     "repository": "kumahq/kuma",
     "platform": "github",
     "sourceUrl": "https://github.com/kumahq/kuma",
-    "sourceVersion": "48371ace",
+    "sourceVersion": "99d8b270",
     "license": "Apache-2.0",
-    "contentHash": "9b540120b2c8c98288ac55a49dc52eae62f7c38536e411ca450e2005e21c3f72",
-    "lastHarvestedAt": "2026-12-11T11:45:36.046Z",
+    "contentHash": "2319e713d6bf74eb23328db3ab7a30a87f34ed720d463aa3eacdcbb4dc39202b",
+    "lastHarvestedAt": "2026-12-11T21:02:24.650Z",
     "learningId": "learn-github-kumahq-kuma"
   },
   "cilium-cilium": {

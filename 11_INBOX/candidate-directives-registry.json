@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T20:51:12.541Z",
+  "last_updated": "2026-12-11T21:02:35.967Z",
   "directives": [
     {
       "id": "CD-001",
@@ -135921,6 +135921,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-279D24-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-2HVL",
+      "directive_title": "ci(e2e): read the Docker Hub pull credential from org secrets",
+      "source_repo": "kumahq-kuma-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2HVL-ci-e2e-read-the-docker-hub-pull-credential-from-org-secrets.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-2D20",
+      "directive_title": "arm the NotFound backoff after 3 misses so app retry ladders pass",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "9fcc3731",
+      "staged_file": "11_INBOX/candidate-directives/CD-2D20-arm-the-notfound-backoff-after-3-misses-so-app-retry-ladders-pass.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-B6CA23",
+      "directive_title": "ci(e2e): read the Docker Hub pull credential from org secrets",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kumahq-kuma",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B6CA23-ci-e2e-read-the-docker-hub-pull-credenti.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-2J09",
+      "directive_title": "subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2J09-subscribe-arm-the-notfound-backoff-after-3-misses-so-app-retry-ladders-pass.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "K"
     }
   ]
 }

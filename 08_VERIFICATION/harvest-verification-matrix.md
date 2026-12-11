@@ -18180,3 +18180,6 @@
 | `CYCLE-20261211-6ZS3` | `2026-12-11T20:38:04.707Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7777` | Yes (`84967fc2...`) |
 | `CYCLE-20261211-7133` | `2026-12-11T20:38:06.399Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13551` | Yes (`13e0e0cf...`) |
 | `CYCLE-20261211-NJW7` | `2026-12-11T20:50:57.271Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md` | Yes (`3ab250aa...`) |
+| `CYCLE-20261211-21Z0` | `2026-12-11T21:02:13.884Z` | `unsloth/Qwen3.8-27B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md` | Yes (`e5325f62...`) |
+| `CYCLE-20261211-2A9X` | `2026-12-11T21:02:24.645Z` | `kumahq/kuma` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13552` | Yes (`2319e713...`) |
+| `CYCLE-20261211-2CR6` | `2026-12-11T21:02:27.858Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13553` | Yes (`4aa399d1...`) |
