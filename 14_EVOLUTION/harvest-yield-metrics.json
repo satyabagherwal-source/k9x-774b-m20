@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T22:34:43.878Z",
-  "total_cycles_completed": 17185,
-  "total_learnings_persisted": 17185,
-  "total_rules_promoted": 14687,
+  "last_updated": "2026-12-11T22:48:51.778Z",
+  "total_cycles_completed": 17188,
+  "total_learnings_persisted": 17188,
+  "total_rules_promoted": 14689,
   "history": [
-    {
-      "timestamp": "2026-12-11T07:29:04.688Z",
-      "repository": "moby/buildkit",
-      "learningId": "learn-github-moby-buildkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T07:39:13.435Z",
-      "repository": "mudler/locate-anything.cpp-gguf",
-      "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T07:39:23.699Z",
-      "repository": "higress-group/higress",
-      "learningId": "learn-github-higress-group-higress",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T07:50:08.795Z",
       "repository": "jialinyyzz/humanizer",
@@ -1403,6 +1382,27 @@
       "repository": "BAAI/bge-m3",
       "learningId": "learn-huggingface-baai-bge-m3",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T22:48:37.256Z",
+      "repository": "Qwen/Qwen3-0.6B",
+      "learningId": "learn-huggingface-qwen-qwen3-0-6b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T22:48:45.689Z",
+      "repository": "BuilderIO/builder",
+      "learningId": "learn-github-builderio-builder",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T22:48:51.778Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

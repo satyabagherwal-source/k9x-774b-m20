@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T22:35:29.676Z",
+  "last_updated": "2026-12-11T22:49:03.231Z",
   "total_verified_learnings": 9288,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34221,
+  "total_items": 34226,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "ee0968cd",
-      "content_hash": "16fb7dae5db42c0b2c1e7b8ffd259e204d6c2b401fde17750cffb11adb490bd8",
+      "source_version": "6fc8b7b3",
+      "content_hash": "334d0de2519899e71d921fc5acc9541824343d7c5a71fde5679596b93803810a",
       "domain_letter": "B",
-      "persisted_at": "2026-12-11T17:01:22.615Z"
+      "persisted_at": "2026-12-11T22:48:52.612Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "ee0968cd",
-      "content_hash": "7dace7cafb40d3642c53ffb3f8a145909247ada8074e8d6b33f13c12c6bfb6fa",
+      "source_version": "6fc8b7b3",
+      "content_hash": "f67d64075178f0600f08590604e2c440a4a7f9981d2061f215cb871253cddc13",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T17:01:22.965Z"
+      "persisted_at": "2026-12-11T22:48:53.034Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "063eb218a0b237bf75758a8066f0cb1c38cf6a7aeb34997e976c33573fdd3a13",
+      "content_hash": "8a28c0657d8abb9793fa0c8eb37e48561e85e4df65990287b9296eec78f6f664",
       "domain_letter": "B",
-      "persisted_at": "2026-12-11T11:09:29.695Z"
+      "persisted_at": "2026-12-11T22:49:02.830Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "922f73200f524e17dc3a42e8620653f1292aaabea008555ca16e6bb7e7077b48",
+      "content_hash": "87a12aad001ae623f2a31871a50f2b90e4e7cab820589121f579e62524b754bc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T11:09:29.950Z"
+      "persisted_at": "2026-12-11T22:49:03.231Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -215108,8 +215108,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "ee0968cd",
-      "content_hash": "80407b6ef804c8234f201b6e63ad950ffc5238ba276a8ae01b072479eeb70251",
+      "source_version": "6fc8b7b3",
+      "content_hash": "8924da79d7e7b76e6bedbc2f596c2a84712f761916929aa52b213d22ade44729",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215427,6 +215427,11 @@
           "number": 13526,
           "title": "Update ingress docs to use securityContext.extraCapabilities",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13566,
+          "title": "Add moderation guidelines",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215434,7 +215439,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T17:01:21.392Z",
+      "verified_at": "2026-12-11T22:48:51.220Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219231,7 +219236,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-0.6B",
       "source_version": "hf-qwen-qwen3-0.6b",
-      "content_hash": "ad02375a90d83c1e55cc3a23f5d0bf242bc75d6155198427cf908a3d22871204",
+      "content_hash": "e51d633dcfe2fa83954741e416bee65eca9dc5bd2abbeb305c1c6e9e466ae7c8",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md",
       "promoted_rules": [
@@ -219256,7 +219261,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T07:55:15.375Z",
+      "verified_at": "2026-12-11T22:48:36.734Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219273,9 +219278,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-0.6B Core Invariants",
       "repository": "Qwen/Qwen3-0.6B",
       "source_version": "hf-qwen-qwen3-0.6b",
-      "content_hash": "072932166757a8045e3b7795222e9261bddfc3b47282889cc034523b06f89f6e",
+      "content_hash": "e6932ca87961bc9b66113f39f1be5c8cad156bfa09b2ab3b13aef2e9e5ac5160",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T07:55:16.264Z"
+      "persisted_at": "2026-12-11T22:48:37.697Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-learnings-core-invariants",
@@ -219285,9 +219290,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-0.6b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-0.6b-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a59d63ff6ba324f5c04b70c9eb14319021f7a9f4dba71e05a085ae562949ff5",
+      "content_hash": "09b52bf303c9d7e912bb77c4a959948b1e3bbc96132969ad4d8ed36c2e13d790",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T07:55:36.677Z"
+      "persisted_at": "2026-12-11T22:48:56.670Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
@@ -230928,8 +230933,8 @@
       "slug": "builderio-builder",
       "platform": "github",
       "source_url": "https://github.com/BuilderIO/builder",
-      "source_version": "9a9ca4aa",
-      "content_hash": "2db21725f2904498c2a89257435e8191863694a891105a20c0ed8377757e26fd",
+      "source_version": "1f524040",
+      "content_hash": "e77f7528155699d535fa6cb2f1b6ff419848f191d9ed2918f8ea9d12b31dd631",
       "dossier_path": "07_PROJECT_LEARNING/builderio-builder-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/builderio-builder-learnings.md",
       "promoted_rules": [
@@ -230987,6 +230992,11 @@
           "number": 13221,
           "title": "fix[sdks][angular]: don't render empty href on blocks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13565,
+          "title": "ci(plugins): fix plugin release (workspaces, commercetools build, keep going on",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230994,7 +231004,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T20:39:22.152Z",
+      "verified_at": "2026-12-11T22:48:45.119Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231036,10 +231046,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-builderio-builder-architecture-intelligence-builderio-builder-core-invariants.md",
       "title": "Architecture Intelligence: BuilderIO/builder Core Invariants",
       "repository": "BuilderIO/builder",
-      "source_version": "9a9ca4aa",
-      "content_hash": "764f32dfd81c8c6e48b53bcdda5bee1f980300dcaa4c6a8f86a0ec47424b5bd0",
+      "source_version": "1f524040",
+      "content_hash": "c0455cf3717f718572b5a0278127507f15b26e2203dc472150fea643e6dbab20",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T20:39:23.063Z"
+      "persisted_at": "2026-12-11T22:48:46.631Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-builderio-builder": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-builderio-builder",
@@ -231048,10 +231058,10 @@
       "relative_path": "08_VERIFICATION/builderio-builder-verification-protocol-empirical-defect-shield-for-builderio-bu.md",
       "title": "Verification Protocol: Empirical Defect Shield for BuilderIO/builder",
       "repository": "BuilderIO/builder",
-      "source_version": "9a9ca4aa",
-      "content_hash": "8316c18aefbe93db0bb033e271d91b0127f0f421b69f24f30c07ca84d6384e48",
+      "source_version": "1f524040",
+      "content_hash": "1f6c6ceb21fd4e41bea6eb535e48db0e86392c763e235e94ec520b0d416db27f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T20:39:23.304Z"
+      "persisted_at": "2026-12-11T22:48:47.092Z"
     },
     "learn-github-pixeltable-pixeltable": {
       "learning_id": "learn-github-pixeltable-pixeltable",
@@ -231273,9 +231283,9 @@
       "title": "Architecture Intelligence: builderio-builder-learnings Core Invariants",
       "repository": "builderio-builder-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e7f14681a2b622bad0740e2fb5b28523aeaaa148fc9bb01b8ad79711891bc7d",
+      "content_hash": "d6514e912e66bdfb595588f427981f15553ee869b22b5579ecd51335d2c6cbf9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T20:39:28.055Z"
+      "persisted_at": "2026-12-11T22:48:59.896Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-builderio-builder-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-builderio-builder-learnings",
@@ -231285,9 +231295,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for builderio-builder-learnings",
       "repository": "builderio-builder-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b0ae4f31c356d318c777fa34782d6e36d06945803334bcb7122de2948e305c4",
+      "content_hash": "2934f1b1be9e9dd8066c26439cf7a4af8c5aafc25267db26d952cd0cfb709ed2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T20:39:28.323Z"
+      "persisted_at": "2026-12-11T22:49:00.283Z"
     },
     "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria",
@@ -477533,6 +477543,70 @@
       "content_hash": "e04f44e915b29def08ccada7925dde3dc3f05ccbc5a7b3126541bb6a9b4d363a",
       "domain_letter": "D",
       "persisted_at": "2026-12-11T22:35:24.484Z"
+    },
+    "rule-13565": {
+      "learning_id": "rule-13565",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13565,
+      "title": "ci(plugins): fix plugin release (workspaces, commercetools build, keep going on",
+      "source_url": "https://github.com/BuilderIO/builder",
+      "source_version": "1f524040",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T22:48:45.120Z"
+    },
+    "candidate_directive-ci-plugins-fix-plugin-release-workspaces-commercetools-build-keep-going-on": {
+      "item_id": "candidate_directive-ci-plugins-fix-plugin-release-workspaces-commercetools-build-keep-going-on",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VCK1-ci-plugins-fix-plugin-release-workspaces-commercetools-build-keep-going-on.md",
+      "title": "ci(plugins): fix plugin release (workspaces, commercetools build, keep going on",
+      "repository": "builderio-builder-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d6d6f2a4120d9ee85d49fd420e32f2a426060406c752f408ec0fc7de83118a4f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T22:48:59.474Z"
+    },
+    "rule-13566": {
+      "learning_id": "rule-13566",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13566,
+      "title": "Add moderation guidelines",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "6fc8b7b3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T22:48:51.220Z"
+    },
+    "candidate_directive-add-moderation-guidelines": {
+      "item_id": "candidate_directive-add-moderation-guidelines",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V6XX-add-moderation-guidelines.md",
+      "title": "Add moderation guidelines",
+      "repository": "cilium/cilium",
+      "source_version": "6fc8b7b3",
+      "content_hash": "693b9483d734cf3a14a020983bbf2f5fde0aa271e36cc96ced998864e617e9ab",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-11T22:48:52.199Z"
+    },
+    "candidate_directive-docs-add-moderation-guidelines": {
+      "item_id": "candidate_directive-docs-add-moderation-guidelines",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VEU7-docs-add-moderation-guidelines.md",
+      "title": "docs: Add moderation guidelines",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "069743f6f2db93d0cc43ef64d4003696d15b63d80d25edb35017f30f9a25ab96",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-11T22:49:02.431Z"
     }
   },
   "ai-builder-brain": {

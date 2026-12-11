@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-9OFW",
-    "timestamp": "2026-12-10T00:20:46.460Z",
-    "repository": "Contrastive-LM/CLM-v0.1-8B",
-    "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
-    "contentHash": "9633b84025852355d9c1d5a59ca4a3f82197e764df96535ccde01a7fb07e3f72",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-9TP0",
-    "timestamp": "2026-12-10T00:20:53.268Z",
-    "repository": "react/metro",
-    "learningId": "learn-github-react-metro",
-    "contentHash": "78b915ea69316d09cee9951b0c2b8b182fdf05bf1df1fccce675d2f330b8a02a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-9WBF",
-    "timestamp": "2026-12-10T00:20:56.667Z",
-    "repository": "karmada-io/karmada",
-    "learningId": "learn-github-karmada-io-karmada",
-    "contentHash": "5ffd3f507ce53999068bc20eb5c58eb91f9335eb2916c0ae21d72d3f43ae0dc6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-9YGG",
     "timestamp": "2026-12-10T00:20:59.440Z",
     "repository": "cilium/cilium",
@@ -7492,6 +7447,51 @@
     "contentHash": "6e7b63752c44bc9481a129bb158541cee90571dc0678ea1e6145a0a0b9b17ca7",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-UVEI",
+    "timestamp": "2026-12-11T22:48:37.242Z",
+    "repository": "Qwen/Qwen3-0.6B",
+    "learningId": "learn-huggingface-qwen-qwen3-0-6b",
+    "contentHash": "e51d633dcfe2fa83954741e416bee65eca9dc5bd2abbeb305c1c6e9e466ae7c8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-V1WP",
+    "timestamp": "2026-12-11T22:48:45.673Z",
+    "repository": "BuilderIO/builder",
+    "learningId": "learn-github-builderio-builder",
+    "contentHash": "e77f7528155699d535fa6cb2f1b6ff419848f191d9ed2918f8ea9d12b31dd631",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-V6LU",
+    "timestamp": "2026-12-11T22:48:51.762Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "8924da79d7e7b76e6bedbc2f596c2a84712f761916929aa52b213d22ade44729",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

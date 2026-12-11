@@ -745,8 +745,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-0.6B",
     "sourceVersion": "hf-qwen-qwen3-0.6b",
     "license": "Open-Source",
-    "contentHash": "ad02375a90d83c1e55cc3a23f5d0bf242bc75d6155198427cf908a3d22871204",
-    "lastHarvestedAt": "2026-12-10T07:55:15.790Z",
+    "contentHash": "e51d633dcfe2fa83954741e416bee65eca9dc5bd2abbeb305c1c6e9e466ae7c8",
+    "lastHarvestedAt": "2026-12-11T22:48:37.249Z",
     "learningId": "learn-huggingface-qwen-qwen3-0-6b"
   },
   "hf-google-t5-t5-small": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "ee0968cd",
+    "sourceVersion": "6fc8b7b3",
     "license": "Apache-2.0",
-    "contentHash": "80407b6ef804c8234f201b6e63ad950ffc5238ba276a8ae01b072479eeb70251",
-    "lastHarvestedAt": "2026-12-11T17:01:21.808Z",
+    "contentHash": "8924da79d7e7b76e6bedbc2f596c2a84712f761916929aa52b213d22ade44729",
+    "lastHarvestedAt": "2026-12-11T22:48:51.769Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -4503,10 +4503,10 @@
     "repository": "BuilderIO/builder",
     "platform": "github",
     "sourceUrl": "https://github.com/BuilderIO/builder",
-    "sourceVersion": "9a9ca4aa",
+    "sourceVersion": "1f524040",
     "license": "MIT",
-    "contentHash": "2db21725f2904498c2a89257435e8191863694a891105a20c0ed8377757e26fd",
-    "lastHarvestedAt": "2026-12-09T20:39:22.458Z",
+    "contentHash": "e77f7528155699d535fa6cb2f1b6ff419848f191d9ed2918f8ea9d12b31dd631",
+    "lastHarvestedAt": "2026-12-11T22:48:45.680Z",
     "learningId": "learn-github-builderio-builder"
   },
   "gocrane-crane": {

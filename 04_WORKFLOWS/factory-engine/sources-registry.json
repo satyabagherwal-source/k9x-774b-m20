@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T22:34:55.160Z",
-    "lastVerified": "2026-12-11T22:34:55.160Z",
+    "lastChecked": "2026-12-11T22:48:55.938Z",
+    "lastVerified": "2026-12-11T22:48:55.938Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -193,9 +193,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-11T22:00:59.879Z",
+    "lastChecked": "2026-12-11T22:48:48.337Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-11T22:00:59.879Z"
+    "lastVerified": "2026-12-11T22:48:48.337Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1658,14 +1658,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-11T17:01:19.951Z",
-    "lastVerified": "2026-12-11T17:01:19.951Z",
+    "lastChecked": "2026-12-11T22:48:49.656Z",
+    "lastVerified": "2026-12-11T22:48:49.656Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "80407b6ef804c8234f201b6e63ad950ffc5238ba276a8ae01b072479eeb70251",
+    "contentHash": "8924da79d7e7b76e6bedbc2f596c2a84712f761916929aa52b213d22ade44729",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3313,5 +3313,60 @@
     "lastChecked": "2026-12-11T22:34:52.650Z",
     "revisionIdentifier": "0768657e",
     "lastVerified": "2026-12-11T22:34:52.650Z"
+  },
+  "fujiapple852-trippy": {
+    "name": "trippy",
+    "officialUrl": "https://github.com/fujiapple852/trippy",
+    "lastChecked": "2026-12-11T22:48:33.231Z",
+    "revisionIdentifier": "837bb77a",
+    "lastVerified": "2026-12-11T22:48:33.231Z"
+  },
+  "hf-qwen-qwen3-0.6b": {
+    "name": "Qwen/Qwen3-0.6B",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3-0.6B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-11T22:48:35.929Z",
+    "lastVerified": "2026-12-11T22:48:35.929Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-0-6b",
+    "contentHash": "e51d633dcfe2fa83954741e416bee65eca9dc5bd2abbeb305c1c6e9e466ae7c8",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "builderio-builder": {
+    "name": "BuilderIO/builder",
+    "officialUrl": "https://github.com/BuilderIO/builder",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-11T22:48:43.573Z",
+    "lastVerified": "2026-12-11T22:48:43.573Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-builderio-builder",
+    "contentHash": "e77f7528155699d535fa6cb2f1b6ff419848f191d9ed2918f8ea9d12b31dd631",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "go-dev-frame-sponge": {
+    "name": "sponge",
+    "officialUrl": "https://github.com/go-dev-frame/sponge",
+    "lastChecked": "2026-12-11T22:48:40.785Z",
+    "revisionIdentifier": "beef9eec",
+    "lastVerified": "2026-12-11T22:48:40.785Z"
+  },
+  "parthsarthi03-raptor": {
+    "name": "raptor",
+    "officialUrl": "https://github.com/parthsarthi03/raptor",
+    "lastChecked": "2026-12-11T22:48:45.571Z",
+    "revisionIdentifier": "7da1d48a",
+    "lastVerified": "2026-12-11T22:48:45.571Z"
   }
 }

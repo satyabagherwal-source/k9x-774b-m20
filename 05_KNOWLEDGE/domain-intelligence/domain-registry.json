@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T22:35:29.090Z",
+  "last_updated": "2026-12-11T22:49:02.830Z",
   "total_records": 3861,
   "domains": {
     "A": {
@@ -9604,8 +9604,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "16fb7dae5db42c0b2c1e7b8ffd259e204d6c2b401fde17750cffb11adb490bd8",
-      "created_at": "2026-12-11T17:01:22.615Z"
+      "content_hash": "334d0de2519899e71d921fc5acc9541824343d7c5a71fde5679596b93803810a",
+      "created_at": "2026-12-11T22:48:52.612Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9622,8 +9622,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "063eb218a0b237bf75758a8066f0cb1c38cf6a7aeb34997e976c33573fdd3a13",
-      "created_at": "2026-12-11T11:09:29.695Z"
+      "content_hash": "8a28c0657d8abb9793fa0c8eb37e48561e85e4df65990287b9296eec78f6f664",
+      "created_at": "2026-12-11T22:49:02.830Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -12694,8 +12694,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-0.6B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-0-6b-research-knowledge-intelligence-qwen-qwen3-0-6b-core-invarian.md",
       "repository": "Qwen/Qwen3-0.6B",
-      "content_hash": "072932166757a8045e3b7795222e9261bddfc3b47282889cc034523b06f89f6e",
-      "created_at": "2026-12-10T07:55:16.264Z"
+      "content_hash": "e6932ca87961bc9b66113f39f1be5c8cad156bfa09b2ab3b13aef2e9e5ac5160",
+      "created_at": "2026-12-11T22:48:37.697Z"
     },
     "DOM-D-7BD861BF": {
       "record_id": "DOM-D-7BD861BF",
@@ -12745,8 +12745,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-0-6b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-0-6b-.md",
       "repository": "hf-qwen-qwen3-0.6b-learnings",
-      "content_hash": "7a59d63ff6ba324f5c04b70c9eb14319021f7a9f4dba71e05a085ae562949ff5",
-      "created_at": "2026-12-10T07:55:36.677Z"
+      "content_hash": "09b52bf303c9d7e912bb77c4a959948b1e3bbc96132969ad4d8ed36c2e13d790",
+      "created_at": "2026-12-11T22:48:56.670Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariant",
@@ -15551,8 +15551,8 @@
       "title": "Architecture Intelligence: BuilderIO/builder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-builderio-builder-architecture-intelligence-builderio-builder-core-invariants.md",
       "repository": "BuilderIO/builder",
-      "content_hash": "764f32dfd81c8c6e48b53bcdda5bee1f980300dcaa4c6a8f86a0ec47424b5bd0",
-      "created_at": "2026-12-09T20:39:23.063Z"
+      "content_hash": "c0455cf3717f718572b5a0278127507f15b26e2203dc472150fea643e6dbab20",
+      "created_at": "2026-12-11T22:48:46.631Z"
     },
     "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-core-invariants",
@@ -15620,8 +15620,8 @@
       "title": "Architecture Intelligence: builderio-builder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-builderio-builder-learnings-architecture-intelligence-builderio-builder-learning.md",
       "repository": "builderio-builder-learnings",
-      "content_hash": "7e7f14681a2b622bad0740e2fb5b28523aeaaa148fc9bb01b8ad79711891bc7d",
-      "created_at": "2026-12-09T20:39:28.055Z"
+      "content_hash": "d6514e912e66bdfb595588f427981f15553ee869b22b5579ecd51335d2c6cbf9",
+      "created_at": "2026-12-11T22:48:59.896Z"
     },
     "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria",

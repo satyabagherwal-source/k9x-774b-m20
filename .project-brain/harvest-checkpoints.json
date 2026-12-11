@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T22:34:43.881Z",
+  "last_updated": "2026-12-11T22:48:51.783Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -950,14 +950,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-0-6b",
-      "content_hash": "ad02375a90d83c1e55cc3a23f5d0bf242bc75d6155198427cf908a3d22871204",
-      "verified_at": "2026-12-10T07:55:15.802Z",
+      "content_hash": "e51d633dcfe2fa83954741e416bee65eca9dc5bd2abbeb305c1c6e9e466ae7c8",
+      "verified_at": "2026-12-11T22:48:37.260Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T07:55:15.802Z"
+      "last_updated": "2026-12-11T22:48:37.260Z"
     },
     "google-t5/t5-small": {
       "repository": "google-t5/t5-small",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "80407b6ef804c8234f201b6e63ad950ffc5238ba276a8ae01b072479eeb70251",
-      "verified_at": "2026-12-11T17:01:21.818Z",
+      "content_hash": "8924da79d7e7b76e6bedbc2f596c2a84712f761916929aa52b213d22ade44729",
+      "verified_at": "2026-12-11T22:48:51.782Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T17:01:21.818Z"
+      "last_updated": "2026-12-11T22:48:51.782Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -6876,14 +6876,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-builderio-builder",
-      "content_hash": "2db21725f2904498c2a89257435e8191863694a891105a20c0ed8377757e26fd",
-      "verified_at": "2026-12-09T20:39:22.466Z",
+      "content_hash": "e77f7528155699d535fa6cb2f1b6ff419848f191d9ed2918f8ea9d12b31dd631",
+      "verified_at": "2026-12-11T22:48:45.692Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T20:39:22.466Z"
+      "last_updated": "2026-12-11T22:48:45.692Z"
     },
     "gocrane/crane": {
       "repository": "gocrane/crane",

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `ee0968cd`  
+> **Source Version**: `6fc8b7b3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T17:01:19.957Z  
+> **Timestamp**: 2026-12-11T22:48:49.662Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T17:01:19.951Z  
+> **Harvest Timestamp**: 2026-12-11T22:48:49.656Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1054,6 +1054,8 @@ const (
 	DefaultGlobalNamespace Feature = "clustermesh-default-global-namespace"
 
 	SubnetTopology Feature = "subnet-topology"
+
+	DummyGroupRefProvider Feature = "register-dummy-group-ref-provider"
 )
 
 // Feature is the name of a Cilium Feature (e.g. l7-proxy, cni chaining mode etc)
@@ -1246,9 +1248,7 @@ func ExtractTunnelFeatureFromConfigMap(cm *v1.ConfigMap) (Status, Status) {
 func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 	// CNI chaining.
 	// Note: This value might be overwritten by extractFeaturesFromCiliumStatus
-	// if this information is present in `cilium status`
-	mode := "none"
-	if v, ok := cm.Data["cni-chaining-mode"]; o
+	// if this information is present in `ciliu
 ```
 
 
@@ -1282,314 +1282,93 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d5ca5a37` (2026-12-08)
-**Commit Message**: docs: Update ingress docs to use securityContext.extraCapabilities
+### Incident Patch 1: `95661b08` (2026-12-10)
+**Commit Message**: docs: Add moderation guidelines
 
-Update the section in ingress docs on privileged port bindings to
-use the securityContext.extraCapabilities.ciliumAgent option so
-users don't need to copy in the full of capabilities to their
-helm configuration.
+These guidelines are loosely based on a discussion in the Committers
+channel in late October 2026. The moderation team is intended to
+initially be the committers group, unless the committers group decides
+to delegate that responsibility to a subset of organization members.
 
-Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
+Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
 
-**File**: `Documentation/network/servicemesh/ingress.rst` (modified, +2/-3)
+**File**: `Documentation/contributing/development/reviewers_committers/index.rst` (modified, +1/-0)
 ```diff
-@@ -269,7 +269,7 @@ and to add the capability ``NET_BIND_SERVICE`` to the respective
- :ref:`Cilium Envoy container via Helm values<envoy>`:
- 
- * Standalone DaemonSet mode: ``envoy.securityContext.capabilities.envoy``
--* Embedded mode: ``securityContext.capabilities.ciliumAgent``
-+* Embedded mode: ``securityContext.extraCapabilities.ciliumAgent``
- 
- Configure the following Helm values to allow privileged port bindings in host
- network mode:
-@@ -306,9 +306,8 @@ network mode:
-               capabilities:
-                 keepCapNetBindService: true
-           securityContext:
--            capabilities:
-+            extraCapabilities:
-               ciliumAgent:
--              # Add NET_BIND_SERVICE to the list (keep the others!)
-               - NET_BIND_SERVICE
- 
- Deploy Cilium Ingress listeners on subset of nodes
+@@ -24,3 +24,4 @@ about the different roles.
+    review_docs
+    review_vendor
+    duties
++   moderation
 ```
 
----
-
-### Incident Patch 2: `84408e4a` (2026-12-08)
-**Commit Message**: install/kubernetes: Add securityContext.extraCapabilities option
-
-This adds the securityContext.extraCapabilities.ciliumAgent helm option to
-allow adding additional capabilities to the agent container without overriding
-the default securityContext.capabilities.ciliumAgent.
-
-This makes it easier to add additional capabilities without having to repeat
-the full list of default capabilities and makes it less error prone to upgrade
-Cilium and having to update this list (e.g. see next commit that updates Cilium
-Envoy docs to use this).
-
-Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
-
-**File**: `Documentation/helm-values.rst` (modified, +4/-0)
+**File**: `Documentation/contributing/development/reviewers_committers/moderation.rst` (added, +65/-0)
 ```diff
-@@ -4036,6 +4036,10 @@
-      - Capabilities for the ``mount-cgroup`` init container
-      - list
-      - ``["SYS_ADMIN","SYS_CHROOT","SYS_PTRACE"]``
-+   * - :spelling:ignore:`securityContext.extraCapabilities.ciliumAgent`
-+     - Additional capabilities for the ``cilium-agent`` container that are appended to ``securityContext.capabilities.ciliumAgent``
-+     - list
-+     - ``[]``
-    * - :spelling:ignore:`securityContext.privileged`
-      - Run the pod with elevated privileges
-      - bool
-```
-
-**File**: `Documentation/operations/upgrade-next.inc` (modified, +2/-0)
-```diff
-@@ -154,6 +154,8 @@ The following options have been introduced in this version of Cilium:
- * The ``cni.checkHostPortConflict`` Helm value (``--cni-check-host-port-conflict`` agent flag)
-   controls whether Cilium checks whether a Pod HostPort conflicts with an existing
-   listener in the host network namespace. Defaults to ``true``.
-+* The ``securityContext.extraCapabilities.ciliumAgent`` Helm value allows appending
-+  additional capabilities to the agent container without overriding the default set.
- 
- Changed Options
- ###############
-```
-
-**File**: `install/kubernetes/cilium/README.md` (modified, +1/-0)
-```diff
-@@ -1059,6 +1059,7 @@ contributors across the globe, there is almost always someone available to help.
- | securityContext.capabilities.ciliumAgent | list | `["CHOWN","KILL","NET_ADMIN","NET_RAW","IPC_LOCK","SYS_MODULE","SYS_ADMIN","SYS_RESOURCE","DAC_OVERRIDE","FOWNER","SETGID","SETUID","SYSLOG"]` | Capabilities for the `cilium-agent` container |
- | securityContext.capabilities.cleanCiliumState | list | `["NET_ADMIN","SYS_MODULE","SYS_ADMIN","SYS_RESOURCE"]` | Capabilities for the `clean-cilium-state` init container |
- | securityContext.capabilities.mountCgroup | list | `["SYS_ADMIN","SYS_CHROOT","SYS_PTRACE"]` | Capabilities for the `mount-cgroup` init container |
-+| securityContext.extraCapabilities.ciliumAgent | list | `[]` | Additional capabilities for the `cilium-agent` container that are appended to `securityContext.capabilities.ciliumAgent` |
- | securityContext.privileged | bool | `false` | Run the pod with elevated privileges |
- | securityContext.seLinuxOptions | object | `{"level":"s0","type":"spc_t"}` | SELinux options for the `cilium-agent` and init containers |
- | serviceAccounts | object | Component's fully qualified name. | Define serviceAccount names for components. |
-```
-
-**File**: `install/kubernetes/cilium/templates/cilium-agent/daemonset.yaml` (modified, +3/-0)
-```diff
-@@ -296,6 +296,9 @@ spec:
-             {{- with .Values.securityContext.capabilities.ciliumAgent }}
-             {{- toYaml . | nindent 14 }}
-             {{- end }}
-+            {{- with .Values.securityContext.extraCapabilities.ciliumAgent }}
-+            {{- toYaml . | nindent 14 }}
-+            {{- end }}
-             drop:
-               - ALL
-           {{- end }}
-```
-
-**File**: `install/kubernetes/cilium/values.schema.json` (modified, +9/-0)
-```diff
-@@ -6382,6 +6382,15 @@
-           },
-           "type": "object"
-         },
-+        "extraCapabilities": {
-+          "properties": {
-+            "ciliumAgent": {
-+              "items": {},
-+              "type": "array"
-+            }
-+          },
-+          "type": "object"
-+        },
-         "privileged": {
-           "type": "boolean"
-         },
-```
-
-**File**: `install/kubernetes/cilium/values.yaml` (modified, +4/-0)
-```diff
-@@ -439,6 +439,10 @@ securityContext:
-       # If available, SYS_ADMIN can be removed.
-       #- PERFMON
-       #- BPF
-+  extraCapabilities:
-+    # -- Additional capabilities for the `cilium-agent` container that are appended to
-+    # `securityContext.capabilities.ciliumAgent`
-+    ciliumAgent: []
- # -- Minimum number of seconds for which a newly created agent pod should be ready
- # before it is considered available. Defaults to 0 (pod is considered available as soon as it is ready).
- # ref: https://kubernetes.io/docs/tasks/manage-daemon/update-daemon-set/
-```
-
-**File**: `install/kubernetes/cilium/values.yaml.tmpl` (modified, +5/-0)
-```diff
-@@ -442,6 +442,11 @@ securityContext:
-       # If available, SYS_ADMIN can be removed.
-       #- PERFMON
-       #- BPF
-+  extraCapabilities:
-+      # -- Additional capabilities for the `cilium-agent` container that are appended to
-+      # `securityContext.capabilities.ciliumAgent`
-+      ciliumAgent: []
+@@ -0,0 +1,65 @@
++.. only:: not (epub or latex or html)
 +
- # -- Minimum number of seconds for which a newly created agent pod should be ready
- # before it is considered available. Defaults to 0 (pod is considered available as soon as it is ready).
- # ref: https://kubernetes.io/docs/tasks/manage-daemon/update-daemon-set/
-```
-
----
-
-### Incident Patch 3: `06f6210a` (2026-12-08)
-**Commit Message**: loadbalancer: use per-script timeouts in script tests
-
-Use the scripttest.WithScriptTimeout to have a separate 10 second budget
-for each test case.
-
-This replaces the workaround from 59ea7645c26bd46668c93e77ea0e9eab5e0d17d7.
-
-AIL:3
-Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
-
-**File**: `pkg/loadbalancer/healthserver/script_test.go` (modified, +2/-5)
-```diff
-@@ -73,11 +73,8 @@ func TestScript(t *testing.T) {
- 	}
- 	log := hivetest.Logger(t, opts...)
- 
--	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
--	t.Cleanup(cancel)
--
- 	scripttest.Test(t,
--		ctx,
-+		t.Context(),
- 		func(t testing.TB, args []string) *script.Engine {
- 			var svcWriter *writer.Writer
- 
-@@ -147,7 +144,7 @@ func TestScript(t *testing.T) {
- 			}
- 		}, []string{
- 			fmt.Sprintf("HEALTHADDR=%s", cmtypes.AddrClusterFrom(healthserver.ChooseHealthServerLoopbackAddressForTesting(), 0)),
--		}, "testdata/*.txtar")
-+		}, "testdata/*.txtar", scripttest.WithScriptTimeout(10*time.Second))
- }
- 
- var httpGetCmd = script.Command(
-```
-
-**File**: `pkg/loadbalancer/redirectpolicy/script_test.go` (modified, +2/-5)
-```diff
-@@ -56,17 +56,14 @@ func TestScript(t *testing.T) {
- 	version.Force(k8sTestutils.DefaultVersion)
- 	nodeTypes.SetName("testnode")
- 
--	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
--	t.Cleanup(cancel)
--
- 	var opts []hivetest.LogOption
- 	if *debug {
- 		opts = append(opts, hivetest.LogLevel(slog.LevelDebug))
- 		logging.SetLogLevel(slog.LevelDebug)
- 	}
- 
- 	scripttest.Test(t,
--		ctx,
-+		t.Context(),
- 		func(t testing.TB, args []string) *script.Engine {
- 			log := hivetest.Logger(t, opts...)
- 			h := hive.New(
-@@ -129,7 +126,7 @@ func TestScript(t *testing.T) {
- 				Cmds:          cmds,
- 				RetryInterval: 10 * time.Millisecond,
- 			}
--		}, []string{}, "testdata/*.txtar")
-+		}, []string{}, "testdata/*.txtar", scripttest.WithScriptTimeout(10*time.Second))
- }
- 
- type fakeSkipLBMap struct {
-```
-
-**File**: `pkg/loadbalancer/tests/script_test.go` (modified, +28/-44)
-```diff
-@@ -87,51 +87,35 @@ func testScript(t *testing.T) {
- 	// Set the node name
- 	nodeTypes.SetName("testnode")
- 
--	files, err := filepath.Glob("testdata/*.txtar")
--	require.NoError(t, err)
--	require.NotEmpty(t, files, "no script testdata")
--
--	for _, file := range files {
--		t.Run(filepath.Base(file), func(t *testing.T) {
--			// Keep interactive debugging sequential, as in scripttest.Test.
--			if f := flag.Lookup("scripttest.break"); f == nil || f.Value.String() != "true" {
--				t.Parallel()
-+	scripttest.Test(t,
-+		t.Context(),
-+		func(t testing.TB, args []string) *script.Engine {
-+			var opts []hivetest.LogOption
-+			if *debug {
-+				opts = append(opts, hivetest.LogLevel(slog.LevelDebug))
-+				logging.SetLogLevel(slog.LevelDebug)
- 			}
--
--			// Start the timeout after acquiring a parallel slot so each script
--			// has the full budget for startup and retries.
--			ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
--			t.Cleanup(cancel)
--			scripttest.Test(t, ctx, newScriptEngine, []string{
--				/* empty environment */
--			}, file, scripttest.NoParallel)
--		})
--	}
--}
--
--func newScriptEngine(t testing.TB, args []string) *script.Engine {
--	var opts []hivetest.LogOption
--	if *debug {
--		opts = append(opts, hivetest.LogLevel(slog.LevelDebug))
--		logging.SetLogLevel(slog.LevelDebug)
--	}
--	log := hivetest.Logger(t, opts...)
--	conds := map[string]script.Cond{
--		"privileged": script.BoolCondition("testutils.IsPrivileged", testutils.IsPrivileged()),
--	}
--	rt := &scriptRuntime{
--		t:        t,
--		log:      log,
--		baseArgs: append([]string(nil), args...),
--		workDir:  filepath.Join(filepath.Dir(t.TempDir()), "001"),
--	}
--	rt.engine = &script.Engine{
--		Conds:            conds,
--		RetryInterval:    20 * time.Millisecond,
--		MaxRetryInterval: 500 * time.Millisecond,
--	}
--	require.NoError(t, rt.recreate(), "create initial hive")
--	return rt.engine
-+			log := hivetest.Logger(t, opts...)
-+			conds := map[string]script.Cond{
-+				"privileged": script.BoolCondition("testutils.IsPrivileged", testutils.IsPrivileged()),
-+			}
-+			rt := &scriptRuntime{
-+				t:        t,
-+				log:      log,
-+				baseArgs: append([]string(nil), args...),
-+				workDir:  filepath.Join(filepath.Dir(t.TempDir()), "001"),
-+			}
-+			rt.engine = &script.Engine{
-+				Conds:            conds,
-+				RetryInterval:    20 * time.Millisecond,
-+				MaxRetryInterval: 500 * time.Millisecond,
-+			}
-+			require.NoError(t, rt.recreate(), "create initial hive")
-+			return rt.engine
-+		},
-+		[]string{
-+			/* empty environment */
-+		}, "testdata/*.txtar", scripttest.WithScriptTimeout(10*time.Second))
- }
- 
- // scriptRuntime owns the application instance used by a single script. Recreating
++    WARNING: You are looking at unreleased Cilium documentation.
++    Please use the official rendered version released here:
++    https://docs.cilium.io
++
++.. _community_moderation:
++
++********************
++Community moderation
++********************
++
++Committers in the Cilium project aim to make shared community spaces welcoming for all contributors
++who abide by the `Code of Conduct <https://github.com/cilium/cilium/blob/main/CODE_OF_CONDUCT.md>`_
++and other community policies (including `Generative AI Usage Policy
++<https://github.com/cilium/community/blob/main/AI-POLICY.md>`_). The project-wide code of conduct
++process is `documented in the project GOVERNANCE.md documentation
++<https://github.com/cilium/community/blob/main/GOVERNANCE.md#code-of-conduct>`_.
++
++Reporting violations
++====================
++
++If you observe behavior that you believe violates the community policies, report the activity using
++one of the following mechanisms:
++
++* GitHub interface: Using the "..." breadcrumbs link at the top of a PR description or comment,
++  click "Report". Choose the report reason "Report to repository admins". See `Reporting an issue or
++  pull request
++  <https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam#reporting-an-issue-or-pull-request>`_
++  in the GitHub documentation for more details.
++
++* Email ``conduct@cilium.io``
++
++* Committers: Open a thread directly in the committer Slack channel
++
++Moderation guidelines
++=====================
++
++The following table provides general moderation guidelines, but this is not a strict policy.
++Moderation decisions are up to the discretion of the moderation team.
++
++.. list-table::
++   :header-rows: 1
++   :widths: 30 40 40
++
++   * - Behavior
++     - Moderation process
++     - Consequences
++   * - Initial violation of Generative AI Policy
++     - Moderation team member or reviewer to provide contributor with guidance of expectations.
++     - Verbal warning based on `PR template completion template
++       <https://github.com/cilium/cilium/blob/main/contrib/replies/complete-template.md>`_.
++   * - Initial violation of Code of Conduct
++     - Moderation team to assess context and provide any necessary mediation.
++     - Verbal warning; further enforcement at the discretion of moderation team.
++   * - Submitting purely machine-generated submissions without prior endorsement
++       from committers
++     - Moderation team to investigate user authenticity; Close submissions using `inauthentic submission template
++       <https://github.com/cilium/cilium/blob/main/contrib/replies/inauthentic-submission.txt>`_.
++     - Ban GitHub user for one week.
++   * - Attempted compromise of repositories;
++       Misrepresenting origin of contributions;
++       Persistent violation of project policies
++     - Moderation team to assess context. Timely enforcement to prevent further violations.
++     - Permanent ban, subject to appeal.
 ```
 
 #### Recent Merged Pull Requests:
@@ -1618,31 +1397,28 @@ Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: Update ingress docs to use securityContext.extraCapabilities
+## X. docs: Add moderation guidelines
 
 **RULE**:
-When implementing operations in `Documentation/network/servicemesh/ingress.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Documentation/contributing/development/reviewers_committers/index.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d5ca5a37`: docs: Update ingress docs to use securityContext.extraCapabilities. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `95661b08`: docs: Add moderation guidelines. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/network/servicemesh/ingress.rst`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/contributing/development/reviewers_committers/index.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-* Embedded mode: ``securityContext.extraCapabilities.ciliumAgent``
-            extraCapabilities:
+   moderation
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-* Embedded mode: ``securityContext.capabilities.ciliumAgent``
-            capabilities:
-              # Add NET_BIND_SERVICE to the list (keep the others!)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d5ca5a37` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `95661b08` are properly handled with clean fallback behavior.

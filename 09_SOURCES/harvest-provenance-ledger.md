@@ -18240,3 +18240,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-facebook-universal-brain-base` | `https://huggingface.co/facebook/universal-brain-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-11T22:34:41.335Z |
 | `learn-huggingface-baai-bge-m3` | `https://huggingface.co/BAAI/bge-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-11T22:34:43.872Z |
 | `learn-dom-d-58fb3c79` | `project://hf-facebook-universal-brain-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebook-universal-brain-base-learnings.md` | 2026-12-11T22:35:23.968Z |
+| `learn-huggingface-qwen-qwen3-0-6b` | `https://huggingface.co/Qwen/Qwen3-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-11T22:48:37.249Z |
+| `learn-github-builderio-builder` | `https://github.com/BuilderIO/builder` | `1f524040` | Multi-dimensional audit evidence | 2026-12-11T22:48:45.680Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `6fc8b7b3` | Multi-dimensional audit evidence | 2026-12-11T22:48:51.769Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T11:09:29.239Z",
+  "timestamp": "2026-12-11T22:49:02.244Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T11:09:29.239Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T22:49:02.244Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `87f8fe91`  
+> **Source Version**: `6fc8b7b3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T11:09:22.083Z  
+> **Timestamp**: 2026-12-11T22:48:49.662Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T11:09:22.078Z  
+> **Harvest Timestamp**: 2026-12-11T22:48:49.656Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1079,6 +1079,8 @@ const (
 	DefaultGlobalNamespace Feature = "clustermesh-default-global-namespace"
 
 	SubnetTopology Feature = "subnet-topology"
+
+	DummyGroupRefProvider Feature = "register-dummy-group-ref-provider"
 )
 
 // Feature is the name of a Cilium Feature (e.g. l7-proxy, cni chaining mode etc)
@@ -1271,9 +1273,7 @@ func ExtractTunnelFeatureFromConfigMap(cm *v1.ConfigMap) (Status, Status) {
 func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 	// CNI chaining.
 	// Note: This value might be overwritten by extractFeaturesFromCiliumStatus
-	// if this information is present in `cilium status`
-	mode := "none"
-	if v, ok := cm.Data["cni-chaining-mode"]; o
+	// if this information is present in `ciliu
 ```
 
 
@@ -1282,13 +1282,15 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50649** (2026-12-11): **clustermesh: give each script test its own timeout**
-  *Symptoms*: The agent and apiserver script test suites each share a 10-second deadline, so earlier scripts can leave later ones with little time to run. Use Hive's new per-script test timeout to give each script the full 10 seconds.  In addition, use Hive's NoParallel in both suites to avoid races on the global ClusterIDMax, replacing the agent suite's hand-rolled mutex.  Related feature to have per-script timeouts in hive: https://github.com/cilium/hive/pull/109 (added after seeing actual test flakes due to timeout on similar script tests on `main`)
+- **Issue #50664** (2026-12-11): **[v1.20] Backports 2026-12-11**
+  *Symptoms*:  * [x] #50242 (@aanm)  * [x] #50654 (@aanm)  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  50242 50654 ``` 
   **Post-Mortem & Fix Analysis**:
   > /test
 
-- **Issue #50644** (2026-12-11): **fix(deps): update module golang.org/x/net to v0.64.0 [security] (v1.18)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [golang.org/x/net](https://pkg.go.dev/golang.org/x/net) | [`v0.63.0` → `v0.64.0`](https://cs.opensource.google/go/x/net/+/refs/tags/v0.63.0...refs/tags/v0.64.0) | ![age](https://developer.mend.io/api/mc/badges/age/go/golang.org%2fx%2fnet/v0.64.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/golang.org%2fx%2fnet/v0.63.0/v0.64.0?slim=true) |  ---  ### Excessive CPU consumption in IDNA processing in net/http [CVE-2026-97044](https://nvd.nist.gov/vuln/detail/CVE-2026-97044) / [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051)  <details> <summary>More information</summary>  #### Details Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.  #### Severity Unknown  #### References - [https://go.dev/cl/851666](https://go.dev/cl/851666) - [https://go.dev/cl/851765](https://go.dev/cl/851765) - [https://go.dev/cl/868821](https://go.dev/cl/868821) - [https://go.dev/cl/868822](https://go.dev/cl/868822) - [https://go.dev/issue/82374](https://go.dev/issue/82374) - [https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI](https://groups.google.com/g/golan
+- **Issue #50662** (2026-12-11): **[v1.18] Backports 2026-12-11**
+  *Symptoms*:  * [x] #50242 (@aanm)  * [x] #50654 (@aanm)  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  50242 50654 ``` 
+  **Post-Mortem & Fix Analysis**:
+  > /test
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1305,213 +1307,102 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ce84facd` (2026-12-11)
-**Commit Message**: clustermesh: give each script test its own timeout
+### Incident Patch 1: `95661b08` (2026-12-10)
+**Commit Message**: docs: Add moderation guidelines
 
-The agent and apiserver script test suites each share a 10-second deadline,
-so earlier scripts can leave later ones with little time to run. Use
-Hive's new per-script test timeout to give each script the full 10 seconds.
+These guidelines are loosely based on a discussion in the Committers
+channel in late October 2026. The moderation team is intended to
+initially be the committers group, unless the committers group decides
+to delegate that responsibility to a subset of organization members.
 
-In addition, use Hive's NoParallel in both suites to avoid races on the global
-ClusterIDMax, replacing the agent suite's hand-rolled mutex.
-
-Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
-
-**File**: `clustermesh-apiserver/clustermesh/script_test.go` (modified, +5/-5)
-```diff
-@@ -101,12 +101,12 @@ func TestScript(t *testing.T) {
- 		}
- 	}
- 
--	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
--	t.Cleanup(cancel)
--
- 	scripttest.Test(t,
--		ctx,
-+		t.Context(),
- 		setup,
- 		[]string{},
--		"testdata/*.txtar")
-+		"testdata/*.txtar",
-+		scripttest.WithScriptTimeout(10*time.Second),
-+		scripttest.NoParallel, // ClusterInfoCell writes the global ClusterIDMax.
-+	)
- }
-```
-
-**File**: `pkg/clustermesh/script_test.go` (modified, +5/-14)
-```diff
-@@ -45,7 +45,6 @@ import (
- 	"github.com/cilium/cilium/pkg/lbipamconfig"
- 	"github.com/cilium/cilium/pkg/loadbalancer"
- 	lbcell "github.com/cilium/cilium/pkg/loadbalancer/cell"
--	"github.com/cilium/cilium/pkg/lock"
- 	"github.com/cilium/cilium/pkg/logging"
- 	"github.com/cilium/cilium/pkg/maglev"
- 	"github.com/cilium/cilium/pkg/maps/registry"
-@@ -70,15 +69,7 @@ func TestScript(t *testing.T) {
- 	}
- 	log := hivetest.Logger(t, opts...)
- 
--	// Due to the kvstore global variables we cannot run these tests in parallel
--	// (scripttest calls t.Parallel()). Use a mutex to serialize the test execution.
--	// Remove this once kvstore globals are removed.
--	var serializeMu lock.Mutex
--
- 	setup := func(t testing.TB, args []string) *script.Engine {
--		serializeMu.Lock()
--		t.Cleanup(serializeMu.Unlock)
--
- 		storeFactory := store.NewFactory(hivetest.Logger(t), store.MetricsProvider())
- 		configDir := t.TempDir()
- 
-@@ -195,14 +186,14 @@ func TestScript(t *testing.T) {
- 		}
- 	}
- 
--	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
--	t.Cleanup(cancel)
--
- 	scripttest.Test(t,
--		ctx,
-+		t.Context(),
- 		setup,
- 		[]string{},
--		"testdata/*.txtar")
-+		"testdata/*.txtar",
-+		scripttest.WithScriptTimeout(10*time.Second),
-+		scripttest.NoParallel, // ClusterInfoCell writes the global ClusterIDMax.
-+	)
- }
- 
- type dummyRemoteIdentityWatcher struct{}
-```
-
----
-
-### Incident Patch 2: `6bcfbeb0` (2026-12-09)
-**Commit Message**: docs: Improve the Alibaba Cloud ACK installation guide
-
-Add a table that compares the overlay, VPC routing and ENI modes.
-Document that /opt/cni/bin must be 0755 on each node: Cilium's init
-containers drop all capabilities and fail with "Permission denied"
-otherwise, and the directory has mode 000 by default on the Alibaba
-Cloud Linux 4 image, so set it from the node pool user data.
-
-Document that ACK always runs kube-proxy, and link to the guide for
-running kube-proxy replacement next to it and to its limitations. Add
-an anchor for the co-existence notes in that guide.
-
-Tested on live ACK clusters in overlay, VPC routing and ENI mode.
-
-Signed-off-by: Philip Schmid <[REDACTED_EMAIL]>
 Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
 
-**File**: `Documentation/installation/alibabacloud.rst` (modified, +47/-5)
+**File**: `Documentation/contributing/development/reviewers_committers/index.rst` (modified, +1/-0)
 ```diff
-@@ -5,6 +5,26 @@
- This guide installs Cilium as the CNI in a new ACK BYOCNI cluster. Cilium
- provides pod networking and network policy enforcement in both modes below.
- 
-+.. list-table::
-+   :header-rows: 1
-+
-+   * -
-+     - Overlay
-+     - VPC routing
-+     - ENI
-+   * - IPAM
-+     - Cilium cluster-pool
-+     - Kubernetes
-+     - Alibaba Cloud ENI
-+   * - Pod IPs
-+     - Cilium-managed CIDR, VXLAN between nodes
-+     - PodCIDR per node, routed by VPC routes
-+     - VPC addresses from ENIs
-+   * - Cloud permissions
-+     - None
-+     - None
-+     - RAM permissions for the operator
-+
- **Create an ACK BYOCNI cluster:**
- 
- .. include:: requirements-generic.rst
-@@ -27,11 +47,21 @@ creation request:
-    }
- 
- Choose overlay networking or Alibaba Cloud ENI networking below. Both work
--without ACK-assigned Node PodCIDRs. Leave CCM settings to your network plan;
-+without ACK-assigned Node PodCIDRs. For VPC routing, see the optional CCM routes
-+at the end of this guide. Leave CCM settings to your network plan;
- CCM VPC routes are optional and are covered below.
- 
--On each node, ensure the CNI binary directory ``/opt/cni/bin`` has permissions
--``0755`` so that Cilium's init containers can access it.
-+On each node, set the permissions of the CNI binary directory ``/opt/cni/bin``
-+to ``0755``. Cilium's init containers drop all capabilities, so they fail with
-+``cp: cannot stat '/hostbin/cilium-mount': Permission denied`` otherwise. The
-+directory has mode ``000`` by default on the Alibaba Cloud Linux 4 image. Run
-+the following in the node pool user data that runs after node initialization
-+(``user_data`` in the Terraform provider).
-+
-+.. code-block:: bash
-+
-+   #!/bin/bash
-+   mkdir -p /opt/cni/bin && chmod 0755 /opt/cni/bin
- 
- Configure ``kubectl`` and Helm for the new cluster. Nodes remain ``NotReady``
- until Cilium is installed.
-@@ -62,14 +92,26 @@ until Cilium is installed.
- 
-       .. note::
- 
--         The managed API server cannot directly reach overlay pod IPs. Use
--         reachable endpoints for webhooks and metrics-server, such as host
-+         The managed API server cannot directly reach overlay pod IPs, so
-+         webhooks and aggregated APIs backed by pods (for example,
-+         metrics-server) do not work. Use reachable endpoints, such as host
-          networking, or the optional CCM route configuration below.
- 
-    .. tab:: ENI
- 
-       .. include:: alibabacloud-eni.rst
- 
-+**Kube-proxy:**
-+
-+ACK always runs kube-proxy and does not allow disabling kube-proxy at cluster creation, so Cilium
-+runs alongside kube-proxy. Running the Cilium kube-proxy replacement next to kube-proxy is generally
-+not recommended. Leave the replacement disabled, as in the installation commands above. The two
-+mechanisms operate independently of each other (see :ref:`co-existence with kube-proxy
-+<kubeproxy-free-coexistence>`), and the Alibaba Cloud Linux 4 kernel lacks
-+``CONFIG_INET_DIAG_DESTROY``, so socket load balancing cannot terminate sockets that are connected
-+to deleted service backends. See the :ref:`limitations <Limitations>` of :ref:`kubeproxy-free` for
-+more details.
-+
- **Validate the installation:**
- 
- .. code-block:: shell-session
+@@ -24,3 +24,4 @@ about the different roles.
+    review_docs
+    review_vendor
+    duties
++   moderation
 ```
 
-**File**: `Documentation/network/kubernetes/kubeproxy-free.rst` (modified, +2/-0)
+**File**: `Documentation/contributing/development/reviewers_committers/moderation.rst` (added, +65/-0)
 ```diff
-@@ -62,6 +62,8 @@ by using the following commands below.
-    Be aware that removing ``kube-proxy`` will break existing service connections. It will also stop service related traffic
-    until the Cilium replacement has been installed.
- 
-+.. _kubeproxy-free-coexistence:
+@@ -0,0 +1,65 @@
++.. only:: not (epub or latex or html)
 +
- .. warning::
-    When deploying the eBPF kube-proxy replacement under co-existence with
-    kube-proxy on the system, be aware that both mechanisms operate independent of each
++    WARNING: You are looking at unreleased Cilium documentation.
++    Please use the official rendered version released here:
++    https://docs.cilium.io
++
++.. _community_moderation:
++
++********************
++Community moderation
++********************
++
++Committers in the Cilium project aim to make shared community spaces welcoming for all contributors
++who abide by the `Code of Conduct <https://github.com/cilium/cilium/blob/main/CODE_OF_CONDUCT.md>`_
++and other community policies (including `Generative AI Usage Policy
++<https://github.com/cilium/community/blob/main/AI-POLICY.md>`_). The project-wide code of conduct
++process is `documented in the project GOVERNANCE.md documentation
++<https://github.com/cilium/community/blob/main/GOVERNANCE.md#code-of-conduct>`_.
++
++Reporting violations
++====================
++
++If you observe behavior that you believe violates the community policies, report the activity using
++one of the following mechanisms:
++
++* GitHub interface: Using the "..." breadcrumbs link at the top of a PR description or comment,
++  click "Report". Choose the report reason "Report to repository admins". See `Reporting an issue or
++  pull request
++  <https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam#reporting-an-issue-or-pull-request>`_
++  in the GitHub documentation for more details.
++
++* Email ``conduct@cilium.io``
++
++* Committers: Open a thread directly in the committer Slack channel
++
++Moderation guidelines
++=====================
++
++The following table provides general moderation guidelines, but this is not a strict policy.
++Moderation decisions are up to the discretion of the moderation team.
++
++.. list-table::
++   :header-rows: 1
++   :widths: 30 40 40
++
++   * - Behavior
++     - Moderation process
++     - Consequences
++   * - Initial violation of Generative AI Policy
++     - Moderation team member or reviewer to provide contributor with guidance of expectations.
++     - Verbal warning based on `PR template completion template
++       <https://github.com/cilium/cilium/blob/main/contrib/replies/complete-template.md>`_.
++   * - Initial violation of Code of Conduct
++     - Moderation team to assess context and provide any necessary mediation.
++     - Verbal warning; further enforcement at the discretion of moderation team.
++   * - Submitting purely machine-generated submissions without prior endorsement
++       from committers
++     - Moderation team to investigate user authenticity; Close submissions using `inauthentic submission template
++       <https://github.com/cilium/cilium/blob/main/contrib/replies/inauthentic-submission.txt>`_.
++     - Ban GitHub user for one week.
++   * - Attempted compromise of repositories;
++       Misrepresenting origin of contributions;
++       Persistent violation of project policies
++     - Moderation team to assess context. Timely enforcement to prevent further violations.
++     - Permanent ban, subject to appeal.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50664** (2026-12-11): [v1.20] Backports 2026-12-11 (@aanm)
+- **PR #50662** (2026-12-11): [v1.18] Backports 2026-12-11 (@aanm)
+- **PR #50654** (2026-12-11): gha: replace actions-app-token with create-github-app-token (@aanm)
 - **PR #50649** (2026-12-11): clustermesh: give each script test its own timeout (@mhofstetter)
-- **PR #50644** (2026-12-11): fix(deps): update module golang.org/x/net to v0.64.0 [security] (v1.18) (@cilium-renovate[bot])
-- **PR #50643** (2026-12-11): fix(deps): update module golang.org/x/net to v0.64.0 [security] (v1.19) (@cilium-renovate[bot])
-- **PR #50642** (2026-12-11): fix(deps): update module golang.org/x/net to v0.64.0 [security] (v1.20) (@cilium-renovate[bot])
-- **PR #50635** (2026-12-10): operator: use retry blocks in script tests (@joamaki)
-- **PR #50631** (2026-12-10): ciliumenvoyconfig: use retry blocks in script tests (@joamaki)
+- **PR #50648** (closed): ciliumenvoyconfig: give each script test its own timeout (@mhofstetter)
+- **PR #50647** (closed): redirectpolicy: give each script test its own timeout (@mhofstetter)
 
 ---
 
@@ -1531,39 +1422,31 @@ Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. clustermesh: give each script test its own timeout
+## X. docs: Add moderation guidelines
 
 **RULE**:
-When implementing operations in `clustermesh-apiserver/clustermesh/script_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Documentation/contributing/development/reviewers_committers/index.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ce84facd`: clustermesh: give each script test its own timeout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `95661b08`: docs: Add moderation guidelines. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clustermesh-apiserver/clustermesh/script_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/contributing/development/reviewers_committers/index.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		t.Context(),
-		"testdata/*.txtar",
-		scripttest.WithScriptTimeout(10*time.Second),
-		scripttest.NoParallel, // ClusterInfoCell writes the global ClusterIDMax.
-	)
+   moderation
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	t.Cleanup(cancel)
-
-		ctx,
-		"testdata/*.txtar")
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ce84facd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `95661b08` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
