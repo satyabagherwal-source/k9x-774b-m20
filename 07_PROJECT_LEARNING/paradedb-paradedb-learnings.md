@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source**: github ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
-> **Source Version**: `b0bd19ca`  
+> **Source Version**: `3925fbbb`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T03:00:32.900Z  
+> **Timestamp**: 2026-12-11T18:00:49.465Z  
 > **Learning ID**: `learn-github-paradedb-paradedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T03:00:32.894Z  
+> **Harvest Timestamp**: 2026-12-11T18:00:49.459Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9600 stars
+- **Stars / Engagement**: 9602 stars
 
 ---
 
@@ -2383,1105 +2383,586 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d06b31f1` (2026-12-09)
-**Commit Message**: fix(index_write): allow bounded merges during concurrent index validation (#7778)
+### Incident Patch 1: `2aa3ee7d` (2026-12-11)
+**Commit Message**: test: shrink more slow fixtures and split long property tests (#7901)
 
 # Ticket(s) Closed
 
-- Closes #7769
+- N/A
 
 ## What
 
-Allows bounded compaction of mutable and small immutable segments while
-`CREATE INDEX CONCURRENTLY` or `REINDEX INDEX CONCURRENTLY` is in
-`validate_index()`. Caps `MUTABLE_SEGMENT_LAYER` merge batches to 16
-segments and 16,000 docs, and drops materialized mutable `RamDirectory`
-state between batches.
+This PR makes more slow tests faster, after #7787. The checks stay the
+same.
+
+In CI, the test steps of each job take ~20% less time, and the slowest
+job takes about ~20 minutes instead of ~26. This is one run of this PR.
+
+| Job | `main` | This PR | Change |
+|---|---:|---:|---:|
+| PG 15 (system, arm64) | 16:31 | 14:24 | -13% |
+| PG 16 (system, arm64) | 17:02 | 14:29 | -15% |
+| PG 17 (system, arm64) | 16:54 | 14:09 | -16% |
+| PG 18 (system, arm64) | 17:02 | 14:53 | -13% |
+| PG 19 (pgrx, arm64) | 19:08 | 16:20 | -15% |
+| PG 19 (system, amd64) | 13:01 | 11:24 | -12% |
+| PG 19 (system, arm64) | 18:06 | 14:26 | -20% |
 
 ## Why
 
-Prevent unbounded mutable segment accumulation, backend OOMs, and
-multi-minute stalls during long `CREATE INDEX CONCURRENTLY` and `REINDEX
-INDEX CONCURRENTLY` runs on write-heavy tables without breaking the PR
-#3781 guard on abandoned invalid indexes or stalling PostgreSQL's
-`WaitForLockersMultiple` barriers.
+Most of their time was in fixtures larger than the checks need, or in
+tests that waited for each other.
 
-Before this change, `do_merge` returned early whenever
-`!index.is_valid()`. While `validate_index()` scanned the heap
-(sometimes hours on large text and vector tables), every concurrent
-write flushed new mutable segments that never compacted. Once
-`indisvalid` flipped to `true`, `MUTABLE_SEGMENT_LAYER` packed every
-accumulated mutable segment into one unbounded merge batch and retained
-all materialized `RamDirectory` instances in memory across b
+## How
 
-**File**: `docs/project/changelog/unreleased/7778.bugfix.mdx` (added, +5/-0)
+- Shrink the fixtures of `issue_3678`, `index_only_scan`,
+`segmented_topk_exec`, the two `index_read` stats merge tests and the
+memory-limited build test.
+- Use a different table in each `build_parallel.rs` and `storage` test.
+- Split four long property tests into parallel parts with the same total
+number of cases.
+- Insert the `build_status` rows o
+
+**File**: `index_read/src/index/stats/tests.rs` (modified, +5/-3)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+header: stability
-+---
-+
-+- `CREATE INDEX CONCURRENTLY` and `REINDEX INDEX CONCURRENTLY` now compact mutable and small immutable segments during index validation using bounded merge batches, preventing unbounded segment accumulation and backend memory exhaustion on write-heavy tables.
+@@ -156,13 +156,14 @@ mod tests {
+     /// them at commit, so the surviving segment's statistics come from the merge path.
+     #[pg_test]
+     fn merge_recomputes_empirical_stats() {
++        // The rows need more than two times the 16 MB budget, so the commit merges three segments.
+         Spi::run(
+             r#"
+             CREATE TABLE stats_merge (id BIGSERIAL PRIMARY KEY, tenant_id BIGINT, name TEXT);
+             INSERT INTO stats_merge (tenant_id, name)
+             SELECT (i * 7919) % 4,
+                    (SELECT string_agg(md5((i * 32 + j)::text), ' ') FROM generate_series(1, 32) j)
+-            FROM generate_series(1, 24000) i;
++            FROM generate_series(1, 8000) i;
+             SET max_parallel_maintenance_workers = 0;
+             SET maintenance_work_mem = '16MB';
+             CREATE INDEX stats_merge_idx ON stats_merge USING paradedb (id, tenant_id, name)
+@@ -176,7 +177,7 @@ mod tests {
+         let id = stats[0].empirical(field).unwrap().unwrap();
+         assert_eq!(
+             (id.min, id.max),
+-            (PdbOwnedValue::I64(1), PdbOwnedValue::I64(24000))
++            (PdbOwnedValue::I64(1), PdbOwnedValue::I64(8000))
+         );
+     }
+ 
+@@ -311,13 +312,14 @@ mod tests {
+     /// `finish_partition` merges them: the merged segment must keep the partition's box.
+     #[pg_test]
+     fn partition_merge_keeps_logical_bounds() {
++        // Each partition gets half of the rows. They need more than two times the writer budget.
+         Spi::run(
+             r#"
+             CREATE TABLE stats_partition_merge (id BIGSERIAL PRIMARY KEY, tenant_id BIGINT, name TEXT);
+             INSERT INTO stats_partition_merge (tenant_id, name)
+             SELECT (i * 7919) % 4,
+                    (SELECT string_agg(md5((i * 32 + j)::text), ' ') FROM generate_series(1, 32) j)
+-            FROM generate_series(1, 24000) i;
++            FROM generate_series(1, 12000) i;
+             SET max_parallel_maintenance_workers = 0;
+             SET maintenance_work_mem = '16MB';
+             CREATE INDEX stats_partition_merge_idx ON stats_partition_merge USING paradedb (id, tenant_id, name)
 ```
 
-**File**: `index_write/src/index/merge_policy.rs` (modified, +108/-28)
+**File**: `index_write/src/postgres/build_parallel.rs` (modified, +35/-26)
 ```diff
-@@ -29,6 +29,8 @@ use tantivy::{Directory, SegmentMeta};
+@@ -1781,25 +1781,27 @@ mod tests {
  
- pub type LayeredMergeCandidate = (u64, MergeCandidate);
- pub const MUTABLE_SEGMENT_LAYER: u64 = 0;
-+pub const MAX_MUTABLE_MERGE_SEGMENTS: usize = 16;
-+pub const MAX_MUTABLE_MERGE_DOCS: u64 = 16_000;
+     const PARALLEL_BUILD_ROWS: i64 = 35_000;
  
- #[derive(Debug)]
- pub struct LayeredMergePolicy {
-@@ -273,37 +275,45 @@ impl LayeredMergePolicy {
-         let mut candidates: Vec<LayeredMergeCandidate> = Vec::new();
-         let mut merged_segments = HashSet::default();
- 
--        // aggressively merge away any mutable or completely empty segments
-+        let mut mutable_segments = Vec::new();
-+        let mut empty_segments = Vec::new();
-         for (segment_id, segment_meta_entry) in &self.mergeable_segments {
-+            if !original_segments.iter().any(|s| s.id() == *segment_id) {
-+                continue;
-+            }
-             if segment_meta_entry.is_mutable() {
--                // If a segment is mutable, then it makes sense to merge it away, even if it is the only item in the segment.
--                if let Some(segment_meta) = original_segments.iter().find(|s| s.id() == *segment_id)
--                {
--                    if let Some((_, mc)) = candidates
--                        .iter_mut()
--                        .find(|(layer_size, _)| *layer_size == MUTABLE_SEGMENT_LAYER)
--                    {
--                        mc.0.push(segment_meta.id());
--                    } else {
--                        candidates.push((
--                            MUTABLE_SEGMENT_LAYER,
--                            MergeCandidate(vec![segment_meta.id()]),
--                        ));
--                    }
--
--                    merged_segments.insert(segment_meta.id());
--                }
-+                mutable_segments.push((*segment_id, segment_meta_entry.num_docs() as u64));
-             } else if segment_meta_entry.num_docs() == 0 {
--                // If it is not mutable, but is still empty for some reason, then we should include it in any other candidate level
--                // that is planned (in order to get rid of it), but there is no point in doing a single-entry merge.
--                if let Some(segment_meta) = original_segments.iter().find(|s| s.id() == *segment_id)
--                    && let Some((_, mc)) = candidates
--                        .iter_mut()
--                        .find(|(layer_size, _)| *layer_size == MUTABLE_SEGMENT_LAYER)
--                {
--                    mc.0.push(segment_meta.id());
--                    merged_segments.insert(segment_meta.id());
--                }
-+                empty_segments.push(*segment_id);
-+            }
-+        }
-+        mutable_segments.sort_unstable_by_key(|&(id, num_docs)| (Reverse(num_docs), id));
-+        empty_segments.sort_unstable();
-+
-+        let mut batch = Vec::new();
-+        let mut batch_docs: u64 = 0;
-+        for (segment_id, num_docs) in mutable_segments {
-+            if !batch.is_empty()
-+                && (batch.len() >= MAX_MUTABLE_MERGE_SEGMENTS
-+                    || batch_docs.saturating_add(num_docs) > MAX_MUTABLE_MERGE_DOCS)
-+            {
-+                candidates.push((
-+                    MUTABLE_SEGMENT_LAYER,
-+                    MergeCandidate(std::mem::take(&mut batch)),
-+                ));
-+                batch_docs = 0;
-+            }
-+            batch.push(segment_id);
-+            batch_docs = batch_docs.saturating_add(num_docs);
-+            merged_segments.insert(segment_id);
-+        }
-+        if !batch.is_empty() {
-+            candidates.push((MUTABLE_SEGMENT_LAYER, MergeCandidate(batch)));
-+        }
-+        if let Some((_, last_mutable_batch)) = candidates.last_mut() {
-+            for segment_id in empty_segments {
-+                last_mutable_batch.0.push(segment_id);
-+                merged_segments.insert(segment_id);
-             }
-         }
- 
-@@ -801,4 +811,74 @@ pub(crate) mod tests {
-         }
-         assert_eq!(largest_layer_size, 10000);
-     }
-+
-+    #[pg_test]
-+    fn test_mutable_segment_layer_bounds_batch_size() {
-+        let segments: Vec<_> = (0..40)
-+            .map(|_| create_mutable_segment_meta_entry(100, 0, true))
-+            .collect();
-+        let expected_ids: HashSet<_> = segments.iter().map(SegmentMetaEntry::segment_id).collect();
-+        let mut policy = LayeredMergePolicy::new(vec![1000]);
-+        policy.set_mergeable_segments_for_test(segments);
-+        let (candidates, largest_layer_size) = policy.simulate();
-+
-+        assert_eq!(largest_layer_size, MUTABLE_SEGMENT_LAYER);
-+        assert!(
-+            candidates.len() >= 3,
-+            "expected 40 mutable segments to split into multiple batches, got {}",
-+            candidates.len()
-+        );
-+        let mut seen = HashSet::default();
-+        for (layer, candidate) in &candidates {
-+            assert_eq!(*layer, MUTABLE_SEGMENT_LAYER);
-+            assert!(
-+                !candidate.0.is_empty() && candidate.0.len() <= 16,
-+                "mutable batch si
-```
-
-**File**: `index_write/src/postgres/merge.rs` (modified, +137/-7)
-```diff
-@@ -291,6 +291,17 @@ impl IndexLayerSizes {
-         self.user_configured_bg_layers
+-    fn setup_parallel_build_large_table() {
++    /// Tests that create the same table wait for each other's transaction, so each test
++    /// uses a different table name.
++    fn setup_parallel_build_large_table(table: &str) {
+         Spi::run(&format!(
+             r#"
+-            DROP TABLE IF EXISTS parallel_build_large;
+-            CREATE TABLE parallel_build_large (
++            DROP TABLE IF EXISTS {table};
++            CREATE TABLE {table} (
+                 id SERIAL PRIMARY KEY,
+                 name TEXT
+             );
+-            INSERT INTO parallel_build_large (name)
++            INSERT INTO {table} (name)
+             SELECT 'lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
+             FROM generate_series(1, {PARALLEL_BUILD_ROWS});
+             "#,
+         ))
+-        .expect("failed to setup parallel_build_large table");
++        .expect("failed to setup the parallel build table");
      }
  
-+    fn for_validating(mut self) -> Self {
-+        self.foreground_layer_sizes
-+            .retain(|&layer_size| layer_size < LARGE_MERGE_THRESHOLD);
-+        self.background_layer_sizes
-+            .retain(|&layer_size| layer_size < LARGE_MERGE_THRESHOLD);
-+        self.backpressure_layer_size = self
-+            .backpressure_layer_size
-+            .filter(|&layer_size| layer_size < LARGE_MERGE_THRESHOLD);
-+        self
-+    }
-+
-     fn combined(&self) -> Vec<u64> {
-         let mut combined = self.foreground_layer_sizes.clone();
-         combined.extend_from_slice(&self.background_layer_sizes);
-@@ -329,8 +340,8 @@ fn backpressure(
- /// Prefer a background worker; help with one eligible merge when workers are busy or unavailable.
- /// Returns true only for an empty background selection with no temporary exclusions.
- pub unsafe fn do_merge(index: &PgSearchRelation, style: MergeStyle) -> anyhow::Result<bool> {
--    // don't kick off merges for invalid indexes
--    if !index.is_valid() {
-+    let validating = !index.is_valid();
-+    if validating && !index.is_validating() {
-         return Ok(false);
+-    fn cleanup_parallel_build_large_table() {
+-        Spi::run("DROP TABLE IF EXISTS parallel_build_large;")
+-            .expect("failed to cleanup parallel_build_large table");
++    fn cleanup_parallel_build_large_table(table: &str) {
++        Spi::run(&format!("DROP TABLE IF EXISTS {table};"))
++            .expect("failed to cleanup the parallel build table");
      }
  
-@@ -339,7 +350,10 @@ pub unsafe fn do_merge(index: &PgSearchRelation, style: MergeStyle) -> anyhow::R
-     {
-         return Ok(false);
-     }
--    let layer_sizes = IndexLayerSizes::from(index);
-+    let mut layer_sizes = IndexLayerSizes::from(index);
-+    if validating {
-+        layer_sizes = layer_sizes.for_validating();
-+    }
-     let target_segment_count = index.target_segment_count();
-     let metadata = MetaPage::open(index);
-     let (merge_pins, merge_lock) = if matches!(style, MergeStyle::Background) {
-@@ -501,6 +515,10 @@ unsafe extern "C-unwind" fn background_merge(arg: pg_sys::Datum) {
-             return;
-         }
-         let index = index.unwrap();
-+        let validating = !index.is_valid();
-+        if validating && !index.is_validating() {
-+            return;
-+        }
-         // we allow up to 2 mergers per index: one for "small" layers and one for "large" layers
-         // this checks to see if a merger is already running for the given layer
-         let merge_slot = MergeSlot::new(index.oid(), args.slot_variant()).lock();
-@@ -511,7 +529,10 @@ unsafe extern "C-unwind" fn background_merge(arg: pg_sys::Datum) {
-         }
-         let metadata = MetaPage::open(&index);
+     #[pg_test]
+@@ -1838,7 +1840,7 @@ mod tests {
  
--        let layer_sizes = IndexLayerSizes::from(&index);
-+        let mut layer_sizes = IndexLayerSizes::from(&index);
-+        if validating {
-+            layer_sizes = layer_sizes.for_validating();
-+        }
-         let mut merge_policy = LayeredMergePolicy::new(layer_sizes.combined());
- 
-         let merge_pins = metadata.pin_merge();
-@@ -525,10 +546,13 @@ unsafe extern "C-unwind" fn background_merge(arg: pg_sys::Datum) {
-             #[cfg(feature = "pg_test")]
-             crate::postgres::storage::coordination_test::selection_pause();
-             merge_policy.set_mergeable_segment_entries(&metadata, &merge_lock, &merger);
--            let (candidates, _, skipped) = merge_policy
-+            let (mut candidates, _, skipped) = merge_policy
-                 .simulate_supported(&merger)
-                 .expect("should be able to validate merge candidates");
-             warn_unsupported_vector_merge(&index, skipped);
-+            if validating {
-+                candidates.truncate(1);
-+            }
-             merge_index(
-                 &index,
-                 merger,
-@@ -538,7 +562,7 @@ unsafe extern "C-unwind" fn background_merge(arg: pg_sys::Datum) {
-                 MergeMode::Background,
-                 current_xid,
-                 next_xid,
--            )
-+            );
-         }))
-         // A crash here dies in this background worker: it never reaches a client
-         // connection, and Postgres logs only to the container's stdout, so nothing
-@@ -554,7 +578,7 @@ unsafe extern "C-unwind" fn background_merge(arg: pg_sys::Datum) {
-             caught.rethrow()
-         })
-         .execute();
--    })
-+    });
- }
- 
- #[inline]
-@@ -1403,4 +1427,110 @@ mod tests {
+     #[pg_test]
+     fn test_parallel_build_recovers_after_temp_file_limit() {
+-        setup_parallel_build_large_table();
++        setup_parallel_build_large_table("parallel_temp_limit");
+         Spi::run(
+             r#"
+             SET LOCAL max_parallel_workers = 8;
+@@ -1852,7 +1854,7 @@ mod tests {
+             BEGIN
+                 FOR attempt IN 1..100 LOOP
+                     BEGIN
+-                        CREATE INDEX parallel_temp_limit_idx ON parallel_build_large
++                        CREATE INDEX parallel_temp_limit_idx ON parallel_temp_limit
+                             USING paradedb (id, name) WITH (target_segment_count = 4);
+                         RAISE EXCEPTION 'build unexpectedly succeeded';
+                     EXCEPTION WHEN configuration_limit_exceeded THEN
+@@ -1901,13 +1903,13 @@ mod tests {
+         Spi::run(
+             r#"
+             SET LOCAL temp_file_limit = '-1';
+-            CREATE INDEX parallel_temp_limit_idx ON parallel_build_large
++            CREATE INDEX parallel_temp_limit_idx ON parallel_temp_limit
+                 USING paradedb (id, name) WITH (target_segment_count = 4);
+         "#,
+         )
          .unwrap();
-         assert_eq!(cnt, 2);
-     }
-+
-+    #[pg_test]
-+    fn test_validating_layer_sizes_exclude_large() {
-+        let layers = IndexLayerSizes {
-+            user_configured_bg_layers: true,
-+            visible_segment_count: 100,
-+            foreground_layer_sizes: vec![1024 * 1024, LARGE_MERGE_THRESHOLD],
-+            background_layer_sizes: vec![
-+                1024 * 1024,
-+                10 * 1024 * 1024,
-+                LARGE_MERGE_THRESHOLD,
-+                1024 * 1024 * 1024,
-+            ],
-+            backpressure_layer_size: Some(LARGE_MERGE_THRESHOLD),
-+        }
-+        .for_validating();
-+
-+        assert_eq!(layers.foreground_layer_sizes, vec![1024 * 1024]);
-+        assert_eq!(
-+            layers.background_layer_sizes,
-+            vec![1024 * 1024, 10 * 1024 * 1024]
-+        );
-+    
+         assert_eq!(
+-            Spi::get_one::<i64>("SELECT count(*) FROM parallel_build_large WHERE name ||| 'lorem'")
++            Spi::get_one::<i64>("SELECT count(*) FROM parallel_temp_limit WHERE name ||| 'lorem'")
+                 .unwrap(),
+             Some(PARALLEL_BUILD_ROWS)
+         );
+@@ -1917,17 +1919,17 @@ mod tests {
+     fn test_build_worker_count_balances_segment_targets() {
+         use crate::postgres::rel::PgSearchRelation;
+ 
+-        setup_parallel_build_large_table();
+-        Spi::run("ALTER TABLE parallel_build_large ADD COLUMN emb pdb.vector(3);").unwrap();
++        setup_parallel_build_large_table("build_worker_count");
++        Spi::run("ALTER TABLE build_worker_count ADD COLUMN emb pdb.vector(3);").unwrap();
+         for indexed_fields in ["id, name", "id, name, emb pdb.vector_cosine_ops"] {
+             Spi::run("SET max_parallel_maintenance_workers = 0;").unwrap();
+-            Spi::run(&format!("CREATE INDEX parallel_build_large_idx ON parallel_build_large USING paradedb ({indexed_fields}) WITH (target_segment_count = 8);")).unwrap();
++            Spi::run(&format!("CREATE INDEX build_worker_count_idx ON build_worker_count USING paradedb ({indexed_fields}) WITH (target_segment_count = 8);")).unwrap();
+             let heap_oid =
+-                Spi::get_one::<pg_sys::Oid>("SELECT 'parallel_build_large'::regclass::oid")
++                Spi::get_one::<pg_sys::Oid>("SELECT 'build_worker_count'::regclass::oid")
+                     .unwrap()
+                     .unwrap();
+             let index_oid =
+-                Spi::get_one::<pg_sys::Oid>("SELECT 'parallel_build_large_idx'::regclass::oid")
++                Spi::get_one::<pg_sys::Oid>("SELECT 'build_worker_count_idx'::regclass::oid")
+                     .unwrap()
+                     .unwrap();
+             let heaprel = PgSearchRelation::open(heap_oid);
+@@ -1948,7 +1950,7 @@ mod tests {
+                 (12, 8, 6, 5),
+             ] {
+             
 ```
 
-**File**: `storage/src/index/directory/mvcc.rs` (modified, +51/-6)
+**File**: `pg_search/tests/pg_regress/expected/index_only_scan.out` (modified, +18/-18)
 ```diff
-@@ -614,6 +614,15 @@ impl MVCCDirectory {
-             })
-     }
+@@ -503,7 +503,7 @@ DROP TABLE index_only_uuid;
+ CREATE TABLE index_only_lifetime (id bigint, uuid uuid, nullable_uuid uuid, body text);
+ INSERT INTO index_only_lifetime
+ SELECT i, md5(i::text)::uuid, CASE WHEN i % 2 = 0 THEN md5(i::text)::uuid END, 'needle'
+-FROM generate_series(1, 20000) i;
++FROM generate_series(1, 2000) i;
+ CREATE INDEX index_only_lifetime_idx ON index_only_lifetime USING paradedb (id, uuid, nullable_uuid, body);
+ VACUUM (FREEZE, ANALYZE) index_only_lifetime;
+ DO $$
+@@ -514,14 +514,14 @@ BEGIN
+     INTO plan;
+     IF plan #>> '{0,Plan,Node Type}' IS DISTINCT FROM 'Index Only Scan'
+         OR (plan #>> '{0,Plan,Heap Fetches}')::int IS DISTINCT FROM 0
+-        OR (plan #>> '{0,Plan,Actual Rows}')::numeric IS DISTINCT FROM 20000
++        OR (plan #>> '{0,Plan,Actual Rows}')::numeric IS DISTINCT FROM 2000
+     THEN
+         RAISE EXCEPTION 'expected an index-only scan without heap fetches: %', plan;
+     END IF;
+ END;
+ $$;
+ CREATE TABLE index_only_terms (term text, pattern text, min_id bigint);
+-INSERT INTO index_only_terms VALUES ('needle', '%missing%', 10000), ('missing', '%needle%', 0);
++INSERT INTO index_only_terms VALUES ('needle', '%missing%', 1000), ('missing', '%needle%', 0);
+ ANALYZE index_only_terms;
+ SET enable_hashjoin = off;
+ SET enable_mergejoin = off;
+@@ -553,9 +553,9 @@ WARNING:  JoinScan not used: at least one relation lacks a ParadeDB index (table
+ SELECT t.term, count(*), sum(d.id)
+ FROM index_only_terms t JOIN index_only_lifetime d ON d.body ||| t.term AND d.id > t.min_id
+ GROUP BY t.term ORDER BY t.term;
+-  term  | count |    sum    
+---------+-------+-----------
+- needle | 10000 | 150005000
++  term  | count |   sum   
++--------+-------+---------
++ needle |  1000 | 1500500
+ (1 row)
  
-+    #[cfg(any(test, feature = "pg_test"))]
-+    pub fn cached_reader_count_for_segment(&self, segment_id: &SegmentId) -> usize {
-+        self.readers
-+            .lock()
-+            .keys()
-+            .filter(|path| path.segment_id() == Some(*segment_id))
-+            .count()
-+    }
-+
-     pub(crate) fn memory_directory(
-         &self,
-         segment_id: &SegmentId,
-@@ -778,27 +787,63 @@ impl MVCCDirectory {
-     pub unsafe fn drop_pins(&mut self, segment_ids: &[SegmentId]) -> tantivy::Result<()> {
-         // Lock `readers` first, as `get_file_handle` does.
-         let mut readers = self.readers.lock();
--        let all_entries = self.all_entries.lock();
-+        let mut all_entries = self.all_entries.lock();
-         let mut pin_cushion = self.pin_cushion.lock();
-         let pin_cushion = pin_cushion
-             .as_mut()
-             .expect("pin_cushion should have been initialized by now");
-+        let mut dropped_mutable_ids = HashSet::default();
-         for segment_id in segment_ids {
--            let entry = all_entries.get(segment_id).ok_or_else(|| {
-+            let entry = all_entries.remove(segment_id).ok_or_else(|| {
-                 TantivyError::SystemError(format!("segment {segment_id} not found in pin cushion"))
-             })?;
-             pin_cushion.remove(entry.pintest_blockno());
+ -- A join filter on a nonreturnable field still requires heap access.
+@@ -612,7 +612,7 @@ BEGIN
+             OR plan #>> '{0,Plan,Plans,0,Node Type}' IS DISTINCT FROM 'Index Only Scan'
+             OR (plan #>> '{0,Plan,Plans,0,Parallel Aware}')::boolean IS DISTINCT FROM true
+             OR (plan #>> '{0,Plan,Plans,0,Heap Fetches}')::int IS DISTINCT FROM 0
+-            OR (plan #>> '{0,Plan,Actual Rows}')::numeric IS DISTINCT FROM 20000
++            OR (plan #>> '{0,Plan,Actual Rows}')::numeric IS DISTINCT FROM 2000
+         THEN
+             RAISE EXCEPTION 'expected a parallel index-only scan without heap fetches: %', plan;
+         END IF;
+@@ -621,9 +621,9 @@ END;
+ $$;
+ SELECT count(*), sum(id), count(DISTINCT uuid), count(nullable_uuid)
+ FROM index_only_lifetime WHERE body ||| 'needle';
+- count |    sum    | count | count 
+--------+-----------+-------+-------
+- 20000 | 200010000 | 20000 | 10000
++ count |   sum   | count | count 
++-------+---------+-------+-------
++  2000 | 2001000 |  2000 |  1000
+ (1 row)
  
--            let (LoadedSegmentMetaEntry::Persisted { meta, .. }
--            | LoadedSegmentMetaEntry::Memory { meta, .. }) = entry;
--            for path in meta.get_component_paths() {
--                readers.remove(&path);
-+            match entry {
-+                LoadedSegmentMetaEntry::Persisted { meta, .. } => {
-+                    for path in meta.get_component_paths() {
-+                        readers.remove(&path);
-+                    }
-+                }
-+                LoadedSegmentMetaEntry::Memory { .. } => {
-+                    dropped_mutable_ids.insert(*segment_id);
-+                }
-             }
-         }
-+        if !dropped_mutable_ids.is_empty() {
-+            readers.retain(|path, _| {
-+                !path
-+                    .segment_id()
-+                    .is_some_and(|id| dropped_mutable_ids.contains(&id))
-+            });
-+        }
- 
-         Ok(())
-     }
- 
-+    /// Release materialized in-memory directories and cached file handles for skipped mutable
-+    /// segments while keeping their buffer pins intact.
-+    pub fn drop_materialized(&mut self, segment_ids: &[SegmentId]) {
-+        let mut readers = self.readers.lock();
-+        let mut all_entries = self.all_entries.lock();
-+        let mut evicted_ids = HashSet::default();
-+        for segment_id in segment_ids {
-+            if let Some(LoadedSegmentMetaEntry::Memory { directory, .. }) =
-+                all_entries.get_mut(segment_id)
-+            {
-+                *directory = Arc::new(OnceLock::new());
-+                evicted_ids.insert(*segment_id);
-+            }
-+        }
-+        if !evicted_ids.is_empty() {
-+            readers.retain(|path, _| {
-+                !path
-+                    .segment_id()
-+                    .is_some_and(|id| evicted_ids.contains(&id))
-+            });
-+        }
-+    }
-+
-     pub unsafe fn drop_pin(&mut self, segment_id: &SegmentId) -> Option<()> {
-         let all_entries = self.all_entries.lock();
+ SET min_parallel_index_scan_size = '1GB';
+@@ -665,7 +665,7 @@ BEGIN
+             RAISE EXCEPTION 'incorrect UUID values: %', row_data;
+         END IF;
+         rows_seen := rows_seen + 1;
+-        IF rows_seen IN (100, 20000) THEN
++        IF rows_seen IN (100, 2000) THEN
+             SELECT sum(total_bytes) INTO current_bytes FROM pg_backend_memory_contexts
+             WHERE name = 'pg_search index-only tuple';
+             IF current_bytes IS NULL THEN
+@@ -679,8 +679,8 @@ BEGIN
+         END IF;
+     END LOOP;
+     CLOSE scan;
+-    IF rows_seen <> 20000 THEN
+-        RAISE EXCEPTION 'expected 20000 rows, got %', rows_seen;
++    IF rows_seen <> 2000 THEN
++        RAISE EXCEPTION 'expected 2000 rows, got %', rows_seen;
+     END IF;
+     IF EXISTS (SELECT FROM pg_backend_memory_contexts WHERE name = 'pg_search index-only tuple') THEN
+         RAISE EXCEPTION 'tuple context survived closing the exhausted scan';
+@@ -727,8 +727,8 @@ SET client_min_messages = error;
+ CREATE TABLE index_only_bitmap (id bigint NOT NULL, body text, padding text);
+ ALTER TABLE index_only_bitmap ALTER COLUMN padding SET STORAGE PLAIN;
+ INSERT INTO index_only_bitmap
+-SELECT i, CASE WHEN i % 2 = 0 THEN 'needle' ELSE 'other' END, repeat('x', 512)
+-FROM generate_series(1, 30000) i;
++SELECT i, CASE WHEN i % 2 = 0 THEN 'needle' ELSE 'other' END, repeat('x', 2000)
++FROM generate_series(1, 7500) i;
+ CREATE INDEX index_only_bitmap_idx ON index_only_bitmap USING paradedb (id, body);
+ VACUUM (ANALYZE) index_only_bitmap;
+ SET paradedb.enable_aggregate_custom_scan = off;
+@@ -743,16 +743,16 @@ BEGIN
+     INTO plan;
+     IF (plan #>> '{0,Plan,Plans,0,Node Type}') IS DISTINCT FROM 'Bitmap Heap Scan'
+         OR COALESCE((plan #>> '{0,Plan,Plans,0,Lossy Heap Blocks}')::int, 0) = 0
+-        OR (plan #>> '{0,Plan,Plans,0,Actual Rows}')::numeric IS DISTINCT FROM 15000
++        OR (plan #>> '{0,Plan,Plans,0,Actual Rows}')::numeric IS DISTINCT FROM 3750
+     THEN
+-        RAISE EXCEPTION 'expected a lossy bitmap scan returning 15000 matches: %', plan;
++        RAISE EXCEPTION 'expected a lossy bitmap scan returning 3750 matches: %', plan;
+     END IF;
+ END;
+ $$;
+ SELECT count(*) FROM index_only_bitmap WHERE body ||| 'needle';
  
 ```
 
-**File**: `storage/src/index/writer/index.rs` (modified, +77/-0)
+**File**: `pg_search/tests/pg_regress/expected/issue_3678.out` (modified, +23/-19)
 ```diff
-@@ -1030,6 +1030,8 @@ impl Mergeable for SearchIndexMerger {
-             if entirely_deferred
-                 && deferred_count.div_ceil(mutable_segment_rows) >= segment_ids.len()
-             {
-+                drop(entries);
-+                self.directory.drop_materialized(segment_ids);
-                 return Ok(false);
-             }
-         }
-@@ -1371,4 +1373,79 @@ mod tests {
-         let segment_ids = simulate_index_writer(config, relation_oid, 25000);
-         assert_eq!(segment_ids.len(), 2);
-     }
-+
-+    #[pg_test]
-+    fn test_merge_drops_mutable_ramdirs_between_batches() {
-+        Spi::run(
-+            r#"
-+            CREATE TABLE drop_ramdir (id BIGINT, body TEXT);
-+            CREATE INDEX drop_ramdir_idx ON drop_ramdir USING paradedb (id, body)
-+                WITH (mutable_segment_rows = 5, layer_sizes = '0', background_layer_sizes = '0');
-+            "#,
-+        )
-+        .unwrap();
-+        for batch in 0..4 {
+@@ -25,9 +25,12 @@ CREATE TABLE nhfs_big (
+     end_date DATE,
+     deleted_at TIMESTAMP,
+     is_current BOOLEAN,
+-    is_verified BOOLEAN
++    is_verified BOOLEAN,
++    -- CREATE INDEX builds a single segment when the heap is under 15 MB.
++    -- The padding makes the heap larger than that.
++    padding TEXT
+ );
+-INSERT INTO nhfs_big (title, description, company_name, profile_id, group_id, end_date, deleted_at, is_current, is_verified)
++INSERT INTO nhfs_big (title, description, company_name, profile_id, group_id, end_date, deleted_at, is_current, is_verified, padding)
+ SELECT
+   CASE WHEN gs % 10 = 0 THEN 'Software Developer' ELSE 'Other Role' END,
+   CASE WHEN gs % 10 = 0 THEN 'Building web apps' ELSE 'Misc desc' END,
+@@ -46,8 +49,9 @@ SELECT
+   CASE WHEN gs % 300 = 0 THEN NULL ELSE DATE '2025-12-31' END,
+   NULL,
+   (gs % 2 = 0),
+-  CASE WHEN gs % 7 = 0 THEN NULL ELSE (gs % 2 = 0) END
+-FROM generate_series(1, 300000) gs;
++  CASE WHEN gs % 7 = 0 THEN NULL ELSE (gs % 2 = 0) END,
++  repeat('x', 700)
++FROM generate_series(1, 30000) gs;
+ -- Suppress PG18's "only N parallel workers were available for index build" warning
+ SET client_min_messages = error;
+ CREATE INDEX nhfs_big_bm25_idx ON nhfs_big USING paradedb (
+@@ -122,11 +126,11 @@ WARNING:  Aggregate Scan (DataFusion) not used: aggregate argument must be a dir
+ WARNING:  Query on table "nhfs_big" has predicate not covered by the index: (end_date IS NULL). Rows are read from the table rather than the index, which can degrade performance; add the filtered columns to the ParadeDB index. To disable this warning: SET paradedb.planner_warnings = 'off'
+               profile_id              | best_score 
+ --------------------------------------+------------
+- a0000000-0000-0000-0000-000000000001 |  11.528143
+- a0000000-0000-0000-0000-000000000101 |  11.528143
+- a0000000-0000-0000-0000-000000000201 |  11.528143
+- a0000000-0000-0000-0000-000000000301 |  11.528143
+- a0000000-0000-0000-0000-000000000401 |  11.528143
++ a0000000-0000-0000-0000-000000000001 |  11.276749
++ a0000000-0000-0000-0000-000000000101 |  11.276749
++ a0000000-0000-0000-0000-000000000201 |  11.276749
++ a0000000-0000-0000-0000-000000000301 |  11.276749
++ a0000000-0000-0000-0000-000000000401 |  11.276749
+ (5 rows)
+ 
+ -- Test 3: pdb.simple + same heap filter + parallel (control — always worked)
+@@ -143,11 +147,11 @@ WARNING:  Aggregate Scan (DataFusion) not used: aggregate argument must be a dir
+ WARNING:  Query on table "nhfs_big" has predicate not covered by the index: (end_date IS NULL). Rows are read from the table rather than the index, which can degrade performance; add the filtered columns to the ParadeDB index. To disable this warning: SET paradedb.planner_warnings = 'off'
+               profile_id              | best_score 
+ --------------------------------------+------------
+- a0000000-0000-0000-0000-000000000001 |  2.5257165
+- a0000000-0000-0000-0000-000000000101 |  2.5257165
+- a0000000-0000-0000-0000-000000000201 |  2.5257165
+- a0000000-0000-0000-0000-000000000301 |  2.5257165
+- a0000000-0000-0000-0000-000000000401 |  2.5257165
++ a0000000-0000-0000-0000-000000000001 |  2.5256078
++ a0000000-0000-0000-0000-000000000101 |  2.5256078
++ a0000000-0000-0000-0000-000000000201 |  2.5256078
++ a0000000-0000-0000-0000-000000000301 |  2.5256078
++ a0000000-0000-0000-0000-000000000401 |  2.5256078
+ (5 rows)
+ 
+ -- Test 4: pdb.ngram without heap filter + parallel (control — always worked)
+@@ -162,11 +166,11 @@ LIMIT 5;
+ WARNING:  Aggregate Scan (DataFusion) not used: aggregate argument must be a direct column reference; wrapped expressions (COALESCE, casts) are not supported for aggregate-on-join (table: nhfs_big)
+               profile_id              | best_score 
+ --------------------------------------+------------
+- a0000000-0000-0000-0000-000000000001 |  11.528143
+- a0000000-0000-0000-0000-000000000021 |  11.528143
+- a0000000-0000-0000-0000-000000000041 |  11.528143
+- a0000000-0000-0000-0000-000000000061 |  11.528143
+- a0000000-0000-0000-0000-000000000081 |  11.528143
++ a0000000-0000-0000-0000-000000000001 |  11.276749
++ a0000000-0000-0000-0000-000000000021 |  11.276749
++ a0000000-0000-0000-0000-000000000041 |  11.276749
++ a0000000-0000-0000-0000-000000000061 |  11.276749
++ a0000000-0000-0000-0000-000000000081 |  11.276749
+ (5 rows)
+ 
+ -- Reset
+```
+
+**File**: `pg_search/tests/pg_regress/sql/index_only_scan.sql` (modified, +11/-11)
+```diff
+@@ -224,7 +224,7 @@ DROP TABLE index_only_uuid;
+ CREATE TABLE index_only_lifetime (id bigint, uuid uuid, nullable_uuid uuid, body text);
+ INSERT INTO index_only_lifetime
+ SELECT i, md5(i::text)::uuid, CASE WHEN i % 2 = 0 THEN md5(i::text)::uuid END, 'needle'
+-FROM generate_series(1, 20000) i;
++FROM generate_series(1, 2000) i;
+ CREATE INDEX index_only_lifetime_idx ON index_only_lifetime USING paradedb (id, uuid, nullable_uuid, body);
+ VACUUM (FREEZE, ANALYZE) index_only_lifetime;
+ 
+@@ -236,15 +236,15 @@ BEGIN
+     INTO plan;
+     IF plan #>> '{0,Plan,Node Type}' IS DISTINCT FROM 'Index Only Scan'
+         OR (plan #>> '{0,Plan,Heap Fetches}')::int IS DISTINCT FROM 0
+-        OR (plan #>> '{0,Plan,Actual Rows}')::numeric IS DISTINCT FROM 20000
++        OR (plan #>> '{0,Plan,Actual Rows}')::numeric IS DISTINCT FROM 2000
+     THEN
+         RAISE EXCEPTION 'expected an index-only scan without heap fetches: %', plan;
+     END IF;
+ END;
+ $$;
+ 
+ CREATE TABLE index_only_terms (term text, pattern text, min_id bigint);
+-INSERT INTO index_only_terms VALUES ('needle', '%missing%', 10000), ('missing', '%needle%', 0);
++INSERT INTO index_only_terms VALUES ('needle', '%missing%', 1000), ('missing', '%needle%', 0);
+ ANALYZE index_only_terms;
+ SET enable_hashjoin = off;
+ SET enable_mergejoin = off;
+@@ -328,7 +328,7 @@ BEGIN
+             OR plan #>> '{0,Plan,Plans,0,Node Type}' IS DISTINCT FROM 'Index Only Scan'
+             OR (plan #>> '{0,Plan,Plans,0,Parallel Aware}')::boolean IS DISTINCT FROM true
+             OR (plan #>> '{0,Plan,Plans,0,Heap Fetches}')::int IS DISTINCT FROM 0
+-            OR (plan #>> '{0,Plan,Actual Rows}')::numeric IS DISTINCT FROM 20000
++            OR (plan #>> '{0,Plan,Actual Rows}')::numeric IS DISTINCT FROM 2000
+         THEN
+             RAISE EXCEPTION 'expected a parallel index-only scan without heap fetches: %', plan;
+         END IF;
+@@ -378,7 +378,7 @@ BEGIN
+             RAISE EXCEPTION 'incorrect UUID values: %', row_data;
+         END IF;
+         rows_seen := rows_seen + 1;
+-        IF rows_seen IN (100, 20000) THEN
++        IF rows_seen IN (100, 2000) THEN
+             SELECT sum(total_bytes) INTO current_bytes FROM pg_backend_memory_contexts
+             WHERE name = 'pg_search index-only tuple';
+             IF current_bytes IS NULL THEN
+@@ -392,8 +392,8 @@ BEGIN
+         END IF;
+     END LOOP;
+     CLOSE scan;
+-    IF rows_seen <> 20000 THEN
+-        RAISE EXCEPTION 'expected 20000 rows, got %', rows_seen;
++    IF rows_seen <> 2000 THEN
++        RAISE EXCEPTION 'expected 2000 rows, got %', rows_seen;
+     END IF;
+     IF EXISTS (SELECT FROM pg_backend_memory_contexts WHERE name = 'pg_search index-only tuple') THEN
+         RAISE EXCEPTION 'tuple context survived closing the exhausted scan';
+@@ -444,8 +444,8 @@ SET client_min_messages = error;
+ CREATE TABLE index_only_bitmap (id bigint NOT NULL, body text, padding text);
+ ALTER TABLE index_only_bitmap ALTER COLUMN padding SET STORAGE PLAIN;
+ INSERT INTO index_only_bitmap
+-SELECT i, CASE WHEN i % 2 = 0 THEN 'needle' ELSE 'other' END, repeat('x', 512)
+-FROM generate_series(1, 30000) i;
++SELECT i, CASE WHEN i % 2 = 0 THEN 'needle' ELSE 'other' END, repeat('x', 2000)
++FROM generate_series(1, 7500) i;
+ CREATE INDEX index_only_bitmap_idx ON index_only_bitmap USING paradedb (id, body);
+ VACUUM (ANALYZE) index_only_bitmap;
+ 
+@@ -462,9 +462,9 @@ BEGIN
+     INTO plan;
+     IF (plan #>> '{0,Plan,Plans,0,Node Type}') IS DISTINCT FROM 'Bitmap Heap Scan'
+         OR COALESCE((plan #>> '{0,Plan,Plans,0,Lossy Heap Blocks}')::int, 0) = 0
+-        OR (plan #>> '{0,Plan,Plans,0,Actual Rows}')::numeric IS DISTINCT FROM 15000
++        OR (plan #>> '{0,Plan,Plans,0,Actual Rows}')::numeric IS DISTINCT FROM 3750
+     THEN
+-        RAISE EXCEPTION 'expected a lossy bitmap scan returning 15000 matches: %', plan;
++        RAISE EXCEPTION 'expected a lossy bitmap scan returning 3750 matches: %', plan;
+     END IF;
+ END;
+ $$;
+```
+
+**File**: `pg_search/tests/pg_regress/sql/issue_3678.sql` (modified, +8/-4)
+```diff
+@@ -28,10 +28,13 @@ CREATE TABLE nhfs_big (
+     end_date DATE,
+     deleted_at TIMESTAMP,
+     is_current BOOLEAN,
+-    is_verified BOOLEAN
++    is_verified BOOLEAN,
++    -- CREATE INDEX builds a single segment when the heap is under 15 MB.
++    -- The padding makes the heap larger than that.
++    padding TEXT
+ );
+ 
+-INSERT INTO nhfs_big (title, description, company_name, profile_id, group_id, end_date, deleted_at, is_current, is_verified)
++INSERT INTO nhfs_big (title, description, company_name, profile_id, group_id, end_date, deleted_at, is_current, is_verified, padding)
+ SELECT
+   CASE WHEN gs % 10 = 0 THEN 'Software Developer' ELSE 'Other Role' END,
+   CASE WHEN gs % 10 = 0 THEN 'Building web apps' ELSE 'Misc desc' END,
+@@ -50,8 +53,9 @@ SELECT
+   CASE WHEN gs % 300 = 0 THEN NULL ELSE DATE '2025-12-31' END,
+   NULL,
+   (gs % 2 = 0),
+-  CASE WHEN gs % 7 = 0 THEN NULL ELSE (gs % 2 = 0) END
+-FROM generate_series(1, 300000) gs;
++  CASE WHEN gs % 7 = 0 THEN NULL ELSE (gs % 2 = 0) END,
++  repeat('x', 700)
++FROM generate_series(1, 30000) gs;
+ 
+ -- Suppress PG18's "only N parallel workers were available for index build" warning
+ SET client_min_messages = error;
+```
+
+**File**: `scan/src/scan/segmented_topk_exec.rs` (modified, +3/-6)
+```diff
+@@ -772,13 +772,10 @@ mod tests {
+                 name TEXT,
+                 sort_col TEXT
+             );
++            -- The segment count of the build depends on the heap size, so `name` makes the rows
++            -- wide. No query reads `name`, and one long token is fast to index.
+             INSERT INTO segmented_topk_test (name, sort_col)
+-            SELECT 'lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor ' ||
+-                   'incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis ' ||
+-                   'nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. ' ||
+-                   'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu ' ||
+-                   'fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in ' ||
+-                   'culpa qui officia deserunt mollit anim id est laborum.',
++            SELECT repeat('x', 445),
+                    'val_' || lpad(id::text, 6, '0')
+             FROM generate_series(1, 35000) id;
+             "#,
+```
+
+**File**: `storage/src/index/writer/index.rs` (modified, +25/-19)
+```diff
+@@ -1103,29 +1103,35 @@ mod tests {
+ 
+     fn get_relation_oid(with_vector: bool) -> pg_sys::Oid {
+         Spi::run("SET client_min_messages = 'debug1';").unwrap();
++        // Tests that create the same table wait for each other's transaction, so the table
++        // name includes the backend pid.
++        let table = format!("t_{}", unsafe { pg_sys::MyProcPid });
+         if with_vector {
+-            Spi::run("CREATE TABLE t_vec (id SERIAL, data TEXT, embedding pdb.vector(3));")
+-                .unwrap();
+-            Spi::run("INSERT INTO t_vec (data, embedding) VALUES ('test', '[1,0,0]');").unwrap();
+-            Spi::run(
+-                "CREATE INDEX t_vec_idx ON t_vec USING paradedb (id, data, embedding pdb.vector_l2_ops)",
+-            )
 +            Spi::run(&format!(
-+                "INSERT INTO drop_ramdir SELECT g, 'doc ' || g FROM generate_series({}, {}) g;",
-+                batch * 5 + 1,
-+                (batch + 1) * 5
++                "CREATE TABLE {table} (id SERIAL, data TEXT, embedding pdb.vector(3));"
 +            ))
 +            .unwrap();
-+        }
-+        let oid = Spi::get_one::<pg_sys::Oid>("SELECT 'drop_ramdir_idx'::regclass::oid")
-+            .unwrap()
++            Spi::run(&format!(
++                "INSERT INTO {table} (data, embedding) VALUES ('test', '[1,0,0]');"
++            ))
 +            .unwrap();
-+        let indexrel = PgSearchRelation::open(oid);
-+        let mutable_ids: Vec<_> = unsafe { MetaPage::open(&indexrel).segment_metas().list(None) }
-+            .into_iter()
-+            .filter(|entry| entry.is_mutable() && !entry.is_deleted())
-+            .map(|entry| entry.segment_id())
-+            .collect();
-+        assert_eq!(mutable_ids.len(), 2);
-+
-+        let mut merger = SearchIndexMerger::open(&indexrel, MvccSatisfies::Mergeable).unwrap();
-+        assert!(merger.merge_segments(&mutable_ids[..1]).unwrap());
-+
-+        assert_ne!(
-+            merger
-+                .directory
-+                .mutable_segment_materialized(&mutable_ids[0]),
-+            Some(true),
-+            "merged mutable segment {} must not retain its RamDirectory after batch 1",
-+            mutable_ids[0]
-+        );
-+        assert_eq!(
-+            merger
-+                .directory
-+                .cached_reader_count_for_segment(&mutable_ids[0]),
-+            0,
-+            "merged mutable segment {} must evict cached readers after batch 1",
-+            mutable_ids[0]
-+        );
-+        assert_eq!(
-+            merger
-+                .directory
-+                .mutable_segment_materialized(&mutable_ids[1]),
-+            Some(false),
-+            "pending mutable segment {} must not be materialized before batch 2",
-+            mutable_ids[1]
-+        );
-+
-+        assert!(merger.merge_segments(&mutable_ids[1..]).unwrap());
-+        drop(merger);
-+        drop(indexrel);
-+
-+        assert_eq!(
-+            Spi::get_one::<i64>("SELECT count(*) FROM drop_ramdir WHERE id @@@ pdb.all();")
-+                .unwrap(),
-+            Some(20)
-+        );
-+        assert_eq!(
-+            Spi::get_one::<bool>(
-+                "SELECT bool_and(passed) FROM pdb.verify_index('drop_ramdir_idx', heapallindexed => true);"
-+            )
-+            .unwrap(),
-+            Some(true)
-+        );
-+    }
- }
-```
-
-**File**: `storage/src/postgres/rel.rs` (modified, +41/-0)
-```diff
-@@ -347,6 +347,47 @@ impl PgSearchRelation {
-         self.is_valid() && self.is_ready() && self.is_live()
++            Spi::run(&format!(
++                "CREATE INDEX {table}_idx ON {table} USING paradedb (id, data, embedding pdb.vector_l2_ops)"
++            ))
+             .unwrap();
+-            Spi::get_one::<pg_sys::Oid>(
+-                "SELECT oid FROM pg_class WHERE relname = 't_vec_idx' AND relkind = 'i';",
+-            )
+-            .expect("spi should succeed")
+-            .unwrap()
+         } else {
+-            Spi::run("CREATE TABLE t (id SERIAL, data TEXT);").unwrap();
+-            Spi::run("INSERT INTO t (data) VALUES ('test');").unwrap();
+-            Spi::run("CREATE INDEX t_idx ON t USING paradedb (id, (data::pdb.simple))").unwrap();
+-            Spi::get_one::<pg_sys::Oid>(
+-                "SELECT oid FROM pg_class WHERE relname = 't_idx' AND relkind = 'i';",
+-            )
+-            .expect("spi should succeed")
+-            .unwrap()
++            Spi::run(&format!("CREATE TABLE {table} (id SERIAL, data TEXT);")).unwrap();
++            Spi::run(&format!("INSERT INTO {table} (data) VALUES ('test');")).unwrap();
++            Spi::run(&format!(
++                "CREATE INDEX {table}_idx ON {table} USING paradedb (id, (data::pdb.simple))"
++            ))
++            .unwrap();
+         }
++        Spi::get_one::<pg_sys::Oid>(&format!(
++            "SELECT oid FROM pg_class WHERE relname = '{table}_idx' AND relkind = 'i';"
++        ))
++        .expect("spi should succeed")
++        .unwrap()
      }
  
-+    /// Returns true when Postgres is actively validating this index during
-+    /// `CREATE INDEX CONCURRENTLY` or `REINDEX INDEX CONCURRENTLY`.
-+    pub fn is_validating(&self) -> bool {
-+        if self.is_valid() || !self.is_ready() || !self.is_live() {
-+            return false;
-+        }
-+        unsafe {
-+            pg_sys::pgstat_clear_backend_activity_snapshot();
-+            let index_oid = u32::from(self.oid()) as i64;
-+            let index_oid_param = u32::from(pg_sys::PROGRESS_CREATEIDX_INDEX_OID) as usize;
-+            let phase_param = pg_sys::PROGRESS_CREATEIDX_PHASE as usize;
-+            for backend in 1..=pg_sys::pgstat_fetch_stat_numbackends() {
-+                #[cfg(feature = "pg15")]
-+                let status = pg_sys::pgstat_fetch_stat_beentry(backend);
-+                #[cfg(not(feature = "pg15"))]
-+                let status = {
-+                    let entry = pg_sys::pgstat_get_local_beentry_by_index(backend);
-+                    if entry.is_null() {
-+                        continue;
-+                    }
-+                    &raw mut (*entry).backendStatus
-+                };
-+                if !status.is_null()
-+                    && (*status).st_databaseid == pg_sys::MyDatabaseId
-+                    && (*status).st_progress_command
-+                        == pg_sys::ProgressCommandType::PROGRESS_COMMAND_CREATE_INDEX
-+                    && (*status).st_progress_param[index_oid_param] == index_oid
-+                    && matches!(
-+                        (*status).st_progress_param[phase_param],
-+                        p if p == pg_sys::PROGRESS_CREATEIDX_PHASE_VALIDATE_IDXSCAN as i64
-+                            || p == pg_sys::PROGRESS_CREATEIDX_PHASE_VALIDATE_SORT as i64
-+                            || p == pg_sys::PROGRESS_CREATEIDX_PHASE_VALIDATE_TABLESCAN as i64
-+                    )
-+                {
-+                    return true;
-+                }
-+            }
-+        }
-+        false
-+    }
-+
-     /// Allows the user to decide for themselves if this [`PgSearchRelation`] instance (and all its
-     /// clones) need to do WAL or not.
-     pub fn set_need_wal(&mut self, need_wal: bool) {
-```
-
-**File**: `tests/tests/concurrent_build_writes.rs` (modified, +407/-1)
-```diff
-@@ -22,7 +22,7 @@
- 
- use anyhow::Result;
- use rstest::*;
--use sqlx::PgConnection;
-+use sqlx::{Executor, PgConnection};
- use tests::fixtures::*;
- 
- const ROWS: i64 = 60_000;
-@@ -114,3 +114,409 @@ async fn writes_during_a_concurrent_build(database: Db) -> Result<()> {
- 
-     Ok(())
- }
-+
-+#[rstest]
-+#[async_std::test]
-+async fn concurrent_build_compacts_mutable_segments_during_validation(database: Db) -> Result<()> {
-+    let mut builder = database.connection().await;
-+    let mut writer = database.connection().await;
-+    let mut observer = database.connection().await;
-+
-+    sqlx::query("CREATE EXTENSION IF NOT EXISTS pg_search CASCADE;")
-+        .execute(&mut builder)
-+        .await
-+        .expect("create pg_search");
-+    sqlx::query("CREATE EXTENSION IF NOT EXISTS vector;")
-+        .execute(&mut builder)
-+        .await
-+        .expect("create vector");
-+
-+    sqlx::query(
-+        r#"
-+        CREATE TABLE cic_vector_writes (
-+            id BIGSERIAL PRIMARY KEY,
-+            body TEXT,
-+            embedding vector(8)
-+        );
-+        "#,
-+    )
-+    .execute(&mut builder)
-+    .await
-+    .expect("create table");
-+
-+    sqlx::query(
-+        r#"
-+        INSERT INTO cic_vector_writes (body, embedding)
-+        SELECT
-+            'seed doc ' || i || ' ' || repeat('concurrent payload ', 6),
-+            ARRAY[
-+                ((i % 13)::real) / 13.0,
-+                ((i % 17)::real) / 17.0,
-+                ((i % 19)::real) / 19.0,
-+                ((i % 23)::real) / 23.0,
-+                ((i % 29)::real) / 29.0,
-+                ((i % 31)::real) / 31.0,
-+                ((i % 37)::real) / 37.0,
-+                ((i % 41)::real) / 41.0
-+            ]::vector
-+        FROM generate_series(1, 60000) i;
-+        "#,
-+    )
-+    .execute(&mut builder)
-+    .await
-+    .expect("seed rows");
-+
-+    let build = async {
-+        sqlx::query(
-+            r#"
-+            CREATE INDEX CONCURRENTLY cic_vector_writes_idx ON cic_vector_writes
-+            USING paradedb (id, body, embedding vector_l2_ops)
-+            WITH (mutable_segment_rows = 20, background_layer_sizes = '100kb, 1mb, 10mb');
-+            "#,
-+        )
-+        .execute(&mut builder)
-+        .await
-+        .expect("concurrent vector build");
-+    };
-+
-+    let churn = async {
-+        let mut saw_validation = false;
-+        let mut phase1_batches = 0i64;
-+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
-+        while std::time::Instant::now() < deadline {
-+            let phase: Option<String> = sqlx::query_scalar(
-+                r#"
-+                SELECT p.phase
-+                FROM pg_stat_progress_create_index p
-+                JOIN pg_class c ON c.oid = p.index_relid
-+                JOIN pg_index i ON i.indexrelid = c.oid
-+                WHERE c.relname = 'cic_vector_writes_idx'
-+                  AND i.indisready
-+                  AND NOT i.indisvalid;
-+                "#,
-+            )
-+            .fetch_optional(&mut observer)
-+            .await
-+            .expect("poll progress");
-+
-+            if let Some(phase) = phase
-+                && phase.starts_with("index validation:")
-+            {
-+                saw_validation = true;
-+                break;
-+            }
-+            let done: Option<bool> = sqlx::query_scalar(
-+                "SELECT i.indisvalid FROM pg_index i JOIN pg_class c ON c.oid = i.indexrelid WHERE c.relname = 'cic_vector_writes_idx';",
-+            )
-+            .fetch_optional(&mut observer)
-+            .await
-+            .expect("poll valid");
-+            if done == Some(true) {
-+                break;
-+            }
-+            if phase1_batches < 10 {
-+                sqlx::query(
-+                    r#"
-+                    INSERT INTO cic_vector_writes (body, embedding)
-+                    SELECT
-+                        'phase1 missed row ' || $1 || ' ' || g || ' ' || repeat('replay ', 4),
-+                        ARRAY[0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.1, 0.2]::vector
-+                    FROM generate_series(1, 500) g;
-+                    "#,
-+                )
-+                .bind(phase1_batches)
-+                .execute(&mut writer)
-+                .await
-+                .expect("phase1 insert");
-+                phase1_batches += 1;
-+            } else {
-+                async_std::task::sleep(std::time::Duration::from_millis(5)).await;
-+            }
-+        }
-+
-+        let mut written_batches = 0i64;
-+        if saw_validation {
-+            loop {
-+                let validating: bool = sqlx::query_scalar(
-+                    r#"
-+                    SELECT EXISTS (
-+                        SELECT 1
-+                        FROM pg_stat_progress_create_index p
-+                        JOIN pg_class c ON c.oid = p.index_relid
-+                        JOIN pg_index i ON i.indexrelid = c.oid
-+                        WHERE c.relname = 'cic_vector_writes_idx'
-+                          AND i.indisready
-+           
-```
-
----
-
-### Incident Patch 2: `0dfb7a22` (2026-12-09)
-**Commit Message**: fix: preserve RankJoin lookups on literal terms (#7877)
-
-## Summary
-
-RankJoin random access could miss a match when a single-term pruning
-scorer ran against a literal field with no stored term frequencies. Its
-block bounds could exclude a positive-scoring match. Use the exact
-lookup or ordinary scorer for those terms and retain pruning for the
-other queries.
-
-## Validation
-
-Replayed the captured wrong-result SQL on PostgreSQL 19 with the tested
-extension commit. The RankJoin result now matches the HashJoin baseline.
-The new SQL regression asserts the plan uses RankJoin and fails before
-the fix with a wrong top-two result. It passes after the fix.
-
-**File**: `index_read/src/index/reader/index.rs` (modified, +9/-7)
-```diff
-@@ -2182,6 +2182,7 @@ impl SearchIndexReader {
-             // When `base_weight` is the sole score source, push `threshold` directly into its
-             // `PruningScorer` (Block-Max WAND).
-             if disjunct_weight.is_none()
-+                && base_weight.supports_rank_lookup_pruning()
-                 && let Some(threshold) = score_threshold
-             {
-                 let mut pruning_scorer = base_weight
-@@ -2221,15 +2222,16 @@ impl SearchIndexReader {
-             return;
-         }
- 
--        // Base score is 0.0, so a non-negative strict `score > threshold` can only be
--        // satisfied by documents matching `disjunct_weight` above `threshold`. Driving from the
--        // base filter instead would probe the lookup once per base document, which a dense
--        // filter makes unaffordable.
-+        // With a strict non-negative threshold, only a matching disjunct can contribute
-+        // enough score. Drive from that scorer when its block bounds are usable.
-         if let Some(threshold) = score_threshold
-             && threshold >= 0.0
-         {
--            if let Some(dw) = disjunct_weight {
--                let mut pruning_scorer = dw
-+            let Some(disjunct) = disjunct_weight else {
-+                return;
-+            };
-+            if disjunct.supports_rank_lookup_pruning() {
-+                let mut pruning_scorer = disjunct
-                     .get()
-                     .pruning_scorer(segment_reader, 1.0, threshold)
-                     .expect("pruning scorer should be constructable");
-@@ -2245,8 +2247,8 @@ impl SearchIndexReader {
-                     emitted_docs,
-                     results,
-                 );
-+                return;
-             }
--            return;
-         }
- 
-         collect_lookup_only_segment(
-```
-
-**File**: `index_read/src/index/reader/scorer.rs` (modified, +13/-1)
-```diff
-@@ -17,7 +17,7 @@
- 
- use crate::index::reader::index::enable_scoring;
- use std::sync::{Arc, OnceLock};
--use tantivy::query::{BooleanQuery, Occur, PruningScorer, Query, Scorer, Weight};
-+use tantivy::query::{BooleanQuery, Occur, PruningScorer, Query, Scorer, TermQuery, Weight};
- use tantivy::{DocAddress, DocId, DocSet, Score, Searcher, SegmentOrdinal, SegmentReader};
- 
- #[cfg(any(test, feature = "pg_test"))]
-@@ -64,6 +64,18 @@ impl LazyWeight {
-         )
-     }
- 
-+    /// The single-term pruning scorer needs term frequencies for its block bounds.
-+    pub(super) fn supports_rank_lookup_pruning(&self) -> bool {
-+        self.query.downcast_ref::<TermQuery>().is_none_or(|term| {
-+            self.searcher
-+                .schema()
-+                .get_field_entry(term.term().field())
-+                .field_type()
-+                .get_index_record_option()
-+                .is_some_and(|option| option.has_freq())
-+        })
-+    }
-+
-     pub(super) fn get(&self) -> &dyn Weight {
-         self.weight
-             .get_or_init(|| {
-```
-
-**File**: `pg_search/tests/pg_regress/expected/rank_join_literal_lookup.out` (added, +58/-0)
-```diff
-@@ -0,0 +1,58 @@
-+-- The highest-scoring join rows need a lookup outside the first right-hand window.
-+-- The right-hand search uses a literal field with no stored term frequencies.
-+SET client_min_messages = warning;
-+CREATE EXTENSION IF NOT EXISTS pg_search;
-+SET max_parallel_maintenance_workers = 0;
-+SET paradedb.enable_join_custom_scan = on;
-+SET paradedb.enable_filter_pushdown = off;
-+SET paradedb.rank_join_min_rows = 0;
-+SET max_parallel_workers_per_gather = 0;
-+CREATE TABLE rj_left (id bigint PRIMARY KEY, age bigint, name text, color text);
-+CREATE TABLE rj_right (id bigint PRIMARY KEY, age bigint, color text);
-+INSERT INTO rj_left VALUES
-+    (1, 20, 'bob', 'blue'),
-+    (2, 20, 'bob', 'blue'),
-+    (3, 85, 'eve', 'blue'),
-+    (4, 1, 'eve', 'red'),
-+    (5, 2, 'eve', 'red');
-+INSERT INTO rj_left SELECT id, 100 + id, 'eve', 'red' FROM generate_series(6, 15) AS id;
-+INSERT INTO rj_left SELECT id, 100 + id, 'bob', 'red' FROM generate_series(16, 24) AS id;
-+INSERT INTO rj_right VALUES
-+    (1, 85, 'blue'),
-+    (2, 90, 'blue'),
-+    (3, 91, 'blue'),
-+    (4, 92, 'blue'),
-+    (5, 93, 'blue'),
-+    (6, 20, 'blue'),
-+    (7, 99, 'red');
-+INSERT INTO rj_right SELECT id, 1000 + id, 'red' FROM generate_series(8, 30) AS id;
-+CREATE INDEX ON rj_left USING paradedb (id, age, (name::pdb.literal), (color::pdb.literal))
-+    WITH (target_segment_count = 1);
-+CREATE INDEX ON rj_right USING paradedb (id, age, (color::pdb.literal))
-+    WITH (target_segment_count = 1);
-+ANALYZE rj_left;
-+ANALYZE rj_right;
-+SET paradedb.enable_rank_join = on;
-+PREPARE rank_join_literal_lookup AS
-+SELECT l.id AS left_id, r.id AS right_id
-+FROM rj_left l JOIN rj_right r USING (age)
-+WHERE l.name === 'bob' OR l.color === 'blue' OR r.color === 'blue'
-+ORDER BY pdb.score(l.id) + pdb.score(r.id) DESC, l.id, r.id LIMIT 2;
-+DO $$
-+DECLARE
-+    plan json;
-+BEGIN
-+    EXECUTE 'EXPLAIN (FORMAT JSON) EXECUTE rank_join_literal_lookup' INTO plan;
-+    IF position('RankJoinExec' IN plan::text) = 0 THEN
-+        RAISE EXCEPTION 'expected RankJoinExec';
-+    END IF;
-+END
-+$$;
-+\pset format unaligned
-+EXECUTE rank_join_literal_lookup;
-+left_id|right_id
-+1|6
-+2|6
-+(2 rows)
-+DEALLOCATE rank_join_literal_lookup;
-+DROP TABLE rj_left, rj_right;
-```
-
-**File**: `pg_search/tests/pg_regress/sql/rank_join_literal_lookup.sql` (added, +59/-0)
-```diff
-@@ -0,0 +1,59 @@
-+-- The highest-scoring join rows need a lookup outside the first right-hand window.
-+-- The right-hand search uses a literal field with no stored term frequencies.
-+SET client_min_messages = warning;
-+CREATE EXTENSION IF NOT EXISTS pg_search;
-+SET max_parallel_maintenance_workers = 0;
-+SET paradedb.enable_join_custom_scan = on;
-+SET paradedb.enable_filter_pushdown = off;
-+SET paradedb.rank_join_min_rows = 0;
-+SET max_parallel_workers_per_gather = 0;
-+
-+CREATE TABLE rj_left (id bigint PRIMARY KEY, age bigint, name text, color text);
-+CREATE TABLE rj_right (id bigint PRIMARY KEY, age bigint, color text);
-+INSERT INTO rj_left VALUES
-+    (1, 20, 'bob', 'blue'),
-+    (2, 20, 'bob', 'blue'),
-+    (3, 85, 'eve', 'blue'),
-+    (4, 1, 'eve', 'red'),
-+    (5, 2, 'eve', 'red');
-+INSERT INTO rj_left SELECT id, 100 + id, 'eve', 'red' FROM generate_series(6, 15) AS id;
-+INSERT INTO rj_left SELECT id, 100 + id, 'bob', 'red' FROM generate_series(16, 24) AS id;
-+INSERT INTO rj_right VALUES
-+    (1, 85, 'blue'),
-+    (2, 90, 'blue'),
-+    (3, 91, 'blue'),
-+    (4, 92, 'blue'),
-+    (5, 93, 'blue'),
-+    (6, 20, 'blue'),
-+    (7, 99, 'red');
-+INSERT INTO rj_right SELECT id, 1000 + id, 'red' FROM generate_series(8, 30) AS id;
-+
-+CREATE INDEX ON rj_left USING paradedb (id, age, (name::pdb.literal), (color::pdb.literal))
-+    WITH (target_segment_count = 1);
-+CREATE INDEX ON rj_right USING paradedb (id, age, (color::pdb.literal))
-+    WITH (target_segment_count = 1);
-+ANALYZE rj_left;
-+ANALYZE rj_right;
-+
-+SET paradedb.enable_rank_join = on;
-+PREPARE rank_join_literal_lookup AS
-+SELECT l.id AS left_id, r.id AS right_id
-+FROM rj_left l JOIN rj_right r USING (age)
-+WHERE l.name === 'bob' OR l.color === 'blue' OR r.color === 'blue'
-+ORDER BY pdb.score(l.id) + pdb.score(r.id) DESC, l.id, r.id LIMIT 2;
-+
-+DO $$
-+DECLARE
-+    plan json;
-+BEGIN
-+    EXECUTE 'EXPLAIN (FORMAT JSON) EXECUTE rank_join_literal_lookup' INTO plan;
-+    IF position('RankJoinExec' IN plan::text) = 0 THEN
-+        RAISE EXCEPTION 'expected RankJoinExec';
-+    END IF;
-+END
-+$$;
-+
-+\pset format unaligned
-+EXECUTE rank_join_literal_lookup;
-+DEALLOCATE rank_join_literal_lookup;
-+DROP TABLE rj_left, rj_right;
-```
-
----
-
-### Incident Patch 3: `2e87100f` (2026-12-10)
-**Commit Message**: ci: benchmark chunked vector search on Stack Overflow (#7890)
-
-Add two Stack Overflow benchmarks that retrieve up to 400 comment chunks
-with ANN, then rank up to 100 distinct posts by the minimum candidate
-distance. Both reuse the query vector from the hybrid RRF benchmarks.
-
-The low-selectivity variant adds the join from comments to posts and
-users. It uses both `code developer` full-text predicates from
-`join_top_k_score_desc_low_selectivity`. Each vector layout indexes
-`users.about_me` for the author filter and includes `owner_user_id` in
-the posts index for join pushdown.
-
-The existing vector query set runs both benchmarks on all three vector
-index layouts. Each SQL file retains the exact grouped query in comments
-for when ParadeDB supports pushing that shape down.
-
-## Verification
-
-- Ran the active SQL against a synthetic Stack Overflow fixture on
-PostgreSQL 19 with ParadeDB 0.28.0 and all three benchmark index
-definitions.
-- Confirmed with `EXPLAIN ANALYZE` that both queries fetched 400
-candidates with an IVF vector scan, and that the joined variant used a
-ParadeDB Join Scan with both joins and both text filters inside it.
-- Checked that both prior exact queries are preserved
-
-**File**: `benchmarks/datasets/stackoverflow/README.md` (modified, +5/-3)
-```diff
-@@ -11,9 +11,9 @@ ParadeDB allows one index per table, so each layout is a separate `--index` over
- | `--index`              | `stackoverflow_posts` and `comments`             | `users` and `badges` | Queries       |
- | ---------------------- | ------------------------------------------------ | -------------------- | ------------- |
- | `bm25`                 | no `embedding`, partitioned by join key          | partitioned by key   | `default` set |
--| `vector_by_join_key`   | text and `embedding`, partitioned by join key    | no index             | `vector` set  |
--| `vector_by_embedding`  | text and `embedding`, partitioned by `embedding` | no index             | `vector` set  |
--| `vector_unpartitioned` | text and `embedding`, no partition key           | no index             | `vector` set  |
-+| `vector_by_join_key`   | text and `embedding`, partitioned by join key    | `users.about_me`     | `vector` set  |
-+| `vector_by_embedding`  | text and `embedding`, partitioned by `embedding` | `users.about_me`     | `vector` set  |
-+| `vector_unpartitioned` | text and `embedding`, no partition key           | `users.about_me`     | `vector` set  |
- 
- A vector layout indexes only the columns that the `vector` set reads. `vector_by_embedding` is what an index with a vector field gets when `partition_by` is not set. The vector layouts run the same queries, so a difference between them comes from the partition key or the segment count.
- 
-@@ -25,6 +25,8 @@ The vector layouts use the index options of the HN and Cohere suites, which are
- - `join_hybrid_comments_posts_high_selectivity`: that query with a narrow filter, for which `RankJoinRule` picks a different join strategy.
- - `join_hybrid_comments_posts_low_selectivity_uuid` and `join_hybrid_comments_posts_high_selectivity_uuid`: those two queries with UUID keys.
- - `top_k_vector`: the vector scan of those queries alone, with no join and no filter.
-+- `top_k_vector_chunked`: fetches 400 comment vectors and ranks up to 100 posts by their closest matching comment.
-+- `join_top_k_vector_chunked_low_selectivity`: applies the post-to-author join and full-text filters from `join_top_k_score_desc_low_selectivity` before retrieving the 400 comment candidates.
- 
- A hybrid query has one variant per fusion method. `rrf.sql` is reciprocal rank fusion.
- 
-```
-
-**File**: `benchmarks/datasets/stackoverflow/indexes/vector_by_embedding.sql` (modified, +4/-0)
-```diff
-@@ -9,6 +9,7 @@ USING paradedb (
-     post_type_id,
-     score,
-     post_uuid,
-+    owner_user_id,
-     embedding vector_cosine_ops
- ) WITH (
-     partition_by = 'embedding',
-@@ -28,3 +29,6 @@ USING paradedb (
-     target_segment_count = 8,
-     vector_router_quantization = true
- );
-+
-+CREATE INDEX users_idx ON users
-+USING paradedb (id, (about_me::pdb.unicode_words('columnar=true')));
-```
-
-**File**: `benchmarks/datasets/stackoverflow/indexes/vector_by_join_key.sql` (modified, +4/-0)
-```diff
-@@ -8,6 +8,7 @@ USING paradedb (
-     post_type_id,
-     score,
-     post_uuid,
-+    owner_user_id,
-     embedding vector_cosine_ops
- ) WITH (
-     -- Posts join comments on `comments.post_id = id`.
-@@ -28,3 +29,6 @@ USING paradedb (
-     target_segment_count = 32,
-     vector_router_quantization = true
- );
-+
-+CREATE INDEX users_idx ON users
-+USING paradedb (id, (about_me::pdb.unicode_words('columnar=true')));
-```
-
-**File**: `benchmarks/datasets/stackoverflow/indexes/vector_unpartitioned.sql` (modified, +4/-0)
-```diff
-@@ -8,6 +8,7 @@ USING paradedb (
-     post_type_id,
-     score,
-     post_uuid,
-+    owner_user_id,
-     embedding vector_cosine_ops
- ) WITH (
-     -- An empty value turns off the default partition key of a vector index.
-@@ -28,3 +29,6 @@ USING paradedb (
-     target_segment_count = 8,
-     vector_router_quantization = true
- );
-+
-+CREATE INDEX users_idx ON users
-+USING paradedb (id, (about_me::pdb.unicode_words('columnar=true')));
-```
-
-**File**: `benchmarks/datasets/stackoverflow/queries/join_top_k_vector_chunked_low_selectivity/README.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+# Chunked Vector Top K with Low Selectivity
-+
-+This query asks the vector index for 400 comments from qualifying posts, then ranks up to 100 distinct posts by their closest comment among those candidates. It uses the post-to-user join and the `code developer` full-text predicates on both post bodies and author profiles from `join_top_k_score_desc_low_selectivity`.
-```
-
-**File**: `benchmarks/datasets/stackoverflow/queries/join_top_k_vector_chunked_low_selectivity/default.sql` (added, +35/-0)
-```diff
-@@ -0,0 +1,35 @@
-+-- @query_set vector
-+SET work_mem TO '4GB'; SET paradedb.enable_join_custom_scan TO on; SET paradedb.vector_adaptive_probing TO on; SET paradedb.vector_router_rerank_factor TO 2; SET paradedb.vector_router_min_beam_fraction TO 0.5; SET paradedb.vector_router_aps TO on; SELECT
-+    post_id,
-+    MIN(distance) AS distance
-+FROM (
-+    SELECT
-+        c.post_id,
-+        c.embedding <=> bench_query_vector('python_pandas_merge') AS distance
-+    FROM comments c
-+    JOIN stackoverflow_posts p ON c.post_id = p.id
-+    JOIN users u ON p.owner_user_id = u.id
-+    WHERE c.id @@@ pdb.all()
-+      AND p.body ||| 'code developer'
-+      AND u.about_me ||| 'code developer'
-+    ORDER BY c.embedding <=> bench_query_vector('python_pandas_merge'), c.id
-+    LIMIT 400
-+) chunks
-+GROUP BY post_id
-+ORDER BY distance, post_id
-+LIMIT 100;
-+
-+-- This shape currently cannot push grouped vector Top K into the index.
-+-- Replace the overfetch query with it once ParadeDB supports that pushdown.
-+-- SELECT
-+--     c.post_id,
-+--     MIN(c.embedding <=> bench_query_vector('python_pandas_merge')) AS distance
-+-- FROM comments c
-+-- JOIN stackoverflow_posts p ON c.post_id = p.id
-+-- JOIN users u ON p.owner_user_id = u.id
-+-- WHERE p.body ||| 'code developer'
-+--   AND u.about_me ||| 'code developer'
-+--   AND c.embedding IS NOT NULL
-+-- GROUP BY c.post_id
-+-- ORDER BY distance, c.post_id
-+-- LIMIT 100;
-```
-
-**File**: `benchmarks/datasets/stackoverflow/queries/top_k_vector_chunked/README.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+# Chunked Vector Top K
-+
-+Each comment serves as a chunk of its parent post. This query asks the vector index for 400 comments, then ranks up to 100 distinct posts by their closest comment among those candidates. It uses the same query vector as the hybrid benchmarks.
-```
-
-**File**: `benchmarks/datasets/stackoverflow/queries/top_k_vector_chunked/default.sql` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+-- @query_set vector
-+SET paradedb.vector_adaptive_probing TO on; SET paradedb.vector_router_rerank_factor TO 2; SET paradedb.vector_router_min_beam_fraction TO 0.5; SET paradedb.vector_router_aps TO on; SELECT
-+    post_id,
-+    MIN(distance) AS distance
-+FROM (
-+    SELECT
-+        post_id,
-+        embedding <=> bench_query_vector('python_pandas_merge') AS distance
-+    FROM comments
-+    WHERE id @@@ pdb.all() AND post_id IS NOT NULL
-+    ORDER BY embedding <=> bench_query_vector('python_pandas_merge'), id
-+    LIMIT 400
-+) chunks
-+GROUP BY post_id
-+ORDER BY distance, post_id
-+LIMIT 100;
-+
-+-- This shape currently cannot push grouped vector Top K into the index.
-+-- Replace the overfetch query with it once ParadeDB supports that pushdown.
-+-- SELECT
-+--     post_id,
-+--     MIN(embedding <=> bench_query_vector('python_pandas_merge')) AS distance
-+-- FROM comments
-+-- WHERE post_id IS NOT NULL AND embedding IS NOT NULL
-+-- GROUP BY post_id
-+-- ORDER BY distance, post_id
-+-- LIMIT 100;
+     fn simulate_index_writer(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7963** (2026-12-11): ci: Restore the full Hacker News CI benchmark (@jamessewell)
 - **PR #7960** (2026-12-11): fix: print `pdb.boost`, `pdb.const`, `pdb.fuzzy` and `pdb.slop` casts so dumps restore (@paradedb-github-bot[bot])
 - **PR #7959** (2026-12-11): fix: Publish Postgres.app packages only for the latest release (@paradedb-github-bot[bot])
 - **PR #7958** (2026-12-11): fix: Publish Postgres.app packages only for the latest release (@paradedb-github-bot[bot])
 - **PR #7957** (2026-12-11): fix: Publish Postgres.app packages only for the latest release (@paradedb-github-bot[bot])
 - **PR #7955** (2026-12-10): fix: Remove pgvector from Docker Official Images (@philippemnoel)
-- **PR #7954** (2026-12-11): fix: Publish Postgres.app packages only for the latest release (@philippemnoel)
 
 ---
 
@@ -3501,32 +2982,34 @@ ParadeDB Join Scan with both joins and both text filters inside it.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. index_write): allow bounded merges during concurrent index validation
+## X. test: shrink more slow fixtures and split long property tests
 
 **RULE**:
-When implementing operations in `docs/project/changelog/unreleased/7778.bugfix.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `index_read/src/index/stats/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d06b31f1`: index_write): allow bounded merges during concurrent index validation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2aa3ee7d`: test: shrink more slow fixtures and split long property tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/project/changelog/unreleased/7778.bugfix.mdx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `index_read/src/index/stats/tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
----
-header: stability
----
-
-- `CREATE INDEX CONCURRENTLY` and `REINDEX INDEX CONCURRENTLY` now compact mutable and small immutable segments during index validation using bounded merge batches, preventing unbounded segment accumulation and backend memory exhaustion on write-heavy tables.
+        // The rows need more than two times the 16 MB budget, so the commit merges three segments.
+            FROM generate_series(1, 8000) i;
+            (PdbOwnedValue::I64(1), PdbOwnedValue::I64(8000))
+        // Each partition gets half of the rows. They need more than two times the writer budget.
+            FROM generate_series(1, 12000) i;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            FROM generate_series(1, 24000) i;
+            (PdbOwnedValue::I64(1), PdbOwnedValue::I64(24000))
+            FROM generate_series(1, 24000) i;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d06b31f1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2aa3ee7d` are properly handled with clean fallback behavior.

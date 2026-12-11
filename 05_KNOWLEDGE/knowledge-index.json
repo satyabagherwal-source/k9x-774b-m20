@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T17:49:34.000Z",
+  "last_updated": "2026-12-11T18:02:15.143Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34128,
+  "total_items": 34135,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,13 +112823,13 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "2cd0d7bd",
-      "content_hash": "99ea155536a0442f805aa41ac5f7cd3447fb9b7f74f6aa0375b53ba923db077e",
+      "content_hash": "314a31a811f9bf3a9c37ae7f43f3dd5ef720852efc9ca0a9c913d0879c4d6109",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T15:14:22.341Z"
+      "persisted_at": "2026-12-11T18:00:47.931Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
@@ -113391,9 +113391,9 @@
       "title": "Research & Knowledge Intelligence: TaichuAI/ZDTaichu5.0-9B Core Invariants",
       "repository": "TaichuAI/ZDTaichu5.0-9B",
       "source_version": "hf-taichuai-zdtaichu5.0-9b",
-      "content_hash": "3d032707eb7254b0ae9bd7909ccdaf1984b7ffdf6e07aae2a071aadc5517f501",
+      "content_hash": "27c578ee3ea3637ab6d6f0bf52b2d19aee4b1995f0d31bda1c180722375d3a75",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T02:46:23.301Z"
+      "persisted_at": "2026-12-11T18:00:36.089Z"
     },
     "candidate_directive-deps-dev-bump-hono-4574": {
       "item_id": "candidate_directive-deps-dev-bump-hono-4574",
@@ -113451,9 +113451,9 @@
       "title": "Research & Knowledge Intelligence: hf-taichuai-zdtaichu5.0-9b-learnings Core Invariants",
       "repository": "hf-taichuai-zdtaichu5.0-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a0182aaa9f94f59f302113cfc99d8cab53687aae3c2dfc32286fdad7d8601c0",
+      "content_hash": "652e42cd913a3b428d77c29ff795092fac4988b1f89a13dfb4580b0c6fb15e5f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T02:46:42.075Z"
+      "persisted_at": "2026-12-11T18:01:33.344Z"
     },
     "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva": {
       "item_id": "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva",
@@ -217544,13 +217544,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "2cd0d7bd",
-      "content_hash": "794cea35a7a79ffd379fa13eec42d80f8a99a340d1751b273e1d877ea9f6db52",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "content_hash": "34f81a3d601d752074b8b2ef74aacebecedd1e9afbf82e130d7f0ac8b1508a50",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -217768,7 +217768,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T15:14:21.609Z",
+      "verified_at": "2026-12-11T18:00:47.058Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220341,8 +220341,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "b0bd19ca",
-      "content_hash": "3a3e3b239f7cf4b42bd67740dec5db7ecba2a237161efd18bb5f9402118c9830",
+      "source_version": "3925fbbb",
+      "content_hash": "2d97ed386d06bd44d0649de773f2753b5b7de97e77ce595c3ad39c01a6338e41",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -220460,6 +220460,11 @@
           "number": 13379,
           "title": "allow bounded merges during concurrent index validation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13536,
+          "title": "shrink more slow fixtures and split long property tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220467,7 +220472,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T03:00:34.118Z",
+      "verified_at": "2026-12-11T18:00:50.765Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220521,10 +220526,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "b0bd19ca",
-      "content_hash": "3c91eb6aefbb71c8fc22007c5333d70a922e5f47f526435561c8c7f6844f9da4",
+      "source_version": "3925fbbb",
+      "content_hash": "2b50798ed69f2e5e9c27539077d2ae426bbda9baeae0be0e25c19215518676a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T03:00:35.296Z"
+      "persisted_at": "2026-12-11T18:00:52.181Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -254188,8 +254193,8 @@
       "slug": "kuddev-pebrel",
       "platform": "github",
       "source_url": "https://github.com/Kuddev/pebrel",
-      "source_version": "c08d85ed",
-      "content_hash": "8d7a26738ca3ef595d320e5672e81ff9f04bd9535fb25b53d468feb72fcb906f",
+      "source_version": "45ba1323",
+      "content_hash": "79112295fa7ea23c26cf3e12ec9a987627caeb9fc2da92da8abb615ac779c74c",
       "dossier_path": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "promoted_rules": [
@@ -254257,6 +254262,11 @@
           "number": 13138,
           "title": "exercise DirectWrite in the Windows font regression",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13535,
+          "title": "address review findings and prevent duplicate dashboard error",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254264,7 +254274,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T05:56:10.253Z",
+      "verified_at": "2026-12-11T18:00:38.142Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254304,10 +254314,10 @@
       "relative_path": "08_VERIFICATION/kuddev-pebrel-verification-protocol-empirical-defect-shield-for-kuddev-pebrel.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kuddev/pebrel",
       "repository": "Kuddev/pebrel",
-      "source_version": "c08d85ed",
-      "content_hash": "35f38480089afa7eb94384455f9bed146124999ae6bc2162d1609477aa3ea625",
+      "source_version": "45ba1323",
+      "content_hash": "969193a8a115ba783d52370b2d695facefda67a7e047f7fd9d199291a7b350ef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T05:56:11.543Z"
+      "persisted_at": "2026-12-11T18:00:39.807Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -254329,9 +254339,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kuddev-pebrel-learnings",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3ba24fd5a2f2efa3adf0f621f22fa5b66ae07a5997788b9178205526d3dad7d",
+      "content_hash": "f0a432e4572c6f721e840afccfdda79381e119b9bbb38b382582e0e244bf5370",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T05:56:30.010Z"
+      "persisted_at": "2026-12-11T18:01:32.519Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le",
@@ -258884,10 +258894,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "b0bd19ca",
-      "content_hash": "b6b8e0e3bbf205450bfb4d472a157bc892d32641e434c5f322f4cc2a2e08a3dc",
+      "source_version": "3925fbbb",
+      "content_hash": "2366106e39b597a825d6fcd8611f945eaad81b49d7e47c4b97bf033cfb1eaee6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T03:00:35.039Z"
+      "persisted_at": "2026-12-11T18:00:51.885Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i",
@@ -269244,9 +269254,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e3d2d21fc2a0487730b6138aa497342e73a29573a51f2715a1d2c476e0bb6ce",
+      "content_hash": "12ef179c1408e96e787812062eceb30675ba3ae32ce0f7110d4c1536e7ffe11d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T06:18:17.064Z"
+      "persisted_at": "2026-12-11T18:02:15.143Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -300006,7 +300016,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
       "source_version": "hf-taichuai-zdtaichu5.0-9b",
-      "content_hash": "1a5373847a1061cd42d6ee05300252ab8bf07aa42781e97c71c0e300a3465e42",
+      "content_hash": "0070826463dd223f404a195790513e2be85e56debc0e91e41f5879f8f3111f71",
       "dossier_path": "07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md",
       "promoted_rules": [
@@ -300031,7 +300041,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T02:46:22.475Z",
+      "verified_at": "2026-12-11T18:00:35.351Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -476159,6 +476169,94 @@
       "content_hash": "eab4acf7743c43f2f889d04d854661e1275401d0e0f94e3e747b8cd08d43972e",
       "domain_letter": "G",
       "persisted_at": "2026-12-11T17:49:30.784Z"
+    },
+    "rule-13535": {
+      "learning_id": "rule-13535",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13535,
+      "title": "address review findings and prevent duplicate dashboard error",
+      "source_url": "https://github.com/Kuddev/pebrel",
+      "source_version": "45ba1323",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T18:00:38.142Z"
+    },
+    "candidate_directive-address-review-findings-and-prevent-duplicate-dashboard-error": {
+      "item_id": "candidate_directive-address-review-findings-and-prevent-duplicate-dashboard-error",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KJF8-address-review-findings-and-prevent-duplicate-dashboard-error.md",
+      "title": "address review findings and prevent duplicate dashboard error",
+      "repository": "Kuddev/pebrel",
+      "source_version": "45ba1323",
+      "content_hash": "62fbdf95052f3b2b752ae7e550e045132a3a6dd7e8a6a32690c0186012d31450",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-11T18:00:39.007Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-kuddev-pebrel-core-invariants": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-kuddev-pebrel-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kuddev-pebrel-deployment-operations-intelligence-kuddev-pebrel-core-invariants.md",
+      "title": "Deployment & Operations Intelligence: Kuddev/pebrel Core Invariants",
+      "repository": "Kuddev/pebrel",
+      "source_version": "45ba1323",
+      "content_hash": "745e87f1997e8ef2a431d55f7dfd2600e062351e8b4ba408e5dd3aa642790165",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-11T18:00:39.482Z"
+    },
+    "rule-13536": {
+      "learning_id": "rule-13536",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13536,
+      "title": "shrink more slow fixtures and split long property tests",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "3925fbbb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T18:00:50.765Z"
+    },
+    "candidate_directive-shrink-more-slow-fixtures-and-split-long-property-tests": {
+      "item_id": "candidate_directive-shrink-more-slow-fixtures-and-split-long-property-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KT32-shrink-more-slow-fixtures-and-split-long-property-tests.md",
+      "title": "shrink more slow fixtures and split long property tests",
+      "repository": "paradedb/paradedb",
+      "source_version": "3925fbbb",
+      "content_hash": "f36ddf3e7f89fc2999ac2b383a0604844e72aa2398c72159492620fc49d97b8b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T18:00:51.525Z"
+    },
+    "candidate_directive-backup-address-review-findings-and-prevent-duplicate-dashboard-error": {
+      "item_id": "candidate_directive-backup-address-review-findings-and-prevent-duplicate-dashboard-error",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LO2O-backup-address-review-findings-and-prevent-duplicate-dashboard-error.md",
+      "title": "backup): address review findings and prevent duplicate dashboard error",
+      "repository": "kuddev-pebrel-learnings",
+      "source_version": "HEAD",
+      "content_hash": "80f64791b3633bd4b1bc38bca4499768695a7efb5e1e647b00842185dd3e3480",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-11T18:01:31.696Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-kuddev-pebrel-learnings-core-invariants": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-kuddev-pebrel-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kuddev-pebrel-learnings-deployment-operations-intelligence-kuddev-pebrel-learnin.md",
+      "title": "Deployment & Operations Intelligence: kuddev-pebrel-learnings Core Invariants",
+      "repository": "kuddev-pebrel-learnings",
+      "source_version": "HEAD",
+      "content_hash": "83c865efc76e4bea9bcdbcadb5b6a2bc15163b9e43295cbfc04b499cf8cf21f3",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-11T18:01:32.125Z"
     }
   },
   "ai-builder-brain": {

@@ -18140,3 +18140,9 @@
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T17:38:24.279Z` | `tailscale-tailscale` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-0435AC3B` [Domain K] | Yes (`aa5807cc...`) |
 | `CYCLE-20261211-5S21` | `2026-12-11T17:49:10.345Z` | `orcarouter/OrcaSAQ-2-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md` | Yes (`118cd621...`) |
 | `CYCLE-20261211-641B` | `2026-12-11T17:49:25.871Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13534` | Yes (`49dc53f8...`) |
+| `CYCLE-20261211-KGVP` | `2026-12-11T18:00:35.701Z` | `TaichuAI/ZDTaichu5.0-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md` | Yes (`00708264...`) |
+| `CYCLE-20261211-KJ44` | `2026-12-11T18:00:38.596Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13535` | Yes (`79112295...`) |
+| `CYCLE-20261211-KQ07` | `2026-12-11T18:00:47.527Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md` | Yes (`34f81a3d...`) |
+| `CYCLE-20261211-KSSF` | `2026-12-11T18:00:51.135Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13536` | Yes (`2d97ed38...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T18:01:29.221Z` | `kuddev-pebrel` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-5EA58618` [Domain L] | Yes (`1eac419e...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T18:02:14.485Z` | `aleo-labs-protocol-snarkos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-006951FC` [Domain D] | Yes (`c4eb4a45...`) |

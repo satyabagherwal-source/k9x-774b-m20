@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-11T17:38:24.275Z",
+  "updated_at": "2026-12-11T18:02:14.481Z",
   "statistics": {
-    "total_nodes": 894,
-    "total_edges": 327,
+    "total_nodes": 896,
+    "total_edges": 328,
     "domain_distribution": {
-      "D": 474,
+      "D": 475,
       "M": 1,
       "H": 210,
       "J": 27,
       "K": 75,
-      "L": 19,
+      "L": 20,
       "G": 1,
       "F": 54,
       "B": 9,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 317,
+      "CONSTRAINED_BY_ARCHITECTURE": 318,
       "VERIFIED_BY_TEST": 6,
       "STYLED_BY_DESIGN": 4
     }
@@ -19941,6 +19941,51 @@
       ],
       "created_at": "2026-12-11T17:38:24.275Z",
       "updated_at": "2026-12-11T17:38:24.275Z"
+    },
+    "DOM-L-5EA58618": {
+      "id": "DOM-L-5EA58618",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "backup): address review findings and prevent duplicate dashboard error",
+      "summary": "Prevents defects observed in production commit `0c1d5a03`: backup): address review findings and prevent duplicate dashboard error. Unvalidat -> When implementing operations in `pebrel_app/src/gpui_shell/settings_pane/backup/operations.rs`, engineers MUST enforce rigorous boundary val",
+      "confidence": 0.9,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://kuddev-pebrel/kuddev-pebrel-learnings.md",
+        "source_version": "45ba1323",
+        "observed_at": "2026-12-11T18:00:36.867Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kuddev-pebrel)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-11T18:01:29.215Z",
+      "updated_at": "2026-12-11T18:01:29.215Z"
+    },
+    "DOM-D-006951FC": {
+      "id": "DOM-D-006951FC",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): aleo-labs-protocol/snarkOS",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  \n> **Source**: github ([https://github.com -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  \n> **Source**: github ([https://github.com",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://aleo-labs-protocol-snarkos/aleo-labs-protocol-snarkos-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T18:01:33.681Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aleo-labs-protocol-snarkos)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-11T18:02:14.481Z",
+      "updated_at": "2026-12-11T18:02:14.481Z"
     }
   },
   "edges": [
@@ -23213,6 +23258,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-K-0435AC3B [K] with Domain G",
       "created_at": "2026-12-11T17:38:24.275Z"
+    },
+    {
+      "id": "EDGE-6D666CC035FC",
+      "sourceId": "DOM-L-5EA58618",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-5EA58618 [L] with Domain G",
+      "created_at": "2026-12-11T18:01:29.216Z"
     }
   ]
 }

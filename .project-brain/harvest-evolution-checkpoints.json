@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T17:49:34.216Z",
+  "last_updated": "2026-12-11T18:02:15.543Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-11T17:49:31.528Z",
@@ -148,9 +148,9 @@
       "staged_for_review": 0
     },
     "aleo-labs-protocol-snarkos-learnings.md": {
-      "processed_at": "2026-12-11T06:18:15.970Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-11T18:02:14.485Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "google-tcmalloc-learnings.md": {
       "processed_at": "2026-12-10T09:07:26.347Z",
@@ -488,9 +488,9 @@
       "staged_for_review": 1
     },
     "kuddev-pebrel-learnings.md": {
-      "processed_at": "2026-12-11T05:56:25.254Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-11T18:01:29.221Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "moby-buildkit-learnings.md": {
       "processed_at": "2026-12-08T23:29:36.502Z",
@@ -1978,7 +1978,7 @@
       "staged_for_review": 1
     },
     "hf-taichuai-zdtaichu5.0-9b-learnings.md": {
-      "processed_at": "2026-12-10T02:46:41.574Z",
+      "processed_at": "2026-12-11T18:01:32.840Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4728,7 +4728,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9828,
-  "total_canonical_promoted": 886,
+  "total_dossiers_evaluated": 9831,
+  "total_canonical_promoted": 888,
   "total_staged_for_review": 7305
 }

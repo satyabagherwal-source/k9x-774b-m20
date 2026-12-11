@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T17:37:48.876Z",
+  "updated_at": "2026-12-11T18:01:30.779Z",
   "stats": {
-    "total_discovered": 17117,
-    "approved_pending_harvest": 16264,
+    "total_discovered": 17118,
+    "approved_pending_harvest": 16265,
     "harvested_count": 0,
     "rejected_count": 853,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16237,
+      "COMMUNITY_AND_EXPERT": 16238,
       "OFFICIAL_DOCUMENTATION": 510,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -370633,6 +370633,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
         "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-6769FE8AFD2E": {
+      "id": "SRC-6769FE8AFD2E",
+      "url": "https://github.com/user-attachments/assets/f98a45de-f2ea-4abd-a7d1-68b71f5c633c",
+      "title": "https://github.com/user-attachments/assets/f98a45de-f2ea-4abd-a7d1-68b71f5c633c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T18:01:30.779Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
+        "fileName": "kuddev-pebrel-learnings.md"
       }
     }
   }

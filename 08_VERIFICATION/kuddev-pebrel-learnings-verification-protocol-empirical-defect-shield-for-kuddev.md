@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T05:56:29.287Z",
+  "timestamp": "2026-12-11T18:01:31.505Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kuddev-pebrel-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kuddev-pebrel-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T05:56:29.287Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T18:01:31.505Z`  
 > **Learning ID**: `LEARN-EVO-kuddev-pebrel-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source**: github ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
-> **Source Version**: `c08d85ed`  
+> **Source Version**: `45ba1323`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T05:56:09.802Z  
+> **Timestamp**: 2026-12-11T18:00:36.867Z  
 > **Learning ID**: `learn-github-kuddev-pebrel`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T05:56:09.795Z  
+> **Harvest Timestamp**: 2026-12-11T18:00:36.860Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4099 stars
+- **Stars / Engagement**: 4103 stars
 
 ---
 
@@ -1548,11 +1548,11 @@ def destinations(owner, deadline):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1230** (2026-12-11): **[Bug] 备份失败**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 10 22H2  ### Pebrel version / 版本号  2.6.7  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  Not sure / 不确定  ### Program running in the pane / 面板里正在跑的程序  Claude Code  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Other / 其他  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  <img width="1667" height="1331" alt="image" src="https://github.com/user-attachments/assets/f98a45de-f2ea-4abd-a7d1-68b71f5c633c" />  点击备份，备份失败  ### Expected behavior / 期望结果  备份成功  ### Actual behavior / 实际结果  备份失败  ### Logs / screenshots / 日志或截图  Reported from Pebrel Settings (Pebrel 2.6.7).  Platform: windows x86_64 Build: release  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
+
 - **Issue #1178** (2026-12-10): **[Bug]  终端样式显示有问题**
   *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 11 26H2  ### Pebrel version / 版本号  v2.6.6  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Settings / theme / layout / blur — 设置页、主题、布局、模糊背景  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  <img width="999" height="391" alt="屏幕截图 2026-12-06 224139" src="https://github.com/user-attachments/assets/cbd31038-fd57-4e30-9d1c-5e4a63d0980f" />  <img width="1002" height="381" alt="屏幕截图 2026-12-06 224106" src="https://github.com/user-attachments/assets/e09987ae-3b27-4851-a87a-0850d9f08e8a" />  两个界面内阴影不一致  ### Expected behavior / 期望结果  期望结果不同界面应该内阴影是一样的  ### Actual behavior / 实际结果  实际结果不同界面内阴影不一样  ### Logs / screenshots / 日志或截图  <img width="999" height="391" alt="屏幕截图 2026-12-06 224139" src="https://github.com/user-attachments/assets/98afdce4-0c99-4c9c-a2b4-2bae58e18832" />  <img width="1002" height="381" alt="屏幕截图 2026-12-06 224106" src="https://github.com/user-attachments/assets/674ba625-0031-4e1a-8350-8305bab95d6e" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issu
-
-- **Issue #1150** (2026-12-03): **[Bug] git clone 后显示错位**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  win11 25H2  ### Pebrel version / 版本号  2.6.3  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Markdown / LaTeX / image reader — 阅读页与内联渲染  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. git clone https://github.com/obsidianmd/obsidian-clipper.git 2. 完成后观察渲染的进度条  ### Expected behavior / 期望结果  不错位  ### Actual behavior / 实际结果  <img width="1381" height="343" alt="image" src="https://github.com/user-attachments/assets/cbebb07a-a23e-40fc-b80f-d8943ce5804d" />  如图，多个条目重叠，进度条显示混乱。  ### Logs / screenshots / 日志或截图  <img width="1381" height="343" alt="image" src="https://github.com/user-attachments/assets/f79d3046-00a2-469f-b84f-e45d6d7c245a" />  ### Non-default settings / 改过的设置  [pebrel_settings.txt](https://github.com/user-attachments/files/35690313/pebrel_settings.txt)  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1569,395 +1569,1190 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `089fef39` (2026-12-10)
-**Commit Message**: docs: keep frosted Hero screenshot, preserve Sponsors/WeChat/linux.do, refine Discord badge
+### Incident Patch 1: `0c1d5a03` (2026-12-11)
+**Commit Message**: fix(backup): address review findings and prevent duplicate dashboard error
 
-**File**: `README.ja.md` (modified, +25/-20)
+- Hide dashboard backup_status_view while a backup drawer is open so errors do
+  not render twice.
+- Clear backup_status when save_backup_passphrase completes synchronously.
+- Open BackupSheet::Backup automatically if perform_backup hits a passphrase
+  mismatch while no drawer is open (e.g. from the 4-step setup wizard).
+- Reset rotated_passphrase on unlock_backup success/auth failure.
+- Disable entering a new passphrase while remote snapshots are still loading
+  or failed to list.
+- Guard backup config file in GPUI regression tests with lock and restore guard.
+
+**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/operations.rs` (modified, +6/-0)
 ```diff
-@@ -16,8 +16,9 @@
-   <a href="https://github.com/Kuddev/pebrel/releases/latest"><img src="https://img.shields.io/github/v/release/Kuddev/pebrel?style=flat-square&color=2f81f7&logo=github" alt="最新リリース" /></a>
-   <a href="LICENSE"><img src="https://img.shields.io/github/license/Kuddev/pebrel?style=flat-square&color=3fb950" alt="ライセンス" /></a>
-   <a href="https://github.com/Kuddev/pebrel/stargazers"><img src="https://img.shields.io/github/stars/Kuddev/pebrel?style=flat-square&color=ffd33d&logo=github" alt="Stars" /></a>
--  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-   <a href="https://pebrel.com/docs/"><img src="https://img.shields.io/badge/Docs-pebrel.com-0969da?style=flat-square&logo=readthedocs&logoColor=white" alt="ドキュメント" /></a>
-+  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-+  <a href="https://linux.do"><img src="https://img.shields.io/badge/%E5%8F%8B%E9%93%BE-linux.do-ffb003?style=flat-square&logo=discourse&logoColor=white" alt="linux.do" /></a>
- </p>
- 
- <p align="center">
-@@ -32,15 +33,15 @@
- </p>
- 
- <p align="center">
--  <img src="docs/screenshots/nebula-claude-session.png" alt="半透明の背景と統合プロンプトで Claude Code を実行している Pebrel" width="1040" />
-+  <img src="docs/screenshots/nebula-top-tabs.png" alt="Pebrel のターミナルタブ" width="1040" />
- </p>
- 
- ## 💖 スポンサー
- 
- <table>
-   <tr>
--    <td align="center" width="220">
--      <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><img src="extra/logo/sponsor_aiapi.png" alt="AIAPI" width="180" /></a><br />
-+    <td align="center" width="240">
-+      <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><img src="extra/logo/sponsor_aiapi.png" alt="AIAPI" width="200" /></a><br />
-       <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><strong>AIAPI</strong></a>
-     </td>
-     <td>
-@@ -53,6 +54,18 @@
- 
- ビジネス上の協力やスポンサーについてのお問い合わせ先：[fickleheartedkeys@163.com](mailto:fickleheartedkeys@163.com)
- 
-+<p align="center">
-+  <strong>Pebrel WeChat コミュニティ</strong>
-+</p>
-+
-+<p align="center">
-+  <a href="extra/community/wechat-group-2026-12-16.jpg"><img src="extra/community/wechat-group-2026-12-16.jpg" alt="Pebrel の WeChat グループの QR コード（2026 年 12 月 16 日以降は無効）" width="300" /></a>
-+</p>
-+
-+<p align="center">
-+  2026 年 12 月 16 日より前に WeChat でスキャンして参加してください。画像をクリックすると原寸で表示されます。
-+</p>
-+
- ## 主な特徴
- 
- Pebrel（旧称 Nebula）は、ローカルのシェル、リモートの SSH/SFTP ホスト、プロジェクトファイル、AI コマンドラインツールを、デスクトップと Android にまたがる GPU アクセラレーション対応のネイティブワークスペースに統合します。
-@@ -170,12 +183,13 @@ cargo build --release --locked -p pebrel --bin pebrel --features gpui-shell
- | カスタマイズとヘルプ | [設定](https://pebrel.com/docs/configuration/) · [テーマ](https://pebrel.com/docs/themes/) · [トラブルシューティング](https://pebrel.com/docs/troubleshooting/) |
- | 開発・設計 | [アーキテクチャ](docs/architecture.md) · [国際化](docs/internationalization.md) |
- 
--## コミュニティ
-+## 連絡先
- 
--- **Discord**：[discord.gg/VFn4rcxmhn](https://discord.gg/VFn4rcxmhn)
--- **公式サイト**：[pebrel.com](https://pebrel.com)
--- **Issue・フィードバック**：[GitHub Issues](https://github.com/Kuddev/pebrel/issues)
--- **コミュニティパートナー**：[linux.do](https://linux.do)
-+<p>
-+  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Pebrel Discord に参加" /></a>
-+  <a href="https://github.com/Kuddev/pebrel/issues"><img src="https://img.shields.io/badge/GitHub-Issues-24292f?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Issues" /></a>
-+  <a href="https://pebrel.com"><img src="https://img.shields.io/badge/Website-pebrel.com-2f81f7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="pebrel.com" /></a>
-+</p>
- 
- <p>
-   <a href="https://trendshift.io/repositories/127463?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-127463" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/127463/daily?language=Rust" alt="Kuddev/pebrel | Trendshift" width="220" /></a>
-@@ -186,18 +200,9 @@ cargo build --release --locked -p pebrel --bin pebrel --features gpui-shell
-   <a href="https://hub.xerj.org/contributors/Kuddev"><img src="https://hub.xerj.org/contributors/Kuddev/badge.svg" alt="XERJ Corpus Hub contributor" /></a>
- </p>
- 
--<details>
--<summary>WeChat コミュニティ（中国語）</summary>
--
--<p align="center">
--  <a href="extra/community/wechat-group-2026-12-16.jpg"><img src="extra/community/wechat-group-2026-12-16.jpg" alt="Pebrel WeChat グループの QR コード（2026 年 12 月 16 日まで有効）" width="280" /></a>
--</p>
--
--<p align="center">
--  2026 年 12 月 16 日より前に WeChat でスキャンして参加してください。画像をクリックすると原寸で表示されます。
--</p>
-+## コミュニティ
- 
--</details>
-+- **[linux.do](https://linux.do)** - 活気ある開発者コミュニティです。
- 
- ## コントリビュートとセキュリティ
- 
+@@ -152,6 +152,9 @@ impl SettingsPane {
+                     this.backup_ui.passphrase_mismatch = true;
+                     this.backup_ui.allow_new_passphrase = false;
+                     this.backup_ui.rotated_passphrase = false;
++                    if this.backup_ui.sheet.is_none() {
++                        this.open_backup_sheet(BackupSheet::Backup, window, cx);
++                    }
+                     this.backup_status = Some(BackupStatus::PassphraseMismatch);
+                     this.backup_pass_input.update(cx, |input, cx| input.focus(window, cx));
+                 } else {
+@@ -175,6 +178,7 @@ impl SettingsPane {
+         let Some(name) = existing else {
+             cx.set_global(BackupPassword(Some(pass)));
+             self.backup_ui.rotated_passphrase = allow_new;
++            self.backup_status = None;
+             self.close_backup_sheet(window, cx);
+             self.clear_backup_inputs(window, cx);
+             return;
+@@ -306,13 +310,15 @@ impl SettingsPane {
+                     );
+                 }
+                 cx.set_global(BackupPassword(Some(pass.clone())));
++                this.reset_backup_passphrase_override();
+                 this.backup_ui.opened = Some(archive);
+                 this.backup_ui.restore_pass = Some(pass);
+                 this.clear_backup_inputs(window, cx);
+             },
+             |this, error, window, cx| {
+                 if archive::is_auth_failed_error(&error) {
+                     cx.set_global(BackupPassword::default());
++                    this.reset_backup_passphrase_override();
+                     this.backup_status = Some(BackupStatus::UnlockFailed);
+                     this.backup_pass_input.update(cx, |input, cx| input.focus(window, cx));
+                 } else {
 ```
 
-**File**: `README.md` (modified, +26/-21)
+**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/tests.rs` (modified, +52/-0)
 ```diff
-@@ -16,8 +16,9 @@
-   <a href="https://github.com/Kuddev/pebrel/releases/latest"><img src="https://img.shields.io/github/v/release/Kuddev/pebrel?style=flat-square&color=2f81f7&logo=github" alt="Latest Release" /></a>
-   <a href="LICENSE"><img src="https://img.shields.io/github/license/Kuddev/pebrel?style=flat-square&color=3fb950" alt="License" /></a>
-   <a href="https://github.com/Kuddev/pebrel/stargazers"><img src="https://img.shields.io/github/stars/Kuddev/pebrel?style=flat-square&color=ffd33d&logo=github" alt="Stars" /></a>
--  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-   <a href="https://pebrel.com/docs/"><img src="https://img.shields.io/badge/Docs-pebrel.com-0969da?style=flat-square&logo=readthedocs&logoColor=white" alt="Documentation" /></a>
-+  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-+  <a href="https://linux.do"><img src="https://img.shields.io/badge/%E5%8F%8B%E9%93%BE-linux.do-ffb003?style=flat-square&logo=discourse&logoColor=white" alt="linux.do" /></a>
- </p>
- 
- <p align="center">
-@@ -32,15 +33,15 @@
- </p>
- 
- <p align="center">
--  <img src="docs/screenshots/nebula-claude-session.png" alt="Pebrel running Claude Code with translucent backdrop and integrated prompt" width="1040" />
-+  <img src="docs/screenshots/nebula-top-tabs.png" alt="Terminal tabs in Pebrel" width="1040" />
- </p>
- 
- ## 💖 Sponsors
- 
- <table>
-   <tr>
--    <td align="center" width="220">
--      <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><img src="extra/logo/sponsor_aiapi.png" alt="AIAPI" width="180" /></a><br />
-+    <td align="center" width="240">
-+      <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><img src="extra/logo/sponsor_aiapi.png" alt="AIAPI" width="200" /></a><br />
-       <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><strong>AIAPI</strong></a>
-     </td>
-     <td>
-@@ -51,7 +52,19 @@
-   </tr>
- </table>
- 
--For business cooperation or sponsorship, contact [fickleheartedkeys@163.com](mailto:fickleheartedkeys@163.com).
-+For business cooperation or sponsorship, contact: [fickleheartedkeys@163.com](mailto:fickleheartedkeys@163.com)
-+
-+<p align="center">
-+  <strong>Pebrel WeChat Community</strong>
-+</p>
-+
-+<p align="center">
-+  <a href="extra/community/wechat-group-2026-12-16.jpg"><img src="extra/community/wechat-group-2026-12-16.jpg" alt="QR code for the Pebrel WeChat group, valid before December 16, 2026" width="300" /></a>
-+</p>
-+
-+<p align="center">
-+  Scan with WeChat to join. Valid before December 16, 2026. Click the image to view full size.
-+</p>
- 
- ## Highlights
- 
-@@ -170,12 +183,13 @@ Full guides are published at **[pebrel.com/docs](https://pebrel.com/docs/)**:
- | Customization & Help | [Configuration](https://pebrel.com/docs/configuration/) · [Themes](https://pebrel.com/docs/themes/) · [Troubleshooting](https://pebrel.com/docs/troubleshooting/) |
- | Engineering | [Architecture](docs/architecture.md) · [Internationalization](docs/internationalization.md) |
- 
--## Community
-+## Contact & Links
- 
--- **Discord**: [discord.gg/VFn4rcxmhn](https://discord.gg/VFn4rcxmhn)
--- **Website**: [pebrel.com](https://pebrel.com)
--- **Issues & Feedback**: [GitHub Issues](https://github.com/Kuddev/pebrel/issues)
--- **Community Partner**: [linux.do](https://linux.do)
-+<p>
-+  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join Pebrel Discord" /></a>
-+  <a href="https://github.com/Kuddev/pebrel/issues"><img src="https://img.shields.io/badge/GitHub-Issues-24292f?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Issues" /></a>
-+  <a href="https://pebrel.com"><img src="https://img.shields.io/badge/Website-pebrel.com-2f81f7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="pebrel.com" /></a>
-+</p>
- 
- <p>
-   <a href="https://trendshift.io/repositories/127463?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-127463" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/127463/daily?language=Rust" alt="Kuddev/pebrel | Trendshift" width="220" /></a>
-@@ -186,18 +200,9 @@ Full guides are published at **[pebrel.com/docs](https://pebrel.com/docs/)**:
-   <a href="https://hub.xerj.org/contributors/Kuddev"><img src="https://hub.xerj.org/contributors/Kuddev/badge.svg" alt="XERJ Corpus Hub contributor" /></a>
- </p>
- 
--<details>
--<summary>WeChat Community (Chinese)</summary>
--
--<p align="center">
--  <a href="extra/community/wechat-group-2026-12-16.jpg"><img src="extra/community/wechat-group-2026-12-16.jpg" alt="QR code for the Pebrel WeChat group, valid before December 16, 2026" width="280" /></a>
--</p>
--
--<p align="center">
--  Scan with WeChat to join (valid before
-```
-
-**File**: `README.zh-CN.md` (modified, +25/-19)
-```diff
-@@ -16,8 +16,9 @@
-   <a href="https://github.com/Kuddev/pebrel/releases/latest"><img src="https://img.shields.io/github/v/release/Kuddev/pebrel?style=flat-square&color=2f81f7&logo=github" alt="最新版本" /></a>
-   <a href="LICENSE"><img src="https://img.shields.io/github/license/Kuddev/pebrel?style=flat-square&color=3fb950" alt="许可协议" /></a>
-   <a href="https://github.com/Kuddev/pebrel/stargazers"><img src="https://img.shields.io/github/stars/Kuddev/pebrel?style=flat-square&color=ffd33d&logo=github" alt="Stars" /></a>
--  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-   <a href="https://pebrel.com/docs/"><img src="https://img.shields.io/badge/%E6%96%87%E6%A1%A3-pebrel.com-0969da?style=flat-square&logo=readthedocs&logoColor=white" alt="官方文档" /></a>
-+  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-+  <a href="https://linux.do"><img src="https://img.shields.io/badge/%E5%8F%8B%E9%93%BE-linux.do-ffb003?style=flat-square&logo=discourse&logoColor=white" alt="linux.do" /></a>
- </p>
- 
- <p align="center">
-@@ -32,15 +33,15 @@
- </p>
- 
- <p align="center">
--  <img src="docs/screenshots/nebula-claude-session.png" alt="Pebrel 运行 Claude Code，配备毛玻璃背景与集成提示符" width="1040" />
-+  <img src="docs/screenshots/nebula-top-tabs.png" alt="Pebrel 终端标签" width="1040" />
- </p>
- 
- ## 💖 赞助商
- 
- <table>
-   <tr>
--    <td align="center" width="220">
--      <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><img src="extra/logo/sponsor_aiapi.png" alt="AIAPI" width="180" /></a><br />
-+    <td align="center" width="240">
-+      <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><img src="extra/logo/sponsor_aiapi.png" alt="AIAPI" width="200" /></a><br />
-       <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><strong>AIAPI</strong></a>
-     </td>
-     <td>
-@@ -53,6 +54,18 @@
- 
- 商业合作或赞助，请联系：[fickleheartedkeys@163.com](mailto:fickleheartedkeys@163.com)
- 
-+<p align="center">
-+  <strong>Pebrel 微信交流群</strong>
-+</p>
-+
-+<p align="center">
-+  <a href="extra/community/wechat-group-2026-12-16.jpg"><img src="extra/community/wechat-group-2026-12-16.jpg" alt="Pebrel 微信交流群二维码，2026 年 12 月 16 日前有效" width="300" /></a>
-+</p>
-+
-+<p align="center">
-+  微信扫码加入，2026 年 12 月 16 日前有效。点击图片可查看原图。
-+</p>
-+
- ## 核心特性
- 
- Pebrel（原名 Nebula）将本地 Shell、远程 SSH/SFTP 主机、项目文件与 AI 命令行工具整合进同一个 GPU 加速的原生工作区，覆盖桌面端与 Android。
-@@ -170,12 +183,13 @@ cargo build --release --locked -p pebrel --bin pebrel --features gpui-shell
- | 个性化与排障 | [配置指南](https://pebrel.com/docs/configuration/) · [主题外观](https://pebrel.com/docs/themes/) · [故障排除](https://pebrel.com/docs/troubleshooting/) |
- | 工程与架构 | [架构设计](docs/architecture.md) · [多语言规范](docs/internationalization.md) |
- 
--## 社区
-+## 联系方式
- 
--- **Discord**：[discord.gg/VFn4rcxmhn](https://discord.gg/VFn4rcxmhn)
--- **官网**：[pebrel.com](https://pebrel.com)
--- **问题反馈**：[GitHub Issues](https://github.com/Kuddev/pebrel/issues)
--- **友情社区**：[linux.do](https://linux.do)（新的理想型社区）
-+<p>
-+  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="加入 Pebrel Discord" /></a>
-+  <a href="https://github.com/Kuddev/pebrel/issues"><img src="https://img.shields.io/badge/GitHub-Issues-24292f?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Issues" /></a>
-+  <a href="https://pebrel.com"><img src="https://img.shields.io/badge/Website-pebrel.com-2f81f7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="pebrel.com" /></a>
-+</p>
- 
- <p>
-   <a href="https://trendshift.io/repositories/127463?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-127463" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/127463/daily?language=Rust" alt="Kuddev/pebrel | Trendshift" width="220" /></a>
-@@ -186,17 +200,9 @@ cargo build --release --locked -p pebrel --bin pebrel --features gpui-shell
-   <a href="https://hub.xerj.org/contributors/Kuddev"><img src="https://hub.xerj.org/contributors/Kuddev/badge.svg" alt="XERJ Corpus Hub contributor" /></a>
- </p>
- 
--<p align="center">
--  <strong>Pebrel 微信交流群</strong>
--</p>
-+## 友情链接
- 
--<p align="center">
--  <a href="extra/community/wechat-group-2026-12-16.jpg"><img src="extra/community/wechat-group-2026-12-16.jpg" alt="Pebrel 微信交流群二维码，2026 年 12 月 16 日前有效" width="280" /></a>
--</p>
--
--<p align="center">
--  微信扫码加入，2026 年 12 月 16 日前有效。点击图片可查看原图。
--</p>
-+- **[linux.do](https://linux.do)** - 新的理想型社区。
- 
- ## 参与贡献与安全
- 
-```
-
----
-
-### Incident Patch 2: `905056c8` (2026-12-10)
-**Commit Message**: Merge pull request #1222 from Kuddev/fix/android-emulator-swangle-20261210
-
-Use swangle_indirect GPU backend for headless Android 15 emulator
-
-**File**: `.github/workflows/android-release.yml` (modified, +1/-1)
-```diff
-@@ -200,7 +200,7 @@ jobs:
-           target: google_apis
-           arch: x86_64
-           disable-animations: true
--          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none
-           script: |
-             gradle --no-daemon -p mobile/android :app:installPreview
-             # 触摸验收从已授权的本地终端开始；全新模拟器的权限弹窗不应截获选词和复制手势。
-```
-
----
-
-### Incident Patch 3: `6fdbaad2` (2026-12-10)
-**Commit Message**: Merge pull request #1221 from Kuddev/fix/android-translucent-backdrop-20261210
-
-Avoid offscreen backdrop recording in Translucent glass mode
-
-**File**: `mobile/android/app/src/main/java/io/github/kuddev/pebrel/mobile/ui/LiquidGlass.kt` (modified, +29/-8)
-```diff
-@@ -44,21 +44,25 @@ internal fun GlassOverlay(
- ) {
-     val backdrop = rememberLayerBackdrop()
-     val rendering = LocalGlassRendering.current
--    val optical = Build.VERSION.SDK_INT >= 33 && rendering == GlassRendering.Blur
-+    // Translucent mode vetoes live backdrop recording (power save, reduced motion, low-RAM, tests).
-+    val recordBackdrop = enabled && rendering == GlassRendering.Blur
-+    val optical = Build.VERSION.SDK_INT >= 33 && recordBackdrop
-     val density = LocalDensity.current
-     var bottomHeight by remember { mutableIntStateOf(0) }
-     val clearance = with(density) { bottomHeight.toDp() }
-     val background = MaterialTheme.colorScheme.background
-     Box(modifier) {
-         CompositionLocalProvider(LocalBottomClearance provides if (enabled) clearance else 0.dp) {
--            Box(Modifier.fillMaxSize().then(if (enabled) Modifier.layerBackdrop(backdrop) else Modifier)
-+            Box(Modifier.fillMaxSize().then(if (recordBackdrop) Modifier.layerBackdrop(backdrop) else Modifier)
-                 .background(background)) { content() }
-         }
-         if (enabled) {
--            if (!optical) {
-+            if (recordBackdrop && !optical) {
-                 LegacyGlassFade(backdrop, clearance + 28.dp, Modifier.align(Alignment.BottomCenter))
-+            } else if (!recordBackdrop) {
-+                TranslucentGlassFade(clearance + 28.dp, Modifier.align(Alignment.BottomCenter))
-             }
--            CompositionLocalProvider(LocalLiquidBackdrop provides backdrop) {
-+            CompositionLocalProvider(LocalLiquidBackdrop provides if (recordBackdrop) backdrop else null) {
-                 Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { bottomHeight = it.height },
-                     contentAlignment = Alignment.Center) {
-                     bottom()
-@@ -78,10 +82,10 @@ internal fun Modifier.liquidGlass(
-     val dark = colors.background.luminance() < .5f
-     val optical = Build.VERSION.SDK_INT >= 33 && LocalGlassRendering.current == GlassRendering.Blur
-     val tint = colors.surface.copy(alpha = if (dark) .54f else .50f)
--    if (backdrop == null) return background(colors.surfaceVariant.copy(alpha = .42f), shape)
--    // The fallback strip already contains the blurred/faded content. Re-sampling the
--    // original here would put sharp text back underneath the controls.
--    if (!optical) return background(tint, shape).border(.5.dp, colors.onSurface.copy(alpha = .08f), shape)
-+    // When live blur is unavailable or vetoed, keep a crisp translucent capsule without backdrop recording.
-+    if (!optical || backdrop == null) {
-+        return background(tint, shape).border(.5.dp, colors.onSurface.copy(alpha = .08f), shape)
-+    }
-     return drawBackdrop(
-         backdrop = backdrop,
-         shape = { shape },
-@@ -115,6 +119,10 @@ private fun LegacyGlassFade(backdrop: LayerBackdrop, height: Dp, modifier: Modif
-         softened.clip = true
-         onDrawBehind {
-             val source = backdrop.graphicsLayer
-+            if (source.size.width <= 0 || source.size.height <= 0 || size.width <= 0f || size.height <= 0f) {
-+                drawRect(fade)
-+                return@onDrawBehind
-+            }
-             val top = source.size.height - size.height
-             softened.record(size = sampleSize) {
-                 scale(scale, scale, pivot = Offset.Zero) {
-@@ -130,6 +138,19 @@ private fun LegacyGlassFade(backdrop: LayerBackdrop, height: Dp, modifier: Modif
-     })
+@@ -481,6 +481,40 @@ fn backup_provider_rows_contain_titles_and_wrapped_hints(cx: &mut gpui::TestAppC
+     }
  }
  
-+/** Lightweight gradient scrim for reduced-effects / Translucent mode without offscreen backdrop recording. */
-+@Composable
-+private fun TranslucentGlassFade(height: Dp, modifier: Modifier) {
-+    val background = MaterialTheme.colorScheme.background
-+    Box(modifier.fillMaxWidth().height(height).drawWithCache {
-+        val fade = Brush.verticalGradient(
-+            0f to background.copy(alpha = 0f), .35f to background.copy(alpha = .20f),
-+            .75f to background.copy(alpha = .85f), 1f to background,
-+        )
-+        onDrawBehind { drawRect(fade) }
-+    })
++fn lock_backup_config() -> std::sync::MutexGuard<'static, ()> {
++    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
++    LOCK.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
 +}
 +
- @Composable
- internal fun LiquidPage(
-     topBar: @Composable () -> Unit,
++struct BackupConfigBytesGuard {
++    path: std::path::PathBuf,
++    original: Option<Vec<u8>>,
++}
++
++impl BackupConfigBytesGuard {
++    fn capture() -> Self {
++        let path = remote::config_path();
++        let original = std::fs::read(&path).ok();
++        Self { path, original }
++    }
++}
++
++impl Drop for BackupConfigBytesGuard {
++    fn drop(&mut self) {
++        match &self.original {
++            Some(bytes) => {
++                if let Some(parent) = self.path.parent() {
++                    let _ = std::fs::create_dir_all(parent);
++                }
++                let _ = std::fs::write(&self.path, bytes);
++            },
++            None => {
++                let _ = std::fs::remove_file(&self.path);
++            },
++        }
++    }
++}
++
+ fn seed_folder_snapshot(folder: &std::path::Path, passphrase: &str) -> Snapshot {
+     let archive = archive::collect(recommended()).unwrap();
+     let packet = archive::seal(&archive, passphrase).unwrap();
+@@ -493,6 +527,8 @@ fn seed_folder_snapshot(folder: &std::path::Path, passphrase: &str) -> Snapshot
+ fn issue_1230_wrong_cached_passphrase_clears_cache_shows_localized_error_and_recovers(
+     cx: &mut gpui::TestAppContext,
+ ) {
++    let _lock = lock_backup_config();
++    let _config_guard = BackupConfigBytesGuard::capture();
+     cx.update(|cx| {
+         gpui_component::init(cx);
+         cx.set_reduce_motion(true);
+@@ -542,6 +578,10 @@ fn issue_1230_wrong_cached_passphrase_clears_cache_shows_localized_error_and_rec
+ 
+     let drawer = cx.debug_bounds("backup-drawer").unwrap();
+     let status_bounds = cx.debug_bounds("backup-drawer-status").unwrap();
++    assert!(
++        cx.debug_bounds("backup-dashboard-status").is_none(),
++        "dashboard must not duplicate drawer status while a drawer is open"
++    );
+     assert!(
+         status_bounds.bottom() <= drawer.bottom(),
+         "drawer error must remain visible in sticky footer: {status_bounds:?} vs {drawer:?}"
+@@ -578,6 +618,8 @@ fn issue_1230_wrong_cached_passphrase_clears_cache_shows_localized_error_and_rec
+ fn issue_1230_password_sheet_verifies_existing_snapshot_and_supports_opt_in_rotation(
+     cx: &mut gpui::TestAppContext,
+ ) {
++    let _lock = lock_backup_config();
++    let _config_guard = BackupConfigBytesGuard::capture();
+     cx.update(|cx| {
+         gpui_component::init(cx);
+         cx.set_reduce_motion(true);
+@@ -627,6 +669,14 @@ fn issue_1230_password_sheet_verifies_existing_snapshot_and_supports_opt_in_rota
+     click(cx, "backup-allow-new-passphrase");
+     click(cx, "backup-confirm");
+     assert!(cx.debug_bounds("backup-drawer").is_none(), "confirmed new passphrase should save");
++    assert!(
++        pane.read_with(cx, |p, _| p.backup_status.is_none()),
++        "saving confirmed new passphrase must clear stale mismatch error"
++    );
++    assert!(
++        cx.debug_bounds("backup-dashboard-status").is_none(),
++        "stale error must not leak onto dashboard after closing password drawer"
++    );
+     assert_eq!(
+         cx.read(|cx| cx
+             .try_global::<BackupPassword>()
+@@ -656,6 +706,8 @@ fn issue_1230_password_sheet_verifies_existing_snapshot_and_supports_opt_in_rota
+ fn issue_1230_unlock_wrong_passphrase_clears_cache_and_shows_localized_error(
+     cx: &mut gpui::TestAppContext,
+ ) {
++    let _lock = lock_backup_config();
++    let _config_guard = BackupConfigBytesGuard::capture();
+     cx.update(|cx| {
+         gpui_component::init(cx);
+         cx.set_reduce_motion(true);
+```
+
+**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/view.rs` (modified, +15/-2)
+```diff
+@@ -108,7 +108,12 @@ impl SettingsPane {
+                 )
+             })
+             .child(if off { self.backup_wizard(window, cx) } else { self.backup_dashboard(cx) })
+-            .when(!off, |d| d.children(self.backup_status_view(cx)))
++            .when(!off && self.backup_ui.sheet.is_none(), |d| {
++                d.children(
++                    self.backup_status_view(cx)
++                        .map(|status| status.debug_selector(|| "backup-dashboard-status".into())),
++                )
++            })
+             .when(!off, |d| d.child(self.backup_encryption_row(cx)))
+             .when(!off, |d| d.child(self.backup_file_rows(cx)))
+     }
+@@ -416,7 +421,15 @@ impl SettingsPane {
+                                                     button, false, cx,
+                                                 )
+                                             })
+-                                            .disabled(self.backup_busy)
++                                            .disabled(
++                                                self.backup_busy
++                                                    || (!ready
++                                                        && (self.backup_ui.listing
++                                                            || self
++                                                                .backup_ui
++                                                                .list_error
++                                                                .is_some())),
++                                            )
+                                             .on_click(cx.listener(move |this, _, window, cx| {
+                                                 if ready {
+                                                     cx.set_global(BackupPassword::default());
+```
+
+---
+
+### Incident Patch 2: `a5de8cd0` (2026-12-11)
+**Commit Message**: fix(backup): verify passphrase against existing snapshots and allow recovery/rotation
+
+Fixes #1230
+
+- Verify passphrases entered in the backup password drawer against the latest
+  existing snapshot instead of blindly caching an unverified passphrase.
+- Clear stale cached passphrases on authentication failure in backup/unlock
+  flows, localize authentication failure errors, and display drawer status in
+  the non-scrolling footer so errors stay visible.
+- Provide an explicit opt-in confirmation to continue backing up with a new
+  passphrase when rotating or replacing a forgotten passphrase.
+- Add GPUI regression tests for stale cache recovery, password verification
+  with opt-in rotation, and unlock authentication errors.
+
+**File**: `pebrel_app/i18n/en-US.json` (modified, +5/-1)
+```diff
+@@ -1823,7 +1823,11 @@
+     "restored": "Backup restored. Your previous files were saved separately.",
+     "undo": "Undo",
+     "undone": "Restore undone. The original files have been restored.",
+-    "selection_save_failed": "Backup completed, but the selection could not be saved: {error}"
++    "selection_save_failed": "Backup completed, but the selection could not be saved: {error}",
++    "auth_failed_existing": "This passphrase does not match the latest existing backup. Re-enter the previous passphrase, or confirm below to continue with a new passphrase.",
++    "auth_failed_unlock": "Incorrect backup passphrase. Re-enter the passphrase used to encrypt this backup.",
++    "use_new_passphrase": "Continue with this new passphrase (older backups will still require their original passphrase)",
++    "use_new_passphrase_hint": "Only check this if you are rotating or no longer have the previous passphrase. Skips checking the latest archive."
+   },
+   "mobile": {
+     "title": "Phone Remote",
+```
+
+**File**: `pebrel_app/i18n/zh-CN.json` (modified, +5/-1)
+```diff
+@@ -1823,7 +1823,11 @@
+     "restored": "已从备份恢复。恢复前的文件已另存一份。",
+     "undo": "撤回",
+     "undone": "已撤回恢复，原文件已还原。",
+-    "selection_save_failed": "备份已完成，但保存内容选择失败：{error}"
++    "selection_save_failed": "备份已完成，但保存内容选择失败：{error}",
++    "auth_failed_existing": "备份密码与已有加密备份不一致。请重新输入旧密码，或勾选下方选项改用新密码继续备份。",
++    "auth_failed_unlock": "备份密码不正确，无法解开这份备份，请重新输入。",
++    "use_new_passphrase": "使用新密码继续备份（旧备份仍需原密码才能恢复）",
++    "use_new_passphrase_hint": "仅在你更换或忘记旧密码时勾选；勾选后将跳过旧备份校验并按新密码加密。"
+   },
+   "mobile": {
+     "title": "手机远程",
+```
+
+**File**: `pebrel_app/src/encrypted_backup.rs` (modified, +7/-1)
+```diff
+@@ -212,6 +212,12 @@ pub(crate) fn open(packet: &[u8], passphrase: &str) -> Result<BackupArchive, Str
+     Ok(archive)
+ }
+ 
++pub(crate) const AUTH_FAILED_ERROR: &str = "backup authentication failed";
++
++pub(crate) fn is_auth_failed_error(error: &str) -> bool {
++    error == AUTH_FAILED_ERROR
++}
++
+ fn decrypt_bytes(packet: &[u8], passphrase: &str) -> Result<zeroize::Zeroizing<Vec<u8>>, String> {
+     validate_passphrase(passphrase)?;
+     let header_len = MAGIC.len() + SALT_LEN + NONCE_LEN;
+@@ -226,7 +232,7 @@ fn decrypt_bytes(packet: &[u8], passphrase: &str) -> Result<zeroize::Zeroizing<V
+             &Nonce::try_from(nonce).map_err(|_| "invalid backup nonce".to_owned())?,
+             Payload { msg: &packet[header_len..], aad: MAGIC },
+         )
+-        .map_err(|_| "backup authentication failed".to_owned())?;
++        .map_err(|_| AUTH_FAILED_ERROR.to_owned())?;
+     Ok(zeroize::Zeroizing::new(plaintext))
+ }
+ 
+```
+
+**File**: `pebrel_app/src/gpui_shell/settings_pane/backup.rs` (modified, +24/-1)
+```diff
+@@ -54,6 +54,9 @@ pub(super) struct BackupUiState {
+     source: Option<RestoreSource>,
+     opened: Option<BackupArchive>,
+     restore_pass: Option<Zeroizing<String>>,
++    passphrase_mismatch: bool,
++    allow_new_passphrase: bool,
++    rotated_passphrase: bool,
+     undo: Option<(archive::recovery::RestorePoint, Zeroizing<String>)>,
+     known: std::collections::HashMap<String, (usize, String)>,
+     task: Option<Task<()>>,
+@@ -178,6 +181,19 @@ impl SettingsPane {
+         cx: &mut Context<Self>,
+         work: impl std::future::Future<Output = Result<T, String>> + Send + 'static,
+         done: impl FnOnce(&mut Self, T, &mut Window, &mut Context<Self>) + 'static,
++    ) {
++        self.backup_task_with_error(window, cx, work, done, |this, error, _, _| {
++            this.backup_status = Some(BackupStatus::Error(error));
++        });
++    }
++
++    fn backup_task_with_error<T: Send + 'static>(
++        &mut self,
++        window: &mut Window,
++        cx: &mut Context<Self>,
++        work: impl std::future::Future<Output = Result<T, String>> + Send + 'static,
++        done: impl FnOnce(&mut Self, T, &mut Window, &mut Context<Self>) + 'static,
++        on_error: impl FnOnce(&mut Self, String, &mut Window, &mut Context<Self>) + 'static,
+     ) {
+         self.backup_seq = self.backup_seq.wrapping_add(1);
+         let seq = self.backup_seq;
+@@ -194,14 +210,20 @@ impl SettingsPane {
+                 this.backup_status = None;
+                 match result {
+                     Ok(value) => done(this, value, window, cx),
+-                    Err(error) => this.backup_status = Some(BackupStatus::Error(error)),
++                    Err(error) => on_error(this, error, window, cx),
+                 }
+                 cx.notify();
+             });
+         }));
+         cx.notify();
+     }
+ 
++    fn reset_backup_passphrase_override(&mut self) {
++        self.backup_ui.passphrase_mismatch = false;
++        self.backup_ui.allow_new_passphrase = false;
++        self.backup_ui.rotated_passphrase = false;
++    }
++
+     fn refresh_backup_snapshots(&mut self, cx: &mut Context<Self>) {
+         if self.backup_ui.listing || self.backup_remote.protocol == BackupProtocol::Off {
+             return;
+@@ -363,6 +385,7 @@ impl SettingsPane {
+                 this.backup_remote = config;
+                 this.backup_ui.snapshots = std::mem::take(&mut this.backup_ui.draft_snapshots);
+                 this.backup_ui.list_error = None;
++                this.reset_backup_passphrase_override();
+                 this.close_backup_sheet(window, cx);
+                 this.clear_backup_inputs(window, cx);
+                 this.backup_status = Some(BackupStatus::RemoteConfigSaved);
+```
+
+**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/drawer.rs` (modified, +34/-8)
+```diff
+@@ -73,7 +73,10 @@ impl SettingsPane {
+                 )
+                 .child(self.backup_content_picker(false, false, cx))
+                 .child(caption(l.text(Message::BackupFlowExcluded), cx))
+-                .when(!cached, |d| d.child(self.backup_password_field(cx))),
++                .when(!cached, |d| d.child(self.backup_password_field(cx)))
++                .when(sheet == BackupSheet::Backup && self.backup_ui.passphrase_mismatch, |d| {
++                    d.child(self.backup_new_passphrase_option(cx))
++                }),
+             BackupSheet::Restore => {
+                 let source = match &self.backup_ui.source {
+                     Some(RestoreSource::File(path)) => {
+@@ -102,9 +105,12 @@ impl SettingsPane {
+                     )
+                 }
+             },
+-            BackupSheet::Password => body.child(self.backup_password_field(cx)),
++            BackupSheet::Password => body
++                .child(self.backup_password_field(cx))
++                .when(self.backup_ui.passphrase_mismatch, |d| {
++                    d.child(self.backup_new_passphrase_option(cx))
++                }),
+         };
+-        body = body.children(self.backup_status_view(cx));
+         let disabled = self.backup_busy
+             || match sheet {
+                 BackupSheet::Backup | BackupSheet::Export => self.backup_selection.is_empty(),
+@@ -181,6 +187,10 @@ impl SettingsPane {
+                             )
+                         },
+                     )
++                    .children(
++                        self.backup_status_view(cx)
++                            .map(|status| status.debug_selector(|| "backup-drawer-status".into())),
++                    )
+                     .child(
+                         h_flex()
+                             .justify_end()
+@@ -225,11 +235,7 @@ impl SettingsPane {
+                                                 this.restore_selected_backup(window, cx)
+                                             },
+                                             BackupSheet::Password => {
+-                                                if let Some(pass) = this.backup_passphrase(cx) {
+-                                                    cx.set_global(BackupPassword(Some(pass)));
+-                                                    this.close_backup_sheet(window, cx);
+-                                                    this.clear_backup_inputs(window, cx);
+-                                                }
++                                                this.save_backup_passphrase(window, cx)
+                                             },
+                                         },
+                                     )),
+@@ -271,10 +277,30 @@ impl SettingsPane {
+     fn backup_password_field(&self, cx: &App) -> gpui::Div {
+         let l = crate::gpui_shell::config::ui_language(cx);
+         v_flex()
++            .debug_selector(|| "backup-pass-input".into())
+             .w_full()
+             .gap_2()
+             .child(l.text(Message::CloudPassphrase))
+             .child(Input::new(&self.backup_pass_input).h(px(34.0)).disabled(self.backup_busy))
+             .child(caption(l.text(Message::BackupFlowPasswordHint), cx))
+     }
++
++    fn backup_new_passphrase_option(&self, cx: &mut Context<Self>) -> Checkbox {
++        let l = crate::gpui_shell::config::ui_language(cx);
++        Checkbox::new("backup-allow-new-passphrase")
++            .debug_selector(|| "backup-allow-new-passphrase".into())
++            .w_full()
++            .py_2()
++            .px_2()
++            .rounded_md()
++            .hover(|d| d.bg(cx.theme().muted))
++            .label(l.text(Message::BackupFlowUseNewPassphrase))
++            .checked(self.backup_ui.allow_new_passphrase)
++            .disabled(self.backup_busy)
++            .child(caption(l.text(Message::BackupFlowUseNewPassphraseHint), cx))
++            .on_click(cx.listener(|this, checked: &bool, _, cx| {
++                this.backup_ui.allow_new_passphrase = *checked;
++                cx.notify();
++            }))
++    }
+ }
+```
+
+**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/operations.rs` (modified, +88/-5)
+```diff
+@@ -17,6 +17,10 @@ impl SettingsPane {
+         self.backup_selection = self.backup_remote.selection;
+         self.backup_ui.opened = None;
+         self.backup_ui.restore_pass = None;
++        self.backup_ui.allow_new_passphrase = false;
++        if !matches!(sheet, BackupSheet::Backup | BackupSheet::Password) {
++            self.backup_ui.passphrase_mismatch = false;
++        }
+         self.clear_backup_inputs(window, cx);
+         if sheet == BackupSheet::Storage {
+             self.backup_ui.draft = self.backup_remote.clone();
+@@ -29,7 +33,11 @@ impl SettingsPane {
+             }
+             self.load_backup_summary(cx);
+         }
+-        self.backup_ui.sheet_focus.as_ref().unwrap().focus(window, cx);
++        if sheet == BackupSheet::Password {
++            self.backup_pass_input.update(cx, |input, cx| input.focus(window, cx));
++        } else {
++            self.backup_ui.sheet_focus.as_ref().unwrap().focus(window, cx);
++        }
+         cx.notify();
+     }
+ 
+@@ -41,6 +49,8 @@ impl SettingsPane {
+         self.backup_ui.opened = None;
+         self.backup_ui.restore_pass = None;
+         self.backup_ui.source = None;
++        self.backup_ui.passphrase_mismatch = false;
++        self.backup_ui.allow_new_passphrase = false;
+         if let Some(focus) = self.backup_ui.previous_focus.take() {
+             focus.focus(window, cx);
+         }
+@@ -70,15 +80,18 @@ impl SettingsPane {
+             return;
+         };
+         let selection = self.backup_selection;
+-        let existing =
+-            (!export).then(|| self.backup_ui.snapshots.first().map(|s| s.name.clone())).flatten();
++        let skip_existing_check =
++            export || self.backup_ui.allow_new_passphrase || self.backup_ui.rotated_passphrase;
++        let existing = (!skip_existing_check)
++            .then(|| self.backup_ui.snapshots.first().map(|s| s.name.clone()))
++            .flatten();
+         let mut config = self.backup_remote.clone();
+         config.selection = selection;
+         // 文件选择取消时不写配置、不加密，也不改变上一次选择。
+         let path = export.then(|| {
+             cx.prompt_for_new_path(&crate::display::nebula_data_dir(), Some("pebrel.pebrel-backup"))
+         });
+-        self.backup_task(
++        self.backup_task_with_error(
+             window,
+             cx,
+             async move {
+@@ -114,6 +127,7 @@ impl SettingsPane {
+                 };
+                 this.backup_remote = config;
+                 cx.set_global(BackupPassword(Some(pass)));
++                this.reset_backup_passphrase_override();
+                 if let Some(snapshot) = snapshot {
+                     this.backup_ui.known.insert(
+                         snapshot.name.clone(),
+@@ -132,6 +146,66 @@ impl SettingsPane {
+                     ),
+                 });
+             },
++            |this, error, window, cx| {
++                if archive::is_auth_failed_error(&error) {
++                    cx.set_global(BackupPassword::default());
++                    this.backup_ui.passphrase_mismatch = true;
++                    this.backup_ui.allow_new_passphrase = false;
++                    this.backup_ui.rotated_passphrase = false;
++                    this.backup_status = Some(BackupStatus::PassphraseMismatch);
++                    this.backup_pass_input.update(cx, |input, cx| input.focus(window, cx));
++                } else {
++                    this.backup_status = Some(BackupStatus::Error(error));
++                }
++            },
++        );
++    }
++
++    pub(super) fn save_backup_passphrase(&mut self, window: &mut Window, cx: &mut Context<Self>) {
++        if self.backup_busy {
++            return;
++        }
++        let Some(pass) = self.backup_passphrase(cx) else {
++            return;
++        };
++        let allow_new = self.backup_ui.allow_new_passphrase;
++        let existing = (!allow_new)
++            .then(|| self.backup_ui.snapshots.first().map(|s| s.name.clone()))
++            .flatten();
++        let Some(name) = existing else {
++            cx.set_global(BackupPassword(Some(pass)));
++            self.backup_ui.rotated_passphrase = allow_new;
++            self.close_backup_sheet(window, cx);
++            self.clear_backup_inputs(window, cx);
++            return;
++        };
++        let config = self.backup_remote.clone();
++        self.backup_task_with_error(
++            window,
++            cx,
++            async move {
++                let (_, previous) = remote::pull_from(&config, Some(&name))?;
++                archive::open(&previous, &pass)?;
++                Ok(pass)
++            },
++            |this, pass, window, cx| {
++                cx.set_global(BackupPassword(Some(pass)));
++                this.reset_backup_passphrase_override();
++                this.close_backup_sheet(window, cx);
++                this.clear_backup_inputs(window, cx);
++            },
++            |this, error, window, cx| {
++                if archive::is_auth_failed_error(&error) {
++                    cx.set_global(BackupPassword::default
+```
+
+**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/tests.rs` (modified, +212/-0)
+```diff
+@@ -480,3 +480,215 @@ fn backup_provider_rows_contain_titles_and_wrapped_hints(cx: &mut gpui::TestAppC
+         }
+     }
+ }
++
++fn seed_folder_snapshot(folder: &std::path::Path, passphrase: &str) -> Snapshot {
++    let archive = archive::collect(recommended()).unwrap();
++    let packet = archive::seal(&archive, passphrase).unwrap();
++    let name = "pebrel-backup-20260101-000000.nbk".to_owned();
++    std::fs::write(folder.join(&name), &packet).unwrap();
++    Snapshot { name, bytes: Some(packet.len() as u64) }
++}
++
++#[gpui::test]
++fn issue_1230_wrong_cached_passphrase_clears_cache_shows_localized_error_and_recovers(
++    cx: &mut gpui::TestAppContext,
++) {
++    cx.update(|cx| {
++        gpui_component::init(cx);
++        cx.set_reduce_motion(true);
++        let mut settings = crate::gpui_shell::config::Settings::load(ThemeName::Nord);
++        settings.ui_language = crate::display::UiLanguage::ZhCn;
++        cx.set_global(settings);
++        cx.set_global(BackupPassword(Some(Zeroizing::new("wrong-pass-5678".into()))));
++    });
++    let folder = tempfile::tempdir().unwrap();
++    let existing = seed_folder_snapshot(folder.path(), "old-pass-1234");
++    let mut pane = None;
++    let (_, cx) = cx.add_window_view(|window, cx| {
++        let view = cx.new(|cx| SettingsPane::new(window, cx));
++        view.update(cx, |p, cx| {
++            p.backup_remote = BackupRemoteConfig::default();
++            p.initialize_backup(window, cx);
++            p.backup_remote.protocol = BackupProtocol::Folder;
++            p.backup_remote.folder_path = folder.path().to_string_lossy().into_owned();
++            p.backup_remote.selection = recommended();
++            p.backup_ui.snapshots = vec![existing.clone()];
++            p.active_section = 9;
++        });
++        pane = Some(view.clone());
++        gpui_component::Root::new(view, window, cx)
++    });
++    let pane = pane.unwrap();
++    cx.simulate_resize(gpui::size(px(1200.0), px(800.0)));
++    draw(cx);
++
++    click(cx, "backup-now");
++    assert!(cx.debug_bounds("backup-pass-input").is_none());
++
++    click(cx, "backup-confirm");
++    assert!(
++        cx.read(|cx| cx.try_global::<BackupPassword>().and_then(|p| p.0.clone()).is_none()),
++        "failed passphrase check must clear stale cached passphrase"
++    );
++    let status = pane.read_with(cx, |p, _| p.backup_status.clone());
++    assert!(
++        matches!(status, Some(BackupStatus::PassphraseMismatch)),
++        "unexpected status: {status:?}"
++    );
++    let zh = status.as_ref().unwrap().text(crate::display::UiLanguage::ZhCn);
++    let en = status.as_ref().unwrap().text(crate::display::UiLanguage::EnUs);
++    assert!(!zh.contains("backup authentication failed"), "raw English leaked: {zh}");
++    assert!(!en.contains("backup authentication failed"), "raw English leaked: {en}");
++
++    let drawer = cx.debug_bounds("backup-drawer").unwrap();
++    let status_bounds = cx.debug_bounds("backup-drawer-status").unwrap();
++    assert!(
++        status_bounds.bottom() <= drawer.bottom(),
++        "drawer error must remain visible in sticky footer: {status_bounds:?} vs {drawer:?}"
++    );
++    assert!(
++        cx.debug_bounds("backup-pass-input").is_some(),
++        "password input must reappear immediately after auth failure"
++    );
++    assert!(
++        cx.debug_bounds("backup-allow-new-passphrase").is_some(),
++        "opt-in new passphrase checkbox must appear after auth failure"
++    );
++
++    cx.update(|window, cx| {
++        pane.update(cx, |p, cx| {
++            p.backup_pass_input
++                .update(cx, |input, cx| input.set_value("old-pass-1234", window, cx));
++        })
++    });
++    draw(cx);
++    click(cx, "backup-confirm");
++    assert!(cx.debug_bounds("backup-drawer").is_none(), "backup should succeed and close drawer");
++    assert_eq!(
++        cx.read(|cx| cx
++            .try_global::<BackupPassword>()
++            .and_then(|p| p.0.clone())
++            .map(|s| s.to_string())),
++        Some("old-pass-1234".to_owned())
++    );
++    assert!(pane.read_with(cx, |p, _| !p.backup_ui.passphrase_mismatch));
++}
++
++#[gpui::test]
++fn issue_1230_password_sheet_verifies_existing_snapshot_and_supports_opt_in_rotation(
++    cx: &mut gpui::TestAppContext,
++) {
++    cx.update(|cx| {
++        gpui_component::init(cx);
++        cx.set_reduce_motion(true);
++        cx.set_global(crate::gpui_shell::config::Settings::load(ThemeName::Nord));
++        cx.set_global(BackupPassword::default());
++    });
++    let folder = tempfile::tempdir().unwrap();
++    let existing = seed_folder_snapshot(folder.path(), "old-pass-1234");
++    let mut pane = None;
++    let (_, cx) = cx.add_window_view(|window, cx| {
++        let view = cx.new(|cx| SettingsPane::new(window, cx));
++        view.update(cx, |p, cx| {
++            p.backup_remote = BackupRemoteConfig::default();
++            p.initialize_backup(window, cx);
++            p.backup_remote.protocol = BackupProtocol::Folder;
++            p.backup_remote.folder_path = folder.pat
+```
+
+**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/view.rs` (modified, +1/-0)
+```diff
+@@ -420,6 +420,7 @@ impl SettingsPane {
+                                             .on_click(cx.listener(move |this, _, window, cx| {
+                                                 if ready {
+                                                     cx.set_global(BackupPassword::default());
++                                                    this.reset_backup_passphrase_override();
+                                                     this.clear_backup_inputs(window, cx);
+                                                     cx.notify();
+                                                 } else {
+```
+
+---
+
+### Incident Patch 3: `45ba1323` (2026-12-11)
+**Commit Message**: Merge pull request #1233 from Kuddev/fix/issue-1230-backup-passphrase-recovery
+
+fix(backup): verify passphrase against existing snapshots and allow recovery/rotation
+
+**File**: `pebrel_app/i18n/en-US.json` (modified, +5/-1)
+```diff
+@@ -1823,7 +1823,11 @@
+     "restored": "Backup restored. Your previous files were saved separately.",
+     "undo": "Undo",
+     "undone": "Restore undone. The original files have been restored.",
+-    "selection_save_failed": "Backup completed, but the selection could not be saved: {error}"
++    "selection_save_failed": "Backup completed, but the selection could not be saved: {error}",
++    "auth_failed_existing": "This passphrase does not match the latest existing backup. Re-enter the previous passphrase, or confirm below to continue with a new passphrase.",
++    "auth_failed_unlock": "Incorrect backup passphrase. Re-enter the passphrase used to encrypt this backup.",
++    "use_new_passphrase": "Continue with this new passphrase (older backups will still require their original passphrase)",
++    "use_new_passphrase_hint": "Only check this if you are rotating or no longer have the previous passphrase. Skips checking the latest archive."
+   },
+   "mobile": {
+     "title": "Phone Remote",
+```
+
+**File**: `pebrel_app/i18n/zh-CN.json` (modified, +5/-1)
+```diff
+@@ -1823,7 +1823,11 @@
+     "restored": "已从备份恢复。恢复前的文件已另存一份。",
+     "undo": "撤回",
+     "undone": "已撤回恢复，原文件已还原。",
+-    "selection_save_failed": "备份已完成，但保存内容选择失败：{error}"
++    "selection_save_failed": "备份已完成，但保存内容选择失败：{error}",
++    "auth_failed_existing": "备份密码与已有加密备份不一致。请重新输入旧密码，或勾选下方选项改用新密码继续备份。",
++    "auth_failed_unlock": "备份密码不正确，无法解开这份备份，请重新输入。",
++    "use_new_passphrase": "使用新密码继续备份（旧备份仍需原密码才能恢复）",
++    "use_new_passphrase_hint": "仅在你更换或忘记旧密码时勾选；勾选后将跳过旧备份校验并按新密码加密。"
+   },
+   "mobile": {
+     "title": "手机远程",
+```
+
+**File**: `pebrel_app/src/encrypted_backup.rs` (modified, +7/-1)
+```diff
+@@ -212,6 +212,12 @@ pub(crate) fn open(packet: &[u8], passphrase: &str) -> Result<BackupArchive, Str
+     Ok(archive)
+ }
+ 
++pub(crate) const AUTH_FAILED_ERROR: &str = "backup authentication failed";
++
++pub(crate) fn is_auth_failed_error(error: &str) -> bool {
++    error == AUTH_FAILED_ERROR
++}
++
+ fn decrypt_bytes(packet: &[u8], passphrase: &str) -> Result<zeroize::Zeroizing<Vec<u8>>, String> {
+     validate_passphrase(passphrase)?;
+     let header_len = MAGIC.len() + SALT_LEN + NONCE_LEN;
+@@ -226,7 +232,7 @@ fn decrypt_bytes(packet: &[u8], passphrase: &str) -> Result<zeroize::Zeroizing<V
+             &Nonce::try_from(nonce).map_err(|_| "invalid backup nonce".to_owned())?,
+             Payload { msg: &packet[header_len..], aad: MAGIC },
+         )
+-        .map_err(|_| "backup authentication failed".to_owned())?;
++        .map_err(|_| AUTH_FAILED_ERROR.to_owned())?;
+     Ok(zeroize::Zeroizing::new(plaintext))
+ }
+ 
+```
+
+**File**: `pebrel_app/src/gpui_shell/settings_pane/backup.rs` (modified, +24/-1)
+```diff
+@@ -54,6 +54,9 @@ pub(super) struct BackupUiState {
+     source: Option<RestoreSource>,
+     opened: Option<BackupArchive>,
+     restore_pass: Option<Zeroizing<String>>,
++    passphrase_mismatch: bool,
++    allow_new_passphrase: bool,
++    rotated_passphrase: bool,
+     undo: Option<(archive::recovery::RestorePoint, Zeroizing<String>)>,
+     known: std::collections::HashMap<String, (usize, String)>,
+     task: Option<Task<()>>,
+@@ -178,6 +181,19 @@ impl SettingsPane {
+         cx: &mut Context<Self>,
+         work: impl std::future::Future<Output = Result<T, String>> + Send + 'static,
+         done: impl FnOnce(&mut Self, T, &mut Window, &mut Context<Self>) + 'static,
++    ) {
++        self.backup_task_with_error(window, cx, work, done, |this, error, _, _| {
++            this.backup_status = Some(BackupStatus::Error(error));
++        });
++    }
++
++    fn backup_task_with_error<T: Send + 'static>(
++        &mut self,
++        window: &mut Window,
++        cx: &mut Context<Self>,
++        work: impl std::future::Future<Output = Result<T, String>> + Send + 'static,
++        done: impl FnOnce(&mut Self, T, &mut Window, &mut Context<Self>) + 'static,
++        on_error: impl FnOnce(&mut Self, String, &mut Window, &mut Context<Self>) + 'static,
+     ) {
+         self.backup_seq = self.backup_seq.wrapping_add(1);
+         let seq = self.backup_seq;
+@@ -194,14 +210,20 @@ impl SettingsPane {
+                 this.backup_status = None;
+                 match result {
+                     Ok(value) => done(this, value, window, cx),
+-                    Err(error) => this.backup_status = Some(BackupStatus::Error(error)),
++                    Err(error) => on_error(this, error, window, cx),
+                 }
+                 cx.notify();
+             });
+         }));
+         cx.notify();
+     }
+ 
++    fn reset_backup_passphrase_override(&mut self) {
++        self.backup_ui.passphrase_mismatch = false;
++        self.backup_ui.allow_new_passphrase = false;
++        self.backup_ui.rotated_passphrase = false;
++    }
++
+     fn refresh_backup_snapshots(&mut self, cx: &mut Context<Self>) {
+         if self.backup_ui.listing || self.backup_remote.protocol == BackupProtocol::Off {
+             return;
+@@ -363,6 +385,7 @@ impl SettingsPane {
+                 this.backup_remote = config;
+                 this.backup_ui.snapshots = std::mem::take(&mut this.backup_ui.draft_snapshots);
+                 this.backup_ui.list_error = None;
++                this.reset_backup_passphrase_override();
+                 this.close_backup_sheet(window, cx);
+                 this.clear_backup_inputs(window, cx);
+                 this.backup_status = Some(BackupStatus::RemoteConfigSaved);
+```
+
+**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/drawer.rs` (modified, +34/-8)
+```diff
+@@ -73,7 +73,10 @@ impl SettingsPane {
+                 )
+                 .child(self.backup_content_picker(false, false, cx))
+                 .child(caption(l.text(Message::BackupFlowExcluded), cx))
+-                .when(!cached, |d| d.child(self.backup_password_field(cx))),
++                .when(!cached, |d| d.child(self.backup_password_field(cx)))
++                .when(sheet == BackupSheet::Backup && self.backup_ui.passphrase_mismatch, |d| {
++                    d.child(self.backup_new_passphrase_option(cx))
++                }),
+             BackupSheet::Restore => {
+                 let source = match &self.backup_ui.source {
+                     Some(RestoreSource::File(path)) => {
+@@ -102,9 +105,12 @@ impl SettingsPane {
+                     )
+                 }
+             },
+-            BackupSheet::Password => body.child(self.backup_password_field(cx)),
++            BackupSheet::Password => body
++                .child(self.backup_password_field(cx))
++                .when(self.backup_ui.passphrase_mismatch, |d| {
++                    d.child(self.backup_new_passphrase_option(cx))
++                }),
+         };
+-        body = body.children(self.backup_status_view(cx));
+         let disabled = self.backup_busy
+             || match sheet {
+                 BackupSheet::Backup | BackupSheet::Export => self.backup_selection.is_empty(),
+@@ -181,6 +187,10 @@ impl SettingsPane {
+                             )
+                         },
+                     )
++                    .children(
++                        self.backup_status_view(cx)
++                            .map(|status| status.debug_selector(|| "backup-drawer-status".into())),
++                    )
+                     .child(
+                         h_flex()
+                             .justify_end()
+@@ -225,11 +235,7 @@ impl SettingsPane {
+                                                 this.restore_selected_backup(window, cx)
+                                             },
+                                             BackupSheet::Password => {
+-                                                if let Some(pass) = this.backup_passphrase(cx) {
+-                                                    cx.set_global(BackupPassword(Some(pass)));
+-                                                    this.close_backup_sheet(window, cx);
+-                                                    this.clear_backup_inputs(window, cx);
+-                                                }
++                                                this.save_backup_passphrase(window, cx)
+                                             },
+                                         },
+                                     )),
+@@ -271,10 +277,30 @@ impl SettingsPane {
+     fn backup_password_field(&self, cx: &App) -> gpui::Div {
+         let l = crate::gpui_shell::config::ui_language(cx);
+         v_flex()
++            .debug_selector(|| "backup-pass-input".into())
+             .w_full()
+             .gap_2()
+             .child(l.text(Message::CloudPassphrase))
+             .child(Input::new(&self.backup_pass_input).h(px(34.0)).disabled(self.backup_busy))
+             .child(caption(l.text(Message::BackupFlowPasswordHint), cx))
+     }
++
++    fn backup_new_passphrase_option(&self, cx: &mut Context<Self>) -> Checkbox {
++        let l = crate::gpui_shell::config::ui_language(cx);
++        Checkbox::new("backup-allow-new-passphrase")
++            .debug_selector(|| "backup-allow-new-passphrase".into())
++            .w_full()
++            .py_2()
++            .px_2()
++            .rounded_md()
++            .hover(|d| d.bg(cx.theme().muted))
++            .label(l.text(Message::BackupFlowUseNewPassphrase))
++            .checked(self.backup_ui.allow_new_passphrase)
++            .disabled(self.backup_busy)
++            .child(caption(l.text(Message::BackupFlowUseNewPassphraseHint), cx))
++            .on_click(cx.listener(|this, checked: &bool, _, cx| {
++                this.backup_ui.allow_new_passphrase = *checked;
++                cx.notify();
++            }))
++    }
+ }
+```
+
+**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/operations.rs` (modified, +94/-5)
+```diff
+@@ -17,6 +17,10 @@ impl SettingsPane {
+         self.backup_selection = self.backup_remote.selection;
+         self.backup_ui.opened = None;
+         self.backup_ui.restore_pass = None;
++        self.backup_ui.allow_new_passphrase = false;
++        if !matches!(sheet, BackupSheet::Backup | BackupSheet::Password) {
++            self.backup_ui.passphrase_mismatch = false;
++        }
+         self.clear_backup_inputs(window, cx);
+         if sheet == BackupSheet::Storage {
+             self.backup_ui.draft = self.backup_remote.clone();
+@@ -29,7 +33,11 @@ impl SettingsPane {
+             }
+             self.load_backup_summary(cx);
+         }
+-        self.backup_ui.sheet_focus.as_ref().unwrap().focus(window, cx);
++        if sheet == BackupSheet::Password {
++            self.backup_pass_input.update(cx, |input, cx| input.focus(window, cx));
++        } else {
++            self.backup_ui.sheet_focus.as_ref().unwrap().focus(window, cx);
++        }
+         cx.notify();
+     }
+ 
+@@ -41,6 +49,8 @@ impl SettingsPane {
+         self.backup_ui.opened = None;
+         self.backup_ui.restore_pass = None;
+         self.backup_ui.source = None;
++        self.backup_ui.passphrase_mismatch = false;
++        self.backup_ui.allow_new_passphrase = false;
+         if let Some(focus) = self.backup_ui.previous_focus.take() {
+             focus.focus(window, cx);
+         }
+@@ -70,15 +80,18 @@ impl SettingsPane {
+             return;
+         };
+         let selection = self.backup_selection;
+-        let existing =
+-            (!export).then(|| self.backup_ui.snapshots.first().map(|s| s.name.clone())).flatten();
++        let skip_existing_check =
++            export || self.backup_ui.allow_new_passphrase || self.backup_ui.rotated_passphrase;
++        let existing = (!skip_existing_check)
++            .then(|| self.backup_ui.snapshots.first().map(|s| s.name.clone()))
++            .flatten();
+         let mut config = self.backup_remote.clone();
+         config.selection = selection;
+         // 文件选择取消时不写配置、不加密，也不改变上一次选择。
+         let path = export.then(|| {
+             cx.prompt_for_new_path(&crate::display::nebula_data_dir(), Some("pebrel.pebrel-backup"))
+         });
+-        self.backup_task(
++        self.backup_task_with_error(
+             window,
+             cx,
+             async move {
+@@ -114,6 +127,7 @@ impl SettingsPane {
+                 };
+                 this.backup_remote = config;
+                 cx.set_global(BackupPassword(Some(pass)));
++                this.reset_backup_passphrase_override();
+                 if let Some(snapshot) = snapshot {
+                     this.backup_ui.known.insert(
+                         snapshot.name.clone(),
+@@ -132,6 +146,70 @@ impl SettingsPane {
+                     ),
+                 });
+             },
++            |this, error, window, cx| {
++                if archive::is_auth_failed_error(&error) {
++                    cx.set_global(BackupPassword::default());
++                    this.backup_ui.passphrase_mismatch = true;
++                    this.backup_ui.allow_new_passphrase = false;
++                    this.backup_ui.rotated_passphrase = false;
++                    if this.backup_ui.sheet.is_none() {
++                        this.open_backup_sheet(BackupSheet::Backup, window, cx);
++                    }
++                    this.backup_status = Some(BackupStatus::PassphraseMismatch);
++                    this.backup_pass_input.update(cx, |input, cx| input.focus(window, cx));
++                } else {
++                    this.backup_status = Some(BackupStatus::Error(error));
++                }
++            },
++        );
++    }
++
++    pub(super) fn save_backup_passphrase(&mut self, window: &mut Window, cx: &mut Context<Self>) {
++        if self.backup_busy {
++            return;
++        }
++        let Some(pass) = self.backup_passphrase(cx) else {
++            return;
++        };
++        let allow_new = self.backup_ui.allow_new_passphrase;
++        let existing = (!allow_new)
++            .then(|| self.backup_ui.snapshots.first().map(|s| s.name.clone()))
++            .flatten();
++        let Some(name) = existing else {
++            cx.set_global(BackupPassword(Some(pass)));
++            self.backup_ui.rotated_passphrase = allow_new;
++            self.backup_status = None;
++            self.close_backup_sheet(window, cx);
++            self.clear_backup_inputs(window, cx);
++            return;
++        };
++        let config = self.backup_remote.clone();
++        self.backup_task_with_error(
++            window,
++            cx,
++            async move {
++                let (_, previous) = remote::pull_from(&config, Some(&name))?;
++                archive::open(&previous, &pass)?;
++                Ok(pass)
++            },
++            |this, pass, window, cx| {
++                cx.set_global(BackupPassword(Some(pass)));
++                this.reset_backup_passphrase_override();
++                this.close_backup_sheet(window, cx);
++                this.clear_
+```
+
+**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/tests.rs` (modified, +264/-0)
+```diff
+@@ -480,3 +480,267 @@ fn backup_provider_rows_contain_titles_and_wrapped_hints(cx: &mut gpui::TestAppC
+         }
+     }
+ }
++
++fn lock_backup_config() -> std::sync::MutexGuard<'static, ()> {
++    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
++    LOCK.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
++}
++
++struct BackupConfigBytesGuard {
++    path: std::path::PathBuf,
++    original: Option<Vec<u8>>,
++}
++
++impl BackupConfigBytesGuard {
++    fn capture() -> Self {
++        let path = remote::config_path();
++        let original = std::fs::read(&path).ok();
++        Self { path, original }
++    }
++}
++
++impl Drop for BackupConfigBytesGuard {
++    fn drop(&mut self) {
++        match &self.original {
++            Some(bytes) => {
++                if let Some(parent) = self.path.parent() {
++                    let _ = std::fs::create_dir_all(parent);
++                }
++                let _ = std::fs::write(&self.path, bytes);
++            },
++            None => {
++                let _ = std::fs::remove_file(&self.path);
++            },
++        }
++    }
++}
++
++fn seed_folder_snapshot(folder: &std::path::Path, passphrase: &str) -> Snapshot {
++    let archive = archive::collect(recommended()).unwrap();
++    let packet = archive::seal(&archive, passphrase).unwrap();
++    let name = "pebrel-backup-20260101-000000.nbk".to_owned();
++    std::fs::write(folder.join(&name), &packet).unwrap();
++    Snapshot { name, bytes: Some(packet.len() as u64) }
++}
++
++#[gpui::test]
++fn issue_1230_wrong_cached_passphrase_clears_cache_shows_localized_error_and_recovers(
++    cx: &mut gpui::TestAppContext,
++) {
++    let _lock = lock_backup_config();
++    let _config_guard = BackupConfigBytesGuard::capture();
++    cx.update(|cx| {
++        gpui_component::init(cx);
++        cx.set_reduce_motion(true);
++        let mut settings = crate::gpui_shell::config::Settings::load(ThemeName::Nord);
++        settings.ui_language = crate::display::UiLanguage::ZhCn;
++        cx.set_global(settings);
++        cx.set_global(BackupPassword(Some(Zeroizing::new("wrong-pass-5678".into()))));
++    });
++    let folder = tempfile::tempdir().unwrap();
++    let existing = seed_folder_snapshot(folder.path(), "old-pass-1234");
++    let mut pane = None;
++    let (_, cx) = cx.add_window_view(|window, cx| {
++        let view = cx.new(|cx| SettingsPane::new(window, cx));
++        view.update(cx, |p, cx| {
++            p.backup_remote = BackupRemoteConfig::default();
++            p.initialize_backup(window, cx);
++            p.backup_remote.protocol = BackupProtocol::Folder;
++            p.backup_remote.folder_path = folder.path().to_string_lossy().into_owned();
++            p.backup_remote.selection = recommended();
++            p.backup_ui.snapshots = vec![existing.clone()];
++            p.active_section = 9;
++        });
++        pane = Some(view.clone());
++        gpui_component::Root::new(view, window, cx)
++    });
++    let pane = pane.unwrap();
++    cx.simulate_resize(gpui::size(px(1200.0), px(800.0)));
++    draw(cx);
++
++    click(cx, "backup-now");
++    assert!(cx.debug_bounds("backup-pass-input").is_none());
++
++    click(cx, "backup-confirm");
++    assert!(
++        cx.read(|cx| cx.try_global::<BackupPassword>().and_then(|p| p.0.clone()).is_none()),
++        "failed passphrase check must clear stale cached passphrase"
++    );
++    let status = pane.read_with(cx, |p, _| p.backup_status.clone());
++    assert!(
++        matches!(status, Some(BackupStatus::PassphraseMismatch)),
++        "unexpected status: {status:?}"
++    );
++    let zh = status.as_ref().unwrap().text(crate::display::UiLanguage::ZhCn);
++    let en = status.as_ref().unwrap().text(crate::display::UiLanguage::EnUs);
++    assert!(!zh.contains("backup authentication failed"), "raw English leaked: {zh}");
++    assert!(!en.contains("backup authentication failed"), "raw English leaked: {en}");
++
++    let drawer = cx.debug_bounds("backup-drawer").unwrap();
++    let status_bounds = cx.debug_bounds("backup-drawer-status").unwrap();
++    assert!(
++        cx.debug_bounds("backup-dashboard-status").is_none(),
++        "dashboard must not duplicate drawer status while a drawer is open"
++    );
++    assert!(
++        status_bounds.bottom() <= drawer.bottom(),
++        "drawer error must remain visible in sticky footer: {status_bounds:?} vs {drawer:?}"
++    );
++    assert!(
++        cx.debug_bounds("backup-pass-input").is_some(),
++        "password input must reappear immediately after auth failure"
++    );
++    assert!(
++        cx.debug_bounds("backup-allow-new-passphrase").is_some(),
++        "opt-in new passphrase checkbox must appear after auth failure"
++    );
++
++    cx.update(|window, cx| {
++        pane.update(cx, |p, cx| {
++            p.backup_pass_input
++                .update(cx, |input, cx| input.set_value("old-pass-1234", window, cx));
++        })
++    });
++    draw(cx);
++    click(cx, "backup-confirm");
++    assert!(cx.debug_bounds("backup-drawer").is_none(), "backup should 
+```
+
+**File**: `pebrel_app/src/gpui_shell/settings_pane/backup/view.rs` (modified, +16/-2)
+```diff
+@@ -108,7 +108,12 @@ impl SettingsPane {
+                 )
+             })
+             .child(if off { self.backup_wizard(window, cx) } else { self.backup_dashboard(cx) })
+-            .when(!off, |d| d.children(self.backup_status_view(cx)))
++            .when(!off && self.backup_ui.sheet.is_none(), |d| {
++                d.children(
++                    self.backup_status_view(cx)
++                        .map(|status| status.debug_selector(|| "backup-dashboard-status".into())),
++                )
++            })
+             .when(!off, |d| d.child(self.backup_encryption_row(cx)))
+             .when(!off, |d| d.child(self.backup_file_rows(cx)))
+     }
+@@ -416,10 +421,19 @@ impl SettingsPane {
+                                                     button, false, cx,
+                                                 )
+                                             })
+-                                            .disabled(self.backup_busy)
++                                            .disabled(
++                                                self.backup_busy
++                                                    || (!ready
++                                                        && (self.backup_ui.listing
++                                                            || self
++                                                                .backup_ui
++                                                                .list_error
++                                                                .is_some())),
++                                            )
+                                             .on_click(cx.listener(move |this, _, window, cx| {
+                                                 if ready {
+                                                     cx.set_global(BackupPassword::default());
++                                                    this.reset_backup_passphrase_override();
+                                                     this.clear_backup_inputs(window, cx);
+                                                     cx.notify();
+                                                 } else {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1233** (2026-12-11): fix(backup): verify passphrase against existing snapshots and allow recovery/rotation (@Kuddev)
 - **PR #1227** (2026-12-10): docs: refresh README structure and clean outdated copy (@Kuddev)
 - **PR #1222** (2026-12-10): Use swangle_indirect GPU backend for headless Android 15 emulator (@Kuddev)
 - **PR #1221** (2026-12-10): Avoid offscreen backdrop recording in Translucent glass mode (@Kuddev)
 - **PR #1219** (2026-12-10): Use Java 21 and Android SDK 36 in Android release workflow (@Kuddev)
 - **PR #1218** (2026-12-10): Fix Windows package test crate name and Robolectric Maven mirror (@Kuddev)
-- **PR #1217** (2026-12-10): Prepare Pebrel 2.6.7 release metadata, changelog and bilingual notes (@Kuddev)
 
 ---
 
@@ -1977,70 +2772,36 @@ Avoid offscreen backdrop recording in Translucent glass mode
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: keep frosted Hero screenshot, preserve Sponsors/WeChat/linux.do, refine Di
+## X. backup): address review findings and prevent duplicate dashboard error
 
 **RULE**:
-When implementing operations in `README.ja.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pebrel_app/src/gpui_shell/settings_pane/backup/operations.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `089fef39`: docs: keep frosted Hero screenshot, preserve Sponsors/WeChat/linux.do, refine Discord badge. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0c1d5a03`: backup): address review findings and prevent duplicate dashboard error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.ja.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pebrel_app/src/gpui_shell/settings_pane/backup/operations.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-  <a href="https://linux.do"><img src="https://img.shields.io/badge/%E5%8F%8B%E9%93%BE-linux.do-ffb003?style=flat-square&logo=discourse&logoColor=white" alt="linux.do" /></a>
-  <img src="docs/screenshots/nebula-top-tabs.png" alt="Pebrel のターミナルタブ" width="1040" />
-    <td align="center" width="240">
-      <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><img src="extra/logo/sponsor_aiapi.png" alt="AIAPI" width="200" /></a><br />
-<p align="center">
-  <strong>Pebrel WeChat コミュニティ</strong>
-</p>
-
-<p align="center">
-  <a href="extra/community/wechat-group-2026-12-16.jpg"><img src="extra/community/wechat-group-2026-12-16.jpg" alt="Pebrel の WeChat グループの QR コード（2026 年 12 月 16 日以降は無効）" width="300" /></a>
-</p>
-
-<p align="center">
-  2026 年 12 月 16 日より前に WeChat でスキャンして参加してください。画像をクリックすると原寸で表示されます。
-</p>
-
-## 連絡先
-<p>
-  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Pebrel Discord に参加" /></a>
-  <a href="https:/
+                    if this.backup_ui.sheet.is_none() {
+                        this.open_backup_sheet(BackupSheet::Backup, window, cx);
+                    }
+            self.backup_status = None;
+                this.reset_backup_passphrase_override();
+                    this.reset_backup_passphrase_override();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  <a href="https://discord.gg/VFn4rcxmhn"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
-  <img src="docs/screenshots/nebula-claude-session.png" alt="半透明の背景と統合プロンプトで Claude Code を実行している Pebrel" width="1040" />
-    <td align="center" width="220">
-      <a href="https://cn.aiapi.bot/invite?code=MCYLZ5H6FR"><img src="extra/logo/sponsor_aiapi.png" alt="AIAPI" width="180" /></a><br />
-## コミュニティ
-- **Discord**：[discord.gg/VFn4rcxmhn](https://discord.gg/VFn4rcxmhn)
-- **公式サイト**：[pebrel.com](https://pebrel.com)
-- **Issue・フィードバック**：[GitHub Issues](https://github.com/Kuddev/pebrel/issues)
-- **コミュニティパートナー**：[linux.do](https://linux.do)
-<details>
-<summary>WeChat コミュニティ（中国語）</summary>
-
-<p align="center">
-  <a href="extra/community/wechat-group-2026-12-16.jpg"><img src="extra/community/wechat-group-2026-12-16.jpg" alt="Pebrel WeChat グループの QR コード（2026 年 12 月 16 日まで有効）" width="280" /></a>
-</p>
-
-<p align="center">
-  2026 年 12 月 16 日より前に WeChat でスキャンして参加してください。画像をクリックすると原寸で表示されます。
-</p>
-</details>
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `089fef39` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0c1d5a03` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

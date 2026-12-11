@@ -18173,3 +18173,9 @@ Every entry in this ledger must capture:
 | `learn-dom-k-0435ac3b` | `project://tailscale-tailscale` | `581c3124` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md` | 2026-12-11T17:38:24.279Z |
 | `learn-huggingface-orcarouter-orcasaq-2-27b` | `https://huggingface.co/orcarouter/OrcaSAQ-2-27B` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-11T17:49:10.350Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `4ab59850` | Multi-dimensional audit evidence | 2026-12-11T17:49:25.876Z |
+| `learn-huggingface-taichuai-zdtaichu5-0-9b` | `https://huggingface.co/TaichuAI/ZDTaichu5.0-9B` | `hf-taichua` | Multi-dimensional audit evidence | 2026-12-11T18:00:35.706Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `45ba1323` | Multi-dimensional audit evidence | 2026-12-11T18:00:38.601Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `2cd0d7bd` | Multi-dimensional audit evidence | 2026-12-11T18:00:47.532Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `3925fbbb` | Multi-dimensional audit evidence | 2026-12-11T18:00:51.140Z |
+| `learn-dom-l-5ea58618` | `project://kuddev-pebrel` | `45ba1323` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuddev-pebrel-learnings.md` | 2026-12-11T18:01:29.221Z |
+| `learn-dom-d-006951fc` | `project://aleo-labs-protocol-snarkos` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md` | 2026-12-11T18:02:14.485Z |

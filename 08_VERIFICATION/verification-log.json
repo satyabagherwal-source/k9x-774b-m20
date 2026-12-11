@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-2PY6",
-    "timestamp": "2026-12-09T19:35:25.662Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "1648fffa66c20f5918b6cdd32485ad4771c679dfa016019c3e55ec87595dbc19",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-I698",
-    "timestamp": "2026-12-09T19:47:26.636Z",
-    "repository": "ai-sage/GigaAM-v4",
-    "learningId": "learn-huggingface-ai-sage-gigaam-v4",
-    "contentHash": "bf6e34c30608dcc487566897823c0664245632b7c13f2ca540cd64484532feac",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-IG73",
-    "timestamp": "2026-12-09T19:47:39.519Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "5dc81f7935e4fdac0ad3f9a249096fb4372260e92bd61d2fac3159b718bec4ec",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-ZX1M",
-    "timestamp": "2026-12-09T20:01:14.506Z",
-    "repository": "grpc/grpc-rust",
-    "learningId": "learn-github-grpc-grpc-rust",
-    "contentHash": "f98e370a5e256e8d63274088ef66f6a6dc94f8ae8f69dd45f3f42e82b8bc4264",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-00V4",
     "timestamp": "2026-12-09T20:01:19.456Z",
     "repository": "keybase/client",
@@ -7490,6 +7430,66 @@
     "repository": "databendlabs/databend",
     "learningId": "learn-github-databendlabs-databend",
     "contentHash": "49dc53f8b21d88eba14226511bebaef6356d8f4ceacbfb6adb90bdbfae798416",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-KGVP",
+    "timestamp": "2026-12-11T18:00:35.701Z",
+    "repository": "TaichuAI/ZDTaichu5.0-9B",
+    "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
+    "contentHash": "0070826463dd223f404a195790513e2be85e56debc0e91e41f5879f8f3111f71",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-KJ44",
+    "timestamp": "2026-12-11T18:00:38.596Z",
+    "repository": "Kuddev/pebrel",
+    "learningId": "learn-github-kuddev-pebrel",
+    "contentHash": "79112295fa7ea23c26cf3e12ec9a987627caeb9fc2da92da8abb615ac779c74c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-KQ07",
+    "timestamp": "2026-12-11T18:00:47.527Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "34f81a3d601d752074b8b2ef74aacebecedd1e9afbf82e130d7f0ac8b1508a50",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-KSSF",
+    "timestamp": "2026-12-11T18:00:51.135Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "2d97ed386d06bd44d0649de773f2753b5b7de97e77ce595c3ad39c01a6338e41",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

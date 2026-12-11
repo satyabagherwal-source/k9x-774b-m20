@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
-> **Source Version**: `a831afec`  
+> **Source Version**: `2cd0d7bd`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T12:09:55.556Z  
+> **Timestamp**: 2026-12-11T18:00:46.574Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T12:09:55.548Z  
+> **Harvest Timestamp**: 2026-12-11T18:00:46.569Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1804,8 +1804,8 @@ mod tests {
 - **Issue #4887** (2026-12-11): **Hold no lock while bootup sync and block metrics wait for rayon**
   *Symptoms*: ## Motivation  This PR is stacked on #4885. Fixes #4886.  **For rc2:** we can triage this PR and the lock check on top of it together, and decide if v5.1.0 needs them. Neither site can deadlock today. Without this PR, the lock check fails tests and debug builds.  Two more places hold a lock while they wait for `rayon`, the pattern of #4881. The lock check of the next PR finds both:  1. `Sync::sync_storage_with_ledger_at_bootup` holds the lock of `pending_blocks` while it reads blocks from the ledger and syncs their certificates in `rayon` tasks. It now removes the obsolete pending blocks and copies the rest under the lock, and then releases it. The copy stays correct: pending blocks are added only under `response_lock`, which the callers hold, or before sync starts. A concurrent `compute_sync_height` only removes blocks that the ledger has. The copy costs a clone of each pending block, at boot and when fast sync ends. 2. `update_block_metrics` counted the kinds of confirmed transactions in a `rayon` iterator. `CoreLedgerService::advance_to_next_block` calls it while it holds its update lock. A plain loop now does the same count. The metrics crate no longer uses `rayon`.  No `rayon` task takes either lock, so neither site can deadlock now. A later change that takes one of them in a `rayon` task could.  **Not in this PR**  - The ledger update lock stays held across `check_block_content` and `advance_to_next_block`, which use `rayon` inside snarkVM. No `rayon` task takes that lo
 
-- **Issue #4885** (2026-12-11): **Hold no storage lock while the pending certificates are read from the ledger**
-  *Symptoms*: ## Motivation  Fixes #4881 for v5.1.0.  `Storage::get_pending_certificates` held the read locks of `rounds` and `certificates` across a `rayon` iterator. Block sync inserts certificates in `rayon` tasks. Each insertion holds `certificate_updates` and waits for the write lock of `rounds`.  When those insertions block the workers that the iterator needs, neither side can continue. The `parking_lot` `RwLock` is fair, so each later reader of `rounds` waits behind the queued writer, and the tasks that read storage stop.  v5.0.0 calls the function only at shutdown, after sync stops. Since v5.1.0-rc.1, each store of the proposal cache calls it: at startup, in `propose_batch`, and in `process_batch_propose_from_peer`. A validator that catches up after a restart runs block sync and these stores at the same time.  **Fix**  - `get_pending_certificates` copies the certificate IDs under the read lock of `rounds`, and releases it. It filters the IDs against the ledger with no lock held. It then clones the certificates under the read lock of `certificates`. - `store_proposal_cache` takes its whole snapshot in its blocking task. The wait for `rayon` workers is thus not on a tokio worker.  **Lockfile**  `cargo deny` fails on each run into `release/v5.1`: `ecdsa` 0.17.0 is yanked. It comes in through `k256`, which `snarkvm-console-algorithms` uses for ECDSA. This PR moves `ecdsa` to 0.17.1 and `elliptic-curve` to 0.14.3. `ecdsa` 0.17.1 fixes the digest conversion for curves whose order is not 
+- **Issue #4886** (2026-12-11): **[Bug] Bootup sync holds the pending_blocks lock while it waits for rayon**
+  *Symptoms*: ## 🐛 Bug Report  `Sync::sync_storage_with_ledger_at_bootup` (`node/bft/src/sync/mod.rs`) holds the lock of `pending_blocks` while it waits for `rayon` three times:  - `LedgerService::get_blocks`, which runs a `cfg_into_iter!` iterator. - `cfg_iter!` over the transactions of each block. - `cfg_into_iter!` over the certificates of each round. Each task calls `Storage::sync_certificate_with_block`.  This is the pattern of the deadlock in #4881: a thread that waits for `rayon` while it holds a lock can deadlock, because a `rayon` worker that it waits for can run a task that waits for that lock.  Today no `rayon` task takes the lock of `pending_blocks`, so this cannot deadlock now. A future change that takes it in a `rayon` task can.  ## Steps to Reproduce  By reading. A check for locks held across `rayon`, in a PR stacked on #4885, finds this site. Without an exception, it fails seven `snarkos-node-bft` unit tests, and a debug build of a validator panics at boot. The PR marks the site as an allowed exception, with a hazard note.  ## Expected Behavior  The function releases the lock of `pending_blocks` before it waits for `rayon`, or it copies what it needs from `pending_blocks` first. The exception then goes away.  ## Your Environment  - snarkOS `staging` and `release/v5.1` 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1822,43 +1822,426 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a831afec` (2026-12-11)
-**Commit Message**: Merge pull request #4880 from aleo-labs-protocol/ci/partial-upgrade-allow-shutdown-error
+### Incident Patch 1: `2cd0d7bd` (2026-12-11)
+**Commit Message**: Merge pull request #4894 from aleo-labs-protocol/ci/merge-release/v5.1-into-staging
 
-**File**: `.ci/test_partial_upgrade.sh` (modified, +5/-2)
+**File**: `Cargo.lock` (modified, +0/-1)
 ```diff
-@@ -458,9 +458,11 @@ log "✅ Validator $last_node rejoined at height $rejoin_height without forking.
- # Log checks. The release binary may log the certificate sync race error, and may warn of the
- # upgrade once it is required. Validator 0's release binary leaks one task from its metrics
- # exporter when it stops. The last validator's release binary exits with the upgrade error, and
--# leaves tasks running when it does. This build may log none of these.
-+# leaves tasks running when it does. If a subdag commit is in flight when it stops, it logs that
-+# the commit failed because the node is shutting down. This build may log none of these.
- release_metrics_leak="There are 1 surplus live tasks"
- surplus_tasks="There are [0-9]+ surplus live tasks"
-+stop_commit_error="BFT failed to advance the subdag for round [0-9]+ — Unable to advance to the next block — Node is shutting down\\.$"
- for ((node_index = 0; node_index < last_node; node_index++)); do
-   node_log="$log_dir/validator-$node_index.log"
-   expected="$RELEASE_CERTIFICATE_SYNC_RACE_ERROR|$stop_warning_prefix"
-@@ -471,7 +473,8 @@ for ((node_index = 0; node_index < last_node; node_index++)); do
-   fail_on_unexpected_errors "$node_log" "${UPGRADED_AT[node_index]}" "" "Upgraded validator $node_index"
- done
- fail_on_unexpected_errors "$log_dir/validator-$last_node.log" "" \
--  "$RELEASE_CERTIFICATE_SYNC_RACE_ERROR|$stop_warning_prefix|$upgrade_stop|$surplus_tasks" "Validator $last_node on the release"
-+  "$RELEASE_CERTIFICATE_SYNC_RACE_ERROR|$stop_warning_prefix|$upgrade_stop|$surplus_tasks|$stop_commit_error" \
-+  "Validator $last_node on the release"
- fail_on_unexpected_errors "$upgraded_log" "" "" "Upgraded validator $last_node"
+@@ -6009,7 +6009,6 @@ version = "5.1.0"
+ dependencies = [
+  "built",
+  "metrics-exporter-prometheus",
+- "rayon",
+  "shuttle-tokio-impl",
+  "snarkos-utilities",
+  "snarkvm",
+```
+
+**File**: `node/bft/src/helpers/storage.rs` (modified, +35/-19)
+```diff
+@@ -26,7 +26,7 @@ use snarkvm::{
+         narwhal::{BatchCertificate, BatchHeader, Transmission, TransmissionID},
+     },
+     prelude::{Address, Field, Network, Result, anyhow, bail, ensure},
+-    utilities::{cfg_into_iter, cfg_iter, cfg_sorted_by},
++    utilities::{cfg_into_iter, cfg_iter},
+ };
  
- log "🎉 Test passed! Validator $last_node stopped before the activation height without forking, the upgraded validators continued, and it rejoined once upgraded."
+ use anyhow::Context;
+@@ -542,26 +542,23 @@ impl<N: Network> Storage<N> {
+ 
+     /// Returns the certificates that have not yet been included in the ledger.
+     /// Note that the order of this set is by round and then insertion.
++    ///
++    /// Hazard: block sync inserts certificates in `rayon` tasks, and each insertion waits for the
++    /// write lock of `rounds`. A `rayon` call made while a lock of storage is held can thus wait
++    /// for ever for a worker that waits for that lock. This holds no lock while it reads the ledger.
+     pub(crate) fn get_pending_certificates(&self) -> IndexSet<BatchCertificate<N>> {
+-        // Obtain the read locks.
+-        let rounds = self.rounds.read();
++        let certificate_ids: Vec<_> = {
++            let rounds = self.rounds.read();
++            let mut sorted_rounds: Vec<_> = rounds.iter().collect();
++            sorted_rounds.sort_unstable_by_key(|(round, _)| **round);
++            sorted_rounds.into_iter().flat_map(|(_, entries)| entries.iter().map(|(id, _)| *id)).collect()
++        };
++        let pending_ids: Vec<_> = cfg_into_iter!(certificate_ids)
++            .filter(|certificate_id| !self.ledger.contains_certificate(certificate_id).unwrap_or(false))
++            .collect();
++        // Garbage collection can remove a certificate after the read of `rounds`.
+         let certificates = self.certificates.read();
+-
+-        // Iterate over the rounds.
+-        cfg_sorted_by!(rounds.clone(), |a, _, b, _| a.cmp(b))
+-            .flat_map(|(_, certificates_for_round)| {
+-                // Iterate over the certificates for the round.
+-                cfg_into_iter!(certificates_for_round).filter_map(|(certificate_id, _)| {
+-                    // Skip the certificate if it already exists in the ledger.
+-                    if self.ledger.contains_certificate(&certificate_id).unwrap_or(false) {
+-                        None
+-                    } else {
+-                        // Add the certificate to the pending certificates.
+-                        certificates.get(&certificate_id).cloned()
+-                    }
+-                })
+-            })
+-            .collect()
++        pending_ids.into_iter().filter_map(|certificate_id| certificates.get(&certificate_id).cloned()).collect()
+     }
+ 
+     /// Checks the given `batch_header` for validity, returning the missing transmissions from storage.
+@@ -1561,6 +1558,25 @@ pub(crate) mod tests {
+         assert_storage(&storage, &[], &[], &[], &Default::default());
+     }
+ 
++    #[test]
++    fn test_get_pending_certificates_orders_by_round_then_insertion() {
++        let rng = &mut TestRng::default();
++
++        let committee = snarkvm::ledger::committee::test_helpers::sample_committee(rng);
++        let ledger = Arc::new(MockLedgerService::new(committee));
++        let storage = Storage::<CurrentNetwork>::new(ledger, Arc::new(BFTMemoryService::new()), 10).unwrap();
++
++        use snarkvm::ledger::narwhal::batch_certificate::test_helpers::sample_batch_certificate_for_round;
++        let round_3 = [sample_batch_certificate_for_round(3, rng), sample_batch_certificate_for_round(3, rng)];
++        let round_2 = sample_batch_certificate_for_round(2, rng);
++        for certificate in [&round_3[0], &round_2, &round_3[1]] {
++            storage.testing_only_insert_certificate_testing_only(certificate.clone());
++        }
++
++        let pending: Vec<_> = storage.get_pending_certificates().into_iter().collect();
++        assert_eq!(pending, [round_2, round_3[0].clone(), round_3[1].clone()]);
++    }
++
+     #[test]
+     fn test_certificate_duplicate() {
+         let rng = &mut TestRng::default();
+```
+
+**File**: `node/bft/src/primary.rs` (modified, +16/-11)
+```diff
+@@ -2351,25 +2351,30 @@ impl<N: Network> Primary<N> {
+     async fn store_proposal_cache(&self, covers: Option<u64>) -> Result<()> {
+         // Hold the lock until the store completes, so that stores stay in order.
+         // The guard is owned by the write itself, so it stays held even if this future is dropped.
+-        let mut guard = self.proposal_cache_lock.clone().lock_owned().await;
++        let guard = self.proposal_cache_lock.clone().lock_owned().await;
+         if covers.is_some_and(|generation| guard.1 >= generation) {
+             return Ok(());
+         }
+         // Read the generation before the snapshot, so the snapshot includes every change it counts.
+         let generation = self.proposal_cache_generation.load(Ordering::SeqCst);
+-        let proposal = match &*self.proposed_batch.read() {
+-            ProposedBatchState::Certifying(p) => Some((**p).clone()),
+-            _ => None,
+-        };
+-        if let Some(proposal) = &proposal {
+-            guard.0 = proposal.round();
+-        }
+-        let signed_proposals = self.signed_proposals.read().clone();
+-        let pending_certificates = self.storage.get_pending_certificates();
+-        let proposal_cache = ProposalCache::new(guard.0, proposal, signed_proposals, pending_certificates);
++        let proposed_batch = self.proposed_batch.clone();
++        let signed_proposals = self.signed_proposals.clone();
++        let storage = self.storage.clone();
+         let node_data_dir = self.node_data_dir.clone();
++        // The snapshot is taken in the blocking task: `get_pending_certificates` waits for `rayon`
++        // workers, which a tokio worker must not do.
+         spawn_blocking!({
+             let mut guard = guard;
++            let proposal = match &*proposed_batch.read() {
++                ProposedBatchState::Certifying(p) => Some((**p).clone()),
++                _ => None,
++            };
++            if let Some(proposal) = &proposal {
++                guard.0 = proposal.round();
++            }
++            let signed_proposals = signed_proposals.read().clone();
++            let pending_certificates = storage.get_pending_certificates();
++            let proposal_cache = ProposalCache::new(guard.0, proposal, signed_proposals, pending_certificates);
+             let result = proposal_cache.store(&node_data_dir);
+             if result.is_ok() {
+                 guard.1 = generation;
+```
+
+**File**: `node/bft/src/sync/mod.rs` (modified, +17/-8)
+```diff
+@@ -362,18 +362,27 @@ impl<N: Network> Sync<N> {
+     /// Syncs the storage with the ledger at bootup.
+     ///
+     /// This is called when starting the validator and after finishing a sync without BFT.
++    ///
++    /// It works on a copy of the pending blocks, and does not hold their lock while it waits for
++    /// `rayon`. Two callers hold the async `response_lock` across the call.
++    /// Hazard: the copy stays correct only because nothing adds a pending block meanwhile. The
++    /// callers run before sync starts, or hold `response_lock`, under which all pending blocks are
++    /// added.
+     fn sync_storage_with_ledger_at_bootup(&self) -> Result<()> {
+-        let mut pending_blocks = self.pending_blocks.lock();
+         let latest_ledger_block = self.ledger.latest_block();
+ 
+-        // Remove any obsolete pending blocks.
+-        while let Some(block) = pending_blocks.front()
+-            && block.height() <= latest_ledger_block.height()
+-        {
+-            pending_blocks.pop_front();
+-        }
++        let pending_blocks: Vec<PendingBlock<N>> = {
++            let mut pending_blocks = self.pending_blocks.lock();
++            // Remove any obsolete pending blocks.
++            while let Some(block) = pending_blocks.front()
++                && block.height() <= latest_ledger_block.height()
++            {
++                pending_blocks.pop_front();
++            }
++            pending_blocks.iter().cloned().collect()
++        };
+ 
+-        let latest_block: &Block<N> = pending_blocks.back().map(|block| block.deref()).unwrap_or(&latest_ledger_block);
++        let latest_block: &Block<N> = pending_blocks.last().map(|block| block.deref()).unwrap_or(&latest_ledger_block);
+         let max_height = latest_block.height();
+ 
+         // Determine the maximum number of blocks corresponding to rounds
+```
+
+**File**: `node/metrics/Cargo.toml` (modified, +0/-3)
+```diff
+@@ -25,9 +25,6 @@ version = "0.19"
+ default-features = false
+ features = [ "http-listener" ]
+ 
+-[dependencies.rayon]
+-workspace = true
+-
+ [dependencies.snarkos-utilities]
+ workspace = true
+ 
+```
+
+**File**: `node/metrics/src/lib.rs` (modified, +16/-27)
+```diff
+@@ -22,20 +22,18 @@ pub use names::*;
+ // this crate uses as `metrics::`.
+ pub use snarkvm::metrics::*;
+ 
+-use rayon::prelude::*;
+-
+ use snarkos_utilities::locks::parking_lot::Mutex;
+ use snarkvm::{
+     ledger::puzzle::SolutionID,
+-    prelude::{Block, Network, Transaction, cfg_iter},
++    prelude::{Block, Network, Transaction},
+ };
+ use std::{
+     collections::{BTreeMap, HashMap},
+     net::SocketAddr,
+     sync::{
+         Arc,
+         OnceLock,
+-        atomic::{AtomicBool, AtomicUsize, Ordering},
++        atomic::{AtomicBool, Ordering},
+         mpsc,
+     },
+     thread,
+@@ -180,31 +178,22 @@ impl Drop for MetricsShutdownGuard {
+ pub fn update_block_metrics<N: Network>(block: &Block<N>) {
+     use snarkvm::ledger::ConfirmedTransaction;
+ 
+-    let accepted_deploy = AtomicUsize::new(0);
+-    let accepted_execute = AtomicUsize::new(0);
+-    let rejected_deploy = AtomicUsize::new(0);
+-    let rejected_execute = AtomicUsize::new(0);
+-
+-    // Add transaction to atomic counter based on enum type match.
+-    cfg_iter!(block.transactions()).for_each(|tx| match tx {
+-        ConfirmedTransaction::AcceptedDeploy(_, _, _) => {
+-            accepted_deploy.fetch_add(1, Ordering::Relaxed);
+-        }
+-        ConfirmedTransaction::AcceptedExecute(_, _, _) => {
+-            accepted_execute.fetch_add(1, Ordering::Relaxed);
++    // Hazard: the ledger calls this while it holds its update lock, so `rayon` work here would
++    // wait for `rayon` with that lock held.
++    let (mut accepted_deploy, mut accepted_execute, mut rejected_deploy, mut rejected_execute) = (0usize, 0, 0, 0);
++    for transaction in block.transactions().iter() {
++        match transaction {
++            ConfirmedTransaction::AcceptedDeploy(..) => accepted_deploy += 1,
++            ConfirmedTransaction::AcceptedExecute(..) => accepted_execute += 1,
++            ConfirmedTransaction::RejectedDeploy(..) => rejected_deploy += 1,
++            ConfirmedTransaction::RejectedExecute(..) => rejected_execute += 1,
+         }
+-        ConfirmedTransaction::RejectedDeploy(_, _, _, _) => {
+-            rejected_deploy.fetch_add(1, Ordering::Relaxed);
+-        }
+-        ConfirmedTransaction::RejectedExecute(_, _, _, _) => {
+-            rejected_execute.fetch_add(1, Ordering::Relaxed);
+-        }
+-    });
++    }
+ 
+-    increment_gauge(blocks::ACCEPTED_DEPLOY, accepted_deploy.load(Ordering::Relaxed) as f64);
+-    increment_gauge(blocks::ACCEPTED_EXECUTE, accepted_execute.load(Ordering::Relaxed) as f64);
+-    increment_gauge(blocks::REJECTED_DEPLOY, rejected_deploy.load(Ordering::Relaxed) as f64);
+-    increment_gauge(blocks::REJECTED_EXECUTE, rejected_execute.load(Ordering::Relaxed) as f64);
++    increment_gauge(blocks::ACCEPTED_DEPLOY, accepted_deploy as f64);
++    increment_gauge(blocks::ACCEPTED_EXECUTE, accepted_execute as f64);
++    increment_gauge(blocks::REJECTED_DEPLOY, rejected_deploy as f64);
++    increment_gauge(blocks::REJECTED_EXECUTE, rejected_execute as f64);
+ 
+     // Update aborted transactions and solutions.
+     increment_gauge(blocks::ABORTED_TRANSACTIONS, block.aborted_transaction_ids().len() as f64);
+```
+
+---
+
+### Incident Patch 2: `895ed96f` (2026-12-11)
+**Commit Message**: Merge release/v5.1 into staging
+
+**File**: `Cargo.lock` (modified, +0/-1)
+```diff
+@@ -6009,7 +6009,6 @@ version = "5.1.0"
+ dependencies = [
+  "built",
+  "metrics-exporter-prometheus",
+- "rayon",
+  "shuttle-tokio-impl",
+  "snarkos-utilities",
+  "snarkvm",
+```
+
+**File**: `node/bft/src/sync/mod.rs` (modified, +17/-8)
+```diff
+@@ -362,18 +362,27 @@ impl<N: Network> Sync<N> {
+     /// Syncs the storage with the ledger at bootup.
+     ///
+     /// This is called when starting the validator and after finishing a sync without BFT.
++    ///
++    /// It works on a copy of the pending blocks, and does not hold their lock while it waits for
++    /// `rayon`. Two callers hold the async `response_lock` across the call.
++    /// Hazard: the copy stays correct only because nothing adds a pending block meanwhile. The
++    /// callers run before sync starts, or hold `response_lock`, under which all pending blocks are
++    /// added.
+     fn sync_storage_with_ledger_at_bootup(&self) -> Result<()> {
+-        let mut pending_blocks = self.pending_blocks.lock();
+         let latest_ledger_block = self.ledger.latest_block();
+ 
+-        // Remove any obsolete pending blocks.
+-        while let Some(block) = pending_blocks.front()
+-            && block.height() <= latest_ledger_block.height()
+-        {
+-            pending_blocks.pop_front();
+-        }
++        let pending_blocks: Vec<PendingBlock<N>> = {
++            let mut pending_blocks = self.pending_blocks.lock();
++            // Remove any obsolete pending blocks.
++            while let Some(block) = pending_blocks.front()
++                && block.height() <= latest_ledger_block.height()
++            {
++                pending_blocks.pop_front();
++            }
++            pending_blocks.iter().cloned().collect()
++        };
+ 
+-        let latest_block: &Block<N> = pending_blocks.back().map(|block| block.deref()).unwrap_or(&latest_ledger_block);
++        let latest_block: &Block<N> = pending_blocks.last().map(|block| block.deref()).unwrap_or(&latest_ledger_block);
+         let max_height = latest_block.height();
+ 
+         // Determine the maximum number of blocks corresponding to rounds
+```
+
+**File**: `node/metrics/Cargo.toml` (modified, +0/-3)
+```diff
+@@ -25,9 +25,6 @@ version = "0.19"
+ default-features = false
+ features = [ "http-listener" ]
+ 
+-[dependencies.rayon]
+-workspace = true
+-
+ [dependencies.snarkos-utilities]
+ workspace = true
+ 
+```
+
+**File**: `node/metrics/src/lib.rs` (modified, +16/-27)
+```diff
+@@ -22,20 +22,18 @@ pub use names::*;
+ // this crate uses as `metrics::`.
+ pub use snarkvm::metrics::*;
+ 
+-use rayon::prelude::*;
+-
+ use snarkos_utilities::locks::parking_lot::Mutex;
+ use snarkvm::{
+     ledger::puzzle::SolutionID,
+-    prelude::{Block, Network, Transaction, cfg_iter},
++    prelude::{Block, Network, Transaction},
+ };
+ use std::{
+     collections::{BTreeMap, HashMap},
+     net::SocketAddr,
+     sync::{
+         Arc,
+         OnceLock,
+-        atomic::{AtomicBool, AtomicUsize, Ordering},
++        atomic::{AtomicBool, Ordering},
+         mpsc,
+     },
+     thread,
+@@ -180,31 +178,22 @@ impl Drop for MetricsShutdownGuard {
+ pub fn update_block_metrics<N: Network>(block: &Block<N>) {
+     use snarkvm::ledger::ConfirmedTransaction;
+ 
+-    let accepted_deploy = AtomicUsize::new(0);
+-    let accepted_execute = AtomicUsize::new(0);
+-    let rejected_deploy = AtomicUsize::new(0);
+-    let rejected_execute = AtomicUsize::new(0);
+-
+-    // Add transaction to atomic counter based on enum type match.
+-    cfg_iter!(block.transactions()).for_each(|tx| match tx {
+-        ConfirmedTransaction::AcceptedDeploy(_, _, _) => {
+-            accepted_deploy.fetch_add(1, Ordering::Relaxed);
+-        }
+-        ConfirmedTransaction::AcceptedExecute(_, _, _) => {
+-            accepted_execute.fetch_add(1, Ordering::Relaxed);
++    // Hazard: the ledger calls this while it holds its update lock, so `rayon` work here would
++    // wait for `rayon` with that lock held.
++    let (mut accepted_deploy, mut accepted_execute, mut rejected_deploy, mut rejected_execute) = (0usize, 0, 0, 0);
++    for transaction in block.transactions().iter() {
++        match transaction {
++            ConfirmedTransaction::AcceptedDeploy(..) => accepted_deploy += 1,
++            ConfirmedTransaction::AcceptedExecute(..) => accepted_execute += 1,
++            ConfirmedTransaction::RejectedDeploy(..) => rejected_deploy += 1,
++            ConfirmedTransaction::RejectedExecute(..) => rejected_execute += 1,
+         }
+-        ConfirmedTransaction::RejectedDeploy(_, _, _, _) => {
+-            rejected_deploy.fetch_add(1, Ordering::Relaxed);
+-        }
+-        ConfirmedTransaction::RejectedExecute(_, _, _, _) => {
+-            rejected_execute.fetch_add(1, Ordering::Relaxed);
+-        }
+-    });
++    }
+ 
+-    increment_gauge(blocks::ACCEPTED_DEPLOY, accepted_deploy.load(Ordering::Relaxed) as f64);
+-    increment_gauge(blocks::ACCEPTED_EXECUTE, accepted_execute.load(Ordering::Relaxed) as f64);
+-    increment_gauge(blocks::REJECTED_DEPLOY, rejected_deploy.load(Ordering::Relaxed) as f64);
+-    increment_gauge(blocks::REJECTED_EXECUTE, rejected_execute.load(Ordering::Relaxed) as f64);
++    increment_gauge(blocks::ACCEPTED_DEPLOY, accepted_deploy as f64);
++    increment_gauge(blocks::ACCEPTED_EXECUTE, accepted_execute as f64);
++    increment_gauge(blocks::REJECTED_DEPLOY, rejected_deploy as f64);
++    increment_gauge(blocks::REJECTED_EXECUTE, rejected_execute as f64);
+ 
+     // Update aborted transactions and solutions.
+     increment_gauge(blocks::ABORTED_TRANSACTIONS, block.aborted_transaction_ids().len() as f64);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4897** (2026-12-11): Prepare snarkOS 5.1.1-rc.1 for testnet (@snarkworld)
+- **PR #4894** (2026-12-11): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4890** (2026-12-10): Bump snarkVM to aleo-labs-protocol/snarkVM@e6917e83e (@aleo-labs-merge-bot[bot])
 - **PR #4889** (2026-12-10): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
+- **PR #4888** (2026-12-11): Panic when a thread enters rayon while it holds a lock (@cbeck88)
 - **PR #4887** (2026-12-11): Hold no lock while bootup sync and block metrics wait for rayon (@cbeck88)
-- **PR #4885** (2026-12-11): Hold no storage lock while the pending certificates are read from the ledger (@cbeck88)
-- **PR #4882** (2026-12-10): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
-- **PR #4880** (2026-12-11): Accept the release binary's in-flight commit error in the partial upgrade test (@cbeck88)
 
 ---
 
@@ -1872,39 +2255,3 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Empirical Invariant Guard in test_partial_upgrade.sh
-
-**RULE**:
-When implementing operations in `.ci/test_partial_upgrade.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `a831afec`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.ci/test_partial_upgrade.sh`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-# leaves tasks running when it does. If a subdag commit is in flight when it stops, it logs that
-# the commit failed because the node is shutting down. This build may log none of these.
-stop_commit_error="BFT failed to advance the subdag for round [0-9]+ — Unable to advance to the next block — Node is shutting down\\.$"
-  "$RELEASE_CERTIFICATE_SYNC_RACE_ERROR|$stop_warning_prefix|$upgrade_stop|$surplus_tasks|$stop_commit_error" \
-  "Validator $last_node on the release"
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-# leaves tasks running when it does. This build may log none of these.
-  "$RELEASE_CERTIFICATE_SYNC_RACE_ERROR|$stop_warning_prefix|$upgrade_stop|$surplus_tasks" "Validator $last_node on the release"
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a831afec` are properly handled with clean fallback behavior.

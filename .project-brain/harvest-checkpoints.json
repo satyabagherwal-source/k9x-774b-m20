@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T17:49:25.885Z",
+  "last_updated": "2026-12-11T18:00:51.150Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -560,14 +560,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-taichuai-zdtaichu5-0-9b",
-      "content_hash": "1a5373847a1061cd42d6ee05300252ab8bf07aa42781e97c71c0e300a3465e42",
-      "verified_at": "2026-12-10T02:46:22.886Z",
+      "content_hash": "0070826463dd223f404a195790513e2be85e56debc0e91e41f5879f8f3111f71",
+      "verified_at": "2026-12-11T18:00:35.715Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T02:46:22.886Z"
+      "last_updated": "2026-12-11T18:00:35.715Z"
     },
     "Comfy-Org/Qwen-Image-2.1": {
       "repository": "Comfy-Org/Qwen-Image-2.1",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "794cea35a7a79ffd379fa13eec42d80f8a99a340d1751b273e1d877ea9f6db52",
-      "verified_at": "2026-12-11T15:14:22.012Z",
+      "content_hash": "34f81a3d601d752074b8b2ef74aacebecedd1e9afbf82e130d7f0ac8b1508a50",
+      "verified_at": "2026-12-11T18:00:47.542Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T15:14:22.012Z"
+      "last_updated": "2026-12-11T18:00:47.542Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -5181,14 +5181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kuddev-pebrel",
-      "content_hash": "8d7a26738ca3ef595d320e5672e81ff9f04bd9535fb25b53d468feb72fcb906f",
-      "verified_at": "2026-12-11T05:56:10.673Z",
+      "content_hash": "79112295fa7ea23c26cf3e12ec9a987627caeb9fc2da92da8abb615ac779c74c",
+      "verified_at": "2026-12-11T18:00:38.611Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T05:56:10.673Z"
+      "last_updated": "2026-12-11T18:00:38.611Z"
     },
     "alibaba/formily": {
       "repository": "alibaba/formily",
@@ -11361,14 +11361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-paradedb-paradedb",
-      "content_hash": "3a3e3b239f7cf4b42bd67740dec5db7ecba2a237161efd18bb5f9402118c9830",
-      "verified_at": "2026-12-11T03:00:34.460Z",
+      "content_hash": "2d97ed386d06bd44d0649de773f2753b5b7de97e77ce595c3ad39c01a6338e41",
+      "verified_at": "2026-12-11T18:00:51.149Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T03:00:34.460Z"
+      "last_updated": "2026-12-11T18:00:51.149Z"
     },
     "imsnif/diskonaut": {
       "repository": "imsnif/diskonaut",
