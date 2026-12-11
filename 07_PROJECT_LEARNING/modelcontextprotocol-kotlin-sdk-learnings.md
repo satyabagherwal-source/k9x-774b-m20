@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md`  
 > **Source**: github ([https://github.com/modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk))  
-> **Source Version**: `74c9bec3`  
+> **Source Version**: `faecb9bc`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T01:41:05.727Z  
+> **Timestamp**: 2026-12-11T07:29:00.856Z  
 > **Learning ID**: `learn-github-modelcontextprotocol-kotlin-sdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T01:41:05.720Z  
+> **Harvest Timestamp**: 2026-12-11T07:29:00.849Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The official Kotlin SDK for Model Context Protocol servers and clients. Maintained in collaboration with JetBrains
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1499 stars
+- **Stars / Engagement**: 1500 stars
 
 ---
 
@@ -1063,166 +1063,934 @@ public open class TransportSendOptions(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `74c9bec3` (2026-12-07)
-**Commit Message**: docs: document tool result content types and error handling (#1208)
+### Incident Patch 1: `9cdeda2d` (2026-12-08)
+**Commit Message**: fix(samples): stabilize kotlinlang-mcp-server test and build it in CI (#1224)
 
-Fixes #1071
+KotlinlangServerTest timed out on every run: under runTest the initialize
+timeout ran on the virtual clock while ChannelTransport replied from
+Dispatchers.Default. The test now uses runBlocking, as
+ProtocolConcurrencyIntegrationTest does, and creates the server session
+before connecting the client, since 0.16.0 still has the transport start
+race fixed in #1207.
 
-Adds README documentation for tool results, under **Server Features →
-Tools**:
+Add kotlinlang-mcp-server to the Build Samples matrix.
 
-- returning `ImageContent`, `AudioContent` and `EmbeddedResource` (text
-resource) from a tool handler;
-- error handling in tool handlers: returning `isError = true` yourself,
-what the server does when a handler throws (`Error executing tool
-<name>: <message>` with `isError = true`), and which exceptions are not
-converted (`CancellationException`, `UrlElicitationRequiredException`).
+Fixes #1051
 
-The snippets are knit examples (`example-server-tools-02.kt`, `-03.kt`),
-so they are compiled like the other README examples.
-
-Checked locally: `./gradlew :docs:knit :docs:compileKotlin`,
-`:docs:knitCheck`, `ktlintCheck`, `detekt`.
-
----------
-
-Co-authored-by: devcrocod <[REDACTED_EMAIL]>
-
-**File**: `README.md` (modified, +145/-0)
+**File**: `.github/workflows/samples.yml` (modified, +1/-0)
 ```diff
-@@ -35,6 +35,8 @@ standardized protocol interface.
-     * [Prompts](#prompts)
-     * [Resources](#resources)
-     * [Tools](#tools)
-+      * [Tool results](#tool-results)
-+      * [Error handling in tool handlers](#error-handling-in-tool-handlers)
-     * [Completion](#completion)
-     * [Logging](#logging)
-     * [Pagination](#pagination)
-@@ -462,6 +464,149 @@ Register as many tools as you need—long-running jobs can report progress via t
- trigger sampling (see below) when they need the client’s LLM. Set `listChanged = true` only if your tool catalog can
- change at runtime and your server will emit `notifications/tools/list_changed` when it does.
+@@ -30,6 +30,7 @@ jobs:
+         sample:
+           - kotlin-mcp-client
+           - kotlin-mcp-server
++          - kotlinlang-mcp-server
+           - simple-streamable-server
+           - weather-stdio-server
  
-+##### Tool results
+```
+
+**File**: `samples/kotlinlang-mcp-server/src/test/kotlin/org/kotlinlang/mcp/KotlinlangServerTest.kt` (modified, +4/-8)
+```diff
+@@ -5,9 +5,7 @@ import io.modelcontextprotocol.kotlin.sdk.client.Client
+ import io.modelcontextprotocol.kotlin.sdk.client.ClientOptions
+ import io.modelcontextprotocol.kotlin.sdk.testing.ChannelTransport
+ import io.modelcontextprotocol.kotlin.sdk.types.Implementation
+-import kotlinx.coroutines.joinAll
+-import kotlinx.coroutines.launch
+-import kotlinx.coroutines.test.runTest
++import kotlinx.coroutines.runBlocking
+ import org.kotlinlang.mcp.config.ServerConfig
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+@@ -23,7 +21,7 @@ class KotlinlangServerTest {
+     )
+ 
+     @Test
+-    fun `server registers both tools with correct schema and annotations`() = runTest {
++    fun `server registers both tools with correct schema and annotations`() = runBlocking {
+         val kotlinlangServer = KotlinlangServer(testConfig)
+         kotlinlangServer.use {
+             val (clientTransport, serverTransport) = ChannelTransport.createLinkedPair()
+@@ -33,10 +31,8 @@ class KotlinlangServerTest {
+                 options = ClientOptions(),
+             )
+ 
+-            joinAll(
+-                launch { client.connect(clientTransport) },
+-                launch { kotlinlangServer.server.createSession(serverTransport) },
+-            )
++            kotlinlangServer.server.createSession(serverTransport)
++            client.connect(clientTransport)
+ 
+             val tools = client.listTools().tools
+ 
+```
+
+---
+
+### Incident Patch 2: `faecb9bc` (2026-12-10)
+**Commit Message**: test(conformance): run the 2026-07-28 suites (#1240)
+
+Runs the 2026-07-28 conformance suites in CI. Part of #1069.
+
+## Motivation and Context
+CI ran conformance 0.1.16 only, so nothing checked the SDK against the
+2026-07-28 revision. Its scenarios ship in the 0.2.x runner, pinned here
+to 0.2.0-alpha.12.
+
+## How Has This Been Tested?
+- [x] Automated unit / integration tests
+- [ ] Tested manually
+- [ ] Tested in a real application
+
+All conformance suites pass locally and in CI on this PR. Every
+2026-07-28 failure is in the baseline.
+
+## Breaking Changes
+None.
+
+## Types of changes
+- [ ] Bug fix (non-breaking change which fixes an issue)
+- [ ] New feature (non-breaking change which adds functionality)
+- [x] Test update (non-breaking change which adds or updates tests)
+- [ ] Refactoring (non-breaking change which makes things better)
+- [ ] Breaking change (fix or feature that would cause existing
+functionality to change)
+- [x] Documentation update
+- [x] CI/build script update (update CI workflow or build scripts)
+
+## Checklist
+- [x] I have read the [MCP
+Documentation](https://modelcontextprotocol.io)
+- [x] My code follows the repository's style guidelines
+- [x] I have added automated te
+
+**File**: `.github/workflows/conformance.yml` (modified, +34/-0)
+```diff
+@@ -132,6 +132,40 @@ jobs:
+           node-version: ${{ env.NODE_VERSION }}
+           expected-failures: ./conformance-test/conformance-baseline.yml
+ 
++  modern:
++    runs-on: ubuntu-latest
++    name: "Conformance 2026-07-28: ${{ matrix.suite }}"
++    timeout-minutes: 20
 +
-+`CallToolResult.content` is a list of content blocks, so a single result can mix text with other media. Besides
-+`TextContent`, the SDK provides:
++    strategy:
++      fail-fast: false
++      matrix:
++        suite:
++          - server-modern
++          - client-modern
 +
-+* `ImageContent` and `AudioContent` — base64-encoded `data` plus a `mimeType`.
-+* `EmbeddedResource` — wraps a `TextResourceContents` or `BlobResourceContents` that carries its own `uri` and
-+  `mimeType`, so the client receives the resource inline instead of having to call `resources/read`.
-+* `ResourceLink` — only a reference (`uri`, `name`); the client fetches the content separately if it needs it.
++    steps:
++      - uses: actions/checkout@v7
 +
-+<!--- INCLUDE
-+import io.modelcontextprotocol.kotlin.sdk.server.Server
-+import io.modelcontextprotocol.kotlin.sdk.server.ServerOptions
-+import io.modelcontextprotocol.kotlin.sdk.types.AudioContent
-+import io.modelcontextprotocol.kotlin.sdk.types.CallToolResult
-+import io.modelcontextprotocol.kotlin.sdk.types.EmbeddedResource
-+import io.modelcontextprotocol.kotlin.sdk.types.ImageContent
-+import io.modelcontextprotocol.kotlin.sdk.types.Implementation
-+import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
-+import io.modelcontextprotocol.kotlin.sdk.types.TextContent
-+import io.modelcontextprotocol.kotlin.sdk.types.TextResourceContents
-+import kotlin.io.encoding.Base64
++      - name: Set up JDK
++        uses: actions/setup-java@v6
++        with:
++          java-version: ${{ env.JAVA_VERSION }}
++          distribution: ${{ env.JAVA_DISTRIBUTION }}
 +
-+// Stand-ins for your own code that produces binary data.
-+fun renderChartPng(): ByteArray = byteArrayOf()
-+fun synthesizeSpeechWav(): ByteArray = byteArrayOf()
++      - name: Set up Node.js
++        uses: actions/setup-node@v7
++        with:
++          node-version: ${{ env.NODE_VERSION }}
 +
-+fun main() {
-+    val server = Server(
-+        serverInfo = Implementation(name = "example-server", version = "1.0.0"),
-+        options = ServerOptions(
-+            capabilities = ServerCapabilities(tools = ServerCapabilities.Tools()),
-+        ),
-+    )
-+-->
++      - name: Setup Gradle
++        uses: gradle/actions/setup-gradle@v6.4.1
++        with:
++          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 +
-+```kotlin
-+// Image: base64-encode the raw bytes and set the MIME type.
-+server.addTool(name = "chart", description = "Render a chart as a PNG image") {
-+    CallToolResult(
-+        content = listOf(
-+            ImageContent(data = Base64.encode(renderChartPng()), mimeType = "image/png"),
-+        ),
-+    )
++      - name: Run conformance tests
++        run: ./conformance-test/run-conformance.sh ${{ matrix.suite }}
++
+   auth-scenarios:
+     runs-on: ubuntu-latest
+     name: "Conformance Auth Scenario: ${{ matrix.scenario }}"
+```
+
+**File**: `conformance-test/README.md` (modified, +47/-17)
+```diff
+@@ -2,7 +2,8 @@
+ 
+ Conformance tests for the Kotlin MCP SDK. Uses the external
+ [`@modelcontextprotocol/conformance`](https://www.npmjs.com/package/@modelcontextprotocol/conformance)
+-runner (pinned to **0.1.15**) to validate compliance with the MCP specification.
++runner to validate compliance with the MCP specification. The handshake-era suites are pinned to **0.1.16**;
++the 2026-07-28 suites to **0.2.0-alpha.12**.
+ 
+ ## Prerequisites
+ 
+@@ -12,7 +13,7 @@ runner (pinned to **0.1.15**) to validate compliance with the MCP specification.
+ 
+ ## Quick Start
+ 
+-Run **all** suites (server, client core, client auth) from the project root:
++Run **all** suites (server, client core, client auth, and the 2026-07-28 server and client suites) from the project root:
+ 
+ ```bash
+ ./conformance-test/run-conformance.sh all
+@@ -24,21 +25,24 @@ Run **all** suites (server, client core, client auth) from the project root:
+ ./conformance-test/run-conformance.sh <command> [extra-args...]
+ ```
+ 
+-| Command       | What it does                                                                         |
+-|---------------|--------------------------------------------------------------------------------------|
+-| `list`        | [List scenarios available in MCP Conformance Test Framework][list-scenarios-command] |
+-| `server`      | Starts the Ktor conformance server, runs the server test suite against it            |
+-| `client`      | Runs the client test suite (`initialize`, `tools_call`, `elicitation`, `sse-retry`)  |
+-| `client-auth` | Runs the client auth test suite (20 OAuth scenarios)                                 |
+-| `all`         | Runs all three suites sequentially                                                   |
++| Command         | What it does                                                                                  |
++|-----------------|-----------------------------------------------------------------------------------------------|
++| `list`          | [List scenarios available in MCP Conformance Test Framework][list-scenarios-command]          |
++| `server`        | Starts the Ktor conformance server, runs the server test suite against it                     |
++| `client`        | Runs the client test suite (`initialize`, `tools_call`, `elicitation`, `sse-retry`)           |
++| `client-auth`   | Runs the client auth test suite (20 OAuth scenarios)                                          |
++| `server-modern` | Starts the Ktor conformance server, runs the 2026-07-28 server suite against `/stateless/mcp` |
++| `client-modern` | Runs every client scenario, auth included, at protocol version 2026-07-28                     |
++| `all`           | Runs all five suites sequentially                                                             |
+ 
+ Any `[extra-args]` are forwarded to the conformance runner (e.g. `--verbose`).
+ 
+ ## What the Script Does
+ 
+ 1. **Builds** the module via `./gradlew :conformance-test:installDist`
+-2. For `server` — starts the conformance server on `localhost:3001`, polls until ready
+-3. Invokes `npx @modelcontextprotocol/conformance@0.1.15` with the appropriate arguments
++2. For `server` and `server-modern` — starts the conformance server on `localhost:3001`, polls until ready
++3. Invokes `npx @modelcontextprotocol/conformance@0.1.16` (`@0.2.0-alpha.12` for `server-modern` and `client-modern`)
++   with the appropriate arguments
+ 4. Saves results to `conformance-test/results/<command>/`
+ 5. Cleans up the server process on exit
+ 6. Exits non-zero if any suite fails
+@@ -53,17 +57,18 @@ Any `[extra-args]` are forwarded to the conformance runner (e.g. `--verbose`).
+ 
+ ```
+ conformance-test/
+-├── run-conformance.sh            # Single entry point script
+-├── conformance-baseline.yml      # Expected failures for known SDK limitations
++├── run-conformance.sh                   # Single entry point script
++├── conformance-baseline.yml             # Expected failures for known SDK limitations
++├── conformance-baseline-2026-07-28.yml  # The same for the 2026-07-28 suites
+ └── src/main/kotlin/.../conformance/
+-    ├── ConformanceServer.kt      # Ktor server entry point (StreamableHTTP, DNS rebinding, EventStore)
++    ├── ConformanceServer.kt      # Ktor server entry point (StreamableHTTP on /mcp, stateless on /stateless/mcp)
+     ├── ConformanceClient.kt      # Scenario-based client entry point (MCP_CONFORMANCE_SCENARIO routing)
+-    ├── ConformanceTools.kt       # 18 tool registrations
++    ├── ConformanceTools.kt       # 23 tool registrations
+     ├── ConformanceResources.kt   # 5 resource registrations (static, binary, template, watched, dynamic)
+     ├── ConformancePrompts.kt     # 5 prompt registrations (simple, args, image, embedded, dynamic)
+     ├── ConformanceCompletions.kt # completion/complete handler
+     ├── InMemoryEventStore.kt     # EventStore impl for SSE resumability (SEP-1699)
+-    └── auth/                     # OAuth client for 20 auth scenarios
++    └── auth/                     # OAu
+```
+
+**File**: `conformance-test/conformance-baseline-2026-07-28.yml` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++# Expected failures at protocol version 2026-07-28 (server-modern, client-modern).
++# Separate from conformance-baseline.yml: a scenario can pass at one version and fail at another.
++server:
++  # SEP-2575 subscriptions/listen
++  - server-stateless:sep-2575-server-sends-subscription-ack
++  - server-stateless:sep-2575-server-tags-subscription-id
++  - server-stateless:sep-2575-server-honors-notification-filter
++  - server-stateless:sep-2575-server-sends-tools-list-changed-on-subscription
++  - server-stateless:sep-2575-server-sends-prompts-list-changed-on-subscription
++  # SEP-2106 JSON Schema keywords
++  - json-schema-2020-12:json-schema-2020-12-additionalProperties
++  - json-schema-2020-12:sep-2106-composition-keywords-preserved
++  - json-schema-2020-12:sep-2106-conditional-keywords-preserved
++  # SEP-2243 Mcp-Param-* headers
++  - http-custom-header-server-validation
++  # SEP-2322 multi round-trip requests
++  - input-required-result-basic-elicitation
++  - input-required-result-basic-sampling
++  - input-required-result-basic-list-roots
++  - input-required-result-request-state
++  - input-required-result-multiple-input-requests
++  - input-required-result-multi-round
++  - input-required-result-non-tool-request
++  - input-required-result-result-type
++  - input-required-result-tampered-state
++  - input-required-result-capability-check
++  - input-required-result-ignore-extra-params
++  - input-required-result-missing-input-response
++
++client:
++  # SEP-2322 multi round-trip requests
++  - sep-2322-client-request-state
++  # SEP-2243 x-mcp-header
++  - http-custom-headers
++  - http-invalid-tool-headers
++  # SEP-2106 JSON Schema keywords
++  - json-schema-2020-12-preservation:json-schema-2020-12-client-additionalProperties-preserved
++  - json-schema-2020-12-preservation:sep-2106-client-composition-keywords-preserved
++  - json-schema-2020-12-preservation:sep-2106-client-conditional-keywords-preserved
+```
+
+**File**: `conformance-test/run-conformance.sh` (modified, +53/-3)
+```diff
+@@ -2,16 +2,20 @@
+ # Script to run MCP conformance tests for the Kotlin SDK.
+ #
+ # Usage: ./conformance-test/run-conformance.sh <command> [extra-args...]
+-# Commands: server | client | client-auth | all
++# Commands: list | server | client | client-auth | server-modern | client-modern | all
+ 
+ set -uo pipefail
+ 
+ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1; pwd)"
+ PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." || exit 1; pwd)"
+ 
+ CONFORMANCE_VERSION="0.1.16"
++MODERN_CONFORMANCE_VERSION="0.2.0-alpha.12"
++MODERN_SPEC_VERSION="2026-07-28"
+ PORT="${MCP_PORT:-3001}"
+ SERVER_URL="http://localhost:${PORT}/mcp"
++MODERN_SERVER_URL="http://localhost:${PORT}/stateless/mcp"
++MODERN_BASELINE="$SCRIPT_DIR/conformance-baseline-$MODERN_SPEC_VERSION.yml"
+ RESULTS_DIR="$SCRIPT_DIR/results"
+ SERVER_DIST="$SCRIPT_DIR/build/install/conformance-test/bin/conformance-test"
+ CLIENT_DIST="$SCRIPT_DIR/build/install/conformance-test/bin/conformance-client"
+@@ -144,6 +148,44 @@ run_client_auth_suite() {
+     return $rc
+ }
+ 
++run_server_modern_suite() {
++    local output_dir="$RESULTS_DIR/server-modern"
++    mkdir -p "$output_dir"
++    echo ""
++    echo "=========================================="
++    echo "  Running SERVER conformance tests ($MODERN_SPEC_VERSION)"
++    echo "=========================================="
++    start_server || return 1
++    local rc=0
++    npx "@modelcontextprotocol/conformance@$MODERN_CONFORMANCE_VERSION" server \
++        --url "$MODERN_SERVER_URL" \
++        --suite all \
++        --spec-version "$MODERN_SPEC_VERSION" \
++        --output-dir "$output_dir" \
++        --expected-failures "$MODERN_BASELINE" \
++        "$@" || rc=$?
++    stop_server
++    return $rc
 +}
 +
-+// Audio: the same shape as an image.
-+server.addTool(name = "speak", description = "Read a text aloud") {
-+    CallToolResult(
-+        content = listOf(
-+            AudioContent(data = Base64.encode(synthesizeSpeechWav()), mimeType = "audio/wav"),
-+        ),
-+    )
++run_client_modern_suite() {
++    local output_dir="$RESULTS_DIR/client-modern"
++    mkdir -p "$output_dir"
++    echo ""
++    echo "=========================================="
++    echo "  Running CLIENT conformance tests ($MODERN_SPEC_VERSION)"
++    echo "=========================================="
++    local rc=0
++    npx "@modelcontextprotocol/conformance@$MODERN_CONFORMANCE_VERSION" client \
++        --command "$CLIENT_DIST" \
++        --suite all \
++        --spec-version "$MODERN_SPEC_VERSION" \
++        --output-dir "$output_dir" \
++        --expected-failures "$MODERN_BASELINE" \
++        "$@" || rc=$?
++    return $rc
 +}
 +
-+// Embedded resource: a text resource that travels inside the result.
-+server.addTool(name = "read_config", description = "Return the current configuration") {
-+    CallToolResult(
-+        content = listOf(
-+            TextContent(text = "Current configuration:"),
-+            EmbeddedResource(
-+                resource = TextResourceContents(
-+                    text = """{"debug": false}""",
-+                    uri = "config://app/settings.json",
-+                    mimeType = "application/json",
-+                ),
+ # ============================================================================
+ # Main
+ # ============================================================================
+@@ -153,7 +195,7 @@ shift 2>/dev/null || true
+ 
+ if [ -z "$COMMAND" ]; then
+     echo "Usage: $0 <command> [extra-args...]"
+-    echo "Commands: list | server | client | client-auth | all"
++    echo "Commands: list | server | client | client-auth | server-modern | client-modern | all"
+     exit 1
+ fi
+ 
+@@ -174,14 +216,22 @@ case "$COMMAND" in
+     client-auth)
+         run_client_auth_suite "$@" || EXIT_CODE=1
+         ;;
++    server-modern)
++        run_server_modern_suite "$@" || EXIT_CODE=1
++        ;;
++    client-modern)
++        run_client_modern_suite "$@" || EXIT_CODE=1
++        ;;
+     all)
+         run_server_suite "$@" || EXIT_CODE=1
+         run_client_suite "$@" || EXIT_CODE=1
+         run_client_auth_suite "$@" || EXIT_CODE=1
++        run_server_modern_suite "$@" || EXIT_CODE=1
++        run_client_modern_suite "$@" || EXIT_CODE=1
+         ;;
+     *)
+         echo "Unknown command: $COMMAND"
+-        echo "Commands: list | server | client | client-auth | all"
++        echo "Commands: list | server | client | client-auth | server-modern | client-modern | all"
+         exit 1
+         ;;
+ esac
+```
+
+**File**: `conformance-test/src/main/kotlin/io/modelcontextprotocol/kotlin/sdk/conformance/ConformanceClient.kt` (modified, +184/-71)
+```diff
+@@ -1,23 +1,39 @@
++@file:OptIn(ExperimentalMcpApi::class)
++
+ package io.modelcontextprotocol.kotlin.sdk.conformance
+ 
+ import io.github.oshai.kotlinlogging.KotlinLogging
+ import io.ktor.client.HttpClient
+ import io.ktor.client.engine.cio.CIO
+ import io.ktor.client.plugins.HttpTimeout
+ import io.ktor.client.plugins.sse.SSE
++import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
+ import io.modelcontextprotocol.kotlin.sdk.client.Client
+ import io.modelcontextprotocol.kotlin.sdk.client.ClientOptions
+ import io.modelcontextprotocol.kotlin.sdk.client.StreamableHttpClientTransport
++import io.modelcontextprotocol.kotlin.sdk.client.VersionNegotiationMode
+ import io.modelcontextprotocol.kotlin.sdk.conformance.auth.registerAuthScenarios
+ import io.modelcontextprotocol.kotlin.sdk.types.CallToolRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.CallToolRequestParams
+ import io.modelcontextprotocol.kotlin.sdk.types.ClientCapabilities
+ import io.modelcontextprotocol.kotlin.sdk.types.ElicitResult
++import io.modelcontextprotocol.kotlin.sdk.types.EmptyJsonObject
++import io.modelcontextprotocol.kotlin.sdk.types.GetPromptRequest
++import io.modelcontextprotocol.kotlin.sdk.types.GetPromptRequestParams
+ import io.modelcontextprotocol.kotlin.sdk.types.Implementation
++import io.modelcontextprotocol.kotlin.sdk.types.McpJson
++import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceRequest
++import io.modelcontextprotocol.kotlin.sdk.types.ReadResourceRequestParams
++import io.modelcontextprotocol.kotlin.sdk.types.isModernProtocolVersion
+ import kotlinx.coroutines.runBlocking
+ import kotlinx.serialization.json.JsonObject
+ import kotlinx.serialization.json.buildJsonObject
++import kotlinx.serialization.json.encodeToJsonElement
++import kotlinx.serialization.json.jsonArray
++import kotlinx.serialization.json.jsonObject
++import kotlinx.serialization.json.jsonPrimitive
+ import kotlinx.serialization.json.put
++import kotlin.coroutines.cancellation.CancellationException
+ import kotlin.system.exitProcess
+ import kotlin.time.Duration.Companion.seconds
+ 
+@@ -71,7 +87,7 @@ fun main(args: Array<String>) {
+ }
+ 
+ // ============================================================================
+-// Shared HTTP client factory
++// Shared helpers
+ // ============================================================================
+ 
+ private fun createHttpClient(): HttpClient = HttpClient(CIO) {
+@@ -81,48 +97,61 @@ private fun createHttpClient(): HttpClient = HttpClient(CIO) {
+     }
+ }
+ 
++internal fun isModernRun(): Boolean =
++    System.getenv("MCP_CONFORMANCE_PROTOCOL_VERSION")?.let(::isModernProtocolVersion) == true
++
++internal fun versionNegotiationForRun(): VersionNegotiationMode =
++    if (isModernRun()) VersionNegotiationMode.Auto else VersionNegotiationMode.Legacy
++
++private fun scenarioClient(
++    name: String = "test-client",
++    capabilities: ClientCapabilities = ClientCapabilities(),
++    versionNegotiation: VersionNegotiationMode = versionNegotiationForRun(),
++): Client = Client(
++    clientInfo = Implementation(name, "1.0.0"),
++    options = ClientOptions(capabilities = capabilities, versionNegotiation = versionNegotiation),
++)
++
++private suspend fun Client.runAgainst(serverUrl: String, block: suspend Client.() -> Unit = {}) {
++    createHttpClient().use { httpClient ->
++        connect(StreamableHttpClientTransport(httpClient, serverUrl))
++        block()
++        close()
++    }
++}
++
++private suspend fun Client.callToolNamed(name: String, arguments: JsonObject = EmptyJsonObject) =
++    callTool(CallToolRequest(CallToolRequestParams(name = name, arguments = arguments)))
++
++private suspend fun tolerateRefusal(what: String, block: suspend () -> Unit) {
++    try {
++        block()
++    } catch (e: CancellationException) {
++        throw e
++    } catch (e: Exception) {
++        logger.debug(e) { "$what refused: ${e.message}" }
++    }
++}
++
+ // ============================================================================
+ // Basic scenarios (initialize, tools_call)
+ // ============================================================================
+ 
+ private suspend fun runBasicClient(serverUrl: String) {
+-    createHttpClient().use { httpClient ->
+-        val transport = StreamableHttpClientTransport(httpClient, serverUrl)
+-        val client = Client(
+-            clientInfo = Implementation("test-client", "1.0.0"),
+-            options = ClientOptions(capabilities = ClientCapabilities()),
+-        )
+-        client.connect(transport)
+-        client.close()
+-    }
++    scenarioClient().runAgainst(serverUrl)
+ }
+ 
+ private suspend fun runToolsCallClient(serverUrl: String) {
+-    createHttpClient().use { httpClient ->
+-        val transport = StreamableHttpClientTransport(httpClient, serverUrl)
+-        val client = Client(
+-            clientInfo = Implementation("test-client", "1.0.0"),
+-            options = ClientOptions(capabilities = ClientCapabilities()),
+-        )
+-        client.connect(transport)
+-
+-        val tools = client.list
+```
+
+**File**: `conformance-test/src/main/kotlin/io/modelcontextprotocol/kotlin/sdk/conformance/ConformanceServer.kt` (modified, +4/-0)
+```diff
+@@ -4,6 +4,7 @@ import io.ktor.server.cio.CIO
+ import io.ktor.server.engine.embeddedServer
+ import io.modelcontextprotocol.kotlin.sdk.server.Server
+ import io.modelcontextprotocol.kotlin.sdk.server.ServerOptions
++import io.modelcontextprotocol.kotlin.sdk.server.mcpStatelessStreamableHttp
+ import io.modelcontextprotocol.kotlin.sdk.server.mcpStreamableHttp
+ import io.modelcontextprotocol.kotlin.sdk.types.Implementation
+ import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
+@@ -16,6 +17,9 @@ fun main() {
+         ) {
+             createConformanceServer()
+         }
++        mcpStatelessStreamableHttp(path = "/stateless/mcp") {
++            createConformanceServer()
++        }
+     }.start(wait = true)
+ }
+ 
+```
+
+**File**: `conformance-test/src/main/kotlin/io/modelcontextprotocol/kotlin/sdk/conformance/ConformanceTools.kt` (modified, +117/-27)
+```diff
+@@ -1,10 +1,12 @@
+ package io.modelcontextprotocol.kotlin.sdk.conformance
+ 
+ import io.github.oshai.kotlinlogging.KotlinLogging
++import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
+ import io.modelcontextprotocol.kotlin.sdk.server.Server
+ import io.modelcontextprotocol.kotlin.sdk.types.AudioContent
+ import io.modelcontextprotocol.kotlin.sdk.types.BooleanSchema
+ import io.modelcontextprotocol.kotlin.sdk.types.CallToolResult
++import io.modelcontextprotocol.kotlin.sdk.types.ClientCapabilities
+ import io.modelcontextprotocol.kotlin.sdk.types.CreateMessageRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.CreateMessageRequestParams
+ import io.modelcontextprotocol.kotlin.sdk.types.DoubleSchema
+@@ -17,8 +19,12 @@ import io.modelcontextprotocol.kotlin.sdk.types.LegacyTitledEnumSchema
+ import io.modelcontextprotocol.kotlin.sdk.types.LoggingLevel
+ import io.modelcontextprotocol.kotlin.sdk.types.LoggingMessageNotification
+ import io.modelcontextprotocol.kotlin.sdk.types.LoggingMessageNotificationParams
++import io.modelcontextprotocol.kotlin.sdk.types.McpException
++import io.modelcontextprotocol.kotlin.sdk.types.McpJson
++import io.modelcontextprotocol.kotlin.sdk.types.MissingRequiredClientCapabilityData
+ import io.modelcontextprotocol.kotlin.sdk.types.ProgressNotification
+ import io.modelcontextprotocol.kotlin.sdk.types.ProgressNotificationParams
++import io.modelcontextprotocol.kotlin.sdk.types.RPCError
+ import io.modelcontextprotocol.kotlin.sdk.types.Role
+ import io.modelcontextprotocol.kotlin.sdk.types.SamplingMessage
+ import io.modelcontextprotocol.kotlin.sdk.types.StringSchema
+@@ -29,11 +35,18 @@ import io.modelcontextprotocol.kotlin.sdk.types.TitledSingleSelectEnumSchema
+ import io.modelcontextprotocol.kotlin.sdk.types.ToolSchema
+ import io.modelcontextprotocol.kotlin.sdk.types.UntitledMultiSelectEnumSchema
+ import io.modelcontextprotocol.kotlin.sdk.types.UntitledSingleSelectEnumSchema
++import io.modelcontextprotocol.kotlin.sdk.types.missingIn
++import io.modelcontextprotocol.kotlin.sdk.types.toEnvelopeOrNull
+ import kotlinx.coroutines.delay
+ import kotlinx.serialization.json.JsonPrimitive
++import kotlinx.serialization.json.add
+ import kotlinx.serialization.json.buildJsonObject
+ import kotlinx.serialization.json.double
++import kotlinx.serialization.json.encodeToJsonElement
+ import kotlinx.serialization.json.jsonPrimitive
++import kotlinx.serialization.json.put
++import kotlinx.serialization.json.putJsonArray
++import kotlinx.serialization.json.putJsonObject
+ import kotlin.time.Duration.Companion.milliseconds
+ 
+ // Minimal 1x1 PNG (base64)
+@@ -242,6 +255,11 @@ fun Server.registerConformanceTools() {
+         name = "test_elicitation_sep1330_enums",
+         description = "test_elicitation_sep1330_enums",
+     ) {
++        @Suppress("DEPRECATION")
++        val legacyEnum = LegacyTitledEnumSchema(
++            enumValues = listOf("opt1", "opt2", "opt3"),
++            enumNames = listOf("Option One", "Option Two", "Option Three"),
++        )
+         val schema = ElicitRequestParams.RequestedSchema(
+             properties = mapOf(
+                 // Untitled single-select
+@@ -257,12 +275,7 @@ fun Server.registerConformanceTools() {
+                     ),
+                 ),
+                 // Legacy titled (deprecated) — uses enum + enumNames
+-                @Suppress("DEPRECATION")
+-                "legacyEnum"
+-                    to LegacyTitledEnumSchema(
+-                        enumValues = listOf("opt1", "opt2", "opt3"),
+-                        enumNames = listOf("Option One", "Option Two", "Option Three"),
+-                    ),
++                "legacyEnum" to legacyEnum,
+                 // Untitled multi-select
+                 "untitledMulti" to UntitledMultiSelectEnumSchema(
+                     items = UntitledMultiSelectEnumSchema.Items(
+@@ -385,31 +398,34 @@ fun Server.registerConformanceTools() {
+         )
+     }
+ 
+-    // 16. json_schema_2020_12_tool — SEP-1613
++    // 16. json_schema_2020_12_tool — SEP-1613, SEP-2106
+     addTool(
+         name = "json_schema_2020_12_tool",
+-        description = "Tool with JSON Schema 2020-12 features for conformance testing (SEP-1613)",
++        description = "Tool with JSON Schema 2020-12 features for conformance testing (SEP-1613, SEP-2106)",
+         inputSchema = ToolSchema(
++            schema = "https://json-schema.org/draft/2020-12/schema",
++            defs = buildJsonObject {
++                putJsonObject("address") {
++                    put($$"$anchor", "addressDef")
++                    put("type", "object")
++                    putJsonObject("properties") {
++                        putJsonObject("street") { put("type", "string") }
++                        putJsonObject("city") { put("type", "string") }
++                    }
++                }
++            },
+             properties = buildJsonObject {
+-                put(
+-                    "name",
+-                    buildJsonObject {
+-                        put("type", Json
+```
+
+**File**: `conformance-test/src/main/kotlin/io/modelcontextprotocol/kotlin/sdk/conformance/auth/authCodeFlow.kt` (modified, +20/-15)
+```diff
+@@ -7,9 +7,11 @@ import io.ktor.client.plugins.plugin
+ import io.ktor.client.plugins.sse.SSE
+ import io.ktor.http.HttpHeaders
+ import io.ktor.http.HttpStatusCode
++import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
+ import io.modelcontextprotocol.kotlin.sdk.client.Client
+ import io.modelcontextprotocol.kotlin.sdk.client.ClientOptions
+ import io.modelcontextprotocol.kotlin.sdk.client.StreamableHttpClientTransport
++import io.modelcontextprotocol.kotlin.sdk.conformance.versionNegotiationForRun
+ import io.modelcontextprotocol.kotlin.sdk.types.CallToolRequest
+ import io.modelcontextprotocol.kotlin.sdk.types.CallToolRequestParams
+ import io.modelcontextprotocol.kotlin.sdk.types.ClientCapabilities
+@@ -18,6 +20,7 @@ import kotlinx.serialization.json.jsonArray
+ import kotlinx.serialization.json.jsonPrimitive
+ import java.util.UUID
+ 
++@OptIn(ExperimentalMcpApi::class)
+ internal suspend fun runAuthClient(serverUrl: String) {
+     val httpClient = HttpClient(CIO) {
+         install(SSE)
+@@ -26,9 +29,10 @@ internal suspend fun runAuthClient(serverUrl: String) {
+ 
+     var accessToken: String? = null
+     var authAttempts = 0
+-    // Cache discovery and credentials across retries
++    // A 401 repeats discovery: the server may have moved to another authorization server.
+     var cachedDiscovery: DiscoveryResult? = null
+-    var cachedCredentials: ClientCredentials? = null
++    val credentialsByIssuer = mutableMapOf<String?, ClientCredentials>()
++    var requestedScope: String? = null
+ 
+     httpClient.plugin(HttpSend).intercept { request ->
+         // Add existing token if available
+@@ -49,12 +53,11 @@ internal suspend fun runAuthClient(serverUrl: String) {
+         if ((needsAuth || needsStepUp) && authAttempts < 3) {
+             authAttempts++
+ 
+-            // Discover metadata (cache across retries)
+-            if (cachedDiscovery == null) {
+-                val resourceMetadataUrl = extractParam(wwwAuth, "resource_metadata")
+-                cachedDiscovery = discoverOAuthMetadata(httpClient, serverUrl, resourceMetadataUrl)
+-            }
+-            val discovery: DiscoveryResult = cachedDiscovery
++            // Otherwise the interceptor sends the rejected token to the authorization server.
++            if (needsAuth) accessToken = null
++            val discovery = cachedDiscovery.takeUnless { needsAuth }
++                ?: discoverOAuthMetadata(httpClient, serverUrl, extractParam(wwwAuth, "resource_metadata"))
++            cachedDiscovery = discovery
+ 
+             // Validate PRM resource matches server URL (RFC 8707)
+             val discoveredResource = discovery.resourceUrl
+@@ -83,19 +86,18 @@ internal suspend fun runAuthClient(serverUrl: String) {
+             // Verify PKCE support
+             verifyPkceSupport(metadata)
+ 
+-            // Resolve client credentials (cache across retries)
+-            if (cachedCredentials == null) {
+-                cachedCredentials = resolveClientCredentials(httpClient, metadata)
++            val creds = credentialsByIssuer.getOrPut(metadata["issuer"]?.jsonPrimitive?.content) {
++                resolveClientCredentials(httpClient, metadata)
+             }
+-            val creds: ClientCredentials = cachedCredentials
+ 
+             // Determine scope
+             val scope = if (needsStepUp) {
+-                stepUpScope
++                unionScopes(requestedScope, stepUpScope)
+             } else {
+                 val wwwAuthScope = extractParam(wwwAuth, "scope")
+                 selectScope(wwwAuthScope, discovery.scopesSupported)
+             }
++            requestedScope = scope
+ 
+             // PKCE
+             val codeVerifier = generateCodeVerifier()
+@@ -116,7 +118,7 @@ internal suspend fun runAuthClient(serverUrl: String) {
+             )
+ 
+             // Follow the authorization redirect to get auth code
+-            val authCode = followAuthorizationRedirect(httpClient, authUrl, CALLBACK_URL, state)
++            val authCode = followAuthorizationRedirect(httpClient, authUrl, CALLBACK_URL, state, metadata)
+ 
+             // Exchange code for tokens
+             accessToken = exchangeCodeForTokens(
+@@ -144,7 +146,10 @@ internal suspend fun runAuthClient(serverUrl: String) {
+         val transport = StreamableHttpClientTransport(client, serverUrl)
+         val mcpClient = Client(
+             clientInfo = Implementation("test-auth-client", "1.0.0"),
+-            options = ClientOptions(capabilities = ClientCapabilities()),
++            options = ClientOptions(
++                capabilities = ClientCapabilities(),
++                versionNegotiation = versionNegotiationForRun(),
 +            ),
-+        ),
+         )
+         mcpClient.connect(transport)
+         mcpClient.listTools()
+```
+
+---
+
+### Incident Patch 3: `c304d6b3` (2026-12-09)
+**Commit Message**: fix(server): check a GET's Accept and protocol version before the SSE upgrade (#1210)
+
+`GET` goes through `sse {}`, which sends `200` before its handler runs,
+so the `Accept` (406) and `MCP-Protocol-Version` (400) checks came too
+late. The `GET` guard from #1032 now runs both before the upgrade,
+reusing the transport's checks. With #1032 this covers all four cases in
+the issue.
+
+closes #1036
+
+## How Has This Been Tested?
+Two new `StreamableHttpResponseDeliveryTest` cases fail on `main` with
+`200` and pass with the fix. Server `jvmTest`, ktlint, detekt and
+`checkKotlinAbi` pass, and so do
+[Build](https://github.com/yadava5/kotlin-sdk/actions/runs/44646606610)
+and
+[Conformance](https://github.com/yadava5/kotlin-sdk/actions/runs/44646610747)
+on my fork.
+
+## Breaking Changes
+None.
+
+## Types of changes
+- [x] Bug fix (non-breaking change which fixes an issue)
+- [ ] New feature (non-breaking change which adds functionality)
+- [ ] Breaking change (fix or feature that would cause existing
+functionality to change)
+- [ ] Documentation update
+
+## Checklist
+- [x] I have read the [MCP
+Documentation](https://modelcontextprotocol.io)
+- [x] My code follows the repository's style guidelines
+- [x] Ne
+
+**File**: `kotlin-sdk-server/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/server/KtorServer.kt` (modified, +8/-2)
+```diff
+@@ -633,17 +633,23 @@ private fun Route.installCancelCallOnClose() {
+     }
+ }
+ 
+-/** Checks the session of a GET before sse {}, which sends 200 and the headers before its handler runs. */
++/**
++ * Checks the `Accept` header, session and protocol version of a GET before sse {}, which sends 200 and the headers
++ * before its handler runs.
++ */
+ private fun Route.installGetSessionGuard(sessions: StreamableHttpSessionManager<StreamableHttpServerTransport>) {
+     val guard = createRouteScopedPlugin("MCP-StreamableHttpGetSessionGuard") {
+         onCall { call ->
+             if (call.request.httpMethod != HttpMethod.Get || call.isHandled) return@onCall
++            if (!call.validateAcceptsEventStream()) return@onCall
+             val sessionId = call.sessionIdOrReject() ?: return@onCall
+             // Touched so that the session cannot expire before sse {} runs.
+-            if (sessions.touch(sessionId) == null) {
++            val transport = sessions.touch(sessionId)
++            if (transport == null) {
+                 call.rejectSessionNotFound()
+                 return@onCall
+             }
++            if (!transport.validateProtocolVersion(call)) return@onCall
+             call.response.header(MCP_SESSION_ID_HEADER, sessionId)
+         }
+     }
+```
+
+**File**: `kotlin-sdk-server/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/server/StreamableHttpServerTransport.kt` (modified, +13/-10)
+```diff
+@@ -599,15 +599,7 @@ public class StreamableHttpServerTransport(private val configuration: Configurat
+         // for server-to-client notifications when enableJsonResponse = true.
+         val sseSession = session ?: error("Server session can't be null for streaming GET requests")
+ 
+-        val acceptHeader = call.request.header(HttpHeaders.Accept)
+-        if (!acceptHeader.accepts(ContentType.Text.EventStream)) {
+-            call.reject(
+-                HttpStatusCode.NotAcceptable,
+-                RPCError.ErrorCode.CONNECTION_CLOSED,
+-                "Not Acceptable: Client must accept text/event-stream",
+-            )
+-            return
+-        }
++        if (!call.validateAcceptsEventStream()) return
+ 
+         if (!validateSession(call) || !validateProtocolVersion(call)) return
+ 
+@@ -767,7 +759,7 @@ public class StreamableHttpServerTransport(private val configuration: Configurat
+         return true
+     }
+ 
+-    private suspend fun validateProtocolVersion(call: ApplicationCall, id: RequestId? = null): Boolean {
++    internal suspend fun validateProtocolVersion(call: ApplicationCall, id: RequestId? = null): Boolean {
+         val version = call.request.headers[MCP_PROTOCOL_VERSION_HEADER] ?: return true
+ 
+         return when (version) {
+@@ -983,6 +975,17 @@ internal suspend fun ApplicationCall.rejectSessionNotFound(id: RequestId? = null
+     reject(HttpStatusCode.NotFound, REQUEST_TIMEOUT, "Session not found", id)
+ }
+ 
++/** Answers `406 Not Acceptable` and returns `false` unless the `Accept` header admits `text/event-stream`. */
++internal suspend fun ApplicationCall.validateAcceptsEventStream(): Boolean {
++    if (request.header(HttpHeaders.Accept).accepts(ContentType.Text.EventStream)) return true
++    reject(
++        HttpStatusCode.NotAcceptable,
++        RPCError.ErrorCode.CONNECTION_CLOSED,
++        "Not Acceptable: Client must accept text/event-stream",
 +    )
++    return false
 +}
-+```
 +
-+<!--- SUFFIX
-+}
-+-->
+ /** Closes this session, ignoring failures and giving up after [SSE_SESSION_CLOSE_TIMEOUT]. */
+ private suspend fun ServerSSESession.closeQuietly() {
+     try {
+```
+
+**File**: `kotlin-sdk-server/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/server/StreamableHttpResponseDeliveryTest.kt` (modified, +53/-0)
+```diff
+@@ -1,10 +1,15 @@
+ package io.modelcontextprotocol.kotlin.sdk.server
+ 
++import io.kotest.matchers.nulls.shouldNotBeNull
+ import io.kotest.matchers.shouldBe
++import io.kotest.matchers.string.shouldStartWith
++import io.ktor.client.HttpClient
+ import io.ktor.client.request.delete
+ import io.ktor.client.request.get
+ import io.ktor.client.request.header
++import io.ktor.client.request.post
+ import io.ktor.client.request.request
++import io.ktor.client.request.setBody
+ import io.ktor.client.statement.HttpResponse
+ import io.ktor.client.statement.bodyAsText
+ import io.ktor.http.ContentType
+@@ -17,6 +22,7 @@ import io.ktor.server.routing.get
+ import io.ktor.server.routing.routing
+ import io.ktor.server.testing.testApplication
+ import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCError
++import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCMessage
+ import io.modelcontextprotocol.kotlin.sdk.types.McpJson
+ import io.modelcontextprotocol.kotlin.sdk.types.RPCError
+ import org.junit.jupiter.params.ParameterizedTest
+@@ -91,6 +97,43 @@ class StreamableHttpResponseDeliveryTest {
+         response.status shouldBe HttpStatusCode.BadRequest
+     }
+ 
++    @Test
++    fun `stateful GET whose Accept header excludes event-stream returns 406`() = testApplication {
++        application { mcpStreamableHttp { testServer() } }
++        val sessionId = client.initialize()
 +
-+<!--- KNIT example-server-tools-02.kt -->
++        val response = client.get("/mcp") {
++            header(HttpHeaders.Host, "localhost")
++            header(HttpHeaders.Accept, ContentType.Application.Json.toString())
++            header(MCP_SESSION_ID_HEADER, sessionId)
++        }
 +
-+Use `BlobResourceContents(blob = ..., uri = ..., mimeType = ...)` instead of `TextResourceContents` for binary
-+resources; `blob` is base64-encoded as well.
++        response.status shouldBe HttpStatusCode.NotAcceptable
++        response.contentType()?.withoutParameters() shouldBe ContentType.Application.Json
++        val error = response.decodeError().error
++        error.message shouldBe "Not Acceptable: Client must accept text/event-stream"
++        error.code shouldBe RPCError.ErrorCode.CONNECTION_CLOSED
++    }
 +
-+##### Error handling in tool handlers
++    @Test
++    fun `stateful GET with an unsupported protocol version returns 400`() = testApplication {
++        application { mcpStreamableHttp { testServer() } }
++        val sessionId = client.initialize()
 +
-+MCP distinguishes two kinds of failures:
++        val response = client.get("/mcp") {
++            header(HttpHeaders.Host, "localhost")
++            header(HttpHeaders.Accept, eventStream)
++            header(MCP_SESSION_ID_HEADER, sessionId)
++            header("mcp-protocol-version", "1900-01-01")
++        }
 +
-+* **Tool execution errors** are returned as a normal result with `isError = true`. The model sees the message and can
-+  correct its call, for example by retrying with different arguments.
-+* **Protocol errors** are JSON-RPC errors, such as calling a tool that does not exist (`INVALID_PARAMS`).
++        response.status shouldBe HttpStatusCode.BadRequest
++        response.contentType()?.withoutParameters() shouldBe ContentType.Application.Json
++        val error = response.decodeError().error
++        error.message shouldStartWith "Bad Request: Unsupported protocol version"
++        error.code shouldBe RPCError.ErrorCode.CONNECTION_CLOSED
++    }
 +
-+For failures the model can act on, return the error result yourself, so you control the message:
+     @Test
+     fun `GET routes next to the stateful endpoint are not checked for a session`() = testApplication {
+         application {
+@@ -104,5 +147,15 @@ class StreamableHttpResponseDeliveryTest {
+         response.bodyAsText() shouldBe "ok"
+     }
+ 
++    private suspend fun HttpClient.initialize(): String {
++        val response = post("/mcp") {
++            header(HttpHeaders.Host, "localhost")
++            streamableHeaders()
++            setBody(McpJson.encodeToString(JSONRPCMessage.serializer(), initializeRequest()))
++        }
++        response.status shouldBe HttpStatusCode.OK
++        return response.headers[MCP_SESSION_ID_HEADER].shouldNotBeNull()
++    }
 +
-+<!--- INCLUDE
-+import io.modelcontextprotocol.kotlin.sdk.server.Server
-+import io.modelcontextprotocol.kotlin.sdk.server.ServerOptions
-+import io.modelcontextprotocol.kotlin.sdk.types.CallToolResult
-+import io.modelcontextprotocol.kotlin.sdk.types.Implementation
-+import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
-+import io.modelcontextprotocol.kotlin.sdk.types.TextContent
-+import kotlinx.serialization.json.JsonPrimitive
-+import kotlinx.serialization.json.doubleOrNull
-+
-+fun main() {
-+    val server = Server(
-+        serverInfo = Implementation(name = "example-server", version = "1.0.0"),
-+        options = ServerOptions(
-+            capabilities = ServerCapabilities(tools = ServerCapabilities.Tools()),
-+        ),
-+    )
-+-->
-+
-+```kot
+     private suspend fun HttpResponse.decodeError(): JSONRPCError = McpJson.decodeFromString(bodyAsText())
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1252** (2026-12-08): fix: drop experimental marker from types in stable signatures (@devcrocod)
+- **PR #1243** (closed): feat: add toString() to Protocol, Client, Server and ServerSession (@HenriqueMachine)
 - **PR #1241** (2026-12-04): test: fix flaky ClientDisconnectIntegrationTest (@devcrocod)
+- **PR #1240** (2026-12-10): test(conformance): run the 2026-07-28 suites (@devcrocod)
+- **PR #1238** (2026-12-09): Feat/1046 tostring (@Storjord)
 - **PR #1236** (2026-12-03): docs: add ROADMAP.md (@devcrocod)
-- **PR #1223** (2026-12-03): fix(client,server): close the remaining SEP-2243 header gaps (@devcrocod)
-- **PR #1222** (2026-11-30): fix(client): deliver JSON-RPC errors answered on HTTP 4xx to the caller (@e5l)
-- **PR #1221** (2026-11-27): fix(core): don't send -32021 to handshake-era clients (@e5l)
-- **PR #1220** (2026-11-30): fix(server): refuse request-scoped POSTs with unsupported media types (@e5l)
 
 ---
 
@@ -1242,42 +2010,21 @@ Co-authored-by: devcrocod <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: document tool result content types and error handling
+## X. samples): stabilize kotlinlang-mcp-server test and build it in CI
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in modelcontextprotocol/kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/samples.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in modelcontextprotocol/kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `74c9bec3`: docs: document tool result content types and error handling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9cdeda2d`: samples): stabilize kotlinlang-mcp-server test and build it in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/samples.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-      * [Tool results](#tool-results)
-      * [Error handling in tool handlers](#error-handling-in-tool-handlers)
-##### Tool results
-
-`CallToolResult.content` is a list of content blocks, so a single result can mix text with other media. Besides
-`TextContent`, the SDK provides:
-
-* `ImageContent` and `AudioContent` — base64-encoded `data` plus a `mimeType`.
-* `EmbeddedResource` — wraps a `TextResourceContents` or `BlobResourceContents` that carries its own `uri` and
-  `mimeType`, so the client receives the resource inline instead of having to call `resources/read`.
-* `ResourceLink` — only a reference (`uri`, `name`); the client fetches the content separately if it needs it.
-
-<!--- INCLUDE
-import io.modelcontextprotocol.kotlin.sdk.server.Server
-import io.modelcontextprotocol.kotlin.sdk.server.ServerOptions
-import io.modelcontextprotocol.kotlin.sdk.types.AudioContent
-import io.modelcontextprotocol.kotlin.sdk.types.CallToolResult
-import io.modelcontextprotocol.kotlin.sdk.types.EmbeddedResource
-import io.modelcontextprotocol.kotlin.sdk.types.ImageContent
-import io.modelcontextprotocol.kotlin.sdk.types.Implementation
-import io.modelcontextprotocol.kotlin.sdk.types.ServerCapabilities
-impo
+          - kotlinlang-mcp-server
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1287,4 +2034,4 @@ impo
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `74c9bec3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9cdeda2d` are properly handled with clean fallback behavior.

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-ODKC",
-    "timestamp": "2026-12-09T09:08:24.876Z",
-    "repository": "saltstack/salt",
-    "learningId": "learn-github-saltstack-salt",
-    "contentHash": "6e43838bed0435e5aa417a3e2be632fc21d60fd14648afff04d8f4a56eaffc6a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-PDVI",
-    "timestamp": "2026-12-09T09:09:11.934Z",
-    "repository": "Cloudflare/clairic",
-    "learningId": "learn-huggingface-cloudflare-clairic",
-    "contentHash": "d07e94ea234363edb91106e781c4eba51d8bbf0635821389a209d24583be3e57",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-PUIX",
-    "timestamp": "2026-12-09T09:09:33.513Z",
-    "repository": "mengangs/ipadn",
-    "learningId": "learn-github-mengangs-ipadn",
-    "contentHash": "1095892be33f4489c1d1fceda9daaed23fa8c4bf84a7ce930d5803092dd6cf80",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-LY07",
-    "timestamp": "2026-12-09T09:34:31.015Z",
-    "repository": "aws/aws-cdk",
-    "learningId": "learn-github-aws-aws-cdk",
-    "contentHash": "fba141efbf2f136d9839b2f0642d628c81b9db5a340512946135e05cf5ebea24",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-M2JC",
     "timestamp": "2026-12-09T09:34:36.888Z",
     "repository": "google/medgemma-2-E4B-it",
@@ -7490,6 +7430,66 @@
     "repository": "siderolabs/talos",
     "learningId": "learn-github-siderolabs-talos",
     "contentHash": "ae2c7acfceee317300be0aae1d48a59d84df6934c78c27f0ceef697848f98d2f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-01JY",
+    "timestamp": "2026-12-11T07:28:51.166Z",
+    "repository": "Nexting-ai/nexting",
+    "learningId": "learn-github-nexting-ai-nexting",
+    "contentHash": "009763169ee77c55886e4cc8880a8eb9301062d9c11ebcb578b35fe87bd3fd33",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-03XZ",
+    "timestamp": "2026-12-11T07:28:54.263Z",
+    "repository": "zai-org/GLM-5.3",
+    "learningId": "learn-huggingface-zai-org-glm-5-3",
+    "contentHash": "c3a67587d9ee1bfe096fd67b7d5044ac06a4cf00717e76e8625bca9e9800cc23",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-0AK6",
+    "timestamp": "2026-12-11T07:29:02.838Z",
+    "repository": "modelcontextprotocol/kotlin-sdk",
+    "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
+    "contentHash": "b1bbfc359343b3ca3d1bbb2c3bbf117cfa6bd53a30471c974cae3c1a1915587f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-0BZ6",
+    "timestamp": "2026-12-11T07:29:04.674Z",
+    "repository": "moby/buildkit",
+    "learningId": "learn-github-moby-buildkit",
+    "contentHash": "cfb1ca792a3c15a4dab18fe7394f545dd06dd3b476cfbd0590c573170b0cf803",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

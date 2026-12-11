@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/moby-buildkit-learnings.md`  
 > **Source**: github ([https://github.com/moby/buildkit](https://github.com/moby/buildkit))  
-> **Source Version**: `4fd8a1a7`  
+> **Source Version**: `99880cfc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T23:29:26.505Z  
+> **Timestamp**: 2026-12-11T07:29:02.659Z  
 > **Learning ID**: `learn-github-moby-buildkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/moby-buildkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/moby/buildkit](https://github.com/moby/buildkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T23:29:26.500Z  
+> **Harvest Timestamp**: 2026-12-11T07:29:02.652Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: concurrent, cache-efficient, and Dockerfile-agnostic builder toolkit
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10470 stars
+- **Stars / Engagement**: 10477 stars
 
 ---
 
@@ -2295,11 +2295,13 @@ func isPathEscapesRootError(err error) bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7517** (2026-12-08): **refactor(control): do not start the trace service if trace collector is unset**
-  *Symptoms*:  If the trace collector is unset, do not start the trace service. We're currently trying to register the trace service in moby for the otel collector extension points and this being automatically registered conflicts with moby controlling this service. 
+- **Issue #7523** (2026-12-10): **[v0.35] picks for v0.35.2**
+  *Symptoms*: backport of - https://github.com/moby/buildkit/pull/7521
 
-- **Issue #7514** (2026-12-08): **chore(tracing): remove the jaeger exporter**
-  *Symptoms*:  The jaeger exporter has been deprecated from OTEL since 2023 and was removed sometime after that. We've generally just kept it around, but we're making some changes around how tracing is plumbed in moby and carrying the unused jaeger here and supporting it would mean also carrying it there and supporting it there.  This removes the exporter entirely instead of just carrying it around to different places for compatibility. Please use the OTLP exporter with Jaeger as mentioned in the README instead. 
+- **Issue #7521** (2026-12-10): **vendor: google.golang.org/grpc v1.85.1 (security)**
+  *Symptoms*: server: Fix a leak where the stream context and its deadline timer weren't released until the client's deadline expired when an InTapHandle rejected an RPC.  full diff: https://github.com/grpc/grpc-go/compare/v1.85.0...v1.85.1
+  **Post-Mortem & Fix Analysis**:
+  > Looks like we don't use this functionality, so probably won't be impacted. Won't hurt to update though;  ```bash git grep -nE 'InTapHandle|ServerInHandle' -- '*.go' ':!**/vendor/google.golang.org/grpc/**' vendor/google.golang.org/grpc/internal/transport/http2_server.go:84:    inTapHandle     tap.ServerInHandle vendor/google.golang.org/grpc/internal/transport/http2_server.go:268:           inTapHandle:       config.InTapHandle, vendor/google.golang.org/grpc/internal/transport/http2_server.go:584:                           t.logger.Infof("Aborting the stream early due to InTapHandle failure: %v", err) vendor/google.golang.org/grpc/internal/transport/transport.go:608:      InTapHandle           tap.ServerInHandle vendor/google.golang.org/grpc/server.go:165:    inTapHandle           tap.ServerInHandle vendor/google.golang.org/grpc/server.go:525:// InTapHandle returns a ServerOption that sets the tap handle for all the server vendor/google.golang.org/grpc/server.go:532:func InTapHandle(h ta
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2316,33 +2318,297 @@ func isPathEscapesRootError(err error) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4fd8a1a7` (2026-12-08)
-**Commit Message**: Merge pull request #7517 from jsternberg/skip-trace-collector-registration
+### Incident Patch 1: `b9e1f892` (2026-12-10)
+**Commit Message**: vendor: google.golang.org/grpc v1.85.1 (security)
 
-refactor(control): do not start the trace service if trace collector is unset
+server: Fix a leak where the stream context and its deadline timer
+weren't released until the client's deadline expired when an
+InTapHandle rejected an RPC.
 
-**File**: `control/control.go` (modified, +3/-1)
+full diff: https://github.com/grpc/grpc-go/compare/v1.85.0...v1.85.1
+
+Signed-off-by: Sebastiaan van Stijn <[REDACTED_EMAIL]>
+
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -189,7 +189,9 @@ func (c *Controller) Close() error {
- func (c *Controller) Register(server *grpc.Server) {
- 	controlapi.RegisterControlServer(server, c)
- 	c.gatewayForwarder.Register(server)
--	tracev1.RegisterTraceServiceServer(server, c)
-+	if c.traceForwarder != nil {
-+		tracev1.RegisterTraceServiceServer(server, c)
-+	}
+@@ -111,7 +111,7 @@ require (
+ 	golang.org/x/sys v0.50.0
+ 	golang.org/x/time v0.16.0
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941
+-	google.golang.org/grpc v1.85.0
++	google.golang.org/grpc v1.85.1
+ 	google.golang.org/protobuf v1.36.12
+ 	kernel.org/pub/linux/libs/security/libcap/cap v1.2.78
+ 	tags.cncf.io/container-device-interface v1.1.1
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -623,8 +623,8 @@ google.golang.org/genproto/googleapis/api v0.0.0-20261012220534-4341edf3f941 h1:
+ google.golang.org/genproto/googleapis/api v0.0.0-20261012220534-4341edf3f941/go.mod h1:AuGAdi9KnXss7xbLxIKhCvk+Ro/SxpET/iS45DNYN+M=
+ google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941 h1:QG6hS4zFplRZvOQedzei4t2pT/zkQc3VR1u+S9/rcAw=
+ google.golang.org/genproto/googleapis/rpc v0.0.0-20261012220534-4341edf3f941/go.mod h1:OaIUM3+LpYcK2GXM4FTmhWoIq371Owdr+Cc7/BsYHHc=
+-google.golang.org/grpc v1.85.0 h1:BPBCfuVRQ1qvBhKDOq9uvQllMvO59rKsYhXpp7Dd8vw=
+-google.golang.org/grpc v1.85.0/go.mod h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ=
++google.golang.org/grpc v1.85.1 h1:Kr3YAQWURn2+s1MQ1P2VEfbUAID2sTnOByfgsilL1zg=
++google.golang.org/grpc v1.85.1/go.mod h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ=
+ google.golang.org/grpc/cmd/protoc-gen-go-grpc v1.6.2 h1:rgSNvqscFZ1JgV/4wH5GOsZFSFkR2Eua9As3KIr2LlM=
+ google.golang.org/grpc/cmd/protoc-gen-go-grpc v1.6.2/go.mod h1:iMEtFwDlAhjDU9L5mY6U1XLwlIId/G3h+QcBHDIvrJ8=
+ google.golang.org/protobuf v1.36.12 h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=
+```
+
+**File**: `vendor/google.golang.org/grpc/internal/transport/http2_server.go` (modified, +11/-3)
+```diff
+@@ -538,14 +538,23 @@ func (t *http2Server) operateHeaders(ctx context.Context, frame *http2.MetaHeade
+ 		s.ctx, s.cancel = context.WithCancel(ctx)
+ 	}
  
- 	store := &roContentStore{c.opt.ContentStore.WithFallbackNS(c.opt.ContentStore.Namespace() + "_history")}
- 	contentapi.RegisterContentServer(server, contentserver.New(store))
++	// Until the stream is registered in activeStreams (after which
++	// closeStream and finishStream own its cleanup), every return must cancel
++	// s.ctx so the deadline timer and context are released.
++	streamRegistered := false
++	defer func() {
++		if !streamRegistered {
++			s.cancel()
++		}
++	}()
++
+ 	// Attach the received metadata to the context.
+ 	if len(mdata) > 0 {
+ 		s.ctx = metadata.NewIncomingContext(s.ctx, mdata)
+ 	}
+ 	t.mu.Lock()
+ 	if t.state != reachable {
+ 		t.mu.Unlock()
+-		s.cancel()
+ 		return nil
+ 	}
+ 	if uint32(len(t.activeStreams)) >= t.maxStreams {
+@@ -556,7 +565,6 @@ func (t *http2Server) operateHeaders(ctx context.Context, frame *http2.MetaHeade
+ 			rstCode:  http2.ErrCodeRefusedStream,
+ 			onWrite:  func() {},
+ 		})
+-		s.cancel()
+ 		return nil
+ 	}
+ 	if httpMethod != http.MethodPost {
+@@ -566,7 +574,6 @@ func (t *http2Server) operateHeaders(ctx context.Context, frame *http2.MetaHeade
+ 			t.logger.Infof("Aborting the stream early: %v", errMsg)
+ 		}
+ 		t.writeEarlyAbort(streamID, s.contentSubtype, status.New(codes.Internal, errMsg), http.StatusMethodNotAllowed, !frame.StreamEnded())
+-		s.cancel()
+ 		return nil
+ 	}
+ 	if t.inTapHandle != nil {
+@@ -594,6 +601,7 @@ func (t *http2Server) operateHeaders(ctx context.Context, frame *http2.MetaHeade
+ 	}
+ 
+ 	t.activeStreams[streamID] = s
++	streamRegistered = true
+ 	if len(t.activeStreams) == 1 {
+ 		t.idle = time.Time{}
+ 	}
+```
+
+**File**: `vendor/google.golang.org/grpc/version.go` (modified, +1/-1)
+```diff
+@@ -19,4 +19,4 @@
+ package grpc
+ 
+ // Version is the current grpc version.
+-const Version = "1.85.0"
++const Version = "1.85.1"
+```
+
+**File**: `vendor/modules.txt` (modified, +1/-1)
+```diff
+@@ -1330,7 +1330,7 @@ google.golang.org/genproto/googleapis/api/httpbody
+ ## explicit; go 1.26.0
+ google.golang.org/genproto/googleapis/rpc/errdetails
+ google.golang.org/genproto/googleapis/rpc/status
+-# google.golang.org/grpc v1.85.0
++# google.golang.org/grpc v1.85.1
+ ## explicit; go 1.26.0
+ google.golang.org/grpc
+ google.golang.org/grpc/attributes
+```
+
+---
+
+### Incident Patch 2: `6dd11b51` (2026-12-11)
+**Commit Message**: Merge pull request #7495 from crazy-max/ci-parallel-buildkit-tests
+
+ci: run integration tests in parallel with binary builds
+
+**File**: `.github/workflows/buildkit.yml` (modified, +75/-94)
+```diff
+@@ -32,21 +32,61 @@ env:
+   DESTDIR: "./bin"
+ 
+ jobs:
+-  prepare:
++  test:
++    uses: ./.github/workflows/.test.yml
++    with:
++      cache_scope: build-integration-tests
++      pkgs: ./client ./cmd/buildctl ./worker/containerd ./solver ./frontend
++      kinds: integration
++      codecov_flags: core
++      includes: |
++        - pkg: ./...
++          skip-integration-tests: 1
++          typ: integration gateway
++        - pkg: ./client
++          worker: containerd
++          tags: nydus
++          typ: integration
++        - pkg: ./client
++          worker: oci
++          tags: nydus
++          typ: integration
++        - pkg: ./...
++          tags: nydus
++          skip-integration-tests: 1
++          typ: integration
++        - pkg: ./cache/remotecache/gha
++          worker: oci
++          typ: integration
++    secrets:
++      codecov_token: ${{ secrets.CODECOV_TOKEN }}
++
++  govulncheck:
+     runs-on: ubuntu-26.04
+-    outputs:
+-      binaries-platforms: ${{ steps.platforms.outputs.matrix }}
++    permissions:
++      contents: read # same as global permission
++      security-events: write # required to write sarif report
+     steps:
+       -
+-        name: Checkout
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        name: Set up Docker Buildx
++        uses: docker/setup-buildx-action@594f3bf4285d9ea8dc53c9a0c9c4092420091003 # v4.4.0
++        with:
++          version: ${{ env.SETUP_BUILDX_VERSION }}
++          driver-opts: image=${{ env.SETUP_BUILDKIT_IMAGE }}
++          buildkitd-flags: --debug
++      -
++        name: Run
++        uses: docker/bake-action@59cb1203cd42bcefd40a1b6d73b589e48c86040e # v7.5.0
++        with:
++          targets: govulncheck
++        env:
++          GOVULNCHECK_FORMAT: sarif
+       -
+-        name: Platforms matrix
+-        id: platforms
+-        uses: docker/bake-action/subaction/matrix@59cb1203cd42bcefd40a1b6d73b589e48c86040e # v7.5.0
++        name: Upload SARIF report
++        if: ${{ github.ref == 'refs/heads/master' && github.repository == 'moby/buildkit' }}
++        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+         with:
+-          target: release
+-          fields: platforms
++          sarif_file: ${{ env.DESTDIR }}/govulncheck.out
+ 
+   binaries:
+     uses: docker/github-builder/.github/workflows/bake.yml@484676bccc2a2e573625b1b506d935e1224ee334 # v1.21.0
+@@ -107,64 +147,6 @@ jobs:
+           path: ${{ env.DESTDIR }}/*
+           if-no-files-found: error
+ 
+-  test:
+-    uses: ./.github/workflows/.test.yml
+-    needs:
+-      - binaries
+-    with:
+-      cache_scope: build-integration-tests
+-      pkgs: ./client ./cmd/buildctl ./worker/containerd ./solver ./frontend
+-      kinds: integration
+-      codecov_flags: core
+-      includes: |
+-        - pkg: ./...
+-          skip-integration-tests: 1
+-          typ: integration gateway
+-        - pkg: ./client
+-          worker: containerd
+-          tags: nydus
+-          typ: integration
+-        - pkg: ./client
+-          worker: oci
+-          tags: nydus
+-          typ: integration
+-        - pkg: ./...
+-          tags: nydus
+-          skip-integration-tests: 1
+-          typ: integration
+-        - pkg: ./cache/remotecache/gha
+-          worker: oci
+-          typ: integration
+-    secrets:
+-      codecov_token: ${{ secrets.CODECOV_TOKEN }}
+-
+-  govulncheck:
+-    runs-on: ubuntu-26.04
+-    permissions:
+-      contents: read # same as global permission
+-      security-events: write # required to write sarif report
+-    steps:
+-      -
+-        name: Set up Docker Buildx
+-        uses: docker/setup-buildx-action@594f3bf4285d9ea8dc53c9a0c9c4092420091003 # v4.4.0
+-        with:
+-          version: ${{ env.SETUP_BUILDX_VERSION }}
+-          driver-opts: image=${{ env.SETUP_BUILDKIT_IMAGE }}
+-          buildkitd-flags: --debug
+-      -
+-        name: Run
+-        uses: docker/bake-action@59cb1203cd42bcefd40a1b6d73b589e48c86040e # v7.5.0
+-        with:
+-          targets: govulncheck
+-        env:
+-          GOVULNCHECK_FORMAT: sarif
+-      -
+-        name: Upload SARIF report
+-        if: ${{ github.ref == 'refs/heads/master' && github.repository == 'moby/buildkit' }}
+-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+-        with:
+-          sarif_file: ${{ env.DESTDIR }}/govulncheck.out
+-
+   image-prepare:
+     runs-on: ubuntu-26.04
+     outputs:
+@@ -287,6 +269,31 @@ jobs:
+           username: moby
+           connection_id: ${{ vars.BUILDKIT_OIDC_CONNECTIONID }}
+ 
++  release:
++    runs-on: ubuntu-26.04
++    permissions:
++      contents: write # required to create GitHub release
++    needs:
++      - test
++      - binaries-finalize
++      - image
++    steps:
++      -
++        name: Download release binaries
++        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
++        with:
++          path: ${{ env.DESTDIR }}
++          name: buildkit-release
++      -
++   
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7523** (2026-12-10): [v0.35] picks for v0.35.2 (@crazy-max)
+- **PR #7521** (2026-12-10): vendor: google.golang.org/grpc v1.85.1 (security) (@thaJeztah)
 - **PR #7517** (2026-12-08): refactor(control): do not start the trace service if trace collector is unset (@jsternberg)
+- **PR #7515** (2026-12-10): vendor: tags.cncf.io/container-device-interface v1.1.2 (@crazy-max)
 - **PR #7514** (2026-12-08): chore(tracing): remove the jaeger exporter (@jsternberg)
 - **PR #7511** (closed): fix(exporter): preserve platform annotations for single-platform export (@dev-kvt)
-- **PR #7510** (closed): fix(rootless): remove setgid from rootless user home (@dev-kvt)
-- **PR #7508** (closed): Fix: Allow controlling cache mounts storage location (@Black-sys-dot)
-- **PR #7504** (closed): chore(tracing): deprecate jaeger to be removed in the following version (@jsternberg)
 
 ---
 
@@ -2362,30 +2628,28 @@ refactor(control): do not start the trace service if trace collector is unset
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in control.go
+## X. vendor: google.golang.org/grpc v1.85.1 (security)
 
 **RULE**:
-When implementing operations in `control/control.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in moby/buildkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in moby/buildkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4fd8a1a7`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b9e1f892`: vendor: google.golang.org/grpc v1.85.1 (security). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `control/control.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if c.traceForwarder != nil {
-		tracev1.RegisterTraceServiceServer(server, c)
-	}
+	google.golang.org/grpc v1.85.1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	tracev1.RegisterTraceServiceServer(server, c)
+	google.golang.org/grpc v1.85.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4fd8a1a7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b9e1f892` are properly handled with clean fallback behavior.

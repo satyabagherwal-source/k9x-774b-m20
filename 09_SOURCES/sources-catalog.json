@@ -65,8 +65,8 @@
     "sourceUrl": "https://huggingface.co/zai-org/GLM-5.3",
     "sourceVersion": "hf-zai-org-glm-5.3",
     "license": "Open-Source",
-    "contentHash": "01df199c922aa65f8d86761da8237a7d17f75cabe6aa1a1bf397209543b9b779",
-    "lastHarvestedAt": "2026-12-06T02:11:17.844Z",
+    "contentHash": "c3a67587d9ee1bfe096fd67b7d5044ac06a4cf00717e76e8625bca9e9800cc23",
+    "lastHarvestedAt": "2026-12-11T07:28:54.269Z",
     "learningId": "learn-huggingface-zai-org-glm-5-3"
   },
   "hf-mudler-locate-anything.cpp-gguf": {
@@ -2113,10 +2113,10 @@
     "repository": "moby/buildkit",
     "platform": "github",
     "sourceUrl": "https://github.com/moby/buildkit",
-    "sourceVersion": "4fd8a1a7",
+    "sourceVersion": "99880cfc",
     "license": "Apache-2.0",
-    "contentHash": "7d446e17a2297f056337ce82fe070c3acdf092f94df4f5cb98db137b5b406675",
-    "lastHarvestedAt": "2026-12-08T23:29:27.996Z",
+    "contentHash": "cfb1ca792a3c15a4dab18fe7394f545dd06dd3b476cfbd0590c573170b0cf803",
+    "lastHarvestedAt": "2026-12-11T07:29:04.680Z",
     "learningId": "learn-github-moby-buildkit"
   },
   "microsoft-agent-governance-toolkit": {
@@ -8203,10 +8203,10 @@
     "repository": "modelcontextprotocol/kotlin-sdk",
     "platform": "github",
     "sourceUrl": "https://github.com/modelcontextprotocol/kotlin-sdk",
-    "sourceVersion": "74c9bec3",
+    "sourceVersion": "faecb9bc",
     "license": "NOASSERTION",
-    "contentHash": "765cbce74ca0de7e97e567f19d9f788ff3faca82b2b5192b4d1634ba90e0b2f0",
-    "lastHarvestedAt": "2026-12-08T01:41:07.839Z",
+    "contentHash": "b1bbfc359343b3ca3d1bbb2c3bbf117cfa6bd53a30471c974cae3c1a1915587f",
+    "lastHarvestedAt": "2026-12-11T07:29:02.845Z",
     "learningId": "learn-github-modelcontextprotocol-kotlin-sdk"
   },
   "ivanvorobei-swiftui": {
@@ -14648,5 +14648,15 @@
     "contentHash": "799ea5475b53e99e189f027b267c402479c72ab3471657c94bd2a32109b95b09",
     "lastHarvestedAt": "2026-12-11T01:58:52.585Z",
     "learningId": "learn-huggingface-google-magenta-realtime-3"
+  },
+  "nexting-ai-nexting": {
+    "repository": "Nexting-ai/nexting",
+    "platform": "github",
+    "sourceUrl": "https://github.com/Nexting-ai/nexting",
+    "sourceVersion": "1584d837",
+    "license": "MIT",
+    "contentHash": "009763169ee77c55886e4cc8880a8eb9301062d9c11ebcb578b35fe87bd3fd33",
+    "lastHarvestedAt": "2026-12-11T07:28:51.172Z",
+    "learningId": "learn-github-nexting-ai-nexting"
   }
 }

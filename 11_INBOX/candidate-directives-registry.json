@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T07:16:38.139Z",
+  "last_updated": "2026-12-11T07:29:14.179Z",
   "directives": [
     {
       "id": "CD-001",
@@ -133269,6 +133269,59 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-0GAU",
+      "directive_title": "docs(devices): explain onboarding and security model",
+      "source_repo": "nexting-ai-nexting-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0GAU-docs-devices-explain-onboarding-and-security-model.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-0AYB",
+      "directive_title": "stabilize kotlinlang-mcp-server test and build it in CI",
+      "source_repo": "modelcontextprotocol/kotlin-sdk",
+      "source_commit": "faecb9bc",
+      "staged_file": "11_INBOX/candidate-directives/CD-0AYB-stabilize-kotlinlang-mcp-server-test-and-build-it-in-ci.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-0CCP",
+      "directive_title": "google.golang.org/grpc v1.85.1 (security)",
+      "source_repo": "moby/buildkit",
+      "source_commit": "99880cfc",
+      "staged_file": "11_INBOX/candidate-directives/CD-0CCP-google-golang-org-grpc-v1-85-1-security.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-7187DA",
+      "directive_title": "docs(devices): explain onboarding and security model",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nexting-ai-nexting",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7187DA-docs-devices-explain-onboarding-and-secu.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-0JB0",
+      "directive_title": "samples): stabilize kotlinlang-mcp-server test and build it in CI",
+      "source_repo": "modelcontextprotocol-kotlin-sdk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0JB0-samples-stabilize-kotlinlang-mcp-server-test-and-build-it-in-ci.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "K"
     }
   ]
 }

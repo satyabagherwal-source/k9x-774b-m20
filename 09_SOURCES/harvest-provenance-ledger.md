@@ -18011,3 +18011,7 @@ Every entry in this ledger must capture:
 | `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `434437d2` | Multi-dimensional audit evidence | 2026-12-11T07:16:24.604Z |
 | `learn-github-nsh07-tomato` | `https://github.com/nsh07/Tomato` | `30d4172b` | Multi-dimensional audit evidence | 2026-12-11T07:16:26.336Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `60990b12` | Multi-dimensional audit evidence | 2026-12-11T07:16:29.294Z |
+| `learn-github-nexting-ai-nexting` | `https://github.com/Nexting-ai/nexting` | `1584d837` | Multi-dimensional audit evidence | 2026-12-11T07:28:51.172Z |
+| `learn-huggingface-zai-org-glm-5-3` | `https://huggingface.co/zai-org/GLM-5.3` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-11T07:28:54.269Z |
+| `learn-github-modelcontextprotocol-kotlin-sdk` | `https://github.com/modelcontextprotocol/kotlin-sdk` | `faecb9bc` | Multi-dimensional audit evidence | 2026-12-11T07:29:02.845Z |
+| `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `99880cfc` | Multi-dimensional audit evidence | 2026-12-11T07:29:04.680Z |

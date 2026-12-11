@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T07:16:39.171Z",
+  "last_updated": "2026-12-11T07:29:15.236Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T12:56:50.826Z",
@@ -948,7 +948,7 @@
       "staged_for_review": 1
     },
     "modelcontextprotocol-kotlin-sdk-learnings.md": {
-      "processed_at": "2026-12-08T01:41:28.585Z",
+      "processed_at": "2026-12-11T07:29:12.643Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2638,7 +2638,7 @@
       "staged_for_review": 0
     },
     "hf-zai-org-glm-5.3-learnings.md": {
-      "processed_at": "2026-12-06T02:11:29.707Z",
+      "processed_at": "2026-12-11T07:29:11.745Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4716,9 +4716,14 @@
       "processed_at": "2026-12-11T02:00:18.203Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "nexting-ai-nexting-learnings.md": {
+      "processed_at": "2026-12-11T07:29:09.097Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9681,
+  "total_dossiers_evaluated": 9684,
   "total_canonical_promoted": 870,
-  "total_staged_for_review": 7210
+  "total_staged_for_review": 7212
 }

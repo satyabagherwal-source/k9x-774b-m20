@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T07:16:29.302Z",
-  "total_cycles_completed": 16982,
-  "total_learnings_persisted": 16982,
-  "total_rules_promoted": 14533,
+  "last_updated": "2026-12-11T07:29:04.688Z",
+  "total_cycles_completed": 16986,
+  "total_learnings_persisted": 16986,
+  "total_rules_promoted": 14535,
   "history": [
-    {
-      "timestamp": "2026-12-10T07:01:49.031Z",
-      "repository": "oxc-project/oxc",
-      "learningId": "learn-github-oxc-project-oxc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T07:01:54.773Z",
-      "repository": "react/react-native-web",
-      "learningId": "learn-github-react-react-native-web",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T07:01:57.836Z",
-      "repository": "pulumi/pulumi",
-      "learningId": "learn-github-pulumi-pulumi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T07:02:02.500Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T07:12:36.694Z",
       "repository": "Amazon-FMR/Ergo",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-11T07:16:29.302Z",
       "repository": "siderolabs/talos",
       "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T07:28:51.284Z",
+      "repository": "Nexting-ai/nexting",
+      "learningId": "learn-github-nexting-ai-nexting",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T07:28:54.277Z",
+      "repository": "zai-org/GLM-5.3",
+      "learningId": "learn-huggingface-zai-org-glm-5-3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T07:29:02.854Z",
+      "repository": "modelcontextprotocol/kotlin-sdk",
+      "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T07:29:04.688Z",
+      "repository": "moby/buildkit",
+      "learningId": "learn-github-moby-buildkit",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

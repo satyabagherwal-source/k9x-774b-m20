@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T07:16:33.350Z",
-    "lastVerified": "2026-12-11T07:16:33.350Z",
+    "lastChecked": "2026-12-11T07:29:08.795Z",
+    "lastVerified": "2026-12-11T07:29:08.795Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-11T06:41:45.730Z",
+    "lastChecked": "2026-12-11T07:29:05.391Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-11T06:41:45.730Z"
+    "lastVerified": "2026-12-11T07:29:05.391Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -595,12 +595,12 @@
     "revisionIdentifier": "134f98ca"
   },
   "nolabs-ai-nono": {
-    "name": "nolabs-ai/nono",
+    "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T01:45:44.473Z",
-    "lastVerified": "2026-12-11T01:45:44.473Z",
+    "lastChecked": "2026-12-11T07:29:00.248Z",
+    "lastVerified": "2026-12-11T07:29:00.248Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -609,7 +609,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7faeb91f"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -1971,22 +1972,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "moby-buildkit": {
-    "name": "buildkit",
+    "name": "moby/buildkit",
     "officialUrl": "https://github.com/moby/buildkit",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T22:20:26.022Z",
-    "lastVerified": "2026-12-09T22:20:26.022Z",
+    "lastChecked": "2026-12-11T07:29:02.652Z",
+    "lastVerified": "2026-12-11T07:29:02.652Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-moby-buildkit",
-    "contentHash": "7d446e17a2297f056337ce82fe070c3acdf092f94df4f5cb98db137b5b406675",
+    "contentHash": "cfb1ca792a3c15a4dab18fe7394f545dd06dd3b476cfbd0590c573170b0cf803",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "4fd8a1a7"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "cilium-cilium": {
     "name": "cilium/cilium",
@@ -3896,9 +3896,9 @@
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
     "officialUrl": "https://github.com/supervc-stack/VectorChord",
-    "lastChecked": "2026-12-09T20:27:50.842Z",
+    "lastChecked": "2026-12-11T07:29:02.709Z",
     "revisionIdentifier": "0768657e",
-    "lastVerified": "2026-12-09T20:27:50.842Z"
+    "lastVerified": "2026-12-11T07:29:02.709Z"
   },
   "mfontanini-presenterm": {
     "name": "presenterm",
@@ -7248,12 +7248,12 @@
     "officialUrl": "https://huggingface.co/zai-org/GLM-5.3",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-06T02:11:17.091Z",
-    "lastVerified": "2026-12-06T02:11:17.091Z",
+    "lastChecked": "2026-12-11T07:28:53.289Z",
+    "lastVerified": "2026-12-11T07:28:53.289Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-zai-org-glm-5-3",
-    "contentHash": "01df199c922aa65f8d86761da8237a7d17f75cabe6aa1a1bf397209543b9b779",
+    "contentHash": "c3a67587d9ee1bfe096fd67b7d5044ac06a4cf00717e76e8625bca9e9800cc23",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -9905,14 +9905,14 @@
     "officialUrl": "https://github.com/modelcontextprotocol/kotlin-sdk",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-08T01:41:05.720Z",
-    "lastVerified": "2026-12-08T01:41:05.720Z",
+    "lastChecked": "2026-12-11T07:29:00.849Z",
+    "lastVerified": "2026-12-11T07:29:00.849Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
-    "contentHash": "765cbce74ca0de7e97e567f19d9f788ff3faca82b2b5192b4d1634ba90e0b2f0",
+    "contentHash": "b1bbfc359343b3ca3d1bbb2c3bbf117cfa6bd53a30471c974cae3c1a1915587f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -17150,6 +17150,23 @@
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nexting-ai-nexting": {
+    "name": "Nexting-ai/nexting",
+    "officialUrl": "https://github.com/Nexting-ai/nexting",
+    "sourceType": "github",
+    "technology": "C",
+    "lastChecked": "2026-12-11T07:28:49.959Z",
+    "lastVerified": "2026-12-11T07:28:49.959Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nexting-ai-nexting",
+    "contentHash": "009763169ee77c55886e4cc8880a8eb9301062d9c11ebcb578b35fe87bd3fd33",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T07:16:38.522Z",
-  "total_records": 3800,
+  "last_updated": "2026-12-11T07:29:14.567Z",
+  "total_records": 3802,
   "domains": {
     "A": {
       "total": 38,
@@ -3191,7 +3191,7 @@
       ]
     },
     "I": {
-      "total": 228,
+      "total": 230,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3420,7 +3420,9 @@
         "domain_intelligence-content-information-intelligence-apache-incubator-pegasus-learnings-core-invaria",
         "domain_intelligence-content-information-intelligence-mesamirh-moviebox-tui-core-invariants",
         "domain_intelligence-content-information-intelligence-mesamirh-moviebox-tui-learnings-core-invariants",
-        "domain_intelligence-content-information-intelligence-nsh07-tomato-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-nsh07-tomato-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-nexting-ai-nexting-core-invariants",
+        "domain_intelligence-content-information-intelligence-nexting-ai-nexting-learnings-core-invariants"
       ]
     },
     "J": {
@@ -14645,8 +14647,8 @@
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "repository": "moby/buildkit",
-      "content_hash": "fc074b35466275f9ee9538a4e6d257078c91324b5a5b8d543d1d4190103ea52a",
-      "created_at": "2026-12-08T23:29:28.611Z"
+      "content_hash": "210c83e95cd8be56ebbef062fb0ce72b85747603b1b075060c5cdc8428ac6501",
+      "created_at": "2026-12-11T07:29:05.592Z"
     },
     "DOM-D-F2B017DF": {
       "record_id": "DOM-D-F2B017DF",
@@ -18031,8 +18033,8 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-3-research-knowledge-intelligence-zai-org-glm-5-3-core-invarian.md",
       "repository": "zai-org/GLM-5.3",
-      "content_hash": "908ffc45469b9ca863d19c0962b4f1d0303cafcf95daf30c8561b2c5455c6783",
-      "created_at": "2026-12-06T02:11:18.108Z"
+      "content_hash": "eb9cded01f539fb35092a295ac6fab82d4849d57d18ffb89a15e1c6c4c44c8a6",
+      "created_at": "2026-12-11T07:28:54.714Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-core-invariants",
@@ -18118,8 +18120,8 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-3-learnings-research-knowledge-intelligence-hf-zai-org-glm-5-3-.md",
       "repository": "hf-zai-org-glm-5.3-learnings",
-      "content_hash": "b6a2d1482db7c1a71c6b77633e6ac76533f9dcd56134c7e981ff680cb9c7117d",
-      "created_at": "2026-12-06T02:11:29.996Z"
+      "content_hash": "3461acf0c838f819b9ffb3ddb1467660e504fd808b680e12efc0758d2bbe8731",
+      "created_at": "2026-12-11T07:29:12.222Z"
     },
     "domain_intelligence-technical-construction-intelligence-agent-field-agentfield-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-agent-field-agentfield-learnings-core-invari",
@@ -23832,8 +23834,8 @@
       "title": "Architecture Intelligence: modelcontextprotocol/kotlin-sdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-architecture-intelligence-modelcontextprotocol-k.md",
       "repository": "modelcontextprotocol/kotlin-sdk",
-      "content_hash": "45868339849d1618fb769626a97b38d4785e2d62fbdbd308ee1d578ff5b7884f",
-      "created_at": "2026-12-08T01:41:08.641Z"
+      "content_hash": "3811b3da9e6586958d6fd321e289be277ea4689d51e5c101abedf4413c368034",
+      "created_at": "2026-12-11T07:29:03.740Z"
     },
     "domain_intelligence-architecture-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core-invaria": {
       "record_id": "domain_intelligence-architecture-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core-invaria",
@@ -23841,8 +23843,8 @@
       "title": "Architecture Intelligence: modelcontextprotocol-kotlin-sdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-learnings-architecture-intelligence-modelcontext.md",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
-      "content_hash": "ecc57cb8b146952c1d7aad4da98f90aef4a656579d6caf144e0f7c79eea886a9",
-      "created_at": "2026-12-08T01:41:29.549Z"
+      "content_hash": "fc55d3a740d781af5e6ff00b1fad77514c1722d97dc07406c1efd8f035707252",
+      "created_at": "2026-12-11T07:29:14.567Z"
     },
     "domain_intelligence-architecture-intelligence-materializeinc-materialize-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-materializeinc-materialize-learnings-core-invariants",
@@ -66619,6 +66621,24 @@
       "repository": "nsh07-tomato-learnings",
       "content_hash": "481d99851355aca4ae0e0c14239ce0ede3df5dbba44e5762dbdf3d9cac2bce4e",
       "created_at": "2026-12-11T07:16:38.522Z"
+    },
+    "domain_intelligence-content-information-intelligence-nexting-ai-nexting-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-nexting-ai-nexting-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: Nexting-ai/nexting Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-nexting-ai-nexting-content-information-intelligence-nexting-ai-nexting-core-inva.md",
+      "repository": "Nexting-ai/nexting",
+      "content_hash": "3536541724d5cba7ae2042b0c78079634370259afd41482d01d44d27031e58e7",
+      "created_at": "2026-12-11T07:28:52.155Z"
+    },
+    "domain_intelligence-content-information-intelligence-nexting-ai-nexting-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-nexting-ai-nexting-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: nexting-ai-nexting-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-nexting-ai-nexting-learnings-content-information-intelligence-nexting-ai-nexting.md",
+      "repository": "nexting-ai-nexting-learnings",
+      "content_hash": "a1b9d6ffea795469186c3a5bb9d059c11c35d3b08726f3bafdc456b94db910bf",
+      "created_at": "2026-12-11T07:29:10.693Z"
     }
   }
 }

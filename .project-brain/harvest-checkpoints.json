@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T07:16:29.306Z",
+  "last_updated": "2026-12-11T07:29:04.693Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1730,14 +1730,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zai-org-glm-5-3",
-      "content_hash": "01df199c922aa65f8d86761da8237a7d17f75cabe6aa1a1bf397209543b9b779",
-      "verified_at": "2026-12-06T02:11:17.852Z",
+      "content_hash": "c3a67587d9ee1bfe096fd67b7d5044ac06a4cf00717e76e8625bca9e9800cc23",
+      "verified_at": "2026-12-11T07:28:54.281Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T02:11:17.853Z"
+      "last_updated": "2026-12-11T07:28:54.281Z"
     },
     "mudler/locate-anything.cpp-gguf": {
       "repository": "mudler/locate-anything.cpp-gguf",
@@ -3306,14 +3306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-moby-buildkit",
-      "content_hash": "7d446e17a2297f056337ce82fe070c3acdf092f94df4f5cb98db137b5b406675",
-      "verified_at": "2026-12-08T23:29:28.005Z",
+      "content_hash": "cfb1ca792a3c15a4dab18fe7394f545dd06dd3b476cfbd0590c573170b0cf803",
+      "verified_at": "2026-12-11T07:29:04.692Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T23:29:28.005Z"
+      "last_updated": "2026-12-11T07:29:04.692Z"
     },
     "microsoft/agent-governance-toolkit": {
       "repository": "microsoft/agent-governance-toolkit",
@@ -12336,14 +12336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-modelcontextprotocol-kotlin-sdk",
-      "content_hash": "765cbce74ca0de7e97e567f19d9f788ff3faca82b2b5192b4d1634ba90e0b2f0",
-      "verified_at": "2026-12-08T01:41:07.851Z",
+      "content_hash": "b1bbfc359343b3ca3d1bbb2c3bbf117cfa6bd53a30471c974cae3c1a1915587f",
+      "verified_at": "2026-12-11T07:29:02.859Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T01:41:07.851Z"
+      "last_updated": "2026-12-11T07:29:02.859Z"
     },
     "ivanvorobei/SwiftUI": {
       "repository": "ivanvorobei/SwiftUI",
@@ -22184,6 +22184,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-11T01:58:52.595Z"
+    },
+    "Nexting-ai/nexting": {
+      "repository": "Nexting-ai/nexting",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-nexting-ai-nexting",
+      "content_hash": "009763169ee77c55886e4cc8880a8eb9301062d9c11ebcb578b35fe87bd3fd33",
+      "verified_at": "2026-12-11T07:28:51.289Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-11T07:28:51.289Z"
     }
   },
   "repos": {

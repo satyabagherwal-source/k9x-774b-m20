@@ -17978,3 +17978,7 @@
 | `CYCLE-20261211-K1HY` | `2026-12-11T07:16:24.598Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13421` | Yes (`8029d68c...`) |
 | `CYCLE-20261211-K2U2` | `2026-12-11T07:16:26.330Z` | `nsh07/Tomato` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13422` | Yes (`3791e6b6...`) |
 | `CYCLE-20261211-K549` | `2026-12-11T07:16:29.289Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13423` | Yes (`ae2c7acf...`) |
+| `CYCLE-20261211-01JY` | `2026-12-11T07:28:51.166Z` | `Nexting-ai/nexting` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nexting-ai-nexting-learnings.md` | Yes (`00976316...`) |
+| `CYCLE-20261211-03XZ` | `2026-12-11T07:28:54.263Z` | `zai-org/GLM-5.3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md` | Yes (`c3a67587...`) |
+| `CYCLE-20261211-0AK6` | `2026-12-11T07:29:02.838Z` | `modelcontextprotocol/kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13424` | Yes (`b1bbfc35...`) |
+| `CYCLE-20261211-0BZ6` | `2026-12-11T07:29:04.674Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13425` | Yes (`cfb1ca79...`) |

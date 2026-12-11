@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T07:16:38.865Z",
-  "total_verified_learnings": 9283,
+  "last_updated": "2026-12-11T07:29:14.921Z",
+  "total_verified_learnings": 9284,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33810,
+  "total_items": 33823,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227613,8 +227613,8 @@
       "slug": "moby-buildkit",
       "platform": "github",
       "source_url": "https://github.com/moby/buildkit",
-      "source_version": "4fd8a1a7",
-      "content_hash": "7d446e17a2297f056337ce82fe070c3acdf092f94df4f5cb98db137b5b406675",
+      "source_version": "99880cfc",
+      "content_hash": "cfb1ca792a3c15a4dab18fe7394f545dd06dd3b476cfbd0590c573170b0cf803",
       "dossier_path": "07_PROJECT_LEARNING/moby-buildkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/moby-buildkit-learnings.md",
       "promoted_rules": [
@@ -227677,6 +227677,11 @@
           "number": 12999,
           "title": "Empirical Invariant Guard in control.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13425,
+          "title": "google.golang.org/grpc v1.85.1 (security)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227684,7 +227689,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T23:29:27.677Z",
+      "verified_at": "2026-12-11T07:29:04.253Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227726,10 +227731,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "repository": "moby/buildkit",
-      "source_version": "4fd8a1a7",
-      "content_hash": "fc074b35466275f9ee9538a4e6d257078c91324b5a5b8d543d1d4190103ea52a",
+      "source_version": "99880cfc",
+      "content_hash": "210c83e95cd8be56ebbef062fb0ce72b85747603b1b075060c5cdc8428ac6501",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T23:29:28.611Z"
+      "persisted_at": "2026-12-11T07:29:05.592Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit",
@@ -227738,10 +227743,10 @@
       "relative_path": "08_VERIFICATION/moby-buildkit-verification-protocol-empirical-defect-shield-for-moby-buildkit.md",
       "title": "Verification Protocol: Empirical Defect Shield for moby/buildkit",
       "repository": "moby/buildkit",
-      "source_version": "4fd8a1a7",
-      "content_hash": "ff2035f9cbebdfff4e428aed1e9aa336d7951feaff6aebeda11f6d966cac37d3",
+      "source_version": "99880cfc",
+      "content_hash": "ea4431e9c63dccd38f03708070df26bcaf1aa76e9aac4d059eb26cb53c7f76f6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T23:29:28.866Z"
+      "persisted_at": "2026-12-11T07:29:05.943Z"
     },
     "learn-github-tailscale-tailscale": {
       "learning_id": "learn-github-tailscale-tailscale",
@@ -240006,7 +240011,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/zai-org/GLM-5.3",
       "source_version": "hf-zai-org-glm-5.3",
-      "content_hash": "01df199c922aa65f8d86761da8237a7d17f75cabe6aa1a1bf397209543b9b779",
+      "content_hash": "c3a67587d9ee1bfe096fd67b7d5044ac06a4cf00717e76e8625bca9e9800cc23",
       "dossier_path": "07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md",
       "promoted_rules": [],
@@ -240015,7 +240020,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T02:11:17.545Z",
+      "verified_at": "2026-12-11T07:28:53.850Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240032,9 +240037,9 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.3 Core Invariants",
       "repository": "zai-org/GLM-5.3",
       "source_version": "hf-zai-org-glm-5.3",
-      "content_hash": "908ffc45469b9ca863d19c0962b4f1d0303cafcf95daf30c8561b2c5455c6783",
+      "content_hash": "eb9cded01f539fb35092a295ac6fab82d4849d57d18ffb89a15e1c6c4c44c8a6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T02:11:18.108Z"
+      "persisted_at": "2026-12-11T07:28:54.714Z"
     },
     "learn-github-oxc-project-oxc": {
       "learning_id": "learn-github-oxc-project-oxc",
@@ -240604,9 +240609,9 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.3-learnings Core Invariants",
       "repository": "hf-zai-org-glm-5.3-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6a2d1482db7c1a71c6b77633e6ac76533f9dcd56134c7e981ff680cb9c7117d",
+      "content_hash": "3461acf0c838f819b9ffb3ddb1467660e504fd808b680e12efc0758d2bbe8731",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T02:11:29.996Z"
+      "persisted_at": "2026-12-11T07:29:12.222Z"
     },
     "candidate_directive-python-finish-harness-cleanup-before-propagating-cancellation": {
       "item_id": "candidate_directive-python-finish-harness-cleanup-before-propagating-cancellation",
@@ -262368,8 +262373,8 @@
       "slug": "modelcontextprotocol-kotlin-sdk",
       "platform": "github",
       "source_url": "https://github.com/modelcontextprotocol/kotlin-sdk",
-      "source_version": "9e3a4eed",
-      "content_hash": "7e9f4956a3f3dbe8de840bac4e724063312b26e7e113a6164cf5433e56c4a84b",
+      "source_version": "faecb9bc",
+      "content_hash": "b1bbfc359343b3ca3d1bbb2c3bbf117cfa6bd53a30471c974cae3c1a1915587f",
       "dossier_path": "07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md",
       "promoted_rules": [
@@ -262397,6 +262402,11 @@
           "number": 12350,
           "title": "fix flaky ClientDisconnectIntegrationTest",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13424,
+          "title": "stabilize kotlinlang-mcp-server test and build it in CI",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262404,7 +262414,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T03:25:08.544Z",
+      "verified_at": "2026-12-11T07:29:02.397Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262446,10 +262456,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-architecture-intelligence-modelcontextprotocol-k.md",
       "title": "Architecture Intelligence: modelcontextprotocol/kotlin-sdk Core Invariants",
       "repository": "modelcontextprotocol/kotlin-sdk",
-      "source_version": "74c9bec3",
-      "content_hash": "45868339849d1618fb769626a97b38d4785e2d62fbdbd308ee1d578ff5b7884f",
+      "source_version": "faecb9bc",
+      "content_hash": "3811b3da9e6586958d6fd321e289be277ea4689d51e5c101abedf4413c368034",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T01:41:08.641Z"
+      "persisted_at": "2026-12-11T07:29:03.740Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-modelcontextprotocol-kotlin-sd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-modelcontextprotocol-kotlin-sd",
@@ -262459,9 +262469,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for modelcontextprotocol-kotlin-sdk-learnings",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "5dbb6b665db9719cede7f076e52d7d1e0909b4aa43ca1807c66ed1efedba499b",
+      "content_hash": "023b781868a4aeb8b23d9c2c052ddc38ed9b8478c7cc429c709fa3d6ef7e6acb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T01:41:29.900Z"
+      "persisted_at": "2026-12-11T07:29:14.921Z"
     },
     "rule-8647": {
       "learning_id": "rule-8647",
@@ -262521,9 +262531,9 @@
       "title": "Architecture Intelligence: modelcontextprotocol-kotlin-sdk-learnings Core Invariants",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "ecc57cb8b146952c1d7aad4da98f90aef4a656579d6caf144e0f7c79eea886a9",
+      "content_hash": "fc55d3a740d781af5e6ff00b1fad77514c1722d97dc07406c1efd8f035707252",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T01:41:29.549Z"
+      "persisted_at": "2026-12-11T07:29:14.567Z"
     },
     "candidate_directive-ci-nightly-fixes-2026-11-13": {
       "item_id": "candidate_directive-ci-nightly-fixes-2026-11-13",
@@ -471514,6 +471524,181 @@
       "content_hash": "481d99851355aca4ae0e0c14239ce0ede3df5dbba44e5762dbdf3d9cac2bce4e",
       "domain_letter": "I",
       "persisted_at": "2026-12-11T07:16:38.522Z"
+    },
+    "learn-github-nexting-ai-nexting": {
+      "learning_id": "learn-github-nexting-ai-nexting",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Nexting-ai/nexting",
+      "repository": "Nexting-ai/nexting",
+      "slug": "nexting-ai-nexting",
+      "platform": "github",
+      "source_url": "https://github.com/Nexting-ai/nexting",
+      "source_version": "1584d837",
+      "content_hash": "009763169ee77c55886e4cc8880a8eb9301062d9c11ebcb578b35fe87bd3fd33",
+      "dossier_path": "07_PROJECT_LEARNING/nexting-ai-nexting-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/nexting-ai-nexting-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-11T07:28:50.726Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "candidate_directive-docs-devices-explain-onboarding-and-security-model": {
+      "item_id": "candidate_directive-docs-devices-explain-onboarding-and-security-model",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0GAU-docs-devices-explain-onboarding-and-security-model.md",
+      "title": "docs(devices): explain onboarding and security model",
+      "repository": "nexting-ai-nexting-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fc4e6d6eb557d77583754a6385c904062e50b8655a9fb0d6d918b147dd95313c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T07:29:10.287Z"
+    },
+    "domain_intelligence-content-information-intelligence-nexting-ai-nexting-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-nexting-ai-nexting-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-nexting-ai-nexting-content-information-intelligence-nexting-ai-nexting-core-inva.md",
+      "title": "Content & Information Intelligence: Nexting-ai/nexting Core Invariants",
+      "repository": "Nexting-ai/nexting",
+      "source_version": "1584d837",
+      "content_hash": "3536541724d5cba7ae2042b0c78079634370259afd41482d01d44d27031e58e7",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T07:28:52.155Z"
+    },
+    "agent_contract-agent-contract-nexting-ai-nexting-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-nexting-ai-nexting-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/nexting-ai-nexting-agent-contract-nexting-ai-nexting-autonomous-specialist-perso.md",
+      "title": "Agent Contract: Nexting-ai/nexting Autonomous Specialist Persona",
+      "repository": "Nexting-ai/nexting",
+      "source_version": "1584d837",
+      "content_hash": "067fb38996258285c35ed16fc8cfd6b742c94f2db1cba6e9d107a9e71575f50f",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T07:28:52.534Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-nexting-ai-nexting": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nexting-ai-nexting",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/nexting-ai-nexting-verification-protocol-empirical-defect-shield-for-nexting-ai-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Nexting-ai/nexting",
+      "repository": "Nexting-ai/nexting",
+      "source_version": "1584d837",
+      "content_hash": "b7327703842b8a4b7b605ec9832850cb9b2221efa41bbeac0ddcb11f6e184cb0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T07:28:52.871Z"
+    },
+    "rule-13424": {
+      "learning_id": "rule-13424",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13424,
+      "title": "stabilize kotlinlang-mcp-server test and build it in CI",
+      "source_url": "https://github.com/modelcontextprotocol/kotlin-sdk",
+      "source_version": "faecb9bc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T07:29:02.397Z"
+    },
+    "candidate_directive-stabilize-kotlinlang-mcp-server-test-and-build-it-in-ci": {
+      "item_id": "candidate_directive-stabilize-kotlinlang-mcp-server-test-and-build-it-in-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0AYB-stabilize-kotlinlang-mcp-server-test-and-build-it-in-ci.md",
+      "title": "stabilize kotlinlang-mcp-server test and build it in CI",
+      "repository": "modelcontextprotocol/kotlin-sdk",
+      "source_version": "faecb9bc",
+      "content_hash": "f24fc81ed88fac715858dde00be3468dd7e8d06c7f3c5b282eefc3d0c581945b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T07:29:03.356Z"
+    },
+    "rule-13425": {
+      "learning_id": "rule-13425",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13425,
+      "title": "google.golang.org/grpc v1.85.1 (security)",
+      "source_url": "https://github.com/moby/buildkit",
+      "source_version": "99880cfc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T07:29:04.253Z"
+    },
+    "candidate_directive-google-golang-org-grpc-v1-85-1-security": {
+      "item_id": "candidate_directive-google-golang-org-grpc-v1-85-1-security",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0CCP-google-golang-org-grpc-v1-85-1-security.md",
+      "title": "google.golang.org/grpc v1.85.1 (security)",
+      "repository": "moby/buildkit",
+      "source_version": "99880cfc",
+      "content_hash": "b7d086e696b03e6a41e66c8f4a1cae639ccc8c7ce3b70a80ab8f2840ba3b0784",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T07:29:05.169Z"
+    },
+    "domain_intelligence-content-information-intelligence-nexting-ai-nexting-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-nexting-ai-nexting-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-nexting-ai-nexting-learnings-content-information-intelligence-nexting-ai-nexting.md",
+      "title": "Content & Information Intelligence: nexting-ai-nexting-learnings Core Invariants",
+      "repository": "nexting-ai-nexting-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a1b9d6ffea795469186c3a5bb9d059c11c35d3b08726f3bafdc456b94db910bf",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T07:29:10.693Z"
+    },
+    "agent_contract-agent-contract-nexting-ai-nexting-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-nexting-ai-nexting-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/nexting-ai-nexting-learnings-agent-contract-nexting-ai-nexting-learnings-autonom.md",
+      "title": "Agent Contract: nexting-ai-nexting-learnings Autonomous Specialist Persona",
+      "repository": "nexting-ai-nexting-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fbe2c9926f9c8a61bdc0efd2375f40581e6be5a85e32c84c0478515a02d05848",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T07:29:11.054Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-nexting-ai-nexting-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nexting-ai-nexting-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/nexting-ai-nexting-learnings-verification-protocol-empirical-defect-shield-for-n.md",
+      "title": "Verification Protocol: Empirical Defect Shield for nexting-ai-nexting-learnings",
+      "repository": "nexting-ai-nexting-learnings",
+      "source_version": "HEAD",
+      "content_hash": "45766494c9474f2e15972b088e2cf91804197ad9c6a40ecd9878fb803a7e5fb8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T07:29:11.375Z"
+    },
+    "candidate_directive-samples-stabilize-kotlinlang-mcp-server-test-and-build-it-in-ci": {
+      "item_id": "candidate_directive-samples-stabilize-kotlinlang-mcp-server-test-and-build-it-in-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0JB0-samples-stabilize-kotlinlang-mcp-server-test-and-build-it-in-ci.md",
+      "title": "samples): stabilize kotlinlang-mcp-server test and build it in CI",
+      "repository": "modelcontextprotocol-kotlin-sdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "45f1a9fc1a8771166e722a301f5eaa1cd0d30e5668d39f722757c0c57c62187d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T07:29:14.179Z"
     }
   },
   "ai-builder-brain": {

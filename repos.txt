@@ -5874,3 +5874,7 @@ https://github.com/repowise-dev/repowise
 https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy
 # [HUGGINGFACE-AI-MODELS] google/magenta-realtime-3 (5150 score) - Verified Hugging Face Model: google/magenta-realtime-3 (315 likes, 4556 download
 https://huggingface.co/google/magenta-realtime-3
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-11T07:28:44.452Z] ---
+# [AI-AGENTS] Nexting-ai/nexting (1498 score) - Turn the coding agents on your machine into one coordinated team. Open scheduler
+https://github.com/Nexting-ai/nexting
