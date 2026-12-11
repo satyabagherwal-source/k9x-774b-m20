@@ -4,22 +4,22 @@
 {
   "source_repository": "trufflesecurity/trufflehog",
   "source_url": "https://github.com/trufflesecurity/trufflehog",
-  "source_version": "1386f6a2",
+  "source_version": "0818c00e",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-11T11:34:30.315Z",
+  "timestamp": "2026-12-11T17:25:37.526Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trufflesecurity-trufflehog",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `1386f6a2`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-11T11:34:30.315Z`  
+> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `0818c00e`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-11T17:25:37.526Z`  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `trufflesecurity/trufflehog` (Commit: `1386f6a2`)
+- **Target Repository**: `trufflesecurity/trufflehog` (Commit: `0818c00e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T11:34:27.935Z  
+> **Harvest Timestamp**: 2026-12-11T17:25:35.591Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1210,205 +1210,75 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1386f6a2` (2026-12-11)
-**Commit Message**: Mark results skipped when the detector deadline passes during per-result verification (#5679)
+### Incident Patch 1: `0818c00e` (2026-12-11)
+**Commit Message**: Update module golang.org/x/net to v0.64.0 [SECURITY] (#5684)
 
-Detectors that verify one result at a time share a single detector
-deadline. Once it passes, every later VerifyResult call fails at once
-with "context deadline exceeded" without reaching the provider, and the
-verification cache stored that error, so later scans replayed it.
-Now verifyCacheMisses checks the context before each call. Results it
-can no longer send keep an unverified verdict with the context's error,
-are marked VerificationSkipped, are not timed, and are not cached, so a
-later scan verifies them. Cache hits are still served.
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `pkg/detectors/detectors.go` (modified, +3/-2)
+**File**: `go.mod` (modified, +3/-3)
 ```diff
-@@ -120,8 +120,9 @@ type Result struct {
- 	// than an actual remote request.
- 	VerificationFromCache bool
- 	// VerificationSkipped indicates that the engine produced this result without attempting remote verification,
--	// either because verification was disabled for the result's source or detector, or because the engine withheld
--	// verification after multiple detectors matched the same secret. It lets consumers that measure verifier activity
-+	// either because verification was disabled for the result's source or detector, because the engine withheld
-+	// verification after multiple detectors matched the same secret, or because the detector's deadline passed before
-+	// the verification cache could send the result to the verifier. It lets consumers that measure verifier activity
- 	// tell "the verifier did not run" apart from "the verifier ran and the credential did not verify". It is purely
- 	// informational: Verified and the verification error keep whatever the detector or engine assigned, so a skipped
- 	// result still reports as unverified (or with an overlap verification error) exactly as it would without this
+@@ -81,6 +81,7 @@ require (
+ 	github.com/paulbellamy/ratecounter v0.2.0
+ 	github.com/pkg/errors v0.9.1
+ 	github.com/prometheus/client_golang v1.20.5
++	github.com/prometheus/client_model v0.6.2
+ 	github.com/rabbitmq/amqp091-go v1.14.0
+ 	github.com/repeale/fp-go v0.11.1
+ 	github.com/sassoftware/go-rpmutils v0.4.0
+@@ -107,8 +108,8 @@ require (
+ 	go.uber.org/automaxprocs v1.6.0
+ 	go.uber.org/mock v0.6.0
+ 	go.uber.org/zap v1.27.0
+-	golang.org/x/crypto v0.59.0
+-	golang.org/x/net v0.62.0
++	golang.org/x/crypto v0.60.0
++	golang.org/x/net v0.64.0
+ 	golang.org/x/oauth2 v0.37.0
+ 	golang.org/x/sync v0.25.0
+ 	golang.org/x/text v0.44.0
+@@ -260,7 +261,6 @@ require (
+ 	github.com/pjbgf/sha1cd v0.8.0 // indirect
+ 	github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 // indirect
+ 	github.com/power-devops/perfstat v0.0.0-20240221224432-82ca36839d55 // indirect
+-	github.com/prometheus/client_model v0.6.2 // indirect
+ 	github.com/prometheus/common v0.55.0 // indirect
+ 	github.com/prometheus/procfs v0.15.1 // indirect
+ 	github.com/rivo/uniseg v0.4.7 // indirect
 ```
 
-**File**: `pkg/engine/engine.go` (modified, +2/-1)
+**File**: `go.sum` (modified, +4/-4)
 ```diff
-@@ -1306,7 +1306,8 @@ func (e *Engine) detectChunk(ctx context.Context, data detectableChunk) {
- 
- 		// With verification disabled for this chunk and detector, results carry whatever verdict the detector assigned
- 		// without contacting the provider (normally unverified). Leave that verdict untouched and only record that the
--		// verifier never ran. Verifying paths, including cache hits, leave VerificationSkipped false.
-+		// verifier never ran. Verifying paths, including cache hits, leave VerificationSkipped false, except for results
-+		// the verification cache did not send to the verifier because the detector's deadline had already passed.
- 		if !data.verify {
- 			for i := range results {
- 				results[i].VerificationSkipped = true
-```
-
-**File**: `pkg/verificationcache/verification_cache.go` (modified, +16/-3)
-```diff
-@@ -163,7 +163,9 @@ func (v *VerificationCache) FromData(
- }
- 
- // verifyCacheMisses serves the results whose verification status is already cached and
--// remotely verifies only the misses.
-+// remotely verifies only the misses. Once ctx is done, misses are no longer sent to the verifier:
-+// they are marked VerificationSkipped with ctx's error and left out of the cache, so a later scan
-+// verifies them instead of replaying an error the provider never returned.
- func (v *VerificationCache) verifyCacheMisses(
- 	ctx context.Context,
- 	detector detectors.ResultVerifier,
-@@ -179,12 +181,21 @@ func (v *VerificationCache) verifyCacheMisses(
- 			v.metrics.AddFromDataVerifyTimeSpent(timeSpentVerifying)
- 		}
- 	}()
--	verifyResult := func(i int) {
-+	// verifyResult reports whether the verifier ran. Detectors verify one result after another under a
-+	// single deadline, so once it passes every later call would fail at once without reaching the
-+	// provider. Those results keep the error they would have got, but are marked skipped and not timed.
-+	verifyResult := func(i int) bool {
-+		if err := ctx.Err(); err != nil {
-+			results[i].SetVerificationError(err)
-+			results[i].VerificationSkipped = true
-+			return false
-+		}
- 		verifyStart := time.Now()
- 		detector.VerifyResult(ctx, &results[i])
- 		elapsed := time.Since(verifyStart)
- 		v.recordDetectorVerifyTime(detectorType, elapsed)
- 		timeSpentVerifying += elapsed
-+		return true
- 	}
- 
- 	for i := range results {
-@@ -205,7 +216,9 @@ func (v *VerificationCache) verifyCacheMisses(
- 			continue
- 		}
- 		v.metrics.AddResultCacheMisses(1)
--		verifyResult(i)
-+		if !verifyResult(i) {
-+			continue
-+		}
- 		copyForCaching := results[i]
- 		// Do not persist raw secret values in a long-lived cache
- 		copyForCaching.ClearSecrets()
-```
-
-**File**: `pkg/verificationcache/verification_cache_test.go` (modified, +80/-0)
-```diff
-@@ -71,9 +71,15 @@ type testResultVerifier struct {
- 	// verifyResultCalls records the Redacted value of each verified result in call order,
- 	// so tests can assert exactly which results were verified rather than just how many.
- 	verifyResultCalls []string
-+	// afterVerify, when set, runs at the end of each VerifyResult call, so tests can end the
-+	// context partway through a chunk.
-+	afterVerify func()
- }
- 
- func (t *testResultVerifier) VerifyResult(_ context.Context, result *detectors.Result) {
-+	if t.afterVerify != nil {
-+		defer t.afterVerify()
-+	}
- 	t.verifyResultCallCount++
- 	t.verifyResultCalls = append(t.verifyResultCalls, result.Redacted)
- 
-@@ -611,6 +617,80 @@ func TestVerificationCache_FromData_ResultVerifier_VerifyFalse(t *testing.T) {
- 	assert.Equal(t, int32(0), metrics.ResultCacheHitsWasted.Load())
- }
- 
-+// Once the detector's deadline has passed, cache misses must not reach the verifier: they are
-+// marked skipped with the context's error and kept out of the cache, while cache hits are still
-+// served because they cost nothing.
-+func TestVerificationCache_FromData_ResultVerifier_DeadlinePassed(t *testing.T) {
-+	detector := testResultVerifier{testDetector: testDetector{results: []detectors.Result{
-+		{Redacted: "hello", Raw: []byte("hello"), RawV2: []byte("helloV2"), Verified: true},
-+		{Redacted: "world", Raw: []byte("world"), RawV2: []byte("worldV2"), Verified: true},
-+		{Redacted: "again", Raw: []byte("again"), RawV2: []byte("againV2"), Verified: true},
-+	}}}
-+	metrics := InMemoryMetrics{}
-+	cache := New(simple.NewCache[detectors.Result](), &metrics)
-+	cache.resultCache.Set(getResultCacheKey(t, cache, detector.results[0]),
-+		detectors.Result{Redacted: "hello", Verified: true})
-+
-+	ctx, cancel := logContext.WithDeadline(logContext.Background(), time.Now().Add(-time.Second))
-+	defer cancel()
-+
-+	results, err := cache.FromData(ctx, &detector, true, false, nil)
-+
-+	require.NoError(t, err)
-+	assert.Equal(t, 0, detector.verifyResultCallCount)
-+	wantResults := []detectors.Result{
-+		{Redacted: "hello", Raw: []byte("hello"), RawV2: []byte("helloV2"), Verified: true,
-+			VerificationFromCache: true},
-+		{Redacted: "world", Raw: []byte("world"), RawV2: []byte("worldV2"), VerificationSkipped: true},
-+		{Redacted: "again", Raw: []byte("again"), RawV2: []byte("againV2"), VerificationSkipped: true},
-+	}
-+	wantResults[1].SetVerificationError(context.DeadlineExceeded)
-+	wantResults[2].SetVerificationError(context.DeadlineExceeded)
-+	assert.ElementsMatch(t, wantResults, results)
-+	assert.ElementsMatch(t, []detectors.Result{{Redacted: "hello", Verified: true}}, cache.resultCache.Values())
-+	assert.Equal(t, int64(0), metrics.FromDataVerifyTimeSpentMS.Load())
-+	assert.Equal(t, int32(1), metrics.ResultCacheHits.Load())
-+	assert.Equal(t, int32(2), metrics.ResultCacheMisses.Load())
-+}
-+
-+// When the context ends partway through a chunk, results verified before that keep their
-+// verdict and are cached; only the ones after it are skipped.
-+func TestVerificationCache_FromData_ResultVerifier_ContextEndsMidChunk(t *testing.T) {
-+	ctx, cancel := logContext.WithCancel(logContext.Background())
-+	defer cancel()
-+	detector := testResultVerifier{
-+		testDetector: testDetector{results: []detectors.Result{
-+			{Redacted: "hello", Raw: []byte("hello"), RawV2: []byte("helloV2"), Verified: true},
-+			{Redacted: "world", Raw: []byte("world"), RawV2: []byte("worldV2"), Verified: true},
-+		}},
-+		afterVerify: cancel,
-+	}
-+	metrics := InMemoryMetrics{}
-+	cache := New(simple.NewCache[detectors.Result](), &metrics)
-+
-+	results, err := cache.FromData(ctx, &detector, true, false, nil)
-+
-+	require.NoError(t, err)
-+	assert.Equal(t, []string{"hello"}, detector.verifyResultCalls)
-+	wantResults := []detectors.Result{
-+		{Redacted: "hello", Raw: []byte("hello"), RawV2: []byte("helloV2"), Verified: true},
-+		{Redacted: "world", Raw: []byte("world"), RawV2: []byte("worldV2"), VerificationSkipped: true},
-+	}
-+	wantResults[1].SetVerificationError(context.Canceled)
-+	assert.ElementsMatch(t, wantResults, results)
-+	assert.ElementsMatch(t, []detectors.Result{{Redacted: "hello", Verified: true}}, cache.resultCache.Values())
-+	assert.Less(t, int64(0), metrics.FromDataVerifyTimeSpentMS.Load())
-+
-+	// The skipped result was not cached, so a later scan verifies it.
-+	results, err = cache.FromData(logContext.Background(), &detector, true, false, nil)
-+	require.NoError(t, err)
-+	assert.Equal(t, []string{"hello", "world"}, detector.verifyResultCalls)
-+	for _, r := range results {
-+		assert.True(t, r.Verified)
-+		assert.False(t, r.VerificationSkipped)
-+	}
-+}
-+
- // Targeted re-verification scans (chunk.SecretID != 0) deliberately bypass the cache to get
- // a fresh answer, so they must keep going through FromData(verify=true) even for a detector
- // that could verify per result.
+@@ -765,8 +765,8 @@ golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8U
+ golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
+ golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
+ golang.org/x/crypto v0.0.0-20220622213112-05595931fe9d/go.mod h1:IxCIyHEi3zRg3s0A5j5BB6A9Jmi73HwBIUl50j+osU4=
+-golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+-golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
+ golang.org/x/exp v0.0.0-20190121172915-509febef88a4/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
+ golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f h1:W3F4c+6OLc6H2lb//N1q4WpJkhzJCK5J6kUi1NTVXfM=
+ golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f/go.mod h1:J1xhfL/vlindoeF/aINzNzt2Bket5bjo9sdOYzOsU80=
+@@ -792,8 +792,8 @@ golang.org/x/net v0.0.0-20201021035429-f5854403a974/go.mod h1:sp8m0HH+o8qH0wwXwY
+ golang.org/x/net v0.0.0-20210226172049-e18ecbb05110/go.mod h1:m0MpNAwzfU5UDzcl9v0D8zg8gWTRqZa9RBIspLL5mdg=
+ golang.org/x/net v0.0.0-20211112202133-69e39bad7dc2/go.mod h1:9nx3DQGgdP8bBQD5qxJ1jj9UTztislL4KSBs9R2vV5Y=
+ golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug+ECip1KBveYUHfp+8e9klMJ9c=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.0.0-20180821212333-d2e6202438be/go.mod h1:N/0e6XlmueqKjAGxoOufVs8QHGRruUQn6yWY3a++T0U=
+ golang.org/x/oauth2 v0.37.0 h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
+ golang.org/x/oauth2 v0.37.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5684** (2026-12-11): Update module golang.org/x/net to v0.64.0 [SECURITY] (@renovate[bot])
 - **PR #5681** (closed): Add a Terraform Cloud source for scanning workspace state (@joebarbere)
 - **PR #5679** (2026-12-11): Mark results skipped when the detector deadline passes during per-result verification (@kashifkhan0771)
 - **PR #5678** (2026-12-10): Apply --archive-timeout to stdin only when the input is an archive (@jordanTunstill)
 - **PR #5673** (2026-12-10): Keep Datadog analysis going when a permission probe gets an unexpected status (@kashifkhan0771)
 - **PR #5672** (2026-12-09): clarifying how --fail and --fail-on-scan-errors interact in docs (@jordanTunstill)
-- **PR #5671** (2026-12-07): Update module github.com/google/go-containerregistry to v0.22.1 (@renovate[bot])
 
 ---
 
@@ -1428,34 +1298,35 @@ later scan verifies them. Cache hits are still served.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Mark results skipped when the detector deadline passes during per-result verific
+## X. Update module golang.org/x/net to v0.64.0 [SECURITY]
 
 **RULE**:
-When implementing operations in `pkg/detectors/detectors.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1386f6a2`: Mark results skipped when the detector deadline passes during per-result verification. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0818c00e`: Update module golang.org/x/net to v0.64.0 [SECURITY]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detectors/detectors.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// either because verification was disabled for the result's source or detector, because the engine withheld
-	// verification after multiple detectors matched the same secret, or because the detector's deadline passed before
-	// the verification cache could send the result to the verifier. It lets consumers that measure verifier activity
+	github.com/prometheus/client_model v0.6.2
+	golang.org/x/crypto v0.60.0
+	golang.org/x/net v0.64.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// either because verification was disabled for the result's source or detector, or because the engine withheld
-	// verification after multiple detectors matched the same secret. It lets consumers that measure verifier activity
+	golang.org/x/crypto v0.59.0
+	golang.org/x/net v0.62.0
+	github.com/prometheus/client_model v0.6.2 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1386f6a2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0818c00e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

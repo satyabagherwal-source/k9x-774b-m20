@@ -415,8 +415,8 @@
     "sourceUrl": "https://huggingface.co/Altworld/Hemmingway-1",
     "sourceVersion": "hf-altworld-hemmingway-1",
     "license": "Open-Source",
-    "contentHash": "a7643d5a0395796f4597a74bcfb0d434dbc14ce9aa9ad00d2192a1448f1c67d2",
-    "lastHarvestedAt": "2026-12-10T02:01:33.599Z",
+    "contentHash": "5f3ebc03cd7254c047057ef0d9988e94e8b0ab2fddb8a0ec7840a4fc08070fb4",
+    "lastHarvestedAt": "2026-12-11T17:25:25.636Z",
     "learningId": "learn-huggingface-altworld-hemmingway-1"
   },
   "hf-fastino-gliner2.5-decide": {
@@ -3083,10 +3083,10 @@
     "repository": "FaridSafi/react-native-gifted-chat",
     "platform": "github",
     "sourceUrl": "https://github.com/FaridSafi/react-native-gifted-chat",
-    "sourceVersion": "a512f0f5",
+    "sourceVersion": "4aaa649c",
     "license": "MIT",
-    "contentHash": "5e8afa67af804182ca16058d99736352d171b9e909ddbd6c0377387bba948cb1",
-    "lastHarvestedAt": "2026-11-21T17:05:51.421Z",
+    "contentHash": "534fd294eb0abc41da580131553e6d94db2be0b20341bece59aa0305f5aa014e",
+    "lastHarvestedAt": "2026-12-11T17:25:32.373Z",
     "learningId": "learn-github-faridsafi-react-native-gifted-chat"
   },
   "taubyte-tau": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "1386f6a2",
+    "sourceVersion": "0818c00e",
     "license": "AGPL-3.0",
-    "contentHash": "92a3bd12cbcfeb5a9abf31ec51b8e7983922dda66f104b26fe8ac612c3529662",
-    "lastHarvestedAt": "2026-12-11T11:34:29.878Z",
+    "contentHash": "941f3ea17070a66ea622fc7cd35c5a460f8b797638e52652ac18cb1dc322197c",
+    "lastHarvestedAt": "2026-12-11T17:25:37.208Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {

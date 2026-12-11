@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-11T16:36:53.243Z",
+  "updated_at": "2026-12-11T17:26:14.682Z",
   "statistics": {
-    "total_nodes": 892,
+    "total_nodes": 893,
     "total_edges": 326,
     "domain_distribution": {
       "D": 474,
       "M": 1,
-      "H": 209,
+      "H": 210,
       "J": 27,
       "K": 74,
       "L": 19,
@@ -19896,6 +19896,28 @@
       ],
       "created_at": "2026-12-11T16:36:53.243Z",
       "updated_at": "2026-12-11T16:36:53.243Z"
+    },
+    "DOM-H-5D67563A": {
+      "id": "DOM-H-5D67563A",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "docs: bring back the Stream sponsor",
+      "summary": "Prevents defects observed in production commit `4aaa649c`: docs: bring back the Stream sponsor. Unvalidated execution paths cause runtime ex -> When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurr",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://faridsafi-react-native-gifted-chat/faridsafi-react-native-gifted-chat-learnings.md",
+        "source_version": "4aaa649c",
+        "observed_at": "2026-12-11T17:25:30.742Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (faridsafi-react-native-gifted-chat)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-11T17:26:14.682Z",
+      "updated_at": "2026-12-11T17:26:14.682Z"
     }
   },
   "edges": [

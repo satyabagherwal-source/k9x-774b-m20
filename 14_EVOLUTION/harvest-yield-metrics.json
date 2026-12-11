@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T17:14:36.814Z",
-  "total_cycles_completed": 17116,
-  "total_learnings_persisted": 17116,
-  "total_rules_promoted": 14648,
+  "last_updated": "2026-12-11T17:25:37.214Z",
+  "total_cycles_completed": 17119,
+  "total_learnings_persisted": 17119,
+  "total_rules_promoted": 14650,
   "history": [
-    {
-      "timestamp": "2026-12-11T03:39:06.212Z",
-      "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
-      "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T03:39:12.965Z",
-      "repository": "siteline/swiftui-introspect",
-      "learningId": "learn-github-siteline-swiftui-introspect",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T03:39:20.127Z",
-      "repository": "CaviraOSS/LongMemory",
-      "learningId": "learn-github-caviraoss-longmemory",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T03:52:51.679Z",
       "repository": "sentence-transformers/all-mpnet-base-v2",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-11T17:14:36.814Z",
       "repository": "lancedb/lancedb",
       "learningId": "learn-github-lancedb-lancedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T17:25:25.642Z",
+      "repository": "HemmingwayAI/Hemmingway-1",
+      "learningId": "learn-huggingface-altworld-hemmingway-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T17:25:32.379Z",
+      "repository": "FaridSafi/react-native-gifted-chat",
+      "learningId": "learn-github-faridsafi-react-native-gifted-chat",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T17:25:37.214Z",
+      "repository": "trufflesecurity/trufflehog",
+      "learningId": "learn-github-trufflesecurity-trufflehog",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

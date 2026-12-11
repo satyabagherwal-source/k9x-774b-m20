@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T17:14:36.818Z",
+  "last_updated": "2026-12-11T17:25:37.217Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4746,14 +4746,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-faridsafi-react-native-gifted-chat",
-      "content_hash": "5e8afa67af804182ca16058d99736352d171b9e909ddbd6c0377387bba948cb1",
-      "verified_at": "2026-11-21T17:05:51.454Z",
+      "content_hash": "534fd294eb0abc41da580131553e6d94db2be0b20341bece59aa0305f5aa014e",
+      "verified_at": "2026-12-11T17:25:32.382Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-21T17:05:51.454Z"
+      "last_updated": "2026-12-11T17:25:32.382Z"
     },
     "taubyte/tau": {
       "repository": "taubyte/tau",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "92a3bd12cbcfeb5a9abf31ec51b8e7983922dda66f104b26fe8ac612c3529662",
-      "verified_at": "2026-12-11T11:34:29.890Z",
+      "content_hash": "941f3ea17070a66ea622fc7cd35c5a460f8b797638e52652ac18cb1dc322197c",
+      "verified_at": "2026-12-11T17:25:37.216Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T11:34:29.890Z"
+      "last_updated": "2026-12-11T17:25:37.216Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -15636,14 +15636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-altworld-hemmingway-1",
-      "content_hash": "a7643d5a0395796f4597a74bcfb0d434dbc14ce9aa9ad00d2192a1448f1c67d2",
-      "verified_at": "2026-12-10T02:01:33.610Z",
+      "content_hash": "5f3ebc03cd7254c047057ef0d9988e94e8b0ab2fddb8a0ec7840a4fc08070fb4",
+      "verified_at": "2026-12-11T17:25:25.645Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T02:01:33.610Z"
+      "last_updated": "2026-12-11T17:25:25.645Z"
     },
     "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16": {
       "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",

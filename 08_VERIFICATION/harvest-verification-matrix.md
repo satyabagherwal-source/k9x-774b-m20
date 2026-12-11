@@ -18130,3 +18130,7 @@
 | `CYCLE-20261211-X2LN` | `2026-12-11T17:14:24.491Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13527` | Yes (`77713939...`) |
 | `CYCLE-20261211-XAS6` | `2026-12-11T17:14:35.094Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13528` | Yes (`ce2c9fe8...`) |
 | `CYCLE-20261211-XC3P` | `2026-12-11T17:14:36.805Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13529` | Yes (`818927d7...`) |
+| `CYCLE-20261211-B8QL` | `2026-12-11T17:25:25.629Z` | `HemmingwayAI/Hemmingway-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md` | Yes (`5f3ebc03...`) |
+| `CYCLE-20261211-BDXR` | `2026-12-11T17:25:32.367Z` | `FaridSafi/react-native-gifted-chat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13530` | Yes (`534fd294...`) |
+| `CYCLE-20261211-BHO2` | `2026-12-11T17:25:37.202Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13531` | Yes (`941f3ea1...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T17:26:14.686Z` | `faridsafi-react-native-gifted-chat` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5D67563A` [Domain H] | Yes (`a79f8a51...`) |

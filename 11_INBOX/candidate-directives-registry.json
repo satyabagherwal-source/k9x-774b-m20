@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T17:14:45.230Z",
+  "last_updated": "2026-12-11T17:26:19.706Z",
   "directives": [
     {
       "id": "CD-001",
@@ -135327,6 +135327,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-BE6Y",
+      "directive_title": "bring back the Stream sponsor",
+      "source_repo": "FaridSafi/react-native-gifted-chat",
+      "source_commit": "4aaa649c",
+      "staged_file": "11_INBOX/candidate-directives/CD-BE6Y-bring-back-the-stream-sponsor.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-CEGE",
+      "directive_title": "Update module golang.org/x/net to v0.64.0 [SECURITY]",
+      "source_repo": "trufflesecurity-trufflehog-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CEGE-update-module-golang-org-x-net-to-v0-64-0-security.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-CCHE",
+      "directive_title": "docs: bring back the Stream sponsor",
+      "source_repo": "faridsafi-react-native-gifted-chat-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CCHE-docs-bring-back-the-stream-sponsor.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-C5F147",
+      "directive_title": "Update module golang.org/x/net to v0.64.0 [SECURITY]",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "trufflesecurity-trufflehog",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C5F147-update-module-golang-org-x-net-to-v0-64-.md",
+      "staged_date": "2026-12-11"
     }
   ]
 }

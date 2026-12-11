@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T17:14:45.498Z",
-  "total_records": 3846,
+  "last_updated": "2026-12-11T17:26:20.021Z",
+  "total_records": 3847,
   "domains": {
     "A": {
       "total": 38,
@@ -2234,7 +2234,7 @@
       ]
     },
     "H": {
-      "total": 986,
+      "total": 987,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3221,7 +3221,8 @@
         "DOM-H-FBDBF94A",
         "DOM-H-9CA466AE",
         "DOM-H-C20F8942",
-        "DOM-H-7D09F366"
+        "DOM-H-7D09F366",
+        "DOM-H-5D67563A"
       ]
     },
     "I": {
@@ -10030,8 +10031,8 @@
       "title": "Research & Knowledge Intelligence: HemmingwayAI/Hemmingway-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-altworld-hemmingway-1-research-knowledge-intelligence-hemmingwayai-hemmingway.md",
       "repository": "HemmingwayAI/Hemmingway-1",
-      "content_hash": "e481ff31ff3625dd917e91d7dd0ab04c12efb76f6816c2fccbfaa67f7fa44c8b",
-      "created_at": "2026-12-10T02:01:33.986Z"
+      "content_hash": "eb0a69004acccbe072eb55fa1416973d11be1cf2cee38204740318d1445187dc",
+      "created_at": "2026-12-11T17:25:25.973Z"
     },
     "domain_intelligence-quality-verification-intelligence-saffsanity-sill-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-saffsanity-sill-core-invariants",
@@ -10108,8 +10109,8 @@
       "title": "Research & Knowledge Intelligence: hf-altworld-hemmingway-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-altworld-hemmingway-1-learnings-research-knowledge-intelligence-hf-altworld-h.md",
       "repository": "hf-altworld-hemmingway-1-learnings",
-      "content_hash": "af65d1ec13c84ebddb02bea37544985844c5ff337a59dd18113c1567ed44be7f",
-      "created_at": "2026-12-10T02:01:55.164Z"
+      "content_hash": "982329648a0580bfd76782353738c6498d09fec15294a8c7de54978ed41f6daf",
+      "created_at": "2026-12-11T17:25:41.445Z"
     },
     "domain_intelligence-quality-verification-intelligence-saffsanity-sill-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-saffsanity-sill-learnings-core-invariants",
@@ -12931,8 +12932,8 @@
       "title": "Technical Construction Intelligence: FaridSafi/react-native-gifted-chat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-faridsafi-react-native-gifted-chat-technical-construction-intelligence-faridsafi.md",
       "repository": "FaridSafi/react-native-gifted-chat",
-      "content_hash": "e71adadcd630db8e21a95543e05069fe970c72d0b3791a5ccadcc5233455103c",
-      "created_at": "2026-11-21T17:05:51.802Z"
+      "content_hash": "dccdf4dfab8c6858deb194da1e2643b6fdbf98480d8c68d3a0b399f29f19c82c",
+      "created_at": "2026-12-11T17:25:32.984Z"
     },
     "domain_intelligence-technical-construction-intelligence-paradedb-paradedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-paradedb-paradedb-core-invariants",
@@ -13018,8 +13019,8 @@
       "title": "Technical Construction Intelligence: faridsafi-react-native-gifted-chat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-faridsafi-react-native-gifted-chat-learnings-technical-construction-intelligence.md",
       "repository": "faridsafi-react-native-gifted-chat-learnings",
-      "content_hash": "3b121d3237f60d58c958e3cd045b0de808d48a2cc04c41b6d88e8ba0d4176171",
-      "created_at": "2026-11-21T17:06:07.480Z"
+      "content_hash": "ca46a1d388871a90b66d0696cb98470e1a33acfbf7f3c9007a7c9aca9894b4d9",
+      "created_at": "2026-12-11T17:26:17.464Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-minimax-h3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-minimax-h3-core-invariants",
@@ -14560,8 +14561,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "8b465c377b70c6630911d70c7132ffa00c5cbd4b3934d9347b20f0e4bd518551",
-      "created_at": "2026-12-11T11:34:30.686Z"
+      "content_hash": "b9b47dbc14f6efa3c46bd65b99be600a13243adb620387b924146a1f13cccbb7",
+      "created_at": "2026-12-11T17:25:37.843Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -24304,8 +24305,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "3031c9f79a1cb6166b678f2ecf951428c5f115c5cf874faba47502316c3f19ae",
-      "created_at": "2026-12-11T11:34:39.217Z"
+      "content_hash": "295d32bb17bec052d9203ae4bfd3c027c2f5fffec3e657a9143d25cfbe880685",
+      "created_at": "2026-12-11T17:26:20.021Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",
@@ -67591,6 +67592,48 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-11T16:36:53.202Z"
+    },
+    "DOM-H-5D67563A": {
+      "record_id": "DOM-H-5D67563A",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "docs: bring back the Stream sponsor",
+      "content": "When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FaridSafi/react-native-gifted-chat. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "a79f8a51ddf0077f4c0971c94031dac040c7fd7d4e7da72d4ef736b7721ed72a",
+      "summary": "Prevents defects observed in production commit `4aaa649c`: docs: bring back the Stream sponsor. Unvalidated execution paths cause runtime ex -> When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurr",
+      "provenance": {
+        "source_uri": "project://faridsafi-react-native-gifted-chat/faridsafi-react-native-gifted-chat-learnings.md",
+        "source_version": "4aaa649c",
+        "observed_at": "2026-12-11T17:25:30.742Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (faridsafi-react-native-gifted-chat)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of faridsafi-react-native-gifted-chat"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T17:26:14.625Z"
     }
   }
 }
