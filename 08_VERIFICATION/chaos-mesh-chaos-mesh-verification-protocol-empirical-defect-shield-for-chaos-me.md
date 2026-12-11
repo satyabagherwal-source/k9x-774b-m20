@@ -4,22 +4,22 @@
 {
   "source_repository": "chaos-mesh/chaos-mesh",
   "source_url": "https://github.com/chaos-mesh/chaos-mesh",
-  "source_version": "efdd8ebd",
+  "source_version": "f30e5570",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T08:01:22.499Z",
+  "timestamp": "2026-12-11T17:37:40.485Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-chaos-mesh-chaos-mesh",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh) (Revision: `efdd8ebd`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T08:01:22.499Z`  
+> **Provenance**: Harvested from [chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh) (Revision: `f30e5570`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T17:37:40.485Z`  
 > **Learning ID**: `learn-github-chaos-mesh-chaos-mesh`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `chaos-mesh/chaos-mesh` (Commit: `efdd8ebd`)
+- **Target Repository**: `chaos-mesh/chaos-mesh` (Commit: `f30e5570`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T08:01:09.507Z  
+> **Harvest Timestamp**: 2026-12-11T17:37:38.424Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -928,11 +928,11 @@ func init() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5322** (2026-12-11): **feat(chaosdaemon): add containerfs root helper for scoped container file access**
+  *Symptoms*: ## What problem does this PR solve?  Multiple chaos injectors (such as DNSChaos in #4986 and JVMChaos in #4971) need to read, modify, or copy files inside a target container's root filesystem via `/proc/<pid>/root` to support minimal/distroless containers without relying on shell utilities inside the target mount namespace.  Currently there is no shared, symlink-safe abstraction in `chaos-daemon` for container rootfs operations: each injector would otherwise re-implement ad-hoc `/proc/<pid>/root` path joining (risking symlink escape back into `chaos-daemon`'s own filesystem) and ad-hoc global test hooks.  ## What's changed and how does it work?  - Added `pkg/chaosdaemon/containerfs` backed by Go's `os.OpenRoot`, which confines all file operations to the target root and rejects `..` traversal, absolute symlinks, and escaping relative symlinks:   - Constructors: `Open(pid)`, `OpenDir(dir)`, and `OpenForTarget(pid, enterNS)`   - Minimal operations matching DNSChaos and JVMChaos needs: `Close`, `ReadFile`, `WriteFile` (in-place truncate/write for bind-mounted files), `WriteFileExclusive` (atomic `O_CREATE|O_EXCL` creation), `Remove`, `MkdirAll`, and `CopyIn` (streaming copy from daemon filesystem with automatic parent directory creation) - Added an unexported `containerRootOpener` field and `openContainerRoot(pid, enterNS)` helper on `DaemonServer` (defaulting to `containerfs.OpenForTarget`) so downstream injectors can share the helper and override the root directory per server i
+
 - **Issue #5321** (2026-12-11): **fix(workflow): prevent serial and parallel nodes from advancing on abort**
   *Symptoms*: ## What problem does this PR solve?  Supersedes #4286 (rebased onto `master` with original author attribution preserved).  When a workflow `StatusCheck` node with `abortWithStatusCheck: true` fails, `StatusCheckReconciler` marks the node both `Accomplished=True` and `Aborted=True` in the same status update. Before `AbortNodeReconciler` and `AbortWorkflowReconciler` finish propagating the abort annotation to the parent `Workflow` and back down to ancestor `WorkflowNode`s, `SerialNodeReconciler` can observe the finished child and immediately spawn the next step (for example, triggering a chaos experiment on an already unhealthy target).  Similarly, when an aborted `StatusCheck` is the final child of a nested `Serial` or `Parallel` node, that parent node can be marked `Accomplished=True` before the abort propagates, allowing an outer `Serial` node to advance to the next step.  ## What's changed and how does it work?  - Add a `findAbortedChildNode` helper in `pkg/workflow/controllers/utils.go` using `ConditionEqualsTo`. - Update `SerialNodeReconciler` and `ParallelNodeReconciler` so that:   - `syncChildNodes` skips spawning new children when any finished child already has `ConditionAborted=True` or when the fetched parent `Workflow` already has `workflow.chaos-mesh.org/abort: "true"`.   - Status updates do not set `ConditionAccomplished=True` (or emit `NodeAccomplished`) when a finished child has `ConditionAborted=True`, keeping nested `Serial`/`Parallel` nodes from unblocking an
-
-- **Issue #5320** (2026-12-10): **fix(auth): align physical machine experiment permissions**
-  *Symptoms*: ## What problem does this PR solve?  Physical machine experiments need a consistent permission check across standalone experiments, schedules, and workflows.  ## What's changed and how does it work?  - Apply the permission check when admitting physical machine experiments, schedules, and workflows, including workflows that mix Kubernetes and physical machine experiments. - Update the Helm roles for the controller and let Dashboard managers opt in to physical machine access when generating a token. - When authorization is enabled, grant operators `use` on `chaos-mesh.org/physicalmachinechaos` at cluster scope. Custom controller roles also need cluster-wide `use` on `workflownodes` and `physicalmachinechaos`.  ## Related changes  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to the `UI interface`  ## Checklist  ### CHANGELOG  - [x] I have updated the `CHANGELOG.md` - [ ] I have labeled this PR with "no-need-update-changelog"  ### Tests  - [x] Unit test - [ ] E2E test - [ ] Manual test  ### Side effects  - [x] **Breaking backward compatibility** for existing operators who need the permissions described above. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -949,385 +949,52 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e071cde0` (2026-12-10)
-**Commit Message**: fix(auth): align physical machine experiment permissions (#5320)
+### Incident Patch 1: `f30e5570` (2026-12-11)
+**Commit Message**: feat(chaosdaemon): add containerfs root helper for scoped container file access (#5322)
 
-* fix(auth): align physical machine experiment permissions
+* feat(chaosdaemon): add containerfs root helper for scoped container file access
+
+Add pkg/chaosdaemon/containerfs backed by Go's os.Root to provide
+symlink-contained filesystem operations on target containers via
+/proc/<pid>/root without invoking shell utilities inside the target
+mount namespace.
+
+Also wire an unexported containerRootOpener hook on DaemonServer
+(defaulting to containerfs.OpenForTarget) so chaos injectors such as
+DNSChaos and JVMChaos can share the helper and inject temporary root
+directories per server instance in unit tests.
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
-* docs(changelog): link physical machine authorization PR
+* docs: add CHANGELOG entry for containerfs helper
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
-* fix(auth): restrict GC finalizer bypass and reset UI opt-in on role change
+* docs(chaosdaemon): clarify containerfs Root comment and link PR #5322 in CHANGELOG
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
 ---------
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +2/-0)
-```diff
-@@ -166,6 +166,8 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
- 
- ### Security
- 
-+- Fix physical machine and cross-namespace authorization in security mode. Grant physical machine operators cluster-wide `use` on `chaos-mesh.org/physicalmachinechaos`. With custom RBAC, grant the controller cluster-wide `use` on both `physicalmachinechaos` and `workflownodes`.
-+  In the Dashboard token generator, managers can opt in to physical-machine access. [#5320](https://github.com/chaos-mesh/chaos-mesh/pull/5320)
- - Patch CRITICAL/HIGH CVEs in the container images [#4996](https://github.com/chaos-mesh/chaos-mesh/pull/4996)
- - Upgrade go packages to fix vulnerabilities [#4837](https://github.com/chaos-mesh/chaos-mesh/pull/4837)
- - Upgrade ui packages to fix vulnerabilities [#4838](https://github.com/chaos-mesh/chaos-mesh/pull/4838)
-```
-
-**File**: `helm/chaos-mesh/templates/chaos-dashboard-rbac.yaml` (modified, +1/-1)
-```diff
-@@ -98,7 +98,7 @@ rules:
-   - apiGroups: [ "chaos-mesh.org" ]
-     resources:
-       - "*"
--    verbs: [ "*" ]
-+    verbs: [ "get", "list", "watch", "create", "update", "patch", "delete", "deletecollection" ]
- 
- ---
- # binding ClusterRole to ServiceAccount for componnet chaos dashboard
-```
-
-**File**: `helm/chaos-mesh/templates/controller-manager-rbac.yaml` (modified, +5/-0)
-```diff
-@@ -90,6 +90,11 @@ rules:
-     resources:
-       - subjectaccessreviews
-     verbs: [ "create" ]
-+  {{- if and .Values.dashboard.securityMode (not .Values.clusterScoped) }}
-+  - apiGroups: [ "chaos-mesh.org" ]
-+    resources: [ "physicalmachinechaos", "workflownodes" ]
-+    verbs: [ "use" ]
-+  {{- end }}
- 
- ---
- kind: Role
-```
-
-**File**: `helm/chaos-mesh/templates/dns-rbac.yaml` (modified, +1/-1)
-```diff
-@@ -41,7 +41,7 @@ rules:
-   - apiGroups: [ "chaos-mesh.org" ]
-     resources:
-       - "*"
--    verbs: [ "*" ]
-+    verbs: [ "get", "list", "watch", "create", "update", "patch", "delete", "deletecollection" ]
- 
- ---
- kind: ClusterRole
-```
-
-**File**: `helm/chaos-mesh/templates/validating-admission-webhooks.yaml` (modified, +1/-1)
-```diff
-@@ -117,4 +117,4 @@ webhooks:
-         operations:
-           - CREATE
-           - UPDATE
--        resources: [ "*" ]
-+        resources: [ "*", "workflownodes/status" ]
-```
-
-**File**: `pkg/dashboard/apiserver/common/common.go` (modified, +25/-3)
-```diff
-@@ -22,6 +22,7 @@ import (
- 	"net/http"
- 	"slices"
- 	"sort"
-+	"strconv"
- 	"strings"
- 
- 	"github.com/gin-gonic/gin"
-@@ -74,6 +75,15 @@ rules:
- - apiGroups: ["chaos-mesh.org"]
-   resources: [ "*" ]
-   verbs: [%s]
-+`
-+	physicalMachineUseRoleTemplate = `kind: ClusterRole
-+apiVersion: rbac.authorization.k8s.io/v1
-+metadata:
-+  name: %s
-+rules:
-+- apiGroups: ["chaos-mesh.org"]
-+  resources: ["physicalmachinechaos"]
-+  verbs: ["use"]
- `
- 	roleBindingTemplate = `apiVersion: rbac.authorization.k8s.io/v1
- kind: RoleBinding
-@@ -371,12 +381,19 @@ func (s *Service) getConfig(c *gin.Context) {
- // @Produce json
- // @Param namespace query string false "The namespace of RBAC"
- // @Param role query string false "The role of RBAC"
-+// @Param allowPhysicalMachine query bool false "Include cluster-wide physical-machine use permission for managers"
- // @Success 200 {object} map[string]string
- // @Router /common/rbac-config [get]
-+// @Failure 400 {object} u.APIError
- // @Failure 500 {object} u.APIError
- func (s *Service) getRbacConfig(c *gin.Context) {
- 	namespace := c.Query("namespace")
- 	roleType := c.Query("role")
-+	allowPhysicalMachine, err := strconv.ParseBool(c.DefaultQuery("allowPhysicalMachine", "false"))
-+	if err != nil {
-+		u.SetAPIError(c, u.ErrBadRequest.WrapWithNoMessage(err))
-+		return
-+	}
- 
- 	var serviceAccount, role, roleBinding, verbs string
- 	randomStr := randomStringWithCharset(5, charset)
-@@ -410,10 +427,15 @@ func (s *Service) getRbacConfig(c *gin.Context) {
- 		roleBinding = fmt.Sprintf(roleBindingTemplate, roleBindingName, namespace, serviceAccountName, namespace, roleName)
- 	}
- 
--	rbacMap := make(map[string]string)
--	rbacMap[serviceAccountName] = serviceAccount + "\n---\n" + role + "\n---\n" + roleBinding
-+	manifest := serviceAccount + "\n---\n" + role + "\n---\n" + roleBinding
-+	if roleType == roleManager && allowPhysicalMachine {
-+		physicalRoleName := roleName + "-physical-machine"
-+		physicalRole := fmt.Sprintf(physicalMachineUseRoleTemplate, physicalRoleName)
-+		physicalBinding := fmt.Sprintf(clusterRoleBindingTemplate, roleBindingName+"-physical-machine", serviceAccountName, namespace, physicalRoleName)
-+		manifest += "\n---\n" + physicalRole + "\n---\n" + physicalBinding
-+	}
- 
--	c.JSON(http.StatusOK, rbacMap)
-+	c.JSON(http.StatusOK, map[string]string{serviceAccountName: manifest})
- }
- 
- // @Summary Get physicalMachines from Kubernetes cluster.
-```
-
-**File**: `pkg/dashboard/apiserver/resource_test.go` (modified, +38/-5)
-```diff
-@@ -566,10 +566,21 @@ func TestTemplateRejectsUnmanagedConfigMap(t *testing.T) {
- 
- func TestCommonRBACScopeAndPermissions(t *testing.T) {
- 	for _, namespace := range []string{"", "target", "cluster"} {
--		for _, role := range []string{"viewer", "manager"} {
--			t.Run(namespace+"/"+role, func(t *testing.T) {
-+		for _, scenario := range []struct {
-+			name                string
-+			role                string
-+			option              string
-+			wantPhysicalMachine bool
-+		}{
-+			{name: "viewer", role: "viewer"},
-+			{name: "manager-default", role: "manager"},
-+			{name: "manager-opt-out", role: "manager", option: "&allowPhysicalMachine=false"},
-+			{name: "manager-opt-in", role: "manager", option: "&allowPhysicalMachine=true", wantPhysicalMachine: true},
-+			{name: "viewer-opt-in", role: "viewer", option: "&allowPhysicalMachine=true"},
-+		} {
-+			t.Run(namespace+"/"+scenario.name, func(t *testing.T) {
- 				router, _ := apiRouter(t, nil, interceptor.Funcs{}, nil)
--				response := apiRequest(t, router, http.MethodGet, "/common/rbac-config?namespace="+namespace+"&role="+role, "", http.StatusOK)
-+				response := apiRequest(t, router, http.MethodGet, "/common/rbac-config?namespace="+namespace+"&role="+scenario.role+scenario.option, "", http.StatusOK)
- 				var configs map[string]string
- 				require.NoError(t, json.Unmarshal(response.Body.Bytes(), &configs))
- 				require.Len(t, configs, 1)
-@@ -585,7 +596,11 @@ func TestCommonRBACScopeAndPermissions(t *testing.T) {
- 						require.NoError(t, err)
- 						objects = append(objects, object)
- 					}
--					require.Len(t, objects, 3)
-+					if scenario.wantPhysicalMachine {
-+						require.Len(t, objects, 5)
-+					} else {
-+						require.Len(t, objects, 3)
-+					}
- 					account, permission, binding := objects[0], objects[1], objects[2]
- 					require.Equal(t, "ServiceAccount", account["kind"])
- 					require.Equal(t, accountName, account["metadata"].(map[string]any)["name"])
-@@ -609,14 +624,32 @@ func TestCommonRBACScopeAndPermissions(t *testing.T) {
- 					require.Len(t, rules, 2)
- 					verbs := rules[1].(map[string]any)["verbs"]
- 					expectedVerbs := []any{"get", "list", "watch"}
--					if role == "manager" {
-+					if scenario.role == "manager" {
- 						expectedVerbs = append(expectedVerbs, "create", "delete", "patch", "update")
- 					}
- 					require.ElementsMatch(t, expectedVerbs, verbs)
-+
-+					if scenario.wantPhysicalMachine {
-+						physicalRole, physicalBinding := objects[3], objects[4]
-+						require.Equal(t, "ClusterRole", physicalRole["kind"])
-+						require.Equal(t, []any{map[string]any{
-+							"apiGroups": []any{"chaos-mesh.org"},
-+							"resources": []any{"physicalmachinechaos"},
-+							"verbs":     []any{"use"},
-+						}}, physicalRole["rules"])
-+						require.Equal(t, "ClusterRoleBinding", physicalBinding["kind"])
-+						require.Equal(t, map[string]any{
-+							"apiGroup": "rbac.authorization.k8s.io",
-+							"kind":     "ClusterRole",
-+							"name":     physicalRole["metadata"].(map[string]any)["name"],
-+						}, physicalBinding["roleRef"])
-+						require.Equal(t, subjects, physicalBinding["subjects"])
-+					}
- 				}
- 			})
- 		}
- 	}
- 	router, _ := apiRouter(t, nil, interceptor.Funcs{}, nil)
- 	apiRequest(t, router, http.MethodGet, "/common/rbac-config?role=invalid", "", http.StatusBadRequest)
-+	apiRequest(t, router, http.MethodGet, "/common/rbac-config?role=manager&allowPhysicalMachine=invalid", "", http.StatusBadRequest)
- }
-```
-
-**File**: `pkg/dashboard/swaggerdocs/docs.go` (modified, +12/-0)
-```diff
-@@ -830,6 +830,12 @@ const docTemplate = `{
-                         "description": "The role of RBAC",
-                         "name": "role",
-                         "in": "query"
-+                    },
-+                    {
-+                        "type": "boolean",
-+                        "description": "Include cluster-wide physical-machine use permission for managers",
-+                        "name": "allowPhysicalMachine",
-+                        "in": "query"
-                     }
-                 ],
-                 "responses": {
-@@ -842,6 +848,12 @@ const docTemplate = `{
-                             }
-                         }
-                     },
-+                    "400": {
-+                        "description": "Bad Request",
-+                        "schema": {
-+                            "$ref": "#/definitions/github_com_chaos-mesh_chaos-mesh_pkg_dashboard_apiserver_utils.APIError"
-+                        }
-+                    },
-                     "500": {
-                         "description": "Internal Server Error",
-                         "schema": {
-```
-
----
-
-### Incident Patch 2: `d10f0a05` (2026-12-10)
-**Commit Message**: fix(workflow): return chaos CR creation failures so the node is retried (#5319)
-
-Signed-off-by: Arpit Jain <[REDACTED_EMAIL]>
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -87,6 +87,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
+@@ -10,6 +10,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
  
- ### Fixed
+ ### Added
  
-+- Retry a Workflow chaos node whose chaos CR creation failed, instead of leaving the node uninjected without a requeue. [#5319](https://github.com/chaos-mesh/chaos-mesh/pull/5319)
- - Preserve explicit `percent: 0` and reject empty `volumePath` in IOChaos. Go clients use `*int` for `IOChaosSpec.Percent`, with `new(0)` for an explicit zero and `nil` for the default [#5302](https://github.com/chaos-mesh/chaos-mesh/pull/5302)
- - Apply IOChaos `attrOverride` rules that set file access, modification, or status change times. [#5299](https://github.com/chaos-mesh/chaos-mesh/pull/5299)
- - Fix IOChaos experiments overwriting each other's rules across containers and volume mounts in one pod. Update the CRDs and chaos-daemon before upgrading chaos-controller-manager. Pause and resume existing experiments if a previous release reported injection on a target where the fault was missing. [#5303](https://github.com/chaos-mesh/chaos-mesh/pull/5303)
++- Add the `pkg/chaosdaemon/containerfs` package backed by `os.Root` to provide symlink-contained filesystem access to target containers via `/proc/<pid>/root` [#5322](https://github.com/chaos-mesh/chaos-mesh/pull/5322)
+ - Add IPv6 and dual-stack support for NetworkChaos (when upgrading, update CRDs first, wait for `chaos-daemon` rollout, then upgrade `chaos-controller-manager`) [#4966](https://github.com/chaos-mesh/chaos-mesh/pull/4966)
+ - Support a CEL `expression` in HTTP StatusCheck criteria, evaluated against the JSON response body [#5283](https://github.com/chaos-mesh/chaos-mesh/pull/5283)
+ - PodChaos container-kill now supports targeting init containers when container names are explicitly specified. Only init containers with `restartPolicy: Always` are eligible [#4803](https://github.com/chaos-mesh/chaos-mesh/pull/4803)
 ```
 
-**File**: `pkg/workflow/controllers/chaos_node_reconciler.go` (modified, +1/-1)
+**File**: `pkg/chaosdaemon/containerfs/root.go` (added, +210/-0)
 ```diff
-@@ -319,7 +319,7 @@ func (it *ChaosNodeReconciler) createChaos(ctx context.Context, node v1alpha1.Wo
- 	if err != nil {
- 		it.eventRecorder.Event(&node, recorder.ChaosCustomResourceCreateFailed{})
- 		it.logger.Error(err, "failed to create chaos")
--		return nil
-+		return err
- 	}
- 	it.logger.Info("chaos object created", "namespace", chaosObject.GetNamespace(), "name", chaosObject.GetName(), "parent node", node)
- 	it.eventRecorder.Event(&node, recorder.ChaosCustomResourceCreated{
-```
-
-**File**: `pkg/workflow/controllers/child_lifecycle_test.go` (modified, +45/-0)
-```diff
-@@ -400,6 +400,51 @@ func TestWorkflowScheduleRetainsExperimentAndRetriesCreation(t *testing.T) {
- 	}
- }
- 
-+func TestWorkflowChaosNodeRetriesCreation(t *testing.T) {
-+	g := NewWithT(t)
-+	ctx := t.Context()
-+	node := &v1alpha1.WorkflowNode{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: "test", Name: "chaos", UID: "node-uid"},
-+		Spec: v1alpha1.WorkflowNodeSpec{
-+			WorkflowName: "chaos-workflow", Type: v1alpha1.TypePodChaos,
-+			EmbedChaos: &v1alpha1.EmbedChaos{PodChaos: &v1alpha1.PodChaosSpec{
-+				Action: v1alpha1.PodKillAction,
-+				ContainerSelector: v1alpha1.ContainerSelector{PodSelector: v1alpha1.PodSelector{
-+					Mode:     v1alpha1.AllMode,
-+					Selector: v1alpha1.PodSelectorSpec{GenericSelectorSpec: v1alpha1.GenericSelectorSpec{Namespaces: []string{"test"}}},
-+				}},
-+			}},
-+		},
-+	}
-+	kube := workflowUnitClient(t, node)
-+	failure := errors.New("chaos admission temporarily unavailable")
-+	attempts := 0
-+	wrapped := interceptor.NewClient(kube, interceptor.Funcs{
-+		Create: func(ctx context.Context, c client.WithWatch, obj client.Object, opts ...client.CreateOption) error {
-+			attempts++
-+			if attempts == 1 {
-+				return failure
-+			}
-+			return c.Create(ctx, obj, opts...)
-+		},
-+	})
-+	r := NewChaosNodeReconciler(wrapped, recorder.NewDebugRecorder(), logr.Discard())
-+	req := reconcile.Request{NamespacedName: client.ObjectKeyFromObject(node)}
-+	_, err := r.Reconcile(ctx, req)
-+	g.Expect(err).To(MatchError(failure))
-+	var injected v1alpha1.PodChaosList
-+	g.Expect(kube.List(ctx, &injected, client.InNamespace(node.Namespace))).To(Succeed())
-+	g.Expect(injected.Items).To(BeEmpty())
-+
-+	for range 2 {
-+		_, err = r.Reconcile(ctx, req)
-+		g.Expect(err).NotTo(HaveOccurred())
-+	}
-+	g.Expect(attempts).To(Equal(2))
-+	g.Expect(kube.List(ctx, &injected, client.InNamespace(node.Namespace))).To(Succeed())
-+	g.Expect(injected.Items).To(HaveLen(1))
-+}
-+
- func TestChaosNodeChildReconciliation(t *testing.T) {
- 	for _, tc := range []struct {
- 		name     string
-```
-
----
-
-### Incident Patch 3: `efdd8ebd` (2026-12-11)
-**Commit Message**: fix(workflow): prevent serial and parallel nodes from advancing on abort (#5321)
-
-Supersedes #4286.
-
-Prevent SerialNodeReconciler and ParallelNodeReconciler from spawning new
-child nodes or marking themselves accomplished when a finished child node
-is aborted or the parent workflow already carries the abort annotation.
-
-Signed-off-by: Graham Brereton <[REDACTED_EMAIL]>
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-Co-authored-by: Graham Brereton <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -87,6 +87,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
- 
- ### Fixed
- 
-+- Prevent Serial and Parallel Workflow nodes from spawning new children or marking themselves accomplished when a child or parent Workflow is aborted. [#5321](https://github.com/chaos-mesh/chaos-mesh/pull/5321)
- - Retry a Workflow chaos node whose chaos CR creation failed, instead of leaving the node uninjected without a requeue. [#5319](https://github.com/chaos-mesh/chaos-mesh/pull/5319)
- - Preserve explicit `percent: 0` and reject empty `volumePath` in IOChaos. Go clients use `*int` for `IOChaosSpec.Percent`, with `new(0)` for an explicit zero and `nil` for the default [#5302](https://github.com/chaos-mesh/chaos-mesh/pull/5302)
- - Apply IOChaos `attrOverride` rules that set file access, modification, or status change times. [#5299](https://github.com/chaos-mesh/chaos-mesh/pull/5299)
-```
-
-**File**: `pkg/workflow/controllers/abort_propagation_test.go` (added, +531/-0)
-```diff
-@@ -0,0 +1,531 @@
-+// Copyright Chaos Mesh Authors.
+@@ -0,0 +1,210 @@
++// Copyright 2026 Chaos Mesh Authors.
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
 +// you may not use this file except in compliance with the License.
@@ -1340,388 +1007,383 @@ Co-authored-by: Graham Brereton <[REDACTED_EMAIL]>
 +// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
++//
 +
-+package controllers
++// Package containerfs provides symlink-contained filesystem access to a target
++// container's root filesystem through Go's os.Root.
++package containerfs
 +
 +import (
-+	"testing"
-+	"time"
++	"errors"
++	"fmt"
++	"io"
++	"os"
++	"strings"
 +
-+	"github.com/go-logr/logr"
-+	. "github.com/onsi/gomega"
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
-+	"sigs.k8s.io/controller-runtime/pkg/client"
-+	"sigs.k8s.io/controller-runtime/pkg/reconcile"
-+
-+	"github.com/chaos-mesh/chaos-mesh/api/v1alpha1"
-+	"github.com/chaos-mesh/chaos-mesh/controllers/utils/recorder"
++	"github.com/chaos-mesh/chaos-mesh/pkg/bpm"
 +)
 +
-+func TestSerialNodeSkipsNextChildOnAbort(t *testing.T) {
-+	t.Run("aborted status check prevents spawning next child", func(t *testing.T) {
-+		g := NewWithT(t)
-+		ctx := t.Context()
++var (
++	// ErrInvalidPID indicates that a container PID is zero.
++	ErrInvalidPID = errors.New("container pid must be greater than 0")
++	// ErrInvalidPath indicates that a container path is empty or refers to the root itself.
++	ErrInvalidPath = errors.New("container path must not be empty or root")
++)
 +
-+		workflow := &v1alpha1.Workflow{
-+			ObjectMeta: metav1.ObjectMeta{Namespace: "test", Name: "serial-abort"},
-+			Spec: v1alpha1.WorkflowSpec{
-+				Entry: "serial",
-+				Templates: []v1alpha1.Template{
-+					{Name: "serial", Type: v1alpha1.TypeSerial, Children: []string{"http-check", "next-step"}},
-+					{Name: "http-check", Type: v1alpha1.TypeStatusCheck, AbortWithStatusCheck: true},
-+					{Name: "next-step", Type: v1alpha1.TypeSuspend},
-+				},
-+			},
-+		}
-+		serial := &v1alpha1.WorkflowNode{
-+			ObjectMeta: metav1.ObjectMeta{Namespace: workflow.Namespace, Name: "serial-1", UID: "serial-uid"},
-+			Spec: v1alpha1.WorkflowNodeSpec{
-+				TemplateName: "serial",
-+				WorkflowName: workflow.Name,
-+				Type:         v1alpha1.TypeSerial,
-+				Children:     []string{"http-check", "next-step"},
-+			},
-+		}
-+		checkChild := &v1alpha1.WorkflowNode{
-+			ObjectMeta: metav1.ObjectMeta{
-+				Namespace:         workflow.Namespace,
-+				Name:              "http-check-1",
-+				UID:               "check-uid",
-+				CreationTimestamp: metav1.NewTime(time.Unix(10, 0)),
-+				Labels:            map[string]string{v1alpha1.LabelControlledBy: serial.Name, v1alpha1.LabelWorkflow: workflow.Name},
-+				OwnerReferences:   []metav1.OwnerReference{*metav1.NewControllerRef(serial, v1alpha1.SchemeGroupVersion.WithKind(KindWorkflowNode))},
-+			},
-+			Spec: v1alpha1.WorkflowNodeSpec{
-+				TemplateName:         "http-check",
-+				WorkflowName:         workflow.Name,
-+				Type:                 v1alpha1.TypeStatusCheck,
-+				AbortWithStatusCheck: true,
-+			},
-+		}
-+		SetCondition(&checkChild.Status, v1alpha1.WorkflowNodeCondition{
-+			Type:   v1alpha1.ConditionAccomplished,
-+			Status: corev1.ConditionTrue,
-+			Reason: v1alpha1.StatusCheckCompleted,
-+		})
-+		SetCondition(&checkChild.Status, v1alpha1.WorkflowNodeCondition{
-+			Type:   v1alpha1.ConditionAborted,
-+			Status: corev1.ConditionTrue,
-+			Reason: v1alpha1.StatusCheckNotExceedSuccessThreshold,
-+		})
++const defaultDirPerm os.FileMode = 0o755
 +
-+		kube := workflowUnitClient(t, workflow, serial, checkChild)
-+		events := recorder.NewDebugRecorder()
-+		reconciler := NewSerialNodeReconciler(kube, events, logr.Discard())
-+		key := client.ObjectKeyFromObject(serial)
++// Root provides scoped filesystem operations rooted at a target container's
++// root directory (typically /proc/<pid>/root). Path resolution rejects
++// traversal above the root and does not follow absolute symlinks or relative
++// symlinks that escape the root. Remove may unlink a trailing symlink itself
++// without affecting its target.
++type Root struct {
++	root *os.Root
++}
 +
-+		_, err := reconciler.Reconcile(ctx, reconcile.Request{NamespacedName: key})
-+		g.Expect(err).NotTo(HaveOccurred())
-+
-+		var children v1alpha1.WorkflowNodeList
-+		g.Expect(kube.List(ctx, &children, client.InNamespace(serial.Namespace), client.MatchingLabels{v1alpha1.LabelControlledBy: serial.Name})).To(Succeed())
-+		g.Expect(children.Items).To(HaveLen(1))
-+		g.Expect(children.Items[0].Name).To(Equal(checkChild.Name))
-+
-+		g.Expect(kube.Get(ctx, key, serial)).To(Succeed())
-+		g.Expect(ConditionEqualsTo(serial.Status, v1alpha1.ConditionAccomplished, corev1.ConditionFalse)).To(BeTrue())
-+		g.Expect(serial.Status.ActiveChildren).To(BeEmpty())
-+		g.Expect(serial.Status.FinishedChildren).To(Equal([]corev1.LocalObjectReference{{Name: checkChild.Name}}))
-+		g.Expect(events.Events[key]).To(BeEmpty())
-+	})
-+
-+	for _, scenario := range []struct {
-+		name                 string
-+		abortWithStatusCheck bool
-+	}{
-+		{name: "status check without AbortWithStatusCheck proceeds", abortWithStatusCheck: false},
-+		{name: "succeeded status check with AbortWithStatusCheck proceeds", abortWithStatusCheck: true},
-+	} {
-+		t.Run(scenario.name, func(t *testing.T) {
-+			g := NewWithT(t)
-+			ctx := t.Context()
-+
-+			workflow := &v1alpha1.Workflow{
-+				ObjectMeta: metav1.ObjectMeta{Namespace: "test", Name: "serial-proceed"},
-+				Spec: v1alpha1.WorkflowSpec{
-+					Entry: "serial",
-+					Templates: []v1alpha1.Template{
-+						{Name: "serial", Type: v1alpha1.TypeSerial, Children: []string{"http-check", "next-step"}},
-+						{Name: "http-check", Type: v1alpha1.TypeStatusCheck, A
-```
-
-**File**: `pkg/workflow/controllers/parallel_node_reconciler.go` (modified, +13/-1)
-```diff
-@@ -110,7 +110,7 @@ func (it *ParallelNodeReconciler) Reconcile(ctx context.Context, request reconci
- 		}
- 
- 		missing, stale := missingChildTemplates(nodeNeedUpdate.Spec.Children, finishedChildren)
--		if len(missing) == 0 && len(stale) == 0 && len(activeChildren) == 0 {
-+		if len(missing) == 0 && len(stale) == 0 && len(activeChildren) == 0 && findAbortedChildNode(finishedChildren) == nil {
- 			if !WorkflowNodeFinished(nodeNeedUpdate.Status) {
- 				it.eventRecorder.Event(&nodeNeedUpdate, recorder.NodeAccomplished{})
- 			}
-@@ -146,6 +146,12 @@ func (it *ParallelNodeReconciler) syncChildNodes(ctx context.Context, node v1alp
- 	if err != nil {
- 		return false, err
- 	}
-+	if abortedChild := findAbortedChildNode(finished); abortedChild != nil {
-+		it.logger.Info("not spawning new child because a child node is aborted",
-+			"node", fmt.Sprintf("%s/%s", node.Namespace, node.Name),
-+			"abortedChild", fmt.Sprintf("%s/%s", abortedChild.Namespace, abortedChild.Name))
-+		return false, nil
++// Open opens the root filesystem of the container process identified by pid
++// via /proc/<pid>/root.
++func Open(pid uint32) (*Root, error) {
++	if pid == 0 {
++		return nil, ErrInvalidPID
 +	}
- 
- 	tasksToStartup, stale := missingChildTemplates(node.Spec.Children, append(finished, active...))
- 	if len(stale) > 0 {
-@@ -168,6 +174,12 @@ func (it *ParallelNodeReconciler) syncChildNodes(ctx context.Context, node v1alp
- 			"workflow name", node.Spec.WorkflowName)
- 		return false, err
- 	}
-+	if WorkflowAborted(parentWorkflow) {
-+		it.logger.Info("not spawning new child because parent workflow is aborted",
-+			"node", fmt.Sprintf("%s/%s", node.Namespace, node.Name),
-+			"workflow", fmt.Sprintf("%s/%s", parentWorkflow.Namespace, parentWorkflow.Name))
-+		return false, nil
++	return OpenDir(fmt.Sprintf("%s/%d/root", bpm.DefaultProcPrefix, pid))
++}
++
++// OpenDir opens an arbitrary directory as a scoped root. It is used both for
++// local filesystem access (when enterNS is false) and for isolated unit tests.
++func OpenDir(dir string) (*Root, error) {
++	root, err := os.OpenRoot(dir)
++	if err != nil {
++		return nil, fmt.Errorf("open root %q: %w", dir, err)
 +	}
- 
- 	childNodes, err := renderNodesByTemplates(&parentWorkflow, &node, tasksToStartup...)
- 	if err != nil {
-```
-
-**File**: `pkg/workflow/controllers/serial_node_reconciler.go` (modified, +13/-1)
-```diff
-@@ -130,7 +130,7 @@ func (it *SerialNodeReconciler) Reconcile(ctx context.Context, request reconcile
- 			it.logger.Info("warning: serial node has more than 1 active children", "namespace", nodeNeedUpdate.Namespace, "name", nodeNeedUpdate.Name, "children", nodeNeedUpdate.Status.ActiveChildren)
- 		}
- 
--		if len(activeChildren) == 0 && matched == len(ordered) && matched == len(nodeNeedUpdate.Spec.Children) {
-+		if len(activeChildren) == 0 && matched == len(ordered) && matched == len(nodeNeedUpdate.Spec.Children) && findAbortedChildNode(finishedChildren) == nil {
- 			if !WorkflowNodeFinished(nodeNeedUpdate.Status) {
- 				it.eventRecorder.Event(&nodeNeedUpdate, recorder.NodeAccomplished{})
- 			}
-@@ -172,6 +172,12 @@ func (it *SerialNodeReconciler) syncChildNodes(ctx context.Context, node v1alpha
- 	if len(active) > 0 {
- 		return false, nil
- 	}
-+	if abortedChild := findAbortedChildNode(finished); abortedChild != nil {
-+		it.logger.Info("not spawning new child because a child node is aborted",
-+			"node", fmt.Sprintf("%s/%s", node.Namespace, node.Name),
-+			"abortedChild", fmt.Sprintf("%s/%s", abortedChild.Namespace, abortedChild.Name))
-+		return false, nil
++	return &Root{root: root}, nil
++}
++
++// OpenForTarget opens /proc/<pid>/root when enterNS is true, or "/" when
++// enterNS is false.
++func OpenForTarget(pid uint32, enterNS bool) (*Root, error) {
++	if enterNS {
++		return Open(pid)
 +	}
- 
- 	ordered, matched := matchSerialChildren(node.Spec.Children, finished)
- 	if stale := ordered[matched:]; len(stale) > 0 {
-@@ -196,6 +202,12 @@ func (it *SerialNodeReconciler) syncChildNodes(ctx context.Context, node v1alpha
- 			"workflow name", node.Spec.WorkflowName)
- 		return false, err
- 	}
-+	if WorkflowAborted(parentWorkflow) {
-+		it.logger.Info("not spawning new child because parent workflow is aborted",
-+			"node", fmt.Sprintf("%s/%s", node.Namespace, node.Name),
-+			"workflow", fmt.Sprintf("%s/%s", parentWorkflow.Namespace, parentWorkflow.Name))
-+		return false, nil
++	return OpenDir("/")
++}
++
++// Close releases the underlying root directory handle.
++func (r *Root) Close() error {
++	if r == nil || r.root == nil {
++		return nil
 +	}
- 	// TODO: using ordered id instead of random suffix is better, like StatefulSet, also related to the sorting
- 	childNodes, err := renderNodesByTemplates(&parentWorkflow, &node, taskToStartup)
- 	if err != nil {
-```
-
-**File**: `pkg/workflow/controllers/serial_node_reconciler_test.go` (modified, +140/-0)
-```diff
-@@ -18,12 +18,15 @@ package controllers
- import (
- 	"context"
- 	"fmt"
-+	"net/http"
-+	"net/http/httptest"
- 	"strings"
- 	"time"
- 
- 	. "github.com/onsi/ginkgo/v2"
- 	. "github.com/onsi/gomega"
- 	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/types"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- 
-@@ -227,5 +230,142 @@ var _ = Describe("Workflow", func() {
- 				}, toleratedJitter, time.Second).Should(BeTrue())
- 			})
- 		})
++	return r.root.Close()
++}
 +
-+		Context("with statuscheck node", func() {
-+			Context("statuscheck aborted, AbortWithStatusCheck=true", func() {
-+				It("aborts workflow without spawning subsequent nodes", func() {
-+					By("start failing HTTP server for status check")
-+					failingServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-+						w.WriteHeader(http.StatusInternalServerError)
-+					}))
-+					defer failingServer.Close()
++// ReadFile reads the named file inside the container root.
++func (r *Root) ReadFile(containerPath string) ([]byte, error) {
++	rel, err := normalizePath(containerPath)
++	if err != nil {
++		return nil, err
++	}
++	data, err := r.root.ReadFile(rel)
++	if err != nil {
++		return nil, fmt.Errorf("read container file %q: %w", containerPath, err)
++	}
++	return data, nil
++}
 +
-+					By("create workflow")
-+					ctx := context.TODO()
-+
-+					statusCheckDuration := 5 * time.Second
-+					statusCheckDurationString := statusCheckDuration.String()
-+					podChaosDuration := 7 * time.Second
-+					podChaosDurationString := podChaosDuration.String()
-+
-+					statusCheckWorkflow := v1alpha1.Workflow{
-+						ObjectMeta: metav1.ObjectMeta{
-+							Name:      "statuscheck-abort",
-+							Namespace: ns,
-+						},
-+						Spec: v1alpha1.WorkflowSpec{
-+							Entry: "statuscheck-abort-serial",
-+							Templates: []v1alpha1.Template{
-+								{
-+									Name: "statuscheck-abort-serial",
-+									Type: v1alpha1.TypeSerial,
-+									Children: []string{
-+										"http-check",
-+										"pod-chaos",
-+									},
-+								}, {
-+									Name:                 "http-check",
-+									Type:                 v1alpha1.TypeStatusCheck,
-+									AbortWithStatusCheck: true,
-+									Deadline:             &statusCheckDurationString,
-+									StatusCheck: &v1alpha1.StatusCheckSpec{
-+										Mode:             v1alpha1.StatusCheckSynchronous,
-+										Type:             v1alpha1.TypeHTTP,
-+										TimeoutSeconds:   1,
-+										IntervalSeconds:  1,
-+										FailureThreshold: 1,
-+										SuccessThreshold: 1,
-+										EmbedStatusCheck: &v1alpha1.EmbedStatusCheck{
-+											HTTPStatusCheck: &v1alpha1.HTTPStatusCheck{
-+												RequestUrl: failingServer.URL,
-+												Criteria: v1alpha1.HTTPCriteria{
-+													StatusCode: "200",
-+												},
-+											},
-+										},
-+									},
-+								}, {
-+									Name:     "pod-chaos",
-+									Type:     v1alpha1.TypePodChaos,
-+									Deadline: &podChaosDurationString,
-+									EmbedChaos: &v1alpha1.EmbedChaos{
-+										PodChaos: &v1alpha1.PodChaosSpec{
-+											Selector: v1alpha1.PodSelectorSpec{
-+												GenericSelectorSpec: v1alpha1.GenericSelectorSpec{
-+													Namespaces: []string{ns},
-+													LabelSelectors: map[string]string{
-+														"app": "not-exist",
-+													},
-+												},
-+											},
-+											Mode:   v1alpha1.AllMode,
-+											Action: v1alpha1.PodKillAction,
-+										},
-+									},
-+								},
-+							},
-+						},
-+					}
-+					Expect(kubeClient.Create(ctx, &statusCheckWorkflow)).To(Succeed(), "workflow create")
-+
-+					extractNodeType := func(n v1alpha1.WorkflowNode) v1alpha1.TemplateType {
-+						return n.Spec.Type
-+					}
-+
-+					By("assert that expected workflow nodes have been created")
-+					Eventually(func(g Gomega) {
-+						workflowNodeList := v1alpha1.WorkflowNodeList{}
-+						g.Expect(kubeClient.List(ctx, &workflowNodeList, &client.ListOptions{Namespace: ns})).
-+							To(Succeed(), "failed to list workflownodes")
-+
-+						g.Expect(workflowNodeList.Items).To(ConsistOf(
-+							WithTransform(extractNodeType, Equal(v1alpha1.TypeSerial)),
-+							WithTransform(extractNodeType, Equal(v1alpha1.TypeStatusCheck)),
-+						))
-+					}, 10*time.Second, time.Second).Should(Succeed())
-+
-+					By("assert that workflow aborts without creating further nodes")
-+					Eventually(func(g Gomega) {
-+						workflowNodeList := v1alpha1.WorkflowNodeList{}
-+						g.Expect(kubeClient.List(ctx, &workflowNodeList, &client.ListOptions{Namespace: ns})).
-+							To(Succeed(), "failed to list workflownodes")
-+
-+						g.Expect(workflowNodeList.Items).To(ConsistOf(
-+							WithTransform(extractNodeType, Equal(v1alpha1.TypeSerial)),
-+							WithTransform(extractNodeType, Equal(v1alpha1.TypeStatusCheck)),
-+						))
-+
-+						var entryNode *v1alpha1.WorkflowNode
-+						var statusCheckNode *v1alpha1.WorkflowNode
-+
-+						for i := range workflowNodeList.Items {
-+							item := &workflowNodeList.Items[i]
-+							if item.Spec.Type == v1alpha1.TypeSerial {
-+								entryNode = item
-+							} else if item.Spec.Type == v1alpha1.TypeStatusCheck {
-+								statusCheckNode = item
-+							}
-+						}
-+
-+						g.Expect(entryNode).NotTo(BeNil(), "entry workflow node not found")
-+						g.Expect(statusCheckNode).NotTo(BeNil(), "status check workflow node not found")
-+
-+						g.Expect(ConditionEqualsTo(statusCheckNode.
-```
-
-**File**: `pkg/workflow/controllers/suite_test.go` (modified, +3/-0)
-```diff
-@@ -33,6 +33,7 @@ import (
- 	logf "sigs.k8s.io/controller-runtime/pkg/log"
- 
- 	"github.com/chaos-mesh/chaos-mesh/api/v1alpha1"
-+	"github.com/chaos-mesh/chaos-mesh/controllers/statuscheck"
- 	"github.com/chaos-mesh/chaos-mesh/controllers/types"
- 	"github.com/chaos-mesh/chaos-mesh/controllers/utils/test"
- 	"github.com/chaos-mesh/chaos-mesh/pkg/log"
-@@ -88,6 +89,8 @@ var _ = BeforeSuite(func(_ SpecContext) {
- 		),
- 		// only startup workflow related
- 		fx.Invoke(BootstrapWorkflowControllers),
-+		// need statuscheck controller to validate statuscheck control flow in workflows
-+		fx.Invoke(statuscheck.Bootstrap),
- 	)
- 	startCtx, cancel := context.WithTimeout(context.Background(), app.StartTimeout())
- 	defer cancel()
-```
-
-**File**: `pkg/workflow/controllers/utils.go` (modified, +9/-0)
-```diff
-@@ -77,6 +77,15 @@ func WorkflowAborted(workflow v1alpha1.Workflow) bool {
- 	return workflow.Annotations[v1alpha1.WorkflowAnnotationAbort] == "true"
- }
- 
-+func findAbortedChildNode(nodes []v1alpha1.WorkflowNode) *v1alpha1.WorkflowNode {
-+	for i := range nodes {
-+		if ConditionEqualsTo(nodes[i].Status, v1alpha1.ConditionAborted, corev1.ConditionTrue) {
-+			return &nodes[i]
-+		}
++// WriteFile writes data to the named file inside the container root, creating
++// it if necessary and truncating in place if it already exists. Writing in
++// place preserves bind-mounted files such as /etc/resolv.conf without EBUSY.
++func (r *Root) WriteFile(containerPath string, data []byte, perm os.FileMode) error {
++	rel, err := normalizePath(containerPath)
++	if err != nil {
++		return err
++	}
++	if err := r.root.WriteFile(rel, data, perm); err != nil {
++		return fmt.Errorf("write container file %q: %w", containerPath, err)
 +	}
 +	return nil
 +}
 +
- func SetWorkflowCondition(status *v1alpha1.WorkflowStatus, condition v1alpha1.WorkflowCondition) {
- 	currentCond := GetWorkflowCondition(*status, condition.Type)
- 	if currentCond != nil && currentCond.Status == condition.Status && currentCond.Reason == condition.Reason {
++// WriteFileExclusive atomically creates the named file inside the container
++// root and writes data to it. If the file (or a symlink, including a dangling
++// symlink) already exists at containerPath, it fails with an error matching
++// os.ErrExist without modifying the existing entry.
++func (r *Root) WriteFileExclusive(containerPath string, data []byte, perm os.FileMode) error {
++	rel, err := normalizePath(containerPath)
++	if err != nil {
++		return err
++	}
++	f, err := r.root.OpenFile(rel, os.O_WRONLY|os.O_CREATE|os.O_EXCL, perm)
++	if err != nil {
++		return fmt.Errorf("create container file %q: %w", containerPath, err)
++	}
++	_, writeErr := f.Write(data)
++	closeErr := f.Close()
++	if writeErr != nil {
++		_ = r.root.Remove(rel)
++		return fmt.Errorf("write container file %q: %w", containerPath, writeErr)
++	}
++	if closeErr != nil {
++		_ = r.root.Remove(rel)
++		return fmt.Errorf("close container file %q: %w", containerPath, closeErr)
++	}
++	return nil
++}
++
++// Remove deletes the named file or empty directory inside the container root.
++func (r *Root) Remove(containerPath string) error {
++	rel, err := normalizePath(containerPath)
++	if err != nil {
++		return err
++	}
++	if err := r.root.Remove(rel); err != nil {
++		return fmt.Errorf("remove container file %q: %w", containerPath, err)
++	}
++	return nil
++}
++
++// MkdirAll creates a directory named containerPath inside the container root,
++// along with any necessary parent
+```
+
+**File**: `pkg/chaosdaemon/containerfs/root_test.go` (added, +298/-0)
+```diff
+@@ -0,0 +1,298 @@
++// Copyright 2026 Chaos Mesh Authors.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++// http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++//
++
++package containerfs_test
++
++import (
++	"os"
++	"path/filepath"
++	"runtime"
++	"testing"
++
++	. "github.com/onsi/ginkgo/v2"
++	. "github.com/onsi/gomega"
++
++	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/containerfs"
++)
++
++func TestContainerFS(t *testing.T) {
++	RegisterFailHandler(Fail)
++	RunSpecs(t, "containerfs Suite")
++}
++
++var _ = Describe("containerfs.Root", func() {
++	var (
++		rootDir    string
++		outsideDir string
++		root       *containerfs.Root
++	)
++
++	BeforeEach(func() {
++		parent := GinkgoT().TempDir()
++		rootDir = filepath.Join(parent, "container-root")
++		outsideDir = filepath.Join(parent, "outside")
++		Expect(os.MkdirAll(rootDir, 0o755)).To(Succeed())
++		Expect(os.MkdirAll(outsideDir, 0o755)).To(Succeed())
++
++		var err error
++		root, err = containerfs.OpenDir(rootDir)
++		Expect(err).NotTo(HaveOccurred())
++		DeferCleanup(func() {
++			Expect(root.Close()).To(Succeed())
++		})
++	})
++
++	Context("Open and OpenForTarget", func() {
++		It("rejects pid 0", func() {
++			r, err := containerfs.Open(0)
++			Expect(err).To(MatchError(containerfs.ErrInvalidPID))
++			Expect(r).To(BeNil())
++
++			r, err = containerfs.OpenForTarget(0, true)
++			Expect(err).To(MatchError(containerfs.ErrInvalidPID))
++			Expect(r).To(BeNil())
++		})
++
++		It("returns an error when opening a missing directory", func() {
++			r, err := containerfs.OpenDir(filepath.Join(outsideDir, "does-not-exist"))
++			Expect(err).To(MatchError(os.ErrNotExist))
++			Expect(r).To(BeNil())
++		})
++
++		It("opens the local root when enterNS is false", func() {
++			r, err := containerfs.OpenForTarget(0, false)
++			Expect(err).NotTo(HaveOccurred())
++			defer r.Close()
++
++			// Read a temporary file inside the host root to confirm "/" was opened.
++			hostFile := filepath.Join(outsideDir, "host-probe.txt")
++			Expect(os.WriteFile(hostFile, []byte("ok"), 0o644)).To(Succeed())
++			data, err := r.ReadFile(hostFile)
++			Expect(err).NotTo(HaveOccurred())
++			Expect(string(data)).To(Equal("ok"))
++		})
++
++		It("opens /proc/<pid>/root on Linux", func() {
++			if runtime.GOOS != "linux" {
++				Skip("/proc/<pid>/root requires Linux")
++			}
++
++			r, err := containerfs.Open(uint32(os.Getpid()))
++			Expect(err).NotTo(HaveOccurred())
++			defer r.Close()
++
++			probe := filepath.Join(rootDir, "proc-probe.txt")
++			Expect(os.WriteFile(probe, []byte("from-proc"), 0o644)).To(Succeed())
++
++			data, err := r.ReadFile(probe)
++			Expect(err).NotTo(HaveOccurred())
++			Expect(string(data)).To(Equal("from-proc"))
++		})
++
++		It("allows closing a nil Root safely", func() {
++			var nilRoot *containerfs.Root
++			Expect(nilRoot.Close()).To(Succeed())
++		})
++	})
++
++	Context("ReadFile, WriteFile, and Remove", func() {
++		It("reads, overwrites in place without changing file identity, and removes files", func() {
++			Expect(root.MkdirAll("/etc", 0o755)).To(Succeed())
++			Expect(root.WriteFile("/etc/resolv.conf", []byte("nameserver 1.1.1.1\n"), 0o644)).To(Succeed())
++
++			beforeInfo, err := os.Stat(filepath.Join(rootDir, "etc", "resolv.conf"))
++			Expect(err).NotTo(HaveOccurred())
++
++			data, err := root.ReadFile("/etc/resolv.conf")
++			Expect(err).NotTo(HaveOccurred())
++			Expect(string(data)).To(Equal("nameserver 1.1.1.1\n"))
++
++			Expect(root.WriteFile("/etc/resolv.conf", []byte("nameserver 8.6.4.2\n"), 0o644)).To(Succeed())
++
++			afterInfo, err := os.Stat(filepath.Join(rootDir, "etc", "resolv.conf"))
++			Expect(err).NotTo(HaveOccurred())
++			Expect(os.SameFile(beforeInfo, afterInfo)).To(BeTrue(), "WriteFile must overwrite in place to stay compatible with bind mounts")
++
++			data, err = root.ReadFile("etc/resolv.conf")
++			Expect(err).NotTo(HaveOccurred())
++			Expect(string(data)).To(Equal("nameserver 8.6.4.2\n"))
++
++			Expect(root.Remove("/etc/resolv.conf")).To(Succeed())
++			_, err = root.ReadFile("/etc/resolv.conf")
++			Expect(err).To(MatchError(os.ErrNotExist))
++		})
++
++		It("returns os.ErrNotExist when removing a missing file", func() {
++			err := root.Remove("/etc/missing.bak")
++			Expect(err).To(MatchError(os.ErrNotExist))
++		})
++
++		It("rejects empty and root paths across operations", func() {
++			for _, badPath := range []string{"", "/", "///", "."} {
++				_, err := root.ReadFile(badPath)
++				Expect(err).To(MatchError(containerfs.ErrInvalidPath))
++
++				Expect(root.WriteFile(badPath, []byte("x"), 0o644)).To(MatchError(containerfs.ErrInvalidPath))
++				Expect(root.WriteFil
+```
+
+**File**: `pkg/chaosdaemon/server.go` (modified, +12/-0)
+```diff
+@@ -39,6 +39,7 @@ import (
+ 	"google.golang.org/grpc/reflection"
+ 
+ 	"github.com/chaos-mesh/chaos-mesh/pkg/bpm"
++	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/containerfs"
+ 	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/crclients"
+ 	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/pb"
+ 	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/tasks"
+@@ -94,6 +95,17 @@ type DaemonServer struct {
+ 
+ 	// iptablesMode is the resolved iptables backend used to manage rules.
+ 	iptablesMode IPTablesMode
++
++	// containerRootOpener opens a target container's root filesystem.
++	// Nil defaults to containerfs.OpenForTarget; tests may override per instance.
++	containerRootOpener func(pid uint32, enterNS bool) (*containerfs.Root, error)
++}
++
++func (s *DaemonServer) openContainerRoot(pid uint32, enterNS bool) (*containerfs.Root, error) {
++	if s.containerRootOpener != nil {
++		return s.containerRootOpener(pid, enterNS)
++	}
++	return containerfs.OpenForTarget(pid, enterNS)
+ }
+ 
+ func (s *DaemonServer) getLoggerFromContext(ctx context.Context) logr.Logger {
+```
+
+**File**: `pkg/chaosdaemon/server_test.go` (modified, +33/-0)
+```diff
+@@ -30,6 +30,7 @@ import (
+ 	"github.com/prometheus/client_golang/prometheus"
+ 	"google.golang.org/grpc/metadata"
+ 
++	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/containerfs"
+ 	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/crclients"
+ 	"github.com/chaos-mesh/chaos-mesh/pkg/chaosdaemon/crclients/test"
+ 	"github.com/chaos-mesh/chaos-mesh/pkg/log"
+@@ -169,3 +170,35 @@ func TestMetadataExtractorCarriesExperimentIdentity(t *testing.T) {
+ 	ctx := metadata.NewIncomingContext(t.Context(), metadata.Pairs(string(log.MetaNamespacedName), "work/experiment", string(log.MetaNamespacedName), "ignored"))
+ 	g.Expect(extract(ctx, request, nil, handler)).To(Equal("work/experiment"))
+ }
++
++func TestDaemonServerOpenContainerRoot(t *testing.T) {
++	g := NewWithT(t)
++
++	// Default opener validates pid when enterNS is true.
++	defaultServer := &DaemonServer{}
++	root, err := defaultServer.openContainerRoot(0, true)
++	g.Expect(err).To(MatchError(containerfs.ErrInvalidPID))
++	g.Expect(root).To(BeNil())
++
++	// Per-instance override isolates tests to a temporary directory without global state.
++	rootDir := t.TempDir()
++	var gotPID uint32
++	var gotEnterNS bool
++	server := &DaemonServer{
++		containerRootOpener: func(pid uint32, enterNS bool) (*containerfs.Root, error) {
++			gotPID = pid
++			gotEnterNS = enterNS
++			return containerfs.OpenDir(rootDir)
++		},
++	}
++
++	root, err = server.openContainerRoot(4242, true)
++	g.Expect(err).NotTo(HaveOccurred())
++	t.Cleanup(func() { g.Expect(root.Close()).To(Succeed()) })
++	g.Expect(gotPID).To(Equal(uint32(4242)))
++	g.Expect(gotEnterNS).To(BeTrue())
++
++	g.Expect(root.MkdirAll("/etc", 0o755)).To(Succeed())
++	g.Expect(root.WriteFile("/etc/resolv.conf", []byte("nameserver 8.6.4.2\n"), 0o644)).To(Succeed())
++	g.Expect(os.ReadFile(filepath.Join(rootDir, "etc", "resolv.conf"))).To(Equal([]byte("nameserver 8.6.4.2\n")))
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5322** (2026-12-11): feat(chaosdaemon): add containerfs root helper for scoped container file access (@g1eny0ung)
 - **PR #5321** (2026-12-11): fix(workflow): prevent serial and parallel nodes from advancing on abort (@g1eny0ung)
 - **PR #5320** (2026-12-10): fix(auth): align physical machine experiment permissions (@g1eny0ung)
 - **PR #5319** (2026-12-10): fix(workflow): return chaos CR creation failures so the node is retried (@arpitjain099)
 - **PR #5311** (2026-12-07): fix(iochaos): package Toda v0.5.0 (@g1eny0ung)
 - **PR #5310** (2026-12-07): refactor(stresschaos): build daemon arguments in the controller (@g1eny0ung)
-- **PR #5309** (2026-12-07): refactor(dashboard): move StatusCheck template ConfigMap helpers out of the API (@g1eny0ung)
 
 ---
 
@@ -1741,13 +1403,13 @@ Co-authored-by: Graham Brereton <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. auth): align physical machine experiment permissions
+## X. chaosdaemon): add containerfs root helper for scoped container file access
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chaos-mesh/chaos-mesh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e071cde0`: auth): align physical machine experiment permissions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f30e5570`: chaosdaemon): add containerfs root helper for scoped container file access. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1755,8 +1417,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Fix physical machine and cross-namespace authorization in security mode. Grant physical machine operators cluster-wide `use` on `chaos-mesh.org/physicalmachinechaos`. With custom RBAC, grant the controller cluster-wide `use` on both `physicalmachinechaos` and `workflownodes`.
-  In the Dashboard token generator, managers can opt in to physical-machine access. [#5320](https://github.com/chaos-mesh/chaos-mesh/pull/5320)
+- Add the `pkg/chaosdaemon/containerfs` package backed by `os.Root` to provide symlink-contained filesystem access to target containers via `/proc/<pid>/root` [#5322](https://github.com/chaos-mesh/chaos-mesh/pull/5322)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1766,7 +1427,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e071cde0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f30e5570` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

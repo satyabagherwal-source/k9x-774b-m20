@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T17:25:37.214Z",
-  "total_cycles_completed": 17119,
-  "total_learnings_persisted": 17119,
-  "total_rules_promoted": 14650,
+  "last_updated": "2026-12-11T17:37:43.408Z",
+  "total_cycles_completed": 17122,
+  "total_learnings_persisted": 17122,
+  "total_rules_promoted": 14652,
   "history": [
-    {
-      "timestamp": "2026-12-11T03:52:51.679Z",
-      "repository": "sentence-transformers/all-mpnet-base-v2",
-      "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T03:52:53.824Z",
-      "repository": "cachix/devenv",
-      "learningId": "learn-github-cachix-devenv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T03:52:58.583Z",
-      "repository": "github/CopilotForXcode",
-      "learningId": "learn-github-github-copilotforxcode",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T03:53:01.585Z",
       "repository": "nginx/kubernetes-ingress",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-11T17:25:37.214Z",
       "repository": "trufflesecurity/trufflehog",
       "learningId": "learn-github-trufflesecurity-trufflehog",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T17:37:30.179Z",
+      "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T17:37:40.115Z",
+      "repository": "chaos-mesh/chaos-mesh",
+      "learningId": "learn-github-chaos-mesh-chaos-mesh",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T17:37:43.408Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

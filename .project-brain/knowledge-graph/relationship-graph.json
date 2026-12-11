@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-11T17:26:14.682Z",
+  "updated_at": "2026-12-11T17:38:24.275Z",
   "statistics": {
-    "total_nodes": 893,
-    "total_edges": 326,
+    "total_nodes": 894,
+    "total_edges": 327,
     "domain_distribution": {
       "D": 474,
       "M": 1,
       "H": 210,
       "J": 27,
-      "K": 74,
+      "K": 75,
       "L": 19,
       "G": 1,
       "F": 54,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 316,
+      "CONSTRAINED_BY_ARCHITECTURE": 317,
       "VERIFIED_BY_TEST": 6,
       "STYLED_BY_DESIGN": 4
     }
@@ -19918,6 +19918,29 @@
       ],
       "created_at": "2026-12-11T17:26:14.682Z",
       "updated_at": "2026-12-11T17:26:14.682Z"
+    },
+    "DOM-K-0435AC3B": {
+      "id": "DOM-K-0435AC3B",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "cmd/k8s-operator/e2e: increase timeout for singleton ingress test",
+      "summary": "Prevents defects observed in production commit `581c3124`: cmd/k8s-operator/e2e: increase timeout for singleton ingress test. Unvalidated ex -> When implementing operations in `cmd/k8s-operator/e2e/ingress_test.go`, engineers MUST enforce rigorous boundary validation, safe state tran",
+      "confidence": 0.7,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://tailscale-tailscale/tailscale-tailscale-learnings.md",
+        "source_version": "581c3124",
+        "observed_at": "2026-12-11T17:37:41.766Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tailscale-tailscale)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-11T17:38:24.275Z",
+      "updated_at": "2026-12-11T17:38:24.275Z"
     }
   },
   "edges": [
@@ -23180,6 +23203,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-9CA466AE [H] with Domain D",
       "created_at": "2026-12-11T16:12:33.312Z"
+    },
+    {
+      "id": "EDGE-C3FE0772352D",
+      "sourceId": "DOM-K-0435AC3B",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-0435AC3B [K] with Domain G",
+      "created_at": "2026-12-11T17:38:24.275Z"
     }
   ]
 }

@@ -18167,3 +18167,7 @@ Every entry in this ledger must capture:
 | `learn-github-faridsafi-react-native-gifted-chat` | `https://github.com/FaridSafi/react-native-gifted-chat` | `4aaa649c` | Multi-dimensional audit evidence | 2026-12-11T17:25:32.373Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `0818c00e` | Multi-dimensional audit evidence | 2026-12-11T17:25:37.208Z |
 | `learn-dom-h-5d67563a` | `project://faridsafi-react-native-gifted-chat` | `4aaa649c` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/faridsafi-react-native-gifted-chat-learnings.md` | 2026-12-11T17:26:14.686Z |
+| `learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-11T17:37:30.172Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `f30e5570` | Multi-dimensional audit evidence | 2026-12-11T17:37:40.109Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `581c3124` | Multi-dimensional audit evidence | 2026-12-11T17:37:43.401Z |
+| `learn-dom-k-0435ac3b` | `project://tailscale-tailscale` | `581c3124` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md` | 2026-12-11T17:38:24.279Z |

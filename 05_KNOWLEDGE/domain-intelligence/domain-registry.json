@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T17:26:20.021Z",
-  "total_records": 3847,
+  "last_updated": "2026-12-11T17:38:26.742Z",
+  "total_records": 3848,
   "domains": {
     "A": {
       "total": 38,
@@ -3542,7 +3542,7 @@
       ]
     },
     "K": {
-      "total": 300,
+      "total": 301,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3843,7 +3843,8 @@
         "domain_intelligence-quality-verification-intelligence-o2sh-onefetch-learnings-core-invariants",
         "DOM-K-788DE6DE",
         "DOM-K-7FE48B94",
-        "domain_intelligence-quality-verification-intelligence-tursodatabase-turso-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-tursodatabase-turso-core-invariants",
+        "DOM-K-0435AC3B"
       ]
     },
     "L": {
@@ -9734,8 +9735,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "0424abe7f55e2b092210f01644eaad2d66c9c02bd4223e10e286dda9c13e95e4",
-      "created_at": "2026-12-11T11:45:38.871Z"
+      "content_hash": "f2507e946013d15a1128a9959bc1190b0d75911406db8ea8e13e8b5a90dc1121",
+      "created_at": "2026-12-11T17:37:44.147Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -10136,8 +10137,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-research-knowledge-intelligence-ista-das.md",
       "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
-      "content_hash": "b0bb69706e287a19b5d5dc7c4c1b7ab406ee7b3d557814844998815b66a9cb05",
-      "created_at": "2026-12-10T02:12:35.042Z"
+      "content_hash": "ccf103dd0f4adec5d4444670ea9ba1bf141015f53b68dec88b085ed4a1a045bf",
+      "created_at": "2026-12-11T17:37:30.557Z"
     },
     "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-core-invariants",
@@ -10205,8 +10206,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings",
-      "content_hash": "c31f5a189266656341aae3f91170bc06841394b35ee73a558c5eccd4c5348b87",
-      "created_at": "2026-12-10T02:12:55.218Z"
+      "content_hash": "262c589720db438987a783834f17debc74279c63f5bd5f35b6e9bf0fce2aae69",
+      "created_at": "2026-12-11T17:37:47.950Z"
     },
     "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants",
@@ -14761,8 +14762,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "43656fd587526c4362825a2c95b506f0d7f429bd552505547e4b92d99089517e",
-      "created_at": "2026-12-11T11:45:45.654Z"
+      "content_hash": "ec06ed5a88f898378188c0620a695d7a529aac1969b42e79b20fb4c44829e517",
+      "created_at": "2026-12-11T17:38:26.742Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -26669,8 +26670,8 @@
       "title": "Content & Information Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-content-information-intelligence-chaos-mesh-chaos-mesh-cor.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "2b9e0905bcbc079c7bf00e50e944ff724828fc45d6d0a0868c0f4cabcecf8cb7",
-      "created_at": "2026-11-28T20:28:10.712Z"
+      "content_hash": "4633718b1abcf459e84f972f40c8fe386c04a25bd8c77f622b250b884a2c6908",
+      "created_at": "2026-12-11T17:37:40.820Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants",
@@ -26687,8 +26688,8 @@
       "title": "Content & Information Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-learnings-content-information-intelligence-chaos-mesh-chao.md",
       "repository": "chaos-mesh-chaos-mesh-learnings",
-      "content_hash": "ea5ac757d23b8b0375372386f40697ca1fd5f4f1ddffa96981b76e3e34d5d405",
-      "created_at": "2026-11-28T20:28:17.699Z"
+      "content_hash": "e64d394bcc754d6d95f2db7d6b9f6a7015aaad656bfca4b258bed0f1402bfe6a",
+      "created_at": "2026-12-11T17:37:49.757Z"
     },
     "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants",
@@ -67634,6 +67635,48 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-11T17:26:14.625Z"
+    },
+    "DOM-K-0435AC3B": {
+      "record_id": "DOM-K-0435AC3B",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "cmd/k8s-operator/e2e: increase timeout for singleton ingress test",
+      "content": "When implementing operations in `cmd/k8s-operator/e2e/ingress_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "aa5807cce6abc0b5f426041970eb640a31e5c5661c48a044e55100a928b9bd57",
+      "summary": "Prevents defects observed in production commit `581c3124`: cmd/k8s-operator/e2e: increase timeout for singleton ingress test. Unvalidated ex -> When implementing operations in `cmd/k8s-operator/e2e/ingress_test.go`, engineers MUST enforce rigorous boundary validation, safe state tran",
+      "provenance": {
+        "source_uri": "project://tailscale-tailscale/tailscale-tailscale-learnings.md",
+        "source_version": "581c3124",
+        "observed_at": "2026-12-11T17:37:41.766Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tailscale-tailscale)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tailscale-tailscale"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.7,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T17:38:24.203Z"
     }
   }
 }

@@ -18134,3 +18134,7 @@
 | `CYCLE-20261211-BDXR` | `2026-12-11T17:25:32.367Z` | `FaridSafi/react-native-gifted-chat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13530` | Yes (`534fd294...`) |
 | `CYCLE-20261211-BHO2` | `2026-12-11T17:25:37.202Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13531` | Yes (`941f3ea1...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T17:26:14.686Z` | `faridsafi-react-native-gifted-chat` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5D67563A` [Domain H] | Yes (`a79f8a51...`) |
+| `CYCLE-20261211-QRSN` | `2026-12-11T17:37:30.167Z` | `ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`9ba0d971...`) |
+| `CYCLE-20261211-QZGO` | `2026-12-11T17:37:40.104Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13532` | Yes (`8ef75137...`) |
+| `CYCLE-20261211-R204` | `2026-12-11T17:37:43.396Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13533` | Yes (`2ff516ce...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T17:38:24.279Z` | `tailscale-tailscale` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-0435AC3B` [Domain K] | Yes (`aa5807cc...`) |

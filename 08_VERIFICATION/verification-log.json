@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-KWZH",
-    "timestamp": "2026-12-09T19:21:34.973Z",
-    "repository": "projectcontour/contour",
-    "learningId": "learn-github-projectcontour-contour",
-    "contentHash": "5936786835ae59a4802bf2349eeda8ec5a4c90067a2f7f4760e5f8bca49deb9a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-2BEL",
-    "timestamp": "2026-12-09T19:35:06.813Z",
-    "repository": "ideogram-ai/Ideogram-4.6-dev",
-    "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev",
-    "contentHash": "ff1b75e5cf5e9e617a78e73ff4f1dde8d90faf973a4c4fc93488bbed8ed6e278",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-2DGS",
-    "timestamp": "2026-12-09T19:35:09.484Z",
-    "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
-    "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
-    "contentHash": "e201f09e951fcc53764d17cbf4a7cc9475dab29554af36327f1c8ee029186136",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-2ILY",
     "timestamp": "2026-12-09T19:35:16.150Z",
     "repository": "aws-amplify/amplify-js",
@@ -7490,6 +7445,51 @@
     "repository": "trufflesecurity/trufflehog",
     "learningId": "learn-github-trufflesecurity-trufflehog",
     "contentHash": "941f3ea17070a66ea622fc7cd35c5a460f8b797638e52652ac18cb1dc322197c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-QRSN",
+    "timestamp": "2026-12-11T17:37:30.167Z",
+    "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
+    "contentHash": "9ba0d97187604786197bb6e6a76ec99c66497a4f42eb4449a8aa0acb7afd5aaa",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-QZGO",
+    "timestamp": "2026-12-11T17:37:40.104Z",
+    "repository": "chaos-mesh/chaos-mesh",
+    "learningId": "learn-github-chaos-mesh-chaos-mesh",
+    "contentHash": "8ef7513743fac156ccaf662e258a20523c7b6dc2db6bc0c434c33c819382729e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-R204",
+    "timestamp": "2026-12-11T17:37:43.396Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "2ff516ce74a79c2fc520da221dcc626e923c3b61fec66e540abcbe14a592dcff",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
