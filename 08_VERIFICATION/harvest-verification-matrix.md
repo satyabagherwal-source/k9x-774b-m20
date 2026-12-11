@@ -18032,3 +18032,5 @@
 | `CYCLE-20261211-HBHA` | `2026-12-11T10:58:14.494Z` | `Qwen/Qwen-Image-2.1-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | Yes (`ea1fee15...`) |
 | `CYCLE-20261211-VDA3` | `2026-12-11T11:09:10.011Z` | `Phocinae/Phocinae-Largha-150M-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | Yes (`72d28682...`) |
 | `CYCLE-20261211-VNRX` | `2026-12-11T11:09:23.613Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13475` | Yes (`4d4dc291...`) |
+| `CYCLE-20261211-A1P3` | `2026-12-11T11:20:34.839Z` | `microsoft/FrogNano-4B-2609` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md` | Yes (`d8aeef5d...`) |
+| `CYCLE-20261211-ABBR` | `2026-12-11T11:20:47.319Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13476` | Yes (`ac6bb8ed...`) |

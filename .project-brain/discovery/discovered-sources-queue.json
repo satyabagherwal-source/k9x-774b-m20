@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T11:09:28.254Z",
+  "updated_at": "2026-12-11T11:20:51.968Z",
   "stats": {
-    "total_discovered": 16974,
-    "approved_pending_harvest": 16134,
+    "total_discovered": 16975,
+    "approved_pending_harvest": 16135,
     "harvested_count": 0,
     "rejected_count": 840,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16104,
+      "COMMUNITY_AND_EXPERT": 16105,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 8,
@@ -367578,6 +367578,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
         "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-33E86903C598": {
+      "id": "SRC-33E86903C598",
+      "url": "https://example.com/admin",
+      "title": "https://example.com/admin",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T11:20:51.968Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
+        "fileName": "projectdiscovery-nuclei-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T11:09:23.628Z",
+  "last_updated": "2026-12-11T11:20:47.333Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1850,14 +1850,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-microsoft-frognano-4b-2609",
-      "content_hash": "c199fad32400059fd50c8c7b01dd5d98903e0afc7eb2da9c0f69c6000a9b7ead",
-      "verified_at": "2026-12-06T05:24:16.196Z",
+      "content_hash": "d8aeef5d8ac6e15a77d6f93236b713673a361ddad95f49976ed50c2bd36bdd57",
+      "verified_at": "2026-12-11T11:20:34.852Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T05:24:16.196Z"
+      "last_updated": "2026-12-11T11:20:34.852Z"
     },
     "FrancisRing/Prism": {
       "repository": "FrancisRing/Prism",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "0dfff17c404bf5d381e7fe17c90842f93322517d4caf5b944e99341d8392dba1",
-      "verified_at": "2026-12-11T05:30:38.910Z",
+      "content_hash": "ac6bb8edfc5b07d31370f8b2b254fe606dd673473de58cd2baa77ddcc2a203c3",
+      "verified_at": "2026-12-11T11:20:47.332Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T05:30:38.910Z"
+      "last_updated": "2026-12-11T11:20:47.332Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",

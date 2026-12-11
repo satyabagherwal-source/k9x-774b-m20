@@ -18065,3 +18065,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen-image-2-1-turbo` | `https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-11T10:58:14.500Z |
 | `learn-huggingface-phocinae-phocinae-largha-150m-v1` | `https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1` | `hf-phocina` | Multi-dimensional audit evidence | 2026-12-11T11:09:10.017Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `87f8fe91` | Multi-dimensional audit evidence | 2026-12-11T11:09:23.618Z |
+| `learn-huggingface-microsoft-frognano-4b-2609` | `https://huggingface.co/microsoft/FrogNano-4B-2609` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-11T11:20:34.844Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `43c76ae0` | Multi-dimensional audit evidence | 2026-12-11T11:20:47.324Z |

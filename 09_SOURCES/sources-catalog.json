@@ -825,8 +825,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/FrogNano-4B-2609",
     "sourceVersion": "hf-microsoft-frognano-4b-2609",
     "license": "Open-Source",
-    "contentHash": "c199fad32400059fd50c8c7b01dd5d98903e0afc7eb2da9c0f69c6000a9b7ead",
-    "lastHarvestedAt": "2026-12-06T05:24:16.190Z",
+    "contentHash": "d8aeef5d8ac6e15a77d6f93236b713673a361ddad95f49976ed50c2bd36bdd57",
+    "lastHarvestedAt": "2026-12-11T11:20:34.844Z",
     "learningId": "learn-huggingface-microsoft-frognano-4b-2609"
   },
   "hf-hexgrad-kokoro-82m": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "5a0ce406",
+    "sourceVersion": "43c76ae0",
     "license": "MIT",
-    "contentHash": "0dfff17c404bf5d381e7fe17c90842f93322517d4caf5b944e99341d8392dba1",
-    "lastHarvestedAt": "2026-12-11T05:30:38.901Z",
+    "contentHash": "ac6bb8edfc5b07d31370f8b2b254fe606dd673473de58cd2baa77ddcc2a203c3",
+    "lastHarvestedAt": "2026-12-11T11:20:47.324Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {

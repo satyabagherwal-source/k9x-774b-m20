@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T11:09:31.013Z",
+  "last_updated": "2026-12-11T11:20:54.229Z",
   "total_records": 3831,
   "domains": {
     "A": {
@@ -17180,8 +17180,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "153c725373a1289276d561224a22f69187f1b27f5dc9f9a40e93b517314fcedf",
-      "created_at": "2026-12-11T05:30:39.496Z"
+      "content_hash": "20e18e71c41f72532362d9421476d397b7c1fbe4b050cea8c1f0a8beb8543c48",
+      "created_at": "2026-12-11T11:20:47.901Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -19779,8 +19779,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/FrogNano-4B-2609 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-frognano-4b-2609-research-knowledge-intelligence-microsoft-frognano.md",
       "repository": "microsoft/FrogNano-4B-2609",
-      "content_hash": "7787138f5d99db2a88045b0cdf559263b1ce5c376d7cc3cc46eb662853116cb8",
-      "created_at": "2026-12-06T05:24:16.451Z"
+      "content_hash": "14deed2853ac761e5381919dad7f76e43deafb2f8ee46bbe8c495e027dff2c27",
+      "created_at": "2026-12-11T11:20:35.145Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-core-invariants",
@@ -19848,8 +19848,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-frognano-4b-2609-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-frognano-4b-2609-learnings-research-knowledge-intelligence-hf-micro.md",
       "repository": "hf-microsoft-frognano-4b-2609-learnings",
-      "content_hash": "78d147984a9e1c28f859e8cd398cfa8b171de11259a005c06f4f85c3721fa3c8",
-      "created_at": "2026-12-06T05:24:36.480Z"
+      "content_hash": "2b0a7ee39aab08a027d3c388ee979b857cb92965d6a7f8661ced6e55143a05d2",
+      "created_at": "2026-12-11T11:20:51.453Z"
     },
     "domain_intelligence-research-knowledge-intelligence-francisring-prism-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-francisring-prism-core-invariants",
@@ -21729,8 +21729,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "c0ef8a03f45cafea188867232d498063a095f1d6e26db933117fc332965d7744",
-      "created_at": "2026-12-10T11:57:50.945Z"
+      "content_hash": "71c03ff71ceb79614f0d63589549870f129e37f9b7653e7f0b4dd471f6e442be",
+      "created_at": "2026-12-11T11:20:52.701Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -25002,8 +25002,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "e94323c9200bbae9e72e8304b63a1426e7b85c4d362117a0394eb1356a0f9d4f",
-      "created_at": "2026-12-11T09:38:54.759Z"
+      "content_hash": "60a05450dd842d3d8d0408b190581020c595f1bf8cd23f661f300ed83705b54f",
+      "created_at": "2026-12-11T11:20:54.229Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

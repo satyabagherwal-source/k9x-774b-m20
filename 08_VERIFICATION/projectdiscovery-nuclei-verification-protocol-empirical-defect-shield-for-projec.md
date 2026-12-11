@@ -4,22 +4,22 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "5a0ce406",
+  "source_version": "43c76ae0",
   "license": "MIT",
-  "timestamp": "2026-12-11T05:30:39.224Z",
+  "timestamp": "2026-12-11T11:20:47.641Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `5a0ce406`).  
-> **License**: MIT | **Timestamp**: `2026-12-11T05:30:39.224Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `43c76ae0`).  
+> **License**: MIT | **Timestamp**: `2026-12-11T11:20:47.641Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `projectdiscovery/nuclei` (Commit: `5a0ce406`)
+- **Target Repository**: `projectdiscovery/nuclei` (Commit: `43c76ae0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T05:30:37.368Z  
+> **Harvest Timestamp**: 2026-12-11T11:20:45.852Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33700 stars
+- **Stars / Engagement**: 33704 stars
 
 ---
 
@@ -1961,775 +1961,1360 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `142aa3a6` (2026-12-10)
-**Commit Message**: fix(reporting): give json, jsonl and sarif a default file, and cut sarif text on a rune boundary (#8660)
+### Incident Patch 1: `93f30d63` (2026-12-11)
+**Commit Message**: fix(scan): call the scan context callbacks outside its lock (#8736)
 
-* fix(reporting): default file for json, jsonl and sarif, rune-safe sarif text
+* fix(scan): call the scan context callbacks outside its lock
 
-The generated reporting config lists json, jsonl and sarif with an empty
-block. The CSV and PDF exporters fall back to a default file name for that
-case, but these three skipped the writable check for an empty File and
-failed when the scan ended (os.WriteFile("")), losing every finding they
-had collected. Give them a default file and check it at start-up.
+ScanContext.LogEvent, LogError and LogWarning called the caller's hooks while
+holding the context mutex. A hook that logs a warning or an error on the same
+context took that mutex again on the same goroutine, which never returns, so a
+scan that logged from a callback hung. The hooks also wrote the event's
+InternalEvent map without taking the event's own lock, and GenerateResult
+handed out the context's own result pointers, which LogError keeps writing the
+scan error into.
 
-Also cut sarif text on a rune boundary, as format_utils and the markdown
-exporter already do, so a split rune is not written as U+FFFD.
+The state is now recorded under the context lock, and the hooks run after it is
+released. Event fields are written under the event lock. GenerateResult returns
+copies, so a result a caller holds is never written afterwards.
+
+The lock also serialized the callers' own callback state, so each caller now
+guards what it keeps between events: the last matcher event in the template
+executer, and the callback body of the generic and multiprotocol engines.
+
+Closes #8735
 
 Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
 
-* fix(reporting): keep a symlinked report path during the writability check
+* fix(scan): keep the recorded error and warning current under concurren
 
-os.Stat follows the link, so a default report name that is a symlink to a
-target that does not exist yet looked absent: the check created the target
-through the link and then removed the path, which deleted the link itself. The
-exporter then wrote a regular file at the default name and left the intended
-target empty.
-
-os.Lstat sees the directory entry, so the cleanup only removes a file 
-
-**File**: `pkg/reporting/exporters/exportfile/exportfile.go` (modified, +4/-3)
+**File**: `pkg/core/workflow_execute_test.go` (modified, +51/-0)
 ```diff
-@@ -10,10 +10,11 @@ import (
- 
- // CheckWritable reports whether path can be created or written, so an exporter
- // that only writes at the end of a scan fails at startup and not after hours of
--// scanning. A file this call creates is removed again; an existing file is left
--// untouched.
-+// scanning. A file this call creates is removed again; an existing entry is left
-+// untouched, including a symlink whose target does not exist yet: Lstat sees the
-+// link itself, so the cleanup below never removes a link it did not create.
- func CheckWritable(path string) error {
--	_, statErr := os.Stat(path)
-+	_, statErr := os.Lstat(path)
- 	created := os.IsNotExist(statErr)
- 	file, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE, 0o644)
- 	if err != nil {
-```
-
-**File**: `pkg/reporting/exporters/exportfile/symlink_test.go` (added, +33/-0)
-```diff
-@@ -0,0 +1,33 @@
-+package exportfile
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"runtime"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// A default report name can be a symlink to a target that does not exist yet.
-+// The writability check creates that target through the link, so it must not
-+// then remove the link it did not create: the exporter would write a regular
-+// file at the default name and leave the intended target empty.
-+func TestCheckWritableKeepsDanglingSymlink(t *testing.T) {
-+	if runtime.GOOS == "windows" {
-+		t.Skip("symlinks need a privilege on windows")
-+	}
-+	dir := t.TempDir()
-+	target := filepath.Join(dir, "target.json")
-+	link := filepath.Join(dir, "link.json")
-+	require.NoError(t, os.Symlink(target, link))
-+
-+	require.NoError(t, CheckWritable(link))
-+
-+	info, err := os.Lstat(link)
-+	require.NoError(t, err, "the symlink is still there")
-+	require.NotZero(t, info.Mode()&os.ModeSymlink, "the path is still a symlink")
-+	dest, err := os.Readlink(link)
-+	require.NoError(t, err)
-+	require.Equal(t, target, dest)
-+}
-```
-
-**File**: `pkg/reporting/exporters/jsonexporter/default_file_test.go` (added, +24/-0)
-```diff
-@@ -0,0 +1,24 @@
-+package jsonexporter
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// the generated reporting config lists the exporter with an empty block
-+func TestEmptyOptionsStillWriteTheReport(t *testing.T) {
-+	dir := t.TempDir()
-+	t.Chdir(dir)
-+
-+	exporter, err := New(&Options{})
-+	require.NoError(t, err)
-+	require.NoError(t, exporter.Export(&output.ResultEvent{TemplateID: "found"}))
-+	require.NoError(t, exporter.Close(), "the findings must not be lost at the end of the scan")
-+	data, err := os.ReadFile(filepath.Join(dir, defaultFile))
-+	require.NoError(t, err)
-+	require.Contains(t, string(data), `"template-id":"found"`)
-+}
-```
-
-**File**: `pkg/reporting/exporters/jsonexporter/jsonexporter.go` (modified, +16/-4)
-```diff
-@@ -23,13 +23,25 @@ type Options struct {
- 	OmitRaw bool   `yaml:"omit-raw"`
+@@ -3,6 +3,8 @@ package core
+ import (
+ 	"context"
+ 	"errors"
++	"strconv"
++	"sync"
+ 	"sync/atomic"
+ 	"testing"
+ 	"time"
+@@ -535,3 +537,52 @@ func (m *mockExecuter) ExecuteWithResults(ctx *scan.ScanContext) ([]*output.Resu
+ 	}
+ 	return ctx.GenerateResult(), nil
  }
- 
-+// defaultFile is used when no file is configured.
-+const defaultFile = "nuclei-results.json"
 +
- // New creates a new JSON exporter integration client based on options.
- func New(options *Options) (*Exporter, error) {
--	if options.File != "" {
--		if err := exportfile.CheckWritable(options.File); err != nil {
--			return nil, err
--		}
-+	// An empty block in the generated reporting config must not end in a failed
-+	// write after the scan: fall back to a default file, as the CSV and PDF
-+	// exporters do, and check it can be written now.
-+	opts := &Options{}
-+	if options != nil {
-+		*opts = *options
-+	}
-+	if opts.File == "" {
-+		opts.File = defaultFile
-+	}
-+	if err := exportfile.CheckWritable(opts.File); err != nil {
-+		return nil, err
- 	}
-+	options = opts
- 	exporter := &Exporter{
- 		mutex:   &sync.Mutex{},
- 		options: options,
-```
-
-**File**: `pkg/reporting/exporters/jsonl/default_file_test.go` (added, +24/-0)
-```diff
-@@ -0,0 +1,24 @@
-+package jsonl
++// A workflow step whose template runs its requests in parallel logs each result
++// on the step's context from a different goroutine, so the step's OnResult
++// callback runs on all of them at once. That callback writes the step's
++// firstMatched flag and the extracts on the shared input, which is only safe
++// while the context calls its hooks one at a time.
++func TestWorkflowStepCallbacksAreSerialized(t *testing.T) {
++	progressBar, _ := progress.NewStatsTicker(0, false, false, false, 0)
 +
-+import (
-+	"os"
-+	"path/filepath"
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// the generated reporting config lists the exporter with an empty block
-+func TestEmptyOptionsStillWriteTheReport(t *testing.T) {
-+	dir := t.TempDir()
-+	t.Chdir(dir)
-+
-+	exporter, err := New(&Options{})
-+	require.NoError(t, err)
-+	require.NoError(t, exporter.Export(&output.ResultEvent{TemplateID: "found"}))
-+	require.NoError(t, exporter.Close(), "the findings must not be lost at the end of the scan")
-+	data, err := os.ReadFile(filepath.Join(dir, defaultFile))
-+	require.NoError(t, err)
-+	require.Contains(t, string(data), `"template-id":"found"`)
-+}
-```
-
-**File**: `pkg/reporting/exporters/jsonl/jsonl.go` (modified, +16/-4)
-```diff
-@@ -28,13 +28,25 @@ type Options struct {
- 	BatchSize int `yaml:"batch-size"`
- }
- 
-+// defaultFile is used when no file is configured.
-+const defaultFile = "nuclei-results.jsonl"
-+
- // New creates a new JSONL exporter integration client based on options.
- func New(options *Options) (*Exporter, error) {
--	if options.File != "" {
--		if err := exportfile.CheckWritable(options.File); err != nil {
--			return nil, err
--		}
-+	// An empty block in the generated reporting config must not end in a failed
-+	// write after the scan: fall back to a default file, as the CSV and PDF
-+	// exporters do, and check it can be written now.
-+	opts := &Options{}
-+	if options != nil {
-+		*opts = *options
-+	}
-+	if opts.File == "" {
-+		opts.File = defaultFile
-+	}
-+	if err := exportfile.CheckWritable(opts.File); err != nil {
-+		return nil, err
- 	}
-+	options = opts
- 	exporter := &Exporter{
- 		mutex:   &sync.Mutex{},
- 		options: options,
-```
-
-**File**: `pkg/reporting/exporters/sarif/export_fixes_test.go` (added, +35/-0)
-```diff
-@@ -0,0 +1,35 @@
-+package sarif
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"strings"
-+	"testing"
-+	"unicode/utf8"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// the generated reporting config lists the exporter with an empty block
-+func TestEmptyOptionsStillWriteTheReport(t *testing.T) {
-+	dir := t.TempDir()
-+	t.Chdir(dir)
-+
-+	exporter, err := New(&Options{})
-+	require.NoError(t, err)
-+	require.NoError(t, exporter.Export(&output.ResultEvent{TemplateID: "found", Host: "example.com"}))
-+	require.NoError(t, exporter.Close(), "the findings must not be lost at the end of the scan")
-+	data, err := os.ReadFile(filepath.Join(dir, defaultFile))
-+	require.NoError(t, err)
-+	require.Contains(t, string(data), "found")
-+}
-+
-+func TestNormalizeAndTruncateKeepsRunesWhole(t *testing.T) {
-+	// "é" is two bytes; the cut at limit-3 lands inside it
-+	value := strings.Repeat("a", 10) + "é" + strings.Repeat("b", 20)
-+	got := normalizeAndTruncate(value, 14)
-+	require.True(t, utf8.ValidString(got), "%q", got)
-+	require.True(t, strings.HasSuffix(got, "..."))
-+	require.LessOrEqual(t, len(got), 14)
-+}
-```
-
-**File**: `pkg/reporting/exporters/sarif/sarif.go` (modified, +23/-5)
-```diff
-@@ -6,6 +6,7 @@ import (
- 	"path"
- 	"strings"
- 	"sync"
-+	"unicode/utf8"
- 
- 	"github.com/pkg/errors"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
-@@ -41,13 +42,25 @@ type Options struct {
- 	File string `yaml:"file"`
- }
- 
-+// defaultFile is used when no file is configured.
-+const defaultFile = "nuclei-results.sarif"
-+
- // New creates a new sarif exporter integration client based on options.
- func New(options *Options) (*Exporter, error) {
--	if options.File != "" {
--		if err := exportfile.CheckWritable(options.File); err != nil {
--			return nil, err
--		}
-+	// An empty block in the generated reporting config must not end in a failed
-+	// write after the scan: fall back to a default file, as the CSV and PDF
-+	// exporters do, and check it can be written now.
-+	opts := &Options{}
-+	if options != nil {
-+		*opts = *options
-+	}
-+	if opts.File == "" {
-+		opts.File = defaultFile
- 	}
-+	if err := exportfile.CheckWritable(opts.File); err != nil {
-+		return nil, err
-+	}
-+	options = opts
- 	report := sarif.NewReport()
- 	exporter := &Exporter{
- 		sarif:   report,
-@@ -559,7 +572,12 @@ func normalizeAndTruncate(value string, limit int) string {
- 		return ""
- 	}
- 	if limit > 0 && len(normalized) > limit {
--		return normalized[:limit-3] + "..."
-+		// cut on a rune boundary: a split rune is written as U+FFFD
-+		cut := limit - 3
-+		for cut > 0 && !utf8.RuneStart(normalized[cut]) {
-+			cut--
++	stepExecuter := &mockExecuter{result: true}
++	stepExecuter.executeScanHook = func(ctx *scan.ScanContext) {
++		var wg sync.WaitGroup
++		for i := 0; i < 20; i++ {
++			wg.Add(1)
++			go func(i int) {
++				defer wg.Done()
++				ctx.LogEvent(&output.InternalWrappedEvent{
++					OperatorsResult: &operators.Result{
++						Matches:  map[string][]string{"tomcat": {}},
++						Extracts: map[string][]string{"whoami": {strconv.Itoa(i)}},
++					},
++					Results: []*output.ResultEvent{{}},
++				})
++			}(i)
 +		}
-+		return normalized[:cut] + "..."
- 	}
- 	return normalized
++		wg.Wait()
++	}
++
++	workflow := &workflows.Workflow{
++		Options: &protocols.ExecutorOptions{Options: &types.Options{TemplateThreads: 10}},
++		Workflows: []*workflows.WorkflowTemplate{{
++			Executers: []*workflows.ProtocolExecuterPair{{
++				Executer: stepExecuter,
++				Options:  &protocols.ExecutorOptions{TemplateID: "step-template", Progress: progressBar},
++			}},
++			Subtemplates: []*workflows.WorkflowTemplate{{
++				Executers: []*workflows.ProtocolExecuterPair{{
++					Executer: &mockExecuter{result: true},
++					Options:  &protocols.ExecutorOptions{TemplateID: "sub-template", Progress: progressBar},
++				}},
++			}},
++		}},
++	}
++
++	engine := &Engine{}
++	input := contextargs.NewWithInput(context.Background(), "https://test.com")
++	ctx := scan.NewScanContext(context.Background(), input)
++	require.True(t, engine.executeWorkflow(ctx, workflow))
++}
+```
+
+**File**: `pkg/scan/scan_context.go` (modified, +109/-34)
+```diff
+@@ -42,6 +42,25 @@ type ScanContext struct {
+ 
+ 	// might not be required but better to sync
+ 	m sync.Mutex
++
++	// eventWrites serializes the writes of the cumulative error and warning
++	// messages into the recorded events. The message is computed under m and
++	// written after m is released, so without this a call that computed an
++	// older message could write it after a newer one and leave the event
++	// reporting less than the context knows.
++	eventWrites sync.Mutex
++
++	// The hooks are called outside m, so a hook that logs on this context cannot
++	// wait for a lock its own goroutine holds. m used to serialize the hooks
++	// themselves, though, and the callbacks in the tree rely on it: two requests
++	// of one template can log at the same time, and the workflow callback writes
++	// its firstMatched flag and lazy.go its extracts map without a lock of their
++	// own. One mutex per kind keeps each kind serialized the way m did, while
++	// leaving a hook free to log on its own context: that takes a different
++	// mutex from the one its goroutine is holding.
++	resultCallbacks  sync.Mutex
++	errorCallbacks   sync.Mutex
++	warningCallbacks sync.Mutex
  }
+ 
+ // NewScanContext creates a new scan context using input
+@@ -61,81 +80,137 @@ func (s *ScanContext) GenerateErrorMessage() error {
+ 	return s.error
+ }
+ 
+-// GenerateResult returns final results slice from all events
++// GenerateResult returns final results slice from all events. The results are
++// copies: the context keeps writing the scan error into the results it holds,
++// so a caller that has been handed the slice never sees it change underneath.
+ func (s *ScanContext) GenerateResult() []*output.ResultEvent {
+ 	s.m.Lock()
+ 	defer s.m.Unlock()
+ 
+-	return slices.Clone(s.results)
++	results := make([]*output.ResultEvent, 0, len(s.results))
++	for _, result := range s.results {
++		if result == nil {
++			results = append(results, nil)
++			continue
++		}
++		clone := *result
++		results = append(results, &clone)
++	}
++	return results
+ }
+ 
+ // LogEvent logs events to all events and triggers any callbacks
+ func (s *ScanContext) LogEvent(e *output.InternalWrappedEvent) {
+-	s.m.Lock()
+-	defer s.m.Unlock()
+ 	if e == nil {
+ 		// do not log nil events
+ 		return
+ 	}
+ 
+-	if s.OnResult != nil {
+-		s.OnResult(e)
+-	}
++	e.RLock()
++	results := e.Results
++	e.RUnlock()
+ 
++	s.m.Lock()
+ 	if s.withEvents {
+ 		s.events = append(s.events, e)
+ 	}
+-
+-	e.RLock()
+-	defer e.RUnlock()
+-
+-	s.results = append(s.results, e.Results...)
++	s.results = append(s.results, results...)
++	onResult := s.OnResult
++	s.m.Unlock()
++
++	// The callback runs after the lock is released, so a callback that logs a
++	// warning or an error on this context cannot wait for a lock its own
++	// goroutine is holding. Callbacks of one kind still run one at a time, as
++	// they did under m: the ones in the tree share state between calls.
++	if onResult != nil {
++		// the unlock is deferred so a hook that panics cannot leave the mutex
++		// held: the caller may recover the panic and log again
++		s.resultCallbacks.Lock()
++		defer s.resultCallbacks.Unlock()
++		onResult(e)
++	}
+ }
+ 
+ // LogError logs error to all events and triggers any callbacks
+ func (s *ScanContext) LogError(err error) {
+-	s.m.Lock()
+-	defer s.m.Unlock()
+ 	if err == nil {
+ 		return
+ 	}
+-	if s.OnError != nil {
+-		s.OnError(err)
+-	}
++
++	s.eventWrites.Lock()
++	s.m.Lock()
+ 	if s.error == nil {
+ 		s.error = err
+ 	} else {
+ 		s.error = errkit.Append(s.error, err)
+ 	}
+-
+ 	errorMessage := s.error.Error()
+-
+-	for _, result := range s.results {
+-		result.Error = errorMessage
++	// The results recorded so far carry the error of the scan. Each one is
++	// replaced by a copy rather than written in place: LogEvent hands the same
++	// pointers to the hook, so a hook that reads a result while an error is
++	// logged would be reading it while it is written. Copying here costs one
++	// shallow copy per recorded result per error, not one per logged event.
++	for i, result := range s.results {
++		if result != nil {
++			updated := *result
++			updated.Error = errorMessage
++			s.results[i] = &updated
++		}
+ 	}
++	events := slices.Clone(s.events)
++	onError := s.OnError
++	s.m.Unlock()
+ 
+-	for _, e := range s.events {
+-		if e.InternalEvent != nil {
+-			e.InternalEvent["error"] = errorMessage
++	for _, e := range events {
++		if e.InternalEvent == nil {
++			continue
+ 		}
++		// the event belongs to the protocol that produced it, so it is written
++		// under the event's own lock
++		e.Lock()
++		e.InternalEvent["error"] = errorMessage
++		e.Unlock()
++	}
++	s.eventWrites.Unlock()
++
++	// the callback runs outside eventWrites as well as outside s.m, so a hook
++	// that logs on this context cannot wait for a lock its own goroutine holds
++	if onError != nil {
++		// deferred for the same reason as the result hook: a panic in the hook
++		// must not keep every later callback of this kind waiting
++		s.errorCallbacks.Lock()
++		defer s.errorCallbacks.Unlock()
++		onError(err)
+ 	}
+ }
+ 
+ // LogWarning logs wa
+```
+
+**File**: `pkg/scan/scan_context_test.go` (modified, +252/-0)
+```diff
+@@ -2,10 +2,15 @@ package scan
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"errors"
++	"strconv"
++	"strings"
+ 	"sync"
+ 	"testing"
++	"time"
+ 
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
+ 	"github.com/stretchr/testify/require"
+ )
+@@ -64,3 +69,250 @@ func TestGenerateErrorMessageConcurrentWithLogError(t *testing.T) {
+ 	wg.Wait()
+ 	require.Error(t, sc.GenerateErrorMessage())
+ }
++
++// A callback is part of the context's public surface. A callback that logs to
++// the context it belongs to must not deadlock, so the context must not hold
++// its lock while it calls out.
++func TestCallbackMayLogToItsOwnContext(t *testing.T) {
++	sc := NewScanContext(context.Background(), nil)
++	sc.OnResult = func(*output.InternalWrappedEvent) {
++		sc.LogWarning("callback ran")
++	}
++	sc.OnError = func(error) {
++		sc.LogWarning("callback ran")
++	}
++
++	done := make(chan struct{})
++	go func() {
++		defer close(done)
++		sc.LogEvent(&output.InternalWrappedEvent{Results: []*output.ResultEvent{{TemplateID: "a"}}})
++		sc.LogError(errors.New("boom"))
++	}()
++
++	select {
++	case <-done:
++	case <-time.After(5 * time.Second):
++		t.Fatal("a callback that logs to its own context deadlocked")
++	}
++}
++
++// GenerateResult hands results to the caller. The context keeps logging errors
++// after that, and it must not write into the results the caller now holds.
++func TestGenerateResultIsNotMutatedAfterReturn(t *testing.T) {
++	sc := NewScanContext(context.Background(), nil)
++	sc.LogEvent(&output.InternalWrappedEvent{Results: []*output.ResultEvent{{TemplateID: "a"}}})
++	results := sc.GenerateResult()
++
++	var wg sync.WaitGroup
++	wg.Add(2)
++	go func() {
++		defer wg.Done()
++		for i := 0; i < 500; i++ {
++			_ = results[0].Error
++		}
++	}()
++	go func() {
++		defer wg.Done()
++		for i := 0; i < 500; i++ {
++			sc.LogError(errors.New("boom"))
++		}
++	}()
++	wg.Wait()
++}
++
++func TestEventMessageIsNotStaleUnderConcurrentLogError(t *testing.T) {
++	sc := NewScanContext(context.Background(), nil)
++	sc.withEvents = true
++	event := &output.InternalWrappedEvent{InternalEvent: output.InternalEvent{}}
++	sc.LogEvent(event)
++
++	// The message written into the event is computed under the context lock and
++	// written after it is released. With several callers, one that computed an
++	// older message must not write it after a newer one, or the event reports
++	// less than the context knows.
++	for i := 0; i < 200; i++ {
++		var wg sync.WaitGroup
++		start := make(chan struct{})
++		for j := 0; j < 12; j++ {
++			wg.Add(1)
++			go func() {
++				defer wg.Done()
++				<-start
++				sc.LogError(errors.New("boom"))
++			}()
++		}
++		close(start)
++		wg.Wait()
++
++		want := sc.GenerateErrorMessage()
++		require.NotNil(t, want)
++		event.RLock()
++		got := event.InternalEvent["error"]
++		event.RUnlock()
++		require.Equal(t, want.Error(), got, "iteration %d", i)
++	}
++}
++
++func TestEventWarningIsNotStaleUnderConcurrentLogWarning(t *testing.T) {
++	sc := NewScanContext(context.Background(), nil)
++	sc.withEvents = true
++	event := &output.InternalWrappedEvent{InternalEvent: output.InternalEvent{}}
++	sc.LogEvent(event)
++
++	for i := 0; i < 200; i++ {
++		var wg sync.WaitGroup
++		start := make(chan struct{})
++		for j := 0; j < 12; j++ {
++			wg.Add(1)
++			go func() {
++				defer wg.Done()
++				<-start
++				sc.LogWarning("careful %d", 1)
++			}()
++		}
++		close(start)
++		wg.Wait()
++
++		sc.m.Lock()
++		want := strings.Join(sc.warnings, "; ")
++		sc.m.Unlock()
++		event.RLock()
++		got := event.InternalEvent["warning"]
++		event.RUnlock()
++		require.Equal(t, want, got, "iteration %d", i)
++	}
++}
++
++// Concurrent requests of one template log on the same context, and the context
++// mutex used to be held around the hooks, so a callback never ran twice at
++// once. The callbacks in the tree rely on that and write shared state without a
++// lock of their own: the workflow's firstMatched and lazy's extracts map. A
++// second callback running at the same time is a data race there and a
++// concurrent map write, so the hooks have to stay serialized per kind.
++func TestOnResultCallbacksRunOneAtATime(t *testing.T) {
++	sc := NewScanContext(context.Background(), nil)
++
++	var firstMatched bool
++	extracts := map[string]string{}
++
++	sc.OnResult = func(e *output.InternalWrappedEvent) {
++		if len(e.Results) > 0 {
++			firstMatched = true
++		}
++		if e.OperatorsResult != nil {
++			for k, values := range e.OperatorsResult.Extracts {
++				if len(values) > 0 {
++					extracts[k] = values[0]
++				}
++			}
++		}
++		// keep the callback in flight long enough for a second one to overlap it
++		time.Sleep(2 * time.Millisecond)
++	}
++
++	var wg sync.WaitGroup
++	for i := 0; i < 16; i++ {
++		wg.Add(1)
++		go func(i int) {
++			defer wg.Done()
++			sc.LogEvent(&output.InternalWrappedEvent{
++				Results: []*output.ResultEvent{{TemplateID: "a"}},
++				OperatorsResult: &operators.Result{
++					Extracts: map[string][]string{"extract": {strconv.Itoa(i)}},
++				},
++			})
++		}(i)
++	}
++	wg.Wait()
++
++	require.True(
+```
+
+**File**: `pkg/tmplexec/exec.go` (modified, +19/-3)
+```diff
+@@ -5,6 +5,7 @@ import (
+ 	"fmt"
+ 	"strconv"
+ 	"strings"
++	"sync"
+ 	"sync/atomic"
+ 	"time"
+ 
+@@ -152,7 +153,22 @@ func (e *TemplateExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
+ 		e.options.RemoveTemplateCtx(ctx.Input.MetaInput)
+ 	}()
+ 
++	// The result callback is no longer called under the scan context's lock, so
++	// a template that runs its requests in parallel can reach this from more
++	// than one goroutine. The last matcher event is the one a failed scan is
++	// reported from, so it is kept behind its own lock.
++	var lastMatcherEventMu sync.Mutex
+ 	var lastMatcherEvent *output.InternalWrappedEvent
++	setLastMatcherEvent := func(event *output.InternalWrappedEvent) {
++		lastMatcherEventMu.Lock()
++		lastMatcherEvent = event
++		lastMatcherEventMu.Unlock()
++	}
++	getLastMatcherEvent := func() *output.InternalWrappedEvent {
++		lastMatcherEventMu.Lock()
++		defer lastMatcherEventMu.Unlock()
++		return lastMatcherEvent
++	}
+ 	writeFailureCallback := func(event *output.InternalWrappedEvent, matcherStatus bool) {
+ 		if !matched.Load() && matcherStatus {
+ 			if err := e.options.Output.WriteFailure(event); err != nil {
+@@ -188,7 +204,7 @@ func (e *TemplateExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
+ 		// in that case we can skip it, otherwise we've to show failure in
+ 		// case of matcher-status flag.
+ 		if !event.HasOperatorResult() && event.InternalEvent != nil {
+-			lastMatcherEvent = event
++			setLastMatcherEvent(event)
+ 		} else {
+ 			var isGlobalMatchers bool
+ 			isGlobalMatchers, _ = event.InternalEvent["global-matchers"].(bool)
+@@ -201,7 +217,7 @@ func (e *TemplateExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
+ 			if wr && !isGlobalMatchers {
+ 				matched.Store(true)
+ 			} else {
+-				lastMatcherEvent = event
++				setLastMatcherEvent(event)
+ 			}
+ 		}
+ 	}
+@@ -229,7 +245,7 @@ func (e *TemplateExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
+ 	}
+ 	ctx.LogError(errx)
+ 
+-	if lastMatcherEvent != nil {
++	if lastMatcherEvent := getLastMatcherEvent(); lastMatcherEvent != nil {
+ 		lastMatcherEvent.Lock()
+ 		defer lastMatcherEvent.Unlock()
+ 
+```
+
+**File**: `pkg/tmplexec/generic/exec.go` (modified, +6/-1)
+```diff
+@@ -2,6 +2,7 @@ package generic
+ 
+ //nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
+ import (
++	"sync"
+ 	"sync/atomic"
+ 
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
+@@ -63,8 +64,12 @@ func (g *Generic) ExecuteWithResults(ctx *scan.ScanContext) error {
+ 			}
+ 		}
+ 
++		// the callback is not concurrent safe, and the scan context no longer
++		// serializes it for us, so it carries its own lock
++		var callbackMu sync.Mutex
+ 		err := req.ExecuteWithResults(inputItem, dynamicValues, output.InternalEvent(previous.GetAll()), func(event *output.InternalWrappedEvent) {
+-			// this callback is not concurrent safe so mutex should be used to synchronize
++			callbackMu.Lock()
++			defer callbackMu.Unlock()
+ 			if event == nil {
+ 				// ideally this should never happen since protocol exits on error and callback is not called
+ 				return
+```
+
+**File**: `pkg/tmplexec/multiproto/multi.go` (modified, +6/-0)
+```diff
+@@ -2,6 +2,7 @@ package multiproto
+ 
+ import (
+ 	"strconv"
++	"sync"
+ 	"sync/atomic"
+ 
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
+@@ -105,7 +106,12 @@ func (m *MultiProtocol) ExecuteWithResults(ctx *scan.ScanContext) error {
+ 		}
+ 		// FIXME: this hack of using hash to get templateCtx has known issues scan context based approach should be adopted ASAP
+ 		values := m.options.GetTemplateCtx(inputItem.MetaInput).GetAll()
++		// the callback is not concurrent safe, and the scan context no longer
++		// serializes it for us, so it carries its own lock
++		var callbackMu sync.Mutex
+ 		err := req.ExecuteWithResults(inputItem, output.InternalEvent(values), output.InternalEvent(previous.GetAll()), func(event *output.InternalWrappedEvent) {
++			callbackMu.Lock()
++			defer callbackMu.Unlock()
+ 			if event == nil {
+ 				return
+ 			}
 ```
 
 ---
 
-### Incident Patch 2: `8ebd1dc5` (2026-12-10)
-**Commit Message**: fix(sarif): keep security-severity inside the range code scanning reads (#8709)
+### Incident Patch 2: `bbea176e` (2026-12-11)
+**Commit Message**: fix(network): refuse to dial an address whose port is empty or zero (#8740)
 
-An unrated template fell through to level none with a 9.5 severity, which
-GitHub reads as critical, so an unknown finding was uploaded as the most
-severe kind of alert. Rate it with the severity the other exporters use
-for an unknown template instead.
+* fix(network): refuse to dial an address whose port is empty or zero
 
-A classification.cvss-score outside 0.0-10.0 was written as-is, and code
-scanning drops the rating when the value is out of range; clamp it to the
-range it is defined on.
+A template that builds its address as {{Host}}:{{Port}} reaches a portless
+address whenever the target names no port, and Go reads the empty port as
+port 0, so the scan sends a SYN to port 0 and waits for an answer the target
+never sends. The tcp protocol only refused an address with no colon, and the
+javascript protocol's net.Open and net.OpenTLS dialed the same address.
+
+ValidateDialAddress refuses an address whose port is empty or zero, and both
+dial paths call it before any traffic leaves. Address resolution is
+unchanged: {{Port}} keeps whatever value it has today.
 
 Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
 
-**File**: `pkg/reporting/exporters/sarif/sarif.go` (modified, +17/-2)
+* fix(network): guard the TLS and open-port dial paths too
+
+Two paths reach the dialer without passing through the checks this branch
+added, and both send traffic to port 0:
+
+- openTLS dials through Fastdialer directly when there is no proxy and no
+  explicit ServerName, so net.OpenTLS and net.OpenTLSWithOptions reached
+  port 0 with the address unchanged. The address is now validated at the
+  entry to openTLS, which cov
+
+**File**: `pkg/js/libs/net/net.go` (modified, +12/-0)
 ```diff
-@@ -110,7 +110,22 @@ func (exporter *Exporter) getSeverity(severity string) (sarif.Level, string) {
- 		return sarif.None, "1"
- 	}
- 
--	return sarif.None, "9.5"
-+	return sarif.None, unratedSeverityScore
-+}
-+
-+// unratedSeverityScore is the security-severity of a finding whose severity is
-+// unknown. GitHub reads a value above 9.0 as critical, so the old fallback of
-+// 9.5 reported an unrated finding as the most severe one.
-+const unratedSeverityScore = "0.0"
-+
-+// clampCVSSScore keeps a template's cvss score inside the 0.0-10.0 range the
-+// security-severity property is defined over. Code scanning ignores a value it
-+// cannot read, so an out-of-range score silently cost the finding its rating.
-+func clampCVSSScore(score float64) float64 {
-+	if score > 10 {
-+		return 10
+@@ -178,6 +178,12 @@ func dialTargetHost(address string) string {
+ // When an HTTP(S) proxy is present in context, TCP dials use HTTP CONNECT.
+ // Misconfigured proxies return an error instead of silently dialing direct.
+ func Dial(ctx context.Context, protocol, address string) (net.Conn, error) {
++	// A portless address is refused before any traffic leaves: Go dials an
++	// empty port as port 0, which the target never answers.
++	if err := protocolstate.ValidateDialAddress(address); err != nil {
++		return nil, err
 +	}
-+	return score
++
+ 	executionId, err := executionIDFromContext(ctx)
+ 	if err != nil {
+ 		return nil, err
+@@ -339,6 +345,12 @@ func tlsConfigFromOptions(address string, opts TLSOptions) (*tls.Config, error)
  }
  
- // Export exports a passed result event to sarif structure
-@@ -131,7 +146,7 @@ func (exporter *Exporter) Export(event *output.ResultEvent) error {
- 	resultHeader := fmt.Sprintf("%s (%s) found on %s", ruleName, ruleID, event.URL)
- 	resultLevel, vulnRating := exporter.getSeverity(severity)
- 	if classification := event.Info.Classification; classification != nil && classification.CVSSScore > 0 {
--		vulnRating = fmt.Sprintf("%.1f", classification.CVSSScore)
-+		vulnRating = fmt.Sprintf("%.1f", clampCVSSScore(classification.CVSSScore))
- 	}
- 
- 	// Extra metadata if generated sarif is uploaded to GitHub security page
+ func openTLS(ctx context.Context, protocol, address string, opts TLSOptions) (*NetConn, error) {
++	// The direct path below dials through Fastdialer without going through
++	// Dial, so the address is validated here for every branch.
++	if err := protocolstate.ValidateDialAddress(address); err != nil {
++		return nil, err
++	}
++
+ 	timeout := getTimeoutFromContext(ctx)
+ 	config, err := tlsConfigFromOptions(address, opts)
+ 	if err != nil {
 ```
 
-**File**: `pkg/reporting/exporters/sarif/severity_rating_test.go` (added, +85/-0)
+**File**: `pkg/js/libs/net/net_empty_port_test.go` (added, +49/-0)
 ```diff
-@@ -0,0 +1,85 @@
-+package sarif
+@@ -0,0 +1,49 @@
++package net
 +
 +import (
-+	"encoding/json"
-+	"os"
-+	"path/filepath"
++	"context"
 +	"testing"
 +
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
-+	upstream "github.com/projectdiscovery/sarif"
 +	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
 +)
 +
-+// A template with no severity is reported as "unknown". GitHub reads a
-+// security-severity above 9.0 as critical, so the fallback rated an unrated
-+// finding as the most severe one.
-+func TestGetSeverityUnknownIsNotCritical(t *testing.T) {
-+	exp, err := New(&Options{File: "x.sarif"})
-+	require.NoError(t, err)
++// TestDialRejectsAddressWithoutPort covers an address whose port is empty or
++// zero. Go reads the empty port as port 0, so a dial sends a SYN to port 0 and
++// the template waits for a target that was never asked.
++func TestDialRejectsAddressWithoutPort(t *testing.T) {
++	opts := &types.Options{ExecutionId: "net-dial-empty-port-" + t.Name()}
++	require.NoError(t, protocolstate.Init(opts))
++	t.Cleanup(func() { protocolstate.Close(opts.ExecutionId) })
 +
-+	for _, sev := range []string{"unknown", ""} {
-+		level, score := exp.getSeverity(sev)
-+		require.Equal(t, upstream.None, level, "sev=%q", sev)
-+		require.Equal(t, "0.0", score, "sev=%q", sev)
-+	}
-+}
++	ctx := context.WithValue(context.Background(), "executionId", opts.ExecutionId) // nolint: staticcheck
 +
-+// security-severity is defined over 0.0-10.0. A template that sets a cvss score
-+// outside that range used to be written as-is, and code scanning ignores the
-+// value it cannot read, so the finding lost its rating without a word.
-+func TestExportKeepsSecuritySeverityInRange(t *testing.T) {
-+	for _, tc := range []struct {
-+		name string
-+		cvss float64
-+		sev  severity.Severity
-+		want string
-+	}{
-+		{"out of range high", 12.5, severity.High, `"security-severity":"10.0"`},
-+		{"in range", 9.8, severity.High, `"security-severity":"9.8"`},
-+		{"top of range", 10, severity.Critical, `"security-severity":"10.0"`},
-+		{"no cvss falls back to severity", 0, severity.High, `"security-severity":"8"`},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			out := filepath.Join(t.TempDir(), "report.sarif")
-+			exp, err := New(&Options{File: out})
-+			require.NoError(t, err)
-+
-+			event := makeEvent()
-+			event.Info.SeverityHolder = severity.Holder{Severity: tc.sev}
-+			event.Info.Classification = &model.Classification{CVSSScore: tc.cvss}
-+			require.NoError(t, exp.Export(event))
-+
-+			bin, err := json.Marshal(exp.rules)
-+			require.NoError(t, err)
-+			require.Contains(t, string(bin), tc.want)
-+			require.NoError(t, exp.Close())
++	for _, address := range []string{"127.0.0.1:", "[::1]:", "127.0.0.1:0"} {
++		t.Run(address, func(t *testing.T) {
++			_, err := Dial(ctx, "tcp", address)
++			require.Error(t, err)
++			require.Contains(t, err.Error(), "refusing to dial")
 +		})
 +	}
 +}
 +
-+// An event with no severity at all is written as unrated, not as critical.
-+func TestExportUnknownSeverityIsUnrated(t *testing.T) {
-+	out := filepath.Join(t.TempDir(), "report.sarif")
-+	exp, err := New(&Options{File: out})
-+	require.NoError(t, err)
++// TestOpenTLSRejectsAddressWithoutPort covers the TLS entry point, which dials
++// through Fastdialer directly when no proxy and no explicit ServerName are set,
++// so it does not reach Dial.
++func TestOpenTLSRejectsAddressWithoutPort(t *testing.T) {
++	opts := &types.Options{ExecutionId: "net-tls-empty-port-" + t.Name()}
++	require.NoError(t, protocolstate.Init(opts))
++	t.Cleanup(func() { protocolstate.Close(opts.ExecutionId) })
 +
-+	event := makeEvent()
-+	event.Info.SeverityHolder = severity.Holder{Severity: severity.Unknown}
-+	event.Info.Classification = nil
-+	require.NoError(t, exp.Export(event))
-+	require.NoError(t, exp.Close())
++	ctx := context.WithValue(context.Background(), "executionId", opts.ExecutionId) // nolint: staticcheck
 +
-+	bin, err := os.ReadFile(out)
-+	require.NoError(t, err)
-+	var log upstream.SarifLog
-+	require.NoError(t, json.Unmarshal(bin, &log))
-+	require.Len(t, log.Runs, 1)
-+	require.Len(t, log.Runs[0].Result, 1)
-+	require.Equal(t, upstream.None, log.Runs[0].Result[0].Level)
++	for _, address := range []string{"127.0.0.1:", "127.0.0.1:0"} {
++		t.Run(address, func(t *testing.T) {
++			_, err := OpenTLS(ctx, "tcp", address)
++			require.Error(t, err)
++			require.Contains(t, err.Error(), "refusing to dial")
++		})
++	}
++}
+```
+
+**File**: `pkg/protocols/common/protocolstate/dial_address.go` (added, +32/-0)
+```diff
+@@ -0,0 +1,32 @@
++package protocolstate
 +
-+	props, err := json.Marshal(log.Runs[0].Tool.Driver.Rules[0].Properties)
-+	require.NoError(t, err)
-+	require.Contains(t, string(props), `"security-severity":"0.0"`)
++import (
++	"fmt"
++	"net"
++	"strconv"
++)
++
++// ValidateDialAddress rejects a host:port address whose port is empty or zero.
++//
++// Go reads an empty port as port 0, so a dial to "example.com:" sends a SYN to
++// port 0 and the caller waits for an answer the target never sends. A template
++// that builds its address as {{Host}}:{{Port}} reaches that address whenever the
++// target names no port. The address is refused here, before any traffic leaves.
++//
++// An address that is not in host:port form is left to the caller, which reports
++// it in its own words.
++func ValidateDialAddress(address string) error {
++	_, port, err := net.SplitHostPort(address)
++	if err != nil {
++		return nil
++	}
++
++	if port == "" {
++		return fmt.Errorf("address %q has an empty port: refusing to dial port 0", address)
++	}
++	if number, convErr := strconv.Atoi(port); convErr == nil && number == 0 {
++		return fmt.Errorf("address %q names port 0: refusing to dial", address)
++	}
++
++	return nil
++}
+```
+
+**File**: `pkg/protocols/network/request.go` (modified, +14/-0)
+```diff
+@@ -28,6 +28,7 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/helpers/responsehighlighter"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/hosterrorscache" //nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/interactsh"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/render"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/replacer"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/utils/vardump"
+@@ -68,6 +69,12 @@ func (request *Request) getOpenPorts(target *contextargs.Context) ([]string, err
+ 			errs = append(errs, err)
+ 			continue
+ 		}
++		// The preflight dials every candidate port before executeAddress runs,
++		// so an address without a port is refused here as well.
++		if err := protocolstate.ValidateDialAddress(addr); err != nil {
++			errs = append(errs, err)
++			continue
++		}
+ 		if request.dialer == nil {
+ 			request.dialer, _ = networkclientpool.Get(request.options.Options, &networkclientpool.Configuration{})
+ 		}
+@@ -331,6 +338,13 @@ func (request *Request) executeAddress(variables map[string]interface{}, actualA
+ 		request.options.Progress.IncrementErrorsBy(1)
+ 		return err
+ 	}
++	// An address that ends in a colon names no port, and Go reads the empty
++	// port as port 0, so it is refused here rather than dialed.
++	if err := protocolstate.ValidateDialAddress(actualAddress); err != nil {
++		request.options.Output.Request(request.options.TemplatePath, address, request.Type().String(), err)
++		request.options.Progress.IncrementErrorsBy(1)
++		return err
++	}
+ 	updatedTarget := input.Clone()
+ 	updatedTarget.MetaInput.Input = actualAddress
+ 
+```
+
+**File**: `pkg/protocols/network/request_empty_port_test.go` (added, +93/-0)
+```diff
+@@ -0,0 +1,93 @@
++package network //nolint:testpackage // it uses the unexported request helpers of this package
++
++//nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
++import (
++	"context"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/input"
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
++)
++
++// runAddressRequest runs a network request whose template address is address
++// against target, and returns the error of the execution.
++//
++//nolint:exhaustruct,exhaustruct_v5 // fixtures keep zero-value defaults
++func runAddressRequest(t *testing.T, target, address string) error {
++	t.Helper()
++
++	return runAddressRequestWithPorts(t, target, address, "")
++}
++
++// runAddressRequestWithPorts is runAddressRequest with a template port list.
++func runAddressRequestWithPorts(t *testing.T, target, address, ports string) error {
++	t.Helper()
++
++	options := testutils.DefaultOptions.Copy()
++	options.SetExecutionID(t.Name())
++	testutils.Init(options)
++	t.Cleanup(func() { testutils.Cleanup(options) })
++
++	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "network-empty-port"})
++
++	request := &Request{
++		ID:       "network-empty-port",
++		Address:  []string{address},
++		Port:     ports,
++		ReadSize: 2,
++	}
++	require.NoError(t, request.Compile(executerOpts))
++
++	transformed := input.NewHelper().Transform(target, templateTypes.NetworkProtocol)
++
++	ctx := contextargs.NewWithInput(context.Background(), transformed)
++
++	return request.ExecuteWithResults(ctx, output.InternalEvent{}, output.InternalEvent{},
++		func(*output.InternalWrappedEvent) {})
++}
++
++// TestEmptyPortAddressIsNotDialed covers a template that builds its address
++// from {{Host}} and {{Port}} against a target that names no port. The rendered
++// address ends in a colon, which Go reads as port 0, so the kernel sends a SYN
++// to port 0 and the request never reaches the target.
++func TestEmptyPortAddressIsNotDialed(t *testing.T) {
++	tests := []struct {
++		name    string
++		target  string
++		address string
++	}{
++		{name: "host and port variables with a bare host target", target: "127.0.0.1", address: "{{Host}}:{{Port}}"},
++		{name: "address with a trailing colon", target: "127.0.0.1", address: "{{Hostname}}:"},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			err := runAddressRequest(t, tt.target, tt.address)
++			require.Error(t, err)
++			require.Contains(t, err.Error(), "refusing to dial")
++		})
++	}
++}
++
++// TestAddressWithPortIsDialed keeps the guard narrow: an address that names a
++// port still reaches the server.
++func TestAddressWithPortIsDialed(t *testing.T) {
++	port := serveReply(t, okReply)
++
++	require.NoError(t, runAddressRequest(t, "127.0.0.1:"+port, "{{Host}}:{{Port}}"))
++}
++
++// TestOpenPortPreflightDoesNotDialPortZero covers the preflight that runs when a
++// template lists more than one port: it dials each candidate before
++// executeAddress validates anything, so a target that pins port 0 must be
++// refused there too.
++func TestOpenPortPreflightDoesNotDialPortZero(t *testing.T) {
++	err := runAddressRequestWithPorts(t, "127.0.0.1:0", "{{Hostname}}", "80,443")
++	require.Error(t, err)
++	require.Contains(t, err.Error(), "refusing to dial")
 +}
 ```
 
 ---
 
-### Incident Patch 3: `2cb3dd2c` (2026-12-11)
-**Commit Message**: fix(projectfile): drop the whole interactsh host before hashing a request (#8730)
+### Incident Patch 3: `43c76ae0` (2026-12-11)
+**Commit Message**: fix(reporting): honour omit-raw in the elasticsearch, splunk and sarif exporters (#8707)
 
-* fix(projectfile): drop the whole interactsh host before hashing a request
+* fix(reporting): honour omit-raw in the elasticsearch and splunk exporters
 
-The project file keys a request by its bytes with the interactsh host and the
-user agent removed, so a request that carries a regenerated correlation id
-still finds the response the first scan stored.
+Both exporters POST the event they are handed, and neither Options struct
+declared omit-raw, so the key was accepted by the config parser and dropped:
+the raw request, with its headers, cookies and body, went to the SIEM.
 
-The host pattern only accepted letters, the digits 1 to 9, a dot and a percent
-sign, so an id containing a zero stopped the match there and the rest of the
-host stayed in the key:
-
-  Host: abc0def.oast.interact.sh   ->   Host: abc0
-
-Two runs of the same request therefore hashed differently and the cache missed
-exactly the requests it exists for. The dot in the suffix was unescaped too, so
-a host such as foo.interactXsh.example was stripped as if it were ours.
-
-An id can carry any letter, digit, dash or underscore. The pattern accepts them
-now, and the suffix dot is literal.
-
-Tests in pkg/projectfile/project_test.go fail on dev 0691bb573 and pass here.
+Add the option to both configurations and marshal a copy of the event with
+Request and Response cleared, so the raw traffic is still available to the
+other exporters configured for the same run.
 
 Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
-Signed-off-by: MADHAV <[REDACTED_EMAIL]>
 
-* strip oast
+* fix(sarif): honour omit-raw so the exported report drops the raw request
 
-* fix(projectfile): keep a host that only ends in a server domain
+The sarif exporter never read omit-raw, so a report people share carried
+the raw request, its headers and cookies, and the curl command built from
+them. Clear Request and Response on a copy of the event, the same way the
+other exporters do, and keep the copy so the json exporter in the same run
+still has them.
 
-The 
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
 
-**File**: `internal/runner/runner.go` (modified, +1/-1)
+* fix(reporting): carry -or from the command line into every exporter
+
+-or sets OmitRaw on the reporting options, and repor
+
+**File**: `internal/runner/options.go` (modified, +4/-1)
 ```diff
-@@ -371,7 +371,7 @@ func New(options *types.Options) (*Runner, error) {
- 	// create project file if requested or load the existing one
- 	if options.Project {
- 		var projectFileErr error
--		runner.projectFile, projectFileErr = projectfile.New(&projectfile.Options{Path: options.ProjectPath, Cleanup: utils.IsBlank(options.ProjectPath)})
-+		runner.projectFile, projectFileErr = projectfile.New(&projectfile.Options{Path: options.ProjectPath, Cleanup: utils.IsBlank(options.ProjectPath), InteractshURL: options.InteractshURL})
- 		if projectFileErr != nil {
- 			return nil, projectFileErr
+@@ -360,7 +360,10 @@ func createReportingOptions(options *types.Options) (*reporting.Options, error)
  		}
-```
-
-**File**: `pkg/projectfile/project.go` (modified, +87/-8)
-```diff
-@@ -1,28 +1,86 @@
- package projectfile
- 
- import (
-+	"bytes"
- 	"net/http"
-+	"net/url"
- 	"regexp"
-+	"strings"
- 
- 	"github.com/pkg/errors"
- 
- 	"github.com/projectdiscovery/hmap/store/hybrid"
- )
- 
- var (
--	ErrNotFound          = errors.New("not found")
--	regexUserAgent       = regexp.MustCompile(`(?mi)\r\nUser-Agent: .+\r\n`)
--	regexDefaultInteract = regexp.MustCompile(`(?mi)[a-zA-Z1-9%.]+interact.sh`)
-+	ErrNotFound    = errors.New("not found")
-+	regexUserAgent = regexp.MustCompile(`(?mi)\r\nUser-Agent: .+\r\n`)
-+	// defaultInteractDomains covers the default interactsh servers plus the
-+	// legacy interact.sh domain.
-+	defaultInteractDomains = []string{
-+		"interact.sh",
-+		"oast.pro",
-+		"oast.live",
-+		"oast.site",
-+		"oast.online",
-+		"oast.fun",
-+		"oast.me",
-+	}
-+	regexDefaultInteract = buildInteractRegex("")
- )
- 
-+// buildInteractRegex builds a pattern that strips any host under the active
-+// interactsh server domains (from -iserver when set, plus the default servers).
-+func buildInteractRegex(serverURLs string) *regexp.Regexp {
-+	seen := make(map[string]struct{}, len(defaultInteractDomains))
-+	var quoted []string
-+	add := func(raw string) {
-+		raw = strings.TrimSpace(raw)
-+		if raw == "" {
-+			return
-+		}
-+		if strings.Contains(raw, "://") {
-+			if u, err := url.Parse(raw); err == nil && u.Hostname() != "" {
-+				raw = u.Hostname()
-+			}
-+		} else if host, _, ok := strings.Cut(raw, ":"); ok && host != "" {
-+			raw = host
-+		}
-+		raw = strings.ToLower(strings.TrimSuffix(raw, "."))
-+		if raw == "" {
-+			return
-+		}
-+		if _, dup := seen[raw]; dup {
-+			return
-+		}
-+		seen[raw] = struct{}{}
-+		quoted = append(quoted, regexp.QuoteMeta(raw))
-+	}
-+	for _, d := range defaultInteractDomains {
-+		add(d)
-+	}
-+	for _, s := range strings.Split(serverURLs, ",") {
-+		add(s)
-+	}
-+	// A host is either one of the server domains or ends in dot plus one of them,
-+	// so the labels in front are the correlation id and the match covers the whole
-+	// host. A hostname character on either side means the text is not one of our
-+	// hosts: "shop.toast.me" contains "oast.me" but is a different name, and it has
-+	// to keep its own request. The two boundary characters are captured so the
-+	// replacement can put them back.
-+	return regexp.MustCompile(`(?i)(^|[^a-z0-9._-])(?:[a-z0-9_-]+\.)*(?:` + strings.Join(quoted, "|") + `)($|[^a-z0-9._-])`)
-+}
-+
- type Options struct {
--	Path    string
--	Cleanup bool
-+	Path          string
-+	Cleanup       bool
-+	InteractshURL string
- }
- 
- type ProjectFile struct {
--	Path string
--	hm   *hybrid.HybridMap
-+	Path          string
-+	hm            *hybrid.HybridMap
-+	regexInteract *regexp.Regexp
- }
- 
- func New(options *Options) (*ProjectFile, error) {
-@@ -35,6 +93,11 @@ func New(options *Options) (*ProjectFile, error) {
- 	if err != nil {
- 		return nil, err
  	}
-+	if options.InteractshURL != "" {
-+		p.regexInteract = buildInteractRegex(options.InteractshURL)
-+	} else {
-+		p.regexInteract = regexDefaultInteract
-+	}
- 
- 	return &p, nil
- }
-@@ -43,7 +106,23 @@ func (pf *ProjectFile) cleanupData(data []byte) []byte {
- 	// ignore all user agents
- 	data = regexUserAgent.ReplaceAll(data, []byte("\r\n"))
- 	// ignore interact markers
--	return regexDefaultInteract.ReplaceAll(data, []byte(""))
-+	re := pf.regexInteract
-+	if re == nil {
-+		re = regexDefaultInteract
-+	}
-+	// A match takes the character that ends it, so a value holding two hosts one
-+	// character apart ("a.oast.pro,b.oast.pro") leaves the second one for the next
-+	// pass. Go's regexp is RE2, which has neither lookahead nor lookbehind to match a
-+	// boundary without taking it, so the replacement is repeated until the value
-+	// stops changing. A pass that changes anything removes at least the server
-+	// domain itself, so the loop ends.
-+	for {
-+		next := re.ReplaceAll(data, []byte("${1}${2}"))
-+		if bytes.Equal(next, data) {
-+			return data
+ 	if options.SarifExport != "" {
+-		reportingOptions.SarifExporter = &sarif.Options{File: options.SarifExport}
++		reportingOptions.SarifExporter = &sarif.Options{
++			File:    options.SarifExport,
++			OmitRaw: options.OmitRawRequests,
 +		}
-+		data = next
-+	}
- }
- 
- func (pf *ProjectFile) Get(req []byte) (*http.Response, error) {
+ 	}
+ 	if options.JSONExport != "" {
+ 		reportingOptions.JSONExporter = &jsonexporter.Options{
 ```
 
-**File**: `pkg/projectfile/project_test.go` (added, +162/-0)
+**File**: `pkg/reporting/exporters/es/elasticsearch.go` (modified, +14/-1)
 ```diff
-@@ -0,0 +1,162 @@
-+package projectfile
+@@ -39,6 +39,8 @@ type Options struct {
+ 	Password string `yaml:"password"  validate:"required"`
+ 	// IndexName is the name of the elasticsearch index
+ 	IndexName string `yaml:"index-name"  validate:"required"`
++	// OmitRaw excludes the Request and Response from the results (helps with filesize)
++	OmitRaw bool `yaml:"omit-raw"`
+ 
+ 	HttpClient  *retryablehttp.Client `yaml:"-"`
+ 	ExecutionId string                `yaml:"-"`
+@@ -54,6 +56,7 @@ type Exporter struct {
+ 	url            string
+ 	authentication string
+ 	elasticsearch  *http.Client
++	omitRaw        bool
+ }
+ 
+ // New creates and returns a new exporter for elasticsearch
+@@ -120,13 +123,23 @@ func New(option *Options) (*Exporter, error) {
+ 		authentication: authentication,
+ 		elasticsearch:  client,
+ 	}
++	ei.omitRaw = option.OmitRaw
++
+ 	return ei, nil
+ }
+ 
+ // Export exports a passed result event to elasticsearch
+ func (exporter *Exporter) Export(event *output.ResultEvent) error {
++	// Work on a copy: every exporter is handed the same event.
++	sent := *event
++	if exporter.omitRaw {
++		sent.Request = ""
++		sent.Response = ""
++		sent.CURLCommand = ""
++	}
++
+ 	d := data{
+-		Event:     event,
++		Event:     &sent,
+ 		Timestamp: time.Now().Format(time.RFC3339),
+ 	}
+ 	b, err := json.Marshal(&d)
+```
+
+**File**: `pkg/reporting/exporters/es/omit_raw_test.go` (added, +70/-0)
+```diff
+@@ -0,0 +1,70 @@
++package es
 +
 +import (
 +	"io"
++	"net"
 +	"net/http"
++	"net/http/httptest"
++	"strconv"
++	"testing"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
++	"github.com/stretchr/testify/require"
++	"gopkg.in/yaml.v3"
++)
++
++// omit-raw is the switch that keeps the raw request and response out of the
++// destination. Every exporter that sends the event to a remote system has to
++// honour it, or the switch is silently ignored and the raw traffic is shipped.
++func TestExportOmitRawDropsRequestAndResponse(t *testing.T) {
++	var body []byte
++	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		body, _ = io.ReadAll(r.Body)
++		w.WriteHeader(http.StatusOK)
++	}))
++	defer srv.Close()
++	host, portString, err := net.SplitHostPort(srv.Listener.Addr().String())
++	require.NoError(t, err)
++	port, err := strconv.Atoi(portString)
++	require.NoError(t, err)
++
++	opts := types.DefaultOptions()
++	opts.SetExecutionID("es-omit-raw")
++	require.NoError(t, protocolstate.Init(opts))
++	defer protocolstate.Close(opts.ExecutionId)
++
++	newExporter := func(t *testing.T, config string) *Exporter {
++		t.Helper()
++		var options Options
++		require.NoError(t, yaml.Unmarshal([]byte(config), &options))
++		options.Host, options.Port = host, port
++		options.Username, options.Password, options.IndexName = "user", "pass", "main"
++		options.ExecutionId = opts.ExecutionId
++		exporter, err := New(&options)
++		require.NoError(t, err)
++		return exporter
++	}
++
++	event := &output.ResultEvent{
++		TemplateID:  "t",
++		Request:     "GET /admin HTTP/1.1",
++		Response:    "HTTP/1.1 200 OK",
++		CURLCommand: "curl -H 'Cookie: session=secret' https://example.com/admin",
++	}
++
++	body = nil
++	require.NoError(t, newExporter(t, "omit-raw: true\n").Export(event))
++	require.NotContains(t, string(body), "GET /admin HTTP/1.1", "the raw request is sent although omit-raw is set")
++	require.NotContains(t, string(body), "HTTP/1.1 200 OK", "the raw response is sent although omit-raw is set")
++	require.NotContains(t, string(body), "session=secret", "the curl command is sent although omit-raw is set")
++
++	// the same event is still sent in full when the switch is off, and the
++	// exporter is handed the same event as every other exporter, so the copy
++	// must not clear it
++	body = nil
++	require.NoError(t, newExporter(t, "omit-raw: false\n").Export(event))
++	require.Contains(t, string(body), "GET /admin HTTP/1.1")
++	require.Equal(t, "GET /admin HTTP/1.1", event.Request, "the caller's event is left untouched")
++}
+```
+
+**File**: `pkg/reporting/exporters/sarif/omit_raw_test.go` (added, +60/-0)
+```diff
+@@ -0,0 +1,60 @@
++package sarif
++
++import (
++	"os"
++	"path/filepath"
 +	"strings"
 +	"testing"
 +
 +	"github.com/stretchr/testify/require"
++	"gopkg.in/yaml.v3"
 +)
 +
-+// The interactsh host of a request is random, so the project file removes it
-+// before hashing: the same request sent twice has to hash the same, whatever
-+// correlation id was generated for it.
-+func TestCleanupDataNormalisesEveryInteractshToken(t *testing.T) {
-+	pf := &ProjectFile{}
-+
-+	first := []byte("GET / HTTP/1.1\r\nHost: abc0def.oast.interact.sh\r\n\r\n")
-+	second := []byte("GET / HTTP/1.1\r\nHost: zyxwvut.oast.interact.sh\r\n\r\n")
-+	require.Equal(t, string(pf.cleanupData(first)), string(pf.cleanupData(second)))
-+	require.NotContains(t, string(pf.cleanupData(first)), "interact")
-+
-+	// an id can carry any letter, digit, dash or underscore
-+	for _, host := range []string{
-+		"c0ffee.oast.interact.sh",
-+		"0.oast.interact.sh",
-+		"a-b_c.oast.interact.sh",
-+		"c0ffee1234.oast.interact.sh",
++// A report with omit-raw set must not carry the curl command: it is a
++// rendering of the raw request, headers and cookies included. The option is
++// read from the same yaml key the other exporters use, so a config file or
++// -or on the command line reaches it.
++func TestExportOmitRawDropsCurlCommand(t *testing.T) {
++	for _, tc := range []struct {
++		name     string
++		omitRaw  string
++		wantCurl bool
++	}{
++		{"omit-raw set", "omit-raw: true\n", false},
++		{"omit-raw unset", "omit-raw: false\n", true},
 +	} {
-+		request := []byte("GET / HTTP/1.1\r\nHost: " + host + "\r\n\r\n")
-+		cleaned := string(pf.cleanupData(request))
-+		require.NotContains(t, cleaned, "interact", host)
++		t.Run(tc.name, func(t *testing.T) {
++			path := filepath.Join(t.TempDir(), "report.sarif")
++			var options Options
++			require.NoError(t, yaml.Unmarshal([]byte("file: "+path+"\n"+tc.omitRaw), &options))
++
++			exporter, err := New(&options)
++			require.NoError(t, err)
++			require.NoError(t, exporter.Export(makeEvent()))
++			require.NoError(t, exporter.Close())
++
++			data, err := os.ReadFile(path)
++			require.NoError(t, err)
++			report := string(data)
++			require.Contains(t, report, "https://example.com/admin", "the finding itself must stay in the report")
++			require.Equal(t, tc.wantCurl, strings.Contains(report, "curl -X GET"),
++				"curl command present in the report with %q", strings.TrimSpace(tc.omitRaw))
++		})
 +	}
 +}
 +
-+// A host that only looks like one is left alone: the dot in the suffix is
-+// literal, so a scan of a similarly named host still hashes its own request.
-+func TestCleanupDataKeepsASimilarHost(t *testing.T) {
-+	pf := &ProjectFile{}
-+
-+	request := []byte("GET / HTTP/1.1\r\nHost: foo.interactXsh.example\r\n\r\n")
-+	require.Contains(t, string(pf.cleanupData(request)), "interactXsh.example")
-+}
-+
-+// The cache is the point of the normalisation: a request whose interactsh id
-+// was regenerated has to hit the response the first scan stored, and the user
-+// agent is ignored for the same reason.
-+func TestProjectFileHitsAcrossRegeneratedInteractshIDs(t *testing.T) {
-+	pf, err := New(&Options{Path: t.TempDir(), Cleanup: true})
++// The exporter is handed the same event as every other exporter, so omitting
++// the curl command from the report must not strip it from the caller's event.
++func TestExportOmitRawDoesNotMutateEvent(t *testing.T) {
++	path := filepath.Join(t.TempDir(), "report.sarif")
++	var options Options
++	require.NoError(t, yaml.Unmarshal([]byte("file: "+path+"\nomit-raw: true\n"), &options))
++	exporter, err := New(&options)
 +	require.NoError(t, err)
-+	defer pf.Close()
 +
-+	first := []byte("GET /x HTTP/1.1\r\nHost: abc0def.oast.interact.sh\r\nUser-Agent: nuclei/v3\r\n\r\n")
-+	second := []byte("GET /x HTTP/1.1\r\nHost: zyxwvut.oast.interact.sh\r\nUser-Agent: some-other-agent\r\n\r\n")
++	event := makeEvent()
++	require.NoError(t, exporter.Export(event))
++	require.NoError(t, exporter.Close())
 +
-+	response := &http.Response{
-+		StatusCode: 200,
-+		Status:     "200 OK",
-+		Header:     http.Header{"Content-Type": []string{"text/plain"}},
-+		Body:       io.NopCloser(strings.NewReader("hello")),
++	require.Equal(t, "curl -X GET https://example.com/admin", event.CURLCommand)
++}
+```
+
+**File**: `pkg/reporting/exporters/sarif/sarif.go` (modified, +16/-1)
+```diff
+@@ -43,6 +43,9 @@ type Exporter struct {
+ type Options struct {
+ 	// File is the file to export found sarif result to
+ 	File string `yaml:"file"`
++	// OmitRaw excludes the curl command, which is a rendering of the raw
++	// request, from the report
++	OmitRaw bool `yaml:"omit-raw"`
+ }
+ 
+ // defaultFile is used when no file is configured.
+@@ -241,13 +244,25 @@ func (exporter *Exporter) Export(event *output.ResultEvent) error {
+ 
+ 	location := buildLocation(event, resultTarget)
+ 
++	// Work on a copy: every exporter is handed the same event. The curl
++	// command is a rendering of the raw request, headers and cookies
++	// included, so a report with omit-raw set must not carry it.
++	messageEvent := event
++	if exporter.options.OmitRaw {
++		trimmed := *event
++		trimmed.CURLCommand = ""
++		trimmed.Request = ""
++		trimmed.Response = ""
++		messageEvent = &trimmed
 +	}
-+	require.NoError(t, pf.Set(first, response, []byte("hello")))
 +
-+	cached, err := pf.Get(second)
+ 	// vulnerability report/result
+ 	result := &sarif.Result{
+ 		RuleId:    ruleID,
+ 		RuleIndex: ruleIndex,
+ 		Level:     resultLevel,
+ 		Kind:      sarif.Open,
+-		Message:   buildResultMessage(event, resultHeader, ruleID),
++		Message:   buildResultMessage(messageEvent, resultHeader, ruleID),
+ 		Locations: []sarif.Location{location},
+ 		Rule: sarif.ReportingDescriptorReference{
+ 			Id: ruleID,
+```
+
+**File**: `pkg/reporting/exporters/splunk/omit_raw_test.go` (added, +70/-0)
+```diff
+@@ -0,0 +1,70 @@
++package splunk
++
++import (
++	"io"
++	"net"
++	"net/http"
++	"net/http/httptest"
++	"strconv"
++	"testing"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
++	"github.com/stretchr/testify/require"
++	"gopkg.in/yaml.v3"
++)
++
++// omit-raw is the switch that keeps the raw request and response out of the
++// destination. Every exporter that sends the event to a remote system has to
++// honour it, or the switch is silently ignored and the raw traffic is shipped.
++func TestExportOmitRawDropsRequestAndResponse(t *testing.T) {
++	var body []byte
++	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		body, _ = io.ReadAll(r.Body)
++		w.WriteHeader(http.StatusOK)
++	}))
++	defer srv.Close()
++	host, portString, err := net.SplitHostPort(srv.Listener.Addr().String())
 +	require.NoError(t, err)
-+	require.Equal(t, 200, cached.StatusCode)
-+}
-+
-+// The server domain has to end the host. A name that merely ends in one of the
-+// domains is not an interactsh host, so it keeps its own request, and two such
-+// names must not collapse onto the same key.
-+func TestCleanupDataKeepsHostsThatOnlyEndInAServerDomain(t *testing.T) {
-+	pf := &ProjectFile{}
-+
-+	for _, host := range []string{
-+		"shop.toast.me",
-+		"admin.toast.me",
-+		"www.boast.pro",
-+		"api.oast.media",
-+	} {
-+		request := []byte("GET / HTTP/1.1\r\nHost: " + host + "\r\n\r\n")
-+		require.Contains(t, string(pf.cleanupData(request)), "Host: "+host+"\r\n", host)
-+	}
-+
-+	first := string(pf.cleanupData([]byte("GET / HTTP/1.1\r\nHost: shop.toast.me\r\n\r\n")))
-+	second := string(pf.cleanupData([]byte("GET / HTTP/1.1\r\nHost: admin.toast.me\r\n\r\n")))
-+	require.NotEqual(t, first, second)
-+}
-+
-+// Every server domain in use is stripped whole, including one given with -iserver.
-+func TestCleanupDataStripsEveryServerDomain(t *testing.T) {
-+	pf := &ProjectFile{}
-+	for _, domain := range defaultInteractDomains {
-+		for _, host := range []string{
-+			domain,
-+			"c58bduhe008dovpvhvugaaaaaaaaaaaaa." + domain,
-+		} {
-+			request := []byte("GET / HTTP/1.1\r\nHost: " + host + "\r\n\r\n")
-+			require.Equal(t, "GET / HTTP/1.1\r\nHost: \r\n\r\n", string(pf.cleanupData(request)), host)
-+		}
-+	}
-+
-+	custom, err := New(&Options{Path: t.TempDir(), Cleanup: true, InteractshURL: "https://my-oob.example.net"})
++	port, err := strconv.Atoi(portString)
 +	require.NoError(t, err)
-+	defer custom.Close()
 +
-+	request := []byte("GET / HTTP/1.1\r\nHost: c58bduhe008dovpvhvugaaaaaaaaaaaaa.my-oob.example.net\r\n\r\n")
-+	require.Equal(t, "GET / HTTP/1.1\r\nHost: \r\n\r\n", string(custom.cleanupData(request)))
++	opts := types.DefaultOptions()
++	opts.SetExecutionID("splunk-omit-raw")
++	require.NoError(t, protocolstate.Init(opts))
++	defer protocolstate.Close(opts.ExecutionId)
++
++	newExporter := func(t *testing.T, config string) *Exporter {
++		t.Helper()
++		var options Options
++		require.NoError(t, yaml.Unmarshal([]byte(config), &options))
++		options.Host, options.Port = host, port
++		options.Token, options.IndexName = "token", "main"
++		options.ExecutionId = opts.ExecutionId
++		exporter, err := New(&options)
++		require.NoError(t, err)
++		return exporter
++	}
++
++	event := &output.ResultEvent{
++		TemplateID:  "t",
++		Request:     "GET /admin HTTP/1.1",
++		Response:    "HTTP/1.1 200 OK",
++		CURLCommand: "curl -H 'Cookie: session=secret' https://example.com/admin",
++	}
++
++	body = nil
++	require.NoError(t, newExporter(t, "omit-raw: true\n").Export(event))
++	require.NotContains(t, string(body), "GET /admin HTTP/1.1", "the raw request is sent although omit-raw is set")
++	require.NotContains(t, string(body), "HTTP/1.1 200 OK", "the raw response is sent although omit-raw is set")
++	require.NotContains(t, string(body), "session=secret", "the curl command is sent although omit-raw is set")
++
++	// the same event is still sent in full when the switch is off, and the
++	// exporter is handed the same event as every other exporter, so the copy
++	// must not clear it
++	body = nil
++	require.NoError(t, newExporter(t, "omit-raw: false\n").Export(event))
++	require.Contains(t, string(body), "GET /admin HTTP/1.1")
++	require.Equal(t, "GET /admin HTTP/1.1", event.Request, "the caller's event is left untouched")
++}
+```
+
+**File**: `pkg/reporting/exporters/splunk/splunkhec.go` (modified, +14/-1)
+```diff
+@@ -31,6 +31,8 @@ type Options struct {
+ 	// Token for HEC instance
+ 	Token     string `yaml:"token"  validate:"required"`
+ 	IndexName string `yaml:"index-name"  validate:"required"`
++	// OmitRaw excludes the Request and Response from the results (helps with filesize)
++	OmitRaw bool `yaml:"omit-raw"`
+ 
+ 	HttpClient  *retryablehttp.Client `yaml:"-"`
+ 	ExecutionId string                `yaml:"-"`
+@@ -45,6 +47,7 @@ type Exporter struct {
+ 	url            string
+ 	authentication string
+ 	splunk         *http.Client
++	omitRaw        bool
+ }
+ 
+ // New creates and returns a new exporter for splunk
+@@ -109,13 +112,23 @@ func New(option *Options) (*Exporter, error) {
+ 		authentication: authentication,
+ 		splunk:         client,
+ 	}
++	ei.omitRaw = option.OmitRaw
++
+ 	return ei, nil
+ }
+ 
+ // Export exports a passed result event to Splunk
+ func (exporter *Exporter) Export(event *output.ResultEvent) error {
++	// Work on a copy: every exporter is handed the same event.
++	sent := *event
++	if exporter.omitRaw {
++		sent.Request = ""
++		sent.Response = ""
++		sent.CURLCommand = ""
++	}
++
+ 	// creating a request
+-	d := data{Event: event}
++	d := data{Event: &sent}
+ 	b, err := json.Marshal(&d)
+ 	if err != nil {
+ 		return err
+```
+
+**File**: `pkg/reporting/omit_raw_cli_test.go` (added, +110/-0)
+```diff
+@@ -0,0 +1,110 @@
++package reporting
++
++import (
++	"io"
++	"net"
++	"net/http"
++	"net/http/httptest"
++	"strconv"
++	"strings"
++	"testing"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
++	"github.com/projectdiscovery/nuclei/v3/pkg/reporting/exporters/es"
++	"github.com/projectdiscovery/nuclei/v3/pkg/reporting/exporters/splunk"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
++	"github.com/stretchr/testify/require"
++)
++
++// -or is a command line flag, and the splunk and elasticsearch exporters are
++// configured in the report config file, so the flag has to reach them through
++// the reporting options or the command line route keeps sending raw traffic.
++func TestCommandLineOmitRawReachesSplunkExporter(t *testing.T) {
++	var posted []byte
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		posted, _ = io.ReadAll(r.Body)
++		w.WriteHeader(http.StatusOK)
++	}))
++	defer server.Close()
++	host, port := hostPort(t, server.URL)
++
++	client, err := New(&Options{
++		OmitRaw:     true,
++		ExecutionId: executionID(t),
++		SplunkExporter: &splunk.Options{
++			Host:      host,
++			Port:      port,
++			Token:     "token",
++			IndexName: "nuclei",
++		},
++	}, "", true)
++	require.NoError(t, err)
++	require.NoError(t, client.CreateIssue(rawEvent()))
++	client.Close()
++
++	require.NotEmpty(t, posted, "the exporter must have sent the event")
++	require.NotContains(t, string(posted), "GET / HTTP/1.1", "the raw request must not reach the endpoint with -or")
++	require.NotContains(t, string(posted), "HTTP/1.1 200 OK", "the raw response must not reach the endpoint with -or")
 +}
 +
-+// A match takes the character after the host with it, so two hosts one character
-+// apart ("a.oast.pro,b.oast.pro") left the second one in place. One call to the
-+// cleanup has to remove every server host in the value.
-+func TestCleanupDataStripsEveryServerHostInOneCall(t *testing.T) {
-+	pf := &ProjectFile{}
++func TestCommandLineOmitRawReachesElasticsearchExporter(t *testing.T) {
++	var posted []byte
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		posted, _ = io.ReadAll(r.Body)
++		w.WriteHeader(http.StatusOK)
++	}))
++	defer server.Close()
++	host, port := hostPort(t, server.URL)
 +
-+	pair := []byte("GET / HTTP/1.1\r\nHost: a.oast.pro,b.oast.pro\r\n\r\n")
-+	require.Equal(t, "GET / HTTP/1.1\r\nHost: ,\r\n\r\n", string(pf.cleanupData(pair)))
++	client, err := New(&Options{
++		OmitRaw:     true,
++		ExecutionId: executionID(t),
++		ElasticsearchExporter: &es.Options{
++			Host:      host,
++			Port:      port,
++			Username:  "user",
++			Password:  "pass",
++			IndexName: "nuclei",
++		},
++	}, "", true)
++	require.NoError(t, err)
++	require.NoError(t, client.CreateIssue(rawEvent()))
++	client.Close()
 +
-+	chain := []byte("GET / HTTP/1.1\r\nHost: a.oast.pro,b.oast.pro,c.oast.pro,d.oast.pro\r\n\r\n")
-+	require.NotContains(t, string(pf.cleanupData(chain)), "oast")
++	require.NotEmpty(t, posted, "the exporter must have sent the event")
++	require.NotContains(t, string(posted), "GET / HTTP/1.1", "the raw request must not reach the endpoint with -or")
++	require.NotContains(t, string(posted), "HTTP/1.1 200 OK", "the raw response must not reach the endpoint with -or")
 +}
 +
-+// The repeat ends when the value stops changing: a value with no server host
-+// comes back exactly as it went in.
-+func TestCleanupDataLeavesAValueWithoutAServerHostU
++// executionID initialises the dialers the exporters dial through, the way the
++// runner does before it builds the reporting client.
++func executionID(t *testing.T) string {
++	t.Helper()
++	options := types.DefaultOptions()
++	options.SetExecutionID(t.Name())
++	require.NoError(t, protocolstate.Init(options))
++	t.Cleanup(func() { protocolstate.Close(options.ExecutionId) })
++	return options.ExecutionId
++}
++
++func rawEvent() *output.ResultEvent {
++	return &output.ResultEvent{
++		TemplateID:  "test-template",
++		Matched:     "https://example.com/admin",
++		Host:        "example.com",
++		Type:        "http",
++		Request:     "GET / HTTP/1.1\r\nHost: example.com\r\nCookie: session=secret\r\n\r\n",
++		Response:    "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\nhello",
++		CURLCommand: "curl -H 'Cookie: session=secret' https://example.com/",
++	}
++}
++
++func hostPort(t *testing.T, rawURL string) (string, int) {
++	t.Helper()
++	host, portString, err := net.SplitHostPort(strings.TrimPrefix(rawURL, "http://"))
++	require.NoError(t, err)
++	port, err := strconv.Atoi(portString)
++	require.NoError(t, err)
++	return host, port
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8740** (2026-12-11): fix(network): refuse to dial an address whose port is empty or zero (@hakarrr)
 - **PR #8739** (closed): feat(input): add -strict-probe to skip targets the http probe found no web service for (@hakarrr)
+- **PR #8736** (2026-12-11): fix(scan): call the scan context callbacks outside its lock (@hakarrr)
+- **PR #8734** (2026-12-11): fix(output): keep stored responses of different hosts in different files (@hakarrr)
 - **PR #8730** (2026-12-11): fix(projectfile): drop the whole interactsh host before hashing a request (@hakarrr)
 - **PR #8726** (2026-12-10): fix(file): scan a folder with no-recursive and expand a wildcard to its directories (@hakarrr)
-- **PR #8724** (2026-12-10): fix(file): keep a denied file denied when its extension is in the mat… (@hakarrr)
-- **PR #8721** (2026-12-10): fix(offline-http): process an explicitly named file whatever its exte… (@hakarrr)
-- **PR #8719** (2026-12-10): fix(offline-http): use the request line of a saved request/response pair (@hakarrr)
 
 ---
 
@@ -2749,36 +3334,64 @@ The
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. reporting): give json, jsonl and sarif a default file, and cut sarif text on a r
+## X. scan): call the scan context callbacks outside its lock
 
 **RULE**:
-When implementing operations in `pkg/reporting/exporters/exportfile/exportfile.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/core/workflow_execute_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `142aa3a6`: reporting): give json, jsonl and sarif a default file, and cut sarif text on a rune boundary. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `93f30d63`: scan): call the scan context callbacks outside its lock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/reporting/exporters/exportfile/exportfile.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/core/workflow_execute_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// scanning. A file this call creates is removed again; an existing entry is left
-// untouched, including a symlink whose target does not exist yet: Lstat sees the
-// link itself, so the cleanup below never removes a link it did not create.
-	_, statErr := os.Lstat(path)
+	"strconv"
+	"sync"
+
+// A workflow step whose template runs its requests in parallel logs each result
+// on the step's context from a different goroutine, so the step's OnResult
+// callback runs on all of them at once. That callback writes the step's
+// firstMatched flag and the extracts on the shared input, which is only safe
+// while the context calls its hooks one at a time.
+func TestWorkflowStepCallbacksAreSerialized(t *testing.T) {
+	progressBar, _ := progress.NewStatsTicker(0, false, false, false, 0)
+
+	stepExecuter := &mockExecuter{result: true}
+	stepExecuter.executeScanHook = func(ctx *scan.ScanContext) {
+		var wg sync.WaitGroup
+		for i := 0; i < 20; i++ {
+			wg.Add(1)
+			go func(i int) {
+				defer wg.Done()
+				ctx.LogEvent(&output.InternalWrappedEvent{
+					OperatorsResult: &operators.Result{
+						Matches:  map[string][]string{"tomcat": {}},
+						Extracts: map[string][]string{"whoami": {strconv.Itoa(i)}},
+					},
+					Results: []*output.ResultEvent{{}},
+				})
+			}(i)
+		}
+		wg.Wait()
+	}
+
+	workflow := &workflows.Workflow{
+		Options: &protocols.ExecutorOptions{Options: &types.Options{TemplateThreads: 10}},
+		Workflows: []*workflows.WorkflowTemplate{{
+			Executers: []*workflo
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// scanning. A file this call creates is removed again; an existing file is left
-// untouched.
-	_, statErr := os.Stat(path)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `142aa3a6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `93f30d63` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

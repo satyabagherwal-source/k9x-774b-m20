@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T11:09:23.625Z",
-  "total_cycles_completed": 17027,
-  "total_learnings_persisted": 17027,
-  "total_rules_promoted": 14587,
+  "last_updated": "2026-12-11T11:20:47.330Z",
+  "total_cycles_completed": 17029,
+  "total_learnings_persisted": 17029,
+  "total_rules_promoted": 14588,
   "history": [
-    {
-      "timestamp": "2026-12-10T09:54:42.392Z",
-      "repository": "black-forest-labs/FLUX.1-schnell",
-      "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T09:54:44.577Z",
-      "repository": "vercel-labs/agent-desktop",
-      "learningId": "learn-github-vercel-labs-agent-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T09:54:50.513Z",
       "repository": "erkamyaman/unslop-anything",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-11T11:09:23.625Z",
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T11:20:34.850Z",
+      "repository": "microsoft/FrogNano-4B-2609",
+      "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T11:20:47.330Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
