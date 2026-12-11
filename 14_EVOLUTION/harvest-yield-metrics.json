@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T06:41:48.822Z",
-  "total_cycles_completed": 16972,
-  "total_learnings_persisted": 16972,
-  "total_rules_promoted": 14526,
+  "last_updated": "2026-12-11T06:52:49.820Z",
+  "total_cycles_completed": 16974,
+  "total_learnings_persisted": 16974,
+  "total_rules_promoted": 14527,
   "history": [
-    {
-      "timestamp": "2026-12-10T06:26:59.838Z",
-      "repository": "duckdb/duckdb",
-      "learningId": "learn-github-duckdb-duckdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T06:38:33.294Z",
-      "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
-      "learningId": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T06:38:35.965Z",
       "repository": "codewhale-hq/Codewhale",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-11T06:41:48.822Z",
       "repository": "matrixorigin/matrixone",
       "learningId": "learn-github-matrixorigin-matrixone",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T06:52:38.775Z",
+      "repository": "Bingsu/adetailer",
+      "learningId": "learn-huggingface-bingsu-adetailer",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T06:52:49.820Z",
+      "repository": "microsoft/agent-governance-toolkit",
+      "learningId": "learn-github-microsoft-agent-governance-toolkit",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

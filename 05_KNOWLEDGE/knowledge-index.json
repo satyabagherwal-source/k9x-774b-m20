@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T06:41:56.894Z",
+  "last_updated": "2026-12-11T06:52:57.666Z",
   "total_verified_learnings": 9283,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33789,
+  "total_items": 33792,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "82198ce87ba27ac840d1924f17a620e6a9d55a01b06c22478b6bb2a53ea67532",
+      "content_hash": "a17ac56734b7cd4269db7fa11701e92b0ab0eccbd377a27e7566701bf253c056",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T04:43:11.584Z"
+      "persisted_at": "2026-12-11T06:52:57.433Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e66f1326631fb2f53a195ffe2bc8ba5b31129a3dd3e3628223320ca47c5949d4",
+      "content_hash": "4ebd3e7db5c9c3d9d9a0b929347486149527751e62f9d3ffe6338fa00031db55",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T04:43:11.934Z"
+      "persisted_at": "2026-12-11T06:52:57.666Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -113414,10 +113414,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "2a3d2529",
-      "content_hash": "20a8a30cea01083a8c1bc60fcf5d7dc53b1dffeef09c5e1ce397aed413a57ca2",
+      "source_version": "1656992c",
+      "content_hash": "dc0a5c9c86cbb3bf7b07ebace2d13b67cb971df9a550d033b26079af7f22abd2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T20:42:21.834Z"
+      "persisted_at": "2026-12-11T06:52:50.421Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit",
@@ -113426,22 +113426,22 @@
       "relative_path": "12_DECISIONS/ADR-microsoft-agent-governance-toolkit-adr-subsystem-boundary-modular-decoupling-in-.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft/agent-governance-toolkit",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "c80f7654",
-      "content_hash": "f1fa601e8011649e116b663a54e6c61649f801d8e72c428f91b86fea6d8245a2",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-10T07:12:49.345Z"
+      "source_version": "1656992c",
+      "content_hash": "39c775b4ef840afe6a7d8fbbcf69c10a40f5abd859c5baf86978be8e3ccf1325",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T06:52:50.685Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/microsoft-agent-governance-toolkit-verification-protocol-empirical-defect-shield.md",
-      "title": "Verification Protocol: Empirical Defect Shield for microsoft/agent-governance-toolkit",
-      "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "c80f7654",
-      "content_hash": "6d4d4d1c1f73e1ce70568f8f72326ed7a8c7901ec7a049444baee282c3dc8a2f",
+      "relative_path": "08_VERIFICATION/microsoft-agent-governance-toolkit-learnings-verification-protocol-empirical-def.md",
+      "title": "Verification Protocol: Empirical Defect Shield for microsoft-agent-governance-toolkit-learnings",
+      "repository": "microsoft-agent-governance-toolkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "86dfab62e091f914e59b4e8234e32a158f28796d1803f1e918f55df845b3c74d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:12:49.585Z"
+      "persisted_at": "2026-12-11T06:52:55.775Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari",
@@ -113463,9 +113463,9 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "36ba51214c417f6c434d52525f5e894db7113bf5d87f4b9be9550929596e4b54",
+      "content_hash": "3f30e84e4538d49cb897d713438d7da494c76fdc3f4deef2572cef0dbc7c350d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T20:42:31.931Z"
+      "persisted_at": "2026-12-11T06:52:55.259Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit-": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit-",
@@ -113475,9 +113475,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft-agent-governance-toolkit-learnings",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "191dbc1dfb3ac66b4119c8bfbaf4b8300eaf54a954ef1ed10b8cb22c7c188068",
+      "content_hash": "9496bb2faec98cc60f8c250569d0a5c456490fca6990f8160b764abcd1668cbd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T20:42:32.231Z"
+      "persisted_at": "2026-12-11T06:52:55.538Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -219379,8 +219379,8 @@
       "slug": "microsoft-agent-governance-toolkit",
       "platform": "github",
       "source_url": "https://github.com/microsoft/agent-governance-toolkit",
-      "source_version": "c80f7654",
-      "content_hash": "db5d4683e49e6c66dddca20ee1c25fc446b23b9ae6ac5cf9dd5b4bcd41092589",
+      "source_version": "1656992c",
+      "content_hash": "e5ac5a4ed538e0ff0d94e934f79d3591ec1f4bd866ae2881822a07e3dd293879",
       "dossier_path": "07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
       "promoted_rules": [
@@ -219428,6 +219428,11 @@
           "number": 13302,
           "title": "agentmesh/identity): guard AgentIdentity.Verify against bad key length",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13417,
+          "title": "reject a sub-second nonce ttl in the message signer",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219435,7 +219440,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T07:12:48.114Z",
+      "verified_at": "2026-12-11T06:52:49.484Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238648,7 +238653,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Bingsu/adetailer",
       "source_version": "hf-bingsu-adetailer",
-      "content_hash": "7ae168df75d1cff303f7b28fedcf5031cb7e25f7def59fdfa19fa0b7443641a5",
+      "content_hash": "49c25e51c31d0ee06125da5cbf6414f3dae90cfe4b51bc23fff147504baf3ed1",
       "dossier_path": "07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md",
       "promoted_rules": [],
@@ -238657,7 +238662,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T01:40:34.049Z",
+      "verified_at": "2026-12-11T06:52:38.431Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238674,9 +238679,9 @@
       "title": "Research & Knowledge Intelligence: Bingsu/adetailer Core Invariants",
       "repository": "Bingsu/adetailer",
       "source_version": "hf-bingsu-adetailer",
-      "content_hash": "80a97bfc360062c620f0eb958fb63dd4b4bde580e2666b47158739f1987bf1fd",
+      "content_hash": "ebc4ca340397e9240f6547f3b8d5a66f908cec66eab65ac7ab5f5be2ba0a5718",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T01:40:34.701Z"
+      "persisted_at": "2026-12-11T06:52:39.079Z"
     },
     "learn-github-argoproj-argo-events": {
       "learning_id": "learn-github-argoproj-argo-events",
@@ -239024,9 +239029,9 @@
       "title": "Research & Knowledge Intelligence: hf-bingsu-adetailer-learnings Core Invariants",
       "repository": "hf-bingsu-adetailer-learnings",
       "source_version": "HEAD",
-      "content_hash": "42800b40870b49dd67c0e9ba8386ff732349ef05e5b98d375ac5fcd63773df5e",
+      "content_hash": "79373770873370276d1ad7c4eb6c79c407c7f4c2f378b53021f57039c46dc777",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T01:40:48.057Z"
+      "persisted_at": "2026-12-11T06:52:54.244Z"
     },
     "candidate_directive-deps-update-go-and-crypto-security-baseline": {
       "item_id": "candidate_directive-deps-update-go-and-crypto-security-baseline",
@@ -267153,9 +267158,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f208860698a04b87258fea96565647eb1af0118cf13b80b5d9f75ff84669a24",
+      "content_hash": "d715aa2f59204ba043ec1dabd29b4df070d1f2b4f9ff532cd2afe2ffa3b6f658",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T04:43:11.164Z"
+      "persisted_at": "2026-12-11T06:52:57.154Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -465735,13 +465740,13 @@
       "item_id": "candidate_directive-graph-skip-repeated-type-head-parsing-in-member-resolution",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2ZHN-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PVAO-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
       "title": "graph): skip repeated type head parsing in member resolution",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "51bc8bc0d12174806985256d2255de9ea42fb2ef24abe5172490ad99a1353112",
+      "content_hash": "7ae58b7ef8610c1b1e7133887bbc1a8cc2cd93644f61a16e931c47958e8d52ad",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T04:43:10.767Z"
+      "persisted_at": "2026-12-11T06:52:56.883Z"
     },
     "rule-13269": {
       "learning_id": "rule-13269",
@@ -471220,6 +471225,44 @@
       "content_hash": "91ba4c75725e33a33d8232f08e4d2d45d868051afa8e4394b62c1c3d1e9578cb",
       "domain_letter": "B",
       "persisted_at": "2026-12-11T06:41:53.084Z"
+    },
+    "rule-13417": {
+      "learning_id": "rule-13417",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13417,
+      "title": "reject a sub-second nonce ttl in the message signer",
+      "source_url": "https://github.com/microsoft/agent-governance-toolkit",
+      "source_version": "1656992c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T06:52:49.484Z"
+    },
+    "candidate_directive-reject-a-sub-second-nonce-ttl-in-the-message-signer": {
+      "item_id": "candidate_directive-reject-a-sub-second-nonce-ttl-in-the-message-signer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PQ30-reject-a-sub-second-nonce-ttl-in-the-message-signer.md",
+      "title": "reject a sub-second nonce ttl in the message signer",
+      "repository": "microsoft/agent-governance-toolkit",
+      "source_version": "1656992c",
+      "content_hash": "f04b2404008b6e84e65fa6ce9bfd409583b22b6ae7714bcd8d076d311f101ab0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T06:52:50.125Z"
+    },
+    "candidate_directive-agentmesh-mcp-reject-a-sub-second-nonce-ttl-in-the-message-signer": {
+      "item_id": "candidate_directive-agentmesh-mcp-reject-a-sub-second-nonce-ttl-in-the-message-signer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PTTX-agentmesh-mcp-reject-a-sub-second-nonce-ttl-in-the-message-signer.md",
+      "title": "agentmesh-mcp): reject a sub-second nonce ttl in the message signer",
+      "repository": "microsoft-agent-governance-toolkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2c60ba485f491ebd5465ed4c763f74a2c27ccbed345e11967675125c85d58edd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T06:52:54.982Z"
     }
   },
   "ai-builder-brain": {

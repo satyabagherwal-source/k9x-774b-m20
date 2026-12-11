@@ -18001,3 +18001,5 @@ Every entry in this ledger must capture:
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `52e1224a` | Multi-dimensional audit evidence | 2026-12-11T06:41:35.440Z |
 | `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `398dbe22` | Multi-dimensional audit evidence | 2026-12-11T06:41:43.105Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `1043eca7` | Multi-dimensional audit evidence | 2026-12-11T06:41:48.815Z |
+| `learn-huggingface-bingsu-adetailer` | `https://huggingface.co/Bingsu/adetailer` | `hf-bingsu-` | Multi-dimensional audit evidence | 2026-12-11T06:52:38.769Z |
+| `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `1656992c` | Multi-dimensional audit evidence | 2026-12-11T06:52:49.814Z |

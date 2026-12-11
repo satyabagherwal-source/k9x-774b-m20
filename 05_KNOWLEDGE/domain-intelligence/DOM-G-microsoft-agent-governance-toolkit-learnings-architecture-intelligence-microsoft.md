@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T20:42:31.441Z",
+  "timestamp": "2026-12-11T06:52:54.818Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-microsoft-agent-governance-toolkit-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [microsoft-agent-governance-toolkit-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T20:42:31.441Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T06:52:54.818Z`  
 > **Learning ID**: `LEARN-EVO-microsoft-agent-governance-toolkit-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
-> **Source Version**: `2a3d2529`  
+> **Source Version**: `1656992c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T20:42:19.591Z  
+> **Timestamp**: 2026-12-11T06:52:48.277Z  
 > **Learning ID**: `learn-github-microsoft-agent-governance-toolkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T20:42:19.586Z  
+> **Harvest Timestamp**: 2026-12-11T06:52:48.272Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI Agent Governance Toolkit — Policy enforcement, zero-trust identity, execution sandboxing, and reliability engineering for autonomous AI agents. Covers 10/10 OWASP Agentic Top 10.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 6655 stars
+- **Stars / Engagement**: 6665 stars
 
 ---
 
@@ -412,11 +412,11 @@ export function writeHookOutput(payload) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4424** (2026-11-11): **run_tool executes the tool before failing on an unbound post_tool_call**
-  *Symptoms*: ### Package  policy-engine  ### Description  If a manifest binds `pre_tool_call` but not `post_tool_call`, `run_tool` runs the tool first and then raises `AgentControlBlocked` with `runtime_error:intervention_point_unknown`. The side effect happens, but the caller is told the call was blocked.  I'm not asking to change the fail-closed rule as. #3528 explains why an unbound point should deny, and why a `post_*` block that withholds an unchecked result is intended ([`_native_adapter_runtime.py` L99-L106](https://github.com/microsoft/agent-governance-toolkit/blob/70a4ab8e8a0434f481ba85a52ccf988a0572ceeb/agent-governance-python/agent-os/src/agent_os/integrations/_native_adapter_runtime.py#L99-L106)).  My suggestion is in two parts:  - **Document it now.** The docs say `run_tool` evaluates both tool points, but not that both must be bound. A short note in the docstring and the docs would prevent most cases, with no change in behavior.  - **Optionally, fail earlier.** If `post_tool_call` isn't bound, `run_tool` already knows it will deny before it calls `execute`. It could raise the same error at that point. The verdict, the reason and the withheld result would all be the same, but the tool wouldn't run.   **Possible fixes**  1. **Document it (suggested first step).** This is small, needs no behavior change, and is worth doing whether or not option 2 follows. State that `run_tool`, `protect_tool` and the adapters built on them need both `pre_tool_call` and `post_tool_call` bound, a
+- **Issue #4569** (2026-12-10): **[Bug]: HyperLightSandboxProvider never runs the ring gate or breach detector in execute_code**
+  *Symptoms*: ### Package  agent-sandbox  ### Description  HyperLightSandboxProvider.create_session applies the ring's constraints and stores a RingEnforcer and RingBreachDetector for the session, like the Docker and ACA providers. In execute_code all three providers then read the ring back from the stored session config to run the subprocess gate and record the call with the breach detector:  ```python cfg_ring = getattr(cfg, 'ring', None) if cfg else None if ring_enforcer is not None and cfg_ring is not None:     ... ```  Docker and ACA store the SandboxConfig, which has a ring field. Hyperlight stores the HyperlightConfig built by HyperlightConfig.from_sandbox_config, and that dataclass has no ring field. So cfg_ring is always None for Hyperlight and the whole block is skipped (hyperlight_provider/provider.py, "Ring subprocess gate (#2666)").  The result is that a Hyperlight session created with SandboxConfig(ring=RING_3_SANDBOX) runs code that Docker and ACA refuse for the same config, RingBreachDetector.record_call is never called, and a tripped circuit breaker does not block anything. The create_session part of ring enforcement (network allowlist and tools stripped at ring 3) does work; only the execute_code gate is dead.  tests/test_ring_enforcement_wiring.py says "All three providers (Docker, Hyperlight, ACA) respect ring enforcement" and "execute_code raises PermissionError when the ring denies SUBPROCESS", but the only Hyperlight test covers create_session, so this was not caught
 
-- **Issue #4178** (2026-10-02): **[Bug]: Claude Code plugin: recursive-delete rule never matches rm -rf (fix from #3834 never merged)**
-  *Symptoms*: ### Package  Other  ### Description  Package: agent-governance-claude-code (also affects agent-governance-copilot-cli) The bundled `recursive-delete` deny rule of the Claude Code plugin never matches a real `rm -rf` command, so recursive deletes   are not blocked. Filed publicly because the issue is already public in #3834 and #3662.    **Where**   - `agent-governance-claude-code/config/default-policy.json`, line 41 (plugin 5.0.0, `main` at 625559f, 2026-09-28):     `"source": "\\brm\\b[\\s\\S]*\\b-rf\\b"`   - The same pattern ships in the Copilot CLI extension:   `agent-governance-copilot-cli/assets/extensions/agt-global-policy/config/default-policy.json` (line 112) and the `advisory`,   `balanced` and `strict` profiles.    **Why**   `\b-rf` requires a word character immediately before the hyphen. After a space there is no word boundary, so `rm -rf <target>`   never matches. Only nonsense forms like `rm x-rf` do.    **History**   - #3834 fixed exactly this for Claude Code, but was closed as stale on 2026-09-26 without being merged.   - #3662 / #4129 fixed the same problem for OpenCode only, with a quote-aware tokenizer (merged 2026-09-25).    **Suggested fix**   Apply the #4129 approach (tokenizer + flag parser) to the Claude Code plugin and to the Copilot CLI policies, or at least a   regex that requires whitespace before the flag.    **Workaround we use** (custom policy via `AGT_CLAUDE_POLICY_PATH`, JS regex, flag `i`):   `(?<!git\s)\brm\s+(?:[^\n;&|]*\s)?(?:-[a-z]*r[a-z]*
+- **Issue #4562** (2026-12-10): **[Bug]: ACASandboxProvider returns a READY session when the egress policy could not be applied**
+  *Symptoms*: ### Package  agent-sandbox  ### Description  ACASandboxProvider.create_session applies the session's egress policy after the Azure sandbox has been created. If SandboxClient.set_egress_policy raises, _apply_egress_policy catches the exception and only logs a warning (aca_sandbox_provider.py, "Failed to apply egress policy on sandbox ..."). The sandbox is then registered and returned as SessionStatus.READY.  According to the provider's own comments, a sandbox with no policy applied keeps Azure's default-allow egress. So a session requested with the default deny-all policy, or with a network_allowlist, can run code with unrestricted outbound network access after a transient egress API error, and the caller has no signal other than a log line.  This is currently intended behaviour: test_egress_policy_failure_is_logged_not_raised asserts it, and docs/proposals/AZURE-SANDBOX-ISOLATION-DESIGN.md says egress API failures "are logged because the sandbox may already exist". I think it should fail closed instead, in line with the README's description of the egress policy as "fail-closed" and with docs/policies/ai-security-guidance.md ("if the enforcement mechanism errors, the operation is denied, not permitted").  #### Expected Result  `create_session` should follow the project's fail-closed contract: if the egress policy cannot be applied, it raises, the half-configured sandbox is deleted, and no session is registered or returned.  #### Actual Result  The exception from `set_egress_po
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -433,110 +433,79 @@ export function writeHookOutput(payload) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `50508795` (2026-12-08)
-**Commit Message**: chore(deps-dev): Update uvicorn requirement (#4704)
+### Incident Patch 1: `8cad9d8d` (2026-12-10)
+**Commit Message**: fix(agentmesh-mcp): reject a sub-second nonce ttl in the message signer (#4713)
 
-Updates the requirements on [uvicorn](https://github.com/Kludex/uvicorn) to permit the latest version.
-- [Release notes](https://github.com/Kludex/uvicorn/releases)
-- [Changelog](https://github.com/Kludex/uvicorn/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/Kludex/uvicorn/compare/0.54.0...0.55.0)
+A nonce_ttl under one second truncated to 0 in verify(), so each nonce
+expired as soon as it was stored and a replayed message verified.
+Require both the nonce ttl and the timestamp tolerance to be at least
+one second, as #4692 does for rate-limit windows.
 
----
-updated-dependencies:
-- dependency-name: uvicorn
-  dependency-version: 0.55.0
-  dependency-type: direct:development
-...
+Fixes #4712
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Signed-off-by: Nishar Miya <[REDACTED_EMAIL]>
 
-**File**: `agent-governance-python/agent-sre/pyproject.toml` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -42,7 +42,7 @@ dev = [
-     "opentelemetry-sdk>=1.45.1,<2.0",
-     "opentelemetry-exporter-otlp-proto-grpc>=1.44.0,<2.0",
-     "fastapi>=0.165.0,<1.0",
--    "uvicorn>=0.54.0,<1.0",
-+    "uvicorn>=0.55.0,<1.0",
-     "sentry-sdk>=2.0,<3.0",
- ]
+@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - **policy-engine: agent-control-spec 0.4.0-alpha.4 (#4224).** The engine now accepts both manifest contracts (`0.4.0-alpha.1`, `0.5.0-alpha.1`); `bundle_url` and `system_prompt_url` are accepted on a pinned chain and fetched by the bundled dispatchers at dispatch time; `acs_builder_set_url_fetch_limits` stores the limits and returns `0` instead of the former `-1` "unsupported"; `REMOVED_MANIFEST_FIELDS` is deprecated in favour of `UNSUPPORTED_MANIFEST_FIELDS`. See BREAKING_CHANGES.md for the consumer-side notes.
  
+ ### Fixed
++- **`agentmesh-mcp` `McpMessageSigner` rejects a nonce TTL or timestamp tolerance under one second.** `new` only rejected zero, but `verify` uses both in whole seconds, so a `nonce_ttl` such as 500 ms truncated to `0`, each nonce expired as soon as it was stored, and a replayed message verified. Both values must now be at least one second; `new` returns `InvalidConfig` otherwise, as #4692 does for rate-limit windows (#4712).
+ - **`agent-os`: `agentos check --staged` now checks staged files with non-ASCII names.** `cmd_check` and `PolicyChecker.check_staged_files` read the staged file list from `git diff --cached --name-only` in text mode. With git's default `core.quotepath=true` a name such as `設定.py` came back as `"\350\250\255\345\256\232.py"`, which does not exist on disk, so the file was reported as "File not found" and not checked. With `core.quotepath=false` set, the UTF-8 output was decoded with the ANSI code page, which raised `UnicodeDecodeError` on Windows with a CJK code page. Both git calls now run with `-c core.quotepath=false` and decode the output as UTF-8.
+ - **`agent-os`: OpenAI Agents governance hooks now see tool-call arguments.** `GovernanceRunHooks.on_tool_start` read `tool.args`, which an OpenAI Agents SDK `FunctionTool` does not have, while `on_tool_end` supplied empty arguments, so policies could not inspect the model-supplied arguments at either point for a `FunctionTool`. The hooks now read the arguments from `context.tool_arguments` (decoding JSON objects and keeping custom-tool or non-object input as text under `input`) and correlate pre- and post-tool checks by the SDK `tool_call_id`.
+ - **Conversation guardian no longer misses patterns hidden behind invisible characters (#4124).** Zero-width characters, soft hyphens, variation selectors and similar code points inserted inside a word let an escalation or offensive phrase pass the `agent-os` conversation guardian unchanged. The detectors now run over normalized views of each message with those characters removed, so the same phrases are caught at the same scores, while emoji, right-to-left and CJK text score as before.
 ```
 
----
-
-### Incident Patch 2: `d0d309f3` (2026-12-08)
-**Commit Message**: chore(deps-dev): Update uvicorn requirement (#4703)
-
-Updates the requirements on [uvicorn](https://github.com/Kludex/uvicorn) to permit the latest version.
-- [Release notes](https://github.com/Kludex/uvicorn/releases)
-- [Changelog](https://github.com/Kludex/uvicorn/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/Kludex/uvicorn/compare/0.54.0...0.55.0)
-
----
-updated-dependencies:
-- dependency-name: uvicorn
-  dependency-version: 0.55.0
-  dependency-type: direct:development
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `agent-governance-python/agent-os/pyproject.toml` (modified, +1/-1)
+**File**: `agent-governance-rust/agentmesh-mcp/src/mcp/signing.rs` (modified, +24/-2)
 ```diff
-@@ -45,7 +45,7 @@ dev = [
-     "numpy>=2.4.6,<3.0",
-     "httpx>=0.28.1,<1.0",
-     "fastapi>=0.165.0,<1.0",
--    "uvicorn>=0.54.0,<1.0",
-+    "uvicorn>=0.55.0,<1.0",
-     "anyio>=4.15.1,<5.0",
-     "aiohttp>=3.14.3,<4.0",
-     "structlog>=26.1.0,<27.0",
-```
-
----
-
-### Incident Patch 3: `0468dfc8` (2026-12-08)
-**Commit Message**: chore(deps-dev): Update uvicorn requirement (#4701)
-
-Updates the requirements on [uvicorn](https://github.com/Kludex/uvicorn) to permit the latest version.
-- [Release notes](https://github.com/Kludex/uvicorn/releases)
-- [Changelog](https://github.com/Kludex/uvicorn/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/Kludex/uvicorn/compare/0.54.0...0.55.0)
-
----
-updated-dependencies:
-- dependency-name: uvicorn
-  dependency-version: 0.55.0
-  dependency-type: direct:development
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `agent-governance-python/agent-mesh/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -45,7 +45,7 @@ dev = [
-     "httpx>=0.28.1,<1.0",
-     "jsonschema>=4.26.0,<5.0",
-     "referencing>=0.37.0,<1.0",
--    "uvicorn[standard]>=0.54.0,<1.0",
-+    "uvicorn[standard]>=0.55.0,<1.0",
-     "opentelemetry-api>=1.45.1,<2.0",
-     "opentelemetry-sdk>=1.45.1,<2.0",
-     "opentelemetry-exporter-otlp-proto-grpc>=1.44.0,<2.0",
+@@ -92,8 +92,12 @@ impl McpMessageSigner {
+                 "message signing secret must not be empty",
+             ));
+         }
+-        if timestamp_tolerance.is_zero() || nonce_ttl.is_zero() {
+-            return Err(McpError::InvalidConfig("tolerances must be > 0"));
++        // verify() works in whole seconds; a sub-second nonce_ttl would
++        // truncate to 0, expire each nonce at once and accept replays.
++        if timestamp_tolerance.as_secs() == 0 || nonce_ttl.as_secs() == 0 {
++            return Err(McpError::InvalidConfig(
++                "timestamp tolerance and nonce ttl must be at least one second",
++            ));
+         }
+         Ok(Self {
+             secret,
+@@ -213,4 +217,22 @@ mod tests {
+             Err(McpError::ReplayDetected)
+         ));
+     }
++    #[test]
++    fn rejects_sub_second_tolerances() {
++        // A 500ms nonce_ttl truncated to 0 and let a replayed message verify.
++        for (tolerance, ttl) in [
++            (Duration::from_secs(60), Duration::from_millis(500)),
++            (Duration::from_millis(500), Duration::from_secs(120)),
++        ] {
++            let result = McpMessageSigner::new(
++                b"message-secret".to_vec(),
++                Arc::new(FixedClock::new(SystemTime::UNIX_EPOCH)),
++                Arc::new(DeterministicNonceGenerator::from_values(vec!["n1".into()])),
++                Arc::new(InMemoryNonceStore::default()),
++                tolerance,
++                ttl,
++            );
++            assert!(matches!(result, Err(McpError::InvalidConfig(_))));
++        }
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4713** (2026-12-10): fix(agentmesh-mcp): reject a sub-second nonce ttl in the message signer (@miyannishar)
 - **PR #4709** (2026-12-08): chore(deps): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agent-mesh/packages/mcp-proxy (@dependabot[bot])
 - **PR #4708** (2026-12-08): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agentmesh-integrations/mastra-agentmesh (@dependabot[bot])
 - **PR #4707** (2026-12-08): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-typescript (@dependabot[bot])
 - **PR #4705** (2026-12-08): chore(deps): Bump ws from 8.21.0 to 8.23.0 in /agent-governance-typescript/agent-os-vscode (@dependabot[bot])
 - **PR #4704** (2026-12-08): chore(deps-dev): Update uvicorn requirement from <1.0,>=0.54.0 to >=0.55.0,<1.0 in /agent-governance-python/agent-sre (@dependabot[bot])
-- **PR #4703** (2026-12-08): chore(deps-dev): Update uvicorn requirement from <1.0,>=0.54.0 to >=0.55.0,<1.0 in /agent-governance-python/agent-os (@dependabot[bot])
 
 ---
 
@@ -556,31 +525,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): Update uvicorn requirement
+## X. agentmesh-mcp): reject a sub-second nonce ttl in the message signer
 
 **RULE**:
-When implementing operations in `agent-governance-python/agent-sre/pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `50508795`: deps-dev): Update uvicorn requirement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8cad9d8d`: agentmesh-mcp): reject a sub-second nonce ttl in the message signer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent-governance-python/agent-sre/pyproject.toml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    "uvicorn>=0.55.0,<1.0",
+- **`agentmesh-mcp` `McpMessageSigner` rejects a nonce TTL or timestamp tolerance under one second.** `new` only rejected zero, but `verify` uses both in whole seconds, so a `nonce_ttl` such as 500 ms truncated to `0`, each nonce expired as soon as it was stored, and a replayed message verified. Both values must now be at least one second; `new` returns `InvalidConfig` otherwise, as #4692 does for rate-limit windows (#4712).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    "uvicorn>=0.54.0,<1.0",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `50508795` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8cad9d8d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

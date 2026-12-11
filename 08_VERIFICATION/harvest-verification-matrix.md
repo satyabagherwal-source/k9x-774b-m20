@@ -17968,3 +17968,5 @@
 | `CYCLE-20261211-B9HL` | `2026-12-11T06:41:35.433Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13414` | Yes (`374574e1...`) |
 | `CYCLE-20261211-BFEK` | `2026-12-11T06:41:43.100Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13415` | Yes (`fe3a9e7f...`) |
 | `CYCLE-20261211-BJT5` | `2026-12-11T06:41:48.809Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13416` | Yes (`27b41b4b...`) |
+| `CYCLE-20261211-PHBF` | `2026-12-11T06:52:38.763Z` | `Bingsu/adetailer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | Yes (`49c25e51...`) |
+| `CYCLE-20261211-PPU8` | `2026-12-11T06:52:49.808Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13417` | Yes (`e5ac5a4e...`) |

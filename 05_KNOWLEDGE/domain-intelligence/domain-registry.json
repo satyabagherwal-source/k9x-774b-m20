@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T06:41:56.627Z",
+  "last_updated": "2026-12-11T06:52:57.154Z",
   "total_records": 3797,
   "domains": {
     "A": {
@@ -10287,8 +10287,8 @@
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "repository": "microsoft/agent-governance-toolkit",
-      "content_hash": "20a8a30cea01083a8c1bc60fcf5d7dc53b1dffeef09c5e1ce397aed413a57ca2",
-      "created_at": "2026-12-08T20:42:21.834Z"
+      "content_hash": "dc0a5c9c86cbb3bf7b07ebace2d13b67cb971df9a550d033b26079af7f22abd2",
+      "created_at": "2026-12-11T06:52:50.421Z"
     },
     "DOM-D-21095CB7": {
       "record_id": "DOM-D-21095CB7",
@@ -10347,8 +10347,8 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-learnings-architecture-intelligence-microsoft.md",
       "repository": "microsoft-agent-governance-toolkit-learnings",
-      "content_hash": "36ba51214c417f6c434d52525f5e894db7113bf5d87f4b9be9550929596e4b54",
-      "created_at": "2026-12-08T20:42:31.931Z"
+      "content_hash": "3f30e84e4538d49cb897d713438d7da494c76fdc3f4deef2572cef0dbc7c350d",
+      "created_at": "2026-12-11T06:52:55.259Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -17656,8 +17656,8 @@
       "title": "Research & Knowledge Intelligence: Bingsu/adetailer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bingsu-adetailer-research-knowledge-intelligence-bingsu-adetailer-core-invari.md",
       "repository": "Bingsu/adetailer",
-      "content_hash": "80a97bfc360062c620f0eb958fb63dd4b4bde580e2666b47158739f1987bf1fd",
-      "created_at": "2026-12-06T01:40:34.701Z"
+      "content_hash": "ebc4ca340397e9240f6547f3b8d5a66f908cec66eab65ac7ab5f5be2ba0a5718",
+      "created_at": "2026-12-11T06:52:39.079Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-events-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-events-core-invariants",
@@ -17785,8 +17785,8 @@
       "title": "Research & Knowledge Intelligence: hf-bingsu-adetailer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bingsu-adetailer-learnings-research-knowledge-intelligence-hf-bingsu-adetaile.md",
       "repository": "hf-bingsu-adetailer-learnings",
-      "content_hash": "42800b40870b49dd67c0e9ba8386ff732349ef05e5b98d375ac5fcd63773df5e",
-      "created_at": "2026-12-06T01:40:48.057Z"
+      "content_hash": "79373770873370276d1ad7c4eb6c79c407c7f4c2f378b53021f57039c46dc777",
+      "created_at": "2026-12-11T06:52:54.244Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-events-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-events-learnings-core-invariants",
@@ -24968,8 +24968,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "8f208860698a04b87258fea96565647eb1af0118cf13b80b5d9f75ff84669a24",
-      "created_at": "2026-12-11T04:43:11.164Z"
+      "content_hash": "d715aa2f59204ba043ec1dabd29b4df070d1f2b4f9ff532cd2afe2ffa3b6f658",
+      "created_at": "2026-12-11T06:52:57.154Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T06:41:57.129Z",
+  "last_updated": "2026-12-11T06:52:57.898Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T12:56:50.826Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-11T04:43:09.592Z",
+      "processed_at": "2026-12-11T06:52:56.052Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -203,7 +203,7 @@
       "staged_for_review": 1
     },
     "microsoft-agent-governance-toolkit-learnings.md": {
-      "processed_at": "2026-12-08T20:42:30.543Z",
+      "processed_at": "2026-12-11T06:52:54.561Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2623,7 +2623,7 @@
       "staged_for_review": 0
     },
     "hf-bingsu-adetailer-learnings.md": {
-      "processed_at": "2026-12-06T01:40:47.726Z",
+      "processed_at": "2026-12-11T06:52:53.890Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4718,7 +4718,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9672,
+  "total_dossiers_evaluated": 9675,
   "total_canonical_promoted": 870,
-  "total_staged_for_review": 7203
+  "total_staged_for_review": 7205
 }

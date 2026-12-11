@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T06:41:56.344Z",
+  "last_updated": "2026-12-11T06:52:56.883Z",
   "directives": [
     {
       "id": "CD-001",
@@ -129943,11 +129943,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-2ZHN",
+      "id": "CD-PVAO",
       "directive_title": "graph): skip repeated type head parsing in member resolution",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-2ZHN-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-PVAO-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",
@@ -133118,6 +133118,37 @@
       "source_repo": "nats-io-nats-server",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-AF6271--fixed-allow-configurable-clock-skew-on-.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-PQ30",
+      "directive_title": "reject a sub-second nonce ttl in the message signer",
+      "source_repo": "microsoft/agent-governance-toolkit",
+      "source_commit": "1656992c",
+      "staged_file": "11_INBOX/candidate-directives/CD-PQ30-reject-a-sub-second-nonce-ttl-in-the-message-signer.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-PTTX",
+      "directive_title": "agentmesh-mcp): reject a sub-second nonce ttl in the message signer",
+      "source_repo": "microsoft-agent-governance-toolkit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PTTX-agentmesh-mcp-reject-a-sub-second-nonce-ttl-in-the-message-signer.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-C5A88E",
+      "directive_title": "graph): skip repeated type head parsing in member resolution",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C5A88E-graph-skip-repeated-type-head-parsing-in.md",
       "staged_date": "2026-12-11"
     }
   ]

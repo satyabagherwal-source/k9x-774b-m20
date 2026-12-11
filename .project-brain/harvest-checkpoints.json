@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T06:41:48.825Z",
+  "last_updated": "2026-12-11T06:52:49.823Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1685,14 +1685,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-bingsu-adetailer",
-      "content_hash": "7ae168df75d1cff303f7b28fedcf5031cb7e25f7def59fdfa19fa0b7443641a5",
-      "verified_at": "2026-12-06T01:40:34.406Z",
+      "content_hash": "49c25e51c31d0ee06125da5cbf6414f3dae90cfe4b51bc23fff147504baf3ed1",
+      "verified_at": "2026-12-11T06:52:38.778Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T01:40:34.406Z"
+      "last_updated": "2026-12-11T06:52:38.778Z"
     },
     "lilylilith/QI_2.1_AnyAngle": {
       "repository": "lilylilith/QI_2.1_AnyAngle",
@@ -3321,14 +3321,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-agent-governance-toolkit",
-      "content_hash": "db5d4683e49e6c66dddca20ee1c25fc446b23b9ae6ac5cf9dd5b4bcd41092589",
-      "verified_at": "2026-12-10T07:12:48.472Z",
+      "content_hash": "e5ac5a4ed538e0ff0d94e934f79d3591ec1f4bd866ae2881822a07e3dd293879",
+      "verified_at": "2026-12-11T06:52:49.822Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T07:12:48.472Z"
+      "last_updated": "2026-12-11T06:52:49.822Z"
     },
     "SynaLinks/synalinks-skills": {
       "repository": "SynaLinks/synalinks-skills",

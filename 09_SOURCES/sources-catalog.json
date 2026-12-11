@@ -35,8 +35,8 @@
     "sourceUrl": "https://huggingface.co/Bingsu/adetailer",
     "sourceVersion": "hf-bingsu-adetailer",
     "license": "Open-Source",
-    "contentHash": "7ae168df75d1cff303f7b28fedcf5031cb7e25f7def59fdfa19fa0b7443641a5",
-    "lastHarvestedAt": "2026-12-06T01:40:34.397Z",
+    "contentHash": "49c25e51c31d0ee06125da5cbf6414f3dae90cfe4b51bc23fff147504baf3ed1",
+    "lastHarvestedAt": "2026-12-11T06:52:38.769Z",
     "learningId": "learn-huggingface-bingsu-adetailer"
   },
   "hf-lilylilith-qi_2.1_anyangle": {
@@ -2123,10 +2123,10 @@
     "repository": "microsoft/agent-governance-toolkit",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "sourceVersion": "c80f7654",
+    "sourceVersion": "1656992c",
     "license": "MIT",
-    "contentHash": "db5d4683e49e6c66dddca20ee1c25fc446b23b9ae6ac5cf9dd5b4bcd41092589",
-    "lastHarvestedAt": "2026-12-10T07:12:48.463Z",
+    "contentHash": "e5ac5a4ed538e0ff0d94e934f79d3591ec1f4bd866ae2881822a07e3dd293879",
+    "lastHarvestedAt": "2026-12-11T06:52:49.814Z",
     "learningId": "learn-github-microsoft-agent-governance-toolkit"
   },
   "synalinks-synalinks-skills": {
