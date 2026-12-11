@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T20:38:15.421Z",
+  "last_updated": "2026-12-11T20:51:13.309Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -213599,7 +213599,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf",
-      "content_hash": "3617245033429abc18e50f423b70df5115c7d8b7491c61a2423aeef912c514cb",
+      "content_hash": "3ab250aa4bf79cf891e235de18ca085d40d1a9115f1505e2ae5e9af2babeeeed",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md",
       "promoted_rules": [
@@ -213619,7 +213619,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T05:26:50.022Z",
+      "verified_at": "2026-12-11T20:50:56.854Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213636,9 +213636,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf",
-      "content_hash": "591c1642f3479d31f9255018f64124bfd9fe60e73b6e871c1dbb9abd2d9a659f",
+      "content_hash": "66d7cdb741dd6aaa4b9499e9578c897a6c23051f39a3288a4ef9e9ebea7a002b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T05:26:50.848Z"
+      "persisted_at": "2026-12-11T20:50:57.746Z"
     },
     "learn-github-nervjs-taro": {
       "learning_id": "learn-github-nervjs-taro",
@@ -214532,9 +214532,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "9943284dd978614973f22cd5c26bf24fbca34441b16dc89cd7874cd080cc70af",
+      "content_hash": "c0b5cda3326caa2d41673314745e852e344323b6f26bc23019a764f4d7ae4301",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T05:27:12.995Z"
+      "persisted_at": "2026-12-11T20:51:09.291Z"
     },
     "candidate_directive-taro-components-advanced-avoid-updating-state-while-virtualwaterfall-virtualli": {
       "item_id": "candidate_directive-taro-components-advanced-avoid-updating-state-while-virtualwaterfall-virtualli",
@@ -221703,9 +221703,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e384f4c6c61ac386e490e8259170763906ad4f395ac6fed50d5975d5d35e39d",
+      "content_hash": "882acb2a93b4c019283bcc51ec371dce5f4f25f8ca01eae98469021dad02ce17",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T12:21:37.440Z"
+      "persisted_at": "2026-12-11T20:51:12.923Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221715,9 +221715,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9bf31faf441f746896c723dabb4a76eb08da0005a112b37e4baca47c232123d",
+      "content_hash": "f603adc59fd797ef3b6d2c8a84d03ec02e79b3cdec4c4729c3a65779f2367ef3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T12:21:37.732Z"
+      "persisted_at": "2026-12-11T20:51:13.309Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -234643,9 +234643,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb6e5fca20a2eb1b24c2b9c4ce769dc63c6ecd1921f5b7fc0fa5c4314281c868",
+      "content_hash": "229952e1ee8be6d39e14b6607104daae265b4b3050fca83ef550a5afea60a60e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T19:19:02.049Z"
+      "persisted_at": "2026-12-11T20:51:11.033Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234655,9 +234655,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e90a7b9ca0726abbeff6aa7d3ad08f157287871b54a6adcecafe72d2e819145",
+      "content_hash": "b8b5a09bd04bca88f2346e1b077f50736aac8e314810e64e5765cda47c874fc7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T19:19:02.279Z"
+      "persisted_at": "2026-12-11T20:51:11.389Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -453028,13 +453028,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DC4E-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NU75-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "780d16e60b041f9f3fffacc50cef6641e7d549267e2928db2f60961182605a8f",
+      "content_hash": "51ada6340a304a830a15e636e59ad91b716b30500df1dbdb06abc57baf29fb39",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T19:19:01.790Z"
+      "persisted_at": "2026-12-11T20:51:10.625Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -474613,13 +474613,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GJH3-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NVOD-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "247023f910002d6dc2b5685697e90ce9fd58b2d0457a36c9368ec26bc42f9a35",
+      "content_hash": "a2117e53f0797946a8fc6f2a4d4eb1fd94124b14e6ebaf7dce4f274076ae7ae6",
       "domain_letter": "I",
-      "persisted_at": "2026-12-11T12:21:37.047Z"
+      "persisted_at": "2026-12-11T20:51:12.541Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",

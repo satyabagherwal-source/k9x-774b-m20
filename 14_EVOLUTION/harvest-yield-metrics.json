@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T20:38:06.410Z",
-  "total_cycles_completed": 17160,
-  "total_learnings_persisted": 17160,
+  "last_updated": "2026-12-11T20:50:57.286Z",
+  "total_cycles_completed": 17161,
+  "total_learnings_persisted": 17161,
   "total_rules_promoted": 14673,
   "history": [
-    {
-      "timestamp": "2026-12-11T06:07:06.501Z",
-      "repository": "google/vit-base-patch16-224",
-      "learningId": "learn-huggingface-google-vit-base-patch16-224",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T06:07:07.960Z",
       "repository": "zeronsh/zeron",
@@ -1403,6 +1396,13 @@
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T20:50:57.286Z",
+      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
