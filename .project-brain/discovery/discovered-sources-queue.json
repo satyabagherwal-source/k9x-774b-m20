@@ -2,18 +2,18 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T15:03:36.723Z",
+  "updated_at": "2026-12-11T15:15:03.064Z",
   "stats": {
-    "total_discovered": 17040,
-    "approved_pending_harvest": 16194,
+    "total_discovered": 17044,
+    "approved_pending_harvest": 16198,
     "harvested_count": 0,
     "rejected_count": 846,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16168,
+      "COMMUNITY_AND_EXPERT": 16171,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 8,
-      "SECURITY_ADVISORIES": 122,
+      "SECURITY_ADVISORIES": 123,
       "LEGAL_AND_REGULATORY": 3,
       "RESEARCH_AND_ACADEMIA": 17
     }
@@ -368988,6 +368988,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-BB47CA3CF840": {
+      "id": "SRC-BB47CA3CF840",
+      "url": "https://claude.ai/code/session_01UYfmmKfXUumZNd5BVSkkWz",
+      "title": "https://claude.ai/code/session_01UYfmmKfXUumZNd5BVSkkWz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T15:15:01.592Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
+      }
+    },
+    "SRC-C776566398D7": {
+      "id": "SRC-C776566398D7",
+      "url": "https://github.com/clockworklabs/SpacetimeDB/actions/runs/48658367965/job/149594861336?pr=6837",
+      "title": "https://github.com/clockworklabs/SpacetimeDB/actions/runs/48658367965/job/149594861336?pr=6837",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T15:15:02.770Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
+        "fileName": "clockworklabs-spacetimedb-learnings.md"
+      }
+    },
+    "SRC-7CAC93ADFB38": {
+      "id": "SRC-7CAC93ADFB38",
+      "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+      "title": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T15:15:02.916Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
+        "fileName": "clockworklabs-spacetimedb-learnings.md"
+      }
+    },
+    "SRC-05B8F932CEF1": {
+      "id": "SRC-05B8F932CEF1",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128145",
+      "title": "Vulnerability Advisory CVE-2026-128145",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T15:15:03.064Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
+        "fileName": "clockworklabs-spacetimedb-learnings.md"
       }
     }
   }

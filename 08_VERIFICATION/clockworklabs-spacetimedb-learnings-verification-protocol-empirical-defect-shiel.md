@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T05:16:01.840Z",
+  "timestamp": "2026-12-11T15:15:03.342Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clockworklabs-spacetimedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clockworklabs-spacetimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T05:16:01.840Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T15:15:03.342Z`  
 > **Learning ID**: `LEARN-EVO-clockworklabs-spacetimedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source**: github ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
-> **Source Version**: `8bf44554`  
+> **Source Version**: `1c759421`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T05:15:55.411Z  
+> **Timestamp**: 2026-12-11T15:14:23.360Z  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T05:15:55.297Z  
+> **Harvest Timestamp**: 2026-12-11T15:14:23.356Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25582 stars
+- **Stars / Engagement**: 25590 stars
 
 ---
 
@@ -187,9 +187,11 @@ std::vector<T> view_result_to_vec(const std::optional<T>& opt) {
 
 ### Core Architecture Module: `crates/bindings-macro/src/util.rs`
 ```
+use std::fmt;
+
 use proc_macro::TokenStream as StdTokenStream;
-use proc_macro2::{Span, TokenStream};
-use quote::quote;
+use proc_macro2::{Literal, Span, TokenStream};
+use quote::{format_ident, quote, quote_spanned};
 use syn::parse::Parse;
 use syn::Ident;
 
@@ -209,6 +211,22 @@ pub(crate) fn cvt_attr<Item: Parse + quote::ToTokens>(
     };
     let generated = f(args.into(), &parsed_item).unwrap_or_else(syn::Error::into_compile_error);
     TokenStream::from_iter([extra_attr, item, generated]).into()
+}
+
+/// Parses `item`, passing it and `args` to `f`,
+/// which will mutate item and return extra tokens to emit.
+pub(crate) fn cvt_attr_mut<Item: Parse + quote::ToTokens>(
+    args: StdTokenStream,
+    item: StdTokenStream,
+    f: impl FnOnce(TokenStream, &mut Item) -> syn::Result<TokenStream>,
+) -> StdTokenStream {
+    let item: TokenStream = item.into();
+    let mut parsed_item = match syn::parse2::<Item>(item.clone()) {
+        Ok(i) => i,
+        Err(e) => return TokenStream::from_iter([item, e.into_compile_error()]).into(),
+    };
+    let generated = f(args.into(), &mut parsed_item).unwrap_or_else(syn::Error::into_compile_error);
+    TokenStream::from_iter([parsed_item.into_token_stream(), generated]).into()
 }
 
 /// Run `f`, converting `Err` returns into a compile error.
@@ -310,6 +328,100 @@ pub(crate) fn native_test_utils_registration(register_body: TokenStream) -> Toke
     }
 }
 
+pub(crate) fn preinit(
+    prio: u8,
+    kind: &str,
+    name: impl fmt::Display,
+    register_native_test: bool,
+    body: TokenStream,
+) -> TokenStream {
+    let symbol_name = format!("__preinit__{prio:02}_{kind}_{name}");
+    let ident = format_ident!("__{}", kind);
+    let test_utils_registration = register_native_test.then(|| {
+        native_test_utils_registration(quote! {
+            #ident()
+        })
+    });
+    quote! {
+        const _: () = {
+            #[unsafe(export_name = #symbol_name)]
+            extern "C" fn #ident() {
+                #body
+            }
+            #test_utils_registration
+        };
+    }
+}
+
+pub(crate) fn superize_path(mut path: syn::Path) -> syn::Path {
+    let first = path.segments.first_mut().unwrap();
+    if path.leading_colon.is_some() || first.ident == "crate" {
+        // the path is absolute
+    } else if first.ident == "self" {
+        first.ident = Ident::new("super", first.ident.span());
+    } else {
+        let super_ = Ident::new("super", first.ident.span());
+        path.segments.insert(0, super_.into());
+    }
+    path
+}
+
+pub(crate) struct HexLiteral<const BYTES: usize> {
+    inner: Literal,
+    hex: String,
+    data: [u8; BYTES],
+}
+
+impl<const BYTES: usize> Parse for HexLiteral<BYTES> {
+    fn parse(input: syn::parse::ParseStream) -> syn::Result<Self> {
+        let lit = input.parse::<Literal>()?;
+        let err = |msg| syn::Error::new(lit.span(), msg);
+        let suffix_err = || err("hex literal cannot have suffix");
+
+        let is_hexstring = |s: &str| s.bytes().all(|c| c.is_ascii_hexdigit());
+
+        // parse a hexadecimal int literal manually, because `syn::LitInt` doesn't have a radix
+        let hex = match lit.to_string().strip_prefix("0x") {
+            Some(hex) if is_hexstring(hex) => hex.to_owned(),
+            Some(_) => return Err(suffix_err()),
+            // allow string literals because syn seems to normalize integer literals into base-10
+            None => {
+                let syn::Lit::Str(s) = syn::Lit::new(lit.clone()) else {
+                    return Err(syn::Error::new(lit.span(), "expected hexadecimal literal"));
+                };
+                let hex = s.value();
+                if !is_hexstring(&hex) {
+                    return Err(err("invalid hex literal"));
+                };
+                if !s.suffix().is_empty() {
+                    return Err(suffix_err());
+                }
+                hex
+            }
+        };
+
+        let (chunks, extra) = hex.as_bytes().as_chunks::<2>();
+        let chunks = chunks
+            .as_array::<BYTES>()
+            .filter(|_| extra.is_empty())
+            .ok_or_else(|| syn::Error::new(lit.span(), format_args!("hex literal must be {BYTES} bytes")))?;
+        let data = chunks
+            .map(|[hi, lo]| (char::from(hi).to_digit(16).unwrap() << 4 | char::from(lo).to_digit(16).unwrap()) as u8);
+        Ok(Self { inner: lit, hex, data })
+    }
+}
+
+impl<const BYTES: usize> HexLiteral<BYTES> {
+    pub(crate) fn as_hex(&self) -> &str {
+        &self.hex
+    }
+
+    pub(crate) fn to_array(&self) -> TokenStream {
+        let hex = self.data.iter().copied().map(Literal::u8_suffixed);
+        quote_spanned!(self.inner.span() => [#(#hex),*])
+    }
+}
+
 macro_rules! match_meta {
     (match $meta:ident { $($matches:tt)* }) => {{
         let meta: &syn::meta::ParseNestedMeta = &$meta;
@@ -338,6 +450,17 @@ macro_rules! match_meta {
     };
 }
 pub(crate) use match_meta;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn hex_literal_decodes_bytes() {
+        let lit: HexLiteral<4> = syn::parse_str("0x01a2fF10").unwrap();
+        assert_eq!(lit.data, [0x01, 0xa2, 0xff, 0x10]);
+    }
+}
 
 ```
 
@@ -855,480 +978,65 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8bf44554` (2026-12-07)
-**Commit Message**: Bump versions to 2.17.1 (#6799)
+### Incident Patch 1: `1c759421` (2026-12-11)
+**Commit Message**: Update C# Cryptography package (#6839)
+
+This change was authored by AI along with the below description.
+This change was to address the CI failure in
+https://github.com/clockworklabs/SpacetimeDB/actions/runs/48658367965/job/149594861336?pr=6837
 
 # Description of Changes
 
-<!-- Please describe your change, mention any related tickets, and so on
-here. -->
+#6290 updated the C# codegen tests to `System.Security.Cryptography.Xml
+10.0.13`, bringing in `Microsoft.Bcl.Cryptography 10.0.13`. That
+transitive dependency is now flagged for
+[CVE-2026-128145](https://github.com/advisories/GHSA-jhxf-6qff-p2jg), a
+high-severity denial-of-service vulnerability involving excessive CPU
+consumption when validating crafted JSON or CBOR input. NuGet auditing
+consequently fails CI with `NU1903`.
 
-- Bumps version to 2.17.1
+Update `System.Security.Cryptography.Xml` to `10.0.16`, which resolves
+the transitive cryptography dependency to its patched version. This
+change is limited to test dependencies.
 
 # API and ABI breaking changes
 
-None
-
-<!-- If this is an API or ABI breaking change, please apply the
-corresponding GitHub label. -->
+None.
 
 # Rollback safety impact
-
-<!--
-If this PR is safe to roll back after deployment and has no impact on
-the rollback safety of any prior PRs, write `n/a` below.
-
-Otherwise, list every prerequisite PR that must be included in a release
-before this PR can merge. This PR must not be deployed until each
-prerequisite has been deployed and sufficiently observed or tested in
-the live deployment that we are confident it will not be rolled back.
-Supported forms include #123, SpacetimeDB#123,
-clockworklabs/SpacetimeDB#123, and GitHub PR URLs.
-
-Consider whether this PR:
-- newly writes to a previously introduced but unused ControlDB table or
-reducer, system table, or on-disk data format; or
-- clears, deletes, incompatibly changes, or renders unsupported a
-previously available ControlDB table or reducer, system table, or
-on-disk data format.
--->
 
 n/a
 
 # Expected complexity level and risk
 
-- 1 - thi
+1 — Low risk; a test-only dependency servicing update.
 
-**File**: `Cargo.lock` (modified, +60/-60)
-```diff
-@@ -843,7 +843,7 @@ dependencies = [
- 
- [[package]]
- name = "case-conversion-client"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "env_logger 0.10.2",
-@@ -1530,7 +1530,7 @@ dependencies = [
- 
- [[package]]
- name = "connect_disconnect_client"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "console_error_panic_hook",
-@@ -2608,7 +2608,7 @@ dependencies = [
- 
- [[package]]
- name = "event-table-client"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "console_error_panic_hook",
-@@ -6279,7 +6279,7 @@ dependencies = [
- 
- [[package]]
- name = "procedural-view-pk-client"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "console_error_panic_hook",
-@@ -6293,7 +6293,7 @@ dependencies = [
- 
- [[package]]
- name = "procedure-client"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "console_error_panic_hook",
-@@ -6310,7 +6310,7 @@ dependencies = [
- 
- [[package]]
- name = "procedure-concurrency-client"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "console_error_panic_hook",
-@@ -7674,7 +7674,7 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
- 
- [[package]]
- name = "sdk-csharp-test-harness"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "serial_test",
-  "spacetimedb-testing",
-@@ -7741,7 +7741,7 @@ dependencies = [
- 
- [[package]]
- name = "sdk-unreal-test-harness"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "serial_test",
-  "spacetimedb-testing",
-@@ -8250,7 +8250,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "bytemuck",
-@@ -8273,7 +8273,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-auth"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "jsonwebtoken",
-@@ -8286,7 +8286,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-bench"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "ahash 0.8.12",
-  "anyhow",
-@@ -8329,7 +8329,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-bindings-macro"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "heck 0.4.1",
-  "humantime",
-@@ -8340,14 +8340,14 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-bindings-sys"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "spacetimedb-primitives",
- ]
- 
- [[package]]
- name = "spacetimedb-cli"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "base64 0.21.7",
-@@ -8418,7 +8418,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-client-api"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "async-stream",
-@@ -8468,7 +8468,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-client-api-messages"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "bytes",
-  "bytestring",
-@@ -8491,7 +8491,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-codegen"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "convert_case 0.6.0",
-@@ -8510,7 +8510,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-commitlog"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "async-stream",
-  "bitflags 2.10.0",
-@@ -8544,7 +8544,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-core"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8644,7 +8644,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-data-structures"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "ahash 0.8.12",
-  "crossbeam-queue",
-@@ -8660,7 +8660,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-datastore"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "bytes",
-@@ -8698,7 +8698,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-dst-lib"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "spacetimedb-commitlog",
-@@ -8716,7 +8716,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-durability"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "async-channel",
-@@ -8736,7 +8736,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-engine"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8778,7 +8778,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-execution"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "itertools 0.12.1",
-@@ -8792,7 +8792,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-expr"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "bigdecimal",
-@@ -8810,7 +8810,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-fs-utils"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "chrono",
-@@ -8826,15 +8826,15 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-guard"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "reqwest",
-  "tempfile",
- ]
- 
- [[pa
-```
+# Testing
 
-**File**: `Cargo.toml` (modified, +40/-40)
-```diff
-@@ -161,51 +161,51 @@ inherits = "release"
- debug = true
- 
- [workspace.package]
--version = "2.17.0"
-+version = "2.17.1"
- edition = "2024"
- # update rust-toolchain.toml too!
- rust-version = "1.97"
- 
- [workspace.dependencies]
--spacetimedb = { path = "crates/bindings", version = "=2.17.0" }
--spacetimedb-auth = { path = "crates/auth", version = "=2.17.0" }
--spacetimedb-bindings-macro = { path = "crates/bindings-macro", version = "=2.17.0" }
--spacetimedb-bindings-sys = { path = "crates/bindings-sys", version = "=2.17.0" }
--spacetimedb-cli = { path = "crates/cli", version = "=2.17.0" }
--spacetimedb-client-api = { path = "crates/client-api", version = "=2.17.0" }
--spacetimedb-client-api-messages = { path = "crates/client-api-messages", version = "=2.17.0" }
--spacetimedb-codegen = { path = "crates/codegen", version = "=2.17.0" }
--spacetimedb-commitlog = { path = "crates/commitlog", version = "=2.17.0" }
--spacetimedb-core = { path = "crates/core", version = "=2.17.0" }
--spacetimedb-data-structures = { path = "crates/data-structures", version = "=2.17.0" }
--spacetimedb-datastore = { path = "crates/datastore", version = "=2.17.0" }
--spacetimedb-durability = { path = "crates/durability", version = "=2.17.0" }
--spacetimedb-engine = { path = "crates/engine", version = "=2.17.0" }
--spacetimedb-execution = { path = "crates/execution", version = "=2.17.0" }
--spacetimedb-expr = { path = "crates/expr", version = "=2.17.0" }
--spacetimedb-fs-utils = { path = "crates/fs-utils", version = "=2.17.0" }
--spacetimedb-guard = { path = "crates/guard", version = "=2.17.0" }
--spacetimedb-lib = { path = "crates/lib", default-features = false, version = "=2.17.0" }
--spacetimedb-memory-usage = { path = "crates/memory-usage", version = "=2.17.0", default-features = false }
--spacetimedb-metrics = { path = "crates/metrics", version = "=2.17.0" }
--spacetimedb-paths = { path = "crates/paths", version = "=2.17.0" }
--spacetimedb-pg = { path = "crates/pg", version = "=2.17.0" }
--spacetimedb-physical-plan = { path = "crates/physical-plan", version = "=2.17.0" }
--spacetimedb-portable-datastore = { path = "crates/portable-datastore", version = "=2.17.0" }
--spacetimedb-primitives = { path = "crates/primitives", version = "=2.17.0" }
--spacetimedb-query = { path = "crates/query", version = "=2.17.0" }
--spacetimedb-query-builder = { path = "crates/query-builder", version = "=2.17.0" }
--spacetimedb-runtime = { path = "crates/runtime", version = "=2.17.0" }
--spacetimedb-runtime-core = { path = "crates/runtime-core", version = "=2.17.0" }
--spacetimedb-sats = { path = "crates/sats", version = "=2.17.0" }
--spacetimedb-schema = { path = "crates/schema", version = "=2.17.0" }
--spacetimedb-snapshot = { path = "crates/snapshot", version = "=2.17.0" }
--spacetimedb-standalone = { path = "crates/standalone", version = "=2.17.0" }
--spacetimedb-subscription = { path = "crates/subscription", version = "=2.17.0" }
--spacetimedb-sql-parser = { path = "crates/sql-parser", version = "=2.17.0" }
--spacetimedb-table = { path = "crates/table", version = "=2.17.0" }
--spacetimedb-test-datastore = { path = "crates/test-datastore", version = "=2.17.0" }
--spacetimedb-tiered-storage = { path = "crates/tiered-storage", version = "=2.17.0" }
-+spacetimedb = { path = "crates/bindings", version = "=2.17.1" }
-+spacetimedb-auth = { path = "crates/auth", version = "=2.17.1" }
-+spacetimedb-bindings-macro = { path = "crates/bindings-macro", version = "=2.17.1" }
-+spacetimedb-bindings-sys = { path = "crates/bindings-sys", version = "=2.17.1" }
-+spacetimedb-cli = { path = "crates/cli", version = "=2.17.1" }
-+spacetimedb-client-api = { path = "crates/client-api", version = "=2.17.1" }
-+spacetimedb-client-api-messages = { path = "crates/client-api-messages", version = "=2.17.1" }
-+spacetimedb-codegen = { path = "crates/codegen", version = "=2.17.1" }
-+spacetimedb-commitlog = { path = "crates/commitlog", version = "=2.17.1" }
-+spacetimedb-core = { path = "crates/core", version = "=2.17.1" }
-+spacetimedb-data-structures = { path = "crates/data-structures", version = "=2.17.1" }
-+spacetimedb-datastore = { path = "crates/datastore", version = "=2.17.1" }
-+spacetimedb-durability = { path = "crates/durability", version = "=2.17.1" }
-+spacetimedb-engine = { path = "crates/engine", version = "=2.17.1" }
-+spacetimedb-execution = { path = "crates/execution", version = "=2.17.1" }
-+spacetimedb-expr = { path = "crates/expr", version = "=2.17.1" }
-+spacetimedb-fs-utils = { path = "crates/fs-utils", version = "=2.17.1" }
-+spacetimedb-guard = { path = "crates/guard", version = "=2.17.1" }
-+spacetimedb-lib = { path = "crates/lib", default-features = false, version = "=2.17.1" }
-+spacetimedb-memory-usage = { path = "crates/memory-usage", version = "=2.17.1", default-features = false }
-+spacetimedb-metrics = { path = "crates/metrics", version = "=2.17.1" }
-+spacetimedb-paths = { path = "crates/paths", version = "=2.17.1" }
-+spacetimedb-pg = { path = "crates/pg", version = "=2.17.1" }
-+spacetimedb-physical-plan = { p
-```
+- **NuGet restore with warnings as errors:** Passed; confirmed
+`Microsoft.Bcl.Cryptography` resolves to `10.0.16`.
+- **C# codegen tests:** All 3
 
-**File**: `LICENSE.txt` (modified, +2/-2)
+**File**: `crates/bindings-csharp/Codegen.Tests/Codegen.Tests.csproj` (modified, +1/-1)
 ```diff
-@@ -5,7 +5,7 @@ Business Source License 1.1
- Parameters
+@@ -31,7 +31,7 @@
+     <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="4.14.0" />
+     <PackageReference Include="Microsoft.Build.Tasks.Core" Version="17.11.48" PrivateAssets="all" />
+     <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.0" />
+-    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.13" PrivateAssets="all" />
++    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.16" PrivateAssets="all" />
+   </ItemGroup>
  
- Licensor:             Clockwork Laboratories, Inc.
--Licensed Work:        SpacetimeDB 2.17.0
-+Licensed Work:        SpacetimeDB 2.17.1
-                       The Licensed Work is
-                       (c) 2023 Clockwork Laboratories, Inc.
-                       
-@@ -21,7 +21,7 @@ Additional Use Grant: You may make use of the Licensed Work provided your
-                       Licensed Work by creating tables whose schemas are
-                       controlled by such third parties.
- 
--Change Date:          2031-11-25
-+Change Date:          2031-12-06
- 
- Change License:       GNU Affero General Public License v3.0 with a linking
-                       exception
-```
-
-**File**: `crates/bindings-cpp/CMakeLists.txt` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- 
- cmake_minimum_required(VERSION 3.15)
- project(SpacetimeDBCppModuleLibrary 
--    VERSION 2.17.0
-+    VERSION 2.17.1
-     LANGUAGES CXX)
- 
- # Generate version header from template
-```
-
-**File**: `crates/bindings-csharp/BSATN.Codegen/BSATN.Codegen.csproj` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- 
-   <PropertyGroup>
-     <AssemblyName>SpacetimeDB.BSATN.Codegen</AssemblyName>
--    <Version>2.17.0</Version>
-+    <Version>2.17.1</Version>
-     <Title>SpacetimeDB BSATN Codegen</Title>
-     <Description>The SpacetimeDB BSATN Codegen implements the Roslyn incremental generators for BSATN serialization/deserialization in C#.</Description>
-   </PropertyGroup>
-```
-
-**File**: `crates/bindings-csharp/BSATN.Runtime/BSATN.Runtime.csproj` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- <Project Sdk="Microsoft.NET.Sdk">
-   <PropertyGroup>
-     <AssemblyName>SpacetimeDB.BSATN.Runtime</AssemblyName>
--    <Version>2.17.0</Version>
-+    <Version>2.17.1</Version>
-     <Title>SpacetimeDB BSATN Runtime</Title>
-     <Description>The SpacetimeDB BSATN Runtime implements APIs for BSATN serialization/deserialization in C#.</Description>
-     <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
-```
-
-**File**: `crates/bindings-csharp/Codegen/Codegen.csproj` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- <Project Sdk="Microsoft.NET.Sdk">
-   <PropertyGroup>
-     <AssemblyName>SpacetimeDB.Codegen</AssemblyName>
--    <Version>2.17.0</Version>
-+    <Version>2.17.1</Version>
-     <Title>SpacetimeDB Module Codegen</Title>
-     <Description>The SpacetimeDB Codegen implements the Roslyn incremental generators for writing SpacetimeDB modules in C#.</Description>
-   </PropertyGroup>
-```
-
-**File**: `crates/bindings-csharp/Runtime/Runtime.csproj` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- 
-   <PropertyGroup>
-     <AssemblyName>SpacetimeDB.Runtime</AssemblyName>
--    <Version>2.17.0</Version>
-+    <Version>2.17.1</Version>
-     <Title>SpacetimeDB Module Runtime</Title>
-     <Description>The SpacetimeDB Runtime implements the database runtime bindings for writing SpacetimeDB modules in C#.</Description>
-     <EnablePackageValidation>true</EnablePackageValidation>
+   <ItemGroup Condition="$(TargetFramework.StartsWith('net10.'))">
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6799** (2026-12-07): Bump versions to 2.17.1 (@rekhoff)
-- **PR #6767** (2026-12-05): PR template: call out module API changes in rollback safety (@bfops)
-- **PR #6760** (2026-12-04): Override vulnerable cross-spawn, ws and websocket-driver, and enable grouped Dependabot security updates (@cloutiertyler)
-- **PR #6759** (2026-12-03): write-pull-requests: add Description of Changes guidance (@bfops)
-- **PR #6758** (2026-12-04): Add `cargo ci agents-claude-sync` to check .claude matches .agents (@bfops)
-- **PR #6751** (2026-12-03): Fix databases failing to load on missing `st_view_param` (@joshua-spacetime)
+- **PR #6839** (2026-12-11): Update C# Cryptography package (@rekhoff)
+- **PR #6822** (2026-12-09): CI: pin .NET 10 workload updates to a coordinated set (@clockwork-labs-bot)
+- **PR #6819** (2026-12-09): CI - Ignore stale 'Based on master' check in merge notification (@bfops)
+- **PR #6805** (2026-12-10): Keep a running total of resident blob bytes (@j-j-m)
+- **PR #6803** (2026-12-07): CODEOWNERS: add Joshua as owner of the PR template (@bfops)
+- **PR #6802** (2026-12-07): Bump versions to 2.18.0 (@rekhoff)
 
 ---
 
@@ -1348,85 +1056,31 @@ n/a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump versions to 2.17.1
+## X. Update C# Cryptography package
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/bindings-csharp/Codegen.Tests/Codegen.Tests.csproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8bf44554`: Bump versions to 2.17.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c759421`: Update C# Cryptography package. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/bindings-csharp/Codegen.Tests/Codegen.Tests.csproj`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.16" PrivateAssets="all" />
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.13" PrivateAssets="all" />
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8bf44554` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c759421` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

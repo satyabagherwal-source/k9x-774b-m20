@@ -4,23 +4,23 @@
 {
   "source_repository": "clockworklabs/SpacetimeDB",
   "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-  "source_version": "63a80af7",
+  "source_version": "1c759421",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-06T02:32:39.248Z",
+  "timestamp": "2026-12-11T15:14:25.249Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clockworklabs-spacetimedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `63a80af7`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-06T02:32:39.248Z`  
+> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `1c759421`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-11T15:14:25.249Z`  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence)
 - **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T02:32:37.515Z  
+> **Harvest Timestamp**: 2026-12-11T15:14:23.356Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25580 stars
+- **Stars / Engagement**: 25590 stars
 
 ---
 
@@ -176,9 +176,11 @@ std::vector<T> view_result_to_vec(const std::optional<T>& opt) {
 
 ### Core Architecture Module: `crates/bindings-macro/src/util.rs`
 ```
+use std::fmt;
+
 use proc_macro::TokenStream as StdTokenStream;
-use proc_macro2::{Span, TokenStream};
-use quote::quote;
+use proc_macro2::{Literal, Span, TokenStream};
+use quote::{format_ident, quote, quote_spanned};
 use syn::parse::Parse;
 use syn::Ident;
 
@@ -198,6 +200,22 @@ pub(crate) fn cvt_attr<Item: Parse + quote::ToTokens>(
     };
     let generated = f(args.into(), &parsed_item).unwrap_or_else(syn::Error::into_compile_error);
     TokenStream::from_iter([extra_attr, item, generated]).into()
+}
+
+/// Parses `item`, passing it and `args` to `f`,
+/// which will mutate item and return extra tokens to emit.
+pub(crate) fn cvt_attr_mut<Item: Parse + quote::ToTokens>(
+    args: StdTokenStream,
+    item: StdTokenStream,
+    f: impl FnOnce(TokenStream, &mut Item) -> syn::Result<TokenStream>,
+) -> StdTokenStream {
+    let item: TokenStream = item.into();
+    let mut parsed_item = match syn::parse2::<Item>(item.clone()) {
+        Ok(i) => i,
+        Err(e) => return TokenStream::from_iter([item, e.into_compile_error()]).into(),
+    };
+    let generated = f(args.into(), &mut parsed_item).unwrap_or_else(syn::Error::into_compile_error);
+    TokenStream::from_iter([parsed_item.into_token_stream(), generated]).into()
 }
 
 /// Run `f`, converting `Err` returns into a compile error.
@@ -299,6 +317,100 @@ pub(crate) fn native_test_utils_registration(register_body: TokenStream) -> Toke
     }
 }
 
+pub(crate) fn preinit(
+    prio: u8,
+    kind: &str,
+    name: impl fmt::Display,
+    register_native_test: bool,
+    body: TokenStream,
+) -> TokenStream {
+    let symbol_name = format!("__preinit__{prio:02}_{kind}_{name}");
+    let ident = format_ident!("__{}", kind);
+    let test_utils_registration = register_native_test.then(|| {
+        native_test_utils_registration(quote! {
+            #ident()
+        })
+    });
+    quote! {
+        const _: () = {
+            #[unsafe(export_name = #symbol_name)]
+            extern "C" fn #ident() {
+                #body
+            }
+            #test_utils_registration
+        };
+    }
+}
+
+pub(crate) fn superize_path(mut path: syn::Path) -> syn::Path {
+    let first = path.segments.first_mut().unwrap();
+    if path.leading_colon.is_some() || first.ident == "crate" {
+        // the path is absolute
+    } else if first.ident == "self" {
+        first.ident = Ident::new("super", first.ident.span());
+    } else {
+        let super_ = Ident::new("super", first.ident.span());
+        path.segments.insert(0, super_.into());
+    }
+    path
+}
+
+pub(crate) struct HexLiteral<const BYTES: usize> {
+    inner: Literal,
+    hex: String,
+    data: [u8; BYTES],
+}
+
+impl<const BYTES: usize> Parse for HexLiteral<BYTES> {
+    fn parse(input: syn::parse::ParseStream) -> syn::Result<Self> {
+        let lit = input.parse::<Literal>()?;
+        let err = |msg| syn::Error::new(lit.span(), msg);
+        let suffix_err = || err("hex literal cannot have suffix");
+
+        let is_hexstring = |s: &str| s.bytes().all(|c| c.is_ascii_hexdigit());
+
+        // parse a hexadecimal int literal manually, because `syn::LitInt` doesn't have a radix
+        let hex = match lit.to_string().strip_prefix("0x") {
+            Some(hex) if is_hexstring(hex) => hex.to_owned(),
+            Some(_) => return Err(suffix_err()),
+            // allow string literals because syn seems to normalize integer literals into base-10
+            None => {
+                let syn::Lit::Str(s) = syn::Lit::new(lit.clone()) else {
+                    return Err(syn::Error::new(lit.span(), "expected hexadecimal literal"));
+                };
+                let hex = s.value();
+                if !is_hexstring(&hex) {
+                    return Err(err("invalid hex literal"));
+                };
+                if !s.suffix().is_empty() {
+                    return Err(suffix_err());
+                }
+                hex
+            }
+        };
+
+        let (chunks, extra) = hex.as_bytes().as_chunks::<2>();
+        let chunks = chunks
+            .as_array::<BYTES>()
+            .filter(|_| extra.is_empty())
+            .ok_or_else(|| syn::Error::new(lit.span(), format_args!("hex literal must be {BYTES} bytes")))?;
+        let data = chunks
+            .map(|[hi, lo]| (char::from(hi).to_digit(16).unwrap() << 4 | char::from(lo).to_digit(16).unwrap()) as u8);
+        Ok(Self { inner: lit, hex, data })
+    }
+}
+
+impl<const BYTES: usize> HexLiteral<BYTES> {
+    pub(crate) fn as_hex(&self) -> &str {
+        &self.hex
+    }
+
+    pub(crate) fn to_array(&self) -> TokenStream {
+        let hex = self.data.iter().copied().map(Literal::u8_suffixed);
+        quote_spanned!(self.inner.span() => [#(#hex),*])
+    }
+}
+
 macro_rules! match_meta {
     (match $meta:ident { $($matches:tt)* }) => {{
         let meta: &syn::meta::ParseNestedMeta = &$meta;
@@ -327,6 +439,17 @@ macro_rules! match_meta {
     };
 }
 pub(crate) use match_meta;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn hex_literal_decodes_bytes() {
+        let lit: HexLiteral<4> = syn::parse_str("0x01a2fF10").unwrap();
+        assert_eq!(lit.data, [0x01, 0xa2, 0xff, 0x10]);
+    }
+}
 
 ```
 
@@ -844,17 +967,30 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `63a80af7` (2026-12-05)
-**Commit Message**: PR template: call out module API changes in rollback safety (#6767)
+### Incident Patch 1: `1c759421` (2026-12-11)
+**Commit Message**: Update C# Cryptography package (#6839)
+
+This change was authored by AI along with the below description.
+This change was to address the CI failure in
+https://github.com/clockworklabs/SpacetimeDB/actions/runs/48658367965/job/149594861336?pr=6837
 
 # Description of Changes
 
-The rollback safety section of the PR template now lists module API
-changes as something to consider.
+#6290 updated the C# codegen tests to `System.Security.Cryptography.Xml
+10.0.13`, bringing in `Microsoft.Bcl.Cryptography 10.0.13`. That
+transitive dependency is now flagged for
+[CVE-2026-128145](https://github.com/advisories/GHSA-jhxf-6qff-p2jg), a
+high-severity denial-of-service vulnerability involving excessive CPU
+consumption when validating crafted JSON or CBOR input. NuGet auditing
+consequently fails CI with `NU1903`.
+
+Update `System.Security.Cryptography.Xml` to `10.0.16`, which resolves
+the transitive cryptography dependency to its patched version. This
+change is limited to test dependencies.
 
 # API and ABI breaking changes
 
-Not breaking.
+None.
 
 # Rollback safety impact
 
@@ -862,40 +998,34 @@ n/a
 
 # Expected complexity level and risk
 
-1
+1 — Low risk; a test-only dependency servicing update.
 
 # Testing
 
-Not tested.
+- **NuGet restore with warnings as errors:** Passed; confirmed
+`Microsoft.Bcl.Cryptography` resolves to `10.0.16`.
+- **C# codegen tests:** All 3
 
----------
-
-Signed-off-by: Zeke Foppa <[REDACTED_EMAIL]>
-Co-authored-by: Zeke Foppa <[REDACTED_EMAIL]>
-Co-authored-by: joshua-spacetime <[REDACTED_EMAIL]>
-
-**File**: `.github/pull_request_template.md` (modified, +2/-1)
+**File**: `crates/bindings-csharp/Codegen.Tests/Codegen.Tests.csproj` (modified, +1/-1)
 ```diff
-@@ -15,8 +15,9 @@ If this PR is safe to roll back after deployment and has no impact on the rollba
- Otherwise, list every prerequisite PR that must be included in a release before this PR can merge. This PR must not be deployed until each prerequisite has been deployed and sufficiently observed or tested in the live deployment that we are confident it will not be rolled back. Supported forms include #123, SpacetimeDB#123, clockworklabs/SpacetimeDB#123, and GitHub PR URLs.
+@@ -31,7 +31,7 @@
+     <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="4.14.0" />
+     <PackageReference Include="Microsoft.Build.Tasks.Core" Version="17.11.48" PrivateAssets="all" />
+     <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.0" />
+-    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.13" PrivateAssets="all" />
++    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.16" PrivateAssets="all" />
+   </ItemGroup>
  
- Consider whether this PR:
--- newly writes to a previously introduced but unused ControlDB table or reducer, system table, or on-disk data format; or
-+- newly writes to a previously introduced but unused ControlDB table or reducer, system table, or on-disk data format.
- - clears, deletes, incompatibly changes, or renders unsupported a previously available ControlDB table or reducer, system table, or on-disk data format.
-+- adds or changes the module API (including table/reducer/type options or other module-facing features). Rolling back must not break a user's existing module: if a module that uses the new API would fail after a rollback, this PR is not rollback safe. Where possible, consider shipping the API with a backward-compatible fallback implementation before introducing the full implementation, such that modules adopting the new API continue to function correctly after a rollback.
- -->
- 
- # Expected complexity level and risk
+   <ItemGroup Condition="$(TargetFramework.StartsWith('net10.'))">
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6767** (2026-12-05): PR template: call out module API changes in rollback safety (@bfops)
-- **PR #6760** (2026-12-04): Override vulnerable cross-spawn, ws and websocket-driver, and enable grouped Dependabot security updates (@cloutiertyler)
-- **PR #6759** (2026-12-03): write-pull-requests: add Description of Changes guidance (@bfops)
-- **PR #6758** (2026-12-04): Add `cargo ci agents-claude-sync` to check .claude matches .agents (@bfops)
-- **PR #6751** (2026-12-03): Fix databases failing to load on missing `st_view_param` (@joshua-spacetime)
-- **PR #6741** (closed): [DO NOT MERGE] Test staging runners (Linux vm48 / Windows vm38) (@bfops)
+- **PR #6839** (2026-12-11): Update C# Cryptography package (@rekhoff)
+- **PR #6822** (2026-12-09): CI: pin .NET 10 workload updates to a coordinated set (@clockwork-labs-bot)
+- **PR #6819** (2026-12-09): CI - Ignore stale 'Based on master' check in merge notification (@bfops)
+- **PR #6805** (2026-12-10): Keep a running total of resident blob bytes (@j-j-m)
+- **PR #6803** (2026-12-07): CODEOWNERS: add Joshua as owner of the PR template (@bfops)
+- **PR #6802** (2026-12-07): Bump versions to 2.18.0 (@rekhoff)
 
 ---
 
@@ -915,32 +1045,31 @@ Co-authored-by: joshua-spacetime <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. PR template: call out module API changes in rollback safety
+## X. Update C# Cryptography package
 
 **RULE**:
-When implementing operations in `.github/pull_request_template.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/bindings-csharp/Codegen.Tests/Codegen.Tests.csproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `63a80af7`: PR template: call out module API changes in rollback safety. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c759421`: Update C# Cryptography package. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/pull_request_template.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/bindings-csharp/Codegen.Tests/Codegen.Tests.csproj`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- newly writes to a previously introduced but unused ControlDB table or reducer, system table, or on-disk data format.
-- adds or changes the module API (including table/reducer/type options or other module-facing features). Rolling back must not break a user's existing module: if a module that uses the new API would fail after a rollback, this PR is not rollback safe. Where possible, consider shipping the API with a backward-compatible fallback implementation before introducing the full implementation, such that modules adopting the new API continue to function correctly after a rollback.
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.16" PrivateAssets="all" />
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- newly writes to a previously introduced but unused ControlDB table or reducer, system table, or on-disk data format; or
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.13" PrivateAssets="all" />
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `63a80af7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c759421` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

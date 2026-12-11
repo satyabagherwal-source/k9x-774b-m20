@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T15:03:26.022Z",
+  "last_updated": "2026-12-11T15:14:24.940Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -350,14 +350,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xingchen-agi-teleocr",
-      "content_hash": "9fb022646b040beddce9291bad876b1dbb52e1f1d5c8778c13115784749897e6",
-      "verified_at": "2026-12-09T23:48:20.177Z",
+      "content_hash": "e4cdb66ba9b3bf872c4468410164b22f792bffb932fb652560390cd51f32c2d6",
+      "verified_at": "2026-12-11T15:14:07.836Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T23:48:20.177Z"
+      "last_updated": "2026-12-11T15:14:07.836Z"
     },
     "Qwen/Qwen-Image-2.1": {
       "repository": "Qwen/Qwen-Image-2.1",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "f550a37360c00c4dcd5a78bb626e990fed0d7de8231d04ae8d17215f80683ad0",
-      "verified_at": "2026-12-11T12:09:56.730Z",
+      "content_hash": "794cea35a7a79ffd379fa13eec42d80f8a99a340d1751b273e1d877ea9f6db52",
+      "verified_at": "2026-12-11T15:14:22.012Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T12:09:56.730Z"
+      "last_updated": "2026-12-11T15:14:22.012Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -10626,14 +10626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clockworklabs-spacetimedb",
-      "content_hash": "0d4d2aaccf5186793e0b6c7a002b19e8238b398be5de8c7bcde7c005df3e141d",
-      "verified_at": "2026-12-10T12:20:28.921Z",
+      "content_hash": "b7010e164fd86d484ec03848da96f6572dfd7779ba9755bbf1c3dfcff50bfe0f",
+      "verified_at": "2026-12-11T15:14:24.939Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T12:20:28.921Z"
+      "last_updated": "2026-12-11T15:14:24.939Z"
     },
     "apollographql/apollo-kotlin": {
       "repository": "apollographql/apollo-kotlin",

@@ -18090,3 +18090,7 @@
 | `CYCLE-20261211-89LV` | `2026-12-11T15:03:08.707Z` | `meta-llama/Llama-3.1-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | Yes (`ae2b62f9...`) |
 | `CYCLE-20261211-8F7E` | `2026-12-11T15:03:15.962Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13508` | Yes (`96070884...`) |
 | `CYCLE-20261211-8MYE` | `2026-12-11T15:03:26.006Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`732a1c0f...`) |
+| `CYCLE-20261211-ME6M` | `2026-12-11T15:14:07.822Z` | `XingChen-AGI/TeleOCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md` | Yes (`e4cdb66b...`) |
+| `CYCLE-20261211-MP4D` | `2026-12-11T15:14:21.997Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md` | Yes (`794cea35...`) |
+| `CYCLE-20261211-MRDO` | `2026-12-11T15:14:24.924Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13509` | Yes (`b7010e16...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T15:15:01.375Z` | `provablehq-snarkos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A9B96C4B` [Domain D] | Yes (`6d55c839...`) |

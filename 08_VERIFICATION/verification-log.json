@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-Y96R",
-    "timestamp": "2026-12-09T16:43:59.619Z",
-    "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-    "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
-    "contentHash": "ded28b944e50e53123240312be64b0f756fc9c5cfb3de8db2904796a4d453869",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-YH0Z",
-    "timestamp": "2026-12-09T16:44:09.779Z",
-    "repository": "temporalio/temporal",
-    "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "9c139d835f609b3ab11c7971f6f9e521ec1f93e3797a29859669638a377eae27",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-YKD9",
-    "timestamp": "2026-12-09T16:44:14.109Z",
-    "repository": "crate/crate",
-    "learningId": "learn-github-crate-crate",
-    "contentHash": "09bd5cfb561c0bb1e2b152b7cb74fa58a8d9f05674fd99150c1f6006e19a0489",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-CKLU",
     "timestamp": "2026-12-09T16:55:07.602Z",
     "repository": "MemTensor/MemT-1.0-Pro",
@@ -7490,6 +7445,51 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "732a1c0f7816d00207f90acae778d66ed654b1bf7a3db0dd65bf095eb34d9590",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-ME6M",
+    "timestamp": "2026-12-11T15:14:07.822Z",
+    "repository": "XingChen-AGI/TeleOCR",
+    "learningId": "learn-huggingface-xingchen-agi-teleocr",
+    "contentHash": "e4cdb66ba9b3bf872c4468410164b22f792bffb932fb652560390cd51f32c2d6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-MP4D",
+    "timestamp": "2026-12-11T15:14:21.997Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "794cea35a7a79ffd379fa13eec42d80f8a99a340d1751b273e1d877ea9f6db52",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-MRDO",
+    "timestamp": "2026-12-11T15:14:24.924Z",
+    "repository": "clockworklabs/SpacetimeDB",
+    "learningId": "learn-github-clockworklabs-spacetimedb",
+    "contentHash": "b7010e164fd86d484ec03848da96f6572dfd7779ba9755bbf1c3dfcff50bfe0f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

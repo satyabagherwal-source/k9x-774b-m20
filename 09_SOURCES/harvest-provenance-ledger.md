@@ -18123,3 +18123,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-11T15:03:08.712Z |
 | `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `d542d46a` | Multi-dimensional audit evidence | 2026-12-11T15:03:15.967Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `19f4ed87` | Multi-dimensional audit evidence | 2026-12-11T15:03:26.012Z |
+| `learn-huggingface-xingchen-agi-teleocr` | `https://huggingface.co/XingChen-AGI/TeleOCR` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-11T15:14:07.828Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `2cd0d7bd` | Multi-dimensional audit evidence | 2026-12-11T15:14:22.003Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `1c759421` | Multi-dimensional audit evidence | 2026-12-11T15:14:24.930Z |
+| `learn-dom-d-a9b96c4b` | `project://provablehq-snarkos` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md` | 2026-12-11T15:15:01.375Z |

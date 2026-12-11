@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-11T14:25:58.014Z",
+  "updated_at": "2026-12-11T15:15:01.371Z",
   "statistics": {
-    "total_nodes": 888,
+    "total_nodes": 889,
     "total_edges": 324,
     "domain_distribution": {
-      "D": 473,
+      "D": 474,
       "M": 1,
       "H": 206,
       "J": 27,
@@ -19806,6 +19806,28 @@
       ],
       "created_at": "2026-12-11T14:25:58.014Z",
       "updated_at": "2026-12-11T14:25:58.014Z"
+    },
+    "DOM-D-A9B96C4B": {
+      "id": "DOM-D-A9B96C4B",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): aleo-labs-protocol/snarkOS",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  \n> **Source**: github ([https://github.com/Provabl -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  \n> **Source**: github ([https://github.com/Provabl",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://provablehq-snarkos/provablehq-snarkos-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T15:14:29.446Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (provablehq-snarkos)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-11T15:15:01.371Z",
+      "updated_at": "2026-12-11T15:15:01.371Z"
     }
   },
   "edges": [

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T15:03:38.086Z",
+  "last_updated": "2026-12-11T15:15:04.427Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-11T11:09:30.223Z",
@@ -1183,7 +1183,7 @@
       "staged_for_review": 1
     },
     "clockworklabs-spacetimedb-learnings.md": {
-      "processed_at": "2026-12-07T05:16:01.385Z",
+      "processed_at": "2026-12-11T15:15:02.477Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1808,7 +1808,7 @@
       "staged_for_review": 0
     },
     "hf-xingchen-agi-teleocr-learnings.md": {
-      "processed_at": "2026-12-09T23:48:35.729Z",
+      "processed_at": "2026-12-11T15:14:28.778Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2058,9 +2058,9 @@
       "staged_for_review": 1
     },
     "provablehq-snarkos-learnings.md": {
-      "processed_at": "2026-12-10T09:20:46.598Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-11T15:15:01.376Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-prithivmlmods-gender-classifier-mini-learnings.md": {
       "processed_at": "2026-12-08T12:08:34.311Z",
@@ -4728,7 +4728,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9786,
-  "total_canonical_promoted": 880,
-  "total_staged_for_review": 7283
+  "total_dossiers_evaluated": 9789,
+  "total_canonical_promoted": 881,
+  "total_staged_for_review": 7284
 }

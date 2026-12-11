@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T15:03:37.503Z",
-  "total_records": 3841,
+  "last_updated": "2026-12-11T15:15:03.834Z",
+  "total_records": 3842,
   "domains": {
     "A": {
       "total": 38,
@@ -111,7 +111,7 @@
       ]
     },
     "D": {
-      "total": 1319,
+      "total": 1320,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1431,7 +1431,8 @@
         "DOM-D-C553D8BA",
         "domain_intelligence-research-knowledge-intelligence-zeronsh-zeron-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-zeronsh-zeron-learnings-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-core-invariants",
+        "DOM-D-A9B96C4B"
       ]
     },
     "E": {
@@ -9945,10 +9946,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "91f41ed853c831e07ddd0ec9d8f765fd5254c114e4d9d08c5fc3f062a0f7196e",
-      "created_at": "2026-12-11T12:09:57.419Z"
+      "content_hash": "99ea155536a0442f805aa41ac5f7cd3447fb9b7f74f6aa0375b53ba923db077e",
+      "created_at": "2026-12-11T15:14:22.341Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -11180,8 +11181,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "3ee4acd9f56614fce461b20c3d98c023f28c1a3a88d39c3776dc2b0ff5f98138",
-      "created_at": "2026-12-10T09:20:48.273Z"
+      "content_hash": "beaf01223be7d4314e740fa7742884a042352aaf4fb4abfe3c0b92d4ef6f8c42",
+      "created_at": "2026-12-11T15:15:02.122Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -11618,8 +11619,8 @@
       "title": "Architecture Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clockworklabs-spacetimedb-architecture-intelligence-clockworklabs-spacetimedb-co.md",
       "repository": "clockworklabs/SpacetimeDB",
-      "content_hash": "5312c215b9b9071dbe7e63a4e639a1d8dad60ab87f14d7b70dea3c9875a91324",
-      "created_at": "2026-12-06T02:32:39.521Z"
+      "content_hash": "3e82e4e4b14a64ee75df7f6b8ff13f871be305094ee4151514a703496d667592",
+      "created_at": "2026-12-11T15:14:25.550Z"
     },
     "domain_intelligence-architecture-intelligence-grpc-grpc-rust-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-grpc-grpc-rust-learnings-core-invariants",
@@ -31012,8 +31013,8 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/TeleOCR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-teleocr-research-knowledge-intelligence-xingchen-agi-teleocr-cor.md",
       "repository": "XingChen-AGI/TeleOCR",
-      "content_hash": "c038177ef20c7dabff58302bef1af9a50796e12ab95f0914d4c019b889759009",
-      "created_at": "2026-12-09T23:48:20.599Z"
+      "content_hash": "6380ee7bcde87ca30990d7568ad692a5c994fb9253d5812f4a7139d814084b8f",
+      "created_at": "2026-12-11T15:14:08.158Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariant",
@@ -31021,8 +31022,8 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-teleocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-teleocr-learnings-research-knowledge-intelligence-hf-xingchen-ag.md",
       "repository": "hf-xingchen-agi-teleocr-learnings",
-      "content_hash": "b1894437372094dd1b01491cd42102ac36e141307d0324c0656a3592a400fd23",
-      "created_at": "2026-12-09T23:48:36.210Z"
+      "content_hash": "ef02e6d2e0c5744bc9b5a3413b1ac0a631a5e4d12f2e212b76acce2a739e9047",
+      "created_at": "2026-12-11T15:14:29.153Z"
     },
     "domain_intelligence-design-intelligence-qwen-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-qwen-qwen-image-2-1-core-invariants",
@@ -35112,8 +35113,8 @@
       "title": "Architecture Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clockworklabs-spacetimedb-learnings-architecture-intelligence-clockworklabs-spac.md",
       "repository": "clockworklabs-spacetimedb-learnings",
-      "content_hash": "5bb7d0c487ef82a3941e86705c36caf1771e12d4a26ef8bf5cbca439f936f764",
-      "created_at": "2026-12-06T02:32:45.095Z"
+      "content_hash": "635933709a029b78b42e8b730fc6dec726d75f8d87b5df30e4e6048f4992039c",
+      "created_at": "2026-12-11T15:15:03.834Z"
     },
     "domain_intelligence-design-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-mrkai77-loop-core-invariants",
@@ -67403,6 +67404,48 @@
       "confidence": 0.69,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-11T14:25:57.944Z"
+    },
+    "DOM-D-A9B96C4B": {
+      "record_id": "DOM-D-A9B96C4B",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): aleo-labs-protocol/snarkOS",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  \n> **Source**: github ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  \n> **Source Version**: `2cd0d7bd`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structura",
+      "content_hash": "6d55c8393520b1bfeb4ffdeed647497ae7560c5574cc30d7626357f99e569ec2",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  \n> **Source**: github ([https://github.com/Provabl -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  \n> **Source**: github ([https://github.com/Provabl",
+      "provenance": {
+        "source_uri": "project://provablehq-snarkos/provablehq-snarkos-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T15:14:29.446Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (provablehq-snarkos)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of provablehq-snarkos"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T15:15:01.325Z"
     }
   }
 }
