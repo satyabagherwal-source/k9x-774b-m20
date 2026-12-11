@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T15:59:30.079Z",
+  "timestamp": "2026-12-11T18:13:40.244Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-openreplay-openreplay-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [openreplay-openreplay-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T15:59:30.079Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T18:13:40.244Z`  
 > **Learning ID**: `LEARN-EVO-openreplay-openreplay-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/openreplay-openreplay-learnings.md`  
 > **Source**: github ([https://github.com/openreplay/openreplay](https://github.com/openreplay/openreplay))  
-> **Source Version**: `e44bc96a`  
+> **Source Version**: `81884078`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T15:59:23.025Z  
+> **Timestamp**: 2026-12-11T18:13:32.571Z  
 > **Learning ID**: `learn-github-openreplay-openreplay`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openreplay-openreplay-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openreplay/openreplay](https://github.com/openreplay/openreplay))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T15:59:23.020Z  
+> **Harvest Timestamp**: 2026-12-11T18:13:32.567Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Session replay, cobrowsing and product analytics you can self-host. Best for reproducing issues and iterating on your product.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13258 stars
+- **Stars / Engagement**: 13270 stars
 
 ---
 
@@ -1101,307 +1101,56 @@ def api_key_authorizer(token):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a6070128` (2026-12-04)
-**Commit Message**: fix(helm): skip minio placeholders when minio off
+### Incident Patch 1: `808f1bbb` (2026-12-11)
+**Commit Message**: fix(gapi): fixed get event's properties
 
-The vars guard failed on any leftover randAlphaNum, including
-minio.global.minio.* which nothing reads when minio is disabled.
-GitOps installs with external S3 override global.s3 but leave the
-minio block raw, so v1.28.0 refused to render for them.
-
-Ignore the minio subtree unless minio.enabled or minio.forceInit.
-global.s3 shares the same anchor and is still checked, so an
-unfilled S3 key keeps failing the render.
-
-**File**: `.github/tests/helm-chart-guards.sh` (modified, +20/-0)
+**File**: `backend/pkg/analytics/filters_catalog/ch_event_properties.go` (modified, +2/-2)
 ```diff
-@@ -42,6 +42,26 @@ for c in databases openreplay; do
-   expect_ok "c/$c templated vars.yaml" helm template $c $charts/$c -f $tmp/vars.yaml
- done
- 
-+# (i) leftover placeholders under minio.* only matter when minio is used.
-+# External-S3 installs (minio off) never fill them; global.s3 still counts.
-+ph='{{ randAlphaNum 20 }}'
-+cat >$tmp/minio-ph.yaml <<EOF
-+minio:
-+  enabled: false
-+  global:
-+    minio:
-+      accessKey: "$ph"
-+      secretKey: "$ph"
-+EOF
-+printf 'global:\n  s3:\n    accessKey: "%s"\n' "$ph" >$tmp/s3-ph.yaml
-+for c in databases openreplay; do
-+  m="helm template $c $charts/$c -f $tmp/vars.yaml -f $tmp/minio-ph.yaml"
-+  expect_ok "i/$c minio off ignores minio placeholders" $m
-+  expect_fail "i/$c minio on keeps guard" "vars.yaml is not templated" $m --set minio.enabled=true
-+  expect_fail "i/$c minio forceInit keeps guard" "vars.yaml is not templated" $m --set minio.forceInit=true
-+  expect_fail "i/$c s3 placeholder still caught" "vars.yaml is not templated" $m -f $tmp/s3-ph.yaml
-+done
-+
- # (d) published package
- make -s -n -C $charts publish VERSION=$V DEST=$tmp/pkg 2>&1 |
-   grep -q "helm push .* oci://public.ecr.aws/op3nr3play/helm" &&
-```
-
-**File**: `scripts/helmcharts/databases/templates/guard/render/before/subcharts/vars-guard.yaml` (modified, +6/-1)
-```diff
-@@ -17,6 +17,11 @@ The same file is used by the openreplay and databases charts.
- {{- if not .Values.fromVersion -}}
- {{- fail (printf "\n\n[vars.yaml REQUIRED] Install this chart with a templated vars.yaml:%s" $help) -}}
- {{- end -}}
--{{- if contains "randAlphaNum" (toYaml .Values) -}}
-+{{- /* minio.* placeholders are dead config when minio is unused (external S3) */ -}}
-+{{- $vals := .Values.AsMap -}}
-+{{- if not (or (dig "minio" "enabled" false $vals) (dig "minio" "forceInit" false $vals)) -}}
-+{{- $vals = omit $vals "minio" -}}
-+{{- end -}}
-+{{- if contains "randAlphaNum" (toYaml $vals) -}}
- {{- fail (printf "\n\n[vars.yaml is not templated] Secrets still contain {{ randAlphaNum }} placeholders. Run:%s" $help) -}}
- {{- end -}}
-```
-
-**File**: `scripts/helmcharts/openreplay/templates/guard/render/before/subcharts/vars-guard.yaml` (modified, +6/-1)
-```diff
-@@ -17,6 +17,11 @@ The same file is used by the openreplay and databases charts.
- {{- if not .Values.fromVersion -}}
- {{- fail (printf "\n\n[vars.yaml REQUIRED] Install this chart with a templated vars.yaml:%s" $help) -}}
- {{- end -}}
--{{- if contains "randAlphaNum" (toYaml .Values) -}}
-+{{- /* minio.* placeholders are dead config when minio is unused (external S3) */ -}}
-+{{- $vals := .Values.AsMap -}}
-+{{- if not (or (dig "minio" "enabled" false $vals) (dig "minio" "forceInit" false $vals)) -}}
-+{{- $vals = omit $vals "minio" -}}
-+{{- end -}}
-+{{- if contains "randAlphaNum" (toYaml $vals) -}}
- {{- fail (printf "\n\n[vars.yaml is not templated] Secrets still contain {{ randAlphaNum }} placeholders. Run:%s" $help) -}}
- {{- end -}}
+@@ -18,8 +18,8 @@ WHERE event_properties.project_id = ?
+   AND event_properties.event_name = ?
+   AND event_properties.auto_captured_property = ?
+   AND (all_properties_customized.project_id = 0
+-           AND or_property_visibility(property_name) = 'visible'
+-           AND event_properties.auto_captured_property
++           AND (NOT event_properties.auto_captured_property 
++                    OR or_property_visibility(property_name) = 'visible')
+     OR (all_properties_customized.project_id = ?
+         AND all_properties_customized.status = 'visible'))
+ GROUP BY ALL
 ```
 
 ---
 
-### Incident Patch 2: `44723044` (2026-12-09)
-**Commit Message**: fix(helm): keep ClickHouse pw out of migration logs (#5353)
+### Incident Patch 2: `8ea8ebc2` (2026-12-10)
+**Commit Message**: fix(gapi): fixed user journey start point
 
-The db-migration job wrote the ClickHouse password to its pod log:
-clickhouse-check echoed the client command with --password, and
-clickhouse.sh runs with set -ex and passed --password on every client
-call.
-
-Both scripts now hand the password to clickhouse-client through
-CLICKHOUSE_PASSWORD, which the client reads itself. clickhouse.sh turns
-the trace off while it reads CH_PASSWORD. An empty password still
-works.
-
-Backport of the log part of ebf2975c7 (#5352) on dev, without the
-password checks that dev adds.
-
-Refs: OR-4091
-
-**File**: `.github/tests/clickhouse-password-log.sh` (added, +70/-0)
+**File**: `backend/pkg/analytics/charts/metric_user_journey.go` (modified, +5/-2)
 ```diff
-@@ -0,0 +1,70 @@
-+#!/usr/bin/env bash
-+# Checks that the db-migration job keeps the ClickHouse password out of its
-+# logs and out of the clickhouse-client args (OR-4091). Covers the
-+# clickhouse-check init container and files/clickhouse.sh (set -ex).
-+# Needs: helm, yq, templater.
-+# Usage: bash .github/tests/clickhouse-password-log.sh
-+set -uo pipefail
-+root=$(git rev-parse --show-toplevel)
-+charts=$root/scripts/helmcharts
-+tmp=$(mktemp -d)
-+trap 'rm -rf $tmp' EXIT
-+fails=0
-+ok() { echo "PASS $1"; }
-+ko() { echo "FAIL $1"; fails=$((fails + 1)); }
-+
-+templater -i $charts/vars.yaml -o $tmp/vars.yaml >/dev/null
-+helm template openreplay $charts/openreplay -f $tmp/vars.yaml --show-only templates/job.yaml |
-+  yq 'select(.kind=="Job") | .spec.template.spec.initContainers[] | select(.name=="clickhouse-check") | .args[0]' \
-+    >$tmp/check.sh
-+[[ -s $tmp/check.sh ]] || { ko "clickhouse-check script not found in job.yaml"; exit 1; }
-+
-+# Stub clickhouse-client: logs its args and the CLICKHOUSE_PASSWORD env it
-+# got, answers the migration marker queries and SELECT version()
-+mkdir -p $tmp/bin
-+cat >$tmp/bin/clickhouse-client <<'EOF'
-+#!/usr/bin/env bash
-+echo "$*" >>"$STUB_LOG"
-+echo "${CLICKHOUSE_PASSWORD-<unset>}" >>"$STUB_LOG.env"
-+case "$*" in
-+  *openreplay_version*) echo v0.0.0 ;;
-+  *openreplay_migration_state*) echo -1 ;;
-+  *) echo 26.2.1 ;;
-+esac
-+EOF
-+chmod +x $tmp/bin/clickhouse-client
-+
-+# run <password> <script> [args]: sets rc, out
-+run() {
-+  : >$tmp/calls
-+  : >$tmp/calls.env
-+  out=$(env -i PATH="$tmp/bin:$PATH" STUB_LOG=$tmp/calls \
-+    CH_HOST=ch CH_PORT=9000 CH_USERNAME=default CH_PASSWORD="$1" CH_USE_TLS=false \
-+    bash "${@:2}" 2>&1)
-+  rc=$?
-+}
-+
-+# L1: clickhouse-check with a password
-+run s3cret $tmp/check.sh
-+[[ $rc == 0 ]] && ok "L1 check passes" || ko "L1 rc=$rc (${out:0:200})"
-+grep -qF s3cret <<<"$out" && ko "L1 password in log: ${out:0:200}" || ok "L1 password not in log"
-+grep -qF s3cret $tmp/calls && ko "L1 password in client args: $(cat $tmp/calls)" || ok "L1 password not in client args"
-+[[ $(sort -u $tmp/calls.env) == s3cret ]] && ok "L1 client gets the password" || ko "L1 client env: $(cat $tmp/calls.env)"
-+
-+# L2: clickhouse-check with no password still passes (v1.28 allows it)
-+run "" $tmp/check.sh
-+[[ $rc == 0 ]] && ok "L2 empty password passes" || ko "L2 rc=$rc (${out:0:200})"
-+
-+# L3: clickhouse.sh runs with set -ex
-+run s3cret $charts/openreplay/files/clickhouse.sh migrate 1.28.0
-+[[ $rc == 0 && -s $tmp/calls ]] && ok "L3 clickhouse.sh runs" || ko "L3 rc=$rc (${out:0:300})"
-+grep -qF s3cret <<<"$out" && ko "L3 password in trace: $(grep -F s3cret <<<"$out" | head -2)" || ok "L3 password not in trace"
-+grep -qF s3cret $tmp/calls && ko "L3 password in client args" || ok "L3 password not in client args"
-+[[ $(sort -u $tmp/calls.env) == s3cret ]] && ok "L3 client gets the password" || ko "L3 client env: $(sort -u $tmp/calls.env)"
-+
-+# L4: clickhouse.sh with no password still runs
-+run "" $charts/openreplay/files/clickhouse.sh migrate 1.28.0
-+[[ $rc == 0 ]] && ok "L4 empty password runs" || ko "L4 rc=$rc (${out:0:300})"
-+
-+echo "fails=$fails"
-+exit $((fails > 0))
-```
-
-**File**: `scripts/helmcharts/openreplay/files/clickhouse.sh` (modified, +8/-4)
-```diff
-@@ -4,13 +4,17 @@ set -ex
+@@ -190,10 +190,13 @@ func (h *UserJourneyQueryBuilder) Execute(ctx context.Context, p *Payload, _ dri
+ }
  
- clickhousedir=/opt/openreplay/openreplay/scripts/schema/db/init_dbs/clickhouse
- 
--[[ "${CH_PASSWORD}" == "" ]] || {
--  CH_PASSWORD="--password $CH_PASSWORD"
--}
-+# clickhouse-client reads CLICKHOUSE_PASSWORD. Passing it this way keeps the
-+# password out of the trace and out of the client args.
-+{ set +x; } 2>/dev/null
-+if [[ -n "${CH_PASSWORD}" ]]; then
-+  export CLICKHOUSE_PASSWORD="${CH_PASSWORD}"
-+fi
-+set -x
- 
- [[ "${CH_USE_TLS}" == "true" ]] && CH_TLS_FLAGS="--secure --accept-invalid-certificate" || CH_TLS_FLAGS=""
- 
--ch_client="clickhouse-client -h ${CH_HOST} --port ${CH_PORT} --user ${CH_USERNAME} ${CH_PASSWORD} ${CH_TLS_FLAGS}"
-+ch_client="clickhouse-client -h ${CH_HOST} --port ${CH_PORT} --user ${CH_USERNAME} ${CH_TLS_FLAGS}"
- 
- function run_numbered_migration() {
-     local version=$1
-```
-
-**File**: `scripts/helmcharts/openreplay/templates/job.yaml` (modified, +3/-4)
-```diff
-@@ -355,11 +355,10 @@ spec:
-           - |
-             lowVersion=26.1
-             highVersion=27
--            [[ "${CH_PASSWORD}" != "" ]] && {
--              CH_PASSWORD="--password $CH_PASSWORD"
--            }
-+            # clickhouse-client reads CLICKHOUSE_PASSWORD, so the password is not in the log or the args
-+            export CLICKHOUSE_PASSWORD="${CH_PASSWORD}"
-             [[ "${CH_USE_TLS}" == "true" ]] && CH_TLS_FLAGS="--secure --accept-invalid-certificate" || CH_TLS_FLAGS=""
--            ch_client=`echo clickhouse-client -h ${CH_HOST} --user ${CH_USERNAME} ${CH_PASSWORD} --port ${CH_PORT} ${CH_TLS_FLAGS}`
-+            ch_client=`echo clickhouse-client -h ${CH_HOST} --user ${CH_USERNAME} --port ${CH_PORT} ${CH_TLS_FLAGS}`
-             echo $ch_client
-             ch_version=`$ch_client -q "SELECT version()"`
-             echo $ch_version |\
-```
-
----
-
-### Incident Patch 3: `d90b1679` (2026-12-08)
-**Commit Message**: ui: funnel skipped part drills into the sessions that skipped the step (#5335)
-
-Clicking a step's skipped part drills as its previous step does: the steps
-before it, plus this step negated. Clicking the filled part drills into the
-step itself, as the skipped part used to.
-
-**File**: `frontend/app/components/Funnels/FunnelWidget/FunnelBar.tsx` (modified, +16/-6)
-```diff
-@@ -95,8 +95,9 @@ function FunnelBar(props: Props) {
-     breakdownStages,
-   } = props;
- 
-+  // the drill stops at the step before this one: its skipped part is in focus
-   const isFocused =
--    focusedFilter && index ? focusedFilter === index - 1 : false;
-+    focusedFilter != null && index ? focusedFilter === index - 2 : false;
-   const hasBreakdown = breakdownStages && breakdownStages.length > 0;
- 
-   return (
-@@ -179,21 +180,23 @@ function FunnelBarData({
-     backgroundColor: isComp ? Styles.compareColors[2] : Styles.compareColors[1],
-   };
- 
-+  // the first step has no skipped part: every session starts there
-+  const skippable = !!focusStage && index! > 1;
-   const vertEmptyBarStyle = {
-     width: `${100.1 - data.completedPercentageTotal}%`,
-     height: '100%',
-     background: isFocused
-       ? 'rgba(204, 0, 0, 0.3)'
-       : 'repeating-linear-gradient(325deg, lightgray, lightgray 1px, #FFF1F0 1px, #FFF1F0 6px)',
--    cursor: 'pointer',
-+    cursor: skippable ? 'pointer' : undefined,
-   };
-   const horizontalEmptyBarStyle = {
-     height: `${100.1 - data.completedPercentageTotal}%`,
-     width: '100%',
-     background: isFocused
-       ? 'rgba(204, 0, 0, 0.3)'
-       : 'repeating-linear-gradient(325deg, lightgray, lightgray 1px, #FFF1F0 1px, #FFF1F0 6px)',
--    cursor: 'pointer',
-+    cursor: skippable ? 'pointer' : undefined,
-   };
- 
-   const fillBarStyle = isHorizontal ? horizontalFillBarStyle : vertFillBarStyle;
-@@ -223,16 +226,23 @@ function FunnelBarData({
-               ? 'justify-center items-start pt-1'
-               : 'justify-end items-center pr-1',
-           )}
--          style={fillBarStyle}
-+          style={{
-+            ...fillBarStyle,
-+            cursor: focusStage ? 'pointer' : undefined,
-+          }}
-+          onClick={() => focusStage?.(index! - 1, !!isComp)}
-         >
-           <div className="color-white flex items-center font-medium leading-3">
-             {data.completedPercentageTotal}%
-           </div>
-         </div>
-         <div
-           style={emptyBarStyle}
--          onClick={() => focusStage?.(index! - 1, !!isComp)}
--          className="hover:opacity-70"
-+          // as a click on the previous step: reached it, never did this one
-+          onClick={
-+            skippable ? () => focusStage?.(index! - 2, !!isComp) : undefined
-+          }
-+          className={skippable ? 'hover:opacity-70' : undefined}
-         />
-       </div>
-       <div className={cn('flex justify-between', isComp ? 'opacity-60' : '')}>
+ func (h *UserJourneyQueryBuilder) buildQuery(p *Payload) ([]string, error) {
+-	//Remove useless starting point
++	// Remove useless starting point.
++	// A valueless start point is kept when it is a custom event because UI is sending a name attribute
+ 	i := 0
+ 	for i < len(p.StartPoint) {
+-		if p.StartPoint[i].Operator != "isAny" && len(p.StartPoint[i].Value) == 0 && len(p.StartPoint[i].Filters) == 0 {
++		sp := p.StartPoint[i]
++		namedCustomEvent := !sp.AutoCaptured && strings.TrimSpace(sp.Name) != ""
++		if !namedCustomEvent && sp.Operator != "isAny" && len(sp.Value) == 0 && len(sp.Filters) == 0 {
+ 			p.StartPoint = slices.Delete(p.StartPoint, i, i+1)
+ 		} else {
+ 			i++
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5353** (2026-12-09): fix(helm): keep ClickHouse pw out of migration logs (@rjshrjndrn)
-- **PR #5352** (2026-12-09): or 4091 enforce clickhouse password (@rjshrjndrn)
-- **PR #5351** (2026-12-09): feat(i18n): add Japanese (ja) translation (@rogervokma-stack)
-- **PR #5349** (2026-12-09): ui: feature usage ranks pages, clicks and custom events (@nick-delirium)
-- **PR #5348** (2026-12-09): dev (@tahayk)
-- **PR #5347** (2026-12-09): tracker-flutter: product analytics kit, same API as the web tracker (@nick-delirium)
+- **PR #5368** (2026-12-11): Updated patch build from main 808f1bbb2d4f3a29910ec91bd545a34c8f757b25 (@estradino)
+- **PR #5367** (2026-12-11): fix(gapi): fixed get event's properties (@tahayk)
+- **PR #5366** (2026-12-11): Updated patch build from main dda26b9323b4891000a69692360588a1040d6c13 (@estradino)
+- **PR #5365** (2026-12-11): [Assets] remove JS source caching (@zavorotynskiy)
+- **PR #5364** (2026-12-11): chore(helm): bump rustfs to 1.0.7 to fix minio memory growth (@naturalflavo)
+- **PR #5363** (2026-12-10): Updated patch build from main a8436497fb39c41fbb3eb2b0c9317085b15ebde3 (@estradino)
 
 ---
 
@@ -1421,50 +1170,33 @@ step itself, as the skipped part used to.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. helm): skip minio placeholders when minio off
+## X. gapi): fixed get event's properties
 
 **RULE**:
-When implementing operations in `.github/tests/helm-chart-guards.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openreplay/openreplay. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `backend/pkg/analytics/filters_catalog/ch_event_properties.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openreplay/openreplay. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a6070128`: helm): skip minio placeholders when minio off. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `808f1bbb`: gapi): fixed get event's properties. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/tests/helm-chart-guards.sh`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/pkg/analytics/filters_catalog/ch_event_properties.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-# (i) leftover placeholders under minio.* only matter when minio is used.
-# External-S3 installs (minio off) never fill them; global.s3 still counts.
-ph='{{ randAlphaNum 20 }}'
-cat >$tmp/minio-ph.yaml <<EOF
-minio:
-  enabled: false
-  global:
-    minio:
-      accessKey: "$ph"
-      secretKey: "$ph"
-EOF
-printf 'global:\n  s3:\n    accessKey: "%s"\n' "$ph" >$tmp/s3-ph.yaml
-for c in databases openreplay; do
-  m="helm template $c $charts/$c -f $tmp/vars.yaml -f $tmp/minio-ph.yaml"
-  expect_ok "i/$c minio off ignores minio placeholders" $m
-  expect_fail "i/$c minio on keeps guard" "vars.yaml is not templated" $m --set minio.enabled=true
-  expect_fail "i/$c minio forceInit keeps guard" "vars.yaml is not templated" $m --set minio.forceInit=true
-  expect_fail "i/$c s3 placeholder still caught" "vars.yaml is not templated" $m -f $tmp/s3-ph.yaml
-done
-
+           AND (NOT event_properties.auto_captured_property 
+                    OR or_property_visibility(property_name) = 'visible')
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+           AND or_property_visibility(property_name) = 'visible'
+           AND event_properties.auto_captured_property
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a6070128` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `808f1bbb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

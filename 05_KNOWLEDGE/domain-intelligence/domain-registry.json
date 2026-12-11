@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T18:02:15.143Z",
+  "last_updated": "2026-12-11T18:13:40.705Z",
   "total_records": 3852,
   "domains": {
     "A": {
@@ -10411,8 +10411,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Qwen-Image-2.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-qwen-image-2-1-research-knowledge-intelligence-comfy-org-qwen-image.md",
       "repository": "Comfy-Org/Qwen-Image-2.1",
-      "content_hash": "b56c4301bcfdedbcf3993bee34931000ee39bd6ef53c78f5102371d8fa7c3e3c",
-      "created_at": "2026-12-10T02:59:00.548Z"
+      "content_hash": "ce80b5f9cca7eaf03127c45ca12f90683093d0803cb27d357e894f01d7c2da33",
+      "created_at": "2026-12-11T18:13:26.845Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-core-invariants",
@@ -10480,8 +10480,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-qwen-image-2.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-qwen-image-2-1-learnings-research-knowledge-intelligence-hf-comfy-o.md",
       "repository": "hf-comfy-org-qwen-image-2.1-learnings",
-      "content_hash": "c0adb3e9023028a5497e7be71499c13d6512a471f18575f5ee9d9a125b8cdc02",
-      "created_at": "2026-12-10T02:59:22.724Z"
+      "content_hash": "fb7b22e740241e0925af57e25a52952a544197fe327b559fd4b17432b0965808",
+      "created_at": "2026-12-11T18:13:39.735Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants",
@@ -13270,8 +13270,8 @@
       "title": "Technical Construction Intelligence: openreplay/openreplay Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openreplay-openreplay-technical-construction-intelligence-openreplay-openreplay-.md",
       "repository": "openreplay/openreplay",
-      "content_hash": "63bc36cfb35ced8d4b984ba86b608b6fbfc98487a0a6134212d2c7289318ac73",
-      "created_at": "2026-12-09T15:59:25.407Z"
+      "content_hash": "af9896561a8e2cacd143f97b0111a8e98ac90ff59ba90f6e096a9bc07a88aa73",
+      "created_at": "2026-12-11T18:13:34.717Z"
     },
     "domain_intelligence-architecture-intelligence-crate-crate-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-crate-crate-core-invariants",
@@ -13348,8 +13348,8 @@
       "title": "Technical Construction Intelligence: openreplay-openreplay-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openreplay-openreplay-learnings-technical-construction-intelligence-openreplay-o.md",
       "repository": "openreplay-openreplay-learnings",
-      "content_hash": "b1dbf690180084f3be5d20667f55794ff1647cf30a5c3d4312f71bf8f9645217",
-      "created_at": "2026-12-09T15:59:30.591Z"
+      "content_hash": "ba81ab70adc575ba8b8ff755aba7db88a1460af31ec116ece64eb6f52e763e03",
+      "created_at": "2026-12-11T18:13:40.705Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-core-invariants",
@@ -26755,8 +26755,8 @@
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "repository": "zeronsh/zeron",
-      "content_hash": "dc41a3855b948a7304d9a2efa9e20c922f815fed93dd09e41021f6dcb2b36987",
-      "created_at": "2026-12-08T01:41:03.786Z"
+      "content_hash": "5c17785ad2eb79c880c121c9ba3dcab55df02fb683f384e50359a883dfb0b35e",
+      "created_at": "2026-12-11T18:13:29.483Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants",
@@ -26782,8 +26782,8 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-learnings-technical-construction-intelligence-zeronsh-zeron-learni.md",
       "repository": "zeronsh-zeron-learnings",
-      "content_hash": "4e77201949765b4c79970fe7f7cc851ef49060048aa06b6f80e7f238f3ee7cbf",
-      "created_at": "2026-12-08T01:41:25.070Z"
+      "content_hash": "ceae43c9d38e2037682ea02760c025157eaaeb7bd49b40cd0710a963c6a84c5b",
+      "created_at": "2026-12-11T18:13:38.848Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",

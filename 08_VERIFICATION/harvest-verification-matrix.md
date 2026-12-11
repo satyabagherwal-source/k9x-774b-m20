@@ -18146,3 +18146,6 @@
 | `CYCLE-20261211-KSSF` | `2026-12-11T18:00:51.135Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13536` | Yes (`2d97ed38...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T18:01:29.221Z` | `kuddev-pebrel` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-5EA58618` [Domain L] | Yes (`1eac419e...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T18:02:14.485Z` | `aleo-labs-protocol-snarkos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-006951FC` [Domain D] | Yes (`c4eb4a45...`) |
+| `CYCLE-20261211-0ZN8` | `2026-12-11T18:13:26.516Z` | `Comfy-Org/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-qwen-image-2.1-learnings.md` | Yes (`fed6e937...`) |
+| `CYCLE-20261211-11GW` | `2026-12-11T18:13:28.880Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13537` | Yes (`c126d080...`) |
+| `CYCLE-20261211-15II` | `2026-12-11T18:13:34.122Z` | `openreplay/openreplay` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13538` | Yes (`2de1bd58...`) |

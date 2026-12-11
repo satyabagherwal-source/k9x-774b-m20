@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source**: github ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
-> **Source Version**: `63316a82`  
+> **Source Version**: `5d9b0386`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T06:07:06.384Z  
+> **Timestamp**: 2026-12-11T18:13:27.268Z  
 > **Learning ID**: `learn-github-zeronsh-zeron`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T06:07:06.379Z  
+> **Harvest Timestamp**: 2026-12-11T18:13:27.262Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3915 stars
+- **Stars / Engagement**: 3917 stars
 
 ---
 
@@ -1475,205 +1475,601 @@ class TranscriptState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d7106938` (2026-12-09)
-**Commit Message**: fix(zgx): eliminate choppy scrolling, thread-open flash, and duplicate blur passes (#1806)
+### Incident Patch 1: `8d9ef761` (2026-12-11)
+**Commit Message**: fix(engine): keep waiting chats in Working via unstarvable heartbeats and ParkedWait fixes (#1832)
+
+* fix(engine): keep waiting chats in Working via unstarvable heartbeats and ParkedWait fixes
 
 Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 
-**File**: `apps/zgx/Cargo.lock` (modified, +26/-26)
+* Keep parent session in Working across Claude wake notification bursts
+
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+
+---------
+
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+
+**File**: `crates/engine/src/delegation.rs` (modified, +144/-7)
 ```diff
-@@ -30,7 +30,7 @@ dependencies = [
- [[package]]
- name = "accesskit_atspi_common"
- version = "0.19.1"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
- dependencies = [
-  "accesskit",
-  "accesskit_consumer",
-@@ -43,7 +43,7 @@ dependencies = [
- [[package]]
- name = "accesskit_consumer"
- version = "0.38.0"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
- dependencies = [
-  "accesskit",
-  "hashbrown 0.16.1",
-@@ -66,7 +66,7 @@ dependencies = [
- [[package]]
- name = "accesskit_macos"
- version = "0.26.3"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
- dependencies = [
-  "accesskit",
-  "accesskit_consumer",
-@@ -79,7 +79,7 @@ dependencies = [
- [[package]]
- name = "accesskit_unix"
- version = "0.22.1"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
- dependencies = [
-  "accesskit",
-  "accesskit_atspi_common",
-@@ -96,7 +96,7 @@ dependencies = [
- [[package]]
- name = "accesskit_windows"
- version = "0.34.0"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
- dependencies = [
-  "accesskit",
-  "accesskit_consumer",
-@@ -5841,7 +5841,7 @@ dependencies = [
- [[package]]
- name = "wgpu-hal"
- version = "29.0.4"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
- dependencies = [
-  "android_system_properties",
-  "arrayvec",
-@@ -6279,7 +6279,7 @@ checksum = "d6bbff5f0aada427a1e5a6da5f1f98158182f26556f345ac9e04d36d0ebed650"
- [[package]]
- name = "winit"
- version = "0.30.13"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
- dependencies = [
-  "ahash",
-  "android-activity",
-@@ -6846,7 +6846,7 @@ dependencies = [
- [[package]]
- name = "zgx"
- version = "0.1.10"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
- dependencies = [
-  "fixed_decimal",
-  "foldhash 0.2.0",
-@@ -6875,7 +6875,7 @@ dependencies = [
- [[package]]
- name = "zgx-3d"
- version = "0.1.10"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
- dependencies = [
-  "bytemuck",
-  "zgx",
-@@ -6885,7 +6885,7 @@ dependencies = [
- [[package]]
- name = "zgx-alacritty-terminal"
- version = "0.26.8"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
- dependencies = [
-  "base64 0.22.1",
-  "bitflags 2.13.2",
-@@ -6910,7 +6910,7 @@ dependencies = [
- [[package]]
- name = "zgx-arboard"
- version = "3.6.2"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
- dependencies = [
-  "clipboard-win",
-  "image",
-@@ -6929,15 +6929,15 @@ dependencies = [
- [[package]]
- name = "zgx-components"
- version = "0.1.10"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
- dependen
+@@ -80,6 +80,7 @@ struct Store {
+     waking: Mutex<HashSet<String>>,
+     backoff: Mutex<HashMap<String, (u32, tokio::time::Instant)>>,
+     asked: Mutex<HashMap<String, tokio::time::Instant>>,
++    last_live: Mutex<HashMap<String, DateTime<Utc>>>,
+ }
+ 
+ fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
+@@ -114,6 +115,7 @@ impl Delegations {
+                 waking: Mutex::default(),
+                 backoff: Mutex::default(),
+                 asked: Mutex::default(),
++                last_live: Mutex::default(),
+             }),
+         }
+     }
+@@ -358,10 +360,17 @@ impl Delegations {
+     }
+ 
+     pub fn parents_expecting(&self, now: DateTime<Utc>) -> usize {
++        let last_live = lock(&self.inner.last_live);
+         lock(&self.inner.state)
+             .tasks
+             .iter()
+-            .filter(|t| t.holds_parent() && now - t.updated_at < HOLDS_MACHINE)
++            .filter(|t| {
++                let fresh_at = last_live
++                    .get(&t.task_id)
++                    .copied()
++                    .map_or(t.updated_at, |seen| t.updated_at.max(seen));
++                t.holds_parent() && now - fresh_at < HOLDS_MACHINE
++            })
+             .map(|t| t.parent_chat_id.as_str())
+             .collect::<HashSet<_>>()
+             .len()
+@@ -456,6 +465,7 @@ impl Supervisor {
+         let mut rows = self.workspace.merged_sessions_watch(self.sessions.watch_sessions());
+         let mut chats = self.workspace.watch_chats();
+         let mut changed = self.tasks.inner.changed.subscribe();
++        let mut wake = zeron_sync::wake::subscribe();
+         let mut known: HashSet<String> = HashSet::new();
+         self.redeliver().await;
+         loop {
+@@ -468,19 +478,25 @@ impl Supervisor {
+                 self.sessions.refresh_delegated(parent);
+             }
+             known = parents;
++            let beat_in = self
++                .sessions
++                .heartbeat_and_next_in(known.iter().map(String::as_str));
++            let wake_in = match (next, beat_in) {
++                (Some(a), Some(b)) => Some(a.min(b)),
++                (a, b) => a.or(b),
++            };
+             let tick = async {
+-                match (known.is_empty(), next) {
+-                    (true, _) => std::future::pending().await,
+-                    (false, next) => {
+-                        tokio::time::sleep(next.unwrap_or(self.tasks.timing().tick).min(self.tasks.timing().tick)).await
+-                    }
++                match wake_in {
++                    None => std::future::pending().await,
++                    Some(delay) => tokio::time::sleep(delay).await,
+                 }
+             };
+             tokio::select! {
+                 changed = rows.changed() => if changed.is_err() { return },
+                 changed = chats.changed() => if changed.is_err() { return },
+                 changed = changed.changed() => if changed.is_err() { return },
+-                () = tick => for parent in &known { self.sessions.heartbeat(parent) },
++                _ = wake.recv(), if !known.is_empty() => {}
++                () = tick => {}
+             }
+         }
+     }
+@@ -544,6 +560,7 @@ impl Supervisor {
+                 self.finalize(task, status);
+                 continue;
+             }
++            lock(&self.tasks.inner.last_live).insert(task.task_id.clone(), now);
+             if status != task.status || (!task.saw_active && status == DelegatedStatus::Running) {
+                 self.tasks.update_task(&task.task_id, |task| {
+                     task.status = status;
+@@ -560,6 +577,14 @@ impl Supervisor {
+                 next = Some(QUESTION_RETRY);
+             }
+         }
++        let open_ids: HashSet<String> = self
++            .tasks
++            .held()
++            .into_iter()
++            .filter(DelegatedTask::is_open)
++            .map(|t| t.task_id)
++            .collect();
++        lock(&self.tasks.inner.last_live).retain(|id, _| open_ids.contains(id));
+         for parent in self.tasks.parents() {
+             if let Some(due) = self.wake(&parent) {
+                 next = Some(next.map_or(due, |n| n.min(due)));
+@@ -1128,4 +1153,116 @@ mod tests {
+         assert_eq!(kept.len(), 1);
+         assert_eq!(kept[0].child_chat_id, "b");
+     }
++
++    #[test]
++    fn parents_expecting_follows_live_child_evidence_past_thirty_minutes() {
++        let (_dir, store) = store();
++        let task = store.register(new_task("a", "t1")).unwrap();
++        let now = Utc::now();
++        store.update(|state| {
++            state.tasks[0].updated_at = now - HOLDS_MACHINE - chrono::Duration::minutes(5);
++        });
++        assert_eq!(store.parents_expecting(now), 0);
++
++        lock(&store.inner.last_live).insert(task.task_id.clone(), now - chrono::Duration::seconds(10));
++        assert_eq!(store.parents_expecting(now), 1);
++
++        lock(&store.inner.last_live).insert(
++            task.task_id,
++            now - HOLDS_MACHINE - chrono::Duration::seconds(1),
++        );
++       
 ```
 
-**File**: `apps/zgx/Cargo.toml` (modified, +14/-14)
+**File**: `crates/engine/src/sessions.rs` (modified, +415/-76)
 ```diff
-@@ -17,12 +17,12 @@ layout_probe = []
+@@ -977,6 +977,20 @@ impl SessionsEngine {
+         self.inner.touch_session(chat_id);
+     }
  
- [dependencies]
- lz4_flex = { version = "0.11", default-features = false, features = ["safe-encode", "safe-decode"] }
--zgx = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146" }
--zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146", features = ["mimalloc", "terminal", "webkitgtk"] }
--zgx-script = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146", features = ["inspect", "i18n", "scene3d"] }
--zgx-gpu = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146", default-features = false }
-+zgx = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438" }
-+zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438", features = ["mimalloc", "terminal", "webkitgtk"] }
-+zgx-script = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438", features = ["inspect", "i18n", "scene3d"] }
-+zgx-gpu = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438", default-features = false }
- rusqlite = { version = "0.32", features = ["bundled", "limits", "hooks"] }
--zgx-run = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146", default-features = false, features = ["fetch"] }
-+zgx-run = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438", default-features = false, features = ["fetch"] }
- image = { version = "0.25.10", default-features = false, features = ["webp", "ico"] }
- ureq = { version = "2", features = ["json"] }
- png = "0.18"
-@@ -67,23 +67,23 @@ block = "0.1"
- core-foundation = "0.10"
- core-graphics = { version = "0.24", features = ["elcapitan", "highsierra", "link"] }
- foreign-types = "0.5"
--zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146", features = ["ghostty"] }
-+zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438", features = ["ghostty"] }
++    pub(crate) fn heartbeat_and_next_in<'a>(
++        &self,
++        chat_ids: impl IntoIterator<Item = &'a str>,
++    ) -> Option<std::time::Duration> {
++        self.inner.touch_sessions_and_next_in(chat_ids)
++    }
++
++    #[cfg(test)]
++    pub(crate) fn set_updated_at_for_tests(&self, chat_id: &str, updated_at: chrono::DateTime<Utc>) {
++        if let Some(entry) = lock(&self.inner.statuses).get_mut(chat_id) {
++            entry.updated_at = updated_at;
++        }
++    }
++
+     pub fn stop_background_task(&self, chat_id: &str, task_id: &str) -> bool {
+         lock(&self.inner.runs)
+             .get(chat_id)
+@@ -2973,27 +2987,53 @@ impl Inner {
+     }
  
- [target.'cfg(windows)'.dependencies]
- windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Console", "Win32_System_Registry", "Win32_System_Threading", "Win32_System_Time", "Win32_UI_WindowsAndMessaging"] }
--zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146", features = ["webview2"] }
-+zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438", features = ["webview2"] }
+     fn touch_session(&self, chat_id: &str) {
++        let _ = self.touch_sessions_and_next_in([chat_id]);
++    }
++
++    fn touch_sessions_and_next_in<'a>(
++        &self,
++        chat_ids: impl IntoIterator<Item = &'a str>,
++    ) -> Option<std::time::Duration> {
+         let now = Utc::now();
+-        let session = {
++        let (touched, next_in) = {
+             let mut statuses = lock(&self.statuses);
+-            let Some(entry) = statuses.get_mut(chat_id) else {
+-                return;
+-            };
+-            if !touch_due(entry, now) {
+-                return;
+-            }
+-            entry.updated_at = now;
+-            let session = entry.clone();
+-            let mut list: Vec<Session> = statuses.values().cloned().collect();
+-            list.sort_by(|a, b| a.chat_id.cmp(&b.chat_id));
+-            self.sessions_tx.send_replace(list);
+-            session
++            let mut touched: Vec<Session> = Vec::new();
++            let mut next_ms: Option<i64> = None;
++            for chat_id in chat_ids {
++                let Some(entry) = statuses.get_mut(chat_id) else {
++                    continue;
++                };
++                if !zeron_proto::view::session_expires(entry) {
++                    continue;
++                }
++                if touch_due(entry, now) {
++                    entry.updated_at = now;
++                    touched.push(entry.clone());
++                }
++                let elapsed_ms = now
++                    .signed_duration_since(entry.updated_at)
++                    .num_milliseconds()
++                    .max(0);
++                let remaining_ms =
++                    (zeron_proto::view::SESSION_HEARTBEAT_MS - elapsed_ms).max(1);
++                next_ms = Some(next_ms.map_or(remaining_ms, |m| m.min(remaining_ms)));
++            }
++            if !touched.is_empty() {
++                let mut list: Vec<Session> = statuses.values().cloned().collect();
++                list.sort_by(|a, b| a.chat_id.cmp(&b.chat_id));
++                self.sessions_tx.send_replace(list);
++            }
++            (touched, next_ms.map(|ms| std::time::Duration::from_millis(ms as u64)))
+         };
+-        if self.activity_tx.get().is_none()
++        if !touched.is_empty()
++            && self.activity_tx.get().is_none()
+             && let Some(ws) = self.workspace()
+         {
+-            ws.record_session(&session);
++            for session in &touched {
++                ws.record_session(session);
++            }
+         }
++        next_in
+     }
  
- [target.'cfg(target_os = "linux")'.dependencies]
- libdbus-sys = { version = "0.2.7", features = ["vendored"] }
+     fn set_status(&self, chat_id: &str, status: SessionStatus, fresh_start: bool) {
+@@ -3191,14 +3231,16 @@ impl Inner {
+         }
+     }
  
- [patch.crates-io]
--wgpu-hal = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146" }
--winit = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146" }
--accesskit_macos = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146" }
--accesskit_consumer = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146" }
--accesskit_atspi_common = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146" }
--accesskit_unix = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146" }
--accesskit_windows = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146" }
-+wgpu-hal = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438" }
-+winit = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438" }
-+accesskit_macos = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438" }
-+accesskit_consumer = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438" }
-+accesskit_atspi_common = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438" }
-+accesskit_unix = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438" }
-+accesskit_windows = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438" }
++    fn set_runtime_wait(&self, chat_id: &str, waiting: Option<zeron_proto::SessionWaiting>) {
++        let mut waits = lock(&self.runtime_waits);
++        match waiting {
++            Some(waiting) => waits.insert(chat_id.to_owned(), waiting),
++            None => waits.remove(chat_id),
++        };
++    }
++
+     fn set_waiting(&self, chat_id: &str, waiting: Option<zeron_proto::SessionWaiting>) {
+-        {
+-            let mut waits = lock(&self.runtime_waits);
+-            match waiting {
+-                Some(waiting) => waits.insert(chat_id.to_owned(), waiting),
+-                None => waits.remove(chat_id),
+-            };
+-        }
++        self.set_runtime_wait(chat_id, waiting);
+         self.publish_waiting(chat_id);
+     }
  
- [profile.dev.package."*"]
- opt-level = 3
+@@ -5878,6 +5920,13 @@ fn wake_grace() -> std::time::Duration {
+         .unwrap_or(std::time::Duration::from_secs(15))
+ }
+ 
++async fn next_wake(
++    rx: &mut tokio::sync::watch::Receiver<u64>,
++    seen: u64,
++) -> Result<(), tokio::sync::watch::error::RecvError> {
++    rx.wait_for(|&seq| seq > seen).await.map(|_| ())
++}
++
+ async fn drive_run(
+     inner: Arc<Inner>,
+     chat_id: String,
+@@ -6506,6 +6555,10 @@ async fn drive_run(
+     live_heartbeat.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
+     let mut background_processes = turn.watch_background_processes();
+     let mut waiting_on = turn.watch_waiting();
++    let mut last_waiting = waiting_on.borrow().clone();
++    let mut waiting_dropped_in_turn = false;
++    let mut wake_rx = turn.watch_wakes();
++    let mut seen_wak
 ```
 
-**File**: `apps/zgx/ui/ds/transcript.luau` (modified, +9/-2)
+**File**: `crates/harness/src/background.rs` (modified, +27/-0)
 ```diff
-@@ -2445,8 +2445,15 @@ local function Transcript(props: Props): Node
- 			absolute = true,
- 			left = 0,
- 			right = 0,
--			bottom = foot,
--			pb = ui.raw(6, "Zeron's: the pill floats six above the composer"),
-+			bottom = function(): number
-+				local f = foot()
-+				return if f > 0 then f + 2 else 0
-+			end,
-+			pt = ui.raw(36, "room above the floating pill for its drop shadow when clipped above the composer"),
-+			pb = function(): number
-+				return ui.raw(if foot() > 0 then 4 else 6, "Zeron's: the pill floats six above the composer")
-+			end,
-+			overflow = "hidden",
- 			justify = "center",
- 			pointer_events = "none",
- 			x = motion.spring(ui.computed(function(): number
+@@ -2,6 +2,7 @@ use std::collections::{HashMap, HashSet, VecDeque};
+ use std::io::{Read as _, Seek as _, SeekFrom};
+ use std::path::PathBuf;
+ use std::sync::Mutex;
++use std::sync::atomic::{AtomicU8, Ordering};
+ 
+ use tokio::sync::{Notify, watch};
+ use zeron_proto::{BackgroundTask, BackgroundTaskOutput, WaitingKind, WaitingOn};
+@@ -40,6 +41,8 @@ pub(crate) struct BackgroundWork {
+     waits: Mutex<Waits>,
+     waiting: watch::Sender<Vec<WaitingOn>>,
+     woke: Notify,
++    wake_seq: watch::Sender<u64>,
++    wake_pending: AtomicU8,
+ }
+ 
+ impl Default for BackgroundWork {
+@@ -52,6 +55,8 @@ impl Default for BackgroundWork {
+             waits: Mutex::default(),
+             waiting: watch::Sender::new(Vec::new()),
+             woke: Notify::new(),
++            wake_seq: watch::Sender::new(0),
++            wake_pending: AtomicU8::new(0),
+         }
+     }
+ }
+@@ -143,13 +148,35 @@ impl BackgroundWork {
+     }
+ 
+     pub fn note_wake(&self) {
++        self.wake_seq.send_modify(|n| *n = n.saturating_add(1));
+         self.woke.notify_one();
+     }
+ 
+     pub async fn woke(&self) {
+         self.woke.notified().await;
+     }
+ 
++    pub fn watch_wakes(&self) -> watch::Receiver<u64> {
++        self.wake_seq.subscribe()
++    }
++
++    pub fn set_wake_pending(&self, pending: Option<bool>) {
++        let code = match pending {
++            None => 0,
++            Some(false) => 1,
++            Some(true) => 2,
++        };
++        self.wake_pending.store(code, Ordering::Release);
++    }
++
++    pub fn take_wake_pending(&self) -> Option<bool> {
++        match self.wake_pending.swap(0, Ordering::AcqRel) {
++            1 => Some(false),
++            2 => Some(true),
++            _ => None,
++        }
++    }
++
+     fn publish_waiting(&self) {
+         let now: Vec<WaitingOn> = {
+             let listed = self.tasks.borrow();
+```
+
+**File**: `crates/harness/src/claude/background.rs` (modified, +99/-26)
+```diff
+@@ -1,4 +1,4 @@
+-use std::collections::HashMap;
++use std::collections::{HashMap, HashSet};
+ use std::path::PathBuf;
+ 
+ use chrono::{DateTime, Utc};
+@@ -9,31 +9,15 @@ use super::wire::{Frame, MessageFrame, SystemFrame};
+ 
+ const MAX_COMMANDS: usize = 256;
+ 
+-pub(super) fn agents(tasks: Option<&[Value]>) -> Vec<zeron_proto::WaitingOn> {
+-    tasks
+-        .into_iter()
+-        .flatten()
+-        .filter(|task| task.get("task_type").and_then(Value::as_str) == Some("local_agent"))
+-        .filter_map(|task| {
+-            let id = task.get("task_id").and_then(Value::as_str)?;
+-            let label = task
+-                .get("description")
+-                .and_then(Value::as_str)
+-                .map(str::trim)
+-                .filter(|d| !d.is_empty())
+-                .unwrap_or("Background agent");
+-            Some(zeron_proto::WaitingOn::runtime(id.to_owned(), zeron_proto::WaitingKind::Agent, label.to_owned()))
+-        })
+-        .collect()
+-}
+-
+ #[derive(Default)]
+ pub(super) struct BackgroundShells {
+     commands: Vec<(String, String)>,
+     spawned_by: HashMap<String, String>,
+     output_files: HashMap<String, PathBuf>,
+     tasks_dir: Option<PathBuf>,
+     listed: Vec<Listed>,
++    subagent_tasks: HashSet<String>,
++    last_roster: Vec<Value>,
+ }
+ 
+ struct Listed {
+@@ -101,6 +85,11 @@ impl BackgroundShells {
+     fn system(&mut self, system: &SystemFrame) -> bool {
+         match system.subtype.as_str() {
+             "task_started" => {
++                if system.owned_by_subagent
++                    && let Some(task) = system.task_id.as_deref().filter(|t| !t.is_empty())
++                {
++                    self.subagent_tasks.insert(task.to_owned());
++                }
+                 if let (Some(task), Some(tool)) = (
+                     system.task_id.as_deref().filter(|t| !t.is_empty()),
+                     system.tool_use_id.as_deref().filter(|t| !t.is_empty()),
+@@ -111,6 +100,7 @@ impl BackgroundShells {
+                 false
+             }
+             "background_tasks_changed" => {
++                self.last_roster = system.tasks.clone().unwrap_or_default();
+                 let now = Utc::now();
+                 let roster: Vec<(String, Option<String>)> = system
+                     .tasks
+@@ -151,20 +141,54 @@ impl BackgroundShells {
+                 true
+             }
+             "task_notification" => {
+-                if let Some(tool) = system
+-                    .task_id
+-                    .as_deref()
+-                    .and_then(|task| self.spawned_by.remove(task))
+-                {
+-                    self.commands.retain(|(id, _)| *id != tool);
+-                    self.output_files.remove(&tool);
++                if let Some(task) = system.task_id.as_deref() {
++                    self.subagent_tasks.remove(task);
++                    if let Some(tool) = self.spawned_by.remove(task) {
++                        self.commands.retain(|(id, _)| *id != tool);
++                        self.output_files.remove(&tool);
++                    }
+                 }
+                 false
+             }
+             _ => false,
+         }
+     }
+ 
++    pub fn awaited_agents(&self) -> Vec<zeron_proto::WaitingOn> {
++        self.last_roster
++            .iter()
++            .filter_map(|task| {
++                let id = task.get("task_id").and_then(Value::as_str)?;
++                let kind = match task.get("task_type").and_then(Value::as_str) {
++                    Some("local_agent") => zeron_proto::WaitingKind::Agent,
++                    Some("local_bash")
++                        if task.get("owned_by_subagent").and_then(Value::as_bool) == Some(true)
++                            || self.subagent_tasks.contains(id) =>
++                    {
++                        zeron_proto::WaitingKind::Process
++                    }
++                    _ if task.get("owned_by_subagent").and_then(Value::as_bool) == Some(true)
++                        || self.subagent_tasks.contains(id) =>
++                    {
++                        zeron_proto::WaitingKind::Agent
++                    }
++                    _ => return None,
++                };
++                let fallback = match kind {
++                    zeron_proto::WaitingKind::Process => "Background command",
++                    _ => "Background agent",
++                };
++                let label = task
++                    .get("description")
++                    .and_then(Value::as_str)
++                    .map(str::trim)
++                    .filter(|d| !d.is_empty())
++                    .unwrap_or(fallback);
++                Some(zeron_proto::WaitingOn::runtime(id.to_owned(), kind, label.to_owned()))
++            })
++            .collect()
++    }
++
+     pub fn tasks(&self) -> Vec<BackgroundTask> {
+         self.listed
+             .iter()
+@@ -364,4 +388,53 @@ mod tests {
+         assert_eq!(tasks[0].command, command);
+         assert_eq!(tasks[0].description, None);
+     }
++
++    #[test]
++    fn subagent_
+```
+
+**File**: `crates/harness/src/claude/mod.rs` (modified, +9/-1)
+```diff
+@@ -1515,6 +1515,8 @@ async fn run_session(session: Session) {
+             child.shutdown(kill_grace).await;
+             shells = background::BackgroundShells::default();
+             turn.set_background_processes(Vec::new());
++            turn.set_background_agents(Vec::new());
++            turn.set_wake_pending(None);
+             let mut fresh = launched.clone();
+             fresh.resume = None;
+             match ClaudeHarness::launch(&exe, &fresh, title_only) {
+@@ -1635,7 +1637,10 @@ async fn run_session(session: Session) {
+                         match system.subtype.as_str() {
+                             "background_tasks_changed" => {
+                                 turn.set_background(system.tasks.as_ref().map_or(0, Vec::len));
+-                                turn.set_background_agents(background::agents(system.tasks.as_deref()));
++                                turn.set_background_agents(shells.awaited_agents());
++                            }
++                            "task_started" if system.owned_by_subagent => {
++                                turn.set_background_agents(shells.awaited_agents());
+                             }
+                             "init" => {
+                                 if !turn_open {
+@@ -1699,6 +1704,9 @@ async fn run_session(session: Session) {
+                         );
+                         continue;
+                     }
++                    if let Frame::Result(res) = &frame {
++                        turn.set_wake_pending(res.queued_turn_count.map(|n| n > 0));
++                    }
+                     let events = norm.normalize(frame, interrupted || stopping.is_some());
+                     if norm.started() {
+                         restore_fallback = false;
+```
+
+**File**: `crates/harness/src/claude/wire.rs` (modified, +28/-0)
+```diff
+@@ -75,6 +75,8 @@ pub(crate) struct SystemFrame {
+     #[serde(default, alias = "taskId")]
+     pub task_id: Option<String>,
+     #[serde(default)]
++    pub owned_by_subagent: bool,
++    #[serde(default)]
+     pub subagent_type: Option<String>,
+     #[serde(default)]
+     pub description: Option<String>,
+@@ -235,6 +237,8 @@ pub(crate) struct ResultFrame {
+     pub terminal_reason: Option<String>,
+     #[serde(default)]
+     pub api_error_status: Option<u64>,
++    #[serde(default)]
++    pub queued_turn_count: Option<u64>,
+     #[serde(skip)]
+     pub unreadable: bool,
+ }
+@@ -738,4 +742,28 @@ mod tests {
+             user_message_line("hi")
+         );
+     }
++
++    #[test]
++    fn result_frame_parses_queued_turn_count_and_system_parses_owned_by_subagent() {
++        let queued = r#"{"type":"result","subtype":"success","is_error":false,"queued_turn_count":2}"#;
++        match parse_frame(queued).expect("parses") {
++            Frame::Result(r) => assert_eq!(r.queued_turn_count, Some(2)),
++            other => panic!("unexpected frame: {other:?}"),
++        }
++        let empty = r#"{"type":"result","subtype":"success","is_error":false,"queued_turn_count":0}"#;
++        match parse_frame(empty).expect("parses") {
++            Frame::Result(r) => assert_eq!(r.queued_turn_count, Some(0)),
++            other => panic!("unexpected frame: {other:?}"),
++        }
++        let omitted = r#"{"type":"result","subtype":"success","is_error":false}"#;
++        match parse_frame(omitted).expect("parses") {
++            Frame::Result(r) => assert_eq!(r.queued_turn_count, None),
++            other => panic!("unexpected frame: {other:?}"),
++        }
++        let started = r#"{"type":"system","subtype":"task_started","task_id":"b1","owned_by_subagent":true}"#;
++        match parse_frame(started).expect("parses") {
++            Frame::System(s) => assert!(s.owned_by_subagent),
++            other => panic!("unexpected frame: {other:?}"),
++        }
++    }
+ }
+```
+
+**File**: `crates/harness/src/lib.rs` (modified, +12/-0)
+```diff
+@@ -255,6 +255,18 @@ impl TurnControl {
+         self.processes.woke().await;
+     }
+ 
++    pub fn watch_wakes(&self) -> tokio::sync::watch::Receiver<u64> {
++        self.processes.watch_wakes()
++    }
++
++    pub fn set_wake_pending(&self, pending: Option<bool>) {
++        self.processes.set_wake_pending(pending);
++    }
++
++    pub fn take_wake_pending(&self) -> Option<bool> {
++        self.processes.take_wake_pending()
++    }
++
+     pub fn mark_awaited(
+         &self,
+         ids: &[String],
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1832** (2026-12-11): fix(engine): keep waiting chats in Working via unstarvable heartbeats and ParkedWait fixes (@wingleeio)
 - **PR #1830** (2026-12-11): feat(zgx): pick sidebar sessions one by one with Cmd/Ctrl-click (@jsgrrchg)
 - **PR #1829** (2026-12-11): Zeron 0.3.30 (@wingleeio)
 - **PR #1824** (closed): Fix/windows ci direct engine (@XGrin)
 - **PR #1819** (2026-12-10): perf(zgx): lock 120 Hz scrolling with 0 dropped frames, 16 ms latency, and 100-tool torture harness (@wingleeio)
 - **PR #1810** (2026-12-09): Zeron 0.3.29 (@wingleeio)
-- **PR #1806** (2026-12-09): fix(zgx): eliminate choppy scrolling, thread-open flash, and duplicate blur passes (@wingleeio)
 
 ---
 
@@ -1693,46 +2089,61 @@ Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. zgx): eliminate choppy scrolling, thread-open flash, and duplicate blur passes
+## X. engine): keep waiting chats in Working via unstarvable heartbeats and ParkedWait
 
 **RULE**:
-When implementing operations in `apps/zgx/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/engine/src/delegation.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d7106938`: zgx): eliminate choppy scrolling, thread-open flash, and duplicate blur passes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d9ef761`: engine): keep waiting chats in Working via unstarvable heartbeats and ParkedWait fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/zgx/Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/engine/src/delegation.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "gi
+    last_live: Mutex<HashMap<String, DateTime<Utc>>>,
+                last_live: Mutex::default(),
+        let last_live = lock(&self.inner.last_live);
+            .filter(|t| {
+                let fresh_at = last_live
+                    .get(&t.task_id)
+                    .copied()
+                    .map_or(t.updated_at, |seen| t.updated_at.max(seen));
+                t.holds_parent() && now - fresh_at < HOLDS_MACHINE
+            })
+        let mut wake = zeron_sync::wake::subscribe();
+            let beat_in = self
+                .sessions
+                .heartbeat_and_next_in(known.iter().map(String::as_str));
+            let wake_in = match (next, beat_in) {
+                (Some(a), Some(b)) => Some(a.min(b)),
+                (a, b) => a.or(b),
+            };
+                match wake_in {
+                    None => std::future::pending().await,
+                    Some(delay) => tokio::time::sleep(delay).await,
+                _ = wake.recv(), if !known.is_empty() => {}
+                () = tick => {}
+            lock(&self.tasks.inner.last_live).insert(task.task_id.clone(), now);
+        let open_ids: HashSet<String> = self
+            .tasks
+            .held()
+    
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "gi
+            .filter(|t| t.holds_parent() && now - t.updated_at < HOLDS_MACHINE)
+                match (known.is_empty(), next) {
+                    (true, _) => std::future::pending().await,
+                    (false, next) => {
+                        tokio::time::sleep(next.unwrap_or(self.tasks.timing().tick).min(self.tasks.timing().tick)).await
+                    }
+                () = tick => for parent in &known { self.sessions.heartbeat(parent) },
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d7106938` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d9ef761` are properly handled with clean fallback behavior.

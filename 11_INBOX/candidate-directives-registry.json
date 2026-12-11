@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T18:01:31.696Z",
+  "last_updated": "2026-12-11T18:13:40.409Z",
   "directives": [
     {
       "id": "CD-001",
@@ -135466,6 +135466,50 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",
       "domain_letter": "L"
+    },
+    {
+      "id": "CD-11PR",
+      "directive_title": "keep waiting chats in Working via unstarvable heartbeats and ParkedWait",
+      "source_repo": "zeronsh/zeron",
+      "source_commit": "5d9b0386",
+      "staged_file": "11_INBOX/candidate-directives/CD-11PR-keep-waiting-chats-in-working-via-unstarvable-heartbeats-and-parkedwait.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-15RC",
+      "directive_title": "fixed get event's properties",
+      "source_repo": "openreplay/openreplay",
+      "source_commit": "81884078",
+      "staged_file": "11_INBOX/candidate-directives/CD-15RC-fixed-get-event-s-properties.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-18XC",
+      "directive_title": "engine): keep waiting chats in Working via unstarvable heartbeats and ParkedWait",
+      "source_repo": "zeronsh-zeron-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-18XC-engine-keep-waiting-chats-in-working-via-unstarvable-heartbeats-and-parkedwait.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-1AD4",
+      "directive_title": "gapi): fixed get event's properties",
+      "source_repo": "openreplay-openreplay-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1AD4-gapi-fixed-get-event-s-properties.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
     }
   ]
 }

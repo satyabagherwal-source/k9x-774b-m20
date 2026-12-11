@@ -475,8 +475,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
     "sourceVersion": "hf-comfy-org-qwen-image-2.1",
     "license": "Open-Source",
-    "contentHash": "f503ee3a12cfc3fcd7311c620c73405125be8b55e4c56e5b88c266bfacfdba8f",
-    "lastHarvestedAt": "2026-12-10T02:59:00.252Z",
+    "contentHash": "fed6e9379e22e722617828bc4ae3a90b5e4b713ed88a6d3b26293edab7b27f39",
+    "lastHarvestedAt": "2026-12-11T18:13:26.522Z",
     "learningId": "learn-huggingface-comfy-org-qwen-image-2-1"
   },
   "hf-akhilaaa3-jev-omni": {
@@ -3323,10 +3323,10 @@
     "repository": "openreplay/openreplay",
     "platform": "github",
     "sourceUrl": "https://github.com/openreplay/openreplay",
-    "sourceVersion": "e44bc96a",
+    "sourceVersion": "81884078",
     "license": "NOASSERTION",
-    "contentHash": "45c23ae223be0f8bf120fdf9c1b11a917b96641fab9672d0c0f411642d241353",
-    "lastHarvestedAt": "2026-12-09T15:59:24.742Z",
+    "contentHash": "2de1bd584f88224406fba9c3a87cb5f2c609b98140f4644762e6c4b157e6f1a2",
+    "lastHarvestedAt": "2026-12-11T18:13:34.127Z",
     "learningId": "learn-github-openreplay-openreplay"
   },
   "kumahq-kuma": {
@@ -3433,10 +3433,10 @@
     "repository": "zeronsh/zeron",
     "platform": "github",
     "sourceUrl": "https://github.com/zeronsh/zeron",
-    "sourceVersion": "63316a82",
+    "sourceVersion": "5d9b0386",
     "license": "MIT",
-    "contentHash": "ea817548c897b42409182c5f78b545e2629f1a66c8cece91de71e28238ca7a3f",
-    "lastHarvestedAt": "2026-12-11T06:07:07.954Z",
+    "contentHash": "c126d0807f554d552a835a8c6fb3c6045fd9941b53e7fd43e9e7ea1892258299",
+    "lastHarvestedAt": "2026-12-11T18:13:28.886Z",
     "learningId": "learn-github-zeronsh-zeron"
   },
   "welldone-software-why-did-you-render": {
