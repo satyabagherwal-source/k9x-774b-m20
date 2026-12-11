@@ -18040,3 +18040,7 @@ Every entry in this ledger must capture:
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `3d17a234` | Multi-dimensional audit evidence | 2026-12-11T09:12:26.897Z |
 | `learn-dom-k-788de6de` | `project://hf-unsloth-embeddinggemma-2-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md` | 2026-12-11T09:13:02.499Z |
 | `learn-dom-f-965f6969` | `project://hf-unsloth-embeddinggemma-2-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md` | 2026-12-11T09:13:38.165Z |
+| `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `89545929` | Multi-dimensional audit evidence | 2026-12-11T09:25:53.188Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `71134f2b` | Multi-dimensional audit evidence | 2026-12-11T09:25:54.303Z |
+| `learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark` | `https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-11T09:26:44.075Z |
+| `learn-dom-h-4bea0945` | `project://hf-autotrust-glm5.3-flash-e224-dgx-spark` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md` | 2026-12-11T09:27:19.757Z |

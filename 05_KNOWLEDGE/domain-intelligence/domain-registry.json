@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T09:13:41.531Z",
-  "total_records": 3821,
+  "last_updated": "2026-12-11T09:27:26.027Z",
+  "total_records": 3824,
   "domains": {
     "A": {
       "total": 38,
@@ -2226,7 +2226,7 @@
       ]
     },
     "H": {
-      "total": 975,
+      "total": 978,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3202,7 +3202,10 @@
         "domain_intelligence-technical-construction-intelligence-canberkkkkkk-ema-lightning-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hf-canberkkkkkk-ema-lightning-learnings-core",
         "domain_intelligence-technical-construction-intelligence-unsloth-embeddinggemma-2-gguf-core-invariant",
-        "domain_intelligence-technical-construction-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-c"
+        "domain_intelligence-technical-construction-intelligence-hf-unsloth-embeddinggemma-2-gguf-learnings-c",
+        "domain_intelligence-technical-construction-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-i",
+        "DOM-H-4BEA0945",
+        "domain_intelligence-technical-construction-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-lea"
       ]
     },
     "I": {
@@ -11187,8 +11190,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "17f2c4c623af95d7ec70eb84348b5097af5e3aa1591124258c4463e727f63da1",
-      "created_at": "2026-12-11T03:25:48.709Z"
+      "content_hash": "077953321a757d6ff82dbcf7aedc46502ea067027e5ef6f62dd73ed5d60e37ff",
+      "created_at": "2026-12-11T09:25:54.946Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11265,8 +11268,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "55136bccbb7c63d7f7fcbea124e9524d6d7f2bc4a602dbb26119d15eebc865e4",
-      "created_at": "2026-12-11T03:25:55.754Z"
+      "content_hash": "97adee81b84e57e191bb9c5f8aad1f9cd1f719c82e032865ca1396ec47f638d0",
+      "created_at": "2026-12-11T09:27:26.027Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -56947,8 +56950,8 @@
       "title": "Architecture Intelligence: goodrain/rainbond Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goodrain-rainbond-architecture-intelligence-goodrain-rainbond-core-invariants.md",
       "repository": "goodrain/rainbond",
-      "content_hash": "83a2b5c932eed55e68bfaff80fa5cb7dbf65bbf7387cefb51d02aa798dcfbd9f",
-      "created_at": "2026-12-04T01:06:55.577Z"
+      "content_hash": "6065a05013aad7365982ff6e106f185e7e967295217d8907a874442a8382cd62",
+      "created_at": "2026-12-11T09:25:53.808Z"
     },
     "domain_intelligence-architecture-intelligence-goodrain-rainbond-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-goodrain-rainbond-learnings-core-invariants",
@@ -56956,8 +56959,8 @@
       "title": "Architecture Intelligence: goodrain-rainbond-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goodrain-rainbond-learnings-architecture-intelligence-goodrain-rainbond-learning.md",
       "repository": "goodrain-rainbond-learnings",
-      "content_hash": "094ba82b990061a275bf5d53399b1ea23f7a3d27bff7acba0864b04a394d5218",
-      "created_at": "2026-12-04T01:07:00.025Z"
+      "content_hash": "2b9abca0f66c314f0c585d5adf29ae0968aee0dbfa78360ce010384cc0b34cc0",
+      "created_at": "2026-12-11T09:27:24.375Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen4-35b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen4-35b-a3b-core-invariants",
@@ -67004,6 +67007,58 @@
       "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
       "content_hash": "861b12b9564e74901117d8876edc1bccfda5f919cf4b5e5de4502ce8628d4b30",
       "created_at": "2026-12-11T09:13:39.572Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-i": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-i",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: autotrust/GLM5.3-Flash-E224-DGX-Spark Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-glm5-3-flash-e224-dgx-spark-technical-construction-intelligence-aut.md",
+      "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
+      "content_hash": "a9b7f0d4e16191c7010368151912136501824d4e7a6b5102afbcfee483524ba4",
+      "created_at": "2026-12-11T09:26:44.799Z"
+    },
+    "DOM-H-4BEA0945": {
+      "record_id": "DOM-H-4BEA0945",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "ConnectX-7 Inter-Node All-to-All Buffer Exhaustion (BUG-DGX-SPARK-01)",
+      "content": "Expert Parallelism over commodity or desktop interconnects (ConnectX-7) requires algorithmic traffic shaping (Sinkhorn load balancing) rather than relying strictly on unconstrained token routing.",
+      "content_hash": "723206b7bbe4f41606cd46e51294758d8b7ff18294a3806af7b0949b1dcdbce4",
+      "summary": "Gating projections without Sinkhorn constraints dynamically routed up to 45% of concurrent tokens to a single expert residing on Node 1. The -> Expert Parallelism over commodity or desktop interconnects (ConnectX-7) requires algorithmic traffic shaping (Sinkhorn load balancing) rathe",
+      "provenance": {
+        "source_uri": "project://hf-autotrust-glm5.3-flash-e224-dgx-spark/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T09:26:48.677Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-autotrust-glm5.3-flash-e224-dgx-spark)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` parameter `\"base_model_ep_plan\"` mapping `layers.*.mlp.gate` to `\"torch_a2a_router\"`, along with runbook documentation in `README.md` (`DEPLOY-2X-DGX-SPARK.md` runbook for ConnectX-7 link)."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T09:27:19.698Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-lea": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-lea",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnings-technical-construction-intell.md",
+      "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
+      "content_hash": "0a2af93cef491233862ca6e43885a16791156020d8b85ffbe41344bd9a69f9d0",
+      "created_at": "2026-12-11T09:27:22.239Z"
     }
   }
 }

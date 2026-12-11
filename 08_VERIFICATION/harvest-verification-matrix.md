@@ -18007,3 +18007,7 @@
 | `CYCLE-20261211-P9N0` | `2026-12-11T09:12:26.892Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13457, Rule 13458, Rule 13459` | Yes (`2f5cb4a0...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T09:13:02.499Z` | `hf-unsloth-embeddinggemma-2-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-788DE6DE` [Domain K] | Yes (`2f4e4775...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T09:13:38.165Z` | `hf-unsloth-embeddinggemma-2-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-965F6969` [Domain F] | Yes (`b967d3c9...`) |
+| `CYCLE-20261211-6JRY` | `2026-12-11T09:25:53.182Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13460` | Yes (`d9e9c2d4...`) |
+| `CYCLE-20261211-6KMX` | `2026-12-11T09:25:54.297Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13461` | Yes (`266991f3...`) |
+| `CYCLE-20261211-7N1H` | `2026-12-11T09:26:44.069Z` | `autotrust/GLM5.3-Flash-E224-DGX-Spark` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13462, Rule 13463, Rule 13464` | Yes (`fe629c6c...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T09:27:19.757Z` | `hf-autotrust-glm5.3-flash-e224-dgx-spark` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-4BEA0945` [Domain H] | Yes (`723206b7...`) |

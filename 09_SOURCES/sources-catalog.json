@@ -175,8 +175,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
     "sourceVersion": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
     "license": "Open-Source",
-    "contentHash": "16e5bbd1b0d325c4e9ed8559969990d75b19eff8035ed00288d3d7f9f29516b8",
-    "lastHarvestedAt": "2026-12-06T03:35:35.052Z",
+    "contentHash": "fe629c6c6c5dc004f0bcbedf5c0dd7471b73deda9c17f4434039a6a91ba1d75e",
+    "lastHarvestedAt": "2026-12-11T09:26:44.075Z",
     "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark"
   },
   "hf-liquidai-d1-3b": {
@@ -2623,10 +2623,10 @@
     "repository": "goodrain/rainbond",
     "platform": "github",
     "sourceUrl": "https://github.com/goodrain/rainbond",
-    "sourceVersion": "d56e2a69",
+    "sourceVersion": "89545929",
     "license": "NOASSERTION",
-    "contentHash": "3ebcea6222b239df7f76d083be05ad6b06586498f2480ee06b0abf3ef30a3802",
-    "lastHarvestedAt": "2026-12-09T23:48:31.127Z",
+    "contentHash": "d9e9c2d43dcf72e9cb225cdd7f6a9d772171d5ebc37a28251d679346f2924778",
+    "lastHarvestedAt": "2026-12-11T09:25:53.188Z",
     "learningId": "learn-github-goodrain-rainbond"
   },
   "bee-san-ciphey": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "8cb6d132",
+    "sourceVersion": "71134f2b",
     "license": "NOASSERTION",
-    "contentHash": "0ce25b9c0371d3707d4bcac5490f21be68198ba0a200f1d00184d5f616877089",
-    "lastHarvestedAt": "2026-12-11T03:25:48.022Z",
+    "contentHash": "266991f3f9d315a907790d0318e54ccd1d063620dd73ce2e61f927d9e1d191dc",
+    "lastHarvestedAt": "2026-12-11T09:25:54.303Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {

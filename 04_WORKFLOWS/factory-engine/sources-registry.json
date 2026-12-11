@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T09:12:31.047Z",
-    "lastVerified": "2026-12-11T09:12:31.047Z",
+    "lastChecked": "2026-12-11T09:26:48.511Z",
+    "lastVerified": "2026-12-11T09:26:48.511Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-11T08:13:48.460Z",
+    "lastChecked": "2026-12-11T09:25:51.653Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-11T08:13:48.460Z"
+    "lastVerified": "2026-12-11T09:25:51.653Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1293,14 +1293,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T03:25:46.357Z",
-    "lastVerified": "2026-12-11T03:25:46.357Z",
+    "lastChecked": "2026-12-11T09:25:51.905Z",
+    "lastVerified": "2026-12-11T09:25:51.905Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "0ce25b9c0371d3707d4bcac5490f21be68198ba0a200f1d00184d5f616877089",
+    "contentHash": "266991f3f9d315a907790d0318e54ccd1d063620dd73ce2e61f927d9e1d191dc",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2600,14 +2600,14 @@
     "officialUrl": "https://github.com/goodrain/rainbond",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T23:48:29.259Z",
-    "lastVerified": "2026-12-09T23:48:29.259Z",
+    "lastChecked": "2026-12-11T09:25:49.488Z",
+    "lastVerified": "2026-12-11T09:25:49.488Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goodrain-rainbond",
-    "contentHash": "3ebcea6222b239df7f76d083be05ad6b06586498f2480ee06b0abf3ef30a3802",
+    "contentHash": "d9e9c2d43dcf72e9cb225cdd7f6a9d772171d5ebc37a28251d679346f2924778",
     "promotedRulesCount": 1,
-    "recentFixesCount": 9,
+    "recentFixesCount": 14,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3421,9 +3421,9 @@
   "imsnif-bandwhich": {
     "name": "bandwhich",
     "officialUrl": "https://github.com/imsnif/bandwhich",
-    "lastChecked": "2026-12-09T14:46:14.811Z",
+    "lastChecked": "2026-12-11T09:25:36.653Z",
     "revisionIdentifier": "1899870c",
-    "lastVerified": "2026-12-09T14:46:14.811Z"
+    "lastVerified": "2026-12-11T09:25:36.653Z"
   },
   "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
     "name": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
@@ -4345,9 +4345,9 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-12-09T21:57:35.742Z",
+    "lastChecked": "2026-12-11T09:25:49.123Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-12-09T21:57:35.742Z"
+    "lastVerified": "2026-12-11T09:25:49.123Z"
   },
   "chmln-sd": {
     "name": "sd",
@@ -7822,13 +7822,13 @@
     "officialUrl": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-06T03:35:34.294Z",
-    "lastVerified": "2026-12-06T03:35:34.294Z",
+    "lastChecked": "2026-12-11T09:25:39.485Z",
+    "lastVerified": "2026-12-11T09:25:39.485Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
-    "contentHash": "16e5bbd1b0d325c4e9ed8559969990d75b19eff8035ed00288d3d7f9f29516b8",
-    "promotedRulesCount": 0,
+    "contentHash": "fe629c6c6c5dc004f0bcbedf5c0dd7471b73deda9c17f4434039a6a91ba1d75e",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
@@ -10035,9 +10035,9 @@
   "kudoleh-ios-clean-architecture-mvvm": {
     "name": "iOS-Clean-Architecture-MVVM",
     "officialUrl": "https://github.com/kudoleh/iOS-Clean-Architecture-MVVM",
-    "lastChecked": "2026-12-08T03:11:27.343Z",
+    "lastChecked": "2026-12-11T09:25:41.605Z",
     "revisionIdentifier": "a68da3e3",
-    "lastVerified": "2026-12-08T03:11:27.343Z"
+    "lastVerified": "2026-12-11T09:25:41.605Z"
   },
   "chris-c-thomas-oxideseo": {
     "name": "OxideSEO",

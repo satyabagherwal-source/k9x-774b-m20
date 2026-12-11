@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T09:13:41.216Z",
+  "last_updated": "2026-12-11T09:27:25.721Z",
   "directives": [
     {
       "id": "CD-001",
@@ -133777,6 +133777,72 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-6K1E",
+      "directive_title": "lock upstream Noble Builder release version in resolve",
+      "source_repo": "goodrain/rainbond",
+      "source_commit": "89545929",
+      "staged_file": "11_INBOX/candidate-directives/CD-6K1E-lock-upstream-noble-builder-release-version-in-resolve.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-6KWS",
+      "directive_title": "pre-build delegates and extra contracts before #[freenet_test] timeouts",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "71134f2b",
+      "staged_file": "11_INBOX/candidate-directives/CD-6KWS-pre-build-delegates-and-extra-contracts-before-freenet_test-timeouts.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-8EXF",
+      "directive_title": "Multi-Token Prediction (MTP) Speculative Draft Quantization Boundary",
+      "source_repo": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8EXF-multi-token-prediction-mtp-speculative-draft-quantization-boundary.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8EXG",
+      "directive_title": "Sparse-Linear Hybrid Attention Cadence Synchronization",
+      "source_repo": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8EXG-sparse-linear-hybrid-attention-cadence-synchronization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-8HW6",
+      "directive_title": "cnb): lock upstream Noble Builder release version in resolve",
+      "source_repo": "goodrain-rainbond-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8HW6-cnb-lock-upstream-noble-builder-release-version-in-resolve.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8J65",
+      "directive_title": "test: pre-build delegates and extra contracts before #[freenet_test] timeouts",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8J65-test-pre-build-delegates-and-extra-contracts-before-freenet_test-timeouts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "K"
     }
   ]
 }

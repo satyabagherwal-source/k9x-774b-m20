@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-CQVJ",
-    "timestamp": "2026-12-09T11:19:20.335Z",
-    "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
-    "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
-    "contentHash": "344497cf711146070fe5956bfe63227e6a140834e2072d97f2d699ac0974f071",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-CSS8",
-    "timestamp": "2026-12-09T11:19:22.808Z",
-    "repository": "Kuddev/pebrel",
-    "learningId": "learn-github-kuddev-pebrel",
-    "contentHash": "b8de476b30290dc108d0110d67b7fc775634a4a6ec5f284a181eb29c0d46597d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-CWNO",
-    "timestamp": "2026-12-09T11:19:27.828Z",
-    "repository": "dkhamsing/open-source-ios-apps",
-    "learningId": "learn-github-dkhamsing-open-source-ios-apps",
-    "contentHash": "90d8e0655edcb77f1c6abfc7b036b1e7926be4db6bcfd4463a1ff44ca87f94c6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-V6AI",
     "timestamp": "2026-12-09T11:33:40.122Z",
     "repository": "microsoft/Aion-1.0-Instruct-2.3B",
@@ -7490,6 +7445,51 @@
     "repository": "risingwavelabs/risingwave",
     "learningId": "learn-github-risingwavelabs-risingwave",
     "contentHash": "2f5cb4a04bc6960f4a312cf9790d4df25a8d49343438fc2b54496f34d58e0f74",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-6JRY",
+    "timestamp": "2026-12-11T09:25:53.182Z",
+    "repository": "goodrain/rainbond",
+    "learningId": "learn-github-goodrain-rainbond",
+    "contentHash": "d9e9c2d43dcf72e9cb225cdd7f6a9d772171d5ebc37a28251d679346f2924778",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-6KMX",
+    "timestamp": "2026-12-11T09:25:54.297Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "266991f3f9d315a907790d0318e54ccd1d063620dd73ce2e61f927d9e1d191dc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-7N1H",
+    "timestamp": "2026-12-11T09:26:44.069Z",
+    "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
+    "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
+    "contentHash": "fe629c6c6c5dc004f0bcbedf5c0dd7471b73deda9c17f4434039a6a91ba1d75e",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

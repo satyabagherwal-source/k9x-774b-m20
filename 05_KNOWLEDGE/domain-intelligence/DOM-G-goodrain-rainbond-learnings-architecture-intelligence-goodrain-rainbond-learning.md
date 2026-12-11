@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T01:06:59.631Z",
+  "timestamp": "2026-12-11T09:27:23.877Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-goodrain-rainbond-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [goodrain-rainbond-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T01:06:59.631Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T09:27:23.877Z`  
 > **Learning ID**: `LEARN-EVO-goodrain-rainbond-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from goodrain-rainbond-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source**: github ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
-> **Source Version**: `7319e8d0`  
+> **Source Version**: `89545929`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T01:06:53.589Z  
+> **Timestamp**: 2026-12-11T09:25:51.588Z  
 > **Learning ID**: `learn-github-goodrain-rainbond`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T01:06:53.583Z  
+> **Harvest Timestamp**: 2026-12-11T09:25:49.488Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Rainbond is an open-source container platform that requires no Kubernetes expertise. Its core capabilities are 100% open source.  It abstracts away infrastructure complexity and provides a unified way to deploy and manage business applications, AI-generated projects, open-source AI software, and large language model services. AI helps teams deploy 
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6313 stars
+- **Stars / Engagement**: 6322 stars
 
 ---
 
@@ -1318,1341 +1318,685 @@ var (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `855448ec` (2026-12-03)
-**Commit Message**: fix: verify secure CNB dependencies on native architectures (#2776)
+### Incident Patch 1: `e76b5bb6` (2026-12-10)
+**Commit Message**: fix(cnb): lock upstream Noble Builder release version in resolve (#2835)
 
-Rebuild and verify native CNB dependencies, preserve immutable package provenance, and retain current build images during cleanup.
+Locks upstream Noble Builder version in resolve for formal publication.
 
-Signed-off-by: ZhangSetSail <[REDACTED_EMAIL]>
+Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/cnb-buildkit-image.yml` (added, +153/-0)
+**File**: `hack/cnb-release/orchestration_test.py` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,153 @@
-+name: cnb-buildkit-image
-+
-+on:
-+  workflow_call:
-+    inputs:
-+      lock:
-+        required: true
-+        type: string
-+      architecture:
-+        required: true
-+        type: string
-+      runner:
-+        required: true
-+        type: string
-+    outputs:
-+      payload:
-+        description: The immutable native BuildKit candidate and repair provenance
-+        value: ${{ jobs.image.outputs.payload }}
-+
-+permissions:
-+  contents: read
-+
-+jobs:
-+  image:
-+    environment: release-v6
-+    runs-on: ${{ inputs.runner }}
-+    timeout-minutes: 90
-+    outputs:
-+      payload: ${{ steps.payload.outputs.payload }}
-+    steps:
-+      - uses: actions/checkout@v4
-+        with:
-+          persist-credentials: false
-+      - name: Free unused hosted-runner SDKs
-+        run: bash hack/cnb-release/free-space.sh
-+      - uses: actions/setup-python@v5
-+        with:
-+          python-version: '3.12'
-+      - name: Restore the exact lock and native runner contract
-+        id: lock
-+        env:
-+          CNB_PAYLOAD: ${{ inputs.lock }}
-+          ARCHITECTURE: ${{ inputs.architecture }}
-+          RUNNER_LABEL: ${{ inputs.runner }}
-+        run: |
-+          set -euo pipefail
-+          case "$ARCHITECTURE/$RUNNER_LABEL/$(uname -m)" in amd64/ubuntu-24.04/x86_64|arm64/ubuntu-24.04-arm/aarch64) ;; *) exit 1 ;; esac
-+          python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/lock.json"
-+          echo "DOCKER_CONFIG=$RUNNER_TEMP/cnb-engine-docker" >> "$GITHUB_ENV"
-+          install -d -m700 "$RUNNER_TEMP/cnb-engine-docker"
-+          printf '%s\n' '{"auths":{}}' > "$RUNNER_TEMP/cnb-engine-docker/config.json"
-+          python3 - <<'PY'
-+          import json, os, sys
-+          from pathlib import Path
-+          sys.path.insert(0, 'hack/cnb-release')
-+          import release, buildkit_proof
-+          lock = json.loads(Path(os.environ['RUNNER_TEMP'], 'lock.json').read_text())
-+          release.verify_preparers(lock.get('preparer_sha256'))
-+          buildkit_proof.verify_sources(lock.get('worker_sha256'), '.')
-+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
-+              output.write('go=' + lock['go_version'] + '\n')
-+          PY
-+      - uses: actions/setup-go@v5
-+        with:
-+          go-version: ${{ steps.lock.outputs.go }}
-+      - name: Install locked registry tools
-+        run: python3 hack/cnb-release/release.py install-tools --lock "$RUNNER_TEMP/lock.json" --tools crane registry
-+      - name: Start the anonymous loopback candidate registry
-+        run: |
-+          set -euo pipefail
-+          registry -port=0 > "$RUNNER_TEMP/cnb-engine-registry.log" 2>&1 &
-+          echo "$!" > "$RUNNER_TEMP/cnb-engine-registry.pid"
-+          python3 - <<'PY'
-+          import os, re, time, urllib.request
-+          from pathlib import Path
-+          log = Path(os.environ['RUNNER_TEMP'], 'cnb-engine-registry.log')
-+          for _ in range(100):
-+              match = re.search(r'serving on port ([0-9]+)', log.read_text())
-+              if match:
-+                  port = int(match.group(1))
-+                  if not 1 <= port <= 65535: raise SystemExit('invalid loopback registry port')
-+                  address = '127.0.0.1:' + str(port)
-+                  with urllib.request.urlopen('http://' + address + '/v2/', timeout=10) as response:
-+                      if response.status != 200: raise SystemExit('registry protocol failed')
-+                  with open(os.environ['GITHUB_ENV'], 'a') as output: output.write('CNB_ENGINE_REGISTRY=' + address + '\n')
-+                  break
-+              time.sleep(0.1)
-+          else: raise SystemExit('loopback registry failed to start')
-+          PY
-+      - name: Build and strictly scan the native candidate before registry authentication
-+        env:
-+          ARCHITECTURE: ${{ inputs.architecture }}
-+        run: |
-+          python3 - <<'PY'
-+          import json, os, sys
-+          from pathlib import Path
-+          sys.path.insert(0, 'hack/cnb-release')
-+          import release, buildkit_repair, buildkit_proof
-+          from smoke import scan_image
-+          root = Path(os.environ['RUNNER_TEMP'])
-+          lock = json.loads((root / 'lock.json').read_text())
-+          release.verify_preparers(lock.get('preparer_sha256'))
-+          buildkit_proof.verify_sources(lock.get('worker_sha256'), '.')
-+          arch = os.environ['ARCHITECTURE']
-+          if lock['buildkit'].get('repair'):
-+              evidence = buildkit_repair.build(lock, arch, root / 'cnb-engine-repair', os.environ['CNB_ENGINE_REGISTRY'] + '/rainbond/buildkit:candidate')
-+              image = evidence['image']
-+          else:
-+              if lock['buildkit']['image'].rsplit('@', 1)[-1] == buildkit_proof.UNREPAIRED_IMAGE_DIGEST:
-+                  raise SystemExit('the audited vulnerable upstream image requires its exact native repair')
-+              image = release.platform_image(lock['buildkit']['image'], arch)
-+              e
+@@ -176,6 +176,7 @@ def run(command, **kwargs):
+             self.assertEqual(lock['buildpacks']['java']['version'], '2.0.1')
+             self.assertEqual(lock['buildpacks']['php']['version'], '2.0.1')
+             self.assertEqual(lock['php'], {'mode':'shared-noble'})
++            self.assertEqual(lock['upstream_builder'], {'repository': 'paketo-buildpacks/ubuntu-noble-builder', 'version': '2.0.1'})
+             self.assertIn(':0.0.73@sha256:', lock['base']['build'])
+             self.assertIn(':0.0.73@sha256:', lock['base']['run'])
+             self.assertEqual(lock['policy']['defaults']['nodejs'], '22')
 ```
 
-**File**: `.github/workflows/cnb-noble-buildpacks.yml` (added, +152/-0)
+**File**: `hack/cnb-release/release.py` (modified, +5/-0)
 ```diff
-@@ -0,0 +1,152 @@
-+name: cnb-noble-buildpacks
-+
-+on:
-+  workflow_call:
-+    inputs:
-+      lock:
-+        required: true
-+        type: string
-+      architecture:
-+        required: true
-+        type: string
-+      runner:
-+        required: true
-+        type: string
-+    outputs:
-+      payload:
-+        description: The complete immutable native Noble buildpack repair results
-+        value: ${{ jobs.image.outputs.payload }}
-+
-+permissions:
-+  contents: read
-+
-+jobs:
-+  image:
-+    environment: release-v6
-+    runs-on: ${{ inputs.runner }}
-+    timeout-minutes: 90
-+    outputs:
-+      payload: ${{ steps.payload.outputs.payload }}
-+    steps:
-+      - uses: actions/checkout@v4
-+        with:
-+          persist-credentials: false
-+      - name: Free unused hosted-runner SDKs
-+        run: bash hack/cnb-release/free-space.sh
-+      - uses: actions/setup-python@v5
-+        with:
-+          python-version: '3.12'
-+      - name: Restore the exact lock and native runner contract
-+        id: lock
-+        env:
-+          CNB_PAYLOAD: ${{ inputs.lock }}
-+          ARCHITECTURE: ${{ inputs.architecture }}
-+          RUNNER_LABEL: ${{ inputs.runner }}
-+        run: |
-+          set -euo pipefail
-+          case "$ARCHITECTURE/$RUNNER_LABEL/$(uname -m)" in amd64/ubuntu-24.04/x86_64|arm64/ubuntu-24.04-arm/aarch64) ;; *) exit 1 ;; esac
-+          python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/lock.json"
-+          echo "DOCKER_CONFIG=$RUNNER_TEMP/cnb-noble-docker" >> "$GITHUB_ENV"
-+          install -d -m700 "$RUNNER_TEMP/cnb-noble-docker"
-+          printf '%s\n' '{"auths":{}}' > "$RUNNER_TEMP/cnb-noble-docker/config.json"
-+          python3 - <<'PY'
-+          import json, os, sys
-+          from pathlib import Path
-+          sys.path.insert(0, 'hack/cnb-release')
-+          import release, buildkit_proof
-+          lock = json.loads(Path(os.environ['RUNNER_TEMP'], 'lock.json').read_text())
-+          release.verify_preparers(lock.get('preparer_sha256'))
-+          buildkit_proof.verify_sources(lock.get('worker_sha256'), '.')
-+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
-+              output.write('go=' + lock['go_version'] + '\n')
-+          PY
-+      - uses: actions/setup-go@v5
-+        with:
-+          go-version: ${{ steps.lock.outputs.go }}
-+      - name: Install locked registry tools
-+        run: python3 hack/cnb-release/release.py install-tools --lock "$RUNNER_TEMP/lock.json" --tools crane registry
-+      - name: Start the anonymous loopback candidate registry
-+        run: |
-+          set -euo pipefail
-+          registry -port=0 > "$RUNNER_TEMP/cnb-noble-registry.log" 2>&1 &
-+          echo "$!" > "$RUNNER_TEMP/cnb-noble-registry.pid"
-+          python3 - <<'PY'
-+          import os, re, time, urllib.request
-+          from pathlib import Path
-+          log = Path(os.environ['RUNNER_TEMP'], 'cnb-noble-registry.log')
-+          for _ in range(100):
-+              match = re.search(r'serving on port ([0-9]+)', log.read_text())
-+              if match:
-+                  port = int(match.group(1))
-+                  if not 1 <= port <= 65535: raise SystemExit('invalid loopback registry port')
-+                  address = '127.0.0.1:' + str(port)
-+                  with urllib.request.urlopen('http://' + address + '/v2/', timeout=10) as response:
-+                      if response.status != 200: raise SystemExit('registry protocol failed')
-+                  with open(os.environ['GITHUB_ENV'], 'a') as output: output.write('CNB_NOBLE_REGISTRY=' + address + '\n')
-+                  break
-+              time.sleep(0.1)
-+          else: raise SystemExit('loopback registry failed to start')
-+          PY
-+      - name: Rebuild and strictly scan every native Noble buildpack before registry authentication
-+        env:
-+          ARCHITECTURE: ${{ inputs.architecture }}
-+        run: |
-+          python3 - <<'PY'
-+          import json, os, sys
-+          from pathlib import Path
-+          sys.path.insert(0, 'hack/cnb-release')
-+          import release, noble_repair, buildkit_proof
-+          from smoke import scan_image
-+          root = Path(os.environ['RUNNER_TEMP'])
-+          lock = json.loads((root / 'lock.json').read_text())
-+          release.verify_preparers(lock.get('preparer_sha256'))
-+          buildkit_proof.verify_sources(lock.get('worker_sha256'), '.')
-+          arch = os.environ['ARCHITECTURE']
-+          inputs = release.resolve_noble_repair(lock['buildpacks'])
-+          if inputs is None:
-+              release.write_json(root / 'cnb-noble-evidence.json', {'complete': True, 'images': {}})
-+              images = {}
-+          else:
-+              if lock.get('noble_repair') != inputs: raise SystemExit('native Noble recipe differs from lock')
-+              evidence = noble_repair.build(lock, arch, root / 'cnb-noble-repair', os.environ['CNB_NOBLE_REGISTRY'] + '/rainbond/noble')
-+              images = evidence['images']
-+              release.write_jso
-```
-
-**File**: `.github/workflows/cnb-package.yml` (modified, +5/-8)
-```diff
-@@ -58,14 +58,11 @@ jobs:
-       - name: Authenticate OCI archive reads
-         if: inputs.kind == 'images'
-         env:
--          REGISTRY_USERNAME: ${{ secrets.CNB_REGISTRY_USERNAME || secrets.DOCKER_USERNAME }}
--          REGISTRY_PASSWORD: ${{ secrets.CNB_REGISTRY_PASSWORD || secrets.DOCKER_PASSWORD }}
--        run: |
--          set -euo pipefail
--          if [ -n "$REGISTRY_USERNAME" ] && [ -n "$REGISTRY_PASSWORD" ]; then
--            host=$(python3 -c 'import json,os; print(json.load(open(os.environ["RUNNER_TEMP"]+"/lock.json"))["registry"].split("/")[0])')
--            printf '%s' "$REGISTRY_PASSWORD" | skopeo login --authfile "$REGISTRY_AUTH_FILE" "$host" --username "$REGISTRY_USERNAME" --password-stdin
--          fi
-+          CNB_REGISTRY_USERNAME: ${{ secrets.CNB_REGISTRY_USERNAME }}
-+          CNB_REGISTRY_PASSWORD: ${{ secrets.CNB_REGISTRY_PASSWORD }}
-+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
-+          DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
-+        run: python3 hack/cnb-release/registry_auth.py --lock "$RUNNER_TEMP/lock.json" --clients skopeo --authfile "$REGISTRY_AUTH_FILE" --optional
-       - name: Install checksum-pinned TOS client
-         env:
-           TOSUTIL_URL: ${{ vars.TOSUTIL_URL }}
-```
-
-**File**: `.github/workflows/cnb-smoke.yml` (modified, +40/-21)
-```diff
-@@ -52,6 +52,7 @@ jobs:
-           CNB_PAYLOAD="$LOCK" python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/lock.json"
-           CNB_PAYLOAD="$MANIFEST" python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/manifest.json"
-           echo "DOCKER_CONFIG=$RUNNER_TEMP/cnb-smoke-docker" >> "$GITHUB_ENV"
-+          echo "CNB_SCAN_EVIDENCE_DIR=$RUNNER_TEMP/cnb-scan-evidence" >> "$GITHUB_ENV"
-           python3 - <<'PY'
-           import json, os
-           lock = json.load(open(os.environ['RUNNER_TEMP']+'/lock.json'))
-@@ -63,32 +64,35 @@ jobs:
-           go-version: ${{ steps.lock.outputs.go }}
-       - name: Install locked build and inspection tools
-         run: |
--          python3 - <<'PY'
--          import json, os, subprocess
--          lock = json.load(open(os.environ['RUNNER_TEMP']+'/lock.json'))
--          for name in ('pack', 'crane'):
--              tool = lock['tools'][name]
--              subprocess.run(['go','install',tool['module']+'@'+tool['version']],check=True)
--          PY
--      - name: Authenticate candidate registry reads
-+          python3 hack/cnb-release/release.py install-tools --lock "$RUNNER_TEMP/lock.json" --tools pack crane registry kind
-+      - name: Verify the native BuildKit engine and Kubernetes compatibility
-         env:
--          REGISTRY_USERNAME: ${{ secrets.CNB_REGISTRY_USERNAME || secrets.DOCKER_USERNAME }}
--          REGISTRY_PASSWORD: ${{ secrets.CNB_REGISTRY_PASSWORD || secrets.DOCKER_PASSWORD }}
-+          ARCHITECTURE: ${{ inputs.architecture }}
-         run: |
-           set -euo pipefail
--          if [ -n "$REGISTRY_USERNAME" ] && [ -n "$REGISTRY_PASSWORD" ]; then
--            host=$(python3 -c 'import json,os; print(json.load(open(os.environ["RUNNER_TEMP"]+"/lock.json"))["registry"].split("/")[0])')
--            printf '%s' "$REGISTRY_PASSWORD" | docker login "$host" --username "$REGISTRY_USERNAME" --password-stdin
--          fi
-+          command -v kubectl
-+          python3 hack/cnb-release/buildkit_smoke.py --lock "$RUNNER_TEMP/lock.json" \
-+            --manifest "$RUNNER_TEMP/manifest.json" --architecture "$ARCHITECTURE" \
-+            --work-dir "$RUNNER_TEMP/cnb-buildkit-engine"
-+      - name: Authenticate candidate registry reads
-+        env:
-+          CNB_REGISTRY_USERNAME: ${{ secrets.CNB_REGISTRY_USERNAME }}
-+          CNB_REGISTRY_PASSWORD: ${{ secrets.CNB_REGISTRY_PASSWORD }}
-+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
-+          DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
-+        run: python3 hack/cnb-release/registry_auth.py --lock "$RUNNER_TEMP/lock.json" --optional
-       - name: Scan environment images and build/run/scan the native applications
-         env:
-           ARCHITECTURE: ${{ inputs.architecture }}
-         run: |
-           set -euo pipefail
-           python3 - <<'PY'
--          import json, os, subprocess
--          lock = json.load(open(os.environ['RUNNER_TEMP']+'/lock.json'))
--          manifest = json.load(open(os.environ['RUNNER_TEMP']+'/manifest.json'))
-+          import json, os, sys
-+          from pathlib import Path
-+          sys.path.insert(0, 'hack/cnb-release')
-+          from smoke import scan_image
-+          lock = json.loads(Path(os.environ['RUNNER_TEMP'], 'lock.json').read_text())
-+          manifest = json.loads(Path(os.environ['RUNNER_TEMP'], 'manifest.json').read_text())
-           architectures = manifest['image_architectures']
-           if set(architectures) != set(manifest['images']):
-               raise SystemExit('every scanned image needs actual architecture inventory')
-@@ -99,16 +103,31 @@ jobs:
-                   with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-                       summary.write(message + '\n')
-                   continue
--              subprocess.run(['docker','run','--rm','-v','/var/run/docker.sock:/var/run/docker.sock',
--                  '-v',os.environ['DOCKER_CONFIG']+':/root/.docker:ro',lock['scanner'],
--                  'image','--platform','linux/'+os.environ['ARCHITECTURE'],'--exit-code','1',
--                  '--ignore-unfixed','--severity','HIGH,CRITICAL',image],check=True)
-+              if role == 'builder':
-+                  scan_image(lock['scanner'], image, os.environ['ARCHITECTURE'], header_profile='noble',
-+                             header_evidence_dir=Path(os.environ['CNB_SCAN_EVIDENCE_DIR']) / ('environment-builder-' + os.environ['ARCHITECTURE']))
-+              elif role in ('php_builder', 'php_run'):
-+                  scan_image(lock['scanner'], image, os.environ['ARCHITECTURE'],
-+                             header_evidence_dir=Path(os.environ['CNB_SCAN_EVIDENCE_DIR']) / ('environment-' + role + '-' + os.environ['ARCHITECTURE']))
-+              else:
-+                  scan_image(lock['scanner'], image, os.environ['ARCHITECTURE'])
-           PY
-           scanner=$(python3 -c 'import json,os;print(json.load(open(os.environ["RUNNER_TEMP"]+"/lock.json"))["scanner"])')
-           python3 hack/c
-```
-
-**File**: `.github/workflows/prepare-cnb-release.yml` (modified, +70/-17)
-```diff
-@@ -117,8 +117,44 @@ jobs:
-         id: payload
-         run: python3 hack/cnb-release/payload.py emit --file hack/cnb-release/lock.json --log-lock
- 
--  images:
-+  buildkit-amd64:
-+    needs: lock
-+    uses: ./.github/workflows/cnb-buildkit-image.yml
-+    with:
-+      lock: ${{ needs.lock.outputs.lock }}
-+      architecture: amd64
-+      runner: ubuntu-24.04
-+    secrets: inherit
-+
-+  buildkit-arm64:
-+    needs: lock
-+    uses: ./.github/workflows/cnb-buildkit-image.yml
-+    with:
-+      lock: ${{ needs.lock.outputs.lock }}
-+      architecture: arm64
-+      runner: ubuntu-24.04-arm
-+    secrets: inherit
-+
-+  noble-amd64:
-+    needs: lock
-+    uses: ./.github/workflows/cnb-noble-buildpacks.yml
-+    with:
-+      lock: ${{ needs.lock.outputs.lock }}
-+      architecture: amd64
-+      runner: ubuntu-24.04
-+    secrets: inherit
-+
-+  noble-arm64:
-     needs: lock
-+    uses: ./.github/workflows/cnb-noble-buildpacks.yml
-+    with:
-+      lock: ${{ needs.lock.outputs.lock }}
-+      architecture: arm64
-+      runner: ubuntu-24.04-arm
-+    secrets: inherit
-+
-+  images:
-+    needs: [lock, buildkit-amd64, buildkit-arm64, noble-amd64, noble-arm64]
-     environment: release-v6
-     runs-on: ubuntu-24.04
-     timeout-minutes: 180
-@@ -149,29 +185,46 @@ jobs:
-         run: |
-           set -euo pipefail
-           python3 -m unittest discover -s hack/cnb-release -p '*_test.py'
--          python3 - <<'PY'
--          import json, subprocess
--          lock = json.load(open('hack/cnb-release/lock.json'))
--          for tool in lock['tools'].values():
--              subprocess.run(['go', 'install', tool['module'] + '@' + tool['version']], check=True)
--          PY
-+          python3 hack/cnb-release/release.py install-tools --lock hack/cnb-release/lock.json
-           sudo apt-get update -qq
-           sudo apt-get install -y skopeo
--      - name: Authenticate the candidate registry
-+      - name: Restore the two exact native BuildKit results
-         env:
--          REGISTRY_USERNAME: ${{ secrets.CNB_REGISTRY_USERNAME || secrets.DOCKER_USERNAME }}
--          REGISTRY_PASSWORD: ${{ secrets.CNB_REGISTRY_PASSWORD || secrets.DOCKER_PASSWORD }}
-+          AMD64: ${{ needs.buildkit-amd64.outputs.payload }}
-+          ARM64: ${{ needs.buildkit-arm64.outputs.payload }}
-         run: |
--          set -euo pipefail
--          : "${REGISTRY_USERNAME:?configure CNB_REGISTRY_USERNAME or DOCKER_USERNAME}"
--          : "${REGISTRY_PASSWORD:?configure CNB_REGISTRY_PASSWORD or DOCKER_PASSWORD}"
--          host=$(python3 -c 'import json; print(json.load(open("hack/cnb-release/lock.json"))["registry"].split("/")[0])')
--          printf '%s' "$REGISTRY_PASSWORD" | docker login "$host" --username "$REGISTRY_USERNAME" --password-stdin
--          printf '%s' "$REGISTRY_PASSWORD" | skopeo login --authfile "$REGISTRY_AUTH_FILE" "$host" --username "$REGISTRY_USERNAME" --password-stdin
-+          CNB_PAYLOAD="$AMD64" python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/buildkit-results/amd64.json"
-+          CNB_PAYLOAD="$ARM64" python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/buildkit-results/arm64.json"
-+      - name: Rebuild and strictly scan the audited PHP source candidate without registry credentials
-+        run: python3 hack/cnb-release/php_candidate.py prepare --lock hack/cnb-release/lock.json --work-dir "$RUNNER_TEMP/cnb-php-source" --output "$RUNNER_TEMP/php-prepared.json"
-+      - name: Restore the two exact native Noble source repair results
-+        env:
-+          AMD64: ${{ needs.noble-amd64.outputs.payload }}
-+          ARM64: ${{ needs.noble-arm64.outputs.payload }}
-+        run: |
-+          CNB_PAYLOAD="$AMD64" python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/noble-results/amd64.json"
-+          CNB_PAYLOAD="$ARM64" python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/noble-results/arm64.json"
-+      - name: Authenticate the candidate registry
-+        env:
-+          CNB_REGISTRY_USERNAME: ${{ secrets.CNB_REGISTRY_USERNAME }}
-+          CNB_REGISTRY_PASSWORD: ${{ secrets.CNB_REGISTRY_PASSWORD }}
-+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
-+          DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
-+        run: python3 hack/cnb-release/registry_auth.py --lock hack/cnb-release/lock.json --clients docker skopeo --authfile "$REGISTRY_AUTH_FILE"
-       - name: Build immutable images and inventory only
-         env:
-           BUILD_ID: ${{ github.run_id }}.${{ github.run_attempt }}
--        run: python3 hack/cnb-release/release.py build --images-only --lock hack/cnb-release/lock.json --build-id "$BUILD_ID" --work-dir "$CNB_WORK_DIR" --output "$RUNNER_TEMP/base-manifest.json"
-+        run: |
-+          set -euo pipefail
-+          php_target=$(python3 - <<'PY'
-+          import json, os
-+          lock = json.load(open('hack/cnb-release/lock.json'))
-+          tag = lock['release'].removeprefix('v').removesuffix('-release') + '-cnb.' + lock['snapshot'] + '.' + os.environ
-```
-
-**File**: `builder/build/dockerfile_build.go` (modified, +2/-1)
-```diff
-@@ -30,6 +30,7 @@ import (
- 
- 	"github.com/eapache/channels"
- 	"github.com/goodrain/rainbond/builder"
-+	"github.com/goodrain/rainbond/builder/buildkit"
- 	jobc "github.com/goodrain/rainbond/builder/job"
- 	"github.com/goodrain/rainbond/builder/sources"
- 	"github.com/goodrain/rainbond/db"
-@@ -166,7 +167,7 @@ func (d *dockerfileBuild) runBuildJob(re *Request, buildImageName string) error
- 		Image:     re.BuildKitImage,
- 		Stdin:     true,
- 		StdinOnce: true,
--		Command:   []string{"buildctl-daemonless.sh"},
-+		Command:   buildkit.DaemonlessCommand(),
- 		Env: []corev1.EnvVar{
- 			{
- 				Name:  "BUILDCTL_CONNECT_RETRIES_MAX",
-```
-
-**File**: `builder/buildkit/command.go` (added, +33/-0)
-```diff
-@@ -0,0 +1,33 @@
-+// RAINBOND, Application Management Platform
-+// Copyright (C) 2014-2026 Goodrain Co., Ltd.
-+
-+// This program is free software: you can redistribute it and/or modify
-+// it under the terms of the GNU General Public License as published by
-+// the Free Software Foundation, either version 3 of the License, or
-+// (at your option) any later version. For any non-GPL usage of Rainbond,
-+// one or multiple Commercial Licenses authorized by Goodrain Co., Ltd.
-+// must be obtained first.
-+
-+// This program is distributed in the hope that it will be useful,
-+// but WITHOUT ANY WARRANTY; without even the implied warranty of
-+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-+// GNU General Public License for more details.
-+
-+// You should have received a copy of the GNU General Public License
-+// along with this program. If not, see <http://www.gnu.org/licenses/>.
-+
-+package buildkit
-+
-+// DaemonlessCommand preserves buildctl arguments as positional parameters while
-+// allowing official images to initialize the daemon's cgroup namespace. Older
-+// images without that entrypoint and an explicit BUILDKITD keep their behavior.
-+func DaemonlessCommand() []string {
-+	return []string{
-+		"/bin/sh", "-ec",
-+		`if [ "${BUILDKITD+x}" != x ] && command -v buildkitd-entrypoint >/dev/null 2>&1; then
-+    export BUILDKITD=buildkitd-entrypoint
-+fi
-+exec buildctl-daemonless.sh "$@"`,
-+		"rainbond-buildkit",
-+	}
-+}
-```
-
-**File**: `builder/buildkit/command_test.go` (added, +123/-0)
-```diff
-@@ -0,0 +1,123 @@
-+package buildkit
-+
-+import (
-+	"os"
-+	"os/exec"
-+	"path/filepath"
-+	"reflect"
-+	"strings"
-+	"testing"
-+)
-+
-+func TestDaemonlessCommandPreservesArgumentsAndDaemonSelection(t *testing.T) {
-+	tests := []struct {
-+		name       string
-+		wrapper    bool
-+		relative   bool
-+		currentDir bool
-+		explicit   bool
-+		buildkitd  string
-+	}{
-+		{name: "official wrapper", wrapper: true},
-+		{name: "legacy image without wrapper"},
-+		{name: "explicit daemon takes precedence", wrapper: true, explicit: true, buildkitd: "/configured/buildkitd"},
-+		{name: "explicit empty daemon remains explicit", wrapper: true, explicit: true},
-+		{name: "relative PATH uses the selected wrapper", wrapper: true, relative: true},
-+		{name: "current directory PATH uses the selected wrapper", wrapper: true, currentDir: true},
-+	}
-+	for _, test := range tests {
-+		t.Run(test.name, func(t *testing.T) {
-+			root, err := filepath.EvalSymlinks(t.TempDir())
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			tools := filepath.Join(root, "tool dir")
-+			if err := os.Mkdir(tools, 0700); err != nil {
-+				t.Fatal(err)
-+			}
-+			capture := `#!/bin/sh
-+if [ "${RUN_WRAPPER:-}" = 1 ]; then
-+    $BUILDKITD --daemon-check || exit $?
-+fi
-+if [ "${BUILDKITD+x}" = x ]; then
-+    printf '%s\000%s\000' set "$BUILDKITD"
-+else
-+    printf '%s\000%s\000' unset ""
-+fi
-+printf '%s\000' "$(pwd -P)"
-+for value in "$@"; do
-+    printf '%s\000' "$value"
-+done
-+`
-+			if err := os.WriteFile(filepath.Join(tools, "buildctl-daemonless.sh"), []byte(capture), 0700); err != nil {
-+				t.Fatal(err)
-+			}
-+			wrapper := filepath.Join(tools, "buildkitd-entrypoint")
-+			if test.wrapper {
-+				// The launch adapter selects the daemon for daemonless; it must not
-+				// execute the daemon wrapper directly or append a buildkitd argument.
-+				wrapperScript := "#!/bin/sh\n[ \"$#\" -eq 1 ] && [ \"$1\" = --daemon-check ] || exit 97\nprintf selected > \"$WRAPPER_RESULT\"\n"
-+				if err := os.WriteFile(wrapper, []byte(wrapperScript), 0700); err != nil {
-+					t.Fatal(err)
-+				}
-+			}
-+			args := []string{
-+				"build", "--frontend", "dockerfile.v0",
-+				"--local", "context=/workspace/source with spaces",
-+				"--opt", "build-arg:VALUE=$(printf substituted); `printf backtick` $HOME ' \" * ? [x]",
-+				"--output", "type=image,name=registry.example/app:1,push=true,compression=uncompressed",
-+				"--export-cache", "type=local,dest=/cache directory",
-+				"--import-cache", "type=registry,ref=registry.example/app:cache",
-+				"value\nwith newline", "",
-+			}
-+			path := tools
-+			directory := root
-+			if test.relative {
-+				path = "tool dir"
-+			}
-+			if test.currentDir {
-+				path = "."
-+				directory = tools
-+			}
-+			command := DaemonlessCommand()
-+			cmd := exec.Command(command[0], append(command[1:], args...)...)
-+			cmd.Dir = directory
-+			cmd.Env = []string{"PATH=" + path, "LC_ALL=C"}
-+			if test.wrapper && !test.explicit {
-+				cmd.Env = append(cmd.Env, "RUN_WRAPPER=1", "WRAPPER_RESULT="+filepath.Join(root, "wrapper-result"))
-+			}
-+			if test.explicit {
-+				cmd.Env = append(cmd.Env, "BUILDKITD="+test.buildkitd)
-+			}
-+			output, err := cmd.CombinedOutput()
-+			if err != nil {
-+				t.Fatalf("daemonless command failed: %v\n%s", err, output)
-+			}
-+			fields := strings.Split(strings.TrimSuffix(string(output), "\x00"), "\x00")
-+			if len(fields) < 3 {
-+				t.Fatalf("missing daemonless capture: %q", output)
-+			}
-+			wantState, wantDaemon := "unset", ""
-+			if test.wrapper {
-+				wantState, wantDaemon = "set", "buildkitd-entrypoint"
-+			}
-+			if test.explicit {
-+				wantState, wantDaemon = "set", test.buildkitd
-+			}
-+			if fields[0] != wantState || fields[1] != wantDaemon {
-+				t.Fatalf("daemon selection = (%q, %q), want (%q, %q)", fields[0], fields[1], wantState, wantDaemon)
-+			}
-+			if fields[2] != directory {
-+				t.Fatalf("working directory changed: got %q, want %q", fields[2], directory)
-+			}
-+			if !reflect.DeepEqual(fields[3:], args) {
-+				t.Fatalf("build arguments changed:\n got: %#v\nwant: %#v", fields[3:], args)
-+			}
-+			if test.wrapper && !test.explicit {
-+				if data, err := os.ReadFile(filepath.Join(root, "wrapper-result")); err != nil || string(data) != "selected" {
-+					t.Fatalf("daemonless did not execute the selected wrapper: %q, %v", data, err)
-+				}
-+			}
-+		})
-+	}
-+}
+@@ -747,6 +747,11 @@ def resolve(args):
+     if policy.get('php_builder_mode') != 'shared-noble' or 'php' not in lock['buildpacks']:
+         raise ValueError('new preparations require PHP in the shared Noble recipe')
+     lock['php'] = {'mode': 'shared-noble'}
++    upstream_builder_repo = policy.get('upstream_builder_repository', 'paketo-buildpacks/ubuntu-noble-builder')
++    lock['upstream_builder'] = {
++        'repository': upstream_builder_repo,
++        'version': stable_release(upstream_builder_repo).removeprefix('v'),
++    }
+     lock['lifecycle'] = {'version': stable_release('buildpacks/lifecycle').removeprefix('v')}
+     # Pin the lifecycle image digest too; builder create receives this fixed image through its cache.
+     lock['lifecycle']['image'] = pin_image('docker.io/buildpacksio/lifecycle:' + lock['lifecycle']['version'])
 ```
 
 ---
 
-### Incident Patch 2: `7319e8d0` (2026-12-04)
-**Commit Message**: fix: remove recycle recovery and restrict service cleanup (#2780)
+### Incident Patch 2: `44ca2cf0` (2026-12-10)
+**Commit Message**: Merge pull request #2827 from ZhangSetSail/feat/cnb-builder-capability-labels-20261210
 
-Signed-off-by: 张启航 <[REDACTED_EMAIL]>
+feat: embed Builder capabilities in image config
 
-**File**: `api/api/api_interface.go` (modified, +0/-1)
+**File**: `.github/workflows/prepare-cnb-release.yml` (modified, +1/-0)
 ```diff
-@@ -159,7 +159,6 @@ type ServiceInterface interface {
- 	SetVMFixedPodIP(w http.ResponseWriter, r *http.Request)
- 	VMLiveUpdateCapability(w http.ResponseWriter, r *http.Request)
- 	ExistingVMSnapshotCapability(w http.ResponseWriter, r *http.Request)
--	VMRecycleRecovery(w http.ResponseWriter, r *http.Request)
- }
+@@ -341,6 +341,7 @@ jobs:
+         run: |
+           CNB_PAYLOAD="$AMD64" python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/buildkit-results/amd64.json"
+           CNB_PAYLOAD="$ARM64" python3 hack/cnb-release/payload.py restore --file "$RUNNER_TEMP/buildkit-results/arm64.json"
++      # php_candidate labels the final OCI config before producing its strict scan.
+       - name: Rebuild and strictly scan the audited PHP source candidate without registry credentials
+         run: python3 hack/cnb-release/php_candidate.py prepare --lock hack/cnb-release/lock.json --work-dir "$RUNNER_TEMP/cnb-php-source" --output "$RUNNER_TEMP/php-prepared.json"
+       - name: Restore the two exact native Noble source repair results
+```
+
+**File**: `hack/cnb-release/README.md` (modified, +48/-0)
+```diff
+@@ -382,3 +382,51 @@ Phase summaries record UTC start/end epoch milliseconds, monotonic durations,
+ byte counts and fixed runner/architecture labels. Concurrent workers and nested
+ TOS phases overlap, so use outer wall time rather than summing every row. A final
+ read-only timing job also lists all numbered Actions steps, including failures.
++
++### Builder capability image config label
++
++Newly prepared Builders carry `io.rainbond.cnb.capabilities` in each supported
++Linux child image's `config.Labels`. An index has no shared image config. Select
++the actual architecture's child manifest, then read its config; no container or
++filesystem layer is needed to read this label. Registry names are not part of the
++contract and a digest-preserving copy retains it.
++
++Schema 1 uses compact JSON with sorted keys and this exact field set:
++
++```json
++{"architecture":"amd64","languages":{"php":[{"default":true,"version":"8.3"}]},"release":"v6.13.0-release","schema_version":1,"snapshot":"0123456789abcdef"}
++```
++
++This is an illustrative shape, not a published image or a support-version table.
++`release` and the 16-character hexadecimal `snapshot` reuse the dependency lock
++identity. `architecture` is `amd64` or `arm64` and must match the Linux image
++config. `languages` maps the existing language names (`java`, `nodejs`, `python`,
++`golang`, `dotnet`, `php`) to nonempty arrays of `{version, default}` records,
++ordered numerically with exactly one default per language. Versions keep the
++existing inventory normalization: Java major, full Node.js version, and
++major.minor for the other languages. The ordinary Builder describes its available
++non-PHP languages; the separate PHP Builder describes only PHP. An absent
++language is unsupported by that image. PHP architecture scope comes from the
++actual PHP Builder, independently of the Run image.
++
++Generation inspects each completed Builder's Buildpack metadata, root order and
++SDK dependency inventory. Each child retains its actual versions, including any
++versions outside the cross-architecture intersection used by the compatibility
++catalog. Defaults use the existing release policy and verified declared-default
++fallback. No Buildpack revision is substituted for a language runtime version.
++
++The label contains neither an image digest nor the full release manifest. The
++snapshot identifies the independent dependency lock, avoiding a self-referencing
++digest. Labeling preserves every other config field and all layer descriptors.
++The repaired PHP candidate is labeled before its strict scan; publication and
++later assembly verify that exact label without mutating its scanned image.
++Other Builder children are labeled through a metadata-only OCI layout pushed to
++the same repository (existing layer blobs must already be there). Only after
++labeling are final child and index identities written into the base manifest.
++The hosted and server packaging paths, native checks, scans, copies and OCI
++archives consume those final references. Old locks must be explicitly refreshed
++because the capability producer is included in `preparer_sha256`.
++
++The generated Go catalog remains as a compatibility output. This producer change
++does not implement runtime discovery, API/CM synchronization, SDK node readiness,
++ROI consumption, or automatic page refresh.
+```
+
+**File**: `hack/cnb-release/capabilities.py` (added, +281/-0)
+```diff
+@@ -0,0 +1,281 @@
++"""Deterministic Builder capabilities in image config, independent of image digests.
++
++Only completed Buildpack metadata is inspected. OCI mutation reads config and
++manifest metadata, never filesystem layers, and preserves all other image data.
++"""
++import copy
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import stat
++import tempfile
++
++import inventory
++
++LABEL = 'io.rainbond.cnb.capabilities'
++FIELDS = {'schema_version', 'release', 'snapshot', 'architecture', 'languages'}
++IMAGE_TYPES = {'application/vnd.oci.image.manifest.v1+json',
++               'application/vnd.docker.distribution.manifest.v2+json'}
++CONFIG_TYPES = {'application/vnd.oci.image.config.v1+json',
++                'application/vnd.docker.container.image.v1+json'}
++DIGEST = re.compile(r'sha256:[0-9a-f]{64}\Z')
++SNAPSHOT = re.compile(r'[0-9a-f]{16}\Z')
++RELEASE = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.+-]{0,127}\Z')
++MAX_LABEL_BYTES = 64 * 1024
++MAX_METADATA_BYTES = 16 * 1024 * 1024
++
++
++def canonical(value):
++    return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
++
++
++def _require(condition, message):
++    if not condition:
++        raise ValueError(message)
++
++
++def _identity(value):
++    _require(isinstance(value, dict), 'capability release identity must be an object')
++    release, snapshot = value.get('release'), value.get('snapshot')
++    _require(isinstance(release, str) and RELEASE.fullmatch(release), 'invalid capability release')
++    _require(isinstance(snapshot, str) and SNAPSHOT.fullmatch(snapshot), 'invalid capability snapshot')
++    return {'release': release, 'snapshot': snapshot}
++
++
++def _version_key(version):
++    return inventory._sort_version(version), version
++
++
++def validate(value, identity=None, architecture=None):
++    """Validate schema 1, optionally binding it to a release and actual platform."""
++    _require(isinstance(value, dict) and set(value) == FIELDS, 'invalid capability fields')
++    _require(type(value['schema_version']) is int and value['schema_version'] == 1,
++             'unsupported capability schema')
++    actual_identity = _identity(value)
++    if identity is not None:
++        _require(actual_identity == _identity(identity), 'capability release identity differs')
++    actual_arch = value['architecture']
++    _require(isinstance(actual_arch, str) and actual_arch in inventory.ARCHES,
++             'invalid capability architecture')
++    if architecture is not None:
++        _require(actual_arch == architecture, 'capability architecture differs from image config')
++    languages = value['languages']
++    _require(isinstance(languages, dict) and languages and set(languages) <= set(inventory.LANGUAGES),
++             'invalid or empty capability languages')
++    _require('php' not in languages or len(languages) == 1, 'PHP requires its separate Builder capability')
++    for language, entries in languages.items():
++        _require(isinstance(entries, list) and entries and len(entries) <= 2048,
++                 'invalid or empty capability language versions')
++        versions = []
++        defaults = 0
++        for entry in entries:
++            _require(isinstance(entry, dict) and set(entry) == {'version', 'default'},
++                     'invalid capability version fields')
++            version = entry['version']
++            _require(isinstance(version, str) and len(version) <= 128
++                     and inventory._version(version, language) == version,
++                     'invalid or non-normalized capability runtime version')
++            _require(type(entry['default']) is bool, 'invalid capability default')
++            versions.append(version)
++            defaults += entry['default']
++        _require(defaults == 1, 'each capability language requires exactly one default')
++        _require(len(set(versions)) == len(versions)
++                 and versions == sorted(versions, key=_version_key),
++                 'capability versions must be unique and deterministically sorted')
++    _require(len(canonical(value)) <= MAX_LABEL_BYTES, 'capability label exceeds its bound')
++    return True
++
++
++def generate(root_key, root, identity, defaults):
++    """Use one actual child root and the already selected release defaults.
++
++    The full release inventory intentionally intersects architectures. Inspecting
++    each root independently retains additional versions actually supported by
++    that child, while applying the same reviewed release default.
++    """
++    _require(isinstance(root_key, str), 'invalid Builder root key')
++    php = root_key.endswith('-php')
++    architecture = root_key[:-4] if php else root_key
++    _require(architecture in inventory.ARCHES, 'invalid Builder root architecture')
++    _require(isinstance(defaults, dict) and set(defaults) <= set(inventory.LANGUAGES)
++             and all(isinstance(item, str) for item in defaults.values()),
++             'invalid selected release defaults
+```
+
+**File**: `hack/cnb-release/capabilities_test.py` (added, +276/-0)
+```diff
+@@ -0,0 +1,276 @@
++"""Small actual metadata and metadata-only OCI checks for Builder capabilities."""
++import copy
++import hashlib
++import json
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++
++import capabilities
++from inventory_test import base_root, dep, write_order, write_pack
++
++IDENTITY = {'release': 'v6.13.0', 'snapshot': '0123456789abcdef'}
++DEFAULTS = {'java': '17', 'nodejs': '24.13.0'}
++OCI_IMAGE = 'application/vnd.oci.image.manifest.v1+json'
++OCI_CONFIG = 'application/vnd.oci.image.config.v1+json'
++DOCKER_IMAGE = 'application/vnd.docker.distribution.manifest.v2+json'
++DOCKER_CONFIG = 'application/vnd.docker.container.image.v1+json'
++
++
++def value(architecture='amd64'):
++    return {'schema_version': 1, **IDENTITY, 'architecture': architecture,
++            'languages': {'java': [{'version': '17', 'default': True}]}}
++
++
++def image_config(architecture='amd64'):
++    return {'architecture': architecture, 'os': 'linux', 'created': '2026-12-10T00:00:00Z',
++            'config': {'Labels': {'io.buildpacks.builder.metadata': '{"lifecycle":{}}',
++                                  'io.buildpacks.buildpack.order': '[{"group":[]}]',
++                                  'existing.label': 'preserved'},
++                       'Env': ['CNB_USER_ID=1000'], 'User': '1000:1000',
++                       'Entrypoint': ['/cnb/lifecycle/creator'], 'Cmd': ['--help'],
++                       'WorkingDir': '/workspace', 'Volumes': {'/layers': {}}},
++            'rootfs': {'type': 'layers', 'diff_ids': ['sha256:' + 'a' * 64]},
++            'history': [{'created_by': 'tiny public fixture'}]}
++
++
++def blob(layout, document, media_type):
++    raw = document if isinstance(document, bytes) else capabilities.canonical(document)
++    digest = 'sha256:' + hashlib.sha256(raw).hexdigest()
++    (layout / 'blobs/sha256' / digest[7:]).write_bytes(raw)
++    return {'mediaType': media_type, 'digest': digest, 'size': len(raw)}
++
++
++def fixture(layout, architecture='amd64', docker=False):
++    (layout / 'blobs/sha256').mkdir(parents=True)
++    config = image_config(architecture)
++    config_descriptor = blob(layout, config, DOCKER_CONFIG if docker else OCI_CONFIG)
++    # The layer is deliberately absent. Labeling/reading metadata must not open it.
++    layer = {'mediaType': 'application/vnd.oci.image.layer.v1.tar+gzip',
++             'digest': 'sha256:' + 'b' * 64, 'size': 104857600}
++    manifest = {'schemaVersion': 2, 'mediaType': DOCKER_IMAGE if docker else OCI_IMAGE,
++                'config': config_descriptor, 'layers': [layer],
++                'annotations': {'preserved.manifest': 'yes'}}
++    descriptor = blob(layout, manifest, manifest['mediaType'])
++    descriptor.update(platform={'os': 'linux', 'architecture': architecture},
++                      annotations={'org.opencontainers.image.ref.name': 'tiny:fixture'})
++    index = {'schemaVersion': 2, 'manifests': [descriptor],
++             'annotations': {'preserved.index': 'yes'}}
++    (layout / 'index.json').write_bytes(capabilities.canonical(index))
++    (layout / 'oci-layout').write_text('{"imageLayoutVersion":"1.0.0"}')
++    return config, manifest, index
++
++
++# capability_id: rainbond.release.cnb-capability-labels
++class CapabilitiesTests(unittest.TestCase):
++    def setUp(self):
++        self.temporary = tempfile.TemporaryDirectory(dir=Path(tempfile.gettempdir()).resolve())
++        self.addCleanup(self.temporary.cleanup)
++        self.root = Path(self.temporary.name)
++
++    def test_finished_metadata_generates_deterministic_sdk_versions_and_policy_defaults(self):
++        root = self.root / 'metadata'
++        base_root(root)
++        first = capabilities.generate('amd64', root, IDENTITY, DEFAULTS)
++        second = capabilities.generate('amd64', root, dict(reversed(list(IDENTITY.items()))),
++                                       dict(reversed(list(DEFAULTS.items()))))
++        self.assertEqual(capabilities.canonical(first), capabilities.canonical(second))
++        self.assertEqual(first, {**value(), 'languages': {
++            'java': [{'version': '17', 'default': True}],
++            'nodejs': [{'version': '22.22.0', 'default': False},
++                       {'version': '24.13.0', 'default': True}]}})
++        self.assertNotIn('11.10.6', capabilities.canonical(first).decode())
++        self.assertNotIn('8', [row['version'] for row in first['languages']['java']])
++
++    def test_architecture_specific_versions_do_not_inherit_the_global_intersection(self):
++        root = self.root / 'metadata'
++        write_pack(root, 'paketo-buildpacks/node-engine', '8.13.0', [
++            dep('node', '24.13.0', arch='amd64'), dep('node', '26.0.0', arch='amd64'),
++            dep('node', '24.13.0', arch='arm64')])
++        write_pack(root, 'paketo-buildpacks/nodejs', '10.0.0',
++                   children=[('paketo-buildpacks/node-engine', '8.13.0')])
++        write_order(root, [('paketo-buildpacks/nodejs', '10.0.0')])
++        x64 = capa
+```
+
+**File**: `hack/cnb-release/capability_packaging_test.py` (added, +167/-0)
+```diff
+@@ -0,0 +1,167 @@
++"""Small metadata-only packaging regressions; no production image downloads."""
++import copy
++import hashlib
++import json
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++
++import release
++
++
++def raw(value):
++    return json.dumps(value, sort_keys=True, separators=(',', ':')).encode()
++
++
++def digest(body):
++    return 'sha256:' + hashlib.sha256(body).hexdigest()
++
++
++# capability_id: rainbond.release.cnb-capability-labels
++class CapabilityPackagingTests(unittest.TestCase):
++    def fixture(self):
++        config = {'os': 'linux', 'architecture': 'amd64', 'rootfs': {'type': 'layers', 'diff_ids': ['sha256:' + 'f' * 64]},
++                  'unknown_future_config': {'retain': True},
++                  'config': {'User': '1000', 'Env': ['CNB_USER_ID=1000'], 'Entrypoint': ['/cnb/lifecycle/launcher'],
++                             'Labels': {'io.buildpacks.builder.metadata': '{"lifecycle":{"version":"fixture"}}',
++                                        'io.buildpacks.buildpack.layers': '{"retain":"layer locators"}'}}}
++        config_raw = raw(config) + b'\n'
++        manifest = {'schemaVersion': 2, 'mediaType': 'application/vnd.oci.image.manifest.v1+json',
++                    'config': {'mediaType': 'application/vnd.oci.image.config.v1+json', 'digest': digest(config_raw), 'size': len(config_raw)},
++                    'layers': [{'mediaType': 'application/vnd.oci.image.layer.v1.tar+gzip', 'digest': 'sha256:' + 'e' * 64, 'size': 8192}]}
++        body = raw(manifest) + b'\n'
++        value = {'schema_version': 1, 'release': 'v6.13.0-release', 'snapshot': 'a' * 16, 'architecture': 'amd64',
++                 'languages': {'java': [{'version': '17', 'default': True}]}}
++        return config, config_raw, manifest, body, value
++
++    def test_raw_metadata_preserves_crlf_and_trailing_whitespace(self):
++        import sys
++        expected = b'{\r\n  \"schemaVersion\": 2\r\n}\r\n'
++        actual = release.run([sys.executable, '-c', 'import sys;sys.stdout.buffer.write(' + repr(expected) + ')'], raw=True)
++        self.assertEqual(actual, expected)
++
++    def test_metadata_only_push_preserves_config_layers_and_returns_final_digest(self):
++        config, config_raw, manifest, body, value = self.fixture()
++        source = 'registry.example.invalid/rainbond/builder:raw@' + digest(body)
++        target = 'registry.example.invalid/rainbond/builder:final'
++        calls = []; stored = {}
++        def command(args, **kwargs):
++            calls.append(args)
++            if args[:2] == ['crane', 'manifest']:
++                return body
++            if args[:2] == ['crane', 'blob']:
++                self.assertTrue(kwargs['raw'])
++                self.assertEqual(args[-1], source.split('@')[0].rsplit(':', 1)[0] + '@' + digest(config_raw))
++                return config_raw
++            if args[:2] == ['crane', 'push']:
++                layout = Path(args[2]); index = json.loads((layout / 'index.json').read_text())
++                row = index['manifests'][0]; updated = json.loads((layout / 'blobs/sha256' / row['digest'][7:]).read_bytes())
++                self.assertEqual(updated['layers'], manifest['layers'])
++                self.assertFalse((layout / 'blobs/sha256' / ('e' * 64)).exists())
++                changed = json.loads((layout / 'blobs/sha256' / updated['config']['digest'][7:]).read_bytes())
++                expected = copy.deepcopy(config)
++                expected['config']['Labels']['io.rainbond.cnb.capabilities'] = raw(value).decode()
++                self.assertEqual(changed, expected)
++                stored['digest'] = row['digest']; stored['config'] = changed
++                return target + '@' + row['digest']
++            raise AssertionError(args)
++        with tempfile.TemporaryDirectory() as folder, patch.object(release, 'run', command), \
++                patch.object(release, 'require_new_image'), \
++                patch.object(release, 'platform_image', side_effect=lambda ref, arch: ref):
++            def pin(ref, **kwargs):
++                return ref + '@' + stored['digest']
++            with patch.object(release, 'pin_image', pin):
++                result = release.write_builder_capabilities(source, target, value, Path(folder).resolve() / 'metadata')
++        self.assertEqual(result, target + '@' + stored['digest'])
++        self.assertNotEqual(stored['digest'], digest(body))
++        self.assertEqual([c[1] for c in calls], ['manifest', 'blob', 'push'])
++
++    def test_wrong_metadata_digest_or_registry_prevents_mutation(self):
++        _, config_raw, _, body, value = self.fixture()
++        source = 'registry.example.invalid/rainbond/builder:raw@' + digest(body)
++        for invalid in ('manifest', 'config', 'repository'):
++            calls = []
++            def command(args, **kwargs):
++                calls.append(args)
++                return (body + b' ' if invalid == 'manifest' else body) if args[1] == 'manifest' else config
+```
+
+**File**: `hack/cnb-release/orchestration_test.py` (modified, +36/-2)
+```diff
+@@ -19,7 +19,7 @@
  
- // TenantInterfaceWithV1 funcs for both v2 and v1
-```
-
-**File**: `api/api_routers/version2/v2Routers.go` (modified, +0/-1)
-```diff
-@@ -666,7 +666,6 @@ func (v2 *V2) serviceRouter() chi.Router {
- 	r.Put("/vm-network/fixed-ip", middleware.WrapEL(controller.GetManager().SetVMFixedPodIP, dbmodel.TargetTypeService, "vm-fixed-ip", dbmodel.SYNEVENTTYPE, true))
- 	r.Get("/vm-live-update-capability", controller.GetManager().VMLiveUpdateCapability)
- 	r.Get("/vm-snapshot-capability", controller.GetManager().ExistingVMSnapshotCapability)
--	r.Get("/vm-recycle-recovery", controller.GetManager().VMRecycleRecovery)
  
- 	//设置应用语言(act)
- 	r.Post("/language", middleware.WrapEL(controller.GetManager().SetLanguage, dbmodel.TargetTypeService, "set-language", dbmodel.SYNEVENTTYPE, false))
+ FORK_GO_SOURCE = 'package pnpminstall\n// Pinned fork implementation reads the declared metadata contract.\n'
+-PREPARER_FILES = ('os-metadata-trust/debian-archive-keyring.gpg', 'os-metadata-trust/provenance.json', 'console_os_metadata.py', 'remote_storage_ranges.py', 'server_fixed_archive.py', 'server_staged.py', 'artifact_handoff.py', 'artifact_receive.py', 'artifact_upload.py', 'online.py', 'online_gate.py', 'candidate_receipt.py', 'release_entry.py', 'release_intent.py', 'continuation.py', 'release.py', 'inventory.py', 'platform_sync.py', 'smoke.py', 'selectable_smoke.py', 'hosted.py', 'policy.json', 'buildkit_proof.py', 'buildkit_smoke.py', 'buildkit_pod_smoke.py', 'buildkit_repair.py', 'buildkit-remediation.json', 'php_header_vex.py', 'php-header-vex.json', 'php_smoke_scan.py', 'php_repair.py', 'php-remediation.json', 'php_candidate.py', 'registry_auth.py', 'noble_repair.py', 'noble-remediation.json', 'noble_header_vex.py', 'noble-header-vex.json', 'oci_archive.py', 'cpython_runtime.py', 'cpython-runtime/cpython-1.19.1-hook.patch', 'cpython-runtime/cpython-1.19.2-hook.patch', 'cpython-runtime/runtime_cache_test.go.txt', 'cpython-runtime/runtime_pip.go.txt', 'cpython-runtime/runtime_pip_test.go.txt', 'cpython-runtime/runtime_sbom.go.txt', 'cpython-runtime/runtime_sbom_test.go.txt', 'python_smoke_scan.py', 'controlled_profile.py', 'controlled_applicability.py', 'setuptools_applicability.py', 'python_runtime_evidence.py', 'runtime_acceptance.py', 'check_python_runtime.py', 'python-runtime/acceptance-contract.json', 'python-runtime/assessment.json', 'python-runtime/controlled-profile-amd64.json.gz', 'python-runtime/controlled-profile-arm64.json.gz', 'python-runtime/normal-contract.json', 'ssh_auth.py', 'ssh_receiver.py', 'ssh_chunks.py', 'ssh_transfer.py', 'namespace.py', 'raw_plan.py', 'raw_fetch.py', 'server_resources.py', 'server_driver.py', 'remote_storage.py', 'server_archive.py', 'client_config.py', 'relay_server.py', 'relay_transport.py', 'relay.py', 'phase_log.py', 'previous_ready.py', 'server_oci.py', 'registry_metadata.py', 'server_images.py', 'server_metadata.py', 'workflow_timing.py', 'noble_selection.py', 'upstream_acceptance.py', 'check_upstream_python.py', 'upstream-runtime-policy.json', *runtime_vendor.SOURCE_FILES, 'runtime_generation.py', 'runtime_roles.py', 'runtime-vendor/source-templates.json.gz', 'runtime_matrix.py', 'runtime_matrix_check.js', 'offline_port.py', 'offline_pipeline.py', 'offline_asset_prepare.py', 'calico_repair.py', 'sdk_sources.py', 'offline_sdk.py', 'offline_set.py', 'server_offline_continuation.py', 'offline_transport.py', 'continuation_contract.py', 'offline_continuation.py', 'verify_offline_set.py', 'offline_storage.py', 'platform_oci_cache.py', 'platform_test_bundle.py')
++PREPARER_FILES = ('os-metadata-trust/debian-archive-keyring.gpg', 'os-metadata-trust/provenance.json', 'console_os_metadata.py', 'remote_storage_ranges.py', 'server_fixed_archive.py', 'server_staged.py', 'artifact_handoff.py', 'artifact_receive.py', 'artifact_upload.py', 'online.py', 'online_gate.py', 'candidate_receipt.py', 'release_entry.py', 'release_intent.py', 'continuation.py', 'release.py', 'inventory.py', 'capabilities.py', 'platform_sync.py', 'smoke.py', 'selectable_smoke.py', 'hosted.py', 'policy.json', 'buildkit_proof.py', 'buildkit_smoke.py', 'buildkit_pod_smoke.py', 'buildkit_repair.py', 'buildkit-remediation.json', 'php_header_vex.py', 'php-header-vex.json', 'php_smoke_scan.py', 'php_repair.py', 'php-remediation.json', 'php_candidate.py', 'registry_auth.py', 'noble_repair.py', 'noble-remediation.json', 'noble_header_vex.py', 'noble-header-vex.json', 'oci_archive.py', 'cpython_runtime.py', 'cpython-runtime/cpython-1.19.1-hook.patch', 'cpython-runtime/cpython-1.19.2-hook.patch', 'cpython-runtime/runtime_cache_test.go.txt', 'cpython-runtime/runtime_pip.go.txt', 'cpython-runtime/runtime_pip_test.go.txt', 'cpython-runtime/runtime_sbom.go.txt', 'cpython-runtime/runtime_sbom_test.go.txt', 'python_smoke_scan.py', 'controlled_profile.py', 'controlled_applicability.py', 'setuptools_applicability.py', 'python_runtime_evidence.py', 'runtime_acceptance.py', 'check_python_runtime.py', 'python-runtime/acceptance-contract.json', 'python-runtime/assessment.json', 'python-runtime/controlled-profile-amd64.json.gz', 'python-runtime/controlled-profile-arm64.json.gz', 'python-runtime/normal-contract.json', 'ssh_auth.py', 'ssh_receiver.py', 'ssh_chunks.py', 'ssh_transfer.py', 'namespace.py', 'raw_plan.py', 'raw_fetch.py', 'server_resources.py', 'server_driver.py', 'remote_storage.py', 'server_archive.py', 'client_config.py', 'relay_server.py', 'relay_transport.py', 'relay.py', 'phase_log.py', 'previous_ready.py', 'server_oci.py', 'registry_metadata.py', 'server_images.py', 'server_metadata.py', 'workflow_timing.py', 'noble_selection.py', 'upstream_acceptance.py', 'check_upstream_python.py', 'upstream-runtime-policy.json', *runtime_vendor.SOURCE_FILES, 'runtime_generation.py', 'runt
 ```
 
-**File**: `api/controller/vm_recycle.go` (removed, +0/-21)
+**File**: `hack/cnb-release/php_candidate.py` (modified, +51/-0)
 ```diff
-@@ -1,21 +0,0 @@
--package controller
--
--import (
--	"net/http"
--
--	"github.com/goodrain/rainbond/api/handler"
--	httputil "github.com/goodrain/rainbond/util/http"
--)
--
--func (t *TenantStruct) VMRecycleRecovery(w http.ResponseWriter, r *http.Request) {
--	id, ok := snapshotServiceID(w, r)
--	if !ok {
--		return
--	}
--	result, err := handler.GetServiceManager().GetVMRecycleRecovery(r.Context(), id)
--	if err != nil {
--		restoreHTTPError(w, r, err)
--		return
--	}
--	httputil.ReturnSuccess(r, w, result)
--}
+@@ -114,6 +114,53 @@ def verify_layout(work,evidence,contract):
+     return descriptor['digest']
+ 
+ 
++def _verify_capabilities(config,lock):
++    import capabilities
++    value=capabilities.read_config(config,identity=lock,architecture='amd64')
++    languages=value.get('languages',{})
++    if set(languages)!={'php'} or not languages['php']:
++        raise ValueError('PHP candidate capabilities must describe its actual PHP language')
++    entries=languages['php'];selected=[entry['version'] for entry in entries if entry['default']]
++    policy=lock['policy'];preferred=policy['defaults']['php']
++    if len(selected)!=1 or (preferred in {entry['version'] for entry in entries} and selected[0]!=preferred):
++        raise ValueError('PHP candidate capability default differs from the locked policy')
++    eligible=policy.get('default_eligibility',{}).get('php')
++    if eligible is not None and selected[0] not in eligible:
++        raise ValueError('PHP candidate capability default is not eligible under the locked policy')
++    return value
++
++
++def label_candidate(lock,work,evidence,environment):
++    """Label the repaired local OCI image before its first final-image scan."""
++    import capabilities
++    import inventory
++    import release
++    work=Path(work);archive=work/'capability-rootfs.tar';root=work/'capability-metadata'
++    if archive.exists() or archive.is_symlink() or root.exists() or root.is_symlink():
++        raise ValueError('PHP capability metadata must be freshly exported')
++    try:
++        checked(['crane','export',evidence['image'],archive],environment=environment)
++        release.extract_metadata(archive,root)
++    finally:
++        archive.unlink(missing_ok=True)
++    roots={'amd64-php':root};manifest=inventory.inspect_roots(roots)
++    preferred=lock['policy']['defaults']['php'];declared=None
++    if preferred not in {entry['version'] for entry in manifest['languages']['php']}:
++        declared=release.declared_builder_defaults(roots,manifest)
++    languages=release.apply_defaults(manifest['languages'],{'php':preferred},declared=declared,
++        architectures=manifest['language_architectures'],eligible=lock['policy'].get('default_eligibility'))
++    defaults={'php':next(entry['version'] for entry in languages['php'] if entry['default'])}
++    value=capabilities.generate('amd64-php',root,lock,defaults)
++    digest=capabilities.label_layout(_layout(work),value)
++    target=evidence['image'].split('@',1)[0]
++    checked(['crane','push',_layout(work),target],environment=environment)
++    if checked(['crane','digest',target],environment=environment).strip()!=digest:
++        raise ValueError('labeled PHP candidate differs from its final OCI manifest')
++    evidence['image']=target+'@'+digest
++    (work/'repair/provenance.json').write_bytes(canonical(evidence))
++    return evidence
++
++
+ def _scan_result(scan,image_digest):
+     if (not isinstance(scan,dict) or scan.get('blocking')!=[] or scan.get('child_digest')!=image_digest
+             or scan.get('architecture')!='amd64' or not isinstance(scan.get('image'),str)
+@@ -125,6 +172,9 @@ def prepared_record(lock,evidence,work,scan):
+     contract=_contract(lock)
+     if contract is None:raise ValueError('a no-op PHP dependency cannot create a repair record')
+     manifest=verify_layout(Path(work),evidence,contract);_scan_result(scan,manifest)
++    layout=_layout(Path(work));index=json.loads((layout/'index.json').read_text())
++    image=json.loads(_blob(layout,index['manifests'][0]).read_text())
++    _verify_capabilities(json.loads(_blob(layout,image['config']).read_text()),lock)
+     return {'schema_version':1,'snapshot':lock['snapshot'],'lock_sha256':_sha(lock),
+             'upstream_builder':lock['php']['builder'],'repair_required':True,'repair':contract['repair'],
+             'complete':True,'selected_targets':copy.deepcopy(evidence['selected_targets']),'image':evidence['image'],
+@@ -157,6 +207,7 @@ def prepare(lock,work_dir):
+             if port is None or not 1<=port<=65535:raise ValueError('private PHP candidate registry failed to start')
+             address='127.0.0.1:'+str(port);php_smoke_scan._ready(address)
+             evidence=php_repair.build(contract['repair']['go_image'],work/'repair',address+'/cnb/php:candidate')
++            label_candidate(lock,work,evidence,environment)
+             manifest=verify_layout(work,evidence,contract)
+             scan=php_header_vex.scan_image(lock['scanner'],evidence['image'],'amd64',work/'scan',allow_derived=True)
+             _scan_result(scan,manifest)
 ```
 
-**File**: `api/handler/service_handler.go` (modified, +0/-1)
+**File**: `hack/cnb-release/php_candidate_test.py` (modified, +135/-20)
 ```diff
-@@ -60,7 +60,6 @@ type ServiceHandler interface {
- 	VMRestoreCommand(context.Context, string, string, string, vmrestore.RestoreCommand) (vmrestore.RestoreOperationDTO, error)
- 	GetExistingVMSnapshotCapability(context.Context, string, string) (*ExistingVMSnapshotCapability, error)
- 	GetVMLiveUpdateCapability(serviceID string) VMLiveUpdateCapability
--	GetVMRecycleRecovery(context.Context, string) (*VMRecycleRecovery, error)
- 	SetVMFixedPodIP(ctx context.Context, serviceID string, enabled bool) (*VMFixedPodIPResult, error)
- 	ServiceVertical(ctx context.Context, v *model.VerticalScalingTaskBody) error
- 	ServiceHorizontal(h *model.HorizontalScalingTaskBody) error
-```
-
-**File**: `api/handler/service_vm_recycle.go` (removed, +0/-109)
-```diff
-@@ -1,109 +0,0 @@
--package handler
--
--import (
--	"context"
--
--	dbmodel "github.com/goodrain/rainbond/db/model"
--	"github.com/goodrain/rainbond/pkg/vmrestore"
--	apierrors "k8s.io/apimachinery/pkg/api/errors"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
--	kv "kubevirt.io/api/core/v1"
--)
--
--// VMRecycleRecovery is a read-only proof that recovery can retain original disks.
--type VMRecycleRecovery struct {
--	ServiceID        string          `json:"service_id"`
--	VMUID            string          `json:"vm_uid"`
--	VMName           string          `json:"vm_name"`
--	K8sComponentName string          `json:"k8s_component_name"`
--	StorageReady     bool            `json:"storage_ready"`
--	Disks            []VMRecycleDisk `json:"disks"`
--}
--
--type VMRecycleDisk struct {
--	DiskKey string `json:"disk_key"`
--	PVCUID  string `json:"pvc_uid"`
--}
--
--func (s *ServiceAction) GetVMRecycleRecovery(ctx context.Context, serviceID string) (*VMRecycleRecovery, error) {
--	scope, err := s.snapshotScope(ctx, serviceID)
--	if err != nil {
--		return nil, err
--	}
--	service, err := s.getDBManager().TenantServiceDao().GetServiceByID(serviceID)
--	if err != nil {
--		return nil, err
--	}
--	consumer, err := s.vmVolumes(service)
--	if err != nil {
--		return nil, err
--	}
--	current, err := consumer.store.Read(scope, "")
--	if err != nil {
--		return nil, err
--	}
--	if current.State.Fence != nil || current.State.Admission != nil {
--		return nil, vmrestore.ErrBusy
--	}
--	vm, err := s.getVirtualMachineByServiceID(serviceID)
--	if err != nil {
--		return nil, err
--	}
--	if vm == nil || vm.UID == "" || vm.Namespace != scope.Namespace || vm.Spec.Template == nil || vm.Labels["service_id"] != serviceID {
--		return nil, vmrestore.ErrConflict
--	}
--	if vm.Spec.Running == nil && vm.Spec.RunStrategy == nil || vm.Spec.Running != nil && *vm.Spec.Running ||
--		vm.Spec.RunStrategy != nil && *vm.Spec.RunStrategy != kv.RunStrategyHalted {
--		return nil, vmrestore.ErrBusy
--	}
--	client := vmHotplugDynamicClient()
--	if client == nil {
--		return nil, vmrestore.ErrReferenceUnavailable
--	}
--	if _, err := client.Resource(vmDiskVMIGVR).Namespace(scope.Namespace).Get(ctx, vm.Name, metav1.GetOptions{}); !apierrors.IsNotFound(err) {
--		if err != nil {
--			return nil, vmrestore.ErrReferenceUnavailable
--		}
--		return nil, vmrestore.ErrBusy
--	}
--	volumes, err := s.getDBManager().TenantServiceVolumeDao().GetTenantServiceVolumesByServiceID(serviceID)
--	if err != nil {
--		return nil, err
--	}
--	result := &VMRecycleRecovery{ServiceID: serviceID, VMUID: string(vm.UID), VMName: vm.Name, K8sComponentName: service.K8sComponentName, Disks: []VMRecycleDisk{}}
--	roots := 0
--	for _, volume := range volumes {
--		if volume.VolumeType == dbmodel.ConfigFileVolumeType.String() || volume.IsReadOnly {
--			continue
--		}
--		resolved, err := consumer.resolver.ResolveVolume(ctx, scope, volume.ID)
--		if err != nil {
--			return nil, err
--		}
--		if !resolved.Attached {
--			continue
--		}
--		if resolved.Provisioning != "bound" || resolved.ActivePVC == nil || resolved.ActivePVC.UID == "" {
--			return nil, vmrestore.ErrReferenceUnavailable
--		}
--		matched := false
--		for _, device := range vm.Spec.Template.Spec.Volumes {
--			if device.PersistentVolumeClaim != nil && device.PersistentVolumeClaim.ClaimName == resolved.ActivePVC.Name ||
--				device.DataVolume != nil && resolved.ActiveDV != nil && device.DataVolume.Name == resolved.ActiveDV.Name {
--				matched = true
--			}
--		}
--		if !matched {
--			return nil, vmrestore.ErrConflict
--		}
--		if resolved.Role == "root" {
--			roots++
--		}
--		result.Disks = append(result.Disks, VMRecycleDisk{DiskKey: resolved.DiskKey, PVCUID: resolved.ActivePVC.UID})
--	}
--	if roots != 1 {
--		return nil, vmrestore.ErrConflict
--	}
--	result.StorageReady = true
--	return result, nil
--}
-```
-
-**File**: `api/handler/service_vm_recycle_test.go` (removed, +0/-82)
-```diff
-@@ -1,82 +0,0 @@
--package handler
--
--import (
--	"context"
--	"testing"
--
--	ctxutil "github.com/goodrain/rainbond/api/util/ctx"
--	dbdao "github.com/goodrain/rainbond/db/dao"
--	dbmodel "github.com/goodrain/rainbond/db/model"
--	mysqldao "github.com/goodrain/rainbond/db/mysql/dao"
--	"github.com/goodrain/rainbond/pkg/vmrestore"
--	corev1 "k8s.io/api/core/v1"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
--	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
--	kv "kubevirt.io/api/core/v1"
--)
--
--type recycleRecoveryDB struct{ bindingConsumerDB }
--
--func (m recycleRecoveryDB) TenantDao() dbdao.TenantDao {
--	return &mysqldao.TenantDaoImpl{DB: m.database}
--}
--func (m recycleRecoveryDB) TenantServiceVolumeDao() dbdao.TenantServiceVolumeDao {
--	return &mysqldao.TenantServiceVolumeDaoImpl{DB: m.database}
--}
--
--// capability_id: rainbond.vm-recycle.original-disk-preflight
--func TestVMRecycleRecoveryRequiresStoppedOriginalVMAndLiveDisks(t *testing.T) {
--	for _, mode := range []string{"ready", "missing-disk", "wrong-tenant", "running", "wrong-runtime-disk", "unconfirmed-power"} {
--		t.Run(mode, func(t *testing.T) {
--			f := newBindingConsumerFixture(t)
--			f.action.dbmanager = recycleRecoveryDB{bindingConsumerDB{database: f.database}}
--			if err := f.database.Model(&dbmodel.TenantServiceVolume{}).Where("ID = ?", 42).UpdateColumn("volume_name", "disk").Error; err != nil {
--				t.Fatal(err)
--			}
--			current, _ := f.store.Read(f.scope, "")
--			if _, err := f.store.Mutate(f.scope, vmrestore.Expectation{ControlRevision: current.State.ControlRevision, BindingGeneration: current.State.BindingGeneration}, func(c vmrestore.Current) (vmrestore.Mutation, error) {
--				binding := c.State.Bindings["42"]
--				binding.DiskKey, binding.Role = "disk", "root"
--				c.State.Bindings["42"] = binding
--				c.State.BindingGeneration++
--				return vmrestore.Mutation{State: c.State}, nil
--			}); err != nil {
--				t.Fatal(err)
--			}
--			strategy := kv.RunStrategyHalted
--			claim := "active-a"
--			if mode == "wrong-runtime-disk" {
--				claim = "manual42"
--			}
--			vm := &kv.VirtualMachine{ObjectMeta: metav1.ObjectMeta{Name: "original-vm", Namespace: f.scope.Namespace, UID: "original-vm-uid", Labels: map[string]string{"service_id": f.scope.ServiceID}}, Spec: kv.VirtualMachineSpec{RunStrategy: &strategy, Template: &kv.VirtualMachineInstanceTemplateSpec{Spec: kv.VirtualMachineInstanceSpec{Volumes: []kv.Volume{{Name: "manual42", VolumeSource: kv.VolumeSource{PersistentVolumeClaim: &kv.PersistentVolumeClaimVolumeSource{PersistentVolumeClaimVolumeSource: corev1.PersistentVolumeClaimVolumeSource{ClaimName: claim}}}}}}}}}
--			if mode == "unconfirmed-power" {
--				vm.Spec.RunStrategy = nil
--			}
--			f.action.getVirtualMachineByServiceIDHook = func(string) (*kv.VirtualMachine, error) { return vm, nil }
--			if mode == "missing-disk" {
--				if err := f.core.CoreV1().PersistentVolumeClaims(f.scope.Namespace).Delete(context.Background(), "active-a", metav1.DeleteOptions{}); err != nil {
--					t.Fatal(err)
--				}
--			}
--			if mode == "running" {
--				vmi := &unstructured.Unstructured{Object: map[string]interface{}{"apiVersion": "kubevirt.io/v1", "kind": "VirtualMachineInstance", "metadata": map[string]interface{}{"name": vm.Name, "namespace": vm.Namespace, "uid": "running-vmi"}}}
--				if _, err := f.dynamic.Resource(vmDiskVMIGVR).Namespace(vm.Namespace).Create(context.Background(), vmi, metav1.CreateOptions{}); err != nil {
--					t.Fatal(err)
--				}
--			}
--			tenant := f.scope.TenantID
--			if mode == "wrong-tenant" {
--				tenant = "foreign-tenant"
--			}
--			ctx := context.WithValue(context.Background(), ctxutil.ContextKey("tenant_id"), tenant)
--			result, err := f.action.GetVMRecycleRecovery(ctx, f.scope.ServiceID)
--			if mode == "ready" {
--				if err != nil || result.VMUID != "original-vm-uid" || !result.StorageReady || len(result.Disks) != 1 || result.Disks[0].PVCUID != "a-uid" {
--					t.Fatal("original disk identity was not preserved", result, err)
--				}
--			} else if err == nil {
--				t.Fatal("unverified VM could be recovered", mode, result)
--			}
--		})
--	}
--}
-```
-
-**File**: `test-manifest.json` (modified, +19/-19)
-```diff
-@@ -13950,25 +13950,6 @@
-       "test_type": "regression",
-       "status": "active"
-     },
--    {
--      "id": "rainbond.vm-recycle.original-disk-preflight",
--      "title": "Original VM recycle recovery preflight",
--      "title_zh": "\u56de\u6536\u6062\u590d\u6838\u9a8c\u539f\u865a\u62df\u673a\u4e0e\u78c1\u76d8",
--      "interface_type": "handler_method",
--      "interface": "ServiceAction.GetVMRecycleRecovery",
--      "code_paths": [
--        "api/handler/service_vm_recycle.go",
--        "api/controller/vm_recycle.go"
--      ],
--      "tests": [
--        {
--          "path": "api/handler/service_vm_recycle_test.go",
--          "selector": "TestVMRecycleRecoveryRequiresStoppedOriginalVMAndLiveDisks"
--        }
--      ],
--      "test_type": "integration",
--      "status": "active"
--    },
-     {
-       "id": "rainbond.vm-restore.accepted-ack-readback",
-       "title": "Read back accepted restore and rollback ACK documents after uncertain responses",
-@@ -18306,6 +18287,25 @@
-       "test_type": "regression",
-       "status": "active"
-     },
-+    {
-+      "id": "rainbond.worker.service-gc-target-only",
-+      "title": "Service garbage collection preserves unrelated shells and resources",
-+      "title_zh": "\u7ec4\u4ef6\u6e05\u7406\u4ec5\u5220\u9664\u81ea\u8eab\u8d44\u6e90\u4e14\u4fdd\u7559\u65e0\u5173Shell",
-+      "interface_type": "workflow",
-+      "interface": "Manager.ExecServiceGCTask",
-+      "code_paths": [
-+        "worker/handle/manager.go",
-+        "worker/gc/gc.go"
-+      ],
-+      "tests": [
-+        {
-+          "path": "worker/handle/service_gc_test.go",
-+          "selector": "TestServiceGCDeletesTargetResourcesWithoutTouchingForeignShells"
-+        }
-+      ],
-+      "test_type": "regression",
-+      "status": "active"
-+    },
-     {
-       "id": "rainbond.worker.status.daemonset",
-       "title": "DaemonSet runtime status",
-```
-
-**File**: `test-manifest.md` (modified, +11/-11)
-```diff
-@@ -699,7 +699,6 @@
- | rainbond.vm-probe-change-syncs-spec | VM probe changes sync VirtualMachine spec | active | regression | api/handler.ServiceAction.ServiceProbe | api/handler/service_vm_resource_sync_test.go::TestServiceProbeSyncsVirtualMachineSpecWhenVMProbeChanges |
- | rainbond.vm-publish.http-artifact-image-build | 将导出的虚拟机磁盘构建为 HTTP 制品镜像 | active | regression | builder/exector.BuildFromVM | api/handler/share/service_share_test.go::TestServiceShareVMImageSourceSkipsDeliveredPathReferenceValidation<br>builder/exector/build_from_vm_test.go::TestRenderVMDockerfileUsesHTTPArtifactForGzipRawExport<br>builder/exector/build_from_vm_test.go::TestDownloadFileUsesVMExportTokenHeader<br>builder/exector/build_from_vm_test.go::TestDownloadFileOverwritesExistingPartialFile<br>builder/exector/build_from_vm_test.go::TestVMRemoteImageSourceDirUsesEventID<br>builder/exector/build_from_vm_test.go::TestMyDownloaderLogsUnknownSizeProgress<br>builder/exector/share_image_test.go::TestNewImageShareItemCapturesVMImageSource<br>builder/sources/image_test.go::TestBuildKitImageOutputUsesUncompressedLayersForVMBuild<br>builder/sourceutil/remote_http_client_test.go::TestNewRemotePackageHTTPClientSkipsTLSVerifyForVMExportService |
- | rainbond.vm-publish.stage-timing-logs | Trace VM publish stage timing logs | active | regression | builder/exector.VMBuildItem.RunVMBuild | builder/exector/build_from_vm_test.go::TestRecordVMBuildStageLogsSuccess<br>builder/exector/build_from_vm_test.go::TestRecordVMBuildStageLogsError<br>builder/sources/image_test.go::TestRecordImageBuildStageLogsFields<br>builder/sources/image_test.go::TestRecordImageBuildStageLogsError |
--| rainbond.vm-recycle.original-disk-preflight | 回收恢复核验原虚拟机与磁盘 | active | integration | ServiceAction.GetVMRecycleRecovery | api/handler/service_vm_recycle_test.go::TestVMRecycleRecoveryRequiresStoppedOriginalVMAndLiveDisks |
- | rainbond.vm-restore.accepted-ack-readback | 不确定响应后读回已接受的恢复与回滚 ACK 文档 | active | regression | RestoreEngine.Status and VMRestoreController GET/POST | api/controller/vm_restore_ack_readback_test.go |
- | rainbond.vm-restore.atomic-config-bindings | Atomically commit all disks and selected Region configuration | active | regression | Store.CommitRestoreDB | pkg/vmrestore/restore_commit_test.go |
- | rainbond.vm-restore.atomic-state-store | VM restore atomic state and idempotent receipts | active | regression | pkg/vmrestore.Store.Mutate | pkg/vmrestore/store_test.go::TestStoreCASReplayAndRequestIdentity<br>pkg/vmrestore/store_test.go::TestStoreRejectsDuplicateAndCrossTenantRows<br>pkg/vmrestore/store_test.go::TestStoreRejectsUnpairedFenceBeforeCommit<br>pkg/vmrestore/store_test.go::TestStoreRejectsOrdinaryMutationOfAnotherOperationsFence<br>pkg/vmrestore/store_test.go::TestStoreFenceOwnerCanFinishAndOldStepsReplayDuringNextOperation<br>pkg/vmrestore/store_test.go::TestStoreDuplicateRowsWithValidCommittedBaseline<br>pkg/vmrestore/store_test.go::TestMutateTxRollsBackStateAndReceiptTogether<br>pkg/vmrestore/store_test.go::TestMissingServiceNeverRecreatesLedger<br>pkg/vmrestore/store_test.go::TestStoreRejectsManufacturedFutureStep<br>pkg/vmrestore/store_test.go::TestStoreRejectsUnappliedPersistedStepReplay<br>pkg/vmrestore/store_test.go::TestStoreRejectsIncompletePersistedState<br>pkg/vmrestore/store_test.go::TestStoreRejectsMissingCurrentWithRemainingReceipt<br>pkg/vmrestore/store_test.go::TestStoreRejectsMissingReceiptForActiveFence<br>pkg/vmrestore/store_test.go::TestStorePersistedStateRequiresStructuralFields<br>pkg/vmrestore/store_test.go::TestStoreNeverRestoredIgnoresUnrelatedAndLiteralLookalikeRows<br>pkg/vmrestore/store_test.go::TestStoreValidatesActiveFenceReceiptOnUnqualifiedReads<br>pkg/vmrestore/store_test.go::TestStoreRejectsImpossiblePersistedStepResults<br>pkg/vmrestore/store_test.go::TestStoreReplaysSuccessfulEarlierStepAfterLaterProgress<br>pkg/vmrestore/store_test.go::TestStoreRejectsIncompletePersistedReceipt<br>pkg/vmrestore/store_mysql_test.go::TestMySQLUsesCurrentLockingReadsBeforeMutation |
-@@ -876,6 +875,7 @@
- | rainbond.worker.patch.daemonset-upgrade | DaemonSet 升级补丁生成 | active | regression | worker.appm.types.v1.AppService.SetUpgradePatch | worker/appm/types/v1/patch_test.go::TestSetUpgradePatchCreatesDaemonSetPatch |
- | rainbond.worker.patch.deployment-upgrade-strategy | Deployment upgrade patches apply strategy transitions safely | active | regression | v1.getDeploymentModifiedConfiguration | worker/appm/types/v1/deployment_strategy_patch_test.go::TestDeploymentUpgradePatchAppliesStrategyTransitions<br>worker/appm/types/v1/deployment_strategy_patch_test.go::TestDeploymentUpgradePatchKeepsRollingDefaults |
- | rainbond.worker.pod-status.describe | 根据条件容器状态与事件归类 Pod 状态 | active | regression | worker/util.DescribePodStatus | worker/util/pod_test.go::TestDescribePodStatus |
-+| rainbond.worker.service-gc-target-only | 组件清理仅删除自身资源且保留无关Shell | active | regression | Manager.ExecServiceGCTask | worker/handle/service_gc_test.go::TestServiceGCDeletes
+@@ -4,6 +4,7 @@
+ import json
+ from pathlib import Path
+ import tempfile
++import tarfile
+ import unittest
+ from unittest import mock
+ 
+@@ -12,46 +13,151 @@
+ 
+ 
+ def lock_fixture():
+-    lock={'scanner':'docker.io/aquasec/trivy:0.77.0@sha256:'+'f'*64,'php':{'builder':php_repair.BASE_IMAGE,'run':'docker.io/paketobuildpacks/run@sha256:'+'b'*64,'architectures':['amd64'],
++    lock={'release':'v6.13.0-release','policy':{'defaults':{'php':'8.3'},'default_eligibility':{'php':['8.3']}},'scanner':'docker.io/aquasec/trivy:0.77.0@sha256:'+'f'*64,'php':{'builder':php_repair.BASE_IMAGE,'run':'docker.io/paketobuildpacks/run@sha256:'+'b'*64,'architectures':['amd64'],
+                  'repair':{'recipe_version':php_repair.RECIPE_VERSION,'recipe_sha256':php_repair.file_sha(php_repair.HERE/'php-remediation.json'),
+                            'go_image':'docker.io/library/golang:1.27.4@sha256:'+'c'*64}}}
+     lock['snapshot']=hashlib.sha256(candidate.canonical(lock)).hexdigest()[:16]
+     return lock
+ 
+ 
++def php_metadata(root):
++    root=Path(root)
++    (root/'cnb').mkdir(parents=True,exist_ok=True)
++    (root/'cnb/order.toml').write_text('[[order]]\n[[order.group]]\nid="paketo-buildpacks/php"\nversion="1.0.0"\n')
++    for name,body in {
++        'php':'[buildpack]\nid="paketo-buildpacks/php"\nversion="1.0.0"\n[[order]]\n[[order.group]]\nid="paketo-buildpacks/php-dist"\nversion="2.0.0"\n',
++        'php-dist':'[buildpack]\nid="paketo-buildpacks/php-dist"\nversion="2.0.0"\n[metadata.default-versions]\nphp="8.3.*"\n[[metadata.dependencies]]\nid="php"\nversion="8.3.99"\nuri="https://example.org/php-8.3.99.tgz"\nsha256="'+'a'*64+'"\n'
++    }.items():
++        path=root/'cnb/buildpacks'/name/'buildpack.toml';path.parent.mkdir(parents=True);path.write_text(body)
++    return root
++
++
+ class CandidateTests(unittest.TestCase):
++    # capability_id: rainbond.release.cnb-capability-labels
++    def test_labeling_rebinds_real_oci_before_scan_and_keeps_existing_provenance(self):
++        with tempfile.TemporaryDirectory() as folder:
++            lock,work,oldrecord=self._prepared(folder,labeled=False)
++            evidence=json.loads((work/'repair/provenance.json').read_text());original=copy.deepcopy(evidence);commands=[]
++            metadata=php_metadata(Path(folder).resolve()/'export')
++            def command(args,**kwargs):
++                commands.append([str(x) for x in args])
++                if args[:2]==['crane','export']:
++                    with tarfile.open(args[-1],'w') as archive:
++                        archive.add(metadata/'cnb',arcname='cnb')
++                if args[:2]==['crane','digest']:
++                    return json.loads((work/'repair/oci/index.json').read_text())['manifests'][0]['digest']
++                return ''
++            with mock.patch.object(candidate,'checked',side_effect=command):
++                candidate.label_candidate(lock,work,evidence,{'DOCKER_CONFIG':'/private/auth'})
++            self.assertNotEqual(evidence['image'],original['image'])
++            self.assertEqual({k:v for k,v in evidence.items() if k!='image'},{k:v for k,v in original.items() if k!='image'})
++            self.assertEqual(json.loads((work/'repair/provenance.json').read_text()),evidence)
++            self.assertEqual(candidate.verify_layout(work,evidence,candidate._contract(lock)),evidence['image'].split('@')[1])
++            manifest=json.loads(candidate._blob(work/'repair/oci',json.loads((work/'repair/oci/index.json').read_text())['manifests'][0]).read_text())
++            config=json.loads(candidate._blob(work/'repair/oci',manifest['config']).read_text())
++            value=json.loads(config['config']['Labels']['io.rainbond.cnb.capabilities'])
++            self.assertEqual(value['languages']['php'],[{'version':'8.3','default':True}])
++            self.assertEqual(value['snapshot'],lock['snapshot'])
++            self.assertTrue(any(row[:2]==['crane','push'] for row in commands))
++            self.assertFalse(any(row[0]=='docker' for row in commands))
++            self.assertFalse((work/'capability-rootfs.tar').exists())
++
++    # capability_id: rainbond.release.cnb-capability-labels
++    def test_missing_finished_metadata_or_wrong_final_digest_cannot_finish_labeling(self):
++        for mode in ('missing','digest'):
++            with self.subTest(mode=mode),tempfile.TemporaryDirectory() as folder:
++                lock,work,_=self._prepared(folder,labeled=False);evidence=json.loads((work/'repair/provenance.json').read_text())
++                metadata=php_metadata(Path(folder).resolve()/'export')
++                def command(args,**kwargs):
++                    if args[:2]==['crane','export']:
++                        with tarfile.open(args[-1],'w') as archive:
++                            if mode!='missing':archive.add(metadata/'cnb',arcname='cnb')
++                    if args[:2]==['crane','digest']:return 'sha256:'+'0'*64
++                    return ''
++                with mock.patch.object(candidate,'checked',side_ef
 ```
 
 ---
 
-### Incident Patch 3: `ccce80ee` (2026-12-03)
-**Commit Message**: fix: remove recycle recovery and restrict service cleanup
+### Incident Patch 3: `d7f14f38` (2026-12-10)
+**Commit Message**: fix: consume complete offline descriptor results (#2825)
+
+Consume all four descriptor resolution results so valid offline candidates reach asset verification. The regression uses the repository resolver with both optional-fallback cases.
 
 Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `api/api/api_interface.go` (modified, +0/-1)
+**File**: `hack/offline-acceptance-assets/assets.py` (modified, +1/-1)
 ```diff
-@@ -159,7 +159,6 @@ type ServiceInterface interface {
- 	SetVMFixedPodIP(w http.ResponseWriter, r *http.Request)
- 	VMLiveUpdateCapability(w http.ResponseWriter, r *http.Request)
- 	ExistingVMSnapshotCapability(w http.ResponseWriter, r *http.Request)
--	VMRecycleRecovery(w http.ResponseWriter, r *http.Request)
- }
+@@ -480,7 +480,7 @@ def verify(args, *, reader=None):
+         # Same completed continuation binding as the acceptance root, preserving
+         # original metadata refs rather than fabricating a new offline descriptor.
+         import release_acceptance
+-        _, descriptor_ref, descriptor = release_acceptance.resolve_descriptor(
++        _, descriptor_ref, descriptor, _ = release_acceptance.resolve_descriptor(
+             args.offline_set_ref_ap, reader, candidate_ref, expected)
+         stage = 'current-folder'
+         folder = getattr(args, 'current_folder', None)
+```
+
+**File**: `hack/offline-acceptance-assets/assets_integration_test.py` (modified, +98/-1)
+```diff
+@@ -6,6 +6,7 @@
+ import base64
+ import copy
+ import hashlib
++import importlib.util
+ import io
+ import json
+ import os
+@@ -413,9 +414,105 @@ def _scenario(self):
+         candidate_ref = {'sha256': 'f' * 64}
+         services = self._services()
+         services.update({'acceptance_receipt': types.SimpleNamespace(load_candidate=lambda *_args: (candidate_ref, {'images': images}, expected)),
+-                         'release_acceptance': types.SimpleNamespace(resolve_descriptor=lambda *_args: (None, {}, descriptor))})
++                         'release_acceptance': types.SimpleNamespace(resolve_descriptor=lambda *_args: (None, {}, descriptor, None))})
+         return folder, materials, services, reviewed
  
- // TenantInterfaceWithV1 funcs for both v2 and v1
-```
-
-**File**: `api/api_routers/version2/v2Routers.go` (modified, +0/-1)
-```diff
-@@ -666,7 +666,6 @@ func (v2 *V2) serviceRouter() chi.Router {
- 	r.Put("/vm-network/fixed-ip", middleware.WrapEL(controller.GetManager().SetVMFixedPodIP, dbmodel.TargetTypeService, "vm-fixed-ip", dbmodel.SYNEVENTTYPE, true))
- 	r.Get("/vm-live-update-capability", controller.GetManager().VMLiveUpdateCapability)
- 	r.Get("/vm-snapshot-capability", controller.GetManager().ExistingVMSnapshotCapability)
--	r.Get("/vm-recycle-recovery", controller.GetManager().VMRecycleRecovery)
- 
- 	//设置应用语言(act)
- 	r.Post("/language", middleware.WrapEL(controller.GetManager().SetLanguage, dbmodel.TargetTypeService, "set-language", dbmodel.SYNEVENTTYPE, false))
-```
-
-**File**: `api/controller/vm_recycle.go` (removed, +0/-21)
-```diff
-@@ -1,21 +0,0 @@
--package controller
--
--import (
--	"net/http"
--
--	"github.com/goodrain/rainbond/api/handler"
--	httputil "github.com/goodrain/rainbond/util/http"
--)
--
--func (t *TenantStruct) VMRecycleRecovery(w http.ResponseWriter, r *http.Request) {
--	id, ok := snapshotServiceID(w, r)
--	if !ok {
--		return
--	}
--	result, err := handler.GetServiceManager().GetVMRecycleRecovery(r.Context(), id)
--	if err != nil {
--		restoreHTTPError(w, r, err)
--		return
--	}
--	httputil.ReturnSuccess(r, w, result)
--}
-```
-
-**File**: `api/handler/service_handler.go` (modified, +0/-1)
-```diff
-@@ -60,7 +60,6 @@ type ServiceHandler interface {
- 	VMRestoreCommand(context.Context, string, string, string, vmrestore.RestoreCommand) (vmrestore.RestoreOperationDTO, error)
- 	GetExistingVMSnapshotCapability(context.Context, string, string) (*ExistingVMSnapshotCapability, error)
- 	GetVMLiveUpdateCapability(serviceID string) VMLiveUpdateCapability
--	GetVMRecycleRecovery(context.Context, string) (*VMRecycleRecovery, error)
- 	SetVMFixedPodIP(ctx context.Context, serviceID string, enabled bool) (*VMFixedPodIPResult, error)
- 	ServiceVertical(ctx context.Context, v *model.VerticalScalingTaskBody) error
- 	ServiceHorizontal(h *model.HorizontalScalingTaskBody) error
-```
-
-**File**: `api/handler/service_vm_recycle.go` (removed, +0/-109)
-```diff
-@@ -1,109 +0,0 @@
--package handler
--
--import (
--	"context"
--
--	dbmodel "github.com/goodrain/rainbond/db/model"
--	"github.com/goodrain/rainbond/pkg/vmrestore"
--	apierrors "k8s.io/apimachinery/pkg/api/errors"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
--	kv "kubevirt.io/api/core/v1"
--)
--
--// VMRecycleRecovery is a read-only proof that recovery can retain original disks.
--type VMRecycleRecovery struct {
--	ServiceID        string          `json:"service_id"`
--	VMUID            string          `json:"vm_uid"`
--	VMName           string          `json:"vm_name"`
--	K8sComponentName string          `json:"k8s_component_name"`
--	StorageReady     bool            `json:"storage_ready"`
--	Disks            []VMRecycleDisk `json:"disks"`
--}
--
--type VMRecycleDisk struct {
--	DiskKey string `json:"disk_key"`
--	PVCUID  string `json:"pvc_uid"`
--}
--
--func (s *ServiceAction) GetVMRecycleRecovery(ctx context.Context, serviceID string) (*VMRecycleRecovery, error) {
--	scope, err := s.snapshotScope(ctx, serviceID)
--	if err != nil {
--		return nil, err
--	}
--	service, err := s.getDBManager().TenantServiceDao().GetServiceByID(serviceID)
--	if err != nil {
--		return nil, err
--	}
--	consumer, err := s.vmVolumes(service)
--	if err != nil {
--		return nil, err
--	}
--	current, err := consumer.store.Read(scope, "")
--	if err != nil {
--		return nil, err
--	}
--	if current.State.Fence != nil || current.State.Admission != nil {
--		return nil, vmrestore.ErrBusy
--	}
--	vm, err := s.getVirtualMachineByServiceID(serviceID)
--	if err != nil {
--		return nil, err
--	}
--	if vm == nil || vm.UID == "" || vm.Namespace != scope.Namespace || vm.Spec.Template == nil || vm.Labels["service_id"] != serviceID {
--		return nil, vmrestore.ErrConflict
--	}
--	if vm.Spec.Running == nil && vm.Spec.RunStrategy == nil || vm.Spec.Running != nil && *vm.Spec.Running ||
--		vm.Spec.RunStrategy != nil && *vm.Spec.RunStrategy != kv.RunStrategyHalted {
--		return nil, vmrestore.ErrBusy
--	}
--	client := vmHotplugDynamicClient()
--	if client == nil {
--		return nil, vmrestore.ErrReferenceUnavailable
--	}
--	if _, err := client.Resource(vmDiskVMIGVR).Namespace(scope.Namespace).Get(ctx, vm.Name, metav1.GetOptions{}); !apierrors.IsNotFound(err) {
--		if err != nil {
--			return nil, vmrestore.ErrReferenceUnavailable
--		}
--		return nil, vmrestore.ErrBusy
--	}
--	volumes, err := s.getDBManager().TenantServiceVolumeDao().GetTenantServiceVolumesByServiceID(serviceID)
--	if err != nil {
--		return nil, err
--	}
--	result := &VMRecycleRecovery{ServiceID: serviceID, VMUID: string(vm.UID), VMName: vm.Name, K8sComponentName: service.K8sComponentName, Disks: []VMRecycleDisk{}}
--	roots := 0
--	for _, volume := range volumes {
--		if volume.VolumeType == dbmodel.ConfigFileVolumeType.String() || volume.IsReadOnly {
--			continue
--		}
--		resolved, err := consumer.resolver.ResolveVolume(ctx, scope, volume.ID)
--		if err != nil {
--			return nil, err
--		}
--		if !resolved.Attached {
--			continue
--		}
--		if resolved.Provisioning != "bound" || resolved.ActivePVC == nil || resolved.ActivePVC.UID == "" {
--			return nil, vmrestore.ErrReferenceUnavailable
--		}
--		matched := false
--		for _, device := range vm.Spec.Template.Spec.Volumes {
--			if device.PersistentVolumeClaim != nil && device.PersistentVolumeClaim.ClaimName == resolved.ActivePVC.Name ||
--				device.DataVolume != nil && resolved.ActiveDV != nil && device.DataVolume.Name == resolved.ActiveDV.Name {
--				matched = true
--			}
--		}
--		if !matched {
--			return nil, vmrestore.ErrConflict
--		}
--		if resolved.Role == "root" {
--			roots++
--		}
--		result.Disks = append(result.Disks, VMRecycleDisk{DiskKey: resolved.DiskKey, PVCUID: resolved.ActivePVC.UID})
--	}
--	if roots != 1 {
--		return nil, vmrestore.ErrConflict
--	}
--	result.StorageReady = true
--	return result, nil
--}
-```
-
-**File**: `api/handler/service_vm_recycle_test.go` (removed, +0/-82)
-```diff
-@@ -1,82 +0,0 @@
--package handler
--
--import (
--	"context"
--	"testing"
--
--	ctxutil "github.com/goodrain/rainbond/api/util/ctx"
--	dbdao "github.com/goodrain/rainbond/db/dao"
--	dbmodel "github.com/goodrain/rainbond/db/model"
--	mysqldao "github.com/goodrain/rainbond/db/mysql/dao"
--	"github.com/goodrain/rainbond/pkg/vmrestore"
--	corev1 "k8s.io/api/core/v1"
--	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
--	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
--	kv "kubevirt.io/api/core/v1"
--)
--
--type recycleRecoveryDB struct{ bindingConsumerDB }
--
--func (m recycleRecoveryDB) TenantDao() dbdao.TenantDao {
--	return &mysqldao.TenantDaoImpl{DB: m.database}
--}
--func (m recycleRecoveryDB) TenantServiceVolumeDao() dbdao.TenantServiceVolumeDao {
--	return &mysqldao.TenantServiceVolumeDaoImpl{DB: m.database}
--}
--
--// capability_id: rainbond.vm-recycle.original-disk-preflight
--func TestVMRecycleRecoveryRequiresStoppedOriginalVMAndLiveDisks(t *testing.T) {
--	for _, mode := range []string{"ready", "missing-disk", "wrong-tenant", "running", "wrong-runtime-disk", "unconfirmed-power"} {
--		t.Run(mode, func(t *testing.T) {
--			f := newBindingConsumerFixture(t)
--			f.action.dbmanager = recycleRecoveryDB{bindingConsumerDB{database: f.database}}
--			if err := f.database.Model(&dbmodel.TenantServiceVolume{}).Where("ID = ?", 42).UpdateColumn("volume_name", "disk").Error; err != nil {
--				t.Fatal(err)
--			}
--			current, _ := f.store.Read(f.scope, "")
--			if _, err := f.store.Mutate(f.scope, vmrestore.Expectation{ControlRevision: current.State.ControlRevision, BindingGeneration: current.State.BindingGeneration}, func(c vmrestore.Current) (vmrestore.Mutation, error) {
--				binding := c.State.Bindings["42"]
--				binding.DiskKey, binding.Role = "disk", "root"
--				c.State.Bindings["42"] = binding
--				c.State.BindingGeneration++
--				return vmrestore.Mutation{State: c.State}, nil
--			}); err != nil {
--				t.Fatal(err)
--			}
--			strategy := kv.RunStrategyHalted
--			claim := "active-a"
--			if mode == "wrong-runtime-disk" {
--				claim = "manual42"
--			}
--			vm := &kv.VirtualMachine{ObjectMeta: metav1.ObjectMeta{Name: "original-vm", Namespace: f.scope.Namespace, UID: "original-vm-uid", Labels: map[string]string{"service_id": f.scope.ServiceID}}, Spec: kv.VirtualMachineSpec{RunStrategy: &strategy, Template: &kv.VirtualMachineInstanceTemplateSpec{Spec: kv.VirtualMachineInstanceSpec{Volumes: []kv.Volume{{Name: "manual42", VolumeSource: kv.VolumeSource{PersistentVolumeClaim: &kv.PersistentVolumeClaimVolumeSource{PersistentVolumeClaimVolumeSource: corev1.PersistentVolumeClaimVolumeSource{ClaimName: claim}}}}}}}}}
--			if mode == "unconfirmed-power" {
--				vm.Spec.RunStrategy = nil
--			}
--			f.action.getVirtualMachineByServiceIDHook = func(string) (*kv.VirtualMachine, error) { return vm, nil }
--			if mode == "missing-disk" {
--				if err := f.core.CoreV1().PersistentVolumeClaims(f.scope.Namespace).Delete(context.Background(), "active-a", metav1.DeleteOptions{}); err != nil {
--					t.Fatal(err)
--				}
--			}
--			if mode == "running" {
--				vmi := &unstructured.Unstructured{Object: map[string]interface{}{"apiVersion": "kubevirt.io/v1", "kind": "VirtualMachineInstance", "metadata": map[string]interface{}{"name": vm.Name, "namespace": vm.Namespace, "uid": "running-vmi"}}}
--				if _, err := f.dynamic.Resource(vmDiskVMIGVR).Namespace(vm.Namespace).Create(context.Background(), vmi, metav1.CreateOptions{}); err != nil {
--					t.Fatal(err)
--				}
--			}
--			tenant := f.scope.TenantID
--			if mode == "wrong-tenant" {
--				tenant = "foreign-tenant"
--			}
--			ctx := context.WithValue(context.Background(), ctxutil.ContextKey("tenant_id"), tenant)
--			result, err := f.action.GetVMRecycleRecovery(ctx, f.scope.ServiceID)
--			if mode == "ready" {
--				if err != nil || result.VMUID != "original-vm-uid" || !result.StorageReady || len(result.Disks) != 1 || result.Disks[0].PVCUID != "a-uid" {
--					t.Fatal("original disk identity was not preserved", result, err)
--				}
--			} else if err == nil {
--				t.Fatal("unverified VM could be recovered", mode, result)
--			}
--		})
--	}
--}
-```
-
-**File**: `test-manifest.json` (modified, +19/-19)
-```diff
-@@ -13950,25 +13950,6 @@
-       "test_type": "regression",
-       "status": "active"
-     },
--    {
--      "id": "rainbond.vm-recycle.original-disk-preflight",
--      "title": "Original VM recycle recovery preflight",
--      "title_zh": "\u56de\u6536\u6062\u590d\u6838\u9a8c\u539f\u865a\u62df\u673a\u4e0e\u78c1\u76d8",
--      "interface_type": "handler_method",
--      "interface": "ServiceAction.GetVMRecycleRecovery",
--      "code_paths": [
--        "api/handler/service_vm_recycle.go",
--        "api/controller/vm_recycle.go"
--      ],
--      "tests": [
--        {
--          "path": "api/handler/service_vm_recycle_test.go",
--          "selector": "TestVMRecycleRecoveryRequiresStoppedOriginalVMAndLiveDisks"
--        }
--      ],
--      "test_type": "integration",
--      "status": "active"
--    },
-     {
-       "id": "rainbond.vm-restore.accepted-ack-readback",
-       "title": "Read back accepted restore and rollback ACK documents after uncertain responses",
-@@ -18306,6 +18287,25 @@
-       "test_type": "regression",
-       "status": "active"
-     },
-+    {
-+      "id": "rainbond.worker.service-gc-target-only",
-+      "title": "Service garbage collection preserves unrelated shells and resources",
-+      "title_zh": "\u7ec4\u4ef6\u6e05\u7406\u4ec5\u5220\u9664\u81ea\u8eab\u8d44\u6e90\u4e14\u4fdd\u7559\u65e0\u5173Shell",
-+      "interface_type": "workflow",
-+      "interface": "Manager.ExecServiceGCTask",
-+      "code_paths": [
-+        "worker/handle/manager.go",
-+        "worker/gc/gc.go"
-+      ],
-+      "tests": [
-+        {
-+          "path": "worker/handle/service_gc_test.go",
-+          "selector": "TestServiceGCDeletesTargetResourcesWithoutTouchingForeignShells"
-+        }
-+      ],
-+      "test_type": "regression",
-+      "status": "active"
-+    },
-     {
-       "id": "rainbond.worker.status.daemonset",
-       "title": "DaemonSet runtime status",
-```
-
-**File**: `test-manifest.md` (modified, +11/-11)
-```diff
-@@ -699,7 +699,6 @@
- | rainbond.vm-probe-change-syncs-spec | VM probe changes sync VirtualMachine spec | active | regression | api/handler.ServiceAction.ServiceProbe | api/handler/service_vm_resource_sync_test.go::TestServiceProbeSyncsVirtualMachineSpecWhenVMProbeChanges |
- | rainbond.vm-publish.http-artifact-image-build | 将导出的虚拟机磁盘构建为 HTTP 制品镜像 | active | regression | builder/exector.BuildFromVM | api/handler/share/service_share_test.go::TestServiceShareVMImageSourceSkipsDeliveredPathReferenceValidation<br>builder/exector/build_from_vm_test.go::TestRenderVMDockerfileUsesHTTPArtifactForGzipRawExport<br>builder/exector/build_from_vm_test.go::TestDownloadFileUsesVMExportTokenHeader<br>builder/exector/build_from_vm_test.go::TestDownloadFileOverwritesExistingPartialFile<br>builder/exector/build_from_vm_test.go::TestVMRemoteImageSourceDirUsesEventID<br>builder/exector/build_from_vm_test.go::TestMyDownloaderLogsUnknownSizeProgress<br>builder/exector/share_image_test.go::TestNewImageShareItemCapturesVMImageSource<br>builder/sources/image_test.go::TestBuildKitImageOutputUsesUncompressedLayersForVMBuild<br>builder/sourceutil/remote_http_client_test.go::TestNewRemotePackageHTTPClientSkipsTLSVerifyForVMExportService |
- | rainbond.vm-publish.stage-timing-logs | Trace VM publish stage timing logs | active | regression | builder/exector.VMBuildItem.RunVMBuild | builder/exector/build_from_vm_test.go::TestRecordVMBuildStageLogsSuccess<br>builder/exector/build_from_vm_test.go::TestRecordVMBuildStageLogsError<br>builder/sources/image_test.go::TestRecordImageBuildStageLogsFields<br>builder/sources/image_test.go::TestRecordImageBuildStageLogsError |
--| rainbond.vm-recycle.original-disk-preflight | 回收恢复核验原虚拟机与磁盘 | active | integration | ServiceAction.GetVMRecycleRecovery | api/handler/service_vm_recycle_test.go::TestVMRecycleRecoveryRequiresStoppedOriginalVMAndLiveDisks |
- | rainbond.vm-restore.accepted-ack-readback | 不确定响应后读回已接受的恢复与回滚 ACK 文档 | active | regression | RestoreEngine.Status and VMRestoreController GET/POST | api/controller/vm_restore_ack_readback_test.go |
- | rainbond.vm-restore.atomic-config-bindings | Atomically commit all disks and selected Region configuration | active | regression | Store.CommitRestoreDB | pkg/vmrestore/restore_commit_test.go |
- | rainbond.vm-restore.atomic-state-store | VM restore atomic state and idempotent receipts | active | regression | pkg/vmrestore.Store.Mutate | pkg/vmrestore/store_test.go::TestStoreCASReplayAndRequestIdentity<br>pkg/vmrestore/store_test.go::TestStoreRejectsDuplicateAndCrossTenantRows<br>pkg/vmrestore/store_test.go::TestStoreRejectsUnpairedFenceBeforeCommit<br>pkg/vmrestore/store_test.go::TestStoreRejectsOrdinaryMutationOfAnotherOperationsFence<br>pkg/vmrestore/store_test.go::TestStoreFenceOwnerCanFinishAndOldStepsReplayDuringNextOperation<br>pkg/vmrestore/store_test.go::TestStoreDuplicateRowsWithValidCommittedBaseline<br>pkg/vmrestore/store_test.go::TestMutateTxRollsBackStateAndReceiptTogether<br>pkg/vmrestore/store_test.go::TestMissingServiceNeverRecreatesLedger<br>pkg/vmrestore/store_test.go::TestStoreRejectsManufacturedFutureStep<br>pkg/vmrestore/store_test.go::TestStoreRejectsUnappliedPersistedStepReplay<br>pkg/vmrestore/store_test.go::TestStoreRejectsIncompletePersistedState<br>pkg/vmrestore/store_test.go::TestStoreRejectsMissingCurrentWithRemainingReceipt<br>pkg/vmrestore/store_test.go::TestStoreRejectsMissingReceiptForActiveFence<br>pkg/vmrestore/store_test.go::TestStorePersistedStateRequiresStructuralFields<br>pkg/vmrestore/store_test.go::TestStoreNeverRestoredIgnoresUnrelatedAndLiteralLookalikeRows<br>pkg/vmrestore/store_test.go::TestStoreValidatesActiveFenceReceiptOnUnqualifiedReads<br>pkg/vmrestore/store_test.go::TestStoreRejectsImpossiblePersistedStepResults<br>pkg/vmrestore/store_test.go::TestStoreReplaysSuccessfulEarlierStepAfterLaterProgress<br>pkg/vmrestore/store_test.go::TestStoreRejectsIncompletePersistedReceipt<br>pkg/vmrestore/store_mysql_test.go::TestMySQLUsesCurrentLockingReadsBeforeMutation |
-@@ -876,6 +875,7 @@
- | rainbond.worker.patch.daemonset-upgrade | DaemonSet 升级补丁生成 | active | regression | worker.appm.types.v1.AppService.SetUpgradePatch | worker/appm/types/v1/patch_test.go::TestSetUpgradePatchCreatesDaemonSetPatch |
- | rainbond.worker.patch.deployment-upgrade-strategy | Deployment upgrade patches apply strategy transitions safely | active | regression | v1.getDeploymentModifiedConfiguration | worker/appm/types/v1/deployment_strategy_patch_test.go::TestDeploymentUpgradePatchAppliesStrategyTransitions<br>worker/appm/types/v1/deployment_strategy_patch_test.go::TestDeploymentUpgradePatchKeepsRollingDefaults |
- | rainbond.worker.pod-status.describe | 根据条件容器状态与事件归类 Pod 状态 | active | regression | worker/util.DescribePodStatus | worker/util/pod_test.go::TestDescribePodStatus |
-+| rainbond.worker.service-gc-target-only | 组件清理仅删除自身资源且保留无关Shell | active | regression | Manager.ExecServiceGCTask | worker/handle/service_gc_test.go::TestServiceGCDeletes
++    def _actual_descriptor_scenario(self, with_fallback):
++        folder, materials, services, reviewed = self._scenario()
++        candidate, proof, expected = services['acceptance_receipt'].load_candidate()
++        expected.update(candidate_producer={**self.reader.producer, 'workflow_path': '.github/workflows/release.yml'},
++                        producer_file_sha256='d' * 64)
++        provenance = self.reader.put({'unit_producer_bytes': True}, 'platform-provenance.json', 25)
++        candidate['offline_inputs'] = {'platform': {'provenance': provenance}}
++        descriptor = {**services['release_acceptance'].resolve_descriptor()[2],
++            'kind': 'rainbond-offline-continuation', 'mode': 'production', 'roi_assets_test_only': False,
++            'release': expected['version'], 'original_online_manifest_sha256': expected['cnb_manifest_sha256'],
++            'original_lock_sha256': expected['lock_sha256'], 'platform_provenance_sha256': 'd' * 64,
++            'original_platform_provenance': provenance}
++        descriptor_ref = self.reader.published(descriptor, 'original-descriptor.json')
++        native = {'repository': 'goodrain/rainbond', 'run_id': 101, 'attempt': 3, 'source_sha': 'a' * 40,
++                  'workflow_path': '.github/workflows/cnb-offline-continuation.yml'}
++        jobs = []
++        result = {'schema_version': 2, 'kind': 'rainbond-offline-continuation-result',
++            'state': 'verified', 'ready': True, 'original_platform_provenance': provenance,
++            'original_platform_producer': expected['candidate_producer'], 'offline_descriptor': descriptor_ref,
++            'native_consumers': {}}
++        for job_id, architecture in enumerate(('amd64', 'arm64'), 201):
++            receipt = {'kind': 'rainbond-offline-native-consumer', 'architecture': architecture,
++                'platform_deployed': False, 'execution_test_only': True, 'fixture_only': False,
++                'offline_continuation_sha256': descriptor_ref['sha256'],
++                'original_online_manifest_sha256': expected['cnb_manifest_sha256'],
++                'original_lock_sha256': expected['lock_sha256'], 'platform_provenance_sha256': 'd' * 64}
++            result['native_consumers'][architecture] = {'producer': native, 'job_id': job_id,
++                'receipt': self.reader.published(receipt, 'native-' + architecture + '.json')}
++            jobs.append({'id': job_id, 'run_id': 101, 'run_attempt': 3, 'status': 'completed',
++                         'conclusion': 'success', 'name': 'offline-consume (' + architecture + ')'})
++        original_records = self.reader.records
++        def records(identity):
++            if identity != native:
++                return original_records(identity)
++            return {'run': {'id': 101, 'run_attempt': 3, 'head_sha': native['source_sha'],
++                'head_branch': 'main', 'event': 'workflow_dispatch', 'status': 'completed', 'conclusion': 'success',
++                'path': native['workflow_path'], 'repository': {'full_name': native['repository']}}, 'jobs': jobs}
++        self.reader.records = records
++        fallback = None
++        if with_fallback:
++            fallback = self.reader.put({'schema_version': 1, **expected, **materials}, 'acceptance-inputs.json', 26)
++            result['acceptance_inputs_ref'] = fallback
++        origin = self.reader.published(result, 'original-continuation-result.json')
++        # Load repository implementations. Only the existing candidate-loader seam
++        # supplies unit proof; descriptor resolution and both native checks run.
++        source = assets.ROOT.parent / 'upgrade-validation'
++        def load(name, filename):
++            spec = importlib.util.spec_from_file_location(name, source / filename)
++            module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
++            return module
++        with mock.patch.object(sys, 'path', [str(source), str(assets.ROOT.parent / 'release'), *sys.path]):
++            actual = load('_assets_actual_release_acceptance', 'release_acceptance.py')
++            receipt_module = load('_assets_actual_acceptance_receipt', 'acceptance_receipt.py')
++        receipt_module.load_candidate = services['acceptance_receipt'].load_candidate
++        servic
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2780** (2026-12-04): fix: remove recycle recovery and restrict service cleanup (@ZhangSetSail)
-- **PR #2779** (2026-12-03): feat: add scoped component file management (@ZhangSetSail)
-- **PR #2778** (2026-12-03): fix: preserve VM build provenance and existing disk identities (@ZhangSetSail)
-- **PR #2777** (2026-12-02): fix: integrate recovery admission and runtime reliability safeguards (@ZhangSetSail)
-- **PR #2776** (2026-12-03): fix: verify secure CNB dependencies on native architectures (@ZhangSetSail)
-- **PR #2775** (2026-12-02): feat: automate locked CNB dependencies with hosted Actions (@ZhangSetSail)
+- **PR #2837** (2026-12-11): fix(cnb): upgrade Noble and BuildKit remediation to Go 1.27.5 (@ZhangSetSail)
+- **PR #2836** (2026-12-11): fix(cnb): pin audited buildpacks in policy for Noble remediation (@ZhangSetSail)
+- **PR #2835** (2026-12-10): fix(cnb): lock upstream Noble Builder release version in resolve (@ZhangSetSail)
+- **PR #2834** (2026-12-10): feat(cnb): integrate CNB Schema 3, formal publish, PHP Noble & ROI (@ZhangSetSail)
+- **PR #2833** (closed): feat: centralize CNB environment selection in API (@ZhangSetSail)
+- **PR #2832** (closed): feat: add read-only CNB version pair selection (@ZhangSetSail)
 
 ---
 
@@ -2672,67 +2016,21 @@ Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. verify secure CNB dependencies on native architectures
+## X. cnb): lock upstream Noble Builder release version in resolve
 
 **RULE**:
-When implementing operations in `.github/workflows/cnb-buildkit-image.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `hack/cnb-release/orchestration_test.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `855448ec`: verify secure CNB dependencies on native architectures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e76b5bb6`: cnb): lock upstream Noble Builder release version in resolve. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cnb-buildkit-image.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `hack/cnb-release/orchestration_test.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-name: cnb-buildkit-image
-
-on:
-  workflow_call:
-    inputs:
-      lock:
-        required: true
-        type: string
-      architecture:
-        required: true
-        type: string
-      runner:
-        required: true
-        type: string
-    outputs:
-      payload:
-        description: The immutable native BuildKit candidate and repair provenance
-        value: ${{ jobs.image.outputs.payload }}
-
-permissions:
-  contents: read
-
-jobs:
-  image:
-    environment: release-v6
-    runs-on: ${{ inputs.runner }}
-    timeout-minutes: 90
-    outputs:
-      payload: ${{ steps.payload.outputs.payload }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Free unused hosted-runner SDKs
-        run: bash hack/cnb-release/free-space.sh
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Restore the exact lock and native runner contract
-        id: lock
-        env:
-          CNB_PAYLOAD: ${{ inputs.lock }}
-          ARCHITECTURE: ${{ inputs.architecture }}
-          RUNNER_LABEL: ${{ inputs.runner }}
-        run: |
-          set -euo pipefail
-          case "$ARCHITECTURE/$RUNNER_LABEL/$(uname -m)
+            self.assertEqual(lock['upstream_builder'], {'repository': 'paketo-buildpacks/ubuntu-noble-builder', 'version': '2.0.1'})
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2742,7 +2040,7 @@ jobs:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `855448ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e76b5bb6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T09:13:41.830Z",
+  "last_updated": "2026-12-11T09:27:26.330Z",
   "total_verified_learnings": 9285,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33922,
+  "total_items": 33939,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "8cb6d132",
-      "content_hash": "17f2c4c623af95d7ec70eb84348b5097af5e3aa1591124258c4463e727f63da1",
+      "source_version": "71134f2b",
+      "content_hash": "077953321a757d6ff82dbcf7aedc46502ea067027e5ef6f62dd73ed5d60e37ff",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T03:25:48.709Z"
+      "persisted_at": "2026-12-11T09:25:54.946Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "8cb6d132",
-      "content_hash": "67198754a0f7595e5049075b2c1df7bfff20c73db36ca5a7559e1e958174e863",
+      "source_version": "71134f2b",
+      "content_hash": "8bc54d953ac2e480f42a638dca6fa5aeb30e26d7efe1b9a50ef00dc939b5d636",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T03:25:49.076Z"
+      "persisted_at": "2026-12-11T09:25:55.214Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "55136bccbb7c63d7f7fcbea124e9524d6d7f2bc4a602dbb26119d15eebc865e4",
+      "content_hash": "97adee81b84e57e191bb9c5f8aad1f9cd1f719c82e032865ca1396ec47f638d0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T03:25:55.754Z"
+      "persisted_at": "2026-12-11T09:27:26.027Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "ccd5c24a4aa2a14a8cb0e3f8c7a0f9f4805ab7ee53f214d96faffe23d6ac72f2",
+      "content_hash": "33e558005a2fb0066c219b993d23eb9ad292e78805145c59eb88c1661e56f0a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T03:25:56.078Z"
+      "persisted_at": "2026-12-11T09:27:26.330Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -243652,16 +243652,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
       "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
-      "content_hash": "16e5bbd1b0d325c4e9ed8559969990d75b19eff8035ed00288d3d7f9f29516b8",
+      "content_hash": "fe629c6c6c5dc004f0bcbedf5c0dd7471b73deda9c17f4434039a6a91ba1d75e",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13462,
+          "title": "Sinkhorn-Balanced Expert Parallel Router Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13463,
+          "title": "Multi-Token Prediction (MTP) Speculative Draft Quantization Boundary",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13464,
+          "title": "Sparse-Linear Hybrid Attention Cadence Synchronization",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T03:35:34.741Z",
+      "verified_at": "2026-12-11T09:26:43.733Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261509,8 +261525,8 @@
       "slug": "goodrain-rainbond",
       "platform": "github",
       "source_url": "https://github.com/goodrain/rainbond",
-      "source_version": "d56e2a69",
-      "content_hash": "3ebcea6222b239df7f76d083be05ad6b06586498f2480ee06b0abf3ef30a3802",
+      "source_version": "89545929",
+      "content_hash": "d9e9c2d43dcf72e9cb225cdd7f6a9d772171d5ebc37a28251d679346f2924778",
       "dossier_path": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "promoted_rules": [
@@ -261578,6 +261594,11 @@
           "number": 13241,
           "title": "verify online upgrade results and protect in-memory MQ",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13460,
+          "title": "lock upstream Noble Builder release version in resolve",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261585,7 +261606,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T23:48:30.714Z",
+      "verified_at": "2026-12-11T09:25:52.836Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261639,10 +261660,10 @@
       "relative_path": "08_VERIFICATION/goodrain-rainbond-verification-protocol-empirical-defect-shield-for-goodrain-rai.md",
       "title": "Verification Protocol: Empirical Defect Shield for goodrain/rainbond",
       "repository": "goodrain/rainbond",
-      "source_version": "d56e2a69",
-      "content_hash": "32a2af64779990fcaa6b0397c7747406b1fe3d079aedca96741047ef3c65b760",
+      "source_version": "89545929",
+      "content_hash": "dacbb9f6300b191840cfc6a303445b290001367707063074818479d2dda42a03",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T23:48:32.580Z"
+      "persisted_at": "2026-12-11T09:25:54.320Z"
     },
     "learn-github-seekstorm-seekstorm": {
       "learning_id": "learn-github-seekstorm-seekstorm",
@@ -261767,9 +261788,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goodrain-rainbond-learnings",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7db06f0c705e3e673b57fb9ab838a3b05b6e8b8191ca8199e4ca91933e3aabd",
+      "content_hash": "c21e950c2d77a345e8750dc5d03204ab0a4e913bf1883670c52b4d5af9b80500",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T23:48:38.668Z"
+      "persisted_at": "2026-12-11T09:27:24.954Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -423138,10 +423159,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goodrain-rainbond-architecture-intelligence-goodrain-rainbond-core-invariants.md",
       "title": "Architecture Intelligence: goodrain/rainbond Core Invariants",
       "repository": "goodrain/rainbond",
-      "source_version": "7319e8d0",
-      "content_hash": "83a2b5c932eed55e68bfaff80fa5cb7dbf65bbf7387cefb51d02aa798dcfbd9f",
+      "source_version": "89545929",
+      "content_hash": "6065a05013aad7365982ff6e106f185e7e967295217d8907a874442a8382cd62",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T01:06:55.577Z"
+      "persisted_at": "2026-12-11T09:25:53.808Z"
     },
     "domain_intelligence-architecture-intelligence-goodrain-rainbond-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-goodrain-rainbond-learnings-core-invariants",
@@ -423151,9 +423172,9 @@
       "title": "Architecture Intelligence: goodrain-rainbond-learnings Core Invariants",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "094ba82b990061a275bf5d53399b1ea23f7a3d27bff7acba0864b04a394d5218",
+      "content_hash": "2b9abca0f66c314f0c585d5adf29ae0968aee0dbfa78360ce010384cc0b34cc0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T01:07:00.025Z"
+      "persisted_at": "2026-12-11T09:27:24.375Z"
     },
     "candidate_directive-sentry-org-token-regex-to-match-variable-length-tokens": {
       "item_id": "candidate_directive-sentry-org-token-regex-to-match-variable-length-tokens",
@@ -465048,10 +465069,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/goodrain-rainbond-agent-contract-goodrain-rainbond-autonomous-specialist-persona.md",
       "title": "Agent Contract: goodrain/rainbond Autonomous Specialist Persona",
       "repository": "goodrain/rainbond",
-      "source_version": "d56e2a69",
-      "content_hash": "25794001ead264e2b33c55214dbab09e04d9cd79cf1b6ba6cdecaa532e4e6a9b",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-09T23:48:32.282Z"
+      "source_version": "89545929",
+      "content_hash": "aee9198fad3c04dee0a1b033bdee3578433fc1e67aba41f5cfc7fcd8aabb768e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:25:54.075Z"
     },
     "agent_contract-agent-contract-goodrain-rainbond-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-goodrain-rainbond-learnings-autonomous-specialist-persona",
@@ -465061,9 +465082,9 @@
       "title": "Agent Contract: goodrain-rainbond-learnings Autonomous Specialist Persona",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "8db1fa771704393c0e0698ba69fde5925b0ba2b656b3ac6f1f1112e77ba8e019",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-09T23:48:38.365Z"
+      "content_hash": "2e1cfb467376f2134cbf4861f9cf345fc0d5cc6cb765a009f7ba370f467638a4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:27:24.680Z"
     },
     "candidate_directive-history-bound-retention-work-and-surface-capacity-drops": {
       "item_id": "candidate_directive-history-bound-retention-work-and-surface-capacity-drops",
@@ -473145,6 +473166,218 @@
       "content_hash": "2a52455853e954bd30681a8b249bf8a3b2508b8393aa9bcb7767c62a081ddd0c",
       "domain_letter": "K",
       "persisted_at": "2026-12-11T09:13:39.868Z"
+    },
+    "rule-13460": {
+      "learning_id": "rule-13460",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13460,
+      "title": "lock upstream Noble Builder release version in resolve",
+      "source_url": "https://github.com/goodrain/rainbond",
+      "source_version": "89545929",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T09:25:52.836Z"
+    },
+    "candidate_directive-lock-upstream-noble-builder-release-version-in-resolve": {
+      "item_id": "candidate_directive-lock-upstream-noble-builder-release-version-in-resolve",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6K1E-lock-upstream-noble-builder-release-version-in-resolve.md",
+      "title": "lock upstream Noble Builder release version in resolve",
+      "repository": "goodrain/rainbond",
+      "source_version": "89545929",
+      "content_hash": "bfb1e9c07d7f696b10e30ceccf111a069b07e8ecc6e350e371ef5d34bc0217b7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:25:53.527Z"
+    },
+    "candidate_directive-pre-build-delegates-and-extra-contracts-before-freenet_test-timeouts": {
+      "item_id": "candidate_directive-pre-build-delegates-and-extra-contracts-before-freenet_test-timeouts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6KWS-pre-build-delegates-and-extra-contracts-before-freenet_test-timeouts.md",
+      "title": "pre-build delegates and extra contracts before #[freenet_test] timeouts",
+      "repository": "freenet/freenet-core",
+      "source_version": "71134f2b",
+      "content_hash": "03486ceb0b6b4322288721242c98d68690d35563aa9c7b2dc029d0a85f6e98ae",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T09:25:54.657Z"
+    },
+    "rule-13462": {
+      "learning_id": "rule-13462",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13462,
+      "title": "Sinkhorn-Balanced Expert Parallel Router Invariant",
+      "source_url": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
+      "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T09:26:43.733Z"
+    },
+    "rule-13463": {
+      "learning_id": "rule-13463",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13463,
+      "title": "Multi-Token Prediction (MTP) Speculative Draft Quantization Boundary",
+      "source_url": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
+      "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T09:26:43.733Z"
+    },
+    "rule-13464": {
+      "learning_id": "rule-13464",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13464,
+      "title": "Sparse-Linear Hybrid Attention Cadence Synchronization",
+      "source_url": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
+      "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T09:26:43.733Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-i": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-i",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-glm5-3-flash-e224-dgx-spark-technical-construction-intelligence-aut.md",
+      "title": "Technical Construction Intelligence: autotrust/GLM5.3-Flash-E224-DGX-Spark Core Invariants",
+      "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
+      "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
+      "content_hash": "a9b7f0d4e16191c7010368151912136501824d4e7a6b5102afbcfee483524ba4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T09:26:44.799Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-autotrust-glm5-3-flash-e224-dgx-spa": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-autotrust-glm5-3-flash-e224-dgx-spa",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-autotrust-glm5-3-flash-e224-dgx-spark-adr-subsystem-boundary-modular-decoupli.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in autotrust/GLM5.3-Flash-E224-DGX-Spark",
+      "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
+      "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
+      "content_hash": "5530bf17fa1f0c26ce66419523a1abb9a89b647a816a78c7080744722a25653c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T09:26:45.062Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-autotrust-glm5-3-flash-e224-dg": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-autotrust-glm5-3-flash-e224-dg",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-autotrust-glm5-3-flash-e224-dgx-spark-verification-protocol-empirical-defect-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for autotrust/GLM5.3-Flash-E224-DGX-Spark",
+      "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
+      "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
+      "content_hash": "595d9839c0dea4b59af224ab443f8b9aa9562f4bb1382959dabf165b12432c22",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T09:26:45.341Z"
+    },
+    "candidate_directive-sinkhorn-balanced-expert-parallel-router-invariant": {
+      "item_id": "candidate_directive-sinkhorn-balanced-expert-parallel-router-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8EXF-sinkhorn-balanced-expert-parallel-router-invariant.md",
+      "title": "Sinkhorn-Balanced Expert Parallel Router Invariant",
+      "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
+      "source_version": "HEAD",
+      "content_hash": "82792a6ccee26a647ef622607d40d1276fb066fe368b847a952a20cf118b88e9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T09:27:20.213Z"
+    },
+    "candidate_directive-multi-token-prediction-mtp-speculative-draft-quantization-boundary": {
+      "item_id": "candidate_directive-multi-token-prediction-mtp-speculative-draft-quantization-boundary",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8EXF-multi-token-prediction-mtp-speculative-draft-quantization-boundary.md",
+      "title": "Multi-Token Prediction (MTP) Speculative Draft Quantization Boundary",
+      "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7d41dbf7443e8349d4548f00fd027fad847e7fa95e6340df0014f07537e20745",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:27:20.535Z"
+    },
+    "candidate_directive-sparse-linear-hybrid-attention-cadence-synchronization": {
+      "item_id": "candidate_directive-sparse-linear-hybrid-attention-cadence-synchronization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8EXG-sparse-linear-hybrid-attention-cadence-synchronization.md",
+      "title": "Sparse-Linear Hybrid Attention Cadence Synchronization",
+      "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bb9d25ca968febe12dfeb1ea3ea9cbd860d1b5919282799fd1d292c88b198a23",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T09:27:21.906Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-lea": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-lea",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnings-technical-construction-intell.md",
+      "title": "Technical Construction Intelligence: hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings Core Invariants",
+      "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0a2af93cef491233862ca6e43885a16791156020d8b85ffbe41344bd9a69f9d0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T09:27:22.239Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-autotrust-glm5-3-flash-e224-dgx-": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-autotrust-glm5-3-flash-e224-dgx-",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnings-adr-subsystem-boundary-modula.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
+      "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
+      "source_version": "HEAD",
+      "content_hash": "19bcf09a0791a9ada43527ce6030109ad3a4424397351e4de6218b38b5fece48",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T09:27:22.551Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-autotrust-glm5-3-flash-e224": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-autotrust-glm5-3-flash-e224",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-autotrust-glm5-3-flash-e224-dgx-spark-learnings-verification-protocol-empiric.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
+      "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4ef095fd7d63422e49e317bf94a34e5c2b027c07db5064dfb7c3b1e8612d50c6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T09:27:22.826Z"
+    },
+    "candidate_directive-cnb-lock-upstream-noble-builder-release-version-in-resolve": {
+      "item_id": "candidate_directive-cnb-lock-upstream-noble-builder-release-version-in-resolve",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8HW6-cnb-lock-upstream-noble-builder-release-version-in-resolve.md",
+      "title": "cnb): lock upstream Noble Builder release version in resolve",
+      "repository": "goodrain-rainbond-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e9b6de50e04014644a1bb2356442e27b97c67a95114ffae06685e6e5828d02e2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T09:27:24.066Z"
+    },
+    "candidate_directive-test-pre-build-delegates-and-extra-contracts-before-freenet_test-timeouts": {
+      "item_id": "candidate_directive-test-pre-build-delegates-and-extra-contracts-before-freenet_test-timeouts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8J65-test-pre-build-delegates-and-extra-contracts-before-freenet_test-timeouts.md",
+      "title": "test: pre-build delegates and extra contracts before #[freenet_test] timeouts",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e79c54bf028d3dc557357b976d62b82790fb947dab8dc050e74846324fa2db92",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T09:27:25.721Z"
     }
   },
   "ai-builder-brain": {
