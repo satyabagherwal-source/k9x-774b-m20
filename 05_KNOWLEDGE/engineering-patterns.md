@@ -1049918,3 +1049918,112 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `228d4224` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13519. [FIXED] Stream imports and reloads racing an account claims update (Harvested from nats-io/nats-server)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "[FIXED] Stream imports and reloads racing an account claims update",
+  "source": "nats-io/nats-server",
+  "source_url": "https://github.com/nats-io/nats-server",
+  "source_version": "01e4ab57",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-11T16:11:53.408Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nats-io-nats-server",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nats-io/nats-server](https://github.com/nats-io/nats-server) (Revision: `01e4ab57`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `server/accounts.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e6b5c4f7`: [FIXED] Stream imports and reloads racing an account claims update. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/accounts.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	"iter"
+	streams []*streamImport
+	// Stream imports that claims updates are still building, so export changes reach them too.
+	building []*[]*streamImport
+// allStreamImports iterates over the current stream imports and those still being built.
+// Lock should be held.
+func (a *Account) allStreamImports() iter.Seq[*streamImport] {
+	return func(yield func(*streamImport) bool) {
+		for _, si := range a.imports.streams {
+			if !yield(si) {
+				return
+			}
+		}
+		for _, b := range a.imports.building {
+			for _, si := range *b {
+				if !yield(si) {
+					return
+				}
+			}
+		}
+	}
+}
+
+	return a.addStreamImportWithClaim(account, from, prefix, false, imClaim, nil)
+func (a *Account) addStreamImportWithClaim(account *Account, from, prefix string, allowTrace bool, imClaim *jwt.Import, streams *[]*streamImport) error {
+	return a.addMappedStreamImportWithClaim(account, from, prefix+from, allowTrace, imClaim, streams)
+	return a.addMappedStreamImportWithClaim(account, from, to, false, imClaim, nil)
+func (a *Account) addMappedStreamImportWithClaim(account *Account, from, to string, allowTrace bool, imClaim *jwt.Import, streams *[]*streamImport) error {
+	// Add to the current stream imports, unless a cla
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	streams  []*streamImport
+	return a.addStreamImportWithClaim(account, from, prefix, false, imClaim)
+func (a *Account) addStreamImportWithClaim(account *Account, from, prefix string, allowTrace bool, imClaim *jwt.Import) error {
+	return a.addMappedStreamImportWithClaim(account, from, prefix+from, allowTrace, imClaim)
+	return a.addMappedStreamImportWithClaim(account, from, to, false, imClaim)
+func (a *Account) addMappedStreamImportWithClaim(account *Account, from, to string, allowTrace bool, imClaim *jwt.Import) error {
+	if a.isStreamImportDuplicate(account, from) {
+	a.imports.streams = append(a.imports.streams, si)
+			for i, im := range a.imports.streams {
+					a.imports.streams = append(a.imports.streams[:i], a.imports.streams[i+1:]...)
+func (a *Account) isStreamImportDuplicate(acc *Account, from string) bool {
+	for _, si := range a.imports.streams {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e6b5c4f7` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T16:00:27.698Z",
+  "last_updated": "2026-12-11T16:11:54.228Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -425,14 +425,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "b8c69d1fee0bbc714b5d5e78acd2aa5358a452d266ac157e719247119fcc0a3d",
-      "verified_at": "2026-12-10T00:52:59.382Z",
+      "content_hash": "0a081d9040a226700445f967539c38fa709ed6733652b8c37d14006d911c4236",
+      "verified_at": "2026-12-11T16:11:44.341Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T00:52:59.382Z"
+      "last_updated": "2026-12-11T16:11:44.341Z"
     },
     "Viggle/Qwen-Image-2.1-viggle-turbo": {
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
@@ -4236,14 +4236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-navigation-react-navigation",
-      "content_hash": "b8c554251746a24b90e65b9c150b4bca91347d93c3424443b595f400ac1be098",
-      "verified_at": "2026-12-09T13:33:17.553Z",
+      "content_hash": "cebf7f639c1314f2a3e2be253546ca9246bd26335f188301b0c9baae17f29556",
+      "verified_at": "2026-12-11T16:11:50.839Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T13:33:17.553Z"
+      "last_updated": "2026-12-11T16:11:50.839Z"
     },
     "easegress-io/easegress": {
       "repository": "easegress-io/easegress",
@@ -10941,14 +10941,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-server",
-      "content_hash": "fe3a9e7fc867a28f998fc9fe42b6ea44bbda67e3afd7b938ab153ffacc012bdb",
-      "verified_at": "2026-12-11T06:41:43.114Z",
+      "content_hash": "be5125020ec290ca272d8d6478e89df10df84298e2323e32baaea1c6c7387729",
+      "verified_at": "2026-12-11T16:11:54.228Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T06:41:43.114Z"
+      "last_updated": "2026-12-11T16:11:54.228Z"
     },
     "str4d/rage": {
       "repository": "str4d/rage",

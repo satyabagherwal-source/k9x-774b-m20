@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-ZC00",
-    "timestamp": "2026-12-09T17:40:49.152Z",
-    "repository": "KRAFTON/Raon-1-mini",
-    "learningId": "learn-huggingface-krafton-raon-1-mini",
-    "contentHash": "10153655cc6dbb9f3d97d3f565ddcfd670ba095f615d793789bc970db7b23468",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-ZITF",
-    "timestamp": "2026-12-09T17:40:57.987Z",
-    "repository": "software-mansion/react-native-reanimated",
-    "learningId": "learn-github-software-mansion-react-native-reanimated",
-    "contentHash": "65a19cf97b3738dee6019efebe63ab54f7f152b352628b49bd8487fba21d1ca5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-ZLVF",
-    "timestamp": "2026-12-09T17:41:01.947Z",
-    "repository": "RustCrypto/hashes",
-    "learningId": "learn-github-rustcrypto-hashes",
-    "contentHash": "8cd65a6e1347aa48ed52b20f394df950c10354313f657176522236e89c53acc2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-HQNS",
     "timestamp": "2026-12-09T17:55:07.960Z",
     "repository": "sand-ai/MAGI-2-preview",
@@ -7490,6 +7445,51 @@
     "repository": "cachix/devenv",
     "learningId": "learn-github-cachix-devenv",
     "contentHash": "911aeba454c55595339f7d86ba11bee145be6d6c522e157f4b1150a3186b1bf5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-OH8M",
+    "timestamp": "2026-12-11T16:11:44.326Z",
+    "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+    "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
+    "contentHash": "0a081d9040a226700445f967539c38fa709ed6733652b8c37d14006d911c4236",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-OM8Y",
+    "timestamp": "2026-12-11T16:11:50.818Z",
+    "repository": "react-navigation/react-navigation",
+    "learningId": "learn-github-react-navigation-react-navigation",
+    "contentHash": "cebf7f639c1314f2a3e2be253546ca9246bd26335f188301b0c9baae17f29556",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-OOV9",
+    "timestamp": "2026-12-11T16:11:54.213Z",
+    "repository": "nats-io/nats-server",
+    "learningId": "learn-github-nats-io-nats-server",
+    "contentHash": "be5125020ec290ca272d8d6478e89df10df84298e2323e32baaea1c6c7387729",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

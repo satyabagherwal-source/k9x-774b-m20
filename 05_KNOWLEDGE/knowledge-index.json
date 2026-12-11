@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T16:00:39.653Z",
+  "last_updated": "2026-12-11T16:12:38.797Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34089,
+  "total_items": 34091,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217216,8 +217216,8 @@
       "slug": "react-navigation-react-navigation",
       "platform": "github",
       "source_url": "https://github.com/react-navigation/react-navigation",
-      "source_version": "23a01b09",
-      "content_hash": "b8c554251746a24b90e65b9c150b4bca91347d93c3424443b595f400ac1be098",
+      "source_version": "d54e2d1d",
+      "content_hash": "cebf7f639c1314f2a3e2be253546ca9246bd26335f188301b0c9baae17f29556",
       "dossier_path": "07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
       "promoted_rules": [
@@ -217257,7 +217257,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T13:33:17.128Z",
+      "verified_at": "2026-12-11T16:11:50.421Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226012,8 +226012,8 @@
       "slug": "nats-io-nats-server",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats-server",
-      "source_version": "398dbe22",
-      "content_hash": "fe3a9e7fc867a28f998fc9fe42b6ea44bbda67e3afd7b938ab153ffacc012bdb",
+      "source_version": "01e4ab57",
+      "content_hash": "be5125020ec290ca272d8d6478e89df10df84298e2323e32baaea1c6c7387729",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "promoted_rules": [
@@ -226106,6 +226106,11 @@
           "number": 13415,
           "title": "[FIXED] Allow configurable clock skew on OCSP response ThisUpdate",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13519,
+          "title": "[FIXED] Stream imports and reloads racing an account claims update",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226113,7 +226118,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T06:41:42.755Z",
+      "verified_at": "2026-12-11T16:11:53.858Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226155,10 +226160,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "repository": "nats-io/nats-server",
-      "source_version": "398dbe22",
-      "content_hash": "f023176cf0169e4839d7c37100b4248d48d75b61e09cd25d10a44e8084f1e146",
+      "source_version": "01e4ab57",
+      "content_hash": "7ece271cf3532054458cf116d9f9c36cfc8f6b1cbffd91271d52886a30cd9c99",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T06:41:43.715Z"
+      "persisted_at": "2026-12-11T16:11:55.032Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server",
@@ -226167,10 +226172,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-server-verification-protocol-empirical-defect-shield-for-nats-io-na.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats-server",
       "repository": "nats-io/nats-server",
-      "source_version": "398dbe22",
-      "content_hash": "73c006d1853c28c0b750b8fcb42f413e4127ddd9af2422faac1467abf4051a23",
+      "source_version": "01e4ab57",
+      "content_hash": "8fd041ca0665fa343b085037ddb0b6237d718cded5a70974a5f9a14f4982d2dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T06:41:43.972Z"
+      "persisted_at": "2026-12-11T16:11:55.425Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in",
@@ -226204,9 +226209,9 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "repository": "nats-io-nats-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f9f774499d5277137d8f8c9020a6f7e106dada7c9a5a62b9ab0991b25b25ab1",
+      "content_hash": "8a285e34e23e154ed98f94570340136890f8fc32bd4908ed12d5a2f4dc688e7c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T06:41:56.627Z"
+      "persisted_at": "2026-12-11T16:12:38.462Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server-learnings",
@@ -226216,9 +226221,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nats-io-nats-server-learnings",
       "repository": "nats-io-nats-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b74f074ba87bded242b5722be46e88c22fe3a182112aa64d8c933d02f6d384a",
+      "content_hash": "6e63711981e9fe29d0b3eaba359132e915d9e017e57546f44675bb3dfc7569b1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T06:41:56.894Z"
+      "persisted_at": "2026-12-11T16:12:38.797Z"
     },
     "learn-huggingface-meta-llama-meta-llama-3-8b-instruct": {
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
@@ -288931,10 +288936,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-navigation-react-navigation-technical-construction-intelligence-react-navi.md",
       "title": "Technical Construction Intelligence: react-navigation/react-navigation Core Invariants",
       "repository": "react-navigation/react-navigation",
-      "source_version": "23a01b09",
-      "content_hash": "a53886e6d6b06fbbae5bf80391eceb1633b2ab70ad5a0b49b1453964119cfae6",
+      "source_version": "d54e2d1d",
+      "content_hash": "bb1d13c57c920ff756cb0ace54a91022551cf5b471ede9ad15bf344beddfde0d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T13:33:18.334Z"
+      "persisted_at": "2026-12-11T16:11:51.213Z"
     },
     "candidate_directive-sync-make-the-syncblocker-hand-off-one-shot-and-lock-free": {
       "item_id": "candidate_directive-sync-make-the-syncblocker-hand-off-one-shot-and-lock-free",
@@ -288980,9 +288985,9 @@
       "title": "Technical Construction Intelligence: react-navigation-react-navigation-learnings Core Invariants",
       "repository": "react-navigation-react-navigation-learnings",
       "source_version": "HEAD",
-      "content_hash": "2feb31dc94e29897b12a08c0ead000b4b4f3a603806cf3427f381929b2aae4ec",
+      "content_hash": "d1785c656481449dc6ca268d8231ffb7a97edaf8c107312d337b42454bca5c62",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T13:34:05.072Z"
+      "persisted_at": "2026-12-11T16:12:35.544Z"
     },
     "rule-8961": {
       "learning_id": "rule-8961",
@@ -298718,7 +298723,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
       "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "b8c69d1fee0bbc714b5d5e78acd2aa5358a452d266ac157e719247119fcc0a3d",
+      "content_hash": "0a081d9040a226700445f967539c38fa709ed6733652b8c37d14006d911c4236",
       "dossier_path": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md",
       "promoted_rules": [
@@ -298743,7 +298748,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T00:52:59.061Z",
+      "verified_at": "2026-12-11T16:11:43.943Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298760,9 +298765,9 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2-27B-gguf Core Invariants",
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
       "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "87758fee7850448c4c8df4dec5815fcfd87ec89a657f5f26364895218206d5a0",
+      "content_hash": "809419e91d22e6e2661a5b8b57d81505d25955b064f37a208161b3d5ba5ce290",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T00:52:59.679Z"
+      "persisted_at": "2026-12-11T16:11:44.715Z"
     },
     "rule-9104": {
       "learning_id": "rule-9104",
@@ -298810,9 +298815,9 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings Core Invariants",
       "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "74be188f109c460b504c32565900f4d9d7e56f8e2de919707cfa2f75d3fae18f",
+      "content_hash": "2a65bdd62edc548a52f85ee389ae9eefd00a4099f8a489aca7484f3aaec4cb68",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T00:53:14.447Z"
+      "persisted_at": "2026-12-11T16:11:58.864Z"
     },
     "agent_contract-agent-contract-skyhook-io-radar-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-skyhook-io-radar-learnings-autonomous-specialist-persona",
@@ -475574,6 +475579,32 @@
       "content_hash": "127608adb5978f8bf4028b39dd17b9c0eddee9da158b62b1414430ebd701dd9e",
       "domain_letter": "D",
       "persisted_at": "2026-12-11T16:00:37.140Z"
+    },
+    "rule-13519": {
+      "learning_id": "rule-13519",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13519,
+      "title": "[FIXED] Stream imports and reloads racing an account claims update",
+      "source_url": "https://github.com/nats-io/nats-server",
+      "source_version": "01e4ab57",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T16:11:53.858Z"
+    },
+    "candidate_directive-fixed-stream-imports-and-reloads-racing-an-account-claims-update": {
+      "item_id": "candidate_directive-fixed-stream-imports-and-reloads-racing-an-account-claims-update",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PMP9-fixed-stream-imports-and-reloads-racing-an-account-claims-update.md",
+      "title": "[FIXED] Stream imports and reloads racing an account claims update",
+      "repository": "nats-io-nats-server-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a8f15f14305db6b92fab1b42ff8dcf4516dd4fe76a5c514ba39e48bdba5500df",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T16:12:38.076Z"
     }
   },
   "ai-builder-brain": {

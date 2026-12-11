@@ -18140,3 +18140,7 @@ Every entry in this ledger must capture:
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `8b824bbc` | Multi-dimensional audit evidence | 2026-12-11T15:49:27.154Z |
 | `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-12-11T16:00:24.361Z |
 | `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `228d4224` | Multi-dimensional audit evidence | 2026-12-11T16:00:27.689Z |
+| `learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf` | `hf-prism-m` | Multi-dimensional audit evidence | 2026-12-11T16:11:44.331Z |
+| `learn-github-react-navigation-react-navigation` | `https://github.com/react-navigation/react-navigation` | `d54e2d1d` | Multi-dimensional audit evidence | 2026-12-11T16:11:50.824Z |
+| `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `01e4ab57` | Multi-dimensional audit evidence | 2026-12-11T16:11:54.218Z |
+| `learn-dom-h-9ca466ae` | `project://react-navigation-react-navigation` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md` | 2026-12-11T16:12:33.317Z |

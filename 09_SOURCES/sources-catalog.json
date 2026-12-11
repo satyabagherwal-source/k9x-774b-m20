@@ -355,8 +355,8 @@
     "sourceUrl": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
     "sourceVersion": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "b8c69d1fee0bbc714b5d5e78acd2aa5358a452d266ac157e719247119fcc0a3d",
-    "lastHarvestedAt": "2026-12-10T00:52:59.373Z",
+    "contentHash": "0a081d9040a226700445f967539c38fa709ed6733652b8c37d14006d911c4236",
+    "lastHarvestedAt": "2026-12-11T16:11:44.331Z",
     "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf"
   },
   "hf-viggle-qwen-image-2.1-viggle-turbo": {
@@ -2733,10 +2733,10 @@
     "repository": "react-navigation/react-navigation",
     "platform": "github",
     "sourceUrl": "https://github.com/react-navigation/react-navigation",
-    "sourceVersion": "23a01b09",
+    "sourceVersion": "d54e2d1d",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "b8c554251746a24b90e65b9c150b4bca91347d93c3424443b595f400ac1be098",
-    "lastHarvestedAt": "2026-12-09T13:33:17.541Z",
+    "contentHash": "cebf7f639c1314f2a3e2be253546ca9246bd26335f188301b0c9baae17f29556",
+    "lastHarvestedAt": "2026-12-11T16:11:50.824Z",
     "learningId": "learn-github-react-navigation-react-navigation"
   },
   "easegress-io-easegress": {
@@ -7263,10 +7263,10 @@
     "repository": "nats-io/nats-server",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats-server",
-    "sourceVersion": "398dbe22",
+    "sourceVersion": "01e4ab57",
     "license": "Apache-2.0",
-    "contentHash": "fe3a9e7fc867a28f998fc9fe42b6ea44bbda67e3afd7b938ab153ffacc012bdb",
-    "lastHarvestedAt": "2026-12-11T06:41:43.105Z",
+    "contentHash": "be5125020ec290ca272d8d6478e89df10df84298e2323e32baaea1c6c7387729",
+    "lastHarvestedAt": "2026-12-11T16:11:54.218Z",
     "learningId": "learn-github-nats-io-nats-server"
   },
   "str4d-rage": {

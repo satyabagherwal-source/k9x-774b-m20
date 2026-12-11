@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T16:00:39.406Z",
-  "total_records": 3843,
+  "last_updated": "2026-12-11T16:12:38.462Z",
+  "total_records": 3844,
   "domains": {
     "A": {
       "total": 38,
@@ -2234,7 +2234,7 @@
       ]
     },
     "H": {
-      "total": 983,
+      "total": 984,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3218,7 +3218,8 @@
         "domain_intelligence-technical-construction-intelligence-edge0-audio8-asr-infinite-core-invariants",
         "DOM-H-0002FB61",
         "domain_intelligence-technical-construction-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-",
-        "DOM-H-FBDBF94A"
+        "DOM-H-FBDBF94A",
+        "DOM-H-9CA466AE"
       ]
     },
     "I": {
@@ -14257,8 +14258,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "repository": "nats-io/nats-server",
-      "content_hash": "f023176cf0169e4839d7c37100b4248d48d75b61e09cd25d10a44e8084f1e146",
-      "created_at": "2026-12-11T06:41:43.715Z"
+      "content_hash": "7ece271cf3532054458cf116d9f9c36cfc8f6b1cbffd91271d52886a30cd9c99",
+      "created_at": "2026-12-11T16:11:55.032Z"
     },
     "DOM-D-3A6226D8": {
       "record_id": "DOM-D-3A6226D8",
@@ -14368,8 +14369,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-learnings-technical-construction-intelligence-nats-io-nats-s.md",
       "repository": "nats-io-nats-server-learnings",
-      "content_hash": "0f9f774499d5277137d8f8c9020a6f7e106dada7c9a5a62b9ab0991b25b25ab1",
-      "created_at": "2026-12-11T06:41:56.627Z"
+      "content_hash": "8a285e34e23e154ed98f94570340136890f8fc32bd4908ed12d5a2f4dc688e7c",
+      "created_at": "2026-12-11T16:12:38.462Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria",
@@ -29037,8 +29038,8 @@
       "title": "Technical Construction Intelligence: react-navigation/react-navigation Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-navigation-react-navigation-technical-construction-intelligence-react-navi.md",
       "repository": "react-navigation/react-navigation",
-      "content_hash": "a53886e6d6b06fbbae5bf80391eceb1633b2ab70ad5a0b49b1453964119cfae6",
-      "created_at": "2026-12-09T13:33:18.334Z"
+      "content_hash": "bb1d13c57c920ff756cb0ace54a91022551cf5b471ede9ad15bf344beddfde0d",
+      "created_at": "2026-12-11T16:11:51.213Z"
     },
     "domain_intelligence-technical-construction-intelligence-tiangolo-fastapi-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tiangolo-fastapi-learnings-core-invariants",
@@ -29097,8 +29098,8 @@
       "title": "Technical Construction Intelligence: react-navigation-react-navigation-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-navigation-react-navigation-learnings-technical-construction-intelligence-.md",
       "repository": "react-navigation-react-navigation-learnings",
-      "content_hash": "2feb31dc94e29897b12a08c0ead000b4b4f3a603806cf3427f381929b2aae4ec",
-      "created_at": "2026-12-09T13:34:05.072Z"
+      "content_hash": "d1785c656481449dc6ca268d8231ffb7a97edaf8c107312d337b42454bca5c62",
+      "created_at": "2026-12-11T16:12:35.544Z"
     },
     "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-image-pe-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-image-pe-core-invariants",
@@ -31327,8 +31328,8 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2-27B-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-27b-gguf-research-knowledge-intelligence-prism-ml-t.md",
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
-      "content_hash": "87758fee7850448c4c8df4dec5815fcfd87ec89a657f5f26364895218206d5a0",
-      "created_at": "2026-12-10T00:52:59.679Z"
+      "content_hash": "809419e91d22e6e2661a5b8b57d81505d25955b064f37a208161b3d5ba5ce290",
+      "created_at": "2026-12-11T16:11:44.715Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-",
@@ -31336,8 +31337,8 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
-      "content_hash": "74be188f109c460b504c32565900f4d9d7e56f8e2de919707cfa2f75d3fae18f",
-      "created_at": "2026-12-10T00:53:14.447Z"
+      "content_hash": "2a65bdd62edc548a52f85ee389ae9eefd00a4099f8a489aca7484f3aaec4cb68",
+      "created_at": "2026-12-11T16:11:58.864Z"
     },
     "domain_intelligence-quality-verification-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-okteto-okteto-core-invariants",
@@ -67456,6 +67457,54 @@
       "repository": "tursodatabase/turso",
       "content_hash": "a79919fd62a514dc5f60bbc5fa2ca6cc9013f888f4e5e5b1b58706cdd18e802f",
       "created_at": "2026-12-11T15:27:08.481Z"
+    },
+    "DOM-H-9CA466AE": {
+      "record_id": "DOM-H-9CA466AE",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        },
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): react-navigation/react-navigation",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  \n> **Source**: github ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  \n> **Source Version**: `d54e2d1d`  \n> **License**: PERMISSIVE",
+      "content_hash": "346c0dfb63552f52a3a8e0d489e58501071c80a64fa4550de207ae2e12d0de0f",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  \n> **Source**: github ([https://git -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  \n> **Source**: github ([https://git",
+      "provenance": {
+        "source_uri": "project://react-navigation-react-navigation/react-navigation-react-navigation-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T16:11:59.214Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-navigation-react-navigation)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-navigation-react-navigation"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M",
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.96,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T16:12:33.234Z"
     }
   }
 }

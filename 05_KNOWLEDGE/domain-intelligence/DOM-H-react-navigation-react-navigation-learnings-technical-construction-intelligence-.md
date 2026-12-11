@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T13:34:04.502Z",
+  "timestamp": "2026-12-11T16:12:35.389Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-react-navigation-react-navigation-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [react-navigation-react-navigation-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T13:34:04.502Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T16:12:35.389Z`  
 > **Learning ID**: `LEARN-EVO-react-navigation-react-navigation-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from react-navigation-react-navigation-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source**: github ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
-> **Source Version**: `23a01b09`  
+> **Source Version**: `d54e2d1d`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T13:33:15.614Z  
+> **Timestamp**: 2026-12-11T16:11:49.926Z  
 > **Learning ID**: `learn-github-react-navigation-react-navigation`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T13:33:15.608Z  
+> **Harvest Timestamp**: 2026-12-11T16:11:49.921Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -630,100 +630,338 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23a01b09` (2026-12-06)
-**Commit Message**: fix: snap drawer when the width or position changes while closed
+### Incident Patch 1: `c8489965` (2026-12-09)
+**Commit Message**: feat: add a LiquidGlassView component to native (#13311)
 
-fixes #13354
-
-**File**: `packages/react-native-drawer-layout/src/views/Drawer.native.tsx` (modified, +28/-3)
+**File**: `example/package.json` (modified, +0/-1)
 ```diff
-@@ -21,7 +21,7 @@ import Animated, {
-   withDelay,
-   withSpring,
- } from 'react-native-reanimated';
--import { scheduleOnRN } from 'react-native-worklets';
-+import { scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
- import useLatestCallback from 'use-latest-callback';
+@@ -12,7 +12,6 @@
+     "e2e:web": "pnpm exec playwright test --config=e2e/playwright.config.ts"
+   },
+   "dependencies": {
+-    "@callstack/liquid-glass": "^0.8.2",
+     "@expo-google-fonts/nunito": "^0.4.2",
+     "@expo-google-fonts/outfit": "^0.4.3",
+     "@expo-google-fonts/roboto-slab": "^0.4.2",
+```
+
+**File**: `packages/elements/package.json` (modified, +0/-2)
+```diff
+@@ -51,7 +51,6 @@
+     "use-sync-external-store": "^1.7.0"
+   },
+   "devDependencies": {
+-    "@callstack/liquid-glass": "^0.8.2",
+     "@jest/globals": "^30.5.2",
+     "@react-navigation/native": "workspace:^",
+     "@testing-library/jest-dom": "^7.0.1",
+@@ -71,7 +70,6 @@
+     "typescript": "^6.0.3"
+   },
+   "peerDependencies": {
+-    "@callstack/liquid-glass": ">= 0.6.0",
+     "@react-navigation/native": "workspace:^",
+     "react": ">= 19.2.0",
+     "react-native": "*",
+```
+
+**File**: `packages/elements/src/Header/HeaderButtonBackground.tsx` (modified, +22/-6)
+```diff
+@@ -1,23 +1,39 @@
+-import { Animated, StyleSheet } from 'react-native';
++import { useTheme } from '@react-navigation/native';
++import {
++  Animated,
++  type StyleProp,
++  StyleSheet,
++  type ViewStyle,
++} from 'react-native';
  
- import type { DrawerProps } from '../types';
-@@ -313,8 +313,33 @@ export function Drawer({
+ import { AnimatedLiquidGlassView } from '../LiquidGlassView';
+ import { BUTTON_SIZE } from './HeaderButton';
+ 
+-type Props = React.ComponentProps<typeof Animated.View> & {
++type Props = {
+   plain?: boolean;
++  style?: Animated.WithAnimatedValue<StyleProp<ViewStyle>>;
++  children?: React.ReactNode;
+ };
+ 
+-export function HeaderButtonBackground({ plain, style, ...rest }: Props) {
++export function HeaderButtonBackground({ plain, style, children }: Props) {
++  const { dark } = useTheme();
++
+   if (plain) {
+-    return <Animated.View style={[styles.container, style]} {...rest} />;
++    return (
++      <Animated.View style={[styles.container, style]}>
++        {children}
++      </Animated.View>
++    );
+   }
+ 
+   return (
+     <AnimatedLiquidGlassView
+       interactive
++      colorScheme={dark ? 'dark' : 'light'}
+       style={[styles.container, style]}
+-      {...rest}
+-    />
++    >
++      {children}
++    </AnimatedLiquidGlassView>
    );
+ }
  
-   React.useLayoutEffect(() => {
--    toggleDrawer(open);
--  }, [animatingTo, open, toggleDrawer]);
-+    scheduleOnUI(() => {
-+      'worklet';
+```
+
+**File**: `packages/elements/src/LiquidGlassView.ios.tsx` (removed, +0/-44)
+```diff
+@@ -1,44 +0,0 @@
+-import type {
+-  LiquidGlassContainerViewProps,
+-  LiquidGlassViewProps,
+-} from '@callstack/liquid-glass';
+-import { Animated, View } from 'react-native';
+-
+-type AnimatedLiquidGlassViewProps =
+-  Animated.AnimatedProps<LiquidGlassViewProps>;
+-
+-type AnimatedLiquidGlassContainerViewProps =
+-  Animated.AnimatedProps<LiquidGlassContainerViewProps>;
+-
+-let isLiquidGlassSupported: boolean,
+-  LiquidGlassView: React.ComponentType<LiquidGlassViewProps>,
+-  LiquidGlassContainerView: React.ComponentType<LiquidGlassContainerViewProps>,
+-  AnimatedLiquidGlassView: React.ComponentType<AnimatedLiquidGlassViewProps>,
+-  AnimatedLiquidGlassContainerView: React.ComponentType<AnimatedLiquidGlassContainerViewProps>;
+-
+-try {
+-  // Add try/catch to support usage even if it's not installed, since it's optional.
+-  isLiquidGlassSupported =
+-    require('@callstack/liquid-glass').isLiquidGlassSupported;
+-  LiquidGlassView = require('@callstack/liquid-glass').LiquidGlassView;
+-  LiquidGlassContainerView =
+-    require('@callstack/liquid-glass').LiquidGlassContainerView;
+-  AnimatedLiquidGlassView = Animated.createAnimatedComponent(LiquidGlassView);
+-  AnimatedLiquidGlassContainerView = Animated.createAnimatedComponent(
+-    LiquidGlassContainerView
+-  );
+-} catch (e) {
+-  isLiquidGlassSupported = false;
+-  LiquidGlassView = View;
+-  LiquidGlassContainerView = View;
+-  AnimatedLiquidGlassView = Animated.View;
+-  AnimatedLiquidGlassContainerView = Animated.View;
+-}
+-
+-export {
+-  AnimatedLiquidGlassContainerView,
+-  AnimatedLiquidGlassView,
+-  isLiquidGlassSupported,
+-  LiquidGlassContainerView,
+-  LiquidGlassView,
+-};
+```
+
+**File**: `packages/elements/src/LiquidGlassView.tsx` (modified, +21/-21)
+```diff
+@@ -1,24 +1,24 @@
+-import type {
+-  LiquidGlassContainerViewProps,
+-  LiquidGlassViewProps,
+-} from '@callstack/liquid-glass';
+-import { Animated, View } from 'react-native';
+-
+-type AnimatedLiquidGlassViewProps =
+-  Animated.AnimatedProps<LiquidGlassViewProps>;
+-
+-type AnimatedLiquidGlassContainerViewProps =
+-  Animated.AnimatedProps<LiquidGlassContainerViewProps>;
++import {
++  type LiquidGlassContainerViewProps,
++  type LiquidGlassViewProps,
++  UNSTABLE_isLiquidGlassSupported as isLiquidGlassSupported,
++  UNSTABLE_LiquidGlassContainerView as LiquidGlassContainerView,
++  UNSTABLE_LiquidGlassView as LiquidGlassView,
++} from '@react-navigation/native';
++import { Animated, type View } from 'react-native';
+ 
+-export const LiquidGlassView: React.ComponentType<LiquidGlassViewProps> = View;
+-
+-export const LiquidGlassContainerView: React.ComponentType<LiquidGlassContainerViewProps> =
+-  View;
+-
+-export const AnimatedLiquidGlassView: React.ComponentType<AnimatedLiquidGlassViewProps> =
+-  Animated.View;
++export const AnimatedLiquidGlassView: Animated.AnimatedComponent<
++  LiquidGlassViewProps,
++  React.ComponentRef<typeof View>
++> = isLiquidGlassSupported
++  ? Animated.createAnimatedComponent(LiquidGlassView)
++  : Animated.View;
+ 
+-export const AnimatedLiquidGlassContainerView: React.ComponentType<AnimatedLiquidGlassContainerViewProps> =
+-  Animated.View;
++export const AnimatedLiquidGlassContainerView: Animated.AnimatedComponent<
++  LiquidGlassContainerViewProps,
++  React.ComponentRef<typeof View>
++> = isLiquidGlassSupported
++  ? Animated.createAnimatedComponent(LiquidGlassContainerView)
++  : Animated.View;
+ 
+-export const isLiquidGlassSupported = false;
++export { isLiquidGlassSupported };
+```
+
+**File**: `packages/native/ios/ReactNavigationLiquidGlassContainerView.mm` (added, +77/-0)
+```diff
+@@ -0,0 +1,77 @@
++#import "ReactNavigationLiquidGlassModule.h"
 +
-+      // Don't snap while the drawer is opening or being swiped
-+      if (animatingTo.get() === 'open' || isGestureActive.get()) {
-+        return;
-+      }
++#import <React/RCTViewComponentView.h>
++#import <react/renderer/components/ReactNavigationSpec/ComponentDescriptors.h>
++#import <react/renderer/components/ReactNavigationSpec/Props.h>
 +
-+      // If the drawer width or position changes while it wasn't fully open,
-+      // Snap it to the new closed position
-+      if (translationX.get() !== 0) {
-+        translationX.set(getDrawerTranslationX(false, layoutWidth.get()));
-+      }
++using namespace facebook::react;
++
++@interface ReactNavigationLiquidGlassContainerView : RCTViewComponentView
++@end
++
++@implementation ReactNavigationLiquidGlassContainerView {
++    UIVisualEffectView *_view;
++}
++
+++ (ComponentDescriptorProvider)componentDescriptorProvider
++{
++    return concreteComponentDescriptorProvider<ReactNavigationLiquidGlassContainerViewComponentDescriptor>();
++}
++
++- (instancetype)initWithFrame:(CGRect)frame
++{
++    if (self = [super initWithFrame:frame]) {
++        static const auto defaultProps = std::make_shared<const ReactNavigationLiquidGlassContainerViewProps>();
++        _props = defaultProps;
++
++        _view = [[UIVisualEffectView alloc] initWithFrame:self.bounds];
++        _view.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
++
++        [self addSubview:_view];
++    }
++
++    return self;
++}
++
++- (void)updateProps:(Props::Shared const &)props oldProps:(Props::Shared const &)oldProps
++{
++    const auto &oldViewProps = *std::static_pointer_cast<ReactNavigationLiquidGlassContainerViewProps const>(_props);
++    const auto &newViewProps = *std::static_pointer_cast<ReactNavigationLiquidGlassContainerViewProps const>(props);
++
++    if (@available(iOS 26.0, *)) {
++        if ([ReactNavigationLiquidGlassModule isSupported] && (_view.effect == nil || oldViewProps.spacing != newViewProps.spacing)) {
++            UIGlassContainerEffect *effect = [UIGlassContainerEffect new];
++
++            effect.spacing = newViewProps.spacing;
++
++            [UIView performWithoutAnimation:^{
++                self->_view.effect = effect;
++            }];
++        }
++    }
++
++    [super updateProps:props oldProps:oldProps];
++}
++
++- (UIView *)hitTest:(CGPoint)point withEvent:(UIEvent *)event
++{
++    UIView *view = [super hitTest:point withEvent:event];
++
++    if (_props->pointerEvents == PointerEventsMode::BoxNone && (view == _view || view == _view.contentView)) {
++        return nil;
++    }
++
++    return view;
++}
++
++- (void)mountChildComponentView:(UIView<RCTComponentViewProtocol> *)childComponentView index:(NSInteger)index
++{
++    [_view.contentView insertSubview:childComponentView atIndex:index];
++}
++
++- (void)unmountChildComponentView:(UIView<RCTComponentViewProtocol> *)childComponentView index:(NSInteger)index
++{
++    [childComponentView removeFromSuperview];
++}
++
++@end
+```
+
+**File**: `packages/native/ios/ReactNavigationLiquidGlassModule.h` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++#import <Foundation/Foundation.h>
++
++@interface ReactNavigationLiquidGlassModule : NSObject
++
+++ (BOOL)isSupported;
++
++@end
+```
+
+**File**: `packages/native/ios/ReactNavigationLiquidGlassModule.mm` (added, +51/-0)
+```diff
+@@ -0,0 +1,51 @@
++#import "ReactNavigationLiquidGlassModule.h"
++
++#import <ReactNavigationSpec/ReactNavigationSpec.h>
++
++using namespace facebook::react;
++
++@interface ReactNavigationLiquidGlassModule () <NativeReactNavigationLiquidGlassModuleSpec>
++@end
++
++@implementation ReactNavigationLiquidGlassModule
++
+++ (NSString *)moduleName
++{
++    return @"ReactNavigationLiquidGlassModule";
++}
++
+++ (BOOL)isSupported
++{
++    static BOOL isSupported = NO;
++    static dispatch_once_t onceToken;
++
++    dispatch_once(&onceToken, ^{
++        if (@available(iOS 26.0, *)) {
++            NSDictionary *infoDictionary = NSBundle.mainBundle.infoDictionary;
++
++            if (@available(iOS 27.0, *)) {
++                if ([infoDictionary[@"DTPlatformVersion"] integerValue] >= 27) {
++                    isSupported = YES;
++
++                    return;
++                }
++            }
++
++            isSupported = ![infoDictionary[@"UIDesignRequiresCompatibility"] boolValue];
++        }
 +    });
-+  }, [
-+    animatingTo,
-+    getDrawerTranslationX,
-+    isGestureActive,
-+    layoutWidth,
-+    onAnimationEnd,
-+    translationX,
-+  ]);
 +
-+  React.useLayoutEffect(() => {
-+    // Queue on UI thread so it runs after layout updates
-+    scheduleOnUI(toggleDrawer, open);
-+  }, [open, toggleDrawer]);
- 
-   const panGestureConfig = React.useMemo(() => {
-     const config: PanGestureConfig = {
-```
-
----
-
-### Incident Patch 2: `1f69222c` (2026-12-06)
-**Commit Message**: fix: pass adapter to underlying tab view in material top tabs
-
-**File**: `packages/material-top-tabs/src/views/MaterialTopTabView.tsx` (modified, +2/-0)
-```diff
-@@ -33,6 +33,7 @@ const renderTabBarDefault = (props: MaterialTopTabBarProps) => (
- 
- export function MaterialTopTabView({
-   tabBar = renderTabBarDefault,
-+  adapter,
-   state,
-   navigation,
-   descriptors,
-@@ -111,6 +112,7 @@ export function MaterialTopTabView({
-       }}
-       navigationState={state}
-       renderTabBar={renderTabBar}
-+      renderAdapter={adapter}
-       renderLazyPlaceholder={({ route }) =>
-         descriptors[route.key]?.options.lazyPlaceholder?.() ?? null
-       }
-```
-
----
-
-### Incident Patch 3: `be17839f` (2026-12-06)
-**Commit Message**: fix: enable trackpad two finger swipe by default in drawer
-
-**File**: `packages/react-native-drawer-layout/src/views/Drawer.native.tsx` (modified, +1/-0)
-```diff
-@@ -443,6 +443,7 @@ export function Drawer({
-       activeOffsetX: [-SWIPE_MIN_OFFSET, SWIPE_MIN_OFFSET],
-       failOffsetY: [-SWIPE_MIN_OFFSET, SWIPE_MIN_OFFSET],
-       hitSlop,
-+      enableTrackpadTwoFingerGesture: true,
-       enabled: drawerType !== 'permanent' && swipeEnabled,
-     };
- 
++    return isSupported;
++}
++
++- (NSNumber *)isSupported
++{
++    return @([ReactNavigationLiquidGlassModule isSupported]);
++}
++
++- (std::shared_ptr<TurboModule>)getTurboModule:(const ObjCTurboModule::InitParams &)params
++{
++    return std::make_shared<NativeReactNavigationLiquidGlassModuleSpecJSI>(params);
++}
++
++@end
 ```
 
 #### Recent Merged Pull Requests:
@@ -746,66 +984,6 @@ fixes #13354
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. snap drawer when the width or position changes while closed
-
-**RULE**:
-When implementing operations in `packages/react-native-drawer-layout/src/views/Drawer.native.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `23a01b09`: snap drawer when the width or position changes while closed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-drawer-layout/src/views/Drawer.native.tsx`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified production-grade fix pattern:
-import { scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
-    scheduleOnUI(() => {
-      'worklet';
-
-      // Don't snap while the drawer is opening or being swiped
-      if (animatingTo.get() === 'open' || isGestureActive.get()) {
-        return;
-      }
-
-      // If the drawer width or position changes while it wasn't fully open,
-      // Snap it to the new closed position
-      if (translationX.get() !== 0) {
-        translationX.set(getDrawerTranslationX(false, layoutWidth.get()));
-      }
-    });
-  }, [
-    animatingTo,
-    getDrawerTranslationX,
-    isGestureActive,
-    layoutWidth,
-    onAnimationEnd,
-    translationX,
-  ]);
-
-  React.useLayoutEffect(() => {
-    // Queue on UI thread so it runs after layout updates
-    scheduleOnUI(toggleDrawer, open);
-  }, [open, toggleDrawer]);
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// Induced defect failure mode:
-import { scheduleOnRN } from 'react-native-worklets';
-    toggleDrawer(open);
-  }, [animatingTo, open, toggleDrawer]);
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `23a01b09` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
