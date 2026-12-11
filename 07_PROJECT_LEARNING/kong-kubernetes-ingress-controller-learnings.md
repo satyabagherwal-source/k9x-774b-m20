@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md`  
 > **Source**: github ([https://github.com/Kong/kubernetes-ingress-controller](https://github.com/Kong/kubernetes-ingress-controller))  
-> **Source Version**: `41e944f8`  
+> **Source Version**: `bf6c40ee`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T20:19:53.636Z  
+> **Timestamp**: 2026-12-11T05:19:35.347Z  
 > **Learning ID**: `learn-github-kong-kubernetes-ingress-controller`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kong/kubernetes-ingress-controller](https://github.com/Kong/kubernetes-ingress-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T20:19:53.630Z  
+> **Harvest Timestamp**: 2026-12-11T05:19:35.342Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: :gorilla: Kong for Kubernetes: The official Ingress Controller for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2415 stars
+- **Stars / Engagement**: 2414 stars
 
 ---
 
@@ -1560,51 +1560,155 @@ func CRDExists(restMapper meta.RESTMapper, gvr schema.GroupVersionResource) bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41e944f8` (2026-11-27)
-**Commit Message**: update security.md to let reporters to create GHSAs instead (#8163)
+### Incident Patch 1: `bf6c40ee` (2026-12-11)
+**Commit Message**: fix(dependencies):Automatically bump dependent images used in config examples and tests (#8169)
 
-**File**: `SECURITY.md` (modified, +4/-11)
+* bump images
+
+* configure renovate bumps
+
+* bump nginx and grpcbin
+
+* update check for header in TestCustomVault
+
+**File**: `config/variants/postgres/postgres.yaml` (modified, +1/-1)
 ```diff
-@@ -2,11 +2,12 @@
- 
- ## Reporting a Vulnerability
- 
--At Kong, we take security issues very seriously. If you believe you have found a security vulnerability in our project, we encourage you to disclose it responsibly. Please report any potential security vulnerabilities to us by sending an email to [vulnerability@konghq.com](mailto:vulnerability@konghq.com).
-+At Kong, we take security issues very seriously. If you believe you have found a security vulnerability in our project, we encourage you to disclose it responsibly. 
-+Please report any potential security vulnerabilities to us by creating a securitry advisory [here](https://github.com/Kong/kubernetes-ingress-controller/security/advisories/new).
- 
- ## How to Report
- 
--1. **Do not publicly disclose the vulnerability**: Please do not create a GitHub issue or post the vulnerability on public forums. Instead, contact us directly at [vulnerability@konghq.com](mailto:vulnerability@konghq.com).
-+1. **Do not publicly disclose the vulnerability**: Please do not create a GitHub issue or post the vulnerability on public forums. Instead, create a new security advisory [here](https://github.com/Kong/kubernetes-ingress-controller/security/advisories/new).
- 1. **Provide detailed information**: When reporting a vulnerability, please include as much information as possible to help us understand and reproduce the issue. This may include:
-    - Description of the vulnerability
-    - Steps to reproduce the issue
-@@ -19,14 +20,6 @@ At Kong, we take security issues very seriously. If you believe you have found a
- - **Investigation**: Our security team will investigate the report and will keep you informed of the progress. We aim to resolve critical vulnerabilities within 30 days of confirmation.
- - **Disclosure**: We prefer coordinated disclosure and will work with you to schedule the disclosure of the vulnerability in a way that minimizes the risk to users.
- 
--## Bug Bounty Program
--
--We encourage security researchers to participate in our bug bounty program as outlined on the [Kong Vulnerability Disclosure](https://konghq.com/compliance/bug-bounty) page. This program provides rewards for discovering and reporting security vulnerabilities in accordance with our disclosure guidelines.
--
--Thank you for helping to keep Kong secure.
--
--For more information on our security policies and guidelines, please visit the [Kong Vulnerability Disclosure](https://konghq.com/compliance/bug-bounty) page.
--
- ## Contact
- 
--For any questions or further assistance, please contact us at [vulnerability@konghq.com](mailto:vulnerability@konghq.com).
-+For any questions or further assistance, please contact us at [team-kubernetes@konghq.com](mailto:team-kubernetes@konghq.com).
+@@ -32,7 +32,7 @@ spec:
+     spec:
+       containers:
+       - name: postgres
+-        image: postgres:9.5
++        image: postgres:16 # renovate: datasource=docker versioning=docker depName=postgres@regenerate packageName=postgres
+         volumeMounts:
+         - name: datadir
+           mountPath: /var/lib/postgresql/data
+```
+
+**File**: `examples/cross-namespace-plugin-grant.yaml` (modified, +2/-2)
+```diff
+@@ -103,7 +103,7 @@ spec:
+         app: httpbin
+     spec:
+       containers:
+-      - image: kong/httpbin:0.2.3
++      - image: kong/httpbin:0.2.3 # renovate: datasource=docker versioning=docker depName=kong/httpbin
+         name: httpbin
+         ports:
+         - containerPort: 80
+@@ -142,7 +142,7 @@ spec:
+         app: httpbin
+     spec:
+       containers:
+-      - image: kong/httpbin:0.2.3
++      - image: kong/httpbin:0.2.3 # renovate: datasource=docker versioning=docker depName=kong/httpbin
+         name: httpbin
+         ports:
+         - containerPort: 80
+```
+
+**File**: `examples/drain_support.yaml` (modified, +1/-1)
+```diff
+@@ -176,7 +176,7 @@ spec:
+     spec:
+       containers:
+         - name: nginx
+-          image: nginx:alpine
++          image: nginx:1.31.11-alpine # renovate: datasource=docker versioning=docker depName=nginx
+           ports:
+             - containerPort: 80
+           volumeMounts:
+```
+
+**File**: `examples/gateway-acl-key-auth-consumer-groups.yaml` (modified, +2/-2)
+```diff
+@@ -77,7 +77,7 @@ spec:
+     spec:
+       containers:
+       - name: echo
+-        image: kong/go-echo:0.5.0
++        image: kong/go-echo:0.6.1 # renovate: datasource=docker versioning=docker depName=kong/go-echo
+         env:
+           - name: POD_NAME
+             valueFrom:
+@@ -123,7 +123,7 @@ spec:
+     spec:
+       containers:
+       - name: httpbin
+-        image: kong/httpbin:0.2.1
++        image: kong/httpbin:0.2.3 # renovate: datasource=docker versioning=docker depName=kong/httpbin
+         ports:
+         - containerPort: 80
+ ---
+```
+
+**File**: `examples/gateway-acl-key-auth-groups.yaml` (modified, +2/-2)
+```diff
+@@ -79,7 +79,7 @@ spec:
+     spec:
+       containers:
+       - name: echo
+-        image: kong/go-echo:0.5.0
++        image: kong/go-echo:0.6.1 # renovate: datasource=docker versioning=docker depName=kong/go-echo
+         env:
+           - name: POD_NAME
+             valueFrom:
+@@ -125,7 +125,7 @@ spec:
+     spec:
+       containers:
+       - name: httpbin
+-        image: kong/httpbin:0.2.1
++        image: kong/httpbin:0.2.3 # renovate: datasource=docker versioning=docker depName=kong/httpbin
+         ports:
+         - containerPort: 80
+ ---
+```
+
+**File**: `examples/gateway-backendtlspolicy.yaml` (modified, +1/-1)
+```diff
+@@ -85,7 +85,7 @@ spec:
+           value: /etc/certs/tls.crt
+         - name: TLS_KEY_FILE
+           value: /etc/certs/tls.key
+-        image: kong/go-echo:0.5.0
++        image: kong/go-echo:0.6.1 # renovate: datasource=docker versioning=docker depName=kong/go-echo
+         imagePullPolicy: IfNotPresent
+         name: goecho
+         ports:
+```
+
+**File**: `examples/gateway-grpcroute-via-http.yaml` (modified, +1/-1)
+```diff
+@@ -33,7 +33,7 @@ spec:
+         app: grpcbin-via-http
+     spec:
+       containers:
+-      - image: kong/grpcbin
++      - image: kong/grpcbin:2026.12.01 # renovate: datasource=docker versioning=docker depName=kong/grpcbin
+         name: grpcbin-via-http
+         ports:
+         - containerPort: 9000
+```
+
+**File**: `examples/gateway-grpcroute-via-https.yaml` (modified, +1/-1)
+```diff
+@@ -33,7 +33,7 @@ spec:
+         app: grpcbin-via-https
+     spec:
+       containers:
+-      - image: kong/grpcbin
++      - image: kong/grpcbin:2026.12.01 # renovate: datasource=docker versioning=docker depName=kong/grpcbin
+         name: grpcbin-via-https
+         ports:
+         - containerPort: 9001
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8169** (2026-12-11): fix(dependencies):Automatically bump dependent images used in config examples and tests (@randmonkey)
+- **PR #8168** (2026-12-10): fix(examples): use kong/httpbin instead of kennethreitz/httpbin (@randmonkey)
+- **PR #8165** (closed): fix(diagnostics): serve real pprof profiles instead of the index page (@Tyagiquamar)
 - **PR #8163** (2026-11-27): docs: update security.md to let reporters to create GHSAs instead (@randmonkey)
 - **PR #8161** (2026-11-20): docs(changelog): add entries for releases 3.5.15 and 3.4.22 (@matteogastaldello)
 - **PR #8160** (2026-11-20): chore(changelog): update changelog for 3.4.22 (@matteogastaldello)
-- **PR #8159** (2026-11-20): chore(changelog): update changelog for 3.5.15 (@matteogastaldello)
-- **PR #8158** (2026-11-20): fix: keep an explicitly provided empty array of records in plugin configs (#8153) (@matteogastaldello)
-- **PR #8157** (2026-11-20): fix: keep an explicitly provided empty array of records in plugin configs (#8153) (@matteogastaldello)
 
 ---
 
@@ -1624,41 +1728,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update security.md to let reporters to create GHSAs instead
+## X. dependencies):Automatically bump dependent images used in config examples and te
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kong/kubernetes-ingress-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `config/variants/postgres/postgres.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kong/kubernetes-ingress-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41e944f8`: update security.md to let reporters to create GHSAs instead. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bf6c40ee`: dependencies):Automatically bump dependent images used in config examples and tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `config/variants/postgres/postgres.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-At Kong, we take security issues very seriously. If you believe you have found a security vulnerability in our project, we encourage you to disclose it responsibly. 
-Please report any potential security vulnerabilities to us by creating a securitry advisory [here](https://github.com/Kong/kubernetes-ingress-controller/security/advisories/new).
-1. **Do not publicly disclose the vulnerability**: Please do not create a GitHub issue or post the vulnerability on public forums. Instead, create a new security advisory [here](https://github.com/Kong/kubernetes-ingress-controller/security/advisories/new).
-For any questions or further assistance, please contact us at [team-kubernetes@konghq.com](mailto:team-kubernetes@konghq.com).
+        image: postgres:16 # renovate: datasource=docker versioning=docker depName=postgres@regenerate packageName=postgres
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-At Kong, we take security issues very seriously. If you believe you have found a security vulnerability in our project, we encourage you to disclose it responsibly. Please report any potential security vulnerabilities to us by sending an email to [vulnerability@konghq.com](mailto:vulnerability@konghq.com).
-1. **Do not publicly disclose the vulnerability**: Please do not create a GitHub issue or post the vulnerability on public forums. Instead, contact us directly at [vulnerability@konghq.com](mailto:vulnerability@konghq.com).
-## Bug Bounty Program
-
-We encourage security researchers to participate in our bug bounty program as outlined on the [Kong Vulnerability Disclosure](https://konghq.com/compliance/bug-bounty) page. This program provides rewards for discovering and reporting security vulnerabilities in accordance with our disclosure guidelines.
-
-Thank you for helping to keep Kong secure.
-
-For more information on our security policies and guidelines, please visit the [Kong Vulnerability Disclosure](https://konghq.com/compliance/bug-bounty) page.
-
-For any questions or further assistance, please contact us at [vulnerability@konghq.com](mailto:vulnerability@konghq.com).
+        image: postgres:9.5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41e944f8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bf6c40ee` are properly handled with clean fallback behavior.

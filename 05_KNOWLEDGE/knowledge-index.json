@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T05:08:03.016Z",
+  "last_updated": "2026-12-11T05:19:52.219Z",
   "total_verified_learnings": 9283,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33740,
+  "total_items": 33750,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "e1796995",
-      "content_hash": "366ca996ff4bf8ead5ac670ef5389860d148fe60cfdb6854cedfbe4e375e9902",
+      "source_version": "2108d148",
+      "content_hash": "26b6b4032fc4505e918f4c4e26b389b3b82afac93c0b8ea33df699f30235d1c7",
       "domain_letter": "B",
-      "persisted_at": "2026-12-10T11:45:09.532Z"
+      "persisted_at": "2026-12-11T05:19:41.453Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "eeba709fb7198920f7d1f6eb94d8d5d300fedaa1d117cfe011217d2b5e07e6e0",
+      "content_hash": "1ee2977d79facd8cda63c5bbca1736642c5df64685162a83297419956fec8532",
       "domain_letter": "B",
-      "persisted_at": "2026-12-10T11:45:15.804Z"
+      "persisted_at": "2026-12-11T05:19:51.933Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "2564b4d4e53a88f714c140e8c24ec5714db660db2a7aacd1abdd2d7c69886566",
+      "content_hash": "c2e71b741e446bc69a4328985b90f3c7154a2b060fa34d1588b0c5beead98061",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T11:45:16.067Z"
+      "persisted_at": "2026-12-11T05:19:52.219Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -215078,8 +215078,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "e1796995",
-      "content_hash": "23fb55300a55b620d547a0bf7db184debc205a378dc47791d0eafdf66bc49f55",
+      "source_version": "2108d148",
+      "content_hash": "19a2ba26c930b285bde21e8abe05ac3bf1a72e446e7c5e836bbbabe5ac202265",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215382,6 +215382,11 @@
           "number": 13281,
           "title": "reduce lock scope in addEndpoint()",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13401,
+          "title": "reduce memory allocations in ParseEndpointSliceV1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215389,7 +215394,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T11:45:08.650Z",
+      "verified_at": "2026-12-11T05:19:40.290Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236344,7 +236349,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/gemma-4-26B-A4B-it",
       "source_version": "hf-google-gemma-4-26b-a4b-it",
-      "content_hash": "311b7e2d576b24e615f626e51f7c1a6ec7c0d171eb1f411a2beb2253712b13d7",
+      "content_hash": "a807f085405c32c8fdc2f6c2d35f5ce110f7d7db4af19999820f04a7ffef5e6c",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md",
       "promoted_rules": [],
@@ -236353,7 +236358,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T00:14:04.746Z",
+      "verified_at": "2026-12-11T05:19:26.402Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236370,9 +236375,9 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-26B-A4B-it Core Invariants",
       "repository": "google/gemma-4-26B-A4B-it",
       "source_version": "hf-google-gemma-4-26b-a4b-it",
-      "content_hash": "52d2ce24dc1074ef7aaa81d8c25e06aa697c4099c973d05be1267900dddde96b",
+      "content_hash": "aeb6187fe71a824d6b7da3b68ceec67ba21386c59449e49e85c335a9ea21386e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T00:14:05.418Z"
+      "persisted_at": "2026-12-11T05:19:27.199Z"
     },
     "learn-github-bahdotsh-wrkflw": {
       "learning_id": "learn-github-bahdotsh-wrkflw",
@@ -236815,9 +236820,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-26b-a4b-it-learnings Core Invariants",
       "repository": "hf-google-gemma-4-26b-a4b-it-learnings",
       "source_version": "HEAD",
-      "content_hash": "574ce68e6895b2de8d898de131f1a3e59a8d0af1d8829cb5940936e838694b4c",
+      "content_hash": "bf08fb8db015ce47cc64ee3da2a56dc1e08782326f61ed05273af9739ae8162d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T00:14:26.082Z"
+      "persisted_at": "2026-12-11T05:19:47.100Z"
     },
     "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants",
@@ -296660,8 +296665,8 @@
       "slug": "xerj-org-xerj",
       "platform": "github",
       "source_url": "https://github.com/xerj-org/xerj",
-      "source_version": "0de55cf9",
-      "content_hash": "32340245e70e4ddf60327644cea32817702382732e27368ac6957e858e34de31",
+      "source_version": "e1966919",
+      "content_hash": "5037139ad652b2a6c81bcfe9fe7cf523da5fc24c5aebad9e2d13c3f58d58fa9e",
       "dossier_path": "07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
       "promoted_rules": [
@@ -296719,6 +296724,11 @@
           "number": 13195,
           "title": "docs(field-report): finished-a-30-episode-video-series-xerj-memory",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13402,
+          "title": "Empirical Invariant Guard in es_compat.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -296726,7 +296736,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T18:06:31.022Z",
+      "verified_at": "2026-12-11T05:19:42.060Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296742,10 +296752,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-xerj-org-xerj-quality-verification-intelligence-xerj-org-xerj-core-invariants.md",
       "title": "Quality & Verification Intelligence: xerj-org/xerj Core Invariants",
       "repository": "xerj-org/xerj",
-      "source_version": "34a14c0d",
-      "content_hash": "db45ad6871e751b21b2717488db1094be171b0554bacee5be73fc9c5ef8dcce8",
+      "source_version": "e1966919",
+      "content_hash": "5774812f54f0c164cbd13e751e72cde6429ed1fa79dd7e9e93c41d57f7a68452",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T04:05:07.580Z"
+      "persisted_at": "2026-12-11T05:19:43.095Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-xerj-org-xerj": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-xerj-org-xerj",
@@ -296754,10 +296764,10 @@
       "relative_path": "03_SKILLS/xerj-org-xerj-skill-operational-integration-playbook-for-xerj-org-xerj.md",
       "title": "Skill: Operational & Integration Playbook for xerj-org/xerj",
       "repository": "xerj-org/xerj",
-      "source_version": "0de55cf9",
-      "content_hash": "495e07dbb96a191a8387b4b3baf3ede86ba33ead41dfe80c769ca95780cca92d",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-09T18:06:32.467Z"
+      "source_version": "e1966919",
+      "content_hash": "f7a5780eb011eabe1773fd7fcd870505e93292c09eaf002f10bf466666af9be2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T05:19:43.382Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xerj-org-xerj": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xerj-org-xerj",
@@ -296766,10 +296776,10 @@
       "relative_path": "08_VERIFICATION/xerj-org-xerj-verification-protocol-empirical-defect-shield-for-xerj-org-xerj.md",
       "title": "Verification Protocol: Empirical Defect Shield for xerj-org/xerj",
       "repository": "xerj-org/xerj",
-      "source_version": "0de55cf9",
-      "content_hash": "ae696f6473958f0fdde8090ad4399fadc9a9c439ea9bfac72835d2afc50b71b3",
+      "source_version": "e1966919",
+      "content_hash": "388f5f38c14bdbe4a2290b6aaddbf47440be796842a6a0addc9aa573bc48ac87",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T18:06:32.717Z"
+      "persisted_at": "2026-12-11T05:19:43.638Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-invari",
@@ -321971,14 +321981,19 @@
       "slug": "kong-kubernetes-ingress-controller",
       "platform": "github",
       "source_url": "https://github.com/Kong/kubernetes-ingress-controller",
-      "source_version": "41e944f8",
-      "content_hash": "3b8f04f82495e4e4602757475754c8bd184ab885cf8aa247cc82bf05635424d3",
+      "source_version": "bf6c40ee",
+      "content_hash": "26552d2a90cad56b2609ec49f39581fe74b94dc7dad1807bd06c0120afbf685b",
       "dossier_path": "07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md",
       "promoted_rules": [
         {
           "number": 9589,
           "title": "keep an explicitly provided empty array of records in plugin configs",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13400,
+          "title": "Automatically bump dependent images used in config examples and te",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -321987,7 +322002,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T20:19:54.080Z",
+      "verified_at": "2026-12-11T05:19:36.636Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -322042,9 +322057,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kong-kubernetes-ingress-controller-learnings",
       "repository": "kong-kubernetes-ingress-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "dbc59cf99823559078aeadbbcfe4519b95c128518a91803a89cf59b2876c0bd0",
+      "content_hash": "b26384fe657dd8a56446238da38d82b09a918e7ad16a92ee966ad1f5bf1d8c0a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T20:20:45.586Z"
+      "persisted_at": "2026-12-11T05:19:48.908Z"
     },
     "rule-9590": {
       "learning_id": "rule-9590",
@@ -470513,6 +470528,132 @@
       "content_hash": "4ebd75cc5abbe1d0a0c7983b940bcd8b3eb7963c724633b2af265eeab1fb930e",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T05:08:00.004Z"
+    },
+    "rule-13400": {
+      "learning_id": "rule-13400",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13400,
+      "title": "Automatically bump dependent images used in config examples and te",
+      "source_url": "https://github.com/Kong/kubernetes-ingress-controller",
+      "source_version": "bf6c40ee",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T05:19:36.636Z"
+    },
+    "candidate_directive-automatically-bump-dependent-images-used-in-config-examples-and-te": {
+      "item_id": "candidate_directive-automatically-bump-dependent-images-used-in-config-examples-and-te",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DUPR-automatically-bump-dependent-images-used-in-config-examples-and-te.md",
+      "title": "Automatically bump dependent images used in config examples and te",
+      "repository": "Kong/kubernetes-ingress-controller",
+      "source_version": "bf6c40ee",
+      "content_hash": "dacd4dd4c06be3675cba7f2cb97886783f0f561af6cf82b1b3263055351c15bd",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-11T05:19:37.414Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-core-invar": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kong-kubernetes-ingress-controller-deployment-operations-intelligence-kong-kuber.md",
+      "title": "Deployment & Operations Intelligence: Kong/kubernetes-ingress-controller Core Invariants",
+      "repository": "Kong/kubernetes-ingress-controller",
+      "source_version": "bf6c40ee",
+      "content_hash": "07f9f93a1bf09cb1502c7c05a9923ea4d3b7df887b87cfe5d511b291eec3111a",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-11T05:19:37.790Z"
+    },
+    "rule-13401": {
+      "learning_id": "rule-13401",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13401,
+      "title": "reduce memory allocations in ParseEndpointSliceV1",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "2108d148",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T05:19:40.290Z"
+    },
+    "candidate_directive-reduce-memory-allocations-in-parseendpointslicev1": {
+      "item_id": "candidate_directive-reduce-memory-allocations-in-parseendpointslicev1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DXK5-reduce-memory-allocations-in-parseendpointslicev1.md",
+      "title": "reduce memory allocations in ParseEndpointSliceV1",
+      "repository": "cilium/cilium",
+      "source_version": "2108d148",
+      "content_hash": "1b400bf862acb7fc63eee1aeed9b76c55f390333b06bb2c4b6ff962f16aa3bd4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T05:19:41.094Z"
+    },
+    "rule-13402": {
+      "learning_id": "rule-13402",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13402,
+      "title": "Empirical Invariant Guard in es_compat.rs",
+      "source_url": "https://github.com/xerj-org/xerj",
+      "source_version": "e1966919",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T05:19:42.060Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-es_compat-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-es_compat-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DYV4-empirical-invariant-guard-in-es_compat-rs.md",
+      "title": "Empirical Invariant Guard in es_compat.rs",
+      "repository": "xerj-org/xerj",
+      "source_version": "e1966919",
+      "content_hash": "4773fc5b5e7612fd559a7dfd6a0499b9c0ad20b7707f65a5efd065826c71099b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T05:19:42.791Z"
+    },
+    "candidate_directive-dependencies-automatically-bump-dependent-images-used-in-config-examples-and-te": {
+      "item_id": "candidate_directive-dependencies-automatically-bump-dependent-images-used-in-config-examples-and-te",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E341-dependencies-automatically-bump-dependent-images-used-in-config-examples-and-te.md",
+      "title": "dependencies):Automatically bump dependent images used in config examples and te",
+      "repository": "kong-kubernetes-ingress-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9829e7714ac49af9284fb94a2f2f4e16f9f4a1ce49da552650f46b35fc482c52",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-11T05:19:48.296Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-learnings-": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-learnings-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kong-kubernetes-ingress-controller-learnings-deployment-operations-intelligence-.md",
+      "title": "Deployment & Operations Intelligence: kong-kubernetes-ingress-controller-learnings Core Invariants",
+      "repository": "kong-kubernetes-ingress-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "04ca3534fcf288f88292e5b166b6bef0b5e1b8a53146c7a795b21bb28a32e954",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-11T05:19:48.605Z"
+    },
+    "candidate_directive-k8s-reduce-memory-allocations-in-parseendpointslicev1": {
+      "item_id": "candidate_directive-k8s-reduce-memory-allocations-in-parseendpointslicev1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E5NR-k8s-reduce-memory-allocations-in-parseendpointslicev1.md",
+      "title": "k8s: reduce memory allocations in ParseEndpointSliceV1",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e89a376f3e387ec17b8ddbf00027199f918d0ae2cfa7172cfb533175397bdabe",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T05:19:51.591Z"
     }
   },
   "ai-builder-brain": {

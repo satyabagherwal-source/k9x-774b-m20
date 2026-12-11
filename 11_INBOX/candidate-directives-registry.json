@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T05:08:02.471Z",
+  "last_updated": "2026-12-11T05:19:51.591Z",
   "directives": [
     {
       "id": "CD-001",
@@ -132752,6 +132752,61 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D28DBC-preserve-in-unregistered-cosign-env-vari.md",
       "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-DUPR",
+      "directive_title": "Automatically bump dependent images used in config examples and te",
+      "source_repo": "Kong/kubernetes-ingress-controller",
+      "source_commit": "bf6c40ee",
+      "staged_file": "11_INBOX/candidate-directives/CD-DUPR-automatically-bump-dependent-images-used-in-config-examples-and-te.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-DXK5",
+      "directive_title": "reduce memory allocations in ParseEndpointSliceV1",
+      "source_repo": "cilium/cilium",
+      "source_commit": "2108d148",
+      "staged_file": "11_INBOX/candidate-directives/CD-DXK5-reduce-memory-allocations-in-parseendpointslicev1.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-DYV4",
+      "directive_title": "Empirical Invariant Guard in es_compat.rs",
+      "source_repo": "xerj-org/xerj",
+      "source_commit": "e1966919",
+      "staged_file": "11_INBOX/candidate-directives/CD-DYV4-empirical-invariant-guard-in-es_compat-rs.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-E341",
+      "directive_title": "dependencies):Automatically bump dependent images used in config examples and te",
+      "source_repo": "kong-kubernetes-ingress-controller-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E341-dependencies-automatically-bump-dependent-images-used-in-config-examples-and-te.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-E5NR",
+      "directive_title": "k8s: reduce memory allocations in ParseEndpointSliceV1",
+      "source_repo": "cilium-cilium-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E5NR-k8s-reduce-memory-allocations-in-parseendpointslicev1.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
     }
   ]
 }

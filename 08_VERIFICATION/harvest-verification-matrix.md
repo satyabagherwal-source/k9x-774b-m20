@@ -17939,3 +17939,7 @@
 | `CYCLE-20261211-YHZM` | `2026-12-11T05:07:41.074Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | Yes (`1982d24f...`) |
 | `CYCLE-20261211-YKVW` | `2026-12-11T05:07:44.828Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13398` | Yes (`d404aa40...`) |
 | `CYCLE-20261211-YSZH` | `2026-12-11T05:07:55.325Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13399` | Yes (`7d667ea2...`) |
+| `CYCLE-20261211-DMJS` | `2026-12-11T05:19:26.824Z` | `google/gemma-4-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md` | Yes (`a807f085...`) |
+| `CYCLE-20261211-DUF3` | `2026-12-11T05:19:37.023Z` | `Kong/kubernetes-ingress-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13400` | Yes (`26552d2a...`) |
+| `CYCLE-20261211-DX8M` | `2026-12-11T05:19:40.678Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13401` | Yes (`19a2ba26...`) |
+| `CYCLE-20261211-DYKI` | `2026-12-11T05:19:42.402Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13402` | Yes (`5037139a...`) |

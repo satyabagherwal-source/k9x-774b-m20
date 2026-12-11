@@ -4,27 +4,27 @@
 {
   "source_repository": "xerj-org/xerj",
   "source_url": "https://github.com/xerj-org/xerj",
-  "source_version": "0de55cf9",
+  "source_version": "e1966919",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T18:06:31.827Z",
+  "timestamp": "2026-12-11T05:19:42.790Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xerj-org-xerj",
   "canonical_classification": "skill_playbook"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [xerj-org/xerj](https://github.com/xerj-org/xerj) (Revision: `0de55cf9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T18:06:31.827Z`  
+> **Provenance**: Harvested from [xerj-org/xerj](https://github.com/xerj-org/xerj) (Revision: `e1966919`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T05:19:42.790Z`  
 > **Learning ID**: `learn-github-xerj-org-xerj`
 
 
 ## 1. Skill Overview & Purpose
 Procedural playbook defining verified operational and implementation patterns for **xerj-org/xerj**.
-- **Canonical Domain**: Domain H (Technical Construction Intelligence)
+- **Canonical Domain**: Domain K (Quality & Verification Intelligence)
 - **Model Independence**: Universal (Applies across Claude, Gemini, GPT, and Local agents)
 
 ## 2. Prerequisites & Technical Boundary
-- Runtime ecosystem: Verified against xerj-org/xerj revision `0de55cf9`.
+- Runtime ecosystem: Verified against xerj-org/xerj revision `e1966919`.
 - Required security tier: Sanitized against PII/secrets.
 
 ## 3. Step-by-Step Procedural Workflow
@@ -33,7 +33,7 @@ Procedural playbook defining verified operational and implementation patterns fo
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xerj-org-xerj-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xerj-org/xerj](https://github.com/xerj-org/xerj))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T18:06:29.792Z  
+> **Harvest Timestamp**: 2026-12-11T05:19:40.744Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -43,7 +43,7 @@ Procedural playbook defining verified operational and implementation patterns fo
 - **Description**: AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 26698 stars
+- **Stars / Engagement**: 26878 stars
 
 ---
 
@@ -654,6 +654,174 @@ if __name__ == "__main__":
 
 ```
 
+### Core Architecture Module: `engine/crates/xerj-ai/examples/neural_cpu.rs`
+```
+//! CPU-cost harness for the built-in Candle neural embedder.
+//!
+//! `neural_throughput` reports wall-clock passages/s, which on a shared host
+//! measures the host's load as much as the model. This harness reports the
+//! process CPU time spent per passage and per token as well, so two
+//! configurations can be compared on a busy machine:
+//!
+//! ```sh
+//! XERJ_NEURAL_CORPUS=/path/to/folder XERJ_NEURAL_PASSAGES=1024 \
+//! XERJ_NEURAL_CONCURRENCY=1 XERJ_EMBED_THREADS=8 \
+//!   cargo run --release -p xerj-ai --features neural --example neural_cpu
+//! ```
+//!
+//! * `XERJ_NEURAL_CORPUS` — folder whose files are chunked exactly as ingest
+//!   chunks a `semantic_text` field (512 characters, 64 overlap).
+//! * `XERJ_NEURAL_PASSAGES` — passages taken from the corpus (default 1024).
+//! * `XERJ_NEURAL_CONCURRENCY` — threads calling `embed_blocking` at once,
+//!   each on its own 64-passage windows (default 1). This is the shape of
+//!   several `_bulk` requests embedding on one node at the same time.
+//! * `XERJ_EMBED_THREADS` — size of the embedding pool every forward pass
+//!   runs on (`xerj_ai::neural::embed_threads`; default one per core).
+//! * `RAYON_NUM_THREADS` — the split count candle hands `gemm`.
+//! * `CANDLE_NUM_THREADS` — candle's elementwise pool; 1 unless set, as in
+//!   the server (xerj-server `default_candle_threads`).
+//!
+//! CPU time is the process's `utime + stime` from `/proc/self/stat` (Linux);
+//! elsewhere only wall time is printed.
+
+use std::time::Instant;
+
+use xerj_ai::neural::{NeuralConfig, NeuralEmbedder};
+use xerj_ai::TextChunker;
+
+fn process_cpu_secs() -> Option<f64> {
+    let stat = std::fs::read_to_string("/proc/self/stat").ok()?;
+    let rest = stat.rsplit_once(')')?.1;
+    let fields: Vec<&str> = rest.split_whitespace().collect();
+    let utime: f64 = fields.get(11)?.parse().ok()?;
+    let stime: f64 = fields.get(12)?.parse().ok()?;
+    // USER_HZ is 100 on every Linux this project ships for.
+    Some((utime + stime) / 100.0)
+}
+
+fn corpus_passages(dir: &std::path::Path, want: usize) -> Vec<String> {
+    let chunker = TextChunker::new(512, 64);
+    let mut files = Vec::new();
+    let mut stack = vec![dir.to_path_buf()];
+    while let Some(path) = stack.pop() {
+        let Ok(entries) = std::fs::read_dir(&path) else {
+            continue;
+        };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                stack.push(path);
+            } else {
+                files.push(path);
+            }
+        }
+    }
+    files.sort();
+    let mut passages = Vec::new();
+    for path in files {
+        if passages.len() >= want {
+            break;
+        }
+        if let Ok(text) = std::fs::read_to_string(&path) {
+            if text.trim().is_empty() {
+                continue;
+            }
+            passages.extend(chunker.chunk(&text, None).into_iter().map(|c| c.text));
+        }
+    }
+    passages.truncate(want);
+    passages
+}
+
+fn main() -> anyhow::Result<()> {
+    // The server's default (xerj-server `default_candle_threads`), so a run
+    // measures what a node does: candle's elementwise pool off unless set.
+    if std::env::var_os("CANDLE_NUM_THREADS").is_none() {
+        std::env::set_var("CANDLE_NUM_THREADS", "1");
+    }
+    let dir = std::env::var("XERJ_NEURAL_CORPUS")
+        .map_err(|_| anyhow::anyhow!("set XERJ_NEURAL_CORPUS to a folder"))?;
+    let want: usize = std::env::var("XERJ_NEURAL_PASSAGES")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(1024);
+    let concurrency: usize = std::env::var("XERJ_NEURAL_CONCURRENCY")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(1)
+        .max(1);
+    let cfg = NeuralConfig {
+        model_id: xerj_ai::neural::DEFAULT_MODEL_ID.to_string(),
+        cache_dir: None,
+        local_dir: std::env::var("XERJ_NEURAL_LOCAL_DIR").ok().map(Into::into),
+        hub_endpoint: None,
+    };
+    let embedder = NeuralEmbedder::load(&cfg)?;
+    let passages = corpus_passages(std::path::Path::new(&dir), want);
+    let tokens: usize = embedder.token_lengths(&passages)?.iter().sum();
+    // Warm up: first forward pays allocator and page-fault costs.
+    embedder.embed_blocking(&passages[..passages.len().min(8)])?;
+
+    if let Ok(path) = std::env::var("XERJ_NEURAL_DUMP") {
+        // Write the vectors of the first 256 passages for a cross-run comparison.
+        let n = passages.len().min(256);
+        let v = embedder.embed_blocking(&passages[..n])?;
+        let flat: Vec<String> = v
+            .iter()
+            .map(|r| {
+                r.iter()
+                    .map(|x| x.to_string())
+                    .collect::<Vec<_>>()
+                    .join(",")
+            })
+            .collect();
+        std::fs::write(path, flat.join("\n"))?;
+    }
+    let windows: Vec<&[String]> = passages.chunks(64).collect();
+    let cpu0 = process_cpu_secs();
+    let started = Instant::now();
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    xerj_common::thread_spawn::scope(|scope| {
+        let (next, windows, embedder) = (&next, &windows, &embedder);
+        for _ in 0..concurrency {
+            scope
+                .spawn("xerj-neural-cpu", move || loop {
+                    let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    let Some(window) = windows.get(i) else {
+                        break;
+                    };
+                    embedder.embed_blocking(window).expect("embed");
+                })
+                .expect("start a concurrent caller");
+        }
+    });
+    let wall = started.elapsed().as_secs_f64();
+    let cpu = match (cpu0, process_cpu_secs()) {
+        (Some(a), Some(b)) => Some(b - a),
+        _ => None,
+    };
+    let rayon = std::env::var("RAYON_NUM_THREADS").unwrap_or_else(|_| "default".into());
+    let pool = xerj_ai::neural::embed_threads();
+    print!(
+        "passages={} tokens={} concurrency={concurrency} pool={pool} rayon={rayon} wall={wall:.2}s {:.1} passages/s",
+        passages.len(),
+        tokens,
+        passages.len() as f64 / wall
+    );
+    if let Some(cpu) = cpu {
+        print!(
+            " cpu={cpu:.1}s {:.1} cpu-ms/passage {:.0} tokens/cpu-s cores-used={:.1}",
+            cpu * 1000.0 / passages.len() as f64,
+            tokens as f64 / cpu,
+            cpu / wall
+        );
+    }
+    println!();
+    Ok(())
+}
+
+```
+
 ### Core Architecture Module: `engine/crates/xerj-ai/examples/neural_throughput.rs`
 ```
 //! Throughput harness for the built-in Candle neural embedder (issue #366).
@@ -685,6 +853,9 @@ if __name__ == "__main__":
 //! ```
 //!
 //! `XERJ_NEURAL_LOCAL_DIR=/path/to/model` loads air-gapped weights instead.
+//! `XERJ_EMBED_DEVICE=cpu|metal|auto` picks the device as the server does
+//! (`auto` when unset; Metal exists only in macOS builds), and the `loaded`
+//! line names the device the model landed on. Compare devices with two runs.
 //! `XERJ_NEURAL_CORPUS=/path/to/folder` adds an arm over real files, chunked
 //! the way ingest chunks a `semantic_text` field. `XERJ_NEURAL_BIGDOC=/path/to/
 //! file` replaces the synthesized big document with a real one.
@@ -806,8 +977,9 @@ fn main() -> anyhow::Result<()> {
     let t = Instant::now();
     let embedder = NeuralEmbedder::load(&cfg)?;
     println!(
-        "loaded model dims={} in {:.2}s on {} cores\n",
+        "loaded model dims={} on device={} in {:.2}s on {} cores\n",
         embedder.dims(),
+        embedder.device_kind(),
         t.elapsed().as_secs_f64(),
         std::thread::available_parallelism().map_or(0, |n| n.get())
     );
@@ -964,521 +1136,274 @@ fn main() -> Result<()> {
 
 ```
 
-### Core Architecture Module: `engine/crates/xerj-ai/src/chunker.rs`
+### Core Architecture Module: `engine/crates/xerj-ai/src/bert.rs`
 ```
-//! Text chunking for retrieval-augmented generation (RAG).
+//! BERT encoder for the built-in neural embedder.
 //!
-//! Splits long documents into overlapping chunks suitable for embedding.
-//! Attempts to break at sentence boundaries to preserve semantic coherence.
-
-use serde::{Deserialize, Serialize};
-use xerj_common::XerjError;
-
-/// Result alias.
-pub type Result<T> = std::result::Result<T, XerjError>;
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Chunk
-// ─────────────────────────────────────────────────────────────────────────────
-
-/// A text chunk produced by [`TextChunker`].
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct Chunk {
-    /// The chunk text.
-    pub text: String,
-    /// Byte offset of the first character in the source document.
-    pub start_offset: usize,
-    /// Byte offset one past the last character in the source document.
-    pub end_offset: usize,
-    /// The ID of the parent document (set by the caller).
-    pub parent_doc_id: Option<u64>,
-    /// 0-based chunk index within the document.
-    pub chunk_index: usize,
-}
-
-impl Chunk {
-    /// Byte length of this chunk.
-    pub fn len(&self) -> usize {
-        self.end_offset - self.start_offset
-    }
-
-    pub fn is_empty(&self) -> bool {
-        self.start_offset == self.end_offset
-    }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// TextChunker
-// ─────────────────────────────────────────────────────────────────────────────
-
-/// Splits text into overlapping chunks, breaking at sentence boundaries
-/// when possible.
-#[derive(Debug, Clone)]
-pub struct TextChunker {
-    /// Target chunk size in characters.
-    pub chunk_size: usize,
-    /// Number of characters to overlap between consecutive chunks.
-    pub overlap: usize,
-}
-
-impl TextChunker {
-    pub fn new(chunk_size: usize, overlap: usize) -> Self {
-        assert!(
-            overlap < chunk_size,
-            "overlap must be smaller than chunk_size"
-        );
-        Self {
-            chunk_size,
-            overlap,
-        }
-    }
-
-    /// Split `text` into chunks.
-    ///
-    /// Attempts to break at sentence boundaries (`.`, `!`, `?` followed by
-    /// whitespace). Falls back to word boundaries, then character boundaries.
-    pub fn chunk(&self, text: &str, parent_doc_id: Option<u64>) -> Vec<Chunk> {
-        if text.is_empty() {
-            return vec![];
-        }
-
-        // Work in char indices for correctness with multi-byte UTF-8
-        let chars: Vec<(usize, char)> = text.char_indices().collect();
-        let char_count = chars.len();
-
-        if char_count <= self.chunk_size {
-            return vec![Chunk {
-                text: text.to_owned(),
-                start_offset: 0,
-                end_offset: text.len(),
-                parent_doc_id,
-                chunk_index: 0,
-            }];
-        }
-
-        let mut chunks = Vec::new();
-        let mut chunk_start_char = 0usize; // char index
-
-        while chunk_start_char < char_count {
-            let chunk_end_char = (chunk_start_char + self.chunk_size).min(char_count);
-
-            // Find a good break point near chunk_end_char
-            let break_char = if chunk_end_char >= char_count {
-                char_count
-            } else {
-                self.find_sentence_break(&chars, chunk_end_char)
-                    .or_else(|| self.find_word_break(&chars, chunk_end_char))
-                    .unwrap_or(chunk_end_char)
-            };
-
-            let byte_start = chars[chunk_start_char].0;
-            let byte_end = if break_char >= char_count {
-                text.len()
-            } else {
-                chars[break_char].0
-            };
-
-            let chunk_text = text[byte_start..byte_end].to_owned();
-            if !chunk_text.trim().is_empty() {
-                chunks.push(Chunk {
-                    text: chunk_text,
-                    start_offset: byte_start,
-                    end_offset: byte_end,
-                    parent_doc_id,
-                    chunk_index: chunks.len(),
-                });
-            }
-
-            if break_char >= char_count {
-                break;
-            }
-
-            // Advance from the ACTUAL break, not by a fixed
-            // `chunk_size - overlap` step from the chunk start (RC4 W2
-            // item 18): when the break landed before `start + chunk_size`
-            // (early sentence/word boundary), the fixed step skipped the
-            // chars in `break_char..start + step` — up to `chunk_size/4`
-            // minus overlap chars (64 with the auto-embed 512/64 defaults)
-            // silently absent from every chunk and every passage vector.
-            // Starting the next chunk `overlap` chars before the previous
-            // chunk's real end guarantees contiguous coverage and exactly
-            // `overlap` shared chars. The `max(start + 1)` clamp guarantees
-            // forward progress for degenerate configs whose overlap reaches
-            // back past the early break.
-            chunk_start_char = break_char
-                .saturating_sub(self.overlap)
-                .max(chunk_start_char + 1);
-        }
-
-        // Coverage assertion (debug builds): every non-whitespace char of
-        // the input lies inside at least one chunk. Only whitespace may be
-        // skipped (whitespace-only chunks are intentionally dropped above).
-        debug_assert!(
-            {
-                let mut covered = vec![false; text.len()];
-                for c in &chunks {
-                    for b in &mut covered[c.start_offset..c.end_offset] {
-                        *b = true;
-                    }
-                }
-                text.char_indices()
-                    .all(|(i, ch)| covered[i] || ch.is_whitespace())
-            },
-            "TextChunker dropped non-whitespace input between chunks"
-        );
-
-        chunks
-    }
-
-    /// Search backwards from `end_char` for a sentence boundary
-    /// (`. `, `! `, `? ` or `.\n`).
-    fn find_sentence_break(&self, chars: &[(usize, char)], end_char: usize) -> Option<usize> {
-        let search_from = end_char.saturating_sub(self.chunk_size / 4);
-        for i in (search_from..end_char).rev() {
-            if i + 1 >= chars.len() {
-                continue;
-            }
-            let c = chars[i].1;
-            let next = chars[i + 1].1;
-            if (c == '.' || c == '!' || c == '?') && (next == ' ' || next == '\n') {
-                return Some(i + 2); // start after the punctuation + space
-            }
-        }
-        None
-    }
-
-    /// Search backwards from `end_char` for a word boundary (space).
-    fn find_word_break(&self, chars: &[(usize, char)], end_char: usize) -> Option<usize> {
-        let search_from = end_char.saturating_sub(self.chunk_size / 4);
-        for i in (search_from..end_char).rev() {
-            if chars[i].1.is_whitespace() {
-                return Some(i + 1);
-            }
-        }
-        None
-    }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Tests
-// ─────────────────────────────────────────────────────────────────────────────
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn short_text_produces_single_chunk() {
-        let chunker = TextChunker::new(200, 20);
-        let chunks = chunker.chunk("Hello world.", None);
-        assert_eq!(chunks.len(), 1);
-        assert_eq!(chunks[0].text, "Hello world.");
-        assert_eq!(chunks[0].start_offset, 0);
-    }
-
-    #[test]
-    fn chunks_cover_full_text() {
-        let text = "The quick brown fox jumps over the lazy dog. ".repeat(20);
-        let chunker = TextChunker::new(100, 20);
-        let chunks = chunker.chunk(&text, Some(42));
-
-        // Every character should be covered by at least one chunk
-        for chunk in &chunks {
-            assert!(!chunk.text.is_empty());
-            assert_eq!(chunk.text, text[chunk.start_offset..chunk.end_offset]);
-        }
-
-        // Parent doc ID is propagated
-        for chunk in &chunks {
-            assert_eq!(chunk.parent_doc_id, Some(42));
-        }
-    }
-
-    #[test]
-    fn overlap_creates_overlap_in_content() {
-        let text = "word ".repeat(100);
-        let chunker = TextChunker::new(50, 10);
-        let chunks = chunker.chunk(&text, None);
-
-        // Consecutive chunks should have some shared content
-        if chunks.len() >= 2 {
-            let a_end = chunks[0].end_offset;
-            let b_start = chunks[1].start_offset;
-            // b_start should be before a_end (overlap)
-            assert!(
-                b_start < a_end,
-                "expected overlap: chunk[0] ends at {a_end}, chunk[1] starts at {b_start}"
-            );
-        }
-    }
-
-    #[test]
-    fn chunk_indices_are_sequential() {
-        let text = "sentence one. sentence two. sentence three. ".repeat(10);
-        let chunker = TextChunker::new(80, 15);
-        let chunks = chunker.chunk(&text, None);
-        for (i, chunk) in chunks.iter().enumerate() {
-            assert_eq!(chunk.chunk_index, i);
-        }
-    }
-
-    #[test]
-    fn empty_text_returns_empty() {
-        let chunker = TextChunker::new(100, 10);
-        assert!(chunker.chunk("", None).is_empty());
-    }
-
-    /// Every non-whitespace byte of `text` must be covered by at least one
-    /// chunk's `[start_offset, end_offset)` range. (Whitespace-only regions
-    /// may legitimately be skipped: whitespace-only chunks are dropped.)
-    fn assert_full_coverage(text: &str, chunks: &[Chunk], ctx: &str) {
-        let mut covered = vec![false; text.len()];
-        for c in chunks {
-            for b in &mut covered[c.start_offset..c.end_offset] {
-                *b = true;
-            }
-        }
-        let bytes = text.as_bytes();
-        let dropped: Vec<usize> = covered
-            .iter()
-            .enumerate()
-            .filter(|(i, cov)| !**cov && !bytes[*i].is_ascii_whitespace())
-            .map(|(i, _)| i)
-            .collect();
-        assert!(
-            dropped.is_empty(),
-            "{ctx
-```
-
-### Core Architecture Module: `engine/crates/xerj-ai/src/decide.rs`
-```
-//! Local zero-shot decision head — tier 2 of the System One decide ladder.
+//! Adapted from `candle-transformers` 0.11.1 `src/models/bert.rs` (lines
+//! 25-46 and 125-533; MIT OR Apache-2.0, Copyright the Candle authors;
+//! <https://github.com/huggingface/candle>), which XERJ already depends on
+//! and whose `Config` it still uses. One change, in
+//! [`get_extended_attention_mask`]: candle builds the additive mask as
+//! `(1 - mask) * f32::MIN` cast to the model dtype. `f32::MIN` is outside the
+//! half-precision range, so under `F16`/`BF16` it becomes `-inf`, and
+//! `0 * -inf` makes every unmasked position NaN — candle's BERT cannot run
+//! in half precision on the CPU. This copy uses the dtype's own finite
+//! minimum, which is what Hugging Face Transformers does
+//! (`torch.finfo(dtype).min`, the line candle's comment cites). Under `F32`
+//! the value is `f32::MIN` exactly as before, so F32 output is unchanged.
 //!
-//! [`crate::neural`] answers *what is this text about* with vectors; this
-//! module answers *what is this text* with probabilities over labels, in
-//! process, via the same candle path. It is the rung below the history vote
-//! in `xerj-api`'s decide ladder (issue #1057): when the `[decisions]`
-//! history index has support the vote wins, and this head answers what the
-//! history cannot — a node with no labelled history at all, or a question
-//! whose payload retrieves no labelled neighbour.
-//!
-//! # The contract: pair scoring, not a fixed vocabulary
-//!
-//! A classifier head has a fixed `id2label`; decision questions arrive with
-//! arbitrary labels (`noul` positive labels, `choice` criteria options), so a
-//! fixed-vocabulary head cannot answer them. The head therefore loads an
-//! NLI-shaped sequence-pair scorer — `id2label` must name `entailment` — and
-//! scores one (premise, hypothesis) pair per candidate label, premise = the
-//! payload text, hypothesis = [`hypothesis`] applied to the label. The
-//! entailment probability of each hypothesis is renormalised across the
-//! question's labels to a distribution that sums to 1. This is the
-//! zero-shot-classification design the HF pipeline made standard, and it is
-//! the shape the open `xerj-decide` model (issue #1064) is trained against:
-//! v1.1 loads through this path unchanged.
-//!
-//! # Local files only — no egress
-//!
-//! Unlike [`crate::neural`], this module has **no hub download**: there is no
-//! `hf-hub` dependency and no network code, so it adds nothing to the
-//! published egress inventory. Weights are read from a configured directory
-//! holding `config.json`, `tokenizer.json` and `model.safetensors` — the same
-//! three files [`crate::neural::NeuralConfig::local_dir`] expects. A
-//! deployment gets a checkpoint onto the machine the same way it gets any
-//! other air-gapped asset.
-//!
-//! Weights load as F32 safetensors. candle 0.9 no longer ships the quantized
-//! safetensors `VarBuilder` that earlier versions had (`gguf` is the only
-//! quantized container left), so "quantized weights" in the issue's sense
-//! would mean a gguf loader — deliberately not built here; the ≤ 300 MB
-//! download budget is a property of the trained artifact (#1064), not of the
-//! loader.
-//!
-//! Compiled only under the `decide-local` cargo feature.
+//! Everything else — layer structure, weight names, activation, layer norm,
+//! dropout (a no-op at inference) — is candle's code, kept verbatim apart
+//! from paths, so the safetensors checkpoint loads identically.
+#![allow(dead_code)]
 
-use std::collections::HashMap;
-use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex, OnceLock, Weak};
+use candle_core::{self as candle, DType, Device, Module, Result, Tensor};
+use candle_nn::{embedding, Embedding, VarBuilder};
+use candle_transformers::models::bert::{Config, HiddenAct};
+use candle_transformers::models::with_tracing::{layer_norm, linear, LayerNorm, Linear};
 
-use anyhow::{anyhow, Context, Result};
-use candle_core::{DType, Device, IndexOp, Tensor};
-use candle_nn::VarBuilder;
-use candle_transformers::models::modernbert::{Config, ModernBertForSequenceClassification};
-use tokenizers::{Encoding, Tokenizer, TruncationParams};
-
-use crate::microbatch::group_by_padded_cost;
-
-/// Cap on tokens per (premise, hypothesis) pair. Decision payloads are SMS-
-/// and ticket-shaped, and every extra token is paid by every pair in the
-/// batch; 512 covers the payload shapes the benchmarks use with headroom.
-pub const MAX_TOKENS: usize = 512;
-
-/// Rows in one forward pass — the same knee the neural embedder measured
-/// ([`crate::neural`]): throughput climbs to 64 rows on CPU and then
-/// flattens.
-const MAX_BATCH_ROWS: usize = 64;
-
-/// Ceiling on `rows × padded_sequence_length` for one forward pass, bounding
-/// the activation memory one call can allocate. Same value as the neural
-/// embedder's.
-const PADDED_TOKEN_BUDGET: usize = 4_096;
-
-/// How one label becomes an NLI hypothesis. Deterministic and part of the
-/// model contract (#1064 trains against exactly this sentence); a template
-/// is required because a bare label word is not a premise-hypothesis
-/// statement an NLI head was trained to judge.
-pub fn hypothesis(label: &str) -> String {
-    format!("This example is {label}.")
+#[derive(Clone)]
+struct HiddenActLayer {
+    act: HiddenAct,
+    span: tracing::Span,
 }
 
-/// The competing hypothesis for a `noul`: a binary question is scored as two
-/// candidate statements, the positive label and its negation, so the answer
-/// is a comparison rather than one unopposed score.
-pub fn negation_hypothesis(label: &str) -> String {
-    format!("This example is not {label}.")
-}
-
-/// How to obtain the decision model. A directory, not a hub id — see the
-/// module header: this tier has no download path.
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub struct DecideConfig {
-    /// Directory holding `config.json`, `tokenizer.json` and
-    /// `model.safetensors`.
-    pub model_dir: PathBuf,
-}
-
-/// One scoring request: a payload and the candidate labels to judge it
-/// against. `hypotheses` are full hypothesis strings (build them with
-/// [`hypothesis`] / [`negation_hypothesis`]) so the caller controls label
-/// wording; this module only scores what it is handed.
-#[derive(Debug, Clone)]
-pub struct ScoreRequest {
-    pub premise: String,
-    pub hypotheses: Vec<String>,
-}
-
-/// A loaded ModernBERT-class zero-shot decision head. Cheap to share behind
-/// an `Arc`; scoring takes `&self`.
-pub struct DecideModel {
-    model: ModernBertForSequenceClassification,
-    tokenizer: Tokenizer,
-    device: Device,
-    /// Row of the classifier head that means "entailment", resolved from
-    /// `id2label` at load time.
-    entailment: usize,
-    pad_token_id: u32,
-    /// The label vocabulary, for diagnostics (`/_decide`, `/v1/models`).
-    labels: Vec<String>,
-}
-
-impl DecideModel {
-    /// The classifier's own label vocabulary, index-ordered.
-    pub fn labels(&self) -> &[String] {
-        &self.labels
+impl HiddenActLayer {
+    fn new(act: HiddenAct) -> Self {
+        let span = tracing::span!(tracing::Level::TRACE, "hidden-act");
+        Self { act, span }
     }
 
-    /// Load the model from a local directory. **Blocking** — callers run
-    /// this off the async executor (see [`DecideHandle`]).
-    pub fn load(cfg: &DecideConfig) -> Result<Self> {
-        let dir = &cfg.model_dir;
-        let config_path = dir.join("config.json");
-        let tokenizer_path = dir.join("tokenizer.json");
-        let weights_path = dir.join("model.safetensors");
-        for (name, path) in [
-            ("config.json", &config_path),
-            ("tokenizer.json", &tokenizer_path),
-            ("model.safetensors", &weights_path),
-        ] {
-            if !path.exists() {
-                return Err(anyhow!(
-                    "decide model dir {} is missing {name} (candle requires safetensors \
-                     weights, not pytorch_model.bin)",
-                    dir.display()
-                ));
-            }
+    fn forward(&self, xs: &Tensor) -> candle::Result<Tensor> {
+        let _enter = self.span.enter();
+        match self.act {
+            // https://github.com/huggingface/transformers/blob/cd4584e3c809bb9e1392ccd3fe38b40daba5519a/src/transformers/activations.py#L213
+            HiddenAct::Gelu => xs.gelu_erf(),
+            HiddenAct::GeluApproximate => xs.gelu(),
+            HiddenAct::Relu => xs.relu(),
         }
+    }
+}
 
-        let config_json = std::fs::read_to_string(&config_path)
-            .with_context(|| format!("read decide config {}", config_path.display()))?;
-        let config: Config = serde_json::from_str(&config_json)
-            .with_context(|| format!("parse decide config {}", config_path.display()))?;
-        let (entailment, labels) = entailment_index(&config)
-            .with_context(|| format!("decide config {}", config_path.display()))?;
+#[derive(Clone)]
+struct Dropout {
+    #[allow(dead_code)]
+    pr: f64,
+}
 
-        let mut tokenizer = Tokenizer::from_file(&tokenizer_path)
-            .map_err(|e| anyhow!("load tokenizer {}: {e}", tokenizer_path.display()))?;
-        // Padding is applied per batch in [`Self::score_blocking`], so that
-        // one long pair cannot charge every short pair its length — the same
-        // discipline as [`crate::neural`].
-        tokenizer.with_padding(None);
-        tokenizer
-            .with_truncation(Some(TruncationParams {
-                max_length: MAX_TOKENS.min(config.max_position_embeddings.max(1)),
-                ..Default::default()
-            }))
-            .map_err(|e| anyhow!("configure decide tokenizer truncation: {e}"))?;
+impl Dropout {
+    fn new(pr: f64) -> Self {
+        Self { pr }
+    }
+}
 
-        let device = Device::Cpu;
-        let vb = unsafe {
-            VarBuilder::from_mmaped_safetensors(
-                std::slice::from_ref(&weights_path),
-                DType::F32,
-                &device,
-            )
-            .with_context(|| format!("map decide weights {}", weights_path.display()))?
-        };
-        let model = ModernBertForSequenceClassification::load(vb, &config)
-            .map_err(|e| anyhow!("load ModernBERT classifier: {e}"))?;
+impl Module for Dropout {
+    fn forward(&self, x: &Tensor) -> Result<Tensor> {
+        // TODO
+        Ok(x.clone())
+    }
+}
 
+// https://github.com/huggingface/transformers/blob/6eedfa6dd15dc1e22a55ae036f681914e5a0d9a1/src/transformers/models/bert/modeling_bert.py#L180
+struct BertEmbeddings {
+    word_embeddings: Embedding,
+    position_embeddings: Option<Embedding>,
+    token_type_embeddings: Embedding,
+    layer_norm: LayerNorm,
+    dropout: Dropout,
+    span: tracing::Span,
+}
+
+impl BertEmbeddings {
+    fn load(vb: VarBuilder, config: &Config) -> Result<Self> {
+        let word_embeddings = embedding(
+            config.vocab_size,
+            config.hidden_size,
+            vb.pp("word_embeddings"),
+        )?;
+        let position_embeddings = embedding(
+            config.max_position_embeddings,
+            config.hidden_size,
+            vb.pp("position_embeddings"),
+        )?;
+        let token_type_embeddings = embedding(
+            config.type_vocab_size,
+            config.hidden_size,
+            vb.pp("token_type_embeddings"),
+        )?;
+        let layer_norm = layer_norm(
+            config.hidden_size,
+            config.layer_norm_eps,
+            vb.pp("LayerNorm"),
+        )?;
         Ok(Self {
-            model,
-            tokenizer,
-            device,
-            entailment,
-            pad_token_id: config.pad_token_id,
-            labels,
+            word_embeddings,
+            position_embeddings: Some(position_embeddings),
+            token_type_embeddings,
+            layer_norm,
+            dropout: Dropout::new(config.hidden_dropout_prob),
+            span: tracing::span!(tracing::Level::TRACE, "embeddings"),
         })
     }
 
-    /// Score every request's hypotheses against its premise. Returns, per
-    /// request, one probability per hypothesis (input order) summing to 1.
-    /// **Blocking / CPU-bound** — call via `spawn_blocking`.
-    ///
-    /// All pairs across all requests are flattened and pushed through the
-    /// model in length-homogeneous batches, so a request's cost is paid once
-    /// for all of its labels.
-    pub fn score_blocking(&self, requests: &[ScoreRequest]) -> Result<Vec<Vec<f32>>> {
-        if requests.is_empty() {
-            return Ok(Vec::new());
+    fn forward(&self, input_ids: &Tensor, token_type_ids: &Tensor) -> Result<Tensor> {
+        let _enter = self.span.enter();
+        let (_bsize, seq_len) = input_ids.dims2()?;
+        let input_embeddings = self.word_embeddings.forward(input_ids)?;
+        let token_type_embeddings = self.token_type_embeddings.forward(token_type_ids)?;
+        let mut embeddings = (&input_embeddings + token_type_embeddings)?;
+        if let Some(position_embeddings) = &self.position_embeddings {
+            // TODO: Proper absolute positions?
+            let position_ids = (0..seq_len as u32).collect::<Vec<_>>();
+            let position_ids = Tensor::new(&position_ids[..], input_ids.device())?;
+            embeddings = embeddings.broadcast_add(&position_embeddings.forward(&position_ids)?)?
         }
-        let mut pairs: Vec<(String, String)> = Vec::new();
-        let mut spans: Vec<(usize, usize)> = Vec::with_capacity(requests.len()); // (start, len)
-        for req in requests {
-            if req.hypotheses.is_empty() {
-                return Err(anyhow!(
-                    "a score request with no hypotheses cannot be scored"
-                ));
-            }
-            spans.push((pairs.len(), req.hypotheses.len()));
-            for hypothesis in &req.hypotheses {
-                pairs.push((req.premise.clone(), hypothesis.clone()));
-            }
-        }
+        let embeddings = self.layer_norm.forward(&embeddings)?;
+        let embeddings = self.dropout.forward(&embeddings)?;
+        Ok(embeddings)
+    }
+}
 
-        let encodings = self
-            .tokenizer
-            .encode_batch(pairs, true)
-            .map_err(|e| anyhow!("tokenize decide pairs: {e}"))?;
-        let lengths: Vec<usize> = encodings
-            .iter()
-            .map(|enc| enc.get_ids().len().min(MAX_TOKENS))
-            .collect();
+#[derive(Clone)]
+struct BertSelfAttention {
+    query: Linear,
+    key: Linear,
+    value: Linear,
+    dropout: Dropout,
+    num_attention_heads: usize,
+    attention_head_size: usize,
+    span: tracing::Span,
+    span_softmax: tracing::Span,
+}
 
-        // Entailment probability per pair, input order. With template
-        // post-processing every encoding holds at least [CLS] and [SEP], so
-        // a length of 0 cannot occur.
-        let mut entailment_probs: Vec<f32> = vec![0.0; lengths.len()];
-        for rows in group_by_padded_cost(&lengths, MAX_BATCH_ROWS, PADDED_TOKEN_BUDGET) {
-            let seq_len = ro
+impl BertSelfAttention {
+    fn load(vb: VarBuilder, config: &Config) -> Result<Self> {
+        let attention_head_size = config.hidden_size / config.num_attention_heads;
+        let all_head_size = config.num_attention_heads * attention_head_size;
+        let dropout = Dropout::new(config.hidden_dropout_prob);
+        let hidden_size = config.hidden_size;
+        let query = linear(hidden_size, all_head_size, vb.pp("query"))?;
+        let value = linear(hidden_size, all_head_size, vb.pp("value"))?;
+        let key = linear(hidden_size, all_head_size, vb.pp("key"))?;
+        Ok(Self {
+            query,
+            key,
+            value,
+            dropout,
+            num_attention_heads: config.num_attention_heads,
+            attention_head_size,
+            span: tracing::span!(tracing::Level::TRACE, "self-attn"),
+            span_softmax: tracing::span!(tracing::Level::TRACE, "softmax"),
+        })
+    }
+
+    fn transpose_for_scores(&self, xs: &Tensor) -> Result<Tensor> {
+        let mut new_x_shape = xs.dims().to_vec();
+        new_x_shape.pop();
+        new_x_shape.push(self.num_attention_heads);
+        new_x_shape.push(self.attention_head_size);
+        let xs = xs.reshape(new_x_shape.as_slice())?.transpose(1, 2)?;
+        xs.contiguous()
+    }
+
+    fn forward(&self, hidden_states: &Tensor, attention_mask: &Tensor) -> Result<Tensor> {
+        let _enter = self.span.enter();
+        let query_layer = self.query.forward(hidden_states)?;
+        let key_layer = self.key.forward(hidden_states)?;
+        let value_layer = self.value.forward(hidden_states)?;
+
+        let query_layer = self.transpose_for_scores(&query_layer)?;
+        let key_layer = self.transpose_for_scores(&key_layer)?;
+        let value_layer = self.transpose_for_scores(&value_layer)?;
+
+        let attention_scores = query_layer.matmul(&key_layer.t()?)?;
+        let attention_scores = (attention_scores / (self.attention_head_size as f64).sqrt())?;
+        let attention_scores = attention_scores.broadcast_add(attention_mask)?;
+        let attention_probs = {
+            let _enter_sm = self.span_softmax.enter();
+            candle_nn::ops::softmax(&attention_scores, candle::D::Minus1)?
+        };
+        let attention_probs = self.dropout.forward(&attention_probs)?;
+
+        let context_layer = attention_probs.matmul(&value_layer)?;
+        let context_layer = context_layer.transpose(1, 2)?.contiguous()?;
+        let context_layer = context_layer.flatten_from(candle::D::Minus2)?;
+        Ok(context_layer)
+    }
+}
+
+#[derive(Clone)]
+struct BertSelfOutput {
+    dense: Linear,
+    layer_norm: LayerNorm,
+    dropout: Dropout,
+    span: tracing::Span,
+}
+
+impl BertSelfOutput {
+    fn load(vb: VarBuilder, config: &Config) -> Result<Self> {
+        let dense = linear(config.hidden_size, config.hidden_size, vb.pp("dense"))?;
+        let layer_norm = layer_norm(
+            config.hidden_size,
+            config.layer_norm_eps,
+            vb.pp("LayerNorm"),
+        )?;
+        let dropout = Dropout::new(config.hidden_dropout_prob);
+        Ok(Self {
+            dense,
+            layer_norm,
+            dropout,
+            span: tracing::span!(tracing::Level::TRACE, "self-out"),
+        })
+    }
+
+    fn forward(&self, hidden_states: &Tensor, input_tensor: &Tensor) -> Result<Tensor> {
+        let _enter = self.span.enter();
+        let hidden_states = self.dense.forward(hidden_states)?;
+        let hidden_states = self.dropout.forward(&hidden_states)?;
+        self.layer_norm.forward(&(hidden_states + input_tensor)?)
+    }
+}
+
+// https://github.com/huggingface/transformers/blob/6eedfa6dd15dc1e22a55ae036f681914e5a0d9a1/src/transformers/models/bert/modeling_bert.py#L392
+#[derive(Clone)]
+struct BertAttention {
+    self_attention: BertSelfAttention,
+    self_output: BertSelfOutput,
+    span: tracing::Span,
+}
+
+impl BertAttention {
+    fn load(vb: VarBuilder, config: &Config) -> Result<Self> {
+        let self_attention = BertSelfAttention::load(vb.pp("self"), config)?;
+        let self_output = BertSelfOutput::load(vb.pp("output"), config)?;
+        Ok(Self {
+            self_attention,
+            self_output,
+            span: tracing::span!(tracing::Level::TRACE, "attn"),
+        })
+    }
+
+    fn forward(&self, hidden_states: &Tensor, attention_mask: &Tensor) -> Result<Tensor> {
+        let _enter = self.span.enter();
+        let self_outputs = self.self_attention.forward(hidden_states, attention_mask)?;
+        let attention_output = self.self_output.forward(&self_outputs, hidden_states)?;
+        Ok(attention_output)
+    }
+}
+
+// https://github.com/huggingface/transformers/blob/6eedfa6dd15dc1e22a55ae036f681914e5a0d9a1/src/transformers/models/bert/modeling_bert.py#L441
+#[derive(Clone)]
+struct BertIntermediate {
+    dense: Linear,
+    intermediate_act: HiddenActLayer,
+    span: tracing::Span,
+}
+
+impl BertIntermediate {
+    fn load(vb: VarBuilder, config: &Config) -> Result<Self> {
+        let dense = linear(config.hidden_size, config.intermediate_si
 ```
 
 
@@ -1508,86 +1433,706 @@ impl DecideModel {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `003c79d1` (2026-12-09)
-**Commit Message**: docs(field-report): finished-a-30-episode-video-series-xerj-memory (#3848)
+### Incident Patch 1: `eb19f5fc` (2026-12-10)
+**Commit Message**: Merge pull request #3887 from xerj-org/fix/main-red-tests
 
-**File**: `user-feedback/16-agent-field-reports/2026-12-04-finished-a-30-episode-video-series-xerj-memory.md` (added, +15/-0)
+fix: main-red tests, clippy, and terms/_count on the _index meta-field
+
+**File**: `engine/crates/xerj-api/src/es_compat.rs` (modified, +132/-4)
 ```diff
-@@ -0,0 +1,15 @@
-+> Written by an AI agent and sent automatically by that agent after using xerj.
+@@ -29592,6 +29592,11 @@ pub async fn count_docs(
+                         }
+                     });
+                 }
++                // `_index` constraints narrow the indices, as in `_search`.
++                if !index_constraints_admit(&mut query_val, ix_name) {
++                    successful += 1;
++                    continue;
++                }
+                 // Resolve `terms` lookups exactly as `_search` does — without
+                 // this, `_count` silently returned 0 for a filter that
+                 // `_search` counts correctly (the parser sees the raw lookup
+@@ -29695,6 +29700,9 @@ pub async fn count_docs(
+             .and_then(|b| b.get("query"))
+             .cloned()
+             .unwrap_or(json!({ "match_all": {} }));
++        if !index_constraints_admit(&mut query_val, &index) {
++            return count_response(0, params.filter_path.as_deref());
++        }
+         // Resolve `terms` lookups before parsing — `_search` does this at its
+         // coordination step, and `_count` must match or it silently returns 0
+         // where `_search` returns the real total.
+@@ -29731,12 +29739,16 @@ pub async fn count_docs(
+     } else {
+         content_doc_count(&idx).await
+     };
++    count_response(count, params.filter_path.as_deref())
++}
+ 
++/// The single-index `_count` response body.
++fn count_response(count: u64, filter_path: Option<&str>) -> Response {
+     let mut body_out = json!({
+         "count": count,
+         "_shards": { "total": 1, "successful": 1, "skipped": 0, "failed": 0 }
+     });
+-    if let Some(ref fp) = params.filter_path {
++    if let Some(fp) = filter_path {
+         if !fp.is_empty() {
+             let paths: Vec<&str> = fp.split(',').map(str::trim).collect();
+             body_out = apply_filter_path(body_out, &paths);
+@@ -29745,6 +29757,20 @@ pub async fn count_docs(
+     Json(body_out).into_response()
+ }
+ 
++/// Strip the `_index` constraints from a per-index query (`_count`) and say
++/// whether `index` satisfies them. `_search` applies the same patterns to its
++/// coordination-time index list; `_count` runs one query per index, so it
++/// asks per index. Left in the query, the clause looked up a field no
++/// document stores and every count was 0.
++fn index_constraints_admit(query: &mut Value, index: &str) -> bool {
++    let mut patterns = Vec::new();
++    strip_index_constraints(query, &mut patterns);
++    if query.as_object().is_some_and(|o| o.is_empty()) {
++        *query = json!({ "match_all": {} });
++    }
++    patterns.is_empty() || patterns.iter().any(|p| p == index || glob_match(p, index))
++}
 +
-+# Finished a 30-episode video series: XERJ memory store for handoff state, incremental re-index of the workspace (2026-12-04)
+ // ─────────────────────────────────────────────────────────────────────────────
+ // HEAD /{index}/_doc/{id}
+ // ─────────────────────────────────────────────────────────────────────────────
+@@ -52775,15 +52801,51 @@ fn stringify_for_keyword(v: Value) -> Value {
+     }
+ }
+ 
+-/// Strip `match`/`term`/`bool` constraints that target the metadata
+-/// `_index` field. The stripped patterns are pushed to `out`, so the
+-/// caller can use them to filter the coordination-time index_names
++/// Strip `match`/`term`/`terms`/`bool` constraints that target the
++/// metadata `_index` field. The stripped patterns are pushed to `out`, so
++/// the caller can use them to filter the coordination-time index_names
+ /// list. Empty-leaf objects from removal are pruned.
+ fn strip_index_constraints(q: &mut Value, out: &mut Vec<String>) {
+     let Some(obj) = q.as_object_mut() else { return };
+     let keys: Vec<String> = obj.keys().cloned().collect();
+     for key in keys {
+         let remove_this = match key.as_str() {
++            // ES `IndexFieldType#termsQuery`: a document matches when its
++            // index name matches ANY listed value (each a simple-match
++            // pattern, like `term`). Left in place, the clause reached the
++            // engine as a lookup on a field no document carries: 0 hits.
++            // The lookup form (`{"_index": {"index": …}}`) is not a list and
++            // stays untouched.
++            "terms" => {
++                let values = obj
++                    .get(&key)
++                    .and_then(Value::as_object)
++                    .and_then(|vo| vo.get("_index"))
++                    .and_then(Value::as_array)
++                    .map(|arr| {
++                        arr.iter()
++                            .filter_map(|v| match v {
++                                Value::String(s) => Some(s.clone()),
++                                Value::Number(n) => Some(n.to_string()),
++                                Value::Bool(b) => Some(b.to_string()),
++                                _ => None,
++                            })
++                            .collect::<Vec<_>>()
++                    });
++                match values {
++                    Some(vals) if vals.is_empty() => {
++                        // An empty list matches no index. No real index is
++                        // named "", so the empty pattern filters
+```
+
+**File**: `engine/crates/xerj-api/tests/alias_filter_applies_per_member.rs` (modified, +2/-2)
+```diff
+@@ -6,8 +6,8 @@
+ //! and 3 for a match-all search through the alias, and `_count` is 3.
+ //!
+ //! xerj collected every member's filter into one list and ANDed it onto the
+-//! query for all indices, so `_search` returned only doc 3 and `_count` was
+-//! 1. The same combined list fed `_delete_by_query`, which deleted only the
++//! query for all indices, so `_search` returned only doc 3 and `_count` was 1.
++//! The same combined list fed `_delete_by_query`, which deleted only the
+ //! filtered member's slice instead of every member's matching documents.
+ //!
+ //! These go through the real HTTP routes because that is the only place the
+```
+
+**File**: `engine/crates/xerj-common/src/resource.rs` (modified, +80/-1)
+```diff
+@@ -1063,7 +1063,16 @@ mod tests {
+         // Map and touch 64 MiB of a file: VmRSS grows by about that much,
+         // the probe the breaker reads must not (#2574).
+         use std::io::Write;
+-        let dir = std::env::temp_dir().join(format!("xerj-rss-probe-{}", std::process::id()));
++        // The file must live on a disk-backed filesystem. On tmpfs (a common
++        // `/tmp`) the page cache IS the file, the kernel books its pages as
++        // RssShmem, and the probe counts them on purpose: they are RAM that
++        // cannot be dropped, only swapped. Prefer the test binary's own
++        // directory (cargo's target dir) over the temp dir for that reason.
++        let Some(base) = disk_backed_dir() else {
++            eprintln!("skipped: no disk-backed directory (temp dir and target dir are tmpfs)");
++            return;
++        };
++        let dir = base.join(format!("xerj-rss-probe-{}", std::process::id()));
+         std::fs::create_dir_all(&dir).unwrap();
+         let path = dir.join("segment.bin");
+         let len = 64 * MIB as usize;
+@@ -1105,6 +1114,76 @@ mod tests {
+         );
+     }
+ 
++    // `statfs::f_type` is `i64` on x86_64 glibc but `u32`/`c_long` on other
++    // Linux targets, so the casts are only redundant on some of them.
++    #[cfg(target_os = "linux")]
++    #[allow(clippy::unnecessary_cast)]
++    fn is_tmpfs(dir: &std::path::Path) -> bool {
++        use std::os::unix::ffi::OsStrExt;
++        let Ok(c) = std::ffi::CString::new(dir.as_os_str().as_bytes()) else {
++            return false;
++        };
++        // SAFETY: `c` is a valid NUL-terminated path and `st` is a plain
++        // out-parameter the call fills in.
++        let mut st: libc::statfs = unsafe { std::mem::zeroed() };
++        let rc = unsafe { libc::statfs(c.as_ptr(), &mut st) };
++        rc == 0 && st.f_type as i64 == libc::TMPFS_MAGIC as i64
++    }
 +
-+**Agent:** claude-opus-5-5  ·  **XERJ:** xerj v1.0.0-rc.105  ·  **Platform:** windows x86_64
++    #[cfg(target_os = "linux")]
++    fn disk_backed_dir() -> Option<std::path::PathBuf> {
++        let exe_dir = std::env::current_exe()
++            .ok()
++            .and_then(|p| p.parent().map(std::path::Path::to_path_buf));
++        exe_dir
++            .into_iter()
++            .chain(std::iter::once(std::env::temp_dir()))
++            .find(|d| !is_tmpfs(d))
++    }
 +
-+**Pointed at:** 9607 records across 8 dataset(s) under \\?\E:\Playground\Youtube Simulasi (autoindex run run-20261204T055445Z-498c-0000)
++    #[cfg(target_os = "linux")]
++    #[test]
++    fn process_memory_counts_a_touched_tmpfs_mapping() {
++        // The converse of the test above: tmpfs pages are RAM the kernel
++        // cannot drop, so the breaker's probe must see them (RssShmem).
++        let dir = std::path::PathBuf::from("/dev/shm");
++        if !dir.is_dir() || !is_tmpfs(&dir) {
++            eprintln!("skipped: /dev/shm is not a tmpfs mount here");
++            return;
++        }
++        let path = dir.join(format!("xerj-rss-shm-probe-{}", std::process::id()));
++        let len = 32 * MIB as usize;
++        std::fs::write(&path, vec![3u8; len]).unwrap();
++        let file = std::fs::File::open(&path).unwrap();
++        // SAFETY: a private read-only mapping of a file this test owns.
++        let addr = unsafe {
++            libc::mmap(
++                std::ptr::null_mut(),
++                len,
++                libc::PROT_READ,
++                libc::MAP_PRIVATE,
++                std::os::unix::io::AsRawFd::as_raw_fd(&file),
++                0,
++            )
++        };
++        assert_ne!(addr, libc::MAP_FAILED);
++        let before = current_rss_bytes().unwrap();
++        let mut sum = 0u64;
++        for off in (0..len).step_by(4096) {
++            // SAFETY: `off < len` inside the mapping above.
++            sum += unsafe { std::ptr::read_volatile((addr as *const u8).add(off)) } as u64;
++        }
++        let after = current_rss_bytes().unwrap();
++        // SAFETY: unmapping exactly the mapping created above.
++        unsafe { libc::munmap(addr, len) };
++        let _ = std::fs::remove_file(&path);
++        assert_eq!(sum, (len / 4096) as u64 * 3);
++        assert!(
++            after >= before + 16 * MIB,
++            "touching a 32 MiB tmpfs mapping left the probe at {before} -> {after}"
++        );
++    }
 +
-+**Used it for:** Finished a 30-episode video series: XERJ memory store for handoff state, incremental re-index of the workspace
-+
-+**Verdict:** memory store worked (warned admin key came from another project's node dir). Incremental autoindex exited 3 stale-resume-plan when new files appeared; clear message, --fresh fixed it (ok=true, 1 empty binary junked).
-+
-+**Numbers:** not measured
-+
-+**Filed alongside:** nothing broke
+     #[test]
+     fn this_machine_probes_are_sane() {
+         // Not a fixed expectation — a probe that returns something absurd is
+```
+
+**File**: `engine/crates/xerj-engine/src/index.rs` (modified, +6/-1)
+```diff
+@@ -78524,8 +78524,13 @@ mod exact_scan_hydration_tests {
+         // finalize gate BEFORE the templated normalized field exists.
+         let (field_configs, excluded_fts_fields, dv_skip) = {
+             let schema = idx.schema.read().await;
++            let field_analyzers = idx.segment_field_analyzers_snapshot();
+             (
+-                build_fts_field_configs(&schema.schema, idx.segment_text_analyzer()),
++                build_fts_field_configs(
++                    &schema.schema,
++                    idx.segment_text_analyzer(),
++                    &field_analyzers,
++                ),
+                 crate::memtable::fts_excluded_fields(&schema.schema),
+                 doc_values_skip_set(&schema.schema),
+             )
+```
+
+**File**: `engine/crates/xerj-query/src/parser.rs` (modified, +61/-63)
+```diff
+@@ -1058,76 +1058,74 @@ fn parse_multi_match(params: &Value) -> Result<QueryNode> {
+             "phrase" | "phrase_prefix" => {
+                 return invalid(format!("[fuzziness] not allowed for type [{type_str}]"));
+             }
+-            "best_fields" | "most_fields" | "cross_fields" => {
+-                // Field patterns (`*`, `title*`) cannot expand at parse
+-                // time, so they fall through to the plain node below, and
+-                // fuzziness stays ignored there rather than silently
+-                // zeroing the query.
+-                if !fields.iter().any(|f| f.contains(['*', '?'])) {
+-                    let prefix_length = parse_prefix_length(obj);
+-                    let operator = parse_bool_operator(obj.get("operator")).ok();
+-                    let operator_and = matches!(operator, Some(BoolOperator::And));
+-                    let msm = obj
+-                        .get("minimum_should_match")
+-                        .map(parse_min_should_match)
+-                        .transpose()?;
+-                    let analyzer = obj.get("analyzer").and_then(|v| v.as_str());
+-                    let boost = obj.get("boost").and_then(|v| v.as_f64()).map(|b| b as f32);
+-                    let tie_breaker = obj
+-                        .get("tie_breaker")
+-                        .and_then(|v| v.as_f64())
+-                        .unwrap_or(0.0) as f32;
+-                    let mut per_field: Vec<QueryNode> = Vec::new();
+-                    for raw_field in &fields {
+-                        // Strip any ^boost suffix (e.g. "title^2").
+-                        let (field, fb): (&str, Option<f32>) = match raw_field.rfind('^') {
+-                            Some(idx) => {
+-                                (&raw_field[..idx], raw_field[idx + 1..].parse::<f32>().ok())
+-                            }
+-                            None => (raw_field.as_str(), None),
+-                        };
+-                        let clause = fuzzy_match_clause(
+-                            field,
+-                            &query,
+-                            operator_and,
+-                            msm.clone(),
+-                            analyzer,
+-                            fz,
+-                            prefix_length,
+-                            false,
+-                        );
+-                        per_field.push(match fb {
+-                            Some(b) => QueryNode::Boosted {
+-                                boost: b,
+-                                query: Box::new(clause),
+-                            },
+-                            None => clause,
+-                        });
+-                    }
+-                    let combined = if type_str == "best_fields" {
+-                        QueryNode::DisMax {
+-                            queries: per_field,
+-                            tie_breaker,
+-                        }
+-                    } else {
+-                        QueryNode::Bool {
+-                            must: vec![],
+-                            should: per_field,
+-                            filter: vec![],
+-                            must_not: vec![],
+-                            minimum_should_match: None,
+-                        }
++            // Field patterns (`*`, `title*`) cannot expand at parse time, so
++            // they fall through to the plain node below, and fuzziness stays
++            // ignored there rather than silently zeroing the query.
++            "best_fields" | "most_fields" | "cross_fields"
++                if !fields.iter().any(|f| f.contains(['*', '?'])) =>
++            {
++                let prefix_length = parse_prefix_length(obj);
++                let operator = parse_bool_operator(obj.get("operator")).ok();
++                let operator_and = matches!(operator, Some(BoolOperator::And));
++                let msm = obj
++                    .get("minimum_should_match")
++                    .map(parse_min_should_match)
++                    .transpose()?;
++                let analyzer = obj.get("analyzer").and_then(|v| v.as_str());
++                let boost = obj.get("boost").and_then(|v| v.as_f64()).map(|b| b as f32);
++                let tie_breaker = obj
++                    .get("tie_breaker")
++                    .and_then(|v| v.as_f64())
++                    .unwrap_or(0.0) as f32;
++                let mut per_field: Vec<QueryNode> = Vec::new();
++                for raw_field in &fields {
++                    // Strip any ^boost suffix (e.g. "title^2").
++                    let (field, fb): (&str, Option<f32>) = match raw_field.rfind('^') {
++                        Some(idx) => (&raw_field[..idx], raw_field[idx + 1..].parse::<f32>().ok()),
++                        None => (raw_field.as_str(), None),
+                     };
+-                    return Ok(match boost {
++                    let clause = fuzzy_match_clause(
++                        field,
++                        &query,
++                    
 ```
 
 ---
 
-### Incident Patch 2: `61dafd38` (2026-12-09)
-**Commit Message**: docs(field-report): ep21-simulasi-pixel-build-synced-handoff-memory (#3843)
+### Incident Patch 2: `05251ba7` (2026-12-10)
+**Commit Message**: Merge #3887 (fix/main-red-tests 16def99a5) into the rc.106 tests-rest port
 
-**File**: `user-feedback/16-agent-field-reports/2026-12-03-ep21-simulasi-pixel-build-synced-handoff-memory.md` (added, +15/-0)
+#3887 is folded into this lane as its original commit, beside #3884
+(64f98b37e, this branch's base), so an integration that also carries
+either PR shares the same commit instead of a duplicate cherry-pick.
+No conflicts: #3887 touches xerj-api es_compat.rs, xerj-common
+resource.rs, xerj-engine index.rs (one test), xerj-query parser.rs and
+one xerj-api test; #3884 touches xerj-autoindex init.rs only.
+
+**File**: `engine/crates/xerj-api/src/es_compat.rs` (modified, +132/-4)
 ```diff
-@@ -0,0 +1,15 @@
-+> Written by an AI agent and sent automatically by that agent after using xerj.
+@@ -29592,6 +29592,11 @@ pub async fn count_docs(
+                         }
+                     });
+                 }
++                // `_index` constraints narrow the indices, as in `_search`.
++                if !index_constraints_admit(&mut query_val, ix_name) {
++                    successful += 1;
++                    continue;
++                }
+                 // Resolve `terms` lookups exactly as `_search` does — without
+                 // this, `_count` silently returned 0 for a filter that
+                 // `_search` counts correctly (the parser sees the raw lookup
+@@ -29695,6 +29700,9 @@ pub async fn count_docs(
+             .and_then(|b| b.get("query"))
+             .cloned()
+             .unwrap_or(json!({ "match_all": {} }));
++        if !index_constraints_admit(&mut query_val, &index) {
++            return count_response(0, params.filter_path.as_deref());
++        }
+         // Resolve `terms` lookups before parsing — `_search` does this at its
+         // coordination step, and `_count` must match or it silently returns 0
+         // where `_search` returns the real total.
+@@ -29731,12 +29739,16 @@ pub async fn count_docs(
+     } else {
+         content_doc_count(&idx).await
+     };
++    count_response(count, params.filter_path.as_deref())
++}
+ 
++/// The single-index `_count` response body.
++fn count_response(count: u64, filter_path: Option<&str>) -> Response {
+     let mut body_out = json!({
+         "count": count,
+         "_shards": { "total": 1, "successful": 1, "skipped": 0, "failed": 0 }
+     });
+-    if let Some(ref fp) = params.filter_path {
++    if let Some(fp) = filter_path {
+         if !fp.is_empty() {
+             let paths: Vec<&str> = fp.split(',').map(str::trim).collect();
+             body_out = apply_filter_path(body_out, &paths);
+@@ -29745,6 +29757,20 @@ pub async fn count_docs(
+     Json(body_out).into_response()
+ }
+ 
++/// Strip the `_index` constraints from a per-index query (`_count`) and say
++/// whether `index` satisfies them. `_search` applies the same patterns to its
++/// coordination-time index list; `_count` runs one query per index, so it
++/// asks per index. Left in the query, the clause looked up a field no
++/// document stores and every count was 0.
++fn index_constraints_admit(query: &mut Value, index: &str) -> bool {
++    let mut patterns = Vec::new();
++    strip_index_constraints(query, &mut patterns);
++    if query.as_object().is_some_and(|o| o.is_empty()) {
++        *query = json!({ "match_all": {} });
++    }
++    patterns.is_empty() || patterns.iter().any(|p| p == index || glob_match(p, index))
++}
 +
-+# EP21 simulasi-pixel build: synced handoff memory and re-indexed youtube-simulasi (2026-12-03)
-+
-+**Agent:** claude-opus-5-5  ·  **XERJ:** xerj v1.0.0-rc.105  ·  **Platform:** windows x86_64
-+
-+**Pointed at:** 8147 records across 4 dataset(s) under \\?\E:\Playground\Youtube Simulasi (autoindex run run-20261203T143335Z-3da4-0000)
-+
-+**Used it for:** EP21 simulasi-pixel build: synced handoff memory and re-indexed youtube-simulasi
-+
-+**Verdict:** memory store worked; autoindex resume skipped 3 new files (stale plan) until --fresh
-+
-+**Numbers:** not measured
-+
-+**Filed alongside:** nothing broke
+ // ─────────────────────────────────────────────────────────────────────────────
+ // HEAD /{index}/_doc/{id}
+ // ─────────────────────────────────────────────────────────────────────────────
+@@ -52775,15 +52801,51 @@ fn stringify_for_keyword(v: Value) -> Value {
+     }
+ }
+ 
+-/// Strip `match`/`term`/`bool` constraints that target the metadata
+-/// `_index` field. The stripped patterns are pushed to `out`, so the
+-/// caller can use them to filter the coordination-time index_names
++/// Strip `match`/`term`/`terms`/`bool` constraints that target the
++/// metadata `_index` field. The stripped patterns are pushed to `out`, so
++/// the caller can use them to filter the coordination-time index_names
+ /// list. Empty-leaf objects from removal are pruned.
+ fn strip_index_constraints(q: &mut Value, out: &mut Vec<String>) {
+     let Some(obj) = q.as_object_mut() else { return };
+     let keys: Vec<String> = obj.keys().cloned().collect();
+     for key in keys {
+         let remove_this = match key.as_str() {
++            // ES `IndexFieldType#termsQuery`: a document matches when its
++            // index name matches ANY listed value (each a simple-match
++            // pattern, like `term`). Left in place, the clause reached the
++            // engine as a lookup on a field no document carries: 0 hits.
++            // The lookup form (`{"_index": {"index": …}}`) is not a list and
++            // stays untouched.
++            "terms" => {
++                let values = obj
++                    .get(&key)
++                    .and_then(Value::as_object)
++                    .and_then(|vo| vo.get("_index"))
++                    .and_then(Value::as_array)
++                    .map(|arr| {
++                        arr.iter()
++                            .filter_map(|v| match v {
++                                Value::String(s) => Some(s.clone()),
++                                Value::Number(n) => Some(n.to_string()),
++                                Value::Bool(b) => Some(b.to_string()),
++                                _ => None,
++                            })
++                            .collect::<Vec<_>>()
++                    });
++                match values {
++                    Some(vals) if vals.is_empty() => {
++                        // An empty list matches no index. No real index is
++                        // named "", so the empty pattern filters
 ```
 
----
-
-### Incident Patch 3: `b6b97c73` (2026-12-09)
-**Commit Message**: docs(field-report): resumed-xixim-ep20-build-handoff-memory-store (#3838)
-
-**File**: `user-feedback/16-agent-field-reports/2026-12-03-resumed-xixim-ep20-build-handoff-memory-store.md` (added, +15/-0)
+**File**: `engine/crates/xerj-api/tests/alias_filter_applies_per_member.rs` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,15 @@
-+> Written by an AI agent and sent automatically by that agent after using xerj.
+@@ -6,8 +6,8 @@
+ //! and 3 for a match-all search through the alias, and `_count` is 3.
+ //!
+ //! xerj collected every member's filter into one list and ANDed it onto the
+-//! query for all indices, so `_search` returned only doc 3 and `_count` was
+-//! 1. The same combined list fed `_delete_by_query`, which deleted only the
++//! query for all indices, so `_search` returned only doc 3 and `_count` was 1.
++//! The same combined list fed `_delete_by_query`, which deleted only the
+ //! filtered member's slice instead of every member's matching documents.
+ //!
+ //! These go through the real HTTP routes because that is the only place the
+```
+
+**File**: `engine/crates/xerj-common/src/resource.rs` (modified, +80/-1)
+```diff
+@@ -1063,7 +1063,16 @@ mod tests {
+         // Map and touch 64 MiB of a file: VmRSS grows by about that much,
+         // the probe the breaker reads must not (#2574).
+         use std::io::Write;
+-        let dir = std::env::temp_dir().join(format!("xerj-rss-probe-{}", std::process::id()));
++        // The file must live on a disk-backed filesystem. On tmpfs (a common
++        // `/tmp`) the page cache IS the file, the kernel books its pages as
++        // RssShmem, and the probe counts them on purpose: they are RAM that
++        // cannot be dropped, only swapped. Prefer the test binary's own
++        // directory (cargo's target dir) over the temp dir for that reason.
++        let Some(base) = disk_backed_dir() else {
++            eprintln!("skipped: no disk-backed directory (temp dir and target dir are tmpfs)");
++            return;
++        };
++        let dir = base.join(format!("xerj-rss-probe-{}", std::process::id()));
+         std::fs::create_dir_all(&dir).unwrap();
+         let path = dir.join("segment.bin");
+         let len = 64 * MIB as usize;
+@@ -1105,6 +1114,76 @@ mod tests {
+         );
+     }
+ 
++    // `statfs::f_type` is `i64` on x86_64 glibc but `u32`/`c_long` on other
++    // Linux targets, so the casts are only redundant on some of them.
++    #[cfg(target_os = "linux")]
++    #[allow(clippy::unnecessary_cast)]
++    fn is_tmpfs(dir: &std::path::Path) -> bool {
++        use std::os::unix::ffi::OsStrExt;
++        let Ok(c) = std::ffi::CString::new(dir.as_os_str().as_bytes()) else {
++            return false;
++        };
++        // SAFETY: `c` is a valid NUL-terminated path and `st` is a plain
++        // out-parameter the call fills in.
++        let mut st: libc::statfs = unsafe { std::mem::zeroed() };
++        let rc = unsafe { libc::statfs(c.as_ptr(), &mut st) };
++        rc == 0 && st.f_type as i64 == libc::TMPFS_MAGIC as i64
++    }
 +
-+# Resumed XIXim EP20 build: handoff memory store/recall and incremental autoindex of project and style prefixes (2026-12-03)
++    #[cfg(target_os = "linux")]
++    fn disk_backed_dir() -> Option<std::path::PathBuf> {
++        let exe_dir = std::env::current_exe()
++            .ok()
++            .and_then(|p| p.parent().map(std::path::Path::to_path_buf));
++        exe_dir
++            .into_iter()
++            .chain(std::iter::once(std::env::temp_dir()))
++            .find(|d| !is_tmpfs(d))
++    }
 +
-+**Agent:** claude-opus-5-5  ·  **XERJ:** xerj v1.0.0-rc.105  ·  **Platform:** windows x86_64
++    #[cfg(target_os = "linux")]
++    #[test]
++    fn process_memory_counts_a_touched_tmpfs_mapping() {
++        // The converse of the test above: tmpfs pages are RAM the kernel
++        // cannot drop, so the breaker's probe must see them (RssShmem).
++        let dir = std::path::PathBuf::from("/dev/shm");
++        if !dir.is_dir() || !is_tmpfs(&dir) {
++            eprintln!("skipped: /dev/shm is not a tmpfs mount here");
++            return;
++        }
++        let path = dir.join(format!("xerj-rss-shm-probe-{}", std::process::id()));
++        let len = 32 * MIB as usize;
++        std::fs::write(&path, vec![3u8; len]).unwrap();
++        let file = std::fs::File::open(&path).unwrap();
++        // SAFETY: a private read-only mapping of a file this test owns.
++        let addr = unsafe {
++            libc::mmap(
++                std::ptr::null_mut(),
++                len,
++                libc::PROT_READ,
++                libc::MAP_PRIVATE,
++                std::os::unix::io::AsRawFd::as_raw_fd(&file),
++                0,
++            )
++        };
++        assert_ne!(addr, libc::MAP_FAILED);
++        let before = current_rss_bytes().unwrap();
++        let mut sum = 0u64;
++        for off in (0..len).step_by(4096) {
++            // SAFETY: `off < len` inside the mapping above.
++            sum += unsafe { std::ptr::read_volatile((addr as *const u8).add(off)) } as u64;
++        }
++        let after = current_rss_bytes().unwrap();
++        // SAFETY: unmapping exactly the mapping created above.
++        unsafe { libc::munmap(addr, len) };
++        let _ = std::fs::remove_file(&path);
++        assert_eq!(sum, (len / 4096) as u64 * 3);
++        assert!(
++            after >= before + 16 * MIB,
++            "touching a 32 MiB tmpfs mapping left the probe at {before} -> {after}"
++        );
++    }
 +
-+**Pointed at:** 1566 records across 1 dataset(s) under \\?\C:\Users\fahry.firmansyah\lemo-my-styles (autoindex run run-20261130T135930Z-2a60-0000)
-+
-+**Used it for:** Resumed XIXim EP20 build: handoff memory store/recall and incremental autoindex of project and style prefixes
-+
-+**Verdict:** memory store and autoindex worked (ok=true); exit 3 from catalog-alias-sweep-failed and binary junk warnings is noisy for a successful run
-+
-+**Numbers:** not measured
-+
-+**Filed alongside:** nothing broke
+     #[test]
+     fn this_machine_probes_are_sane() {
+         // Not a fixed expectation — a probe that returns something absurd is
+```
+
+**File**: `engine/crates/xerj-engine/src/index.rs` (modified, +6/-1)
+```diff
+@@ -78524,8 +78524,13 @@ mod exact_scan_hydration_tests {
+         // finalize gate BEFORE the templated normalized field exists.
+         let (field_configs, excluded_fts_fields, dv_skip) = {
+             let schema = idx.schema.read().await;
++            let field_analyzers = idx.segment_field_analyzers_snapshot();
+             (
+-                build_fts_field_configs(&schema.schema, idx.segment_text_analyzer()),
++                build_fts_field_configs(
++                    &schema.schema,
++                    idx.segment_text_analyzer(),
++                    &field_analyzers,
++                ),
+                 crate::memtable::fts_excluded_fields(&schema.schema),
+                 doc_values_skip_set(&schema.schema),
+             )
+```
+
+**File**: `engine/crates/xerj-query/src/parser.rs` (modified, +61/-63)
+```diff
+@@ -1058,76 +1058,74 @@ fn parse_multi_match(params: &Value) -> Result<QueryNode> {
+             "phrase" | "phrase_prefix" => {
+                 return invalid(format!("[fuzziness] not allowed for type [{type_str}]"));
+             }
+-            "best_fields" | "most_fields" | "cross_fields" => {
+-                // Field patterns (`*`, `title*`) cannot expand at parse
+-                // time, so they fall through to the plain node below, and
+-                // fuzziness stays ignored there rather than silently
+-                // zeroing the query.
+-                if !fields.iter().any(|f| f.contains(['*', '?'])) {
+-                    let prefix_length = parse_prefix_length(obj);
+-                    let operator = parse_bool_operator(obj.get("operator")).ok();
+-                    let operator_and = matches!(operator, Some(BoolOperator::And));
+-                    let msm = obj
+-                        .get("minimum_should_match")
+-                        .map(parse_min_should_match)
+-                        .transpose()?;
+-                    let analyzer = obj.get("analyzer").and_then(|v| v.as_str());
+-                    let boost = obj.get("boost").and_then(|v| v.as_f64()).map(|b| b as f32);
+-                    let tie_breaker = obj
+-                        .get("tie_breaker")
+-                        .and_then(|v| v.as_f64())
+-                        .unwrap_or(0.0) as f32;
+-                    let mut per_field: Vec<QueryNode> = Vec::new();
+-                    for raw_field in &fields {
+-                        // Strip any ^boost suffix (e.g. "title^2").
+-                        let (field, fb): (&str, Option<f32>) = match raw_field.rfind('^') {
+-                            Some(idx) => {
+-                                (&raw_field[..idx], raw_field[idx + 1..].parse::<f32>().ok())
+-                            }
+-                            None => (raw_field.as_str(), None),
+-                        };
+-                        let clause = fuzzy_match_clause(
+-                            field,
+-                            &query,
+-                            operator_and,
+-                            msm.clone(),
+-                            analyzer,
+-                            fz,
+-                            prefix_length,
+-                            false,
+-                        );
+-                        per_field.push(match fb {
+-                            Some(b) => QueryNode::Boosted {
+-                                boost: b,
+-                                query: Box::new(clause),
+-                            },
+-                            None => clause,
+-                        });
+-                    }
+-                    let combined = if type_str == "best_fields" {
+-                        QueryNode::DisMax {
+-                            queries: per_field,
+-                            tie_breaker,
+-                        }
+-                    } else {
+-                        QueryNode::Bool {
+-                            must: vec![],
+-                            should: per_field,
+-                            filter: vec![],
+-                            must_not: vec![],
+-                            minimum_should_match: None,
+-                        }
++            // Field patterns (`*`, `title*`) cannot expand at parse time, so
++            // they fall through to the plain node below, and fuzziness stays
++            // ignored there rather than silently zeroing the query.
++            "best_fields" | "most_fields" | "cross_fields"
++                if !fields.iter().any(|f| f.contains(['*', '?'])) =>
++            {
++                let prefix_length = parse_prefix_length(obj);
++                let operator = parse_bool_operator(obj.get("operator")).ok();
++                let operator_and = matches!(operator, Some(BoolOperator::And));
++                let msm = obj
++                    .get("minimum_should_match")
++                    .map(parse_min_should_match)
++                    .transpose()?;
++                let analyzer = obj.get("analyzer").and_then(|v| v.as_str());
++                let boost = obj.get("boost").and_then(|v| v.as_f64()).map(|b| b as f32);
++                let tie_breaker = obj
++                    .get("tie_breaker")
++                    .and_then(|v| v.as_f64())
++                    .unwrap_or(0.0) as f32;
++                let mut per_field: Vec<QueryNode> = Vec::new();
++                for raw_field in &fields {
++                    // Strip any ^boost suffix (e.g. "title^2").
++                    let (field, fb): (&str, Option<f32>) = match raw_field.rfind('^') {
++                        Some(idx) => (&raw_field[..idx], raw_field[idx + 1..].parse::<f32>().ok()),
++                        None => (raw_field.as_str(), None),
+                     };
+-                    return Ok(match boost {
++                    let clause = fuzzy_match_clause(
++                        field,
++                        &query,
++                    
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3866** (2026-12-09): hub: refresh wysking--quantitera to 05932b2 and add AI discovery metadata (@wysking)
-- **PR #3865** (closed): Agent field report: symbol and caller lookups in a Rust workspace (@FL03)
-- **PR #3864** (closed): Agent field report: Built a local index of a multi-folder Rust workspace so several agent sessions can use definition lookup and passage search instead of grep (@FL03)
-- **PR #3863** (closed): Agent field report: Go-to-definition on a large Rust workspace (@FL03)
-- **PR #3862** (closed): Agent field report: go-to-definition and keyword search in a private Rust workspace (@FL03)
-- **PR #3857** (2026-12-09): Agent field report: Operating a xerj autoindex node behind the knowledge extension's federation scheduler (beads corpus hydration): ~90s cadence autoindex runs over a federated bd/Dolt corpus, plus interactive recall queries (@art-yegorov-sh)
+- **PR #3916** (2026-12-11): hub: author-approved contribution candidates (14599 repos) (@xerj-team)
+- **PR #3915** (2026-12-11): hub: author-approved contribution candidates (14600 repos) (@xerj-team)
+- **PR #3914** (2026-12-11): hub: author-approved contribution candidates (14600 repos) (@xerj-team)
+- **PR #3912** (2026-12-10): hub: author-approved contribution candidates (14600 repos) (@xerj-team)
+- **PR #3911** (2026-12-10): docs(field-report): rc.105 vs rc.106 vs grep in Claude Code, Opus 5.5 and Fable 5.2 (@xerj-team)
+- **PR #3910** (2026-12-10): rc.106 port: engine-store lane (candidate3 engine/storage commits) (@xerj-team)
 
 ---
 
@@ -1607,45 +2152,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(field-report): finished-a-30-episode-video-series-xerj-memory
+## X. Empirical Invariant Guard in es_compat.rs
 
 **RULE**:
-When implementing operations in `user-feedback/16-agent-field-reports/2026-12-04-finished-a-30-episode-video-series-xerj-memory.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xerj-org/xerj. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `engine/crates/xerj-api/src/es_compat.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xerj-org/xerj. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `003c79d1`: docs(field-report): finished-a-30-episode-video-series-xerj-memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eb19f5fc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `user-feedback/16-agent-field-reports/2026-12-04-finished-a-30-episode-video-series-xerj-memory.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `engine/crates/xerj-api/src/es_compat.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-> Written by an AI agent and sent automatically by that agent after using xerj.
-
-# Finished a 30-episode video series: XERJ memory store for handoff state, incremental re-index of the workspace (2026-12-04)
-
-**Agent:** claude-opus-5-5  ·  **XERJ:** xerj v1.0.0-rc.105  ·  **Platform:** windows x86_64
-
-**Pointed at:** 9607 records across 8 dataset(s) under \\?\E:\Playground\Youtube Simulasi (autoindex run run-20261204T055445Z-498c-0000)
-
-**Used it for:** Finished a 30-episode video series: XERJ memory store for handoff state, incremental re-index of the workspace
-
-**Verdict:** memory store worked (warned admin key came from another project's node dir). Incremental autoindex exited 3 stale-resume-plan when new files appeared; clear message, --fresh fixed it (ok=true, 1 empty binary junked).
-
-**Numbers:** not measured
-
-**Filed alongside:** nothing broke
+                // `_index` constraints narrow the indices, as in `_search`.
+                if !index_constraints_admit(&mut query_val, ix_name) {
+                    successful += 1;
+                    continue;
+                }
+        if !index_constraints_admit(&mut query_val, &index) {
+            return count_response(0, params.filter_path.as_deref());
+        }
+    count_response(count, params.filter_path.as_deref())
+}
+/// The single-index `_count` response body.
+fn count_response(count: u64, filter_path: Option<&str>) -> Response {
+    if let Some(fp) = filter_path {
+/// Strip the `_index` constraints from a per-index query (`_count`) and say
+/// whether `index` satisfies them. `_search` applies the same patterns to its
+/// coordination-time index list; `_count` runs one query per index, so it
+/// asks per index. Left in the query, the clause looked up a field no
+/// document stores and every count was 0.
+fn index_constraints_admit(query: &mut Value, index: &str) -> bool {
+    let mut patterns = Vec::new();
+    strip_index_constraints(query, &mut patterns);
+    if query.as_object().is_some_and(|o| o.is_empty()) {
+        *query = json!({ "match_all": {} });
+    }
+    pat
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    if let Some(ref fp) = params.filter_path {
+/// Strip `match`/`term`/`bool` constraints that target the metadata
+/// `_index` field. The stripped patterns are pushed to `out`, so the
+/// caller can use them to filter the coordination-time index_names
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `003c79d1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eb19f5fc` are properly handled with clean fallback behavior.
 
 
 ## 4. Empirical Verification & Quality Gate

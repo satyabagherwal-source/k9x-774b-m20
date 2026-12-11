@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T05:07:55.340Z",
+  "last_updated": "2026-12-11T05:19:42.417Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1565,14 +1565,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-gemma-4-26b-a4b-it",
-      "content_hash": "311b7e2d576b24e615f626e51f7c1a6ec7c0d171eb1f411a2beb2253712b13d7",
-      "verified_at": "2026-12-06T00:14:05.112Z",
+      "content_hash": "a807f085405c32c8fdc2f6c2d35f5ce110f7d7db4af19999820f04a7ffef5e6c",
+      "verified_at": "2026-12-11T05:19:26.839Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T00:14:05.112Z"
+      "last_updated": "2026-12-11T05:19:26.839Z"
     },
     "intfloat/multilingual-e5-small": {
       "repository": "intfloat/multilingual-e5-small",
@@ -4281,14 +4281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xerj-org-xerj",
-      "content_hash": "32340245e70e4ddf60327644cea32817702382732e27368ac6957e858e34de31",
-      "verified_at": "2026-12-09T18:06:31.473Z",
+      "content_hash": "5037139ad652b2a6c81bcfe9fe7cf523da5fc24c5aebad9e2d13c3f58d58fa9e",
+      "verified_at": "2026-12-11T05:19:42.417Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T18:06:31.473Z"
+      "last_updated": "2026-12-11T05:19:42.417Z"
     },
     "markmead/hyperui": {
       "repository": "markmead/hyperui",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "23fb55300a55b620d547a0bf7db184debc205a378dc47791d0eafdf66bc49f55",
-      "verified_at": "2026-12-10T11:45:08.975Z",
+      "content_hash": "19a2ba26c930b285bde21e8abe05ac3bf1a72e446e7c5e836bbbabe5ac202265",
+      "verified_at": "2026-12-11T05:19:40.693Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T11:45:08.975Z"
+      "last_updated": "2026-12-11T05:19:40.693Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -10551,14 +10551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kong-kubernetes-ingress-controller",
-      "content_hash": "3b8f04f82495e4e4602757475754c8bd184ab885cf8aa247cc82bf05635424d3",
-      "verified_at": "2026-11-27T20:19:54.521Z",
+      "content_hash": "26552d2a90cad56b2609ec49f39581fe74b94dc7dad1807bd06c0120afbf685b",
+      "verified_at": "2026-12-11T05:19:37.038Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T20:19:54.521Z"
+      "last_updated": "2026-12-11T05:19:37.038Z"
     },
     "Comfy-Org/z_image_turbo": {
       "repository": "Comfy-Org/z_image_turbo",

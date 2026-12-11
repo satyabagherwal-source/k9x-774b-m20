@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T05:08:02.744Z",
-  "total_records": 3790,
+  "last_updated": "2026-12-11T05:19:51.933Z",
+  "total_records": 3792,
   "domains": {
     "A": {
       "total": 38,
@@ -3793,7 +3793,7 @@
       ]
     },
     "L": {
-      "total": 56,
+      "total": 58,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3850,7 +3850,9 @@
         "DOM-L-5F84C305",
         "DOM-L-8AF77D82",
         "DOM-L-3229544D",
-        "DOM-L-C403A723"
+        "DOM-L-C403A723",
+        "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-core-invar",
+        "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-learnings-"
       ]
     },
     "M": {
@@ -9533,8 +9535,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "366ca996ff4bf8ead5ac670ef5389860d148fe60cfdb6854cedfbe4e375e9902",
-      "created_at": "2026-12-10T11:45:09.532Z"
+      "content_hash": "26b6b4032fc4505e918f4c4e26b389b3b82afac93c0b8ea33df699f30235d1c7",
+      "created_at": "2026-12-11T05:19:41.453Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9551,8 +9553,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "eeba709fb7198920f7d1f6eb94d8d5d300fedaa1d117cfe011217d2b5e07e6e0",
-      "created_at": "2026-12-10T11:45:15.804Z"
+      "content_hash": "1ee2977d79facd8cda63c5bbca1736642c5df64685162a83297419956fec8532",
+      "created_at": "2026-12-11T05:19:51.933Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -17007,8 +17009,8 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-26B-A4B-it Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-26b-a4b-it-research-knowledge-intelligence-google-gemma-4-26b-.md",
       "repository": "google/gemma-4-26B-A4B-it",
-      "content_hash": "52d2ce24dc1074ef7aaa81d8c25e06aa697c4099c973d05be1267900dddde96b",
-      "created_at": "2026-12-06T00:14:05.418Z"
+      "content_hash": "aeb6187fe71a824d6b7da3b68ceec67ba21386c59449e49e85c335a9ea21386e",
+      "created_at": "2026-12-11T05:19:27.199Z"
     },
     "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-core-invariants",
@@ -17094,8 +17096,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-26b-a4b-it-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-26b-a4b-it-learnings-research-knowledge-intelligence-hf-google.md",
       "repository": "hf-google-gemma-4-26b-a4b-it-learnings",
-      "content_hash": "574ce68e6895b2de8d898de131f1a3e59a8d0af1d8829cb5940936e838694b4c",
-      "created_at": "2026-12-06T00:14:26.082Z"
+      "content_hash": "bf08fb8db015ce47cc64ee3da2a56dc1e08782326f61ed05273af9739ae8162d",
+      "created_at": "2026-12-11T05:19:47.100Z"
     },
     "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants",
@@ -30803,8 +30805,8 @@
       "title": "Quality & Verification Intelligence: xerj-org/xerj Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-xerj-org-xerj-quality-verification-intelligence-xerj-org-xerj-core-invariants.md",
       "repository": "xerj-org/xerj",
-      "content_hash": "db45ad6871e751b21b2717488db1094be171b0554bacee5be73fc9c5ef8dcce8",
-      "created_at": "2026-11-22T04:05:07.580Z"
+      "content_hash": "5774812f54f0c164cbd13e751e72cde6429ed1fa79dd7e9e93c41d57f7a68452",
+      "created_at": "2026-12-11T05:19:43.095Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-invari",
@@ -66486,6 +66488,24 @@
       "repository": "jacklandrin-onlyswitch-learnings",
       "content_hash": "906db35a625164b91f5fcf333d7a5be6ebc5c17251b8a46d4e0090fc7bdaa2b3",
       "created_at": "2026-12-11T04:29:49.070Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-core-invar": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-core-invar",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: Kong/kubernetes-ingress-controller Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kong-kubernetes-ingress-controller-deployment-operations-intelligence-kong-kuber.md",
+      "repository": "Kong/kubernetes-ingress-controller",
+      "content_hash": "07f9f93a1bf09cb1502c7c05a9923ea4d3b7df887b87cfe5d511b291eec3111a",
+      "created_at": "2026-12-11T05:19:37.790Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-learnings-": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-kong-kubernetes-ingress-controller-learnings-",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: kong-kubernetes-ingress-controller-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kong-kubernetes-ingress-controller-learnings-deployment-operations-intelligence-.md",
+      "repository": "kong-kubernetes-ingress-controller-learnings",
+      "content_hash": "04ca3534fcf288f88292e5b166b6bef0b5e1b8a53146c7a795b21bb28a32e954",
+      "created_at": "2026-12-11T05:19:48.605Z"
     }
   }
 }

@@ -17972,3 +17972,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nomic-ai-nomic-embed-text-v1-5` | `https://huggingface.co/nomic-ai/nomic-embed-text-v1.5` | `hf-nomic-a` | Multi-dimensional audit evidence | 2026-12-11T05:07:41.080Z |
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `13f6b58f` | Multi-dimensional audit evidence | 2026-12-11T05:07:44.833Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `0958676c` | Multi-dimensional audit evidence | 2026-12-11T05:07:55.331Z |
+| `learn-huggingface-google-gemma-4-26b-a4b-it` | `https://huggingface.co/google/gemma-4-26B-A4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-11T05:19:26.830Z |
+| `learn-github-kong-kubernetes-ingress-controller` | `https://github.com/Kong/kubernetes-ingress-controller` | `bf6c40ee` | Multi-dimensional audit evidence | 2026-12-11T05:19:37.028Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `2108d148` | Multi-dimensional audit evidence | 2026-12-11T05:19:40.683Z |
+| `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `e1966919` | Multi-dimensional audit evidence | 2026-12-11T05:19:42.407Z |
