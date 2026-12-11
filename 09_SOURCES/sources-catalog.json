@@ -1115,8 +1115,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
     "sourceVersion": "hf-baai-bge-reranker-v2-m3",
     "license": "Open-Source",
-    "contentHash": "de2c1ae97665a7c3884c53e9454ff9da94d0bc383f063eafc2c8baf45a8aa6fd",
-    "lastHarvestedAt": "2026-12-05T23:07:30.238Z",
+    "contentHash": "cf8bf1d42ee2ce4dc8d07c13983fa8512f5deeb87e61c92627c4cbba617157e8",
+    "lastHarvestedAt": "2026-12-11T04:05:05.248Z",
     "learningId": "learn-huggingface-baai-bge-reranker-v2-m3"
   },
   "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese": {
@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "3a0b1568",
+    "sourceVersion": "fade7ecd",
     "license": "Apache-2.0",
-    "contentHash": "d519fad269f60f97177a9c6aade7bcabd52816c122ea7828af327ea527a791d3",
-    "lastHarvestedAt": "2026-12-09T16:55:23.982Z",
+    "contentHash": "f02c625396dc6d99928a896fa55ddde85ad6d3fe9b8e68a08f996d6c1b234a15",
+    "lastHarvestedAt": "2026-12-11T04:05:24.052Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "dfc6cad6",
+    "sourceVersion": "f88649c8",
     "license": "NOASSERTION",
-    "contentHash": "dffe1dd5a032f867b8273a8c0869d2836808aedbd5a03e166757ab44c4415105",
-    "lastHarvestedAt": "2026-12-11T03:12:24.974Z",
+    "contentHash": "a026a0ff3587877d9d7ac434dd485e8670130cb0552aaf6ff69f0b6be636b611",
+    "lastHarvestedAt": "2026-12-11T04:05:24.717Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2823,10 +2823,10 @@
     "repository": "watchexec/watchexec",
     "platform": "github",
     "sourceUrl": "https://github.com/watchexec/watchexec",
-    "sourceVersion": "cbf9b247",
+    "sourceVersion": "5ced9993",
     "license": "Apache-2.0",
-    "contentHash": "9fd4985b022b5f3fb0e72dadf448523aac6f438b89bb1fd401e072d024d96e10",
-    "lastHarvestedAt": "2026-12-09T07:45:57.575Z",
+    "contentHash": "659f97fa18036693eac9527bd462e427388a80f9e34a072dff68cfa1e16462e8",
+    "lastHarvestedAt": "2026-12-11T04:05:08.793Z",
     "learningId": "learn-github-watchexec-watchexec"
   },
   "streetwriters-notesnook": {
@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "4e48f051",
+    "sourceVersion": "72aa6170",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "393a30fbb3244657e1f78a0ace2d1e06b763caf965db0c477d206f30cf24a594",
-    "lastHarvestedAt": "2026-12-10T10:08:04.261Z",
+    "contentHash": "6a7006e9207df23923ca0f66124c9957099236fd09ad37a3ebb4031de61efbc4",
+    "lastHarvestedAt": "2026-12-11T04:05:21.323Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {
@@ -6703,10 +6703,10 @@
     "repository": "kubernetes-sigs/aws-load-balancer-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-    "sourceVersion": "c589078a",
+    "sourceVersion": "bce02b87",
     "license": "Apache-2.0",
-    "contentHash": "b9d891eee1908fd082d439c799e9ab88cc636a046b3372b2b5efb8fc590fe6ea",
-    "lastHarvestedAt": "2026-12-05T17:21:39.103Z",
+    "contentHash": "e0fa904d67347dce5b48f2541b31815835006b174eebafa29ebf8e518d657031",
+    "lastHarvestedAt": "2026-12-11T04:05:22.522Z",
     "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller"
   },
   "qdrant-qdrant": {
@@ -8043,10 +8043,10 @@
     "repository": "TableProApp/TablePro",
     "platform": "github",
     "sourceUrl": "https://github.com/TableProApp/TablePro",
-    "sourceVersion": "fe908eb4",
+    "sourceVersion": "abbffbd6",
     "license": "AGPL-3.0",
-    "contentHash": "50d0391122bb64f244e7d538d26c429ef4eb3f79dca115b55db4a2d9789f10c2",
-    "lastHarvestedAt": "2026-12-07T18:23:56.201Z",
+    "contentHash": "fc1390ce45413e59c5ef8721ae6cca2eedb2b32c54728c56392038cc6f82c214",
+    "lastHarvestedAt": "2026-12-11T04:05:17.977Z",
     "learningId": "learn-github-tableproapp-tablepro"
   },
   "twostraws-controlroom": {

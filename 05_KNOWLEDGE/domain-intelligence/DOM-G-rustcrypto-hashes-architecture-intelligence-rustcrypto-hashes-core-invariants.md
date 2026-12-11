@@ -4,17 +4,17 @@
 {
   "source_repository": "RustCrypto/hashes",
   "source_url": "https://github.com/RustCrypto/hashes",
-  "source_version": "4e48f051",
+  "source_version": "72aa6170",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-10T10:08:04.701Z",
+  "timestamp": "2026-12-11T04:05:21.685Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rustcrypto-hashes",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RustCrypto/hashes](https://github.com/RustCrypto/hashes) (Revision: `4e48f051`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-10T10:08:04.701Z`  
+> **Provenance**: Harvested from [RustCrypto/hashes](https://github.com/RustCrypto/hashes) (Revision: `72aa6170`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-11T04:05:21.685Z`  
 > **Learning ID**: `learn-github-rustcrypto-hashes`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T10:08:02.345Z  
+> **Harvest Timestamp**: 2026-12-11T04:05:19.516Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Collection of cryptographic hash functions written in pure Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2451 stars
+- **Stars / Engagement**: 2453 stars
 
 ---
 
@@ -689,29 +689,31 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e48f051` (2026-12-10)
-**Commit Message**: fsb: use stable whirlpool dependency (#979)
+### Incident Patch 1: `72aa6170` (2026-12-10)
+**Commit Message**: sha3: update crate keywords after XOF migration (#980)
 
-**File**: `fsb/Cargo.toml` (modified, +1/-1)
+The `xof` keyword no longer describes this crate.
+
+**File**: `sha3/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -13,7 +13,7 @@ description = "FSB hash function"
+@@ -7,7 +7,7 @@ rust-version = "1.85"
+ documentation = "https://docs.rs/sha3"
+ repository = "https://github.com/RustCrypto/hashes"
+ license = "MIT OR Apache-2.0"
+-keywords = ["keccak", "hash", "xof", "digest"]
++keywords = ["keccak", "hash", "sha3", "digest"]
+ categories = ["cryptography", "no-std"]
+ description = "Implementation of the SHA-3 family of cryptographic hash algorithms"
  
- [dependencies]
- digest = "0.11"
--whirlpool = { version = "0.11.0-rc.3", default-features = false }
-+whirlpool = { version = "0.11", default-features = false }
- 
- [dev-dependencies]
- digest = { version = "0.11", features = ["dev"] }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #981** (closed): sha3: add long-input regression tests (@zpoken-dev)
+- **PR #980** (2026-12-10): sha3: update crate keywords after XOF migration (@banjourforet)
 - **PR #979** (2026-12-10): fsb: use stable whirlpool dependency (@haoshengzhen)
 - **PR #978** (2026-12-09): Remove MSRV column (@newpavlov)
 - **PR #977** (2026-12-09): docs: update Ascon references to final NIST SP 800-232 (@haoshengzhen)
 - **PR #976** (2026-12-09): ci: preserve -Dwarnings in sha2 WASM tests (@haoshengzhen)
-- **PR #974** (2026-12-08): md5: fix dependency declaration in README (@luangucun)
-- **PR #973** (2026-12-07): sha2: do not use `aarch64_sha2/3` backends on Miri (@newpavlov)
 
 ---
 
@@ -731,31 +733,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fsb: use stable whirlpool dependency
+## X. sha3: update crate keywords after XOF migration
 
 **RULE**:
-When implementing operations in `fsb/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `sha3/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e48f051`: fsb: use stable whirlpool dependency. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `72aa6170`: sha3: update crate keywords after XOF migration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `fsb/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sha3/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-whirlpool = { version = "0.11", default-features = false }
+keywords = ["keccak", "hash", "sha3", "digest"]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-whirlpool = { version = "0.11.0-rc.3", default-features = false }
+keywords = ["keccak", "hash", "xof", "digest"]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e48f051` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `72aa6170` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

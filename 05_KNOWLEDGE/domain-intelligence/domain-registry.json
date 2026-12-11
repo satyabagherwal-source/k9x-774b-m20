@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T03:53:13.757Z",
+  "last_updated": "2026-12-11T04:05:33.137Z",
   "total_records": 3788,
   "domains": {
     "A": {
@@ -13302,8 +13302,8 @@
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "cf327dea82b769a9fac4b2eb6b8723d3ca22b5ee1c9ee71e593c15248ae69768",
-      "created_at": "2026-12-09T16:55:24.725Z"
+      "content_hash": "643ea3b712cfb3ab2321aa23f71cba056185431f239efc83e14b5278b4360d49",
+      "created_at": "2026-12-11T04:05:24.741Z"
     },
     "DOM-J-44A35728": {
       "record_id": "DOM-J-44A35728",
@@ -13845,8 +13845,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "586791c18d87ce02366ca9260fe387c827ec46a789c2f1c9161250fe6c54bc47",
-      "created_at": "2026-12-11T02:23:23.106Z"
+      "content_hash": "7069ff2fc0da6fa54e2c0f3beb8231e7886c9fa4784cdebf8395f8219860f729",
+      "created_at": "2026-12-11T04:05:25.438Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -23184,8 +23184,8 @@
       "title": "Architecture Intelligence: TableProApp/TablePro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tableproapp-tablepro-architecture-intelligence-tableproapp-tablepro-core-invaria.md",
       "repository": "TableProApp/TablePro",
-      "content_hash": "192d6d00a242836df4b9925db26256d2c88c5aa2e907a6a5d71af33bd170e581",
-      "created_at": "2026-12-07T18:23:56.870Z"
+      "content_hash": "b3d8b762097306ac1adf883d4b622029b1910cf38e42df91ea11a887263e0256",
+      "created_at": "2026-12-11T04:05:18.763Z"
     },
     "DOM-D-3B7C0B67": {
       "record_id": "DOM-D-3B7C0B67",
@@ -23244,8 +23244,8 @@
       "title": "Architecture Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tableproapp-tablepro-learnings-architecture-intelligence-tableproapp-tablepro-le.md",
       "repository": "tableproapp-tablepro-learnings",
-      "content_hash": "36664e7b825483506ddf003ccec016fee8da1a1710813f3c0cd3199bc5a52b11",
-      "created_at": "2026-12-07T18:24:01.710Z"
+      "content_hash": "c8ed8c5dcb5b6cff76f0e63bd80bcc17f576234e625eb93e8ba28905b3cb11b0",
+      "created_at": "2026-12-11T04:05:33.137Z"
     },
     "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-core-invariants",
@@ -32522,8 +32522,8 @@
       "title": "Architecture Intelligence: kubernetes-sigs/aws-load-balancer-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubernetes-sigs-aws-load-balancer-controller-architecture-intelligence-kubernete.md",
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
-      "content_hash": "5b00b93bc9ace87662ad4ca47fe03b6092e9610a48275d0871d17ad17587fcc0",
-      "created_at": "2026-12-01T11:32:19.537Z"
+      "content_hash": "ccb780e23ba1bea77d6a32a8b75ed8f60a15b122c60f5e64d70b3eff551e9373",
+      "created_at": "2026-12-11T04:05:23.433Z"
     },
     "domain_intelligence-quality-verification-intelligence-cross-encoder-ms-marco-minilm-l6-v2-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-cross-encoder-ms-marco-minilm-l6-v2-core-invar",
@@ -33352,8 +33352,8 @@
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "repository": "RustCrypto/hashes",
-      "content_hash": "718cc50ac076c5a7d8f8cd6747dfec376fc6fbd5a16548f90a2d0b2fad441a57",
-      "created_at": "2026-12-10T10:08:05.070Z"
+      "content_hash": "c002a1e5dc859445a4f719f0c56734abeae060dd6009437778fa2e25806e3b21",
+      "created_at": "2026-12-11T04:05:22.052Z"
     },
     "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants",
@@ -34126,8 +34126,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-reranker-v2-m3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-research-knowledge-intelligence-baai-bge-reranker-v2-.md",
       "repository": "BAAI/bge-reranker-v2-m3",
-      "content_hash": "8eaab2054d5b7e3fa35baa19b516e16a978646b5f7c0f6ced1e562b1eb59ca41",
-      "created_at": "2026-12-05T23:07:30.582Z"
+      "content_hash": "8e8e9183b2108c8311123f4666704876296ba457cfb33cb639cbd07fc5bcbb47",
+      "created_at": "2026-12-11T04:05:05.580Z"
     },
     "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants",
@@ -34186,8 +34186,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-reranker-v2-m3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-learnings-research-knowledge-intelligence-hf-baai-bge.md",
       "repository": "hf-baai-bge-reranker-v2-m3-learnings",
-      "content_hash": "18a4cb44812c691f57dbc35a76011aa280fb08248768c76e4a630f8eac9b8f66",
-      "created_at": "2026-12-05T23:07:49.550Z"
+      "content_hash": "23b1b95f4842eaedba5cbdcc2250d745974e2030dc1bd24c83133b99f07dc277",
+      "created_at": "2026-12-11T04:05:30.656Z"
     },
     "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants",
@@ -39311,8 +39311,8 @@
       "title": "Architecture Intelligence: watchexec/watchexec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-architecture-intelligence-watchexec-watchexec-core-invariant.md",
       "repository": "watchexec/watchexec",
-      "content_hash": "4344263531d2be436e7da161fa34ab119783b8549054e2430880c1ea3d0824db",
-      "created_at": "2026-12-09T07:45:58.122Z"
+      "content_hash": "516c469c948be6496c3a28b4c5a9b0ca3c07fdd51ada91da8559eba0cf9ebb3c",
+      "created_at": "2026-12-11T04:05:09.505Z"
     },
     "domain_intelligence-architecture-intelligence-watchexec-watchexec-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-watchexec-watchexec-learnings-core-invariants",
@@ -39320,8 +39320,8 @@
       "title": "Architecture Intelligence: watchexec-watchexec-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-learnings-architecture-intelligence-watchexec-watchexec-lear.md",
       "repository": "watchexec-watchexec-learnings",
-      "content_hash": "cd99616eed9491e97014b1f1b4a68b519525d9683ce89254d2641001698c8300",
-      "created_at": "2026-12-09T07:46:11.346Z"
+      "content_hash": "0be979164ffae63aaacc57f47d7c19cbe3062a000306bf36380e77087cc5f049",
+      "created_at": "2026-12-11T04:05:29.709Z"
     },
     "domain_intelligence-content-information-intelligence-fabio-rovai-open-ontologies-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-fabio-rovai-open-ontologies-core-invariants",

@@ -17919,3 +17919,10 @@
 | `CYCLE-20261211-AF7H` | `2026-12-11T03:52:58.493Z` | `github/CopilotForXcode` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/github-copilotforxcode-learnings.md` | Yes (`85914d0c...`) |
 | `CYCLE-20261211-AHL0` | `2026-12-11T03:53:01.572Z` | `nginx/kubernetes-ingress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13386` | Yes (`ae31705e...`) |
 | `CYCLE-20261211-AKV7` | `2026-12-11T03:53:05.827Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13387` | Yes (`6268722a...`) |
+| `CYCLE-20261211-PZYX` | `2026-12-11T04:05:05.241Z` | `BAAI/bge-reranker-v2-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md` | Yes (`cf8bf1d4...`) |
+| `CYCLE-20261211-Q2PE` | `2026-12-11T04:05:08.786Z` | `watchexec/watchexec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13388` | Yes (`659f97fa...`) |
+| `CYCLE-20261211-Q9SI` | `2026-12-11T04:05:17.970Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md` | Yes (`fc1390ce...`) |
+| `CYCLE-20261211-QCDG` | `2026-12-11T04:05:21.316Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13389` | Yes (`6a7006e9...`) |
+| `CYCLE-20261211-QDAR` | `2026-12-11T04:05:22.515Z` | `kubernetes-sigs/aws-load-balancer-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13390` | Yes (`e0fa904d...`) |
+| `CYCLE-20261211-QEH9` | `2026-12-11T04:05:24.045Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13391` | Yes (`f02c6253...`) |
+| `CYCLE-20261211-QEZR` | `2026-12-11T04:05:24.711Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13392` | Yes (`a026a0ff...`) |

@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "ea408f85",
+  "source_version": "f88649c8",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-11T02:23:22.740Z",
+  "timestamp": "2026-12-11T04:05:25.080Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `ea408f85`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-11T02:23:22.740Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `f88649c8`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-11T04:05:25.080Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 61%
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T02:23:20.619Z  
+> **Harvest Timestamp**: 2026-12-11T04:05:22.810Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2293,174 +2293,48 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f5522e44` (2026-12-10)
-**Commit Message**: fix(stats): approx date quantiles could print a day early (#5187)
+### Incident Patch 1: `f88649c8` (2026-12-11)
+**Commit Message**: bench: add weighted exact vs approx quartile benchmarks (benchmarks.sh 10.5.0) (#5190)
 
-* fix(stats): approx date quantiles could print a day early
-
-Date values are UTC-midnight epoch-ms, but `--quantile-method approx`'s
-t-digest returns an interpolated estimate, not an observed value. An
-estimate that landed hours before midnight was truncated by the date
-formatting to the PREVIOUS day: on a 200k-row file of 2024 dates, q1,
-median, p5 and p90 came out a day early. Snap approx estimates for Date
-columns to the nearest day before the IQR/fences/skewness are derived.
-Exact, DateTime and numeric columns are unchanged.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs: CHANGELOG entry for approx date quantile fix (#5187)
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(stats): restore timestamp_ms_to_rfc3339's doc comment
-
-snap_approx_date was inserted between timestamp_ms_to_rfc3339 and its doc
-comment, so rustdoc attached the RFC3339 docs to the wrong function
-(roborev 7033). Move it below timestamp_ms_to_rfc3339.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
+Four stats --weight benchmarks (unindexed and indexed, exact and approx/UDDSketch) for #5189,
+reusing frequency_weighted's 'X Coordinate (State Plane)' weight column.
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `scripts/benchmarks.sh` (modified, +8/-1)
 ```diff
-@@ -44,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ### Fixed
+@@ -44,7 +44,7 @@
+ arg_pat="$1"
  
- - `viz smart` data drawers expose one set of column controls to assistive technology. The scrolling table retains its column headings ([#4593](https://github.com/dathere/qsv/issues/4593)).
-+- `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
+ # the version of this script
+-bm_version=10.4.0
++bm_version=10.5.0
  
- ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
- 
-```
-
-**File**: `src/cmd/stats.rs` (modified, +27/-3)
-```diff
-@@ -5245,6 +5245,21 @@ fn timestamp_ms_to_rfc3339(timestamp: i64, typ: FieldType) -> String {
-     date_val
- }
- 
-+/// Snaps an approx-quantile estimate for a `Date` column to the nearest day.
-+///
-+/// Date values are UTC-midnight epoch-ms, but the t-digest returns an interpolated estimate,
-+/// not an observed value. One that landed hours before midnight was truncated by the date
-+/// formatting to the PREVIOUS day. Snapping before the fences, IQR and skewness are derived
-+/// keeps them consistent with the dates shown.
-+#[inline]
-+fn snap_approx_date(estimate: f64, typ: FieldType) -> f64 {
-+    if typ == TDate {
-+        (estimate / MS_IN_DAY).round() * MS_IN_DAY
-+    } else {
-+        estimate
-+    }
-+}
-+
- impl Stats {
-     /// Creates a new `Stats` object with the specified configuration.
-     ///
-@@ -6485,7 +6500,11 @@ impl Stats {
-                     // One centroid scan for all three ranks. The ranks are constants in [0, 1],
-                     // so `Err` (invalid rank) is unreachable; `Ok(None)` means an empty digest.
-                     match td.quantiles(&[0.25, 0.50, 0.75]).ok().flatten().as_deref() {
--                        Some(&[q1, q2, q3]) => Some((q1, q2, q3)),
-+                        Some(&[q1, q2, q3]) => Some((
-+                            snap_approx_date(q1, typ),
-+                            snap_approx_date(q2, typ),
-+                            snap_approx_date(q3, typ),
-+                        )),
-                         _ => None,
-                     }
-                 },
-@@ -6591,7 +6610,10 @@ impl Stats {
-                 if let TNull | TString = typ {
-                     None
-                 } else {
--                    td.quantile(0.50).ok().flatten()
-+                    td.quantile(0.50)
-+                        .ok()
-+                        .flatten()
-+                        .map(|v| snap_approx_date(v, typ))
-                 }
-             } else {
-                 // Use unweighted exact median
-@@ -6717,7 +6739,9 @@ impl Stats {
-                                 .iter()
-                                 .map(|p| f64::from(*p) / 100.0)
-                                 .collect();
--                            td.quantiles(&ranks).ok().flatten()
-+                            td.quantiles(&ranks).ok().flatten().map(|vals| {
-+                                vals.into_iter().map(|v| snap_approx_date(v, typ)).collect()
-+                            })
-                         } else {
-                             // Use unweighted exact percentiles
-                             self.unsorted_stats
-```
-
-**File**: `tests/test_stats.rs` (modified, +45/-0)
-```diff
-@@ -7201,6 +7201,51 @@ fn stats_quantile_method_approx_percentiles_keep_requested_order() {
-     );
- }
- 
-+#[test]
-+fn stats_quantile_method_approx_dates_not_a_day_early() {
-+    // Date values are UTC-midnight epoch-ms, but the t-digest returns an interpolated
-+    // estimate: one hours before midnight was truncated to the PREVIOUS day when formatted.
-+    // Approx date quartiles/percentiles must match exact.
-+    let wrk = Workdir::new("stats_quantile_method_approx_dates_not_a_day_early");
-+    let base = chrono::NaiveDate::from_ymd_opt(2024, 1, 1).unwrap();
-+    let mut rows = vec![svec!["day"]];
-+    for i in 0..20_000_i64 {
-+        let day = base + chrono::Duration::days((i * 7919) % 366);
-+        rows.push(vec![day.to_string()]);
-+    }
-+    wrk.create("data.csv", rows);
-+
-+    let run = |method: &str| {
-+        let mut cmd = wrk.command("stats");
-+        cmd.arg("--quartiles")
-+            .arg("--percentiles")
-+            .arg("--infer-dates")
-+            .args(["--dates-whitelist", "day"])
-+            .args(["--quantile-method", method])
-+            .args(["--jobs", "1"])
-+            .arg("data.csv");
-+        let output = cmd.output().unwrap();
-+        assert!(
-+            output.status.success(),
-+            "stats failed: {}",
-+            String::from_utf8_lossy(&output.stderr)
-+        );
-+        let stdout = String::from_utf8_lossy(&output.stdout).into_owned();
-+        let mut lines = stdout.lines();
-+        let headers: Vec<&str> = lines.next().unwrap().split(',').collect();
-+        let row: Vec<&str> = lines.next().unwrap().split(',').collect();
-+        ["q1", "q2_median", "q3", "percentiles"]
-+            .iter()
-+            .map(|name| row[headers.iter().position(|h| h == name).unwrap()].to_string())
-+            .collect::<Vec<_>>()
-+    };
-+    assert_eq!(
-+        run("approx"),
-+        run("exact"),
-+        "approx date quantiles differ from exact"
-+    );
-+}
-+
- // --- --mode-cardinality-cap tests ---------------------------------------------------
- 
- #[test]
+ # runs of a benchmark whose means are within this percentage of each other tie in the rank
+ # column (see the delta & rank comments near the end)
+@@ -1886,6 +1886,13 @@ run stats "$qsv_bin" stats --force "$data"
+ # runs anyway, so the stats_everything_approx pair cannot show what HLL alone costs
+ run stats_cardinality "$qsv_bin" stats "$data" --force --cardinality --cache-threshold 0
+ run stats_cardinality_approx "$qsv_bin" stats "$data" --force --cardinality --cardinality-method approx --cache-threshold 0
++# exact vs approx WEIGHTED quartiles: approx uses a UDDSketch per column. Unindexed, the weight
++# scale is sampled from the first rows and the sketch updates run on a helper thread; indexed,
++# the sample spans the whole file and chunks are merged. Empty weights default to 1.0.
++run stats_weighted_quartiles "$qsv_bin" stats "$data" --force --quartiles --weight "'X Coordinate (State Plane)'" --cache-threshold 0
++run stats_weighted_quartiles_approx "$qsv_bin" stats "$data" --force --quartiles --weight "'X Coordinate (State Plane)'" --quantile-method approx --cache-threshold 0
++run --index stats_weighted_quartiles_index "$qsv_bin" stats "$data" --force --quartiles --weight "'X Coordinate (State Plane)'" --cache-threshold 0
++run --index stats_weighted_quartiles_approx_index "$qsv_bin" stats "$data" --force --quartiles --weight "'X Coordinate (State Plane)'" --quantile-method approx --cache-threshold 0
+ run stats_create_cache "$qsv_bin" stats --force "$data" --cache-threshold 1
+ run --index stats_index "$qsv_bin" stats --force "$data"
+ run --index stats_index_with_cache "$qsv_bin" stats "$data" --cache-threshold 1
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5190** (2026-12-11): bench: add weighted exact vs approx quartile benchmarks (benchmarks.sh 10.5.0) (@jqnatividad)
+- **PR #5189** (2026-12-11): feat(stats): weighted approx quantiles via UDDSketch (@jqnatividad)
 - **PR #5188** (2026-12-10): perf(stats): approx t-digest updates off the unindexed pipeline's bottleneck thread (@jqnatividad)
 - **PR #5187** (2026-12-10): fix(stats): approx date quantiles could print a day early (@jqnatividad)
 - **PR #5185** (2026-12-10): deps: bump polars to 082aa0a (@jqnatividad)
 - **PR #5184** (2026-12-10): build(deps): bump dtolnay/rust-toolchain from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31 (@dependabot[bot])
-- **PR #5183** (2026-12-09): refactor: drop redundant clones and collects in timebucketp and profile (@jqnatividad)
-- **PR #5182** (2026-12-09): build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296 (@dependabot[bot])
 
 ---
 
@@ -2480,31 +2354,38 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stats): approx date quantiles could print a day early
+## X. bench: add weighted exact vs approx quartile benchmarks (benchmarks.sh 10.5.0)
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/benchmarks.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f5522e44`: stats): approx date quantiles could print a day early. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f88649c8`: bench: add weighted exact vs approx quartile benchmarks (benchmarks.sh 10.5.0). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/benchmarks.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
+bm_version=10.5.0
+# exact vs approx WEIGHTED quartiles: approx uses a UDDSketch per column. Unindexed, the weight
+# scale is sampled from the first rows and the sketch updates run on a helper thread; indexed,
+# the sample spans the whole file and chunks are merged. Empty weights default to 1.0.
+run stats_weighted_quartiles "$qsv_bin" stats "$data" --force --quartiles --weight "'X Coordinate (State Plane)'" --cache-threshold 0
+run stats_weighted_quartiles_approx "$qsv_bin" stats "$data" --force --quartiles --weight "'X Coordinate (State Plane)'" --quantile-method approx --cache-threshold 0
+run --index stats_weighted_quartiles_index "$qsv_bin" stats "$data" --force --quartiles --weight "'X Coordinate (State Plane)'" --cache-threshold 0
+run --index stats_weighted_quartiles_approx_index "$qsv_bin" stats "$data" --force --quartiles --weight "'X Coordinate (State Plane)'" --quantile-method approx --cache-threshold 0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+bm_version=10.4.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f5522e44` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f88649c8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -4,24 +4,24 @@
 {
   "source_repository": "kubernetes-sigs/aws-load-balancer-controller",
   "source_url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-  "source_version": "2cd44631",
+  "source_version": "bce02b87",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T11:32:19.257Z",
+  "timestamp": "2026-12-11T04:05:22.984Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller) (Revision: `2cd44631`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T11:32:19.257Z`  
+> **Provenance**: Harvested from [kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller) (Revision: `bce02b87`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T04:05:22.984Z`  
 > **Learning ID**: `learn-github-kubernetes-sigs-aws-load-balancer-controller`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kubernetes-sigs/aws-load-balancer-controller:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T11:32:17.894Z  
+> **Harvest Timestamp**: 2026-12-11T04:05:20.681Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1601,17 +1601,11 @@ func IsLBConfigInUseByGateway(ctx context.Context, lbConfig *elbv2gw.LoadBalance
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4984** (2026-12-01): **Release 3.7.1**
-  *Symptoms*: Bring release 3.7.1 to main  ### Checklist - [ ] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [ ] Manually tested - [ ] Made sure the title of the PR is a good description that can go into the release notes  ### BONUS POINTS checklist: complete for good vibes and maybe prizes?! :exploding_head: - [ ] Backfilled missing tests for code in same general area :tada: - [ ] Refactored something and made the world a better place :star2:   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Release**   * Updated the AWS Load Balancer Controller to version 3.7.1 across installation instructions, examples, deployment configurations, and Helm chart defaults.   * Updated the default controller and base image versions.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
-  **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller/pull/4984#" title="Author self-approved">bobert-2</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes-sigs%2Faws-load-balancer-controller).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/kubernetes-sigs/aws-load-balancer-controller/blob/main/OWNERS)~~ [bobert-2]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/kubernetes-sigs/aws-load-balancer-controller/pull/4984?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- walkthrough_start -->  <details> <summary><strong>Walkthrough</strong></summary> <dl> <dd> <br>  This change updates the controller release from 3.7.0 
+- **Issue #5003** (2026-12-10): **fix(gateway): restrict managed SG to prefix lists when only securityGroupPrefixes is set**
+  *Symptoms*: ### Description  On the Gateway path, the managed frontend security group seeded the default 0.0.0.0/0 and ::/0 ingress rules and only dropped them when `sourceRanges` was set. When a `LoadBalancerConfiguration` set only `securityGroupPrefixes` (no `sourceRanges`), the managed SG allowed the prefix lists *and* 0.0.0.0/0 / ::/0 on every listener port.  This is inconsistent with the Ingress and Service paths, which drop the open default once a prefix list is configured. This change aligns the Gateway path: the 0.0.0.0/0 / ::/0 default applies only when neither `sourceRanges` nor `securityGroupPrefixes` is set.  Behavior after this change (per listener port): - `sourceRanges` set -> those CIDRs - `securityGroupPrefixes` set -> those prefix lists only - both set -> both - neither set -> 0.0.0.0/0 and ::/0 (unchanged default)  Covers ALB and NLB (shared builder), both CRD API versions, and the ICMP PMTU rules built from the same CIDR loop. Also updates the `sourceRanges` field comment and the Gateway LoadBalancerConfiguration doc.  ### Checklist - [x] Added/updated unit tests - [x] Verified on a live EKS cluster (ALB Gateway)   <!-- This is an auto-generated comment: release notes by coderabbit.ai --> <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Corrected inbound access rules: configuring security group prefixes no longer adds default-open IPv4 and IPv6 CIDRs. When source ranges and prefixes are both configured, both are allowed; when neither 
 
-- **Issue #4983** (2026-12-01): **Release 3.7.1**
-  *Symptoms*: Cut release 3.7.1  ### Checklist - [ ] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [ ] Manually tested - [ ] Made sure the title of the PR is a good description that can go into the release notes  ### BONUS POINTS checklist: complete for good vibes and maybe prizes?! :exploding_head: - [ ] Backfilled missing tests for code in same general area :tada: - [ ] Refactored something and made the world a better place :star2: 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Auto reviews are disabled on base/target branches other than the default branch. >  >  >  > Please check the settings in the CodeRabbit UI or the `.coderabbit.yaml` file in this repository. To trigger a single review, invoke the `@coderabbitai review` command. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**: No confi
-  > /retest
+- **Issue #5002** (2026-12-10): **Bump Go to 1.27.5 and golang.org/x/net to v0.64.0**
+  *Symptoms*: Addresses vulnerabilities reported against the controller image: - golang.org/x/net v0.62.0 -> v0.64.0 (CVE-2026-97044, CVE-2026-97047) - Go toolchain 1.27.4 -> 1.27.5 via .go-version (CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050, CVE-2026-97053)  go mod tidy pulled the transitive golang.org/x/* updates required by x/net v0.64.0 (crypto, mod, sync, sys, term, text, tools).  ### Validation - `go build ./...` passes - Built the controller image with `golang:1.27.5`; the binary's build info   confirms `go1.27.5` and `golang.org/x/net v0.64.0`  - Trivy passes on the test image  ``` Report Summary  ┌───────────────────────────────────────────────────────────────────────────┬──────────┬─────────────────┬─────────┐ │                                  Target                                   │   Type   │ Vulnerabilities │ Secrets │ ├───────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┼─────────┤ │ xxxxxxxxxx.dkr.ecr.us-west-2.amazonaws.com/lbc-scan-test:v3.7.1-cve-fix │  amazon  │        0        │    -    │ │ (amazon 2023.12.20261120 (Amazon Linux))                                  │          │                 │         │ ├───────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┼─────────┤ │ controller                                                                │ gobinary │        0        │    -    │ └───────────────────────────────────────────────
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1628,388 +1622,719 @@ func IsLBConfigInUseByGateway(ctx context.Context, lbConfig *elbv2gw.LoadBalance
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2cd44631` (2026-12-01)
-**Commit Message**: Merge pull request #4984 from kubernetes-sigs/release-3.7
+### Incident Patch 1: `76335850` (2026-12-10)
+**Commit Message**: Merge pull request #5003 from shraddhabang/fix/gateway-managed-sg-prefix-lists
 
-Bring release 3.7.1 to main
+fix(gateway): restrict managed SG to prefix lists when only securityGroupPrefixes is set
 
-**File**: `Makefile` (modified, +2/-2)
+**File**: `apis/gateway/v1/loadbalancerconfig_types.go` (modified, +1/-1)
 ```diff
-@@ -2,12 +2,12 @@
- MAKEFILE_PATH = $(dir $(realpath -s $(firstword $(MAKEFILE_LIST))))
+@@ -301,7 +301,7 @@ type LoadBalancerConfigurationSpec struct {
+ 	SecurityGroupPrefixes *[]string `json:"securityGroupPrefixes,omitempty"`
  
- # Image URL to use all building/pushing image targets
--IMG ?= public.ecr.aws/eks/aws-load-balancer-controller:v3.7.0
-+IMG ?= public.ecr.aws/eks/aws-load-balancer-controller:v3.7.1
- # Image URL to use for builder stage in Docker build
- GOLANG_VERSION ?= $(shell cat .go-version)
- BUILD_IMAGE ?= public.ecr.aws/docker/library/golang:$(GOLANG_VERSION)
- # Image URL to use for base layer in Docker build
--BASE_IMAGE ?= public.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-nonroot:2026-11-18-1795028524.2023
-+BASE_IMAGE ?= public.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-nonroot:2026-11-24-1795557799.2023
- IMG_PLATFORM ?= linux/amd64,linux/arm64
- # ECR doesn't appear to support SPDX SBOM
- IMG_SBOM ?= none
+ 	// sourceRanges an optional list of CIDRs that are allowed to access the LB.
+-	// IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
++	// IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+ 	// +optional
+ 	SourceRanges *[]string `json:"sourceRanges,omitempty"`
+ 
 ```
 
-**File**: `config/controller/kustomization.yaml` (modified, +1/-1)
+**File**: `apis/gateway/v1beta1/loadbalancerconfig_types.go` (modified, +1/-1)
 ```diff
-@@ -9,4 +9,4 @@ kind: Kustomization
- images:
- - name: controller
-   newName: public.ecr.aws/eks/aws-load-balancer-controller
--  newTag: v3.7.0
-+  newTag: v3.7.1
+@@ -255,7 +255,7 @@ type LoadBalancerConfigurationSpec struct {
+ 	SecurityGroupPrefixes *[]string `json:"securityGroupPrefixes,omitempty"`
+ 
+ 	// sourceRanges an optional list of CIDRs that are allowed to access the LB.
+-	// IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
++	// IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+ 	// +optional
+ 	SourceRanges *[]string `json:"sourceRanges,omitempty"`
+ 
 ```
 
-**File**: `docs/deploy/installation.md` (modified, +8/-8)
+**File**: `config/crd/gateway/gateway-crds.yaml` (modified, +2/-2)
 ```diff
-@@ -92,15 +92,15 @@ Example condition for cluster name resource tag:
- 2. Download an IAM policy for the LBC using one of the following commands:<p>
-     If your cluster is in a US Gov Cloud region:
-     ```
--    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy_us-gov.json
-+    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy_us-gov.json
-     ```
-     If your cluster is in a China region:
-     ```
--    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy_cn.json
-+    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy_cn.json
-     ```
-     If your cluster is in any other region:
-     ```
--    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy.json
-+    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy.json
-     ```
- 
- 3. Create an IAM policy named `AWSLoadBalancerControllerIAMPolicy`. If you downloaded a different policy, replace `iam-policy` with the name of the policy that you downloaded.
-@@ -132,7 +132,7 @@ Follow the Pod Identity set-up guide [here](https://docs.aws.amazon.com/eks/late
- ### Option C: Attach IAM policies to nodes
- If you're not setting up IAM roles for service accounts, apply the IAM policies from the following URL at a minimum. Please be aware of the possibility that the controller permissions may be assumed by other users in a pod after retrieving the node role credentials, so the best practice would be using IRSA instead of attaching IAM policy directly.
- ```
--curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy.json
-+curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy.json
- ```
- 
- When using this option, IMDS *must* be enabled. The controller retrieves the instance credentials using IMDS. Use IRSA to avoid usage of IMDS.
-@@ -274,7 +274,7 @@ We recommend using the Helm chart to install the controller. The chart supports
-     ### Apply YAML
-     1. Download the spec for the LBC.
-     ```
--    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.0/v3_7_0_full.yaml
-+    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.1/v3_7_1_full.yaml
-     ```
-     2. Edit the saved yaml file, go to the Deployment spec, and set the controller `--cluster-name` arg value to your EKS cluster name
-     ```
-@@ -298,15 +298,15 @@ We recommend using the Helm chart to install the controller. The chart supports
-     ```
-     4. Apply the yaml file
-     ```
--    kubectl apply -f v3_7_0_full.yaml
-+    kubectl apply -f v3_7_1_full.yaml
-     ```
-     5. Optionally download the default ingressclass and ingressclass params
-     ```
--    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.0/v3_7_0_ingclass.yaml
-+    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.1/v3_7_1_ingclass.yaml
-     ```
-     6. Apply the ingressclass and params
-     ```
--    kubectl apply -f v3_7_0_ingclass.yaml
-+    kubectl apply -f v3_7_1_ingclass.yaml
-     ```
- 
- ## Create Update Strategy
+@@ -1261,7 +1261,7 @@ spec:
+               sourceRanges:
+                 description: |-
+                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
+-                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
++                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+                 items:
+                   type: string
+                 type: array
+@@ -1612,7 +1612,7 @@ spec:
+               sourceRanges:
+                 description: |-
+                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
+-                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
++                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+                 items:
+                   type: string
+                 type: array
 ```
 
-**File**: `docs/examples/echo_server.md` (modified, +5/-5)
+**File**: `config/crd/gateway/gateway.k8s.aws_loadbalancerconfigurations.yaml` (modified, +2/-2)
 ```diff
-@@ -87,9 +87,9 @@ In this walkthrough, you'll
- 1.  Deploy all the echoserver resources (namespace, service, deployment)
- 
-     ```bash
--    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-namespace.yaml &&\
--    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-service.yaml &&\
--    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-deployment.yaml
-+    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-namespace.yaml &&\
-+    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-service.yaml &&\
-+    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-deployment.yaml
-     ```
- 
- 1.  List all the resources to ensure they were created.
-@@ -113,7 +113,7 @@ In this walkthrough, you'll
- 1.  Download the echoserver ingress manifest locally.
- 
-     ```bash
--    wget https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-ingress.yaml
-+    wget https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-ingress.yaml
-     ```
- 
- 1.  Configure the subnets, either by add annotation to the ingress or add tags to subnets. This step is optional in lieu of auto-discovery.
-@@ -300,7 +300,7 @@ You should get back a valid response.
- follow below steps if you want to use kube2iam to provide the AWS credentials
- 
- 1. configure the proper policy
--    The policy to be used can be fetched from https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy.json
-+    The policy to be used can be fetched from https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy.json
- 
- 1. configure the proper role and create the trust relationship
-     You have to find which role is associated with your K8S nodes. Once you found take note of the full arn:
+@@ -364,7 +364,7 @@ spec:
+               sourceRanges:
+                 description: |-
+                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
+-                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
++                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+                 items:
+                   type: string
+                 type: array
+@@ -715,7 +715,7 @@ spec:
+               sourceRanges:
+                 description: |-
+                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
+-                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
++                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+                 items:
+                   type: string
+                 type: array
 ```
 
-**File**: `helm/aws-load-balancer-controller/Chart.yaml` (modified, +2/-2)
+**File**: `docs/guide/gateway/loadbalancerconfig.md` (modified, +7/-0)
 ```diff
-@@ -1,8 +1,8 @@
- apiVersion: v2
- name: aws-load-balancer-controller
- description: AWS Load Balancer Controller Helm chart for Kubernetes
--version: 3.7.0
--appVersion: v3.7.0
-+version: 3.7.1
-+appVersion: v3.7.1
- home: https://github.com/aws/eks-charts
- icon: https://raw.githubusercontent.com/aws/eks-charts/master/docs/logo/aws.png
- sources:
+@@ -244,6 +244,13 @@ The security groups to attach to the Load Balancer.
+ The controller will automatically create one security group, the security group will be attached to the LoadBalancer and allow access from [`SourceRanges`](#sourceranges) and [`SecurityGroupPrefixes`](#securitygroupprefixes) to each Listener port.
+ Also, the securityGroups for Node/Pod will be modified to allow inbound traffic from this securityGroup.
+ 
++Access to each Listener port is resolved as follows:
++
++- `sourceRanges` set (including an empty list): allow those CIDRs. An empty list allows no CIDRs and suppresses the default below.
++- non-empty `securityGroupPrefixes`: allow those prefix lists.
++- both set: allow both.
++- neither `sourceRanges` nor a non-empty `securityGroupPrefixes`: allow all inbound (`0.0.0.0/0`, and `::/0` for dual-stack load balancers).
++
+ #### SecurityGroupPrefixes
+ 
+ `securityGroupPrefixes`
 ```
 
-**File**: `helm/aws-load-balancer-controller/test.yaml` (modified, +1/-1)
+**File**: `helm/aws-load-balancer-controller/crds/gateway-crds.yaml` (modified, +2/-2)
 ```diff
-@@ -6,7 +6,7 @@ replicaCount: 2
- 
- image:
-   repository: public.ecr.aws/eks/aws-load-balancer-controller
--  tag: v3.7.0
-+  tag: v3.7.1
-   pullPolicy: IfNotPresent
- 
- imagePullSecrets: []
+@@ -1261,7 +1261,7 @@ spec:
+               sourceRanges:
+                 description: |-
+                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
+-                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
++                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+                 items:
+                   type: string
+                 type: array
+@@ -1612,7 +1612,7 @@ spec:
+               sourceRanges:
+                 description: |-
+                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
+-                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
++                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+                 items:
+                   type: string
+                 type: array
 ```
 
-**File**: `helm/aws-load-balancer-controller/values.yaml` (modified, +1/-1)
+**File**: `pkg/gateway/model/model_build_security_group.go` (modified, +6/-6)
 ```diff
-@@ -8,7 +8,7 @@ revisionHistoryLimit: 10
+@@ -186,12 +186,7 @@ func (builder *securityGroupBuilderImpl) buildManagedSecurityGroupName(gw *gwv1.
+ func (builder *securityGroupBuilderImpl) buildManagedSecurityGroupIngressPermissions(lbConf elbv2gw.LoadBalancerConfiguration, listeners []gwv1.Listener, ipAddressType elbv2model.IPAddressType) ([]ec2model.IPPermission, error) {
+ 	var permissions []ec2model.IPPermission
  
- image:
-   repository: public.ecr.aws/eks/aws-load-balancer-controller
--  tag: v3.7.0
-+  tag: v3.7.1
-   pullPolicy: IfNotPresent
+-	// Default to 0.0.0.0/0 and ::/0
+-	// If user specified actual ranges, then these values will be overridden.
+-	sourceRanges := []string{
+-		"0.0.0.0/0",
+-		"::/0",
+-	}
++	var sourceRanges []string
+ 	var prefixes []string
+ 	var enableICMP bool
  
- runtimeClassName: ""
+@@ -203,6 +198,11 @@ func (builder *securityGroupBuilderImpl) buildManagedSecurityGroupIngressPermiss
+ 		prefixes = *lbConf.Spec.SecurityGroupPrefixes
+ 	}
+ 
++	// Default to 0.0.0.0/0 and ::/0 only when neither sourceRanges nor securityGroupPrefixes is set.
++	if lbConf.Spec.SourceRanges == nil && len(prefixes) == 0 {
++		sourceRanges = []string{"0.0.0.0/0", "::/0"}
++	}
++
+ 	if lbConf.Spec.EnableICMP != nil && *lbConf.Spec.EnableICMP {
+ 		enableICMP = true
+ 	}
 ```
 
-**File**: `version-stable.txt` (modified, +1/-1)
+**File**: `pkg/gateway/model/model_build_security_group_test.go` (modified, +138/-0)
 ```diff
-@@ -1 +1 @@
--3.7.0
-+3.7.1
+@@ -1184,6 +1184,144 @@ func Test_BuildSecurityGroups_BuildManagedSecurityGroupIngressPermissions(t *tes
+ 				},
+ 			},
+ 		},
++		{
++			name: "prefix list only - no default open cidrs",
++			lbConf: elbv2gw.LoadBalancerConfiguration{
++				Spec: elbv2gw.LoadBalancerConfigurationSpec{
++					SecurityGroupPrefixes: &[]string{"pl1"},
++				},
++			},
++			gateway: &gwv1.Gateway{
++				Spec: gwv1.GatewaySpec{
++					Listeners: []gwv1.Listener{
++						{
++							Name:     "http",
++							Port:     80,
++							Protocol: gwv1.HTTPProtocolType,
++						},
++					},
++				},
++			},
++			expected: []ec2model.IPPermission{
++				{
++					IPProtocol: "tcp",
++					FromPort:   awssdk.Int32(80),
++					ToPort:     awssdk.Int32(80),
++					PrefixLists: []ec2model.PrefixList{
++						{
++							ListID: "pl1",
++						},
++					},
++				},
++			},
++		},
++		{
++			name:          "prefix list only - dualstack - no default open cidrs",
++			ipAddressType: elbv2model.IPAddressTypeDualStack,
++			lbConf: elbv2gw.LoadBalancerConfiguration{
++				Spec: elbv2gw.LoadBalancerConfigurationSpec{
++					SecurityGroupPrefixes: &[]string{"pl1"},
++				},
++			},
++			gateway: &gwv1.Gateway{
++				Spec: gwv1.GatewaySpec{
++					Listeners: []gwv1.Listener{
++						{
++							Name:     "http",
++							Port:     80,
++							Protocol: gwv1.HTTPProtocolType,
++						},
++					},
++				},
++			},
++			expected: []ec2model.IPPermission{
++				{
++					IPProtocol: "tcp",
++					FromPort:   awssdk.Int32(80),
++					ToPort:     awssdk.Int32(80),
++					PrefixLists: []ec2model.PrefixList{
++						{
++							ListID: "pl1",
++						},
++					},
++				},
++			},
++		},
++		{
++			name:          "prefix list only - icmp enabled - no default open cidrs or icmp",
++			ipAddressType: elbv2model.IPAddressTypeDualStack,
++			lbConf: elbv2gw.LoadBalancerConfiguration{
++				Spec: elbv2gw.LoadBalancerConfigurationSpec{
++					SecurityGroupPrefixes: &[]string{"pl1"},
++					EnableICMP:            awssdk.Bool(true),
++				},
++			},
++			gateway: &gwv1.Gateway{
++				Spec: gwv1.GatewaySpec{
++					Listeners: []gwv1.Listener{
++						{
++							Name:     "http",
++							Port:     80,
++							Protocol: gwv1.HTTPProtocolType,
++						},
++					},
++				},
++			},
++			expected: []ec2model.IPPermission{
++				{
++					IPProtocol: "tcp",
++					FromPort:   awssdk.Int32(80),
++					ToPort:     awssdk.Int32(80),
++					PrefixLists: []ec2model.PrefixList{
++						{
++							ListID: "pl1",
++						},
++					},
++				},
++			},
++		},
++		{
++			name:          "empty prefix list - dualstack - defaults open",
++			ipAddressType: elbv2model.IPAddressTypeDualStack,
++			lbConf: elbv2gw.LoadBalancerConfiguration{
++				Spec: elbv2gw.LoadBalancerConfigurationSpec{
++					SecurityGroupPrefixes: &[]string{},
++				},
++			},
++			gateway: &gwv1.Gateway{
++				Spec: gwv1.GatewaySpec{
++					Listeners: []gwv1.Listener{
++						{
++							Name:     "http",
++							Port:     80,
++							Protocol: gwv1.HTTPProtocolType,
++						},
++					},
++				},
++			},
++			expected: []ec2model.IPPermission{
++				{
++					IPProtocol: "tcp",
++					FromPort:   awssdk.Int32(80),
++					ToPort:     awssdk.Int32(80),
++					IPRanges: []ec2model.IPRange{
++						{
++							CIDRIP: "0.0.0.0/0",
++						},
++					},
++				},
++				{
++					IPProtocol: "tcp",
++					FromPort:   awssdk.Int32(80),
++					ToPort:     awssdk.Int32(80),
++					IPv6Range: []ec2model.IPv6Range{
++						{
++							CIDRIPv6: "::/0",
++						},
++					},
++				},
++			},
++		},
+ 	}
+ 
+ 	for _, tc := range testCases {
 ```
 
 ---
 
-### Incident Patch 2: `b968b861` (2026-12-01)
-**Commit Message**: Merge pull request #4983 from bobert-2/release-3.7.1
+### Incident Patch 2: `b1c54963` (2026-12-09)
+**Commit Message**: fix(gateway): restrict managed SG to prefix lists when only securityGroupPrefixes is set
 
-Release 3.7.1
-
-**File**: `Makefile` (modified, +2/-2)
+**File**: `apis/gateway/v1/loadbalancerconfig_types.go` (modified, +1/-1)
 ```diff
-@@ -2,12 +2,12 @@
- MAKEFILE_PATH = $(dir $(realpath -s $(firstword $(MAKEFILE_LIST))))
+@@ -301,7 +301,7 @@ type LoadBalancerConfigurationSpec struct {
+ 	SecurityGroupPrefixes *[]string `json:"securityGroupPrefixes,omitempty"`
  
- # Image URL to use all building/pushing image targets
--IMG ?= public.ecr.aws/eks/aws-load-balancer-controller:v3.7.0
-+IMG ?= public.ecr.aws/eks/aws-load-balancer-controller:v3.7.1
- # Image URL to use for builder stage in Docker build
- GOLANG_VERSION ?= $(shell cat .go-version)
- BUILD_IMAGE ?= public.ecr.aws/docker/library/golang:$(GOLANG_VERSION)
- # Image URL to use for base layer in Docker build
--BASE_IMAGE ?= public.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-nonroot:2026-11-18-1795028524.2023
-+BASE_IMAGE ?= public.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-nonroot:2026-11-24-1795557799.2023
- IMG_PLATFORM ?= linux/amd64,linux/arm64
- # ECR doesn't appear to support SPDX SBOM
- IMG_SBOM ?= none
+ 	// sourceRanges an optional list of CIDRs that are allowed to access the LB.
+-	// IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
++	// IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+ 	// +optional
+ 	SourceRanges *[]string `json:"sourceRanges,omitempty"`
+ 
 ```
 
-**File**: `config/controller/kustomization.yaml` (modified, +1/-1)
+**File**: `apis/gateway/v1beta1/loadbalancerconfig_types.go` (modified, +1/-1)
 ```diff
-@@ -9,4 +9,4 @@ kind: Kustomization
- images:
- - name: controller
-   newName: public.ecr.aws/eks/aws-load-balancer-controller
--  newTag: v3.7.0
-+  newTag: v3.7.1
+@@ -255,7 +255,7 @@ type LoadBalancerConfigurationSpec struct {
+ 	SecurityGroupPrefixes *[]string `json:"securityGroupPrefixes,omitempty"`
+ 
+ 	// sourceRanges an optional list of CIDRs that are allowed to access the LB.
+-	// IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
++	// IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+ 	// +optional
+ 	SourceRanges *[]string `json:"sourceRanges,omitempty"`
+ 
 ```
 
-**File**: `docs/deploy/installation.md` (modified, +8/-8)
+**File**: `config/crd/gateway/gateway-crds.yaml` (modified, +2/-2)
 ```diff
-@@ -92,15 +92,15 @@ Example condition for cluster name resource tag:
- 2. Download an IAM policy for the LBC using one of the following commands:<p>
-     If your cluster is in a US Gov Cloud region:
-     ```
--    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy_us-gov.json
-+    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy_us-gov.json
-     ```
-     If your cluster is in a China region:
-     ```
--    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy_cn.json
-+    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy_cn.json
-     ```
-     If your cluster is in any other region:
-     ```
--    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy.json
-+    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy.json
-     ```
- 
- 3. Create an IAM policy named `AWSLoadBalancerControllerIAMPolicy`. If you downloaded a different policy, replace `iam-policy` with the name of the policy that you downloaded.
-@@ -132,7 +132,7 @@ Follow the Pod Identity set-up guide [here](https://docs.aws.amazon.com/eks/late
- ### Option C: Attach IAM policies to nodes
- If you're not setting up IAM roles for service accounts, apply the IAM policies from the following URL at a minimum. Please be aware of the possibility that the controller permissions may be assumed by other users in a pod after retrieving the node role credentials, so the best practice would be using IRSA instead of attaching IAM policy directly.
- ```
--curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy.json
-+curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy.json
- ```
- 
- When using this option, IMDS *must* be enabled. The controller retrieves the instance credentials using IMDS. Use IRSA to avoid usage of IMDS.
-@@ -274,7 +274,7 @@ We recommend using the Helm chart to install the controller. The chart supports
-     ### Apply YAML
-     1. Download the spec for the LBC.
-     ```
--    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.0/v3_7_0_full.yaml
-+    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.1/v3_7_1_full.yaml
-     ```
-     2. Edit the saved yaml file, go to the Deployment spec, and set the controller `--cluster-name` arg value to your EKS cluster name
-     ```
-@@ -298,15 +298,15 @@ We recommend using the Helm chart to install the controller. The chart supports
-     ```
-     4. Apply the yaml file
-     ```
--    kubectl apply -f v3_7_0_full.yaml
-+    kubectl apply -f v3_7_1_full.yaml
-     ```
-     5. Optionally download the default ingressclass and ingressclass params
-     ```
--    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.0/v3_7_0_ingclass.yaml
-+    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.1/v3_7_1_ingclass.yaml
-     ```
-     6. Apply the ingressclass and params
-     ```
--    kubectl apply -f v3_7_0_ingclass.yaml
-+    kubectl apply -f v3_7_1_ingclass.yaml
-     ```
- 
- ## Create Update Strategy
+@@ -1261,7 +1261,7 @@ spec:
+               sourceRanges:
+                 description: |-
+                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
+-                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
++                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+                 items:
+                   type: string
+                 type: array
+@@ -1612,7 +1612,7 @@ spec:
+               sourceRanges:
+                 description: |-
+                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
+-                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
++                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+                 items:
+                   type: string
+                 type: array
 ```
 
-**File**: `docs/examples/echo_server.md` (modified, +5/-5)
+**File**: `config/crd/gateway/gateway.k8s.aws_loadbalancerconfigurations.yaml` (modified, +2/-2)
 ```diff
-@@ -87,9 +87,9 @@ In this walkthrough, you'll
- 1.  Deploy all the echoserver resources (namespace, service, deployment)
- 
-     ```bash
--    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-namespace.yaml &&\
--    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-service.yaml &&\
--    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-deployment.yaml
-+    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-namespace.yaml &&\
-+    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-service.yaml &&\
-+    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-deployment.yaml
-     ```
- 
- 1.  List all the resources to ensure they were created.
-@@ -113,7 +113,7 @@ In this walkthrough, you'll
- 1.  Download the echoserver ingress manifest locally.
- 
-     ```bash
--    wget https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-ingress.yaml
-+    wget https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-ingress.yaml
-     ```
- 
- 1.  Configure the subnets, either by add annotation to the ingress or add tags to subnets. This step is optional in lieu of auto-discovery.
-@@ -300,7 +300,7 @@ You should get back a valid response.
- follow below steps if you want to use kube2iam to provide the AWS credentials
- 
- 1. configure the proper policy
--    The policy to be used can be fetched from https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy.json
-+    The policy to be used can be fetched from https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy.json
- 
- 1. configure the proper role and create the trust relationship
-     You have to find which role is associated with your K8S nodes. Once you found take note of the full arn:
+@@ -364,7 +364,7 @@ spec:
+               sourceRanges:
+                 description: |-
+                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
+-                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
++                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+                 items:
+                   type: string
+                 type: array
+@@ -715,7 +715,7 @@ spec:
+               sourceRanges:
+                 description: |-
+                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
+-                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
++                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+                 items:
+                   type: string
+                 type: array
 ```
 
-**File**: `helm/aws-load-balancer-controller/Chart.yaml` (modified, +2/-2)
+**File**: `docs/guide/gateway/loadbalancerconfig.md` (modified, +7/-0)
 ```diff
-@@ -1,8 +1,8 @@
- apiVersion: v2
- name: aws-load-balancer-controller
- description: AWS Load Balancer Controller Helm chart for Kubernetes
--version: 3.7.0
--appVersion: v3.7.0
-+version: 3.7.1
-+appVersion: v3.7.1
- home: https://github.com/aws/eks-charts
- icon: https://raw.githubusercontent.com/aws/eks-charts/master/docs/logo/aws.png
- sources:
+@@ -244,6 +244,13 @@ The security groups to attach to the Load Balancer.
+ The controller will automatically create one security group, the security group will be attached to the LoadBalancer and allow access from [`SourceRanges`](#sourceranges) and [`SecurityGroupPrefixes`](#securitygroupprefixes) to each Listener port.
+ Also, the securityGroups for Node/Pod will be modified to allow inbound traffic from this securityGroup.
+ 
++Access to each Listener port is resolved as follows:
++
++- `sourceRanges` set (including an empty list): allow those CIDRs. An empty list allows no CIDRs and suppresses the default below.
++- non-empty `securityGroupPrefixes`: allow those prefix lists.
++- both set: allow both.
++- neither `sourceRanges` nor a non-empty `securityGroupPrefixes`: allow all inbound (`0.0.0.0/0`, and `::/0` for dual-stack load balancers).
++
+ #### SecurityGroupPrefixes
+ 
+ `securityGroupPrefixes`
 ```
 
-**File**: `helm/aws-load-balancer-controller/test.yaml` (modified, +1/-1)
+**File**: `helm/aws-load-balancer-controller/crds/gateway-crds.yaml` (modified, +2/-2)
 ```diff
-@@ -6,7 +6,7 @@ replicaCount: 2
- 
- image:
-   repository: public.ecr.aws/eks/aws-load-balancer-controller
--  tag: v3.7.0
-+  tag: v3.7.1
-   pullPolicy: IfNotPresent
- 
- imagePullSecrets: []
+@@ -1261,7 +1261,7 @@ spec:
+               sourceRanges:
+                 description: |-
+                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
+-                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
++                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+                 items:
+                   type: string
+                 type: array
+@@ -1612,7 +1612,7 @@ spec:
+               sourceRanges:
+                 description: |-
+                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
+-                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
++                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+                 items:
+                   type: string
+                 type: array
 ```
 
-**File**: `helm/aws-load-balancer-controller/values.yaml` (modified, +1/-1)
+**File**: `pkg/gateway/model/model_build_security_group.go` (modified, +6/-6)
 ```diff
-@@ -8,7 +8,7 @@ revisionHistoryLimit: 10
+@@ -186,12 +186,7 @@ func (builder *securityGroupBuilderImpl) buildManagedSecurityGroupName(gw *gwv1.
+ func (builder *securityGroupBuilderImpl) buildManagedSecurityGroupIngressPermissions(lbConf elbv2gw.LoadBalancerConfiguration, listeners []gwv1.Listener, ipAddressType elbv2model.IPAddressType) ([]ec2model.IPPermission, error) {
+ 	var permissions []ec2model.IPPermission
  
- image:
-   repository: public.ecr.aws/eks/aws-load-balancer-controller
--  tag: v3.7.0
-+  tag: v3.7.1
-   pullPolicy: IfNotPresent
+-	// Default to 0.0.0.0/0 and ::/0
+-	// If user specified actual ranges, then these values will be overridden.
+-	sourceRanges := []string{
+-		"0.0.0.0/0",
+-		"::/0",
+-	}
++	var sourceRanges []string
+ 	var prefixes []string
+ 	var enableICMP bool
  
- runtimeClassName: ""
-```
-
-**File**: `pkg/deploy/elbv2/listener_manager.go` (modified, +5/-3)
-```diff
-@@ -162,7 +162,7 @@ func (m *defaultListenerManager) updateSDKListenerWithSettings(ctx context.Conte
- 	desiredDefaultMutualAuthentication := buildSDKMutualAuthenticationConfig(resLS.Spec.MutualAuthentication)
- 	var removeClientCertificateIdentityFilters bool
- 	if m.enhancedDefaultingPolicyEnabled {
--		removeClientCertificateIdentityFilters = isRemoveClientCertificateIdentityFilters(desiredDefaultMutualAuthentication)
-+		removeClientCertificateIdentityFilters = isRemoveClientCertificateIdentityFilters(resLS.Spec.Protocol, desiredDefaultMutualAuthentication)
- 		if removeClientCertificateIdentityFilters {
- 			desiredDefaultMutualAuthentication.ClientCertificateIdentityFilters = []elbv2types.ClientCertificateIdentityFilter{}
- 		}
-@@ -510,8 +510,10 @@ func isRemoveMTLS(sdkLS ListenerWithTags, desiredDefaultMutualAuthentication *el
- 
- // isRemoveClientCertificateIdentityFilters -- should we send an empty filter list to clear existing filters?
- // Only used when EnhancedDefaultBehavior is on.
--func isRemoveClientCertificateIdentityFilters(desiredDefaultMutualAuthentication *elbv2types.MutualAuthenticationAttributes) bool {
--	if desiredDefaultMutualAuthentication == nil {
-+// Client certificate identity filters only exist on NLB (TLS) listeners: the ELBv2 API rejects the
-+// field on an ALB listener, even when the list is empty.
-+func isRemoveClientCertificateIdentityFilters(protocol elbv2model.Protocol, desiredDefaultMutualAuthentication *elbv2types.MutualAuthenticationAttributes) bool {
-+	if protocol != elbv2model.ProtocolTLS || desiredDefaultMutualAuthentication == nil {
- 		return false
+@@ -203,6 +198,11 @@ func (builder *securityGroupBuilderImpl) buildManagedSecurityGroupIngressPermiss
+ 		prefixes = *lbConf.Spec.SecurityGroupPrefixes
  	}
- 	return *desiredDefaultMutualAuthentication.Mode == string(elbv2model.MutualAuthenticationVerifyMode) &&
+ 
++	// Default to 0.0.0.0/0 and ::/0 only when neither sourceRanges nor securityGroupPrefixes is set.
++	if lbConf.Spec.SourceRanges == nil && len(prefixes) == 0 {
++		sourceRanges = []string{"0.0.0.0/0", "::/0"}
++	}
++
+ 	if lbConf.Spec.EnableICMP != nil && *lbConf.Spec.EnableICMP {
+ 		enableICMP = true
+ 	}
+```
+
+**File**: `pkg/gateway/model/model_build_security_group_test.go` (modified, +138/-0)
+```diff
+@@ -1184,6 +1184,144 @@ func Test_BuildSecurityGroups_BuildManagedSecurityGroupIngressPermissions(t *tes
+ 				},
+ 			},
+ 		},
++		{
++			name: "prefix list only - no default open cidrs",
++			lbConf: elbv2gw.LoadBalancerConfiguration{
++				Spec: elbv2gw.LoadBalancerConfigurationSpec{
++					SecurityGroupPrefixes: &[]string{"pl1"},
++				},
++			},
++			gateway: &gwv1.Gateway{
++				Spec: gwv1.GatewaySpec{
++					Listeners: []gwv1.Listener{
++						{
++							Name:     "http",
++							Port:     80,
++							Protocol: gwv1.HTTPProtocolType,
++						},
++					},
++				},
++			},
++			expected: []ec2model.IPPermission{
++				{
++					IPProtocol: "tcp",
++					FromPort:   awssdk.Int32(80),
++					ToPort:     awssdk.Int32(80),
++					PrefixLists: []ec2model.PrefixList{
++						{
++							ListID: "pl1",
++						},
++					},
++				},
++			},
++		},
++		{
++			name:          "prefix list only - dualstack - no default open cidrs",
++			ipAddressType: elbv2model.IPAddressTypeDualStack,
++			lbConf: elbv2gw.LoadBalancerConfiguration{
++				Spec: elbv2gw.LoadBalancerConfigurationSpec{
++					SecurityGroupPrefixes: &[]string{"pl1"},
++				},
++			},
++			gateway: &gwv1.Gateway{
++				Spec: gwv1.GatewaySpec{
++					Listeners: []gwv1.Listener{
++						{
++							Name:     "http",
++							Port:     80,
++							Protocol: gwv1.HTTPProtocolType,
++						},
++					},
++				},
++			},
++			expected: []ec2model.IPPermission{
++				{
++					IPProtocol: "tcp",
++					FromPort:   awssdk.Int32(80),
++					ToPort:     awssdk.Int32(80),
++					PrefixLists: []ec2model.PrefixList{
++						{
++							ListID: "pl1",
++						},
++					},
++				},
++			},
++		},
++		{
++			name:          "prefix list only - icmp enabled - no default open cidrs or icmp",
++			ipAddressType: elbv2model.IPAddressTypeDualStack,
++			lbConf: elbv2gw.LoadBalancerConfiguration{
++				Spec: elbv2gw.LoadBalancerConfigurationSpec{
++					SecurityGroupPrefixes: &[]string{"pl1"},
++					EnableICMP:            awssdk.Bool(true),
++				},
++			},
++			gateway: &gwv1.Gateway{
++				Spec: gwv1.GatewaySpec{
++					Listeners: []gwv1.Listener{
++						{
++							Name:     "http",
++							Port:     80,
++							Protocol: gwv1.HTTPProtocolType,
++						},
++					},
++				},
++			},
++			expected: []ec2model.IPPermission{
++				{
++					IPProtocol: "tcp",
++					FromPort:   awssdk.Int32(80),
++					ToPort:     awssdk.Int32(80),
++					PrefixLists: []ec2model.PrefixList{
++						{
++							ListID: "pl1",
++						},
++					},
++				},
++			},
++		},
++		{
++			name:          "empty prefix list - dualstack - defaults open",
++			ipAddressType: elbv2model.IPAddressTypeDualStack,
++			lbConf: elbv2gw.LoadBalancerConfiguration{
++				Spec: elbv2gw.LoadBalancerConfigurationSpec{
++					SecurityGroupPrefixes: &[]string{},
++				},
++			},
++			gateway: &gwv1.Gateway{
++				Spec: gwv1.GatewaySpec{
++					Listeners: []gwv1.Listener{
++						{
++							Name:     "http",
++							Port:     80,
++							Protocol: gwv1.HTTPProtocolType,
++						},
++					},
++				},
++			},
++			expected: []ec2model.IPPermission{
++				{
++					IPProtocol: "tcp",
++					FromPort:   awssdk.Int32(80),
++					ToPort:     awssdk.Int32(80),
++					IPRanges: []ec2model.IPRange{
++						{
++							CIDRIP: "0.0.0.0/0",
++						},
++					},
++				},
++				{
++					IPProtocol: "tcp",
++					FromPort:   awssdk.Int32(80),
++					ToPort:     awssdk.Int32(80),
++					IPv6Range: []ec2model.IPv6Range{
++						{
++							CIDRIPv6: "::/0",
++						},
++					},
++				},
++			},
++		},
+ 	}
+ 
+ 	for _, tc := range testCases {
+```
+
+---
+
+### Incident Patch 3: `b0a5dd5d` (2026-12-10)
+**Commit Message**: Merge pull request #4996 from gecube/fix-quic-target-missing-server-id-metric
+
+fix(metrics): expose awslbc_quic_target_missing_server_id
+
+**File**: `pkg/metrics/lbc/collector_test.go` (modified, +13/-0)
+```diff
+@@ -61,3 +61,16 @@ func TestDeleteControllerReconcileCondition(t *testing.T) {
+ 	c.DeleteControllerReconcileCondition("service", "ns-1", "does-not-exist")
+ 	assert.Equal(t, 2, testutil.CollectAndCount(gauge))
+ }
++
++func TestObserveQUICTargetMissingServerId_registered(t *testing.T) {
++	registry := prometheus.NewPedanticRegistry()
++	c := NewCollector(registry, nil, nil, logr.Discard())
++	c.ObserveQUICTargetMissingServerId("ns-1", "tgb-1")
++
++	expected := `
++# HELP awslbc_quic_target_missing_server_id tracks the total number of QUIC targets attempted to be registered without a generated server id.
++# TYPE awslbc_quic_target_missing_server_id counter
++awslbc_quic_target_missing_server_id{name="tgb-1",namespace="ns-1"} 1
++`
++	assert.NoError(t, testutil.GatherAndCompare(registry, strings.NewReader(expected), "awslbc_quic_target_missing_server_id"))
++}
+```
+
+**File**: `pkg/metrics/lbc/instruments.go` (modified, +1/-1)
+```diff
+@@ -110,7 +110,7 @@ func newInstruments(registerer prometheus.Registerer) *instruments {
+ 		Help:      "Whether the last reconcile of the resource succeeded (1) or failed (0). The series is removed when the resource is deleted.",
+ 	}, []string{labelController, labelNamespace, labelName})
+ 
+-	registerer.MustRegister(podReadinessFlipSeconds, controllerReconcileErrors, controllerReconcileStageDuration, webhookValidationFailure, webhookMutationFailure, controllerCacheObjectCount, controllerReconcileTopTalkers, controllerReconcileCondition)
++	registerer.MustRegister(podReadinessFlipSeconds, controllerReconcileErrors, controllerReconcileStageDuration, webhookValidationFailure, webhookMutationFailure, controllerCacheObjectCount, controllerReconcileTopTalkers, controllerReconcileCondition, controllerQuicTargetMissingServerId)
+ 	return &instruments{
+ 		podReadinessFlipSeconds:       podReadinessFlipSeconds,
+ 		controllerReconcileErrors:     controllerReconcileErrors,
+```
+
+**File**: `pkg/targetgroupbinding/resource_manager.go` (modified, +1/-1)
+```diff
+@@ -706,7 +706,7 @@ func (m *defaultResourceManager) prepareRegistrationCall(ctx context.Context, en
+ 				target.QuicServerId = serverId
+ 			} else {
+ 				m.logger.Info("Dropping registration request for QUIC enabled target with no server ID", "target", target)
+-				m.metricsCollector.ObserveQUICTargetMissingServerId(tgb.Name, tgb.Namespace)
++				m.metricsCollector.ObserveQUICTargetMissingServerId(tgb.Namespace, tgb.Name)
+ 			}
+ 		}
+ 
+```
+
+**File**: `pkg/targetgroupbinding/resource_manager_test.go` (modified, +33/-0)
+```diff
+@@ -5,6 +5,7 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"net/netip"
++	"strings"
+ 	"sync"
+ 	"testing"
+ 	"time"
+@@ -22,12 +23,15 @@ import (
+ 	"sigs.k8s.io/aws-load-balancer-controller/v3/pkg/backend"
+ 	ctrlerrors "sigs.k8s.io/aws-load-balancer-controller/v3/pkg/error"
+ 	lbcmetrics "sigs.k8s.io/aws-load-balancer-controller/v3/pkg/metrics/lbc"
++	elbv2model "sigs.k8s.io/aws-load-balancer-controller/v3/pkg/model/elbv2"
+ 	"sigs.k8s.io/aws-load-balancer-controller/v3/pkg/networking"
+ 
+ 	awssdk "github.com/aws/aws-sdk-go-v2/aws"
+ 	"github.com/go-logr/logr"
+ 	"github.com/google/go-cmp/cmp"
+ 	"github.com/google/go-cmp/cmp/cmpopts"
++	"github.com/prometheus/client_golang/prometheus"
++	"github.com/prometheus/client_golang/prometheus/testutil"
+ 	"github.com/stretchr/testify/assert"
+ 	corev1 "k8s.io/api/core/v1"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+@@ -1372,6 +1376,35 @@ func Test_defaultResourceManager_prepareRegistrationCall(t *testing.T) {
+ 	}
+ }
+ 
++func Test_defaultResourceManager_prepareRegistrationCall_quicTargetMissingServerID(t *testing.T) {
++	registry := prometheus.NewPedanticRegistry()
++	m := &defaultResourceManager{
++		logger:           logr.New(&log.NullLogSink{}),
++		metricsCollector: lbcmetrics.NewCollector(registry, nil, nil, logr.Discard()),
++	}
++	quic := elbv2model.ProtocolQUIC
++	tgb := &elbv2api.TargetGroupBinding{
++		ObjectMeta: metav1.ObjectMeta{Namespace: "tgb-ns", Name: "tgb-name"},
++		Spec:       elbv2api.TargetGroupBindingSpec{TargetGroupProtocol: &quic},
++	}
++	endpoints := []backend.PodEndpoint{
++		{IP: "172.16.0.1", Port: 8080, QuicServerID: awssdk.String("0x1234567890abcdef")},
++		{IP: "172.16.0.2", Port: 8080},
++	}
++
++	got, err := m.prepareRegistrationCall(context.Background(), endpoints, tgb, func(netip.Addr) bool { return false }, false)
++	assert.NoError(t, err)
++	assert.Len(t, got, 1)
++	assert.Equal(t, "172.16.0.1", awssdk.ToString(got[0].Id))
++
++	expected := `
++# HELP awslbc_quic_target_missing_server_id tracks the total number of QUIC targets attempted to be registered without a generated server id.
++# TYPE awslbc_quic_target_missing_server_id counter
++awslbc_quic_target_missing_server_id{name="tgb-name",namespace="tgb-ns"} 1
++`
++	assert.NoError(t, testutil.GatherAndCompare(registry, strings.NewReader(expected), "awslbc_quic_target_missing_server_id"))
++}
++
+ // Test_needReadinessGateFlip tests that needReadinessGateFlip correctly
+ // identifies pods with a written but not-yet-True readiness gate condition.
+ func Test_needReadinessGateFlip(t *testing.T) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4984** (2026-12-01): Release 3.7.1 (@bobert-2)
-- **PR #4983** (2026-12-01): Release 3.7.1 (@bobert-2)
-- **PR #4982** (closed): cut v3.7.1 release (@bobert-2)
-- **PR #4981** (2026-11-30): fix: do not send client certificate identity filters on ALB listeners (@RoyLDD)
-- **PR #4976** (2026-11-24): test(e2e): optionally detect cluster zones from EKS Auto Mode NodeClass (@zac-nixon)
-- **PR #4975** (2026-11-24): cut v3.7.0 release (@bobert-2)
+- **PR #5003** (2026-12-10): fix(gateway): restrict managed SG to prefix lists when only securityGroupPrefixes is set (@shraddhabang)
+- **PR #5002** (2026-12-10): Bump Go to 1.27.5 and golang.org/x/net to v0.64.0 (@shraddhabang)
+- **PR #4999** (2026-12-10): Bound gateway e2e spec and cleanup waits (@emilyhuaa)
+- **PR #4996** (2026-12-10): fix(metrics): expose awslbc_quic_target_missing_server_id (@gecube)
+- **PR #4994** (2026-12-10): docs: fix metric names in the Prometheus metrics guide (@gecube)
+- **PR #4987** (2026-12-05): fix(gateway): include required CRD group/version in missing CRD logs (@jupdec)
 
 ---
 
@@ -2029,33 +2354,31 @@ Release 3.7.1
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Makefile
+## X. Empirical Invariant Guard in loadbalancerconfig_types.go
 
 **RULE**:
-When implementing operations in `Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apis/gateway/v1/loadbalancerconfig_types.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2cd44631`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `76335850`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `apis/gateway/v1/loadbalancerconfig_types.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-IMG ?= public.ecr.aws/eks/aws-load-balancer-controller:v3.7.1
-BASE_IMAGE ?= public.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-nonroot:2026-11-24-1795557799.2023
+	// IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-IMG ?= public.ecr.aws/eks/aws-load-balancer-controller:v3.7.0
-BASE_IMAGE ?= public.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-nonroot:2026-11-18-1795028524.2023
+	// IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2cd44631` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `76335850` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T03:53:13.466Z",
+  "last_updated": "2026-12-11T04:05:32.734Z",
   "directives": [
     {
       "id": "CD-001",
@@ -132482,6 +132482,94 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E12876-empirical-invariant-guard-in-changelog-m.md",
       "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-Q2ZT",
+      "directive_title": "build mac-x86-64 release on macos-15 (macos-14 runners retired)",
+      "source_repo": "watchexec/watchexec",
+      "source_commit": "5ced9993",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q2ZT-build-mac-x86-64-release-on-macos-15-macos-14-runners-retired.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-QA5K",
+      "directive_title": "one alert builder, failures with their fix, and one notice bar",
+      "source_repo": "TableProApp/TablePro",
+      "source_commit": "abbffbd6",
+      "staged_file": "11_INBOX/candidate-directives/CD-QA5K-one-alert-builder-failures-with-their-fix-and-one-notice-bar.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-QCNP",
+      "directive_title": "update crate keywords after XOF migration",
+      "source_repo": "RustCrypto/hashes",
+      "source_commit": "72aa6170",
+      "staged_file": "11_INBOX/candidate-directives/CD-QCNP-update-crate-keywords-after-xof-migration.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-QDNR",
+      "directive_title": "Empirical Invariant Guard in loadbalancerconfig_types.go",
+      "source_repo": "kubernetes-sigs/aws-load-balancer-controller",
+      "source_commit": "bce02b87",
+      "staged_file": "11_INBOX/candidate-directives/CD-QDNR-empirical-invariant-guard-in-loadbalancerconfig_types-go.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-QES9",
+      "directive_title": "Empirical Invariant Guard in test_lexical_input_budget_contract.py",
+      "source_repo": "Ontos-AI/knowhere",
+      "source_commit": "fade7ecd",
+      "staged_file": "11_INBOX/candidate-directives/CD-QES9-empirical-invariant-guard-in-test_lexical_input_budget_contract-py.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-QFA0",
+      "directive_title": "add weighted exact vs approx quartile benchmarks (benchmarks.sh 10.5.0)",
+      "source_repo": "dathere/qsv",
+      "source_commit": "f88649c8",
+      "staged_file": "11_INBOX/candidate-directives/CD-QFA0-add-weighted-exact-vs-approx-quartile-benchmarks-benchmarks-sh-10-5-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-QILU",
+      "directive_title": "ci: build mac-x86-64 release on macos-15 (macos-14 runners retired)",
+      "source_repo": "watchexec-watchexec-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QILU-ci-build-mac-x86-64-release-on-macos-15-macos-14-runners-retired.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-QL6H",
+      "directive_title": "macos): one alert builder, failures with their fix, and one notice bar",
+      "source_repo": "tableproapp-tablepro-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QL6H-macos-one-alert-builder-failures-with-their-fix-and-one-notice-bar.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
     }
   ]
 }

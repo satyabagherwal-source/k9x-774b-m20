@@ -17952,3 +17952,10 @@ Every entry in this ledger must capture:
 | `learn-github-github-copilotforxcode` | `https://github.com/github/CopilotForXcode` | `42687669` | Multi-dimensional audit evidence | 2026-12-11T03:52:58.499Z |
 | `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `5159f84a` | Multi-dimensional audit evidence | 2026-12-11T03:53:01.578Z |
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `1616bdb6` | Multi-dimensional audit evidence | 2026-12-11T03:53:05.832Z |
+| `learn-huggingface-baai-bge-reranker-v2-m3` | `https://huggingface.co/BAAI/bge-reranker-v2-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-11T04:05:05.248Z |
+| `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `5ced9993` | Multi-dimensional audit evidence | 2026-12-11T04:05:08.793Z |
+| `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `abbffbd6` | Multi-dimensional audit evidence | 2026-12-11T04:05:17.977Z |
+| `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `72aa6170` | Multi-dimensional audit evidence | 2026-12-11T04:05:21.323Z |
+| `learn-github-kubernetes-sigs-aws-load-balancer-controller` | `https://github.com/kubernetes-sigs/aws-load-balancer-controller` | `bce02b87` | Multi-dimensional audit evidence | 2026-12-11T04:05:22.522Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `fade7ecd` | Multi-dimensional audit evidence | 2026-12-11T04:05:24.052Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `f88649c8` | Multi-dimensional audit evidence | 2026-12-11T04:05:24.717Z |

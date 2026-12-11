@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "dfc6cad6",
+  "source_version": "f88649c8",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-11T03:12:25.362Z",
+  "timestamp": "2026-12-11T04:05:25.084Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `dfc6cad6`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-11T03:12:25.362Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `f88649c8`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-11T04:05:25.084Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `dfc6cad6`)
+- **Target Repository**: `dathere/qsv` (Commit: `f88649c8`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T03:12:23.270Z  
+> **Harvest Timestamp**: 2026-12-11T04:05:22.810Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2290,208 +2290,48 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dfc6cad6` (2026-12-11)
-**Commit Message**: docs(stats): STATS_DEFINITIONS — weighted approx no longer blocked; date snapping [skip ci]
+### Incident Patch 1: `f88649c8` (2026-12-11)
+**Commit Message**: bench: add weighted exact vs approx quartile benchmarks (benchmarks.sh 10.5.0) (#5190)
 
-The OOM-fallback, large-file recipe, auto-enable note and hard-limits sections still said
---weight blocks approx quantiles. Since #5189 weighted runs use UDDSketch (and auto-enable
-too). Also documents #5187: approx Date quantiles are rounded to the nearest day.
+Four stats --weight benchmarks (unindexed and indexed, exact and approx/UDDSketch) for #5189,
+reusing frequency_weighted's 'X Coordinate (State Plane)' weight column.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `docs/STATS_DEFINITIONS.md` (modified, +9/-10)
+**File**: `scripts/benchmarks.sh` (modified, +8/-1)
 ```diff
-@@ -298,7 +298,7 @@ Requires loading data into memory and sorting. When `--weight <column>` is speci
- - `median` requires `--median` or `--everything` (unless `--quartiles` is specified, in which case `median` is not returned separately as it's the same as `q2_median`)
- - `mad` requires `--mad` or `--everything`
- - Quartile statistics require `--quartiles` or `--everything`
--- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
-+- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. On `Date` columns, approx estimates are rounded to the nearest day, so a date quantile never prints as the day before. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
+@@ -44,7 +44,7 @@
+ arg_pat="$1"
  
- | Identifier | Level | Summary | Computation |
- |:---|:---:|:---|:---|
-@@ -421,7 +421,7 @@ By default, `stats` produces **exact, deterministic** results. Three opt-in flag
+ # the version of this script
+-bm_version=10.4.0
++bm_version=10.5.0
  
- 1. **Auto-create an index** (when no index exists and input is not stdin) to switch to parallel/indexed processing.
- 2. **Auto-enable approx DataSketches estimators** — flips `--quantile-method` and `--cardinality-method` from `exact` to `approx` where the explicit-validation guards would have accepted them. Specifically:
--   - `--quantile-method` auto-enables unless `--weight` is set; if `--mad` or `--everything` is also set, MAD is auto-disabled (mirroring the existing `--quantile-method approx` guard).
-+   - `--quantile-method` auto-enables, with or without `--weight` (weighted runs use UDDSketch); if `--mad` or `--everything` is also set, MAD is auto-disabled (mirroring the existing `--quantile-method approx` guard).
-    - `--cardinality-method` auto-enables unless `--infer-boolean` is set, or modes are computed (`--mode`/`--everything`) with no `--mode-cardinality-cap`. In that case the exact distinct-value table is kept for the modes anyway, so approx cardinality would save no memory; a `wwarn!` points to `--mode-cardinality-cap` instead, which is what bounds that table.
- 
- A `wwarn!` is emitted listing each auto-enabled estimator. The original OOM error is only propagated when **neither** fallback engages. The sketch fallback can fire even when an index is already present and the OOM check still trips (e.g., with `--jobs 1` on a pre-indexed file) — that is a behavior change from the previous "error out" path in this narrow case. Users can disable the auto-enable by passing `--quantile-method exact` or `--cardinality-method exact` explicitly; the OOM arm scans `argv` for these flag names (since docopt fills in the default `exact` value either way) and skips the auto-enable when either flag was explicitly provided.
-@@ -1265,7 +1265,7 @@ You only need the recipes in this section when:
- | `stats` streaming | none | O(1) | — |
- | `stats --cardinality` (exact) | distinct-value HashMap per column | per-column cardinality | `--cardinality-method approx` (HLL, ~5 KB/col) or `--mode-cardinality-cap <n>` |
- | `stats --mode` / `--everything` | mode tracker HashMap (one entry per distinct value) | per-column cardinality | `--mode-cardinality-cap <n>` (this is the only knob; mode is **not** sketched even under `--cardinality-method approx`) |
--| `stats --median` / `--quartiles` / `--mad` / `--percentiles` | sort buffer per column | column row count | `--quantile-method approx` (t-digest, 
-```
-
----
-
-### Incident Patch 2: `3eda72a1` (2026-12-11)
-**Commit Message**: feat(stats): weighted approx quantiles via UDDSketch (#5189)
-
-* feat(stats): weighted approx quantiles via UDDSketch (prototype, #5186)
-
-Rebased onto master after #5187 and #5188 merged, as one commit. The prototype
-already carried its own versions of both (QuantileOffload, snap_approx_date), so
-those take the prototype side; #5188's header-only-file test case is kept.
-Pre-rebase history (12 commits):
-
-- feat(stats): weighted approx quantiles via UDDSketch (prototype, #5186)
-- docs(stats): update approx-quantile doc comments for weighted UDDSketch
-- fix(stats): don't advise exact when OOM fallback auto-enabled weighted approx
-- fix(stats): auto-enable-aware advice in the dropped-weight warning too
-- fix(stats): approx date quantiles could print a day early
-- fix(stats): restore timestamp_ms_to_rfc3339's doc comment
-- feat(stats): sample weights across an indexed file for the UDDSketch scale
-- fix(stats): fit the UDDSketch weight scale to the estimated total, not just the median
-- fix(stats): don't suggest indexing when the range limit dropped tiny weights
-- perf(stats): apply weighted UDDSketch updates off the pipelined consumer thread
-- perf(stats): offload unweighted t-digest upd
-
-**File**: `.claude/skills/CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ## [Unreleased]
- 
-+### Changed
-+- **`qsv-stats`: `--quantile-method approx` now works with `--weight`.** It was rejected before. Weighted runs use UDDSketch instead of t-digest. Skill regenerated from the USAGE text. ([#5189](https://github.com/dathere/qsv/pull/5189))
-+
- ### Fixed
- - **`qsv_synthesize` with `format=parquet` and no `output_file` returned garbage as success.** With the default TSV output setting the server routed the result to an auto-created `.tsv` temp file, so qsv wrote Parquet bytes into it and the server read them back as UTF-8 text. Parquet from `synthesize` now counts as binary output, like `sqlp`'s: it needs an `output_file`, and the call is refused with a clear message without one. JSONL output that the server saves to a file now gets a `.jsonl` extension instead of `.tsv`/`.csv`, and `synthesize` always writes to a file (its output size follows `--rows`, not the input's size). ([#5178](https://github.com/dathere/qsv/pull/5178))
- - **`qsv_synthesize` with `model` (generate from a saved model) was always refused** with "input_file parameter is required", although qsv refuses an input together with `--model`. A call with `model` and no `input_file` now runs, and its `output_file` is still checked against the allowed directories. ([#5178](https://github.com/dathere/qsv/pull/5178))
-```
-
-**File**: `.claude/skills/qsv/qsv-stats.json` (modified, +1/-1)
-```diff
-@@ -153,7 +153,7 @@
-       {
-         "flag": "--quantile-method",
-         "type": "string",
--        "description": "Algorithm used to compute the median, quartiles and custom percentiles. Choices: exact  - load all values into memory and sort (current behavior). O(N) memory per numeric column, exact deterministic results. approx - use t-digest (Apache DataSketches port, based on Dunning's MergingDigest). O(K) memory per numeric column (K~200 centroids), O(1) quantile reads. Approximate (~1% rank error, more accurate at the tails). Restrictions: * --mad is disabled with a warning under approx. * --weight is rejected; the upstream datasketches crate does not expose weighted-update. * Results may differ slightly across runs with different --jobs values. * Requires a little-endian target. Apache DataSketches does not support big-endian platforms (e.g., s390x); on those builds, this choice is rejected.",
-+        "description": "Algorithm used to compute the median, quartiles and custom percentiles. Choices: exact  - load all values into memory and sort (current behavior). O(N) memory per numeric column, exact deterministic results. approx - use t-digest (Apache DataSketches port, based on Dunning's MergingDigest). O(K) memory per numeric column (K~200 centroids), O(1) quantile reads. Approximate (~1% rank error, more accurate at the tails). With --weight, UDDSketch (Apache DataSketches) is used instead: bounded relative value error, ~250KB per numeric column, and identical results for any --jobs value on the same file. Weights are scaled to fit the median weight and the estimated total weight of a 10,000-row sample (the first rows, or rows spread over the whole file if it is indexed); weights too small for that scale are ignored with a warning, or fail the run if they are all of a column's weight. Restrictions: * --mad is disabled with a warning under approx. * Unweighted results may differ slightly across runs with different --jobs values. * Requires a little-endian target. Apache DataSketches does not support big-endian platforms (e.g., s390x); on those builds, this choice is rejected.",
-         "default": "exact"
-       },
-       {
-```
-
-**File**: `.claude/skills/tests/file-operations.test.ts` (modified, +1/-1)
-```diff
-@@ -730,7 +730,7 @@ describe("path confinement", () => {
-     const NOT_A_PATH = new Set([
-       "--agg", "--align", "--cities-url", "--compression", "--delimiter", "--denominator-key",
-       "--denominator-unit", "--error-format", "--feature-id-key", "--feature-name-key", "--filter",
--      "--group", "--languages", "--quote", "--rnull-values", "--select", "--sentinels-as", "--shard",
-+      "--group", "--languages", "--quantile-method", "--quote", "--rnull-values", "--select", "--sentinels-as", "--shard",
-       "--table-name", "--template",
-       // handled elsewhere: the output_file alias, and luau's inline-or-path scripts
-       "--output", "--begin", "--end",
-```
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `sqlp` SQL from Polars bb50785: a `LATERAL` subquery with `LIMIT` sees the outer row, `generate_series` in `FROM` can take its bounds from an earlier table (`FROM t, generate_series(1, t.n) AS g(v)`), an unqualified outer column resolves inside a correlated subquery's derived table, and a correlated `EXISTS` works in a derived table of a scalar subquery or in a `LATERAL`. Each of these errored before ([pola-rs/polars#31338](https://github.com/pola-rs/polars/pull/31338), [pola-rs/polars#31367](https://github.com/pola-rs/polars/pull/31367), [#5168](https://github.com/dathere/qsv/pull/5168)).
- - The Windows prebuilt binaries (x86_64 MSVC and GNU, ARM64 MSVC and GNU-LLVM, `qsvpy` and `qsv-nightly`) now include `synthesize` and `profile`. Both were added to the Linux and macOS prebuilts in 23.0.1 ([#4371](https://github.com/dathere/qsv/pull/4371)), and Windows was meant to follow. Windows CI now also builds and tests them. ([#5180](https://github.com/dathere/qsv/pull/5180))
- - `excel --error-format formula|both` now works on ODS files. Their error cells used to be read as plain text, so the formula was never shown. This covers ODS files saved by LibreOffice (including its own codes such as `Err:502`) and by Excel. ODS formulas are shown without their `of:` namespace prefix (`#=1/0`, not `#=of:=1/0`) but keep ODS cell-reference syntax (`[.A1]`) ([#5174](https://github.com/dathere/qsv/pull/5174)).
-+- `stats --quantile-method approx` now works with `--weight`, which it used to reject. Weighted runs use Apache DataSketches' UDDSketch: about 250 KB per numeric column, error bounded relative to the value, and the same result for any `--jobs` value. On 20M rows it used ~29 MB instead of 1,250 MB, at about exact's speed, with ≤ 0.4% relative error. UDDSketch weights are whole numbers, so weights are scaled to fit a 10,000-row sample's median and estimated total weight. The sample is spread over the whole file if it's indexed. Weights that would overflow are an error before any output is written; weights too small for the scale are ignored with a warning that says how much of a column's weight they were, and fail the run if they are all of a column's weight (its quantiles would be blank). The OOM fallback's automatic switch to `approx` now covers weighted runs too ([#5189](https://github.com/dathere/qsv/pull/5189)).
- 
- ### Changed
- 
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -636,7 +636,7 @@ polars = { git = "https://github.com/pola-rs/polars", rev = "082aa0ad604f5fe1b97
- # support big-endian targets, so we exclude the crate on big-endian builds.
- # Code paths that use it are guarded by #[cfg(not(target_endian = "big"))].
- [target.'cfg(not(target_endian = "big"))'.dependencies]
--datasketches = { version = "0.7", features = ["frequencies", "hll", "tdigest"] }
-+datasketches = { version = "0.7", features = ["frequencies", "hll", "tdigest", "uddsketch"] }
- 
- # AVX-512 is an x86_64-only ISA extension; Polars' avx512 kernels are inert on
- # other targets, so gate the feature to x86_64. Cargo unions these features with
-```
-
-**File**: `docs/STATS_DEFINITIONS.md` (modified, +2/-2)
-```diff
-@@ -298,7 +298,7 @@ Requires loading data into memory and sorting. When `--weight <column>` is speci
- - `median` requires `--median` or `--everything` (unless `--quartiles` is specified, in which case `median` is not returned separately as it's the same as `q2_median`)
- - `mad` requires `--mad` or `--everything`
- - Quartile statistics require `--quartiles` or `--everything`
--- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). Under that mode, `--mad` is auto-disabled with a warning, `--weight` is rejected, and results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
-+- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
- 
- | Identifier | Level | Summary | Computation |
- |:---|:---:|:---|:---|
-@@ -411,7 +411,7 @@ By default, `stats` produces **exact, deterministic** results. Three opt-in flag
- 
- | Flag | Default | Sketch | Memory | Error | Restrictions / Notes |
- |:---|:---|:---|:---|:---|:---|
--| `--quantile-method approx` | `exact` | t-digest (Apache DataSketches port of Dunning's [MergingDigest](https://arxiv.org/abs/1902.04023), ~200 centroids) | O(K) per numeric column | ~1% rank error (more accurate at the tails) | Replaces the sort-based `median`/`q1`/`q2_median`/`q3`/`iqr`/fences/`skewness`/`percentiles` pipeline. `--mad` is auto-disabled with a warning (MAD requires a second pass that t-digest does not support). `--weight` is rejected (the upstream `datasketches` crate does not expose a weighted-update API). Results may differ ~1% across runs with different `--jobs` values (`TDigestMut::merge` is associative but not chunk-count-invariant); pin `--jobs 1` for run-to-run determinism. |
-+| `--quantile-method approx` | `exact` | t-digest (Apache DataSketches port of Dunning's [MergingDigest](https://arxiv.org/abs/1902.04023), ~200 centroids) | O(K) per numeric column | ~1% rank error (more accurate at the tails) | Replaces the sort-based `median`/`q1`/`q2_median`/`q3`/`iqr`/fences/`skewness`/`percentiles` pipeline. `--mad` is auto-disabled with a warning (MAD requires a second pass that t-digest does not support). With `--weight`, a UDDSketch (Apache DataSketches; 4,096 buckets, ~250 KB per numeric column, bounded relative value error) replaces the t-digest, because t-digest has no weighted update. Its result is the same for any `--jobs` value. Unweighted results may differ ~1% across runs with different `--jobs` values (`TDigestMut::merge` is associative but not chunk-count-invariant); pin `--jobs 1` for run-to-run determinism. |
- | `--cardinality-method approx` | `exact` | [HyperLogLog](https://en.wikipedia.org/wiki/HyperLogLog) (Apache DataSketches port, lg_k=12) | ~5KB per column | ~1.5% relative standard error | Replaces exact `cardinality`/`uniqueness_ratio` only where no exact count exists: with modes computed (`--mode`/`--everything`) and no `--mode-cardinality-cap`, the exact tracker's count is reported and no sketch is built; with modes and a cap, only columns whose tracker was dropped use the estimate; without mode tracking, every column does. The estimate is clamped to the row count. Reproducible across *parallel* `--jobs` values (the HLL union used at merge time is associative and order-invariant, so chunk completion order does not affect the final estimate), but `--jobs 1` never reaches that union and so can report a different estimate than any parallel run — see [Recipe: stats on Very Large Files](#recipe-stats-on-very-large-files). `--infer-boolean` forces `exact` (boolean inference needs `cardinality == 2` exactness); a one-time warning is emitted. The `--mode-cardinality-cap` `>=<n>` sentinel is **never** emitted under `approx` — only mode/antimode columns remain gated by the cap. |
- | `--mode-cardinality-cap <n>` | `0` (unbounded) | bounds the mode/ant
-```
-
-**File**: `docs/contributor/STATS_QUICK_REFERENCE.md` (modified, +4/-4)
-```diff
-@@ -10,7 +10,7 @@ The `stats` command in qsv is a high-performance CSV statistics engine that:
- - **Computes up to 48 summary statistics** per column (beyond the `field`/`type` identifiers)
- 
- ## File Location
--`src/cmd/stats.rs` (~7,875 lines)
-+`src/cmd/stats.rs` (~8,210 lines)
- 
- ## Key Entry Points
- 
-@@ -175,7 +175,7 @@ Bob,25,87.2" | ./target/release/qsv stats
- - Full technical guide: `STATS_TECHNICAL_GUIDE.md` (this repo)
- - qsv wiki: https://github.com/dathere/qsv/wiki
- - stats command docs: `/docs/PERFORMANCE.md`
--- Test cases: `tests/test_stats.rs` (~10,383 lines)
-+- Test cases: `tests/test_stats.rs` (~11,909 lines)
- 
- ## Quick Debugging
- 
-@@ -200,11 +200,11 @@ cat file.stats.csv.data.jsonl | jq . | head
- 
- | File | Purpose |
- |------|---------|
--| `src/cmd/stats.rs` | Main implementation (~7,875 lines) |
-+| `src/cmd/stats.rs` | Main implementation (~8,210 lines) |
- | `src/config.rs` | CSV reader configuration |
- | `src/select.rs` | Column selection logic |
- | `src/util.rs` | Utility functions |
--| `tests/test_stats.rs` | Comprehensive test suite (~10,383 lines) |
-+| `tests/test_stats.rs` | Comprehensive test suite (~11,909 lines) |
- | `Cargo.toml` | Dependencies (see `stats` and `csv` crates) |
- 
- ---
-```
-
-**File**: `docs/help/stats.md` (modified, +1/-1)
-```diff
-@@ -256,7 +256,7 @@ qsv stats --help
- | &nbsp;`‑‑quartiles`&nbsp; | flag | Compute the quartiles (using method 3), the IQR, the lower/upper, inner/outer fences and skewness. <https://en.wikipedia.org/wiki/Quartile#Method_3> |  |
- | &nbsp;`‑‑percentiles`&nbsp; | flag | Compute custom percentiles using the nearest rank method. <https://en.wikipedia.org/wiki/Percentile#The_nearest-rank_method> |  |
- | &nbsp;`‑‑percentile‑list`&nbsp; | string | Comma-separated list of percentiles to compute. For example, "5,10,40,60,90,95" will compute percentiles 5th, 10th, 40th, 60th, 90th, and 95th. Multiple percentiles are separated by the QSV_STATS_SEPARATOR environment variable. If not set, the default separator is "\|". It is ignored if --percentiles is not set. Special values "deciles" and "quintiles" are automatically expanded to "10,20,30,40,50,60,70,80,90" and "20,40,60,80" respectively. | `5,10,40,60,90,95` |
--| &nbsp;`‑‑quantile‑method`&nbsp; | string | Algorithm used to compute the median, quartiles and custom percentiles. Choices: exact  - load all values into memory and sort (current behavior). O(N) memory per numeric column, exact deterministic results. approx - use t-digest (Apache DataSketches port, based on Dunning's MergingDigest). O(K) memory per numeric column (K~200 centroids), O(1) quantile reads. Approximate (~1% rank error, more accurate at the tails). | `exact` |
-+| &nbsp;`‑‑quantile‑method`&nbsp; | string | Algorithm used to compute the median, quartiles and custom percentiles. Choices: exact  - load all values into memory and sort (current behavior). O(N) memory per numeric column, exact deterministic results. approx - use t-digest (Apache DataSketches port, based on Dunning's MergingDigest). O(K) memory per numeric column (K~200 centroids), O(1) quantile reads. Approximate (~1% rank error, more accurate at the tails). With --weight, UDDSketch (Apache DataSketches) is used instead: bounded relative value error, ~250KB per numeric column, and identical results for any --jobs value on the same file. Weights are scaled to fit the median weight and the estimated total weight of a 10,000-row sample (the first rows, or rows spread over the whole file if it is indexed); weights too small for that scale are ignored with a warning, or fail the run if they are all of a column's weight. | `exact` |
- | &nbsp;`‑‑cardinality‑method`&nbsp; | string | Algorithm used to compute the --cardinality column. Choices: exact  - track every unique value in a frequency map (current behavior). O(cardinality) memory per column. Subject to --mode-cardinality-cap, which emits the ">=&lt;n&gt;" sentinel on overflow. approx - use HyperLogLog (Apache DataSketches port, lg_k=12). O(1) memory per column (~5KB), ~1.5% relative standard error. | `exact` |
- | &nbsp;`‑‑mode‑cardinality‑cap`&nbsp; | integer | Bound mode-tracking memory on high-cardinality columns. When > 0, if a column's mode tracker grows past &lt;n&gt; UNIQUE values (true cardinality, for both unweighted and weighted runs), qsv drops it and emits sentinel values instead of exact modes and cardinality. The cap is a direct memory bound on the tracker, which stores one entry per unique value. | `0` |
- | &nbsp;`‑‑round`&nbsp; | integer | Round statistics to &lt;decimal_places&gt;. Rounding is done following Midpoint Nearest Even (aka "Bankers Rounding") rule. <https://docs.rs/rust_decimal/latest/rust_decimal/enum.RoundingStrategy.html> If set to the sentinel value 9999, no rounding is done. For dates - range, stddev & IQR are rounded to 1e-5 day precision (sub-second), with trailing zeros trimmed in the displayed output. | `4` |
+ # runs of a benchmark whose means are within this percentage of each other tie in the rank
+ # column (see the delta & rank comments near the end)
+@@ -1886,6 +1886,13 @@ run stats "$qsv_bin" stats --force "$data"
+ # runs anyway, so the stats_everything_approx pair cannot show what HLL alone costs
+ run stats_cardinality "$qsv_bin" stats "$data" --force --cardinality --cache-threshold 0
+ run stats_cardinality_approx "$qsv_bin" stats "$data" --force --cardinality --cardinality-method approx --cache-threshold 0
++# exact vs approx WEIGHTED quartiles: approx uses a UDDSketch per column. Unindexed, the weight
++# scale is sampled from the first rows and the sketch updates run on a helper thread; indexed,
++# the sample spans the whole file and chunks are merged. Empty weights default to 1.0.
++run stats_weighted_quartiles "$qsv_bin" stats "$data" --force --quartiles --weight "'X Coordinate (State Plane)'" --cache-threshold 0
++run stats_weighted_quartiles_approx "$qsv_bin" stats "$data" --force --quartiles --weight "'X Coordinate (State Plane)'" --quantile-method approx --cache-threshold 0
++run --index stats_weighted_quartiles_index "$qsv_bin" stats "$data" --force --quartiles --weight "'X Coordinate (State Plane)'" --cache-threshold 0
++run --index stats_weighted_quartiles_approx_index "$qsv_bin" stats "$data" --force --quartiles --weight "'X Coordinate (State Plane)'" --quantile-method approx --cache-threshold 0
+ run stats_create_cache "$qsv_bin" stats --force "$data" --cache-threshold 1
+ run --index stats_index "$qsv_bin" stats --force "$data"
+ run --index stats_index_with_cache "$qsv_bin" stats "$data" --cache-threshold 1
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5190** (2026-12-11): bench: add weighted exact vs approx quartile benchmarks (benchmarks.sh 10.5.0) (@jqnatividad)
 - **PR #5189** (2026-12-11): feat(stats): weighted approx quantiles via UDDSketch (@jqnatividad)
 - **PR #5188** (2026-12-10): perf(stats): approx t-digest updates off the unindexed pipeline's bottleneck thread (@jqnatividad)
 - **PR #5187** (2026-12-10): fix(stats): approx date quantiles could print a day early (@jqnatividad)
 - **PR #5185** (2026-12-10): deps: bump polars to 082aa0a (@jqnatividad)
 - **PR #5184** (2026-12-10): build(deps): bump dtolnay/rust-toolchain from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31 (@dependabot[bot])
-- **PR #5183** (2026-12-09): refactor: drop redundant clones and collects in timebucketp and profile (@jqnatividad)
 
 ---
 
@@ -2511,34 +2351,38 @@ Pre-rebase history (12 commits):
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(stats): STATS_DEFINITIONS — weighted approx no longer blocked; date snappin
+## X. bench: add weighted exact vs approx quartile benchmarks (benchmarks.sh 10.5.0)
 
 **RULE**:
-When implementing operations in `docs/STATS_DEFINITIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/benchmarks.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dfc6cad6`: docs(stats): STATS_DEFINITIONS — weighted approx no longer blocked; date snapping [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f88649c8`: bench: add weighted exact vs approx quartile benchmarks (benchmarks.sh 10.5.0). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/STATS_DEFINITIONS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/benchmarks.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. On `Date` columns, approx estimates are rounded to the nearest day, so a date quantile never prints as the day before. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
-   - `--quantile-method` auto-enables, with or without `--weight` (weighted runs use UDDSketch); if `--mad` or `--everything` is al
+bm_version=10.5.0
+# exact vs approx WEIGHTED quartiles: approx uses a UDDSketch per column. Unindexed, the weight
+# scale is sampled from the first rows and the sketch updates run on a helper thread; indexed,
+# the sample spans the whole file and chunks are merged. Empty weights default to 1.0.
+run stats_weighted_quartiles "$qsv_bin" stats "$data" --force --quartiles --weight "'X Coordinate (State Plane)'" --cache-threshold 0
+run stats_weighted_quartiles_approx "$qsv_bin" stats "$data" --force --quartiles --weight "'X Coordinate (State Plane)'" --quantile-method approx --cache-threshold 0
+run --index stats_weighted_quartiles_index "$qsv_bin" stats "$data" --force --quartiles --weight "'X Coordinate (State Plane)'" --cache-threshold 0
+run --index stats_weighted_quartiles_approx_index "$qsv_bin" stats "$data" --force --quartiles --weight "'X Coordinate (State Plane)'" --quantile-method approx --cache-threshold 0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- When `--quantile-method approx` is set, `median`, `q1`, `q2_median`, `q3`, `iqr`, the four fences, `skewness`, and `percentiles` are computed from a t-digest sketch (Apache DataSketches port of Dunning's MergingDigest, ~200 centroids, ~1% rank error — more accurate at the tails). See [Approximate Algorithms (Opt-In)](#approximate-algorithms-opt-in). With `--weight`, a UDDSketch is used instead (bounded relative value error, ~250 KB per numeric column, the same result for any `--jobs` value). Weights are scaled to whole numbers that fit a 10,000-row sample's median and estimated total weight; weights that would overflow are an error, and weights too small for the scale are ignored with a warning, or fail the run if they are all of a column's weight. Under that mode, `--mad` is auto-disabled with a warning, and unweighted results may differ slightly across runs with different `--jobs` values (pin `--jobs 1` for run-to-run determinism).
-   - `--quantile-method` auto-enables unless `--weight` is set; if `--mad` or `--everything` is also set, MAD is auto-disabled (mirroring the existing `--quantile-method approx` guard).
-| `stats --median` / `--quartiles` / `--mad` / `--percentiles` |
+bm_version=10.4.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dfc6cad6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f88649c8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

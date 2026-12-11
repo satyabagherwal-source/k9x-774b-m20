@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T18:24:01.320Z",
+  "timestamp": "2026-12-11T04:05:32.521Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tableproapp-tablepro-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tableproapp-tablepro-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T18:24:01.320Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T04:05:32.521Z`  
 > **Learning ID**: `LEARN-EVO-tableproapp-tablepro-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source**: github ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
-> **Source Version**: `fe908eb4`  
+> **Source Version**: `abbffbd6`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T18:23:55.049Z  
+> **Timestamp**: 2026-12-11T04:05:17.150Z  
 > **Learning ID**: `learn-github-tableproapp-tablepro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T18:23:54.745Z  
+> **Harvest Timestamp**: 2026-12-11T04:05:17.145Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Free, open-source native database client for macOS, Linux, iPhone and iPad.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6608 stars
+- **Stars / Engagement**: 6621 stars
 
 ---
 
@@ -1821,11 +1821,11 @@ public enum MongoVocabulary {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4933** (2026-12-09): **Pg Up and Pg Down don't work on the resultset table**
+  *Symptoms*: ### What happened?  Pressing Page Up or Page Down while focused on the table does nothing.  ### Steps to reproduce  Run a query Move to the result table Press page down  ### Expected behavior  _No response_  ### Database type  _No response_  ### Database server version  _No response_  ### TablePro version  every version  ### Platform  macOS  ### OS version & hardware  _No response_  ### Installed from (Linux)  _No response_  ### Debugging information (Linux)  ```text  ```  ### Screenshots / Logs  _No response_
+
 - **Issue #4712** (2026-11-29): **fix(cassandra): Amazon Keyspaces IAM sign-in signs with the ISO 8601 timestamp Keyspaces reads**
   *Symptoms*: ## Summary  - The Amazon Keyspaces SigV4 login sends `amzdate`, `X-Amz-Date` and the string-to-sign time as `yyyy-MM-ddTHH:mm:ss.SSSZ`, the form AWS's Java, Python, Go and Node.js Keyspaces plugins send. The compact SigV4 form we sent made Keyspaces answer "Internal Server Error". - Milliseconds are truncated, never rounded into the next second, and the scope date comes from the same instant. - `KeyspacesSigV4Tests/authResponseShape` pinned the old compact `amzdate` and is updated with it. - Body-only change in PluginKit, no ABI change. The host's PluginKit carries it, so installed Cassandra plugins get it with the app.  ## Test plan  - `KeyspacesSigV4Tests/awsReferenceVector` and `awsReferenceVectorWithSessionToken` check the full response against the test vector AWS's plugins share (signature `7f3691c1…`). Both fail on `main` and pass here. - `KeyspacesSigV4Tests/amzDateMilliseconds` covers truncation at a second and a year boundary. - Not run against a live Keyspaces endpoint.  Fixes #4705 
-
-- **Issue #4705** (2026-11-29): **Amazon Keyspaces IAM (SigV4) login fails with "Internal Server Error (0x02000000)"**
-  *Symptoms*: ### What happened?  **Environment:** TablePro 0.88.0 on macOS 27.2.1  **Setup:**  - Host `cassandra.<region>.amazonaws.com`, port 9142, SSL on - Auth: AWS IAM with an IAM Identity Center (SSO) profile (`aws sso login` done beforehand) - Region set to `<region>`, matching the host  **Result:** Connecting fails with `Internal Server Error' (0x02000000)`. That's the driver's server-error code, so Keyspaces itself rejected the request.  **Expected:** Connection succeeds.  **Same credentials work elsewhere:** `cqlsh-expansion` with the AWS SigV4 auth plugin connects using the same profile and region:  ```sh AWS_PROFILE=<profile> AWS_DEFAULT_REGION=<region> cqlsh-expansion cassandra.<region>.amazonaws.com 9142 --ssl ```  **Possibly related:** The review on #1572 flagged that the Keyspaces login sends its timestamp (`amzdate`) in the compact SigV4 format. AWS's plugins send `YYYY-MM-DDTHH:mm:ss.SSSZ`. That thread was never resolved.  ### Steps to reproduce  _No response_  ### Expected behavior  _No response_  ### Database type  Cassandra  ### Database server version  _No response_  ### TablePro version  0.88.0  ### Platform  macOS  ### OS version & hardware  macOS 27.2.1 / Apple Silicon  ### Installed from (Linux)  None  ### Debugging information (Linux)  ```text  ```  ### Screenshots / Logs  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1842,886 +1842,489 @@ public enum MongoVocabulary {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe908eb4` (2026-12-07)
-**Commit Message**: fix(connections): float the editor's tabs over the pane with a hard scroll edge (#4901)
+### Incident Patch 1: `569b8ecf` (2026-12-10)
+**Commit Message**: feat(macos): one alert builder, failures with their fix, and one notice bar (#4961)
 
-**File**: `.claude/rules/design.md` (modified, +2/-2)
+**File**: `.claude/rules/design.md` (modified, +6/-0)
 ```diff
-@@ -19,7 +19,7 @@ paths:
- - **Glass is the controls and navigation layer:** toolbars, sidebars, inspectors, floating bars and the buttons in them. Content (the grid, the editor, values, lists, forms, progress) sits on the window's own background, which `ThemeWindowBackdrop` and `DetailColumnBackdrop` own.
- - **Glass comes from the system:** `.buttonStyle(.glass)` and `.glassProminent`, `glassEffect` on a custom control inside a `GlassEffectContainer` with the controls beside it, so they blend and morph together, and in AppKit `NSButton.BezelStyle.glass`, `NSGlassEffectView` with the content in its `contentView`, and `NSGlassEffectContainerView`. All are macOS 26.
- - **No glass on content, no glass cards, no glass on glass.** A list filling a glass sidebar or inspector takes `.splitItemGlassBackground()`, never a material of its own.
--- **A floating bar has no divider and no background of its own.** It is a `safeAreaBar`, and the automatic scroll edge effect separates it from content (AppKit `NSScrollEdgeEffectStyle`, 26.1). At rest no content sits under it.
-+- **A floating bar draws no divider and no background of its own.** It is `.floatingBar(edge:)`: a `safeAreaBar` whose hard scroll edge effect hides what scrolls under it (AppKit `NSScrollEdgeEffectStyle`, 26.1). At rest no content sits under it.
- - **Status that isn't a control isn't glass:** plain text and a system progress indicator. A toolbar item that only reports is unbordered (`isBordered = false`, SwiftUI `.sharedBackgroundVisibility(.hidden)`).
+@@ -41,6 +41,12 @@ paths:
+ - **The control fits the choice:** a segmented picker for a mode (`.viewSwitcherStyle()` for switching views), a pop-up or menu for many options, a switch for on and off, a list with selection for items.
+ - **Every empty, failed or unavailable state shows its next action** in a `ContentUnavailableView`, through `UnavailableStateView` until the deployment target reaches macOS 14.
  
- ## Hierarchy and layout
-@@ -53,7 +53,7 @@ paths:
-   - `.glassProminent` and `.glass`: `.borderedProminent` and `.bordered`.
-   - `.controlSize(.extraLarge)`: `.large` on macOS 13, where it doesn't exist.
-   - `glassEffect` on a custom control: the system material in the same shape through `themeMaterial(_:_:in:)`, as `DiagramZoomToolbar` does. `GlassEffectContainer`: its content alone.
--  - `safeAreaBar`: `safeAreaInset`.
-+  - `safeAreaBar`: `safeAreaInset` on the bar material, both in `.floatingBar(edge:)`.
-   - A concentric shape: `RoundedRectangle(cornerRadius:style: .continuous)`, the one place a fixed radius stays.
-   - `.buttonSizing(.flexible)`: the label at `.frame(maxWidth: .infinity)`.
-   - `.presentationSizing(.fitted)`: the hosting controller's preferred content size.
-```
-
-**File**: `apple/TablePro/Views/Components/DesignSystem/ChromeBars.swift` (modified, +16/-0)
-```diff
-@@ -16,6 +16,22 @@ extension View {
-         }
-     }
- 
-+    // Hard, since on macOS 27 the automatic edge style draws nothing under a custom bar and the soft one lets text
-+    // read through a translucent control.
-+    @ViewBuilder
-+    func floatingBar<Bar: View>(edge: VerticalEdge, @ViewBuilder _ bar: () -> Bar) -> some View {
-+        if #available(macOS 26.0, *) {
-+            scrollEdgeEffectStyle(.hard, for: edge == .top ? .top : .bottom)
-+                .safeAreaBar(edge: edge) { bar() }
-+        } else {
-+            safeAreaInset(edge: edge, spacing: 0) {
-+                bar()
-+                    .frame(maxWidth: .infinity)
-+                    .background(.bar)
-+            }
-+        }
-+    }
++## Messages
 +
-     // Before macOS 26 nothing fades content under a transparent title bar, so a scroll view stops below it.
-     @ViewBuilder
-     func titlebarScrollClip() -> some View {
++- **Where a message goes:** the state of something on screen is a `NoticeBar` in that pane, and one about the whole connection sits in the content column's top accessory; a pane that failed or is unavailable is a `StatePane` with its next action; a failed command is an alert from `ErrorPresentation` with its fix as a button and the codes under Show Details; a decision that cannot be undone is an alert; a secret is an alert sheet with a secure field. An alert never only informs, and nothing alerts at launch.
++- **Every alert is an `AlertKind` built by `AlertHelper`**, and SwiftUI views reach the same path through `.messageAlert` and `.errorAlert`, so no caller sets a key equivalent. A command the person chose keeps Return on a plain verb (HIG Alerts, the Empty Trash rule); a loss they did not choose is red with no default; a request someone else made has no default and its refusal takes Escape; "always" is the alert's suppression checkbox. The caution badge is only for a failure that may have lost data.
++- **Copy:** a failure title is a title-case fragment, "Couldn't Save “orders”"; a confirmation a short question, "Delete “orders”?"; a permission "Allow “Cursor” to Access “Shop”?" with Allow and Don’t Allow; names in curly quotes; Cancel titled Cancel; no message that explains the buttons. `scripts/ci/check-string-catalogs.py` holds the failure pattern and the quotes over the catalog.
++
+ ## Shape, symbols, color, motion
+ 
+ - **Corners follow their container:** `ConcentricRectangle` or `.rect(corners: .concentric(minimum:))` (26), and in AppKit `cornerConfiguration` with `.containerConcentric` (27). No fixed radius near a window's edge, no hand-drawn border.
 ```
 
-**File**: `apple/TablePro/Views/ConnectionForm/Shell/ConnectionEditorDetailViewController.swift` (modified, +2/-5)
+**File**: `apple/Packages/TableProCore/Sources/TableProBigtableCore/Config/BigtableConnectionSettings.swift` (modified, +3/-3)
 ```diff
-@@ -16,21 +16,18 @@ final class ConnectionEditorDetailViewController: NSViewController {
-         case recordMissing
+@@ -36,15 +36,15 @@ public struct BigtableConnectionSettings: Sendable, Equatable {
+             throw BigtableError.configuration(String(localized: "Enter a Project ID, or use a service account key that names one."))
+         }
+         guard isValidProjectId(projectId) else {
+-            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not a Google Cloud project ID."), projectId))
++            throw BigtableError.configuration(String(format: String(localized: "“%@” is not a Google Cloud project ID."), projectId))
+         }
+         let instanceId = trimmed(database) ?? trimmed(fields[BigtableFieldID.instanceId])
+         if let instanceId, !isValidResourceId(instanceId) {
+-            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not a Bigtable instance ID."), instanceId))
++            throw BigtableError.configuration(String(format: String(localized: "“%@” is not a Bigtable instance ID."), instanceId))
+         }
+         let appProfileId = trimmed(fields[BigtableFieldID.appProfileId])
+         if let appProfileId, !isValidResourceId(appProfileId) {
+-            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not an app profile ID."), appProfileId))
++            throw BigtableError.configuration(String(format: String(localized: "“%@” is not an app profile ID."), appProfileId))
+         }
+         return BigtableConnectionSettings(projectId: projectId, instanceId: instanceId, appProfileId: appProfileId)
+     }
+```
+
+**File**: `apple/Packages/TableProCore/Sources/TableProBigtableCore/Data/BigtableRow.swift` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ public struct BigtableColumn: Hashable, Sendable, Comparable {
+     public init(name: String) throws {
+         guard let colon = name.unicodeScalars.firstIndex(of: ":"), colon != name.startIndex else {
+             throw BigtableError.configuration(String(
+-                format: String(localized: "\"%@\" is not a column. Name it as family:qualifier."), name
++                format: String(localized: "“%@” is not a column. Name it as family:qualifier."), name
+             ))
+         }
+         self.family = String(name.unicodeScalars[..<colon])
+```
+
+**File**: `apple/Packages/TableProCore/Sources/TableProBigtableCore/Wire/BigtableBytes.swift` (modified, +1/-1)
+```diff
+@@ -30,7 +30,7 @@ public enum BigtableBytes {
+     public static func parse(_ text: String) throws -> Data {
+         guard text.hasPrefix(base64Prefix) else { return Data(text.utf8) }
+         guard let data = Data(base64Encoded: String(text.dropFirst(base64Prefix.count))) else {
+-            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not valid base64."), text))
++            throw BigtableError.configuration(String(format: String(localized: "“%@” is not valid base64."), text))
+         }
+         return data
+     }
+```
+
+**File**: `apple/Packages/TableProCore/Sources/TableProBigtableCore/Wire/BigtableClient.swift` (modified, +4/-4)
+```diff
+@@ -60,7 +60,7 @@ public final class BigtableClient: @unchecked Sendable {
+ 
+     public func switchInstance(to instanceId: String) throws {
+         guard BigtableConnectionSettings.isValidResourceId(instanceId) else {
+-            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not a Bigtable instance ID."), instanceId))
++            throw BigtableError.configuration(String(format: String(localized: "“%@” is not a Bigtable instance ID."), instanceId))
+         }
+         lock.withLock { instance = instanceId }
+     }
+@@ -185,18 +185,18 @@ public final class BigtableClient: @unchecked Sendable {
+ 
+     func tablePath(_ table: String) throws -> String {
+         guard BigtableConnectionSettings.isValidResourceId(table) else {
+-            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not a Bigtable table ID."), table))
++            throw BigtableError.configuration(String(format: String(localized: "“%@” is not a Bigtable table ID."), table))
+         }
+         return instancePath + "/tables/" + table
      }
  
--    private let store: ConnectionEditorStore
-     private let onCloseMissingRecord: () -> Void
-     private let makePage: @MainActor (ConnectionEditorPane) -> AnyView
-     private var paneHosts: [ConnectionEditorPane: NSHostingController<AnyView>] = [:]
-     private var recordMissingHost: NSHostingController<ConnectionEditorRecordMissingView>?
-     private(set) var shownContent: Content?
+     func url(_ endpoint: String, _ path: String, query: [URLQueryItem] = []) throws -> URL {
+         guard var components = URLComponents(string: endpoint + path) else {
+-            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not a valid path."), path))
++            throw BigtableError.configuration(String(format: String(localized: "“%@” is not a valid path."), path))
+         }
+         if !query.isEmpty { components.queryItems = query }
+         guard let url = components.url else {
+-            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not a valid path."), path))
++            throw BigtableError.configuration(String(format: String(localized: "“%@” is not a valid path."), path))
+         }
+         return url
+     }
+```
+
+**File**: `apple/Packages/TableProCore/Sources/TableProBigtableCore/Wire/BigtableStatement.swift` (modified, +1/-1)
+```diff
+@@ -243,7 +243,7 @@ private struct RequestScanner {
+         }
+         guard let text = query["limit"] else { return nil }
+         guard let limit = Int(text), limit > 0 else {
+-            throw BigtableError.configuration(String(format: String(localized: "\"%@\" is not a row limit. Use a whole number above 0."), text))
++            throw BigtableError.configuration(String(format: String(localized: "“%@” is not a row limit. Use a whole number above 0."), text))
+         }
+         return limit
+     }
+```
+
+**File**: `apple/Packages/TableProCore/Sources/TableProFirebaseClient/Config/FirebaseConnectionSettings.swift` (modified, +2/-2)
+```diff
+@@ -59,7 +59,7 @@ public struct FirebaseConnectionSettings: Sendable, Equatable {
+         let projectId = trimmed(fields[FirebaseFieldID.projectId]) ?? credentialProject
+         if let projectId, !isValidProjectId(projectId) {
+             throw FirebaseError.configuration(
+-                String(format: String(localized: "\"%@\" is not a Google Cloud project ID."), projectId)
++                String(format: String(localized: "“%@” is not a Google Cloud project ID."), projectId)
+             )
+         }
+         let databaseURL = try trimmed(fields[FirebaseFieldID.databaseURL]).map { try parseDatabaseURL($0, emulator: authMethod == .emulator) }
+@@ -138,7 +138,7 @@ public struct FirebaseConnectionSettings: Sendable, Equatable {
+ 
+     private static func invalidURL(_ text: String) -> FirebaseError {
+         .configuration(String(
+-            format: String(localized: "\"%@\" is not a Realtime Database URL. It looks like https://<name>.firebaseio.com or https://<name>.<region>.firebasedatabase.app."),
++            format: String(localized: "“%@” is not a Realtime Database URL. It looks like https://<name>.firebaseio.com or https://<name>.<region>.firebasedatabase.app."),
+             text
+         ))
+     }
+```
+
+**File**: `apple/Packages/TableProCore/Sources/TableProFirebaseClient/Firestore/FirestoreCellCodec.swift` (modified, +1/-1)
+```diff
+@@ -115,7 +115,7 @@ public enum FirestoreCell {
+         default: example = typeName
+         }
+         return .configuration(String(
+-            format: String(localized: "\"%@\" is not a valid %@. Example: %@"), text, typeName, example
++            format: String(localized: "“%@” is not a valid %@. Example: %@"), text, typeName, example
+         ))
+     }
+ }
+```
+
+---
+
+### Incident Patch 2: `19e00449` (2026-12-11)
+**Commit Message**: fix(hana): bump Go toolchain to 1.27.5 for GO-2026-7038 (#4974)
+
+Co-authored-by: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>
+
+**File**: `apple/Native/HanaBridge/THIRD_PARTY_NOTICES.md` (modified, +2/-2)
+```diff
+@@ -8,7 +8,7 @@ everything below is statically linked into it. The helper ships inside the SAP H
+ | --- | --- | --- | --- |
+ | [go-hdb](https://github.com/SAP/go-hdb) | v1.18.12 | Apache-2.0 | 2014-2026 SAP SE or an SAP affiliate company and go-hdb contributors |
+ | [golang.org/x/text](https://pkg.go.dev/golang.org/x/text) | v0.42.0 | BSD-3-Clause | 2009 The Go Authors |
+-| [Go runtime and standard library](https://go.dev) | go1.27.3 | BSD-3-Clause | 2009 The Go Authors |
++| [Go runtime and standard library](https://go.dev) | go1.27.5 | BSD-3-Clause | 2009 The Go Authors |
+ 
+ The Go standard library vendors golang.org/x/crypto, x/net, x/sys and x/text. They carry the same BSD-3-Clause notice
+ from The Go Authors as the standard library itself.
+@@ -20,6 +20,6 @@ The full license texts:
+ 
+ - go-hdb: <https://github.com/SAP/go-hdb/blob/v1.18.12/LICENSE.md>
+ - golang.org/x/text: <https://github.com/golang/text/blob/v0.42.0/LICENSE>
+-- Go: <https://github.com/golang/go/blob/go1.27.3/LICENSE>
++- Go: <https://github.com/golang/go/blob/go1.27.5/LICENSE>
+ 
+ The app's acknowledgements carry the same three texts in `TablePro/Resources/ThirdPartyLicenses/texts/`.
+```
+
+**File**: `apple/Native/HanaBridge/go.mod` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@ module github.com/TableProApp/TablePro/Native/HanaBridge
+ 
+ go 1.27.0
+ 
+-toolchain go1.27.3
++toolchain go1.27.5
+ 
+ require (
+ 	github.com/SAP/go-hdb v1.18.12
+```
+
+**File**: `apple/Native/HanaBridge/tools.mod` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@ module github.com/TableProApp/TablePro/Native/HanaBridge/tools
+ 
+ go 1.27.0
+ 
+-toolchain go1.27.3
++toolchain go1.27.5
+ 
+ tool honnef.co/go/tools/cmd/staticcheck
+ 
+```
+
+**File**: `apple/TablePro/Resources/ThirdPartyLicenses/licenses.yml` (modified, +4/-4)
+```diff
+@@ -214,20 +214,20 @@
+     ships.'
+ - id: go
+   name: Go (runtime and standard library)
+-  version: 1.27.3
++  version: 1.27.5
+   spdx: BSD-3-Clause
+   copyrights:
+   - Copyright 2009 The Go Authors
+   homepageURL: https://go.dev
+-  licenseTextURL: https://github.com/golang/go/blob/go1.27.3/LICENSE
++  licenseTextURL: https://github.com/golang/go/blob/go1.27.5/LICENSE
+   textFile: texts/go.txt
+   source: manual
+   patched: false
+-  notes: 'The toolchain line of Native/HanaBridge/go.mod pins go1.27.3. scripts/build-hana.sh builds
++  notes: 'The toolchain line of Native/HanaBridge/go.mod pins go1.27.5. scripts/build-hana.sh builds
+     the bridge into tablepro-hana-helper, a CGO_ENABLED=0 executable the SAP HANA plugin carries in
+     Contents/MacOS and runs as a separate process, so the Go runtime and every standard library package
+     the helper reaches are linked into that executable. The standard
+-    library vendors golang.org/x/crypto, x/net, x/sys and x/text (src/vendor/modules.txt at go1.27.3),
++    library vendors golang.org/x/crypto, x/net, x/sys and x/text (src/vendor/modules.txt at go1.27.5),
+     all under this same BSD-3-Clause notice from The Go Authors. PATENTS beside LICENSE is an extra
+     patent grant from Google and adds no notice duty. source is manual because the pin lives in go.mod,
+     not in a build-*.sh variable, so scripts/ci/check-license-inventory.py does not check this version.
+```
+
+---
+
+### Incident Patch 3: `e48c448e` (2026-12-10)
+**Commit Message**: fix(ci): green main after the HANA driver, a p521 advisory and the native audit (#4973)
+
+**File**: `Cargo.lock` (modified, +10/-10)
+```diff
+@@ -2191,9 +2191,9 @@ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
+ 
+ [[package]]
+ name = "ecdsa"
+-version = "0.17.0"
++version = "0.17.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c0681a4fc24c767085329728d8dfba959af91228aa4610cca4f8ce317ba46ae0"
++checksum = "b31635845eb6b8be1cc614f7362b617641f5cac177e88da15cc759461c832d53"
+ dependencies = [
+  "der 0.8.2",
+  "digest 0.11.3",
+@@ -5130,9 +5130,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "p521"
+-version = "0.14.0"
++version = "0.14.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4ad64cc32c2dc466317c12ee5853e61f159f9eab1fe7efade0395dc2e7b43449"
++checksum = "8e6634cd83c1e13e476d1ffefb06c9c070ec60c3f556cd6f5191fe495759dc08"
+ dependencies = [
+  "base16ct",
+  "ecdsa",
+@@ -6785,9 +6785,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
++checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+ dependencies = [
+  "serde_core",
+  "serde_derive",
+@@ -6805,18 +6805,18 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_core"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
++checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+ dependencies = [
+  "serde_derive",
+ ]
+ 
+ [[package]]
+ name = "serde_derive"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
++checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+```
+
+**File**: `apple/Packages/TableProCore/Tests/TableProTeradataCoreTests/TeradataTransactionTests.swift` (modified, +2/-2)
+```diff
+@@ -543,15 +543,15 @@ struct TeradataUnreadableColumnTests {
+         }
+         #expect(name == "amount")
+         #expect(typeCode == 605)
+-        #expect(error.description.contains("\"amount\""))
++        #expect(error.description.contains("“amount”"))
+         #expect(error.description.contains("NUMBER"))
+         #expect(error.description.contains("CAST it to DECIMAL or VARCHAR"))
+     }
+ 
+     @Test("Another unreadable type names itself and says to cast it to VARCHAR")
+     func periodColumn() throws {
+         let error = try #require(Self.decodingError(type: 833, name: "span"))
+-        #expect(error.description.contains("\"span\""))
++        #expect(error.description.contains("“span”"))
+         #expect(error.description.contains("PERIOD(DATE)"))
+         #expect(error.description.contains("CAST it to VARCHAR"))
+         #expect(!error.description.contains("DECIMAL"))
+```
+
+**File**: `apple/TablePro/Views/Components/DesignSystem/DialogScaffold.swift` (modified, +10/-3)
+```diff
+@@ -52,19 +52,22 @@ struct DialogFooterKeys: Equatable {
+ struct DialogScaffold<Content: View, Auxiliary: View, Actions: View>: View {
+     private let title: String
+     private let lead: String?
++    private let fillsHeight: Bool
+     private let content: Content
+     private let auxiliary: Auxiliary
+     private let actions: Actions
  
      init(
--        store: ConnectionEditorStore,
-         onCloseMissingRecord: @escaping () -> Void,
--        makePage: (@MainActor (ConnectionEditorPane) -> AnyView)? = nil
-+        makePage: @escaping @MainActor (ConnectionEditorPane) -> AnyView
+         _ title: String,
+         lead: String? = nil,
++        fillsHeight: Bool = true,
+         @ViewBuilder content: () -> Content,
+         @ViewBuilder auxiliary: () -> Auxiliary,
+         @ViewBuilder actions: () -> Actions
      ) {
--        self.store = store
-         self.onCloseMissingRecord = onCloseMissingRecord
--        self.makePage = makePage ?? { AnyView(ConnectionEditorPaneView(store: store, pane: $0)) }
-+        self.makePage = makePage
-         super.init(nibName: nil, bundle: nil)
-     }
- 
-```
-
-**File**: `apple/TablePro/Views/ConnectionForm/Shell/ConnectionEditorPaneTabBar.swift` (modified, +74/-0)
-```diff
-@@ -4,6 +4,7 @@
- //
- 
- import AppKit
-+import SwiftUI
- 
- struct ConnectionEditorPaneTab: Equatable {
-     let pane: ConnectionEditorPane
-@@ -38,6 +39,7 @@ final class ConnectionEditorPaneTabBar: NSObject {
- 
-     private(set) var tabs: [ConnectionEditorPaneTab] = []
-     private(set) var selectedPane: ConnectionEditorPane?
-+    private var keyboardFocusMoves = false
- 
-     override init() {
-         super.init()
-@@ -69,6 +71,30 @@ final class ConnectionEditorPaneTabBar: NSObject {
-             control.setImage(tab.hasIssues ? Self.issueMark(selected: index == selectedIndex) : nil, forSegment: index)
-             control.setToolTip(tab.toolTip, forSegment: index)
-         }
-+        control.superview?.invalidateIntrinsicContentSize()
-+    }
-+
-+    fileprivate func slotWillLeaveWindow(_ slot: NSView) {
-+        guard control.superview === slot else { return }
-+        keyboardFocusMoves = control.window?.firstResponder === control
-+    }
-+
-+    fileprivate func place(in slot: NSView) {
-+        guard control.superview !== slot else { return }
-+        control.removeFromSuperview()
-+        control.translatesAutoresizingMaskIntoConstraints = false
-+        slot.addSubview(control)
-+        NSLayoutConstraint.activate([
-+            control.leadingAnchor.constraint(equalTo: slot.leadingAnchor),
-+            control.trailingAnchor.constraint(equalTo: slot.trailingAnchor),
-+            control.topAnchor.constraint(equalTo: slot.topAnchor),
-+            control.bottomAnchor.constraint(equalTo: slot.bottomAnchor),
-+        ])
-+        slot.invalidateIntrinsicContentSize()
-+        if keyboardFocusMoves {
-+            keyboardFocusMoves = false
-+            slot.window?.makeFirstResponder(control)
-+        }
-     }
- 
-     func index(of pane: ConnectionEditorPane) -> Int? {
-@@ -98,3 +124,51 @@ final class ConnectionEditorPaneTabBar: NSObject {
-         return image
+         self.title = title
+         self.lead = lead
++        self.fillsHeight = fillsHeight
+         self.content = content()
+         self.auxiliary = auxiliary()
+         self.actions = actions()
+@@ -84,10 +87,11 @@ struct DialogScaffold<Content: View, Auxiliary: View, Actions: View>: View {
+                         .fixedSize(horizontal: false, vertical: true)
+                 }
+             }
+-            // A fitted sheet keeps the height it opened at when its content shrinks, so the content reads from the top.
++            // A fitted sheet keeps the height it opened at when its content shrinks, so the content reads from the top. A root
++            // a decision window sizes from its own measure does not fill: it would measure as tall as any proposal (#2930).
+             content
+                 .padding(.vertical)
+-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
++                .frame(maxWidth: .infinity, maxHeight: fillsHeight ? .infinity : nil, alignment: .topLeading)
+             DialogFooter {
+                 auxiliary
+             } actions: {
+@@ -102,10 +106,13 @@ extension DialogScaffold where Auxiliary == EmptyView {
+     init(
+         _ title: String,
+         lead: String? = nil,
++        fillsHeight: Bool = true,
+         @ViewBuilder content: () -> Content,
+         @ViewBuilder actions: () -> Actions
+     ) {
+-        self.init(title, lead: lead, content: content, auxiliary: { EmptyView() }, actions: actions)
++        self.init(
++            title, lead: lead, fillsHeight: fillsHeight, content: content, auxiliary: { EmptyView() }, actions: actions
++        )
      }
  }
-+
-+// The tabs float over the shown pane's scroll view, so they sit in that pane's top bar. Every pane has a slot and one
-+// control serves them all: the slot in the window holds it, and keyboard focus goes with it to the next pane.
-+struct ConnectionEditorPaneTabSlot: NSViewRepresentable {
-+    let tabBar: ConnectionEditorPaneTabBar
-+
-+    func makeNSView(context: Context) -> ConnectionEditorPaneTabSlotView {
-+        ConnectionEditorPaneTabSlotView(tabBar: tabBar)
-+    }
-+
-+    func updateNSView(_ nsView: ConnectionEditorPaneTabSlotView, context: Context) {}
-+}
-+
-+@MainActor
-+final class ConnectionEditorPaneTabSlotView: NSView {
-+    private let tabBar: ConnectionEditorPaneTabBar
-+
-+    init(tabBar: ConnectionEditorPaneTabBar) {
-+        self.tabBar = tabBar
-+        super.init(frame: .zero)
-+        setContentHuggingPriority(.required, for: .vertical)
-+        setContentHuggingPriority(.required, for: .horizontal)
-+        setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-+    }
-+
-+    @available(*, unavailable)
-+    required init?(coder: NSCoder) {
-+        fatalError("ConnectionEditorPaneTabSlotView does not support NSCoder init")
-+    }
-+
-+    override var intrinsicContentSize: NSSize {
-+        tabBar.control.intrinsicContentSize
-+    }
-+
-+    override func viewWillMove(toWindow newWindow: NSWindow?) {
-+        if newWindow == nil {
-+            tabBar.slotWillLeaveWindow(self)
-+        }
-+        super.viewWillMove(toWindow: newWindow)
-+    }
-+
-+    override func viewDidMoveToWindow() {
-+        super.viewDidMoveToWindow()
-+        if window != nil {
-+            tabBar.place(in: self)
-+        }
-+    }
-+}
+ 
 ```
 
-**File**: `apple/TablePro/Views/ConnectionForm/Shell/ConnectionEditorViewController.swift` (modified, +17/-7)
+**File**: `apple/TablePro/Views/Components/QueryLinkApprovalView.swift` (modified, +2/-1)
 ```diff
-@@ -7,13 +7,13 @@ import AppKit
- import Combine
- import SwiftUI
- 
--// The form step of the editor sheet: header, pane tabs, the shown pane and the footer. It ends through
-+// The form step of the editor sheet: header, the shown pane under its tabs, and the footer. It ends through
- // `store.finishAction`, which the sheet answers by ending: after a save, a connect, a delete, or a Cancel the close guard
- // let through. The sheet calls `teardown()` once it is gone.
- @MainActor
- final class ConnectionEditorViewController: NSViewController {
-     let store: ConnectionEditorStore
--    let tabBar = ConnectionEditorPaneTabBar()
-+    let tabBar: ConnectionEditorPaneTabBar
-     let detail: ConnectionEditorDetailViewController
-     private(set) var header: NSHostingView<ConnectionEditorHeader>?
-     private(set) var footer: NSHostingView<ConnectionEditorFooter>?
-@@ -28,7 +28,18 @@ final class ConnectionEditorViewController: NSViewController {
-         self.store = store
-         self.onBack = onBack
-         let relay = EditorRelay()
--        detail = ConnectionEditorDetailViewController(store: store, onCloseMissingRecord: { relay.editor?.requestClose() })
-+        let tabBar = ConnectionEditorPaneTabBar()
-+        self.tabBar = tabBar
-+        detail = ConnectionEditorDetailViewController(onCloseMissingRecord: { relay.editor?.requestClose() }) {
-+            AnyView(
-+                ConnectionEditorPaneView(store: store, pane: $0)
-+                    .floatingBar(edge: .top) {
-+                        ConnectionEditorPaneTabSlot(tabBar: tabBar)
-+                            .padding(.horizontal)
-+                            .padding(.bottom, 8)
-+                    }
-+            )
-+        }
-         super.init(nibName: nil, bundle: nil)
-         relay.editor = self
-         // Before the sheet exists, so its title is never blank.
-@@ -69,11 +80,11 @@ final class ConnectionEditorViewController: NSViewController {
-         addChild(detail)
-         detail.view.setContentHuggingPriority(.defaultLow, for: .vertical)
-         detail.view.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
--        tabBar.control.setContentHuggingPriority(.required, for: .vertical)
-         tabBar.control.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
- 
--        // The footer sits under the pane, never over it, so the last row is never hidden behind the buttons.
--        let stack = NSStackView(views: [header, tabBar.control, detail.view, footer])
-+        // The footer sits under the pane, never over it, so the last row is never hidden behind the buttons. The tabs
-+        // float over the pane, in its top bar.
-+        let stack = NSStackView(views: [header, detail.view, footer])
-         stack.orientation = .vertical
-         stack.alignment = .centerX
-         // The pane takes the height the header, tabs and footer leave.
-@@ -93,7 +104,6 @@ final class ConnectionEditorViewController: NSViewController {
-             header.widthAnchor.constraint(equalTo: stack.widthAnchor),
-             detail.view.widthAnchor.constraint(equalTo: stack.widthAnchor),
-             footer.widthAnchor.constraint(equalTo: stack.widthAnchor),
--            tabBar.control.widthAnchor.constraint(lessThanOrEqualTo: stack.widthAnchor, constant: -40),
-         ])
-         view = root
-     }
+@@ -32,7 +32,8 @@ internal struct QueryLinkApprovalView: View {
+             lead: String(
+                 format: String(localized: "A link wants to open this query on “%@”. It opens in the editor and does not run."),
+                 connectionName
+-            )
++            ),
++            fillsHeight: false
+         ) {
+             SQLStatementPreview(prepared: prepared, databaseType: databaseType)
+                 .statementPreviewHeight(for: statements, width: Self.width - 2 * SQLReviewSheet.contentPadding)
 ```
 
-**File**: `apple/TableProTests/Views/ConnectionForm/Shell/ConnectionEditorRenderCostTests.swift` (modified, +1/-1)
+**File**: `apple/TablePro/Views/Settings/Sections/PairingApprovalSheet.swift` (modified, +2/-1)
 ```diff
-@@ -87,7 +87,7 @@ struct ConnectionEditorRenderCostTests {
-         let store = fixture.makeStore(.new(type: .postgresql, parsedURL: nil))
-         store.selectTransport(.ssh)
-         let counter = RenderCounter()
--        let detail = ConnectionEditorDetailViewController(store: store, onCloseMissingRecord: {}) { pane in
-+        let detail = ConnectionEditorDetailViewController(onCloseMissingRecord: {}) { pane in
-             AnyView(CountingPanePage(store: store, pane: pane, counter: counter))
-         }
-         let window = NSWindow(
+@@ -52,7 +52,8 @@ struct PairingApprovalSheet: View {
+     var body: some View {
+         DialogScaffold(
+             String(format: String(localized: "Allow “%@” to Access TablePro?"), String(request.clientName.prefix(60))),
+-            lead: String(localized: "An external app is asking for an API token. Review the permissions before approving.")
++            lead: String(localized: "An external app is asking for an API token. Review the permissions before approving."),
++            fillsHeight: false
+         ) {
+             VStack(alignment: .leading, spacing: 8) {
+                 destinationLabel
 ```
 
-**File**: `apple/TableProTests/Views/ConnectionForm/Shell/ConnectionEditorSheetTests.swift` (modified, +44/-0)
+**File**: `apple/TablePro/Views/Toolbar/ConnectionSwitcherPopover.swift` (modified, +2/-1)
 ```diff
-@@ -129,6 +129,50 @@ struct ConnectionEditorSheetTests {
-         #expect(controller.detail.visitedPanes == [.general, .network, .safety])
-     }
- 
-+    @Test("The tabs sit in the shown pane's top bar and move with the pane")
-+    func tabsFloatInTheShownPane() async throws {
-+        let fixture = try ConnectionEditorStoreFixture()
-+        let controller = try makeController(fixture, .new(type: .postgresql, parsedURL: nil))
-+        defer { controller.close() }
-+        let control = controller.tabBar.control
-+        let general = try #require(controller.detail.host(for: .general))
-+
-+        try await waitUntil { control.isDescendant(of: general.view) }
-+        #expect(control.window === controller.window)
-+
-+        control.selectedSegment = try #require(segment(of: .network, in: controller))
-+        _ = control.sendAction(control.action, to: control.target)
-+        let network = try #require(controller.detail.host(for: .network))
-+
-+        try await waitUntil { control.isDescendant(of: network.view) }
-+        #expect(control.window === controller.window)
-+        #expect(general.view.window == nil)
-+    }
-+
-+    @Test(
-+        "Keyboard focus on the tabs stays on them when they switch the pane",
-+        .enabled("Full Keyboard Access lets a segmented control take focus") {
-+            await MainActor.run { NSApplication.shared.isFullKeyboardAccessEnabled }
-+        }
-+    )
-+    func tabFocusSurvivesAPaneSwitch() async throws {
-+        let fixture = try ConnectionEditorStoreFixture()
-+        let controller = try makeController(fixture, .new(type: .postgresql, parsedURL: nil))
-+        defer { controller.close() }
-+        let control = controller.tabBar.control
-+        let window = try #require(controller.window)
-+        let general = try #require(controller.detail.host(for: .general))
-+        try await waitUntil { control.isDescendant(of: general.view) }
-+        try #require(window.makeFirstResponder(control))
-+
-+        control.selectedSegment = try #require(segment(of: .safety, in: controller))
-+        _ = control.sendAction(control.action, to: control.target)
-+        let safety = try #require(controller.detail.host(for: .safety))
-+
-+        try await waitUntil { control.isDescendant(of: safety.view) }
-+        #expect(window.firstResponder === control)
-+    }
-+
-     @Test("focus(on:) opens the issue's pane without giving the tabs the keyboard")
-     func focusSelectsTheIssuePane() async throws {
-         let fixture = try ConnectionEditorStoreFixture()
-```
-
-**File**: `apple/changelog.d/4901.fixed.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+In the connection editor, scrolled settings ran flush into the General, Network, Safety and Advanced tabs.
-```
-
----
-
-### Incident Patch 2: `ae7c520e` (2026-12-06)
-**Commit Message**: fix(rail): keep the connections strip hidden with one connection (#4895)
-
-**File**: `.claude/rules/connection-window.md` (modified, +1/-1)
-```diff
-@@ -20,5 +20,5 @@ paths:
- - **A tab moves between connections only through `WindowManager.moveQueryTab`.** It stays in its source until the target workspace is `.connected` and its coordinator has settled its restore and can save (`hasObservedTabs`), so the target writes it at once; a queued move is dropped when the target turns `.unavailable`.
- - **`openTableTab` never replaces a tab with unsaved edits, filters or sorting**; it opens a new editor tab instead.
- - **A connection window never tabs.** `TabWindowController.makeEditorWindow` sets `tabbingMode = .disallowed` before the window first shows and nothing flips it: the rail switches connections and the editor strip switches tabs. Data file windows keep their own `tabbingIdentifier`, so `allowsAutomaticWindowTabbing` and the Window menu's window-tab items stay for them.
--- **The rail shows only by the Show Connections setting**, with one entry too, and never in a closing window (`ConnectionWindowPaneResolver.showsWorkspaceRail`).
-+- **The rail shows from a second entry while the Show Connections setting is on**, never with one and never in a closing window (`ConnectionWindowPaneResolver.showsWorkspaceRail`). A connection going down does not bring a hidden rail back.
- - **Cmd+W** reaches `EditorWindow.performClose(_:)`, which closes the frontmost editor tab before the window.
-```
-
-**File**: `apple/TablePro/Core/Services/Infrastructure/ConnectionWindowPaneResolver.swift` (modified, +4/-5)
-```diff
-@@ -106,10 +106,9 @@ internal enum ConnectionWindowPaneResolver {
-         }
-     }
- 
--    // The setting alone shows the strip, with one entry too, so it never comes and goes on its own.
--    // A closing window gets none, which the pane cannot say, since a closing window and an
--    // unresolved connection both resolve to `empty`.
--    internal static func showsWorkspaceRail(preferenceEnabled: Bool, isClosing: Bool) -> Bool {
--        preferenceEnabled && !isClosing
-+    // A lone entry has nothing to switch to. A closing window gets none, which the pane cannot say,
-+    // since a closing window and an unresolved connection both resolve to `empty`.
-+    internal static func showsWorkspaceRail(preferenceEnabled: Bool, workspaceCount: Int, isClosing: Bool) -> Bool {
-+        preferenceEnabled && workspaceCount > 1 && !isClosing
-     }
- }
-```
-
-**File**: `apple/TablePro/Core/Services/Infrastructure/MainSplitViewController+MenuValidation.swift` (modified, +8/-7)
-```diff
-@@ -104,7 +104,7 @@ struct MenuValidationContext: Equatable {
-     var canNavigatePages = false
-     var canSaveAsFavorite = false
-     var canSwitchSidebarLayout = false
--    var canCycleWorkspaces = false
-+    var hasSeveralWorkspaces = false
-     // Only embedded engines that lock their database file answer yes, so server connections never show the command at all.
-     var canReleaseFileLock = false
-     var canShowTableStructure = false
-@@ -456,10 +456,11 @@ extension MainSplitViewController: NSMenuItemValidation {
-     // A Focus command that would focus nothing is dimmed: `makeFirstResponder` accepts a view that cannot take the keyboard.
-     private static func isWindowCommandEnabled(_ selector: Selector, context: MenuValidationContext) -> Bool? {
-         switch selector {
--        case #selector(toggleWorkspaceRail(_:)):
--            return true
--        case #selector(showPreviousWorkspace(_:)), #selector(showNextWorkspace(_:)):
--            return context.canCycleWorkspaces
-+        // The strip shows only with a second entry, so with one there is nothing to show, hide or cycle.
-+        case #selector(toggleWorkspaceRail(_:)),
-+             #selector(showPreviousWorkspace(_:)),
-+             #selector(showNextWorkspace(_:)):
-+            return context.hasSeveralWorkspaces
- 
-         case #selector(focusObjectList(_:)): return context.canFocusObjectList
-         case #selector(focusEditor(_:)): return context.canFocusEditor
-@@ -707,7 +708,7 @@ extension MainSplitViewController: NSMenuItemValidation {
-                 hasStoredConversations: conversations?.conversations.isEmpty == false,
-                 canFocusAssistant: canFocusAssistant,
-                 canMoveTabToConnection: canMoveSelectedTabToConnection,
--                canCycleWorkspaces: canCycleWorkspaces,
-+                hasSeveralWorkspaces: hasSeveralWorkspaces,
-                 canDisconnect: canDisconnect,
-                 isPresentingSheet: isViewLoaded && view.window?.attachedSheet != nil
-             )
-@@ -775,7 +776,7 @@ extension MainSplitViewController: NSMenuItemValidation {
-             canNavigatePages: actions.canNavigatePages,
-             canSaveAsFavorite: actions.canSaveAsFavorite,
-             canSwitchSidebarLayout: actions.canSwitchSidebarLayout,
--            canCycleWorkspaces: canCycleWorkspaces,
-+            hasSeveralWorkspaces: hasSeveralWorkspaces,
-             canReleaseFileLock: canReleaseFileLock,
-             canShowTableStructure: actions.canShowTableStructure,
-             canEditViewDefinition: actions.canEditViewDefinition,
-```
-
-**File**: `apple/TablePro/Core/Services/Infrastructure/MainSplitViewController.swift` (modified, +15/-6)
-```diff
-@@ -361,6 +361,10 @@ internal final class MainSplitViewController: NSSplitViewController {
-             .receive(on: RunLoop.main)
-             .sink { [weak self] _ in self?.syncInspectorVisibility() }
- 
-+        navigationSidebar.railController.onEntryCountChange = { [weak self] count in
-+            self?.applyRailVisibility(workspaceCount: count)
-+        }
-+
-         /// The saved layout is restored before any phase-driven collapse, so the user's widths
-         /// are already in the live layout. Uncollapsing then returns the pane to the size
-         /// `NSSplitViewItem` remembers, rather than depending on a second restore.
-@@ -441,7 +445,7 @@ internal final class MainSplitViewController: NSSplitViewController {
-         railVisibilityCancellable = AppEvents.shared.workspaceRailVisibilityChanged
-             .receive(on: RunLoop.main)
-             .sink { [weak self] _ in
--                self?.applyRailVisibility()
-+                self?.applyRailVisibility(workspaceCount: WorkspaceRailStore.entries.count)
-             }
-         connectionUpdatedCancellable = AppEvents.shared.connectionUpdated
-             .receive(on: RunLoop.main)
-@@ -459,7 +463,7 @@ internal final class MainSplitViewController: NSSplitViewController {
-                 self?.reconcileTrailingSurfaceAvailability()
-             }
-         handleConnectionStatusChange()
--        applyRailVisibility()
-+        applyRailVisibility(workspaceCount: WorkspaceRailStore.entries.count)
-     }
- 
-     private func removeObservers() {
-@@ -1199,7 +1203,7 @@ internal final class MainSplitViewController: NSSplitViewController {
-         AppSettingsManager.shared.general.showWorkspaceRail
-     }
- 
--    var canCycleWorkspaces: Bool {
-+    var hasSeveralWorkspaces: Bool {
-         WorkspaceRailStore.entries.count > 1
-     }
- 
-@@ -1216,11 +1220,16 @@ internal final class MainSplitViewController: NSSplitViewController {
-         AppSettingsManager.shared.general.showWorkspaceRail.toggle()
-     }
- 
--    // The strip's own visibility, and then everything standing on it.
--    func applyRailVisibility() {
-+    // Every window's strip lists every workspace, so the count is app-wide and moves without this window's phase
-+    // moving. Held so a pane change can re-decide the strip.
-+    private var hostedWorkspaceCount = 0
-+
-+    func applyRailVisibility(workspaceCount: Int) {
-+        hostedWorkspaceCount = workspaceCount
-         setWorkspaceRailVisible(
-             ConnectionWindowPaneResolver.showsWorkspaceRail(
-                 preferenceEnabled: AppSettingsManager.shared.general.showWorkspaceRail,
-+                workspaceCount: workspaceCount,
-                 isClosing: phase == .closing
-             )
+@@ -282,7 +282,8 @@ struct ConnectionSwitcherPopover: View {
+             onMoveUp: { moveSelection(by: -1) },
+             onMoveDown: { moveSelection(by: 1) },
+             onSubmit: { activateSelected() },
+-            focusOnAppear: true
++            focusOnAppear: true,
++            accessibilityIdentifier: "connection-switcher-search"
          )
-@@ -1522,7 +1531,7 @@ internal final class MainSplitViewController: NSSplitViewController {
-     /// The strip is settled first, because everything after it reads whether one is on screen: the
-     /// sidebar's own minimum thickness has to leave room for it.
-     func applyPaneChrome() {
--        applyRailVisibility()
-+        applyRailVisibility(workspaceCount: hostedWorkspaceCount)
-     }
- 
-     private func applyChromeStandingOnRail() {
+         .padding(.horizontal, 8)
+         .padding(.vertical, 6)
 ```
 
-**File**: `apple/TablePro/Core/Services/Infrastructure/WorkspaceRailViewController.swift` (modified, +2/-0)
+**File**: `apple/TableProMobile/TableProMobile/Localizable.xcstrings` (modified, +30/-0)
 ```diff
-@@ -95,6 +95,7 @@ internal final class WorkspaceRailViewController: NSViewController {
-     private static let reorderType = NSPasteboard.PasteboardType("com.TablePro.workspaceRailEntry")
- 
-     internal var onLayoutChange: ((WorkspaceRailMetrics.Layout) -> Void)?
-+    internal var onEntryCountChange: ((Int) -> Void)?
-     internal var onWidthChange: (() -> Void)?
-     internal weak var host: (any WorkspaceRailHost)?
- 
-@@ -327,6 +328,7 @@ internal final class WorkspaceRailViewController: NSViewController {
-         tableView.reloadData()
-         applyBottomInset()
-         applySelection()
-+        onEntryCountChange?(entries.count)
-     }
- 
-     // A phase moves one connection's status and never which rows are listed, so only its rows repaint.
-```
-
-**File**: `apple/TablePro/Resources/Localizable.xcstrings` (modified, +0/-3)
-```diff
-@@ -20307,9 +20307,6 @@
-           }
+@@ -5229,6 +5229,36 @@
          }
        }
--    },
--    "A strip on the window's leading edge with each open connection and database." : {
--
      },
-     "A strip on the window's leading edge with each open connection and database. It appears once more than one is open." : {
-       "localizations" : {
++    "Auto Increment" : {
++      "extractionState" : "manual",
++      "generatesSymbol" : false,
++      "localizations" : {
++        "ko" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "자동 증가"
++          }
++        },
++        "vi" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Tự động tăng"
++          }
++        },
++        "zh-Hans" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "自动递增"
++          }
++        },
++        "zh-Hant" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "自動遞增"
++          }
++        }
++      }
++    },
+     "AUTO_INCREMENT and DEFINER apply to MySQL and MariaDB." : {
+ 
+     },
 ```
 
-**File**: `apple/TablePro/Views/Settings/SidebarTabsSettingsView.swift` (modified, +1/-1)
+**File**: `apple/TableProTests/Core/Services/Infrastructure/MenuValidationCoverageTests.swift` (modified, +1/-0)
 ```diff
-@@ -12,7 +12,7 @@ struct SidebarTabsSettingsView: View {
-             Section("Sidebar") {
-                 Toggle(isOn: $settings.showWorkspaceRail) {
-                     Text("Show connections")
--                    Text("A strip on the window's leading edge with each open connection and database.")
-+                    Text("A strip on the window's leading edge with each open connection and database. It appears once more than one is open.")
-                 }
-                 .accessibilityIdentifier("show-connections-toggle")
- 
-```
-
-**File**: `apple/TableProTests/Core/Services/Infrastructure/ConnectionWindowChromeTests.swift` (modified, +20/-18)
-```diff
-@@ -27,18 +27,13 @@ struct ConnectionWindowChromeTests {
-         }
-     }
- 
--    @Test("A failed connect leaves the window's shape alone, with the connections strip shown or hidden")
-+    @Test("A failed connect leaves the window's shape alone, whatever else the window holds")
-     func failureLeavesTheShapeAlone() throws {
-         let harness = try Harness()
--        let previous = AppSettingsManager.shared.general.showWorkspaceRail
--        defer {
--            AppSettingsManager.shared.general.showWorkspaceRail = previous
--            harness.tearDown()
--        }
-+        defer { harness.tearDown() }
- 
--        for shown in [true, false] {
--            harness.setRailPreference(shown)
--            harness.applyRailRule()
-+        for count in [1, 2] {
-+            harness.setHostedWorkspaceCount(count)
-             harness.controller.transition(
-                 to: .unavailable(.failed(ConnectionFailureInfo(message: "refused"))),
-                 for: harness.selected.connectionId
-@@ -74,7 +69,7 @@ struct ConnectionWindowChromeTests {
-         let harness = try Harness()
-         defer { harness.tearDown() }
- 
--        harness.applyRailRule()
-+        harness.setHostedWorkspaceCount(2)
-         harness.controller.transition(to: .connecting, for: harness.selected.connectionId)
- 
-         #expect(harness.controller.currentPane == .connecting)
-@@ -318,7 +313,7 @@ struct ConnectionWindowChromeTests {
-         }
- 
-         harness.setRailPreference(false)
--        harness.applyRailRule()
-+        harness.setHostedWorkspaceCount(2)
-         harness.controller.transition(
-             to: .unavailable(.disconnectedByUser),
-             for: harness.selected.connectionId
-@@ -327,8 +322,8 @@ struct ConnectionWindowChromeTests {
-         #expect(!harness.controller.isWorkspaceRailVisible)
-     }
- 
--    @Test("The connections strip shows with a single connection while the setting is on")
--    func stripShowsWithOneConnection() throws {
-+    @Test("The connections strip shows from a second connection, never with one")
-+    func stripWaitsForASecondConnection() throws {
-         let harness = try Harness()
-         let previous = AppSettingsManager.shared.general.showWorkspaceRail
-         defer {
-@@ -337,9 +332,14 @@ struct ConnectionWindowChromeTests {
-         }
- 
-         harness.setRailPreference(true)
--        harness.applyRailRule()
-+        harness.setHostedWorkspaceCount(1)
-+        #expect(!harness.controller.isWorkspaceRailVisible)
- 
-+        harness.setHostedWorkspaceCount(2)
-         #expect(harness.controller.isWorkspaceRailVisible)
-+
-+        harness.setHostedWorkspaceCount(1)
-+        #expect(!harness.controller.isWorkspaceRailVisible)
-     }
- 
-     @Test("Hiding the connections strip holds while the connection has content behind it")
-@@ -352,7 +352,7 @@ struct ConnectionWindowChromeTests {
-         }
- 
-         harness.setRailPreference(false)
--        harness.applyRailRule()
-+        harness.setHostedWorkspaceCount(2)
-         harness.attachRenderableSession()
-         harness.controller.transition(to: .connected, for: harness.selected.connectionId)
- 
-@@ -405,7 +405,7 @@ struct ConnectionWindowChromeTests {
-         #expect(harness.controller.commandActions == nil)
- 
-         let context = harness.controller.menuValidationContext
--        #expect(context.canCycleWorkspaces == harness.controller.canCycleWorkspaces)
-+        #expect(context.hasSeveralWorkspaces == harness.controller.hasSeveralWorkspaces)
-     }
- 
-     private static let everyPhase: [ConnectionWindowPhase] = [
-@@ -462,8 +462,10 @@ struct ConnectionWindowChromeTests {
-             if controller.isTrailingPaneOpen { controller.hideTrailingPane() }
-         }
- 
--        func applyRailRule() {
--            controller.applyRailVisibility()
-+        /// How many workspaces the strip has to offer is an app-wide question the harness's
-+        /// unregistered window cannot answer, so the count is handed to the controller directly.
-+        func setHostedWorkspaceCount(_ count: Int) {
-+            controller.applyRailVisibility(workspaceCount: count)
-         }
- 
-         /// The Show Connections preference, which the rule reads globally.
-```
-
----
-
-### Incident Patch 3: `29e58197` (2026-12-06)
-**Commit Message**: refactor(ui): move OS fallbacks into shared design-system helpers (#4893)
-
-**File**: `apple/TablePro/Views/AIChat/AIChatTranscriptView.swift` (modified, +1/-19)
-```diff
-@@ -78,7 +78,7 @@ struct AIChatTranscriptView: View {
-                             .fontWeight(.semibold)
-                     }
-                     .controlSize(.large)
--                    .modifier(FloatingButtonStyle())
-+                    .floatingControlStyle()
-                     .help(String(localized: "Scroll to latest message"))
-                     .padding(.bottom, 8)
-                     .transition(.opacity)
-@@ -247,24 +247,6 @@ private final class ChatScrollTracker {
-     var pinning = ChatScrollPinning()
- }
- 
--/// A control floating over the transcript, so it has to read over code and tables as well as over prose. macOS 26
--/// draws such a control in glass; before that a bordered button carries its own opaque fill, round from macOS 14.
--private struct FloatingButtonStyle: ViewModifier {
--    func body(content: Content) -> some View {
--        if #available(macOS 26, *) {
--            content
--                .buttonStyle(.glass)
--                .buttonBorderShape(.circle)
--        } else if #available(macOS 14, *) {
--            content
--                .buttonStyle(.bordered)
--                .buttonBorderShape(.circle)
--        } else {
--            content.buttonStyle(.bordered)
--        }
--    }
--}
--
- /// The scroll anchor opens the transcript at its end and keeps it there as content grows, leaving a reader who
- /// scrolled up where they are. macOS 15 applies it to those two roles alone, so a short conversation still starts at
- /// the top; macOS 14 has one anchor for every role. macOS 13 has none, so the transcript opens at the end once and
-```
-
-**File**: `apple/TablePro/Views/Compare/CompareSyncWindowController.swift` (modified, +2/-5)
-```diff
-@@ -295,11 +295,8 @@ internal final class CompareSyncWindowController: NSWindowController,
-         item.visibilityPriority = visibility
-         item.menuFormRepresentation = NSMenuItem(title: label, action: action, keyEquivalent: "")
-         item.menuFormRepresentation?.target = self
--        /// macOS 26 is the first release with a prominent toolbar item style. Before it, weight
--        /// comes from position and grouping alone: a hand-tinted bezel would be this app inventing
--        /// chrome, which is what the rebuild set out to remove.
--        if prominent, #available(macOS 26.0, *) {
--            item.style = .prominent
-+        if prominent {
-+            item.applyProminentStyle()
-         }
-         return item
-     }
-```
-
-**File**: `apple/TablePro/Views/Components/DesignSystem/ActionButtonStyles.swift` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+//
-+//  ActionButtonStyles.swift
-+//  TablePro
-+//
-+
-+import SwiftUI
-+
-+extension View {
-+    @ViewBuilder
-+    func primaryActionStyle() -> some View {
-+        if #available(macOS 26.0, *) {
-+            buttonStyle(.glassProminent)
-+        } else {
-+            buttonStyle(.borderedProminent)
-+        }
-+    }
-+
-+    @ViewBuilder
-+    func secondaryActionStyle() -> some View {
-+        if #available(macOS 26.0, *) {
-+            buttonStyle(.glass)
-+        } else {
-+            buttonStyle(.bordered)
-+        }
-+    }
-+
-+    @ViewBuilder
-+    func heroControlSize() -> some View {
-+        if #available(macOS 26.0, *) {
-+            controlSize(.extraLarge)
-+        } else {
-+            controlSize(.large)
-+        }
-+    }
-+
-+    // A button floating over content has to read over anything under it, so before glass it keeps
-+    // a bordered button's opaque fill. The circle border shape arrived in macOS 14.
-+    @ViewBuilder
-+    func floatingControlStyle() -> some View {
-+        if #available(macOS 26.0, *) {
-+            buttonStyle(.glass).buttonBorderShape(.circle)
-+        } else if #available(macOS 14.0, *) {
-+            buttonStyle(.bordered).buttonBorderShape(.circle)
-+        } else {
-+            buttonStyle(.bordered)
-+        }
-+    }
-+}
-```
-
-**File**: `apple/TablePro/Views/Components/DesignSystem/ChromeBars.swift` (added, +28/-0)
-```diff
-@@ -0,0 +1,28 @@
-+//
-+//  ChromeBars.swift
-+//  TablePro
-+//
-+
-+import SwiftUI
-+
-+extension View {
-+    // macOS 26 puts glass controls straight on the window; earlier versions mark the bar with its material.
-+    @ViewBuilder
-+    func floatingBarBackground() -> some View {
-+        if #available(macOS 26.0, *) {
-+            self
-+        } else {
-+            background(.bar)
-+        }
-+    }
-+
-+    // Before macOS 26 nothing fades content under a transparent title bar, so a scroll view stops below it.
-+    @ViewBuilder
-+    func titlebarScrollClip() -> some View {
-+        if #available(macOS 26.0, *) {
-+            self
-+        } else {
-+            clipped()
-+        }
-+    }
-+}
-```
-
-**File**: `apple/TablePro/Views/Components/DesignSystem/NSButton+GlassBezel.swift` (added, +33/-0)
-```diff
-@@ -0,0 +1,33 @@
-+//
-+//  NSButton+GlassBezel.swift
-+//  TablePro
-+//
-+
-+import AppKit
-+
-+enum GlassBezelShape: Equatable {
-+    case capsule
-+    case circle
-+}
-+
-+extension NSButton {
-+    // `NSControl.BorderShape` is macOS 26 API, so callers name the shape through `GlassBezelShape`.
-+    func applyGlassBezel(
-+        _ shape: GlassBezelShape,
-+        glassControlSize: NSControl.ControlSize? = nil,
-+        fallback: NSButton.BezelStyle
-+    ) {
-+        if #available(macOS 26.0, *) {
-+            bezelStyle = .glass
-+            switch shape {
-+            case .capsule: borderShape = .capsule
-+            case .circle: borderShape = .circle
-+            }
-+            if let glassControlSize {
-+                controlSize = glassControlSize
-+            }
-+        } else {
-+            bezelStyle = fallback
-+        }
-+    }
-+}
-```
-
-**File**: `apple/TablePro/Views/Components/DesignSystem/NSControl+SidebarSearchSize.swift` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+//
-+//  NSControl+SidebarSearchSize.swift
-+//  TablePro
-+//
-+
-+import AppKit
-+
-+extension NSControl.ControlSize {
-+    static var sidebarSearchField: NSControl.ControlSize {
-+        if #available(macOS 26.0, *) {
-+            return .large
-+        }
-+        return .regular
-+    }
-+}
-```
-
-**File**: `apple/TablePro/Views/Components/DesignSystem/NSSegmentedControl+TabsRole.swift` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+//
-+//  NSSegmentedControl+TabsRole.swift
-+//  TablePro
-+//
-+
-+import AppKit
-+
-+extension NSSegmentedControl {
-+    // Returns whether the control took the tabs role, so a caller can pick the size that role is drawn at.
-+    @discardableResult
-+    func adoptTabsRole() -> Bool {
-+        #if SDK_MACOS_27
-+        if #available(macOS 27.0, *) {
-+            role = .tabs
-+            return true
-+        }
-+        #endif
-+        return false
-+    }
-+}
-```
-
-**File**: `apple/TablePro/Views/Components/DesignSystem/NSToolbarItem+ProminentStyle.swift` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+//
-+//  NSToolbarItem+ProminentStyle.swift
-+//  TablePro
-+//
-+
-+import AppKit
-+
-+extension NSToolbarItem {
-+    // Before macOS 26 there is no prominent item style. Weight comes from position and grouping
-+    // alone; a hand-tinted bezel would be chrome the system does not draw.
-+    func applyProminentStyle() {
-+        if #available(macOS 26.0, *) {
-+            style = .prominent
-+        }
-+    }
-+}
+@@ -21,6 +21,7 @@ private let liveValidatedSelectors: Set<Selector> = [
+     #selector(MainSplitViewController.toggleInspector(_:)),
+     #selector(MainSplitViewController.toggleAssistant(_:)),
+     #selector(MainSplitViewController.setResultView(_:)),
++    #selector(MainSplitViewController.setChangesLayout(_:)),
+     #selector(MainSplitViewController.setSafeModeLevel(_:)),
+     #selector(MainSplitViewController.requestDisconnect),
+     #selector(MainSplitViewController.retryConnection),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4901** (2026-12-07): fix(connections): float the editor's tabs over the pane with a hard scroll edge (@datlechin)
-- **PR #4900** (2026-12-07): feat(connections): Welcome to TablePro, the connection editor as a sheet, and Safe Mode choices (@datlechin)
-- **PR #4898** (2026-12-07): feat(query): one filter bar, an inspector with Go to, and no editor bar (@datlechin)
-- **PR #4897** (2026-12-07): feat(window): show the tab bar, centre the toolbar, regroup the menus, slim the status bar (@datlechin)
-- **PR #4896** (2026-12-07): feat(rail): list the connections rail grouped by connection, tiles only when narrow (@datlechin)
-- **PR #4895** (2026-12-06): fix(rail): keep the connections strip hidden with one connection (@datlechin)
+- **PR #4976** (2026-12-11): feat(macos): table privileges in Structure, owner and grants in PostgreSQL DDL, row numbers a filter keeps (@datlechin)
+- **PR #4974** (2026-12-11): fix(hana): bump Go toolchain to 1.27.5 for GO-2026-7038 (@ntnfit)
+- **PR #4973** (2026-12-10): fix(ci): green main after the HANA driver, a p521 advisory and the native audit (@datlechin)
+- **PR #4972** (2026-12-10): docs(changelog): curate the notes for 0.91.0-beta.3 (@datlechin)
+- **PR #4971** (2026-12-10): feat(macos): secondary windows in the current shell, data file edits in sheets, Settings pages with next actions (@datlechin)
+- **PR #4968** (2026-12-10): feat(macos): staged triggers, one type field, ER edits in the inspector, and tool tabs on the scaffold (@datlechin)
 
 ---
 
@@ -2741,13 +2344,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. connections): float the editor's tabs over the pane with a hard scroll edge
+## X. macos): one alert builder, failures with their fix, and one notice bar
 
 **RULE**:
 When implementing operations in `.claude/rules/design.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fe908eb4`: connections): float the editor's tabs over the pane with a hard scroll edge. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `569b8ecf`: macos): one alert builder, failures with their fix, and one notice bar. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/design.md`.
@@ -2755,19 +2358,21 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-- **A floating bar draws no divider and no background of its own.** It is `.floatingBar(edge:)`: a `safeAreaBar` whose hard scroll edge effect hides what scrolls under it (AppKit `NSScrollEdgeEffectStyle`, 26.1). At rest no content sits under it.
-  - `safeAreaBar`: `safeAreaInset` on the bar material, both in `.floatingBar(edge:)`.
+## Messages
+
+- **Where a message goes:** the state of something on screen is a `NoticeBar` in that pane, and one about the whole connection sits in the content column's top accessory; a pane that failed or is unavailable is a `StatePane` with its next action; a failed command is an alert from `ErrorPresentation` with its fix as a button and the codes under Show Details; a decision that cannot be undone is an alert; a secret is an alert sheet with a secure field. An alert never only informs, and nothing alerts at launch.
+- **Every alert is an `AlertKind` built by `AlertHelper`**, and SwiftUI views reach the same path through `.messageAlert` and `.errorAlert`, so no caller sets a key equivalent. A command the person chose keeps Return on a plain verb (HIG Alerts, the Empty Trash rule); a loss they did not choose is red with no default; a request someone else made has no default and its refusal takes Escape; "always" is the alert's suppression checkbox. The caution badge is only for a failure that may have lost data.
+- **Copy:** a failure title is a title-case fragment, "Couldn't Save “orders”"; a confirmation a short question, "Delete “orders”?"; a permission "Allow “Cursor” to Acces
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-- **A floating bar has no divider and no background of its own.** It is a `safeAreaBar`, and the automatic scroll edge effect separates it from content (AppKit `NSScrollEdgeEffectStyle`, 26.1). At rest no content sits under it.
-  - `safeAreaBar`: `safeAreaInset`.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fe908eb4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `569b8ecf` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

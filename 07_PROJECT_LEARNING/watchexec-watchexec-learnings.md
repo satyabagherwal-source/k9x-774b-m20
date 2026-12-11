@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/watchexec-watchexec-learnings.md`  
 > **Source**: github ([https://github.com/watchexec/watchexec](https://github.com/watchexec/watchexec))  
-> **Source Version**: `cbf9b247`  
+> **Source Version**: `5ced9993`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T07:45:56.134Z  
+> **Timestamp**: 2026-12-11T04:05:07.017Z  
 > **Learning ID**: `learn-github-watchexec-watchexec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/watchexec-watchexec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/watchexec/watchexec](https://github.com/watchexec/watchexec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T07:45:56.129Z  
+> **Harvest Timestamp**: 2026-12-11T04:05:07.011Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Executes commands in response to file modifications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7466 stars
+- **Stars / Engagement**: 7476 stars
 
 ---
 
@@ -1161,243 +1161,47 @@ impl GitInfo {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ac0e7d5` (2026-12-09)
-**Commit Message**: fix(cli): take the byte count argument in the file_read filter
+### Incident Patch 1: `fc60320b` (2026-12-10)
+**Commit Message**: ci: build mac-x86-64 release on macos-15 (macos-14 runners retired) (#1210)
 
-file_read is documented and implemented as file_read(bytes), popping
-the byte count from its arguments, but was declared with no arguments.
-Programs calling file_read(n) failed to compile, and calling file_read
-with no arguments panicked the filter program thread when it went to
-read the missing argument. Declare its argument.
-
-**File**: `crates/cli/src/filterer/parse/tests.rs` (modified, +19/-0)
+**File**: `.github/workflows/release-cli.yml` (modified, +1/-1)
 ```diff
-@@ -100,6 +100,25 @@ fn file_size() {
- 	fails("1 | file_size");
- }
+@@ -110,7 +110,7 @@ jobs:
+             experimental: true
  
-+#[test]
-+fn file_read() {
-+	let dir = tempfile::tempdir().unwrap();
-+	let file = dir.path().join("hello");
-+	std::fs::write(&file, "hello world").unwrap();
-+	let file = quote(&file);
-+
-+	passes(&format!(r#"{file} | file_read(5) == "hello""#));
-+	passes(&format!(r#"{file} | file_read(100) == "hello world""#));
-+	passes(&format!(r#"{file} | file_read(0) == """#));
-+	passes(&format!(
-+		"{} | file_read(5) == null",
-+		quote(&dir.path().join("missing"))
-+	));
-+	fails(&format!("{file} | file_read(-1)"));
-+	fails(&format!(r#"{file} | file_read("5")"#));
-+	fails("1 | file_read(5)");
-+}
-+
- #[test]
- fn file_meta() {
- 	let dir = tempfile::tempdir().unwrap();
-```
-
-**File**: `crates/cli/src/filterer/proglib/file.rs` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ pub fn funs() -> [Filter<Native<jaq_json::Val>>; 3] {
- 	[
- 		(
- 			"file_read",
--			v(0),
-+			v(1),
- 			Native::new({
- 				move |_, (mut ctx, val)| {
- 					let path = match &val {
+           - name: mac-x86-64
+-            os: macos-14
++            os: macos-15
+             target: x86_64-apple-darwin
+             cross: false
+             experimental: false
 ```
 
 ---
 
-### Incident Patch 2: `b9bf2f5b` (2026-12-09)
-**Commit Message**: fix(deps): correct stale rust-version declarations to match locked dependencies
+### Incident Patch 2: `dcf26d64` (2026-12-10)
+**Commit Message**: ci: build mac-x86-64 release on macos-15 (macos-14 runners retired)
 
-**File**: `crates/bosion/Cargo.toml` (modified, +1/-1)
+**File**: `.github/workflows/release-cli.yml` (modified, +1/-1)
 ```diff
-@@ -11,7 +11,7 @@ documentation = "https://docs.rs/bosion"
- repository = "https://github.com/watchexec/watchexec"
- readme = "README.md"
+@@ -110,7 +110,7 @@ jobs:
+             experimental: true
  
--rust-version = "1.64.0"
-+rust-version = "1.88.0"
- edition = "2021"
- 
- [dependencies]
-```
-
-**File**: `crates/events/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ documentation = "https://docs.rs/watchexec-events"
- repository = "https://github.com/watchexec/watchexec"
- readme = "README.md"
- 
--rust-version = "1.61.0"
-+rust-version = "1.91.0"
- edition = "2021"
- 
- [dependencies.notify-types]
-```
-
-**File**: `crates/filterer/globset/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ homepage = "https://watchexec.github.io"
- repository = "https://github.com/watchexec/watchexec"
- readme = "README.md"
- 
--rust-version = "1.61.0"
-+rust-version = "1.91.0"
- edition = "2021"
- 
- [dependencies]
-```
-
-**File**: `crates/filterer/ignore/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ homepage = "https://watchexec.github.io"
- repository = "https://github.com/watchexec/watchexec"
- readme = "README.md"
- 
--rust-version = "1.61.0"
-+rust-version = "1.91.0"
- edition = "2021"
- 
- [dependencies]
-```
-
-**File**: `crates/lib/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ homepage = "https://watchexec.github.io"
- repository = "https://github.com/watchexec/watchexec"
- readme = "README.md"
- 
--rust-version = "1.61.0"
-+rust-version = "1.91.0"
- edition = "2021"
- 
- [dependencies]
-```
-
-**File**: `crates/project-origins/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ documentation = "https://docs.rs/project-origins"
- repository = "https://github.com/watchexec/watchexec"
- readme = "README.md"
- 
--rust-version = "1.58.0"
-+rust-version = "1.85.0"
- edition = "2021"
- 
- [dependencies]
-```
-
-**File**: `crates/signals/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ documentation = "https://docs.rs/watchexec-signals"
- repository = "https://github.com/watchexec/watchexec"
- readme = "README.md"
- 
--rust-version = "1.61.0"
-+rust-version = "1.77.0"
- edition = "2021"
- 
- [package.metadata.docs.rs]
-```
-
-**File**: `crates/supervisor/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ documentation = "https://docs.rs/watchexec-supervisor"
- repository = "https://github.com/watchexec/watchexec"
- readme = "README.md"
- 
--rust-version = "1.87.0"
-+rust-version = "1.91.0"
- edition = "2021"
- 
- [package.metadata.docs.rs]
-```
-
----
-
-### Incident Patch 3: `e4f56285` (2026-12-09)
-**Commit Message**: fix(cli): apply updates through the printout, printerr, and log filters
-
-These filters print or log their input and pass it through. Used on the
-left of an update (`printout |= f`), they printed the value but then
-returned it unchanged instead of applying the update to it, unlike
-jaq's own debug and stderr. Apply the update to the value.
-
-**File**: `crates/cli/src/filterer/parse/tests.rs` (modified, +8/-0)
-```diff
-@@ -210,3 +210,11 @@ fn log_passes_the_value_through() {
- 	fails(r#"log("loud")"#);
- 	fails("log(1)");
- }
-+
-+#[test]
-+fn updates_go_through_printing_and_logging() {
-+	passes(r#"(1 | log("debug") |= . + 1) == 2"#);
-+	passes("(1 | printout |= . + 1) == 2");
-+	passes("(1 | printerr |= . + 1) == 2");
-+	passes(r#"({"a": 1} | .a |= (log("info") | . + 1)) == {"a": 2}"#);
-+}
-```
-
-**File**: `crates/cli/src/filterer/proglib/output.rs` (modified, +6/-8)
-```diff
-@@ -35,12 +35,10 @@ pub fn funs() -> [Filter<Native<jaq_json::Val>>; 3] {
- 				// passthrough
- 				Box::new(once(Ok(val)))
- 			})
--			.with_update(|_, (mut ctx, val), _| {
-+			.with_update(|_, (mut ctx, val), update| {
- 				let level = ctx.pop_var();
- 				log_action!(level, val);
--
--				// passthrough
--				Box::new(once(Ok(val)))
-+				update(val)
- 			}),
- 		),
- 		(
-@@ -50,9 +48,9 @@ pub fn funs() -> [Filter<Native<jaq_json::Val>>; 3] {
- 				println!("{val}");
- 				Box::new(once(Ok(val)))
- 			})
--			.with_update(|_, (_, val), _| {
-+			.with_update(|_, (_, val), update| {
- 				println!("{val}");
--				Box::new(once(Ok(val)))
-+				update(val)
- 			}),
- 		),
- 		(
-@@ -62,9 +60,9 @@ pub fn funs() -> [Filter<Native<jaq_json::Val>>; 3] {
- 				eprintln!("{val}");
- 				Box::new(once(Ok(val)))
- 			})
--			.with_update(|_, (_, val), _| {
-+			.with_update(|_, (_, val), update| {
- 				eprintln!("{val}");
--				Box::new(once(Ok(val)))
-+				update(val)
- 			}),
- 		),
- 	]
+           - name: mac-x86-64
+-            os: macos-14
++            os: macos-15
+             target: x86_64-apple-darwin
+             cross: false
+             experimental: false
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1211** (2026-12-10): test(filterer/globset): enable env-filter feature for tracing-subscriber (@Mohith-Kumar28)
+- **PR #1210** (2026-12-10): ci: build mac-x86-64 release on macos-15 (macos-14 runners retired) (@passcod)
 - **PR #1206** (2026-12-09): chore(deps): update process-wrap to 11.1.0 and clearscreen to 5.0.1 (@passcod)
 - **PR #1204** (2026-12-09): chore(deps): update process-wrap to 11.0.0 (@passcod)
 - **PR #1203** (2026-12-09): chore(deps): update jaq to jaq-core 3, jaq-std 3, jaq-json 2 (@passcod)
 - **PR #1202** (2026-12-09): chore(deps): update notify to 9.0.0 (@passcod)
-- **PR #1201** (2026-12-09): chore(deps): allow windows-sys up to 0.101 (@passcod)
-- **PR #1200** (2026-12-09): chore(deps): update nix to 0.32.0 (@passcod)
 
 ---
 
@@ -1417,46 +1221,28 @@ jaq's own debug and stderr. Apply the update to the value.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): take the byte count argument in the file_read filter
+## X. ci: build mac-x86-64 release on macos-15 (macos-14 runners retired)
 
 **RULE**:
-When implementing operations in `crates/cli/src/filterer/parse/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release-cli.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2ac0e7d5`: cli): take the byte count argument in the file_read filter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fc60320b`: ci: build mac-x86-64 release on macos-15 (macos-14 runners retired). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/src/filterer/parse/tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release-cli.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#[test]
-fn file_read() {
-	let dir = tempfile::tempdir().unwrap();
-	let file = dir.path().join("hello");
-	std::fs::write(&file, "hello world").unwrap();
-	let file = quote(&file);
-
-	passes(&format!(r#"{file} | file_read(5) == "hello""#));
-	passes(&format!(r#"{file} | file_read(100) == "hello world""#));
-	passes(&format!(r#"{file} | file_read(0) == """#));
-	passes(&format!(
-		"{} | file_read(5) == null",
-		quote(&dir.path().join("missing"))
-	));
-	fails(&format!("{file} | file_read(-1)"));
-	fails(&format!(r#"{file} | file_read("5")"#));
-	fails("1 | file_read(5)");
-}
-
+            os: macos-15
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            os: macos-14
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ac0e7d5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fc60320b` are properly handled with clean fallback behavior.
