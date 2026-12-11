@@ -17885,3 +17885,7 @@
 | `CYCLE-20261211-7WBY` | `2026-12-11T01:59:02.254Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13369` | Yes (`5e9378fb...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T01:59:39.241Z` | `hf-ideogram-ai-ideogram-4.6-dev-comfy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F2995BF4` [Domain D] | Yes (`edd96043...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T02:00:18.203Z` | `hf-google-magenta-realtime-3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-228D0FAC` [Domain D] | Yes (`7f472145...`) |
+| `CYCLE-20261211-OD8A` | `2026-12-11T02:11:50.651Z` | `FermionResearch/Phonon-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md` | Yes (`f0d2434a...`) |
+| `CYCLE-20261211-OEN2` | `2026-12-11T02:11:52.478Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13370` | Yes (`5572f5c5...`) |
+| `CYCLE-20261211-OKNU` | `2026-12-11T02:12:00.282Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13371` | Yes (`3761b8d2...`) |
+| `CYCLE-20261211-OOUN` | `2026-12-11T02:12:05.711Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13372` | Yes (`fb894853...`) |

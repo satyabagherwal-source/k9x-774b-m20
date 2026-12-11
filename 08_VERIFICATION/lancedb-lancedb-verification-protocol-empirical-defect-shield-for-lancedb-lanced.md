@@ -4,22 +4,22 @@
 {
   "source_repository": "lancedb/lancedb",
   "source_url": "https://github.com/lancedb/lancedb",
-  "source_version": "b5eb696e",
+  "source_version": "af02556a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T14:46:34.116Z",
+  "timestamp": "2026-12-11T02:12:06.047Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lancedb-lancedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `b5eb696e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T14:46:34.116Z`  
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `af02556a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T02:12:06.047Z`  
 > **Learning ID**: `learn-github-lancedb-lancedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `lancedb/lancedb` (Commit: `b5eb696e`)
+- **Target Repository**: `lancedb/lancedb` (Commit: `af02556a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T14:46:31.807Z  
+> **Harvest Timestamp**: 2026-12-11T02:12:04.175Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12064 stars
+- **Stars / Engagement**: 12071 stars
 
 ---
 
@@ -137,8 +137,15 @@ function toSqlLiteral(value: IntoSql): string {
   } else if (value instanceof Date) {
     return `'${value.toISOString()}'`;
   } else if (Array.isArray(value)) {
-    // Ordinary arrays still accept the existing SQL literal element types.
-    return `[${value.map(toSqlLiteral).join(", ")}]`;
+    const elements = value.map(toSqlLiteral).join(", ");
+    // Lance only accepts literals inside brackets. Nested arrays and casts
+    // for non-finite numbers are expressions.
+    const hasExpression = value.some(
+      (item) =>
+        Array.isArray(item) ||
+        (typeof item === "number" && !Number.isFinite(item)),
+    );
+    return hasExpression ? `make_array(${elements})` : `[${elements}]`;
   } else if (Buffer.isBuffer(value)) {
     return `X'${value.toString("hex")}'`;
   } else if (isAnyArrayBuffer(value)) {
@@ -370,12 +377,15 @@ if hasattr(os, "register_at_fork"):
 
 import functools
 import math
+import os
 import random
 import socket
+import ssl
 import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import weakref
 import logging
@@ -691,9 +701,7 @@ _RETRYABLE_CLIENT_STATUSES = (408, 409, 429)
 _RETRYABLE_AWS_ERROR_CODES = (
     "Throttl",
     "TooManyRequests",
-    "RequestLimitExceeded",
-    "ProvisionedThroughputExceeded",
-
+    "RequestLimitExceede
 ```
 
 ### Core Architecture Module: `python/python/lancedb/namespace_utils.py`
@@ -788,6 +796,7 @@ import json
 import math
 import os
 import pathlib
+import re
 import sys
 import warnings
 from datetime import date, datetime, time, timedelta
@@ -1100,7 +1109,7 @@ def _validate_query_vector(query: Any) -> None:
             query.dtype == object
             and query.ndim == 1
             and len(query) > 0
-            and isinst
+            
 ```
 
 ### Core Architecture Module: `python/src/util.rs`
@@ -1348,11 +1357,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5531** (2026-12-09): **fix: release timed-out query streams**
-  *Symptoms*: Fixes #5528  ## Problem  When `timeoutMs` fires while a full-text index or posting list is still loading, `TimeoutStream` reports the timeout but keeps the wrapped execution in place. That parked execution owns Lance session-cache loader guards. Node.js retains the native reader after the rejected read, so later FTS queries on the same `Session` wait forever for the abandoned cache entries.  ## Fix  Cache the stream schema and store the wrapped stream in an `Option`. When the deadline expires (including a zero-duration timeout), take and drop the wrapped execution before returning the timeout error. This releases its cache loader guards immediately even when the reader remains referenced. After the timeout the stream still returns the same `Query timeout` error once and then ends.  ## Compatibility  No public API change. A timed-out stream was already terminal, so dropping the wrapped execution only releases resources that could no longer produce results. Normal completion and reads before the deadline are unchanged.  ## Testing  Tests: `cargo test -p lancedb --test fts_timeout_cancellation timed_out_fts_query_does_not_block_the_next_query -- --nocapture`. Result: base: cargo test -p lancedb --test fts_timeout_cancellation timed_out_fts_query_does_not_block_the_next_query -- --nocapture -> FAILED: the next FTS query hung after the earlier timeout: Elapsed(()) Result: patched: same command -> 1 passed; 0 failed; 0 ignored Result: cargo test -p lancedb --lib utils::tests -> 15 
+- **Issue #5578** (2026-12-11): **fix(python): support float16 vector columns with float32 embeddings**
+  *Symptoms*: A `Vector(dim, pa.float16())` column cannot be filled by an embedding function that returns `np.float32` arrays. The built-in open-clip, siglip, imagebind and gte-mlx functions do that, and so do many custom ones:  ```python import numpy as np import pyarrow as pa import lancedb from lancedb.embeddings import TextEmbeddingFunction, get_registry, register from lancedb.pydantic import LanceModel, Vector  @register("demo") class Demo(TextEmbeddingFunction):     def ndims(self):         return 2      def generate_embeddings(self, texts):         return [np.array([1, 2], dtype="float32") for _ in texts]  func = get_registry().get("demo").create()  class Row(LanceModel):     text: str = func.SourceField()     vector: Vector(2, pa.float16()) = func.VectorField()  table = lancedb.connect("/tmp/demo").create_table("t", schema=Row) table.add([{"text": "a"}]) # ArrowTypeError: conversion to float16 expects a `float` or `np.float16` object, got numpy.float32 ```  `_append_vector_columns` passes the generated vectors to `pa.array(..., type=vector_type)`. For half floats, Arrow converts only certain element types: current releases take Python floats and `np.float16`, and pyarrow 16 (our minimum) takes only `np.float16`. On pyarrow 16 functions that return plain lists are therefore affected too.  The generated vectors, or the tokens of a multivector, are now converted to `np.float16` first when the column is half float. Other column types are untouched. Values outside the float16 range beco
 
-- **Issue #5530** (2026-12-09): **fix: keep IVF_RQ cosine queries on Lance's distance scale**
-  *Symptoms*: Lance now translates cosine range bounds into the IVF_RQ index units and converts the resulting scores back to cosine distance. Applying the same conversion in LanceDB can exclude valid rows and report half the expected distance. [Lance scanner change](https://github.com/lance-format/lance/pull/12091)  Keep IVF_RQ scores and bounds on the scale supplied by Lance. The regression compares the LanceDB Embedded results with the Lance scanner for bounded searches, exact refinement, and a newly appended fragment. 
+- **Issue #5577** (2026-12-11): **fix(python): map type aliases to their value in pydantic schemas**
+  *Symptoms*: A `LanceModel` (or any pydantic model passed to `pydantic_to_schema`) with a type alias as a field type fails to convert, although pydantic accepts it. This is the sibling of #5573, which fixed the same thing for `typing.NewType`.  ```python from lancedb.pydantic import LanceModel  type UserId = int            # Python 3.12+, or TypeAliasType("UserId", int) type Label = str | None  class Row(LanceModel):     user: UserId     label: Label  Row.to_arrow_schema() # TypeError: Converting Pydantic type to Arrow Type: unsupported type UserId. ```  With this change `user` is stored as a non-null `int64` and `label` as a nullable `string`.  - `_resolve_named_type` unwraps `NewType` and type aliases. It is also used where nullability, `VectorField` annotations and sets of models are checked, so an alias behaves exactly like the type it stands for. This includes the default nullability of `Vector`/`MultiVector` aliases, and an `Optional` around an alias that is already nullable. - Recursive aliases (`type Tree = list[Tree]`) have no Arrow type and keep raising the "unsupported type" `TypeError`. Parameterized generic aliases (`type L[T] = list[T]`, `L[int]`) are also still unsupported. - Constrained types nested in `Optional` or `List` are a separate problem, handled by #4989. The two changes touch neighbouring lines, so whichever lands second may need a small rebase.  ## Testing  - New tests cover plain, optional, list, map and `NewType` aliases, vector fields, sets of aliased models,
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1369,809 +1378,443 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `07796e33` (2026-12-09)
-**Commit Message**: fix(python): preserve row_id and row_address options across async query transitions (#5517)
+### Incident Patch 1: `da5c5cef` (2026-12-10)
+**Commit Message**: chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /docs/web-tests/ts in the docs-npm-security group across 1 directory (#5322)
 
-### Summary
+Bumps the docs-npm-security group with 1 update in the
+/docs/web-tests/ts directory:
+[cross-spawn](https://github.com/moxystudio/node-cross-spawn).
 
-When an async query transitions across `.nearest_to(...)` or
-`.nearest_to_text(...)` (`AsyncQuery -> AsyncVectorQuery /
-AsyncFTSQuery` and `AsyncVectorQuery / AsyncFTSQuery ->
-AsyncHybridQuery`), the Rust inner query preserves `with_row_id = true`,
-but the newly constructed Python wrapper initialized `self._with_row_id
-= None` and `self._with_row_address = None`. Because
-`_inherit_fragment_constraints` copied only `_fragments` and
-`_fragment_ids`, Python-side row-ID and row-address options were
-silently lost across all six async query transitions:
+Updates `cross-spawn` from 7.0.6 to 7.1.2
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/moxystudio/node-cross-spawn/releases">cross-spawn's
+releases</a>.</em></p>
+<blockquote>
+<h2>v7.1.2</h2>
+<h2>Bug fixes</h2>
+<ul>
+<li><strong>Batch files found in <code>PATH</code> see their own
+directory again</strong> (<a
+href="https://redirect.github.com/moxystudio/node-cross-spawn/issues/203">#203</a>,
+<a
+href="https://redirect.github.com/moxystudio/node-cross-spawn/issues/204">#204</a>).
+Since 7.1.0, a batch file run by its name, e.g. <code>gradle</code>, got
+the current directory in <code>%~dp0</code> on Windows, which broke
+batch files that use it to find their own files, such as Gradle's
+(<code>Unable to access jarfile</code>). Batch files are now run by the
+path they resolved to.</li>
+</ul>
+<h2>v7.1.1</h2>
+<h2>Security</h2>
+<p>This release fixes a command injection vuln
 
-1. **Async hybrid search silently dropped `_rowid`** whenever
-`.with_row_id()` preceded `.nearest_to()` / `.nearest_to_text()` (all
-three non-trailing fluent orderings), because
-`AsyncHybridQuery._user_requested_row_id()` returned `False` and
-`_run_hybrid` dropped `"_rowid"`.
-2. **Async blob queries silently dropped `_rowid`** (across lazy Arrow
-output and `blob_mode="descriptions"`/`"bytes"` batch streams), because
-`_with_row_id is None` caused `_rowid` to be treated as auto-added and
-stripped.
-3. **`to_query_object()` reported `wit
-
-**File**: `python/python/lancedb/query.py` (modified, +10/-8)
+**File**: `docs/web-tests/ts/package-lock.json` (modified, +3/-57)
 ```diff
-@@ -5550,10 +5550,12 @@ def _ensure_fragment_constraints_supported(self, operation: str) -> None:
-             operation=operation,
-         )
- 
--    def _inherit_fragment_constraints(self, query: Any) -> Any:
--        """Carry a fragment selection across an async query conversion."""
-+    def _inherit_query_options(self, query: Any) -> Any:
-+        """Carry Python-side query options across an async query conversion."""
-         query._fragments = self._fragments
-         query._fragment_ids = self._fragment_ids
-+        query._with_row_id = self._with_row_id
-+        query._with_row_address = self._with_row_address
-         return query
- 
-     def _blob_auto_row_id_enabled(self) -> bool:
-@@ -6798,7 +6800,7 @@ def nearest_to(
-         an additional column `query_index` will be added to the results. This column
-         will contain the index of the query vector that the result is nearest to.
-         """
--        return self._inherit_fragment_constraints(
-+        return self._inherit_query_options(
-             AsyncVectorQuery(
-                 _dispatch_nearest_to(self._inner, query_vector),
-                 self._table,
-@@ -6842,7 +6844,7 @@ def nearest_to_text(
-             columns = []
- 
-         if isinstance(query, str):
--            return self._inherit_fragment_constraints(
-+            return self._inherit_query_options(
-                 AsyncFTSQuery(
-                     self._inner.nearest_to_text(
-                         {
-@@ -6855,7 +6857,7 @@ def nearest_to_text(
-                 )
-             )
-         # FullTextQuery object
--        return self._inherit_fragment_constraints(
-+        return self._inherit_query_options(
-             AsyncFTSQuery(self._inner.nearest_to_text({"query": query}), self._table)
-         )
- 
-@@ -7003,7 +7005,7 @@ def nearest_to(
-         will be added to the results.  This column will contain the index of the
-         query vector that the result is nearest to.
-         """
--        return self._inherit_fragment_constraints(
-+        return self._inherit_query_options(
-             AsyncHybridQuery(
-                 _dispatch_nearest_to(self._inner, query_vector),
-                 self._table,
-@@ -7437,7 +7439,7 @@ def nearest_to_text(
-             columns = []
- 
-         if isinstance(query, str):
--            return self._inherit_fragment_constraints(
-+            return self._inherit_query_options(
-                 AsyncHybridQuery(
-                     self._inner.nearest_to_text(
-                         {
-@@ -7450,7 +7452,7 @@ def nearest_to_text(
-                 )
-             )
-         # FullTextQuery object
--        return self._inherit_fragment_constraints(
-+        return self._inherit_query_options(
-             AsyncHybridQuery(self._inner.nearest_to_text({"query": query}), self._table)
-         )
- 
-```
-
-**File**: `python/python/tests/test_hybrid_query.py` (modified, +44/-0)
-```diff
-@@ -88,6 +88,50 @@ async def test_async_hybrid_query_with_row_ids(table: AsyncTable):
-     assert result["_rowid"].to_pylist() == [3, 0]
- 
- 
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize(
-+    "build_query",
-+    [
-+        pytest.param(
-+            lambda table, vector, text: (
-+                table.query().with_row_id().nearest_to(vector).nearest_to_text(text)
-+            ),
-+            id="row-id-before-vector",
-+        ),
-+        pytest.param(
-+            lambda table, vector, text: (
-+                table.vector_search(vector).with_row_id().nearest_to_text(text)
-+            ),
-+            id="row-id-after-vector-search",
-+        ),
-+        pytest.param(
-+            lambda table, vector, text: (
-+                table.query().nearest_to_text(text).with_row_id().nearest_to(vector)
-+            ),
-+            id="row-id-after-text-search",
-+        ),
-+    ],
-+)
-+async def test_async_hybrid_query_preserves_row_id_request(
-+    table: AsyncTable, build_query
-+):
-+    vector = [0.0, 0.4]
-+    text = "dog"
-+    expected = await (
-+        table.query()
-+        .nearest_to(vector)
-+        .nearest_to_text(text)
-+        .limit(2)
-+        .with_row_id()
-+        .to_arrow()
-+    )
-+    result = await build_query(table, vector, text).limit(2).to_arrow()
-+
-+    assert "_rowid" in result.column_names
-+    assert result["_rowid"].equals(expected["_rowid"])
-+    assert result["text"].equals(expected["text"])
-+
-+
- def test_hybrid_rerank_return_score_all_omits_unrequested_rowid(sync_table: Table):
-     reranker = RRFReranker(return_score="all")
- 
-```
-
-**File**: `python/python/tests/test_query.py` (modified, +54/-0)
-```diff
-@@ -970,6 +970,30 @@ async def test_async_vector_query_to_pandas_blob_v2_modes(
-         assert "_lance_row_id" not in df["blob"].iloc[0]
- 
- 
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize(
-+    "blob_mode",
-+    [None, "descriptions", "bytes"],
-+    ids=["arrow-lazy", "batches-descriptions", "batches-bytes"],
-+)
-+async def test_async_blob_query_preserves_row_id_after_nearest_to(
-+    tmp_db_async, blob_mode
-+):
-+    table = await _create_blob_v2_query_table_async(tmp_db_async, "blob_row_id")
-+    query = table.query().with_row_id().nearest_to([1.0, 0.0]).limit(1)
-+
-+    if blob_mode is None:
-+        result = await query.to_arrow()
-+    else:
-+        reader = await query.to_batches(blob_mode=blob_mode)
-+        result = pa.Table.from_batches(await reader.read_all(), schema=reader.schema)
-+
-+    assert "_rowid" in result.column_names
-+    assert result.select(["id", "_rowid"]).to_pylist() == [{"id": 1, "_rowid": 0}]
-+    if blob_mode == "bytes":
-+        assert result["blob"].to_pylist() == [b"one"]
-+
-+
- @pytest.mark.asyncio
- async def test_async_take_query_to_pandas_blob_v2_bytes(tmp_db_async):
-     pytest.importorskip("lance")
-@@ -3743,6 +3767,36 @@ async def test_async_query_result_metadata(tmp_db_async):
-         await table.query().nearest_to([0.0, 0.0]).to_result(track_total_hits=True)
- 
- 
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize("search_type", ["vector", "fts"])
-+async def test_async_ranked_query_preserves_row_id(table_async, search_type):
-+    query = table_async.query().with_row_id()
-+    if search_type == "vector":
-+        ranked = query.nearest_to([0.0, 0.0])
-+    else:
-+        ranked = query.nearest_to_text("dog", columns="text")
-+
-+    assert ranked.to_query_object().with_row_id is True
-+
-+
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize("search_type", ["vector", "fts"])
-+async def test_async_ranked_query_result_rejects_inherited_row_address(
-+    table_async, search_type
-+):
-+    from lancedb.exceptions import UnsupportedMetadata
-+
-+    query = table_async.query().with_row_address()
-+    if search_type == "vector":
-+        ranked = query.nearest_to([0.0, 0.0])
-+    else:
-+        await table_async.create_index("text", config=FTS())
-+        ranked = query.nearest_to_text("dog", columns="text")
-+
-+    with pytest.raises(UnsupportedMetadata, match="row addresses"):
-+        await ranked.to_result()
-+
-+
- def test_query_result_sync_fts_empty_page(tmp_db):
-     from lancedb.query_result import TotalHits
- 
+@@ -23,60 +23,6 @@
+         "typescript": "^5.5.4"
+       }
+     },
+-    "..": {
+-      "name": "@lancedb/lancedb",
+-      "version": "0.12.0",
+-      "cpu": [
+-        "x64",
+-        "arm64"
+-      ],
+-      "extraneous": true,
+-      "license": "Apache 2.0",
+-      "os": [
+-        "darwin",
+-        "linux",
+-        "win32"
+-      ],
+-      "dependencies": {
+-        "reflect-metadata": "^0.2.2"
+-      },
+-      "devDependencies": {
+-        "@aws-sdk/client-dynamodb": "^3.33.0",
+-        "@aws-sdk/client-kms": "^3.33.0",
+-        "@aws-sdk/client-s3": "^3.33.0",
+-        "@biomejs/biome": "^1.7.3",
+-        "@jest/globals": "^29.7.0",
+-        "@napi-rs/cli": "^2.18.3",
+-        "@types/axios": "^0.14.0",
+-        "@types/jest": "^29.1.2",
+-        "@types/node": "^22.7.4",
+-        "@types/tmp": "^0.2.6",
+-        "apache-arrow-13": "npm:apache-arrow@13.0.0",
+-        "apache-arrow-14": "npm:apache-arrow@14.0.0",
+-        "apache-arrow-15": "npm:apache-arrow@15.0.0",
+-        "apache-arrow-16": "npm:apache-arrow@16.0.0",
+-        "apache-arrow-17": "npm:apache-arrow@17.0.0",
+-        "eslint": "^8.57.0",
+-        "jest": "^29.7.0",
+-        "shx": "^0.3.4",
+-        "tmp": "^0.2.3",
+-        "ts-jest": "^29.1.2",
+-        "typedoc": "^0.26.4",
+-        "typedoc-plugin-markdown": "^4.2.1",
+-        "typescript": "^5.5.4",
+-        "typescript-eslint": "^7.1.0"
+-      },
+-      "engines": {
+-        "node": ">= 18"
+-      },
+-      "optionalDependencies": {
+-        "@huggingface/transformers": "^3.0.2",
+-        "openai": "^4.29.2"
+-      },
+-      "peerDependencies": {
+-        "apache-arrow": ">=13.0.0 <=17.0.0"
+-      }
+-    },
+     "node_modules/@babel/code-frame": {
+       "version": "7.29.7",
+       "resolved": "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.7.tgz",
+@@ -2665,9 +2611,9 @@
+       }
+     },
+     "node_modules/cross-spawn": {
+-      "version": "7.0.6",
+-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
 ```
 
 ---
 
-### Incident Patch 2: `640b0e50` (2026-12-09)
-**Commit Message**: fix(python): preserve SQL strings in mixed str and Expr select projections (#5515)
+### Incident Patch 2: `c17c6f45` (2026-12-10)
+**Commit Message**: fix(python): validate cleanup_older_than in Table.optimize (#5561)
 
-### Summary
+## Summary
 
-When a `dict` passed to `.select()` mixes SQL string expressions with
-`Expr` values (for example `{"id": "id", "upper_name": "upper(name)",
-"double_score": col("score") * lit(2)}`), `AsyncQueryBase.select()`
-previously routed the entire dictionary through `expr._coerce(v)` and
-`select_expr`. Because `_coerce` wraps any non-`Expr` value in `lit(v)`,
-every SQL string expression in a mixed dict was silently turned into a
-SQL string literal (`lit("id")`, `lit("upper(name)")`):
+Fixes three edge-case bugs in Python
+`Table.optimize(cleanup_older_than=...)` and its PyO3 binding:
 
-- Columns projected by string reference or SQL expression returned
-constant `Utf8` strings (`["id", "id"]`, `["upper(name)",
-"upper(name)"]`) instead of actual column values and Arrow types (`[1,
-2]`, `int64`).
-- This affected both async queries and sync `LanceQueryBuilder.select()`
-(which executes via `AsyncTable._sync_query_to_async`), as well as WAL
-hybrid primary-key injection (`_wal_hybrid._with_pk_columns`), which
-injects `{pk: pk}` as a `str` into a pure-`Expr` dict projection.
-- Invalid dict values mixed with an `Expr` (e.g., `{"a": col("score"),
-"b": 42}`) bypassed the `TypeError` check and were silently coe
+1. **Sub-millisecond positive `timedelta` collapsed to `0 ms` and
+deleted all old versions**: `_optimize_cleanup_since_ms` used
+`round(cleanup_older_than.total_seconds() * 1000)`, which rounded
+`1us..=500us` (including `500us` via banker's rounding) down to `0`,
+emitting the `cleanup_older_than=0` warning and pruning every older
+version.
+2. **Negative `timedelta` emitted a misleading `=0` warning and either
+pruned all versions or raised `OverflowError`**:
+`timedelta(microseconds=-1)` rounded to `0` and silently pruned all old
+versions, while `timedelta(days=-1)` emitted the `=0` warning and then
+failed in PyO3 `u64` extraction with `OverflowError` instead of
+`ValueError`.
+3. **PyO3 bounds check reported the wrong range (`i32::MAX` /
+`-i32::MAX`) and did not error if `Duration::try_milliseconds` returned
+`None`**: `python/src/table.rs` checked `ms > i64::MAX as u64` but
+formatted the error using `i32::MAX` and `-i32::MAX`.
 
-**File**: `python/python/lancedb/query.py` (modified, +37/-20)
+## Changes
+
+- `python/python/lancedb/table.py`: Reject negative `cleanup_older_tha
+
+**File**: `python/python/lancedb/table.py` (modified, +7/-2)
 ```diff
-@@ -23,6 +23,7 @@
-     Iterable,
-     List,
-     Literal,
-+    Mapping,
-     Optional,
-     Protocol,
-     Tuple,
-@@ -1112,6 +1113,16 @@ def _combine_where(
-     return f"({existing_sql}) AND ({new_sql})"
- 
- 
-+def _validate_projection_dict(columns: Mapping[str, Union[str, Expr]]) -> None:
-+    if not all(isinstance(k, str) for k in columns):
-+        raise TypeError("dict keys must be str")
-+    if not all(isinstance(v, (str, Expr)) for v in columns.values()):
-+        raise TypeError(
-+            "dict values must be str or Expr, got "
-+            + str({k: type(v) for k, v in columns.items()})
-+        )
-+
-+
- def _projection_to_scanner_kwargs(columns: QueryProjection) -> Dict[str, Any]:
-     # An empty projection selects all columns.
-     if not columns:
-@@ -2758,7 +2769,7 @@ def offset(self, offset: int) -> Self:
-             self._offset = offset
-         return self
- 
--    def select(self, columns: Union[list[str], dict[str, Union[str, Expr]]]) -> Self:
-+    def select(self, columns: Union[list[str], Mapping[str, Union[str, Expr]]]) -> Self:
-         """Set the columns to return.
- 
-         Parameters
-@@ -2774,7 +2785,10 @@ def select(self, columns: Union[list[str], dict[str, Union[str, Expr]]]) -> Self
-         LanceQueryBuilder
-             The LanceQueryBuilder object.
-         """
--        if isinstance(columns, list) or isinstance(columns, dict):
-+        if isinstance(columns, Mapping):
-+            _validate_projection_dict(columns)
-+            self._columns = dict(columns)
-+        elif isinstance(columns, list):
-             self._columns = columns
-         else:
-             raise ValueError("columns must be a list or a dictionary")
-@@ -5631,7 +5645,7 @@ async def _can_fetch_plain_legacy_blobs(self, blob_mode: BlobMode) -> bool:
-             return False
-         return _query_is_plain_blob_scan(query)
- 
--    def select(self, columns: Union[List[str], dict[str, str]]) -> Self:
-+    def select(self, columns: Union[List[str], Mapping[str, Union[str, Expr]]]) -> Self:
-         """
-         Return only the specified columns.
- 
-@@ -5649,9 +5663,10 @@ def select(self, columns: Union[List[str], dict[str, str]]) -> Self:
-         simply want "a + b".  This is often seen in the SELECT clause of an SQL query
-         (e.g. `SELECT a+b FROM my_table`).
- 
--        To create dynamic columns you can pass in a dict[str, str].  A column will be
-+        To create dynamic columns you can pass in a dictionary. A column will be
-         returned for each entry in the map.  The key provides the name of the column.
--        The value is an SQL string used to specify how the column is calculated.
-+        The value is an SQL string or an :class:`~lancedb.expr.Expr` that specifies
-+        how the column is calculated.
- 
-         For example, an SQL query might state `SELECT a + b AS combined, c`.  The
-         equivalent input to this method would be `{"combined": "a + b", "c": "c"}`.
-@@ -5661,19 +5676,20 @@ def select(self, columns: Union[List[str], dict[str, str]]) -> Self:
-         """
-         if isinstance(columns, list) and all(isinstance(c, str) for c in columns):
-             self._inner.select_columns(columns)
--        elif isinstance(columns, dict) and all(isinstance(k, str) for k in columns):
--            if any(isinstance(v, Expr) for v in columns.values()):
--                # At least one value is an Expr — use the type-safe path.
--                from .expr import _coerce
--
--                pairs = [(k, _coerce(v)._inner) for k, v in columns.items()]
--                self._inner.select_expr(pairs)
--            elif all(isinstance(v, str) for v in columns.values()):
--                self._inner.select(list(columns.items()))
-+        elif isinstance(columns, Mapping):
-+            _validate_projection_dict(columns)
-+            if (
-+                columns
-+                and all(isinstance(v, Expr) for v in columns.values())
-+                and hasattr(self._inner, "select_expr")
-+            ):
-+                self._inner.select_expr([(k, v._inner) for k, v in columns.items()])
-             else:
--                raise TypeError(
--                    "dict values must be str or Expr, got "
--                    + str({k: type(v) for k, v in columns.items()})
-+                self._inner.select(
-+                    [
-+                        (k, v.to_sql() if isinstance(v, Expr) else v)
-+                        for k, v in columns.items()
-+                    ]
-                 )
-         else:
-             raise TypeError("columns must be a list of column names or a dict")
-@@ -7996,7 +8012,7 @@ def __init__(self, inner: AsyncQueryBase):
-     def to_query_object(self) -> Query:
-         return self._inner.to_query_object()
- 
--    def select(self, columns: Union[List[str], dict[str, str]]) -> Self:
-+    def select(self, columns: Union[List[str], Mapping[str, Union[str, Expr]]]) -> Self:
-         """
-         Return only the specified columns.
- 
-@@ -8014,9 +8030,10 @@ def select(self, columns: Un
+@@ -306,8 +306,13 @@ def _optimize_cleanup_since_ms(
+     # names the user's call site rather than the background event loop.
+     cleanup_since_ms: Optional[int] = None
+     if cleanup_older_than is not None:
+-        cleanup_since_ms = round(cleanup_older_than.total_seconds() * 1000)
+-        if cleanup_since_ms <= 0:
++        if cleanup_older_than < timedelta(0):
++            raise ValueError("cleanup_older_than must be non-negative")
++        total_us = cleanup_older_than // timedelta(microseconds=1)
++        # Round sub-millisecond positive values up so a positive retention
++        # window never collapses to 0 and prunes every older version.
++        cleanup_since_ms = (total_us + 999) // 1000
++        if cleanup_since_ms == 0:
+             warnings.warn(
+                 "optimize(cleanup_older_than=0) removes every version except "
+                 "the latest. Any concurrent reader or writer still using an "
 ```
 
-**File**: `python/python/tests/test_expr.py` (modified, +110/-13)
+**File**: `python/python/tests/test_table.py` (modified, +49/-0)
 ```diff
-@@ -8,6 +8,7 @@
- 
- import pyarrow as pa
- import pytest
-+import pytest_asyncio
- 
- import lancedb
- from lancedb.expr import Expr, col, func, lit
-@@ -533,23 +534,119 @@ def test_string_sql_still_works(self, simple_table):
-         assert result.num_rows == 3
+@@ -7398,6 +7398,55 @@ def test_optimize_warns_on_zero_cleanup_sync(mem_db: DBConnection):
+     assert all("concurrent" in str(w.message) for w in seen)
  
  
-+@pytest_asyncio.fixture(params=["sync", "async"])
-+async def projection_query(request, simple_table, tmp_db_async):
-+    if request.param == "sync":
-+        return simple_table.search()
-+    async_table = await tmp_db_async.open_table(simple_table.name)
-+    return async_table.query()
++@pytest.mark.asyncio
++async def test_optimize_rejects_negative_cleanup_older_than(
++    mem_db: DBConnection, mem_db_async: AsyncConnection
++):
++    sync_table = mem_db.create_table("test_neg_sync", data=[{"x": [1]}])
++    async_table = await mem_db_async.create_table("test_neg_async", data=[{"x": [1]}])
++
++    for bad in (timedelta(microseconds=-1), timedelta(days=-1)):
++        with warnings.catch_warnings():
++            warnings.simplefilter("error")
++            with pytest.raises(ValueError, match="non-negative"):
++                sync_table.optimize(cleanup_older_than=bad)
++            with pytest.raises(ValueError, match="non-negative"):
++                await async_table.optimize(cleanup_older_than=bad)
 +
 +
- class TestExprProjection:
--    def test_select_with_expr(self, simple_table):
--        result = (
--            simple_table.search()
--            .select({"double_score": col("score") * lit(2)})
--            .to_arrow()
-+    @pytest.mark.asyncio
-+    async def test_select_with_expr(self, projection_query):
-+        result = await self._project(
-+            projection_query,
-+            {"id": col("id"), "double_score": col("score") * lit(2), "null": lit(None)},
-         )
--        assert "double_score" in result.schema.names
-+        assert result.to_pydict() == {
-+            "id": [1, 2, 3, 4, 5],
-+            "double_score": [3.0, 4.0, 7.0, 8.0, 1.0],
-+            "null": [None] * 5,
-+        }
-+        assert result.schema.types == [pa.int64(), pa.float64(), pa.null()]
- 
--    def test_select_mixed_str_and_expr(self, simple_table):
--        result = (
--            simple_table.search()
--            .select({"id": "id", "double_score": col("score") * lit(2)})
--            .to_arrow()
-+    @pytest.mark.asyncio
-+    async def test_select_mixed_str_and_expr(self, projection_query):
-+        result = await self._project(
-+            projection_query,
-+            {
-+                "id": "id",
-+                "upper_name": "upper(name)",
-+                "double_score": col("score") * lit(2),
-+                "tag": lit("tag"),
-+            },
-         )
--        assert "id" in result.schema.names
--        assert "double_score" in result.schema.names
-+        assert result.to_pydict() == {
-+            "id": [1, 2, 3, 4, 5],
-+            "upper_name": ["ALICE", "BOB", "CHARLIE", "ALICE", "BOB"],
-+            "double_score": [3.0, 4.0, 7.0, 8.0, 1.0],
-+            "tag": ["tag"] * 5,
-+        }
-+        assert result.schema.types == [
-+            pa.int64(),
-+            pa.string(),
-+            pa.float64(),
-+            pa.string(),
-+        ]
++@pytest.mark.asyncio
++async def test_optimize_submillisecond_cleanup_older_than_rounds_up(
++    mem_db: DBConnection, mem_db_async: AsyncConnection
++):
++    from lancedb.table import _optimize_cleanup_since_ms
 +
-+    @staticmethod
-+    async def _project(query, columns):
-+        result = query.select(columns).to_arrow()
-+        if isinstance(result, pa.Table):
-+            return result
-+        return await result
++    assert _optimize_cleanup_since_ms(timedelta(microseconds=1), False) == 1
++    assert _optimize_cleanup_since_ms(timedelta(microseconds=400), False) == 1
++    assert _optimize_cleanup_since_ms(timedelta(microseconds=500), False) == 1
++    assert _optimize_cleanup_since_ms(timedelta(milliseconds=1), False) == 1
++    assert _optimize_cleanup_since_ms(timedelta(microseconds=1001), False) == 2
 +
-+    @pytest.mark.asyncio
-+    @pytest.mark.parametrize(
-+        "columns, message",
-+        [
-+            pytest.param(
-+                {"a": col("score"), "b": 42}, "values must be str or Expr", id="value"
-+            ),
-+            pytest.param({1: "id"}, "keys must be str", id="key"),
-+        ],
-+    )
-+    async def test_select_invalid_dict(self, projection_query, columns, message):
-+        with pytest.raises(TypeError, match=message):
-+            projection_query.select(columns)
++    sync_table = mem_db.create_table("test_subms_sync", data=[{"x": [1]}])
++    async_table = await mem_db_async.create_table("test_subms_async", data=[{"x": [1]}])
 +
-+    @pytest.mark.asyncio
-+    async def test_select_empty_dict(self, simple_table, tmp_db_async):
-+        result = simple_table.search().select({}).to_arrow()
-+        assert result.equals(simple_table.search().to_arrow())
++    with warnings.catch_warnings():
++        warnings.simplefilter("error")
++        sync_table.optimize(cleanup_older_than=timedelta(microseconds=400))
++        await async_table.optimize(cleanup_older_than=timedelta(microseconds=500))
 +
-+        async_table = await tmp_db_async.open_table(simple_table.name)
-+        result = await async_table.query().select({}).to_arrow()
-+        assert result.schema == pa.schema([])
-+        assert result.num_rows == 5
 +
-+    @pytest.mark.asyncio
-+    @pytest.mark.parametrize("method", ["take_offsets", "take_row_ids"])
-+    async def test_take_query_select_expr_and_mixed(
-+        self, simple_table, tmp_db_async, method
++@pytest.mark.asyncio
++async def test_optimize_rejects_out_of_range_cleanup_since_ms(
++    mem_db_async: AsyncConnection,
++):
++    table = await mem_db_async.create_table("test_oor_ms", data=[{"x": [1]}])
++    with pytest.raises(
++        ValueError,
++        match=r"cleanup_since_ms must be between 0 and 9223372036854775807",
 +    ):
-+        async_table = await tmp_db_async.open_table(simple_table.name)
-+        if method == "take_row_ids":
-+            row_ids = (
-+                simple_table.search().with_row_id(True).to_arrow()["_rowid"].to_pylist()
-+            )
-+            indices = [row_ids[0], row_ids[2]]
-+        else:
-+            indices = [0, 2]
++        await table._inner.optimize(cleanup_since_ms=2**63)
 +
-+        expr_proj = {"id": col("id"), "double_score": col("score") * lit(2)}
-+        mixed_proj = {
-+            "id": "id",
-+            "upper_name": "upper(name)",
-+            "double_score": col("score") * lit(2),
-+        }
 +
-+        for table in (simple_table, async_table):
-+            expr_res = await self._project(getattr(table, method)(indices), expr_proj)
-+            assert expr_res.to_pydict() == {
-+                "id": [1, 3],
-+                "double_score": [3.0, 7.0],
-+            }
-+            assert expr_res.schema.types == [pa.int64(), pa.float64()]
-+
-+            mixed_res = await self._project(getattr(table, method)(indices), mixed_proj)
-+            assert mixed_res.to_pydict() == {
-+                "id": [1, 3],
-+                "upper_name": ["ALICE", "CHARLIE"],
-+                "double_score": [3.0, 7.0],
-+   
+ def test_optimize_selected_indices(tmp_db: DBConnection):
+     table = tmp_db.create_table("test", data=[{"id": 1, "category": 10}])
+     table.create_index("id", config=BTree())
+```
+
+**File**: `python/src/table.rs` (modified, +15/-10)
+```diff
+@@ -2577,17 +2577,22 @@ impl Table {
+             .transpose()?
+             .unwrap_or(false);
+         let compaction_options = parse_compaction_options(compaction_options)?;
+-        let older_than = if let Some(ms) = cleanup_since_ms {
+-            if ms > i64::MAX as u64 {
+-                return Err(PyValueError::new_err(format!(
+-                    "cleanup_since_ms must be between {} and -{}",
+-                    i32::MAX,
+-                    i32::MAX
+-                )));
++        let older_than = match cleanup_since_ms {
++            Some(ms) => {
++                let ms = i64::try_from(ms).map_err(|_| {
++                    PyValueError::new_err(format!(
++                        "cleanup_since_ms must be between 0 and {}",
++                        i64::MAX
++                    ))
++                })?;
++                Some(Duration::try_milliseconds(ms).ok_or_else(|| {
++                    PyValueError::new_err(format!(
++                        "cleanup_since_ms must be between 0 and {}",
++                        i64::MAX
++                    ))
++                })?)
+             }
+-            Duration::try_milliseconds(ms as i64)
+-        } else {
+-            None
++            None => None,
+         };
+         future_into_py(self_.py(), async move {
+             let stats = if inner.as_native().is_some() {
 ```
 
 ---
 
-### Incident Patch 3: `ae4b78e8` (2026-12-09)
-**Commit Message**: fix: release timed-out query streams (#5531)
+### Incident Patch 3: `68a8c4ca` (2026-12-10)
+**Commit Message**: fix(python): validate vector dimensions and guard bare MultiVector (#5563)
 
-Fixes #5528
+## Summary
 
-## Problem
+Fixes three validation gaps in Python vector type helpers
+(`lancedb.vector`, `lancedb.pydantic.Vector`, and
+`lancedb.pydantic.MultiVector`):
 
-When `timeoutMs` fires while a full-text index or posting list is still
-loading, `TimeoutStream` reports the timeout but keeps the wrapped
-execution in place. That parked execution owns Lance session-cache
-loader guards. Node.js retains the native reader after the rejected
-read, so later FTS queries on the same `Session` wait forever for the
-abandoned cache entries.
+1. `lancedb.vector(-1)` silently returned a variable-length `ListType`
+(`pa.list_(value_type, -1)`) instead of raising `ValueError`, and
+`lancedb.vector(0)` / `lancedb.vector(True)` accepted non-positive or
+boolean dimensions.
+2. `Vector(dim)` and `MultiVector(dim)` did not validate `dim`: `0`
+produced a 0-length `FixedSizeList`, negative values surfaced an opaque
+`pydantic_core.SchemaError: OverflowError` during model construction,
+and booleans were accepted as ints.
+3. Annotating a field with bare `MultiVector` (without parameterizing
+it) crashed with `NameError: name 'pa' is not defined`, missing the
+`__get_pydantic_core_schema__` guard that `Vector` already has.
 
-## Fix
+## Changes
 
-Cache the stream schema and store the wrapped stream in an `Option`.
-When the deadline expires (including a zero-duration timeout), take and
-drop the wrapped execution before returning the timeout error. This
-releases its cache loader guards immediately even when the reader
-remains referenced. After the timeout the stream still returns the same
-`Query timeout` error once and then ends.
+- `python/python/lancedb/schema.py`: Add `_validate_vector_dimension`
+(rejecting booleans/non-ints with `TypeError`, `<= 0` with `ValueError`,
+and `> 2**31 - 1` with `OverflowError`) and use it in `vector()`.
+- `python/python/lancedb/pydantic.py`: Validate `dim` with
+`_validate_vec
 
-## Compatibility
-
-No public API change. A timed-out stream was already terminal, so
-dropping the wrapped execution only releases resources that could no
-longer produce results. Normal completion and reads before the deadline
-are unchanged.
-
-## Testing
-
-Tests: `cargo test -p lancedb --test fts_timeout_cancellation
-timed_out_fts_query_does_not_block_the_next_qu
-
-**File**: `rust/lancedb/src/utils/mod.rs` (modified, +22/-8)
+**File**: `python/python/lancedb/pydantic.py` (modified, +15/-0)
 ```diff
-@@ -666,15 +666,21 @@ enum TimeoutState {
- /// The timeout starts when the first `poll_next` is called. As soon as the timeout
- /// duration has passed, the stream will return an `Err` indicating a timeout error
- /// for the next poll.
-+///
-+/// Once the timeout expires, the wrapped stream is dropped. Its execution may own
-+/// cache loader guards, and retaining it after it stops being polled would leave
-+/// other readers waiting on the same cache entries forever.
- pub struct TimeoutStream {
--    inner: SendableRecordBatchStream,
-+    inner: Option<SendableRecordBatchStream>,
-+    schema: SchemaRef,
-     state: TimeoutState,
- }
+@@ -29,6 +29,8 @@
+ import pydantic
+ from pydantic_core import CoreSchema, core_schema
  
- impl TimeoutStream {
-     pub fn new(inner: SendableRecordBatchStream, timeout: std::time::Duration) -> Self {
-         Self {
--            inner,
-+            schema: inner.schema(),
-+            inner: Some(inner),
-             state: TimeoutState::NotStarted { timeout },
-         }
-     }
-@@ -694,7 +700,8 @@ impl TimeoutStream {
-         deadline: tokio::time::Instant,
-     ) -> Self {
-         Self {
--            inner,
-+            schema: inner.schema(),
-+            inner: Some(inner),
-             state: TimeoutState::Started {
-                 deadline: Box::pin(tokio::time::sleep_until(deadline)),
-                 timeout,
-@@ -709,7 +716,7 @@ impl TimeoutStream {
++from .schema import _validate_vector_dimension
++
+ if TYPE_CHECKING:
+     from pydantic.fields import FieldInfo
  
- impl RecordBatchStream for TimeoutStream {
-     fn schema(&self) -> SchemaRef {
--        self.inner.schema()
-+        self.schema.clone()
-     }
- }
+@@ -106,6 +108,8 @@ class MyModel(LanceModel):
+     """
  
-@@ -724,6 +731,7 @@ impl Stream for TimeoutStream {
-             TimeoutState::NotStarted { timeout } => {
-                 if timeout.is_zero() {
-                     let err = Self::timeout_error(timeout);
-+                    self.inner = None;
-                     self.state = TimeoutState::Completed;
-                     return std::task::Poll::Ready(Some(Err(err)));
-                 }
-@@ -737,13 +745,19 @@ impl Stream for TimeoutStream {
-             TimeoutState::Started { deadline, timeout } => match deadline.poll_unpin(cx) {
-                 std::task::Poll::Ready(_) => {
-                     let err = Self::timeout_error(timeout);
-+                    // Drop the parked execution so cache loader guards it owns
-+                    // are released even if this stream stays referenced.
-+                    self.inner = None;
-                     self.state = TimeoutState::Completed;
-                     std::task::Poll::Ready(Some(Err(err)))
-                 }
--                std::task::Poll::Pending => {
--                    let inner = Pin::new(&mut self.inner);
--                    inner.poll_next(cx)
--                }
-+                std::task::Poll::Pending => match self.inner.as_mut() {
-+                    Some(inner) => Pin::new(inner).poll_next(cx),
-+                    None => {
-+                        self.state = TimeoutState::Completed;
-+                        std::task::Poll::Ready(None)
-+                    }
-+                },
-             },
-             TimeoutState::Completed => std::task::Poll::Ready(None),
-         }
+     # TODO: make a public parameterized type.
++    dim = _validate_vector_dimension(dim, "dim")
++
+     class FixedSizeList(list, FixedSizeListMixin):
+         def __repr__(self):
+             return f"FixedSizeList(dim={dim})"
+@@ -186,6 +190,8 @@ def MultiVector(
+     ... ])
+     """
+ 
++    dim = _validate_vector_dimension(dim, "dim")
++
+     class MultiVectorList(list, FixedSizeListMixin):
+         def __repr__(self):
+             return f"MultiVector(dim={dim})"
+@@ -228,6 +234,15 @@ def __get_pydantic_core_schema__(
+     return MultiVectorList
+ 
+ 
++def _raise_bare_multivector_error(*_args):
++    raise TypeError(
++        "MultiVector must be parameterized with a dimension, e.g. MultiVector(128)."
++    )
++
++
++setattr(MultiVector, "__get_pydantic_core_schema__", _raise_bare_multivector_error)
++
++
+ def _py_type_to_arrow_type(py_type: Type[Any], field: FieldInfo) -> pa.DataType:
+     """Convert a field with native Python type to Arrow data type.
+ 
 ```
 
-**File**: `rust/lancedb/tests/fts_timeout_cancellation.rs` (added, +195/-0)
+**File**: `python/python/lancedb/schema.py` (modified, +13/-1)
 ```diff
-@@ -0,0 +1,195 @@
-+// SPDX-License-Identifier: Apache-2.0
-+// SPDX-FileCopyrightText: Copyright The LanceDB Authors
+@@ -28,6 +28,7 @@
+     ]
+ )
+ _resolved_blob_type = None
++_INT32_MAX = 0x7FFF_FFFF
+ _UINT32_MAX = 0xFFFF_FFFF
+ _UINT64_MAX = 0xFFFF_FFFF_FFFF_FFFF
+ 
+@@ -583,12 +584,22 @@ def blob_uri_array(
+     return pa.ExtensionArray.from_storage(blob_type, storage)
+ 
+ 
++def _validate_vector_dimension(dimension: int, name: str = "dimension") -> int:
++    if isinstance(dimension, bool) or not isinstance(dimension, int):
++        raise TypeError(f"{name} must be an int, got {type(dimension).__name__}")
++    if dimension <= 0:
++        raise ValueError(f"{name} must be a positive integer, got {dimension}")
++    if dimension > _INT32_MAX:
++        raise OverflowError(f"{name} must fit in a 32-bit signed integer")
++    return dimension
 +
-+use std::sync::Arc;
-+use std::time::Duration;
 +
-+use arrow_array::{Int32Array, RecordBatch, StringArray};
-+use async_trait::async_trait;
-+use futures::TryStreamExt;
-+use futures::stream::BoxStream;
-+use lance::dataset::ReadParams;
-+use lance::io::{ObjectStoreParams, WrappingObjectStore};
-+use lance_index::scalar::FullTextSearchQuery;
-+use lancedb::index::Index;
-+use lancedb::query::{ExecutableQuery, QueryBase, QueryExecutionOptions};
-+use lancedb::{Session, connect};
-+use object_store::{
-+    CopyOptions, GetOptions, GetResult, ListResult, MultipartUpload, ObjectMeta, ObjectStore,
-+    PutMultipartOptions, PutOptions, PutPayload, PutResult,
-+};
-+
-+#[derive(Debug)]
-+struct SlowReads {
-+    delay: Duration,
-+}
-+
-+#[derive(Debug)]
-+struct DelayStore {
-+    inner: Arc<dyn ObjectStore>,
-+    delay: Duration,
-+}
-+
-+impl std::fmt::Display for DelayStore {
-+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-+        write!(f, "DelayStore({})", self.inner)
-+    }
-+}
-+
-+#[async_trait]
-+impl ObjectStore for DelayStore {
-+    async fn put_opts(
-+        &self,
-+        location: &object_store::path::Path,
-+        payload: PutPayload,
-+        options: PutOptions,
-+    ) -> object_store::Result<PutResult> {
-+        self.inner.put_opts(location, payload, options).await
-+    }
-+
-+    async fn put_multipart_opts(
-+        &self,
-+        location: &object_store::path::Path,
-+        options: PutMultipartOptions,
-+    ) -> object_store::Result<Box<dyn MultipartUpload>> {
-+        self.inner.put_multipart_opts(location, options).await
+ def vector(dimension: int, value_type: pa.DataType = pa.float32()) -> pa.DataType:
+     """A help function to create a vector type.
+ 
+     Parameters
+     ----------
+-    dimension: The dimension of the vector.
++    dimension: The dimension of the vector. Must be a positive integer.
+     value_type: pa.DataType, optional
+         The type of the value in the vector.
+ 
+@@ -606,6 +617,7 @@ def vector(dimension: int, value_type: pa.DataType = pa.float32()) -> pa.DataTyp
+     ...     pa.field("vector", lancedb.vector(756)),
+     ... ])
+     """
++    dimension = _validate_vector_dimension(dimension, "dimension")
+     return pa.list_(value_type, dimension)
+ 
+ 
+```
+
+**File**: `python/python/tests/test_pydantic.py` (modified, +39/-0)
+```diff
+@@ -803,6 +803,45 @@ def test_bare_vector_raises_clear_error():
+         exec("class TestModel(LanceModel):\n    vector: Vector", namespace)
+ 
+ 
++def test_bare_multivector_raises_clear_error():
++    namespace = {
++        "__name__": "test_model_without_pyarrow",
++        "LanceModel": LanceModel,
++        "MultiVector": MultiVector,
 +    }
 +
-+    async fn get_opts(
-+        &self,
-+        location: &object_store::path::Path,
-+        options: GetOptions,
-+    ) -> object_store::Result<GetResult> {
-+        tokio::time::sleep(self.delay).await;
-+        self.inner.get_opts(location, options).await
-+    }
++    with pytest.raises(
++        TypeError, match=r"MultiVector must be parameterized.*MultiVector\(128\)"
++    ):
++        exec("class TestModel(LanceModel):\n    vector: MultiVector", namespace)
 +
-+    fn delete_stream(
-+        &self,
-+        locations: BoxStream<'static, object_store::Result<object_store::path::Path>>,
-+    ) -> BoxStream<'static, object_store::Result<object_store::path::Path>> {
-+        self.inner.delete_stream(locations)
-+    }
 +
-+    fn list(
-+        &self,
-+        prefix: Option<&object_store::path::Path>,
-+    ) -> BoxStream<'static, object_store::Result<ObjectMeta>> {
-+        self.inner.list(prefix)
-+    }
++@pytest.mark.parametrize("factory", [Vector, MultiVector])
++def test_pydantic_vector_rejects_invalid_dimensions(factory):
++    for bad in (0, -1, -16):
++        with pytest.raises(ValueError, match="dim must be a positive integer"):
++            factory(bad)
++    for bad in (True, False, 1.5, "128"):
++        with pytest.raises(TypeError, match="dim must be an int"):
++            factory(bad)
++    with pytest.raises(OverflowError, match="32-bit signed integer"):
++        factory(2**31)
 +
-+    async fn list_with_delimiter(
-+        &self,
-+        prefix: Option<&object_store::path::Path>,
-+    ) -> object_store::Result<ListResult> {
-+        tokio::time::sleep(self.delay).await;
-+        self.inner.list_with_delimiter(prefix).await
-+    }
 +
-+    async fn copy_opts(
-+        &self,
-+        from: &object_store::path::Path,
-+        to: &object_store::path::Path,
-+        options: CopyOptions,
-+    ) -> object_store::Result<()> {
-+        self.inner.copy_opts(from, to, options).await
-+    }
-+}
++def test_schema_vector_rejects_invalid_dimensions():
++    import lancedb
 +
-+impl WrappingObjectStore for SlowReads {
-+    fn wrap(
-+        &self,
-+        _store_prefix: &str,
-+        inner: Arc<dyn object_store::ObjectStore>,
-+    ) -> Arc<dyn object_store::ObjectStore> {
-+        Arc::new(DelayStore {
-+            inner,
-+            delay: self.delay,
-+        })
-+    }
++    assert lancedb.vector(128) == pa.list_(pa.float32(), 128)
++    for bad in (0, -1, -16):
++        with pytest.raises(ValueError, match="dimension must be a positive integer"):
++            lancedb.vector(bad)
++    for bad in (True, False, 1.5, "128"):
++        with pytest.raises(TypeError, match="dimension must be an int"):
++            lancedb.vector(bad)
++    with pytest.raises(OverflowError, match="32-bit signed integer"):
++        lancedb.vector(2**31)
 +
-+    fn wrap_paginated(
-+        &self,
-+        _store_prefix: &str,
-+        original: Arc<dyn object_store::list::PaginatedListStore>,
-+    ) -> Option<Arc<dyn object_store::list::PaginatedListStore>> {
-+        Some(original)
-+    }
-+}
 +
-+fn docs() -> RecordBatch {
-+    RecordBatch::try_from_iter([
-+        ("id", Arc::new(Int32Array::from_iter_values(0..64)) as _),
-+        (
-+            "text",
-+            Arc::new(StringArray::from_iter_values(
-+                (0..64).map(|_| "the dog chased the cat through the park"),
-+            )) as _,
-+        ),
-+    ])
-+    .unwrap()
-+}
-+
-+#[tokio::test]
-+async fn timed_out_fts_query_does_not_block_the_next_query() -> lancedb::Result<()> {
-+    let dir = tempfile::tempdir().unwrap();
-+    let uri = dir.path().to_str().unwrap();
-+
-+    let builder = connect(uri).execute().await?;
-+    let table = builder.create_table("docs", docs()).execute().await?;
-+    table
-+        .create_index(&["text"], Index::FTS(Default::default()))
-+        .execute()
-+        .await?;
-+    drop(table);
-+    drop(builder);
-+
-+    // A fresh session makes sure the index and posting lists are not cached.
-+    let session = Arc::new(Session::default());
-+    let conn = connect(uri).session(session).execute().await?;
-+    let table = conn
-+        .open_table("docs")
-+        .lance_read_params(ReadParams {
-+            store_options: Some(ObjectStoreParams {
-+                object_store_wrapper: Some(Arc::new(SlowReads {
-+                    delay: Duration::from_millis(150),
-+                })),
-+                ..Default::default()
-+            }),
-+            ..Default::default()
-+        })
-+        .execute()
-+        .await?;
-+
-+    let query = || {
-+        table
-+            .query()
-+            .fu
+ def test_embedding_vector_list_annotation():
+     embedding = MockTextEmbeddingFunction.create()
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5531** (2026-12-09): fix: release timed-out query streams (@xixi-box)
-- **PR #5530** (2026-12-09): fix: keep IVF_RQ cosine queries on Lance's distance scale (@Xuanwo)
-- **PR #5529** (2026-12-09): fix(ci): use JDK 11 for Java package publishing (@uniqueopensources)
-- **PR #5527** (2026-12-09): fix(python): handle class Functions with unavailable constructor signatures (@Xuanwo)
-- **PR #5526** (2026-12-09): feat: wait for Function refresh jobs with REST long polling (@Xuanwo)
-- **PR #5524** (2026-12-09): fix(python): support namespace_exists on native namespace and local sync connections (@ApacheWang)
+- **PR #5579** (2026-12-11): feat(node): support full-text search reranking (@lipeh1)
+- **PR #5578** (2026-12-11): fix(python): support float16 vector columns with float32 embeddings (@AsadullahMaliyawala)
+- **PR #5577** (2026-12-11): fix(python): map type aliases to their value in pydantic schemas (@AsadullahMaliyawala)
+- **PR #5576** (2026-12-10): docs: escape array suffixes in the embedding API reference (@Xuanwo)
+- **PR #5574** (2026-12-10): fix(rust): cast FixedSizeList values to UInt8 for binary multivector queries (@LeoLin990405)
+- **PR #5573** (2026-12-10): fix(python): map typing.NewType fields to their supertype in pydantic schemas (@vibhanshu-s)
 
 ---
 
@@ -2191,47 +1834,72 @@ timed_out_fts_query_does_not_block_the_next_qu
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): preserve row_id and row_address options across async query transitions
+## X. deps): bump cross-spawn from 7.0.6 to 7.1.2 in /docs/web-tests/ts in the docs-np
 
 **RULE**:
-When implementing operations in `python/python/lancedb/query.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/web-tests/ts/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `07796e33`: python): preserve row_id and row_address options across async query transitions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `da5c5cef`: deps): bump cross-spawn from 7.0.6 to 7.1.2 in /docs/web-tests/ts in the docs-npm-security group across 1 directory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/query.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/web-tests/ts/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    def _inherit_query_options(self, query: Any) -> Any:
-        """Carry Python-side query options across an async query conversion."""
-        query._with_row_id = self._with_row_id
-        query._with_row_address = self._with_row_address
-        return self._inherit_query_options(
-            return self._inherit_query_options(
-        return self._inherit_query_options(
-        return self._inherit_query_options(
-            return self._inherit_query_options(
-        return self._inherit_query_options(
+      "version": "7.1.2",
+      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
+      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    def _inherit_fragment_constraints(self, query: Any) -> Any:
-        """Carry a fragment selection across an async query conversion."""
-        return self._inherit_fragment_constraints(
-            return self._inherit_fragment_constraints(
-        return self._inherit_fragment_constraints(
-        return self._inherit_fragment_constraints(
-            return self._inherit_fragment_constraints(
-        return self._inherit_fragment_constraints(
+    "..": {
+      "name": "@lancedb/lancedb",
+      "version": "0.12.0",
+      "cpu": [
+        "x64",
+        "arm64"
+      ],
+      "extraneous": true,
+      "license": "Apache 2.0",
+      "os": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "dependencies": {
+        "reflect-metadata": "^0.2.2"
+      },
+      "devDependencies": {
+        "@aws-sdk/client-dynamodb": "^3.33.0",
+        "@aws-sdk/client-kms": "^3.33.0",
+        "@aws-sdk/client-s3": "^3.33.0",
+        "@biomejs/biome": "^1.7.3",
+        "@jest/globals": "^29.7.0",
+        "@napi-rs/cli": "^2.18.3",
+        "@types/axios": "^0.14.0",
+        "@types/jest": "^29.1.2",
+        "@types/node": "^22.7.4",
+        "@types/tmp": "^0.2.6",
+        "apache-arrow-13": "npm:apache-arrow@13.0.0",
+        "apache-arrow-14": "npm:apache-arrow@14.0.0",
+        "apache-arrow-15": "npm:apache-arrow@15.0.0",
+        "apache-arrow-16": "npm:apache-arrow@16.0.0",
+        "apache-arrow-17": "npm:apache-arrow@17.0.0",
+        "eslint": "^8.57.0",
+        "jest": "^29.7.0",
+        "shx": "^0.3.4",
+        "tmp": "^0.2.3",
+        "ts-jest": "^29.1.2",
+        "typedoc": "^0.26.4",
+        "typedoc-plugin-markdown": "
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `07796e33` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `da5c5cef` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

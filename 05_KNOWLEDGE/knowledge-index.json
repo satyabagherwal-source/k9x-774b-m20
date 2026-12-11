@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T02:00:31.338Z",
+  "last_updated": "2026-12-11T02:12:13.993Z",
   "total_verified_learnings": 9283,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33666,
+  "total_items": 33673,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218161,8 +218161,8 @@
       "slug": "k3s-io-k3s",
       "platform": "github",
       "source_url": "https://github.com/k3s-io/k3s",
-      "source_version": "c65cc4f0",
-      "content_hash": "caf530bb1358e62d6f741f325a17c2f6c137099554c1f54b2b592b7940aa98a7",
+      "source_version": "e9ea7119",
+      "content_hash": "3761b8d203af1ca452463116aaa1ba36447bb21b4fc81e4a035667fde94206e9",
       "dossier_path": "07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
       "promoted_rules": [
@@ -218220,6 +218220,11 @@
           "number": 13190,
           "title": "Add EmberNet to the adopters list",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13371,
+          "title": "Bump kine to v0.17.9 for RangeStream limit-at-batch fix",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218227,7 +218232,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T17:08:03.911Z",
+      "verified_at": "2026-12-11T02:11:59.938Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218269,10 +218274,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-k3s-io-k3s-architecture-intelligence-k3s-io-k3s-core-invariants.md",
       "title": "Architecture Intelligence: k3s-io/k3s Core Invariants",
       "repository": "k3s-io/k3s",
-      "source_version": "c65cc4f0",
-      "content_hash": "11663e3f18455bc625733f5a12c6b7373ae91c3308e72d4115b60b44f310695d",
+      "source_version": "e9ea7119",
+      "content_hash": "ef3db7c6d35e6ae71dd52f6db07386a9ec0bcb4cfc630e5131a9512c72fb954d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T17:08:05.217Z"
+      "persisted_at": "2026-12-11T02:12:00.875Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s",
@@ -218281,10 +218286,10 @@
       "relative_path": "08_VERIFICATION/k3s-io-k3s-verification-protocol-empirical-defect-shield-for-k3s-io-k3s.md",
       "title": "Verification Protocol: Empirical Defect Shield for k3s-io/k3s",
       "repository": "k3s-io/k3s",
-      "source_version": "80ae3092",
-      "content_hash": "e75a82f36d60c6889a09b07f4a1e37ab940eac4c120414d95ed740c860a12c47",
+      "source_version": "e9ea7119",
+      "content_hash": "020e6e677f9bf2e2620d138d3741663a2df3b0f2689115436c070a3e890f7a4c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T18:16:03.293Z"
+      "persisted_at": "2026-12-11T02:12:01.135Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-bert-bert-base-uncased-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-bert-bert-base-uncased-learnings-core-",
@@ -218354,9 +218359,9 @@
       "title": "Architecture Intelligence: k3s-io-k3s-learnings Core Invariants",
       "repository": "k3s-io-k3s-learnings",
       "source_version": "HEAD",
-      "content_hash": "5410cc8d9aa6c5ac0322fbfa39a99cdda920143b9a0044086b315e439a228090",
+      "content_hash": "9f044780ba51b17ea9f0acb2de9c965c39ff74d8770971d0f9255570138382a7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T17:08:14.585Z"
+      "persisted_at": "2026-12-11T02:12:13.718Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s-learnings",
@@ -218366,9 +218371,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for k3s-io-k3s-learnings",
       "repository": "k3s-io-k3s-learnings",
       "source_version": "HEAD",
-      "content_hash": "925385c22be4fcae2ddafd9cef3763b3f7f25ff6f937197eb6837b10488cfb07",
+      "content_hash": "2e270846a38a4cd395f6edc7a867d8b5c28b7e60a179f1dbb4459e1ed27d3586",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T17:08:14.958Z"
+      "persisted_at": "2026-12-11T02:12:13.993Z"
     },
     "learn-huggingface-baai-bge-m3": {
       "learning_id": "learn-huggingface-baai-bge-m3",
@@ -218867,8 +218872,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "b5eb696e",
-      "content_hash": "dc9da2ec985d4c7e4c52a48a333c2c16083db0f4c45899701f52814bfd81d9ef",
+      "source_version": "af02556a",
+      "content_hash": "fb8948533ccab1aa20b4a870e710a39cdc1e589e633d4a200c45aad27bd84f34",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -219006,6 +219011,11 @@
           "number": 13175,
           "title": "preserve row_id and row_address options across async query transitions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13372,
+          "title": "bump cross-spawn from 7.0.6 to 7.1.2 in /docs/web-tests/ts in the docs-np",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219013,7 +219023,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T14:46:33.274Z",
+      "verified_at": "2026-12-11T02:12:05.378Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219067,10 +219077,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "b5eb696e",
-      "content_hash": "9192fe6653d78b4b595da0cdb7b21687c900a4696f324a16e2328ea18e181617",
+      "source_version": "af02556a",
+      "content_hash": "ee1d4e8b98428cf66f0aeacb843c45ba3b4177799d7a4346c5fd2b8bafcff0d6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T14:46:34.807Z"
+      "persisted_at": "2026-12-11T02:12:06.577Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -231009,7 +231019,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FermionResearch/Phonon-2",
       "source_version": "hf-fermionresearch-phonon-2",
-      "content_hash": "2f38778d7cc785359e5cc10061661bf1ad086ef7abec84acce655546043b2d41",
+      "content_hash": "f0d2434a56f4ed7050b09cc6212645b0f0fad459524a8c76e32b0a524e3218df",
       "dossier_path": "07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md",
       "promoted_rules": [],
@@ -231018,7 +231028,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T21:29:55.970Z",
+      "verified_at": "2026-12-11T02:11:50.316Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231035,9 +231045,9 @@
       "title": "Research & Knowledge Intelligence: FermionResearch/Phonon-2 Core Invariants",
       "repository": "FermionResearch/Phonon-2",
       "source_version": "hf-fermionresearch-phonon-2",
-      "content_hash": "786762127af94ead52ffcd30098d0c6548d2bd481a0ef5f487e3215922f623be",
+      "content_hash": "cd1e8d0b705857b975272368fe38b31200a2219eb628c3fa2f77cce865da671c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T21:29:56.596Z"
+      "persisted_at": "2026-12-11T02:11:50.977Z"
     },
     "learn-github-founded-labs-react-native-reusables": {
       "learning_id": "learn-github-founded-labs-react-native-reusables",
@@ -231318,9 +231328,9 @@
       "title": "Research & Knowledge Intelligence: hf-fermionresearch-phonon-2-learnings Core Invariants",
       "repository": "hf-fermionresearch-phonon-2-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a7330c7053bb48f36ac4dc26dd8803aa010e702930b3a74f8935f5bc5ad6949",
+      "content_hash": "ce53048386430f05574fc82835eb7fd03ab7767eab6d5b3c0aafedf192e98f23",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T21:30:13.940Z"
+      "persisted_at": "2026-12-11T02:12:11.354Z"
     },
     "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning": {
       "item_id": "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning",
@@ -247623,8 +247633,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "d0ca8d12",
-      "content_hash": "bfb9f9451d45b16d2fc402615ef25d6eceaa19b16f5e5815641388690f8c0650",
+      "source_version": "ec8b02e7",
+      "content_hash": "5572f5c527caa2142dc6053098aaa88acefe06a659967ff909d9c20ac6198052",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -247732,6 +247742,11 @@
           "number": 13061,
           "title": "drop dead config accessors, a duplicate gh probe and stale test fixtures",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13370,
+          "title": "keep WORKTRUNK_VERBOSE out of detached hook processes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247739,7 +247754,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T05:51:54.831Z",
+      "verified_at": "2026-12-11T02:11:52.148Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247781,10 +247796,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "d0ca8d12",
-      "content_hash": "09af1e3526dd04bf6ad181fa2e0d7ed17c825b6fa564ae189bf1c3da4319e68d",
+      "source_version": "ec8b02e7",
+      "content_hash": "6218b9978518828146c4bee0552e474bcd396a6e0fea9b4979ac15fa8b3359ff",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T05:51:55.754Z"
+      "persisted_at": "2026-12-11T02:11:53.115Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk",
@@ -247793,10 +247808,10 @@
       "relative_path": "08_VERIFICATION/max-sixty-worktrunk-verification-protocol-empirical-defect-shield-for-max-sixty-.md",
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty/worktrunk",
       "repository": "max-sixty/worktrunk",
-      "source_version": "d0ca8d12",
-      "content_hash": "09d21607447a1d688041c67cd9dffdd76e431bdbee2e01e738356f39092cc24e",
+      "source_version": "ec8b02e7",
+      "content_hash": "d641224ea572ca6778e12c9fa1e9176a12e6abdb5b6bf64f07e62e1c42dbb721",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T05:51:56.000Z"
+      "persisted_at": "2026-12-11T02:11:53.376Z"
     },
     "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars": {
       "item_id": "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars",
@@ -247818,9 +247833,9 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "40d2d3f80aa22c14cfd5371a4887be93e00fca25fa8551ebcb3739b2d7ee45fe",
+      "content_hash": "ac766348568e70b52698ed048d23b20eea7308646a4bf7f295f89a5e3c09f756",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T05:52:44.596Z"
+      "persisted_at": "2026-12-11T02:12:10.489Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings",
@@ -247830,9 +247845,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty-worktrunk-learnings",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc1cc76246a955d12d343d73388da378573686d524f0c6b412382ede1a8497f9",
+      "content_hash": "a29247a0c992792aefa6957900b5261f3b972124b773daebf1eae7fc75f71496",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T05:52:44.890Z"
+      "persisted_at": "2026-12-11T02:12:10.754Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv",
@@ -257328,10 +257343,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "b5eb696e",
-      "content_hash": "d639d049fdc39f9dee227629eeb4799bcaadc76676eedf831fd5beafe0d35835",
+      "source_version": "af02556a",
+      "content_hash": "ca93865623295c71b667ee9c3615b77e44908806a5c77b8a052894fce6447fbb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T14:46:34.472Z"
+      "persisted_at": "2026-12-11T02:12:06.320Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb",
@@ -469436,6 +469451,96 @@
       "content_hash": "eddf2d61e007976f7e72ac6a656e990f17ec56e9c51d5ae4f2faf08629a8cee6",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T02:00:30.612Z"
+    },
+    "rule-13370": {
+      "learning_id": "rule-13370",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13370,
+      "title": "keep WORKTRUNK_VERBOSE out of detached hook processes",
+      "source_url": "https://github.com/max-sixty/worktrunk",
+      "source_version": "ec8b02e7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T02:11:52.148Z"
+    },
+    "candidate_directive-keep-worktrunk_verbose-out-of-detached-hook-processes": {
+      "item_id": "candidate_directive-keep-worktrunk_verbose-out-of-detached-hook-processes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OEW5-keep-worktrunk_verbose-out-of-detached-hook-processes.md",
+      "title": "keep WORKTRUNK_VERBOSE out of detached hook processes",
+      "repository": "max-sixty/worktrunk",
+      "source_version": "ec8b02e7",
+      "content_hash": "426d1cf26c5bacb0576c3a49751478a80572d4d29c482f23accbc73e4fba4d27",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T02:11:52.809Z"
+    },
+    "rule-13371": {
+      "learning_id": "rule-13371",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13371,
+      "title": "Bump kine to v0.17.9 for RangeStream limit-at-batch fix",
+      "source_url": "https://github.com/k3s-io/k3s",
+      "source_version": "e9ea7119",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T02:11:59.938Z"
+    },
+    "candidate_directive-bump-kine-to-v0-17-9-for-rangestream-limit-at-batch-fix": {
+      "item_id": "candidate_directive-bump-kine-to-v0-17-9-for-rangestream-limit-at-batch-fix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OUTF-bump-kine-to-v0-17-9-for-rangestream-limit-at-batch-fix.md",
+      "title": "Bump kine to v0.17.9 for RangeStream limit-at-batch fix",
+      "repository": "k3s-io-k3s-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b2b1b40bdccbe770db7c80d38e76a61c9fd49d211329ca7fc8d871552267013f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T02:12:13.443Z"
+    },
+    "rule-13372": {
+      "learning_id": "rule-13372",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13372,
+      "title": "bump cross-spawn from 7.0.6 to 7.1.2 in /docs/web-tests/ts in the docs-np",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "af02556a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T02:12:05.379Z"
+    },
+    "candidate_directive-bump-cross-spawn-from-7-0-6-to-7-1-2-in-docs-web-tests-ts-in-the-docs-np": {
+      "item_id": "candidate_directive-bump-cross-spawn-from-7-0-6-to-7-1-2-in-docs-web-tests-ts-in-the-docs-np",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OP3V-bump-cross-spawn-from-7-0-6-to-7-1-2-in-docs-web-tests-ts-in-the-docs-np.md",
+      "title": "bump cross-spawn from 7.0.6 to 7.1.2 in /docs/web-tests/ts in the docs-np",
+      "repository": "lancedb/lancedb",
+      "source_version": "af02556a",
+      "content_hash": "f82deeed4b25fe87eb79dfded0f6f3422598d1709ad7daabda41032e0b084a2c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T02:12:06.047Z"
+    },
+    "candidate_directive-hooks-keep-worktrunk_verbose-out-of-detached-hook-processes": {
+      "item_id": "candidate_directive-hooks-keep-worktrunk_verbose-out-of-detached-hook-processes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OSB2-hooks-keep-worktrunk_verbose-out-of-detached-hook-processes.md",
+      "title": "hooks): keep WORKTRUNK_VERBOSE out of detached hook processes",
+      "repository": "max-sixty-worktrunk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3118c2b0be0c9d67a7aa9f7845adcc09f224550146b56e807cd937fd875be8bd",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T02:12:10.195Z"
     }
   },
   "ai-builder-brain": {

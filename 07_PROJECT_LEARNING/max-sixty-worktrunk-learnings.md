@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
-> **Source Version**: `d0ca8d12`  
+> **Source Version**: `ec8b02e7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T05:51:53.636Z  
+> **Timestamp**: 2026-12-11T02:11:50.919Z  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T05:51:53.630Z  
+> **Harvest Timestamp**: 2026-12-11T02:11:50.913Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12979 stars
+- **Stars / Engagement**: 13008 stars
 
 ---
 
@@ -2018,434 +2018,349 @@ impl<'a> HookAnnouncer<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c3d9629b` (2026-12-08)
-**Commit Message**: refactor: drop dead config accessors, a duplicate gh probe and stale test fixtures (#5039)
+### Incident Patch 1: `9a92c3cf` (2026-12-10)
+**Commit Message**: fix(hooks): keep WORKTRUNK_VERBOSE out of detached hook processes (#5057)
 
-This removes dead code and duplicates that the nightly survey of
-`src/config/user/`, `src/diagnostic.rs` and `src/git/` turned up.
-Nothing user-visible changes.
+With `WORKTRUNK_VERBOSE=2` in the environment, a background hook
+overwrote the trace of the command that started it. The detached `wt
+hook run-pipeline` child inherited the variable, reopened the repo-wide
+`.git/wt/logs/` trace files at level 2, and truncated them.
+`spawn_detached_exec` now removes the variable, as shell completion's
+forwarded child already does (`src/completion.rs`). Removing it on that
+spawn also covers any `wt` a background hook command runs. The variable
+is per-invocation verbosity, so a detached process running after its
+parent has exited has no use for it.
 
-- **Dead config accessors.** Nothing in production code reads
-`ResolvedConfig.step` or `StepConfig::copy_ignored()`. Callers use
-`UserConfig::copy_ignored(project)`, and the two tests that went through
-the dead path now use it too.
-- **Duplicate `gh` probe.** `diagnostic::is_gh_installed` was identical
-to `ci_status::tool_available("gh", &["--version"])`, which `wt config
-show` and the picker already use.
-- **`expect` in a `Result` function.** `load_config_file` validated with
-`from_str::<UserConfig>` and then parsed the table with `.expect()`,
-which `AGENTS.md` forbids. It now parses the table first, so syntax
-errors are reported from that parse, and then validates. Both errors map
-to the same `LoadError::File`.
-- **Stale test mock.**
-`test_switch_pr_malformed_project_config_bails_before_forge_selection`
-still mocked `gh repo set-default --view`, which nothing calls since
-#5033.
-- **Duplicate tests.** Two `LineDiff::from_shortstat`
+`test_worktrunk_verbose_env_not_inherited_by_background_hooks` runs `wt
+hook post-start` with a background hook under `WORKTRUNK_VERBOSE=2`,
+waits for the hook to finish, and checks that `trace.log` still holds
+the parent's trace. Before the change, the file contained the pipeline
+child's trace instead. The test passed in three consecutive runs after
+the change.
 
-**File**: `src/config/user/mod.rs` (modified, +6/-11)
+This is item 1 of the nightly survey. A foreground hook that runs `wt`
+still inherits the variable. That nested call is sequential rather than
+concurrent, and whether it sh
+
+**File**: `src/commands/process.rs` (modified, +5/-1)
 ```diff
-@@ -548,17 +548,12 @@ fn load_config_file(
-     migrated: &str,
-     kind: ConfigFileKind,
- ) -> Result<toml::Table, LoadError> {
--    // Validate by deserializing — gives rich line/col errors.
--    if let Err(err) = toml::from_str::<UserConfig>(migrated) {
--        return Err(LoadError::File(super::ConfigParseError::new(
--            kind, path, err,
--        )));
--    }
--    // Parse as table for merging. Infallible after from_str::<UserConfig>
--    // succeeds — valid UserConfig TOML is always valid TOML.
--    Ok(migrated
--        .parse::<toml::Table>()
--        .expect("valid TOML after UserConfig parse"))
-+    let parse_error = |err| LoadError::File(super::ConfigParseError::new(kind, path, err));
-+    // Parse as a table for merging; a syntax error surfaces here.
-+    let table = migrated.parse::<toml::Table>().map_err(parse_error)?;
-+    // Validate by deserializing — gives rich line/col errors for type errors.
-+    toml::from_str::<UserConfig>(migrated).map_err(parse_error)?;
-+    Ok(table)
- }
- 
- /// User-level configuration for worktree path formatting and LLM integration.
+@@ -272,7 +272,11 @@ pub(super) fn spawn_detached_exec(
+     let mut cmd = worktrunk::priority::command(program, low_priority)
+         .args(args)
+         .current_dir(worktree_path)
+-        .scrub_git_discovery_env();
++        .scrub_git_discovery_env()
++        // At level 2 a `wt` child (the pipeline runner, or a `wt` a hook
++        // runs) would reopen the repo-wide `.git/wt/logs/` trace files and
++        // truncate the trace this process is still writing.
++        .env_remove(crate::logging::VERBOSE_ENV);
+     if matches!(log.kind, HookLog::Hook { .. }) {
+         cmd = cmd.env(
+             worktrunk::priority::FOREGROUND_ENV_VAR,
 ```
 
-**File**: `src/config/user/resolved.rs` (modified, +2/-5)
+**File**: `tests/integration_tests/diagnostic.rs` (modified, +45/-0)
 ```diff
-@@ -6,8 +6,8 @@
- 
- use super::UserConfig;
- use super::sections::{
--    CommitConfig, CommitGenerationConfig, ListConfig, MergeConfig, RemoveConfig, StepConfig,
--    SwitchConfig, SwitchPickerConfig,
-+    CommitConfig, CommitGenerationConfig, ListConfig, MergeConfig, RemoveConfig, SwitchConfig,
-+    SwitchPickerConfig,
- };
- use crate::config::ProjectId;
- 
-@@ -41,8 +41,6 @@ pub struct ResolvedConfig {
-     pub switch_picker: SwitchPickerConfig,
-     /// Resolved switch config
-     pub switch: SwitchConfig,
--    /// Resolved `wt step` config (access copy-ignored via `step.copy_ignored()`)
--    pub step: StepConfig,
- }
- 
- impl ResolvedConfig {
-@@ -56,7 +54,6 @@ impl ResolvedConfig {
-             commit_generation: config.commit_generation(project),
-             switch_picker: config.switch_picker(project),
-             switch: config.switch(project),
--            step: config.step(project),
-         }
+@@ -1417,3 +1417,48 @@ fn truncate_details_section(result: &mut String, title: &str, placeholder: &str)
+         );
      }
  }
-```
-
-**File**: `src/config/user/sections.rs` (modified, +0/-7)
-```diff
-@@ -532,13 +532,6 @@ pub struct StepConfig {
-     pub copy_ignored: Option<CopyIgnoredConfig>,
- }
- 
--impl StepConfig {
--    /// Returns the resolved copy-ignored config, defaulting to empty if unset.
--    pub fn copy_ignored(&self) -> CopyIgnoredConfig {
--        self.copy_ignored.clone().unwrap_or_default()
--    }
--}
--
- impl Merge for StepConfig {
-     fn merge_with(&self, other: &Self) -> Self {
-         Self {
-```
-
-**File**: `src/config/user/tests.rs` (modified, +1/-7)
-```diff
-@@ -1570,12 +1570,6 @@ reflink-only = false
-             .copy_ignored(Some(&ProjectId::from(project_id)))
-             .reflink_only()
-     );
--    let resolved = config
--        .resolved(Some(&ProjectId::from(project_id)))
--        .step
--        .copy_ignored();
--    assert_eq!(resolved.exclude, expected_merged);
--    assert!(!resolved.reflink_only());
- 
-     // An unrelated project inherits the global reflink-only = true, and an empty
-     // config defaults to false.
-@@ -2331,7 +2325,7 @@ fn test_cli_override_array_replaces_not_appends() {
-     let (table, warnings) = apply_overrides(base, &["step.copy-ignored.exclude = [\"x\"]"]);
-     assert!(warnings.is_empty());
-     let config: UserConfig = toml::Value::Table(table).try_into().unwrap();
--    assert_eq!(config.step.copy_ignored().exclude, vec!["x".to_string()]);
-+    assert_eq!(config.copy_ignored(None).exclude, vec!["x".to_string()]);
- }
- 
- #[test]
-```
-
-**File**: `src/diagnostic.rs` (modified, +2/-11)
-```diff
-@@ -66,10 +66,10 @@ use minijinja::{Environment, context};
- use worktrunk::config::ConfigFileKind;
- use worktrunk::git::{Repository, git_version};
- use worktrunk::path::format_path_for_display;
--use worktrunk::shell_exec::Cmd;
- use worktrunk::styling::{eprintln, hint_message, info_message, warning_message};
- 
- use crate::cli::version_str;
-+use crate::commands::list::ci_status::tool_available;
- use crate::output;
- 
- /// Markdown template for the diagnostic report.
-@@ -377,7 +377,7 @@ fn write_diagnostic(command_line: &str, error_msg: Option<&str>) {
-             );
- 
-             // Only show gh command if gh is installed
--            if is_gh_installed() {
-+            if tool_available("gh", &["--version"]) {
-                 let issue_url = "https://github.com/max-sixty/worktrunk/issues/new";
-                 eprintln!(
-                     "{}",
-@@ -393,15 +393,6 @@ fn write_diagnostic(command_line: &str, error_msg: Option<&str>) {
-     }
- }
- 
--/// Check if the GitHub CLI (gh) is installed.
--fn is_gh_installed() -> bool {
--    Cmd::new("gh")
--        .arg("--version")
--        .run()
--        .map(|o| o.status.success())
--        .unwrap_or(false)
--}
--
- /// Render the captured trace as a human-readable performance profile for the
- /// report — a derived view of `trace.jsonl` (where time went, parallelism,
- /// same-context cache misses), ANSI-stripped for the markdown bundle. `None`
-```
-
-**File**: `src/git/diff.rs` (modified, +0/-14)
-```diff
-@@ -328,20 +328,6 @@ mod tests {
-         assert_eq!(del, 1);
-     }
- 
--    #[test]
--    fn test_line_diff_from_shortstat() {
--        let output = " 5 files changed, 100 insertions(+), 50 deletions(-)";
--        let diff = LineDiff::from_shortstat(output);
--        assert_eq!(diff.added, 100);
--        assert_eq!(diff.deleted, 50);
--    }
--
--    #[test]
--    fn test_line_diff_from_shortstat_empty() {
--        let diff = LineDiff::from_shortstat("");
--        assert!(diff.is_empty());
--    }
--
-     #[test]
-     fn test_diff_stats_from_shortstat() {
-         let output = " 3 files changed, 45 insertions(+), 12 deletions(-)";
-```
-
-**File**: `src/git/fsmonitor.rs` (modified, +2/-3)
-```diff
-@@ -118,9 +118,8 @@ pub trait ProcessSignaller {
- ///   which signals an orphan whose git-dir was deleted.
- ///
- /// A daemon with no fsmonitor socket line at all also yields `None`; the
--/// caller treats a `None` socket as orphan class 1, which is correct: a
--/// `git fsmonitor--daemon` process holding no resolvable fsmonitor socket is
--/// not serving a live worktree.
-+/// caller (`daemon_from_lsof_stdout`) checks for the socket name first and
-+/// drops such processes rather than reaching this ambiguity.
- pub fn parse_lsof_socket_path(lsof_stdout: &str) -> Option<PathBuf> {
-     for line in lsof_stdout.lines() {
-         let Some(name) = line.strip_prefix('n') else {
-```
-
-**File**: `src/git/mod.rs` (modified, +1/-1)
-```diff
-@@ -120,7 +120,7 @@ pub use error::{
-     FailedCommand,
-     // Typed error enum
-     GitError,
--    // Special-handling error enum
-+    // Hook failure carrying a hint for the user
-     HookErrorWithHint,
-     // Platform-specific reference type (PR vs MR)
-     RefType,
++
++/// A background hook pipeline must not inherit `WORKTRUNK_VERBOSE`: its
++/// `wt hook run-pipeline` child would re-open the repo-wide trace files at
++/// level 2 and truncate the trace the parent command just wrote.
++#[rstest]
++fn test_worktrunk_verbose_env_not_inherited_by_background_hooks(repo: TestRepo) {
++    repo.write_test_config("post-start = \"echo ${WORKTRUNK_VERBOSE:-unset} > bg-hook-env.txt\"\n");
++    let trace_log = repo.root_path().join(".git/wt/logs/trace.log");
++    let _ = fs::remove_dir_all(repo.root_path().join(".git/wt/logs"));
++
++    let out = repo
++        .wt_command()
++        .args(["hook", "post-start", "--yes"])
++        .env("WORKTRUNK_VERBOSE", "2")
++        .env("NO_COLOR", "1")
++        .output()
++        .expect("wt hook post-start");
++    assert!(
++        out.status.success(),
++        "{}",
++        String::from_utf8_lossy(&out.stderr)
++    );
++
++    // The pipeline child starts logging before it runs its hook, so once the
++    // hook's output exists any truncation has already happened.
++    let env_marker = repo.root_path().join("bg-hook-env.txt");
++    worktrunk::testing::wait_for_file_content(&env_marker);
++    assert_eq!(
++        fs::read_to_string(&env_marker).unwrap().trim(),
++        "unset",
++        "the background hook inherited WORKTRUNK_VERBOSE"
++    );
++
++    // Check the content rather than comparing with an earlier read: the child
++    // can truncate the file before the parent exits.
++    let trace = fs::read_to_string(&trace_log).expect("trace.log after hook");
++    assert!(
++        trace.contains("hook run-pipeline") && trace.contains("(detached, logging to"),
++        "trace.log lost the parent's spawn record:\n{trace}"
++    );
++    assert!(
++        !trace.contains("bg-hook-env.txt"),
++        "trace.log holds the background pipeline's trace:\n{trace}"
++    );
++}
 ```
 
 ---
 
-### Incident Patch 2: `1b9f883d` (2026-12-07)
-**Commit Message**: skills(running-tend): file home-manager worktrunk module fixes without asking (#5030)
+### Incident Patch 2: `e2dde198` (2026-12-10)
+**Commit Message**: fix(shell): report each failure when wt config shell install configures no shell (#5053)
 
-Gives `nix-community/home-manager` a standing exception in the
-running-tend skill: the bot may open issues and PRs there, from its
-fork, without asking here first, to keep the `worktrunk` module level
-with Worktrunk. max-sixty granted this permission in #4998, where the
-first such PR is nix-community/home-manager#10286.
+If `wt config shell install` couldn't configure any shell and more than
+one shell failed, it returned the failures joined into one multi-line
+`anyhow` error. `format_command_error` treats a multi-line error that
+has no context as a bug. Debug builds panic on its `debug_assert!`.
+Release builds print a generic `✗ Command failed` with the joined text
+in a gutter. That path now does what the partial-failure path below it
+already did: one `▲ Failed to configure <shell>: …` warning per shell,
+then `✗ Could not configure N shell(s)`.
 
-- The weekly check of projects that carry Worktrunk now sends
-home-manager drift straight to an upstream PR. For every other project,
-it still files an issue here asking for a go-ahead.
-- home-manager users run released `wt`, so these PRs target the latest
-release tag, not `main`. Drift that exists only on `main` waits until it
-ships, unless the change also works with the released version. Nix isn't
-available in the sandbox, so each PR has to say what wasn't built.
+The new test `test_configure_shell_all_shells_fail` makes `.bashrc` and
+`.zshrc` directories, so both fail. Before the fix, `wt` panicked with
+`Multiline error without CommandError or context`. It passes now. A
+single failing shell gives a different message now: the warning plus
+`Could not configure 1 shell(s)` instead of one error line. The existing
+`test_configure_shell_bashrc_directory_fails` still passes.
 
----------
+The failure collection came from #4583, which only exercised the case
+where at least one shell succeeds.
 
 Co-authored-by: worktrunk-bot <[REDACTED_EMAIL]>
 
-**File**: `.claude/skills/running-tend/SKILL.md` (modified, +15/-6)
+**File**: `src/main.rs` (modified, +7/-9)
 ```diff
-@@ -11,19 +11,26 @@ Project-specific guidance for tend workflows running on worktrunk (a Rust
- CLI for managing git worktrees). The bundled `run-tend`, `review`, and `triage`
- skills provide the workflow framework; this skill adds worktrunk conventions.
- 
--## Filing issues in other repos
-+## Filing issues and PRs in other repos
- 
--Standing exceptions granted, each filing directly without asking permission
--here first:
-+Standing exceptions granted, each filing an issue directly without asking
-+permission here first:
- 
- - agent-equipped targets (per **Filing issues** in the bundled
-   `act-in-other-repos` skill)
- - any project the weekly digest finds copying Worktrunk's code without its
-   license notice (`references/feedback-digest.md`, "Projects that copy
-   Worktrunk's code")
- 
-+`nix-community/home-manager` has a standing exception for issues and PRs alike:
-+open the one that keeps its `worktrunk` module level with Worktrunk, from the
-+bot's fork. Its users run released `wt`, so target the latest release
-+(`gh release view --json tagName`), not `main`. Drift that only `main` has
-+waits until it ships, unless the change also works with the released `wt`. Nix
-+can't run in this sandbox, so say in the PR what went unbuilt.
-+
- The default rule (open an issue here asking permission first) applies to every
--other target.
-+other target and every other PR.
- 
- ## Winget manifest PRs
- 
-@@ -387,8 +394,10 @@ Worktrunk that fall behind it. Each week, check both tables below.
- For each change that needs action, search this repo's open issues for it, then
- file one issue or add to the one already open. Link the upstream entry or the
- downstream file, and say what should change and in which repository. A fix in
--another repository needs the maintainer's go-ahead under **Filing issues in
--other repos**, and the issue here asks for it. Don't open a PR speculatively.
-+another repository needs the maintainer's go-ahead under **Filing issues and
-+PRs in other repos**, and the issue here asks for it; don't open a PR
-+speculatively. The home-manager module is the exception: its fix goes straight
-+to an upstream PR under the conditions that section sets, with no issue here.
- If nothing changed, say so and move on. A source that errors or returns
- nothing leaves its row unchecked, so name it rather than report no change.
- 
+@@ -557,16 +557,14 @@ fn handle_config_shell_command(action: ConfigShellCommand, yes: bool) -> anyhow:
+                     // Show skipped shells first so user knows what was tried
+                     if scan_result.configured.is_empty() {
+                         crate::output::print_skipped_shells(&scan_result.skipped);
+-                        if !scan_result.failures.is_empty() {
+-                            return Err(anyhow::anyhow!(scan_result.failures.join("\n")));
++                        if scan_result.failures.is_empty() {
++                            return Err(worktrunk::git::GitError::Other {
++                                message: "No shell config files found".into(),
++                            }
++                            .into());
+                         }
+-                        return Err(worktrunk::git::GitError::Other {
+-                            message: "No shell config files found".into(),
+-                        }
+-                        .into());
+-                    }
+-                    // For --dry-run, preview was already shown by handler.
+-                    if !dry_run {
++                    } else if !dry_run {
++                        // For --dry-run, preview was already shown by handler.
+                         crate::output::print_shell_install_result(&scan_result, &cmd);
+                     }
+                     if !scan_result.failures.is_empty() {
 ```
 
-**File**: `.claude/skills/running-tend/references/feedback-digest.md` (modified, +1/-1)
+**File**: `tests/integration_tests/configure_shell.rs` (modified, +30/-0)
 ```diff
-@@ -117,7 +117,7 @@ text of `LICENSE-MIT`, or the Apache-2.0 license.
+@@ -178,6 +178,36 @@ fn test_configure_shell_bashrc_directory_fails(repo: TestRepo, temp_home: TempDi
+     assert!(bashrc.is_dir());
+ }
  
- Where the copy is unmistakable, whole functions or modules, and the notice is
- missing, file one issue in the project, directly (an exception listed under
--**Filing issues in other repos** in `SKILL.md`).
-+**Filing issues and PRs in other repos** in `SKILL.md`).
- First search the project's open and closed issues for an earlier request about
- Worktrunk's notice, whoever wrote it; with one there, report its state in the
- digest instead of filing. Where the copy is small, or you can't tell whether it
++/// When every shell fails, each failure is a warning of its own and the error
++/// counts them, as when some shells succeed.
++#[rstest]
++fn test_configure_shell_all_shells_fail(repo: TestRepo, temp_home: TempDir) {
++    let bashrc = temp_home.path().join(".bashrc");
++    let zshrc = temp_home.path().join(".zshrc");
++    fs::create_dir(&bashrc).unwrap();
++    fs::create_dir(&zshrc).unwrap();
++
++    let mut cmd = wt_command();
++    repo.configure_wt_cmd(&mut cmd);
++    set_temp_home_env(&mut cmd, temp_home.path());
++    cmd.env("SHELL", "/bin/zsh");
++    cmd.args(["config", "shell", "install", "--yes"])
++        .current_dir(repo.root_path());
++    let output = cmd.output().unwrap();
++
++    let stderr = String::from_utf8_lossy(&output.stderr)
++        .ansi_strip()
++        .into_owned();
++    assert!(!output.status.success(), "{stderr}");
++    assert!(stderr.contains("▲ Failed to configure bash"), "{stderr}");
++    assert!(stderr.contains("▲ Failed to configure zsh"), "{stderr}");
++    assert!(
++        stderr.contains("✗ Could not configure 2 shell(s)"),
++        "{stderr}"
++    );
++    assert!(!stderr.contains("Command failed"), "{stderr}");
++}
++
+ #[rstest]
+ fn test_configure_shell_continues_after_invalid_bashrc(repo: TestRepo, temp_home: TempDir) {
+     let bashrc = temp_home.path().join(".bashrc");
 ```
 
 ---
 
-### Incident Patch 3: `3e3f7cd6` (2026-12-08)
-**Commit Message**: fix(config): leave a top-level [forge] hostname in user config to the wrong-config warning (#5038)
+### Incident Patch 3: `12423312` (2026-12-10)
+**Commit Message**: fix(git): resolve a short ref name locals-first in RefSnapshot, as git does (#5063)
 
-A user config with a top-level `[forge] hostname = "…"` never stops
-warning after `wt config update`. The `forge.hostname` retirement in
-#5033 removed `hostname` from a top-level `[forge]` in every config
-kind. In user and system config a top-level `[forge]` is itself
-misplaced, because the forge is set under `[projects."<id>"]`. So the
-update left a bare `[forge]` behind, and every later command printed
-"User config has key forge which belongs in project config". That breaks
-the `AGENTS.md` rule that what `wt config update` writes must load
-without deprecation or unknown-field warnings. #5020 fixed the same
-shape for `[ci]`.
+`RefSnapshot::resolve` and `resolve_sha_from_scan` now agree with git
+when a local branch is literally named like a remote-tracking ref, such
+as a local `origin/main` beside `refs/remotes/origin/main`. Before, the
+snapshot's `commits` map let the remote entry overwrite the local one
+for the short key `origin/main`, while the scan checked locals first.
+Git's rev-parse checks `refs/heads/` before `refs/remotes/`, so the
+snapshot was the one out of line.
 
-The fix splits the rule into two rows in `DEPRECATION_RULES`:
+- `build` inserts the qualified keys first, then fills each short key
+locals-first, so a remote branch only takes a short name no local branch
+holds.
+- `resolve_sha_from_scan` resolves a qualified `refs/heads/…` or
+`refs/remotes/…` name only within its own namespace, and tries a bare
+name against locals before remotes.
 
-- The top-level `[forge]` removal is now a `ProjectStructural` row, so
-it only runs on project config.
-- The `[projects."<id>".forge]` removal is still `Structural` and runs
-everywhere.
+A new unit test builds that collision and checks `origin/main`,
+`refs/heads/origin/main` and `refs/remotes/origin/main` through both
+resolvers against git's answer. It fails on the old snapshot for
+`origin/main`.
 
-In user and system config, a top-level `[forge]` now gets only the
-wrong-config warning, the same as `[ci]`.
+For the upstream case the issue named, git reports a colliding upstream
+as `remotes/origin/main` in `%(upstream:short)`. N
 
-**Verification:**
-`test_forge_hostname_in_user_config_top_level_is_not_migrated` covers
-the user, system 
-
-**File**: `src/config/deprecation.rs` (modified, +61/-2)
+**File**: `src/git/repository/ref_snapshot.rs` (modified, +73/-10)
 ```diff
-@@ -513,10 +513,21 @@ const DEPRECATION_RULES: &[DeprecationRule] = &[
-         }
-     }),
-     // forge.hostname — removed; the forge CLI finds the host from the remote
--    // (see `git::repository::remotes`).
-+    // (see `git::repository::remotes`). Two rows because `[forge]` is valid at
-+    // the top level only in project config and under `[projects."<id>"]` only
-+    // in user and system config; removing `hostname` from a top-level `[forge]`
-+    // in user config would leave a bare `[forge]` that still warns as belonging
-+    // in project config (as with `[ci]` above).
-+    DeprecationRule::ProjectStructural(|doc| {
-+        if remove_section_key_in(doc.as_table_mut(), None, "forge", "hostname") {
-+            vec![DeprecationKind::ForgeHostname]
-+        } else {
-+            Vec::new()
-+        }
-+    }),
-     DeprecationRule::Structural(|doc| {
-         if for_each_config_table_mut(doc, |scope, table| {
--            remove_section_key_in(table, scope, "forge", "hostname")
-+            scope.is_some() && remove_section_key_in(table, scope, "forge", "hostname")
-         }) {
-             vec![DeprecationKind::ForgeHostname]
-         } else {
-@@ -4132,6 +4143,54 @@ hostname = "forge.example"
-         assert_eq!(result.migrated_content, "[forge]\nplatform = \"github\"\n");
+@@ -443,15 +443,28 @@ fn resolve_sha_from_scan<'a>(
+     locals: &'a [LocalBranch],
+     remotes: &'a [RemoteBranch],
+ ) -> Option<&'a str> {
+-    let local_short = name.strip_prefix("refs/heads/").unwrap_or(name);
+-    if let Some(b) = locals.iter().find(|b| b.name == local_short) {
+-        return Some(&b.commit_sha);
++    let find_local = |short: &str| {
++        locals
++            .iter()
++            .find(|b| b.name == short)
++            .map(|b| b.commit_sha.as_str())
++    };
++    let find_remote = |short: &str| {
++        remotes
++            .iter()
++            .find(|r| r.short_name == short)
++            .map(|r| r.commit_sha.as_str())
++    };
++    // A qualified name names exactly one namespace; a short name tries
++    // locals before remotes, as git's rev-parse does and as `build` keys
++    // the snapshot's short names.
++    if let Some(short) = name.strip_prefix("refs/heads/") {
++        return find_local(short);
+     }
+-    let remote_short = name.strip_prefix("refs/remotes/").unwrap_or(name);
+-    remotes
+-        .iter()
+-        .find(|r| r.short_name == remote_short)
+-        .map(|r| r.commit_sha.as_str())
++    if let Some(short) = name.strip_prefix("refs/remotes/") {
++        return find_remote(short);
++    }
++    find_local(name).or_else(|| find_remote(name))
+ }
+ 
+ fn scan_locals(repo: &Repository) -> anyhow::Result<Vec<LocalBranch>> {
+@@ -544,18 +557,32 @@ fn build(
+     remotes: Vec<RemoteBranch>,
+     ahead_behind: HashMap<(String, String), (usize, usize)>,
+ ) -> RefSnapshot {
++    // Qualified names are unique, so they go in first and always win. A
++    // short name can be both a local branch and a remote-tracking branch (a
++    // local branch literally named `origin/main`); git's rev-parse rules
++    // check `refs/heads/` before `refs/remotes/`, so the local entry claims
++    // the short key and the remote one only fills it when free — the same
++    // order as `resolve_sha_from_scan`.
+     let mut commits: HashMap<String, String> = HashMap::new();
+     for b in &locals {
+-        commits.insert(b.name.clone(), b.commit_sha.clone());
+         commits.insert(format!("refs/heads/{}", b.name), b.commit_sha.clone());
+     }
+     for r in &remotes {
+-        commits.insert(r.short_name.clone(), r.commit_sha.clone());
+         commits.insert(
+             format!("refs/remotes/{}", r.short_name),
+             r.commit_sha.clone(),
+         );
+     }
++    for b in &locals {
++        commits
++            .entry(b.name.clone())
++            .or_insert_with(|| b.commit_sha.clone());
++    }
++    for r in &remotes {
++        commits
++            .entry(r.short_name.clone())
++            .or_insert_with(|| r.commit_sha.clone());
++    }
+     let locals_by_name = locals
+         .iter()
+         .enumerate()
+@@ -621,6 +648,42 @@ mod tests {
+         assert_eq!(before.resolve("main"), Some(main_before.as_str()));
      }
  
-+    /// `forge.hostname` follows the same split as `[ci]`: a top-level `[forge]`
-+    /// in user or system config is misplaced, so removing only `hostname` would
-+    /// leave a bare `[forge]` that warns on every load after `wt config update`.
-+    /// The rule leaves it to the unknown-field check there, while
-+    /// `[projects."<id>".forge]` in user config still migrates.
++    /// A local branch named like a remote-tracking ref (`origin/main`)
++    /// resolves the way git's rev-parse resolves it, in the snapshot and in
++    /// the scan alike: the short name picks the local branch, and each
++    /// qualified name picks its own namespace.
 +    #[test]
-+    fn test_forge_hostname_in_user_config_top_level_is_not_migrated() {
-+        let content = "[forge]\nhostname = \"ghe.example\"\n";
-+        for kind in [ConfigFileKind::User, ConfigFileKind::System] {
-+            let result = check_and_migrate(
-+                Path::new("/tmp/test-user-forge-hostname.toml"),
-+                content,
-+                true,
-+                kind,
-+                None,
-+                false,
-+            )
-+            .unwrap();
-+            assert!(
-+                result.info.is_none(),
-+                "no deprecation expected for {kind:?}"
++    fn local_branch_named_like_remote_ref_resolves_like_git() {
++        let test = TestRepo::with_initial_commit();
++        let remote_sha = test.git_output(&["rev-parse", "HEAD"]);
++        test.run_git(&["update-ref", "refs/remotes/origin/main", &remote_sha]);
++        std::fs::write(test.root_path().join("a.txt"), "x\n").unwrap();
++        test.run_git(&["add", "a.txt"]);
++        test.run_git(&["commit", "-m", "advance"]);
++        test.run_git(&["branch", "origin/main"]);
++        let local_sha = test.git_output(&["rev-parse", "refs/heads/origin/main"]);
++        assert_ne!(local_sha, remote_sha);
++        assert_eq!(test.git_output(&["rev-parse", "origin/main"]), local_sha);
++
++        let repo = Repository::at(test.root_path()).unwrap();
++        let snap = repo.capture_refs().unwrap();
++        let locals = snap.local_branches();
++        let remotes = snap.remote_branches();
++
++        for (name, expected) in [
++            ("origin/main", &local_sha),
++            ("refs/heads/origin/main", &local_sha),
++            ("refs/remotes/origin/main", &remote_sha),
++        ] {
++            assert_eq!(snap.resolve(name), Some(expected.as_str()), "{name}");
++            assert_eq!(
++                resolve_sha_from_scan(name, locals, remotes),
++                Some(expected.as_str()),
++                "{name}"
 +            );
-+            assert_eq!(result.migrated_content, content);
-+            assert_eq!(super::compute_migrated_content(content, kind), content);
 +        }
-+
-+        let warnings =
-+            crate::config::collect_unknown_warnings::<crate::config::UserConfig>(content);
-+        assert!(
-+            matches!(
-+                warnings.as_slice(),
-+                [crate::config::UnknownWarning::TopLevelWrongConfig { key, other_description }]
-+                    if key == "forge" && *other_description == "project config"
-+            ),
-+            "expected the wrong-config warning alone, got {warnings:?}"
-+        );
-+
-+        let scoped = "[projects.\"github.com/u/r\".forge]\nhostname = \"ghe.example\"\n";
-+        assert_eq!(
-+            super::compute_migrated_content(scoped, ConfigFileKind::User),
-+            ""
-+        );
-+        assert_eq!(
-+            super::compute_migrated_content(content, ConfigFileKind::Project),
-+            "[forge]\n"
-+        );
 +    }
 +
-     /// A retired `timeout-ms` key under `[select]` is removed instead of
-     /// being carried into `[switch.picker]`, and reported after the section
-     /// rename: the rename lines first, then one line per unsupported key.
+     #[test]
+     fn resolve_returns_none_for_uncaptured_refs() {
+         let test = TestRepo::with_initial_commit();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5044** (2026-12-09): chore: bump taiki-e/install-action from 2.90.14 to 2.90.15 (@dependabot[bot])
-- **PR #5043** (2026-12-08): fix(config): rewrite forge.hostname only in the scope each config kind allows (@worktrunk-bot)
-- **PR #5042** (2026-12-08): fix(fsmonitor): stop the orphan sweep from killing live daemons with long socket paths (@worktrunk-bot)
-- **PR #5041** (2026-12-08): docs(hook): say that an unmatched hook name is an error and a bare source filter is not (@worktrunk-bot)
-- **PR #5039** (2026-12-08): refactor: drop dead config accessors, a duplicate gh probe and stale test fixtures (@worktrunk-bot)
-- **PR #5038** (2026-12-08): fix(config): leave a top-level [forge] hostname in user config to the wrong-config warning (@worktrunk-bot)
+- **PR #5065** (2026-12-11): refactor(azure): read Azure PR and web URLs with the url.rs remote parser (@worktrunk-bot)
+- **PR #5064** (2026-12-10): fix(git): accept 64-character SHA-256 hashes in is_hex_commit_sha (@worktrunk-bot)
+- **PR #5063** (2026-12-10): fix(git): resolve a short ref name locals-first in RefSnapshot, as git does (@worktrunk-bot)
+- **PR #5062** (2026-12-11): docs(schema): deduplicate config section descriptions (@max-sixty)
+- **PR #5061** (2026-12-10): feat(prune): share wt remove's removal flags and honor [remove] delete-branch (@worktrunk-bot)
+- **PR #5060** (closed): skills(running-tend): run the fast-checks gates before pushing Rust changes (@worktrunk-bot)
 
 ---
 
@@ -2465,43 +2380,32 @@ the user, system
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. drop dead config accessors, a duplicate gh probe and stale test fixtures
+## X. hooks): keep WORKTRUNK_VERBOSE out of detached hook processes
 
 **RULE**:
-When implementing operations in `src/config/user/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/commands/process.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c3d9629b`: drop dead config accessors, a duplicate gh probe and stale test fixtures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9a92c3cf`: hooks): keep WORKTRUNK_VERBOSE out of detached hook processes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/config/user/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/commands/process.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let parse_error = |err| LoadError::File(super::ConfigParseError::new(kind, path, err));
-    // Parse as a table for merging; a syntax error surfaces here.
-    let table = migrated.parse::<toml::Table>().map_err(parse_error)?;
-    // Validate by deserializing — gives rich line/col errors for type errors.
-    toml::from_str::<UserConfig>(migrated).map_err(parse_error)?;
-    Ok(table)
+        .scrub_git_discovery_env()
+        // At level 2 a `wt` child (the pipeline runner, or a `wt` a hook
+        // runs) would reopen the repo-wide `.git/wt/logs/` trace files and
+        // truncate the trace this process is still writing.
+        .env_remove(crate::logging::VERBOSE_ENV);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    // Validate by deserializing — gives rich line/col errors.
-    if let Err(err) = toml::from_str::<UserConfig>(migrated) {
-        return Err(LoadError::File(super::ConfigParseError::new(
-            kind, path, err,
-        )));
-    }
-    // Parse as table for merging. Infallible after from_str::<UserConfig>
-    // succeeds — valid UserConfig TOML is always valid TOML.
-    Ok(migrated
-        .parse::<toml::Table>()
-        .expect("valid TOML after UserConfig parse"))
+        .scrub_git_discovery_env();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c3d9629b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9a92c3cf` are properly handled with clean fallback behavior.

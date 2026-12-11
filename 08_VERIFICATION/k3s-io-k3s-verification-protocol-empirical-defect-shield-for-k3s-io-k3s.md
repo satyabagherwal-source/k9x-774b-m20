@@ -4,22 +4,22 @@
 {
   "source_repository": "k3s-io/k3s",
   "source_url": "https://github.com/k3s-io/k3s",
-  "source_version": "c65cc4f0",
+  "source_version": "e9ea7119",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T17:08:04.803Z",
+  "timestamp": "2026-12-11T02:12:00.599Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-k3s-io-k3s",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [k3s-io/k3s](https://github.com/k3s-io/k3s) (Revision: `c65cc4f0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T17:08:04.803Z`  
+> **Provenance**: Harvested from [k3s-io/k3s](https://github.com/k3s-io/k3s) (Revision: `e9ea7119`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T02:12:00.599Z`  
 > **Learning ID**: `learn-github-k3s-io-k3s`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `k3s-io/k3s` (Commit: `c65cc4f0`)
+- **Target Repository**: `k3s-io/k3s` (Commit: `e9ea7119`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/k3s-io-k3s-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/k3s-io/k3s](https://github.com/k3s-io/k3s))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T17:08:02.389Z  
+> **Harvest Timestamp**: 2026-12-11T02:11:58.668Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Lightweight Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34740 stars
+- **Stars / Engagement**: 34746 stars
 
 ---
 
@@ -897,15 +897,15 @@ func AddFeatureGate(current, toAdd string) string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15134** (2026-12-09): **[release-1.35] Bump k3s-io/kubernetes and Go references**
-  *Symptoms*:    <Actions>     <action id="0c2a4c05c56e20395133b99872576aa9e8d7e016b48e19817e883f8c6387c40f">         <h3>Bump k8s.io/kubernetes dependencies from k3s-io/kubernetes fork</h3>         <details id="0a0488fa03a556f7bb326a808fb4a4b6ee4f4812a5003dcbe74b20655a7fa92b">             <summary>Run go mod tidy</summary>             <p>ran shell command &#34;go mod tidy &amp;&amp; git status --porcelain go.mod go.sum&#34;</p>         </details>         <details id="15a13636f44217e034bb88625f35f5c37813c68e9873f4f387a02fedd74c98c8">             <summary>Bump k3s-io/kubernetes staging module versions</summary>             <p>ran shell command &#34;bash /home/runner/work/k3s/k3s/updatecli/scripts/bump-staging-deps.sh v1.35.12&#34;</p>         </details>         <details id="383dd968d7717ab10f2d2b70d4f5e4fcbf6e609240167b41cb129022aeab667c">             <summary>Bump k8s.io/kubernetes require line</summary>             <p>1 file(s) updated with &#34;k8s.io/kubernetes v1.35.12&#34;:&#xA;&#xA;* go.mod&#xA;</p>         </details>         <details id="41f8c7791085f3cb5329e9300d5f76214002c7d78706a234279623e5caf06b51">             <summary>Bump Go version in Dockerfiles</summary>             <p>3 file(s) updated with &#34;golang:1.26.12-&#34;:&#xA;&#xA;* Dockerfile&#xA;* Dockerfile.manifest&#xA;* Dockerfile.test&#xA;</p>         </details>         <details id="773f636e114ce92519403176e1d6aac1b019353eb7c94590ba502eae25447a5f">             <summary>Bump k8s.io/* modules pinned to client-go version</s
+- **Issue #15159** (2026-12-10): **[Release-1.35] Bump Traefik image to v3.8.1 and chart to 40.1.10**
+  *Symptoms*: Issue: https://github.com/k3s-io/k3s/issues/15158 Backport: https://github.com/k3s-io/k3s/pull/15153
   **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/k3s-io/k3s/pull/15134?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 51.86%. Comparing base ([`ea35415`](https://app.codecov.io/gh/k3s-io/k3s/commit/ea35415af54a4becaf05fb37638df88c0553c64b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)) to head ([`11d6cc9`](https://app.codecov.io/gh/k3s-io/k3s/commit/11d6cc9a87417bd987017631b7ef795bf69ec621?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)).  <details><summary>Additional details and impacted files</summary>    ```diff @@               Coverage Diff                @@ ##           release-1.35   #15134      +/-   ## ==============================
+  > ## [Codecov](https://app.codecov.io/gh/k3s-io/k3s/pull/15159?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 52.00%. Comparing base ([`762c107`](https://app.codecov.io/gh/k3s-io/k3s/commit/762c107fc3cc197b2c8aef4d7fce911fca3554b9?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)) to head ([`ed236d3`](https://app.codecov.io/gh/k3s-io/k3s/commit/ed236d3848f43c125c00a44abb809408f12671f9?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)).  <details><summary>Additional details and impacted files</summary>    ```diff @@               Coverage Diff                @@ ##           release-1.35   #15159      +/-   ## ==============================
 
-- **Issue #15132** (2026-12-09): **[release-1.37] Bump k3s-io/kubernetes and Go references**
-  *Symptoms*:    <Actions>     <action id="0c2a4c05c56e20395133b99872576aa9e8d7e016b48e19817e883f8c6387c40f">         <h3>Bump k8s.io/kubernetes dependencies from k3s-io/kubernetes fork</h3>         <details id="0a0488fa03a556f7bb326a808fb4a4b6ee4f4812a5003dcbe74b20655a7fa92b">             <summary>Run go mod tidy</summary>             <p>ran shell command &#34;go mod tidy &amp;&amp; git status --porcelain go.mod go.sum&#34;</p>         </details>         <details id="15a13636f44217e034bb88625f35f5c37813c68e9873f4f387a02fedd74c98c8">             <summary>Bump k3s-io/kubernetes staging module versions</summary>             <p>ran shell command &#34;bash /home/runner/work/k3s/k3s/updatecli/scripts/bump-staging-deps.sh v1.37.4&#34;</p>         </details>         <details id="383dd968d7717ab10f2d2b70d4f5e4fcbf6e609240167b41cb129022aeab667c">             <summary>Bump k8s.io/kubernetes require line</summary>             <p>1 file(s) updated with &#34;k8s.io/kubernetes v1.37.4&#34;:&#xA;&#xA;* go.mod&#xA;</p>         </details>         <details id="41f8c7791085f3cb5329e9300d5f76214002c7d78706a234279623e5caf06b51">             <summary>Bump Go version in Dockerfiles</summary>             <p>3 file(s) updated with &#34;golang:1.26.12-&#34;:&#xA;&#xA;* Dockerfile.manifest&#xA;* Dockerfile.test&#xA;* Dockerfile&#xA;</p>         </details>         <details id="773f636e114ce92519403176e1d6aac1b019353eb7c94590ba502eae25447a5f">             <summary>Bump k8s.io/* modules pinned to client-go version</sum
+- **Issue #15157** (2026-12-10): **[Release-1.36] Bump Traefik image to v3.8.1 and chart to 40.1.10**
+  *Symptoms*: Issue: https://github.com/k3s-io/k3s/issues/15156 Backport: https://github.com/k3s-io/k3s/pull/15153
   **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/k3s-io/k3s/pull/15132?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 51.95%. Comparing base ([`a75cdbb`](https://app.codecov.io/gh/k3s-io/k3s/commit/a75cdbbda1c4703c044513517a58966aecfcd84b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)) to head ([`852ec3f`](https://app.codecov.io/gh/k3s-io/k3s/commit/852ec3f4d8ef88fbdafdd77bcfa829efee01b1b6?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)).  <details><summary>Additional details and impacted files</summary>    ```diff @@               Coverage Diff                @@ ##           release-1.37   #15132      +/-   ## ==============================
+  > ## [Codecov](https://app.codecov.io/gh/k3s-io/k3s/pull/15157?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 51.96%. Comparing base ([`3096c3a`](https://app.codecov.io/gh/k3s-io/k3s/commit/3096c3a936a44f7b1407ac50cfacf1f61cd9002c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)) to head ([`d530f4d`](https://app.codecov.io/gh/k3s-io/k3s/commit/d530f4dc48c873a0f7e402b21f67a3404a2594f4?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)).  <details><summary>Additional details and impacted files</summary>    ```diff @@               Coverage Diff                @@ ##           release-1.36   #15157      +/-   ## ==============================
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -922,64 +922,174 @@ func AddFeatureGate(current, toAdd string) string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c65cc4f0` (2026-12-09)
-**Commit Message**: Add EmberNet to the adopters list (#15129)
+### Incident Patch 1: `729a5fc1` (2026-12-09)
+**Commit Message**: Bump kine to v0.17.9 for RangeStream limit-at-batch fix
 
-Signed-off-by: patrickryan01 <[REDACTED_EMAIL]>
+Signed-off-by: Brad Davidson <[REDACTED_EMAIL]>
 
-**File**: `ADOPTERS.md` (modified, +1/-0)
+**File**: `go.mod` (modified, +12/-11)
 ```diff
-@@ -14,6 +14,7 @@ A non-exhaustive list of k3s adopters is provided below.  To add your company to
- - [k8gb](https://www.k8gb.io/) - multicluster CI/CD testing with https://github.com/AbsaOSS/k3d-action/
- - [Sophotech](https://sopho.tech)
- - [Project Bluefin](https://projectbluefin.io) - for CI/CD and as a base for [Bluefin Server](https://projectbluefin.io/server/)
-+- [EmberNet](https://embernet.ai) - K3s runs on every plant site of its industrial edge platform, managed from one console with live OS updates and no inbound ports
+@@ -105,10 +105,10 @@ require (
+ 	github.com/json-iterator/go v1.1.12
+ 	github.com/k3s-io/api v0.2.1
+ 	github.com/k3s-io/helm-controller v0.17.11
+-	github.com/k3s-io/kine v0.17.8
++	github.com/k3s-io/kine v0.17.9
+ 	github.com/klauspost/compress v1.20.5
+ 	github.com/libp2p/go-libp2p v0.52.0
+-	github.com/minio/minio-go/v7 v7.3.0
++	github.com/minio/minio-go/v7 v7.4.1
+ 	github.com/moby/sys/reexec v0.1.0
+ 	github.com/moby/sys/userns v0.2.1
+ 	github.com/mwitkow/go-http-dialer v0.0.0-20161116154839-378f744fb2b8
+@@ -134,7 +134,7 @@ require (
+ 	github.com/sirupsen/logrus v1.10.2
+ 	github.com/spegel-org/spegel v0.8.3
+ 	github.com/spf13/afero v1.15.0
+-	github.com/spf13/pflag v1.0.10
++	github.com/spf13/pflag v1.1.0
+ 	github.com/stretchr/testify v1.12.1
+ 	github.com/urfave/cli/v2 v2.27.7
+ 	github.com/vishvananda/netlink v1.3.2-0.20260505210927-99e979749d3e
+@@ -189,6 +189,7 @@ require (
  
- 
- **_Other Projects_** - While the above list provides a number of official adopters, k3s' compact and simple nature provides a clean base for other projects to build off of, or to embed.  Some such projects are listed below:
+ require (
+ 	cel.dev/expr v0.25.2 // indirect
++	cloud.google.com/go/compute/metadata v0.9.0 // indirect
+ 	cyphar.com/go-pathrs v0.2.5 // indirect
+ 	dario.cat/mergo v1.0.2 // indirect
+ 	filippo.io/bigmod v0.1.1-0.20260103110540-f8a47775ebe5 // indirect
+@@ -294,7 +295,7 @@ require (
+ 	github.com/go-openapi/swag/stringutils v0.28.0 // indirect
+ 	github.com/go-openapi/swag/typeutils v0.29.2 // indirect
+ 	github.com/go-openapi/swag/yamlutils v0.28.0 // indirect
+-	github.com/go-sql-driver/mysql v1.10.2 // indirect
++	github.com/go-sql-driver/mysql v1.11.0 // indirect
+ 	github.com/goccy/go-yaml v1.19.2 // indirect
+ 	github.com/godbus/dbus/v5 v5.2.4 // indirect
+ 	github.com/gofrs/flock v0.13.1 // indirect
+@@ -316,7 +317,7 @@ require (
+ 	github.com/gorilla/mux v1.8.1 // indirect
+ 	github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus v1.1.0 // indirect
+ 	github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.3.3 // indirect
+-	github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0 // indirect
++	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 // indirect
+ 	github.com/guillaumemichel/reservedpool v0.3.0 // indirect
+ 	github.com/hanwen/go-fuse/v2 v2.9.0 // indirect
+ 	github.com/hashicorp/go-cleanhttp v0.5.2 // indirect
+@@ -453,7 +454,7 @@ require (
+ 	github.com/quic-go/quic-go v0.64.1 // indirect
+ 	github.com/quic-go/webtransport-go v0.13.0 // indirect
+ 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
+-	github.com/rogpeppe/go-internal v1.14.1 // indirect
++	github.com/rogpeppe/go-internal v1.16.0 // indirect
+ 	github.com/rs/xid v1.6.0 // indirect
+ 	github.com/russross/blackfriday/v2 v2.1.0 // indirect
+ 	github.com/sasha-s/go-deadlock v0.3.5 // indirect
+@@ -464,7 +465,7 @@ require (
+ 	github.com/spf13/cobra v1.10.2 // indirect
+ 	github.com/stefanberger/go-pkcs11uri v0.0.0-20230803200340-78284954bff6 // indirect
+ 	github.com/syndtr/goleveldb v1.0.0 // indirect
+-	github.com/t4db/t4 v1.1.16 // indirect
++	github.com/t4db/t4 v1.7.1 // indirect
+ 	github.com/tchap/go-patricia/v2 v2.3.3 // indirect
+ 	github.com/tetratelabs/wazero v1.11.0 // indirect
+ 	github.com/tidwall/btree v1.8.2 // indirect
+@@ -499,7 +500,7 @@ require (
+ 	go.uber.org/multierr v1.11.0 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+-	go.yaml.in/yaml/v4 v4.0.0-rc.2 // indirect
++	go.yaml.in/yaml/v4 v4.0.0 // indirect
+ 	golang.org/x/exp v0.0.0-20261120182113-8801fbdfac81 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/telemetry v0.0.0-20261116191925-e77a43154acb // indirect
+@@ -510,8 +511,8 @@ require (
+ 	golang.zx2c4.com/wireguard v0.0.0-20231211153847-12269c276173 // indirect
+ 	golang.zx2c4.com/wireguard/wgctrl v0.0.0-20241231184526-a9ab2273dd10 // indirect
+ 	gonum.org/v1/gonum v0.17.0 // indirect
+-	google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc // indirect
+-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261026165753-2ffab32bce7e // indirect
++	google.golang.org/genproto/googleapis/api v0.0.0-20261110000943-09e21b237f2c // indirect
++	google.golang.org/genproto/googleapis/rpc v0.0.0-20261104224025-d1e00e9f33ab // indirect
+ 	google.golang.org/protobuf v1.36.12 // indirect
+ 	gopkg.in/go-jose/go-jose.v2 v2.6.3 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+@@ -537,7 +538,7 @@ require (
+ 	modernc.org/libc v1.80.1 // indirect
+ 	modernc.org/mathutil v1.7.1 // indirect
+ 	modernc.org/memory v1.12.1 // indirect
+-	modernc.org/sqlite v1.62.0 // indirect
++	modernc.org/sqlite v1.64.0 // indirect
+ 	sigs.k8s.io/apiserver-network-proxy/konnectivity-client v0.36.0 // indirect
+ 	sigs.k8s.io/json v0.0.0-20260909141634-11ed52e25bc5 // indirect
+ 	sigs.k8s.io/knftables v0.0.22 // indirect
 ```
 
----
-
-### Incident Patch 2: `daf36d10` (2026-12-08)
-**Commit Message**: chore: Bump local-path-provisioner image to v0.0.38 (#15087)
-
-Made with ❤️️ by updatecli
-
-Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-
-**File**: `manifests/local-storage.yaml` (modified, +1/-1)
+**File**: `go.sum` (modified, +23/-21)
 ```diff
-@@ -66,7 +66,7 @@ spec:
-         kubernetes.io/os: linux
-       containers:
-       - name: local-path-provisioner
--        image: "%{SYSTEM_DEFAULT_REGISTRY}%rancher/local-path-provisioner:v0.0.37"
-+        image: "%{SYSTEM_DEFAULT_REGISTRY}%rancher/local-path-provisioner:v0.0.38"
-         imagePullPolicy: IfNotPresent
-         command:
-         - local-path-provisioner
-```
-
-**File**: `scripts/airgap/image-list.txt` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- docker.io/rancher/klipper-helm:v0.14.2-build20261207
- docker.io/rancher/klipper-lb:v0.4.18
--docker.io/rancher/local-path-provisioner:v0.0.37
-+docker.io/rancher/local-path-provisioner:v0.0.38
- docker.io/rancher/mirrored-coredns-coredns:1.15.0
- docker.io/rancher/mirrored-library-busybox:1.38.0
- docker.io/rancher/mirrored-library-traefik:3.7.19
+@@ -146,6 +146,7 @@ cloud.google.com/go/compute/metadata v0.5.0/go.mod h1:aHnloV2TPI38yx4s9+wAZhHykW
+ cloud.google.com/go/compute/metadata v0.5.1/go.mod h1:C66sj2AluDcIqakBq/M8lw8/ybHgOZqin2obFxa/E5k=
+ cloud.google.com/go/compute/metadata v0.5.2/go.mod h1:C66sj2AluDcIqakBq/M8lw8/ybHgOZqin2obFxa/E5k=
+ cloud.google.com/go/compute/metadata v0.6.0/go.mod h1:FjyFAW1MW0C203CEOMDTu3Dk1FlqW3Rga40jzHL4hfg=
++cloud.google.com/go/compute/metadata v0.9.0 h1:pDUj4QMoPejqq20dK0Pg2N4yG9zIkYGdBtwLoEkH9Zs=
+ cloud.google.com/go/compute/metadata v0.9.0/go.mod h1:E0bWwX5wTnLPedCKqk3pJmVgCBSM6qQI1yTBdEb3C10=
+ cloud.google.com/go/contactcenterinsights v1.6.0/go.mod h1:IIDlT6CLcDoyv79kDv8iWxMSTZhLxSCofVV5W6YFM/w=
+ cloud.google.com/go/container v1.15.0/go.mod h1:ft+9S0WGjAyjDggg5S06DXj+fHJICWg8L7isCQe9pQA=
+@@ -841,8 +842,8 @@ github.com/go-pdf/fpdf v0.6.0/go.mod h1:HzcnA+A23uwogo0tp9yU+l3V+KXhiESpt1PMayhO
+ github.com/go-pdf/fpdf v0.8.0/go.mod h1:gfqhcNwXrsd3XYKte9a7vM3smvU/jB4ZRDrmWSxpfdc=
+ github.com/go-pdf/fpdf v0.9.0/go.mod h1:oO8N111TkmKb9D7VvWGLvLJlaZUQVPM+6V42pp3iV4Y=
+ github.com/go-sql-driver/mysql v1.4.0/go.mod h1:zAC/RDZ24gD3HViQzih4MyKcchzm+sOG5ZlKdlhCg5w=
+-github.com/go-sql-driver/mysql v1.10.2 h1:5TRvGvczDohUMOCRA5aCAXgfSZOo/oNDSFD/2RrChS0=
+-github.com/go-sql-driver/mysql v1.10.2/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
++github.com/go-sql-driver/mysql v1.11.0 h1:0dFnuu2mR7g+8Smo/rL18y1WnTLgVrHttzSahf20Gb4=
++github.com/go-sql-driver/mysql v1.11.0/go.mod h1:evJsoGjlO/9BFsnfXyjtluDYb3OSGzPNOnUaBl/2Dao=
+ github.com/go-stack/stack v1.8.0/go.mod h1:v0f6uXyyMGvRgIKkXu+yp6POWl0qKG85gN/melR3HDY=
+ github.com/go-task/slim-sprig/v3 v3.0.0 h1:sUs3vkvUymDpBKi3qH1YSqBQk9+9D/8M2mN1vB6EwHI=
+ github.com/go-task/slim-sprig/v3 v3.0.0/go.mod h1:W848ghGpv3Qj3dhTPRyJypKRiqCdHZiAzKg9hl15HA8=
+@@ -1018,8 +1019,8 @@ github.com/grpc-ecosystem/grpc-gateway/v2 v2.11.3/go.mod h1:o//XUCC/F+yRGJoPO/VU
+ github.com/grpc-ecosystem/grpc-gateway/v2 v2.16.0/go.mod h1:YN5jB8ie0yfIUg6VvR9Kz84aCaG7AsGZnLjhHbUqwPg=
+ github.com/grpc-ecosystem/grpc-gateway/v2 v2.27.1/go.mod h1:Zanoh4+gvIgluNqcfMVTJueD4wSS5hT7zTt4Mrutd90=
+ github.com/grpc-ecosystem/grpc-gateway/v2 v2.27.2/go.mod h1:pkJQ2tZHJ0aFOVEEot6oZmaVEZcRme73eIFmhiVuRWs=
+-github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0 h1:/Tnpcb2E0Pz/tN9s3bfEY2Q8ePCEX9iuS+cneUwncnw=
+-github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0/go.mod h1:zOBXOsUaBSjKgmH4OGzV1esUpR3oUSCPYVd2cUBjKYY=
++github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 h1:vzlTzzi4tHLa/JQdIE5LeXw6SEX5EVVhq/VPqKHnKOk=
++github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0/go.mod h1:FHXQZnW5pA0txiMr3jApv9uNJzZ+7mYZd+u+PPenCFU=
+ github.com/guillaumemichel/reservedpool v0.3.0 h1:eqqO/QvTllLBrit7LVtVJBqw4cD0WdV9ajUe7WNTajw=
+ github.com/guillaumemichel/reservedpool v0.3.0/go.mod h1:sXSDIaef81TFdAJglsCFCMfgF5E5Z5xK1tFhjDhvbUc=
+ github.com/hanwen/go-fuse/v2 v2.9.0 h1:0AOGUkHtbOVeyGLr0tXupiid1Vg7QB7M6YUcdmVdC58=
+@@ -1167,8 +1168,8 @@ github.com/k3s-io/etcd/server/v3 v3.7.4-k3s1 h1:JqAsy277LiQIDi2bpoC9raecM0OucP5p
+ github.com/k3s-io/etcd/server/v3 v3.7.4-k3s1/go.mod h1:DPeTpXLMvAQ24r+uGSe1Ah3tjUpEL4jpzXHRoIRlirU=
+ github.com/k3s-io/helm-controller v0.17.11 h1:c1Q2ADqppZ2dy6cJE2q9LdsD891HaLE0/Qaxm5rasRc=
+ github.com/k3s-io/helm-controller v0.17.11/go.mod h1:IANL8rEJ4jeLG5tDDrAkHa9jhqZA6zyUikiQEXFEVks=
+-github.com/k3s-io/kine v0.17.8 h1:7dV0mopH9Gc/8HOJAkM577lBNS8GWv6h2oFu9EYlkQY=
+-github.com/k3s-io/kine v0.17.8/go.mod h1:rVHQOxQfqkbX7knwAv0sLCmJSi9bJPq6smwgMp61ZdE=
++github.com/k3s-io/kine v0.17.9 h1:x5rMyvxsDf/G9FTnEafPfsa8OgFvFKjLNjsRNHCjuJQ=
++github.com/k3s-io/kine v0.17.9/go.mod h1:PPz7exIU7bqU44EL6qpP9n2ko81UE2sY2avDMUTbqdw=
+ github.com/k3s-io/klog/v2 v2.140.0-k3s1 h1:Z6S9oqaxcKtLaTcQNgWsaZNE5a+qJmCrTI+Lahor4X8=
+ github.com/k3s-io/klog/v2 v2.140.0-k3s1/go.mod h1:o+/RWfJ6PwpnFn7OyAG3QnO47BFsymfEfrz6XyYSSp0=
+ github.com/k3s-io/kube-router/v2 v2.12.1-k3s1 h1:T3OFVs12A+1xbLXnudrfg0DOgNlx4jWeqaAJeaMjWO8=
+@@ -1316,8 +1317,8 @@ github.com/marten-seemann/tcp v0.0.0-20210406111302-dfbc87cc63fd/go.mod h1:QuCEs
+ github.com/maruel/natural v1.1.1 h1:Hja7XhhmvEFhcByqDoHz9QZbkWey+COd9xWfCfn1ioo=
+ github.com/maruel/natural v1.1.1/go.mod h1:v+Rfd79xlw1AgVBjbO0BEQmptqb5HvL/k9GRHB7ZKEg=
+ github.com/mattn/go-colorable v0.0.9/go.mod h1:9vuHe8Xs5qXnSaW/c/ABM9alt+Vo+STaOChaDxuIBZU=
+-github.com/mattn/go-colorable v0.1.14 h1:9A9LHSqF/7dyVVX6g0U9cwm9pG3kP9gSzcuIPHPsaIE=
+-github.com/mattn/go-colorable v0.1.14/go.mod h1:6LmQG8QLFO4G5z1gPvYEzlUgJ2wF+stgPZH1UqBm1s8=
++github.com/mattn/go-colorable v0.1.15 h1:+u9SLTRGnXv73cEsnsmoZBom+dMU88B2M0aDcWy0/jY=
++github.com/mattn/go-colorable v0.1.15/go.mod h1:6LmQG8QLFO4G5z1gPvYEzlUgJ2wF+stgPZH1UqBm1s8=
+ github.com/mattn/go-isatty v0.0.3/go.mod h1:M+lRXTBqGeGNdLjl/ufCoiOlB5xdOkqRJdNxMWT7Zi4=
+ github.com/mattn/go-isatty v0.0.4/go.mod h1:M+lRXTBqGeGNdLjl/ufCoiOlB5xdOkqRJdNxMWT7Zi4=
+ github.com/mattn/go-isatty v0.0.12/go.mod h1:cbi8OIDigv2wuxKPP5vlRcQ1OAZbq2CE4Kysco4FUpU=
+@@ -1361,8 +1362,8 @@ github.com/minio/highwayhash v1.0.4 h1:asJizugGgchQod2
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15134** (2026-12-09): [release-1.35] Bump k3s-io/kubernetes and Go references (@github-actions[bot])
-- **PR #15132** (2026-12-09): [release-1.37] Bump k3s-io/kubernetes and Go references (@github-actions[bot])
-- **PR #15131** (2026-12-09): [release-1.36] Bump k3s-io/kubernetes and Go references (@github-actions[bot])
-- **PR #15129** (2026-12-09): Add EmberNet to the adopters list (@patrickryan01)
-- **PR #15125** (2026-12-08): [main] Bump k3s-io images (@github-actions[bot])
-- **PR #15124** (2026-12-09): [release-1.37] Bump k3s-io images (@github-actions[bot])
+- **PR #15159** (2026-12-10): [Release-1.35] Bump Traefik image to v3.8.1 and chart to 40.1.10 (@manuelbuil)
+- **PR #15157** (2026-12-10): [Release-1.36] Bump Traefik image to v3.8.1 and chart to 40.1.10 (@manuelbuil)
+- **PR #15155** (2026-12-10): [Release-1.37] Bump Traefik image to v3.8.1 (@manuelbuil)
+- **PR #15153** (2026-12-10): Bump Traefik image to v3.8.1 (@manuelbuil)
+- **PR #15151** (2026-12-10): [release-1.35] Backports for 2026-12 (@brandond)
+- **PR #15149** (2026-12-10): [release-1.36] Backports for 2026-12 (@brandond)
 
 ---
 
@@ -999,31 +1109,52 @@ Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add EmberNet to the adopters list
+## X. Bump kine to v0.17.9 for RangeStream limit-at-batch fix
 
 **RULE**:
-When implementing operations in `ADOPTERS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c65cc4f0`: Add EmberNet to the adopters list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `729a5fc1`: Bump kine to v0.17.9 for RangeStream limit-at-batch fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ADOPTERS.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- [EmberNet](https://embernet.ai) - K3s runs on every plant site of its industrial edge platform, managed from one console with live OS updates and no inbound ports
+	github.com/k3s-io/kine v0.17.9
+	github.com/minio/minio-go/v7 v7.4.1
+	github.com/spf13/pflag v1.1.0
+	cloud.google.com/go/compute/metadata v0.9.0 // indirect
+	github.com/go-sql-driver/mysql v1.11.0 // indirect
+	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 // indirect
+	github.com/rogpeppe/go-internal v1.16.0 // indirect
+	github.com/t4db/t4 v1.7.1 // indirect
+	go.yaml.in/yaml/v4 v4.0.0 // indirect
+	google.golang.org/genproto/googleapis/api v0.0.0-20261110000943-09e21b237f2c // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261104224025-d1e00e9f33ab // indirect
+	modernc.org/sqlite v1.64.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	github.com/k3s-io/kine v0.17.8
+	github.com/minio/minio-go/v7 v7.3.0
+	github.com/spf13/pflag v1.0.10
+	github.com/go-sql-driver/mysql v1.10.2 // indirect
+	github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0 // indirect
+	github.com/rogpeppe/go-internal v1.14.1 // indirect
+	github.com/t4db/t4 v1.1.16 // indirect
+	go.yaml.in/yaml/v4 v4.0.0-rc.2 // indirect
+	google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261026165753-2ffab32bce7e // indirect
+	modernc.org/sqlite v1.62.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c65cc4f0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `729a5fc1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

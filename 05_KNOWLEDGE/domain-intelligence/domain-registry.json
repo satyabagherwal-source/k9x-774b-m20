@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T02:00:31.002Z",
+  "last_updated": "2026-12-11T02:12:13.718Z",
   "total_records": 3786,
   "domains": {
     "A": {
@@ -12385,8 +12385,8 @@
       "title": "Architecture Intelligence: k3s-io/k3s Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-k3s-io-k3s-architecture-intelligence-k3s-io-k3s-core-invariants.md",
       "repository": "k3s-io/k3s",
-      "content_hash": "11663e3f18455bc625733f5a12c6b7373ae91c3308e72d4115b60b44f310695d",
-      "created_at": "2026-12-09T17:08:05.217Z"
+      "content_hash": "ef3db7c6d35e6ae71dd52f6db07386a9ec0bcb4cfc630e5131a9512c72fb954d",
+      "created_at": "2026-12-11T02:12:00.875Z"
     },
     "DOM-D-81EB8074": {
       "record_id": "DOM-D-81EB8074",
@@ -12496,8 +12496,8 @@
       "title": "Architecture Intelligence: k3s-io-k3s-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-k3s-io-k3s-learnings-architecture-intelligence-k3s-io-k3s-learnings-core-invaria.md",
       "repository": "k3s-io-k3s-learnings",
-      "content_hash": "5410cc8d9aa6c5ac0322fbfa39a99cdda920143b9a0044086b315e439a228090",
-      "created_at": "2026-12-09T17:08:14.585Z"
+      "content_hash": "9f044780ba51b17ea9f0acb2de9c965c39ff74d8770971d0f9255570138382a7",
+      "created_at": "2026-12-11T02:12:13.718Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-m3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-m3-core-invariants",
@@ -15563,8 +15563,8 @@
       "title": "Research & Knowledge Intelligence: FermionResearch/Phonon-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fermionresearch-phonon-2-research-knowledge-intelligence-fermionresearch-phon.md",
       "repository": "FermionResearch/Phonon-2",
-      "content_hash": "786762127af94ead52ffcd30098d0c6548d2bd481a0ef5f487e3215922f623be",
-      "created_at": "2026-12-05T21:29:56.596Z"
+      "content_hash": "cd1e8d0b705857b975272368fe38b31200a2219eb628c3fa2f77cce865da671c",
+      "created_at": "2026-12-11T02:11:50.977Z"
     },
     "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-core-inv",
@@ -15632,8 +15632,8 @@
       "title": "Research & Knowledge Intelligence: hf-fermionresearch-phonon-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fermionresearch-phonon-2-learnings-research-knowledge-intelligence-hf-fermion.md",
       "repository": "hf-fermionresearch-phonon-2-learnings",
-      "content_hash": "6a7330c7053bb48f36ac4dc26dd8803aa010e702930b3a74f8935f5bc5ad6949",
-      "created_at": "2026-12-05T21:30:13.940Z"
+      "content_hash": "ce53048386430f05574fc82835eb7fd03ab7767eab6d5b3c0aafedf192e98f23",
+      "created_at": "2026-12-11T02:12:11.354Z"
     },
     "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning": {
       "record_id": "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning",
@@ -19743,8 +19743,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "09af1e3526dd04bf6ad181fa2e0d7ed17c825b6fa564ae189bf1c3da4319e68d",
-      "created_at": "2026-12-09T05:51:55.754Z"
+      "content_hash": "6218b9978518828146c4bee0552e474bcd396a6e0fea9b4979ac15fa8b3359ff",
+      "created_at": "2026-12-11T02:11:53.115Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants",
@@ -19752,8 +19752,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-learnings-research-knowledge-intelligence-max-sixty-worktrun.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "40d2d3f80aa22c14cfd5371a4887be93e00fca25fa8551ebcb3739b2d7ee45fe",
-      "created_at": "2026-12-09T05:52:44.596Z"
+      "content_hash": "ac766348568e70b52698ed048d23b20eea7308646a4bf7f295f89a5e3c09f756",
+      "created_at": "2026-12-11T02:12:10.489Z"
     },
     "DOM-D-88E5B240": {
       "record_id": "DOM-D-88E5B240",
@@ -22280,8 +22280,8 @@
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "d639d049fdc39f9dee227629eeb4799bcaadc76676eedf831fd5beafe0d35835",
-      "created_at": "2026-12-09T14:46:34.472Z"
+      "content_hash": "ca93865623295c71b667ee9c3615b77e44908806a5c77b8a052894fce6447fbb",
+      "created_at": "2026-12-11T02:12:06.320Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant",

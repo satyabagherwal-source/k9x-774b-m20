@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-T971",
-    "timestamp": "2026-12-09T03:08:17.485Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "0c70bba72a2ade81af1eff7f42a6e9afa86e8dd5c24df32e7f74e1bee1c800da",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-7MBO",
-    "timestamp": "2026-12-09T03:19:27.684Z",
-    "repository": "deepseek-ai/DeepSeek-V3.2",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
-    "contentHash": "7ef4be55f665a1a921087de8f5f78042701d8d93f80725062f10724831203e27",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-7SR6",
-    "timestamp": "2026-12-09T03:19:36.018Z",
-    "repository": "kumahq/kuma",
-    "learningId": "learn-github-kumahq-kuma",
-    "contentHash": "e5cb31093f2d196ece24918ceb74a7d6e8c3cabc78c5109572089cfaf17c2dfa",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-L2BV",
-    "timestamp": "2026-12-09T03:29:54.955Z",
-    "repository": "higurashi-ai/Haru-4B",
-    "learningId": "learn-huggingface-higurashi-ai-haru-4b",
-    "contentHash": "e72f47c3a6614d0c7ed7a868a3b0575e829ef6dd712342849dc68f03b8617a7b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-L306",
     "timestamp": "2026-12-09T03:29:55.830Z",
     "repository": "erkamyaman/rust-anything",
@@ -7490,6 +7430,66 @@
     "repository": "envoyproxy/envoy",
     "learningId": "learn-github-envoyproxy-envoy",
     "contentHash": "5e9378fbfe60e4b696a2be7ccc664787389036b18b5172f7171d1665d60b6866",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-OD8A",
+    "timestamp": "2026-12-11T02:11:50.651Z",
+    "repository": "FermionResearch/Phonon-2",
+    "learningId": "learn-huggingface-fermionresearch-phonon-2",
+    "contentHash": "f0d2434a56f4ed7050b09cc6212645b0f0fad459524a8c76e32b0a524e3218df",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-OEN2",
+    "timestamp": "2026-12-11T02:11:52.478Z",
+    "repository": "max-sixty/worktrunk",
+    "learningId": "learn-github-max-sixty-worktrunk",
+    "contentHash": "5572f5c527caa2142dc6053098aaa88acefe06a659967ff909d9c20ac6198052",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-OKNU",
+    "timestamp": "2026-12-11T02:12:00.282Z",
+    "repository": "k3s-io/k3s",
+    "learningId": "learn-github-k3s-io-k3s",
+    "contentHash": "3761b8d203af1ca452463116aaa1ba36447bb21b4fc81e4a035667fde94206e9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-OOUN",
+    "timestamp": "2026-12-11T02:12:05.711Z",
+    "repository": "lancedb/lancedb",
+    "learningId": "learn-github-lancedb-lancedb",
+    "contentHash": "fb8948533ccab1aa20b4a870e710a39cdc1e589e633d4a200c45aad27bd84f34",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

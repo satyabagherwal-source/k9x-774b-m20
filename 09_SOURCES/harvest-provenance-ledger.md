@@ -17918,3 +17918,7 @@ Every entry in this ledger must capture:
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `16fd71f4` | Multi-dimensional audit evidence | 2026-12-11T01:59:02.259Z |
 | `learn-dom-d-f2995bf4` | `project://hf-ideogram-ai-ideogram-4.6-dev-comfy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings.md` | 2026-12-11T01:59:39.241Z |
 | `learn-dom-d-228d0fac` | `project://hf-google-magenta-realtime-3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-magenta-realtime-3-learnings.md` | 2026-12-11T02:00:18.203Z |
+| `learn-huggingface-fermionresearch-phonon-2` | `https://huggingface.co/FermionResearch/Phonon-2` | `hf-fermion` | Multi-dimensional audit evidence | 2026-12-11T02:11:50.657Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `ec8b02e7` | Multi-dimensional audit evidence | 2026-12-11T02:11:52.484Z |
+| `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `e9ea7119` | Multi-dimensional audit evidence | 2026-12-11T02:12:00.288Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `af02556a` | Multi-dimensional audit evidence | 2026-12-11T02:12:05.717Z |

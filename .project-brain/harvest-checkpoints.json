@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T01:59:02.269Z",
+  "last_updated": "2026-12-11T02:12:05.726Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1370,14 +1370,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fermionresearch-phonon-2",
-      "content_hash": "2f38778d7cc785359e5cc10061661bf1ad086ef7abec84acce655546043b2d41",
-      "verified_at": "2026-12-05T21:29:56.327Z",
+      "content_hash": "f0d2434a56f4ed7050b09cc6212645b0f0fad459524a8c76e32b0a524e3218df",
+      "verified_at": "2026-12-11T02:11:50.666Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T21:29:56.327Z"
+      "last_updated": "2026-12-11T02:11:50.666Z"
     },
     "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw": {
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "bfb9f9451d45b16d2fc402615ef25d6eceaa19b16f5e5815641388690f8c0650",
-      "verified_at": "2026-12-09T05:51:55.176Z",
+      "content_hash": "5572f5c527caa2142dc6053098aaa88acefe06a659967ff909d9c20ac6198052",
+      "verified_at": "2026-12-11T02:11:52.492Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T05:51:55.176Z"
+      "last_updated": "2026-12-11T02:11:52.492Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",
@@ -9591,14 +9591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-k3s-io-k3s",
-      "content_hash": "caf530bb1358e62d6f741f325a17c2f6c137099554c1f54b2b592b7940aa98a7",
-      "verified_at": "2026-12-09T17:08:04.413Z",
+      "content_hash": "3761b8d203af1ca452463116aaa1ba36447bb21b4fc81e4a035667fde94206e9",
+      "verified_at": "2026-12-11T02:12:00.297Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T17:08:04.413Z"
+      "last_updated": "2026-12-11T02:12:00.297Z"
     },
     "Ataraxy-Labs/sem": {
       "repository": "Ataraxy-Labs/sem",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "dc9da2ec985d4c7e4c52a48a333c2c16083db0f4c45899701f52814bfd81d9ef",
-      "verified_at": "2026-12-09T14:46:33.693Z",
+      "content_hash": "fb8948533ccab1aa20b4a870e710a39cdc1e589e633d4a200c45aad27bd84f34",
+      "verified_at": "2026-12-11T02:12:05.726Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T14:46:33.693Z"
+      "last_updated": "2026-12-11T02:12:05.726Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",
