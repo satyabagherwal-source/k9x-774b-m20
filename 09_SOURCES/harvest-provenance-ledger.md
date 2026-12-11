@@ -18063,3 +18063,5 @@ Every entry in this ledger must capture:
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `eb7373d1` | Multi-dimensional audit evidence | 2026-12-11T10:45:57.992Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `ee931fb1` | Multi-dimensional audit evidence | 2026-12-11T10:45:58.431Z |
 | `learn-huggingface-qwen-qwen-image-2-1-turbo` | `https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-11T10:58:14.500Z |
+| `learn-huggingface-phocinae-phocinae-largha-150m-v1` | `https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1` | `hf-phocina` | Multi-dimensional audit evidence | 2026-12-11T11:09:10.017Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `87f8fe91` | Multi-dimensional audit evidence | 2026-12-11T11:09:23.618Z |

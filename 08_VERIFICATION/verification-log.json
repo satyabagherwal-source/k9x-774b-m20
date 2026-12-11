@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-6KD9",
-    "timestamp": "2026-12-09T12:38:30.813Z",
-    "repository": "DNSControl/dnscontrol",
-    "learningId": "learn-github-dnscontrol-dnscontrol",
-    "contentHash": "18d9587d298d10a919fae7fbfa242947b93a2ca27fa05ba199b7ca60c0b84f9b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-6O2T",
-    "timestamp": "2026-12-09T12:38:35.621Z",
-    "repository": "clockworklabs/SpacetimeDB",
-    "learningId": "learn-github-clockworklabs-spacetimedb",
-    "contentHash": "27c23a07be908f19086756c963ad440d11a7947658fe72317302c56c3865d120",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-KK0D",
     "timestamp": "2026-12-09T12:49:23.533Z",
     "repository": "unsloth/Inkling-2-Mini-GGUF",
@@ -7492,6 +7462,36 @@
     "contentHash": "ea1fee152fef515b955deb15298c72cf98a8a99f0b38230e711d9b4879b64481",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-VDA3",
+    "timestamp": "2026-12-11T11:09:10.011Z",
+    "repository": "Phocinae/Phocinae-Largha-150M-v1",
+    "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
+    "contentHash": "72d2868215f665a2931e74c5cd3f0df3084290f953baa033dcd1fc1feca46a14",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-VNRX",
+    "timestamp": "2026-12-11T11:09:23.613Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "4d4dc2916e1ec5e661d778cec325e5bee814d8265568ef6b84a91964f704b927",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

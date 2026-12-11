@@ -465,8 +465,8 @@
     "sourceUrl": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
     "sourceVersion": "hf-phocinae-phocinae-largha-150m-v1",
     "license": "Open-Source",
-    "contentHash": "0a0efdaf7c96c7a50a403c648ee365aab295c928274c5bd5a6fd5bb5f975714c",
-    "lastHarvestedAt": "2026-12-06T05:15:19.855Z",
+    "contentHash": "72d2868215f665a2931e74c5cd3f0df3084290f953baa033dcd1fc1feca46a14",
+    "lastHarvestedAt": "2026-12-11T11:09:10.017Z",
     "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1"
   },
   "hf-comfy-org-qwen-image-2.1": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "2108d148",
+    "sourceVersion": "87f8fe91",
     "license": "Apache-2.0",
-    "contentHash": "19a2ba26c930b285bde21e8abe05ac3bf1a72e446e7c5e836bbbabe5ac202265",
-    "lastHarvestedAt": "2026-12-11T05:19:40.683Z",
+    "contentHash": "4d4dc2916e1ec5e661d778cec325e5bee814d8265568ef6b84a91964f704b927",
+    "lastHarvestedAt": "2026-12-11T11:09:23.618Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T10:58:30.071Z",
+  "last_updated": "2026-12-11T11:09:31.013Z",
   "total_records": 3831,
   "domains": {
     "A": {
@@ -9574,8 +9574,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "26b6b4032fc4505e918f4c4e26b389b3b82afac93c0b8ea33df699f30235d1c7",
-      "created_at": "2026-12-11T05:19:41.453Z"
+      "content_hash": "60562769c38b2fab1d29531d4103c02761da2635be13255e44308a2c1dbb52e2",
+      "created_at": "2026-12-11T11:09:24.230Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9592,8 +9592,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "1ee2977d79facd8cda63c5bbca1736642c5df64685162a83297419956fec8532",
-      "created_at": "2026-12-11T05:19:51.933Z"
+      "content_hash": "063eb218a0b237bf75758a8066f0cb1c38cf6a7aeb34997e976c33573fdd3a13",
+      "created_at": "2026-12-11T11:09:29.695Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -9646,8 +9646,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "79fb6964630c06cefa9dba70180f041933d4d31017c180f1f45eee84d67d2a5a",
-      "created_at": "2026-12-11T10:36:03.962Z"
+      "content_hash": "f4087cf727b8bdfa224eb7df5be1bd4a0c86b3a654ab356ae433ecdc1fcbf44f",
+      "created_at": "2026-12-11T11:09:31.013Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -19674,8 +19674,8 @@
       "title": "Research & Knowledge Intelligence: Phocinae/Phocinae-Largha-150M-v1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-phocinae-phocinae-largha-150m-v1-research-knowledge-intelligence-phocinae-pho.md",
       "repository": "Phocinae/Phocinae-Largha-150M-v1",
-      "content_hash": "3ab2caae9678a940abbdd6ffc344811474d5c185d508cd3a0725686efd8afe5a",
-      "created_at": "2026-12-06T05:15:20.241Z"
+      "content_hash": "4234aae6bba6bd1075d327a2a6c3068b02870187b271c6e2b1e37edd439ffbfc",
+      "created_at": "2026-12-11T11:09:10.327Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-core-invariants",
@@ -19761,8 +19761,8 @@
       "title": "Research & Knowledge Intelligence: hf-phocinae-phocinae-largha-150m-v1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-phocinae-phocinae-largha-150m-v1-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-phocinae-phocinae-largha-150m-v1-learnings",
-      "content_hash": "1065aa57c32be346b798d3521b2448fdf6ca331dd13b57bfd0610109b5405d0c",
-      "created_at": "2026-12-06T05:15:33.367Z"
+      "content_hash": "6a1a4f0f983f3f983c9d2a190eeb5aa88ceba38ca4ad6254c5cbefbd06471595",
+      "created_at": "2026-12-11T11:09:27.828Z"
     },
     "domain_intelligence-content-information-intelligence-kotest-kotest-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kotest-kotest-learnings-core-invariants",

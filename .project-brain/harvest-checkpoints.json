@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T10:58:14.512Z",
+  "last_updated": "2026-12-11T11:09:23.628Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1835,14 +1835,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-      "content_hash": "0a0efdaf7c96c7a50a403c648ee365aab295c928274c5bd5a6fd5bb5f975714c",
-      "verified_at": "2026-12-06T05:15:19.866Z",
+      "content_hash": "72d2868215f665a2931e74c5cd3f0df3084290f953baa033dcd1fc1feca46a14",
+      "verified_at": "2026-12-11T11:09:10.026Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T05:15:19.866Z"
+      "last_updated": "2026-12-11T11:09:10.026Z"
     },
     "microsoft/FrogNano-4B-2609": {
       "repository": "microsoft/FrogNano-4B-2609",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "19a2ba26c930b285bde21e8abe05ac3bf1a72e446e7c5e836bbbabe5ac202265",
-      "verified_at": "2026-12-11T05:19:40.693Z",
+      "content_hash": "4d4dc2916e1ec5e661d778cec325e5bee814d8265568ef6b84a91964f704b927",
+      "verified_at": "2026-12-11T11:09:23.627Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T05:19:40.693Z"
+      "last_updated": "2026-12-11T11:09:23.627Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",

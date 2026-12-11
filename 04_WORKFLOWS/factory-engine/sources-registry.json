@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T10:58:25.863Z",
-    "lastVerified": "2026-12-11T10:58:25.863Z",
+    "lastChecked": "2026-12-11T11:09:27.245Z",
+    "lastVerified": "2026-12-11T11:09:27.245Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -335,8 +335,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T10:26:25.571Z",
-    "lastVerified": "2026-12-11T10:26:25.571Z",
+    "lastChecked": "2026-12-11T11:09:20.897Z",
+    "lastVerified": "2026-12-11T11:09:20.897Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1996,14 +1996,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-11T05:19:39.053Z",
-    "lastVerified": "2026-12-11T05:19:39.053Z",
+    "lastChecked": "2026-12-11T11:09:22.078Z",
+    "lastVerified": "2026-12-11T11:09:22.078Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "19a2ba26c930b285bde21e8abe05ac3bf1a72e446e7c5e836bbbabe5ac202265",
+    "contentHash": "4d4dc2916e1ec5e661d778cec325e5bee814d8265568ef6b84a91964f704b927",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3222,9 +3222,9 @@
   "sorintlab-stolon": {
     "name": "stolon",
     "officialUrl": "https://github.com/sorintlab/stolon",
-    "lastChecked": "2026-12-10T01:24:04.991Z",
+    "lastChecked": "2026-12-11T11:09:13.414Z",
     "revisionIdentifier": "bcea7a75",
-    "lastVerified": "2026-12-10T01:24:04.991Z"
+    "lastVerified": "2026-12-11T11:09:13.414Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -4157,8 +4157,8 @@
     "officialUrl": "https://github.com/svenstaro/miniserve",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T17:07:48.126Z",
-    "lastVerified": "2026-12-09T17:07:48.126Z",
+    "lastChecked": "2026-12-11T11:09:05.839Z",
+    "lastVerified": "2026-12-11T11:09:05.839Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-svenstaro-miniserve",
@@ -4907,9 +4907,9 @@
   "cozodb-cozo": {
     "name": "cozo",
     "officialUrl": "https://github.com/cozodb/cozo",
-    "lastChecked": "2026-12-09T23:36:22.210Z",
+    "lastChecked": "2026-12-11T11:09:18.404Z",
     "revisionIdentifier": "481af058",
-    "lastVerified": "2026-12-09T23:36:22.210Z"
+    "lastVerified": "2026-12-11T11:09:18.404Z"
   },
   "transact-rs-sqlx": {
     "name": "sqlx",
@@ -8265,12 +8265,12 @@
     "officialUrl": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-06T05:15:18.830Z",
-    "lastVerified": "2026-12-06T05:15:18.830Z",
+    "lastChecked": "2026-12-11T11:09:08.715Z",
+    "lastVerified": "2026-12-11T11:09:08.715Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-    "contentHash": "0a0efdaf7c96c7a50a403c648ee365aab295c928274c5bd5a6fd5bb5f975714c",
+    "contentHash": "72d2868215f665a2931e74c5cd3f0df3084290f953baa033dcd1fc1feca46a14",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -10204,9 +10204,9 @@
   "touchlab-skie": {
     "name": "SKIE",
     "officialUrl": "https://github.com/touchlab/SKIE",
-    "lastChecked": "2026-12-08T04:48:53.556Z",
+    "lastChecked": "2026-12-11T11:09:11.207Z",
     "revisionIdentifier": "25bb2b91",
-    "lastVerified": "2026-12-08T04:48:53.556Z"
+    "lastVerified": "2026-12-11T11:09:11.207Z"
   },
   "pas7-studio-nextjs-sitemap-hreflang": {
     "name": "nextjs-sitemap-hreflang",
