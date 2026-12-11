@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T14:10:18.151Z",
+  "updated_at": "2026-12-11T14:25:01.356Z",
   "stats": {
-    "total_discovered": 17018,
-    "approved_pending_harvest": 16173,
+    "total_discovered": 17021,
+    "approved_pending_harvest": 16176,
     "harvested_count": 0,
     "rejected_count": 845,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16146,
+      "COMMUNITY_AND_EXPERT": 16149,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 8,
@@ -368511,6 +368511,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
         "fileName": "topoteretes-cognee-learnings.md"
+      }
+    },
+    "SRC-0AD6BCD19EF6": {
+      "id": "SRC-0AD6BCD19EF6",
+      "url": "https://github.com/tree-sitter/tree-sitter-bash/blob/v0.25.1/queries/highlights.scm",
+      "title": "https://github.com/tree-sitter/tree-sitter-bash/blob/v0.25.1/queries/highlights.scm",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T14:25:00.958Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
+        "fileName": "max-sixty-worktrunk-learnings.md"
+      }
+    },
+    "SRC-F8A5BDE8F295": {
+      "id": "SRC-F8A5BDE8F295",
+      "url": "https://github.com/max-sixty/worktrunk/actions/runs/48481536218",
+      "title": "https://github.com/max-sixty/worktrunk/actions/runs/48481536218",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T14:25:01.157Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
+        "fileName": "max-sixty-worktrunk-learnings.md"
+      }
+    },
+    "SRC-3F1E4C9A59D8": {
+      "id": "SRC-3F1E4C9A59D8",
+      "url": "https://github.com/max-sixty/worktrunk/actions/runs/48465312769",
+      "title": "https://github.com/max-sixty/worktrunk/actions/runs/48465312769",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T14:25:01.356Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
+        "fileName": "max-sixty-worktrunk-learnings.md"
       }
     }
   }

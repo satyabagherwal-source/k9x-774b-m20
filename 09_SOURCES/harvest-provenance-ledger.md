@@ -18108,3 +18108,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-black-forest-labs-flux-1-dev` | `https://huggingface.co/black-forest-labs/FLUX.1-dev` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-11T14:09:55.895Z |
 | `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `45d75446` | Multi-dimensional audit evidence | 2026-12-11T14:10:02.590Z |
 | `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `21d8e0fc` | Multi-dimensional audit evidence | 2026-12-11T14:10:11.147Z |
+| `learn-huggingface-deepseek-ai-deepseek-r1` | `https://huggingface.co/deepseek-ai/DeepSeek-R1` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-11T14:24:03.991Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `412acbff` | Multi-dimensional audit evidence | 2026-12-11T14:24:07.013Z |
+| `learn-github-react-hook-form-react-hook-form` | `https://github.com/react-hook-form/react-hook-form` | `cb9704d0` | Multi-dimensional audit evidence | 2026-12-11T14:24:11.777Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `9b19ae20` | Multi-dimensional audit evidence | 2026-12-11T14:24:14.418Z |
+| `learn-dom-f-da7d63db` | `project://max-sixty-worktrunk` | `412acbff` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md` | 2026-12-11T14:25:00.378Z |
+| `learn-dom-h-fbdbf94a` | `project://react-hook-form-react-hook-form` | `cb9704d0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-11T14:25:58.019Z |

@@ -18075,3 +18075,9 @@
 | `CYCLE-20261211-BU0H` | `2026-12-11T14:09:55.889Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md` | Yes (`6674984e...`) |
 | `CYCLE-20261211-BZ6H` | `2026-12-11T14:10:02.585Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13500` | Yes (`7182252d...`) |
 | `CYCLE-20261211-C5S5` | `2026-12-11T14:10:11.141Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13501` | Yes (`fdfe372c...`) |
+| `CYCLE-20261211-U0EP` | `2026-12-11T14:24:03.985Z` | `deepseek-ai/DeepSeek-R1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md` | Yes (`770b7daa...`) |
+| `CYCLE-20261211-U2QN` | `2026-12-11T14:24:07.007Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13502` | Yes (`00714eba...`) |
+| `CYCLE-20261211-U6EY` | `2026-12-11T14:24:11.770Z` | `react-hook-form/react-hook-form` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13503` | Yes (`8ad3f438...`) |
+| `CYCLE-20261211-U8GC` | `2026-12-11T14:24:14.412Z` | `gardener/gardener` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/gardener-gardener-learnings.md` | Yes (`60103ed9...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T14:25:00.378Z` | `max-sixty-worktrunk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-DA7D63DB` [Domain F] | Yes (`13923eb2...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T14:25:58.019Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-FBDBF94A` [Domain H] | Yes (`2d1e8908...`) |

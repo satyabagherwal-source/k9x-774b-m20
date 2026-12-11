@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T14:10:19.096Z",
+  "last_updated": "2026-12-11T14:25:59.711Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34050,
+  "total_items": 34055,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -115094,10 +115094,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-technical-construction-intelligence-react-hook-f.md",
       "title": "Technical Construction Intelligence: react-hook-form/react-hook-form Core Invariants",
       "repository": "react-hook-form/react-hook-form",
-      "source_version": "76ab8d78",
-      "content_hash": "f7e6cdf4a56ccc7ff24bf10e2d476cb8909f885736524fc05a58b7f16bce60bd",
+      "source_version": "cb9704d0",
+      "content_hash": "04cbc1b6632409c15779c0c4fda64169ebe8c0a6bb875be7ebecedee53032c54",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T11:33:47.561Z"
+      "persisted_at": "2026-12-11T14:24:12.664Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-hook-form-react-hook-for": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-hook-form-react-hook-for",
@@ -115107,9 +115107,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-hook-form-react-hook-form-learnings",
       "repository": "react-hook-form-react-hook-form-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ba1f57e79194030e150dcd0f6eb49a1c7d4023beac49fc25e073fd58ec663a7",
+      "content_hash": "cee38d4c1c51f62f4fbbff95ac867da3e8c1e6e136d212b216b24e9bc52f2251",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T11:34:28.755Z"
+      "persisted_at": "2026-12-11T14:25:59.711Z"
     },
     "RULE-2": {
       "learning_id": "RULE-2",
@@ -222410,8 +222410,8 @@
       "slug": "gardener-gardener",
       "platform": "github",
       "source_url": "https://github.com/gardener/gardener",
-      "source_version": "70b70537",
-      "content_hash": "8b73308656e881a2f8c2a61f4c22bfa6c1d86b8df3e68394c52f6baf98c8533f",
+      "source_version": "9b19ae20",
+      "content_hash": "60103ed917e610b8bdccab8319da8e19e73558dc481d7590e283f54122c7da1d",
       "dossier_path": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "promoted_rules": [
@@ -222551,7 +222551,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T04:54:11.637Z",
+      "verified_at": "2026-12-11T14:24:13.987Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222593,10 +222593,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "repository": "gardener/gardener",
-      "source_version": "2ba90165",
-      "content_hash": "c18583d5d9f4db15daa195589cedad1ab0d912c6c7590cc0c9640aedbaf9857b",
+      "source_version": "9b19ae20",
+      "content_hash": "6d8cd99424dd252a0fd3a1fa31954c6969a3c4eec8f675081d7badd53b5f9f09",
       "domain_letter": "L",
-      "persisted_at": "2026-12-08T21:03:37.568Z"
+      "persisted_at": "2026-12-11T14:24:14.919Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener",
@@ -247933,8 +247933,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "ec8b02e7",
-      "content_hash": "5572f5c527caa2142dc6053098aaa88acefe06a659967ff909d9c20ac6198052",
+      "source_version": "412acbff",
+      "content_hash": "00714eba7333975ff2e976d0365455475942a977bf7ecdcf95138dcc09fd2bf5",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -248047,6 +248047,11 @@
           "number": 13370,
           "title": "keep WORKTRUNK_VERBOSE out of detached hook processes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13502,
+          "title": "highlight shell variables in bash gutters",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248054,7 +248059,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T02:11:52.148Z",
+      "verified_at": "2026-12-11T14:24:06.548Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248096,10 +248101,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "ec8b02e7",
-      "content_hash": "6218b9978518828146c4bee0552e474bcd396a6e0fea9b4979ac15fa8b3359ff",
+      "source_version": "412acbff",
+      "content_hash": "638042455232d36cc022bee9b9dc1da4c02c5369df06abc4ba307c5eca0465ea",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T02:11:53.115Z"
+      "persisted_at": "2026-12-11T14:24:08.156Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk",
@@ -248108,10 +248113,10 @@
       "relative_path": "08_VERIFICATION/max-sixty-worktrunk-verification-protocol-empirical-defect-shield-for-max-sixty-.md",
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty/worktrunk",
       "repository": "max-sixty/worktrunk",
-      "source_version": "ec8b02e7",
-      "content_hash": "d641224ea572ca6778e12c9fa1e9176a12e6abdb5b6bf64f07e62e1c42dbb721",
+      "source_version": "412acbff",
+      "content_hash": "ed6699aae8ce5e81caad482f32bb53d874eec70ad254dd823c05a9d9f7313451",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T02:11:53.376Z"
+      "persisted_at": "2026-12-11T14:24:08.574Z"
     },
     "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars": {
       "item_id": "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars",
@@ -248133,9 +248138,9 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac766348568e70b52698ed048d23b20eea7308646a4bf7f295f89a5e3c09f756",
+      "content_hash": "27a2b65310abd7949521b08a6cdf3d6017e8900dfbecc6b24eae2c26d6d6aa27",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T02:12:10.489Z"
+      "persisted_at": "2026-12-11T14:25:02.446Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings",
@@ -248145,9 +248150,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty-worktrunk-learnings",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "a29247a0c992792aefa6957900b5261f3b972124b773daebf1eae7fc75f71496",
+      "content_hash": "86766db2c18ff7da1c7583e66beb4b4e46840bc97452a32775bc0ffd3ff5f5a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T02:12:10.754Z"
+      "persisted_at": "2026-12-11T14:25:02.861Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv",
@@ -286812,8 +286817,8 @@
       "slug": "react-hook-form-react-hook-form",
       "platform": "github",
       "source_url": "https://github.com/react-hook-form/react-hook-form",
-      "source_version": "76ab8d78",
-      "content_hash": "070f4dccaffceac0eac3df2d2df47c84754690ac3ec43189d06077e9fe8acc18",
+      "source_version": "cb9704d0",
+      "content_hash": "8ad3f4387a1bec36d0bb9babc39c123e6624cb8c4160b3f290996cf79d5fd5f4",
       "dossier_path": "07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
       "promoted_rules": [
@@ -286871,6 +286876,11 @@
           "number": 13140,
           "title": "🐞 fix(validate): keep isValid checks from discarding a form-level validate resu",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13503,
+          "title": "🐞 fix(setValues): clone the values passed in instead of keeping them by referen",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -286878,7 +286888,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T11:33:46.666Z",
+      "verified_at": "2026-12-11T14:24:11.330Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287127,9 +287137,9 @@
       "title": "Technical Construction Intelligence: react-hook-form-react-hook-form-learnings Core Invariants",
       "repository": "react-hook-form-react-hook-form-learnings",
       "source_version": "HEAD",
-      "content_hash": "647eccbc7c1cf40f482c28049cb196795d4f92c75f79d13d20b84234bcebd75a",
+      "content_hash": "677d68eebf37efea9e30f2403a655615da7a5ef9a8e1eaed1aae92cc7f9fdc60",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T11:34:28.448Z"
+      "persisted_at": "2026-12-11T14:25:59.290Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-react-hook-form-react-hook-form-lea": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-react-hook-form-react-hook-form-lea",
@@ -297022,7 +297032,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
       "source_version": "hf-deepseek-ai-deepseek-r1",
-      "content_hash": "32bc7bb78ed9c7c84fcf654d7c9ae72843582ab0044d5bdb7fa45cef3214f91e",
+      "content_hash": "770b7daa4ab6eaadc7f2124845419babc6997c6e31eb6707a7b38c01695b6593",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md",
       "promoted_rules": [],
@@ -297031,7 +297041,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T22:52:56.111Z",
+      "verified_at": "2026-12-11T14:24:03.560Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297048,9 +297058,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-R1 Core Invariants",
       "repository": "deepseek-ai/DeepSeek-R1",
       "source_version": "hf-deepseek-ai-deepseek-r1",
-      "content_hash": "051a7197fc79db55996d77038437a543a3e7268dd53d02c9314aecc6bb4d868e",
+      "content_hash": "b25590c2318996e4e052651c8f31b2e44292f71faa045e5ac33b032afbbe9c41",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T22:52:56.824Z"
+      "persisted_at": "2026-12-11T14:24:04.459Z"
     },
     "rule-9077": {
       "learning_id": "rule-9077",
@@ -297210,9 +297220,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-r1-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-r1-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6f57d20ba9624b186d03f70ceef3ba412a9b2619838cd2a183638194f4966c3",
+      "content_hash": "8ee8c9a40ac48d60c3fb4023be57450062b5d618aebd2442b62997413075a7cf",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T22:53:08.645Z"
+      "persisted_at": "2026-12-11T14:25:03.878Z"
     },
     "rule-9078": {
       "learning_id": "rule-9078",
@@ -475001,6 +475011,70 @@
       "content_hash": "0832e5ec8107e8af82cc8be75e82b3c9fd04a3df1703796cb92f128bba8eca25",
       "domain_letter": "D",
       "persisted_at": "2026-12-11T14:10:18.536Z"
+    },
+    "rule-13502": {
+      "learning_id": "rule-13502",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13502,
+      "title": "highlight shell variables in bash gutters",
+      "source_url": "https://github.com/max-sixty/worktrunk",
+      "source_version": "412acbff",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T14:24:06.548Z"
+    },
+    "candidate_directive-highlight-shell-variables-in-bash-gutters": {
+      "item_id": "candidate_directive-highlight-shell-variables-in-bash-gutters",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U390-highlight-shell-variables-in-bash-gutters.md",
+      "title": "highlight shell variables in bash gutters",
+      "repository": "max-sixty/worktrunk",
+      "source_version": "412acbff",
+      "content_hash": "5bdf5c2c143369765566364aa56704e4396c325481d3d8fba46afdcd839f655c",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T14:24:07.680Z"
+    },
+    "rule-13503": {
+      "learning_id": "rule-13503",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13503,
+      "title": "🐞 fix(setValues): clone the values passed in instead of keeping them by referen",
+      "source_url": "https://github.com/react-hook-form/react-hook-form",
+      "source_version": "cb9704d0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T14:24:11.330Z"
+    },
+    "candidate_directive-fix-setvalues-clone-the-values-passed-in-instead-of-keeping-them-by-referen": {
+      "item_id": "candidate_directive-fix-setvalues-clone-the-values-passed-in-instead-of-keeping-them-by-referen",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WH1B-fix-setvalues-clone-the-values-passed-in-instead-of-keeping-them-by-referen.md",
+      "title": "🐞 fix(setValues): clone the values passed in instead of keeping them by referen",
+      "repository": "react-hook-form-react-hook-form-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b5cbd321ae6baebc058c36331d7ff8f28f19e515c1dda46e13f8bfa8abfa79d1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T14:25:58.847Z"
+    },
+    "candidate_directive-styling-highlight-shell-variables-in-bash-gutters": {
+      "item_id": "candidate_directive-styling-highlight-shell-variables-in-bash-gutters",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V96H-styling-highlight-shell-variables-in-bash-gutters.md",
+      "title": "styling): highlight shell variables in bash gutters",
+      "repository": "max-sixty-worktrunk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9c2259191e6725dfeb376d7bc24f0a38bbafda2c8f2a5ba88b776b4428b536a4",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T14:25:02.028Z"
     }
   },
   "ai-builder-brain": {

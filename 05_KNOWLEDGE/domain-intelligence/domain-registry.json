@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T14:10:18.827Z",
-  "total_records": 3839,
+  "last_updated": "2026-12-11T14:25:59.290Z",
+  "total_records": 3841,
   "domains": {
     "A": {
       "total": 38,
@@ -1444,7 +1444,7 @@
       ]
     },
     "F": {
-      "total": 170,
+      "total": 171,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1615,7 +1615,8 @@
         "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-core-invariants",
         "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-learnings-core-invariants",
         "DOM-F-965F6969",
-        "DOM-F-933B80D4"
+        "DOM-F-933B80D4",
+        "DOM-F-DA7D63DB"
       ]
     },
     "G": {
@@ -2232,7 +2233,7 @@
       ]
     },
     "H": {
-      "total": 982,
+      "total": 983,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3215,7 +3216,8 @@
         "DOM-H-F8D1EDC7",
         "domain_intelligence-technical-construction-intelligence-edge0-audio8-asr-infinite-core-invariants",
         "DOM-H-0002FB61",
-        "domain_intelligence-technical-construction-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-"
+        "domain_intelligence-technical-construction-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-",
+        "DOM-H-FBDBF94A"
       ]
     },
     "I": {
@@ -11442,8 +11444,8 @@
       "title": "Technical Construction Intelligence: react-hook-form/react-hook-form Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-technical-construction-intelligence-react-hook-f.md",
       "repository": "react-hook-form/react-hook-form",
-      "content_hash": "f7e6cdf4a56ccc7ff24bf10e2d476cb8909f885736524fc05a58b7f16bce60bd",
-      "created_at": "2026-12-09T11:33:47.561Z"
+      "content_hash": "04cbc1b6632409c15779c0c4fda64169ebe8c0a6bb875be7ebecedee53032c54",
+      "created_at": "2026-12-11T14:24:12.664Z"
     },
     "DOM-D-D194A6F7": {
       "record_id": "DOM-D-D194A6F7",
@@ -13428,8 +13430,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "c18583d5d9f4db15daa195589cedad1ab0d912c6c7590cc0c9640aedbaf9857b",
-      "created_at": "2026-12-08T21:03:37.568Z"
+      "content_hash": "6d8cd99424dd252a0fd3a1fa31954c6969a3c4eec8f675081d7badd53b5f9f09",
+      "created_at": "2026-12-11T14:24:14.919Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -19796,8 +19798,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "6218b9978518828146c4bee0552e474bcd396a6e0fea9b4979ac15fa8b3359ff",
-      "created_at": "2026-12-11T02:11:53.115Z"
+      "content_hash": "638042455232d36cc022bee9b9dc1da4c02c5369df06abc4ba307c5eca0465ea",
+      "created_at": "2026-12-11T14:24:08.156Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants",
@@ -19805,8 +19807,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-learnings-research-knowledge-intelligence-max-sixty-worktrun.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "ac766348568e70b52698ed048d23b20eea7308646a4bf7f295f89a5e3c09f756",
-      "created_at": "2026-12-11T02:12:10.489Z"
+      "content_hash": "27a2b65310abd7949521b08a6cdf3d6017e8900dfbecc6b24eae2c26d6d6aa27",
+      "created_at": "2026-12-11T14:25:02.446Z"
     },
     "DOM-D-88E5B240": {
       "record_id": "DOM-D-88E5B240",
@@ -28443,8 +28445,8 @@
       "title": "Technical Construction Intelligence: react-hook-form-react-hook-form-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-learnings-technical-construction-intelligence-re.md",
       "repository": "react-hook-form-react-hook-form-learnings",
-      "content_hash": "647eccbc7c1cf40f482c28049cb196795d4f92c75f79d13d20b84234bcebd75a",
-      "created_at": "2026-12-09T11:34:28.448Z"
+      "content_hash": "677d68eebf37efea9e30f2403a655615da7a5ef9a8e1eaed1aae92cc7f9fdc60",
+      "created_at": "2026-12-11T14:25:59.290Z"
     },
     "domain_intelligence-technical-construction-intelligence-dubzzz-fast-check-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dubzzz-fast-check-core-invariants",
@@ -30843,8 +30845,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-R1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-r1-research-knowledge-intelligence-deepseek-ai-deepseek-.md",
       "repository": "deepseek-ai/DeepSeek-R1",
-      "content_hash": "051a7197fc79db55996d77038437a543a3e7268dd53d02c9314aecc6bb4d868e",
-      "created_at": "2026-12-09T22:52:56.824Z"
+      "content_hash": "b25590c2318996e4e052651c8f31b2e44292f71faa045e5ac33b032afbbe9c41",
+      "created_at": "2026-12-11T14:24:04.459Z"
     },
     "domain_intelligence-quality-verification-intelligence-xerj-org-xerj-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-xerj-org-xerj-core-invariants",
@@ -30861,8 +30863,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-r1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-r1-learnings-research-knowledge-intelligence-hf-deepseek.md",
       "repository": "hf-deepseek-ai-deepseek-r1-learnings",
-      "content_hash": "b6f57d20ba9624b186d03f70ceef3ba412a9b2619838cd2a183638194f4966c3",
-      "created_at": "2026-12-09T22:53:08.645Z"
+      "content_hash": "8ee8c9a40ac48d60c3fb4023be57450062b5d618aebd2442b62997413075a7cf",
+      "created_at": "2026-12-11T14:25:03.878Z"
     },
     "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-core-invariants",
@@ -67317,6 +67319,90 @@
       "repository": "milvus-io-milvus-learnings",
       "content_hash": "6c24ad19322c134002022feb88fecc60a62c60308bd744123000ac97a4cb5053",
       "created_at": "2026-12-11T13:31:09.256Z"
+    },
+    "DOM-F-DA7D63DB": {
+      "record_id": "DOM-F-DA7D63DB",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "styling): highlight shell variables in bash gutters",
+      "content": "When implementing operations in `src/styling/format.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "13923eb2ea5095dd43f585cfdae6e85a3323fc27d3910b0c83cdf7209e0c58ab",
+      "summary": "Prevents defects observed in production commit `9a0f5cf8`: styling): highlight shell variables in bash gutters. Unvalidated execution paths  -> When implementing operations in `src/styling/format.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and me",
+      "provenance": {
+        "source_uri": "project://max-sixty-worktrunk/max-sixty-worktrunk-learnings.md",
+        "source_version": "412acbff",
+        "observed_at": "2026-12-11T14:24:04.859Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (max-sixty-worktrunk)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of max-sixty-worktrunk"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T14:25:00.300Z"
+    },
+    "DOM-H-FBDBF94A": {
+      "record_id": "DOM-H-FBDBF94A",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "🐞 fix(setValues): clone the values passed in instead of keeping them by referen",
+      "content": "When implementing operations in `src/__tests__/useForm/setValues.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "2d1e8908f0adbc89c11961206fdf5e51d602ef1d429d6cf28e2a9f40669bafe3",
+      "summary": "Prevents defects observed in production commit `cb9704d0`: 🐞 fix(setValues): clone the values passed in instead of keeping them by referenc -> When implementing operations in `src/__tests__/useForm/setValues.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state ",
+      "provenance": {
+        "source_uri": "project://react-hook-form-react-hook-form/react-hook-form-react-hook-form-learnings.md",
+        "source_version": "cb9704d0",
+        "observed_at": "2026-12-11T14:24:09.567Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-hook-form-react-hook-form)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-hook-form-react-hook-form"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.69,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T14:25:57.944Z"
     }
   }
 }

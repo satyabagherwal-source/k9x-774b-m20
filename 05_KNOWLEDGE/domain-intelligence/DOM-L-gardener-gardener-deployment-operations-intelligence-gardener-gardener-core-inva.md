@@ -4,24 +4,24 @@
 {
   "source_repository": "gardener/gardener",
   "source_url": "https://github.com/gardener/gardener",
-  "source_version": "2ba90165",
+  "source_version": "9b19ae20",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T21:03:37.273Z",
+  "timestamp": "2026-12-11T14:24:14.918Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gardener-gardener",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `2ba90165`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T21:03:37.273Z`  
+> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `9b19ae20`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T14:24:14.918Z`  
 > **Learning ID**: `learn-github-gardener-gardener`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain L (Deployment & Operations Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gardener/gardener:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T21:03:35.473Z  
+> **Harvest Timestamp**: 2026-12-11T14:24:13.385Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Homogeneous Kubernetes clusters at scale on any infrastructure using hosted control planes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 3494 stars
+- **Stars / Engagement**: 3495 stars
 
 ---
 
@@ -740,14 +740,14 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16528** (2026-12-08): **Use `namespace` var in istio-ingressgateway Dashboard**
-  *Symptoms*: <!-- Please ensure that you do not include company internal information. -->  **How to categorize this PR?** <!-- Please select area, kind, and priority for this pull request. This helps the community categorizing it. Replace below TODOs or exchange the existing identifiers with those that fit best in your opinion. If multiple identifiers make sense you can also state the commands multiple times, e.g.   /area control-plane   /area auto-scaling   ...  If the PR affects cryptography or security mechanisms (encryption, keys, ciphers, hashes, signatures, etc.), mark it as crypto relevant. /label crypto  "/area" identifiers:     audit-logging|auto-scaling|backup|compliance|control-plane-migration|control-plane|cost|delivery|dev-productivity|disaster-recovery|documentation|high-availability|logging|metering|monitoring|networking|open-source|ops-productivity|os|performance|quality|robustness|scalability|security|storage|testing|usability|user-management "/kind" identifiers:     api-change|bug|cleanup|discussion|enhancement|epic|flake|impediment|poc|post-mortem|question|regression|task|technical-debt|test --> /area monitoring /kind enhancement  **What this PR does / why we need it**: The dashboard "Istio ingress-gateway" has a dropdown for `namespace`, but this wasn't used for most of the panels. This PR introduces the additional selector for the plutono and perses dashboard where it was missing.   **Which issue(s) this PR fixes**: Fixes #  **Special notes for your reviewer**:  **Rel
+- **Issue #16556** (2026-12-11): **Exit gracefully when updating Skaffold dependencies**
+  *Symptoms*: <!-- Please ensure that you do not include company internal information. -->  **How to categorize this PR?** <!-- Please select area, kind, and priority for this pull request. This helps the community categorizing it. Replace below TODOs or exchange the existing identifiers with those that fit best in your opinion. If multiple identifiers make sense you can also state the commands multiple times, e.g.   /area control-plane   /area auto-scaling   ...  If the PR affects cryptography or security mechanisms (encryption, keys, ciphers, hashes, signatures, etc.), mark it as crypto relevant. /label crypto  "/area" identifiers:     audit-logging|auto-scaling|backup|compliance|control-plane-migration|control-plane|cost|delivery|dev-productivity|disaster-recovery|documentation|high-availability|logging|metering|monitoring|networking|open-source|ops-productivity|os|performance|quality|robustness|scalability|security|storage|testing|usability|user-management "/kind" identifiers:     api-change|bug|cleanup|discussion|enhancement|epic|flake|impediment|poc|post-mortem|question|regression|task|technical-debt|test --> /area dev-productivity /kind bug  **What this PR does / why we need it**: Exit gracefully when updating Skaffold dependencies via `hack/update-skaffold-deps.sh`.  **Which issue(s) this PR fixes**: Fixes #  **Special notes for your reviewer**: I'm not sure why we returned `exit 1` in the first place (/cc @timebertt), but it seems generally odd that we'r
 
-- **Issue #16524** (2026-12-08): **Update dependency-watchdog to v1.9.0**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [gardener/dependency-watchdog](https://redirect.github.com/gardener/dependency-watchdog) |  | minor | `v1.8.1` → `v1.9.0` | ![age](https://developer.mend.io/api/mc/badges/age/github-releases/gardener%2fdependency-watchdog/v1.9.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/github-releases/gardener%2fdependency-watchdog/v1.8.1/v1.9.0?slim=true) | | [github.com/gardener/dependency-watchdog](https://redirect.github.com/gardener/dependency-watchdog) | require | minor | `v1.8.1` → `v1.9.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fgardener%2fdependency-watchdog/v1.9.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fgardener%2fdependency-watchdog/v1.8.1/v1.9.0?slim=true) |  ---  ### Release Notes  <details> <summary>gardener/dependency-watchdog</summary>  ### [`v1.9.0`](https://redirect.github.com/gardener/dependency-watchdog/releases/tag/v1.9.0)  [Compare Source](https://redirect.github.com/gardener/dependency-watchdog/compare/v1.8.1...v1.9.0)  ### \[github.com/gardener/dependency-watchdog:v1.9.0]  #### ⚠️ Breaking Changes  - `[OPERATOR]` dependency-watchdog now defaults the KCM's `--node-monitor-grace-period` to the new default of `50s` instead of `40s` a
+- **Issue #16554** (2026-12-11): **Update europe-docker.pkg.dev/gardener-project/releases/3rd/registry Docker tag to v3.1.4**
+  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | [europe-docker.pkg.dev/gardener-project/releases/3rd/registry](https://hub.docker.com/_/registry) ([source](https://redirect.github.com/distribution/distribution-library-image)) | patch | `3.1.3` → `3.1.4` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4yNS4wIiwibGFiZWxzIjpbImtpbmQvZW5oYW5jZW1lbnQiXSwidGFyZ2V0QnJhbmNoIjoibWFzdGVyIiwidXBkYXRlZEluVmVyIjoiNDUuMjUuMCJ9--> 
   **Post-Mortem & Fix Analysis**:
-  > /lgtm /approve /retest
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16524#issuecomment-7506695115" title="Approved">shafeeqes</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)~~ [shafeeqes]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
+  > /label skip-review
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [tobschli](https://github.com/tobschli) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["tobschli"]} -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -764,173 +764,31 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ba90165` (2026-12-08)
-**Commit Message**: Fix dropped values in gardenlet self-upgrade `Gardenlet` (#16470)
+### Incident Patch 1: `040566c5` (2026-12-11)
+**Commit Message**: Exit gracefully when updating Skaffold dependencies (#16556)
 
-* [gardenlet] Propagate `image` to self-upgrade `Gardenlet` resource
+Signed-off-by: Tim Usner <[REDACTED_EMAIL]>
 
-The self-upgrade `ConfigMap` template never rendered `.Values.image` into
-`.spec.deployment.image`, so a manually installed gardenlet with a pinned
-`image` silently reverted to the chart default (tag `latest`) on the next
-self-upgrade. We now persist `.Values.image`, but only when it differs from
-the chart default: the default uses tag `latest`, and persisting it would
-pin self-upgrades to `latest` instead of tracking the version implied by
-`.spec.deployment.helm.ociRepository`.
-
-Assisted-by: Claude <[REDACTED_EMAIL]>
-
-Signed-off-by: rfranzke <[REDACTED_EMAIL]>
-
-* Accept both `componentImageVectorOverwrites` keys in self-upgrade `ConfigMap`
-
-The template only read the singular `.Values.componentImageVectorOverwrite`, so the plural `.Values.componentImageVectorOverwrites` used everywhere else in the chart was dropped from the self-upgrade `Gardenlet`. We now accept both keys for backwards compatibility, preferring the plural one. The rendered field name stays singular (`componentImageVectorOverwrite`) since that is the `Gardenlet` API field.
-
-Assis
-
-**File**: `charts/gardener/gardenlet/templates/configmap-selfupgrade-config.yaml` (modified, +18/-2)
+**File**: `hack/check-skaffold-deps-for-binary.sh` (modified, +0/-2)
 ```diff
-@@ -27,14 +27,30 @@ data:
-         imageVectorOverwrite: |
-           {{- .Values.imageVectorOverwrite | nindent 10 }}
-         {{- end }}
--        {{- if .Values.componentImageVectorOverwrite }}
-+        {{- $componentImageVectorOverwrites := or .Values.componentImageVectorOverwrites .Values.componentImageVectorOverwrite }}
-+        {{- if $componentImageVectorOverwrites }}
-         componentImageVectorOverwrite: |
--          {{- .Values.componentImageVectorOverwrite | nindent 10 }}
-+          {{- $componentImageVectorOverwrites | nindent 10 }}
-         {{- end }}
-         {{- if .Values.chartsImageVectorOverwrite }}
-         chartsImageVectorOverwrite: |
-           {{- .Values.chartsImageVectorOverwrite | nindent 10 }}
-         {{- end }}
-+        {{- /* The default image uses the `latest` tag. Persisting it would pin self-upgrades to `latest` instead of tracking the version from `.spec.deployment.helm.ociRepository`, so we only persist the customized image fields. `ref` is mutually exclusive with `repository`/`tag` in the `Gardenlet` API. */}}
-+        {{- $image := dict }}
-+        {{- if .Values.image.ref }}
-+        {{- $_ := set $image "ref" .Values.image.ref }}
-+        {{- else if not (and (eq .Values.image.repository "europe-docker.pkg.dev/gardener-project/releases/gardener/gardenlet") (eq .Values.image.tag "latest")) }}
-+        {{- $_ := set $image "repository" .Values.image.repository }}
-+        {{- $_ := set $image "tag" .Values.image.tag }}
-+        {{- end }}
-+        {{- if ne .Values.image.pullPolicy "IfNotPresent" }}
-+        {{- $_ := set $image "pullPolicy" .Values.image.pullPolicy }}
-+        {{- end }}
-+        {{- if $image }}
-+        image:
-+          {{- $image | toYaml | nindent 10 }}
-+        {{- end }}
-         replicaCount: {{ .Values.replicaCount }}
-         {{- if .Values.revisionHistoryLimit }}
-         revisionHistoryLimit: {{ .Values.revisionHistoryLimit }}
-```
-
----
-
-### Incident Patch 2: `828ae283` (2026-12-08)
-**Commit Message**: Update local gardener setup to support SELinux and Fedora's systemd-resolved configuration (#16243)
-
-* Small fixes for local gardener setup
-
-Signed-off-by: Timon Engelke <[REDACTED_EMAIL]>
-
-* dev-setup: check for systemd-resolved
-
-Signed-off-by: Timon Engelke <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Timon Engelke <[REDACTED_EMAIL]>
-
-**File**: `dev-setup/infra.sh` (modified, +1/-1)
-```diff
-@@ -351,7 +351,7 @@ nameserver $dns_ip
- nameserver $dns_ipv6
- EOF
-         fi
--      elif [[ "$OSTYPE" == "linux"* && -f /etc/systemd/resolved.conf ]]; then
-+      elif [[ "$OSTYPE" == "linux"* ]] && systemctl is-active --quiet systemd-resolved; then
-         if [[ ! -d /etc/systemd/resolved.conf.d ]]; then
-           ${SUDO}mkdir -p /etc/systemd/resolved.conf.d
-         fi
-```
-
-**File**: `dev-setup/infra/docker-compose.yaml` (modified, +12/-12)
-```diff
-@@ -10,7 +10,7 @@ services:
-       - "[fd00:ff::53]:53:53/udp"
-     volumes:
-       # Mount the config as read-only.
--      - ./bind:/etc/bind:ro
-+      - ./bind:/etc/bind:ro,z
-       # Mount the volume storing the zone state (ensure persistence across container restarts).
-       # We don't want bind to update our zone files on the host (resulting in git changes and persistence after stopping
-       # the local setup). Instead, we initialize the zone file in the volume only when absent and destroy the volume when
-@@ -36,9 +36,9 @@ services:
-       REGISTRY_HTTP_TLS_CERTIFICATE: /etc/distribution/tls/registry.crt
-       REGISTRY_HTTP_TLS_KEY: /etc/distribution/tls/registry.key
-     volumes:
--      - ../../dev/local-registry/localhost:/var/lib/registry
--      - ./registry/config.yaml:/etc/distribution/config.yml
--      - ./registry/tls:/etc/distribution/tls:ro
-+      - ../../dev/local-registry/localhost:/var/lib/registry:z
-+      - ./registry/config.yaml:/etc/distribution/config.yml:z
-+      - ./registry/tls:/etc/distribution/tls:ro,z
-     networks:
-       kind:
-         aliases:
-@@ -50,8 +50,8 @@ services:
-     environment:
-       REGISTRY_PROXY_REMOTEURL: https://gcr.io
-     volumes:
--      - ../../dev/local-registry/gcr:/var/lib/registry
--      - ./registry/config.yaml:/etc/distribution/config.yml
-+      - ../../dev/local-registry/gcr:/var/lib/registry:z
-+      - ./registry/config.yaml:/etc/distribution/config.yml:z
-     networks:
-       kind:
-         aliases:
-@@ -63,8 +63,8 @@ services:
-     environment:
-       REGISTRY_PROXY_REMOTEURL: https://registry.k8s.io
-     volumes:
--      - ../../dev/local-registry/k8s:/var/lib/registry
--      - ./registry/config.yaml:/etc/distribution/config.yml
-+      - ../../dev/local-registry/k8s:/var/lib/registry:z
-+      - ./registry/config.yaml:/etc/distribution/config.yml:z
-     networks:
-       kind:
-         aliases:
-@@ -76,8 +76,8 @@ services:
-     environment:
-       REGISTRY_PROXY_REMOTEURL: https://quay.io
-     volumes:
--      - ../../dev/local-registry/quay:/var/lib/registry
--      - ./registry/config.yaml:/etc/distribution/config.yml
-+      - ../../dev/local-registry/quay:/var/lib/registry:z
-+      - ./registry/config.yaml:/etc/distribution/config.yml:z
-     networks:
-       kind:
-         aliases:
-@@ -89,8 +89,8 @@ services:
-     environment:
-       REGISTRY_PROXY_REMOTEURL: https://europe-docker.pkg.dev
-     volumes:
--      - ../../dev/local-registry/europe-docker-pkg-dev:/var/lib/registry
--      - ./registry/config.yaml:/etc/distribution/config.yml
-+      - ../../dev/local-registry/europe-docker-pkg-dev:/var/lib/registry:z
-+      - ./registry/config.yaml:/etc/distribution/config.yml:z
-     networks:
-       kind:
-         aliases:
+@@ -113,8 +113,6 @@ case "$operation" in
+       echo ">>> Removed the following dependencies:"
+       echo "$diff" | grep '<' | awk '{print $2}'
+       echo
+-
+-      exit 1
+     else
+       echo " already up to date."
+     fi
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16528** (2026-12-08): Use `namespace` var in istio-ingressgateway Dashboard (@voelzmo)
-- **PR #16524** (2026-12-08): Update dependency-watchdog to v1.9.0 (@renovate[bot])
-- **PR #16519** (2026-12-07): Update module golang.org/x/crypto to v0.60.0 (@renovate[bot])
-- **PR #16518** (2026-12-07): Update golang.org/x/exp digest to 7640f1e (@renovate[bot])
-- **PR #16517** (2026-12-05): Update golang.org/x/tools digest to 31a69d9 (@renovate[bot])
-- **PR #16516** (2026-12-04): Update golang.org/x/tools digest to fac4126 (@renovate[bot])
+- **PR #16556** (2026-12-11): Exit gracefully when updating Skaffold dependencies (@timuthy)
+- **PR #16554** (2026-12-11): Update europe-docker.pkg.dev/gardener-project/releases/3rd/registry Docker tag to v3.1.4 (@renovate[bot])
+- **PR #16552** (2026-12-11): [release-v1.154] Change container registry of Istio and update it to v1.29.10 (@oliver-goetz)
+- **PR #16551** (2026-12-11): [release-v1.155] Change container registry of Istio (@oliver-goetz)
+- **PR #16550** (2026-12-10): Update k8s.io/utils digest to 0fdc4ec (@renovate[bot])
+- **PR #16542** (2026-12-11): Update dependency gardener/gardener-extension-networking-calico to v1.62.0 (@renovate[bot])
 
 ---
 
@@ -944,54 +802,6 @@ Signed-off-by: Timon Engelke <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. dropped values in gardenlet self-upgrade `Gardenlet`
-
-**RULE**:
-When implementing operations in `charts/gardener/gardenlet/templates/configmap-selfupgrade-config.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `2ba90165`: dropped values in gardenlet self-upgrade `Gardenlet`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `charts/gardener/gardenlet/templates/configmap-selfupgrade-config.yaml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-        {{- $componentImageVectorOverwrites := or .Values.componentImageVectorOverwrites .Values.componentImageVectorOverwrite }}
-        {{- if $componentImageVectorOverwrites }}
-          {{- $componentImageVectorOverwrites | nindent 10 }}
-        {{- /* The default image uses the `latest` tag. Persisting it would pin self-upgrades to `latest` instead of tracking the version from `.spec.deployment.helm.ociRepository`, so we only persist the customized image fields. `ref` is mutually exclusive with `repository`/`tag` in the `Gardenlet` API. */}}
-        {{- $image := dict }}
-        {{- if .Values.image.ref }}
-        {{- $_ := set $image "ref" .Values.image.ref }}
-        {{- else if not (and (eq .Values.image.repository "europe-docker.pkg.dev/gardener-project/releases/gardener/gardenlet") (eq .Values.image.tag "latest")) }}
-        {{- $_ := set $image "repository" .Values.image.repository }}
-        {{- $_ := set $image "tag" .Values.image.tag }}
-        {{- end }}
-        {{- if ne .Values.image.pullPolicy "IfNotPresent" }}
-        {{- $_ := set $image "pullPolicy" .Values.image.pullPolicy }}
-        {{- end }}
-        {{- if $image }}
-        image:
-          {{- $image | toY
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-        {{- if .Values.componentImageVectorOverwrite }}
-          {{- .Values.componentImageVectorOverwrite | nindent 10 }}
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ba90165` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

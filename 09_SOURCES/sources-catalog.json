@@ -265,8 +265,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
     "sourceVersion": "hf-deepseek-ai-deepseek-r1",
     "license": "Open-Source",
-    "contentHash": "32bc7bb78ed9c7c84fcf654d7c9ae72843582ab0044d5bdb7fa45cef3214f91e",
-    "lastHarvestedAt": "2026-12-09T22:52:56.503Z",
+    "contentHash": "770b7daa4ab6eaadc7f2124845419babc6997c6e31eb6707a7b38c01695b6593",
+    "lastHarvestedAt": "2026-12-11T14:24:03.991Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-r1"
   },
   "hf-moonshotai-kimi-k3": {
@@ -2193,10 +2193,10 @@
     "repository": "react-hook-form/react-hook-form",
     "platform": "github",
     "sourceUrl": "https://github.com/react-hook-form/react-hook-form",
-    "sourceVersion": "76ab8d78",
+    "sourceVersion": "cb9704d0",
     "license": "MIT",
-    "contentHash": "070f4dccaffceac0eac3df2d2df47c84754690ac3ec43189d06077e9fe8acc18",
-    "lastHarvestedAt": "2026-12-09T11:33:46.986Z",
+    "contentHash": "8ad3f4387a1bec36d0bb9babc39c123e6624cb8c4160b3f290996cf79d5fd5f4",
+    "lastHarvestedAt": "2026-12-11T14:24:11.777Z",
     "learningId": "learn-github-react-hook-form-react-hook-form"
   },
   "higress-group-higress": {
@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "ec8b02e7",
+    "sourceVersion": "412acbff",
     "license": "Apache-2.0",
-    "contentHash": "5572f5c527caa2142dc6053098aaa88acefe06a659967ff909d9c20ac6198052",
-    "lastHarvestedAt": "2026-12-11T02:11:52.484Z",
+    "contentHash": "00714eba7333975ff2e976d0365455475942a977bf7ecdcf95138dcc09fd2bf5",
+    "lastHarvestedAt": "2026-12-11T14:24:07.013Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "70b70537",
+    "sourceVersion": "9b19ae20",
     "license": "Apache-2.0",
-    "contentHash": "8b73308656e881a2f8c2a61f4c22bfa6c1d86b8df3e68394c52f6baf98c8533f",
-    "lastHarvestedAt": "2026-12-11T04:54:12.009Z",
+    "contentHash": "60103ed917e610b8bdccab8319da8e19e73558dc481d7590e283f54122c7da1d",
+    "lastHarvestedAt": "2026-12-11T14:24:14.418Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {

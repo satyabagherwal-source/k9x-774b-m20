@@ -4,22 +4,22 @@
 {
   "source_repository": "max-sixty/worktrunk",
   "source_url": "https://github.com/max-sixty/worktrunk",
-  "source_version": "ec8b02e7",
+  "source_version": "412acbff",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T02:11:52.808Z",
+  "timestamp": "2026-12-11T14:24:07.678Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-max-sixty-worktrunk",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `ec8b02e7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T02:11:52.808Z`  
+> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `412acbff`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T14:24:07.678Z`  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `max-sixty/worktrunk` (Commit: `ec8b02e7`)
+- **Target Repository**: `max-sixty/worktrunk` (Commit: `412acbff`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T02:11:50.913Z  
+> **Harvest Timestamp**: 2026-12-11T14:24:04.848Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 13008 stars
+- **Stars / Engagement**: 13013 stars
 
 ---
 
@@ -2029,349 +2029,532 @@ impl<'a> HookAnnouncer<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9a92c3cf` (2026-12-10)
-**Commit Message**: fix(hooks): keep WORKTRUNK_VERBOSE out of detached hook processes (#5057)
+### Incident Patch 1: `9a0f5cf8` (2026-12-11)
+**Commit Message**: fix(styling): highlight shell variables in bash gutters (#5074)
 
-With `WORKTRUNK_VERBOSE=2` in the environment, a background hook
-overwrote the trace of the command that started it. The detached `wt
-hook run-pipeline` child inherited the variable, reopened the repo-wide
-`.git/wt/logs/` trace files at level 2, and truncated them.
-`spawn_detached_exec` now removes the variable, as shell completion's
-forwarded child already does (`src/completion.rs`). Removing it on that
-spawn also covers any `wt` a background hook command runs. The variable
-is per-invocation verbosity, so a detached process running after its
-parent has exited has no use for it.
+Shell variables in bash gutters (hook and alias commands in approval
+prompts and `wt hook show`, `--execute` previews, `wt config shell
+install --dry-run`) were never colored. The highlighter asked
+tree-sitter for a `variable` capture, but tree-sitter-bash 0.25 tags
+variable names `@property`
+([`highlights.scm`](https://github.com/tree-sitter/tree-sitter-bash/blob/v0.25.1/queries/highlights.scm):
+`(variable_name) @property`). tree-sitter-highlight drops a capture
+whose name matches nothing in the configured list. So the dim-yellow
+`"property"` arm in `bash_token_style` never fired, even though its
+comment already notes the 0.25 rename. The tree-sitter migration
+(d1ab0e8c5 and 2b1ae78a9) updated the style arm but not the name list in
+`format_bash_with_gutter_impl`; this changes `"variable"` to
+`"property"` there.
 
-`test_worktrunk_verbose_env_not_inherited_by_background_hooks` runs `wt
-hook post-start` with a background hook under `WORKTRUNK_VERBOSE=2`,
-waits for the hook to finish, and checks that `trace.log` still holds
-the parent's trace. Before the change, the file contained the pipeline
-child's trace instead. The test passed in three consecutive runs after
-the change.
+**Visible effect:** `$VAR` and `${VAR}` names, and the name in
+`VAR=value` assignments, now render dim yellow. Five snapshots change
+only in color. Their insta metadata headers also refresh to the test
+env-var names #5068 introduced, which insta doesn't assert.
 
-This is item 1 of the nightly survey. A foreground hook that runs `wt`
-still inherits the variable. That nested call is sequential rather than
-concurrent, and whether it sh
+**Verification:** the new unit test
+`test_forma
 
-**File**: `src/commands/process.rs` (modified, +5/-1)
+**File**: `src/styling/format.rs` (modified, +12/-2)
 ```diff
-@@ -272,7 +272,11 @@ pub(super) fn spawn_detached_exec(
-     let mut cmd = worktrunk::priority::command(program, low_priority)
-         .args(args)
-         .current_dir(worktree_path)
--        .scrub_git_discovery_env();
-+        .scrub_git_discovery_env()
-+        // At level 2 a `wt` child (the pipeline runner, or a `wt` a hook
-+        // runs) would reopen the repo-wide `.git/wt/logs/` trace files and
-+        // truncate the trace this process is still writing.
-+        .env_remove(crate::logging::VERBOSE_ENV);
-     if matches!(log.kind, HookLog::Hook { .. }) {
-         cmd = cmd.env(
-             worktrunk::priority::FOREGROUND_ENV_VAR,
-```
-
-**File**: `tests/integration_tests/diagnostic.rs` (modified, +45/-0)
-```diff
-@@ -1417,3 +1417,48 @@ fn truncate_details_section(result: &mut String, title: &str, placeholder: &str)
+@@ -324,7 +324,7 @@ fn format_bash_with_gutter_impl(
+         "operator", // Operators like &&, ||, |, $, -
+         "comment",  // Comments
+         "number",   // Numbers
+-        "variable", // Variables
++        "property", // Variables ($VAR): tree-sitter-bash captures them as @property
+         "constant", // Constants/flags
+     ];
+ 
+@@ -667,6 +667,16 @@ mod tests {
          );
      }
- }
+ 
++    /// A `$VAR` reference renders in the variable style (dim yellow).
++    /// tree-sitter-bash captures it as `@property`, so the highlight names must
++    /// request `property` for the capture to reach `bash_token_style`.
++    #[test]
++    #[cfg(feature = "syntax-highlighting")]
++    fn test_format_bash_with_gutter_highlights_variables() {
++        let out = format_bash_with_gutter_at_width("echo $HOME", 80, LineFit::Wrap);
++        assert!(out.contains("\u{1b}[33mHOME"), "{out:?}");
++    }
 +
-+/// A background hook pipeline must not inherit `WORKTRUNK_VERBOSE`: its
-+/// `wt hook run-pipeline` child would re-open the repo-wide trace files at
-+/// level 2 and truncate the trace the parent command just wrote.
-+#[rstest]
-+fn test_worktrunk_verbose_env_not_inherited_by_background_hooks(repo: TestRepo) {
-+    repo.write_test_config("post-start = \"echo ${WORKTRUNK_VERBOSE:-unset} > bg-hook-env.txt\"\n");
-+    let trace_log = repo.root_path().join(".git/wt/logs/trace.log");
-+    let _ = fs::remove_dir_all(repo.root_path().join(".git/wt/logs"));
-+
-+    let out = repo
-+        .wt_command()
-+        .args(["hook", "post-start", "--yes"])
-+        .env("WORKTRUNK_VERBOSE", "2")
-+        .env("NO_COLOR", "1")
-+        .output()
-+        .expect("wt hook post-start");
-+    assert!(
-+        out.status.success(),
-+        "{}",
-+        String::from_utf8_lossy(&out.stderr)
-+    );
-+
-+    // The pipeline child starts logging before it runs its hook, so once the
-+    // hook's output exists any truncation has already happened.
-+    let env_marker = repo.root_path().join("bg-hook-env.txt");
-+    worktrunk::testing::wait_for_file_content(&env_marker);
-+    assert_eq!(
-+        fs::read_to_string(&env_marker).unwrap().trim(),
-+        "unset",
-+        "the background hook inherited WORKTRUNK_VERBOSE"
-+    );
-+
-+    // Check the content rather than comparing with an earlier read: the child
-+    // can truncate the file before the parent exits.
-+    let trace = fs::read_to_string(&trace_log).expect("trace.log after hook");
-+    assert!(
-+        trace.contains("hook run-pipeline") && trace.contains("(detached, logging to"),
-+        "trace.log lost the parent's spawn record:\n{trace}"
-+    );
-+    assert!(
-+        !trace.contains("bg-hook-env.txt"),
-+        "trace.log holds the background pipeline's trace:\n{trace}"
-+    );
-+}
+     /// `LineFit::Chop` truncates an over-wide line to a single gutter line ending in
+     /// a dimmed ellipsis (one trailing reset, no full-brightness `…`); `LineFit::Wrap`
+     /// of the same content spills onto continuation lines instead. A line that fits
+@@ -707,7 +717,7 @@ mod tests {
+         let cmd = "echo 'line1' &&\necho 'line2' &&\necho 'line3'";
+ 
+         let highlight_names = vec![
+-            "function", "keyword", "string", "operator", "comment", "number", "variable",
++            "function", "keyword", "string", "operator", "comment", "number", "property",
+             "constant",
+         ];
+ 
+```
+
+**File**: `tests/snapshots/integration__integration_tests__config_show__config_show_unmatched_candidate_exe_emits_extra_hint.snap` (modified, +4/-3)
+```diff
+@@ -36,23 +36,24 @@ info:
+     WORKTRUNK_APPROVALS_PATH: "[TEST_APPROVALS]"
+     WORKTRUNK_CONFIG_PATH: "[TEST_CONFIG]"
+     WORKTRUNK_SYSTEM_CONFIG_PATH: "[TEST_SYSTEM_CONFIG]"
++    WORKTRUNK_TEST_AGY_INSTALLED: "0"
+     WORKTRUNK_TEST_BASH_INSTALLED: "0"
+     WORKTRUNK_TEST_CLAUDE_INSTALLED: "0"
+     WORKTRUNK_TEST_CODEX_INSTALLED: "0"
+     WORKTRUNK_TEST_COMPINIT_CONFIGURED: "1"
+     WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
+     WORKTRUNK_TEST_EPOCH: "1735776000"
+     WORKTRUNK_TEST_FISH_INSTALLED: "0"
+-    WORKTRUNK_TEST_GEMINI_INSTALLED: "0"
+     WORKTRUNK_TEST_MOCK_CONFIG_DIR: "[TEST_MOCK_CONFIG]"
+-    WORKTRUNK_TEST_NUSHELL_ENV: "0"
++    WORKTRUNK_TEST_NU_INSTALLED: "0"
+     WORKTRUNK_TEST_OMP_INSTALLED: "0"
+     WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
+     WORKTRUNK_TEST_PARENT_SHELL: ""
+     WORKTRUNK_TEST_PI_INSTALLED: "0"
+     WORKTRUNK_TEST_POWERSHELL_ENV: "0"
+     WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
+     WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
++    WORKTRUNK_TEST_PWSH_INSTALLED: "0"
+     WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
+     WORKTRUNK_TEST_ZSH_INSTALLED: "0"
+     XDG_CONFIG_HOME: "[TEST_CONFIG_HOME]"
+@@ -74,7 +75,7 @@ exit_code: 0
+ 
+ [2m○[22m [1mbash[22m: Not configured shell extension & completions
+ [33m▲[39m [33mFound [1mwt[22m outside a recognized initialization line @ [1m~/.bashrc:2[22m:[39m
+-[107m [0m [2m[0m[2m[35mexport[0m[2m WT_BIN=[0m[2m[32m"/c/Program Files/wt"[0m
++[107m [0m [2m[0m[2m[35mexport[0m[2m [0m[2m[33mWT_BIN[0m[2m=[0m[2m[32m"/c/Program Files/wt"[0m
+ [2m↳[22m [2mNote: [1mwt[22m creates shell function [1mwt[22m. Aliases should use [4mwt[24m, not [4mwt[24m[22m
+ [2m↳[22m [2mTo see recognized initialization lines, run [4mwt config shell init --help[24m[22m
+ 
+```
+
+**File**: `tests/snapshots/integration__integration_tests__configure_shell__configure_shell_fish_dry_run.snap` (modified, +9/-8)
+```diff
+@@ -40,22 +40,23 @@ info:
+     WORKTRUNK_APPROVALS_PATH: "[TEST_APPROVALS]"
+     WORKTRUNK_CONFIG_PATH: "[TEST_CONFIG]"
+     WORKTRUNK_SYSTEM_CONFIG_PATH: "[TEST_SYSTEM_CONFIG]"
++    WORKTRUNK_TEST_AGY_INSTALLED: "0"
+     WORKTRUNK_TEST_BASH_INSTALLED: "0"
+     WORKTRUNK_TEST_CLAUDE_INSTALLED: "0"
+     WORKTRUNK_TEST_CODEX_INSTALLED: "0"
+     WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
+     WORKTRUNK_TEST_EPOCH: "1735776000"
+     WORKTRUNK_TEST_FISH_INSTALLED: "0"
+-    WORKTRUNK_TEST_GEMINI_INSTALLED: "0"
+     WORKTRUNK_TEST_MOCK_CONFIG_DIR: "[TEST_MOCK_CONFIG]"
+-    WORKTRUNK_TEST_NUSHELL_ENV: "0"
++    WORKTRUNK_TEST_NU_INSTALLED: "0"
+     WORKTRUNK_TEST_OMP_INSTALLED: "0"
+     WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
+     WORKTRUNK_TEST_PARENT_SHELL: ""
+     WORKTRUNK_TEST_PI_INSTALLED: "0"
+     WORKTRUNK_TEST_POWERSHELL_ENV: "0"
+     WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
+     WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
++    WORKTRUNK_TEST_PWSH_INSTALLED: "0"
+     WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
+     WORKTRUNK_TEST_ZSH_INSTALLED: "0"
+     XDG_CONFIG_HOME: "[TEST_CONFIG_HOME]"
+@@ -75,17 +76,17 @@ exit_code: 0
+ [107m [0m [2m    # may invoke the bare `wt` command with COMPLETE set; without this guard[0m
+ [107m [0m [2m    # that lands back on this stub and recurses. Mirrors the bash/zsh guard.[0m
+ [107m [0m [2m    [0m[2m[35mif[0m[2m [0m[2m[34mset[0m[2m [0m[2m[36m-q[0m[2m COMPLETE[0m
+-[107m [0m [2m        [0m[2m[34mcommand[0m[2m wt [0m[2m[36m$[0m[2margv[0m
++[107m [0m [2m        [0m[2m[34mcommand[0m[2m wt [0m[2m[36m$[0m[2m[0m[2m[33margv[0m
+ [107m [0m [2m        [0m[2m[34mreturn[0m
+ [107m [0m [2m    [0m[2m[34mend[0m
+ [107m [0m [2m    [0m[2m[34mcommand[0m[2m wt config shell init fish [0m[2m[36m|[0m[2m [0m[2m[34msource[0m
+ [107m [0m [2m    # Check both command exit code ($pipestatus[1]) and source exit code ($pipestatus[2])[0m
+ [107m [0m [2m    # If source fails, the function isn't replaced and we'd infinite-loop calling ourselves[0m
+-[107m [0m [2m    [0m[2m[34mset[0m[2m [0m[2m[36m-l[0m[2m wt_status [0m[2m[36m$[0m[2mpipestatus[1][0m
+-[107m [0m [2m    [0m[2m[34mset[0m[2m [0m[2m[36m-l[0m[2m source_status [0m[2m[36m$[0m[2mpipestatus[2][0m
+-[107m [0m [2m    [0m[2m[34mtest[0m[2m [0m[2m[36m$[0m[2mwt_status [0m[2m[36m-eq[0m[2m 0; [0m[2m[34mor[0m[2m return [0m[2m[36m$[0m[2mwt_status[0m
+-[107m [0m [2m    [0m[2m[34mtest[0m[2m [0m[2m[36m$[0m[2msource_status [0m[2m[36m-eq[0m[2m 0; [0m[2m[34mor[0m[2m return [0m[2m[36m$[0m[2msource_status[0m
+-[107m [0m [2m    [0m[2m[34mwt[0m[2m [0m[2m[36m$[0m[2margv[0m
++[107m [0m [2m    [0m[2m[34mset[0m[2m [0m[2m[36m-l[0m[2m wt_status [0m[2m[36m$[0m[2m[0m[2m[33mpipestatus[0m[2m[1][0m
++[107m [0m [2m    [0m[2m[34mset[0m[2m [0m[2m[36m-l[0m[2m source_status [0m[2m[36m$[0m[2m[0m[2m[33mpipestatus[0m[2m[2][0m
++[107m [0m [2m    [0m[2m[34mtest[0m[2m [0m[2m[36m$[0m[2m[0m[2m[33mwt_status[0m[2m [0m[2m[36m-eq[0m[2m 0; [0m[2m[34mor[0m[2m return [0m[2m[36m$[0m[2m[0m[2m[33mwt_status[0m
++[107m [0m [2m    [0m[2m[34mtest[0m[2m [0m[2m[36m$[0m[2m[0m[2m[33msource_status[0m[2m [0m[2m[36m-eq[0m[2m 0; [0m[2m[34mor[0m[2m return [0m[2m[36m$[0m[2m[0m[2m[33msource_status[0m
++[107m [0m [2m    [0m[2m[34mwt[0m[2m [0m[2m[36m$[0m[2m[0m[2m[33margv[0m
+ [107m [0m [2mend[0m
+ 
+ [2m○[22m Will create completions for [1mfish[0m @ [1m~/.config/fish/completions/wt.fish[0m
+```
+
+**File**: `tests/snapshots/integration__integration_tests__help__help_config_long.snap` (modified, +3/-2)
+```diff
+@@ -30,14 +30,15 @@ info:
+     WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
+     WORKTRUNK_TEST_EPOCH: "1735776000"
+     WORKTRUNK_TEST_FISH_INSTALLED: "0"
+-    WORKTRUNK_TEST_NUSHELL_ENV: "0"
++    WORKTRUNK_TEST_NU_INSTALLED: "0"
+     WORKTRUNK_TEST_OMP_INSTALLED: "0"
+     WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
+     WORKTRUNK_TEST_PARENT_SHELL: ""
+     WORKTRUNK_TEST_PI_INSTALLED: "0"
+     WORKTRUNK_TEST_POWERSHELL_ENV: "0"
+     WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
+     WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
++    WORKTRUNK_TEST_PWSH_INSTALLED: "0"
+     WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
+     WORKTRUNK_TEST_ZSH_INSTALLED: "0"
+ ---
+@@ -626,7 +627,7 @@ For nested config sections, use double underscores to separate levels:
+ 
+ Override the LLM command in CI to use a mock:
+ 
+-[107m [0m [2mWORKTRUNK_COMMIT__GENERATION__COMMAND=[0m[2m[32m"echo 'test: automated commit'"[0m[2m [0m[2m[34mwt[0m[2m merge[0m
++[107m [0m [2m[0m[2m[33mWORKTRUNK_COMMIT__GENERATION__COMMAND[0m[2m=[0m[2m[32m"echo 'test: automated commit'"[0m[2m [0m[2m[34mwt[0m[2m merge[0m
+ 
+ [32mOther environment variables[0m
+ 
+```
+
+**File**: `tests/snapshots/integration__integration_tests__switch__switch_execute_verbose_multiline_template.snap` (modified, +6/-5)
+```diff
+@@ -42,22 +42,23 @@ info:
+     WORKTRUNK_APPROVALS_PATH: "[TEST_APPROVALS]"
+     WORKTRUNK_CONFIG_PATH: "[TEST_CONFIG]"
+     WORKTRUNK_SYSTEM_CONFIG_PATH: "[TEST_SYSTEM_CONFIG]"
++    WORKTRUNK_TEST_AGY_INSTALLED: "0"
+     WORKTRUNK_TEST_BASH_INSTALLED: "0"
+     WORKTRUNK_TEST_CLAUDE_INSTALLED: "0"
+     WORKTRUNK_TEST_CODEX_INSTALLED: "0"
+     WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
+     WORKTRUNK_TEST_EPOCH: "1735776000"
+     WORKTRUNK_TEST_FISH_INSTALLED: "0"
+-    WORKTRUNK_TEST_GEMINI_INSTALLED: "0"
+     WORKTRUNK_TEST_MOCK_CONFIG_DIR: "[TEST_MOCK_CONFIG]"
+-    WORKTRUNK_TEST_NUSHELL_ENV: "0"
++    WORKTRUNK_TEST_NU_INSTALLED: "0"
+     WORKTRUNK_TEST_OMP_INSTALLED: "0"
+     WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
+     WORKTRUNK_TEST_PARENT_SHELL: ""
+     WORKTRUNK_TEST_PI_INSTALLED: "0"
+     WORKTRUNK_TEST_POWERSHELL_ENV: "0"
+     WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
+     WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
++    WORKTRUNK_TEST_PWSH_INSTALLED: "0"
+     WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
+     WORKTRUNK_TEST_ZSH_INSTALLED: "0"
+     XDG_CONFIG_HOME: "[TEST_CONFIG_HOME]"
+@@ -82,10 +83,10 @@ executed
+ [107m [0m [2m[0m[2m[34mmultiline-target[0m
+ [2m○[22m [1m--execute argument[22m source
+ [107m [0m [2m{[0m[2m[34m%[0m[2m if branch %}branch=[0m[2m[32m{{[0m[2m branch [0m[2m[32m}}[0m
+-[107m [0m [2mrepo=[0m[2m[32m{{[0m[2m [0m[2m[34mrepo[0m[2m [0m[2m[32m}}[0m[2m{% endif %}[0m
++[107m [0m [2m[0m[2m[33mrepo[0m[2m=[0m[2m[32m{{[0m[2m [0m[2m[34mrepo[0m[2m [0m[2m[32m}}[0m[2m{% endif %}[0m
+ [2m○[22m [1m--execute argument[22m result
+-[107m [0m [2mbranch=multiline-test[0m
+-[107m [0m [2mrepo=repo[0m
++[107m [0m [2m[0m[2m[33mbranch[0m[2m=multiline-test[0m
++[107m [0m [2m[0m[2m[33mrepo[0m[2m=repo[0m
+ [36m◎[39m [36mExecuting (--execute) @ [1m_REPO_.multiline-test[22m:[39m
+ [107m [0m [2m[0m[2m[34mmultiline-target[0m[2m [0m[2m[32m'branch=multiline-test[0m
+ [107m [0m [2m[0m[2m[32mrepo=repo'[0m
+```
+
+**File**: `tests/snapshots/integration__integration_tests__user_hooks__background_hook_env_var_visible.snap` (modified, +4/-3)
+```diff
+@@ -37,22 +37,23 @@ info:
+     WORKTRUNK_APPROVALS_PATH: "[TEST_APPROVALS]"
+     WORKTRUNK_CONFIG_PATH: "[TEST_CONFIG]"
+     WORKTRUNK_SYSTEM_CONFIG_PATH: "[TEST_SYSTEM_CONFIG]"
++    WORKTRUNK_TEST_AGY_INSTALLED: "0"
+     WORKTRUNK_TEST_BASH_INSTALLED: "0"
+     WORKTRUNK_TEST_CLAUDE_INSTALLED: "0"
+     WORKTRUNK_TEST_CODEX_INSTALLED: "0"
+     WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
+     WORKTRUNK_TEST_EPOCH: "1735776000"
+     WORKTRUNK_TEST_FISH_INSTALLED: "0"
+-    WORKTRUNK_TEST_GEMINI_INSTALLED: "0"
+     WORKTRUNK_TEST_MOCK_CONFIG_DIR: "[TEST_MOCK_CONFIG]"
+-    WORKTRUNK_TEST_NUSHELL_ENV: "0"
++    WORKTRUNK_TEST_NU_INSTALLED: "0"
+     WORKTRUNK_TEST_OMP_INSTALLED: "0"
+     WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
+     WORKTRUNK_TEST_PARENT_SHELL: ""
+     WORKTRUNK_TEST_PI_INSTALLED: "0"
+     WORKTRUNK_TEST_POWERSHELL_ENV: "0"
+     WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
+     WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
++    WORKTRUNK_TEST_PWSH_INSTALLED: "0"
+     WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
+     WORKTRUNK_TEST_ZSH_INSTALLED: "0"
+     XDG_CONFIG_HOME: "[TEST_CONFIG_HOME]"
+@@ -63,7 +64,7 @@ exit_code: 0
+ 
+ ----- stderr -----
+ [36m◎[39m [36mRunning pre-start [1muser:capture-fg[22m @ [1m_REPO_.feature[22m[39m
+-[107m [0m [2m[0m[2m[34mecho[0m[2m [0m[2m[32m"fg=[0m[2m[36m$[0m[2mWORKTRUNK_FOREGROUND"[0m[2m [0m[2m[36m>[0m[2m pre_start_env.txt[0m
++[107m [0m [2m[0m[2m[34mecho[0m[2m [0m[2m[32m"fg=[0m[2m[36m$[0m[2m[0m[2m[33mWORKTRUNK_FOREGROUND[0m[2m"[0m[2m [0m[2m[36m>[0m[2m pre_start_env.txt[0m
+ [0m[32m✓[39m [32mCreated branch [1mfeature[22m from [1mmain[22m and worktree @ [1m_REPO_.feature[22m[39m
+ [2m↳[22m [2mTo customize worktree locations, run [4mwt config create[24m[22m
+ [33m▲[39m [33mCannot change directory — shell integration not installed[39m
 ```
 
 ---
 
-### Incident Patch 2: `e2dde198` (2026-12-10)
-**Commit Message**: fix(shell): report each failure when wt config shell install configures no shell (#5053)
+### Incident Patch 2: `412acbff` (2026-12-11)
+**Commit Message**: ci: skip Homebrew fish on Intel macOS, where it builds from source past the job cap (#5080)
 
-If `wt config shell install` couldn't configure any shell and more than
-one shell failed, it returned the failures joined into one multi-line
-`anyhow` error. `format_command_error` treats a multi-line error that
-has no context as a bug. Debug builds panic on its `debug_assert!`.
-Release builds print a generic `✗ Command failed` with the joined text
-in a gutter. That path now does what the partial-failure path below it
-already did: one `▲ Failed to configure <shell>: …` warning per shell,
-then `✗ Could not configure N shell(s)`.
+`nightly`'s `release-target (x86_64-apple-darwin)` job now hits GitHub's
+360-minute cap every run, in `test-setup`'s `brew install fish`.
+Homebrew no longer builds bottles for Intel macOS (the job log carries
+its warning: "Homebrew no longer builds bottles for this
+configuration"). Since fish 4.9.3 landed, `brew install fish` on
+`macos-26-intel` builds fish and 16 dependencies from source, and llvm
+alone takes about 4.5 hours. This PR installs fish only on Apple Silicon
+macOS. The Intel job runs `cargo nextest run` with default features, and
+every test that spawns a real shell is gated on
+`shell-integration-tests`, so that job has no use for fish.
 
-The new test `test_configure_shell_all_shells_fail` makes `.bashrc` and
-`.zshrc` directories, so both fail. Before the fix, `wt` panicked with
-`Multiline error without CommandError or context`. It passes now. A
-single failing shell gives a different message now: the warning plus
-`Could not configure 1 shell(s)` instead of one error line. The existing
-`test_configure_shell_bashrc_directory_fails` still passes.
+Affected runs:
 
-The failure collection came from #4583, which only exercised the case
-where at least one shell succeeds.
+- Scheduled `nightly`
+[48481536218](https://github.com/max-sixty/worktrunk/actions/runs/48481536218)
+(12-10): cancelled at the cap. Its log shows `17 homebrew/core formulae
+that would build from source`, then `llvm ... built in 4 hours 24
+minutes`.
+- Dependabot #5050's `nightly` run
+[48465312769](https://github.com/max-sixty/worktrunk/actions/runs/48465312769):
+attempt 1 was cancelled the same way. Its tend review polled that chec
 
-Co-authored-by: worktrunk-bot <[REDACTED_EMAIL]>
-
-**File**: `src/main.rs` (modified, +7/-9)
+**File**: `.github/actions/test-setup/action.yaml` (modified, +7/-1)
 ```diff
-@@ -557,16 +557,14 @@ fn handle_config_shell_command(action: ConfigShellCommand, yes: bool) -> anyhow:
-                     // Show skipped shells first so user knows what was tried
-                     if scan_result.configured.is_empty() {
-                         crate::output::print_skipped_shells(&scan_result.skipped);
--                        if !scan_result.failures.is_empty() {
--                            return Err(anyhow::anyhow!(scan_result.failures.join("\n")));
-+                        if scan_result.failures.is_empty() {
-+                            return Err(worktrunk::git::GitError::Other {
-+                                message: "No shell config files found".into(),
-+                            }
-+                            .into());
-                         }
--                        return Err(worktrunk::git::GitError::Other {
--                            message: "No shell config files found".into(),
--                        }
--                        .into());
--                    }
--                    // For --dry-run, preview was already shown by handler.
--                    if !dry_run {
-+                    } else if !dry_run {
-+                        // For --dry-run, preview was already shown by handler.
-                         crate::output::print_shell_install_result(&scan_result, &cmd);
-                     }
-                     if !scan_result.failures.is_empty() {
+@@ -66,7 +66,13 @@ runs:
+         sudo timeout -k 30 300 apt-get install -y zsh fish
+ 
+     - name: Install shells (fish) - macOS
+-      if: runner.os == 'macOS'
++      # Apple Silicon only. Homebrew stopped building bottles for Intel macOS,
++      # so on `macos-26-intel` an updated fish formula builds itself and ~16
++      # dependencies (llvm among them) from source and holds the job to
++      # GitHub's 360-minute cap. The only Intel job, nightly's
++      # `release-target (x86_64-apple-darwin)`, runs without the
++      # `shell-integration-tests` feature, so it never spawns fish.
++      if: runner.os == 'macOS' && runner.arch == 'ARM64'
+       shell: bash
+       run: |
+         brew install fish
 ```
 
-**File**: `tests/integration_tests/configure_shell.rs` (modified, +30/-0)
+---
+
+### Incident Patch 3: `e9c3efec` (2026-12-11)
+**Commit Message**: fix(approval): accept `yes` at the approval prompt, like every other [y/N] prompt (#5076)
+
+Typing `yes` at the project-command approval prompt ("Allow and
+remember? [y/N]") declined the commands: that reader accepted only `y`.
+`wt config shell uninstall`'s "Proceed? [y/N]" and every `[y/N/?]`
+prompt (`prompt_yes_no_preview`) accept `y` or `yes`. Declining is the
+safe direction, but a user who answers `yes` gets their hooks skipped
+with no hint why.
+
+The two plain `[y/N]` prompts each had their own reader: one in
+`command_approval.rs` and a private `prompt_yes_no` in
+`configure_shell.rs`. Both now call a single
+`output::prompt::prompt_yes_no(text)`, which shares an `is_yes` check
+with `prompt_yes_no_preview`. The rendered prompts are unchanged (same
+`prompt_message` styling, one write including the trailing space).
+
+**Verification:** the new PTY test `test_approval_prompt_accepts_yes`
+answers `yes` and asserts the approved `pre-start` hook ran. It failed
+before the change and passes after. Locally, the `approval`,
+`configure_shell`, `uninstall` and `prompt` filters pass with
+`shell-integration-tests` enabled, except tests this sandbox can't run
+cleanly: `config_show` path snapshots 
+
+**File**: `src/commands/command_approval.rs` (modified, +2/-15)
 ```diff
-@@ -178,6 +178,36 @@ fn test_configure_shell_bashrc_directory_fails(repo: TestRepo, temp_home: TempDi
-     assert!(bashrc.is_dir());
+@@ -31,8 +31,7 @@ use color_print::cformat;
+ use worktrunk::config::{Approvals, ProjectId, require_approvals_location};
+ use worktrunk::git::{GitError, HookType};
+ use worktrunk::styling::{
+-    INFO_SYMBOL, WARNING_SYMBOL, eprint, eprintln, format_heading, hint_message, prompt_message,
+-    stderr, warning_message,
++    INFO_SYMBOL, WARNING_SYMBOL, eprintln, format_heading, hint_message, stderr, warning_message,
+ };
+ 
+ use super::hook_filter::ParsedFilter;
+@@ -186,19 +185,7 @@ fn prompt_for_batch_approval_with_header(
+     worktrunk::styling::eprintln!();
+     stderr().flush()?;
+ 
+-    // One write for the whole prompt, trailing space included: a split write
+-    // lets typed input echo between the pieces.
+-    let prompt = format!(
+-        "{} ",
+-        prompt_message(cformat!("Allow and remember? <bold>[y/N]</>"))
+-    );
+-    eprint!("{prompt}");
+-    stderr().flush()?;
+-
+-    let mut response = String::new();
+-    io::stdin().read_line(&mut response)?;
+-
+-    Ok(response.trim().eq_ignore_ascii_case("y"))
++    Ok(crate::output::prompt::prompt_yes_no("Allow and remember?")?)
  }
  
-+/// When every shell fails, each failure is a warning of its own and the error
-+/// counts them, as when some shells succeed.
-+#[rstest]
-+fn test_configure_shell_all_shells_fail(repo: TestRepo, temp_home: TempDir) {
-+    let bashrc = temp_home.path().join(".bashrc");
-+    let zshrc = temp_home.path().join(".zshrc");
-+    fs::create_dir(&bashrc).unwrap();
-+    fs::create_dir(&zshrc).unwrap();
+ /// Approve a project-config alias before execution.
+```
+
+**File**: `src/commands/configure_shell.rs` (modified, +2/-21)
+```diff
+@@ -8,7 +8,7 @@ use fs2::FileExt;
+ use worktrunk::path::format_path_for_display;
+ use worktrunk::shell::{self, Shell};
+ use worktrunk::styling::{
+-    INFO_SYMBOL, SUCCESS_SYMBOL, eprint, eprintln, format_bash_with_gutter, format_toml,
++    INFO_SYMBOL, SUCCESS_SYMBOL, eprintln, format_bash_with_gutter, format_toml,
+     format_with_gutter, hint_message, println, prompt_message, warning_message,
+ };
+ use worktrunk::utils::{write_atomically, write_new_atomically};
+@@ -1183,25 +1183,6 @@ pub fn prompt_for_install(
+     Ok(response == PromptResponse::Accepted)
+ }
+ 
+-/// Prompt user for yes/no confirmation (simple [y/N] prompt)
+-fn prompt_yes_no() -> Result<bool, String> {
+-    // One write for the whole prompt, trailing space included.
+-    let prompt = format!(
+-        "{} ",
+-        prompt_message(color_print::cformat!("Proceed? <bold>[y/N]</>"))
+-    );
+-    eprint!("{prompt}");
+-    io::stderr().flush().map_err(|e| e.to_string())?;
+-
+-    let mut input = String::new();
+-    io::stdin()
+-        .read_line(&mut input)
+-        .map_err(|e| e.to_string())?;
+-
+-    let response = input.trim().to_lowercase();
+-    Ok(response == "y" || response == "yes")
+-}
+-
+ /// Fish completion content - finds command in PATH, with WORKTRUNK_BIN as optional override
+ pub(crate) fn fish_completion_content(cmd: &str) -> String {
+     format!(
+@@ -1641,7 +1622,7 @@ fn prompt_for_uninstall_confirmation(
+     // Separate the prompt from the preview above; the prompt emits no leading
+     // blank of its own.
+     eprintln!();
+-    prompt_yes_no()
++    crate::output::prompt::prompt_yes_no("Proceed?").map_err(|e| e.to_string())
+ }
+ 
+ /// Show samples of all output message types
+```
+
+**File**: `src/output/prompt.rs` (modified, +27/-13)
+```diff
+@@ -3,7 +3,7 @@
+ use std::io::{self, Write};
+ 
+ use color_print::cformat;
+-use worktrunk::styling::{PROMPT_SYMBOL, eprint};
++use worktrunk::styling::{PROMPT_SYMBOL, eprint, prompt_message};
+ 
+ /// Response from a `[y/N/?]` prompt.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+@@ -59,18 +59,32 @@ pub fn prompt_yes_no_preview(
+         let mut input = String::new();
+         io::stdin().read_line(&mut input)?;
+ 
+-        let response = input.trim().to_lowercase();
+-        match response.as_str() {
+-            "y" | "yes" => {
+-                return Ok(PromptResponse::Accepted);
+-            }
+-            "?" => {
+-                show_preview();
+-                // Loop back to prompt again
+-            }
+-            _ => {
+-                return Ok(PromptResponse::Declined);
+-            }
++        match input.trim() {
++            "?" => show_preview(), // Loop back to prompt again
++            answer if is_yes(answer) => return Ok(PromptResponse::Accepted),
++            _ => return Ok(PromptResponse::Declined),
+         }
+     }
+ }
 +
-+    let mut cmd = wt_command();
-+    repo.configure_wt_cmd(&mut cmd);
-+    set_temp_home_env(&mut cmd, temp_home.path());
-+    cmd.env("SHELL", "/bin/zsh");
-+    cmd.args(["config", "shell", "install", "--yes"])
-+        .current_dir(repo.root_path());
-+    let output = cmd.output().unwrap();
-+
-+    let stderr = String::from_utf8_lossy(&output.stderr)
-+        .ansi_strip()
-+        .into_owned();
-+    assert!(!output.status.success(), "{stderr}");
-+    assert!(stderr.contains("▲ Failed to configure bash"), "{stderr}");
-+    assert!(stderr.contains("▲ Failed to configure zsh"), "{stderr}");
-+    assert!(
-+        stderr.contains("✗ Could not configure 2 shell(s)"),
-+        "{stderr}"
++/// Prompt with `[y/N]` options; true when the user enters `y` or `yes`.
++///
++/// Like `prompt_yes_no_preview`, emits no leading blank line. The prompt is
++/// one write, trailing space included: a split write lets typed input echo
++/// between the pieces.
++pub fn prompt_yes_no(prompt_text: &str) -> io::Result<bool> {
++    eprint!(
++        "{} ",
++        prompt_message(cformat!("{prompt_text} <bold>[y/N]</>"))
 +    );
-+    assert!(!stderr.contains("Command failed"), "{stderr}");
++    io::stderr().flush()?;
++
++    let mut input = String::new();
++    io::stdin().read_line(&mut input)?;
++    Ok(is_yes(input.trim()))
++}
++
++/// The answers every `[y/N]` prompt accepts.
++fn is_yes(answer: &str) -> bool {
++    answer.eq_ignore_ascii_case("y") || answer.eq_ignore_ascii_case("yes")
++}
+```
+
+**File**: `tests/integration_tests/approval_pty.rs` (modified, +24/-0)
+```diff
+@@ -102,6 +102,30 @@ fn test_approval_prompt_accept(repo: TestRepo) {
+     });
+ }
+ 
++/// `yes` accepts the approval prompt, as it does every other `[y/N]` prompt.
++#[rstest]
++fn test_approval_prompt_accepts_yes(repo: TestRepo) {
++    repo.run_git(&["remote", "remove", "origin"]);
++    let marker = repo.root_path().parent().unwrap().join("approved-marker");
++    repo.write_project_config(&format!(
++        r#"pre-start = "echo ran > '{}'""#,
++        marker.display()
++    ));
++    repo.commit("Add config");
++
++    repo.configure_shell_integration();
++    let env_vars = test_env_vars_with_shell(&repo);
++    let (output, exit_code) = exec_wt_in_pty(
++        &repo,
++        &["switch", "--create", "test-approve-yes"],
++        &env_vars,
++        "yes\n",
++    );
++
++    assert_eq!(exit_code, 0, "{output}");
++    assert!(marker.exists(), "approved hook should run: {output}");
 +}
 +
  #[rstest]
- fn test_configure_shell_continues_after_invalid_bashrc(repo: TestRepo, temp_home: TempDir) {
-     let bashrc = temp_home.path().join(".bashrc");
-```
-
----
-
-### Incident Patch 3: `12423312` (2026-12-10)
-**Commit Message**: fix(git): resolve a short ref name locals-first in RefSnapshot, as git does (#5063)
-
-`RefSnapshot::resolve` and `resolve_sha_from_scan` now agree with git
-when a local branch is literally named like a remote-tracking ref, such
-as a local `origin/main` beside `refs/remotes/origin/main`. Before, the
-snapshot's `commits` map let the remote entry overwrite the local one
-for the short key `origin/main`, while the scan checked locals first.
-Git's rev-parse checks `refs/heads/` before `refs/remotes/`, so the
-snapshot was the one out of line.
-
-- `build` inserts the qualified keys first, then fills each short key
-locals-first, so a remote branch only takes a short name no local branch
-holds.
-- `resolve_sha_from_scan` resolves a qualified `refs/heads/…` or
-`refs/remotes/…` name only within its own namespace, and tries a bare
-name against locals before remotes.
-
-A new unit test builds that collision and checks `origin/main`,
-`refs/heads/origin/main` and `refs/remotes/origin/main` through both
-resolvers against git's answer. It fails on the old snapshot for
-`origin/main`.
-
-For the upstream case the issue named, git reports a colliding upstream
-as `remotes/origin/main` in `%(upstream:short)`. N
-
-**File**: `src/git/repository/ref_snapshot.rs` (modified, +73/-10)
-```diff
-@@ -443,15 +443,28 @@ fn resolve_sha_from_scan<'a>(
-     locals: &'a [LocalBranch],
-     remotes: &'a [RemoteBranch],
- ) -> Option<&'a str> {
--    let local_short = name.strip_prefix("refs/heads/").unwrap_or(name);
--    if let Some(b) = locals.iter().find(|b| b.name == local_short) {
--        return Some(&b.commit_sha);
-+    let find_local = |short: &str| {
-+        locals
-+            .iter()
-+            .find(|b| b.name == short)
-+            .map(|b| b.commit_sha.as_str())
-+    };
-+    let find_remote = |short: &str| {
-+        remotes
-+            .iter()
-+            .find(|r| r.short_name == short)
-+            .map(|r| r.commit_sha.as_str())
-+    };
-+    // A qualified name names exactly one namespace; a short name tries
-+    // locals before remotes, as git's rev-parse does and as `build` keys
-+    // the snapshot's short names.
-+    if let Some(short) = name.strip_prefix("refs/heads/") {
-+        return find_local(short);
-     }
--    let remote_short = name.strip_prefix("refs/remotes/").unwrap_or(name);
--    remotes
--        .iter()
--        .find(|r| r.short_name == remote_short)
--        .map(|r| r.commit_sha.as_str())
-+    if let Some(short) = name.strip_prefix("refs/remotes/") {
-+        return find_remote(short);
-+    }
-+    find_local(name).or_else(|| find_remote(name))
- }
- 
- fn scan_locals(repo: &Repository) -> anyhow::Result<Vec<LocalBranch>> {
-@@ -544,18 +557,32 @@ fn build(
-     remotes: Vec<RemoteBranch>,
-     ahead_behind: HashMap<(String, String), (usize, usize)>,
- ) -> RefSnapshot {
-+    // Qualified names are unique, so they go in first and always win. A
-+    // short name can be both a local branch and a remote-tracking branch (a
-+    // local branch literally named `origin/main`); git's rev-parse rules
-+    // check `refs/heads/` before `refs/remotes/`, so the local entry claims
-+    // the short key and the remote one only fills it when free — the same
-+    // order as `resolve_sha_from_scan`.
-     let mut commits: HashMap<String, String> = HashMap::new();
-     for b in &locals {
--        commits.insert(b.name.clone(), b.commit_sha.clone());
-         commits.insert(format!("refs/heads/{}", b.name), b.commit_sha.clone());
-     }
-     for r in &remotes {
--        commits.insert(r.short_name.clone(), r.commit_sha.clone());
-         commits.insert(
-             format!("refs/remotes/{}", r.short_name),
-             r.commit_sha.clone(),
-         );
-     }
-+    for b in &locals {
-+        commits
-+            .entry(b.name.clone())
-+            .or_insert_with(|| b.commit_sha.clone());
-+    }
-+    for r in &remotes {
-+        commits
-+            .entry(r.short_name.clone())
-+            .or_insert_with(|| r.commit_sha.clone());
-+    }
-     let locals_by_name = locals
-         .iter()
-         .enumerate()
-@@ -621,6 +648,42 @@ mod tests {
-         assert_eq!(before.resolve("main"), Some(main_before.as_str()));
-     }
- 
-+    /// A local branch named like a remote-tracking ref (`origin/main`)
-+    /// resolves the way git's rev-parse resolves it, in the snapshot and in
-+    /// the scan alike: the short name picks the local branch, and each
-+    /// qualified name picks its own namespace.
-+    #[test]
-+    fn local_branch_named_like_remote_ref_resolves_like_git() {
-+        let test = TestRepo::with_initial_commit();
-+        let remote_sha = test.git_output(&["rev-parse", "HEAD"]);
-+        test.run_git(&["update-ref", "refs/remotes/origin/main", &remote_sha]);
-+        std::fs::write(test.root_path().join("a.txt"), "x\n").unwrap();
-+        test.run_git(&["add", "a.txt"]);
-+        test.run_git(&["commit", "-m", "advance"]);
-+        test.run_git(&["branch", "origin/main"]);
-+        let local_sha = test.git_output(&["rev-parse", "refs/heads/origin/main"]);
-+        assert_ne!(local_sha, remote_sha);
-+        assert_eq!(test.git_output(&["rev-parse", "origin/main"]), local_sha);
-+
-+        let repo = Repository::at(test.root_path()).unwrap();
-+        let snap = repo.capture_refs().unwrap();
-+        let locals = snap.local_branches();
-+        let remotes = snap.remote_branches();
-+
-+        for (name, expected) in [
-+            ("origin/main", &local_sha),
-+            ("refs/heads/origin/main", &local_sha),
-+            ("refs/remotes/origin/main", &remote_sha),
-+        ] {
-+            assert_eq!(snap.resolve(name), Some(expected.as_str()), "{name}");
-+            assert_eq!(
-+                resolve_sha_from_scan(name, locals, remotes),
-+                Some(expected.as_str()),
-+                "{name}"
-+            );
-+        }
-+    }
-+
-     #[test]
-     fn resolve_returns_none_for_uncaptured_refs() {
-         let test = TestRepo::with_initial_commit();
+ fn test_approval_prompt_decline(repo: TestRepo) {
+     // Remove origin so worktrunk uses directory name as project identifier
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5065** (2026-12-11): refactor(azure): read Azure PR and web URLs with the url.rs remote parser (@worktrunk-bot)
-- **PR #5064** (2026-12-10): fix(git): accept 64-character SHA-256 hashes in is_hex_commit_sha (@worktrunk-bot)
-- **PR #5063** (2026-12-10): fix(git): resolve a short ref name locals-first in RefSnapshot, as git does (@worktrunk-bot)
-- **PR #5062** (2026-12-11): docs(schema): deduplicate config section descriptions (@max-sixty)
-- **PR #5061** (2026-12-10): feat(prune): share wt remove's removal flags and honor [remove] delete-branch (@worktrunk-bot)
-- **PR #5060** (closed): skills(running-tend): run the fast-checks gates before pushing Rust changes (@worktrunk-bot)
+- **PR #5081** (2026-12-11): ci(release): sign Windows releases with SignPath Foundation's certificate (@max-sixty)
+- **PR #5080** (2026-12-11): ci: skip Homebrew fish on Intel macOS, where it builds from source past the job cap (@worktrunk-bot)
+- **PR #5078** (2026-12-11): docs(shell_exec): say that Ctrl-C during a timed command ends wt and orphans the tree (@worktrunk-bot)
+- **PR #5076** (2026-12-11): fix(approval): accept `yes` at the approval prompt, like every other [y/N] prompt (@worktrunk-bot)
+- **PR #5075** (2026-12-11): fix(shell): count a completion-only fish removal in the uninstall summary (@worktrunk-bot)
+- **PR #5074** (2026-12-11): fix(styling): highlight shell variables in bash gutters (@worktrunk-bot)
 
 ---
 
@@ -2391,35 +2574,43 @@ as `remotes/origin/main` in `%(upstream:short)`. N
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. hooks): keep WORKTRUNK_VERBOSE out of detached hook processes
+## X. styling): highlight shell variables in bash gutters
 
 **RULE**:
-When implementing operations in `src/commands/process.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/styling/format.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9a92c3cf`: hooks): keep WORKTRUNK_VERBOSE out of detached hook processes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9a0f5cf8`: styling): highlight shell variables in bash gutters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/commands/process.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/styling/format.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        .scrub_git_discovery_env()
-        // At level 2 a `wt` child (the pipeline runner, or a `wt` a hook
-        // runs) would reopen the repo-wide `.git/wt/logs/` trace files and
-        // truncate the trace this process is still writing.
-        .env_remove(crate::logging::VERBOSE_ENV);
+        "property", // Variables ($VAR): tree-sitter-bash captures them as @property
+    /// A `$VAR` reference renders in the variable style (dim yellow).
+    /// tree-sitter-bash captures it as `@property`, so the highlight names must
+    /// request `property` for the capture to reach `bash_token_style`.
+    #[test]
+    #[cfg(feature = "syntax-highlighting")]
+    fn test_format_bash_with_gutter_highlights_variables() {
+        let out = format_bash_with_gutter_at_width("echo $HOME", 80, LineFit::Wrap);
+        assert!(out.contains("\u{1b}[33mHOME"), "{out:?}");
+    }
+
+            "function", "keyword", "string", "operator", "comment", "number", "property",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        .scrub_git_discovery_env();
+        "variable", // Variables
+            "function", "keyword", "string", "operator", "comment", "number", "variable",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9a92c3cf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9a0f5cf8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

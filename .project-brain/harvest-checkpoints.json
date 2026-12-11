@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T14:10:11.156Z",
+  "last_updated": "2026-12-11T14:24:14.431Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -290,14 +290,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-r1",
-      "content_hash": "32bc7bb78ed9c7c84fcf654d7c9ae72843582ab0044d5bdb7fa45cef3214f91e",
-      "verified_at": "2026-12-09T22:52:56.512Z",
+      "content_hash": "770b7daa4ab6eaadc7f2124845419babc6997c6e31eb6707a7b38c01695b6593",
+      "verified_at": "2026-12-11T14:24:04.003Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T22:52:56.512Z"
+      "last_updated": "2026-12-11T14:24:04.003Z"
     },
     "moonshotai/Kimi-K3": {
       "repository": "moonshotai/Kimi-K3",
@@ -3426,14 +3426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-hook-form-react-hook-form",
-      "content_hash": "070f4dccaffceac0eac3df2d2df47c84754690ac3ec43189d06077e9fe8acc18",
-      "verified_at": "2026-12-09T11:33:46.994Z",
+      "content_hash": "8ad3f4387a1bec36d0bb9babc39c123e6624cb8c4160b3f290996cf79d5fd5f4",
+      "verified_at": "2026-12-11T14:24:11.791Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T11:33:46.994Z"
+      "last_updated": "2026-12-11T14:24:11.791Z"
     },
     "higress-group/higress": {
       "repository": "higress-group/higress",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "5572f5c527caa2142dc6053098aaa88acefe06a659967ff909d9c20ac6198052",
-      "verified_at": "2026-12-11T02:11:52.492Z",
+      "content_hash": "00714eba7333975ff2e976d0365455475942a977bf7ecdcf95138dcc09fd2bf5",
+      "verified_at": "2026-12-11T14:24:07.025Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T02:11:52.492Z"
+      "last_updated": "2026-12-11T14:24:07.025Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",
@@ -10401,14 +10401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gardener-gardener",
-      "content_hash": "8b73308656e881a2f8c2a61f4c22bfa6c1d86b8df3e68394c52f6baf98c8533f",
-      "verified_at": "2026-12-11T04:54:12.018Z",
+      "content_hash": "60103ed917e610b8bdccab8319da8e19e73558dc481d7590e283f54122c7da1d",
+      "verified_at": "2026-12-11T14:24:14.430Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T04:54:12.018Z"
+      "last_updated": "2026-12-11T14:24:14.430Z"
     },
     "NirDiamant/RAG_Techniques": {
       "repository": "NirDiamant/RAG_Techniques",

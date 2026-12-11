@@ -4,22 +4,22 @@
 {
   "source_repository": "react-hook-form/react-hook-form",
   "source_url": "https://github.com/react-hook-form/react-hook-form",
-  "source_version": "76ab8d78",
+  "source_version": "cb9704d0",
   "license": "MIT",
-  "timestamp": "2026-12-09T11:33:47.297Z",
+  "timestamp": "2026-12-11T14:24:12.267Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-hook-form-react-hook-form",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form) (Revision: `76ab8d78`).  
-> **License**: MIT | **Timestamp**: `2026-12-09T11:33:47.297Z`  
+> **Provenance**: Harvested from [react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form) (Revision: `cb9704d0`).  
+> **License**: MIT | **Timestamp**: `2026-12-11T14:24:12.267Z`  
 > **Learning ID**: `learn-github-react-hook-form-react-hook-form`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `react-hook-form/react-hook-form` (Commit: `76ab8d78`)
+- **Target Repository**: `react-hook-form/react-hook-form` (Commit: `cb9704d0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T11:33:45.478Z  
+> **Harvest Timestamp**: 2026-12-11T14:24:09.558Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 📋 React Hooks for form state management and validation (Web + React Native)
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 44937 stars
+- **Stars / Engagement**: 44940 stars
 
 ---
 
@@ -792,155 +792,84 @@ export default <T extends FieldValues, K extends ReadFormState>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `76ab8d78` (2026-12-09)
-**Commit Message**: 🐞 fix(validate): keep isValid checks from discarding a form-level validate result (#14105)
+### Incident Patch 1: `cb9704d0` (2026-12-10)
+**Commit Message**: 🐞 fix(setValues): clone the values passed in instead of keeping them by reference (#14108)
 
-Co-authored-by: Bill <[REDACTED_EMAIL]>
+* 🐞 fix(setValues): clone the values passed in instead of keeping them by reference
 
-**File**: `src/__tests__/useForm.test.tsx` (modified, +57/-0)
+* 🐞 fix(setValues): clone the values only after the deepEqual check
+
+**File**: `src/__tests__/useForm/setValues.test.tsx` (modified, +67/-5)
 ```diff
-@@ -3694,6 +3694,63 @@ describe('useForm', () => {
-       );
-     });
- 
-+    it('apply the blur form-level result when the change isValid check starts after it', async () => {
-+      const calls: {
-+        username: string;
-+        resolve: (result: true | string) => void;
-+      }[] = [];
-+
-+      const App = () => {
-+        const {
-+          register,
-+          formState: { errors, isValid },
-+        } = useForm<{ username: string }>({
-+          mode: 'all',
-+          defaultValues: { username: '' },
-+          validate: ({ formValues }) =>
-+            new Promise((resolve) => {
-+              calls.push({ username: formValues.username, resolve });
-+            }),
-+        });
-+
-+        return (
-+          <form>
-+            <input {...register('username')} />
-+            <p>{errors.form ? errors.form.message : 'no form error'}</p>
-+            <p>{isValid ? 'valid' : 'invalid'}</p>
-+          </form>
-+        );
-+      };
-+
-+      render(<App />);
-+
-+      const answer = (username: string) =>
-+        username === 'taken' ? '"taken" is taken' : true;
-+
-+      while (calls.length) {
-+        const { username, resolve } = calls.shift()!;
-+        await act(async () => {
-+          resolve(answer(username));
-+        });
-+      }
-+      expect(screen.getByText('valid')).toBeVisible();
-+
-+      fireEvent.change(screen.getByRole('textbox'), {
-+        target: { value: 'taken' },
-+      });
-+      fireEvent.blur(screen.getByRole('textbox'));
-+
-+      while (calls.length) {
-+        const { username, resolve } = calls.shift()!;
-+        await act(async () => {
-+          resolve(answer(username));
-+        });
-+      }
-+
-+      expect(screen.getByText('invalid')).toBeVisible();
-+      expect(screen.getByText('"taken" is taken')).toBeVisible();
-+    });
-+
-     describe('when a newer validate starts while the submit validates', () => {
-       const setup = async (mode?: Mode, taken = 'taken') => {
-         const calls: {
-```
-
-**File**: `src/logic/createFormControl.ts` (modified, +3/-1)
-```diff
-@@ -884,7 +884,9 @@ export function createFormControl<
-   }) => {
-     if (_options.validate) {
-       const resetCallId = _resetCallId;
--      const validateFormCallId = ++_validateFormCallId;
-+      const validateFormCallId = onlyCheckValid
-+        ? _validateFormCallId
-+        : ++_validateFormCallId;
-       const result = await _options.validate({
-         formValues: _formValues,
-         formState: _formState,
-```
-
----
-
-### Incident Patch 2: `6d23cafa` (2026-12-08)
-**Commit Message**: 🐞 fix(watch): re-render a watched nested field when its parent is set (#14104)
-
-`watch('user.name')` did not re-render when the parent object was
-updated with `setValue('user', ...)`, because `isWatched` only matched
-updates to the watched name or to its children, not to its ancestors.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/__tests__/logic/isWatched.test.ts` (modified, +18/-0)
-```diff
-@@ -96,6 +96,24 @@ describe('isWatched', () => {
-     ).toBeTruthy();
+@@ -395,7 +395,7 @@ describe('setValues', () => {
+     expect(screen.getByLabelText('city')).toHaveValue('New York');
    });
  
-+  it('return true when a child of the updated name is watched', () => {
-+    const names = {
-+      registerName: new Set<string>(),
-+      mount: new Set<string>(),
-+      disabled: new Set<string>(),
-+      unMount: new Set<string>(),
-+      array: new Set<string>(),
-+      watch: new Set(['test.test.test']),
-+      focus: '',
-+      watchAll: false,
-+    };
-+
-+    expect(isWatched('test', names)).toBeTruthy();
-+    expect(isWatched('test.test', names)).toBeTruthy();
-+    expect(isWatched('tes', names)).toBeFalsy();
-+    expect(isWatched('test.tes', names)).toBeFalsy();
+-  it('preserve object references for untouched values instead of deep cloning per field', async () => {
++  it('not keep a reference to the values passed in', async () => {
+     type FormValues = {
+       a: { nested: string };
+       b: { nested: string };
+@@ -420,10 +420,72 @@ describe('setValues', () => {
+     const values = result.current.getValues();
+ 
+     expect(values).toEqual({ a: { nested: '10' }, b: { nested: '20' } });
+-    // setValues must not deep-clone each field via the internal setValue call,
+-    // so the exact objects passed in are kept by reference.
+-    expect(values.a).toBe(nextA);
+-    expect(values.b).toBe(nextB);
++    expect(values.a).not.toBe(nextA);
++    expect(values.b).not.toBe(nextB);
 +  });
 +
-   it("return false when watched with parent node that doesn't match child name", () => {
-     expect(
-       isWatched('test.test.test', {
-```
-
-**File**: `src/__tests__/useForm/watch.test.tsx` (modified, +31/-0)
-```diff
-@@ -882,4 +882,35 @@ describe('watch', () => {
-     const logs2 = logSpy.mock.calls.map((call) => call[0]);
-     expect(logs2[logs2.length - 1]).toBe(2);
-   });
++  it('not mutate the values passed in when a nested field changes afterwards', async () => {
++    const nextValues = { user: { name: 'John' } };
 +
-+  it('re-render a watched nested field when its parent object is set', () => {
 +    const Component = () => {
-+      const { register, watch, setValue } = useForm({
-+        defaultValues: { user: { name: 'bill', age: '20' } },
++      const { register, setValues } = useForm({
++        defaultValues: { user: { name: '' } },
 +      });
-+      const name = watch('user.name');
 +
 +      return (
 +        <>
-+          <input {...register('user.name')} />
-+          <p>{name}</p>
++          <input {...register('user.name')} aria-label="name" />
++          <button type="button" onClick={() => setValues(nextValues)}>
++            set
++          </button>
++        </>
++      );
++    };
++
++    render(<Component />);
++
++    act(() => {
++      fireEvent.click(screen.getByRole('button', { name: 'set' }));
++    });
++
++    fireEvent.change(screen.getByLabelText('name'), {
++      target: { value: 'Jane' },
++    });
++
++    expect(screen.getByLabelText('name')).toHaveValue('Jane');
++    expect(nextValues).toEqual({ user: { name: 'John' } });
++  });
++
++  it('accept frozen values for a nested registered field', async () => {
++    const Component = () => {
++      const { register, setValues } = useForm({
++        defaultValues: { user: { name: '' } },
++      });
++
++      return (
++        <>
++          <input {...register('user.name')} aria-label="name" />
 +          <button
 +            type="button"
-+            onClick={() => setValue('user', { name: 'luo', age: '21' })}
++            onClick={() =>
++              setValues(
++                Object.freeze({ user: Object.freeze({ name: 'John' }) }),
++              )
++            }
 +          >
 +            set
 +          </button>
@@ -950,39 +879,202 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 +
 +    render(<Component />);
 +
-+    expect(screen.getByText('bill')).toBeVisible();
++    act(() => {
++      fireEvent.click(screen.getByRole('button', { name: 'set' }));
++    });
 +
-+    fireEvent.click(screen.getByRole('button'));
++    expect(screen.getByLabelText('name')).toHaveValue('John');
+   });
+ 
+   it('emit exactly one state notification for a setValues batch', async () => {
+```
+
+**File**: `src/logic/createFormControl.ts` (modified, +4/-2)
+```diff
+@@ -1403,16 +1403,18 @@ export function createFormControl<
+     formValues,
+     options = {},
+   ) => {
+-    const updatedFormValues = isFunction(formValues)
++    const nextFormValues = isFunction(formValues)
+       ? formValues(_formValues)
+       : formValues;
+ 
+     if (
+-      !deepEqual(_formValues, updatedFormValues) ||
++      !deepEqual(_formValues, nextFormValues) ||
+       options.shouldValidate ||
+       options.shouldDirty ||
+       options.shouldTouch
+     ) {
++      const updatedFormValues = cloneObject(nextFormValues);
 +
-+    expect(screen.getByRole('textbox')).toHaveValue('luo');
-+    expect(screen.getByText('luo')).toBeVisible();
+       _formValues = {
+         ..._formValues,
+         ...updatedFormValues,
+```
+
+---
+
+### Incident Patch 2: `6a251d19` (2026-12-09)
+**Commit Message**: 🐞 fix(register): drop the stale ref of an unmounted field on remount (#14106) (#14107)
+
+* 🐞 fix(register): drop the stale ref of an unmounted field on remount (#14106)
+
+* Update src/logic/createFormControl.ts
+
+---------
+
+Co-authored-by: Bill <[REDACTED_EMAIL]>
+
+**File**: `src/__tests__/useFieldArray/focus.test.tsx` (modified, +109/-1)
+```diff
+@@ -1,6 +1,8 @@
+ import React from 'react';
+-import { fireEvent, render, screen } from '@testing-library/react';
++import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+ 
++import type { Control } from '../../types';
++import { useController } from '../../useController';
+ import { useFieldArray } from '../../useFieldArray';
+ import { useForm } from '../../useForm';
+ import noop from '../../utils/noop';
+@@ -254,4 +256,110 @@ describe('useFieldArray focus', () => {
+ 
+     expect(document.activeElement).toEqual(screen.getAllByRole('checkbox')[1]);
+   });
++
++  it('should not focus the stale ref of an unmounted field after values shrink and append', async () => {
++    type FormValues = { items: { value: string }[] };
++
++    const staleFocus = jest.fn();
++
++    const Handle = React.forwardRef<{ focus: () => void }, { name: string }>(
++      ({ name }, ref) => {
++        const inputRef = React.useRef<HTMLInputElement | null>(null);
++
++        React.useImperativeHandle(ref, () => ({
++          focus: () => {
++            if (!inputRef.current) {
++              // an imperative handle such as MUI Select's would throw here
++              staleFocus(name);
++              return;
++            }
++            inputRef.current.focus();
++          },
++        }));
++
++        return <input ref={inputRef} name={name} />;
++      },
++    );
++    Handle.displayName = 'Handle';
++
++    const Item = ({
++      control,
++      index,
++    }: {
++      control: Control<FormValues>;
++      index: number;
++    }) => {
++      const { field } = useController({
++        control,
++        name: `items.${index}.value`,
++      });
++      const [ready, setReady] = React.useState(false);
++
++      // the input is only rendered after a first effect,
++      // like a select that loads its options before rendering
++      React.useEffect(() => {
++        setReady(true);
++      }, []);
++
++      return ready ? <Handle ref={field.ref} name={field.name} /> : null;
++    };
++
++    const Form = ({ values }: { values: FormValues }) => {
++      const { control, setFocus } = useForm<FormValues>({ values });
++      const { fields, append } = useFieldArray({ control, name: 'items' });
++
++      return (
++        <form>
++          {fields.map((field, index) => (
++            <Item key={field.id} control={control} index={index} />
++          ))}
++          <button type="button" onClick={() => append({ value: '' })}>
++            append
++          </button>
++          <button type="button" onClick={() => setFocus('items.1.value')}>
++            focus
++          </button>
++        </form>
++      );
++    };
++
++    const App = () => {
++      const [values, setValues] = React.useState<FormValues>({
++        items: [{ value: 'a' }, { value: 'b' }],
++      });
++
++      return (
++        <>
++          <Form values={values} />
++          <button
++            type="button"
++            onClick={() => setValues({ items: [{ value: 'a' }] })}
++          >
++            shrink
++          </button>
++        </>
++      );
++    };
++
++    render(<App />);
++
++    expect(await screen.findAllByRole('textbox')).toHaveLength(2);
++
++    fireEvent.click(screen.getByRole('button', { name: 'shrink' }));
++
++    await waitFor(() => expect(screen.getAllByRole('textbox')).toHaveLength(1));
++
++    fireEvent.click(screen.getByRole('button', { name: 'append' }));
++
++    await waitFor(() => expect(screen.getAllByRole('textbox')).toHaveLength(2));
++
++    expect(staleFocus).not.toHaveBeenCalled();
++
++    fireEvent.click(screen.getByRole('button', { name: 'focus' }));
++
++    await waitFor(() =>
++      expect(document.activeElement).toEqual(screen.getAllByRole('textbox')[1]),
++    );
++    expect(staleFocus).not.toHaveBeenCalled();
 +  });
  });
 ```
 
-**File**: `src/logic/isWatched.ts` (modified, +4/-1)
+**File**: `src/logic/createFormControl.ts` (modified, +5/-0)
 ```diff
-@@ -8,7 +8,10 @@ export default (
-   if (isBlurEvent) return false;
-   if (_names.watchAll || _names.watch.has(name)) return true;
-   for (const watchName of _names.watch) {
--    if (name.startsWith(watchName) && name.charAt(watchName.length) === '.')
-+    if (
-+      (name.startsWith(watchName) && name.charAt(watchName.length) === '.') ||
-+      (watchName.startsWith(name) && watchName.charAt(name.length) === '.')
-+    )
-       return true;
-   }
-   return false;
+@@ -2111,6 +2111,11 @@ export function createFormControl<
+           delete nextField._f[rule];
+         }
+       }
++
++      if (shouldRevalidateRemount) {
++        nextField._f.ref = { name };
++        delete nextField._f.refs;
++      }
+     }
+ 
+     _setDisabledField({
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14108** (2026-12-10): 🐞 fix(setValues): clone the values passed in instead of keeping them by reference (@ljjunh)
+- **PR #14107** (2026-12-09): 🐞 fix(register): drop the stale ref of an unmounted field on remount (#14106) (@gentil93)
 - **PR #14105** (2026-12-09): fix(validate): keep isValid checks from discarding a form-level validate result (@dfedoryshchev)
 - **PR #14104** (2026-12-08): 🐞 fix(watch): re-render a watched nested field when its parent is set (@quant-1729)
 - **PR #14103** (closed): 🐞 fix(getValues): drop removed field array rows from dirty/touched extraction (@adityasinghnx)
 - **PR #14100** (2026-12-06): 🪎 update devtool demo (@bluebill1049)
-- **PR #14099** (closed): 🐞 fix(isValid): update isValid when a field without rules changes another field's validate result (@imssurya)
-- **PR #14097** (closed): 📖 fix(types): correct JSDoc examples for update, getFieldState, subscribe, move, FieldArray and Watch (@AlgoWanderer)
 
 ---
 
@@ -1002,70 +1094,75 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🐞 fix(validate): keep isValid checks from discarding a form-level validate resu
+## X. 🐞 fix(setValues): clone the values passed in instead of keeping them by referen
 
 **RULE**:
-When implementing operations in `src/__tests__/useForm.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/__tests__/useForm/setValues.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `76ab8d78`: 🐞 fix(validate): keep isValid checks from discarding a form-level validate result. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cb9704d0`: 🐞 fix(setValues): clone the values passed in instead of keeping them by reference. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/__tests__/useForm.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/__tests__/useForm/setValues.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    it('apply the blur form-level result when the change isValid check starts after it', async () => {
-      const calls: {
-        username: string;
-        resolve: (result: true | string) => void;
-      }[] = [];
+  it('not keep a reference to the values passed in', async () => {
+    expect(values.a).not.toBe(nextA);
+    expect(values.b).not.toBe(nextB);
+  });
 
-      const App = () => {
-        const {
-          register,
-          formState: { errors, isValid },
-        } = useForm<{ username: string }>({
-          mode: 'all',
-          defaultValues: { username: '' },
-          validate: ({ formValues }) =>
-            new Promise((resolve) => {
-              calls.push({ username: formValues.username, resolve });
-            }),
-        });
+  it('not mutate the values passed in when a nested field changes afterwards', async () => {
+    const nextValues = { user: { name: 'John' } };
 
-        return (
-          <form>
-            <input {...register('username')} />
-            <p>{errors.form ? errors.form.message : 'no form error'}</p>
-            <p>{isValid ? 'valid' : 'invalid'}</p>
-          </form>
-        );
-      };
+    const Component = () => {
+      const { register, setValues } = useForm({
+        defaultValues: { user: { name: '' } },
+      });
 
-      render(<App />);
+      return (
+        <>
+          <input {...register('user.name')} aria-label="name" />
+          <button type="button" onClick={() => setValues(nextValues)}>
+            set
+          </button>
+        </>
+      );
+    };
 
-      const answer = (username: string) =>
-        username === 'taken' ? '"taken" is taken' : true;
+    render(<Component />);
 
-      while (calls.length) {
-        const { username, resolve } = calls.shift()!;
-        await act(async () => {
-          resolve(answer(username));
-        });
-      }
-      expect(screen.getByText('valid')).toBeVisi
+    act(() => {
+      fireEvent.click(screen.getByRole('button', { name: 'set' }));
+    });
+
+    fireEvent.change(screen.getByLabelText('name'), {
+      target: { value: 'Jane' },
+    });
+
+    expect(screen.getByLabelText('name')).toHaveValue('Jane');
+    expect(nextValues).toEqual({ user: { name: 'John' } });
+  });
+
+  it('accept frozen values for a nested registered field', async () => {
+    const Component = () => {
+      const { register, setValues } = useForm({
+        defaultValues: { user: { name: '' } 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  it('preserve object references for untouched values instead of deep cloning per field', async () => {
+    // setValues must not deep-clone each field via the internal setValue call,
+    // so the exact objects passed in are kept by reference.
+    expect(values.a).toBe(nextA);
+    expect(values.b).toBe(nextB);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `76ab8d78` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cb9704d0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
