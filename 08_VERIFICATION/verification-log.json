@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-HQNS",
-    "timestamp": "2026-12-09T17:55:07.960Z",
-    "repository": "sand-ai/MAGI-2-preview",
-    "learningId": "learn-huggingface-sand-ai-magi-2-preview",
-    "contentHash": "1f312c08e6dcca4685d46dac3fc5221b291b5272b6491540ff84b4ea43f6768b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-HY8O",
-    "timestamp": "2026-12-09T17:55:17.784Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "ce1852aa9b2520238652e2125a4e1c7d4fb671e432addfcee1ad87af8e81ca77",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-W1ID",
     "timestamp": "2026-12-09T18:06:15.205Z",
     "repository": "llamaindex/OCRia-1",
@@ -7490,6 +7460,36 @@
     "repository": "nats-io/nats-server",
     "learningId": "learn-github-nats-io-nats-server",
     "contentHash": "be5125020ec290ca272d8d6478e89df10df84298e2323e32baaea1c6c7387729",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-3OZT",
+    "timestamp": "2026-12-11T16:23:34.217Z",
+    "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
+    "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
+    "contentHash": "5c47a338cd03e834b33121c109a20f3fa2a74b744c66b6be4031799042b2de96",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-3V8L",
+    "timestamp": "2026-12-11T16:23:42.309Z",
+    "repository": "pubkey/rxdb",
+    "learningId": "learn-github-pubkey-rxdb",
+    "contentHash": "4dd6d5de7a0a29ac1e55a4576a75c273ec1fdce574d6d344db948fab4e759bd1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

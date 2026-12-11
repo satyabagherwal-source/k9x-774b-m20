@@ -365,8 +365,8 @@
     "sourceUrl": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
     "sourceVersion": "hf-viggle-qwen-image-2.1-viggle-turbo",
     "license": "Open-Source",
-    "contentHash": "5077c647ebd0134f9efb6e8f182c922213a4ca4512b87dfe2dc0780f8a1200b1",
-    "lastHarvestedAt": "2026-12-10T01:03:37.256Z",
+    "contentHash": "5c47a338cd03e834b33121c109a20f3fa2a74b744c66b6be4031799042b2de96",
+    "lastHarvestedAt": "2026-12-11T16:23:34.223Z",
     "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo"
   },
   "hf-qwen-qwen-image-2.1-turbo": {
@@ -2793,10 +2793,10 @@
     "repository": "pubkey/rxdb",
     "platform": "github",
     "sourceUrl": "https://github.com/pubkey/rxdb",
-    "sourceVersion": "3906d24c",
+    "sourceVersion": "d5356fd8",
     "license": "Apache-2.0",
-    "contentHash": "0c1d23e357d7c4fb5cccdbe71487b1d953248f77e7ecf0672ca3ea0e84ab52f1",
-    "lastHarvestedAt": "2026-12-09T13:47:07.903Z",
+    "contentHash": "4dd6d5de7a0a29ac1e55a4576a75c273ec1fdce574d6d344db948fab4e759bd1",
+    "lastHarvestedAt": "2026-12-11T16:23:42.314Z",
     "learningId": "learn-github-pubkey-rxdb"
   },
   "karmada-io-karmada": {

@@ -18144,3 +18144,5 @@ Every entry in this ledger must capture:
 | `learn-github-react-navigation-react-navigation` | `https://github.com/react-navigation/react-navigation` | `d54e2d1d` | Multi-dimensional audit evidence | 2026-12-11T16:11:50.824Z |
 | `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `01e4ab57` | Multi-dimensional audit evidence | 2026-12-11T16:11:54.218Z |
 | `learn-dom-h-9ca466ae` | `project://react-navigation-react-navigation` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md` | 2026-12-11T16:12:33.317Z |
+| `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo` | `https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-11T16:23:34.223Z |
+| `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `d5356fd8` | Multi-dimensional audit evidence | 2026-12-11T16:23:42.314Z |

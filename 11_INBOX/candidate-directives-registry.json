@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T16:12:38.076Z",
+  "last_updated": "2026-12-11T16:23:49.945Z",
   "directives": [
     {
       "id": "CD-001",
@@ -129138,11 +129138,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-BF1C",
+      "id": "CD-414L",
       "directive_title": "ai): show the server output when OpenCode never announces its listener",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-BF1C-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-414L-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",
@@ -135118,6 +135118,35 @@
       "source_repo": "nats-io-nats-server",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FEDAB2--fixed-stream-imports-and-reloads-racing.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-3ZR2",
+      "directive_title": "remote storage exposed from an RxDatabase rewrote the revision of client writes",
+      "source_repo": "pubkey-rxdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3ZR2-remote-storage-exposed-from-an-rxdatabase-rewrote-the-revision-of-client-writes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-345E28",
+      "directive_title": "remote storage exposed from an RxDatabase rewrote the revision of client writes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pubkey-rxdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-345E28-remote-storage-exposed-from-an-rxdatabas.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-REV-15DEED",
+      "directive_title": "ai): show the server output when OpenCode never announces its listener",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-15DEED-ai-show-the-server-output-when-opencode-.md",
       "staged_date": "2026-12-11"
     }
   ]

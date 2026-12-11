@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T16:11:54.228Z",
+  "last_updated": "2026-12-11T16:23:42.323Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -440,14 +440,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
-      "content_hash": "5077c647ebd0134f9efb6e8f182c922213a4ca4512b87dfe2dc0780f8a1200b1",
-      "verified_at": "2026-12-10T01:03:37.265Z",
+      "content_hash": "5c47a338cd03e834b33121c109a20f3fa2a74b744c66b6be4031799042b2de96",
+      "verified_at": "2026-12-11T16:23:34.231Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T01:03:37.265Z"
+      "last_updated": "2026-12-11T16:23:34.231Z"
     },
     "XingChen-AGI/Xing4.0-29B-A4B": {
       "repository": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -4326,14 +4326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pubkey-rxdb",
-      "content_hash": "0c1d23e357d7c4fb5cccdbe71487b1d953248f77e7ecf0672ca3ea0e84ab52f1",
-      "verified_at": "2026-12-09T13:47:07.915Z",
+      "content_hash": "4dd6d5de7a0a29ac1e55a4576a75c273ec1fdce574d6d344db948fab4e759bd1",
+      "verified_at": "2026-12-11T16:23:42.323Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T13:47:07.915Z"
+      "last_updated": "2026-12-11T16:23:42.323Z"
     },
     "karmada-io/karmada": {
       "repository": "karmada-io/karmada",

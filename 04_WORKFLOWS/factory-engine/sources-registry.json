@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T16:11:58.224Z",
-    "lastVerified": "2026-12-11T16:11:58.224Z",
+    "lastChecked": "2026-12-11T16:23:46.200Z",
+    "lastVerified": "2026-12-11T16:23:46.200Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -262,9 +262,9 @@
   "nucleoidai-nucleoid": {
     "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "lastChecked": "2026-12-11T15:37:44.204Z",
+    "lastChecked": "2026-12-11T16:23:45.691Z",
     "revisionIdentifier": "abbfa029",
-    "lastVerified": "2026-12-11T15:37:44.204Z"
+    "lastVerified": "2026-12-11T16:23:45.691Z"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -1345,5 +1345,67 @@
     "lastChecked": "2026-12-11T16:11:53.210Z",
     "revisionIdentifier": "568447b0",
     "lastVerified": "2026-12-11T16:11:53.210Z"
+  },
+  "falkordb-falkordb": {
+    "name": "FalkorDB",
+    "officialUrl": "https://github.com/FalkorDB/FalkorDB",
+    "lastChecked": "2026-12-11T16:23:30.595Z",
+    "revisionIdentifier": "fb66dab9",
+    "lastVerified": "2026-12-11T16:23:30.595Z"
+  },
+  "hf-viggle-qwen-image-2.1-viggle-turbo": {
+    "name": "Viggle/Qwen-Image-2.1-viggle-turbo",
+    "officialUrl": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-11T16:23:33.355Z",
+    "lastVerified": "2026-12-11T16:23:33.355Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
+    "contentHash": "5c47a338cd03e834b33121c109a20f3fa2a74b744c66b6be4031799042b2de96",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pubkey-rxdb": {
+    "name": "pubkey/rxdb",
+    "officialUrl": "https://github.com/pubkey/rxdb",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-11T16:23:40.742Z",
+    "lastVerified": "2026-12-11T16:23:40.742Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pubkey-rxdb",
+    "contentHash": "4dd6d5de7a0a29ac1e55a4576a75c273ec1fdce574d6d344db948fab4e759bd1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 21,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kubesphere-kubesphere": {
+    "name": "kubesphere",
+    "officialUrl": "https://github.com/kubesphere/kubesphere",
+    "lastChecked": "2026-12-11T16:23:38.033Z",
+    "revisionIdentifier": "04a29b5c",
+    "lastVerified": "2026-12-11T16:23:38.033Z"
+  },
+  "nexus-xyz-nexus-zkvm": {
+    "name": "nexus-zkvm",
+    "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
+    "lastChecked": "2026-12-11T16:23:40.512Z",
+    "revisionIdentifier": "f2ad1265",
+    "lastVerified": "2026-12-11T16:23:40.512Z"
+  },
+  "memvid-memvid": {
+    "name": "memvid",
+    "officialUrl": "https://github.com/memvid/memvid",
+    "lastChecked": "2026-12-11T16:23:43.198Z",
+    "revisionIdentifier": "e6bd9f7b",
+    "lastVerified": "2026-12-11T16:23:43.198Z"
   }
 }

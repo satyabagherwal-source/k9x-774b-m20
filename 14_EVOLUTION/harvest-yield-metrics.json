@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T16:11:54.224Z",
-  "total_cycles_completed": 17099,
-  "total_learnings_persisted": 17099,
-  "total_rules_promoted": 14636,
+  "last_updated": "2026-12-11T16:23:42.320Z",
+  "total_cycles_completed": 17101,
+  "total_learnings_persisted": 17101,
+  "total_rules_promoted": 14637,
   "history": [
-    {
-      "timestamp": "2026-12-11T02:34:31.499Z",
-      "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
-      "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T02:48:43.859Z",
-      "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T02:48:44.707Z",
       "repository": "sharkdp/bat",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-11T16:11:54.224Z",
       "repository": "nats-io/nats-server",
       "learningId": "learn-github-nats-io-nats-server",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T16:23:34.229Z",
+      "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
+      "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T16:23:42.320Z",
+      "repository": "pubkey/rxdb",
+      "learningId": "learn-github-pubkey-rxdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

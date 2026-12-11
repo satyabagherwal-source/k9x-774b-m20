@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T16:12:38.797Z",
+  "last_updated": "2026-12-11T16:23:50.507Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34091,
+  "total_items": 34093,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111975,9 +111975,9 @@
       "title": "Research & Knowledge Intelligence: Viggle/Qwen-Image-2.1-viggle-turbo Core Invariants",
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
       "source_version": "hf-viggle-qwen-image-2.1-viggle-turbo",
-      "content_hash": "bf36f1bdd232939bbaf95737c06c607ecf06fddbe1e4a011840adda4cd89b364",
+      "content_hash": "f48783244f23be913b5202176412cca8089286d4d46b26b8f78700bd496f3cfb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T01:03:37.577Z"
+      "persisted_at": "2026-12-11T16:23:34.541Z"
     },
     "candidate_directive-ciliumenvoyconfig-clone-resources-retained-by-the-script-fixture": {
       "item_id": "candidate_directive-ciliumenvoyconfig-clone-resources-retained-by-the-script-fixture",
@@ -112023,9 +112023,9 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-qwen-image-2.1-viggle-turbo-learnings Core Invariants",
       "repository": "hf-viggle-qwen-image-2.1-viggle-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "391ac00cbb2f47dc2b043ce0fe1bb8af15eecfc405646a9f47da24058a6253b6",
+      "content_hash": "f6808b052341086bb0b935d78285392f20b1747c3780ead2f09443b96ca7bb25",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T01:03:51.857Z"
+      "persisted_at": "2026-12-11T16:23:46.752Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants": {
       "item_id": "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e38484c1b930b18e6cc4a0d23efec48bf87c78a06a2e618d060dc9f00202463",
+      "content_hash": "c1eb039c27bfb8bc1f9627d2fd387186a4d9defdeab7cc8f6c0fa50dc8ee1062",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T14:37:36.369Z"
+      "persisted_at": "2026-12-11T16:23:50.239Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad2603ad6a73b3ed38a5513b1bbbfd4bfc460f609f9f7fc344d5d26e29ea9d49",
+      "content_hash": "85058bb3cefc82bfe71d535a8fd027e6bce8efc9f5269ac8676d227f6624f619",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T14:37:36.607Z"
+      "persisted_at": "2026-12-11T16:23:50.507Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -218061,8 +218061,8 @@
       "slug": "pubkey-rxdb",
       "platform": "github",
       "source_url": "https://github.com/pubkey/rxdb",
-      "source_version": "3906d24c",
-      "content_hash": "0c1d23e357d7c4fb5cccdbe71487b1d953248f77e7ecf0672ca3ea0e84ab52f1",
+      "source_version": "d5356fd8",
+      "content_hash": "4dd6d5de7a0a29ac1e55a4576a75c273ec1fdce574d6d344db948fab4e759bd1",
       "dossier_path": "07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
       "promoted_rules": [
@@ -218120,6 +218120,11 @@
           "number": 13163,
           "title": "patch() with an undefined value must remove the field",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13520,
+          "title": "remote storage exposed from an RxDatabase rewrote the revision of client writes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218127,7 +218132,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T13:47:07.408Z",
+      "verified_at": "2026-12-11T16:23:41.978Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218169,10 +218174,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "repository": "pubkey/rxdb",
-      "source_version": "3906d24c",
-      "content_hash": "e0c1805df587751d7915a64a0272108409125bac90eca1f959cb5871a93fc28b",
+      "source_version": "d5356fd8",
+      "content_hash": "8ffae55b53f51b07b18796caa3dfabbad19c944f1ae57e6cb76462fbd8775e10",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T13:47:08.741Z"
+      "persisted_at": "2026-12-11T16:23:42.940Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb",
@@ -218181,10 +218186,10 @@
       "relative_path": "12_DECISIONS/ADR-pubkey-rxdb-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "3906d24c",
-      "content_hash": "d2eb3a911d70b3d839454e68d898690487619a1af31f91e7aa1d832a4725b2ff",
+      "source_version": "d5356fd8",
+      "content_hash": "2d38b2a948b8fab1952b46c07f54b2c5def0bdd02edc8004db521c79f7b52663",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T13:47:09.126Z"
+      "persisted_at": "2026-12-11T16:23:43.202Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb",
@@ -218193,10 +218198,10 @@
       "relative_path": "08_VERIFICATION/pubkey-rxdb-verification-protocol-empirical-defect-shield-for-pubkey-rxdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "3906d24c",
-      "content_hash": "57610386928a215d69b608a791bdfa47564e4cc5036e69a52a949bcb8cc7472f",
+      "source_version": "d5356fd8",
+      "content_hash": "7e58d43d9eeebef3c827de562e630e3ebdfc22a92f3a68bc7de7aee6b453fc42",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T13:47:09.462Z"
+      "persisted_at": "2026-12-11T16:23:43.431Z"
     },
     "learn-github-k3s-io-k3s": {
       "learning_id": "learn-github-k3s-io-k3s",
@@ -218368,9 +218373,9 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "f640890fbe0162368e4056981973a14f8df68f091fe92d2d00fc1e52a7184c76",
+      "content_hash": "bd0795211ed7736ff883f9855d593d1eaca0430a80632cc913a806b53229d2ba",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T13:47:26.876Z"
+      "persisted_at": "2026-12-11T16:23:48.438Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings",
@@ -218380,9 +218385,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a65e96fec8f2e4f57c249fa5bf0bc453cd2782d897096f9a6681e96a261ac7a",
+      "content_hash": "8bd8f7046f1daba3a36297f5dee4bd2c473c4e2c0015e67b7c005b6cca6a23e9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T13:47:27.273Z"
+      "persisted_at": "2026-12-11T16:23:48.703Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings",
@@ -218392,9 +218397,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d78d1a4b2a8776010324a0a850a03fe9960aa4460631f501bce989dcb02b754",
+      "content_hash": "c4d7f51f403dfcec4956be4e040d72f771c15d59994221a5e965c9830107346d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T13:47:27.611Z"
+      "persisted_at": "2026-12-11T16:23:48.939Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -298840,7 +298845,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
       "source_version": "hf-viggle-qwen-image-2.1-viggle-turbo",
-      "content_hash": "5077c647ebd0134f9efb6e8f182c922213a4ca4512b87dfe2dc0780f8a1200b1",
+      "content_hash": "5c47a338cd03e834b33121c109a20f3fa2a74b744c66b6be4031799042b2de96",
       "dossier_path": "07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md",
       "promoted_rules": [],
@@ -298849,7 +298854,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T01:03:36.916Z",
+      "verified_at": "2026-12-11T16:23:33.888Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -465216,13 +465221,13 @@
       "item_id": "candidate_directive-ai-show-the-server-output-when-opencode-never-announces-its-listener",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BF1C-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-414L-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "title": "ai): show the server output when OpenCode never announces its listener",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "91dbc643345ffb4867b27cd2f59ef9087893f1fd499aa557c3f1972b504ec1eb",
+      "content_hash": "998c029bef4bca8cc73138dcec99d6baa4e7621f652fa39821d2f0a384d08ca1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T14:37:36.099Z"
+      "persisted_at": "2026-12-11T16:23:49.945Z"
     },
     "candidate_directive-datastore-register-the-expired-relationships-gc-metric": {
       "item_id": "candidate_directive-datastore-register-the-expired-relationships-gc-metric",
@@ -475605,6 +475610,32 @@
       "content_hash": "a8f15f14305db6b92fab1b42ff8dcf4516dd4fe76a5c514ba39e48bdba5500df",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T16:12:38.076Z"
+    },
+    "rule-13520": {
+      "learning_id": "rule-13520",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13520,
+      "title": "remote storage exposed from an RxDatabase rewrote the revision of client writes",
+      "source_url": "https://github.com/pubkey/rxdb",
+      "source_version": "d5356fd8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T16:23:41.978Z"
+    },
+    "candidate_directive-remote-storage-exposed-from-an-rxdatabase-rewrote-the-revision-of-client-writes": {
+      "item_id": "candidate_directive-remote-storage-exposed-from-an-rxdatabase-rewrote-the-revision-of-client-writes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3ZR2-remote-storage-exposed-from-an-rxdatabase-rewrote-the-revision-of-client-writes.md",
+      "title": "remote storage exposed from an RxDatabase rewrote the revision of client writes",
+      "repository": "pubkey-rxdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "66a5782e2e3488cb15065fee956c31750e7345cb568027efb4f630cc23f468bc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T16:23:48.158Z"
     }
   },
   "ai-builder-brain": {

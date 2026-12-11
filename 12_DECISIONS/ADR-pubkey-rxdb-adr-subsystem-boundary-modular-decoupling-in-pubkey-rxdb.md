@@ -4,17 +4,17 @@
 {
   "source_repository": "pubkey/rxdb",
   "source_url": "https://github.com/pubkey/rxdb",
-  "source_version": "3906d24c",
+  "source_version": "d5356fd8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T13:47:08.335Z",
+  "timestamp": "2026-12-11T16:23:42.626Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pubkey-rxdb",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pubkey/rxdb](https://github.com/pubkey/rxdb) (Revision: `3906d24c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T13:47:08.335Z`  
+> **Provenance**: Harvested from [pubkey/rxdb](https://github.com/pubkey/rxdb) (Revision: `d5356fd8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T16:23:42.626Z`  
 > **Learning ID**: `learn-github-pubkey-rxdb`
 
 
@@ -30,7 +30,7 @@ During deep inspection of pubkey/rxdb, modular boundaries, performance character
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pubkey-rxdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pubkey/rxdb](https://github.com/pubkey/rxdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T13:47:05.872Z  
+> **Harvest Timestamp**: 2026-12-11T16:23:40.742Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of pubkey/rxdb, modular boundaries, performance character
 - **Description**: The local-first database that runs on every JS runtime and replicates with your existing backend - no vendor, no lock-in - https://rxdb.info/
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 23454 stars
+- **Stars / Engagement**: 23455 stars
 
 ---
 
@@ -141,7 +141,7 @@ const renderTest = require('./test/render.test.js');
 const electron = require('electron');
 const { getRxStorageMemory } = require('rxdb/plugins/storage-memory');
 const { wrappedValidateAjvStorage } = require('rxdb/plugins/validate-ajv');
-const { getRxStorageIpcRenderer } = require('../../plugins/electron');
+const { getRxStorageIpcRenderer } = require('rxdb/plugins/electron');
 
 
 const heroesList = document.querySelector('#heroes-list');
@@ -522,13 +522,12 @@ export async function fillWriteDataForAttachmentsChange<RxDocType>(
     originalDocument?: WithDeletedAndAttachments<RxDocType>
 ): Promise<WithDeletedAndAttachments<RxDocType>> {
 
-    if (
-        !newDocument._attachments ||
-        (
-            originalDocument &&
-            !originalDocument._attachments
-        )
-    ) {
+    /**
+     * The originalDocument can miss the _attachments field
+     * when the replication handler returns documents without it.
+     * It is then handled like a document without attachments.
+     */
+    if (!newDocument._attachments) {
         throw newRxError('AT4', {
             document: newDocument
         });
@@ -972,12 +971,11 @@ export function getRxStorageIpcRenderer(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10050** (2026-12-09): **Update angular monorepo to v22.3.2**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@angular/animations](https://redirect.github.com/angular/angular) ([source](https://redirect.github.com/angular/angular/tree/HEAD/packages/animations)) | [`22.3.0` → `22.3.2`](https://renovatebot.com/diffs/npm/@angular%2fanimations/22.3.0/22.3.2) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@angular%2fanimations/22.3.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@angular%2fanimations/22.3.0/22.3.2?slim=true) | | [@angular/common](https://redirect.github.com/angular/angular) ([source](https://redirect.github.com/angular/angular/tree/HEAD/packages/common)) | [`22.3.0` → `22.3.2`](https://renovatebot.com/diffs/npm/@angular%2fcommon/22.3.0/22.3.2) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@angular%2fcommon/22.3.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@angular%2fcommon/22.3.0/22.3.2?slim=true) | | [@angular/compiler](https://redirect.github.com/angular/angular) ([source](https://redirect.github.com/angular/angular/tree/HEAD/packages/compiler)) | [`22.3.0` → `22.3.2`](https://renovatebot.com/diffs/npm/@angular%2fcompiler/22.3.0/22.3.2) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@angular%2fcompiler/22.3.2?slim=true) | ![confidence](https://developer.mend.io/api/mc
+- **Issue #10183** (2026-12-11): **Fix master CI: flaky appwrite batchSize test and out-of-order FoundationDB bulkWrite()**
+  *Symptoms*: ## This PR contains: Fixes for the two jobs that failed on master in run 48805563351 (head f159729293):  1. **storage-mongodb**: `replicateAppwrite() must use the push.batchSize and push.modifier options` failed with `[1,1]` instead of `[1,1,1]`. 2. **storage-foundationdb**: `attachments-compression.test.ts` (gzip) `must not reorder bulkWrite() calls so that getChangedDocumentsSince() does not miss a document` got `['b']` instead of `['a','b']`.  ## Describe the problem you have without this PR  ### 1. appwrite test (test-only, flaky test data) The test docs come from `humanWithTimestampData()`, which sets `age: randomNumber(1, 100)`. The test then patches all docs to `age: 99`. In about 3% of runs a doc already has `age: 99`, so the patch does not change its data, `persistToMaster` correctly skips it, and only 2 push calls happen. This is not an RxDB bug. The test now patches to `999` and keeps the exact `deepStrictEqual(listedIdAmounts, [1, 1, 1])`, so it still fails with `[3]` when `push.batchSize` is dropped.  (The first commit relaxed the assertion; the second commit replaces that with the deterministic data and restores the exact assertion. Please squash-merge.)  ### 2. FoundationDB RxStorage (src fix) `bulkWrite()` awaits `att.data.arrayBuffer()` for new attachments **before** it opens its transaction. Since #10133 the attachments-compression wrapper passes writes down in call order, but two concurrent `bulkWrite()` calls then run as two independent FDB transactions: w
 
-- **Issue #10044** (2026-12-08): **CI: retry npm install when it fails
-**
-  *Symptoms*: ## This PR contains: - SOMETHING ELSE (CI)  ## Describe the problem you have without this PR  The `windows` job failed in `npm install` with `404 Not Found` for `minimizer-webpack-plugin-5.16.0.tgz` ([job](https://github.com/pubkey/rxdb/actions/runs/48078770045/job/147520795777)). npm had published that version at 15:32 UTC, about one minute before the install, and the tarball only became downloadable a few minutes later. `webpack` 5.113.0 depends on it with `^5.14.0`, and without a lockfile the install picks the newest version.  Every `npm install` in `main.yml` and `test-without-fix.yml` now retries after 1 minute and again after 2 more minutes, with `X || (sleep 60 && X) || (sleep 120 && X)`. That covers the root installs, the `docs-src` installs, the example and tutorial installs, and `npm install foundationdb@2.0.1`. Commented-out jobs, the global `npm i -g cross-env` lines and the expo line, which already retries, are unchanged.  The `install npm dependencies` step of the `windows` job retries `npm install` after 1 minute and again after 2 more minutes. It runs in `bash` (Git Bash on the Windows runner) so the same `||` retry works as in the other jobs. The step still fails when all three attempts fail. In the worst case the job takes about 14 of its 30 minutes.  ### Not changed `build.yml`, `release.yml` and `copilot-setup-steps.yml` do not run on pull requests and keep a plain `npm install`.  ## Todos - [x] Tests (CI) - [ ] Documentation - [ ] Typings - [ ] Changelog 
+- **Issue #10182** (2026-12-11): **Close the renderer message channel in the destroyed-renderer test**
+  *Symptoms*: ## This PR contains: - A fix for a test that leaked a RemoteMessageChannel. Test-only, no src change.  ## Describe the problem you have without this PR  Since #10172, `last.test.ts` > `ensure all RemoteMessageChannels have been closed` fails on master and on every open PR, for example on the `storage-localstorage` and `storage-remote` jobs:  ``` 1) last.test.ts (remote)    Error: not all RemoteMessageChannels have been closed (1) ```  The leaked channel has the identifier `electron-ipc-renderer|<key>`. It is the renderer-side channel of the new test `should close the storage instances of a destroyed renderer in the main process`. The test simulates a destroyed renderer, so the renderer-side storage instance is never closed. In a real Electron app that channel lives in the renderer process and goes away with it. The in-process mock keeps it alive. `rendererInstance.close()` cannot be used for cleanup because it would wait forever for an answer from the main side, which no longer listens to that renderer. So the test now calls `closeMessageChannel()` on the renderer instance's channel at the end.  ## Test  `init`, `rx-storage-remote` and `last`: - With `test/unit/rx-storage-remote.test.ts` from master, on the memory storage: 26 passing, 1 failing (`not all RemoteMessageChannels have been closed (1)`). - With this change: 30 passing on memory and 42 passing on remote. - Lint and `check-types` pass.   ## Todos - [x] Tests - [x] Changelog  ## Assisted by - YES, CLAUDE CODE  --- _G
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -994,407 +992,464 @@ export function getRxStorageIpcRenderer(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `601923f7` (2026-12-08)
-**Commit Message**: FIX patch() with an undefined value must remove the field (#10024)
+### Incident Patch 1: `311179ac` (2026-12-11)
+**Commit Message**: FIX remote storage exposed from an RxDatabase rewrote the revision of client writes
+ (#10138)
 
-* FIX patch() with an undefined value must remove the field
+* FIX remote storage exposed from an RxDatabase rewrote the revision of client writes
+
+exposeRxStorageRemote({ database }) handed the client the storage instance
+from database.storageInstances, which is the RxDB wrapper of the exposed
+database. Its bulkWrite() sets _rev and _meta.lwt again with the token and the
+time of the server database, while the client RxDatabase had already set them.
+The client then kept a revision in its document cache that the storage did not
+have, so the next non-incremental write like doc.patch() threw CONFLICT.
+
+getWrappedStorageInstance() now has bulkWriteUnchanged(), the part of its
+bulkWrite() that runs the preStorageWrite hooks, database.lockedRun() and the
+pendingWrites tracking without changing the rows. The remote storage gives
+the client the wrapped instance with bulkWrite replaced by bulkWriteUnchanged,
+so every other method, close() and remove() still go through the wrapper.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
 
-* changelog: link PR
+* Add PR link to changelog
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
+Co-Authored-By: Claude Opu
 
----------
-
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `orga/changelog/fix-patch-undefined-removes-field.json` (added, +11/-0)
+**File**: `orga/changelog/fix-remote-storage-database-mode-revision.json` (added, +11/-0)
 ```diff
 @@ -0,0 +1,11 @@
 +{
 +    "$schema": "./schema.json",
-+    "text": "FIX `patch()` and `incrementalPatch()` of `RxDocument` and `RxLocalDocument` kept a field with the value `undefined` instead of removing it, so the z-schema validator rejected the write with `VD2`",
++    "text": "FIX the remote RxStorage and the remote WebSocket storage stored a different `_rev` and `_meta.lwt` than the client wrote when the remote side was exposed from an `RxDatabase`. The exposed collection rewrote the revision of each write, so `doc.patch()` and other non-incremental writes on the client threw a `CONFLICT` error after the first write of a document",
 +    "links": [
 +        {
-+            "url": "https://github.com/pubkey/rxdb/pull/10024",
-+            "linkText": "#10024"
-+        }
-+    ],
-+    "priority": 4
-+}
-```
-
-**File**: `src/plugins/local-documents/rx-local-document.ts` (modified, +10/-2)
-```diff
-@@ -205,7 +205,11 @@ const RxLocalDocumentPrototype: any = {
-             Object
-                 .entries(patch)
-                 .forEach(([k, v]) => {
--                    docData[k] = v;
-+                    if (typeof v === 'undefined') {
-+                        delete docData[k];
-+                    } else {
-+                        docData[k] = v;
-+                    }
-                 });
-             return docData;
-         });
-@@ -223,7 +227,11 @@ const RxLocalDocumentPrototype: any = {
-             Object
-                 .entries(patch)
-                 .forEach(([k, v]) => {
--                    docData[k] = v;
-+                    if (typeof v === 'undefined') {
-+                        delete docData[k];
-+                    } else {
-+                        docData[k] = v;
-+                    }
-                 });
-             return docData;
-         });
-```
-
-**File**: `src/rx-document.ts` (modified, +10/-2)
-```diff
-@@ -343,7 +343,11 @@ export const basePrototype = {
-         Object
-             .entries(patch)
-             .forEach(([k, v]) => {
--                (newData as any)[k] = v;
-+                if (typeof v === 'undefined') {
-+                    delete (newData as any)[k];
-+                } else {
-+                    (newData as any)[k] = v;
-+                }
-             });
-         return this._saveData(newData, oldData);
-     },
-@@ -359,7 +363,11 @@ export const basePrototype = {
-             Object
-                 .entries(patch)
-                 .forEach(([k, v]) => {
--                    (docData as any)[k] = v;
-+                    if (typeof v === 'undefined') {
-+                        delete (docData as any)[k];
-+                    } else {
-+                        (docData as any)[k] = v;
-+                    }
-                 });
-             return docData;
-         });
-```
-
-**File**: `test/unit/local-documents.test.ts` (modified, +16/-0)
-```diff
-@@ -271,6 +271,22 @@ describe('local-documents.test.ts', () => {
- 
-                 c.database.close();
-             });
-+            it('should remove a field when it is patched to undefined', async () => {
-+                const c = await humansCollection.create(0);
-+                const doc = await c.insertLocal<LocalDocType>('foobar', {
-+                    foo: 'bar',
-+                    added: 'foo'
-+                });
-+
-+                const patched = await doc.patch({ added: undefined });
-+                assert.deepStrictEqual(Object.keys(patched.toJSON().data), ['foo']);
-+
-+                const withAdded = await patched.incrementalPatch({ added: 'foo' });
-+                const incrementalPatched = await withAdded.incrementalPatch({ added: undefined });
-+                assert.deepStrictEqual(Object.keys(incrementalPatched.toJSON().data), ['foo']);
-+
-+                c.database.close();
-+            });
-             it('should throw a conflict when called on an outdated document', async () => {
-                 const c = await humansCollection.create(0);
-                 const doc = await c.insertLocal<LocalDocType>('foobar', {
-```
-
-**File**: `test/unit/rx-document.test.ts` (modified, +31/-0)
-```diff
-@@ -1130,6 +1130,37 @@ describe('rx-document.test.js', () => {
-                 assert.ok(docAfter === returnedDoc);
-                 c.database.close();
-             });
-+            it('should remove a field when it is patched to undefined', async () => {
-+                const db = await createRxDatabase({
-+                    name: randomToken(10),
-+                    storage: config.storage.getStorage()
-+                });
-+                await db.addCollections({
-+                    todos: {
-+                        schema: {
-+                            version: 0,
-+                            primaryKey: 'id',
-+                            type: 'object',
-+                            properties: {
-+                                id: { type: 'string', maxLength: 100 },
-+                                name: { type: 'string' },
-+                                note: { type: 'string' }
-+                            },
-+                            required: ['id', 'name']
-+                        }
-+                    }
-+                });
-+                const doc = await db.todos.insert({ id: 'todo2', name: 'Buy groceries', note: 'Milk, eggs, bread' });
-+
-+                const patched = await doc.patch({ note: undefined });
-+                assert.deepStrictEqual(Object.keys(patched.toJSON()).sort(), ['id', 'name']);
-+
-+                const withNote = await patched.incrementalPatch({ note: 'Milk' });
-+                const incrementalPatched = await withNote.incrementalPatch({ note: undefined });
-+                assert.deepStrictEqual(Object.keys(incrementalPatched.toJSON()).sort(), ['id', 'name']);
-+
-+                await db.close();
-+            });
-         });
-         describe('negative', () => {
-             it('should throw on conflict', async () => {
-```
-
----
-
-### Incident Patch 2: `f16334cd` (2026-12-08)
-**Commit Message**: FIX bulkInsert() success documents put an outdated state into the document cache
- (#9999)
-
-* FIX bulkInsert() success documents put an outdated state into the document cache
-
-The success documents of bulkInsert() are created lazily on the first
-access of the success property. When the documents were changed by
-another instance or a replication before that access, the document cache
-had no entry for them and ignored those change events. The lazy access
-then created the cache entry with the inserted state as the latest state,
-so getLatest(), RxDocument.$ and findOne() by id returned the outdated
-state until the next change. The getter now replays the buffered change
-events since the write into the document cache.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
-
-* changelog: link PR #9999
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
-
----------
-
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `orga/changelog/bulk-insert-success-stale-cache.json` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+{
-+    "$schema": "./schema.json",
-+    "text": "FIX reading `success` of a `bulkInsert()` result after another instance or a replication changed the inserted documents made `getLatest()`, `RxDocument.$` and `findOne()` by id return the old document state",
-+    "links": [
-+        {
-+            "url": "https://github.com/pubkey/rxdb/pull/9999",
-+            "linkText": "#9999"
++            "url": "https://github.com/pubkey/rxdb/pull/10138",
++            "linkText": "#10138"
 +        }
 +    ],
 +    "priority": 5
 +}
 ```
 
-**File**: `src/rx-collection.ts` (modified, +11/-0)
+**File**: `src/plugins/storage-remote/remote.ts` (modified, +3/-1)
 ```diff
-@@ -546,6 +546,8 @@ export class RxCollectionBase<
-          */
-         let rxDocuments: RxDocument<RxDocumentType, OrmMethods, Reactivity>[];
-         const collection = this;
-+        const changeEventBuffer = this._changeEventBuffer;
-+        const counterAfterWrite = changeEventBuffer.getCounter();
-         const ret = {
-             get success() {
-                 if (!rxDocuments) {
-@@ -555,6 +557,15 @@ export class RxCollectionBase<
-                         results
-                     );
-                     rxDocuments = mapDocumentsDataToCacheDocs<RxDocumentType, OrmMethods>(collection._docCache, success) as any;
-+                    /**
-+                     * The written states are older than the stored ones
-+                     * when the documents have been changed in the meantime.
-+                     */
-+                    if (changeEventBuffer.getCounter() !== counterAfterWrite) {
-+                        collection._docCache.onChangeEvents(
-+                            changeEventBuffer.getFrom(counterAfterWrite + 1) || changeEventBuffer.getBuffer()
-+                        );
-+                    }
-                 }
-                 return rxDocuments;
-             },
+@@ -85,7 +85,9 @@ export function exposeRxStorageRemote(settings: RxStorageRemoteExposeSettings):
+                     existingSchema: storageInstance.schema
+                 }));
+             }
+-            return Promise.resolve(storageInstance);
++            return Promise.resolve(Object.assign({}, storageInstance, {
++                bulkWrite: ensureNotFalsy(storageInstance.bulkWriteUnchanged)
++            }));
+         } else {
+             throw new Error('no base given');
+         }
 ```
 
-**File**: `test/unit/rx-collection.test.ts` (modified, +39/-0)
+**File**: `src/rx-storage-helper.ts` (modified, +25/-14)
 ```diff
-@@ -918,6 +918,45 @@ describe('rx-collection.test.ts', () => {
+@@ -571,6 +571,13 @@ export type WrappedRxStorageInstance<RxDocumentType, Internals, InstanceCreation
+      * change events, but it always emits them before bulkWrite() resolves.
+      */
+     pendingWrites?: Set<Promise<unknown>>;
++    /**
++     * Writes the rows to the original storage instance as they are,
++     * without setting a new _rev and _meta.lwt.
++     * Used when the rows already come from another RxDatabase,
++     * like from the client of the remote storage.
++     */
++    bulkWriteUnchanged?: RxStorageInstance<RxDocumentType, Internals, InstanceCreationOptions>['bulkWrite'];
+ };
  
-                     await db.close();
-                 });
-+                it('reading the success documents after a write of another instance must not make the cache return the old state', async () => {
-+                    if (!config.storage.hasMultiInstance) {
-+                        return;
-+                    }
-+                    const dbName = randomToken(10);
-+                    const createDb = async () => {
-+                        const db = await createRxDatabase({
-+                            name: dbName,
-+                            storage: config.storage.getStorage(),
-+                            ignoreDuplicate: true
-+                        });
-+                        await db.addCollections({
-+                            human: { schema: schemas.primaryHuman }
-+                        });
-+                        return db;
-+                    };
-+                    const db1 = await createDb();
-+                    const db2 = await createDb();
-+                    const col1 = db1.human;
-+                    const col2 = db2.human;
+ /**
+@@ -605,9 +612,26 @@ export function getWrappedStorageInstance<
+         return writePromise;
+     }
+ 
++    function bulkWriteUnchanged(
++        rows: BulkWriteRow<RxDocType>[],
++        context: string
++    ) {
++        if (HOOKS.preStorageWrite.length > 0) {
++            runPluginHooks('preStorageWrite', {
++                storageInstance,
++                rows,
++                context
++            });
++        }
++        return trackPendingWrite(database.lockedRun(
++            () => storageInstance.bulkWrite(rows, context)
++        ));
++    }
 +
-+                    let updateEvents = 0;
-+                    const sub = col1.update$.subscribe(() => updateEvents++);
+     const ret: WrappedRxStorageInstance<RxDocType, Internals, InstanceCreationOptions> = {
+         originalStorageInstance: storageInstance,
+         pendingWrites,
++        bulkWriteUnchanged,
+         schema: storageInstance.schema,
+         internals: storageInstance.internals,
+         collectionName: storageInstance.collectionName,
+@@ -696,20 +720,7 @@ export function getWrappedStorageInstance<
+                 }
+             }
+ 
+-            if (HOOKS.preStorageWrite.length > 0) {
+-                runPluginHooks('preStorageWrite', {
+-                    storageInstance: this.originalStorageInstance,
+-                    rows: toStorageWriteRows,
+-                    context
+-                });
+-            }
+-
+-            const writeResult = await trackPendingWrite(database.lockedRun(
+-                () => storageInstance.bulkWrite(
+-                    toStorageWriteRows,
+-                    context
+-                )
+-            ));
++            const writeResult = await bulkWriteUnchanged(toStorageWriteRows, context);
+ 
+             /**
+              * The RxStorageInstance MUST NOT allow to insert already _deleted documents,
+```
+
+**File**: `test/unit/rx-storage-remote.test.ts` (modified, +85/-0)
+```diff
+@@ -861,6 +861,91 @@ describe('rx-storage-remote.test.ts', () => {
+             await dbLocal.close();
+             await colServer.database.close();
+         });
++        it('should store the revision of the client so that a document can be patched after the insert', async () => {
++            const port = await nextPort();
++            const colServer = await humansCollection.create(0, undefined, false, false, memoryStorageWithValidation);
++            await startRxStorageRemoteWebsocketServer({
++                port,
++                database: colServer.database
++            });
++            const colClient = await humansCollection.create(
++                0, undefined, false, false,
++                wrappedValidateAjvStorage({
++                    storage: getRxStorageRemoteWebsocket({
++                        url: 'ws://localhost:' + port,
++                        mode: 'storage'
++                    })
++                })
++            );
 +
-+                    const result = await col1.bulkInsert([schemaObjects.humanData('foobar', 10)]);
-+                    const docOther = await col2.findOne('foobar').exec(true);
-+                    await docOther.incrementalPatch({ age: 20 });
-+                    await waitUntil(() => updateEvents === 1);
++            const doc = await colClient.insert(schemaObjects.humanData('foobar'));
++            const docOnServer = await colServer.findOne('foobar').exec(true);
++            assert.strictEqual(docOnServer.revision, doc.revision);
 +
-+                    const doc = result.success[0];
-+                    assert.strictEqual(doc.age, 10);
-+                    assert.strictEqual(doc.getLatest().age, 20);
-+                    const found = await col1.findOne('foobar').exec(true);
-+                    assert.strictEqual(found.age, 20);
++            const patched = await doc.patch({ firstName: 'Alice' });
++            assert.strictEqual(patched.firstName, 'Alice');
++            const patchedOnServer = await colServer.findOne('foobar').exec(true);
++            assert.strictEqual(patchedOnServer.firstName, 'Alice');
++            assert.strictEqual(patchedOnServer.revision, patched.revision);
 +
-+                    sub.unsubscribe();
-+                    await db1.close();
-+                    await db2.close();
-+                });
-             });
-             describe('negative', () => {
-                 it('should throw if one already exists', async () => {
++            await colClient.database.close();
++            await colServer.database.close();
++        });
++        it('should not let requestIdlePromise() of the exposed RxDatabase resolve while a write of the client is running', async () => {
++            const colServer = await humansCollection.create(
++                0, undefined, false, false,
++                wrappedValidateAjvStorage({
++                    storage: getRxStorageDexie({
++                        indexedDB: fakeIndexedDB,
++                        IDBKeyRange: fakeIDBKeyRange
++                    })
++                })
++            );
++            const toRemote$ = new Subject<MessageToRemote>();
++            const fromRemote$ = new Subject<MessageFromRemote>();
++            const answeredRequestIds = new Set<string>();
++            const checks: Promise<boolean>[] = [];
++            exposeRxStorageRemote({
++                database: colServer.database,
++                messages$: toRemote$,
++                send(msg) {
++                    answeredRequestIds.add(msg.answerTo);
++                    fromRemote$.next(msg);
++                }
++            });
++            const colClient = await humansCollection.create(
++                0, undefined, false, false,
++                wrappedValidateAjvStorage({ storage: getRxStorageRemote({
++                    identifier: 'in-process-' + randomToken(10),
++                    mode: 'storage',
++                    messageChannelCreator: () => Promise.resolve({
++                        messages$: fromRemote$,
++                        send(msg) {
++                            toRemote$.next(msg);
++                            if (msg.method === 'bulkWrite') {
++                                checks.push(
++                                    colServer.database.requestIdlePromise()
++                                        .then(() => answeredRequestIds.has(msg.requestId))
++                                );
++                            }
++                        },
++                        close() {
++                            return Promise.resolve();
++                        }
++                    })
++                }) })
++            );
++
++            await colClient.bulkInsert(
++                new Array(500).fill(0).map(() => schemaObjects.humanData())
++            );
++            const writeDoneBeforeIdle = await Promise.all(checks);
++            assert.ok(writeDoneBeforeIdle.length > 0);
++            assert.ok(writeDoneBeforeIdle.every(done => done));
++
++            await colClient.database.close();
++            await colServer.database.close();
++        });
+     });
+     describe('mode setting with RemoteMessageChannel reuse', () => {
+         const getStorage = (port: number) => wrappedValidateAjvStorage({
 ```
 
 ---
 
-### Incident Patch 3: `57112b74` (2026-12-08)
-**Commit Message**: FIX importJSON() merge dropped attachments with the id __proto__
- (#10026)
+### Incident Patch 2: `cde952c0` (2026-12-11)
+**Commit Message**: FIX database.close() never resolved when called during the migration of the replication meta storage (#10154)
 
-* FIX importJSON() merge dropped attachments with the id __proto__
+* FIX close() hung when the database was closed while the schema migration migrated the replication state
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
+When a collection that was replicated before is migrated, the migration
+also migrates the replication meta storage (a connected storage). When the
+database was closed during that step, the canceled migration closed its
+storage instances while the push batch of its internal replication was still
+running:
 
-* changelog: link PR
+- migrateStorage() returns early on cancel, and the connected-storage branch
+  of migrateOldCollections() then closed the new meta storage directly.
+- runStartedMigration() closed all open storage instances in its finally
+  block without waiting for the canceled replications, which cancel() waits
+  for before it closes them.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
+The running batch then called findDocumentsById() or bulkWrite() on a closed
+storage instance. On the remote storage such a request is never answered, so
+cancel() waited forever for the replication queue and database.close() never
+resolved. Now both places leave the storage instances to cancel(), or wait
+until the canceled replications have finis
 
----------
-
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `orga/changelog/fix-import-json-merge-proto-attachment.json` (added, +11/-0)
+**File**: `orga/changelog/fix-migration-close-hangs-with-replication-meta.json` (added, +11/-0)
 ```diff
 @@ -0,0 +1,11 @@
 +{
 +    "$schema": "./schema.json",
-+    "text": "FIX `importJSON()` with the `merge` mode dropped attachments with the id `__proto__` of the existing document and of the dump",
++    "text": "FIX `close()` never resolved on the remote storage when the database was closed while the schema migration migrated the replication state of the collection, because the canceled migration closed its storage instances before the running batch had finished",
 +    "links": [
 +        {
-+            "url": "https://github.com/pubkey/rxdb/pull/10026",
-+            "linkText": "#10026"
++            "url": "https://github.com/pubkey/rxdb/pull/10154",
++            "linkText": "#10154"
 +        }
 +    ],
 +    "priority": 3
 +}
 ```
 
-**File**: `src/plugins/json-dump/index.ts` (modified, +4/-5)
+**File**: `src/plugins/migration-schema/rx-migration-state.ts` (modified, +7/-1)
 ```diff
-@@ -281,11 +281,10 @@ async function importDumpRxCollection<RxDocType>(
-                  * that are not in the dump are kept.
-                  */
-                 document._meta = previous._meta;
--                document._attachments = Object.assign(
--                    {},
--                    previous._attachments,
--                    attachments
--                );
-+                document._attachments = {
-+                    ...previous._attachments,
-+                    ...attachments
-+                };
-                 return {
-                     previous,
-                     document
+@@ -115,6 +115,7 @@ export class RxMigrationState {
+      */
+     public openStorageInstances = new Set<RxStorageInstance<any, any, any>>();
+     public canceled: boolean = false;
++    private replicationsStopped: Promise<unknown> = PROMISE_RESOLVE_TRUE;
+     private resolveCanceled: () => void = () => { };
+     /**
+      * Resolves when the migration is canceled,
+@@ -274,6 +275,7 @@ export class RxMigrationState {
+         } finally {
+             this.stopHeartbeat();
+             if (this.canceled) {
++                await this.replicationsStopped;
+                 await this.closeOpenStorageInstances();
+             }
+             /**
+@@ -432,6 +434,9 @@ export class RxMigrationState {
+                         connectedInstance.newStorage,
+                         batchSize
+                     );
++                    if (this.canceled) {
++                        return;
++                    }
+                     this.openStorageInstances.delete(connectedInstance.newStorage);
+                     await connectedInstance.newStorage.close();
+                 })
+@@ -924,7 +929,7 @@ export class RxMigrationState {
+         this.stopHeartbeat();
+         const interrupted = this.collection.migrationInProgress;
+         this.collection.migrationInProgress = false;
+-        await Promise.all(
++        this.replicationsStopped = Promise.all(
+             Array.from(this.replicationStates.values())
+                 .map(async (state) => {
+                     await cancelRxStorageReplication(state).catch(() => { });
+@@ -947,6 +952,7 @@ export class RxMigrationState {
+                     }
+                 })
+         );
++        await this.replicationsStopped;
+         await this.updateStatusQueue.catch(() => { });
+ 
+         /**
 ```
 
-**File**: `test/unit/import-export.test.ts` (modified, +40/-0)
+**File**: `test/unit/migration-schema.test.ts` (modified, +39/-0)
 ```diff
-@@ -880,6 +880,46 @@ describe('import-export.test.js', () => {
+@@ -4287,6 +4287,45 @@ describe('migration-schema.test.ts', function () {
+                 assert.strictEqual(await isSettled(startPromise), true, 'startMigration() must settle');
+                 await state.db.close();
+ 
++                await ensureMigrationContinuesAfterReopen(dbName, storage);
++            });
++            it('must settle close() when the database is closed while the replication state of the collection is migrated', async () => {
++                const dbName = randomToken(10);
++                const storage = config.storage.getStorage();
++                await createClosingTestState(dbName, storage);
++
++                const dbWithReplication = await createRxDatabase({
++                    name: dbName,
++                    storage
++                });
++                await dbWithReplication.addCollections({
++                    items: { schema: schema0 }
++                });
++                const replicationState = replicateRxCollection<any, any>({
++                    collection: dbWithReplication.items,
++                    replicationIdentifier: 'close-during-migration',
++                    live: false,
++                    waitForLeadership: false,
++                    push: {
++                        handler: () => Promise.resolve([])
++                    }
++                });
++                ensureReplicationHasNoErrors(replicationState);
++                await replicationState.awaitInitialReplication();
++                await replicationState.cancel();
++                await dbWithReplication.close();
++
++                const state = await openWithHeldStrategy(dbName, storage);
++                const startPromise = state.db.items.startMigration();
++                startPromise.catch(() => { });
++                await state.started;
++
++                const closePromise = state.db.close();
++                await Promise.race([closePromise, wait(100)]);
++                state.release();
++                assert.strictEqual(await isSettled(closePromise), true, 'close() must settle');
++                assert.strictEqual(await isSettled(startPromise), true, 'startMigration() must settle');
++
+                 await ensureMigrationContinuesAfterReopen(dbName, storage);
              });
-             await mergeWithoutCol.database.close();
          });
-+        it('importJSON() merge must keep an existing attachment with the id __proto__', async () => {
-+            if (!config.storage.hasAttachments) {
-+                return;
-+            }
-+            const source = await humansCollection.createAttachments(0);
-+            const target = await humansCollection.createAttachments(0);
-+            const data = schemaObjects.humanData('alice');
-+            const doc = await source.insert(data);
-+            await doc.putAttachment({ id: 'dump.txt', type: 'text/plain', data: createBlob('meow', 'text/plain') });
-+            const json = await source.exportJSON({ attachments: true });
-+            const tdoc = await target.insert(data);
-+            await tdoc.putAttachment({ id: '__proto__', type: 'text/plain', data: createBlob('woof', 'text/plain') });
-+            await target.importJSON(json, 'merge');
-+            const after = await target.findOne('alice').exec(true);
-+            assert.deepStrictEqual(after.allAttachments().map(a => a.id).sort(), ['__proto__', 'dump.txt']);
-+            await source.database.close();
-+            await target.database.close();
-+        });
-+        it('importJSON() merge must import an attachment with the id __proto__ from a parsed dump', async () => {
-+            if (!config.storage.hasAttachments) {
-+                return;
-+            }
-+            const source = await humansCollection.createAttachments(0);
-+            const target = await humansCollection.createAttachments(0);
-+            const data = schemaObjects.humanData('alice');
-+            const doc = await source.insert(data);
-+            await doc.putAttachment({ id: '__proto__', type: 'text/plain', data: createBlob('meow', 'text/plain') });
-+            const json = JSON.parse(JSON.stringify(await source.exportJSON({ attachments: true })));
-+            const tdoc = await target.insert(data);
-+            await tdoc.putAttachment({ id: 'existing.txt', type: 'text/plain', data: createBlob('woof', 'text/plain') });
-+            await target.importJSON(json, 'merge');
-+            const after = await target.findOne('alice').exec(true);
-+            assert.deepStrictEqual(after.allAttachments().map(a => a.id).sort(), ['__proto__', 'existing.txt']);
-+            assert.strictEqual(
-+                await ensureNotFalsy(after.getAttachment('__proto__')).getStringData(),
-+                'meow'
-+            );
-+            await source.database.close();
-+            await target.database.close();
-+        });
-         it('should work on the database level', async () => {
-             if (!config.storage.hasAttachments) {
-                 return;
+```
+
+---
+
+### Incident Patch 3: `d5356fd8` (2026-12-11)
+**Commit Message**: Fix master CI: flaky appwrite batchSize test and out-of-order FoundationDB bulkWrite() (#10183)
+
+* Make the appwrite push.batchSize test independent of how the push batches are timed
+
+On the mongodb storage the test failed in CI with listedIdAmounts [1, 1]
+instead of [1, 1, 1]. The test now checks that every listDocuments()
+request asks for exactly one id, which is what push.batchSize: 1 controls,
+instead of the exact number of requests.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
+
+* Fix master CI: deterministic appwrite batchSize test, ordered FoundationDB bulkWrite()
+
+- replicateAppwrite() test: the random test data has age 1..100, so a doc with
+  age 99 was not changed by the patch to 99 and not pushed again, which gave
+  [1, 1] instead of [1, 1, 1]. Patch to 999 instead.
+- FoundationDB RxStorage: bulkWrite() awaits attachment data before its
+  transaction, so concurrent calls could commit out of order. Queue the
+  writes like the DenoKV and MongoDB storages do.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
+
+* Link changelo
+
+**File**: `orga/changelog/foundationdb-bulkwrite-order.json` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++{
++    "$schema": "./schema.json",
++    "text": "FIX FoundationDB RxStorage could commit a later `bulkWrite()` before an earlier one that had to read attachment data first, so `getChangedDocumentsSince()` could miss a document",
++    "links": [
++        {
++            "url": "https://github.com/pubkey/rxdb/pull/10183",
++            "linkText": "#10183"
++        }
++    ],
++    "priority": 4
++}
+```
+
+**File**: `src/plugins/storage-foundationdb/rx-storage-instance-foundationdb.ts` (modified, +11/-1)
+```diff
+@@ -66,6 +66,7 @@ export class RxStorageInstanceFoundationDB<RxDocType> implements RxStorageInstan
+ 
+     public closed?: Promise<void>;
+     private changes$: Subject<EventBulk<RxStorageChangeEvent<RxDocumentData<RxDocType>>, RxStorageDefaultCheckpoint>> = new Subject();
++    private writeQueue: Promise<any> = PROMISE_RESOLVE_VOID;
+ 
+     constructor(
+         public readonly storage: RxStorageFoundationDB,
+@@ -79,7 +80,16 @@ export class RxStorageInstanceFoundationDB<RxDocType> implements RxStorageInstan
+         this.primaryPath = getPrimaryFieldOfPrimaryKey(this.schema.primaryKey);
+     }
+ 
+-    async bulkWrite(
++    bulkWrite(
++        documentWrites: BulkWriteRow<RxDocType>[],
++        context: string
++    ): Promise<RxStorageBulkWriteResponse<RxDocType>> {
++        const ret = this.writeQueue.then(() => this._bulkWrite(documentWrites, context));
++        this.writeQueue = ret.catch(() => { });
++        return ret;
++    }
++
++    private async _bulkWrite(
+         documentWrites: BulkWriteRow<RxDocType>[],
+         context: string
+     ): Promise<RxStorageBulkWriteResponse<RxDocType>> {
+```
+
+**File**: `test/unit/replication.test.ts` (modified, +2/-2)
+```diff
+@@ -4918,11 +4918,11 @@ describe('replication.test.ts', () => {
+             assert.strictEqual(serverDocs.size, 3);
+ 
+             const localDocs = await localCollection.find().exec();
+-            await Promise.all(localDocs.map(doc => doc.incrementalPatch({ age: 99 })));
++            await Promise.all(localDocs.map(doc => doc.incrementalPatch({ age: 999 })));
+             await runPush();
+ 
+             const serverDocsArray = Array.from(serverDocs.values());
+-            assert.ok(serverDocsArray.every(doc => doc.age === 99 && doc.modified === true));
++            assert.ok(serverDocsArray.every(doc => doc.age === 999 && doc.modified === true));
+             assert.deepStrictEqual(listedIdAmounts, [1, 1, 1]);
+ 
+             await localCollection.database.close();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10050** (2026-12-09): Update angular monorepo to v22.3.2 (@renovate[bot])
-- **PR #10044** (2026-12-08): CI: retry npm install when it fails
- (@pubkey)
-- **PR #10043** (2026-12-08): CI: fix example-tauri and pin the remaining dependency versions (@pubkey)
-- **PR #10042** (2026-12-08): FIX a query returned no documents when the limit of the given query object was set to 0 after find() (@pubkey)
-- **PR #10041** (2026-12-08): FIX GraphQL query builders for nullable object fields (@pubkey)
-- **PR #10040** (2026-12-08): FIX MongoDB storage queries on collections with _id as primary key (@pubkey)
+- **PR #10183** (2026-12-11): Fix master CI: flaky appwrite batchSize test and out-of-order FoundationDB bulkWrite() (@pubkey)
+- **PR #10182** (2026-12-11): Close the renderer message channel in the destroyed-renderer test (@pubkey)
+- **PR #10181** (2026-12-11): FIX schema migration kept closed collections in memory while the database stayed open (@pubkey)
+- **PR #10180** (2026-12-11): FIX wrong text in the SC1 error message (@pubkey)
+- **PR #10179** (2026-12-11): FIX replicateAppwrite() ignored the push options batchSize, modifier, initialCheckpoint and waitBeforePersist (@pubkey)
+- **PR #10178** (2026-12-11): FIX addState() with validate-ajv-standalone threw VD3 (@pubkey)
 
 ---
 
@@ -1414,30 +1469,30 @@ Co-authored-by: Claude <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. patch() with an undefined value must remove the field
+## X. remote storage exposed from an RxDatabase rewrote the revision of client writes
 
 **RULE**:
-When implementing operations in `orga/changelog/fix-patch-undefined-removes-field.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `orga/changelog/fix-remote-storage-database-mode-revision.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `601923f7`: patch() with an undefined value must remove the field. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `311179ac`: remote storage exposed from an RxDatabase rewrote the revision of client writes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `orga/changelog/fix-patch-undefined-removes-field.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `orga/changelog/fix-remote-storage-database-mode-revision.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 {
     "$schema": "./schema.json",
-    "text": "FIX `patch()` and `incrementalPatch()` of `RxDocument` and `RxLocalDocument` kept a field with the value `undefined` instead of removing it, so the z-schema validator rejected the write with `VD2`",
+    "text": "FIX the remote RxStorage and the remote WebSocket storage stored a different `_rev` and `_meta.lwt` than the client wrote when the remote side was exposed from an `RxDatabase`. The exposed collection rewrote the revision of each write, so `doc.patch()` and other non-incremental writes on the client threw a `CONFLICT` error after the first write of a document",
     "links": [
         {
-            "url": "https://github.com/pubkey/rxdb/pull/10024",
-            "linkText": "#10024"
+            "url": "https://github.com/pubkey/rxdb/pull/10138",
+            "linkText": "#10138"
         }
     ],
-    "priority": 4
+    "priority": 5
 }
 ```
 
@@ -1448,7 +1503,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `601923f7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `311179ac` are properly handled with clean fallback behavior.
 
 
 ## Consequences

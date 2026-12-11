@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T16:12:38.462Z",
+  "last_updated": "2026-12-11T16:23:50.239Z",
   "total_records": 3844,
   "domains": {
     "A": {
@@ -9578,8 +9578,8 @@
       "title": "Research & Knowledge Intelligence: Viggle/Qwen-Image-2.1-viggle-turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-qwen-image-2-1-viggle-turbo-research-knowledge-intelligence-viggle-qwe.md",
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
-      "content_hash": "bf36f1bdd232939bbaf95737c06c607ecf06fddbe1e4a011840adda4cd89b364",
-      "created_at": "2026-12-10T01:03:37.577Z"
+      "content_hash": "f48783244f23be913b5202176412cca8089286d4d46b26b8f78700bd496f3cfb",
+      "created_at": "2026-12-11T16:23:34.541Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-cilium-cilium-core-invariants",
@@ -9596,8 +9596,8 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-qwen-image-2.1-viggle-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-viggle-qwen-image-2.1-viggle-turbo-learnings",
-      "content_hash": "391ac00cbb2f47dc2b043ce0fe1bb8af15eecfc405646a9f47da24058a6253b6",
-      "created_at": "2026-12-10T01:03:51.857Z"
+      "content_hash": "f6808b052341086bb0b935d78285392f20b1747c3780ead2f09443b96ca7bb25",
+      "created_at": "2026-12-11T16:23:46.752Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants",
@@ -10577,8 +10577,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "6e38484c1b930b18e6cc4a0d23efec48bf87c78a06a2e618d060dc9f00202463",
-      "created_at": "2026-12-11T14:37:36.369Z"
+      "content_hash": "c1eb039c27bfb8bc1f9627d2fd387186a4d9defdeab7cc8f6c0fa50dc8ee1062",
+      "created_at": "2026-12-11T16:23:50.239Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12434,8 +12434,8 @@
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "repository": "pubkey/rxdb",
-      "content_hash": "e0c1805df587751d7915a64a0272108409125bac90eca1f959cb5871a93fc28b",
-      "created_at": "2026-12-09T13:47:08.741Z"
+      "content_hash": "8ffae55b53f51b07b18796caa3dfabbad19c944f1ae57e6cb76462fbd8775e10",
+      "created_at": "2026-12-11T16:23:42.940Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants",
@@ -12545,8 +12545,8 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-learnings-technical-construction-intelligence-pubkey-rxdb-learnings-.md",
       "repository": "pubkey-rxdb-learnings",
-      "content_hash": "f640890fbe0162368e4056981973a14f8df68f091fe92d2d00fc1e52a7184c76",
-      "created_at": "2026-12-09T13:47:26.876Z"
+      "content_hash": "bd0795211ed7736ff883f9855d593d1eaca0430a80632cc913a806b53229d2ba",
+      "created_at": "2026-12-11T16:23:48.438Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
