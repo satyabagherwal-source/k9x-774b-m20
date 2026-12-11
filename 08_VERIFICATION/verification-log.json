@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-3KJ1",
-    "timestamp": "2026-12-09T20:04:04.909Z",
-    "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
-    "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
-    "contentHash": "6794f59463c9e625c0cb34a5a51139e9dae92521b87f7cebc1c7199762469a58",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-H0NL",
     "timestamp": "2026-12-09T20:14:32.337Z",
     "repository": "Nanbeige/Nanbeige4.3-3B",
@@ -7492,6 +7477,21 @@
     "contentHash": "2de1bd584f88224406fba9c3a87cb5f2c609b98140f4644762e6c4b157e6f1a2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-L413",
+    "timestamp": "2026-12-11T18:29:05.319Z",
+    "repository": "akhilaaa3/Jev-Omni",
+    "learningId": "learn-huggingface-akhilaaa3-jev-omni",
+    "contentHash": "60526cf9d01304c4b5f71132607da486a15f0b3dc71e1b46c759df8303508876",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -18182,3 +18182,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-qwen-image-2-1` | `https://huggingface.co/Comfy-Org/Qwen-Image-2.1` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-11T18:13:26.522Z |
 | `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `5d9b0386` | Multi-dimensional audit evidence | 2026-12-11T18:13:28.886Z |
 | `learn-github-openreplay-openreplay` | `https://github.com/openreplay/openreplay` | `81884078` | Multi-dimensional audit evidence | 2026-12-11T18:13:34.127Z |
+| `learn-huggingface-akhilaaa3-jev-omni` | `https://huggingface.co/akhilaaa3/Jev-Omni` | `hf-akhilaa` | Multi-dimensional audit evidence | 2026-12-11T18:29:05.325Z |

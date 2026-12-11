@@ -18149,3 +18149,4 @@
 | `CYCLE-20261211-0ZN8` | `2026-12-11T18:13:26.516Z` | `Comfy-Org/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-qwen-image-2.1-learnings.md` | Yes (`fed6e937...`) |
 | `CYCLE-20261211-11GW` | `2026-12-11T18:13:28.880Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13537` | Yes (`c126d080...`) |
 | `CYCLE-20261211-15II` | `2026-12-11T18:13:34.122Z` | `openreplay/openreplay` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13538` | Yes (`2de1bd58...`) |
+| `CYCLE-20261211-L413` | `2026-12-11T18:29:05.319Z` | `akhilaaa3/Jev-Omni` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md` | Yes (`60526cf9...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T18:13:40.705Z",
+  "last_updated": "2026-12-11T18:29:21.500Z",
   "total_records": 3852,
   "domains": {
     "A": {
@@ -10507,8 +10507,8 @@
       "title": "Research & Knowledge Intelligence: akhilaaa3/Jev-Omni Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akhilaaa3-jev-omni-research-knowledge-intelligence-akhilaaa3-jev-omni-core-in.md",
       "repository": "akhilaaa3/Jev-Omni",
-      "content_hash": "a2e7c438e73fd692a1fee016f6bc1108440421a649a00a4b1d39fadcec8df471",
-      "created_at": "2026-12-10T03:09:48.201Z"
+      "content_hash": "0d6e88e156eedc1ac86aaffceb69510e6f56a06c63465602f7e762826a747c7e",
+      "created_at": "2026-12-11T18:29:05.792Z"
     },
     "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-core-invariants",
@@ -10567,8 +10567,8 @@
       "title": "Research & Knowledge Intelligence: hf-akhilaaa3-jev-omni-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akhilaaa3-jev-omni-learnings-research-knowledge-intelligence-hf-akhilaaa3-jev.md",
       "repository": "hf-akhilaaa3-jev-omni-learnings",
-      "content_hash": "8fa1a0b6606638e478e7de68d0e449d42ded3b731b50b2a9b50e09e352305f34",
-      "created_at": "2026-12-10T03:10:02.338Z"
+      "content_hash": "3b5eca83d22cdd8e3980a662e3488608883a2620e52d0d09f8a31b9c1b53dbca",
+      "created_at": "2026-12-11T18:29:17.434Z"
     },
     "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in",
@@ -10585,8 +10585,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c1eb039c27bfb8bc1f9627d2fd387186a4d9defdeab7cc8f6c0fa50dc8ee1062",
-      "created_at": "2026-12-11T16:23:50.239Z"
+      "content_hash": "37d69b1ce31e2ae19b5ce488ccab4aedfc4d41b05cbb9dd6c091534b8f0bc0fe",
+      "created_at": "2026-12-11T18:29:21.500Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -25023,8 +25023,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "3669ed3bad7979f09346d886d955f9a9f31da42935608bb1217ac77d9041f1c8",
-      "created_at": "2026-12-11T13:18:28.106Z"
+      "content_hash": "5e1e55df7217d74e1026b1fc21b4001ccc79d8b2e700092c844ff4dd9f26ce7f",
+      "created_at": "2026-12-11T18:29:19.251Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

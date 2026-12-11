@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T18:13:40.967Z",
+  "last_updated": "2026-12-11T18:29:21.854Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2b16b8846c997a64861bf3d3eeecea39c223dacc3acc325cb844dc9558d4a07",
+      "content_hash": "2a0cea5f5350bb02dd5c4f6ce940f74b802a02793a47a14b99f29234cb7f96d3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T13:18:28.398Z"
+      "persisted_at": "2026-12-11T18:29:19.587Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "87907ad8cbc5560bbe7a3a2f6ae2194778db740e0cea32f1e23519e29fccd26a",
+      "content_hash": "fe3a138f4e317a4658e0f675665bba9ca36a8482f02b47dcee6aadeb23ce1043",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T13:18:28.714Z"
+      "persisted_at": "2026-12-11T18:29:19.880Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -113631,9 +113631,9 @@
       "title": "Research & Knowledge Intelligence: akhilaaa3/Jev-Omni Core Invariants",
       "repository": "akhilaaa3/Jev-Omni",
       "source_version": "hf-akhilaaa3-jev-omni",
-      "content_hash": "a2e7c438e73fd692a1fee016f6bc1108440421a649a00a4b1d39fadcec8df471",
+      "content_hash": "0d6e88e156eedc1ac86aaffceb69510e6f56a06c63465602f7e762826a747c7e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T03:09:48.201Z"
+      "persisted_at": "2026-12-11T18:29:05.792Z"
     },
     "candidate_directive-batch-qdrant-upserts-under-the-32mb-request-limit-7140": {
       "item_id": "candidate_directive-batch-qdrant-upserts-under-the-32mb-request-limit-7140",
@@ -113679,9 +113679,9 @@
       "title": "Research & Knowledge Intelligence: hf-akhilaaa3-jev-omni-learnings Core Invariants",
       "repository": "hf-akhilaaa3-jev-omni-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fa1a0b6606638e478e7de68d0e449d42ded3b731b50b2a9b50e09e352305f34",
+      "content_hash": "3b5eca83d22cdd8e3980a662e3488608883a2620e52d0d09f8a31b9c1b53dbca",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T03:10:02.338Z"
+      "persisted_at": "2026-12-11T18:29:17.434Z"
     },
     "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in": {
       "item_id": "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1eb039c27bfb8bc1f9627d2fd387186a4d9defdeab7cc8f6c0fa50dc8ee1062",
+      "content_hash": "37d69b1ce31e2ae19b5ce488ccab4aedfc4d41b05cbb9dd6c091534b8f0bc0fe",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T16:23:50.239Z"
+      "persisted_at": "2026-12-11T18:29:21.500Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "85058bb3cefc82bfe71d535a8fd027e6bce8efc9f5269ac8676d227f6624f619",
+      "content_hash": "4e68a9a4084661eb8c17f9320cfcbbfb443411057b013062bd5bbb17cc1755b3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T16:23:50.507Z"
+      "persisted_at": "2026-12-11T18:29:21.854Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -267573,9 +267573,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3669ed3bad7979f09346d886d955f9a9f31da42935608bb1217ac77d9041f1c8",
+      "content_hash": "5e1e55df7217d74e1026b1fc21b4001ccc79d8b2e700092c844ff4dd9f26ce7f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T13:18:28.106Z"
+      "persisted_at": "2026-12-11T18:29:19.251Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -300275,7 +300275,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akhilaaa3/Jev-Omni",
       "source_version": "hf-akhilaaa3-jev-omni",
-      "content_hash": "7ff769a6f0c07aa7481a6832546aa4aa448e4cdd81bf91b95e6b620f22bcd287",
+      "content_hash": "60526cf9d01304c4b5f71132607da486a15f0b3dc71e1b46c759df8303508876",
       "dossier_path": "07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md",
       "promoted_rules": [
@@ -300300,7 +300300,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T03:09:47.553Z",
+      "verified_at": "2026-12-11T18:29:04.928Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -465316,13 +465316,13 @@
       "item_id": "candidate_directive-ai-show-the-server-output-when-opencode-never-announces-its-listener",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-414L-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LG8U-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "title": "ai): show the server output when OpenCode never announces its listener",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "998c029bef4bca8cc73138dcec99d6baa4e7621f652fa39821d2f0a384d08ca1",
+      "content_hash": "fce2bad7e30a51172f00e91406bcbb37483144a5456388229988554b1d261bd7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T16:23:49.945Z"
+      "persisted_at": "2026-12-11T18:29:21.158Z"
     },
     "candidate_directive-datastore-register-the-expired-relationships-gc-metric": {
       "item_id": "candidate_directive-datastore-register-the-expired-relationships-gc-metric",
@@ -466336,13 +466336,13 @@
       "item_id": "candidate_directive-graph-skip-repeated-type-head-parsing-in-member-resolution",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HN69-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LEHX-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
       "title": "graph): skip repeated type head parsing in member resolution",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c73c6823a283b4d7d2b472c2d8df445625a3e82b65393b2b49a14c6677c65fdd",
+      "content_hash": "f383dbbb33a57f8e3963eb71dad4ce83d94d08ab141084760d64ba05332ea4aa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T13:18:27.735Z"
+      "persisted_at": "2026-12-11T18:29:18.892Z"
     },
     "rule-13269": {
       "learning_id": "rule-13269",
