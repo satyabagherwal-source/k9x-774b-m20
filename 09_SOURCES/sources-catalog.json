@@ -345,8 +345,8 @@
     "sourceUrl": "https://huggingface.co/Lightricks/LTX-2.5",
     "sourceVersion": "hf-lightricks-ltx-2.5",
     "license": "Open-Source",
-    "contentHash": "9319b46869e65b07c15da2101258cee2a6a3d29ede4121451301c0298b43a78a",
-    "lastHarvestedAt": "2026-12-10T00:42:22.589Z",
+    "contentHash": "03a32931b2ff98c4e5e81d8ac15e4a562f27b6f3f0131297934cd8f2e1ba1864",
+    "lastHarvestedAt": "2026-12-11T16:00:24.361Z",
     "learningId": "learn-huggingface-lightricks-ltx-2-5"
   },
   "hf-prism-ml-ternary-bonsai-2-27b-gguf": {
@@ -2783,10 +2783,10 @@
     "repository": "cachix/devenv",
     "platform": "github",
     "sourceUrl": "https://github.com/cachix/devenv",
-    "sourceVersion": "a5351a46",
+    "sourceVersion": "228d4224",
     "license": "Apache-2.0",
-    "contentHash": "01beff3a717eae0823dece224b2d60ca7091d370419ec41e2425978695b5d7f1",
-    "lastHarvestedAt": "2026-12-11T03:52:53.818Z",
+    "contentHash": "911aeba454c55595339f7d86ba11bee145be6d6c522e157f4b1150a3186b1bf5",
+    "lastHarvestedAt": "2026-12-11T16:00:27.689Z",
     "learningId": "learn-github-cachix-devenv"
   },
   "pubkey-rxdb": {

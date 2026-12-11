@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T15:49:40.017Z",
+  "last_updated": "2026-12-11T16:00:39.653Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34087,
+  "total_items": 34089,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -234538,9 +234538,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "293591f4914e5e6d8230042a8270df325e74ddf5f02213007ff877e7663307cc",
+      "content_hash": "efd39469f0a5b364d1907f09c89e48b78ef3e75a6f06d0b864c8e58d8f9fe6b2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T15:37:47.207Z"
+      "persisted_at": "2026-12-11T16:00:39.406Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234550,9 +234550,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "7978a44b84b27c28466d7ce2423c68a7036803948887930ea225515ad45c8e58",
+      "content_hash": "c97989fcd7b275a9ac3933dad440d8b8cc4c765512d929c333cca37987bb89ec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T15:37:47.450Z"
+      "persisted_at": "2026-12-11T16:00:39.653Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -250683,8 +250683,8 @@
       "slug": "cachix-devenv",
       "platform": "github",
       "source_url": "https://github.com/cachix/devenv",
-      "source_version": "a5351a46",
-      "content_hash": "01beff3a717eae0823dece224b2d60ca7091d370419ec41e2425978695b5d7f1",
+      "source_version": "228d4224",
+      "content_hash": "911aeba454c55595339f7d86ba11bee145be6d6c522e157f4b1150a3186b1bf5",
       "dossier_path": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "promoted_rules": [
@@ -250757,6 +250757,11 @@
           "number": 13385,
           "title": "skip project initialization during garbage collection",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13518,
+          "title": "Empirical Invariant Guard in devenv.lock",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250764,7 +250769,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T03:52:53.480Z",
+      "verified_at": "2026-12-11T16:00:27.370Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250806,10 +250811,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-architecture-intelligence-cachix-devenv-core-invariants.md",
       "title": "Architecture Intelligence: cachix/devenv Core Invariants",
       "repository": "cachix/devenv",
-      "source_version": "a5351a46",
-      "content_hash": "be3c231add1ae80bb67a6a95da6c1b2cbe4299aeb9adcdc8587350428590c5a0",
+      "source_version": "228d4224",
+      "content_hash": "3ffaa0ccec19080f24533f91fd106d1c94215d9fe4a5c0329b639e4c4f7579e5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T03:52:54.421Z"
+      "persisted_at": "2026-12-11T16:00:28.294Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv",
@@ -250818,10 +250823,10 @@
       "relative_path": "08_VERIFICATION/cachix-devenv-verification-protocol-empirical-defect-shield-for-cachix-devenv.md",
       "title": "Verification Protocol: Empirical Defect Shield for cachix/devenv",
       "repository": "cachix/devenv",
-      "source_version": "a5351a46",
-      "content_hash": "383da2ff302a60d47403f59113eb71c438b33d88aa6274e31f67b6bc2f359b0f",
+      "source_version": "228d4224",
+      "content_hash": "0c48f21fc6474d2b433ffadf6dbcf9cd45127639edd6b32794fdb7bdc56bbc29",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T03:52:54.692Z"
+      "persisted_at": "2026-12-11T16:00:28.558Z"
     },
     "learn-github-necolas-react-native-web": {
       "learning_id": "learn-github-necolas-react-native-web",
@@ -251127,9 +251132,9 @@
       "title": "Architecture Intelligence: cachix-devenv-learnings Core Invariants",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "a464d5527dab8a16fd6251bd22edbbe2214609d5368aede11ecec63cbc9d5eb4",
+      "content_hash": "14fd0e53f5cf8fc790e2af69545aaf91caf7b4eb78d5b9d58a3967bd823a4ee9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T03:53:10.984Z"
+      "persisted_at": "2026-12-11T16:00:37.412Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv-learnings",
@@ -251139,9 +251144,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cachix-devenv-learnings",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe8f930c7e63af5e44cff06f134abd2f0171003303e14b594849f69e92b55c1a",
+      "content_hash": "080214380570efd337b4664e8ad7a964977af343451a888d876846a2d87ee703",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T03:53:11.249Z"
+      "persisted_at": "2026-12-11T16:00:37.652Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar",
@@ -298572,7 +298577,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Lightricks/LTX-2.5",
       "source_version": "hf-lightricks-ltx-2.5",
-      "content_hash": "9319b46869e65b07c15da2101258cee2a6a3d29ede4121451301c0298b43a78a",
+      "content_hash": "03a32931b2ff98c4e5e81d8ac15e4a562f27b6f3f0131297934cd8f2e1ba1864",
       "dossier_path": "07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md",
       "promoted_rules": [],
@@ -298581,7 +298586,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T00:42:22.279Z",
+      "verified_at": "2026-12-11T16:00:24.057Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298598,9 +298603,9 @@
       "title": "Research & Knowledge Intelligence: Lightricks/LTX-2.5 Core Invariants",
       "repository": "Lightricks/LTX-2.5",
       "source_version": "hf-lightricks-ltx-2.5",
-      "content_hash": "f4a8810a85cb481d0116d75ff261e24f508057e197b09d3873891dd1a95d35c6",
+      "content_hash": "24aeff4037d4c5c04a415478cc50171303dcddd1c0f93fa308641543b45c0f50",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T00:42:22.901Z"
+      "persisted_at": "2026-12-11T16:00:24.669Z"
     },
     "rule-9101": {
       "learning_id": "rule-9101",
@@ -298674,9 +298679,9 @@
       "title": "Research & Knowledge Intelligence: hf-lightricks-ltx-2.5-learnings Core Invariants",
       "repository": "hf-lightricks-ltx-2.5-learnings",
       "source_version": "HEAD",
-      "content_hash": "056ce85545a8606faf52f0850de39fe123905156b8315fac7c1b895d06d2631f",
+      "content_hash": "f375fd6a94d0fc2b7e55fef65f3e1abd61ff12cc82013246dd4c84a3aea556d3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T00:42:37.848Z"
+      "persisted_at": "2026-12-11T16:00:38.218Z"
     },
     "rule-9103": {
       "learning_id": "rule-9103",
@@ -452843,13 +452848,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GT5T-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-A7Z6-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "283166d8e6fc46c0107680f14a13683e77b8fd0e09ccbb742067e936f745c6ee",
+      "content_hash": "cbedf3b4fb6c52dd5c353985da3cbb03a408e5a4d0566e12cd3b2491e92dd90d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T15:37:46.914Z"
+      "persisted_at": "2026-12-11T16:00:39.139Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -475543,6 +475548,32 @@
       "content_hash": "6f4e7cdcdcc7771b966a2de7c6b2a647f177461f24cd833d8ed07b0e74356da5",
       "domain_letter": "G",
       "persisted_at": "2026-12-11T15:49:39.349Z"
+    },
+    "rule-13518": {
+      "learning_id": "rule-13518",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13518,
+      "title": "Empirical Invariant Guard in devenv.lock",
+      "source_url": "https://github.com/cachix/devenv",
+      "source_version": "228d4224",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T16:00:27.370Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-devenv-lock": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-devenv-lock",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A6FK-empirical-invariant-guard-in-devenv-lock.md",
+      "title": "Empirical Invariant Guard in devenv.lock",
+      "repository": "cachix-devenv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "127608adb5978f8bf4028b39dd17b9c0eddee9da158b62b1414430ebd701dd9e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T16:00:37.140Z"
     }
   },
   "ai-builder-brain": {

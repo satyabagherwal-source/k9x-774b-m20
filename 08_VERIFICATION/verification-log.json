@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-LJJN",
-    "timestamp": "2026-12-09T17:30:05.747Z",
-    "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
-    "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
-    "contentHash": "d10835f299aba04d5b28be14e325dcc838fe7bcc280e69efe0e8ab4d82d29564",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-LLYM",
-    "timestamp": "2026-12-09T17:30:08.878Z",
-    "repository": "timvisee/ffsend",
-    "learningId": "learn-github-timvisee-ffsend",
-    "contentHash": "6e58ba8325487361a2a27a1480fda036537978c7b3fce35ab2e475b0a74c663e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-ZC00",
     "timestamp": "2026-12-09T17:40:49.152Z",
     "repository": "KRAFTON/Raon-1-mini",
@@ -7490,6 +7460,36 @@
     "repository": "t8y2/dbx",
     "learningId": "learn-github-t8y2-dbx",
     "contentHash": "dcc7443f88dac6886867fe799271f793f5e377d523b66410926a8dfab4cd08f0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-9WKK",
+    "timestamp": "2026-12-11T16:00:24.356Z",
+    "repository": "Lightricks/LTX-2.5",
+    "learningId": "learn-huggingface-lightricks-ltx-2-5",
+    "contentHash": "03a32931b2ff98c4e5e81d8ac15e4a562f27b6f3f0131297934cd8f2e1ba1864",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-9Z50",
+    "timestamp": "2026-12-11T16:00:27.684Z",
+    "repository": "cachix/devenv",
+    "learningId": "learn-github-cachix-devenv",
+    "contentHash": "911aeba454c55595339f7d86ba11bee145be6d6c522e157f4b1150a3186b1bf5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -18138,3 +18138,5 @@ Every entry in this ledger must capture:
 | `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `4b5ef42d` | Multi-dimensional audit evidence | 2026-12-11T15:49:22.126Z |
 | `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `356a844f` | Multi-dimensional audit evidence | 2026-12-11T15:49:22.459Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `8b824bbc` | Multi-dimensional audit evidence | 2026-12-11T15:49:27.154Z |
+| `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-12-11T16:00:24.361Z |
+| `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `228d4224` | Multi-dimensional audit evidence | 2026-12-11T16:00:27.689Z |

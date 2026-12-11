@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Lightricks/LTX-2.5",
   "source_version": "hf-lightricks-ltx-2.5",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T00:42:22.900Z",
+  "timestamp": "2026-12-11T16:00:24.668Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-lightricks-ltx-2-5",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Lightricks/LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) (Revision: `hf-lightri`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T00:42:22.900Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T16:00:24.668Z`  
 > **Learning ID**: `learn-huggingface-lightricks-ltx-2-5`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Lightricks/LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T00:42:21.772Z  
+> **Harvest Timestamp**: 2026-12-11T16:00:23.539Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3158044 downloads | 14988 likes
+- **Stars / Engagement**: 3148309 downloads | 15181 likes
 
 ---
 

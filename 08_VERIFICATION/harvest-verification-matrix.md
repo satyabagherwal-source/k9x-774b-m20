@@ -18105,3 +18105,5 @@
 | `CYCLE-20261211-VPL4` | `2026-12-11T15:49:22.120Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13515` | Yes (`5384a4bd...`) |
 | `CYCLE-20261211-VPUC` | `2026-12-11T15:49:22.452Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13516` | Yes (`24af1220...`) |
 | `CYCLE-20261211-VTGS` | `2026-12-11T15:49:27.148Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13517` | Yes (`dcc7443f...`) |
+| `CYCLE-20261211-9WKK` | `2026-12-11T16:00:24.356Z` | `Lightricks/LTX-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md` | Yes (`03a32931...`) |
+| `CYCLE-20261211-9Z50` | `2026-12-11T16:00:27.684Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13518` | Yes (`911aeba4...`) |

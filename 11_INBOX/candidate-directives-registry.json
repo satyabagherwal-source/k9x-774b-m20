@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T15:49:39.349Z",
+  "last_updated": "2026-12-11T16:00:39.139Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121750,11 +121750,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-GT5T",
+      "id": "CD-A7Z6",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-GT5T-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-A7Z6-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",
@@ -135070,6 +135070,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-11",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-A6FK",
+      "directive_title": "Empirical Invariant Guard in devenv.lock",
+      "source_repo": "cachix-devenv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-A6FK-empirical-invariant-guard-in-devenv-lock.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-06FF52",
+      "directive_title": "Empirical Invariant Guard in devenv.lock",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "cachix-devenv",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-06FF52-empirical-invariant-guard-in-devenv-lock.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-REV-5B9FA1",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5B9FA1-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-11"
     }
   ]
 }

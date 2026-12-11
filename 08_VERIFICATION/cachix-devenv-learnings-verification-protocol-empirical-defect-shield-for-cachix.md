@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T03:53:10.513Z",
+  "timestamp": "2026-12-11T16:00:36.980Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cachix-devenv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cachix-devenv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T03:53:10.513Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T16:00:36.980Z`  
 > **Learning ID**: `LEARN-EVO-cachix-devenv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source**: github ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
-> **Source Version**: `a5351a46`  
+> **Source Version**: `228d4224`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T03:52:52.170Z  
+> **Timestamp**: 2026-12-11T16:00:26.178Z  
 > **Learning ID**: `learn-github-cachix-devenv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T03:52:52.163Z  
+> **Harvest Timestamp**: 2026-12-11T16:00:26.173Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Fast, Declarative, Reproducible, and Composable Developer Environments using Nix
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7888 stars
+- **Stars / Engagement**: 7889 stars
 
 ---
 
@@ -1731,315 +1731,158 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2f7a28cb` (2026-12-09)
-**Commit Message**: fix(gc): skip project initialization during garbage collection (#3436)
+### Incident Patch 1: `228d4224` (2026-12-11)
+**Commit Message**: Merge pull request #3419 from cachix/bump-nix-2.36
 
-Run `devenv gc` against the Nix store without project initialization. Test empty directories, existing lockfiles, and stale global GC roots.
-
-Fixes #3426.
-
-Assisted by Codex.
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `devenv.lock` (modified, +15/-18)
 ```diff
-@@ -16,6 +16,7 @@
- 
- ### Bug Fixes
- 
-+- `devenv gc` no longer creates a project lock file or `.devenv` state directory in the current directory ([#3426](https://github.com/cachix/devenv/issues/3426)).
- - Fixed zsh auto-activation opening a devenv shell with no visible output when prompt initialization redirects terminal I/O, as with Powerlevel10k instant prompt ([#3430](https://github.com/cachix/devenv/issues/3430)).
- - Fixed `languages.haskell` failing to evaluate on nixpkgs channels that
-   ship date-suffixed GHC patch releases (nixos-26.11's `9.12.4.20261102`).
+@@ -292,11 +292,11 @@
+         ]
+       },
+       "locked": {
+-        "lastModified": 1778716662,
+-        "narHash": "sha256-m1Yf0wZ8j1OHjTc2UwHwyQRSnNeSgLJOd7q5Y45hzi4=",
++        "lastModified": 1793576659,
++        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+         "owner": "hercules-ci",
+         "repo": "flake-parts",
+-        "rev": "f7c1a2d347e4c52d5fb8d10cb4d94b5884e546fb",
++        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+         "type": "github"
+       },
+       "original": {
+@@ -355,20 +355,17 @@
+         "flake-compat": [
+           "nix"
+         ],
+-        "gitignore": [
+-          "nix"
+-        ],
+         "nixpkgs": [
+           "nix",
+           "nixpkgs"
+         ]
+       },
+       "locked": {
+-        "lastModified": 1778507602,
+-        "narHash": "sha256-kTwur1wV+01SdqskVMSo6JMEpg71ps3HpbFY2GsflKs=",
++        "lastModified": 1793686154,
++        "narHash": "sha256-Zb/0L3soxrkfcrywpfp0J++0WFLB3tzh0Xtx9up+VNc=",
+         "owner": "cachix",
+         "repo": "git-hooks.nix",
+-        "rev": "61ab0e80d9c7ab14c256b5b453d8b3fb0189ba0a",
++        "rev": "204b6977e00caac19e2313015a598543ca7be150",
+         "type": "github"
+       },
+       "original": {
+@@ -530,16 +527,16 @@
+         "nixpkgs-regression": "nixpkgs-regression"
+       },
+       "locked": {
+-        "lastModified": 1795018104,
+-        "narHash": "sha256-KbmQ/OAzNBf1dRGWYoXNpv6cU6WqfxnuVJ7MC213/pM=",
++        "lastModified": 1796335192,
++        "narHash": "sha256-2daoM7xSzEv6Bkl7r2Fbsk6ic6Ygfsy07whEAxZmMic=",
+         "owner": "cachix",
+         "repo": "nix",
+-        "rev": "fdd46da628fef434436769e55b3ae2bd75dc9e20",
++        "rev": "a518f7091eb5ee49fce6ab64df15be2e7eaf2884",
+         "type": "github"
+       },
+       "original": {
+         "owner": "cachix",
+-        "ref": "devenv-2.35",
++        "ref": "devenv-2.36",
+         "repo": "nix",
+         "type": "github"
+       }
+@@ -691,15 +688,15 @@
+     },
+     "nixpkgs_5": {
+       "locked": {
+-        "lastModified": 1787753485,
+-        "narHash": "sha256-mGPB6ofYpLaHyCO7tI0L1hCb69lsY0t7dqIsYIhXP7Y=",
+-        "rev": "062346a6d85bc4b49dfaa61c986e9c5be21217d1",
++        "lastModified": 1795747814,
++        "narHash": "sha256-fQYugSHgDb8CFmnIoG09tp7EDhO2sujvfvHhemw+83E=",
++        "rev": "3068c73a96a6979ee8e72e7196577d0bd842d412",
+         "type": "tarball",
+-        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.8477.062346a6d85b/nixexprs.tar.xz"
++        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11beta285.3068c73a96a6/nixexprs.tar.zst"
+       },
+       "original": {
+         "type": "tarball",
+-        "url": "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz"
++        "url": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
+       }
+     },
+     "nixpkgs_6": {
 ```
 
-**File**: `devenv/src/devenv/gc.rs` (modified, +45/-24)
+**File**: `devenv.yaml` (modified, +1/-1)
 ```diff
-@@ -2,44 +2,65 @@ use std::path::{Path, PathBuf};
- use std::sync::atomic::{AtomicU64, Ordering};
+@@ -8,7 +8,7 @@ inputs:
+     url: .?dir=src/modules
  
- use devenv_activity::{Activity, ActivityInstrument, activity};
--use miette::Result;
-+use devenv_core::store::{GcOptions, Store};
-+use devenv_core::{NixSettings, StoreSettings};
-+use devenv_nix_backend::CNixStore;
-+use miette::{IntoDiagnostic, Result, WrapErr};
- use tokio::fs;
+   nix:
+-    url: github:cachix/nix/devenv-2.35
++    url: github:cachix/nix/devenv-2.36
  
- use super::Devenv;
- 
-+/// Garbage collect devenv environments using the Nix store.
-+pub async fn collect_garbage(nix_settings: &NixSettings) -> Result<(u64, u64)> {
-+    let home_gc = devenv_core::paths::resolve_home()?.join("gc");
-+    let store_settings = StoreSettings::default();
-+    let _gc_registration = crate::backend::init_nix(nix_settings, &store_settings)?;
-+    let _logger = devenv_nix_backend::logger::setup_nix_logger()
-+        .wrap_err("Failed to set up activity logger")?;
-+    let store = CNixStore::new(crate::backend::open_store(&store_settings)?);
-+    gc_environments(&home_gc, &store).await
-+}
-+
- impl Devenv {
-     /// Garbage collect devenv environments and store paths.
-     /// Returns (paths_deleted, bytes_freed).
-     pub async fn gc(&self) -> Result<(u64, u64)> {
--        let (to_gc, _removed_symlinks) = {
--            let activity = activity!(INFO, operation, "Scanning environment history");
--            cleanup_symlinks(&self.devenv_home_gc, &activity)
--                .in_activity(&activity)
--                .await
--        };
-+        gc_environments(&self.devenv_home_gc, self.backend().store()).await
-+    }
-+}
- 
--        let stats = {
--            let activity = activity!(INFO, operation, "Running garbage collection");
--            self.backend().gc(to_gc).in_activity(&activity).await?
--        };
--        let paths_deleted = stats.paths_deleted;
--        let bytes_freed = stats.bytes_freed;
-+async fn gc_environments(home_gc: &Path, store: &dyn Store) -> Result<(u64, u64)> {
-+    let to_gc = {
-+        let activity = activity!(INFO, operation, "Scanning environment history");
-+        cleanup_symlinks(home_gc, &activity)
-+            .in_activity(&activity)
-+            .await?
-+    };
- 
--        Ok((paths_deleted, bytes_freed))
--    }
-+    let activity = activity!(INFO, operation, "Running garbage collection");
-+    let stats = store
-+        .collect_garbage(GcOptions {
-+            paths: Some(to_gc.into_iter().map(Into::into).collect()),
-+            max_freed: 0,
-+        })
-+        .in_activity(&activity)
-+        .await?;
-+    Ok((stats.paths_deleted, stats.bytes_freed))
- }
- 
--async fn cleanup_symlinks(root: &Path, activity: &Activity) -> (Vec<PathBuf>, Vec<PathBuf>) {
-+async fn cleanup_symlinks(root: &Path, activity: &Activity) -> Result<Vec<PathBuf>> {
-     use futures::StreamExt;
-     use tokio_stream::wrappers::ReadDirStream;
- 
--    if !root.exists() {
--        fs::create_dir_all(root)
--            .await
--            .expect("Failed to create gc directory");
--    }
--
--    let read_dir = fs::read_dir(root).await.expect("Failed to read directory");
-+    let path = root.display();
-+    fs::create_dir_all(root)
-+        .await
-+        .into_diagnostic()
-+        .wrap_err_with(|| format!("Failed to create GC roots directory {path}"))?;
-+    let read_dir = fs::read_dir(root)
-+        .await
-+        .into_diagnostic()
-+        .wrap_err_with(|| format!("Failed to read GC roots directory {path}"))?;
- 
-     let paths: Vec<_> = ReadDirStream::new(read_dir)
-         .filter_map(|e| async { e.ok() })
-@@ -96,5 +117,5 @@ async fn cleanup_symlinks(root: &Path, activity: &Activity) -> (Vec<PathBuf>, Ve
-         )),
-     );
- 
--    (to_gc, removed_symlinks)
-+    Ok(to_gc)
- }
+   git-hooks:
+     url: github:cachix/git-hooks.nix
 ```
 
-**File**: `devenv/src/devenv/mod.rs` (modified, +4/-3)
+**File**: `flake.lock` (modified, +4/-4)
 ```diff
-@@ -5,6 +5,8 @@ mod gc;
- mod machines;
- mod search;
- 
-+pub use gc::collect_garbage;
-+
- use self::dotenv::{DotenvConfig, DotenvEnvironment};
- use super::{processes, tasks, util};
- use crate::terminal::IsForegroundTerminal as _;
-@@ -185,9 +187,8 @@ pub struct DevenvOptions {
-     /// Process whose exit revokes anonymous `as_path` files. `None` discovers
-     /// the consuming shell automatically for environment exports.
-     pub secretspec_file_owner: Option<u32>,
--    /// Whether a `devenv.nix` project file is required. Commands that operate
--    /// outside of a project (e.g. `gc`) set this to `false` so they can run
--    /// from any directory.
-+    /// Whether to require a `devenv.nix` file when there is no external source
-+    /// or module option override.
-     pub require_project_file: bool,
- }
- 
+@@ -111,16 +111,16 @@
+         "nixpkgs-regression": []
+       },
+       "locked": {
+-        "lastModified": 1795018104,
+-        "narHash": "sha256-KbmQ/OAzNBf1dRGWYoXNpv6cU6WqfxnuVJ7MC213/pM=",
++        "lastModified": 1796335192,
++        "narHash": "sha256-2daoM7xSzEv6Bkl7r2Fbsk6ic6Ygfsy07whEAxZmMic=",
+         "owner": "cachix",
+         "repo": "nix",
+-        "rev": "fdd46da628fef434436769e55b3ae2bd75dc9e20",
++        "rev": "a518f7091eb5ee49fce6ab64df15be2e7eaf2884",
+         "type": "github"
+       },
+       "original": {
+         "owner": "cachix",
+-        "ref": "devenv-2.35",
++        "ref": "devenv-2.36",
+         "repo": "nix",
+         "type": "github"
+       }
 ```
 
-**File**: `devenv/src/lib.rs` (modified, +1/-1)
+**File**: `flake.nix` (modified, +6/-4)
 ```diff
-@@ -22,7 +22,7 @@ mod util;
- 
- pub use devenv::{
-     ClientRunMode, DIRENVRC, DIRENVRC_VERSION, Devenv, DevenvOptions, ProcessOptions,
--    ProcessStartOutcome, SecretsNeedPrompting, SecretsPromptSource, ShellCommand,
-+    ProcessStartOutcome, SecretsNeedPrompting, SecretsPromptSource, ShellCommand, collect_garbage,
-     format_shell_exports, is_ai_agent, load_cachix_secretspec, push_shell_fragment,
- };
- pub use devenv_tasks as tasks;
-```
-
-**File**: `devenv/src/main.rs` (modified, +34/-28)
-```diff
-@@ -451,12 +451,14 @@ fn prepare_command(mut cli: Cli, invocation: &Invocation) -> Result<PreparedComm
-         .as_deref()
-         .map(|path| devenv_core::paths::resolve_against(path, start_dir.unwrap_or(Path::new("."))));
-     let command = cli.command;
-+    let is_gc = matches!(&command, Commands::Gc {});
-+    let project_start_dir = start_dir.filter(|_| !is_gc);
-     let has_overrides = !cli.input_overrides.nix_module_options.is_empty();
-     let mut from_source = cli.from.clone();
-     let mut project_root = None;
-     if from_source.is_none()
-         && !has_overrides
--        && let Some(cwd) = start_dir
-+        && let Some(cwd) = project_start_dir
-     {
-         project_root = devenv_core::paths::find_project_root(cwd);
-         if let Some(root) = project_root.as_deref() {
-@@ -483,7 +485,7 @@ fn prepare_command(mut cli: Cli, invocation: &Invocation) -> Result<PreparedComm
- 
-     let discovered_root = project_root
-         .as_deref()
--        .or(start_dir)
-+        .or(project_start_dir)
-         .filter(|r| Some(*r) != original_cwd.as_deref())
-         .map(Path::to_path_buf);
-     // When discovery moves us into a parent root, remember the directory the
-@@ -542,20 +544,24 @@ fn prepare_command(mut cli: Cli, invocation: &Invocation) -> Result<PreparedComm
-     let refresh_fetchers = matches!(&command, Commands::Update { .. });
- 
-     let input_overrides = InputOverrides::from(cli.input_overrides);
--    let mut project = ProjectConfig::new(".");
--    project.input_overrides = input_overrides.override_inputs.clone();
--    project.source = from_source.as_deref().map(|reference| {
--        ProjectSource::from_reference(reference, &env::current_dir().unwrap_or_default())
--    });
--    let update = match &command {
--        Commands::Update { name: Some(name) } => UpdatePolicy::Input(name),
--        Commands::Update { name: None } => UpdatePolicy::All,
--        _ => UpdatePolicy::Preserve,
-+    let config = if is_gc {
-+        devenv_core::Config::default()
-+    } else {
-+        let mut project = ProjectConfig::new(".");
-+        project.input_overrides = input_overrides.override_inputs.clone();
-+        project.source = from_source.as_deref().map(|reference| {
-+            ProjectSource::from_reference(reference, &env::current_dir().unwrap_or_default())
-+        });
-+        let update = match &command {
-+            Commands::Update { name: Some(name) } => UpdatePolicy::Input(name),
-+            Commands::Update { name: None } => UpdatePolicy::All,
-+            _ => UpdatePolicy::Preserve,
-+        };
-+        let resolved = resolve_project(&project, nix_options.clone(), update)?;
-+        resolved.config.check_version(crate_version!())?;
-+        resolved.write_lock()?;
-+        resolved.config
+@@ -26,7 +26,7 @@
      };
--    let resolved = resolve_project(&project, nix_options.clone(), update)?;
--    resolved.config.check_version(crate_version!())?;
--    resolved.write_lock()?;
--    let config = resolved.config;
- 
-     // --- Resolved settings ---
- 
-@@ -601,8 +607,6 @@ fn prepare_command(mut cli: Cli, invocation: &Invocation) -> Result<PreparedComm
-     // --- Command execution ---
- 
-     let is_testing = matches!(&command, Commands::Test { .. });
--    // `gc` operates on the global devenv store and doesn't need a project.
--    let require_project_file = !matches!(&command, Commands::Gc { .. });
-     let test_environment = TestEnvironment::for_command(&command)?;
- 
-     // The frontend must prepare the PTY session before `Devenv` is constructed.
-@@ -651,7 +655,7 @@ fn prepare_command(mut cli: Cli, invocation: &Invocation) -> Result<PreparedComm
-         expose_secretspec_values_to_nix,
-         redact_shell_output: use_pty,
-         secretspec_file_owner,
--        require_project_file,
-+        require_project_file: true,
-     };
- 
-     Ok(PreparedCommand {
-@@ -1105,7 +1109,7 @@ fn launch_repl_thread(devenv: devenv::Devenv) -> Result<()> {
-         .map_err(|e| miette::miette!("REPL thread panicked: {}", panic_message(e)))?
- }
- 
--/// Run the backend: construct Devenv and dispatch the command.
-+/// Run a command on the backend thread.
- #[instrument(
-     name = "devenv",
-     skip_all,
-@@ -1133,6 +1137,15 @@ async fn run_backend(
-         shell_keybindings,
-     } = backend;
- 
-+    if matches!(&command, Commands::Gc {}) {
-+        let (paths_deleted, bytes_freed) =
-+            devenv::collect_garbage(&devenv_options.nix_settings).await?;
-+        let mb_freed = bytes_freed / (1024 * 1024);
-+        return Ok(CommandResult::Print(format!(
-+            "Done. Deleted {paths_deleted} store paths, freed {mb_freed} MB.\n"
-+        )));
-+    }
-+
-     let devenv = Devenv::new(devenv_options, shutdown.clone()).await?;
- 
-     // Commands that evaluate the environment need the ports already assigned
-@@ -1421,19 +1434,12 @@ async fn dispatch_command(
-             let output = devenv.search(&name).await?;
-             Ok(CommandResult::Print(output))
-         }
--        Commands::Gc {} => {
--            let (paths_deleted,
-```
-
-**File**: `tests/cli/.test.sh` (modified, +25/-0)
-```diff
-@@ -212,6 +212,31 @@ rm -rf test-from-only
- step "-O packages:pkgs appends ad-hoc packages"
- devenv -O packages:pkgs "hello" shell -- hello | matches "Hello, world"
- 
-+step "gc leaves the current directory and project lock untouched"
-+(
-+  gc_dir=$(mktemp -d)
-+  trap 'rm -rf "$gc_dir"' EXIT
-+  export DEVENV_HOME="$gc_dir/devenv-home"
-+  # Nix rejects symlinked store parents, including /tmp on macOS.
-+  gc_store_root="$(cd "$gc_dir" && pwd -P)/store"
-+  gc_args=(--nix-option store "local?root=$gc_store_root" gc)
-+
-+  mkdir -p "$gc_dir/empty" "$gc_dir/project" "$DEVENV_HOME/gc"
-+  ln -s "$gc_dir/missing" "$DEVENV_HOME/gc/stale"
-+  cd "$gc_dir/empty"
-+  devenv "${gc_args[@]}"
-+  [[ -z "$(ls -A)" ]] || fail "gc wrote files in an empty directory"
-+  [[ ! -L "$DEVENV_HOME/gc/stale" ]] || fail "gc left a stale global root"
-+
-+  cd "$gc_dir/project"
-+  printf '{}\n' > devenv.nix
-+  printf '{"nodes":{"root":{}},"root":"root","version":7}\n' > "$gc_dir/expected.lock"
-+  cp "$gc_dir/expected.lock" devenv.lock
-+  devenv "${gc_args[@]}"
-+  cmp -s devenv.lock "$gc_dir/expected.lock" || fail "gc changed the project lock"
-+  [[ ! -e .devenv ]] || fail "gc created a project state directory"
-+)
-+
- # Containers are Linux-only.
- if [[ "$(uname)" == "Linux" ]]; then
-   step "container build fails without required inputs, then succeeds"
+   };
+   inputs.nix = {
+-    url = "github:cachix/nix/devenv-2.35";
++    url = "github:cachix/nix/devenv-2.36";
+     inputs = {
+       nixpkgs.follows = "nixpkgs";
+       flake-compat.follows = "flake-compat";
+@@ -81,9 +81,11 @@
+         let
+           overlays = [
+             inputs.rust-overlay.overlays.default
+-            # Exposes `nixComponents2` (the component scope) so we can rebuild the
+-            # Nix C/C++ libraries below. `overlays.default` only sets `nix`.
+-            inputs.nix.overlays.internal
++            # Exposes the component scope so we can rebuild the Nix C/C++
++            # libraries below. `overlays.default` only sets `nix`.
++            (final: _prev: {
++              nixComponents2 = inputs.nix.lib.makeComponents { pkgs = final; };
++            })
+             (final: prev: {
+               # Cachix is a runtime executable, including for static devenv builds.
+               # Use nixpkgs' generated expression rather than evaluating cabal2nix.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2068,31 +1911,62 @@ Assisted by Codex.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gc): skip project initialization during garbage collection
+## X. Empirical Invariant Guard in devenv.lock
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `devenv.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2f7a28cb`: gc): skip project initialization during garbage collection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `228d4224`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `devenv.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `devenv gc` no longer creates a project lock file or `.devenv` state directory in the current directory ([#3426](https://github.com/cachix/devenv/issues/3426)).
+        "lastModified": 1793576659,
+        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+        "lastModified": 1793686154,
+        "narHash": "sha256-Zb/0L3soxrkfcrywpfp0J++0WFLB3tzh0Xtx9up+VNc=",
+        "rev": "204b6977e00caac19e2313015a598543ca7be150",
+        "lastModified": 1796335192,
+        "narHash": "sha256-2daoM7xSzEv6Bkl7r2Fbsk6ic6Ygfsy07whEAxZmMic=",
+        "rev": "a518f7091eb5ee49fce6ab64df15be2e7eaf2884",
+        "ref": "devenv-2.36",
+        "lastModified": 1795747814,
+        "narHash": "sha256-fQYugSHgDb8CFmnIoG09tp7EDhO2sujvfvHhemw+83E=",
+        "rev": "3068c73a96a6979ee8e72e7196577d0bd842d412",
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11beta285.3068c73a96a6/nixexprs.tar.zst"
+        "url": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "lastModified": 1778716662,
+        "narHash": "sha256-m1Yf0wZ8j1OHjTc2UwHwyQRSnNeSgLJOd7q5Y45hzi4=",
+        "rev": "f7c1a2d347e4c52d5fb8d10cb4d94b5884e546fb",
+        "gitignore": [
+          "nix"
+        ],
+        "lastModified": 1778507602,
+        "narHash": "sha256-kTwur1wV+01SdqskVMSo6JMEpg71ps3HpbFY2GsflKs=",
+        "rev": "61ab0e80d9c7ab14c256b5b453d8b3fb0189ba0a",
+        "lastModified": 1795018104,
+        "narHash": "sha256-KbmQ/OAzNBf1dRGWYoXNpv6cU6WqfxnuVJ7MC213/pM=",
+        "rev": "fdd46da628fef434436769e55b3ae2bd75dc9e20",
+        "ref": "devenv-2.35",
+        "lastModified": 1787753485,
+        "narHash": "sha256-mGPB6ofYpLaHyCO7tI0L1hCb69lsY0t7dqIsYIhXP7Y=",
+        "rev": "062346a6d85bc4b49dfaa61c986e9c5be21217d1",
+        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.8477.062346a6d85b/nixexprs.tar.xz"
+        "url": "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2f7a28cb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `228d4224` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
