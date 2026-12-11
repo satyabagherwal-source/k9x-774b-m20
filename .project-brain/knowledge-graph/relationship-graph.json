@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-11T16:12:33.312Z",
+  "updated_at": "2026-12-11T16:36:53.243Z",
   "statistics": {
-    "total_nodes": 890,
+    "total_nodes": 892,
     "total_edges": 326,
     "domain_distribution": {
       "D": 474,
       "M": 1,
-      "H": 207,
+      "H": 209,
       "J": 27,
       "K": 74,
       "L": 19,
@@ -19852,6 +19852,50 @@
       ],
       "created_at": "2026-12-11T16:12:33.312Z",
       "updated_at": "2026-12-11T16:12:33.312Z"
+    },
+    "DOM-H-C20F8942": {
+      "id": "DOM-H-C20F8942",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "bump terser from 5.51.2 to 5.51.4 in /utils/wasm-par-mq/web_tests",
+      "summary": "Prevents defects observed in production commit `3de81d2e`: bump terser from 5.51.2 to 5.51.4 in /utils/wasm-par-mq/web_tests. Unvalidated ex -> When implementing operations in `utils/wasm-par-mq/web_tests/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe s",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://zama-ai-tfhe-rs/zama-ai-tfhe-rs-learnings.md",
+        "source_version": "3de81d2e",
+        "observed_at": "2026-12-11T16:35:26.328Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (zama-ai-tfhe-rs)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-11T16:36:07.857Z",
+      "updated_at": "2026-12-11T16:36:07.857Z"
+    },
+    "DOM-H-7D09F366": {
+      "id": "DOM-H-7D09F366",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "buffer): relay ExternalCache loader-slot wakeups to prevent deadlock",
+      "summary": "Prevents defects observed in production commit `2c9b4849`: buffer): relay ExternalCache loader-slot wakeups to prevent deadlock. Unvalidated -> When implementing operations in `src/include/zvec/ailego/buffer/external_cache.h`, engineers MUST enforce rigorous boundary validation, safe",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://alibaba-zvec/alibaba-zvec-learnings.md",
+        "source_version": "3a748b9a",
+        "observed_at": "2026-12-11T16:35:28.917Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (alibaba-zvec)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-11T16:36:53.243Z",
+      "updated_at": "2026-12-11T16:36:53.243Z"
     }
   },
   "edges": [

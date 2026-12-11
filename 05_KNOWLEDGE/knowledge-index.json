@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T16:23:50.507Z",
+  "last_updated": "2026-12-11T16:36:54.468Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34093,
+  "total_items": 34098,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112107,9 +112107,9 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/Xing4.0-29B-A4B Core Invariants",
       "repository": "XingChen-AGI/Xing4.0-29B-A4B",
       "source_version": "hf-xingchen-agi-xing4.0-29b-a4b",
-      "content_hash": "4539f1dcaad36a232ca93a9c385ddabd913c250baf65727ca6b4b0837f759d0d",
+      "content_hash": "738b3bcdf22680f12298b2a1683d2887f0d5e16616311bf7e69b61129141db1e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T01:13:22.685Z"
+      "persisted_at": "2026-12-11T16:35:15.765Z"
     },
     "candidate_directive-docs-fix-sqlp-and-polars-schema-file-name-in-usage-5046": {
       "item_id": "candidate_directive-docs-fix-sqlp-and-polars-schema-file-name-in-usage-5046",
@@ -112155,9 +112155,9 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-xing4.0-29b-a4b-learnings Core Invariants",
       "repository": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a5ad4b6674023cbbeecd370fc0000891a7e18406efa070db1bfb31556c720ff",
+      "content_hash": "87cf3a10d1473c6776e32eaabf706f9bed66b4ad38424d2aec84e38e18ef4b65",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T01:13:34.231Z"
+      "persisted_at": "2026-12-11T16:35:34.778Z"
     },
     "domain_intelligence-content-information-intelligence-dathere-qsv-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-dathere-qsv-learnings-core-invariants",
@@ -213966,8 +213966,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "ee931fb1",
-      "content_hash": "b27f9b098d5e011e3d69cadb3ee29ee8faaf681bf0ccf7fd04455229ab92f981",
+      "source_version": "3de81d2e",
+      "content_hash": "6ad10b55571fcff216690460f5538cd739b23e9c0b542420a44ec56a6ad6f755",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -214190,6 +214190,11 @@
           "number": 13474,
           "title": "release GPU thread locals before dropping rayon pools in tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13521,
+          "title": "bump terser from 5.51.2 to 5.51.4 in /utils/wasm-par-mq/web_tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214197,7 +214202,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T10:45:58.110Z",
+      "verified_at": "2026-12-11T16:35:27.572Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214239,10 +214244,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "ee931fb1",
-      "content_hash": "2a893aee62dcb5ef82a122d777276573f68bd7e7e288706b3492c1b5fe29e7fa",
+      "source_version": "3de81d2e",
+      "content_hash": "3720e7770944ee4597059727888acb4535257260ed99618d35c942664d2ed516",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T10:45:59.035Z"
+      "persisted_at": "2026-12-11T16:35:28.562Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -214251,10 +214256,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "ee931fb1",
-      "content_hash": "b8328d3975d16a903507b3a4e2c28c67f13fd5cf0833246e8fe60c87b0514452",
+      "source_version": "3de81d2e",
+      "content_hash": "8fd5a570bf93818ee55dfaf10db9616b6044cf43ea89f88f2e3c002a03ad011b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T10:45:59.291Z"
+      "persisted_at": "2026-12-11T16:35:28.830Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -216947,8 +216952,8 @@
       "slug": "alibaba-zvec",
       "platform": "github",
       "source_url": "https://github.com/alibaba/zvec",
-      "source_version": "e3e5140d",
-      "content_hash": "f4553a1a2a5b37eb4038e4a4c988baf1a431ea91361e7ec61460926fbbdf7eac",
+      "source_version": "3a748b9a",
+      "content_hash": "cb52e1c936bb2aa0438b3e8196427c34dfa819199e342f492b76d012855a7664",
       "dossier_path": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "promoted_rules": [
@@ -217031,6 +217036,11 @@
           "number": 13363,
           "title": "add shared Buffer Pool build inputs, budget-bounded merge filter/ordinal",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13522,
+          "title": "relay ExternalCache loader-slot wakeups to prevent deadlock",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217038,7 +217048,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T13:39:22.447Z",
+      "verified_at": "2026-12-11T16:35:30.188Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217080,10 +217090,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-alibaba-zvec-content-information-intelligence-alibaba-zvec-core-invariants.md",
       "title": "Content & Information Intelligence: alibaba/zvec Core Invariants",
       "repository": "alibaba/zvec",
-      "source_version": "19b6ad83",
-      "content_hash": "d5273357e15fa59d10bc8e7b32dd12c4bf4006e99850488d237e21ad9d8b60f1",
+      "source_version": "3a748b9a",
+      "content_hash": "7d0f5c822ae4829bf448f1e40a01557aaf22eef884c22973b0a5d55c2956e58e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-05T05:05:10.657Z"
+      "persisted_at": "2026-12-11T16:35:31.169Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-alibaba-zvec": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-alibaba-zvec",
@@ -217092,10 +217102,10 @@
       "relative_path": "08_VERIFICATION/alibaba-zvec-verification-protocol-empirical-defect-shield-for-alibaba-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for alibaba/zvec",
       "repository": "alibaba/zvec",
-      "source_version": "e3e5140d",
-      "content_hash": "9c89f2cab4703c06c42aa8503ddee2dff05a87280c07483034f9107caed0a7b8",
+      "source_version": "3a748b9a",
+      "content_hash": "d691453576b4ad5d30e596245c233d7f4e497c41fe09a3425fe1e2933f901138",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T13:39:23.654Z"
+      "persisted_at": "2026-12-11T16:35:31.441Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
@@ -217153,9 +217163,9 @@
       "title": "Content & Information Intelligence: alibaba-zvec-learnings Core Invariants",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ffd51ffa519ed59725a92aaa7a5ac4cc7297071ef6d34e3f1395e1f7b42f1fd",
+      "content_hash": "7f52b877d5ceef837baa94f2c1bd78ae20acffcfaa35c175db43a4f4df123e66",
       "domain_letter": "I",
-      "persisted_at": "2026-12-05T05:05:15.688Z"
+      "persisted_at": "2026-12-11T16:36:54.147Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-alibaba-zvec-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-alibaba-zvec-learnings",
@@ -217165,9 +217175,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for alibaba-zvec-learnings",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "90fa913d7bbb8c616b7bfcbadee80488206717de25fe62023ae761713bebc907",
+      "content_hash": "526c58effd93191e3599008a27806733cdcc35a59520739d5fe22b48a170c80c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T13:45:53.239Z"
+      "persisted_at": "2026-12-11T16:36:54.468Z"
     },
     "learn-huggingface-google-electra-base-discriminator": {
       "learning_id": "learn-huggingface-google-electra-base-discriminator",
@@ -288594,9 +288604,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "438b8ed7a679e4b9aade634bc78c0cf394fa4d7ebf031c3a8a1926fd48813f91",
+      "content_hash": "a2e17cfa20c6fdfd3f97341a5f925b29d79a7d72ff17d3a0b04425820bda6569",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T10:46:05.051Z"
+      "persisted_at": "2026-12-11T16:36:09.258Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -288606,9 +288616,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fba9579f1cd83ff0112727d9dd5aea94df37ef91b918e8e4f56900b6e9f935a",
+      "content_hash": "5cd38bb1b04686c82a5f7a2478f450546e5e174916d50a5a8f115adceed4ba0f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T10:46:05.307Z"
+      "persisted_at": "2026-12-11T16:36:09.560Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -299116,7 +299126,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
       "source_version": "hf-xingchen-agi-xing4.0-29b-a4b",
-      "content_hash": "b2178da1a129709ea01715efcdd326d245bc14ec63d2fa8193e74831ff5bea52",
+      "content_hash": "d99f621828565f0f85276e745d7dcdcf32637f89a3cbbc1dcc776a0f6d0887ca",
       "dossier_path": "07_PROJECT_LEARNING/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md",
       "promoted_rules": [
@@ -299141,7 +299151,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T01:13:21.995Z",
+      "verified_at": "2026-12-11T16:35:15.102Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -475636,6 +475646,70 @@
       "content_hash": "66a5782e2e3488cb15065fee956c31750e7345cb568027efb4f630cc23f468bc",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T16:23:48.158Z"
+    },
+    "rule-13521": {
+      "learning_id": "rule-13521",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13521,
+      "title": "bump terser from 5.51.2 to 5.51.4 in /utils/wasm-par-mq/web_tests",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "3de81d2e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T16:35:27.572Z"
+    },
+    "candidate_directive-bump-terser-from-5-51-2-to-5-51-4-in-utils-wasm-par-mq-web_tests": {
+      "item_id": "candidate_directive-bump-terser-from-5-51-2-to-5-51-4-in-utils-wasm-par-mq-web_tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JVCT-bump-terser-from-5-51-2-to-5-51-4-in-utils-wasm-par-mq-web_tests.md",
+      "title": "bump terser from 5.51.2 to 5.51.4 in /utils/wasm-par-mq/web_tests",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4882bac6fc007a015bbe190d6d24dfe1bcc9c9ba3ae07080ae52c88cf3df7af6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T16:36:08.958Z"
+    },
+    "rule-13522": {
+      "learning_id": "rule-13522",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13522,
+      "title": "relay ExternalCache loader-slot wakeups to prevent deadlock",
+      "source_url": "https://github.com/alibaba/zvec",
+      "source_version": "3a748b9a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T16:35:30.188Z"
+    },
+    "candidate_directive-relay-externalcache-loader-slot-wakeups-to-prevent-deadlock": {
+      "item_id": "candidate_directive-relay-externalcache-loader-slot-wakeups-to-prevent-deadlock",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J1YB-relay-externalcache-loader-slot-wakeups-to-prevent-deadlock.md",
+      "title": "relay ExternalCache loader-slot wakeups to prevent deadlock",
+      "repository": "alibaba/zvec",
+      "source_version": "3a748b9a",
+      "content_hash": "9ff532ba85bb4977fe4531476a8561c94742b5b1aa1254173ed212e932f88596",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T16:35:30.855Z"
+    },
+    "candidate_directive-buffer-relay-externalcache-loader-slot-wakeups-to-prevent-deadlock": {
+      "item_id": "candidate_directive-buffer-relay-externalcache-loader-slot-wakeups-to-prevent-deadlock",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KTYU-buffer-relay-externalcache-loader-slot-wakeups-to-prevent-deadlock.md",
+      "title": "buffer): relay ExternalCache loader-slot wakeups to prevent deadlock",
+      "repository": "alibaba-zvec-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aa21eca1e80f15861e1c9c34e2bc8febe62b7473bc7ae17b1296ec5dee6e38f4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T16:36:53.830Z"
     }
   },
   "ai-builder-brain": {

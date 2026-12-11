@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-W1ID",
-    "timestamp": "2026-12-09T18:06:15.205Z",
-    "repository": "llamaindex/OCRia-1",
-    "learningId": "learn-huggingface-llamaindex-ocria-1",
-    "contentHash": "3521e52d213c4b5b1e9dbaf37f3e34d22cf5ac2d8aff8c12052c1cb39ac062e3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-WE1U",
-    "timestamp": "2026-12-09T18:06:31.458Z",
-    "repository": "xerj-org/xerj",
-    "learningId": "learn-github-xerj-org-xerj",
-    "contentHash": "32340245e70e4ddf60327644cea32817702382732e27368ac6957e858e34de31",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-CZY2",
-    "timestamp": "2026-12-09T18:19:26.330Z",
-    "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
-    "learningId": "learn-huggingface-kandinskylab-kandinsky-imagesr-2-0",
-    "contentHash": "d474b0c00d30c46bc6086a726b52780c71d207f7358afadb4bb07d6da1aa62af",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-XW34",
     "timestamp": "2026-12-09T18:35:41.104Z",
     "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "pubkey/rxdb",
     "learningId": "learn-github-pubkey-rxdb",
     "contentHash": "4dd6d5de7a0a29ac1e55a4576a75c273ec1fdce574d6d344db948fab4e759bd1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-IQ20",
+    "timestamp": "2026-12-11T16:35:15.432Z",
+    "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+    "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
+    "contentHash": "d99f621828565f0f85276e745d7dcdcf32637f89a3cbbc1dcc776a0f6d0887ca",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-IZON",
+    "timestamp": "2026-12-11T16:35:27.911Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "6ad10b55571fcff216690460f5538cd739b23e9c0b542420a44ec56a6ad6f755",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-J1P8",
+    "timestamp": "2026-12-11T16:35:30.524Z",
+    "repository": "alibaba/zvec",
+    "learningId": "learn-github-alibaba-zvec",
+    "contentHash": "cb52e1c936bb2aa0438b3e8196427c34dfa819199e342f492b76d012855a7664",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

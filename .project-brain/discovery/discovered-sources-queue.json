@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T16:23:47.773Z",
+  "updated_at": "2026-12-11T16:36:08.435Z",
   "stats": {
-    "total_discovered": 17084,
-    "approved_pending_harvest": 16237,
+    "total_discovered": 17086,
+    "approved_pending_harvest": 16239,
     "harvested_count": 0,
     "rejected_count": 847,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16204,
+      "COMMUNITY_AND_EXPERT": 16206,
       "OFFICIAL_DOCUMENTATION": 510,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -369949,6 +369949,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
         "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-75106C6BD977": {
+      "id": "SRC-75106C6BD977",
+      "url": "https://github.com/terser/terser/compare/v5.51.2...v5.51.4",
+      "title": "https://github.com/terser/terser/compare/v5.51.2...v5.51.4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T16:36:08.289Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
+        "fileName": "zama-ai-tfhe-rs-learnings.md"
+      }
+    },
+    "SRC-4486089E1DFF": {
+      "id": "SRC-4486089E1DFF",
+      "url": "https://registry.npmjs.org/terser/-/terser-5.51.2.tgz",
+      "title": "https://registry.npmjs.org/terser/-/terser-5.51.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T16:36:08.435Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
+        "fileName": "zama-ai-tfhe-rs-learnings.md"
       }
     }
   }

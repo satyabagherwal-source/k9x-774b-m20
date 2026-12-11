@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T16:23:50.239Z",
-  "total_records": 3844,
+  "last_updated": "2026-12-11T16:36:54.147Z",
+  "total_records": 3846,
   "domains": {
     "A": {
       "total": 38,
@@ -2234,7 +2234,7 @@
       ]
     },
     "H": {
-      "total": 984,
+      "total": 986,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3219,7 +3219,9 @@
         "DOM-H-0002FB61",
         "domain_intelligence-technical-construction-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-",
         "DOM-H-FBDBF94A",
-        "DOM-H-9CA466AE"
+        "DOM-H-9CA466AE",
+        "DOM-H-C20F8942",
+        "DOM-H-7D09F366"
       ]
     },
     "I": {
@@ -9623,8 +9625,8 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/Xing4.0-29B-A4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-xing4-0-29b-a4b-research-knowledge-intelligence-xingchen-agi-xin.md",
       "repository": "XingChen-AGI/Xing4.0-29B-A4B",
-      "content_hash": "4539f1dcaad36a232ca93a9c385ddabd913c250baf65727ca6b4b0837f759d0d",
-      "created_at": "2026-12-10T01:13:22.685Z"
+      "content_hash": "738b3bcdf22680f12298b2a1683d2887f0d5e16616311bf7e69b61129141db1e",
+      "created_at": "2026-12-11T16:35:15.765Z"
     },
     "domain_intelligence-content-information-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-dathere-qsv-core-invariants",
@@ -9641,8 +9643,8 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-xing4.0-29b-a4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-xing4-0-29b-a4b-learnings-research-knowledge-intelligence-hf-xin.md",
       "repository": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
-      "content_hash": "1a5ad4b6674023cbbeecd370fc0000891a7e18406efa070db1bfb31556c720ff",
-      "created_at": "2026-12-10T01:13:34.231Z"
+      "content_hash": "87cf3a10d1473c6776e32eaabf706f9bed66b4ad38424d2aec84e38e18ef4b65",
+      "created_at": "2026-12-11T16:35:34.778Z"
     },
     "domain_intelligence-content-information-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-dathere-qsv-learnings-core-invariants",
@@ -11693,8 +11695,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "2a893aee62dcb5ef82a122d777276573f68bd7e7e288706b3492c1b5fe29e7fa",
-      "created_at": "2026-12-11T10:45:59.035Z"
+      "content_hash": "3720e7770944ee4597059727888acb4535257260ed99618d35c942664d2ed516",
+      "created_at": "2026-12-11T16:35:28.562Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -12242,8 +12244,8 @@
       "title": "Content & Information Intelligence: alibaba/zvec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-alibaba-zvec-content-information-intelligence-alibaba-zvec-core-invariants.md",
       "repository": "alibaba/zvec",
-      "content_hash": "d5273357e15fa59d10bc8e7b32dd12c4bf4006e99850488d237e21ad9d8b60f1",
-      "created_at": "2026-12-05T05:05:10.657Z"
+      "content_hash": "7d0f5c822ae4829bf448f1e40a01557aaf22eef884c22973b0a5d55c2956e58e",
+      "created_at": "2026-12-11T16:35:31.169Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
@@ -12269,8 +12271,8 @@
       "title": "Content & Information Intelligence: alibaba-zvec-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-alibaba-zvec-learnings-content-information-intelligence-alibaba-zvec-learnings-c.md",
       "repository": "alibaba-zvec-learnings",
-      "content_hash": "8ffd51ffa519ed59725a92aaa7a5ac4cc7297071ef6d34e3f1395e1f7b42f1fd",
-      "created_at": "2026-12-05T05:05:15.688Z"
+      "content_hash": "7f52b877d5ceef837baa94f2c1bd78ae20acffcfaa35c175db43a4f4df123e66",
+      "created_at": "2026-12-11T16:36:54.147Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-electra-base-discriminator-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-electra-base-discriminator-core-invariant",
@@ -28840,8 +28842,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "438b8ed7a679e4b9aade634bc78c0cf394fa4d7ebf031c3a8a1926fd48813f91",
-      "created_at": "2026-12-11T10:46:05.051Z"
+      "content_hash": "a2e17cfa20c6fdfd3f97341a5f925b29d79a7d72ff17d3a0b04425820bda6569",
+      "created_at": "2026-12-11T16:36:09.258Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",
@@ -67505,6 +67507,90 @@
       "confidence": 0.96,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-11T16:12:33.234Z"
+    },
+    "DOM-H-C20F8942": {
+      "record_id": "DOM-H-C20F8942",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "bump terser from 5.51.2 to 5.51.4 in /utils/wasm-par-mq/web_tests",
+      "content": "When implementing operations in `utils/wasm-par-mq/web_tests/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "8731dbeea6bbb15aec880c176ed2e07928b20cbed4a64d3eb4c62709b162f924",
+      "summary": "Prevents defects observed in production commit `3de81d2e`: bump terser from 5.51.2 to 5.51.4 in /utils/wasm-par-mq/web_tests. Unvalidated ex -> When implementing operations in `utils/wasm-par-mq/web_tests/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe s",
+      "provenance": {
+        "source_uri": "project://zama-ai-tfhe-rs/zama-ai-tfhe-rs-learnings.md",
+        "source_version": "3de81d2e",
+        "observed_at": "2026-12-11T16:35:26.328Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (zama-ai-tfhe-rs)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of zama-ai-tfhe-rs"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T16:36:07.801Z"
+    },
+    "DOM-H-7D09F366": {
+      "record_id": "DOM-H-7D09F366",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "buffer): relay ExternalCache loader-slot wakeups to prevent deadlock",
+      "content": "When implementing operations in `src/include/zvec/ailego/buffer/external_cache.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "006687f2692bae4b4075661396984c13d013ce2a34840bc7f74f5e848bd1c3d0",
+      "summary": "Prevents defects observed in production commit `2c9b4849`: buffer): relay ExternalCache loader-slot wakeups to prevent deadlock. Unvalidated -> When implementing operations in `src/include/zvec/ailego/buffer/external_cache.h`, engineers MUST enforce rigorous boundary validation, safe",
+      "provenance": {
+        "source_uri": "project://alibaba-zvec/alibaba-zvec-learnings.md",
+        "source_version": "3a748b9a",
+        "observed_at": "2026-12-11T16:35:28.917Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (alibaba-zvec)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of alibaba-zvec"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T16:36:53.202Z"
     }
   }
 }

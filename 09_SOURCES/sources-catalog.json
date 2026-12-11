@@ -385,8 +385,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
     "sourceVersion": "hf-xingchen-agi-xing4.0-29b-a4b",
     "license": "Open-Source",
-    "contentHash": "b2178da1a129709ea01715efcdd326d245bc14ec63d2fa8193e74831ff5bea52",
-    "lastHarvestedAt": "2026-12-10T01:13:22.343Z",
+    "contentHash": "d99f621828565f0f85276e745d7dcdcf32637f89a3cbbc1dcc776a0f6d0887ca",
+    "lastHarvestedAt": "2026-12-11T16:35:15.438Z",
     "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b"
   },
   "hf-supersoniclabs-julia-1": {
@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "ee931fb1",
+    "sourceVersion": "3de81d2e",
     "license": "NOASSERTION",
-    "contentHash": "b27f9b098d5e011e3d69cadb3ee29ee8faaf681bf0ccf7fd04455229ab92f981",
-    "lastHarvestedAt": "2026-12-11T10:45:58.431Z",
+    "contentHash": "6ad10b55571fcff216690460f5538cd739b23e9c0b542420a44ec56a6ad6f755",
+    "lastHarvestedAt": "2026-12-11T16:35:27.917Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "e3e5140d",
+    "sourceVersion": "3a748b9a",
     "license": "Apache-2.0",
-    "contentHash": "f4553a1a2a5b37eb4038e4a4c988baf1a431ea91361e7ec61460926fbbdf7eac",
-    "lastHarvestedAt": "2026-12-10T13:39:22.785Z",
+    "contentHash": "cb52e1c936bb2aa0438b3e8196427c34dfa819199e342f492b76d012855a7664",
+    "lastHarvestedAt": "2026-12-11T16:35:30.529Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {

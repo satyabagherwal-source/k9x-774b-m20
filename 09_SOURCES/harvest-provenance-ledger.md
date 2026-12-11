@@ -18146,3 +18146,8 @@ Every entry in this ledger must capture:
 | `learn-dom-h-9ca466ae` | `project://react-navigation-react-navigation` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md` | 2026-12-11T16:12:33.317Z |
 | `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo` | `https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-11T16:23:34.223Z |
 | `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `d5356fd8` | Multi-dimensional audit evidence | 2026-12-11T16:23:42.314Z |
+| `learn-huggingface-xingchen-agi-xing4-0-29b-a4b` | `https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-11T16:35:15.438Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `3de81d2e` | Multi-dimensional audit evidence | 2026-12-11T16:35:27.917Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `3a748b9a` | Multi-dimensional audit evidence | 2026-12-11T16:35:30.529Z |
+| `learn-dom-h-c20f8942` | `project://zama-ai-tfhe-rs` | `3de81d2e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md` | 2026-12-11T16:36:07.861Z |
+| `learn-dom-h-7d09f366` | `project://alibaba-zvec` | `3a748b9a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/alibaba-zvec-learnings.md` | 2026-12-11T16:36:53.263Z |

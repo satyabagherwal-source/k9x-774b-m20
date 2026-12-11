@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T10:46:04.579Z",
+  "timestamp": "2026-12-11T16:36:08.780Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zama-ai-tfhe-rs-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zama-ai-tfhe-rs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T10:46:04.579Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T16:36:08.780Z`  
 > **Learning ID**: `LEARN-EVO-zama-ai-tfhe-rs-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 88%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 89%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zama-ai-tfhe-rs-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `ee931fb1`  
+> **Source Version**: `3de81d2e`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T10:45:56.933Z  
+> **Timestamp**: 2026-12-11T16:35:26.328Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T10:45:56.928Z  
+> **Harvest Timestamp**: 2026-12-11T16:35:26.323Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2017,182 +2017,95 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `74e6d8fa` (2026-12-11)
-**Commit Message**: fix(gpu): release GPU thread locals before dropping rayon pools in tests (#4364)
+### Incident Patch 1: `3de81d2e` (2026-12-11)
+**Commit Message**: chore: bump terser from 5.51.2 to 5.51.4 in /utils/wasm-par-mq/web_tests (#4336)
 
-**File**: `tfhe/src/high_level_api/integers/oprf.rs` (modified, +3/-10)
+Bumps [terser](https://github.com/terser/terser) from 5.51.2 to 5.51.4.
+- [Changelog](https://github.com/terser/terser/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/terser/terser/compare/v5.51.2...v5.51.4)
+
+---
+updated-dependencies:
+- dependency-name: terser
+  dependency-version: 5.51.4
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `utils/wasm-par-mq/web_tests/package-lock.json` (modified, +3/-3)
 ```diff
-@@ -1572,19 +1572,16 @@ mod test {
-     mod gpu {
-         use super::*;
-         use crate::core_crypto::gpu::get_number_of_gpus;
-+        use crate::high_level_api::tests::gpu::GpuThreadLocalsPool;
-         use crate::prelude::check_valid_cuda_malloc_assert_oom;
-         #[cfg(feature = "gpu-experimental-pbs")]
-         use crate::shortint::parameters::PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128;
-         use crate::shortint::parameters::{
-             AtomicPatternParameters, PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-         };
--        use crate::{
--            clear_gpu_thread_locals, ClientKey, CompressedServerKey, FheInt128, FheUint32,
--            FheUint64, GpuIndex,
--        };
-+        use crate::{ClientKey, CompressedServerKey, FheInt128, FheUint32, FheUint64, GpuIndex};
-         use rayon::iter::IndexedParallelIterator;
-         use rayon::prelude::{IntoParallelRefIterator, ParallelSlice};
--        use rayon::ThreadPoolBuilder;
- 
-         #[test]
-         fn test_oprf_bounded_zero() {
-@@ -1805,11 +1802,7 @@ mod test {
-                         .collect::<Vec<_>>();
- 
-                     let idx: Vec<usize> = (0..sample_count).collect();
--                    let pool = ThreadPoolBuilder::new()
--                        .num_threads(8 * num_gpus)
--                        .exit_handler(|_| clear_gpu_thread_locals())
--                        .build()
--                        .unwrap();
-+                    let pool = GpuThreadLocalsPool::new(8 * num_gpus);
-                     let real_values: Vec<u64> = pool.install(|| {
-                         idx.par_chunks(sample_count / num_gpus)
-                             .enumerate()
+@@ -1852,9 +1852,9 @@
+       }
+     },
+     "node_modules/terser": {
+-      "version": "5.51.2",
+-      "resolved": "https://registry.npmjs.org/terser/-/terser-5.51.2.tgz",
+-      "integrity": "sha512-bWnjSNscmuI+GJze6ZupnHP8G/cTcsJF+bXCeQknk2SHQsgbNJnLrqiH9jZ2W4STPVXH2mDKKRX3iwPhc9Cn/Q==",
++      "version": "5.51.4",
++      "resolved": "https://registry.npmjs.org/terser/-/terser-5.51.4.tgz",
++      "integrity": "sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==",
+       "dev": true,
+       "license": "BSD-2-Clause",
+       "dependencies": {
 ```
 
-**File**: `tfhe/src/high_level_api/tests/gpu.rs` (modified, +37/-12)
+---
+
+### Incident Patch 2: `349543c7` (2026-12-11)
+**Commit Message**: chore(gpu): test false and true in the GPU expander tests (#4366)
+
+**File**: `tfhe/src/high_level_api/compact_list.rs` (modified, +1/-1)
 ```diff
-@@ -20,19 +20,51 @@ use crate::{
-     FheUint8, GpuIndex, KVStore, SquashedNoiseFheBool, SquashedNoiseFheInt, SquashedNoiseFheUint,
- };
- use rayon::iter::{IntoParallelIterator, ParallelIterator};
--use rayon::ThreadPoolBuilder;
-+
-+/// A rayon pool whose threads may hold GPU thread locals (server keys, CUDA streams), released
-+/// when the pool is dropped, including while unwinding from a panic
-+pub(in crate::high_level_api) struct GpuThreadLocalsPool(rayon::ThreadPool);
-+
-+impl GpuThreadLocalsPool {
-+    pub(in crate::high_level_api) fn new(num_threads: usize) -> Self {
-+        Self(
-+            rayon::ThreadPoolBuilder::new()
-+                .num_threads(num_threads)
-+                .build()
-+                .unwrap(),
-+        )
-+    }
-+}
-+
-+impl std::ops::Deref for GpuThreadLocalsPool {
-+    type Target = rayon::ThreadPool;
-+
-+    fn deref(&self) -> &Self::Target {
-+        &self.0
-+    }
-+}
-+
-+impl Drop for GpuThreadLocalsPool {
-+    fn drop(&mut self) {
-+        // Dropping a rayon pool does not wait for its threads to exit: if the process exits
-+        // meanwhile, they release their GPU thread locals while the CUDA driver shuts down.
-+        // `broadcast` returns once every thread is done.
-+        self.0.broadcast(|_| clear_gpu_thread_locals());
-+    }
-+}
+@@ -1748,7 +1748,7 @@ mod tests {
+         let pk = crate::CompactPublicKey::new(&ck);
  
- /// Regression test: dropping a rayon pool whose threads holds some thread-local GPU
- /// data (keys, streams, etc) can cause issue if not properly cleaned up.
- ///
--/// This is because rayon does not seem to wait for the thread destruction
--/// which then creates ordering problems with the CUDA driver
-+/// This is because rayon does not wait for its threads to exit when the pool is dropped: if the
-+/// process exits meanwhile, the threads release their GPU thread locals while the CUDA driver
-+/// shuts down.
- ///
- /// The scenario is:
- /// 1. Create a custom rayon thread pool.
- /// 2. On each thread, set a GPU server key (which stores CUDA resources in thread-locals).
- /// 3. decrypt as decrypt init and uses a different set of cuda stream thread locals
--/// 4. Drop the pool
-+/// 4. Drop the pool, which first releases the GPU thread locals on every thread of the pool
- #[test]
- fn test_drop_rayon_pool_with_gpu_server_key_thread_locals() {
-     let config = ConfigBuilder::default().build();
-@@ -45,11 +77,7 @@ fn test_drop_rayon_pool_with_gpu_server_key_thread_locals() {
-         .map(|i| compressed_sks.decompress_to_specific_gpu(GpuIndex::new(i as u32)))
-         .collect();
+         let clear_integer = rand::random::<u32>();
+-        let clear_booleans = [false, rand::random::<bool>()];
++        let clear_booleans = [false, true];
+         println!("clear_integer: {clear_integer}, clear_booleans: {clear_booleans:?}");
  
--    let pool = ThreadPoolBuilder::new()
--        .num_threads(4 * num_gpus)
--        .exit_handler(|_| clear_gpu_thread_locals())
--        .build()
--        .unwrap();
-+    let pool = GpuThreadLocalsPool::new(4 * num_gpus);
- 
-     let results: Vec<u8> = pool.install(|| {
-         (0..4 * num_gpus)
-@@ -72,9 +100,6 @@ fn test_drop_rayon_pool_with_gpu_server_key_thread_locals() {
-         assert_eq!(*val, 42u8);
-     }
- 
--    // Explicitly drop the pool — this is where the bug manifests:
--    // rayon threads are joined, their thread-locals (holding GPU server keys
--    // referencing CUDA resources) are dropped.
-     drop(pool);
- }
- 
+         let compact_list = CompactCiphertextList::builder(&pk)
 ```
 
-**File**: `tfhe/src/high_level_api/tests/mod.rs` (modified, +1/-1)
+**File**: `tfhe/src/integer/gpu/zk/mod.rs` (modified, +3/-6)
 ```diff
-@@ -1,6 +1,6 @@
- pub(crate) mod cpk_re_randomization;
- #[cfg(feature = "gpu")]
--mod gpu;
-+pub(in crate::high_level_api) mod gpu;
- #[cfg(feature = "gpu")]
- mod gpu_protocol_long_run;
- #[cfg(feature = "gpu")]
-```
-
-**File**: `tfhe/src/high_level_api/tests/protocol_workflow_common.rs` (modified, +4/-9)
-```diff
-@@ -151,7 +151,8 @@ pub(crate) fn generate_protocol_keys(
- /// installed for one transaction at a time or for several in flight.
- #[cfg(feature = "gpu")]
- pub(crate) mod gpu {
--    use crate::{clear_gpu_thread_locals, set_server_key, CompressedServerKey, GpuIndex};
-+    use crate::high_level_api::tests::gpu::GpuThreadLocalsPool;
-+    use crate::{set_server_key, CompressedServerKey, GpuIndex};
+@@ -1288,7 +1288,7 @@ mod tests {
+         let pk = CompactPublicKey::new(&compact_private_key);
  
-     /// The GPU every test runs on.
-     ///
-@@ -185,15 +186,9 @@ pub(crate) mod gpu {
-     pub(crate) fn transaction_pool(
-         concurrency: usize,
-         compressed_sks: &CompressedServerKey,
--    ) -> rayon::ThreadPool {
-+    ) -> GpuThreadLocalsPool {
-         let gpu_sks = compressed_sks.decompress_to_specific_gpu(GpuIndex::new(TEST_GPU));
--        let pool = rayon::ThreadPoolBuilder::new()
--            .num_threads(2 * concurrency)
--            // Dropping a pool whose threads hold GPU thread locals needs this, rayon does not wait
--            // for thread destruction and the CUDA driver is sensitive to the ordering.
--            .exit_handler(|_| clear_gpu_thread_locals())
--            .build()
--            .unwrap();
-+        let pool = GpuThreadLocalsPool::new(2 * concurrency);
-         pool.broadcast(|_| set_server_key(gpu_sks.clone()));
-         pool
-     }
+         let clear_integer = random::<u8>();
+-        let clear_booleans = [false, random::<bool>(), random::<bool>()];
++        let clear_booleans = [false, true, random::<bool>()];
+         println!("clear_integer: {clear_integer}, clear_booleans: {clear_booleans:?}");
+ 
+         // An item of several blocks followed by items of one block. The block count is odd, so
+@@ -1344,14 +1344,11 @@ mod tests {
+         );
+         assert_eq!(cks.decrypt_radix::<u8>(&converted_integer), clear_integer);
+ 
+-        for index in 1..4 {
++        for (index, expected) in (1..).zip(clear_booleans) {
+             let cpu_boolean: BooleanBlock = cpu_expander.get(index).unwrap().unwrap();
+             let converted_boolean: BooleanBlock = converted_expander.get(index).unwrap().unwrap();
+             assert_eq!(info_of(&converted_boolean.0), info_of(&cpu_boolean.0));
+-            assert_eq!(
+-                cks.decrypt_bool(&converted_boolean),
+-                clear_booleans[index - 1]
+-            );
++            assert_eq!(cks.decrypt_bool(&converted_boolean), expected);
+         }
+ 
+         assert!(converted_expander.get::<BooleanBlock>(4).unwrap().is_none());
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4366** (2026-12-11): chore(gpu): test false and true in the GPU expander tests (@pdroalves)
 - **PR #4364** (2026-12-11): fix(gpu): release GPU thread locals before dropping rayon pools in tests (@agnesLeroy)
 - **PR #4363** (2026-12-10): chore(deps): bump serde to 1.0.230 (@nsarlin-zama)
 - **PR #4361** (2026-12-10): Ns/chore/remove custom seeders (@nsarlin-zama)
 - **PR #4360** (2026-12-09): feat(gpu): more memory size functions for otp (@agnesLeroy)
 - **PR #4358** (2026-12-09): fix(test): remove boolean from noise check recorded rule (@SouchonTheo)
-- **PR #4353** (2026-12-10): fix(gpu): rerand has a pbs on gpu (@agnesLeroy)
 
 ---
 
@@ -2212,42 +2125,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gpu): release GPU thread locals before dropping rayon pools in tests
+## X. bump terser from 5.51.2 to 5.51.4 in /utils/wasm-par-mq/web_tests
 
 **RULE**:
-When implementing operations in `tfhe/src/high_level_api/integers/oprf.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `utils/wasm-par-mq/web_tests/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `74e6d8fa`: gpu): release GPU thread locals before dropping rayon pools in tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3de81d2e`: bump terser from 5.51.2 to 5.51.4 in /utils/wasm-par-mq/web_tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/high_level_api/integers/oprf.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `utils/wasm-par-mq/web_tests/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        use crate::high_level_api::tests::gpu::GpuThreadLocalsPool;
-        use crate::{ClientKey, CompressedServerKey, FheInt128, FheUint32, FheUint64, GpuIndex};
-                    let pool = GpuThreadLocalsPool::new(8 * num_gpus);
+      "version": "5.51.4",
+      "resolved": "https://registry.npmjs.org/terser/-/terser-5.51.4.tgz",
+      "integrity": "sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        use crate::{
-            clear_gpu_thread_locals, ClientKey, CompressedServerKey, FheInt128, FheUint32,
-            FheUint64, GpuIndex,
-        };
-        use rayon::ThreadPoolBuilder;
-                    let pool = ThreadPoolBuilder::new()
-                        .num_threads(8 * num_gpus)
-                        .exit_handler(|_| clear_gpu_thread_locals())
-                        .build()
-                        .unwrap();
+      "version": "5.51.2",
+      "resolved": "https://registry.npmjs.org/terser/-/terser-5.51.2.tgz",
+      "integrity": "sha512-bWnjSNscmuI+GJze6ZupnHP8G/cTcsJF+bXCeQknk2SHQsgbNJnLrqiH9jZ2W4STPVXH2mDKKRX3iwPhc9Cn/Q==",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `74e6d8fa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3de81d2e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

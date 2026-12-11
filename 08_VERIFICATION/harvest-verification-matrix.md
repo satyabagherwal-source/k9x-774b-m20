@@ -18113,3 +18113,8 @@
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T16:12:33.317Z` | `react-navigation-react-navigation` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9CA466AE` [Domain H] | Yes (`346c0dfb...`) |
 | `CYCLE-20261211-3OZT` | `2026-12-11T16:23:34.217Z` | `Viggle/Qwen-Image-2.1-viggle-turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md` | Yes (`5c47a338...`) |
 | `CYCLE-20261211-3V8L` | `2026-12-11T16:23:42.309Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13520` | Yes (`4dd6d5de...`) |
+| `CYCLE-20261211-IQ20` | `2026-12-11T16:35:15.432Z` | `XingChen-AGI/Xing4.0-29B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md` | Yes (`d99f6218...`) |
+| `CYCLE-20261211-IZON` | `2026-12-11T16:35:27.911Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13521` | Yes (`6ad10b55...`) |
+| `CYCLE-20261211-J1P8` | `2026-12-11T16:35:30.524Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13522` | Yes (`cb52e1c9...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T16:36:07.861Z` | `zama-ai-tfhe-rs` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C20F8942` [Domain H] | Yes (`8731dbee...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T16:36:53.263Z` | `alibaba-zvec` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7D09F366` [Domain H] | Yes (`006687f2...`) |

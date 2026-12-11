@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T13:45:52.571Z",
+  "timestamp": "2026-12-11T16:36:53.628Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-alibaba-zvec-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [alibaba-zvec-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T13:45:52.571Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T16:36:53.628Z`  
 > **Learning ID**: `LEARN-EVO-alibaba-zvec-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source**: github ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
-> **Source Version**: `af852205`  
+> **Source Version**: `3a748b9a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T13:45:44.013Z  
+> **Timestamp**: 2026-12-11T16:35:28.917Z  
 > **Learning ID**: `learn-github-alibaba-zvec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T13:45:44.008Z  
+> **Harvest Timestamp**: 2026-12-11T16:35:28.912Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16324 stars
+- **Stars / Engagement**: 16339 stars
 
 ---
 
@@ -1100,11 +1100,11 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #886** (2026-11-11): **[Bug]: HNSW + INT8/INT4 + enable_rotate=True returns near-random results after optimize() (regression in 0.8.0)**
-  *Symptoms*: ### Description   On 0.8.0 and 0.8.1, a newly created HNSW index with scalar quantization (INT8 or INT4) and QuantizerParam(enable_rotate=True) returns wrong neighbours after Collection.optimize(). A query with a document's own vector almost never returns that document. Results are correct before optimize, and Flat and IVF indexes with the same settings are correct. On 0.7.0 the same script gives full recall.   HNSW collections built with rotation on 0.7.0, then opened, written to and re-optimized on 0.8.1, keep full recall. Only indexes created on 0.8.x are affected.   The same happens at dim=32 and with INT4. In a 4-dimension example, the exact match scores about 1.0 after optimize (it should be about 0), and the ranking is scrambled.   Also reproduces at scale: SIFT1M (1M × 128, L2), HNSW + INT8 + enable_rotate=True on 0.8.1 gives recall@10 = 0.000 at every ef from 40 to 200, with or without the refiner. Plain INT8 HNSW on the same data is unaffected.    Environment: zvec 0.8.1 from PyPI (cp312 wheel), macOS (Darwin 25.5), Apple Silicon arm64, Python 3.12.   Possibly related: the Turbo quantizer and distance-kernel migration in 0.8.0 (#716, #735, #773).  ### Steps to Reproduce  ```python import random, tempfile, zvec   zvec.init(log_dir=tempfile.mkdtemp())  random.seed(0)  dim, n = 128, 500  vecs = {str(i): [random.gauss(0, 1) for _ in range(dim)] for i in range(n)}   for rotate in (False, True):      ip = zvec.HnswIndexParam(          metric_type=zvec.MetricType.COSINE,  
+- **Issue #983** (2026-12-11): **[Bug] optimize() can return another document’s vector after merging segments with trailing NULL vectors**
+  *Symptoms*: After `optimize()` merges two segments, a primary-key fetch can return a vector belonging to a different document. The following reproduces with the public C++ `Collection` API, using inserts only. The schema has no full-text index.  ### Reproduction  1. Create a writable collection with a nullable 4-dimensional `VECTOR_FP32` field named `vec` and a Flat/L2 index. 2. Insert primary key `"0"` with `vec = [1,0,0,0]`, then `"1"` with `vec` omitted. For an omitted vector, skip `Doc::set` for that field. 3. Call `collection->create_iterator()` and let the iterator go out of scope. This seals the first segment. 4. Insert `"2"` with `vec = [3,0,0,0]`, then `"3"` with `vec` omitted. 5. Fetch `"2"` using `collection->fetch({"2"}, std::nullopt, true)`. Its vector is `[3,0,0,0]`. 6. Call `collection->optimize(OptimizeOptions{1})`. It succeeds. Fetch primary keys `"0"`, `"1"` and `"2"` individually with vectors enabled.  | Primary key | Expected after optimize | Observed after optimize | | --- | --- | --- | | `"0"` | `[1,0,0,0]` | `[1,0,0,0]` | | `"1"` | Document with `vec` absent | Document with `[3,0,0,0]`, the vector inserted for `"2"` | | `"2"` | Document with `[3,0,0,0]` | Fetch reports success and the map contains `"2"`, but its document pointer is null |  Reproduced on macOS arm64 in a Debug build based on `132086d6` (#980). This reproduction reads by primary key and does not use the FTS projection described in #982. Related nullable-vector reports include #691 and #791. 
 
-- **Issue #849** (2026-11-13): **[Bug]: Refiner on unquantized ANN indexes fails only after optimize**
-  *Symptoms*: ### Description  With zvec 0.8.0, enabling the refiner on an unquantized dense HNSW, IVF, or DiskANN field succeeds before `optimize()`, but the same query fails with an internal error after optimization. Optimization itself succeeds, and ordinary queries still work.  The issue is the missing validation and state-dependent behavior of an unsupported parameter combination. Supporting refinement for unquantized ANN indexes is not necessary to resolve this: a clear, consistent `InvalidArgument` from the C++ database query layer would be preferable.  ### Steps to Reproduce  Tested using the published `@zvec/zvec@0.8.0` Node.js binding and its prebuilt macOS ARM64 binary, rather than a locally modified C++ build.  1. Create a dense FP32 field with 64 dimensions and L2 distance. Select HNSW, IVF, or DiskANN with `quantizeType: UNDEFINED`. 2. Insert 12,000 vectors. 3. Query with `isUsingRefiner: true`: succeeds. 4. Call `optimizeSync()`: succeeds, with index completeness reaching 1. 5. Query with `isUsingRefiner: false`: succeeds. 6. Repeat the query with `isUsingRefiner: true`: fails. 7. Repeat with FP16 quantization as a control: all steps succeed for all three index types.  | Index | Quantization | Refiner before optimize | Ordinary query after optimize | Refiner after optimize | | --- | --- | --- | --- | --- | | HNSW | UNDEFINED | Pass | Pass | Fail | | IVF | UNDEFINED | Pass | Pass | Fail | | DiskANN | UNDEFINED | Pass | Pass | Fail | | HNSW | FP16 | Pass | Pass | Pass | | IVF 
+- **Issue #982** (2026-12-11): **[Bug] FTS hits with omitted nullable vectors fail or return a zero vector with include_vector enabled**
+  *Symptoms*: Full-text search should return a matching document when one of its requested vector fields is nullable and was omitted at insert time. The field should remain absent in the returned `Doc`. A genuine all-zero dense vector should still be returned.  I reproduced two cases with the public C++ API on a single writing segment, before calling `flush()` or `optimize()`. This was a macOS arm64 Debug build of #980 at `132086d6`, with a local change wiring FTS output to the existing `FetchVectorOp`. The published PR commit alone does not yet contain that FTS vector projection.  ### Reproduction  Create an FTS-indexed string field `content` (whitespace tokenizer) and a nullable 4-dimensional `VECTOR_FP32` field `vec` (Flat/L2). Give every document `content = "hello"`. Run each case in a fresh collection, inserting rows in the order shown. Omit `vec` by skipping `Doc::set` for that field. The per-document insert statuses are OK.  | Inserted vector values | FTS result with vectors requested | | --- | --- | | `[1,2,3,4]`, omitted | The entire query fails with `fetch vector failed:Failed to fetch vector from index`. The same query with vectors disabled returns both hits. | | `[1,2,3,4]`, omitted, `[3,2,3,4]` | All three hits are returned. The middle document has `[0,0,0,0]` for `vec`. |  ```cpp SearchQuery q; q.topk_ = 3; q.target_.field_name_ = "content"; q.target_.clause_ = FtsClause{"hello", ""}; q.include_vector_ = true; auto hits = collection->query(q); ```  The trailing-row failure al
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1121,82 +1121,1302 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af852205` (2026-12-07)
-**Commit Message**: docs: update README highlights for v0.9.0 (#967)
+### Incident Patch 1: `2c9b4849` (2026-12-11)
+**Commit Message**: fix(buffer): relay ExternalCache loader-slot wakeups to prevent deadlock (#985)
 
-**File**: `README.md` (modified, +9/-9)
+**File**: `src/include/zvec/ailego/buffer/external_cache.h` (modified, +68/-5)
 ```diff
-@@ -33,17 +33,17 @@
- **Zvec** is an open-source, in-process vector database — lightweight, lightning-fast, and designed to embed directly into applications. Battle-tested within Alibaba Group, it delivers production-grade, low-latency and scalable similarity search with minimal setup.
+@@ -163,6 +163,36 @@ class ExternalCache : public EvictableBlockOwner {
+     }
  
- > [!Important]
--> 🚀 **v0.8.0**
-+> 🚀 **v0.9.0 Highlights**
- >
--> - **Broader platform support**: Added **Intel Mac** and **Windows ARM64** builds, wheels, and SDKs; extended **DiskANN to Windows, Android, and iOS**, and **RaBitQ to Windows x86_64**.
--> - **Chinese FTS ready to use**: Embedded the default **Jieba dictionary and HMM model**, so Chinese tokenization needs no separate dictionary files or path configuration.
--> - **Lower index build costs**: Reduced peak memory during **IVF / DiskANN** builds and merges, and accelerated **HNSW RaBitQ** construction through vector reuse and batched lookups. Build and nested training tasks now enforce configured thread limits more strictly.
--> - **Faster distance computation**: Extensively refactored quantizers and distance calculations to benefit multiple
--    quantization types and metrics, with major improvements to **INT4 kernels** and **Linux ARM64** performance.
--> - **Faster search**: Added faster **Uniform quantizers** and optimized **Vamana** graph layout and prefetching. Uniform quantization avoids per-point score reconstruction, though a shared min/max range can increase quantization error and reduce recall.
--> - **Bug fixes and improvements**: Added more flexible **UTF-8 document IDs** up to 1,024 bytes; fixed concurrent reads during segment switches, index rebuilding with deleted rows, and correctness issues in **LIKE** and floating-point range filters.
-+> - **Broader platform support**: **RaBitQ** supports ARM64 on Linux, macOS, Android, and iOS, plus Intel Mac; **DiskANN** supports Intel Mac and Windows ARM64.
-+> - **Faster filtered search**: Accelerated range filtering and per-candidate predicate evaluation, reducing repeated reads, locking, and computation. Cached-prefix range-query benchmarks show approximately **6×** speedups.
-+> - **Lower build and query overhead**: Reduced memory usage during **DiskANN / IVF** builds and merges and selected **HNSW** builds, reducing peak memory by about **half** in tested workloads. Queries returning only IDs or a few fields are leaner, with improved cache and DiskANN query-memory management.
-+> - **Faster vector search and construction**: Accelerated eligible read-only **HNSW / Vamana** queries, **IVF** queries, and **Flat** batch queries, with roughly **2×** throughput in SIFT ID-and-score-only query benchmarks. Also optimized HNSW construction, FP16 / ARM NEON computation, and graph-search candidate management.
-+> - **Better code search**: Added the optional **`code` token filter**, which splits camelCase, acronyms, and snake_case identifiers so you can search by full names or component words.
-+> - **Leaner, more accurate Chinese search**: Reduced **Jieba** initialization time and memory usage, and fixed false matches caused by whitespace tokens.
-+> - **Richer features, stronger reliability**: **HNSW / IVF** support **PQ4/PQ8** with optional **OPQ**, the C API adds grouped vector queries, and Python offers more flexible segment and query configuration. Fixed issues with index maintenance, PQ / RaBitQ scores, concurrent reads, WAL recovery, and cross-platform compatibility.
- >
--> 👉 [Read the Release Notes](https://github.com/alibaba/zvec/releases/tag/v0.8.0)
-+> 👉 [Read the Release Notes](https://github.com/alibaba/zvec/releases/tag/v0.9.0)
+     // Bound concurrent loaders because payload size is unknown up front.
++    // Pass the loader-slot notification to the next waiter if a woken thread
++    // exits or joins an in-flight load without consuming the freed slot.
++    struct SlotWakeupRelay {
++      ExternalCache &cache;
++      std::unique_lock<Mutex> &lock;
++      bool pending{false};
++
++      void relay_locked() {
++        if (!pending) return;
++        pending = false;
++        if (cache.active_loads_ < cache.max_concurrent_loads_ &&
++            cache.loader_slot_waiters_ != 0) {
++          cache.loader_slot_cv_.notify_one();
++        }
++      }
++
++      ~SlotWakeupRelay() {
++        if (!pending) return;
++        bool wake_next = false;
++        if (lock.owns_lock()) {
++          wake_next = cache.active_loads_ < cache.max_concurrent_loads_ &&
++                      cache.loader_slot_waiters_ != 0;
++          lock.unlock();
++        }
++        if (wake_next) {
++          cache.loader_slot_cv_.notify_one();
++        }
++      }
++    } slot_wakeup{*this, lock};
++
+     int metadata_retries = 0;
+     while (true) {
+       iter = table_.find(key);
+@@ -172,25 +202,43 @@ class ExternalCache : public EvictableBlockOwner {
+           return value;
+         }
+         if (iter->second.loading) {
++          slot_wakeup.relay_locked();
+           return wait_for_loading(key, lock);
+         }
+       }
+       if (active_loads_ < max_concurrent_loads_) {
+         try {
+           claim_load(key, iter);
++          slot_wakeup.pending = false;
+           break;
+         } catch (const std::bad_alloc &) {
+           release_empty_buckets();
+           // Node/key/bucket allocation rolled back. Reclamation can call
+           // this cache, so neither it nor a budget wait may hold mutex_.
+           if (metadata_retries++ == kRecycleAttempts) return Value{};
++          const bool wake_next = slot_wakeup.pending &&
++                                 active_loads_ < max_concurrent_loads_ &&
++                                 loader_slot_waiters_ != 0;
++          slot_wakeup.pending = false;
+           lock.unlock();
++          if (wake_next) {
++            loader_slot_cv_.notify_one();
++          }
+           BlockEvictionQueue::get_instance().batch_recycle(256);
+           lock.lock();
+           continue;
+         }
+       }
+-      loader_slot_cv_.wait(lock);
++      slot_wakeup.pending = false;
++      ++loader_slot_waiters_;
++      try {
++        loader_slot_cv_.wait(lock);
++      } catch (...) {
++        --loader_slot_waiters_;
++        throw;
++      }
++      --loader_slot_waiters_;
++      slot_wakeup.pending = true;
+     }
  
- [^query-performance]: Measured on GIST 1M with L2 distance, INT8 quantization, and HNSW on a 16-core Linux ARM64 system.
+     iter->second.loading = true;
+@@ -242,9 +290,12 @@ class ExternalCache : public EvictableBlockOwner {
+       if (active_loads_ != 0) {
+         --active_loads_;
+       }
++      const bool wake_slot_waiter = loader_slot_waiters_ != 0;
+       lock.unlock();
+       claimed_load_state->cv.notify_all();
+-      loader_slot_cv_.notify_one();
++      if (wake_slot_waiter) {
++        loader_slot_cv_.notify_one();
++      }
+       return Value{};
+     }
+     Entry &entry = iter->second;
+@@ -287,9 +338,14 @@ class ExternalCache : public EvictableBlockOwner {
+     // owns claimed_load_state through notification, even without waiters.
+     if (claimed_load_state->waiters == 0) entry.load_state.reset();
+     --active_loads_;
++    const bool wake_slot_waiter = loader_slot_waiters_ != 0;
+     lock.unlock();
+     claimed_load_state->cv.notify_all();
+-    loader_slot_cv_.notify_one();
++    // Wake one waiter per freed slot; if that waiter hits a cached or
++    // in-flight key instead of claiming a slot, SlotWakeupRelay forwards it.
++    if (wake_slot_waiter) {
++      loader_slot_cv_.notify_one();
++    }
+     return value;
+   }
+ 
+@@ -693,8 +749,11 @@ class ExternalCache : public EvictableBlockOwner {
+       if (active_loads_ != 0) {
+         --active_loads_;
+       }
++      const bool wake_slot_waiter = loader_slot_waiters_ != 0;
+       lock.unlock();
+-      loader_slot_cv_.notify_one();
++      if (wake_slot_waiter) {
++        loader_slot_cv_.notify_one();
++      }
+       return;
+     }
+     finish_loading_locked(iter, lock, std::move(failure));
+@@ -719,9 +778,12 @@ class ExternalCache : public EvictableBlockOwner {
+       table_.erase(iter);
+       release_empty_buckets();
+     }
++    const bool wake_slot_waiter = loader_slot_waiters_ != 0;
+     lock.unlock();
+     load_state->cv.notify_all();
+-    loader_slot_cv_.notify_one();
++    if (wake_slot_waiter) {
++      loader_slot_cv_.notify_one();
++    }
+   }
+ 
+   void clear_noexcept(Payload &payload) noexcept {
+@@ -760,6 +822,7 @@ class ExternalCache : public EvictableBlockOwner {
+       owner_keys_;
+   eviction_key_t next_owner_key_{1};
+   size_t active_loads_{0};
++  size_t loader_slot_waiters_{0};
+   const size_t max_concurrent_loads_;
+   Mutex mutex_;
+   std::condition_variable_any loader_slot_cv_;
+```
+
+**File**: `tests/ailego/buffer/vector_page_table_test.cc` (modified, +55/-0)
+```diff
+@@ -25,6 +25,7 @@
+ #include <cerrno>
+ #include <chrono>
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+ #include <functional>
+ #include <future>
+@@ -57,6 +58,7 @@
+ #endif
+ 
+ #if defined(__APPLE__)
++#include <TargetConditionals.h>
+ #include <mach/mach.h>
+ #include <unistd.h>
+ #endif
+@@ -164,6 +166,12 @@ struct ExternalCacheTestPeer {
+     std::unique_lock<std::shared_mutex> lock(cache.mutex_);
+     return cache.finish_waiting(key, state, lock);
+   }
++
++  template <typename Cache>
++  static size_t loader_slot_waiters(Cache &cache) {
++    std::shared_lock<std::shared_mutex> lock(cache.mutex_);
++    return cache.loader_slot_waiters_;
++  }
+ };
+ 
+ }  // namespace zvec::ailego
+@@ -2060,6 +2068,53 @@ TEST_F(BufferPoolTest, DistinctExternalCacheLoadsRespectInflightLimit) {
+   }
+ }
+ 
++#if GTEST_HAS_DEATH_TEST && !defined(__ANDROID__) && \
++    (!defined(__APPLE__) || !TARGET_OS_IPHONE)
++TEST_F(BufferPoolTest, ExternalCacheSlotWakeupDoesNotStrandWaiters) {
++  const auto run = [this] {
++    // Bound the child process even if a worker never wakes up.
++    std::thread([] {
++      std::this_thread::sleep_for(std::chrono::seconds(30));
++      std::_Exit(1);
++    }).detach();
++
++    init_pool(/*capacity_pages=*/16);
++    if (HasFatalFailure()) return 2;
++    auto state = std::make_shared<BlockingLoadState>();
++    BlockingExternalCache cache(BlockingLoader{state},
++                                /*max_concurrent_loads=*/1);
++    const size_t key_a = kVectorPageSize;
++    const size_t key_b = kVectorPageSize + 1;
++    const size_t key_c = kVectorPageSize + 2;
++    // Three loads must wake four queued callers, including three for key B.
++    const std::array<size_t, 5> keys = {key_a, key_b, key_b, key_b, key_c};
++    const auto acquire = [&cache](size_t key) {
++      if (!cache.acquire(key)) std::_Exit(3);
++    };
++    std::array<std::thread, keys.size()> workers;
++    workers.front() = std::thread(acquire, keys.front());
++    while (state->load_calls.load(std::memory_order_acquire) == 0) {
++      std::this_thread::yield();
++    }
++    for (size_t i = 1; i < keys.size(); ++i) {
++      workers[i] = std::thread(acquire, keys[i]);
++    }
++    while (ExternalCacheTestPeer::loader_slot_waiters(cache) != keys.size() - 1) {
++      std::this_thread::yield();
++    }
++
++    state->finish.store(true, std::memory_order_release);
++    for (auto &worker : workers) worker.join();
++    for (size_t key : keys) cache.release(key);
++    return 0;
++  };
++
++  // Re-exec so the child does not inherit locks from other threads.
++  ::testing::FLAGS_gtest_death_test_style = "threadsafe";
++  ASSERT_EXIT(std::_Exit(run()), testing::ExitedWithCode(0), "");
++}
++#endif
++
+ TEST_F(BufferPoolTest, WaitingExternalLoadRechecksCapacityBeforeLoading) {
+   auto &pool = PoolPayloadBudget::get_instance();
+   ASSERT_EQ(0, pool.init(2 * kVectorPageSize));
+```
+
+---
+
+### Incident Patch 2: `3a748b9a` (2026-12-11)
+**Commit Message**: fix(db): prevent lost writes and stale row versions after WAL recovery (#966)
+
+**File**: `src/db/collection.cc` (modified, +18/-31)
+```diff
+@@ -239,7 +239,7 @@ class CollectionImpl : public Collection {
+ 
+   std::vector<Segment::Ptr> get_all_persist_segments() const;
+ 
+-  Segment::Ptr local_segment_by_doc_id(
++  Segment::Ptr find_segment_by_doc_id(
+       uint64_t doc_id, const std::vector<Segment::Ptr> &segments) const;
+ 
+   SegmentID allocate_segment_id() {
+@@ -302,10 +302,7 @@ class CollectionImpl : public Collection {
+ 
+   Status handle_insert(Doc &doc);
+ 
+-  Status internal_fetch_by_doc(const Doc &doc, Doc::Ptr *doc_out);
+-
+  private:
+-  // Helper functions for add/alter/drop column
+   Status validate(const std::string &column, const FieldSchema::Ptr &schema,
+                   const std::string &expression, const std::string &rename,
+                   ColumnOp op);
+@@ -1543,20 +1540,23 @@ Result<WriteResults> CollectionImpl::upsert(std::vector<Doc> &docs) {
+   return write_impl(docs, WriteMode::UPSERT);
+ }
+ 
+-Status CollectionImpl::internal_fetch_by_doc(const Doc &doc,
+-                                             Doc::Ptr *doc_out) {
+-  // Called from handle_update(), i.e. under write_impl()'s write_mtx_.
+-  auto segments = get_all_segments_unsafe();
++Status CollectionImpl::handle_upsert(Doc &doc) {
++  return writing_segment_->upsert(doc);
++}
++
++Status CollectionImpl::handle_update(Doc &doc) {
+   uint64_t doc_id;
+-  bool has = id_map_->has(doc.pk_ref(), &doc_id);
+-  if (!has) {
+-    return Status::NotFound("Document not found");
++  auto s = id_map_->get(doc.pk_ref(), &doc_id);
++  CHECK_RETURN_STATUS(s);
++  if (doc_id == INVALID_DOC_ID) {
++    return Status::NotFound("doc with id '", doc.pk_ref(), "' not found");
+   }
+   if (delete_store_->is_deleted(doc_id)) {
+-    return Status::NotFound("Document already deleted");
++    return Status::NotFound("doc with id '", doc.pk_ref(),
++                            "' has been deleted");
+   }
+ 
+-  auto segment = local_segment_by_doc_id(doc_id, segments);
++  auto segment = find_segment_by_doc_id(doc_id, get_all_segments_unsafe());
+   if (!segment) {
+     LOG_WARN("doc_id: %zu segment not found", (size_t)doc_id);
+     return Status::InternalError("Segment not found");
+@@ -1567,21 +1567,8 @@ Status CollectionImpl::internal_fetch_by_doc(const Doc &doc,
+     LOG_WARN("doc_id: %zu fetch doc failed", (size_t)doc_id);
+     return Status::InternalError("Fetch doc failed");
+   }
+-  *doc_out = old_doc;
+-  return Status::OK();
+-}
+-
+-Status CollectionImpl::handle_upsert(Doc &doc) {
+-  return writing_segment_->upsert(doc);
+-}
+-
+-Status CollectionImpl::handle_update(Doc &doc) {
+-  Doc::Ptr old_doc{nullptr};
+-  auto s = internal_fetch_by_doc(doc, &old_doc);
+-  CHECK_RETURN_STATUS(s);
+-
+   old_doc->merge(doc);
+-  return writing_segment_->update(*old_doc);
++  return writing_segment_->update(*old_doc, doc_id);
+ }
+ 
+ Status CollectionImpl::handle_insert(Doc &doc) {
+@@ -2010,7 +1997,7 @@ CollectionImpl::resolve_internal_ids(const std::vector<int64_t> &ids) const {
+       resolved.emplace_back(std::nullopt);
+       continue;
+     }
+-    const auto segment = local_segment_by_doc_id(doc_id, read_only_segments_);
++    const auto segment = find_segment_by_doc_id(doc_id, read_only_segments_);
+     if (!segment || segment->doc_count_snapshot() == 0) {
+       resolved.emplace_back(std::nullopt);
+       continue;
+@@ -2314,7 +2301,7 @@ Result<DocPtrMap> CollectionImpl::fetch(
+       if (doc_id == INVALID_DOC_ID || delete_store_->is_deleted(doc_id)) {
+         continue;
+       }
+-      auto segment = local_segment_by_doc_id(doc_id, segments);
++      auto segment = find_segment_by_doc_id(doc_id, segments);
+       if (!segment) {
+         LOG_WARN("doc_id: %zu segment not found", (size_t)doc_id);
+         continue;
+@@ -2344,7 +2331,7 @@ Result<DocPtrMap> CollectionImpl::fetch(
+       results.insert({pk, nullptr});
+       continue;
+     }
+-    auto segment = local_segment_by_doc_id(doc_id, segments);
++    auto segment = find_segment_by_doc_id(doc_id, segments);
+     if (!segment) {
+       LOG_WARN("doc_id: %zu segment not found", (size_t)doc_id);
+       results.insert({pk, nullptr});
+@@ -2718,7 +2705,7 @@ Status CollectionImpl::acquire_file_lock(bool create) {
+   return Status::OK();
+ }
+ 
+-Segment::Ptr CollectionImpl::local_segment_by_doc_id(
++Segment::Ptr CollectionImpl::find_segment_by_doc_id(
+     uint64_t doc_id, const std::vector<Segment::Ptr> &segments) const {
+   size_t left = 0;
+   size_t right = segments.size();
+```
+
+**File**: `src/db/index/common/id_map.cc` (modified, +0/-17)
+```diff
+@@ -139,23 +139,6 @@ void IDMap::remove(const std::string &key) {
+ }
+ 
+ 
+-bool IDMap::has(const std::string &key, uint64_t *doc_id) const {
+-  std::string value;
+-  auto s = rocksdb_context_.db_->Get(rocksdb_context_.read_opts_, key, &value);
+-  if (s.ok()) {
+-    if (doc_id) {
+-      *doc_id = *(uint64_t *)(value.data());
+-    }
+-    return true;
+-  } else {
+-    if (doc_id) {
+-      *doc_id = INVALID_DOC_ID;
+-    }
+-    return false;
+-  }
+-}
+-
+-
+ Status IDMap::get(const std::string &key, uint64_t *doc_id) const {
+   auto *db = rocksdb_context_.db_.get();
+   rocksdb::PinnableSlice value;
+```
+
+**File**: `src/db/index/common/id_map.h` (modified, +0/-2)
+```diff
+@@ -62,8 +62,6 @@ class IDMap {
+ 
+   void remove(const std::string &key);
+ 
+-  bool has(const std::string &key, uint64_t *doc_id = nullptr) const;
+-
+   // A missing key yields INVALID_DOC_ID. Other read failures return an error.
+   Status get(const std::string &key, uint64_t *doc_id) const;
  
 ```
 
-**File**: `README_CN.md` (modified, +9/-13)
+**File**: `src/db/index/segment/segment.cc` (modified, +94/-57)
 ```diff
-@@ -33,21 +33,17 @@
- **Zvec** 是一款开源的嵌入式(进程内)向量数据库 — 轻量、极速，可直接嵌入应用程序。以极简的配置提供生产级、低延迟、可扩展的向量检索能力。
+@@ -39,9 +39,6 @@
+ #include <zvec/db/schema.h>
+ #include <zvec/db/status.h>
+ #include <zvec/db/type.h>
+-#if RABITQ_SUPPORTED
+-#include "core/algorithm/hnsw_rabitq/rabitq_params.h"
+-#endif
+ #include "db/common/constants.h"
+ #include "db/common/file_helper.h"
+ #include "db/common/global_resource.h"
+@@ -142,7 +139,7 @@ class SegmentImpl : public Segment,
  
- > [!IMPORTANT]
--> 🚀 **v0.8.0**
-+> 🚀 **v0.9.0 更新亮点**
- >
--> - **平台覆盖更广**：新增 **Intel Mac、Windows ARM64** 构建、wheel 与 SDK， **DiskANN 扩展至 Windows、Android 和 iOS**，
--    **RaBitQ 新增 Windows x86_64 支持**。
--> - **中文全文检索开箱即用**：内置 **Jieba 中文词典和 HMM 模型**，无需单独部署词典文件或配置词典路径。
--> - **建图更省内存、更快**：降低 **IVF / DiskANN** 建图与合并时的峰值内存，通过向量复用与批量查找加速 **HNSW RaBitQ**
--    建图；建图与嵌套训练更严格地遵守配置的线程数限制。
--> - **距离计算全面提速**：大范围重构量化器和距离计算，多种量化类型与距离度量均受益， **INT4 内核**和 **Linux
--    ARM64** 场景下尤为明显。
--> - **更快的检索**：新增更快的 **Uniform 系列量化器**，优化 **Vamana** 图布局与预取。Uniform 量化避免逐点分数反算，但共享
--    Min/Max 可能增大量化误差、降低召回率。
--> - **修复与改进**：支持更灵活的 **UTF-8 文档 ID**，长度上限提升至 1,024 字节；修复分段切换时的并发读取、含删除记录的索引重建，以及
--    **LIKE、浮点范围过滤**等正确性问题。
-+> - **平台支持更广**：**RaBitQ** 支持 Linux、macOS、Android、iOS 的 ARM64 平台及 Intel Mac；**DiskANN** 支持 Intel Mac 和 Windows ARM64。
-+> - **Filter 性能重点升级**：范围筛选与逐候选过滤双线提速，减少重复读取、加锁和条件计算。累计前缀范围查询基准中提速约 **6 倍**。
-+> - **建图与查询开销更低**：降低 **DiskANN / IVF** 建图与合并、部分 **HNSW** 建图的内存开销，测试场景下峰值内存降低约 **一半**；仅需 ID 或少量字段的查询更轻量，并改善缓存与 DiskANN 查询内存管理。
-+> - **向量检索与建图更快**：加速只读 **HNSW / Vamana** 查询、**IVF** 查询和 **Flat** 批量查询，SIFT 数据上仅返回 ID 与分数的查询基准中吞吐约翻倍；优化 HNSW 建图与 FP16 / ARM NEON 计算，减少图搜索中的候选管理开销。
-+> - **代码搜索更好用**：新增可选的 **`code` 分词过滤器**，支持拆分驼峰、缩写和下划线标识符，既能搜完整名称，也能搜组成词。
-+> - **中文搜索更轻、更准确**：降低 **Jieba** 初始化时间与内存占用，修复空格造成的错误匹配。
-+> - **功能更丰富，运行更稳定**：**HNSW / IVF** 支持 **PQ4、PQ8** 和可选 **OPQ**，C API 新增分组向量查询，Python 提供更灵活的分段与查询配置；修复索引维护、PQ / RaBitQ 分数、并发读取、WAL 恢复及跨平台兼容问题。
- >
--> 👉 [查看更新日志](https://github.com/alibaba/zvec/releases/tag/v0.8.0)
-+> 👉 [查看更新日志](https://github.com/alibaba/zvec/releases/tag/v0.9.0)
+   Status insert(Doc &doc) override;
+ 
+-  Status update(Doc &doc) override;
++  Status update(Doc &doc, uint64_t previous_id) override;
+ 
+   Status upsert(Doc &doc) override;
+ 
+@@ -334,7 +331,7 @@ class SegmentImpl : public Segment,
+   Status insert_scalar_indexer(Doc &doc);
+   Status insert_fts_indexer(Doc &doc);
+   Status insert_vector_indexer(Doc &doc);
+-  Status internal_insert(Doc &doc);
++  Status internal_insert(Doc &doc, uint64_t previous_id = INVALID_DOC_ID);
+   Status internal_update(Doc &doc);
+   Status internal_upsert(Doc &doc);
+   Status internal_delete(const Doc &doc);
+@@ -989,15 +986,10 @@ Status SegmentImpl::insert_vector_indexer(Doc &doc) {
+   return Status::OK();
+ }
+ 
+-Status SegmentImpl::internal_insert(Doc &doc) {
++Status SegmentImpl::internal_insert(Doc &doc, uint64_t previous_id) {
+   uint64_t g_doc_id = doc_id_allocator_.fetch_add(1);
+   doc.set_doc_id(g_doc_id);
+ 
+-  if (ready_for_dump_block()) {
+-    auto s = flush_unsafe();
+-    CHECK_RETURN_STATUS(s);
+-  }
+-
+   // init writing memory components
+   if (!memory_store_) {
+     auto s = init_memory_components();
+@@ -1007,6 +999,9 @@ Status SegmentImpl::internal_insert(Doc &doc) {
+   // write idmap
+   auto s = id_map_->upsert(doc.pk_ref(), g_doc_id);
+   CHECK_RETURN_STATUS(s);
++  if (previous_id != INVALID_DOC_ID) {
++    delete_store_->mark_deleted(previous_id);
++  }
+ 
+   // write forward
+   s = memory_store_->insert(doc);
+@@ -1036,17 +1031,14 @@ Status SegmentImpl::internal_insert(Doc &doc) {
+ }
+ 
+ Status SegmentImpl::internal_update(Doc &doc) {
+-  delete_store_->mark_deleted(doc.doc_id());
+-  return internal_insert(doc);
++  return internal_insert(doc, doc.doc_id());
+ }
+ 
+ Status SegmentImpl::internal_upsert(Doc &doc) {
+-  uint64_t g_doc_id;
+-  bool exist = id_map_->has(doc.pk_ref(), &g_doc_id);
+-  if (exist) {
+-    delete_store_->mark_deleted(g_doc_id);
+-  }
+-  return internal_insert(doc);
++  uint64_t previous_id;
++  auto s = id_map_->get(doc.pk_ref(), &previous_id);
++  CHECK_RETURN_STATUS(s);
++  return internal_insert(doc, previous_id);
+ }
+ 
+ Status SegmentImpl::internal_delete(const Doc &doc) {
+@@ -1058,29 +1050,34 @@ Status SegmentImpl::internal_delete(const Doc &doc) {
+ Status SegmentImpl::insert(Doc &doc) {
+   std::lock_guard lock(seg_mtx_);
+ 
+-  if (id_map_ && id_map_->has(doc.pk_ref())) {
+-    return Status::AlreadyExists("insert failed: doc_id[", doc.pk_ref(),
+-                                 "] already exists in collection");
++  uint64_t existing_id;
++  auto s = id_map_->get(doc.pk_ref(), &existing_id);
++  CHECK_RETURN_STATUS(s);
++  if (existing_id != INVALID_DOC_ID) {
++    return Status::AlreadyExists("doc with id '", doc.pk_ref(),
++                                 "' already exists");
+   }
+ 
+   doc.set_operator(Operator::INSERT);
+ 
+   // append WAL
+-  auto s = append_wal(doc);
++  s = append_wal(doc);
+   CHECK_RETURN_STATUS(s);
+ 
+   return internal_insert(doc);
+ }
+ 
+-Status SegmentImpl::update(Doc &doc) {
++Status SegmentImpl::update(Doc &doc, uint64_t previous_id) {
+   std::lock_guard lock(seg_mtx_);
+-  uint64_t g_doc_id;
+-  if (!id_map_->has(doc.pk_ref(), &g_doc_id)) {
+-    return Status::NotFound("update failed: doc_id[", doc.pk_ref(),
+-                            "] not found in collection");
++  if (previous_id == INVALID_DOC_ID) {
++    auto s = id_map_->get(doc.pk_ref(), &previous_id);
++    CHECK_RETURN_STATUS(s);
++    if (previous_id == INVALID_DOC_ID) {
++      return Status::NotFound("doc with id '", doc.pk_ref(), "' not found");
++    }
+   }
+ 
+-  doc.set_doc_id(g_doc_id);
++  doc.set_doc_id(previous_id);
+   doc.set_operator(Operator::UPDATE);
+ 
+   // append WAL
+@@ -1093,20 +1090,34 @@ Status SegmentImpl::update(Doc &doc) {
+ Status SegmentImpl::upsert(Doc &doc) {
+   std::lock_guard lock(seg_mtx_);
+ 
+-  doc.set_operator(Operator::UPSERT);
+-
+-  // append WAL
+-  auto s = append_wal(doc);
++  uint64_t previous_id;
++  auto s = id_map_->get(doc.pk_ref(), &previous_id);
+   CHECK_RETURN_STATUS(s);
+ 
+-  return internal_upsert(doc);
++  // The ID map may already contain the new ID when this WAL is replayed.
++  const bool replacing = previous_id != INVALID_DOC_ID;
++  const auto input_id = doc.doc_id();
++  if (replacing) {
++    doc.set_doc_id(previous_id);
++  }
++  doc.set_operator(replacing ? Operator::UPDATE : Operator::INSERT);
++  s = append_wal(doc);
++  doc.set_operator(Operator::UPSERT);
++  if (!s.ok()) {
++    doc.set_doc_id(input_id);
++    return s;
++  }
++
++  return replacing ? internal_update(doc) : internal_insert(doc);
+ }
+ 
+ Status SegmentImpl::Delete(const std::string &pk) {
+   std::lock_guard lock(seg_mtx_);
+ 
+   uint64_t g_doc_id;
+-  if (!id_map_->has(pk, &g_doc_id)) {
++  au
+```
+
+**File**: `src/db/index/segment/segment.h` (modified, +2/-1)
+```diff
+@@ -25,6 +25,7 @@
+ #include <zvec/db/options.h>
+ #include <zvec/db/schema.h>
+ #include <zvec/db/status.h>
++#include "db/common/constants.h"
+ #include "db/index/column/fts_column/fts_column_indexer.h"
+ #include "db/index/column/fts_column/fts_indexer.h"
+ #include "db/index/column/inverted_column/inverted_column_indexer.h"
+@@ -175,7 +176,7 @@ class Segment {
+ 
+   virtual Status upsert(Doc &doc) = 0;
+ 
+-  virtual Status update(Doc &doc) = 0;
++  virtual Status update(Doc &doc, uint64_t previous_id = INVALID_DOC_ID) = 0;
+ 
+   // NOLINTNEXTLINE(readability-identifier-naming): 'delete' is a keyword
+   virtual Status Delete(const std::string &pk) = 0;
+```
+
+**File**: `tests/db/collection_test.cc` (modified, +136/-0)
+```diff
+@@ -605,6 +605,41 @@ TEST_F(CollectionTest, Feature_CreateAndOpen_MultiThread) {
+   ASSERT_FALSE(has_error.load());
+ }
+ 
++TEST_F(CollectionTest, UpsertsRecoverWhenIdMapIsAheadOfManifest) {
++  ASSERT_NO_FATAL_FAILURE(create(make_schema()));
++  std::vector<Doc> initial{make_doc("existing", 1)};
++  ASSERT_NO_FATAL_FAILURE(expect_write(collection_->insert(initial), 1));
++  ASSERT_TRUE(collection_->flush().ok());
++
++  std::vector<Doc> upserts{make_doc("fresh", 2), make_doc("existing", 3),
++                           make_doc("fresh", 4)};
++  ASSERT_NO_FATAL_FAILURE(expect_write(collection_->upsert(upserts), 3));
++
++  // Fail the delete snapshot after the ID map is flushed, leaving the old
++  // manifest and the completed upserts' WAL for the next open.
++  auto manifest = VersionManager::Recovery(col_path);
++  ASSERT_TRUE(manifest.has_value()) << manifest.error().message();
++  auto next_snapshot = FileHelper::MakeFilePath(
++      col_path, FileID::DELETE_FILE,
++      manifest.value()->delete_snapshot_path_suffix() + 1);
++  ASSERT_TRUE(FileHelper::CreateDirectory(next_snapshot));
++  auto status = collection_->close();
++  ASSERT_FALSE(status.ok());
++  ASSERT_NE(status.message().find(next_snapshot), std::string::npos)
++      << status.message();
++  ASSERT_TRUE(FileHelper::RemoveDirectory(next_snapshot));
++
++  ASSERT_NO_FATAL_FAILURE(reopen());
++  ASSERT_NO_FATAL_FAILURE(expect_value("existing", 3));
++  ASSERT_NO_FATAL_FAILURE(expect_value("fresh", 4));
++  SearchQuery query;
++  query.topk_ = 10;
++  query.filter_ = "value < 3";
++  auto stale = collection_->query(query);
++  ASSERT_TRUE(stale.has_value()) << stale.error().message();
++  EXPECT_TRUE(stale.value().empty());
++}
++
+ TEST_F(CollectionTest, Feature_Write_InvalidIdRejectsWholeBatch) {
+   ASSERT_NO_FATAL_FAILURE(create(make_schema()));
+   std::vector<Doc> initial{make_doc("existing", 1)};
+@@ -1421,6 +1456,37 @@ TEST_F(CollectionTest, Feature_Upsert_Nullable) {
+ }
  
  
- ## 💫 核心特性
++TEST_F(CollectionTest, UpdateAcrossSegmentsUsesPrimaryKeyForReplacement) {
++  auto schema = make_schema();
++  ASSERT_TRUE(schema
++                  .add_field(std::make_shared<FieldSchema>(
++                      "unchanged", DataType::INT32, true))
++                  .ok());
++  ASSERT_NO_FATAL_FAILURE(create(schema));
++  std::vector<Doc> initial{make_doc("target", 1), make_doc("other", 2)};
++  initial[0].set<int32_t>("unchanged", 17);
++  ASSERT_NO_FATAL_FAILURE(expect_write(collection_->insert(initial), 2));
++  // Seal the original rows so the update writes to a different segment.
++  ASSERT_TRUE(collection_->optimize().ok());
++
++  auto other = collection_->fetch({"other"});
++  ASSERT_TRUE(other.has_value()) << other.error().message();
++  ASSERT_NE(other->at("other"), nullptr);
++  std::vector<Doc> update{make_doc("target", 3)};
++  update.front().set_doc_id(other->at("other")->doc_id());
++  ASSERT_NO_FATAL_FAILURE(expect_write(collection_->update(update), 1));
++  ASSERT_NO_FATAL_FAILURE(reopen());
++  ASSERT_NO_FATAL_FAILURE(expect_value("target", 3));
++  ASSERT_NO_FATAL_FAILURE(expect_value("target", 17, "unchanged"));
++  ASSERT_NO_FATAL_FAILURE(expect_value("other", 2));
++  SearchQuery query;
++  query.filter_ = "value = 1";
++  query.topk_ = 1;
++  auto previous = collection_->query(query);
++  ASSERT_TRUE(previous.has_value()) << previous.error().message();
++  EXPECT_TRUE(previous->empty());
++}
++
+ TEST_F(CollectionTest, Feature_Update_General) {
+   auto func = [&](bool enable_mmap, int doc_count) {
+     auto schema = TestHelper::CreateNormalSchema();
+@@ -3603,6 +3669,76 @@ TEST_F(CollectionTest, Feature_Fetch_IDMapBatchLookup) {
+   EXPECT_EQ(ids, (std::vector<uint64_t>{29, INVALID_DOC_ID, 17, 29}));
+ }
+ 
++TEST_F(CollectionTest, WritesDistinguishInvalidIDMapValuesFromMissingKeys) {
++  ASSERT_NO_FATAL_FAILURE(create(make_schema()));
++  std::vector<Doc> initial{make_doc("mapped", 1)};
++  ASSERT_NO_FATAL_FAILURE(expect_write(collection_->insert(initial), 1));
++  ASSERT_TRUE(collection_->close().ok());
++
++  // Preserve the actual row ID, but make the stored value the wrong length.
++  {
++    auto path = FileHelper::MakeFilePath(col_path, FileID::ID_FILE, 0);
++    rocksdb::DB *raw_db = nullptr;
++    auto opened = rocksdb::DB::Open(rocksdb::Options{}, path, &raw_db);
++    ASSERT_TRUE(opened.ok()) << opened.ToString();
++    std::unique_ptr<rocksdb::DB> db(raw_db);
++    std::string value;
++    ASSERT_TRUE(db->Get({}, "mapped", &value).ok());
++    ASSERT_EQ(value.size(), sizeof(uint64_t));
++    value.push_back('x');
++    ASSERT_TRUE(db->Put({}, "mapped", value).ok());
++  }
++  ASSERT_NO_FATAL_FAILURE(reopen());
++
++  std::vector<Doc> inserted{make_doc("inserted", 2)};
++  ASSERT_NO_FATAL_FAILURE(expect_write(collection_->insert(inserted), 1));
++  auto manifest = VersionManager::Recovery(col_path);
++  ASSERT_TRUE(manifest.has_value()) << manifest.error().message();
++  auto segment = manifest.value()->get_current_version().writing_segment_meta();
++  auto wal = FileHelper::MakeWalPath(col_path, segment->id(),
++       
+```
+
+**File**: `tests/db/crash_recovery/write_recovery_test.cc` (modified, +240/-1)
+```diff
+@@ -17,13 +17,16 @@
+ #include <cstdint>
+ #include <cstdlib>
+ #include <filesystem>
++#include <map>
+ #include <string>
+ #include <thread>
+ #include <vector>
+ #include <gtest/gtest.h>
+ #include <zvec/db/collection.h>
+ #include <zvec/db/doc.h>
+ #include <zvec/db/schema.h>
++#include "db/common/file_helper.h"
++#include "db/index/common/version_manager.h"
+ #include "tests/test_util.h"
+ #include "utility.h"
+ 
+@@ -155,6 +158,7 @@ void RunGeneratorAndCrash(const std::string &start, const std::string &end,
+ class CrashRecoveryTest : public ::testing::Test {
+  protected:
+   void SetUp() override {
++    ::testing::FLAGS_gtest_death_test_style = "threadsafe";
+     zvec::test_util::RemoveTestPath("./write_recovery_test_db");
+     ASSERT_NO_THROW(data_generator_bin = LocateDataGenerator());
+   }
+@@ -165,13 +169,248 @@ class CrashRecoveryTest : public ::testing::Test {
+ };
+ 
+ 
++static CollectionSchema MakeRecoverySchema() {
++  return {collection_name,
++          {std::make_shared<FieldSchema>("value", DataType::INT32, false)}};
++}
++
++static Doc MakeRecoveryDoc(const std::string &key, int32_t value) {
++  Doc doc;
++  doc.set_pk(key);
++  doc.set<int32_t>("value", value);
++  return doc;
++}
++
++static void UpsertDocs(Collection &collection, std::vector<Doc> docs) {
++  auto result = collection.upsert(docs);
++  ASSERT_TRUE(result.has_value()) << result.error().message();
++  ASSERT_EQ(result->size(), docs.size());
++  for (const auto &status : *result) {
++    ASSERT_TRUE(status.ok()) << status.message();
++  }
++}
++
++static void FailWritesBeforeIdMapWrite(Collection &collection,
++                                       std::vector<Doc> docs,
++                                       Operator op = Operator::UPSERT) {
++  auto manifest = VersionManager::Recovery(dir_path);
++  ASSERT_TRUE(manifest.has_value()) << manifest.error().message();
++  auto segment = (*manifest)->get_current_version().writing_segment_meta();
++  auto path = FileHelper::MakeForwardBlockPath(
++      dir_path, segment->id(), segment->writing_forward_block()->id());
++  ASSERT_TRUE(std::filesystem::create_directory(path));
++  auto results = op == Operator::UPDATE ? collection.update(docs)
++                                        : collection.upsert(docs);
++  ASSERT_TRUE(results.has_value()) << results.error().message();
++  ASSERT_EQ(results->size(), docs.size());
++  for (const auto &status : *results) {
++    ASSERT_FALSE(status.ok());
++    ASSERT_NE(status.message().find(path), std::string::npos)
++        << status.message();
++  }
++  ASSERT_TRUE(std::filesystem::remove(path));
++}
++
++static void ExpectRecoveredRows(
++    Collection &collection, const std::map<std::string, int32_t> &expected) {
++  auto stats = collection.stats();
++  ASSERT_TRUE(stats.has_value()) << stats.error().message();
++  EXPECT_EQ(stats->doc_count, expected.size());
++  for (const auto &[key, value] : expected) {
++    auto fetched = collection.fetch({key});
++    ASSERT_TRUE(fetched.has_value()) << fetched.error().message();
++    auto row = fetched->find(key);
++    ASSERT_NE(row, fetched->end()) << key;
++    ASSERT_NE(row->second, nullptr) << key;
++    EXPECT_EQ(row->second->get<int32_t>("value"), value) << key;
++  }
++
++  SearchQuery query;
++  query.topk_ = 10;
++  query.filter_ = "value >= 0";
++  auto rows = collection.query(query);
++  ASSERT_TRUE(rows.has_value()) << rows.error().message();
++  std::map<std::string, int32_t> actual;
++  for (const auto &row : *rows) {
++    auto value = row->get<int32_t>("value");
++    ASSERT_TRUE(value.has_value());
++    EXPECT_TRUE(actual.emplace(row->pk(), *value).second) << row->pk();
++  }
++  EXPECT_EQ(actual, expected);
++}
++
++TEST_F(CrashRecoveryTest, InsertAtBlockRotationSurvivesClose) {
++  const CollectionOptions small_block{false, true, 1};
++  auto created =
++      Collection::CreateAndOpen(dir_path, MakeRecoverySchema(), small_block);
++  ASSERT_TRUE(created.has_value()) << created.error().message();
++  // The first row fills the block. Stop as soon as the next insert succeeds.
++  std::vector<Doc> docs{MakeRecoveryDoc("first", 1),
++                        MakeRecoveryDoc("next", 2)};
++  auto result = (*created)->insert(docs);
++  ASSERT_TRUE(result.has_value()) << result.error().message();
++  ASSERT_EQ(result->size(), 2u);
++  ASSERT_TRUE(result->at(0).ok()) << result->at(0).message();
++  ASSERT_TRUE(result->at(1).ok()) << result->at(1).message();
++  auto status = (*created)->close();
++  ASSERT_TRUE(status.ok()) << status.message();
++
++  auto opened = Collection::Open(dir_path, small_block);
++  ASSERT_TRUE(opened.has_value()) << opened.error().message();
++  ExpectRecoveredRows(**opened, {{"first", 1}, {"next", 2}});
++}
++
++class ReplacementAtBlockRotationTest
++    : public CrashRecoveryTest,
++      public ::testing::WithParamInterface<Operator> {};
++
++TEST_P(ReplacementAtBlockRotationTest, SurvivesProcessExit) {
++  const CollectionOptions small_block{false, true, 1};
++  ASSERT_EXIT(
++      {
++        auto created = Collection::CreateAndOpen(dir_path, MakeRecoverySchem
+```
+
+**File**: `tests/db/index/segment/segment_test.cc` (modified, +11/-3)
+```diff
+@@ -32,6 +32,7 @@
+ #include <arrow/table.h>
+ #include <gtest/gtest.h>
+ #include <zvec/ailego/buffer/block_eviction_queue.h>
++#include "db/common/constants.h"
+ #include "db/common/file_helper.h"
+ #include "db/index/common/delete_store.h"
+ #include "db/index/common/id_map.h"
+@@ -126,7 +127,9 @@ TEST_P(SegmentTest, TokenizerFailureBeforeWrite) {
+   auto doc = test::TestHelper::CreateDoc(0, *schema_);
+   EXPECT_FALSE(segment->insert(doc).ok());
+   EXPECT_FALSE(segment->has_record());
+-  EXPECT_FALSE(id_map_->has(doc.pk_ref()));
++  uint64_t mapped_id = 0;
++  ASSERT_TRUE(id_map_->get(doc.pk_ref(), &mapped_id).ok());
++  EXPECT_EQ(mapped_id, INVALID_DOC_ID);
+ 
+   auto existing = test::TestHelper::CreateDoc(1, *schema_);
+   existing.set_null("content");
+@@ -137,10 +140,12 @@ TEST_P(SegmentTest, TokenizerFailureBeforeWrite) {
+   const auto old_id = existing.doc_id();
+   existing.set<std::string>("content", "replacement");
+   EXPECT_FALSE(segment->update(existing).ok());
++  existing.set_doc_id(old_id + 1);
+   EXPECT_FALSE(segment->upsert(existing).ok());
++  EXPECT_EQ(existing.doc_id(), old_id + 1);
++  EXPECT_EQ(existing.get_operator(), Operator::UPSERT);
+   EXPECT_FALSE(FileHelper::FileExists(wal_path));
+-  uint64_t mapped_id;
+-  ASSERT_TRUE(id_map_->has(existing.pk_ref(), &mapped_id));
++  ASSERT_TRUE(id_map_->get(existing.pk_ref(), &mapped_id).ok());
+   EXPECT_EQ(mapped_id, old_id);
+   EXPECT_FALSE(delete_store_->is_deleted(old_id));
+   EXPECT_EQ(segment->doc_count(), 1);
+@@ -564,12 +569,15 @@ TEST_P(SegmentTest, UpdateDoc) {
+ 
+   // Create a new document to update
+   Doc update_doc = test::TestHelper::CreateDoc(5, *schema_);
++  update_doc.set_doc_id(1);
+   update_doc.set<std::string>("name", "updated_name");
+   update_doc.set<uint32_t>("age", 99);
+ 
+   // Update the document
+   auto status = segment->update(update_doc);
+   EXPECT_TRUE(status.ok()) << "Update failed: " << status.message();
++  EXPECT_TRUE(delete_store_->is_deleted(5));
++  EXPECT_FALSE(delete_store_->is_deleted(1));
+ 
+   // after update
+   count = segment->doc_count(delete_store_->make_filter());
+```
+
+---
+
+### Incident Patch 3: `46af9b08` (2026-12-11)
+**Commit Message**: fix(sqlengine): align output schemas across multi-segment query plans (#980)
+
+**File**: `src/db/sqlengine/analyzer/query_analyzer.cc` (modified, +11/-6)
+```diff
+@@ -14,6 +14,7 @@
+ 
+ #include "query_analyzer.h"
+ #include <cstddef>
++#include <unordered_set>
+ #include <zvec/ailego/logger/logger.h>
+ #include <zvec/ailego/pattern/expected.hpp>
+ #include <zvec/ailego/utility/string_helper.h>
+@@ -206,6 +207,7 @@ Result<QueryInfo::Ptr> QueryAnalyzer::create_queryinfo_from_sqlinfo(
+   }
+ 
+   // set select element info
++  std::unordered_set<std::string> seen_select_fields;
+   for (const auto &select_elem_info : select_info->selected_elems()) {
+     if (select_elem_info->is_empty()) {
+       continue;  // leave query_field to be null
+@@ -215,24 +217,27 @@ Result<QueryInfo::Ptr> QueryAnalyzer::create_queryinfo_from_sqlinfo(
+       query_info->set_asterisk(true);
+       for (auto &forward_field : schema.forward_fields()) {
+         if (!zvec::FieldSchema::is_vector_field(
+-                forward_field->element_data_type())) {
++                forward_field->element_data_type()) &&
++            seen_select_fields.insert(forward_field->name()).second) {
+           query_info->add_query_field(std::make_shared<QueryFieldInfo>(
+               forward_field->name(), "", "", "", false));
+         }
+       }
+       continue;
+     }
+ 
+-    query_info->add_query_field(std::make_shared<QueryFieldInfo>(
+-        select_elem_info->field_name(), select_elem_info->alias(),
+-        select_elem_info->func_name(), select_elem_info->func_param(),
+-        select_elem_info->is_func_param_asterisk()));
++    if (seen_select_fields.insert(select_elem_info->field_name()).second) {
++      query_info->add_query_field(std::make_shared<QueryFieldInfo>(
++          select_elem_info->field_name(), select_elem_info->alias(),
++          select_elem_info->func_name(), select_elem_info->func_param(),
++          select_elem_info->is_func_param_asterisk()));
++    }
+   }
+ 
+   if (select_info->include_vector()) {
+     query_info->set_include_vector(true);
+     for (auto &index_field : schema.vector_fields()) {
+-      if (!query_info->exists_in_query_fields(index_field->name())) {
++      if (seen_select_fields.insert(index_field->name()).second) {
+         query_info->add_query_field(std::make_shared<QueryFieldInfo>(
+             index_field->name(), "", "", "", false));
+       }
+```
+
+**File**: `src/db/sqlengine/planner/fts_recall_node.cc` (modified, +12/-2)
+```diff
+@@ -17,6 +17,7 @@
+ #include <zvec/ailego/logger/logger.h>
+ #include <zvec/db/config.h>
+ #include "db/sqlengine/common/util.h"
++#include "db/sqlengine/planner/ops/fetch_vector_op.h"
+ 
+ namespace cp = arrow::compute;
+ 
+@@ -27,12 +28,14 @@ FtsRecallNode::FtsRecallNode(Segment::Ptr segment, QueryInfo::Ptr query_info,
+     : segment_(std::move(segment)),
+       query_info_(std::move(query_info)),
+       doc_filter_(std::move(doc_filter)),
+-      fetched_columns_(query_info_->get_all_fetched_scalar_field_names()),
++      fetched_columns_(query_info_->get_selected_scalar_field_names()),
+       batch_size_(batch_size) {
+   auto table = segment_->fetch(fetched_columns_, std::vector<int>{});
+   // Append BM25 score column so downstream fill_doc_score() surfaces it to
+   // the Python Doc.score, matching the vector-recall path.
+   schema_ = Util::append_field(*table->schema(), FIELD_SCORE, arrow::float32());
++  schema_ =
++      FetchVectorOp::append_vector_schema(*query_info_, std::move(schema_));
+ }
+ 
+ arrow::AsyncGenerator<std::optional<cp::ExecBatch>> FtsRecallNode::gen() {
+@@ -101,7 +104,14 @@ arrow::AsyncGenerator<std::optional<cp::ExecBatch>> FtsRecallNode::gen() {
+           arrow::Status::ExecutionError("add score column failed:",
+                                         with_score.status().ToString()));
+     }
+-    cp::ExecBatch exec_batch(*with_score.ValueUnsafe());
++    record_batch = std::move(with_score.ValueUnsafe());
++    auto vec_status = FetchVectorOp::append_vector_columns(
++        *self->segment_, *self->query_info_, indices, &record_batch);
++    if (!vec_status.ok()) {
++      return arrow::Future<std::optional<cp::ExecBatch>>::MakeFinished(
++          vec_status);
++    }
++    cp::ExecBatch exec_batch(*record_batch);
+     return arrow::Future<std::optional<cp::ExecBatch>>::MakeFinished(
+         std::move(exec_batch));
+   };
+```
+
+**File**: `src/db/sqlengine/planner/invert_recall_node.h` (modified, +4/-3)
+```diff
+@@ -26,11 +26,12 @@ namespace zvec::sqlengine {
+ class InvertRecallNode : public std::enable_shared_from_this<InvertRecallNode> {
+  public:
+   InvertRecallNode(Segment::Ptr segment, QueryInfo::Ptr query_info,
+-                   int batch_size)
++                   int batch_size, bool need_extra_columns = true)
+       : segment_(std::move(segment)),
+         query_info_(std::move(query_info)),
+-        // need fetch for forward filter, order by
+-        fetched_columns_(query_info_->get_all_fetched_scalar_field_names()),
++        fetched_columns_(need_extra_columns
++                             ? query_info_->get_all_fetched_scalar_field_names()
++                             : query_info_->get_selected_scalar_field_names()),
+         seg_filter_(segment_->get_filter()),
+         batch_size_(batch_size) {
+     auto table = segment_->fetch(fetched_columns_, std::vector<int>{});
+```
+
+**File**: `src/db/sqlengine/planner/ops/fetch_vector_op.cc` (modified, +40/-0)
+```diff
+@@ -125,6 +125,46 @@ Result<std::shared_ptr<arrow::Array>> FetchVectorOp::fetch_sparse_vector(
+   return fetch_sparse_vector_helper(indexer.get(), rows.begin(), rows.end());
+ }
+ 
++std::shared_ptr<arrow::Schema> FetchVectorOp::append_vector_schema(
++    const QueryInfo &query_info, std::shared_ptr<arrow::Schema> schema) {
++  if (!query_info.is_include_vector()) {
++    return schema;
++  }
++  for (const auto &field : query_info.selected_vector_fields()) {
++    if (field.field_schema_ptr->is_dense_vector()) {
++      schema = Util::append_field(*schema, field.field_name, arrow::binary());
++    } else {
++      schema =
++          Util::append_field(*schema, field.field_name, Util::sparse_type());
++    }
++  }
++  return schema;
++}
++
++arrow::Status FetchVectorOp::append_vector_columns(
++    const Segment &segment, const QueryInfo &query_info,
++    const std::vector<int> &rows, std::shared_ptr<arrow::RecordBatch> *batch) {
++  if (!query_info.is_include_vector()) {
++    return arrow::Status::OK();
++  }
++  for (const auto &field : query_info.selected_vector_fields()) {
++    Result<std::shared_ptr<arrow::Array>> array_res;
++    if (field.field_schema_ptr->is_dense_vector()) {
++      array_res = fetch_dense_vector(segment, field.field_name, rows);
++    } else {
++      array_res = fetch_sparse_vector(segment, field.field_name, rows);
++    }
++    if (!array_res) {
++      return arrow::Status::ExecutionError("fetch vector failed:",
++                                           array_res.error().c_str());
++    }
++    ARROW_ASSIGN_OR_RAISE(
++        *batch, (*batch)->AddColumn((*batch)->num_columns(), field.field_name,
++                                    std::move(array_res.value())));
++  }
++  return arrow::Status::OK();
++}
++
+ std::unique_ptr<cp::FunctionOptions> FetchVectorOp::FunctionOptionsType::Copy(
+     const cp::FunctionOptions &) const {
+   return std::make_unique<FetchVectorFunctionOptions>();
+```
+
+**File**: `src/db/sqlengine/planner/ops/fetch_vector_op.h` (modified, +8/-0)
+```diff
+@@ -18,6 +18,7 @@
+ #include <zvec/db/status.h>
+ #include "db/index/column/vector_column/combined_vector_column_indexer.h"
+ #include "db/index/segment/segment.h"
++#include "db/sqlengine/analyzer/query_info.h"
+ 
+ namespace zvec::sqlengine {
+ 
+@@ -59,6 +60,13 @@ class FetchVectorOp {
+       const Segment &segment, const std::string &vector_name,
+       const std::vector<int> &rows);
+ 
++  static std::shared_ptr<arrow::Schema> append_vector_schema(
++      const QueryInfo &query_info, std::shared_ptr<arrow::Schema> schema);
++
++  static arrow::Status append_vector_columns(
++      const Segment &segment, const QueryInfo &query_info,
++      const std::vector<int> &rows, std::shared_ptr<arrow::RecordBatch> *batch);
++
+   static arrow::Status register_op();
+ 
+   class FunctionOptionsType : public cp::FunctionOptionsType {
+```
+
+**File**: `src/db/sqlengine/planner/plan_info.h` (modified, +4/-0)
+```diff
+@@ -37,6 +37,10 @@ class PlanInfo {
+     return schema_;
+   }
+ 
++  arrow::acero::Declaration take_plan() {
++    return std::move(plan_);
++  }
++
+  private:
+   arrow::acero::Declaration plan_;
+   std::shared_ptr<arrow::Schema> schema_;
+```
+
+**File**: `src/db/sqlengine/planner/query_planner.cc` (modified, +168/-80)
+```diff
+@@ -344,6 +344,90 @@ Result<PlanInfo::Ptr> QueryPlanner::make_plan(
+   return make_physical_plan(segments, trace_id, query_infos);
+ }
+ 
++static Status validate_segment_schemas(
++    const std::vector<PlanInfo::Ptr> &segment_plans) {
++  const auto base_schema = segment_plans.front()->schema();
++  for (size_t idx = 1; idx < segment_plans.size(); ++idx) {
++    const auto seg_schema = segment_plans[idx]->schema();
++    if (!base_schema || !seg_schema ||
++        base_schema->num_fields() != seg_schema->num_fields()) {
++      return Status::InternalError(
++          "Segment plan schema mismatch: segment[0] fields=",
++          base_schema ? base_schema->num_fields() : -1, " vs segment[", idx,
++          "] fields=", seg_schema ? seg_schema->num_fields() : -1);
++    }
++    for (int f = 0; f < base_schema->num_fields(); ++f) {
++      const auto &base_field = base_schema->field(f);
++      const auto &seg_field = seg_schema->field(f);
++      if (base_field->name() != seg_field->name() ||
++          !base_field->type()->Equals(*seg_field->type())) {
++        return Status::InternalError(
++            "Segment plan field mismatch at index ", f, ": segment[0]=(",
++            base_field->name(), ":", base_field->type()->ToString(),
++            ") vs segment[", idx, "]=(", seg_field->name(), ":",
++            seg_field->type()->ToString(), ")");
++      }
++    }
++  }
++  return Status::OK();
++}
++
++Result<std::shared_ptr<arrow::Schema>> append_output_projection(
++    const Segment &seg, QueryInfo &query_info,
++    const std::shared_ptr<arrow::Schema> &input_schema, ac::Declaration *node) {
++  const auto &selected_scalars = query_info.get_selected_scalar_field_names();
++  std::vector<cp::Expression> expressions;
++  std::vector<std::string> names;
++  arrow::FieldVector output_fields;
++  const size_t vector_count = query_info.is_include_vector()
++                                  ? query_info.selected_vector_fields().size()
++                                  : 0;
++  expressions.reserve(selected_scalars.size() + vector_count);
++  names.reserve(selected_scalars.size() + vector_count);
++  output_fields.reserve(selected_scalars.size() + vector_count);
++
++  for (const auto &field_name : selected_scalars) {
++    auto field = input_schema->GetFieldByName(field_name);
++    if (!field) {
++      return tl::make_unexpected(Status::InternalError(
++          "Selected scalar field not found in input schema: ", field_name));
++    }
++    expressions.emplace_back(cp::field_ref(field_name));
++    names.emplace_back(field_name);
++    output_fields.emplace_back(std::move(field));
++  }
++
++  if (query_info.is_include_vector()) {
++    for (const auto &vector_field : query_info.selected_vector_fields()) {
++      auto indexer = seg.get_combined_vector_indexer(vector_field.field_name);
++      if (!indexer) {
++        return tl::make_unexpected(Status::InvalidArgument(
++            "vector indexer not found:", vector_field.field_name));
++      }
++      if (vector_field.field_schema_ptr->is_dense_vector()) {
++        expressions.emplace_back(
++            cp::call("fetch_vector", {cp::field_ref(LOCAL_ROW_ID)},
++                     std::make_shared<FetchVectorOp::Options>(indexer, true)));
++        output_fields.emplace_back(
++            arrow::field(vector_field.field_name, arrow::binary()));
++      } else {
++        expressions.emplace_back(
++            cp::call("fetch_sparse_vector", {cp::field_ref(LOCAL_ROW_ID)},
++                     std::make_shared<FetchVectorOp::Options>(indexer, false)));
++        output_fields.emplace_back(
++            arrow::field(vector_field.field_name, Util::sparse_type()));
++      }
++      names.emplace_back(vector_field.field_name);
++    }
++  }
++
++  *node = ac::Declaration{
++      "project",
++      {std::move(*node)},
++      ac::ProjectNodeOptions{std::move(expressions), std::move(names)}};
++  return arrow::schema(std::move(output_fields));
++}
++
+ Result<PlanInfo::Ptr> QueryPlanner::make_physical_plan(
+     const std::vector<Segment::Ptr> &segments, const std::string & /*trace_id*/,
+     std::vector<sqlengine::QueryInfo::Ptr> *query_infos) {
+@@ -354,7 +438,7 @@ Result<PlanInfo::Ptr> QueryPlanner::make_physical_plan(
+         Status::InvalidArgument("segment not found:", table_name));
+   }
+ 
+-  QueryInfo *query_info = (*query_infos)[0].get();
++  const auto query_info = query_infos->front();
+   LOG_DEBUG("Making plan for collection[%s] query_info[%s]", table_name.c_str(),
+             query_info->to_string().c_str());
+   int topn = query_info->query_topn();
+@@ -376,19 +460,16 @@ Result<PlanInfo::Ptr> QueryPlanner::make_physical_plan(
+         segment_query_info->invert_cond() != nullptr &&
+         segment_query_info->filter_cond() == nullptr;
+     if (optimizer) {
+-      // Optimize by change query info if needed.
+-      if (!optimizer->optimize(segment.get(), segment_query_info.get())) {
+-        LOG_DEBUG(
+-            "Not optimized. collection[%s] segment[%zu] "
+-            "segment_query_info[%s]",
+-           
+```
+
+**File**: `src/db/sqlengine/planner/vector_recall_node.cc` (modified, +6/-39)
+```diff
+@@ -33,32 +33,17 @@ namespace zvec::sqlengine {
+ 
+ VectorRecallNode::VectorRecallNode(Segment::Ptr segment,
+                                    QueryInfo::Ptr query_info,
+-                                   DocFilter::Ptr doc_filter, int batch_size,
+-                                   bool single_stage_search)
++                                   DocFilter::Ptr doc_filter, int batch_size)
+     : segment_(std::move(segment)),
+       query_info_(std::move(query_info)),
+       doc_filter_(doc_filter),
+       batch_size_(batch_size),
+-      // need fetch filter fields if single stage search, otherwise only fetch
+-      // selectd scalar fields, as forward filter is already performed and order
+-      // by only support vector score
+-      fetched_columns_(single_stage_search
+-                           ? query_info_->get_all_fetched_scalar_field_names()
+-                           : query_info_->get_selected_scalar_field_names()) {
++      fetched_columns_(query_info_->get_selected_scalar_field_names()) {
+   auto table = segment_->fetch(fetched_columns_, std::vector<int>{});
+   schema_ = table->schema();
+   schema_ = Util::append_field(*schema_, FIELD_SCORE, arrow::float32());
+-  if (query_info_->is_include_vector()) {
+-    for (auto &field : query_info_->selected_vector_fields()) {
+-      if (field.field_schema_ptr->is_dense_vector()) {
+-        schema_ =
+-            Util::append_field(*schema_, field.field_name, arrow::binary());
+-      } else {
+-        schema_ =
+-            Util::append_field(*schema_, field.field_name, Util::sparse_type());
+-      }
+-    }
+-  }
++  schema_ =
++      FetchVectorOp::append_vector_schema(*query_info_, std::move(schema_));
+   if (query_info_->group_by()) {
+     schema_ = Util::append_field(*schema_, FIELD_GROUP_ID, arrow::utf8());
+   }
+@@ -248,26 +233,8 @@ VectorRecallNode::State::collect_batch() {
+       record_batch->AddColumn(record_batch->num_columns(), FIELD_SCORE,
+                               score_array.MoveValueUnsafe()));
+ 
+-  if (self_->query_info_->is_include_vector()) {
+-    for (auto &field : self_->query_info_->selected_vector_fields()) {
+-      Result<std::shared_ptr<arrow::Array>> array_res;
+-      if (field.field_schema_ptr->is_dense_vector()) {
+-        array_res = FetchVectorOp::fetch_dense_vector(
+-            *self_->segment_, field.field_name, indices);
+-      } else {
+-        array_res = FetchVectorOp::fetch_sparse_vector(
+-            *self_->segment_, field.field_name, indices);
+-      }
+-      if (!array_res) {
+-        return arrow::Status::ExecutionError("fetch vector failed:",
+-                                             array_res.error().c_str());
+-      }
+-      ARROW_ASSIGN_OR_RAISE(
+-          record_batch,
+-          record_batch->AddColumn(record_batch->num_columns(), field.field_name,
+-                                  std::move(array_res.value())));
+-    }
+-  }
++  ARROW_RETURN_NOT_OK(FetchVectorOp::append_vector_columns(
++      *self_->segment_, *self_->query_info_, indices, &record_batch));
+ 
+   if (self_->query_info_->group_by()) {
+     auto group_id_array = group_id_builder.Finish();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #967** (2026-12-07): docs: update README highlights for v0.9.0 (@JalinWang)
-- **PR #962** (2026-12-07): perf(core): add SIMD beams to Vamana and HNSW search (@luoxiaojian)
-- **PR #961** (2026-12-04): docs(benchmarks): report numeric inverted-index main re-run (@iaojnh)
-- **PR #959** (2026-12-04): feat(schema): expose the per-segment document limit in Python (@zhourrr)
-- **PR #958** (2026-12-04): revert: revert turbo rabitq quantizer integration (#843) (@richyreachy)
-- **PR #956** (closed): ci(release): use Trusted Publishing for PyPI and TestPyPI wheels (@Cuiyus)
+- **PR #986** (closed): ci: replace pull_request_target auto-assign workflows with scheduled workflow (@zhourrr)
+- **PR #985** (2026-12-11): fix(buffer): relay ExternalCache loader-slot wakeups to prevent deadlock (@iaojnh)
+- **PR #980** (2026-12-11): fix(sqlengine): align output schemas across multi-segment query plans (@zhourrr)
+- **PR #976** (2026-12-10): docs(readme): split official and community SDKs (@chinaux)
+- **PR #971** (2026-12-09): perf(fts): vectorize bitpacked postings on ARM64 (@egolearner)
+- **PR #970** (2026-12-11): fix(core): bound index unpacking and validate packed layouts (@egolearner)
 
 ---
 
@@ -1216,43 +2436,69 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: update README highlights for v0.9.0
+## X. buffer): relay ExternalCache loader-slot wakeups to prevent deadlock
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/include/zvec/ailego/buffer/external_cache.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af852205`: docs: update README highlights for v0.9.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2c9b4849`: buffer): relay ExternalCache loader-slot wakeups to prevent deadlock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/include/zvec/ailego/buffer/external_cache.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-> 🚀 **v0.9.0 Highlights**
-> - **Broader platform support**: **RaBitQ** supports ARM64 on Linux, macOS, Android, and iOS, plus Intel Mac; **DiskANN** supports Intel Mac and Windows ARM64.
-> - **Faster filtered search**: Accelerated range filtering and per-candidate predicate evaluation, reducing repeated reads, locking, and computation. Cached-prefix range-query benchmarks show approximately **6×** speedups.
-> - **Lower build and query overhead**: Reduced memory usage during **DiskANN / IVF** builds and merges and selected **HNSW** builds, reducing peak memory by about **half** in tested workloads. Queries returning only IDs or a few fields are leaner, with improved cache and DiskANN query-memory management.
-> - **Faster vector search and construction**: Accelerated eligible read-only **HNSW / Vamana** queries, **IVF** queries, and **Flat** batch queries, with roughly **2×** throughput in SIFT ID-and-score-only query benchmarks. Also optimized HNSW construction, FP16 / ARM NEON computation, and graph-search candidate management.
-> - **Better code search**: Added the optional **`code` token filter**, which splits camelCase, acronyms, and snake_case identifiers so you can search by f
+    // Pass the loader-slot notification to the next waiter if a woken thread
+    // exits or joins an in-flight load without consuming the freed slot.
+    struct SlotWakeupRelay {
+      ExternalCache &cache;
+      std::unique_lock<Mutex> &lock;
+      bool pending{false};
+
+      void relay_locked() {
+        if (!pending) return;
+        pending = false;
+        if (cache.active_loads_ < cache.max_concurrent_loads_ &&
+            cache.loader_slot_waiters_ != 0) {
+          cache.loader_slot_cv_.notify_one();
+        }
+      }
+
+      ~SlotWakeupRelay() {
+        if (!pending) return;
+        bool wake_next = false;
+        if (lock.owns_lock()) {
+          wake_next = cache.active_loads_ < cache.max_concurrent_loads_ &&
+                      cache.loader_slot_waiters_ != 0;
+          lock.unlock();
+        }
+        if (wake_next) {
+          cache.loader_slot_cv_.notify_one();
+        }
+      }
+    } slot_wakeup{*this, lock};
+
+          slot_wakeup.relay_locked();
+          slot_wakeup.pending = false;
+          const bool wake_next = slot_wakeup.pending &&
+                                 active_loads_ < max_concurrent_loads_ &&
+                                 loader_slot_waiter
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-> 🚀 **v0.8.0**
-> - **Broader platform support**: Added **Intel Mac** and **Windows ARM64** builds, wheels, and SDKs; extended **DiskANN to Windows, Android, and iOS**, and **RaBitQ to Windows x86_64**.
-> - **Chinese FTS ready to use**: Embedded the default **Jieba dictionary and HMM model**, so Chinese tokenization needs no separate dictionary files or path configuration.
-> - **Lower index build costs**: Reduced peak memory during **IVF / DiskANN** builds and merges, and accelerated **HNSW RaBitQ** construction through vector reuse and batched lookups. Build and nested training tasks now enforce configured thread limits more strictly.
-> - **Faster distance computation**: Extensively refactored quantizers and distance calculations to benefit multiple
-    quantization types and metrics, with major improvements to **INT4 kernels** and **Linux ARM64** performance.
-> - **Faster search**: Added faster **Uniform quantizers** and optimized **Vamana** graph layout and prefetching. Uniform quantization avoids per-point score reconstruction, though a shared min/max range can increase quantization error and reduce recall.
-> - **Bug fixes and improvements**: Added more flexible **UTF-8 documen
+      loader_slot_cv_.wait(lock);
+      loader_slot_cv_.notify_one();
+    loader_slot_cv_.notify_one();
+      loader_slot_cv_.notify_one();
+    loader_slot_cv_.notify_one();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af852205` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2c9b4849` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
