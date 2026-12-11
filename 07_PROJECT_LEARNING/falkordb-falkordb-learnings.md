@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source**: github ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
-> **Source Version**: `2ad2e047`  
+> **Source Version**: `fb66dab9`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T19:14:41.866Z  
+> **Timestamp**: 2026-12-11T04:16:09.868Z  
 > **Learning ID**: `learn-github-falkordb-falkordb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T19:14:41.738Z  
+> **Harvest Timestamp**: 2026-12-11T04:16:09.862Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A super fast Graph Database uses GraphBLAS under the hood for its sparse adjacency matrix graph representation. Our goal is to provide the best Knowledge Graph for LLM (GraphRAG).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 10583 stars
+- **Stars / Engagement**: 10588 stars
 
 ---
 
@@ -1339,11 +1339,11 @@ for eng, r in R.items():
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4194** (2026-12-08): **fix(index): Edge By Index Scan matches undirected patterns in both orientations (#2100)**
+  *Symptoms*: Fixes #2100 on the C engine. The issue was closed after the Rust fix (#3081), but the C engine still reproduced it on master 991824c.  ## Problem An undirected pattern resolved by `Edge By Index Scan` only bound the pattern's left endpoint to the edge's source. Edges stored in the other direction were never produced:  | query (index on `:E(uuid)`) | no index | master + index | |---|---|---| | `MATCH ()-[r:E {uuid:'d1'}]-() RETURN count(r)` | 4 | **2** | | `MATCH (a:P {id:'a'})-[r:E {uuid:'d1'}]-(b:P {id:'b'}) RETURN count(r)` | 2 | **1** | | `MATCH (x:P {id:'a'})-[r:E {uuid:'in1'}]-() RETURN count(r)` (incoming edge) | 1 | **0** |  Neo4j 5.26 returns 2 for the undirected count, with and without an index. Its indexed plan uses `UndirectedRelationshipIndexSeek`, which also returns both orientations.  ## Fix For an undirected edge, each index hit yields up to two records: the forward orientation and the reversed one. - Each orientation is emitted only if it agrees with the endpoints already bound by earlier operators. - A self-loop is emitted once, as a traversal does. - Bound endpoints are constrained in a single query as `(_src_id = x AND _dest_id = y) OR (_src_id = y AND _dest_id = x)`, using the conjuncts for whichever endpoints are bound. This finds edges stored in either direction.  Bound-endpoint predicates are now added each time the query is built, instead of through mutable constants stored in the filter.  ## Tests - New `test16_undirected_edge_index_scan` in `tests/fl
+
 - **Issue #4179** (2026-12-06): **[Rust] CowBTree: StrLeaf::combine keeps an emptied leaf beside a page with no split, or panics in StrLeaf::min (latent)**
   *Symptoms*: ### Summary  `StrLeaf::combine` (the #3738 string B-tree, `graph/src/index/falkordb/data_structures/cow_btree/str_leaf.rs`) does not handle a side with no tuples. If a single-key `PageTree::remove` empties a leaf whose neighbour has no fitting split, the tree is left with an empty non-root leaf, or panics in `StrLeaf::min`.  Latent: not reachable from queries. The tag index (`tag.rs`) only calls `insert_batch`/`remove_batch`, which drop emptied leaves (`strip_empty`) before merging. Found by the Lean proofs (`proofs/cow_btree`), where the invariant `Reg` turned out to be false.  ### How it happens  Removing strings from a `StrLeaf` page can make it re-encode **larger**. A page stores every 16th string whole (`RESTART_EVERY`) and the rest as suffixes of the previous string, so dropping strings moves the restart points. Long near-duplicate keys that were cheap as suffixes can land on a restart and be stored whole. In the repro, a 55-string page of 4050 bytes becomes 5897 bytes after 13 removals, and no cut of its 42 tuples fits two 4096-byte pages.  When a single-key remove then empties the neighbouring leaf, `combine` finds no `balanced_split` and returns the pair unchanged: - emptied page on the left: an empty non-root leaf stays in the branch; - emptied page on the right: `right.min()` panics with "only an empty tree's root is an empty page".  ### Repro  `StrTree::<4>::from_sorted` of the 55 keys in `NO_SPLIT_PAGE` plus a blocker key (`"a" + "y"*4080` on the left, or `"z" + 
-
-- **Issue #4153** (2026-12-03): **[C] A string property value containing a NUL byte is cut at the NUL on a C replica of a Rust master**
-  *Symptoms*: A string property value that contains a NUL byte is cut at the NUL on a C replica of a Rust master. The Rust master stores the full string, so master and replica differ, and no divergence is reported.  ## Measured  Rust master (edge-rs-redis 2026-12-02) → C replica (master fd45dfd56), `EFFECTS_VERSION 3`, both with and without effects compression:  ``` CREATE (:Probe {kind: 'nul', s: 'a\u0000b'}) master  (Rust):  s = 'a\x00b'   (3 bytes) replica (C):     s = 'a' ```  C → C and C → Rust pairs showed no master/replica difference for the same query. Whether C keeps the full string on its own query path was not measured.  ## Likely cause  C keeps string values NUL-terminated, so a value read off the wire with an embedded NUL ends at it. The effects wire format carries string lengths, so the bytes after the NUL do arrive.  Related, but about graph names: #4138. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1360,390 +1360,455 @@ for eng, r in R.items():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `426c2b0e` (2026-12-06)
-**Commit Message**: fix(cow_btree): an emptied string page merges into its neighbour; 17 string-tree rows PROVEN (#4163)
+### Incident Patch 1: `fb66dab9` (2026-12-09)
+**Commit Message**: chore: remove redundant clippy allows, hoist unnecessary_wraps into cypher_fn!, and drop dead serializer code (#4202)
 
-StrLeaf::combine paired an emptied page with a neighbour that removals had
-left over budget with no fitting split: dropping strings moves the restart
-points, so a string once stored as a short suffix is stored whole. The pair
-came back unchanged, so a single-key PageTree::remove left an empty non-root
-leaf (emptied page on the left) or panicked in StrLeaf::min (on the right).
-combine now returns the other side when one is empty. The engine's tag index
-uses only the batch paths, which strip empty leaves first, so this was not
-reachable from queries.
+* chore: remove redundant clippy allows, hoist unnecessary_wraps into cypher_fn!, and drop dead serializer code
 
-Regression test: str_remove_empties_a_leaf_beside_a_page_with_no_split
-(fails before: leaves [0, 42]; passes after).
+* proofs: update the Lean proofs for this change (proof-impact bot)
 
-Lean (cow_btree): the combine model mirrors the guard; the Reg counterexample
-is deleted. Reach (empty, from_sorted, insert, insert_batch, remove,
-remove_batch) gives TWF and Valid leaves for every reachable tree, and the
-cursor and page-op theorems are restated over it, so the 17 string-tree
-rows move CONDITIONAL -> PROVEN (3219 PROVEN, 13 CONDITIONAL). Stated
-gaps: the Fits side condition, and remove_batch fuel stabili
+Verified patch of the proof-impact run https://github.com/FalkorDB/FalkorDB/actions/runs/48260144668
+at 0545fab64db3f3bd5225a4e24450a6e196507742, applied on request of AviAvni.
 
-**File**: `graph/src/index/falkordb/data_structures/cow_btree/str_leaf.rs` (modified, +10/-0)
+Proof-Bot-Run: https://github.com/FalkorDB/FalkorDB/actions/runs/48260144668
+
+* proofs: restore retargeted buffered_io rows in redis_layer coverage
+
+The merge took main's line numbers, which predate this PR's removal of
+write_float/read_float; coverage.sh --unmatched failed (41 unmatched, 43
+unlisted). Re-use the already-retargeted rows from the PR branch.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* proofs: retarget runtime_core rows shifted by the removed #![allow] lines
+
+Four runtime.rs rows (from x2, get_return_names x2) moved 4 lines, outside the
+gate's +-10 match window; coverage gate reported unlisted=2.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: falkordb
+
+**File**: `graph/src/graph/graph.rs` (modified, +0/-2)
 ```diff
-@@ -988,6 +988,16 @@ impl Page for StrLeaf {
-         &self,
-         right: &Self,
-     ) -> Combined<Self, Self::Key> {
-+        // An emptied page joins its neighbour as it is. Removals can leave the neighbour over budget
-+        // with no fitting split (dropping strings moves the restart points, so a string once stored
-+        // as a short suffix is stored whole), and keeping the pair would leave an empty non-root leaf
-+        // or call `min` on the empty page.
-+        if right.count() == 0 {
-+            return Combined::One(self.clone());
-+        }
-+        if self.count() == 0 {
-+            return Combined::One(right.clone());
-+        }
-         let both = concat_groups(decode(&self.blob), decode(&right.blob));
-         let one = encode(&both);
-         // A lone page that is over budget (one oversized string) cannot be split: keep it whole.
-```
-
-**File**: `graph/src/index/falkordb/data_structures/cow_btree/tests.rs` (modified, +127/-0)
-```diff
-@@ -3,6 +3,7 @@
- #![allow(unused_must_use)]
- 
- use super::*;
-+use arcstr::ArcStr;
- use std::collections::BTreeSet;
- 
- fn splitmix(mut z: u64) -> u64 {
-@@ -1726,3 +1727,129 @@ fn doc_bytes_accepts_exactly_the_readable_widths() {
-         );
-     }
+@@ -474,7 +474,6 @@ struct PlanTree {
+     udf_version: u64,
  }
-+
-+/// The 55 strings of a page the writer fills to 4050 bytes, as `(kept, [(byte, run length)…])`.
-+/// Dropping the 13 unkept ones shifts every later string's restart boundary (each
-+/// `RESTART_EVERY`-th string is stored whole), so two of the ~2284-byte keys that share all but
-+/// their last two bytes land on restarts: the 42 that stay re-encode to 5897 bytes, and no cut of
-+/// them fits two pages of `LEAF_BYTES`.
-+const NO_SPLIT_PAGE: &[(bool, &[(u8, usize)])] = &[
-+    (false, &[(b'b', 1), (b'a', 1), (b's', 1)]),
-+    (true, &[(b'b', 2), (b'a', 1)]),
-+    (false, &[(b'b', 2), (b'x', 1)]),
-+    (false, &[(b'b', 1), (b'c', 1), (b'h', 1)]),
-+    (false, &[(b'b', 1), (b'd', 1), (b'a', 1)]),
-+    (true, &[(b'b', 1), (b'd', 2)]),
-+    (true, &[(b'b', 1), (b'f', 1), (b'q', 1)]),
-+    (false, &[(b'b', 1), (b'g', 1), (b'q', 1)]),
-+    (true, &[(b'b', 1), (b'j', 1), (b'z', 1)]),
-+    (false, &[(b'b', 1), (b'l', 1), (b'd', 1)]),
-+    (true, &[(b'b', 1), (b'n', 1), (b'd', 1)]),
-+    (false, &[(b'b', 1), (b'q', 1), (b'l', 1)]),
-+    (true, &[(b'b', 1), (b's', 1), (b'j', 1)]),
-+    (true, &[(b'b', 1), (b't', 1), (b'n', 1)]),
-+    (true, &[(b'b', 1), (b'x', 1), (b'i', 1)]),
-+    (true, &[(b'b', 1), (b'y', 1), (b'b', 1)]),
-+    (true, &[(b'b', 1), (b'z', 1)]),
-+    (true, &[(b'b', 1), (b'z', 1), (b'b', 1), (b'a', 1)]),
-+    (true, &[(b'b', 1), (b'z', 1), (b'c', 1), (b'a', 1)]),
-+    (true, &[(b'b', 1), (b'z', 1), (b'd', 1), (b'a', 1)]),
-+    (false, &[(b'b', 1), (b'z', 1), (b'e', 1), (b'a', 1)]),
-+    (false, &[(b'b', 1), (b'z', 1), (b'f', 1), (b'a', 1)]),
-+    (true, &[(b'b', 1), (b'z', 1), (b'g', 1), (b'a', 1)]),
-+    (true, &[(b'b', 1), (b'z', 1), (b'h', 1), (b'a', 1)]),
-+    (false, &[(b'b', 1), (b'z', 1), (b'i', 1), (b'a', 1)]),
-+    (true, &[(b'b', 1), (b'z', 1700), (b'j', 1), (b'a', 1)]),
-+    (true, &[(b'b', 1), (b'z', 2281), (b'k', 1), (b'a', 1)]),
-+    (true, &[(b'b', 1), (b'z', 2281), (b'l', 1), (b'a', 1)]),
-+    (true, &[(b'b', 1), (b'z', 2281), (b'm', 1), (b'a', 1)]),
-+    (true, &[(b'b', 1), (b'z', 2281), (b'n', 1), (b'a', 1)]),
-+    (true, &[(b'b', 1), (b'z', 2281), (b'o', 1), (b'a', 1)]),
-+    (true, &[(b'b', 1), (b'z', 2281), (b'p', 1), (b'a', 1)]),
-+    (false, &[(b'c', 1), (b'z', 1), (b'b', 1), (b'a', 1)]),
-+    (false, &[(b'c', 1), (b'z', 1), (b'd', 1), (b'a', 1)]),
-+    (false, &[(b'c', 1), (b'z', 1), (b'e', 1), (b'a', 1)]),
-+    (true, &[(b'c', 1), (b'z', 169)]),
-+    (true, &[(b'c', 1), (b'z', 173), (b'c', 1), (b'a', 1)]),
-+    (true, &[(b'c', 1), (b'z', 173), (b'f', 1), (b'a', 1)]),
-+    (true, &[(b'c', 1), (b'z', 189), (b'g', 1), (b'a', 1)]),
-+    (true, &[(b'c', 1), (b'z', 195), (b'h', 1), (b'a', 1)]),
-+    (true, &[(b'c', 1), (b'z', 201), (b'i', 1), (b'a', 1)]),
-+    (true, &[(b'c', 1), (b'z', 207), (b'j', 1), (b'a', 1)]),
-+    (true, &[(b'c', 1), (b'z', 213), (b'k', 1), (b'a', 1)]),
-+    (true, &[(b'c', 1), (b'z', 219), (b'l', 1), (b'a', 1)]),
-+    (true, &[(b'c', 1), (b'z', 227), (b'm', 1), (b'a', 1)]),
-+    (true, &[(b'c', 1), (b'z', 227), (b'n', 1), (b'a', 1)]),
-+    (true, &[(b'c', 1), (b'z', 227), (b'o', 1), (b'a', 1)]),
-+    (true, &[(b'c', 1), (b'z', 228), (b'p', 1), (b'a', 1)]),
-+    (true, &[(b'd', 1), (b'z', 125), (b'b', 1), (b'a', 1)]),
-+    (true, &[(b'd', 1), (b'z', 127), (b'c', 1), (b'a', 1)]),
-+    (true, &[(b'd', 1), (b'z', 164), (b'd', 1), (b'a', 1)]),
-+    (true, &[(b'd', 1), (b'z', 649), (b'e', 1), (b'a', 1)]),
-+    (true, &[(b'e', 1), (b'k', 1), (b'z', 1)]),
-+    (true, &[(b'e', 1), (b'z', 127)]),
-+    (true, &[(b'e', 1), (b'z', 518), (b'b', 1), (b'a', 1)]),
-+];
-+
-+fn leaf_counts<P: Page, const B: usize>(
-+    n: &Node<P, B>,
-+    out: &mut Vec<usize>,
-+) {
-+    match n {
-+        Node::Leaf(l) => out.push(l.count()),
-+        Node::Branch(b) => b.children.iter().for_each(|c| leaf_counts(c, out)),
-+    }
-+}
-+
-+/// A leaf emptied by `remove` next to a page that cannot be split in two must merge into it: the
-+/// pair once came back unchanged, leaving an empty non-root leaf (emptied leaf first) or panicking
-+/// on the empty page's `min` (emptied leaf last).
-+#[test]
-+fn str_remove_empties_a_leaf_beside_a_page_with_no_split() {
-+    let run_key = |runs: &[(u8, usize)]| -> ArcStr {
-+        let bytes: Vec<u8> = runs
-+            .iter()
-+            .flat_map(|&(b, n)| std::iter::repeat_n(b, n))
-+            .collect();
-+        ArcStr::from(String::from_utf8(bytes).unwrap())
-+    };
-+    for blocker in [
-+        format!("a{}", "y".repeat(4080)),
-+        format!("z{}", "y".repeat(1100)),
-+    ] {
-+        let blocker = ArcStr::from(blocker);
-+        let mut pairs: Vec<(ArcStr, u64)> = NO_SPLIT_PAGE
-+            .iter()
-+            .map(|(_, runs)| (run_key(runs), 1))
-+            .collect();
-+        pairs.push((blocker.c
+ 
+-#[allow(clippy::non_send_fields_in_send_ty)]
+ unsafe impl Send for PlanTree {}
+ unsafe impl Sync for PlanTree {}
+ 
+@@ -2648,7 +2647,6 @@ impl Graph {
+         )
+     }
+ 
+-    #[allow(clippy::cast_possible_truncation)]
+     pub fn get_node_label_ids(
+         &self,
+         id: NodeId,
 ```
 
-**File**: `proofs/FINDINGS.md` (modified, +2/-3)
+**File**: `graph/src/graph/graphblas/matrix.rs` (modified, +0/-3)
 ```diff
-@@ -6,7 +6,7 @@ The open ledger of what the Lean proofs found, grouped by area of the code: bugs
+@@ -52,8 +52,6 @@
+ //! range, yielding `(row, col)` pairs. It attaches a `GxB_Iterator` to a
+ //! snapshot (Arc-cloned) of the underlying `GrB_Matrix`.
  
- - Proofs re-targeted to `origin/main` @ add693e1a (branch `proofs-sync-1203`); the sha the next re-target diffs from is add693e1a. Besides the rows the merged PRs left NOT COVERED, every PROVEN row whose Rust fn body changed since the previous re-target (d070f1f9b) without its row being rewritten was re-checked against the new body (78 rows; most were #3966's `Arc<String>` → `ArcStr` rename, which the models abstract over). The `COVERAGE.tsv` rows are the authoritative per-function list.
- - 35 Lake projects, one per area under `proofs/<area>/` (including `native_index` and `core`, the shared `FalkorCore` library imported by value_order, value_math, expr_semantics, functions_str_list). All pin Lean `leanprover/lean4:v4.36.0`. The #3738 string-leaf page format (`cow_btree/str_leaf.rs`, `page.rs`, `str_cursor.rs`) is proven in `cow_btree`.
--- Coverage (`bash proofs/coverage.sh`, 2026-12-03 @ add693e1a): of 3233 non-FFI, non-test functions, **3202 PROVEN (99.0%), 30 CONDITIONAL, 3232 PROVEN + CONDITIONAL**, 1 MODELLED, 0 NOT COVERED, 0 unlisted, 0 unmatched. 1290 FFI functions are AXIOMATISED; 1464 test/bench functions are excluded. CONDITIONAL means proven only under an undischarged hypothesis about other Rust code, named in the row. The 30: the six batched Apply/Optional/SemiApply/OrApply operator rows rest on planner output being in the admitted operator class `Adm`; the four `runtime.rs` attribute accessors rest on every entity id a row carries being live in the snapshot or created/freed by this query (see Modelling gaps); the three `replace_cartesian_with_index_seek` rows rest on two planner invariants (disjoint CartesianProduct branch variables, branch filters not reading the feeders); 17 `cow_btree` string-leaf rows rest on tree well-formedness `TWF` (5 cursor/range rows) or on the input page being canonical `Valid` (12 write/seek rows), which every writer except the single-key `remove` is proven to maintain (see Modelling gaps). The MODELLED one is CCH `seed` at the slot level.
-+- Coverage (`bash proofs/coverage.sh`, 2026-12-03 @ add693e1a): of 3233 non-FFI, non-test functions, **3219 PROVEN (99.6%), 13 CONDITIONAL, 3232 PROVEN + CONDITIONAL**, 1 MODELLED, 0 NOT COVERED, 0 unlisted, 0 unmatched. 1290 FFI functions are AXIOMATISED; 1464 test/bench functions are excluded. CONDITIONAL means proven only under an undischarged hypothesis about other Rust code, named in the row. The 13: the six batched Apply/Optional/SemiApply/OrApply operator rows rest on planner output being in the admitted operator class `Adm`; the four `runtime.rs` attribute accessors rest on every entity id a row carries being live in the snapshot or created/freed by this query (see Modelling gaps); the three `replace_cartesian_with_index_seek` rows rest on two planner invariants (disjoint CartesianProduct branch variables, branch filters not reading the feeders). The MODELLED one is CCH `seed` at the slot level.
- - `bash proofs/lean_ci.sh` builds all projects and fails on any `sorry`, `admit`, `native_decide` or an axiom that is not justified with a `-- AXIOM-OK:` comment. Headline theorems depend only on `propext`, `Quot.sound` and `Classical.choice`.
- - Each project's root `.lean` file holds its report in the header: a table mapping Lean definitions to Rust `file:line`, the theorems, the bugs and the gaps. See `.claude/skills/proofs/SKILL.md` for how to work with them.
- - The workflow `.github/workflows/lean-proofs.yml` (check name `Lean proofs`) runs on every pull request to `main` or a release branch (`N.M`) and on every push to `main`, with no `paths:` filter so that it can be a required check; inside the job a PR that touches none of `proofs/**`, `graph/src/**`, `src/**` or the workflow file reports success at once with a summary line saying it was skipped, and every other run executes both gates (`lean_ci.sh`, `coverage.sh --unmatched`). It is a separate check, not part of `ci-gate`.
-@@ -105,7 +105,6 @@ A bug is **confirmed** only if a repro against the real Rust shows it, and it is
- 
- ## Indexes & constraints
- 
--- Latent (#3738 string tree; engine does not reach it): `PageTree::<StrLeaf>::remove` (single key) panics or keeps an empty non-root leaf when a leaf empties next to a page that has no fitting split. Removing strings shifts the 16-string restart boundaries (`RESTART_EVERY`), so a 55-string page filled to 4050 bytes re-encodes to 5897 bytes after 13 removals. No cut of its 42 tuples fits two 4096-byte pages, so `balanced_split` is `None`. `StrLeaf::combine` (`str_leaf.rs:987`) then returns `Two(…)` with the emptied page on one side: on the right, `right.min()` hits the `expect("only an empty tree's root is an empty page")` at `str_leaf.rs:939`; on the left, the empty leaf stays in the branch (`[(0,0),(42,5897)]`). Repro: a standalone copy of main's `cow_btree` (identical outside `#[cfg(test)]`), `StrTree<4>::from_sorted` of 
+-#![allow(clippy::doc_markdown)]
+-
+ use std::{
+     marker::PhantomData,
+     mem::{ManuallyDrop, MaybeUninit},
+@@ -121,7 +119,6 @@ use super::{
+ /// fail. The caller (Redis module-load path) should propagate this as
+ /// `Status::Err` so Redis refuses to load the module rather than aborting
+ /// the whole server process.
+-#[allow(clippy::similar_names)]
+ pub fn init(
+     user_malloc_function: Option<unsafe extern "C" fn(arg1: usize) -> *mut c_void>,
+     user_calloc_function: Option<unsafe extern "C" fn(arg1: usize, arg2: usize) -> *mut c_void>,
 ```
 
-**File**: `proofs/cow_btree/COVERAGE.tsv` (modified, +19/-19)
+**File**: `graph/src/graph/graphblas/tensor.rs` (modified, +0/-1)
 ```diff
-@@ -55,26 +55,26 @@ graph/src/index/falkordb/data_structures/cow_btree/page.rs	build	27	PROVEN	Page:
- graph/src/index/falkordb/data_structures/cow_btree/page.rs	count	30	PROVEN	Page::count (trait): StrLeaf instance count_valid (StrLeafPage)
- graph/src/index/falkordb/data_structures/cow_btree/page.rs	min	33	PROVEN	Page::min (trait): StrLeaf instance min_valid (StrLeafPage)
- graph/src/index/falkordb/data_structures/cow_btree/page.rs	is_underfull	36	PROVEN	Page::is_underfull (trait): StrLeaf instance isUnderfull_valid (StrLeafPage)
--graph/src/index/falkordb/data_structures/cow_btree/page.rs	insert	39	CONDITIONAL	CONDITIONAL on premise PAGE-VALID (the input page is Valid): every page the writer/packer emits IS now proved Valid (StrLeafValid: added_valid, removed_valid, insert_valid, remove_valid, mergeBatch_valid, removeBatch_valid, combine_valid, build_valid, build_valid_sb), and insert/insert_batch/remove_batch/from_sorted/empty keep every tree page Valid (StrTree TInvL: insertL_spec, insertBatch_spec, removeBatch_spec, fromSorted_L, empty_L); open only for the single-key remove path: Fan2 is now proved preserved by every op (StrTreeFan2: fan2_empty, fromSorted_fan2, insert_fan2, insertBatch_fan2, removeBatch_fan2 for fuel at least (size+1)^3, remove_fan2), but Reg (an emptied leaf can always be combined with its sibling) is REFUTED on real Rust: StrTreeReg.bug_stuck_not_Reg, a reachable page of 42 tuples / 5897 bytes after removals has no fitting balanced_split, so Page::combine keeps an empty non-root leaf (or panics in StrLeaf::min). The premise stays open until the Rust is fixed (combine must return One(other) when one side is empty). Theorem: Page::insert (trait): StrLeaf instance insert_spec (StrLeafPage)
--graph/src/index/falkordb/data_structures/cow_btree/page.rs	remove	47	CONDITIONAL	CONDITIONAL on premise PAGE-VALID (the input page is Valid): every page the writer/packer emits IS now proved Valid (StrLeafValid: added_valid, removed_valid, insert_valid, remove_valid, mergeBatch_valid, removeBatch_valid, combine_valid, build_valid, build_valid_sb), and insert/insert_batch/remove_batch/from_sorted/empty keep every tree page Valid (StrTree TInvL: insertL_spec, insertBatch_spec, removeBatch_spec, fromSorted_L, empty_L); open only for the single-key remove path: Fan2 is now proved preserved by every op (StrTreeFan2: fan2_empty, fromSorted_fan2, insert_fan2, insertBatch_fan2, removeBatch_fan2 for fuel at least (size+1)^3, remove_fan2), but Reg (an emptied leaf can always be combined with its sibling) is REFUTED on real Rust: StrTreeReg.bug_stuck_not_Reg, a reachable page of 42 tuples / 5897 bytes after removals has no fitting balanced_split, so Page::combine keeps an empty non-root leaf (or panics in StrLeaf::min). The premise stays open until the Rust is fixed (combine must return One(other) when one side is empty). Theorem: Page::remove (trait): StrLeaf instance remove_spec (StrLeafPage)
--graph/src/index/falkordb/data_structures/cow_btree/page.rs	merge_batch	54	CONDITIONAL	CONDITIONAL on premise PAGE-VALID (the input page is Valid): every page the writer/packer emits IS now proved Valid (StrLeafValid: added_valid, removed_valid, insert_valid, remove_valid, mergeBatch_valid, removeBatch_valid, combine_valid, build_valid, build_valid_sb), and insert/insert_batch/remove_batch/from_sorted/empty keep every tree page Valid (StrTree TInvL: insertL_spec, insertBatch_spec, removeBatch_spec, fromSorted_L, empty_L); open only for the single-key remove path: Fan2 is now proved preserved by every op (StrTreeFan2: fan2_empty, fromSorted_fan2, insert_fan2, insertBatch_fan2, removeBatch_fan2 for fuel at least (size+1)^3, remove_fan2), but Reg (an emptied leaf can always be combined with its sibling) is REFUTED on real Rust: StrTreeReg.bug_stuck_not_Reg, a reachable page of 42 tuples / 5897 bytes after removals has no fitting balanced_split, so Page::combine keeps an empty non-root leaf (or panics in StrLeaf::min). The premise stays open until the Rust is fixed (combine must return One(other) when one side is empty). Theorem: Page::merge_batch (trait): StrLeaf instance mergeBatch_spec (StrLeafPage)
--graph/src/index/falkordb/data_structures/cow_btree/page.rs	remove_batch	63	CONDITIONAL	CONDITIONAL on premise PAGE-VALID (the input page is Valid): every page the writer/packer emits IS now proved Valid (StrLeafValid: added_valid, removed_valid, insert_valid, remove_valid, mergeBatch_valid, removeBatch_valid, combine_valid, build_valid, build_valid_sb), and insert/insert_batch/remove_batch/from_sorted/empty keep every tree page Valid (StrTree TInvL: insertL_spec, insertBatch_spec, removeBatch_spec, fromSorted_L, empty_L); open only for the single-key remove path: Fan2 is now proved preserved by every op (StrTreeFan2: fan2_empty, fromSorted_fan2, insert_fan2, insertBatch_fan2, removeBatch_fan2 for fuel at least (size+1)^3, remove_fan2), but Reg (an emptied leaf can always be combined with its sibling) is REFUTED on real Rust: S
+@@ -1469,7 +1469,6 @@ impl Tensor {
+ const MSB_MASK: u64 = 1u64 << 63;
+ 
+ impl Encode<19> for Tensor {
+-    #[allow(clippy::similar_names)]
+     fn encode(
+         &self,
+         w: &mut dyn Writer,
 ```
 
-**File**: `proofs/cow_btree/FalkorCowBTree.lean` (modified, +4/-7)
+**File**: `graph/src/index/redisearch/mod.rs` (modified, +0/-1)
 ```diff
-@@ -30,20 +30,17 @@ import FalkorCowBTree.StrTreeBatch
- import FalkorCowBTree.StrTreeLeafOK
- import FalkorCowBTree.StrTreeInv
- import FalkorCowBTree.StrTreeModel
--import FalkorCowBTree.StrTreeRegCutsD
--import FalkorCowBTree.StrTreeRegCutsC
--import FalkorCowBTree.StrTreeRegCutsB
--import FalkorCowBTree.StrTreeRegCutsA
--import FalkorCowBTree.StrTreeRegData
--import FalkorCowBTree.StrTreeReg
- import FalkorCowBTree.StrTreeFan2
-+import FalkorCowBTree.StrTreeReach
-+import FalkorCowBTree.StrTreeReachCursor
-+import FalkorCowBTree.StrTreeFuel
+@@ -37,7 +37,6 @@
+ #![allow(non_snake_case)]
+ #![allow(non_upper_case_globals)]
+ #![allow(non_camel_case_types)]
+-#![allow(clippy::doc_markdown)]
+ #![allow(clippy::unreadable_literal)]
  
- /-!
- # `cow_btree`: Lean 4 model and proofs
- 
- Models `graph/src/index/falkordb/data_structures/cow_btree/{mod,node,cursor}.rs` and the list-level
- behaviour of `leaf/mod.rs` (leaf byte encodings are in `proofs/index_layer`), and the string tree's page
--format, merge, packer, page trait and cursor (`str_leaf.rs`, `str_cursor.rs`, `page.rs`: `StrLeaf*.lean`), and proves that every
-+format, merge, packer, page trait and cursor (`str_leaf.rs`, `str_cursor.rs`, `page.rs`: `StrLeaf*.lean`), the string tree over it (`StrTree*.lean`: every write preserves the tree invariant; `Reach`/`reach_twf` close it, so the cursor and page-op theorems hold with no premise), and proves that every
- tree the API can build is well-formed and that insert, remove, batch ops, cursors and lookups
- match their sorted-set specs.
- See README.md for the theorems, open bugs and gaps; COVERAGE.tsv for the per-fn map.
+ use std::os::raw::c_char;
 ```
 
-**File**: `proofs/cow_btree/FalkorCowBTree/StrLeafPage.lean` (modified, +23/-2)
+**File**: `graph/src/parser/ast.rs` (modified, +0/-1)
 ```diff
-@@ -395,6 +395,9 @@ theorem PCombined.map_id {T K : Type} (c : PCombined T K) : c.map id = c := by c
+@@ -1326,7 +1326,6 @@ impl<TVar: VarKind + Eq + Hash + Display> QueryIR<TVar> {
+         self.inner_validate(std::iter::empty())
+     }
  
- /-- `<StrLeaf as Page>::combine`. -/
- def combine (a b : List Nat) : PCombined (List Nat) Tup :=
-+  if count b = 0 then .one a
-+  else if count a = 0 then .one b
-+  else
-   let both := concatGroups (decode a) (decode b)
-   let one := encode both
-   if fits one = true ∨ count one < 2 then .one one
-@@ -406,8 +409,7 @@ def combine (a b : List Nat) : PCombined (List Nat) Tup :=
- /-- **`combine`**: the two sibling pages' tuples, in order, as one page, or as two non-empty pages with
-     the second's first tuple as separator. -/
- theorem combine_spec {a b : List Nat} {ta tb : List Tup} (ha : Valid a ta) (hb : Valid b tb)
--    (hab : SS (ta ++ tb)) (hla : ta.length ≤ LEAF_MAX) (hlb : tb.length ≤ LEAF_MAX)
--    (hna : ta ≠ []) (hnb : tb ≠ []) :
-+    (hab : SS (ta ++ tb)) (hla : ta.length ≤ LEAF_MAX) (hlb : tb.length ≤ LEAF_MAX) :
-     (∀ p, combine a b = .one p → Pg p (ta ++ tb)) ∧
-     (∀ p sep q, combine a b = .two p sep q → ∃ t1 t2, Pg p t1 ∧ Pg q t2 ∧ t1 ++ t2 = ta ++ tb ∧
-       t1 ≠ [] ∧ t2 ≠ [] ∧ ∃ x xs, t2 = x :: xs ∧ sep = x) := by
-@@ -417,7 +419,26 @@ theorem combine_spec {a b : List Nat} {ta tb : List Tup} (ha : Valid a ta) (hb :
-     rw [← flat_length, hflat]; simp only [List.length_append]; unfold LEAF_MAX at hla hlb; omega
-   have hone := pg_encode (gs := concatGroups (decode a) (decode b)) (by rw [hflat]; exact hab) htot
-   rw [hflat] at hone
-+  have hcb := count_valid hb
-+  have hca := count_valid ha
-   unfold combine
-+  by_cases hb0 : count b = 0
-+  · have htb : tb = [] := List.eq_nil_of_length_eq_zero (by rw [← hcb]; exact hb0)
-+    subst htb
-+    refine ⟨fun p hp => ?_, fun p sep q hp => ?_⟩
-+    · simp only [hb0, ↓reduceIte, PCombined.one.injEq] at hp
-+      subst hp; simpa using ha.pg
-+    · simp [hb0] at hp
-+  by_cases ha0 : count a = 0
-+  · have hta : ta = [] := List.eq_nil_of_length_eq_zero (by rw [← hca]; exact ha0)
-+    subst hta
-+    refine ⟨fun p hp => ?_, fun p sep q hp => ?_⟩
-+    · simp only [hb0, ha0, ↓reduceIte, PCombined.one.injEq] at hp
-+      subst hp; simpa using hb.pg
-+    · simp [hb0, ha0] at hp
-+  have hna : ta ≠ [] := by intro e; rw [e] at hca; exact ha0 (by simpa using hca)
-+  have hnb : tb ≠ [] := by intro e; rw [e] at hcb; exact hb0 (by simpa using hcb)
-+  simp only [hb0, ha0, ↓reduceIte]
-   refine ⟨fun p hp => ?_, fun p sep q hp => ?_⟩
-   · by_cases hc : fits (encode (concatGroups (decode a) (decode b))) = true ∨
-         count (encode (concatGroups (decode a) (decode b))) < 2
+-    #[allow(clippy::too_many_lines)]
+     #[allow(clippy::cognitive_complexity)]
+     fn inner_validate<'a, T>(
+         &self,
 ```
 
-**File**: `proofs/cow_btree/FalkorCowBTree/StrLeafValid.lean` (modified, +24/-6)
+**File**: `graph/src/parser/cypher.rs` (modified, +0/-4)
 ```diff
-@@ -790,9 +790,8 @@ theorem removeBatch_valid {blob : List Nat} {ts : List Tup} (hv : Valid blob ts)
-     non-empty pages within `LEAF_MAX` with the second's first tuple as separator; every page written is
-     `Valid`, and a pair left as it was keeps the siblings' own `Valid`ity. -/
- theorem combine_valid {a b : List Nat} {ta tb : List Tup} (ha : Valid a ta) (hb : Valid b tb)
--    (hab : SS (ta ++ tb)) (hla : ta.length ≤ LEAF_MAX) (hlb : tb.length ≤ LEAF_MAX)
--    (hna : ta ≠ []) (hnb : tb ≠ []) :
--    (∀ p, combine a b = .one p → GoodV p (ta ++ tb)) ∧
-+    (hab : SS (ta ++ tb)) (hla : ta.length ≤ LEAF_MAX) (hlb : tb.length ≤ LEAF_MAX) :
-+    (∀ p, combine a b = .one p → Valid p (ta ++ tb) ∧ (ta ++ tb ≠ [] → GoodV p (ta ++ tb))) ∧
-     (∀ p sep q, combine a b = .two p sep q → ∃ t1 t2, GoodV p t1 ∧ GoodV q t2 ∧ t1 ++ t2 = ta ++ tb ∧
-       ∃ x xs, t2 = x :: xs ∧ sep = x) := by
-   have hflat : flat (concatGroups (decode a) (decode b)) = ta ++ tb := by
-@@ -801,19 +800,38 @@ theorem combine_valid {a b : List Nat} {ta tb : List Tup} (ha : Valid a ta) (hb
-     rw [← flat_length, hflat]; simp only [List.length_append]; unfold LEAF_MAX at hla hlb; omega
-   have hone := pgk_encode (gs := concatGroups (decode a) (decode b)) (by rw [hflat]; exact hab) htot
-   rw [hflat] at hone
-+  have hcb := count_valid hb
-+  have hca := count_valid ha
-+  have hcnt := pg_count hone.pg
-+  unfold combine
-+  by_cases hb0 : count b = 0
-+  · have htb : tb = [] := List.eq_nil_of_length_eq_zero (by rw [← hcb]; exact hb0)
-+    subst htb
-+    refine ⟨fun p hp => ?_, fun p sep q hp => ?_⟩
-+    · simp only [hb0, ↓reduceIte, PCombined.one.injEq] at hp
-+      subst hp; simp only [List.append_nil]; exact ⟨ha, fun h => ⟨ha, h, hla⟩⟩
-+    · simp [hb0] at hp
-+  by_cases ha0 : count a = 0
-+  · have hta : ta = [] := List.eq_nil_of_length_eq_zero (by rw [← hca]; exact ha0)
-+    subst hta
-+    refine ⟨fun p hp => ?_, fun p sep q hp => ?_⟩
-+    · simp only [hb0, ha0, ↓reduceIte, PCombined.one.injEq] at hp
-+      subst hp; simp only [List.nil_append]; exact ⟨hb, fun h => ⟨hb, h, hlb⟩⟩
-+    · simp [hb0, ha0] at hp
-+  have hna : ta ≠ [] := by intro e; rw [e] at hca; exact ha0 (by simpa using hca)
-+  have hnb : tb ≠ [] := by intro e; rw [e] at hcb; exact hb0 (by simpa using hcb)
-   have hlen2 : 2 ≤ (ta ++ tb).length := by
-     simp only [List.length_append]
-     have : 0 < ta.length := List.length_pos_iff.2 hna
-     have : 0 < tb.length := List.length_pos_iff.2 hnb
-     omega
--  have hcnt := pg_count hone.pg
--  unfold combine
-+  simp only [hb0, ha0, ↓reduceIte]
-   refine ⟨fun p hp => ?_, fun p sep q hp => ?_⟩
-   · by_cases hc : fits (encode (concatGroups (decode a) (decode b))) = true ∨
-         count (encode (concatGroups (decode a) (decode b))) < 2
-     · simp only [hc, ↓reduceIte, PCombined.one.injEq] at hp
-       subst hp
--      refine ⟨hone.valid hab, by intro e; rw [e] at hlen2; simp at hlen2, ?_⟩
-+      refine ⟨hone.valid hab, fun _ => ⟨hone.valid hab, by intro e; rw [e] at hlen2; simp at hlen2, ?_⟩⟩
-       rcases hc with hc | hc
-       · simp only [fits, decide_eq_true_eq] at hc
-         rw [← hcnt]; exact hc.1
+@@ -573,7 +573,6 @@ impl<'a> Parser<'a> {
+         Ok(result)
+     }
+ 
+-    #[allow(clippy::too_many_lines)]
+     #[allow(clippy::cognitive_complexity)]
+     fn parse_index_ops(&mut self) -> Result<Option<RawQueryIR>, String> {
+         if optional_match_token!(self.lexer => Create) {
+@@ -1920,7 +1919,6 @@ impl<'a> Parser<'a> {
+         ))
+     }
+ 
+-    #[allow(clippy::too_many_lines)]
+     fn parse_primary_expr(
+         &mut self,
+         allow_pattern_predicate: bool,
+@@ -2172,7 +2170,6 @@ impl<'a> Parser<'a> {
+         Ok(res)
+     }
+ 
+-    #[allow(clippy::too_many_lines)]
+     #[allow(clippy::cognitive_complexity)]
+     fn parse_expr_inner(
+         &mut self,
+@@ -3091,7 +3088,6 @@ impl<'a> Parser<'a> {
+         Ok(types)
+     }
+ 
+-    #[allow(clippy::too_many_lines)]
+     fn parse_relationship_pattern(
+         &mut self,
+         src: Arc<QueryNode<ArcStr, ArcStr>>,
 ```
 
-**File**: `proofs/cow_btree/FalkorCowBTree/StrTreeFan2.lean` (modified, +3/-3)
+**File**: `graph/src/parser/lexer.rs` (modified, +0/-2)
 ```diff
-@@ -1150,10 +1150,10 @@ theorem removeBatch_fan2 (B : Nat) (hB : 4 ≤ B) (t : PageTree) (rms : List Tup
-       exact (trivial : Fan2 0 (SNode.leaf b))
-     · exact leafAt0_fan2 _ (collapse_fan2 t.h _ hw)
+@@ -347,7 +347,6 @@ impl<'a> Lexer<'a> {
+     }
  
--/-- **`PageTree::remove` preserves `Fan2`**: `remove_spec` returns it (under the same `RegT` hypothesis). -/
-+/-- **`PageTree::remove` preserves `Fan2`**: `remove_spec` returns it. -/
- theorem remove_fan2 (B : Nat) (hB : 4 ≤ B) (t : PageTree) (k : Bytes) (d : Nat) (ht : TInvL t)
--    (hF : Fan2 t.h t.root) (hR : RegT t.h t.root) :
-+    (hF : Fan2 t.h t.root) :
-     Fan2 (t.remove B k d).2.h (t.remove B k d).2.root :=
--  (remove_spec B hB t k d ht hF hR).2.1
-+  (remove_spec B hB t k d ht hF).2.1
+     #[inline]
+-    #[allow(clippy::too_many_lines)]
+     fn get_token(
+         str: &'a str,
+         pos: usize,
+@@ -520,7 +519,6 @@ impl<'a> Lexer<'a> {
+         }
+     }
  
- end StrTree
+-    #[allow(clippy::too_many_lines)]
+     fn lex_numeric(
+         str: &'a str,
+         mut chars: Chars,
+```
+
+**File**: `graph/src/planner/binder.rs` (modified, +1/-6)
+```diff
+@@ -357,7 +357,6 @@ impl Binder {
+         self.parent_to_child_scope.clear();
+     }
+ 
+-    #[allow(clippy::too_many_lines)]
+     fn bind_ir(
+         &mut self,
+         ir: RawQueryIR,
+@@ -1927,11 +1926,7 @@ impl Binder {
+         Ok(Arc::new(self.bind_expr_node(expr, &root, locals)?))
+     }
+ 
+-    #[allow(
+-        clippy::only_used_in_recursion,
+-        clippy::too_many_lines,
+-        clippy::needless_pass_by_value
+-    )]
++    #[allow(clippy::only_used_in_recursion, clippy::needless_pass_by_value)]
+     fn bind_expr_node(
+         &mut self,
+         expr: &DynTree<ExprIR<ArcStr>>,
 ```
 
 ---
 
-### Incident Patch 2: `963d350a` (2026-12-06)
-**Commit Message**: chore(deps): update redis requirement (#4084)
+### Incident Patch 2: `961cf4bc` (2026-12-09)
+**Commit Message**: chore: replace lazy_static, once_cell, and CString literals with std/Rust 2024 primitives (#4201)
 
-Updates the requirements on [redis](https://github.com/redis/redis-py) to permit the latest version.
+* chore: replace lazy_static, once_cell, and CString literals with Rust 2024 std primitives
 
-Updates `redis` to 8.2.0
-- [Release notes](https://github.com/redis/redis-py/releases)
-- [Changelog](https://github.com/redis/redis-py/blob/master/CHANGES)
-- [Commits](https://github.com/redis/redis-py/compare/2.4.6...v8.2.0)
+* proofs: update the Lean proofs for this change (proof-impact bot)
 
----
-updated-dependencies:
-- dependency-name: redis
-  dependency-version: 8.2.0
-  dependency-type: direct:production
-  dependency-group: python-test-deps
-...
+Verified patch of the proof-impact run https://github.com/FalkorDB/FalkorDB/actions/runs/48259786920
+at ebf9fe042153355afed15041a219fc6b885cb117, applied on request of AviAvni.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Proof-Bot-Run: https://github.com/FalkorDB/FalkorDB/actions/runs/48259786920
 
-**File**: `tests/requirements.txt` (modified, +1/-1)
+---------
+
+Co-authored-by: falkordb-proof-bot <[REDACTED_EMAIL]>
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +0/-2)
 ```diff
-@@ -10,7 +10,7 @@ falkordb>=1.8.2
- # build/Dockerfile still installs `redis<8.1` because editing it rebuilds the
- # whole multi-arch toolchain image; drop that pin the next time the toolchain
- # is rebuilt for another reason.
--redis<8.2
-+redis<8.3
- falkordb-bulk-loader
- hypothesis
- pytest
+@@ -415,7 +415,6 @@ dependencies = [
+  "arcstr",
+  "crossfire",
+  "graph",
+- "lazy_static",
+  "libc",
+  "orx-tree",
+  "parking_lot",
+@@ -613,7 +612,6 @@ dependencies = [
+  "lru",
+  "native-deps",
+  "num_enum",
+- "once_cell",
+  "orx-tree",
+  "parking_lot",
+  "phf",
+```
+
+**File**: `Cargo.toml` (modified, +0/-1)
+```diff
+@@ -46,7 +46,6 @@ thiserror = "2"
+ arcstr = "1.2.0"
+ crossfire = "3.1.19"
+ graph = { path = "graph", version = "0.1.0" }
+-lazy_static = "1.5.0"
+ libc = "0.2"
+ parking_lot = { version = "0.13.0", features = ["arc_lock"] }
+ valkey-module = { version = "0.2.0", features = ["use-redismodule-api"] }
+```
+
+**File**: `graph/Cargo.toml` (modified, +0/-1)
+```diff
+@@ -35,7 +35,6 @@ itertools = "0.15.0"
+ json-escape = "0.3.1"
+ lru = "0.19.0"
+ num_enum = "0.7.6"
+-once_cell = "1.21.4"
+ parking_lot = "0.13.0"
+ phf = { version = "0.14", features = ["macros"] }
+ orx-tree = "2.2.0"
+```
+
+**File**: `graph/src/env_snapshot.rs` (modified, +4/-4)
+```diff
+@@ -73,8 +73,8 @@ mod tests {
+ 
+     #[test]
+     fn copies_entries_in_order() {
+-        let a = CString::new("A=1").unwrap();
+-        let b = CString::new("KMP_BLOCKTIME=0").unwrap();
++        let a = c"A=1";
++        let b = c"KMP_BLOCKTIME=0";
+         let src = [
+             a.as_ptr().cast_mut(),
+             b.as_ptr().cast_mut(),
+@@ -89,8 +89,8 @@ mod tests {
+     /// `setenv` realloc, would) must not change what the copy reads.
+     #[test]
+     fn survives_source_being_freed_and_overwritten() {
+-        let a = CString::new("PUTENV_OWNED=yes").unwrap().into_raw();
+-        let b = CString::new("B=2").unwrap();
++        let a = c"PUTENV_OWNED=yes".to_owned().into_raw();
++        let b = c"B=2";
+         let mut src = vec![a, b.as_ptr().cast_mut(), std::ptr::null_mut()];
+         let copy = unsafe { leak_deep_copy(src.as_ptr()) };
+         assert_ne!(unsafe { *copy }, a, "strings must be copied, not borrowed");
+```
+
+**File**: `graph/src/index/mod.rs` (modified, +1/-2)
+```diff
+@@ -1076,10 +1076,9 @@ impl Index {
+ 
+             // Create the special NONE_INDEXABLE_FIELDS tag field used for
+             // attribute-existence queries and reported in db.indexes() info.
+-            let none_field = CString::new("NONE_INDEXABLE_FIELDS").unwrap();
+             let field_id = RediSearch_CreateField(
+                 self.rs_ptr(),
+-                none_field.as_ptr(),
++                c"NONE_INDEXABLE_FIELDS".as_ptr(),
+                 RSFLDTYPE_TAG,
+                 RSFLDOPT_NONE,
+             );
+```
+
+**File**: `graph/src/runtime/functions/temporal.rs` (modified, +13/-16)
+```diff
+@@ -47,6 +47,8 @@ use crate::runtime::{ordermap::OrderMap, runtime::Runtime, value::Value};
+ use arcstr::ArcStr;
+ use chrono::{Datelike, NaiveDate, NaiveDateTime, NaiveTime, Utc};
+ 
++const UNIX_EPOCH_DATE: NaiveDate = NaiveDate::from_ymd_opt(1970, 1, 1).unwrap();
++
+ fn get_int_field(
+     map: &OrderMap<ArcStr, Value>,
+     field: &str,
+@@ -378,7 +380,7 @@ fn parse_datetime_string(s: &str) -> Result<NaiveDateTime, String> {
+     let time = if let Some(tp) = time_part {
+         parse_time_string(tp)?
+     } else {
+-        NaiveTime::from_hms_opt(0, 0, 0).unwrap()
++        NaiveTime::MIN
+     };
+ 
+     Ok(NaiveDateTime::new(date, time))
+@@ -568,12 +570,12 @@ pub fn date_pure(args: &[Value]) -> Result<Value, String> {
+     match args.first() {
+         Some(Value::Map(map)) => {
+             let d = date_from_map(map)?;
+-            let ts = d.and_hms_opt(0, 0, 0).unwrap().and_utc().timestamp();
++            let ts = d.and_time(NaiveTime::MIN).and_utc().timestamp();
+             Ok(Value::Date(ts))
+         }
+         Some(Value::String(s)) => {
+             let d = parse_date_string(s)?;
+-            let ts = d.and_hms_opt(0, 0, 0).unwrap().and_utc().timestamp();
++            let ts = d.and_time(NaiveTime::MIN).and_utc().timestamp();
+             Ok(Value::Date(ts))
+         }
+         Some(Value::Null) => Ok(Value::Null),
+@@ -585,14 +587,12 @@ pub fn localtime_pure(args: &[Value]) -> Result<Value, String> {
+     match args.first() {
+         Some(Value::Map(map)) => {
+             let t = time_from_map(map)?;
+-            let epoch = NaiveDate::from_ymd_opt(1970, 1, 1).unwrap();
+-            let dt = NaiveDateTime::new(epoch, t);
++            let dt = NaiveDateTime::new(UNIX_EPOCH_DATE, t);
+             Ok(Value::Time(dt.and_utc().timestamp()))
+         }
+         Some(Value::String(s)) => {
+             let t = parse_time_string(s)?;
+-            let epoch = NaiveDate::from_ymd_opt(1970, 1, 1).unwrap();
+-            let dt = NaiveDateTime::new(epoch, t);
++            let dt = NaiveDateTime::new(UNIX_EPOCH_DATE, t);
+             Ok(Value::Time(dt.and_utc().timestamp()))
+         }
+         Some(Value::Null) => Ok(Value::Null),
+@@ -721,7 +721,7 @@ pub fn date_struct_pure(args: &[Value]) -> Result<Value, String> {
+         slot_to_int(&args[5]),
+         slot_to_int(&args[6]),
+     )?;
+-    let ts = d.and_hms_opt(0, 0, 0).unwrap().and_utc().timestamp();
++    let ts = d.and_time(NaiveTime::MIN).and_utc().timestamp();
+     Ok(Value::Date(ts))
+ }
+ 
+@@ -732,8 +732,7 @@ pub fn localtime_struct_pure(args: &[Value]) -> Result<Value, String> {
+         slot_to_int(&args[1]),
+         slot_to_int(&args[2]),
+     )?;
+-    let epoch = NaiveDate::from_ymd_opt(1970, 1, 1).unwrap();
+-    let dt = NaiveDateTime::new(epoch, t);
++    let dt = NaiveDateTime::new(UNIX_EPOCH_DATE, t);
+     Ok(Value::Time(dt.and_utc().timestamp()))
+ }
+ 
+@@ -783,7 +782,7 @@ pub fn register(funcs: &mut Functions) {
+             if args.is_empty() {
+                 // Zero args: return current date
+                 let now = Utc::now().date_naive();
+-                let ts = now.and_hms_opt(0, 0, 0).unwrap().and_utc().timestamp();
++                let ts = now.and_time(NaiveTime::MIN).and_utc().timestamp();
+                 Ok(Value::Date(ts))
+             } else {
+                 date_pure(args)
+@@ -804,8 +803,7 @@ pub fn register(funcs: &mut Functions) {
+             if args.is_empty() {
+                 // Zero args: return current local time
+                 let now = Utc::now().time();
+-                let epoch = NaiveDate::from_ymd_opt(1970, 1, 1).unwrap();
+-                let dt = NaiveDateTime::new(epoch, now);
++                let dt = NaiveDateTime::new(UNIX_EPOCH_DATE, now);
+                 let ts = dt.and_utc().timestamp();
+                 Ok(Value::Time(ts))
+             } else {
+@@ -851,7 +849,7 @@ pub fn register(funcs: &mut Functions) {
+         non_deterministic,
+         fn date_transaction_fn(rt, _args) {
+             let now = rt.transaction_timestamp.date_naive();
+-            let ts = now.and_hms_opt(0, 0, 0).unwrap().and_utc().timestamp();
++            let ts = now.and_time(NaiveTime::MIN).and_utc().timestamp();
+             Ok(Value::Date(ts))
+         }
+     );
+@@ -863,8 +861,7 @@ pub fn register(funcs: &mut Functions) {
+         non_deterministic,
+         fn localtime_transaction_fn(rt, _args) {
+             let now = rt.transaction_timestamp.time();
+-            let epoch = NaiveDate::from_ymd_opt(1970, 1, 1).unwrap();
+-            let dt = NaiveDateTime::new(epoch, now);
++            let dt = NaiveDateTime::new(UNIX_EPOCH_DATE, now);
+             let ts = dt.and_utc().timestamp();
+             Ok(Value::Time(ts))
+         }
+```
+
+**File**: `graph/src/runtime/ops/set.rs` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@
+ 
+ use arcstr::ArcStr;
+ 
+-use once_cell::unsync::OnceCell;
++use std::cell::OnceCell;
+ 
+ use crate::graph::graph::{LabelId, NodeId, RelationshipId};
+ use crate::parser::ast::{ExprIR, SetItem, Variable};
+```
+
+**File**: `graph/src/runtime/ops/value_hash_join.rs` (modified, +2/-2)
+```diff
+@@ -33,9 +33,9 @@
+ 
+ use std::cmp::Ordering;
+ use std::collections::HashMap;
++use std::sync::LazyLock;
+ 
+ use ahash::RandomState;
+-use once_cell::sync::Lazy;
+ use rustc_hash::FxHashMap;
+ use smallvec::{SmallVec, smallvec};
+ 
+@@ -110,7 +110,7 @@ impl JoinHashTable {
+ /// O(n²) chain scans. `aHash` stays close to `FxHash` speed (it uses AES
+ /// intrinsics where available) while resisting that attack. The same seed is
+ /// shared by the build and probe sides, so equal keys still hash identically.
+-static JOIN_HASH_SEED: Lazy<RandomState> = Lazy::new(RandomState::new);
++static JOIN_HASH_SEED: LazyLock<RandomState> = LazyLock::new(RandomState::new);
+ 
+ /// Hash a join key with the shared, seeded hasher (see [`JOIN_HASH_SEED`]).
+ /// Buckets re-check exact `Value` equality, so the hash only needs to spread
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4205** (2026-12-10): 4.24.0  release (@DvirDukhan)
+- **PR #4202** (2026-12-09): chore: remove redundant clippy allows, hoist unnecessary_wraps into cypher_fn!, and drop dead serializer code (@AviAvni)
+- **PR #4201** (2026-12-09): chore: replace lazy_static, once_cell, and CString literals with std/Rust 2024 primitives (@AviAvni)
+- **PR #4196** (2026-12-10): fix(restore): a replica logs GRAPH.RESTORE, so a GRAPH.COPY survives its restart (@swilly22)
+- **PR #4194** (2026-12-08): fix(index): Edge By Index Scan matches undirected patterns in both orientations (#2100) (@swilly22)
 - **PR #4192** (closed): perf(eval): reduce streams its source and runs out of line; columnar-vs-scalar differential test (@AviAvni)
-- **PR #4176** (2026-12-06): chore(deps): bump geo from 0.33.1 to 0.34.0 in the cargo-deps group (@dependabot[bot])
-- **PR #4170** (2026-12-05): test(vecsim): wait for the vector index before querying it (fixes flaky ubuntu-arm64 flow job) (@swilly22)
-- **PR #4169** (2026-12-06): fix(ast): resolve a named path referenced only in ORDER BY or WITH ... WHERE (@swilly22)
-- **PR #4163** (2026-12-06): fix(cow_btree): an emptied string page merges into its neighbour; string-tree proofs PROVEN (@AviAvni)
-- **PR #4158** (2026-12-06): proofs: re-target to main add693e1a; prove the merged PRs' functions; refresh FINDINGS.md (@AviAvni)
 
 ---
 
@@ -1757,43 +1822,3 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. cow_btree): an emptied string page merges into its neighbour; 17 string-tree row
-
-**RULE**:
-When implementing operations in `graph/src/index/falkordb/data_structures/cow_btree/str_leaf.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `426c2b0e`: cow_btree): an emptied string page merges into its neighbour; 17 string-tree rows PROVEN. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `graph/src/index/falkordb/data_structures/cow_btree/str_leaf.rs`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-        // An emptied page joins its neighbour as it is. Removals can leave the neighbour over budget
-        // with no fitting split (dropping strings moves the restart points, so a string once stored
-        // as a short suffix is stored whole), and keeping the pair would leave an empty non-root leaf
-        // or call `min` on the empty page.
-        if right.count() == 0 {
-            return Combined::One(self.clone());
-        }
-        if self.count() == 0 {
-            return Combined::One(right.clone());
-        }
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `426c2b0e` are properly handled with clean fallback behavior.

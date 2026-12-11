@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T04:05:24.724Z",
-  "total_cycles_completed": 16931,
-  "total_learnings_persisted": 16931,
+  "last_updated": "2026-12-11T04:16:10.686Z",
+  "total_cycles_completed": 16933,
+  "total_learnings_persisted": 16933,
   "total_rules_promoted": 14500,
   "history": [
-    {
-      "timestamp": "2026-12-10T03:44:36.520Z",
-      "repository": "zvec-ai/zvec-grep",
-      "learningId": "learn-github-zvec-ai-zvec-grep",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T03:44:51.116Z",
-      "repository": "ydb-platform/ydb",
-      "learningId": "learn-github-ydb-platform-ydb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T03:55:39.710Z",
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
@@ -1403,6 +1389,20 @@
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T04:16:09.021Z",
+      "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+      "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T04:16:10.686Z",
+      "repository": "FalkorDB/FalkorDB",
+      "learningId": "learn-github-falkordb-falkordb",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

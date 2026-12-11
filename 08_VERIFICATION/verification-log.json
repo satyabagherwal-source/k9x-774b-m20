@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-945M",
-    "timestamp": "2026-12-09T05:40:35.530Z",
-    "repository": "a2ui-project/a2ui",
-    "learningId": "learn-github-a2ui-project-a2ui",
-    "contentHash": "8f5c683ea1d2a2ceb173ea0b89d9051429849f707706aaa4669c963a1ed74364",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-99AL",
-    "timestamp": "2026-12-09T05:40:42.189Z",
-    "repository": "dragonflydb/dragonfly",
-    "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "6d5cfd999e55eddce7a24a04541fa2af95cf8f6509a95cf0178c5332f660dab0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-NN9H",
     "timestamp": "2026-12-09T05:51:53.477Z",
     "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
@@ -7492,6 +7462,36 @@
     "contentHash": "a026a0ff3587877d9d7ac434dd485e8670130cb0552aaf6ff69f0b6be636b611",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-484U",
+    "timestamp": "2026-12-11T04:16:09.006Z",
+    "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+    "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
+    "contentHash": "b1e4ba172904244dc2a8ef0b41a283436ec986e0aae1c308f4a731d0eb04eec7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-49F6",
+    "timestamp": "2026-12-11T04:16:10.674Z",
+    "repository": "FalkorDB/FalkorDB",
+    "learningId": "learn-github-falkordb-falkordb",
+    "contentHash": "f76f529b061d9075f34fabeaacfde61c4f80922ff06eb7af818caf5535ace02b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

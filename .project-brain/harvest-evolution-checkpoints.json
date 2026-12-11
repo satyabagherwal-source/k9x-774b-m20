@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T04:05:33.691Z",
+  "last_updated": "2026-12-11T04:16:23.622Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T12:56:50.826Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-10T11:01:50.752Z",
+      "processed_at": "2026-12-11T04:16:22.142Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -403,9 +403,9 @@
       "staged_for_review": 1
     },
     "falkordb-falkordb-learnings.md": {
-      "processed_at": "2026-12-07T19:14:58.699Z",
+      "processed_at": "2026-12-11T04:16:20.452Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "nativescript-nativescript-learnings.md": {
       "processed_at": "2026-12-10T08:56:21.586Z",
@@ -2518,7 +2518,7 @@
       "staged_for_review": 0
     },
     "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md": {
-      "processed_at": "2026-12-05T23:17:58.091Z",
+      "processed_at": "2026-12-11T04:16:21.458Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4718,7 +4718,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9633,
+  "total_dossiers_evaluated": 9636,
   "total_canonical_promoted": 869,
-  "total_staged_for_review": 7176
+  "total_staged_for_review": 7178
 }

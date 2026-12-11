@@ -1125,8 +1125,8 @@
     "sourceUrl": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
     "sourceVersion": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
     "license": "Open-Source",
-    "contentHash": "42ecc1fc56e5a75dfabfcd1565d9f95ce0243a43de4ee3db5718e117e7ced139",
-    "lastHarvestedAt": "2026-12-05T23:17:39.212Z",
+    "contentHash": "b1e4ba172904244dc2a8ef0b41a283436ec986e0aae1c308f4a731d0eb04eec7",
+    "lastHarvestedAt": "2026-12-11T04:16:09.014Z",
     "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese"
   },
   "hf-facebookai-xlm-roberta-base": {
@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "2ad2e047",
+    "sourceVersion": "fb66dab9",
     "license": "NOASSERTION",
-    "contentHash": "b33717f664ac8f84c209c67b4f0a181abc617136bbf6f4d1eed11eec0c102ddb",
-    "lastHarvestedAt": "2026-12-07T19:14:43.369Z",
+    "contentHash": "f76f529b061d9075f34fabeaacfde61c4f80922ff06eb7af818caf5535ace02b",
+    "lastHarvestedAt": "2026-12-11T04:16:10.680Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {

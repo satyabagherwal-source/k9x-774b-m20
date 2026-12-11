@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T04:05:28.546Z",
-    "lastVerified": "2026-12-11T04:05:28.546Z",
+    "lastChecked": "2026-12-11T04:16:20.270Z",
+    "lastVerified": "2026-12-11T04:16:20.270Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -243,9 +243,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-11T03:25:47.400Z",
+    "lastChecked": "2026-12-11T04:16:20.260Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-11T03:25:47.400Z"
+    "lastVerified": "2026-12-11T04:16:20.260Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -578,12 +578,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "open-policy-agent-gatekeeper": {
-    "name": "open-policy-agent/gatekeeper",
+    "name": "gatekeeper",
     "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T19:10:44.804Z",
-    "lastVerified": "2026-12-09T19:10:44.804Z",
+    "lastChecked": "2026-12-11T04:16:12.928Z",
+    "lastVerified": "2026-12-11T04:16:12.928Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-policy-agent-gatekeeper",
@@ -592,7 +592,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "134f98ca"
   },
   "nolabs-ai-nono": {
     "name": "nolabs-ai/nono",
@@ -1548,9 +1549,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-10T10:24:15.420Z",
+    "lastChecked": "2026-12-11T04:16:15.370Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-10T10:24:15.420Z"
+    "lastVerified": "2026-12-11T04:16:15.370Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -1819,22 +1820,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "falkordb-falkordb": {
-    "name": "FalkorDB",
+    "name": "FalkorDB/FalkorDB",
     "officialUrl": "https://github.com/FalkorDB/FalkorDB",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T07:56:26.043Z",
-    "lastVerified": "2026-12-09T07:56:26.043Z",
+    "lastChecked": "2026-12-11T04:16:09.862Z",
+    "lastVerified": "2026-12-11T04:16:09.862Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-falkordb-falkordb",
-    "contentHash": "b33717f664ac8f84c209c67b4f0a181abc617136bbf6f4d1eed11eec0c102ddb",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "contentHash": "f76f529b061d9075f34fabeaacfde61c4f80922ff06eb7af818caf5535ace02b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "2ad2e047"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-supersoniclabs-julia-1": {
     "name": "SupersonicLabs/Julia-1",
@@ -2831,8 +2831,8 @@
     "officialUrl": "https://github.com/giancarloerra/SocratiCode",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-09T17:08:00.567Z",
-    "lastVerified": "2026-12-09T17:08:00.567Z",
+    "lastChecked": "2026-12-11T04:16:17.794Z",
+    "lastVerified": "2026-12-11T04:16:17.794Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-giancarloerra-socraticode",
@@ -6208,12 +6208,12 @@
     "officialUrl": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T23:17:38.371Z",
-    "lastVerified": "2026-12-05T23:17:38.371Z",
+    "lastChecked": "2026-12-11T04:16:08.096Z",
+    "lastVerified": "2026-12-11T04:16:08.096Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-    "contentHash": "42ecc1fc56e5a75dfabfcd1565d9f95ce0243a43de4ee3db5718e117e7ced139",
+    "contentHash": "b1e4ba172904244dc2a8ef0b41a283436ec986e0aae1c308f4a731d0eb04eec7",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -9527,9 +9527,9 @@
   "twostraws-controlroom": {
     "name": "ControlRoom",
     "officialUrl": "https://github.com/twostraws/ControlRoom",
-    "lastChecked": "2026-12-07T18:35:35.785Z",
+    "lastChecked": "2026-12-11T04:16:10.381Z",
     "revisionIdentifier": "9f063621",
-    "lastVerified": "2026-12-07T18:35:35.785Z"
+    "lastVerified": "2026-12-11T04:16:10.381Z"
   },
   "hf-caveman-so-caveling-2-mini": {
     "name": "caveman-so/caveling-2-mini",
