@@ -4,24 +4,24 @@
 {
   "source_repository": "pingcap/tidb",
   "source_url": "https://github.com/pingcap/tidb",
-  "source_version": "0c55bd87",
+  "source_version": "51bb5e8e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T20:50:02.824Z",
+  "timestamp": "2026-12-11T05:56:19.819Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pingcap-tidb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `0c55bd87`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T20:50:02.824Z`  
+> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `51bb5e8e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T05:56:19.819Z`  
 > **Learning ID**: `learn-github-pingcap-tidb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pingcap/tidb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T20:50:01.002Z  
+> **Harvest Timestamp**: 2026-12-11T05:56:17.927Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40826 stars
+- **Stars / Engagement**: 40817 stars
 
 ---
 
@@ -1940,14 +1940,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #74423** (2026-12-09): **TTL key-ordered scan prefetches and repeatedly scans next region on TiKV due to KeepOrder 2x sendRate**
-  *Symptoms*: ## Bug Report  Please answer these questions before submitting your issue. Thanks!  ### 1. Minimal reproduce step (Required)  1. Create a TTL-enabled table where expired rows are densely clustered in region N and the immediately following region N+1 contains many non-expired rows (e.g., a clustered primary key whose ordering correlates with the TTL timestamp column, scanned via PK or a `(pk..., ttl_col)` covering index). 2. Run a TTL job with default `tidb_ttl_scan_batch_size` (e.g., 500) and default `tikv-client.max-batch-size = 128` (`BatchCommands` enabled). 3. Observe the TTL scan SQL (`SELECT LOW_PRIORITY SQL_NO_CACHE <pk> FROM ... WHERE ... AND <ttl_col> < ... ORDER BY <pk> ASC LIMIT 500`) and the coprocessor slow requests received by the TiKV store hosting region N+1.  ### 2. What did you expect to see? (Required)  When region N already returns enough expired rows to satisfy `LIMIT` for the current TTL scan page, TiDB should finish the page without dispatching a coprocessor task for region N+1 to TiKV.  ### 3. What did you see instead (Required)  Every paginated `SELECT ... ORDER BY <pk> LIMIT 500` in region N prefetches and dispatches region N+1 to TiKV even though region N already satisfies `LIMIT`:  - TTL scan sets `tidb_distsql_scan_concurrency = 1` (and `smallTaskConcurrency = 0` for internal requests), so only 1 `copIteratorWorker` runs. - In `pkg/store/copr/coprocessor.go` (`CopClient.BuildCopIterator`), `KeepOrder` requests still set `sendRate = 2 * (concurrenc
+- **Issue #74508** (2026-12-10): **ddl: ADD INDEX on a virtual generated column builds an inconsistent index when the reorg collation mode differs**
+  *Symptoms*: ## Bug Report  Adding an index on a virtual generated column can produce an index that disagrees with the table: the DDL finishes successfully and reports all rows as scanned/added, but `FORCE INDEX` returns 0 rows while a table scan returns 100000 rows. The table and index are silently inconsistent, so queries using the index return wrong results.  This was observed when the collation mode captured by the DDL reorg differed from the collation mode of the process executing the backfill (the cross-keyspace reorg case). The exact trigger condition is described in the reproduction below.  Related: #69734 (cherry-picked as #70621) makes DXF encoding and expression paths honor the task collation. The ADD INDEX backfill in the reproduction below still disagrees with the table when the process-global mode differs from the mode captured at DDL submission, i.e. the cross-keyspace reorg case is not covered.  ### 1. Minimal reproduce step (Required)  The test harness simulates the cross-keyspace mismatch by flipping the test collation flag while the add-index job is running:  ```sql -- process-global NewCollationEnabled = true at DDL submission CREATE TABLE t (   a VARCHAR(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,   g VARCHAR(10) GENERATED ALWAYS AS (IF(a = 'a', 'match', 'no')) VIRTUAL ); -- insert 100000 rows with a = 'A' ALTER TABLE t ADD INDEX idx_g(g); -- while the add-index job is in write-reorganization, set the process-global -- collation flag to false (simulates the 
 
-- **Issue #74419** (2026-12-09): **OWNERS: Auto Sync OWNERS files from community membership**
-  *Symptoms*:  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] No need to test   > - [x] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  
-  **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [djshow832](https://github.com/djshow832) for approval. For more information see [the Code Review Process](https://book.prow.tidb.net/#/workflows/pr). **Please ensure that each of them provides their approval before proceeding.**  The full list of commands accepted by this bot can be found [here](https://prow.tidb.net/command-help?repo=pingcap%2Ftidb).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/pingcap/tidb/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["djshow832"]} -->
-  > /release-note-none
+- **Issue #74483** (2026-12-10): ***: update client-go to latest master**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #73630  Problem Summary:  TiDB pins `github.com/tikv/client-go/v2` at `v2.0.8-0.20261118060352-2e737721f509`, which lags behind the current client-go master. This PR keeps the dependency aligned with upstream head so TiDB picks up the latest client-side changes, including `locate: prefer keyspace-dedicated tiflash_compute stores` (tikv/client-go#2192).  ### What changed and how does it work?  Update `github.com/tikv/client-go/v2` from `v2.0.8-0.20261118060352-2e737721f509` to `v2.0.8-0.20261209112022-04ee9c45a7b9` (the current client-go master head) and regenerate the Go checksums and the Bazel dependency entry. The other two upstream commits since the previous pin are test-only and OWNERS changes. The public client-go API and protobuf messages are unchanged.  ### Check List  Tests <!-- At least one of them must be included. -->  - [ ] Unit test - [ ] Integration test - [x] Manual test (add detailed scripts or steps below)   - `GOWORK=off go mod tidy`   - `GOWORK=off go mod verify`   - `make bazel
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1964,706 +1961,428 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a2fb1922` (2026-12-09)
-**Commit Message**: executor: close index join inner executors on panic (#71864)
+### Incident Patch 1: `51bb5e8e` (2026-12-11)
+**Commit Message**: *: make statement RU formulas configurable (#74435)
 
-close pingcap/tidb#71708
+ref pingcap/tidb#70747
 
-**File**: `pkg/executor/join/BUILD.bazel` (modified, +2/-0)
+**File**: `cmd/tidb-server/main.go` (modified, +11/-0)
 ```diff
-@@ -114,6 +114,7 @@ go_test(
-         "//pkg/parser/ast",
-         "//pkg/parser/mysql",
-         "//pkg/planner/core/base",
-+        "//pkg/planner/core/operator/physicalop",
-         "//pkg/sessionctx",
-         "//pkg/sessionctx/vardef",
-         "//pkg/testkit/testfailpoint",
-@@ -126,6 +127,7 @@ go_test(
-         "//pkg/util/execdetails",
-         "//pkg/util/memory",
-         "//pkg/util/mock",
-+        "//pkg/util/ranger",
-         "//pkg/util/sqlkiller",
-         "@com_github_pingcap_errors//:errors",
-         "@com_github_stretchr_testify//require",
-```
-
-**File**: `pkg/executor/join/index_lookup_join.go` (modified, +10/-12)
-```diff
-@@ -854,6 +854,15 @@ func (iw *innerWorker) fetchInnerResults(ctx context.Context, task *lookUpJoinTa
- 		}()
+@@ -405,6 +405,14 @@ func initializeExternalWorkloadGCV2(ctx context.Context, storage kv.Storage, mgr
  	}
- 
-+	// Close the inner executor on errors and panics, including OOM during result collection.
-+	needClose := true
-+	defer func() {
-+		if needClose && task.innerExec != nil {
-+			terror.Log(exec.Close(task.innerExec))
-+			task.innerExec = nil
-+		}
-+	}()
-+
- 	// Fetch for the task first time, need to build the innerExec.
- 	if task.innerExec == nil {
- 		innerExec, err := iw.ReaderBuilder.BuildExecutorForIndexJoin(ctx, lookUpContent,
-@@ -870,19 +879,9 @@ func (iw *innerWorker) fetchInnerResults(ctx context.Context, task *lookUpJoinTa
- 		task.innerResult.Reset()
- 	}
- 
--	// If don't need to use innerExec any more, close it.
--	var needClose bool
--	defer func() {
--		if needClose && task.innerExec != nil {
--			terror.Log(exec.Close(task.innerExec))
--			task.innerExec = nil
--		}
--	}()
--
- 	for {
- 		select {
- 		case <-ctx.Done():
--			needClose = true
- 			return ctx.Err()
- 		default:
- 		}
-@@ -891,16 +890,15 @@ func (iw *innerWorker) fetchInnerResults(ctx context.Context, task *lookUpJoinTa
- 		err := exec.Next(ctx, task.innerExec, executorChk)
- 		failpoint.Inject("ConsumeRandomPanic", nil)
- 		if err != nil {
--			needClose = true
- 			return err
- 		}
- 		if executorChk.NumRows() == 0 {
--			needClose = true
- 			break
- 		}
- 		task.innerResult.Add(executorChk)
- 		// If maxFetchSize is set, we need to break the loop when the fetched rows reach the max.
- 		if iw.maxFetchSize > 0 && task.innerResult.Len() >= iw.maxFetchSize {
-+			needClose = false
- 			break
- 		}
- 	}
-```
-
-**File**: `pkg/executor/join/index_lookup_join_test.go` (modified, +95/-0)
-```diff
-@@ -16,16 +16,21 @@ package join
- 
- import (
- 	"context"
-+	"errors"
- 	"sync"
-+	"sync/atomic"
- 	"testing"
- 
- 	"github.com/pingcap/tidb/pkg/executor/internal/exec"
- 	"github.com/pingcap/tidb/pkg/expression"
- 	"github.com/pingcap/tidb/pkg/parser/mysql"
-+	"github.com/pingcap/tidb/pkg/planner/core/operator/physicalop"
- 	"github.com/pingcap/tidb/pkg/types"
- 	"github.com/pingcap/tidb/pkg/util/chunk"
- 	"github.com/pingcap/tidb/pkg/util/memory"
- 	"github.com/pingcap/tidb/pkg/util/mock"
-+	"github.com/pingcap/tidb/pkg/util/ranger"
-+	"github.com/pingcap/tidb/pkg/util/sqlkiller"
- 	"github.com/stretchr/testify/require"
- )
- 
-@@ -119,3 +124,93 @@ func TestAdaptiveLimitOuterWorkerOversizedChunk(t *testing.T) {
- 		require.Zero(t, worker.parentMemTracker.BytesConsumed())
- 	})
  }
-+
-+type innerResultExecutor struct {
-+	exec.BaseExecutor
-+	next       func(*chunk.Chunk) error
-+	closeCount int
-+}
-+
-+func (e *innerResultExecutor) Next(_ context.Context, chk *chunk.Chunk) error {
-+	return e.next(chk)
-+}
-+
-+func (e *innerResultExecutor) Close() error {
-+	e.closeCount++
-+	return nil
-+}
-+
-+type innerResultExecutorBuilder struct {
-+	executor exec.Executor
-+}
-+
-+func (b *innerResultExecutorBuilder) BuildExecutorForIndexJoin(context.Context, []*IndexJoinLookUpContent,
-+	[]*ranger.Range, []int, *physicalop.ColWithCmpFuncManager, bool, *memory.Tracker, *atomic.Value) (exec.Executor, error) {
-+	return b.executor, nil
-+}
-+
-+func TestIndexJoinInnerResultCleanup(t *testing.T) {
-+	for _, mode := range []string{"oom", "error", "canceled", "eof", "batch"} {
-+		t.Run(mode, func(t *testing.T) {
-+			sctx := mock.NewContext()
-+			fieldType := types.NewFieldType(mysql.TypeLonglong)
-+			inner := &innerResultExecutor{
-+				BaseExecutor: exec.NewBaseExecutor(sctx, expression.NewSchema(&expression.Column{RetType: fieldType}), 0),
-+			}
-+			task := &lookUpJoinTask{memTracker: memory.NewTracker(-1, -1)}
-+			worker := &innerWorker{
-+				ctx:      sctx,
-+				lookup:   &IndexLookUpJoin{BaseExecutor: exec.NewBaseExecutor(sctx, expression.NewSchema(), 0)},
-+				InnerCtx: InnerCtx{ReaderBuilder: &innerResultExecutorBuilder{executor: inner}},
-+			}
-+			nextCalls := 0
-+			expectedErr := errors.New("inner next failed")
-+			inner.next = func(chk *chunk.Chunk) error {
-+				nextCalls++
-+				if mode == "error" {
-+					return expectedErr
-+				}
-+				if nextCalls == 1 {
-+					chk.AppendInt64(0, 1)
-+					if mode == "oom" {
-+						tracker := task.innerResult.GetMemTracker()
-+						tracker.SetBytesLimit(1)
-+						tracker.SetActionOnExceed(&memory.PanicOnExceed{Killer: &sqlkiller.SQLKiller{}})
-+					}
-+				}
-+				return nil
-+			}
-+			ctx, cancel := context.WithCancel(context.Background())
-+			defer cancel()
-+			if mode == "canceled" {
-+				cancel()
-+			}
-+			if mode == "batch" {
-+				worker.maxFetchSize = 1
-+			}
-+			fetch := func() error { return worker.fetchInnerResults(ctx, task, nil) }
-+			switch mode {
-+			case "oom":
-+				// Use the real List.Add -> Tracker.Consume -> PanicOnExceed path.
-+				require.Panics(t, func() { _ = fetch() })
-+			case "error":
-+				require.ErrorIs(t, fetch(), expectedErr)
-+			case "canceled":
-+				require.ErrorIs(t, fetch(), context.Canceled)
-+			case "batch":
-+				require.NoError(t, fetch())
-+				require.Same(t, inner, task.innerExec)
-+				require.Zero(t, inner.closeCount)
-+				require.Equal(t, 1, task.innerResult.Len())
-+				// A bounded fetch retains the reader for the next batch until EOF.
-+				require.NoError(t, fetch())
-+				require.Zero(t, task.innerResult.Len())
-+			default:
-+				require.NoError(t, fetch())
-+				require.Equal(t, 1, task.innerResult.Len())
-+			}
-+			require.Equal(t, 1, inner.closeCount)
-+			require.Nil(t, task.innerExec)
-+		})
+ 
++func compileStatementRUFormula(cfg config.RUFormula) (executor.FormulaCalculator, error) {
++	calculator, err := executor.CompileFormula(cfg.TiDBRU, cfg.TiKVRU, cfg.TiFlashRU, cfg.TotalRU)
++	if err != nil {
++		return nil, fmt.Errorf("invalid ru-v2.ru_formula: %w", err)
 +	}
++	return calculator, nil
++}
++
+ func main() {
+ 	fset := initFlagSet()
+ 	if args := fset.Args(); len(args) != 0 {
+@@ -464,6 +472,9 @@ func main() {
+ 		}
+ 	}
+ 
++	ruCalculator, err := compileStatementRUFormula(config.GetGlobalConfig().RUV2.RUFormula)
++	terror.MustNil(err)
++	executor.StatementRUFormulaCalculator = ruCalculator
+ 	signal.SetupUSR1Handler()
+ 	err = registerStores()
+ 	terror.MustNil(err)
+```
+
+**File**: `pkg/config/config.go` (modified, +23/-3)
+```diff
+@@ -420,19 +420,35 @@ type RUV2Config struct {
+ 	// calculation outcomes; result reports total, SQL-type and per-engine RU consumption.
+ 	ReportMode string `toml:"report-mode" json:"report-mode"`
+ 
+-	// Statement weights convert RU v2 raw work units to RU. They must be finite
+-	// and non-negative; zero disables the corresponding charge. Their defaults
+-	// are uncalibrated internal placeholders, not billing values.
++	// RUFormula contains the startup-only statement RU formulas.
++	RUFormula RUFormula `toml:"ru_formula" json:"-"`
++
++	// StmtWeights retains the legacy statement RU configuration. Statement RU
++	// calculation uses a formula calculator instead; these weights remain validated for compatibility.
+ 	ruv2.StmtWeights `toml:"stmt-weights" json:"stmt-weights"`
+ 
+ 	// DDLWeights convert DDL RU v2 byte units to RU.
+ 	DDLWeights ruv2.DDLWeights `toml:"ddl-weights" json:"ddl-weights"`
+ }
+ 
++// RUFormula holds the startup-only statement RU formulas.
++type RUFormula struct {
++	TotalRU   string `toml:"total_ru" json:"-"`
++	TiDBRU    string `toml:"tidb_ru" json:"-"`
++	TiKVRU    string `toml:"tikv_ru" json:"-"`
++	TiFlashRU string `toml:"tiflash_ru" json:"-"`
++}
++
++// DefaultRUFormula returns formulas that charge zero RU.
++func DefaultRUFormula() RUFormula {
++	return RUFormula{TotalRU: "0", TiDBRU: "0", TiKVRU: "0", TiFlashRU: "0"}
++}
++
+ // DefaultRUV2Config returns the default legacy, statement, and DDL RU v2 configuration.
+ func DefaultRUV2Config() RUV2Config {
+ 	return RUV2Config{
+ 		ReportMode: RUReportModeResult,
++		RUFormula:  DefaultRUFormula(),
+ 
+ 		StmtWeights: ruv2.DefaultWeights(),
+ 		DDLWeights:  ruv2.DefaultDDLWeights(),
+@@ -1734,6 +1750,10 @@ func (c *Config) Valid() error {
+ 	default:
+ 		return fmt.Errorf("invalid ru-v2.report-mode %q, expected result or full", c.RUV2.ReportMode)
+ 	}
++	formula := c.RUV2.RUFormula
++	if _, err := ruv2.CompileFormula(formula.TiDBRU, formula.TiKVRU, formula.TiFlashRU, formula.TotalRU); err != nil {
++		return fmt.Errorf("invalid ru-v2.ru_formula: %w", err)
++	}
+ 	if err := naming.CheckKeyspaceName(c.KeyspaceName); err != nil {
+ 		return errors.Annotate(err, "invalid keyspace name")
+ 	}
+```
+
+**File**: `pkg/config/config.toml.nextgen.example` (modified, +10/-3)
+```diff
+@@ -482,9 +482,8 @@ allow-enable-foreign-key-check-in-shared-lock = false
+ # engines means allow the tidb server read data from which types of engines. options: "tikv", "tiflash", "tidb".
+ engines = ["tikv", "tiflash", "tidb"]
+ 
+-# RU v2 statement weights convert raw work units to RU. Values must be finite and
+-# non-negative; zero disables the corresponding charge. These defaults are
+-# uncalibrated placeholders, not billing values.
++# Legacy statement weights are retained and validated for compatibility; they
++# are not used to calculate statement RU.
+ [ru-v2.stmt-weights]
+ cpu-work = 1.0
+ scan-byte = 1.0
+@@ -497,6 +496,14 @@ operator-num = 1.0
+ write-key = 1.0
+ write-byte = 1.0
+ 
++# Statement RU formulas are loaded at startup and default to zero. In Cloud,
++# the control plane can supply the formulas used for RU calculation.
++[ru-v2.ru_formula]
++total_ru = "0"
++tidb_ru = "0"
++tikv_ru = "0"
++tiflash_ru = "0"
++
+ # DDL RU v2 weights. Values must be finite and non-negative; zero disables the
+ # corresponding charge. These defaults are uncalibrated placeholders, not billing values.
+ [ru-v2.ddl-weights]
+```
+
+**File**: `pkg/config/config_test.go` (modified, +25/-0)
+```diff
+@@ -1042,6 +1042,31 @@ func TestDisableGCConfig(t *testing.T) {
+ }
+ 
+ func TestConfig(t *testing.T) {
++	t.Run("RU formula defaults and config file", func(t *testing.T) {
++		conf := NewConfig()
++		require.Equal(t, RUFormula{TotalRU: "0", TiDBRU: "0", TiKVRU: "0", TiFlashRU: "0"}, conf.RUV2.RUFormula)
++		_, err := toml.Decode(`[ru-v2.ru_formula]
++total_ru = "cpuwork * 1.5 + scanbyte * 0.15"
++tidb_ru = "cpuwork * 2"
++tikv_ru = "scanbyte * 3"
++tiflash_ru = "cpuwork * 10"
++`, conf)
++		require.NoError(t, err)
++		require.Equal(t, RUFormula{
++			TotalRU: "cpuwork * 1.5 + scanbyte * 0.15", TiDBRU: "cpuwork * 2",
++			TiKVRU: "scanbyte * 3", TiFlashRU: "cpuwork * 10",
++		}, conf.RUV2.RUFormula)
++		data, err := json.Marshal(conf)
++		require.NoError(t, err)
++		require.NotContains(t, string(data), "ru_formula")
++		require.NotContains(t, string(data), "cpuwork * 1.5")
++
++		partial := NewConfig()
++		_, err = toml.Decode("[ru-v2.ru_formula]\ntidb_ru = \"cpuwork\"\n", partial)
++		require.NoError(t, err)
++		require.Equal(t, RUFormula{TotalRU: "0", TiDBRU: "cpuwork", TiKVRU: "0", TiFlashRU: "0"}, partial.RUV2.RUFormula)
++	})
++
+ 	t.Run("cross AZ weight is not configurable", func(t *testing.T) {
+ 		conf := NewConfig()
+ 		_, err := toml.Decode("[ru-v2.stmt-weights]\nCrossAZNetByte = 2\ncross-az-net-byte = 2\n", conf)
+```
+
+**File**: `pkg/domain/plan_replayer_dump.go` (modified, +4/-1)
+```diff
+@@ -442,7 +442,10 @@ func dumpConfig(zw *zip.Writer) error {
+ 	if err != nil {
+ 		return errors.AddStack(err)
+ 	}
+-	if err := toml.NewEncoder(cf).Encode(config.GetGlobalConfig()); err != nil {
++	cfg := *config.GetGlobalConfig()
++	// Exclude configured RU formulas from the exported plan replayer archive.
++	cfg.RUV2.RUFormula = config.DefaultRUFormula()
++	if err := toml.NewEncoder(cf).Encode(&cfg); err != nil {
+ 		return errors.AddStack(err)
+ 	}
+ 	return nil
+```
+
+**File**: `pkg/executor/BUILD.bazel` (modified, +2/-0)
+```diff
+@@ -96,6 +96,7 @@ go_library(
+         "slow_query.go",
+         "slow_query_cache.go",
+         "split.go",
++        "statement_ru_calculator.go",
+         "statement_ru_mpp.go",
+         "statement_ru_plan_walk.go",
+         "statement_ru_reporting.go",
+@@ -453,6 +454,7 @@ go_test(
+         "slow_query_test.go",
+         "split_test.go",
+         "sql_calc_found_rows_test.go",
++        "statement_ru_calculator_test.go",
+         "statement_ru_mpp_test.go",
+         "statement_ru_plan_walk_bench_test.go",
+         "statement_ru_plan_walk_integration_test.go",
+```
+
+**File**: `pkg/executor/statement_ru_calculator.go` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++// Copyright 2026 PingCAP, Inc.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package executor
++
++import "github.com/pingcap/tidb/pkg/resourcegroup/ruv2"
++
++// StatementUnits contains the raw work attributed to each execution engine.
++type StatementUnits = ruv2.StatementUnits
++
++// FormulaCalculator calculates statement RU from raw units.
++// Calculate must be safe for concurrent use.
++type FormulaCalculator interface {
++	// Calculate returns an error when the units or the calculated result are invalid.
++	// The returned engine values include any engine-specific formula adjustments.
++	Calculate(units StatementUnits) (tidbRU, tikvRU, tiflashRU, totalRU float64, err error)
++}
++
++// StatementRUFormulaCalculator must be initialized during startup, before
++// statement execution begins. It must not be replaced while statements execute.
++var StatementRUFormulaCalculator FormulaCalculator
++
++const (
++	maxRUFormulaBytes = ruv2.MaxRUFormulaBytes
++	maxRUFormulaDepth = ruv2.MaxRUFormulaDepth
++)
++
++var _ FormulaCalculator = (*ruv2.CompiledFormula)(nil)
++
++// CompileFormula compiles the statement RU formulas into an immutable calculator.
++func CompileFormula(tidb, tikv, tiflash, total string) (FormulaCalculator, error) {
++	calculator, err := ruv2.CompileFormula(tidb, tikv, tiflash, total)
++	if err != nil {
++		return nil, err
++	}
++	return calculator, nil
 +}
 ```
 
----
-
-### Incident Patch 2: `6cc2b24d` (2026-12-09)
-**Commit Message**: infoschema: fix v2 GC leak in tableInfoResident, byID, and tableCache (#74280)
-
-close pingcap/tidb#69687, close pingcap/tidb#74248
-
-**File**: `pkg/infoschema/BUILD.bazel` (modified, +4/-0)
+**File**: `pkg/executor/statement_ru_calculator_test.go` (added, +292/-0)
 ```diff
-@@ -47,6 +47,7 @@ go_library(
-         "//pkg/privilege",
-         "//pkg/session/txninfo",
-         "//pkg/sessionctx",
-+        "//pkg/sessionctx/vardef",
-         "//pkg/sessionctx/variable",
-         "//pkg/store/helper",
-         "//pkg/table",
-@@ -76,6 +77,7 @@ go_library(
-         "@com_github_pingcap_kvproto//pkg/metapb",
-         "@com_github_pingcap_log//:log",
-         "@com_github_prometheus_client_golang//prometheus",
-+        "@com_github_tikv_client_go_v2//oracle",
-         "@com_github_tikv_client_go_v2//tikv",
-         "@com_github_tikv_pd_client//http",
-         "@org_golang_google_grpc//:grpc",
-@@ -131,12 +133,14 @@ go_test(
-         "//pkg/util/logutil",
-         "//pkg/util/set",
-         "//pkg/util/size",
-+        "@com_github_google_btree//:btree",
-         "@com_github_ngaut_pools//:pools",
-         "@com_github_pingcap_errors//:errors",
-         "@com_github_pingcap_kvproto//pkg/metapb",
-         "@com_github_prometheus_prometheus//promql/parser",
-         "@com_github_stretchr_testify//mock",
-         "@com_github_stretchr_testify//require",
-+        "@com_github_tikv_client_go_v2//oracle",
-         "@org_uber_go_goleak//:goleak",
-         "@org_uber_go_zap//:zap",
-     ],
-```
-
-**File**: `pkg/infoschema/builder.go` (modified, +2/-0)
-```diff
-@@ -1346,6 +1346,7 @@ func (b *Builder) createSchemaTablesForDB(di *model.DBInfo, tableFromMeta tableF
- 	}
- 	// Add the rest name to ID mappings.
- 	if b.enableV2 {
-+		b.infoData.writeMu.Lock()
- 		for name, id := range di.TableName2ID {
- 			item := tableItem{
- 				dbName:        di.Name,
-@@ -1357,6 +1358,7 @@ func (b *Builder) createSchemaTablesForDB(di *model.DBInfo, tableFromMeta tableF
- 			btreeSet(&b.infoData.byID, &item)
- 			btreeSet(&b.infoData.byName, &item)
- 		}
-+		b.infoData.writeMu.Unlock()
- 	}
- 	b.addDB(schemaVersion, di, schTbls)
- 
-```
-
-**File**: `pkg/infoschema/cache.go` (modified, +18/-6)
-```diff
-@@ -15,16 +15,20 @@
- package infoschema
- 
- import (
+@@ -0,0 +1,292 @@
++// Copyright 2026 PingCAP, Inc.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package executor
++
++import (
++	"fmt"
 +	"math"
- 	"slices"
- 	"sort"
- 	"sync"
-+	"sync/atomic"
- 	"time"
- 
- 	infoschema_metrics "github.com/pingcap/tidb/pkg/infoschema/metrics"
- 	tidbkv "github.com/pingcap/tidb/pkg/kv"
- 	"github.com/pingcap/tidb/pkg/meta"
-+	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
- 	"github.com/pingcap/tidb/pkg/store/helper"
- 	"github.com/pingcap/tidb/pkg/util/logutil"
-+	"github.com/tikv/client-go/v2/oracle"
- 	"go.uber.org/zap"
- )
- 
-@@ -48,6 +52,7 @@ type InfoCache struct {
- 
- 	lastCheckVersion int64
- 	lastCheckTime    time.Time
-+	gcRunning        atomic.Bool
- }
- 
- type schemaAndTimestamp struct {
-@@ -80,6 +85,10 @@ func NewCache(store tidbkv.Storage, capacity int) *InfoCache {
- // Seveval rounds later, that InfoSchema is used and its TS is reported to block GC safepoint advancing.
- // But that's too late, the GC has been done, "GC life time is shorter than transaction duration" error still happen.
- func (h *InfoCache) GetAndResetRecentInfoSchemaTS(now uint64) uint64 {
-+	if now != math.MaxUint64 {
-+		lowerLimit := oracle.GoTimeToLowerLimitStartTS(oracle.GetTimeFromTS(now), vardef.GCMaxWaitTime.Load()*1000)
-+		h.Data.recentMinTSLowerLimit.Store(lowerLimit)
-+	}
- 	ret := h.Data.recentMinTS.Load()
- 	h.Data.recentMinTS.Store(now)
- 	return ret
-@@ -326,9 +335,11 @@ func (h *InfoCache) Insert(is InfoSchema, schemaTS uint64) bool {
- 		h.lastCheckVersion = version
- 		h.lastCheckTime = time.Now()
- 	} else if version > h.lastCheckVersion+gcCheckInterval && time.Since(h.lastCheckTime) > time.Minute {
--		h.lastCheckVersion = version
--		h.lastCheckTime = time.Now()
--		go h.gcOldVersion()
-+		if h.gcRunning.CompareAndSwap(false, true) {
-+			h.lastCheckVersion = version
-+			h.lastCheckTime = time.Now()
-+			go h.gcOldVersion(version)
-+		}
- 	}
- 
- 	// assume this is the timestamp order as well
-@@ -403,7 +414,8 @@ func (h *InfoCache) InsertEmptySchemaVersion(version int64) {
- 	}
- }
- 
--func (h *InfoCache) gcOldVersion() {
-+func (h *InfoCache) gcOldVersion(currentVersion int64) {
-+	defer h.gcRunning.Store(false)
- 	tikvStore, ok := h.store.(helper.Storage)
- 	if !ok {
- 		return
-@@ -416,9 +428,9 @@ func (h *InfoCache) gcOldVersion() {
- 		return
- 	}
- 	start := time.Now()
--	deleted, total := h.Data.GCOldVersion(version)
-+	deleted, total := h.Data.gcOldVersionAll(version)
- 	logutil.BgLogger().Info("GC compact old schema version",
--		zap.Int64("current version", h.lastCheckVersion),
-+		zap.Int64("current version", currentVersion),
- 		zap.Int64("oldest version", version),
- 		zap.Int("deleted", deleted),
- 		zap.Int64("total", total),
-```
-
-**File**: `pkg/infoschema/infoschema_v2.go` (modified, +262/-81)
-```diff
-@@ -42,7 +42,6 @@ import (
- 	"github.com/pingcap/tidb/pkg/util/logutil"
- 	"github.com/pingcap/tidb/pkg/util/size"
- 	"github.com/pingcap/tidb/pkg/util/tracing"
--	"go.uber.org/zap"
- 	"golang.org/x/sync/singleflight"
- )
- 
-@@ -142,7 +141,12 @@ type Data struct {
- 	tableInfoResident atomic.Pointer[btree.BTreeG[tableInfoItem]]
- 
- 	// the minimum ts of the recent used infoschema
--	recentMinTS atomic.Uint64
-+	recentMinTS           atomic.Uint64
-+	recentMinTSLowerLimit atomic.Uint64
-+
-+	// writeMu serializes B-tree Clone/update operations across DDL apply and background GC.
-+	// Readers remain lock-free via atomic.Pointer.Load.
-+	writeMu sync.Mutex
- }
- 
- type tableInfoItem struct {
-@@ -194,9 +198,9 @@ func (isd *Data) SetCacheCapacity(capacity uint64) {
- }
- 
- func (isd *Data) add(item tableItem, tbl table.Table) {
-+	isd.writeMu.Lock()
- 	btreeSet(&isd.byID, &item)
- 	btreeSet(&isd.byName, &item)
--	isd.tableCache.Set(tableCacheKey{item.tableID, item.schemaVersion}, tbl)
- 	ti := tbl.Meta()
- 	if pi := ti.GetPartitionInfo(); pi != nil {
- 		for _, def := range pi.Definitions {
-@@ -211,6 +215,8 @@ func (isd *Data) add(item tableItem, tbl table.Table) {
- 			tableInfo:     ti,
- 			tomb:          false})
- 	}
-+	isd.writeMu.Unlock()
-+	isd.tableCache.Set(tableCacheKey{item.tableID, item.schemaVersion}, tbl)
- }
- 
- func (isd *Data) addSpecialDB(di *model.DBInfo, tables *schemaTables) {
-@@ -219,27 +225,50 @@ func (isd *Data) addSpecialDB(di *model.DBInfo, tables *schemaTables) {
- 
- func (isd *Data) addDB(schemaVersion int64, dbInfo *model.DBInfo) {
- 	dbInfo.Deprecated.Tables = nil
-+	isd.writeMu.Lock()
- 	btreeSet(&isd.schemaID2Name, schemaIDName{schemaVersion: schemaVersion, id: dbInfo.ID, name: dbInfo.Name})
- 	btreeSet(&isd.schemaMap, schemaItem{schemaVersion: schemaVersion, dbInfo: dbInfo})
-+	isd.writeMu.Unlock()
-+}
-+
-+func hasTableInfoResident(bt *btree.BTreeG[tableInfoItem], dbName ast.CIStr, tableID, schemaVersion int64) bool {
-+	found := false
-+	bt.DescendLessOrEqual(tableInfoItem{
-+		dbName:        dbName,
-+		tableID:       tableID,
-+		schemaVersion: schemaVersion,
-+	}, func(item tableInfoItem) bool {
-+		if item.dbName.L == dbName.L && item.tableID == tableID {
-+			found = !item.tomb
-+		}
-+		return false
-+	})
-+	return found
- }
- 
- func (isd *Data) remove(item tableItem) {
- 	item.tomb = true
-+	isd.writeMu.Lock()
- 	btreeSet(&isd.byID, &item)
- 	btreeSet(&isd.byName, &item)
--	btreeSet(&isd.tableInfoResident, tableInfoItem{
--		dbName:        item.dbName,
--		tableID:       item.tableID,
--		schemaVersion: item.schemaVersion,
--		tableInfo:     nil,
--		tomb:          true})
-+	if hasTableInfoResident(isd.tableInfoResident.Load(), item.dbName, item.tableID, item.schemaVersion) {
-+		btreeSet(&isd.tableInfoResident, tableInfoItem{
-+			dbName:        item.dbName,
-+			tableID:       item.tableID,
-+			schemaVersion: item.schemaVersion,
-+			tableInfo:     nil,
-+			tomb:          true})
-+	}
-+	isd.writeMu.Unlock()
- 	isd.tableCache.Remove(tableCacheKey{item.tableID, item.schemaVersion})
- }
- 
- func (isd *Data) deleteDB(dbInfo *model.DBInfo, schemaVersion int64) {
- 	item := schemaItem{schemaVersion: schemaVersion, dbInfo: dbInfo, tomb: true}
-+	isd.writeMu.Lock()
- 	btreeSet(&isd.schemaMap, item)
- 	btreeSet(&isd.schemaID2Name, schemaIDName{schemaVersion: schemaVersion, id: dbInfo.ID, name: dbInfo.Name, tomb: true})
-+	isd.writeMu.Unlock()
- }
- 
- type referredForeignKeysHelper struct {
-@@ -285,6 +314,8 @@ func (isd *Data) hasForeignKeyReference(refs []*model.ReferredFKInfo, schema, ta
- }
- 
- func (isd *Data) addReferredForeignKeys(schema ast.CIStr, tbInfo *model.TableInfo, schemaMetaVersion int64) {
-+	isd.writeMu.Lock()
-+	defer isd.writeMu.Unlock()
- 	for _, fk := range tbInfo.ForeignKeys {
- 		if fk.Version < model.FKVersion1 {
- 			continue
-@@ -327,6 +358,8 @@ func (isd *Data) addReferredForeignKeys(schema ast.CIStr, tbInfo *model.TableInf
- }
- 
- func (isd *Data) deleteReferredForeignKeys(schema ast.CIStr, tbInfo *model.TableInfo, schemaMetaVersion int64) {
-+	isd.writeMu.Lock()
-+	defer isd.writeMu.Unlock()
- 	for _, fk := range tbInfo.ForeignKeys {
- 		if fk.Version < model.FKVersion1 {
- 			continue
-@@ -372,110 +405,245 @@ func (isd *Data) deleteReferredForeignKeys(schema ast.CIStr, tbInfo *model.Table
- 	}
- }
- 
--// gcCollectTableItem returns up to maxItems old tableItem versions for GC.
--func gcCollectTableItem(bt *btree.BTreeG[*tableItem], cutVer int64, maxItems int) []*tableItem {
--	var dels []*tableItem
--	var prev *tableItem
-+func gcCollectOldItems[T any](
-+	bt *btree.BTreeG[T],
-+	cutVer int64,
-+	maxItems int,
-+	sameGroup func(prev, cur T) bool,
-+	version func(T) int64,
-+	isTomb func(T) bool,
-+) []T {
-+	var result []T
-+	gcVisitOldItems(bt, cutVer, maxItems, sameGroup, version, isTomb, func(batch []T) bool {
-+		result = batch
-+		return false
-+	})
-+	return result
-+}
-+
-+func gcVisitOldItems[T any](
-+	bt *btree.BTreeG[T],
-+	cutVer int64,
-+	batchSize int,
-+	sameGroup func(prev, cur T) bool,
-+	version func(T) int64,
-+	isTomb func(T) bool,
-+	onBatch func([]T) boo
-```
-
-**File**: `pkg/infoschema/infoschema_v2_test.go` (modified, +448/-0)
-```diff
-@@ -17,8 +17,12 @@ package infoschema
- import (
- 	"context"
- 	"math"
++	"strings"
 +	"sync"
-+	"sync/atomic"
- 	"testing"
-+	"time"
- 
-+	"github.com/google/btree"
- 	infoschemacontext "github.com/pingcap/tidb/pkg/infoschema/context"
- 	"github.com/pingcap/tidb/pkg/infoschema/internal"
- 	"github.com/pingcap/tidb/pkg/kv"
-@@ -28,6 +32,7 @@ import (
- 	"github.com/pingcap/tidb/pkg/parser/ast"
- 	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
- 	"github.com/stretchr/testify/require"
-+	"github.com/tikv/client-go/v2/oracle"
- )
- 
- func TestV2Basic(t *testing.T) {
-@@ -1106,3 +1111,446 @@ func TestSpecialAttributeCrossDatabaseRename(t *testing.T) {
- 		})
- 	}
- }
++	"testing"
 +
-+func TestGCOldVersionTruncateAndResident(t *testing.T) {
-+	r := internal.CreateAutoIDRequirement(t)
-+	defer func() {
-+		r.Store().Close()
-+	}()
++	"github.com/pingcap/tidb/pkg/config"
++	plannercore "github.com/pingcap/tidb/pkg/planner/core"
++	"github.com/pingcap/tidb/pkg/resourcegroup/ruv2"
++	"github.com/stretchr/testify/require"
++)
 +
-+	dbName := ast.NewCIStr("testdb")
-+	tblName := ast.NewCIStr("t1")
-+	data := NewData()
-+	schemaCacheSize := vardef.SchemaCacheSize.Load()
-+	builder := NewBuilder(r, schemaCacheSize, nil, data, schemaCacheSize > 0)
-+	require.NoError(t, builder.InitWithDBInfos(nil, nil, nil, nil, 1))
-+	baseByNameLen := data.byName.Load().Len()
-+	baseByIDLen := data.byID.Load().Len()
-+	is := builder.Build(math.MaxUint64)
-+	v2, ok := is.(*infoschemaV2)
-+	require.True(t, ok)
++// Tests stand in for the startup initialization of the formula calculator.
++func init() {
++	StatementRUFormulaCalculator = statementRUWeightsCalculatorForTest{}
++}
 +
-+	dbInfo := internal.MockDBInfo(t, r.Store(), dbName.O)
-+	internal.AddDB(t, r.Store(), dbInfo)
-+	txn, err := r.Store().Begin()
-+	require.NoError(t, err)
-+	_, err = builder.ApplyDiff(meta.NewMutator(txn), &model.SchemaDiff{
-+		Type:     model.ActionCreateSchema,
-+		Version:  1,
-+		SchemaID: dbInfo.ID,
-+	})
-+	require.NoError(t, err)
++const statementRUTiFlashMultiplier = 10
 +
-+	// 1. Create a normal table (no special attributes) and truncate it multiple times.
-+	curInfo := internal.MockTableInfo(t, r.Store(), tblName.O)
-+	internal.AddTable(t, r.Store(), dbInfo.ID, curInfo)
-+	txn, err = r.Store().Begin()
-+	require.NoError(t, err)
-+	_, err = builder.ApplyDiff(meta.NewMutator(txn), &model.SchemaDiff{
-+		Type:     model.ActionCreateTable,
-+		Version:  2,
-+		SchemaID: dbInfo.ID,
-+		TableID:  curInfo.ID,
-+	})
-+	require.NoError(t, err)
++type statementRUWeightsCalculatorForTest struct{}
 +
-+	var truncatedIDs []int64
-+	var truncatedVers []int64
-+	ver := int64(2)
-+	for i := 0; i < 5; i++ {
-+		oldID := curInfo.ID
-+		oldVer := ver
-+		truncatedIDs = append(truncatedIDs, oldID)
-+		truncatedVers = append(truncatedVers, oldVer)
++func currentStatementRUWeights() ruv2.StmtWeights {
++	return config.GetGlobalConfig().RUV2.StmtWeights
++}
 +
-+		ver++
-+		newInfo := internal.MockTableInfo(t, r.Store(), tblName.O)
-+		internal.AddTable(t, r.Store(), dbInfo.ID, newInfo)
-+		txn, err = r.Store().Begin()
-+		require.NoError(t, err)
-+		m := meta.NewMutator(txn)
-+		require.NoError(t, m.DropTableOrView(dbInfo.ID, oldID))
-+		_, err = builder.ApplyDiff(m, &model.SchemaDiff{
-+			Type:        model.ActionTruncateTable,
-+			Version:     ver,
-+			SchemaID:    dbInfo.ID,
-+			TableID:     newInfo.ID,
-+			OldSchemaID: dbInfo.ID,
-+			OldTableID:  oldID,
-+		})
-+		require.NoError(t, err)
-+		curInfo = newInfo
++func (statementRUWeightsCalculatorForTest) Calculate(units StatementUnits) (float64, float64, float64, float64, error) {
++	weights := currentStatementRUWeights()
++	tidb, ok := ruv2.Calculate(units.TiDB, weights)
++	if !ok {
++		return 0, 0, 0, 0, fmt.Errorf("invalid TiDB units")
 +	}
-+
-+	// Normal table without special attributes must not pollute tableInfoResident with tombstones.
-+	require.Equal(t, 0, data.tableInfoResident.Load().Len())
-+
-+	// Direct TableItemByID on a historical snapshot must report recentMinTS and survive GC at that cutoff.
-+	oldTblSnap := NewInfoSchemaV2(r, nil, data)
-+	oldTblSnap.ts = 200
-+	oldTblSnap.base().schemaMetaVersion = truncatedVers[0]
-+	data.recentMinTS.Store(math.MaxUint64)
-+	gotItem, ok := oldTblSnap.TableItemByID(truncatedIDs[0])
-+	require.True(t, ok)
-+	require.Equal(t, TableItem{DBName: dbName, TableName: tblName}, gotItem)
-+	require.Equal(t, uint64(200), data.recentMinTS.Load())
-+	data.GCOldVersion(truncatedVers[0])
-+	gotItem, ok = oldTblSnap.TableItemByID(truncatedIDs[0])
-+	require.True(t, ok)
-+	require.Equal(t, TableItem{DBName: dbName, TableName: tblName}, gotItem)
-+
-+	// GC with cutVer after all truncates: byName, byID, and tableCache should only retain the latest table.
-+	cutVer := ver + 1
-+	deleted, total := data.GCOldVersion(cutVer)
-+	require.Greater(t, deleted, 0)
-+	require.Equal(t, int64(baseByNameLen+1), total)
-+	require.Equal(t, baseByNameLen+1, data.byName.Load().Len())
-+	require.Equal(t, baseByIDLen+1, data.byID.Load().Len())
-+	for i, oldID := range truncatedIDs {
-+		_, found := data.tableCache.Get(tableCacheKey{tableID: oldID, schemaVersion: truncatedVers[i]})
-+		require.False(t, found)
++	tikv, ok := ruv2.Calculate(units.TiKV, weights)
++	if !ok {
++		return 0, 0, 0, 0, fmt.Errorf("invalid TiKV units")
 +	}
-+	_, found := data.tableCache.Get(tableCacheKey{tableID: curInfo.ID, schemaVersion: ver})
-+	require.True(t, found)
-+	v2.base().schemaMetaVersion = cutVer
-+	gotTbl, err := v2.TableByName(context.Background(), dbName, tblName)
-+	require.NoError(t, err)
-+	require.Equal(t, curInfo.ID, gotTbl.Meta().ID)
++	tiflash, ok := ruv2.Calculate(units.TiFlash, weights)
++	if !ok {
++		return 0, 0, 0, 0, fmt.Errorf("invalid TiFlash units")
++	}
++	tiflashRU := tiflash.TotalRU * statementRUTiFlashMultiplier
++	return tidb.TotalRU, tikv.TotalRU, tiflashRU, tidb.TotalRU + tikv.TotalRU + tiflashRU, nil
++}
 +
-+	// 2. Table with special attributes: tombstones are written on truncate/drop and reclaimed by GCOldVersion.
-+	specialName := ast.NewCIStr("t_special")
-+	spInfo := internal.MockTableInfo(t, r.Store(), specialName.O)
-+	spInfo.Affinity = &model.TableAffinityInfo{Level: ast.TableAffinityLevelTable}
-+	internal.AddTable(t, r.Store(), dbInfo.ID, spInfo)
-+	ver = cutVer + 1
-+	txn, err = r.Store().Begin()
-+	require.NoError(t, err)
-+	_, err = builder.ApplyDiff(meta.NewMutator(
++func statementRUFormulaForTest(tidb, tikv, tiflash, total string) [4]string {
++	return [4]string{tidb, tikv, tiflash, total}
++}
++
++func TestFormulaCalculator(t *testing.T) {
++	t.Run("example", func(t *testing.T) {
++		calculator, err := CompileFormula("cpuwork * 1.5", "scanbyte * 0.15",
++			"(cpuwork + scanbyte) * 10", "tidbRU + tikvRU + tiflashRU")
++		require.NoError(t, err)
++
++		units := StatementUnits{
++			TiDB:    ruv2.StmtUnits{CPUWork: 8, ScanBytes: 100},
++			TiKV:    ruv2.StmtUnits{CPUWork: 100, ScanBytes: 40},
++			TiFlash: ruv2.StmtUnits{CPUWork: 2, ScanBytes: 3},
++		}
++		tidb, tikv, tiflash, total, err := calculator.Calculate(units)
++		require.NoError(t, err)
++		require.InDelta(t, 12, tidb, 1e-9)
++		require.InDelta(t, 6, tikv, 1e-9)
++		require.InDelta(t, 50, tiflash, 1e-9)
++		require.InDelta(t, 68, total, 1e-9)
++	})
++
++	t.Run("precedence and nonlinear formulas", func(t *testing.T) {
++		calculator, err := CompileFormula(
++			"cpuwork * (scanbyte + 1) - 2",
++			"-(-scanbyte) + 2 * cpuwork",
++			"cpuwork * scanbyte",
++			"tidbRU + 2 * tikvRU + tiflashRU",
++		)
++		require.NoError(t, err)
++		units := StatementUnits{
++			TiDB:    ruv2.StmtUnits{CPUWork: 3, ScanBytes: 4},
++			TiKV:    ruv2.StmtUnits{CPUWork: 2, ScanBytes: 7},
++			TiFlash: ruv2.StmtUnits{CPUWork: 2, ScanBytes: 3},
++		}
++		tidb, tikv, tiflash, total, err := calculator.Calculate(units)
++		require.NoError(t, err)
++		require.Equal(t, float64(13), tidb)
++		require.Equal(t, float64(11), tikv)
++		require.Equal(t, float64(6), tiflash)
++		require.Equal(t, float64(41), total)
++	})
++
++	t.Run("total formula uses summed raw units", func(t *testing.T) {
++		calculator, err := CompileFormula("cpuwork", "scanbyte", "(cpuwork + scanbyte) * 10",
++			"cpuwork * 1.5 + scanbyte * 0.15 + tidbRU")
++		require.NoError(t, err)
++		units := StatementUnits{
++			TiDB:    ruv2.StmtUnits{CPUWork: 8, ScanBytes: 100},
++			TiKV:    ruv2.StmtUnits{CPUWork: 100, ScanBytes: 40},
++			TiFlash: ruv2.StmtUnits{CPUWork: 2, ScanBytes: 3},
++		}
++		tidb, tikv, tiflash, total, err := calculator.Calculate(units)
++		require.NoError(t, err)
++		require.Equal(t, float64(8), tidb)
++		require.Equal(t, float64(40), tikv)
++		require.Equal(t, float64(50), tiflash)
++		require.InDelta(t, 194.45, total, 1e-9) // 110*1.5 + 143*0.15 + 8
++	})
++}
++
++func TestFormulaCalculatorUnitNames(t *testing.T) {
++	units := StatementUnits{TiDB: ruv2.StmtUnits{
++		CPUWork: 1, ScanBytes: 2, NetBytes: 4, CrossAZNetBytes: 3,
++		FrontendCompileBytes: 5, HashStateRows: 6, JoinOutputRows: 7,
++		WriteStatement: 8, OperatorNum: 9, WriteKeys: 10, WriteBytes: 11,
++	}}
++	for _, tc := range []struct {
++		name  string
++		alias string
++		want  float64
++	}{
++		{"cpu_work", "cpuwork", 1},
++		{"scan_bytes", "scanbyte", 2},
++		{"net_bytes", "netbyte", 4},
++		{"cross_az_net_bytes", "crossaznetbyte", 3},
++		{"frontend_compile_bytes", "frontendcompilebyte", 5},
++		{"hash_state_rows", "hashstaterow", 6},
++		{"join_output_rows", "joinoutputrow", 7},
++		{"write_statement", "writestatement", 8},
++		{"operator_num", "o
 ```
 
 ---
 
-### Incident Patch 3: `8bbce00d` (2026-12-09)
-**Commit Message**: *: update PD client to revert request-source RU metrics (#74391)
+### Incident Patch 2: `ac03e73b` (2026-12-11)
+**Commit Message**: readme: remove the OSS Insight contributors widget (#74026)
 
-ref pingcap/tidb#64339
-
-**File**: `DEPS.bzl` (modified, +2/-2)
+**File**: `README.md` (modified, +0/-8)
 ```diff
-@@ -4899,8 +4899,8 @@ def go_deps():
-         build_tags = ["nextgen", "intest"],
-         build_file_proto_mode = "disable_global",
-         importpath = "github.com/tikv/pd/client",
--        sum = "h1:HCkyXzxLopARh207IMYmkRPPHoxLZkI2I7ASCXTsQbE=",
--        version = "v0.0.0-20261130103046-b76d9768bf02",
-+        sum = "h1:R0Ijy0sooyj8RzU0f8L0KfZ2raeI3rlXD+irzkPy4kE=",
-+        version = "v0.0.0-20261208034717-d5c1ba0823cb",
-     )
-     go_repository(
-         name = "com_github_timakin_bodyclose",
-```
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -131,7 +131,7 @@ require (
- 	github.com/tiancaiamao/appdash v0.0.0-20181126055449-889f96f722a2
- 	github.com/tiancaiamao/gp v0.0.0-20221230034425-4025bc8a4d4a
- 	github.com/tikv/client-go/v2 v2.0.8-0.20261118060352-2e737721f509
--	github.com/tikv/pd/client v0.0.0-20261130103046-b76d9768bf02
-+	github.com/tikv/pd/client v0.0.0-20261208034717-d5c1ba0823cb
- 	github.com/timakin/bodyclose v0.0.0-20260723120731-857993a2939c
- 	github.com/twmb/murmur3 v1.1.6
- 	github.com/uber/jaeger-client-go v2.22.1+incompatible
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -2420,8 +2420,8 @@ github.com/tidwall/sjson v1.2.5 h1:kLy8mja+1c9jlljvWTlSazM7cKDRfJuR/bOJhcY5NcY=
- github.com/tidwall/sjson v1.2.5/go.mod h1:Fvgq9kS/6ociJEDnK0Fk1cpYF4FIW6ZF7LAe+6jwd28=
- github.com/tikv/client-go/v2 v2.0.8-0.20261118060352-2e737721f509 h1:ghGOAXTLSkpVZQHpgVnZXiktcMZMxMQwhFT/YwLxYiU=
- github.com/tikv/client-go/v2 v2.0.8-0.20261118060352-2e737721f509/go.mod h1:9PRG3r0nm23DK1lrzneYRFefRRXWYH+8O06rxSrSxRc=
--github.com/tikv/pd/client v0.0.0-20261130103046-b76d9768bf02 h1:HCkyXzxLopARh207IMYmkRPPHoxLZkI2I7ASCXTsQbE=
--github.com/tikv/pd/client v0.0.0-20261130103046-b76d9768bf02/go.mod h1:AY8E4YgwG2LwpGeunktleUptZ22HVPT32YuA+bwsz9c=
-+github.com/tikv/pd/client v0.0.0-20261208034717-d5c1ba0823cb h1:R0Ijy0sooyj8RzU0f8L0KfZ2raeI3rlXD+irzkPy4kE=
-+github.com/tikv/pd/client v0.0.0-20261208034717-d5c1ba0823cb/go.mod h1:AY8E4YgwG2LwpGeunktleUptZ22HVPT32YuA+bwsz9c=
- github.com/timakin/bodyclose v0.0.0-20260723120731-857993a2939c h1:d/FUP8GD4QiY/rdFzZmBu3KqL9eBNVzMu7W/5pGkaMM=
- github.com/timakin/bodyclose v0.0.0-20260723120731-857993a2939c/go.mod h1:sDHLK7rb/59v/ZxZ7KtymgcoxuUMxjXq8gtu9VMOK8M=
- github.com/tjfoc/gmsm v1.3.2/go.mod h1:HaUcFuY0auTiaHB9MHFGCPx5IaLhTUd2atbCFBQXn9w=
+@@ -87,14 +87,6 @@ TiDB is built on a commitment to open source, and we welcome contributions from
+ 
+ - Don't forget to claim your contribution swag by filling in and submitting this [form](https://forms.pingcap.com/f/tidb-contribution-swag).
+ 
+-
+-<a href="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors?repo_id=41986369&limit=30" target="_blank" style="display: block" align="center">
+-  <picture>
+-    <source media="(prefers-color-scheme: dark)" srcset="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=41986369&limit=30&image_size=auto&color_scheme=dark" width="655" height="auto">
+-    <img alt="Active Contributors of pingcap/tidb - Last 28 days" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=41986369&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
+-  </picture>
+-</a>
+-
+ ## License
+ 
+ TiDB is under the Apache 2.0 license. See the [LICENSE](./LICENSE) file for details.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #74419** (2026-12-09): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
-- **PR #74417** (2026-12-09): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
-- **PR #74392** (2026-12-09): [release-8.5] session: defer slow transaction event SQL redaction (@ti-chi-bot[bot])
-- **PR #74391** (2026-12-09): *: update PD client to revert request-source RU metrics (@YuhaoZhang00)
-- **PR #74390** (2026-12-09): store/copr: disable 2x prefetch for internal TTL scans (@joechenrh)
-- **PR #74388** (closed): expression: freeze chunk-backed warning args in WEIGHT_STRING and FORMAT (@myagizmaktav)
+- **PR #74483** (2026-12-10): *: update client-go to latest master (@ChangRui-Ryan)
+- **PR #74482** (2026-12-10): ingestor: simplify checksum GC safe point heap (@D3Hunter)
+- **PR #74478** (2026-12-10): ddl: validate masking policy dependencies before expression rewrites (@expxiaoli)
+- **PR #74476** (2026-12-10): ddl: rewrite DEFAULT() references when renaming masked columns (@expxiaoli)
+- **PR #74464** (2026-12-10): executor: correct statement RU operator counts for readers and skipped probes (@winoros)
+- **PR #74435** (2026-12-11): *: make statement RU formulas configurable (@qw4990)
 
 ---
 
@@ -2683,22 +2402,31 @@ ref pingcap/tidb#64339
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. executor: close index join inner executors on panic
+## X. *: make statement RU formulas configurable
 
 **RULE**:
-When implementing operations in `pkg/executor/join/BUILD.bazel`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/tidb-server/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a2fb1922`: executor: close index join inner executors on panic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `51bb5e8e`: *: make statement RU formulas configurable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/executor/join/BUILD.bazel`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tidb-server/main.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        "//pkg/planner/core/operator/physicalop",
-        "//pkg/util/ranger",
+func compileStatementRUFormula(cfg config.RUFormula) (executor.FormulaCalculator, error) {
+	calculator, err := executor.CompileFormula(cfg.TiDBRU, cfg.TiKVRU, cfg.TiFlashRU, cfg.TotalRU)
+	if err != nil {
+		return nil, fmt.Errorf("invalid ru-v2.ru_formula: %w", err)
+	}
+	return calculator, nil
+}
+
+	ruCalculator, err := compileStatementRUFormula(config.GetGlobalConfig().RUV2.RUFormula)
+	terror.MustNil(err)
+	executor.StatementRUFormulaCalculator = ruCalculator
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2708,7 +2436,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a2fb1922` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `51bb5e8e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

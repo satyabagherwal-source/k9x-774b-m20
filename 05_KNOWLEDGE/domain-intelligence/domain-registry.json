@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T05:45:34.393Z",
+  "last_updated": "2026-12-11T05:56:31.901Z",
   "total_records": 3793,
   "domains": {
     "A": {
@@ -9680,8 +9680,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "1fa636b9a3a857bc057a1b6db9a8053e9105dab925348bcd178ae32eaca6729a",
-      "created_at": "2026-12-10T06:14:33.089Z"
+      "content_hash": "4819e297d63a5c9477969de782cecc301d0220c927cb75530a7d3f6f127d63f5",
+      "created_at": "2026-12-11T05:56:22.012Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -13841,8 +13841,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "3290dceb71ab88c5ea8a6206fca81077189fe18ca4dfbaa71e6c1ef5e5aad8e7",
-      "created_at": "2026-12-09T20:50:03.157Z"
+      "content_hash": "3b03b8bcbdaf60e4d8473887f22f66280071b9e4da56ca3eedb9bcde19981534",
+      "created_at": "2026-12-11T05:56:20.110Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -17331,8 +17331,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8b-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants.md",
       "repository": "Qwen/Qwen3-8B",
-      "content_hash": "8a85890f102b5c66e3007b3ec54237a6312780fd3c9c35c556b1c5b5c80839e5",
-      "created_at": "2026-12-06T00:47:25.609Z"
+      "content_hash": "0056c8819ac692e3a48fdd4bee4844242121d6210e3ebbf121d84657a5adfe8c",
+      "created_at": "2026-12-11T05:56:09.110Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-core-invariants",
@@ -17391,8 +17391,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-8b-lear.md",
       "repository": "hf-qwen-qwen3-8b-learnings",
-      "content_hash": "e1d35e53936f5d3257d7370f7b945ece80a7a81dd28c06cb1336d44c65a94a15",
-      "created_at": "2026-12-06T00:47:37.345Z"
+      "content_hash": "d6925fac89334805f514a58444a3ac3fda0aaadeff8f04e126dedf54482159f2",
+      "created_at": "2026-12-11T05:56:30.619Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-learnings-core-invariants",
@@ -35889,8 +35889,8 @@
       "title": "Deployment & Operations Intelligence: vanniktech/gradle-maven-publish-plugin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-vanniktech-gradle-maven-publish-plugin-deployment-operations-intelligence-vannik.md",
       "repository": "vanniktech/gradle-maven-publish-plugin",
-      "content_hash": "5f0ab4d6840752eb61dfa62c07e3116f6c805a6d6f8ff5808f475cc6062d79da",
-      "created_at": "2026-12-01T04:10:54.386Z"
+      "content_hash": "d180f8f5ba1e39dd6b7ec39bc45ca6903ad436b615f080dd5b50152a53eadb87",
+      "created_at": "2026-12-11T05:56:16.654Z"
     },
     "domain_intelligence-quality-verification-intelligence-sigstore-cosign-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sigstore-cosign-core-invariants",
@@ -35907,8 +35907,8 @@
       "title": "Deployment & Operations Intelligence: vanniktech-gradle-maven-publish-plugin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-vanniktech-gradle-maven-publish-plugin-learnings-deployment-operations-intellige.md",
       "repository": "vanniktech-gradle-maven-publish-plugin-learnings",
-      "content_hash": "fc4aa0bf26fde5804754b52511af78017dc57cc273a7d33f7eece85b5ff7cabb",
-      "created_at": "2026-12-01T04:11:02.729Z"
+      "content_hash": "b5684d8dee1e01985fb99f38c85bd4fb44d033923298d6d93ce1ed3550889eff",
+      "created_at": "2026-12-11T05:56:31.901Z"
     },
     "domain_intelligence-quality-verification-intelligence-sigstore-cosign-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sigstore-cosign-learnings-core-invariants",
@@ -36335,8 +36335,8 @@
       "title": "Technical Construction Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kuddev-pebrel-technical-construction-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "27fc9cf285459b31748f3c584f4081053d868cc822467c87cf16c6a02e8628ee",
-      "created_at": "2026-12-09T11:19:23.609Z"
+      "content_hash": "7ed503a1bded9d28e05285bbd3bf89e5ce30d89f90dba43014fd3b393dafbe90",
+      "created_at": "2026-12-11T05:56:11.289Z"
     },
     "domain_intelligence-technical-construction-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -36344,8 +36344,8 @@
       "title": "Technical Construction Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kuddev-pebrel-learnings-technical-construction-intelligence-kuddev-pebrel-learni.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "101107a1d1626c69e742d42858379d393f9b4478e58a340094400377e08c9f74",
-      "created_at": "2026-12-09T11:19:33.929Z"
+      "content_hash": "b9632c76a14242bcdc61ad38903e1ee0ffbcc266a2414cc56ba4d9b99dc5f2cb",
+      "created_at": "2026-12-11T05:56:29.749Z"
     },
     "domain_intelligence-content-information-intelligence-jellyfin-swiftfin-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-jellyfin-swiftfin-core-invariants",

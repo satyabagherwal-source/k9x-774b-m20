@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T05:45:34.783Z",
+  "last_updated": "2026-12-11T05:56:32.167Z",
   "total_verified_learnings": 9283,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33760,
+  "total_items": 33768,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112418,10 +112418,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "5d91b0f9",
-      "content_hash": "1fa636b9a3a857bc057a1b6db9a8053e9105dab925348bcd178ae32eaca6729a",
+      "source_version": "efede00b",
+      "content_hash": "4819e297d63a5c9477969de782cecc301d0220c927cb75530a7d3f6f127d63f5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T06:14:33.089Z"
+      "persisted_at": "2026-12-11T05:56:22.012Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "5d91b0f9",
-      "content_hash": "4b6e6e45cb5efa9802323fc877729e6d601748f774216cece38e7a40c92babbf",
+      "source_version": "efede00b",
+      "content_hash": "a5a41492b2633f3a5cb52a9cb3cf1b0fa7a9c7f2d651094602342333c6d44e3b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T06:14:33.376Z"
+      "persisted_at": "2026-12-11T05:56:22.266Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -224605,8 +224605,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "0c55bd87",
-      "content_hash": "677d971c24d748005ce9db626ed216b5d58baa4f9b8a30a089cd3445cacf1e32",
+      "source_version": "51bb5e8e",
+      "content_hash": "e97346f41c93cc14fee9fa6b12d6db9b2dc725d4faaec5ac52242afd8cf8be99",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -224729,6 +224729,11 @@
           "number": 13222,
           "title": "close index join inner executors on panic",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13408,
+          "title": "*: make statement RU formulas configurable",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224736,7 +224741,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T20:50:02.172Z",
+      "verified_at": "2026-12-11T05:56:19.139Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224778,10 +224783,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "repository": "pingcap/tidb",
-      "source_version": "0c55bd87",
-      "content_hash": "3290dceb71ab88c5ea8a6206fca81077189fe18ca4dfbaa71e6c1ef5e5aad8e7",
+      "source_version": "51bb5e8e",
+      "content_hash": "3b03b8bcbdaf60e4d8473887f22f66280071b9e4da56ca3eedb9bcde19981534",
       "domain_letter": "I",
-      "persisted_at": "2026-12-09T20:50:03.157Z"
+      "persisted_at": "2026-12-11T05:56:20.110Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb",
@@ -224790,10 +224795,10 @@
       "relative_path": "08_VERIFICATION/pingcap-tidb-verification-protocol-empirical-defect-shield-for-pingcap-tidb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/tidb",
       "repository": "pingcap/tidb",
-      "source_version": "0c55bd87",
-      "content_hash": "ce30db4781392997b1a9c70dac62719da70c6e975251cfeb2b5c515afc798b73",
+      "source_version": "51bb5e8e",
+      "content_hash": "06ebf015fc39ec0f2ac06e44af83a2e272796658bb0e0ea73fa38b7ce501ed2d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T20:50:03.420Z"
+      "persisted_at": "2026-12-11T05:56:20.382Z"
     },
     "rule-8415": {
       "learning_id": "rule-8415",
@@ -227721,8 +227726,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "5d91b0f9",
-      "content_hash": "82e194c3ed3312e3b5b891286e0e25bead6432a93077be461247a420131a0c3a",
+      "source_version": "efede00b",
+      "content_hash": "4ad283e93062e820710c806cf9f2c46f99139f131ab84eeef65d423c7d0dc130",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -228080,6 +228085,11 @@
           "number": 13288,
           "title": "tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13409,
+          "title": "control/controlclient: fix data race on serverLegacyKey in doLogin",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228087,7 +228097,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T06:14:32.121Z",
+      "verified_at": "2026-12-11T05:56:21.102Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237690,7 +237700,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-8B",
       "source_version": "hf-qwen-qwen3-8b",
-      "content_hash": "eff0b774a78ffff7daf125ac9f69bcc0a7feb6d411c5aab41cde9c63d1d500aa",
+      "content_hash": "2338ad07728075ed21b59a95941cb0a82a54f3bbdc5d0ecf24aa05c2ce8a171c",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md",
       "promoted_rules": [],
@@ -237699,7 +237709,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T00:47:24.808Z",
+      "verified_at": "2026-12-11T05:56:08.479Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237716,9 +237726,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-8B Core Invariants",
       "repository": "Qwen/Qwen3-8B",
       "source_version": "hf-qwen-qwen3-8b",
-      "content_hash": "8a85890f102b5c66e3007b3ec54237a6312780fd3c9c35c556b1c5b5c80839e5",
+      "content_hash": "0056c8819ac692e3a48fdd4bee4844242121d6210e3ebbf121d84657a5adfe8c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T00:47:25.609Z"
+      "persisted_at": "2026-12-11T05:56:09.110Z"
     },
     "learn-github-dosco-graphjin": {
       "learning_id": "learn-github-dosco-graphjin",
@@ -237821,9 +237831,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-8b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1d35e53936f5d3257d7370f7b945ece80a7a81dd28c06cb1336d44c65a94a15",
+      "content_hash": "d6925fac89334805f514a58444a3ac3fda0aaadeff8f04e126dedf54482159f2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T00:47:37.345Z"
+      "persisted_at": "2026-12-11T05:56:30.619Z"
     },
     "candidate_directive-introspection-expose-columns-of-postgres-functions-returning-table-rows": {
       "item_id": "candidate_directive-introspection-expose-columns-of-postgres-functions-returning-table-rows",
@@ -253813,8 +253823,8 @@
       "slug": "kuddev-pebrel",
       "platform": "github",
       "source_url": "https://github.com/Kuddev/pebrel",
-      "source_version": "51a829d1",
-      "content_hash": "b8de476b30290dc108d0110d67b7fc775634a4a6ec5f284a181eb29c0d46597d",
+      "source_version": "c08d85ed",
+      "content_hash": "8d7a26738ca3ef595d320e5672e81ff9f04bd9535fb25b53d468feb72fcb906f",
       "dossier_path": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "promoted_rules": [
@@ -253889,7 +253899,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T11:19:22.405Z",
+      "verified_at": "2026-12-11T05:56:10.253Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253929,10 +253939,10 @@
       "relative_path": "08_VERIFICATION/kuddev-pebrel-verification-protocol-empirical-defect-shield-for-kuddev-pebrel.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kuddev/pebrel",
       "repository": "Kuddev/pebrel",
-      "source_version": "51a829d1",
-      "content_hash": "77d674a7c6ec895c0aa13d9832d2130a372f2184c4585fdb7b2d99d132ea3518",
+      "source_version": "c08d85ed",
+      "content_hash": "35f38480089afa7eb94384455f9bed146124999ae6bc2162d1609477aa3ea625",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T11:19:23.974Z"
+      "persisted_at": "2026-12-11T05:56:11.543Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -253954,9 +253964,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kuddev-pebrel-learnings",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "63c762756de04d0610a14c06400414a0acdf02ea659106a56dc862b71b2819f1",
+      "content_hash": "f3ba24fd5a2f2efa3adf0f621f22fa5b66ae07a5997788b9178205526d3dad7d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T11:19:34.262Z"
+      "persisted_at": "2026-12-11T05:56:30.010Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le",
@@ -315832,8 +315842,8 @@
       "slug": "vanniktech-gradle-maven-publish-plugin",
       "platform": "github",
       "source_url": "https://github.com/vanniktech/gradle-maven-publish-plugin",
-      "source_version": "5530b6bd",
-      "content_hash": "110f8d2a5a7feec580ec7875c8c480f59963836ac199fe8beeca67dd3eb118e6",
+      "source_version": "9c109159",
+      "content_hash": "cd40e4c2e58dbdba3ffa853b82474827ad8de77e489f0847a48a1461c7d0ffb5",
       "dossier_path": "07_PROJECT_LEARNING/vanniktech-gradle-maven-publish-plugin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vanniktech-gradle-maven-publish-plugin-learnings.md",
       "promoted_rules": [
@@ -315861,6 +315871,11 @@
           "number": 11505,
           "title": "Update Gradle to v9.9.3",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13407,
+          "title": "Update Gradle to v9.9.4",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -315868,7 +315883,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T04:10:53.595Z",
+      "verified_at": "2026-12-11T05:56:15.705Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -315910,10 +315925,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-vanniktech-gradle-maven-publish-plugin-deployment-operations-intelligence-vannik.md",
       "title": "Deployment & Operations Intelligence: vanniktech/gradle-maven-publish-plugin Core Invariants",
       "repository": "vanniktech/gradle-maven-publish-plugin",
-      "source_version": "5530b6bd",
-      "content_hash": "5f0ab4d6840752eb61dfa62c07e3116f6c805a6d6f8ff5808f475cc6062d79da",
+      "source_version": "9c109159",
+      "content_hash": "d180f8f5ba1e39dd6b7ec39bc45ca6903ad436b615f080dd5b50152a53eadb87",
       "domain_letter": "L",
-      "persisted_at": "2026-12-01T04:10:54.386Z"
+      "persisted_at": "2026-12-11T05:56:16.654Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vanniktech-gradle-maven-publis": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vanniktech-gradle-maven-publis",
@@ -315923,9 +315938,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vanniktech-gradle-maven-publish-plugin-learnings",
       "repository": "vanniktech-gradle-maven-publish-plugin-learnings",
       "source_version": "HEAD",
-      "content_hash": "810937eb6b539af78ab82bf6c2ed389d97cbf543ffb17d78d577bc7d7b9328ba",
+      "content_hash": "7a169e16ae3b38286046d3168e565fe00288c382b5d759e05d083b63e9bed829",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T04:11:02.953Z"
+      "persisted_at": "2026-12-11T05:56:32.167Z"
     },
     "rule-9462": {
       "learning_id": "rule-9462",
@@ -315999,9 +316014,9 @@
       "title": "Deployment & Operations Intelligence: vanniktech-gradle-maven-publish-plugin-learnings Core Invariants",
       "repository": "vanniktech-gradle-maven-publish-plugin-learnings",
       "source_version": "HEAD",
-      "content_hash": "fc4aa0bf26fde5804754b52511af78017dc57cc273a7d33f7eece85b5ff7cabb",
+      "content_hash": "b5684d8dee1e01985fb99f38c85bd4fb44d033923298d6d93ce1ed3550889eff",
       "domain_letter": "L",
-      "persisted_at": "2026-12-01T04:11:02.729Z"
+      "persisted_at": "2026-12-11T05:56:31.901Z"
     },
     "domain_intelligence-quality-verification-intelligence-sigstore-cosign-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-sigstore-cosign-learnings-core-invariants",
@@ -317217,10 +317232,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kuddev-pebrel-technical-construction-intelligence-kuddev-pebrel-core-invariants.md",
       "title": "Technical Construction Intelligence: Kuddev/pebrel Core Invariants",
       "repository": "Kuddev/pebrel",
-      "source_version": "51a829d1",
-      "content_hash": "27fc9cf285459b31748f3c584f4081053d868cc822467c87cf16c6a02e8628ee",
+      "source_version": "c08d85ed",
+      "content_hash": "7ed503a1bded9d28e05285bbd3bf89e5ce30d89f90dba43014fd3b393dafbe90",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T11:19:23.609Z"
+      "persisted_at": "2026-12-11T05:56:11.289Z"
     },
     "rule-9494": {
       "learning_id": "rule-9494",
@@ -317282,9 +317297,9 @@
       "title": "Technical Construction Intelligence: kuddev-pebrel-learnings Core Invariants",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "101107a1d1626c69e742d42858379d393f9b4478e58a340094400377e08c9f74",
+      "content_hash": "b9632c76a14242bcdc61ad38903e1ee0ffbcc266a2414cc56ba4d9b99dc5f2cb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T11:19:33.929Z"
+      "persisted_at": "2026-12-11T05:56:29.749Z"
     },
     "candidate_directive-image-export-by-full-image-id-with-the-containerd-image-store": {
       "item_id": "candidate_directive-image-export-by-full-image-id-with-the-containerd-image-store",
@@ -470802,6 +470817,108 @@
       "content_hash": "6ad260f13deb03b9a5fba8f5f74736da0f38474cf6b4fe404c73e67129a0158d",
       "domain_letter": "G",
       "persisted_at": "2026-12-11T05:45:32.419Z"
+    },
+    "candidate_directive-keep-frosted-hero-screenshot-preserve-sponsors-wechat-linux-do-refine-di": {
+      "item_id": "candidate_directive-keep-frosted-hero-screenshot-preserve-sponsors-wechat-linux-do-refine-di",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OVAN-keep-frosted-hero-screenshot-preserve-sponsors-wechat-linux-do-refine-di.md",
+      "title": "keep frosted Hero screenshot, preserve Sponsors/WeChat/linux.do, refine Di",
+      "repository": "Kuddev/pebrel",
+      "source_version": "c08d85ed",
+      "content_hash": "ba7d09cd1b8aef73f0f39cc590c85d51c04e2f325775dc5dc895b71b302fe05d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T05:56:10.995Z"
+    },
+    "rule-13407": {
+      "learning_id": "rule-13407",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13407,
+      "title": "Update Gradle to v9.9.4",
+      "source_url": "https://github.com/vanniktech/gradle-maven-publish-plugin",
+      "source_version": "9c109159",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T05:56:15.705Z"
+    },
+    "candidate_directive-update-gradle-to-v9-9-4": {
+      "item_id": "candidate_directive-update-gradle-to-v9-9-4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PB84-update-gradle-to-v9-9-4.md",
+      "title": "Update Gradle to v9.9.4",
+      "repository": "vanniktech-gradle-maven-publish-plugin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "384eceefdf5a26558d49cd08679b9a3fe1c6c79ca18b2eec60a4571062431bd5",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-11T05:56:31.637Z"
+    },
+    "rule-13408": {
+      "learning_id": "rule-13408",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13408,
+      "title": "*: make statement RU formulas configurable",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "51bb5e8e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T05:56:19.139Z"
+    },
+    "candidate_directive-make-statement-ru-formulas-configurable": {
+      "item_id": "candidate_directive-make-statement-ru-formulas-configurable",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P23U-make-statement-ru-formulas-configurable.md",
+      "title": "*: make statement RU formulas configurable",
+      "repository": "pingcap/tidb",
+      "source_version": "51bb5e8e",
+      "content_hash": "82768ed5fde1feae75e98e40149bbfc7895aaf6257bcdb3ad9c3cc223fbe10f9",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T05:56:19.822Z"
+    },
+    "rule-13409": {
+      "learning_id": "rule-13409",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13409,
+      "title": "control/controlclient: fix data race on serverLegacyKey in doLogin",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "efede00b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T05:56:21.102Z"
+    },
+    "candidate_directive-control-controlclient-fix-data-race-on-serverlegacykey-in-dologin": {
+      "item_id": "candidate_directive-control-controlclient-fix-data-race-on-serverlegacykey-in-dologin",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P3L6-control-controlclient-fix-data-race-on-serverlegacykey-in-dologin.md",
+      "title": "control/controlclient: fix data race on serverLegacyKey in doLogin",
+      "repository": "tailscale/tailscale",
+      "source_version": "efede00b",
+      "content_hash": "c4b04296e11004569c0b522188a90457fe68ae7a7f2bff4ba0de1daca7b89b69",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T05:56:21.739Z"
+    },
+    "candidate_directive-docs-keep-frosted-hero-screenshot-preserve-sponsors-wechat-linux-do-refine-di": {
+      "item_id": "candidate_directive-docs-keep-frosted-hero-screenshot-preserve-sponsors-wechat-linux-do-refine-di",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P9JL-docs-keep-frosted-hero-screenshot-preserve-sponsors-wechat-linux-do-refine-di.md",
+      "title": "docs: keep frosted Hero screenshot, preserve Sponsors/WeChat/linux.do, refine Di",
+      "repository": "kuddev-pebrel-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1298049d299dcf21404f566836a757a14f5d505f3f60800a9e6dc0dc4fce9ed7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T05:56:29.461Z"
     }
   },
   "ai-builder-brain": {

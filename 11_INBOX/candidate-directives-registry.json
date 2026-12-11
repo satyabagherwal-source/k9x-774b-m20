@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T05:45:34.011Z",
+  "last_updated": "2026-12-11T05:56:31.637Z",
   "directives": [
     {
       "id": "CD-001",
@@ -132890,6 +132890,70 @@
       "source_repo": "lioensky-vcptoolbox",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FD7513-empirical-invariant-guard-in-nonstreamha.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-OVAN",
+      "directive_title": "keep frosted Hero screenshot, preserve Sponsors/WeChat/linux.do, refine Di",
+      "source_repo": "Kuddev/pebrel",
+      "source_commit": "c08d85ed",
+      "staged_file": "11_INBOX/candidate-directives/CD-OVAN-keep-frosted-hero-screenshot-preserve-sponsors-wechat-linux-do-refine-di.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-PB84",
+      "directive_title": "Update Gradle to v9.9.4",
+      "source_repo": "vanniktech-gradle-maven-publish-plugin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PB84-update-gradle-to-v9-9-4.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-P23U",
+      "directive_title": "*: make statement RU formulas configurable",
+      "source_repo": "pingcap/tidb",
+      "source_commit": "51bb5e8e",
+      "staged_file": "11_INBOX/candidate-directives/CD-P23U-make-statement-ru-formulas-configurable.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-P3L6",
+      "directive_title": "control/controlclient: fix data race on serverLegacyKey in doLogin",
+      "source_repo": "tailscale/tailscale",
+      "source_commit": "efede00b",
+      "staged_file": "11_INBOX/candidate-directives/CD-P3L6-control-controlclient-fix-data-race-on-serverlegacykey-in-dologin.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-P9JL",
+      "directive_title": "docs: keep frosted Hero screenshot, preserve Sponsors/WeChat/linux.do, refine Di",
+      "source_repo": "kuddev-pebrel-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P9JL-docs-keep-frosted-hero-screenshot-preserve-sponsors-wechat-linux-do-refine-di.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-6A9CAB",
+      "directive_title": "Update Gradle to v9.9.4",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "vanniktech-gradle-maven-publish-plugin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6A9CAB-update-gradle-to-v9-9-4.md",
       "staged_date": "2026-12-11"
     }
   ]

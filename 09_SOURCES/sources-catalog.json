@@ -1225,8 +1225,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-8B",
     "sourceVersion": "hf-qwen-qwen3-8b",
     "license": "Open-Source",
-    "contentHash": "eff0b774a78ffff7daf125ac9f69bcc0a7feb6d411c5aab41cde9c63d1d500aa",
-    "lastHarvestedAt": "2026-12-06T00:47:25.220Z",
+    "contentHash": "2338ad07728075ed21b59a95941cb0a82a54f3bbdc5d0ecf24aa05c2ce8a171c",
+    "lastHarvestedAt": "2026-12-11T05:56:08.801Z",
     "learningId": "learn-huggingface-qwen-qwen3-8b"
   },
   "hf-google-vit-base-patch16-224": {
@@ -3373,10 +3373,10 @@
     "repository": "Kuddev/pebrel",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuddev/pebrel",
-    "sourceVersion": "51a829d1",
+    "sourceVersion": "c08d85ed",
     "license": "GPL-3.0",
-    "contentHash": "b8de476b30290dc108d0110d67b7fc775634a4a6ec5f284a181eb29c0d46597d",
-    "lastHarvestedAt": "2026-12-09T11:19:22.814Z",
+    "contentHash": "8d7a26738ca3ef595d320e5672e81ff9f04bd9535fb25b53d468feb72fcb906f",
+    "lastHarvestedAt": "2026-12-11T05:56:10.589Z",
     "learningId": "learn-github-kuddev-pebrel"
   },
   "alibaba-formily": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "5d91b0f9",
+    "sourceVersion": "efede00b",
     "license": "BSD-3-Clause",
-    "contentHash": "82e194c3ed3312e3b5b891286e0e25bead6432a93077be461247a420131a0c3a",
-    "lastHarvestedAt": "2026-12-10T06:14:32.469Z",
+    "contentHash": "4ad283e93062e820710c806cf9f2c46f99139f131ab84eeef65d423c7d0dc130",
+    "lastHarvestedAt": "2026-12-11T05:56:21.426Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "0c55bd87",
+    "sourceVersion": "51bb5e8e",
     "license": "Apache-2.0",
-    "contentHash": "677d971c24d748005ce9db626ed216b5d58baa4f9b8a30a089cd3445cacf1e32",
-    "lastHarvestedAt": "2026-12-09T20:50:02.495Z",
+    "contentHash": "e97346f41c93cc14fee9fa6b12d6db9b2dc725d4faaec5ac52242afd8cf8be99",
+    "lastHarvestedAt": "2026-12-11T05:56:19.472Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {
@@ -8123,10 +8123,10 @@
     "repository": "vanniktech/gradle-maven-publish-plugin",
     "platform": "github",
     "sourceUrl": "https://github.com/vanniktech/gradle-maven-publish-plugin",
-    "sourceVersion": "5530b6bd",
+    "sourceVersion": "9c109159",
     "license": "Apache-2.0",
-    "contentHash": "110f8d2a5a7feec580ec7875c8c480f59963836ac199fe8beeca67dd3eb118e6",
-    "lastHarvestedAt": "2026-12-01T04:10:53.884Z",
+    "contentHash": "cd40e4c2e58dbdba3ffa853b82474827ad8de77e489f0847a48a1461c7d0ffb5",
+    "lastHarvestedAt": "2026-12-11T05:56:16.057Z",
     "learningId": "learn-github-vanniktech-gradle-maven-publish-plugin"
   },
   "mohamedrejeb-calf": {

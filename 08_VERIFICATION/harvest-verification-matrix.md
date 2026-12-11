@@ -17951,3 +17951,8 @@
 | `CYCLE-20261211-APZB` | `2026-12-11T05:45:10.919Z` | `argmaxinc/whisperkit-coreml` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md` | Yes (`d14883dc...`) |
 | `CYCLE-20261211-AZ43` | `2026-12-11T05:45:22.755Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13406` | Yes (`ea4bd20d...`) |
 | `CYCLE-20261211-B126` | `2026-12-11T05:45:25.278Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8420` | Yes (`15fd3dbd...`) |
+| `CYCLE-20261211-OTLO` | `2026-12-11T05:56:08.796Z` | `Qwen/Qwen3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md` | Yes (`2338ad07...`) |
+| `CYCLE-20261211-OUZC` | `2026-12-11T05:56:10.584Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md` | Yes (`8d7a2673...`) |
+| `CYCLE-20261211-OZ77` | `2026-12-11T05:56:16.051Z` | `vanniktech/gradle-maven-publish-plugin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13407` | Yes (`cd40e4c2...`) |
+| `CYCLE-20261211-P1U3` | `2026-12-11T05:56:19.467Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13408` | Yes (`e97346f4...`) |
+| `CYCLE-20261211-P3CC` | `2026-12-11T05:56:21.420Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13409` | Yes (`4ad283e9...`) |

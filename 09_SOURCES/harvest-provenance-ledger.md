@@ -17984,3 +17984,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-argmaxinc-whisperkit-coreml` | `https://huggingface.co/argmaxinc/whisperkit-coreml` | `hf-argmaxi` | Multi-dimensional audit evidence | 2026-12-11T05:45:10.925Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `068c0746` | Multi-dimensional audit evidence | 2026-12-11T05:45:22.761Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `9ccb58e2` | Multi-dimensional audit evidence | 2026-12-11T05:45:25.285Z |
+| `learn-huggingface-qwen-qwen3-8b` | `https://huggingface.co/Qwen/Qwen3-8B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-11T05:56:08.801Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `c08d85ed` | Multi-dimensional audit evidence | 2026-12-11T05:56:10.589Z |
+| `learn-github-vanniktech-gradle-maven-publish-plugin` | `https://github.com/vanniktech/gradle-maven-publish-plugin` | `9c109159` | Multi-dimensional audit evidence | 2026-12-11T05:56:16.057Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `51bb5e8e` | Multi-dimensional audit evidence | 2026-12-11T05:56:19.472Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `efede00b` | Multi-dimensional audit evidence | 2026-12-11T05:56:21.426Z |

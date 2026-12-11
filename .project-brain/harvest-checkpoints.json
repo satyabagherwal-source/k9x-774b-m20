@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T05:45:25.297Z",
+  "last_updated": "2026-12-11T05:56:21.435Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1610,14 +1610,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
-      "content_hash": "eff0b774a78ffff7daf125ac9f69bcc0a7feb6d411c5aab41cde9c63d1d500aa",
-      "verified_at": "2026-12-06T00:47:25.231Z",
+      "content_hash": "2338ad07728075ed21b59a95941cb0a82a54f3bbdc5d0ecf24aa05c2ce8a171c",
+      "verified_at": "2026-12-11T05:56:08.810Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T00:47:25.231Z"
+      "last_updated": "2026-12-11T05:56:08.810Z"
     },
     "google/vit-base-patch16-224": {
       "repository": "google/vit-base-patch16-224",
@@ -5181,14 +5181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kuddev-pebrel",
-      "content_hash": "b8de476b30290dc108d0110d67b7fc775634a4a6ec5f284a181eb29c0d46597d",
-      "verified_at": "2026-12-09T11:19:22.824Z",
+      "content_hash": "8d7a26738ca3ef595d320e5672e81ff9f04bd9535fb25b53d468feb72fcb906f",
+      "verified_at": "2026-12-11T05:56:10.673Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T11:19:22.824Z"
+      "last_updated": "2026-12-11T05:56:10.673Z"
     },
     "alibaba/formily": {
       "repository": "alibaba/formily",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "82e194c3ed3312e3b5b891286e0e25bead6432a93077be461247a420131a0c3a",
-      "verified_at": "2026-12-10T06:14:32.477Z",
+      "content_hash": "4ad283e93062e820710c806cf9f2c46f99139f131ab84eeef65d423c7d0dc130",
+      "verified_at": "2026-12-11T05:56:21.434Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T06:14:32.477Z"
+      "last_updated": "2026-12-11T05:56:21.434Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "677d971c24d748005ce9db626ed216b5d58baa4f9b8a30a089cd3445cacf1e32",
-      "verified_at": "2026-12-09T20:50:02.504Z",
+      "content_hash": "e97346f41c93cc14fee9fa6b12d6db9b2dc725d4faaec5ac52242afd8cf8be99",
+      "verified_at": "2026-12-11T05:56:19.481Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T20:50:02.504Z"
+      "last_updated": "2026-12-11T05:56:19.481Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
@@ -12216,14 +12216,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vanniktech-gradle-maven-publish-plugin",
-      "content_hash": "110f8d2a5a7feec580ec7875c8c480f59963836ac199fe8beeca67dd3eb118e6",
-      "verified_at": "2026-12-01T04:10:53.893Z",
+      "content_hash": "cd40e4c2e58dbdba3ffa853b82474827ad8de77e489f0847a48a1461c7d0ffb5",
+      "verified_at": "2026-12-11T05:56:16.066Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T04:10:53.893Z"
+      "last_updated": "2026-12-11T05:56:16.066Z"
     },
     "MohamedRejeb/Calf": {
       "repository": "MohamedRejeb/Calf",
