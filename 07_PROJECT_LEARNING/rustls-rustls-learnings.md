@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source**: github ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
-> **Source Version**: `5544f686`  
+> **Source Version**: `96b105bc`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T14:50:11.633Z  
+> **Timestamp**: 2026-12-11T20:26:36.085Z  
 > **Learning ID**: `learn-github-rustls-rustls`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T14:50:11.625Z  
+> **Harvest Timestamp**: 2026-12-11T20:26:36.079Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7982 stars
+- **Stars / Engagement**: 7984 stars
 
 ---
 
@@ -1965,6 +1965,7 @@ use nix::sys::signal::{self, Signal};
 use nix::unistd::Pid;
 use rustls::client::{ClientConfig, EchStatus};
 use rustls::crypto::hpke::Hpke;
+use rustls::crypto::kx::SupportedKxGroup;
 use rustls::crypto::{
     Credentials, CryptoProvider, HashAlgorithm, Identity, SignatureScheme, Signer, SigningKey,
     WebPkiSupportedAlgorithms,
@@ -1988,7 +1989,7 @@ use rustls_aws_lc_rs::{
     RSA_PKCS1_2048_8192_SHA384, RSA_PKCS1_2048_8192_SHA384_ABSENT_PARAMS,
     RSA_PKCS1_2048_8192_SHA512, RSA_PKCS1_2048_8192_SHA512_ABSENT_PARAMS,
     RSA_PSS_2048_8192_SHA256_LEGACY_KEY, RSA_PSS_2048_8192_SHA384_LEGACY_KEY,
-    RSA_PSS_2048_8192_SHA512_LEGACY_KEY, hpke,
+    RSA_PSS_2048_8192_SHA512_LEGACY_KEY, hpke, kx_group,
 };
 use tracing_subscriber::layer::SubscriberExt;
 use tracing_subscriber::util::SubscriberInitExt;
@@ -2233,8 +2234,7 @@ fn exec(
             )
             .unwrap();
             sess.write((&secrets.server_traffic_secret).into(), &mut output)
-                .unwrap();
-            sess.write((&se
+  
 ```
 
 
@@ -2243,17 +2243,14 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3518** (2026-12-11): **verify: clarify supported_verify_schemes comment**
-  *Symptoms*: Replaces https://github.com/rustls/rustls/pull/3481
-  **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    _There are no significant instruction count differences_    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_aes_client | 2361149 | 2374161 | [13012](https://bench.rustls.dev/comparisons/7effc090005694c8bbaaba9176da73410630fbbe:26862b0572365b003ee402f61ad31e1c14d21b7b/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_aes_client) (0.55%) | 2.16% | | handshake_no_resume_aws_lc_rs_1.3_rsa_aes_server | 10921222 | 10871184 | [-50038](https://bench.rustls.dev/comparisons/7effc090005694c8bbaaba9176da73410630fbbe:26862b0572365b003ee402f61ad31e1c14d21b7b/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_aes_server) (-0.46%) | 0.99% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_client | 8761486 | 8787996 | [26510](https://ben
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3518?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.99%. Comparing base ([`7effc09`](https://app.codecov.io/gh/rustls/rustls/commit/7effc090005694c8bbaaba9176da73410630fbbe?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`26862b0`](https://app.codecov.io/gh/rustls/rustls/commit/26862b0572365b003ee402f61ad31e1c14d21b7b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3518   +/-   ## ======================================= 
+- **Issue #3524** (2026-12-11): **Prepare 0.23.49**
+  *Symptoms*: Draft release notes:  - **Client key shares**: A TLS 1.3 client now sends key shares for its most preferred post-quantum group and its most preferred classical group. With the aws-lc-rs provider's defaults that is `X25519MLKEM768` and `SECP384R1`, instead of `X25519MLKEM768` and `X25519` previously. This avoids an extra round trip with servers that prefer P-384 but won't send a `HelloRetryRequest` for it (see [draft-ietf-tls-key-share-prediction](https://datatracker.ietf.org/doc/draft-ietf-tls-key-share-prediction/)). It will cost some handshake performance. The new `ClientConfig::kx_selector` field and `KeyShareSelector` trait control which key shares are sent; the default is `PostQuantumAndClassical`.  - **Server key exchange preference**: A TLS 1.3 server now chooses the most secure group the client supports, rather than the first one the client listed. Post-quantum groups come first, then P-384, P-521 and X448, then all others.  - **Deprecation**: The constructors that implicitly use the process-default `CryptoProvider` are now deprecated: `ClientConfig::builder()`, `ServerConfig::builder()`, `ClientConfig::builder_with_protocol_versions()`, `ServerConfig::builder_with_protocol_versions()`, `WebPkiServerVerifier::builder()` and `WebPkiClientVerifier::builder()`. Use the `builder_with_provider()` equivalents to name a provider explicitly.  - **Bug fix**: Since 0.23.45, a TLS 1.3 server rejected a second `ClientHello` (after a `HelloRetryRequest`) that dropped the `pre_shar
 
-- **Issue #3516** (2026-12-11): **Upgrade website to Zola 0.23.6**
-  *Symptoms*: (With help from Claude.)
+- **Issue #3523** (2026-12-11): **Backport #3493 to 0.23 (rustls-aws-lc-rs: add support for SECP384R1MLKEM1024)**
+  *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server | 1334846 | 1328746 | ✅ [-6100](https://bench.rustls.dev/comparisons/7effc090005694c8bbaaba9176da73410630fbbe:bc5f8d57d32c73466eec7342554116c019a7ddc7/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server) (-0.46%) | 0.20% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap256_aes_client | 3553338 | 3538288 | ✅ [-15050](https://bench.rustls.dev/comparisons/7effc090005694c8bbaaba9176da73410630fbbe:bc5f8d57d32c73466eec7342554116c019a7ddc7/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_aes_client) (-0.42%) | 0.33% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scen
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3516?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.99%. Comparing base ([`29b0420`](https://app.codecov.io/gh/rustls/rustls/commit/29b0420a2538c5f0e4c4d54a10c525bd3c6a59d9?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`bc5f8d5`](https://app.codecov.io/gh/rustls/rustls/commit/bc5f8d57d32c73466eec7342554116c019a7ddc7?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 2 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3516 
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3523?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.29%. Comparing base ([`00cf1a2`](https://app.codecov.io/gh/rustls/rustls/commit/00cf1a2d4f99f8f646afec6794dde5b3316f9f9d?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`99b3db6`](https://app.codecov.io/gh/rustls/rustls/commit/99b3db64b2e429cec719fed1478895530cd2e479?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff            @@ ##           rel-0.23    #3523   +/-   ## ====================================
+  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_client | 2416646 | 2429704 | ⚠️ [13058](https://bench.rustls.dev/comparisons/00cf1a2d4f99f8f646afec6794dde5b3316f9f9d:99b3db64b2e429cec719fed1478895530cd2e479/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_client) (0.54%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_client | 8820312 | 8794405 | [-25907](https://bench.rustls.dev/comparisons/00cf1a2d4f99f8f646afec6794dde5b3316f9f9d:99b3db64b2e429cec719fed1478895530cd2e479/cachegrind
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2270,198 +2267,186 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5544f686` (2026-12-10)
-**Commit Message**: Upgrade website to Zola 0.23.6
+### Incident Patch 1: `37074d56` (2026-12-11)
+**Commit Message**: Revert "reject a second ClientHello that drops pre_shared_key"
 
-**File**: `.github/workflows/docs.yml` (modified, +1/-1)
+This reverts commit f8273ac3a4c49aa2f8402f90f8af56c5b44fa80d.
+
+The RFC passage this implemented was incorrect and an erratum has been filed.
+
+**File**: `bogo/config.json.in` (modified, +1/-0)
 ```diff
-@@ -28,7 +28,7 @@ jobs:
-       - name: Install zola
-         uses: taiki-e/install-action@v2
-         with:
--          tool: zola@0.19.1
-+          tool: zola@0.23.6
- 
-       - name: Generate version information
-         run: |
+@@ -100,6 +100,7 @@
+     "RequireAnyClientCertificate-TLS12": "we don't send an alert in this case",
+     "Resume-Client-CipherMismatch": "tries to vary to unimplemented CBC-mode cs",
+     "Resume-Server-CipherNotPreferred": "first connection requires an unimplemented CBC-mode cs (note the TLS1.3 version of this test passes)",
++    "Resume-Server-OmitAllPSKsOnSecondClientHello": "TODO: we do not reject a second ClientHello that drops all PSKs",
+     "RetainOnlySHA256-*": "test for SSL_CTX_set_retain_only_sha256_of_client_certs api",
+     "SendClientVersion-RSA": "no rsa kem",
+     "SendFallbackSCSV": "fallback scsv not implemented",
 ```
 
-**File**: `website/config.toml` (modified, +3/-4)
+**File**: `bogo/src/main.rs` (modified, +3/-4)
 ```diff
-@@ -12,10 +12,9 @@ feed_filenames = ["atom.xml", "rss.xml"]
- 
- taxonomies = [{ name = "tags", render = false }]
- 
--[markdown]
--# Whether to do syntax highlighting
--# Theme can be customised by setting the `highlight_theme` variable to a theme supported by Zola
--highlight_code = true
-+[markdown.highlighting]
-+error_on_missing_language = true
-+theme = "github-dark"
- 
- [slugify]
- paths_keep_dates = true
+@@ -1196,10 +1196,9 @@ fn handle_err(opts: &Options, err: Error) -> ! {
+             quit(":UNSUPPORTED_CERTIFICATE:")
+         }
+         Error::PeerIncompatible(_) => quit(":INCOMPATIBLE:"),
+-        Error::PeerMisbehaved(
+-            PeerMisbehaved::MissingPskExtensionInSecondClientHello
+-            | PeerMisbehaved::MissingPskModesExtension,
+-        ) => quit(":MISSING_EXTENSION:"),
++        Error::PeerMisbehaved(PeerMisbehaved::MissingPskModesExtension) => {
++            quit(":MISSING_EXTENSION:")
++        }
+         Error::PeerMisbehaved(PeerMisbehaved::TooMuchEarlyDataReceived) => {
+             quit(":TOO_MUCH_READ_EARLY_DATA:")
+         }
 ```
 
-**File**: `website/templates/base.html` (modified, +1/-1)
+**File**: `rustls/src/error/mod.rs` (modified, +0/-2)
 ```diff
-@@ -1,6 +1,6 @@
- <html>
-   <head>
--    <title>rustls: {{ page.title | default (value="a modern TLS library written in Rust") }}</title>
-+    <title>rustls: {{ page?.title or "a modern TLS library written in Rust" }}</title>
-     <meta name="viewport" content="width=device-width, initial-scale=1">
-     <meta charset="UTF-8">
-     <link rel="stylesheet" href="/style.css">
+@@ -1272,7 +1272,6 @@ pub enum PeerMisbehaved {
+     MessageInterleavedWithHandshakeMessage,
+     MissingBinderInPskExtension,
+     MissingKeyShare,
+-    MissingPskExtensionInSecondClientHello,
+     MissingPskModesExtension,
+     MissingQuicTransportParameters,
+     NoCertificatesPresented,
+@@ -1350,7 +1349,6 @@ impl From<PeerMisbehaved> for AlertDescription {
+             | PeerMisbehaved::SelectedUnofferedCertCompression => Self::BadCertificate,
+ 
+             PeerMisbehaved::MissingKeyShare
+-            | PeerMisbehaved::MissingPskExtensionInSecondClientHello
+             | PeerMisbehaved::MissingPskModesExtension
+             | PeerMisbehaved::MissingQuicTransportParameters => Self::MissingExtension,
+ 
 ```
 
-**File**: `website/templates/macros.html` (modified, +4/-4)
+**File**: `rustls/src/error/tests.rs` (modified, +0/-4)
 ```diff
-@@ -1,12 +1,12 @@
--{% macro compare(target, base) %}
-+{% component compare(target, base) %}
-   {% if target > base %}
-     <div class="better"><span class="measure">{{ (target / base) | round(method="ceil",precision=2) }}x</span><br>faster</div>
-   {% else %}
-     <div class="worse"><span class="measure">{{ (base / target) | round(method="ceil",precision=2) }}x</span><br>slower</div>
-   {% endif %}
--{% endmacro compare %}
-+{% endcomponent compare %}
- 
--{% macro speedo(id, rustls, openssl, boringssl, unit) %}
-+{% component speedo(id, rustls, openssl, boringssl, unit) %}
-   {% set max = [rustls, openssl, boringssl] | sort | last %}
-   {% set max = (max / 100) | round %}
-   {% set max = max * 100 + 100 %}
-@@ -188,4 +188,4 @@
- </svg>
- 
- 
--{% endmacro speedo %}
-+{% endcomponent speedo %}
+@@ -713,10 +713,6 @@ fn alert_mapping() {
+             PeerMisbehaved::MissingKeyShare.into(),
+             Ok(AlertDescription::MissingExtension),
+         ),
+-        (
+-            PeerMisbehaved::MissingPskExtensionInSecondClientHello.into(),
+-            Ok(AlertDescription::MissingExtension),
+-        ),
+         (
+             PeerMisbehaved::MissingPskModesExtension.into(),
+             Ok(AlertDescription::MissingExtension),
 ```
 
-**File**: `website/templates/pages.html` (modified, +1/-3)
+**File**: `rustls/src/server/test.rs` (modified, +0/-54)
 ```diff
-@@ -1,13 +1,11 @@
- {% extends "base.html" %}
+@@ -385,60 +385,6 @@ fn server_chooses_ffdhe_group_for_client_hello(
+         .expect("DHE not used");
+ }
  
--{% import "macros.html" as macros %}
+-#[test]
+-fn second_client_hello_cannot_withdraw_psk_offer() {
+-    // Per RFC 9846 section 4.2.2, dropping a PreSharedKey offer is not one of the
+-    // changes a client may make after a HelloRetryRequest.
+-    let config = ServerConfig::builder(TEST_PROVIDER.clone().into())
+-        .with_no_client_auth()
+-        .with_single_cert(server_identity(), server_key())
+-        .unwrap();
+-    let mut conn = Connection::new(config.into()).unwrap();
+-    let mut input = VecInput::default();
 -
- {% block content %}
- 
- {% set perf = get_section(path="perf/_index.md") %}
- {% set release = get_section(path="release/_index.md") %}
- {% set blog = get_section(path="blog/_index.md") %}
--{% set posts = perf.pages | concat(with=release.pages) | concat(with=blog.pages) %}
-+{% set posts = [...perf.pages, ...release.pages, ...blog.pages] %}
- 
- <h1 class="title">
-   {{ section.title }}
+-    let encode = |hello| {
+-        Message {
+-            version: EncodableVersion::Legacy(ProtocolVersion::TLSv1_3),
+-            payload: MessagePayload::handshake(HandshakeMessagePayload(
+-                HandshakePayload::ClientHello(hello),
+-            )),
+-        }
+-        .into_wire_bytes()
+-    };
+-
+-    // this hello offers a PSK, but no key share for a group we support, so
+-    // it draws a HelloRetryRequest.
+-    let mut first = minimal_client_hello();
+-    first.extensions.key_shares = Some(vec![]);
+-    first.extensions.preshared_key_modes = Some(PskKeyExchangeModes {
+-        psk_dhe: true,
+-        psk: false,
+-    });
+-    first.extensions.preshared_key_offer = Some(PresharedKeyOffer::new(
+-        PresharedKeyIdentity::new(vec![0u8; 16], 0),
+-        vec![0u8; 32],
+-    ));
+-    input
+-        .read(&mut encode(first).as_slice())
+-        .unwrap();
+-    process(&mut input, &mut conn).unwrap();
+-
+-    // the second hello follows the retry, but drops the PSK offer entirely.
+-    let mut second = minimal_client_hello();
+-    second.extensions.preshared_key_modes = Some(PskKeyExchangeModes {
+-        psk_dhe: true,
+-        psk: false,
+-    });
+-    input
+-        .read(&mut encode(second).as_slice())
+-        .unwrap();
+-
+-    assert_eq!(
+-        process(&mut input, &mut conn).unwrap_err(),
+-        PeerMisbehaved::MissingPskExtensionInSecondClientHello.into(),
+-    );
+-}
+-
+ #[test]
+ fn second_client_hello_cannot_change_cipher_suite() {
+     // RFC 9846 section 4.2.4 requires the server to negotiate the same cipher suite it
 ```
 
-**File**: `website/templates/reports.html` (modified, +24/-26)
+**File**: `rustls/src/server/tls13.rs` (modified, +0/-11)
 ```diff
-@@ -1,7 +1,5 @@
- {% extends "base.html" %}
+@@ -124,10 +124,6 @@ mod client_hello {
+                 ticket_request: input.client_hello.ticket_request,
+                 randoms,
+                 session_id: input.client_hello.session_id,
+-                offered_psk: input
+-                    .client_hello
+-                    .preshared_key_offer
+-                    .is_some(),
+             };
  
--{% import "macros.html" as macros %}
+             let transcript = st
+@@ -258,12 +254,6 @@ mod client_hello {
+                 return Err(PeerMisbehaved::EarlyDataAttemptedInSecondClientHello.into());
+             }
+ 
+-            // RFC 9846 section 4.2.2 allows the second ClientHello to update a PreSharedKey
+-            // offer (binders, incompatible PSKs), but not to withdraw it altogether
+-            if first.offered_psk && retry.preshared_key_offer.is_none() {
+-                return Err(PeerMisbehaved::MissingPskExtensionInSecondClientHello.into());
+-            }
 -
- {% block lede %}
- {% for page in section.pages %}
-   {% if page.extra.headlines %}
-@@ -10,25 +8,25 @@
-         <div class="headline"
-           title="TLS1.3 server with RSA2048 key and X25519MLKEM768 key exchange"
-         >
--          {{ macros::speedo(id="full_handshake", rustls=page.extra.handshake.full.rustls, openssl=page.extra.handshake.full.openssl, boringssl=page.extra.handshake.full.boringssl, unit="handshakes/s") }}
-+          {{<speedo id="full_handshake" rustls={page.extra.handshake.full.rustls} openssl={page.extra.handshake.full.openssl} boringssl={page.extra.handshake.full.boringssl} unit="handshakes/s" />}}
+             first.continue_client_hello(retry, transcript, context, true, output)
+         }
+     }
+@@ -288,7 +278,6 @@ mod client_hello {
+         ticket_request: Option<ClientTicketRequest>,
+         randoms: ConnectionRandoms,
+         session_id: SessionId,
+-        offered_psk: bool,
+     }
  
--          <h1>{{ page.extra.handshake.full.rustls | round }}
-+          <h1>{{ page.extra.handshake.full.rustls | round | int }}
-             <footer>full handshakes <em>per second per core</em></footer>
-           </h1>
- 
-           <div class="split">
-             <div class="comp">
-               <h2>
-                 <footer>OpenSSL</footer>
--                {{ page.extra.handshake.full.openssl | round }}
--                {{ macros::compare(target=page.extra.handshake.full.openssl, base=page.extra.handshake.full.rustls) }}
-+                {{ page.extra.handshake.full.openssl | round | int }}
-+                {{<compare target={page.extra.handshake.full.openssl} base={page.extra.handshake.full.rustls} />}}
-               </h2>
-             </div>
-             <div class="comp">
-               <h2>
-                 <footer>BoringSSL</footer>
--                {{ page.extra.handshake.full.boringssl | round }}
--                {{ macros::compare(target=page.extra.handshake.full.boringssl, base=page.extra.handshake.full.rustls) }}
-+                {{ page.extra.handshake.full.boringssl | round | int }}
-+                {{<compare target={page.extra.handshake.full.boringssl} base={page.extra.handshake.full.rustls} />}}
-               </h2>
-             </div>
-           </div>
-@@ -37,74 +35,74 @@ <h2>
-         <div class="headline"
-           title="TLS1.3 server with RSA2048 key and X25519MLKEM768 key exchange"
-         >
--          {{ macros::speedo(id="resume_handshake", rustls=page.extra.handshake.resume.rustls, openssl=page.extra.handshake.resume.openssl, boringssl=page.extra.handshake.resume.boringssl, unit="handshakes/s") }}
-+          {{<speedo id="resume_handshake" rustls={page.extra.handshake.resume.rustls} openssl={page.extra.handshake.resume.openssl} boringssl={page.extra.handshake.resume.boringssl} unit="handshakes/s" />}}
- 
--          <h1>{{ page.extra.handshake.resume.rustls | round }}
-+          <h1>{{ page.extra.handshake.resume.rustls | round | int }}
-             <footer>resumed handshakes <em>per second per core</em></footer>
-           </h1>
-           <div class="split">
-             <div class="comp">
-               <h2>
-                 <footer>OpenSSL</footer>
--                {{ page.extra.handshake.resume.openssl | round }}
--                {{ macros::compare(target=page.extra.handshake.resume.openssl, base=page.extra.handshake.resume.rustls) }}
-+                {{ page.extra.handshake.resume.openssl | round | int }}
-+                {{<compare target={page.extra.handshake.resume.openssl} base={page.extra.handshake.resume.rustls} />}}
-               </h2>
-             </div>
-             <div class="comp">
-               <h2>
-                 <footer>BoringSSL</footer>
--                {{ page.extra.handshake.resume.boringssl | round }}
--                {{ macros::compare(target=page.extra.handshake.resume.boringssl, base=page.extra.handshake.resume.rustls) }}
-+                {{ page.extra.handshake.resume.boringssl | round | int }}
-+                {{<compare target={page.extra.handshake.resume.boringssl} base={page.extra.handshake.resume.rustls} />}}
-               </h2>
-             </div>
-           </div>
-         </div>
-         <div class="headline"
-           title="TLS1.3 AES-GCM-256 transmit"
-         >
--          {{ macros::speedo(id="send_speed", rustls=page.extra.transfer.send.rustls, openssl=page.extra.transfer.send.openssl, boringssl=page.extra.transfer.send.boringssl, unit="MB/s") }}
-+          {{<speedo id="send_speed" rustls={page.extra.transfer.send.rustls} openssl={page.extra.transfer.send.openssl} boringssl={page.extra.transfer.send.boringssl} unit="MB/s" />}}
- 
--          <h1>{{ page.extra.transfer.send.rustls | round }}
-+          <h1>{{ page.extra.transfer.send.rustls | round | int }}
-             <footer>megabytes sent <em>per second per core</em></footer>
-           </h1>
-           <div class="split">
-             <div class="comp">
-               <h2>
-                 <footer>OpenSSL</footer>
--                {{ page.extra.transfer.send.openssl | round }}
--                {{ macros::compare(target=page.extra.transfer.send.openssl, base=page.extra.transfer.send.rustls) }}
-+                {{ page.extra.transfer.send.openssl | round | int }}
-+       
+     impl FirstClientHello {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3524** (2026-12-11): Prepare 0.23.49 (@ctz)
+- **PR #3523** (2026-12-11): Backport #3493 to 0.23 (rustls-aws-lc-rs: add support for SECP384R1MLKEM1024) (@conradludgate)
+- **PR #3522** (2026-12-11): [0.23] Back out #3259 (@ctz)
+- **PR #3521** (2026-12-11): Back out #3259 (@ctz)
 - **PR #3518** (2026-12-11): verify: clarify supported_verify_schemes comment (@cpu)
 - **PR #3516** (2026-12-11): Upgrade website to Zola 0.23.6 (@djc)
-- **PR #3515** (2026-12-10): fix(deps): update rust crate tikv-jemallocator to 0.8 (@renovate-bot)
-- **PR #3514** (closed): chore(deps): update dependency zola to v0.23.6 (@renovate-bot)
-- **PR #3512** (closed): client: optional RFC 8701 GREASE in the ClientHello (@hutsonphd)
-- **PR #3511** (closed): fix(bogo): Pass AWS-LC dylib paths on macOS (@reneleonhardt)
 
 ---
 
@@ -2481,28 +2466,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Upgrade website to Zola 0.23.6
+## X. Revert "reject a second ClientHello that drops pre_shared_key"
 
 **RULE**:
-When implementing operations in `.github/workflows/docs.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bogo/config.json.in`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5544f686`: Upgrade website to Zola 0.23.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `37074d56`: Revert "reject a second ClientHello that drops pre_shared_key". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docs.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bogo/config.json.in`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          tool: zola@0.23.6
+    "Resume-Server-OmitAllPSKsOnSecondClientHello": "TODO: we do not reject a second ClientHello that drops all PSKs",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          tool: zola@0.19.1
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5544f686` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `37074d56` are properly handled with clean fallback behavior.

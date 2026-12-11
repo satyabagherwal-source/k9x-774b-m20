@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T20:15:41.267Z",
+  "last_updated": "2026-12-11T20:26:44.757Z",
   "directives": [
     {
       "id": "CD-001",
@@ -135822,6 +135822,46 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-27577E-requirements-replace-orjson-with-meteorj.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-SD0J",
+      "directive_title": "build(deps): bump serde from 1.0.229 to 1.0.230",
+      "source_repo": "gitoxidelabs-gitoxide-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SD0J-build-deps-bump-serde-from-1-0-229-to-1-0-230.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SF4H",
+      "directive_title": "Revert \"reject a second ClientHello that drops pre_shared_key\"",
+      "source_repo": "rustls-rustls-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SF4H-revert-reject-a-second-clienthello-that-drops-pre_shared_key.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-11",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E3A30D",
+      "directive_title": "build(deps): bump serde from 1.0.229 to 1.0.230",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gitoxidelabs-gitoxide",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E3A30D-build-deps-bump-serde-from-1-0-229-to-1-.md",
+      "staged_date": "2026-12-11"
+    },
+    {
+      "id": "CD-REV-D06631",
+      "directive_title": "Revert \"reject a second ClientHello that drops pre_shared_key\"",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rustls-rustls",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D06631-revert-reject-a-second-clienthello-that-.md",
       "staged_date": "2026-12-11"
     }
   ]

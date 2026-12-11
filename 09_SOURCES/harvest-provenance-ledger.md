@@ -18206,3 +18206,6 @@ Every entry in this ledger must capture:
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `ea8b7045` | Multi-dimensional audit evidence | 2026-12-11T20:04:23.922Z |
 | `learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-11T20:15:14.831Z |
 | `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `6abd8ee2` | Multi-dimensional audit evidence | 2026-12-11T20:15:29.826Z |
+| `learn-huggingface-psrben-visionhope` | `https://huggingface.co/PSRben/VisionHOPE` | `hf-psrben-` | Multi-dimensional audit evidence | 2026-12-11T20:26:24.491Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `95ab164f` | Multi-dimensional audit evidence | 2026-12-11T20:26:27.735Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `96b105bc` | Multi-dimensional audit evidence | 2026-12-11T20:26:37.628Z |

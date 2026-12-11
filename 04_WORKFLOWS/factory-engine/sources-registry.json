@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T20:15:33.692Z",
-    "lastVerified": "2026-12-11T20:15:33.692Z",
+    "lastChecked": "2026-12-11T20:26:41.225Z",
+    "lastVerified": "2026-12-11T20:26:41.225Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -262,9 +262,9 @@
   "nucleoidai-nucleoid": {
     "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "lastChecked": "2026-12-11T19:39:38.490Z",
+    "lastChecked": "2026-12-11T20:26:35.703Z",
     "revisionIdentifier": "abbfa029",
-    "lastVerified": "2026-12-11T19:39:38.490Z"
+    "lastVerified": "2026-12-11T20:26:35.703Z"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -843,14 +843,14 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T14:50:11.625Z",
-    "lastVerified": "2026-12-11T14:50:11.625Z",
+    "lastChecked": "2026-12-11T20:26:36.079Z",
+    "lastVerified": "2026-12-11T20:26:36.079Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
-    "contentHash": "dcfa037263c696cf47a1947bfe208c64b760e15ac91f29c54e2a3829bb1276bc",
+    "contentHash": "67a8692a6160a60a768ac2cc49f6efe5d0bebefda39bc3c353659c220632b2ae",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2655,5 +2655,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gitoxidelabs-gitoxide": {
+    "name": "GitoxideLabs/gitoxide",
+    "officialUrl": "https://github.com/GitoxideLabs/gitoxide",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-11T20:26:26.201Z",
+    "lastVerified": "2026-12-11T20:26:26.201Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-gitoxidelabs-gitoxide",
+    "contentHash": "a0e7faceb619a253451684d03dd015e31cef19eccbaa5321affcfb196055797b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-psrben-visionhope": {
+    "name": "PSRben/VisionHOPE",
+    "officialUrl": "https://huggingface.co/PSRben/VisionHOPE",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-11T20:26:23.587Z",
+    "lastVerified": "2026-12-11T20:26:23.587Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-psrben-visionhope",
+    "contentHash": "bb0f32d49630314233a5684bdd7c1a12a2a3b8610aff398117df58211b8239e5",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jhen0409-react-native-debugger": {
+    "name": "react-native-debugger",
+    "officialUrl": "https://github.com/jhen0409/react-native-debugger",
+    "lastChecked": "2026-12-11T20:26:25.859Z",
+    "revisionIdentifier": "bd3435a4",
+    "lastVerified": "2026-12-11T20:26:25.859Z"
+  },
+  "sorintlab-stolon": {
+    "name": "stolon",
+    "officialUrl": "https://github.com/sorintlab/stolon",
+    "lastChecked": "2026-12-11T20:26:28.388Z",
+    "revisionIdentifier": "bcea7a75",
+    "lastVerified": "2026-12-11T20:26:28.388Z"
+  },
+  "milvus-io-bootcamp": {
+    "name": "bootcamp",
+    "officialUrl": "https://github.com/milvus-io/bootcamp",
+    "lastChecked": "2026-12-11T20:26:33.206Z",
+    "revisionIdentifier": "b2be8cc8",
+    "lastVerified": "2026-12-11T20:26:33.206Z"
   }
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T20:15:42.032Z",
+  "last_updated": "2026-12-11T20:26:45.289Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34168,
+  "total_items": 34172,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212356,7 +212356,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/PSRben/VisionHOPE",
       "source_version": "hf-psrben-visionhope",
-      "content_hash": "83fc78be7d5cb9cb58b2f8dafb673f6947d7a163c976d2ddae303ec8c747eb02",
+      "content_hash": "bb0f32d49630314233a5684bdd7c1a12a2a3b8610aff398117df58211b8239e5",
       "dossier_path": "07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md",
       "promoted_rules": [],
@@ -212365,7 +212365,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T05:02:22.968Z",
+      "verified_at": "2026-12-11T20:26:24.174Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212382,9 +212382,9 @@
       "title": "Research & Knowledge Intelligence: PSRben/VisionHOPE Core Invariants",
       "repository": "PSRben/VisionHOPE",
       "source_version": "hf-psrben-visionhope",
-      "content_hash": "c302b797d5d744d8f7b33592f28ad56916122b31f2105697c490be692f5cd34d",
+      "content_hash": "5cc413a2adeae8ee737bf187407d90fbdf5b024f6fee821f200a5b09c505aa07",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T05:02:23.733Z"
+      "persisted_at": "2026-12-11T20:26:24.810Z"
     },
     "learn-github-argoproj-argo-workflows": {
       "learning_id": "learn-github-argoproj-argo-workflows",
@@ -212582,9 +212582,9 @@
       "title": "Research & Knowledge Intelligence: hf-psrben-visionhope-learnings Core Invariants",
       "repository": "hf-psrben-visionhope-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc8c9e5af1d239b0f2ce05e38e056ddece662ad46ea90f909d8686ddb2cd926b",
+      "content_hash": "4b8b74063da39598c74c270b0b636a9ddb30ddff54fa897f31edae1ef329dcf9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T05:02:35.460Z"
+      "persisted_at": "2026-12-11T20:26:43.132Z"
     },
     "candidate_directive-controller-fail-containerset-nodes-of-a-pod-rejected-by-kubelet": {
       "item_id": "candidate_directive-controller-fail-containerset-nodes-of-a-pod-rejected-by-kubelet",
@@ -257414,8 +257414,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "aa581582",
-      "content_hash": "f09c4c4daaf5cea664c8edf9e44a78db33ce1cb23e1e9e9f91a20ce531c05efd",
+      "source_version": "95ab164f",
+      "content_hash": "a0e7faceb619a253451684d03dd015e31cef19eccbaa5321affcfb196055797b",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -257543,6 +257543,11 @@
           "number": 13450,
           "title": "use `rustls` with `http-client-curl-rust-tls`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13549,
+          "title": "build(deps): bump serde from 1.0.229 to 1.0.230",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257550,7 +257555,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T09:10:42.162Z",
+      "verified_at": "2026-12-11T20:26:27.407Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257592,10 +257597,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "aa581582",
-      "content_hash": "a1aef32192180dd3ec2ae7964c274d25d9d6c83b3db255fd5b68c7cbf1bff5ff",
+      "source_version": "95ab164f",
+      "content_hash": "81f6b0b29f88c411fde522262b992a0e189a8b6b4bedd48cc7a9bd8bc7f144ac",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T09:10:43.117Z"
+      "persisted_at": "2026-12-11T20:26:28.346Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide",
@@ -257604,10 +257609,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "aa581582",
-      "content_hash": "3560b799077e19f46c239a126e268a639c0438452a8616fc74715aba5434863d",
+      "source_version": "95ab164f",
+      "content_hash": "2935fe9349b6a49af78cc92fa58120b85eb78d7916deddbe3636e475e8cc5ed0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T09:10:43.388Z"
+      "persisted_at": "2026-12-11T20:26:28.613Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -257789,9 +257794,9 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4aee2f3c412221cb03eb9a623963068b676bdc971e6c438bcec88073c0b0688",
+      "content_hash": "f91dd931a4d4f3431abd445e9323afe48fcc563aba482f3e84bd4085a8ce316a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T09:12:32.465Z"
+      "persisted_at": "2026-12-11T20:26:42.297Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning",
@@ -257801,9 +257806,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ca26a0e9821ee7bc1cedfc00fc1973a2e72bdc30502df0a30e9ca7da39af382",
+      "content_hash": "a6b0ac99cb7ffe429417b3dd63e93c6d25f143af44be34b1ffa62dedea778fc7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T09:12:32.718Z"
+      "persisted_at": "2026-12-11T20:26:42.553Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -273798,8 +273803,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "5544f686",
-      "content_hash": "dcfa037263c696cf47a1947bfe208c64b760e15ac91f29c54e2a3829bb1276bc",
+      "source_version": "96b105bc",
+      "content_hash": "67a8692a6160a60a768ac2cc49f6efe5d0bebefda39bc3c353659c220632b2ae",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -273942,6 +273947,11 @@
           "number": 13507,
           "title": "Upgrade website to Zola 0.23.6",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13550,
+          "title": "Revert \"reject a second ClientHello that drops pre_shared_key\"",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -273949,7 +273959,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T14:50:13.174Z",
+      "verified_at": "2026-12-11T20:26:37.304Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273991,10 +274001,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "5544f686",
-      "content_hash": "9a2b530409f85cd284c57ed9bbc40d32b92de53ea9eb9bdebf605febc4b32442",
+      "source_version": "96b105bc",
+      "content_hash": "cb6f5fb25ca3e4f07cf09a0152d32d46a04428eb41c82f69f6b11880af33b626",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T14:50:14.483Z"
+      "persisted_at": "2026-12-11T20:26:38.216Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -274003,10 +274013,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "5544f686",
-      "content_hash": "c8753210cdd73af3465eeb513f5b7a60215c12b966d788ca9294ab1bcc01217b",
+      "source_version": "96b105bc",
+      "content_hash": "12caed9a8e572749829919e6c90b501a1c2afe0a6a6cebb3853d4f11169ff1f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T14:50:14.833Z"
+      "persisted_at": "2026-12-11T20:26:38.465Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -274066,9 +274076,9 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d07a3d6033cef0bad9912703cf25d9521d210da9aba2776ddd1a97dc5132248",
+      "content_hash": "f494f2d7a99659e5a7e714e2d3f1945d17e485320588aa1fc96af12c976fd996",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T08:42:36.322Z"
+      "persisted_at": "2026-12-11T20:26:45.033Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings",
@@ -274078,9 +274088,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustls-rustls-learnings",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b890eff0c8f8edb6b2cc5ab9c7c2daa1b799e8a4fd8fad78c599f38cf66303d",
+      "content_hash": "35555d1b059bb89f2ad336f3b958566b719a78ae7a2f4218fc07c8dee84827a9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T08:42:36.756Z"
+      "persisted_at": "2026-12-11T20:26:45.289Z"
     },
     "candidate_directive-sql-respect-query-block-scope-in-sql-completion": {
       "item_id": "candidate_directive-sql-respect-query-block-scope-in-sql-completion",
@@ -476742,6 +476752,58 @@
       "content_hash": "31ec592ae767e94bf393ad2632d4c24857b8f44849dc9adc86a6fc8e64b50919",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T20:15:38.373Z"
+    },
+    "rule-13549": {
+      "learning_id": "rule-13549",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13549,
+      "title": "build(deps): bump serde from 1.0.229 to 1.0.230",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "95ab164f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T20:26:27.407Z"
+    },
+    "candidate_directive-build-deps-bump-serde-from-1-0-229-to-1-0-230": {
+      "item_id": "candidate_directive-build-deps-bump-serde-from-1-0-229-to-1-0-230",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SD0J-build-deps-bump-serde-from-1-0-229-to-1-0-230.md",
+      "title": "build(deps): bump serde from 1.0.229 to 1.0.230",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a80d4b5c60d302880a60b8fa8a0b70d71351462d17bfe382f97d2cf1176bb61e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T20:26:42.024Z"
+    },
+    "rule-13550": {
+      "learning_id": "rule-13550",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13550,
+      "title": "Revert \"reject a second ClientHello that drops pre_shared_key\"",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "96b105bc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T20:26:37.304Z"
+    },
+    "candidate_directive-revert-reject-a-second-clienthello-that-drops-pre_shared_key": {
+      "item_id": "candidate_directive-revert-reject-a-second-clienthello-that-drops-pre_shared_key",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SF4H-revert-reject-a-second-clienthello-that-drops-pre_shared_key.md",
+      "title": "Revert \"reject a second ClientHello that drops pre_shared_key\"",
+      "repository": "rustls-rustls-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6e8d6983ae41806156f96a611189966251e88b95aa207541312e671bfe3e6a07",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T20:26:44.757Z"
     }
   },
   "ai-builder-brain": {

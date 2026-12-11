@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T20:15:41.560Z",
+  "last_updated": "2026-12-11T20:26:45.033Z",
   "total_records": 3853,
   "domains": {
     "A": {
@@ -11516,8 +11516,8 @@
       "title": "Research & Knowledge Intelligence: PSRben/VisionHOPE Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-psrben-visionhope-research-knowledge-intelligence-psrben-visionhope-core-inva.md",
       "repository": "PSRben/VisionHOPE",
-      "content_hash": "c302b797d5d744d8f7b33592f28ad56916122b31f2105697c490be692f5cd34d",
-      "created_at": "2026-12-10T05:02:23.733Z"
+      "content_hash": "5cc413a2adeae8ee737bf187407d90fbdf5b024f6fee821f200a5b09c505aa07",
+      "created_at": "2026-12-11T20:26:24.810Z"
     },
     "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-core-invariants",
@@ -11576,8 +11576,8 @@
       "title": "Research & Knowledge Intelligence: hf-psrben-visionhope-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-psrben-visionhope-learnings-research-knowledge-intelligence-hf-psrben-visionh.md",
       "repository": "hf-psrben-visionhope-learnings",
-      "content_hash": "dc8c9e5af1d239b0f2ce05e38e056ddece662ad46ea90f909d8686ddb2cd926b",
-      "created_at": "2026-12-10T05:02:35.460Z"
+      "content_hash": "4b8b74063da39598c74c270b0b636a9ddb30ddff54fa897f31edae1ef329dcf9",
+      "created_at": "2026-12-11T20:26:43.132Z"
     },
     "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -22243,8 +22243,8 @@
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "repository": "GitoxideLabs/gitoxide",
-      "content_hash": "a1aef32192180dd3ec2ae7964c274d25d9d6c83b3db255fd5b68c7cbf1bff5ff",
-      "created_at": "2026-12-11T09:10:43.117Z"
+      "content_hash": "81f6b0b29f88c411fde522262b992a0e189a8b6b4bedd48cc7a9bd8bc7f144ac",
+      "created_at": "2026-12-11T20:26:28.346Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants",
@@ -22261,8 +22261,8 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-learnings-architecture-intelligence-gitoxidelabs-gitoxide-.md",
       "repository": "gitoxidelabs-gitoxide-learnings",
-      "content_hash": "f4aee2f3c412221cb03eb9a623963068b676bdc971e6c438bcec88073c0b0688",
-      "created_at": "2026-12-11T09:12:32.465Z"
+      "content_hash": "f91dd931a4d4f3431abd445e9323afe48fcc563aba482f3e84bd4085a8ce316a",
+      "created_at": "2026-12-11T20:26:42.297Z"
     },
     "DOM-J-C5E210D6": {
       "record_id": "DOM-J-C5E210D6",
@@ -26111,8 +26111,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "9a2b530409f85cd284c57ed9bbc40d32b92de53ea9eb9bdebf605febc4b32442",
-      "created_at": "2026-12-11T14:50:14.483Z"
+      "content_hash": "cb6f5fb25ca3e4f07cf09a0152d32d46a04428eb41c82f69f6b11880af33b626",
+      "created_at": "2026-12-11T20:26:38.216Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -26129,8 +26129,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "6d07a3d6033cef0bad9912703cf25d9521d210da9aba2776ddd1a97dc5132248",
-      "created_at": "2026-12-11T08:42:36.322Z"
+      "content_hash": "f494f2d7a99659e5a7e714e2d3f1945d17e485320588aa1fc96af12c976fd996",
+      "created_at": "2026-12-11T20:26:45.033Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",

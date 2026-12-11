@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-5CNI",
-    "timestamp": "2026-12-09T21:57:26.478Z",
-    "repository": "sentence-transformers/all-MiniLM-L6-v2",
-    "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
-    "contentHash": "c9dfb54d550a58f15b4d04621d3e8fda16e202058940b68f85bd30c1b1846883",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-5IAK",
-    "timestamp": "2026-12-09T21:57:33.788Z",
-    "repository": "midudev/preguntas-entrevista-react",
-    "learningId": "learn-github-midudev-preguntas-entrevista-react",
-    "contentHash": "20ea4464119d23585f950f5344d5f1810b046cecd9ba67d7753c6445823b0d39",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-JHP0",
-    "timestamp": "2026-12-09T22:08:26.196Z",
-    "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
-    "learningId": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
-    "contentHash": "27e20d2367cc8cb64fa0c697995f802dce2afeb520028010c84ffd2f9ed33716",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-JIKJ",
     "timestamp": "2026-12-09T22:08:27.331Z",
     "repository": "NVIDIA/cuda-rust",
@@ -7490,6 +7445,51 @@
     "repository": "xerj-org/xerj",
     "learningId": "learn-github-xerj-org-xerj",
     "contentHash": "f8b990e17e3a8821f559374a44764d7d938735c4e3aae09a4e43934bc77a18fd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-RZHH",
+    "timestamp": "2026-12-11T20:26:24.485Z",
+    "repository": "PSRben/VisionHOPE",
+    "learningId": "learn-huggingface-psrben-visionhope",
+    "contentHash": "bb0f32d49630314233a5684bdd7c1a12a2a3b8610aff398117df58211b8239e5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-S1ZM",
+    "timestamp": "2026-12-11T20:26:27.730Z",
+    "repository": "GitoxideLabs/gitoxide",
+    "learningId": "learn-github-gitoxidelabs-gitoxide",
+    "contentHash": "a0e7faceb619a253451684d03dd015e31cef19eccbaa5321affcfb196055797b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-S9MF",
+    "timestamp": "2026-12-11T20:26:37.623Z",
+    "repository": "rustls/rustls",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "67a8692a6160a60a768ac2cc49f6efe5d0bebefda39bc3c353659c220632b2ae",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

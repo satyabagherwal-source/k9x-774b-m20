@@ -595,8 +595,8 @@
     "sourceUrl": "https://huggingface.co/PSRben/VisionHOPE",
     "sourceVersion": "hf-psrben-visionhope",
     "license": "Open-Source",
-    "contentHash": "83fc78be7d5cb9cb58b2f8dafb673f6947d7a163c976d2ddae303ec8c747eb02",
-    "lastHarvestedAt": "2026-12-10T05:02:23.374Z",
+    "contentHash": "bb0f32d49630314233a5684bdd7c1a12a2a3b8610aff398117df58211b8239e5",
+    "lastHarvestedAt": "2026-12-11T20:26:24.491Z",
     "learningId": "learn-huggingface-psrben-visionhope"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf": {
@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "5544f686",
+    "sourceVersion": "96b105bc",
     "license": "NOASSERTION",
-    "contentHash": "dcfa037263c696cf47a1947bfe208c64b760e15ac91f29c54e2a3829bb1276bc",
-    "lastHarvestedAt": "2026-12-11T14:50:13.599Z",
+    "contentHash": "67a8692a6160a60a768ac2cc49f6efe5d0bebefda39bc3c353659c220632b2ae",
+    "lastHarvestedAt": "2026-12-11T20:26:37.628Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {
@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "aa581582",
+    "sourceVersion": "95ab164f",
     "license": "Apache-2.0",
-    "contentHash": "f09c4c4daaf5cea664c8edf9e44a78db33ce1cb23e1e9e9f91a20ce531c05efd",
-    "lastHarvestedAt": "2026-12-11T09:10:42.504Z",
+    "contentHash": "a0e7faceb619a253451684d03dd015e31cef19eccbaa5321affcfb196055797b",
+    "lastHarvestedAt": "2026-12-11T20:26:27.735Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {

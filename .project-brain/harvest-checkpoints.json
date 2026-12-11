@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T20:15:29.835Z",
+  "last_updated": "2026-12-11T20:26:37.637Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -740,14 +740,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-psrben-visionhope",
-      "content_hash": "83fc78be7d5cb9cb58b2f8dafb673f6947d7a163c976d2ddae303ec8c747eb02",
-      "verified_at": "2026-12-10T05:02:23.384Z",
+      "content_hash": "bb0f32d49630314233a5684bdd7c1a12a2a3b8610aff398117df58211b8239e5",
+      "verified_at": "2026-12-11T20:26:24.499Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T05:02:23.384Z"
+      "last_updated": "2026-12-11T20:26:24.499Z"
     },
     "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF": {
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "dcfa037263c696cf47a1947bfe208c64b760e15ac91f29c54e2a3829bb1276bc",
-      "verified_at": "2026-12-11T14:50:13.612Z",
+      "content_hash": "67a8692a6160a60a768ac2cc49f6efe5d0bebefda39bc3c353659c220632b2ae",
+      "verified_at": "2026-12-11T20:26:37.636Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T14:50:13.612Z"
+      "last_updated": "2026-12-11T20:26:37.636Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "f09c4c4daaf5cea664c8edf9e44a78db33ce1cb23e1e9e9f91a20ce531c05efd",
-      "verified_at": "2026-12-11T09:10:42.513Z",
+      "content_hash": "a0e7faceb619a253451684d03dd015e31cef19eccbaa5321affcfb196055797b",
+      "verified_at": "2026-12-11T20:26:27.743Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T09:10:42.513Z"
+      "last_updated": "2026-12-11T20:26:27.744Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",
