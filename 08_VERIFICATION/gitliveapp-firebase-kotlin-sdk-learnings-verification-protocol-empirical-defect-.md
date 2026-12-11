@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T00:22:25.413Z",
+  "timestamp": "2026-12-11T06:07:21.194Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gitliveapp-firebase-kotlin-sdk-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gitliveapp-firebase-kotlin-sdk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T00:22:25.413Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T06:07:21.194Z`  
 > **Learning ID**: `LEARN-EVO-gitliveapp-firebase-kotlin-sdk-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gitliveapp-firebase-kotlin-sdk-learnings.md`  
 > **Source**: github ([https://github.com/GitLiveApp/firebase-kotlin-sdk](https://github.com/GitLiveApp/firebase-kotlin-sdk))  
-> **Source Version**: `3e85c14e`  
+> **Source Version**: `decc09bb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T00:22:08.690Z  
+> **Timestamp**: 2026-12-11T06:07:11.587Z  
 > **Learning ID**: `learn-github-gitliveapp-firebase-kotlin-sdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitliveapp-firebase-kotlin-sdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitLiveApp/firebase-kotlin-sdk](https://github.com/GitLiveApp/firebase-kotlin-sdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T00:22:08.685Z  
+> **Harvest Timestamp**: 2026-12-11T06:07:11.582Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Firebase Kotlin Multiplatform SDK
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1735 stars
+- **Stars / Engagement**: 1736 stars
 
 ---
 
@@ -955,479 +955,563 @@ public actual class FirebaseAnalytics private constructor(internal actual val na
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8b55a533` (2026-12-07)
-**Commit Message**: Give firebase-crashlytics JVM, JS and Wasm targets and fix the messaging JS import (#975)
+### Incident Patch 1: `decc09bb` (2026-12-08)
+**Commit Message**: Add the Kotlin Multiplatform port of the Notes sample and run it on every platform (#974)
 
-firebase-crashlytics now publishes every target the other modules do. On the JVM the header stubs bind to the no-op Crashlytics of firebase-java-sdk; on JS and Wasm the module carries its own no-op, every member of which is marked @UnsupportedOnJs, so a shared module that uses Crashlytics compiles everywhere and reports from Android and Apple. The common tests run on the three new targets.
+samples/notes-kmp is samples/notes-android ported as its KMP comments describe: the Firebase code moves into a shared module with Android, JVM, JS, Wasm and iOS targets over the published 3.0.0 artifacts, and the Android app depends on it. The flow the app performs is a common test with per-platform initialisation, plus an on-device test that drives the activity. The Sample Notes KMP workflow runs it on a Gradle managed Android emulator, an iOS simulator, headless Chrome for JS and Wasm, and the JVM, against the repository's Firebase emulators, on pull requests that touch the sample and by hand.
 
-firebase-messaging's JS externals had no @file:JsModule("firebase/messaging"), so FirebaseMessaging.getInstance() failed in any JS consumer with "getMessaging is not defined"; the import is added and JS and Wasm tests get a real instance in the browser.
-
-firebase-java-sdk goes to 0.8.6, which takes the shapes Android code relies on, so the Android SDK compatibility test of firebase-auth now runs on the JVM too and the JVM joins the module's CI test targets.
-
-**File**: `README.md` (modified, +6/-3)
+**File**: `.github/actions/sample_emulators/action.yml` (added, +35/-0)
 ```diff
-@@ -142,7 +142,9 @@ from (`putString`, `putLong`, `putDouble`, nested bundles and the `items` array)
- `logEvent(FirebaseAnalytics.Event.PURCHASE) { param(FirebaseAnalytics.Param.VALUE, 9.99) }` and
- `logEvent(name, Bundle().apply { putString(...) })` work in common code. On the JVM analytics is a no-op, as Google Analytics has no
- client for the JVM and the [Firebase Java SDK](https://github.com/GitLiveApp/firebase-java-sdk)'s implementation drops what it receives; on JS and wasmJs the session timeout,
--session ID and analytics data reset do nothing, as the JS SDK has no equivalent, and carry `@UnsupportedOnJs`. For a step-by-step walkthrough of moving Android SDK code
-+session ID and analytics data reset do nothing, as the JS SDK has no equivalent, and carry `@UnsupportedOnJs`. Crashlytics has no client for the JVM, JS or wasmJs
-+at all: `firebase-crashlytics` still publishes those targets, with the Firebase Java SDK's no-op on the JVM and the module's own no-op on JS and wasmJs, so a shared module
-+that uses it compiles everywhere and reports from Android and Apple; every `FirebaseCrashlytics` member carries `@UnsupportedOnJs`. For a step-by-step walkthrough of moving Android SDK code
- into a shared module, including the compiler-guided replacement of the Android-only members, see
- [Migrating from the Firebase Android SDK](documentation/migrate-from-android.md). Custom classes are mapped by
- `com.google.firebase.serialization.FirebaseFormat` on every platform, Android included: a model class needs `@Serializable`
-@@ -182,13 +184,14 @@ available in common code
- |------------------------------------------------------------------------------------------------------------|------:|-------:|-------------:|
- | Available with the same signature (`OK`)                                                                   |  2893 |  92.9% |        97.3% |
- | &nbsp;&nbsp;of which the signature uses a shim or stand-in type (`Task`, `Context`, `Uri`, `Bundle`, `URL`) |   120 |   3.9% |         4.0% |
--| &nbsp;&nbsp;of which compile everywhere but do nothing or fail on JS and Wasm (`@UnsupportedOnJs`)         |    21 |   0.7% |         0.7% |
-+| &nbsp;&nbsp;of which compile everywhere but do nothing or fail on JS and Wasm (`@UnsupportedOnJs`)         |    41 |   1.3% |         1.4% |
- | Available as a deprecated member with a replacement (`MAP`)                                                |    54 |   1.7% |         1.8% |
- | Available through an inherited member or a property (`MAP`)                                                |    25 |   0.8% |         0.8% |
- | Omitted (`OMIT`)                                                                                           |     6 |   0.2% |              |
- | Excluded from the count: hidden, Android-only or unavailable in the iOS or JS SDK (`HIDE`, `PLAT`, `UNAV`, `SKIP`) |   135 |   4.3% |              |
- 
--The 21 `@UnsupportedOnJs` members are the analytics session timeout, session ID and data reset, the auth custom domain, the
-+The 41 `@UnsupportedOnJs` members are the whole `FirebaseCrashlytics` API (there is no Crashlytics JS SDK; the builders of its
-+custom keys work), the analytics session timeout, session ID and data reset, the auth custom domain, the
- database persistence settings and `keepSynced`, the synchronous Firestore `Transaction.get`, the messaging topic subscriptions
- and auto-init flag, the `URL`- and `String`-taking `newHttpMetric` on perf, and the storage download retry time and
- file-path uploads and downloads; they compile in common code and carry an opt-in warning until the caller accepts that they
-```
-
-**File**: `firebase-auth/build.gradle.kts` (modified, +7/-3)
-```diff
-@@ -204,13 +204,17 @@ kotlin {
-             project.extensions.getByType<SourceSetContainer>().getByName("jvmMain").java.srcDir("src/jvmMain/java")
-         }
- 
--        // The test written against the com.google.firebase.auth API is shared by every test target but the JVM: tests compile
--        // against firebase-java-sdk's own classes (the header stubs are stripped), whose Kotlin shapes differ in places from the
--        // Android SDK's Java ones (listener interfaces are not `fun interface`s, `setLanguageCode` is a property setter).
-+        // The test written against the com.google.firebase.auth API is shared by every test target. On the JVM it compiles
-+        // against firebase-java-sdk's own classes (the header stubs are stripped), which since 0.8.6 take the shapes Android
-+        // code relies on: the listener interfaces are `fun interface`s, the settings the Android SDK exposes as Java setters
-+        // have setter functions beside their properties, and errors carry the Android SDK's exception types and codes.
-         val androidSdkCompatTest = "src/androidSdkCompatTest/kotlin"
-         if (supportedPlatforms.contains(TargetPlatform.Js) || supportedPlatforms.contains(TargetPlatform.WasmJs) || supportedPlatforms.supportsApple()) {
-             getByName("nonJvmTest") { kotlin.srcDir(androidSdkCompatTest) }
-         }
-+        if (supportedPlatforms.contains(TargetPlatform.Jvm)) {
-+            getByName("jvmTest") { kotlin.srcDir(androidSdkCompatTest) }
-+        }
- 
-         if (supportedPlatforms.contains(TargetPlatform.Android)) {
-             // The Android tests compile against the real SDK, whose listener interfaces carry checker-framework annotations
-```
-
-**File**: `firebase-auth/src/jvmTest/kotlin/dev/gitlive/firebase/auth/auth.kt` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ package dev.gitlive.firebase.auth
- 
- import dev.gitlive.firebase.testContext
- 
--actual val emulatorHost: String = "10.0.2.2"
-+actual val emulatorHost: String = "localhost"
- 
- actual val context: Any = testContext
- 
-```
-
-**File**: `firebase-crashlytics/api/firebase-crashlytics.klib.api` (modified, +16/-7)
-```diff
-@@ -1,5 +1,6 @@
- // Klib ABI Dump
--// Targets: [iosArm64, iosSimulatorArm64, iosX64, macosArm64]
-+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, macosArm64, wasmJs]
-+// Alias: apple => [iosArm64, iosSimulatorArm64, iosX64, macosArm64]
- // Rendering settings:
- // - Signature version: 2
- // - Show manifest properties: true
-@@ -23,16 +24,12 @@ final class com.google.firebase.crashlytics/CustomKeysAndValues { // com.google.
- }
- 
- final class com.google.firebase.crashlytics/FirebaseCrashlytics { // com.google.firebase.crashlytics/FirebaseCrashlytics|null[0]
--    final val ios // com.google.firebase.crashlytics/FirebaseCrashlytics.ios|{}ios[0]
--        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.crashlytics/FIRCrashlytics // com.google.firebase.crashlytics/FirebaseCrashlytics.ios.<get-ios>|<get-ios>(){}[0]
-     final val isCrashlyticsCollectionEnabled // com.google.firebase.crashlytics/FirebaseCrashlytics.isCrashlyticsCollectionEnabled|{}isCrashlyticsCollectionEnabled[0]
-         final fun <get-isCrashlyticsCollectionEnabled>(): kotlin/Boolean // com.google.firebase.crashlytics/FirebaseCrashlytics.isCrashlyticsCollectionEnabled.<get-isCrashlyticsCollectionEnabled>|<get-isCrashlyticsCollectionEnabled>(){}[0]
- 
-     final fun checkForUnsentReports(): com.google.android.gms.tasks/Task<kotlin/Boolean> // com.google.firebase.crashlytics/FirebaseCrashlytics.checkForUnsentReports|checkForUnsentReports(){}[0]
-     final fun deleteUnsentReports() // com.google.firebase.crashlytics/FirebaseCrashlytics.deleteUnsentReports|deleteUnsentReports(){}[0]
-     final fun didCrashOnPreviousExecution(): kotlin/Boolean // com.google.firebase.crashlytics/FirebaseCrashlytics.didCrashOnPreviousExecution|didCrashOnPreviousExecution(){}[0]
--    final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.crashlytics/FirebaseCrashlytics.equals|equals(kotlin.Any?){}[0]
--    final fun hashCode(): kotlin/Int // com.google.firebase.crashlytics/FirebaseCrashlytics.hashCode|hashCode(){}[0]
-     final fun log(kotlin/String) // com.google.firebase.crashlytics/FirebaseCrashlytics.log|log(kotlin.String){}[0]
-     final fun recordException(kotlin/Throwable) // com.google.firebase.crashlytics/FirebaseCrashlytics.recordException|recordException(kotlin.Throwable){}[0]
-     final fun recordException(kotlin/Throwable, com.google.firebase.crashlytics/CustomKeysAndValues) // com.google.firebase.crashlytics/FirebaseCrashlytics.recordException|recordException(kotlin.Throwable;com.google.firebase.crashlytics.CustomKeysAndValues){}[0]
-@@ -52,6 +49,16 @@ final class com.google.firebase.crashlytics/FirebaseCrashlytics { // com.google.
-     final object Companion { // com.google.firebase.crashlytics/FirebaseCrashlytics.Companion|null[0]
-         final fun getInstance(): com.google.firebase.crashlytics/FirebaseCrashlytics // com.google.firebase.crashlytics/FirebaseCrashlytics.Companion.getInstance|getInstance(){}[0]
-     }
+@@ -0,0 +1,35 @@
++name: 'Sample emulators'
++description: 'Sets up the JDK, Node and Gradle, and starts the Firebase emulators the Notes sample talks to'
 +
-+    // Targets: [apple]
-+    final val ios // com.google.firebase.crashlytics/FirebaseCrashlytics.ios|{}ios[0]
-+        final fun <get-ios>(): swiftPMImport.dev.gitlive.firebase.crashlytics/FIRCrashlytics // com.google.firebase.crashlytics/FirebaseCrashlytics.ios.<get-ios>|<get-ios>(){}[0]
-+
-+    // Targets: [apple]
-+    final fun equals(kotlin/Any?): kotlin/Boolean // com.google.firebase.crashlytics/FirebaseCrashlytics.equals|equals(kotlin.Any?){}[0]
-+
-+    // Targets: [apple]
-+    final fun hashCode(): kotlin/Int // com.google.firebase.crashlytics/FirebaseCrashlytics.hashCode|hashCode(){}[0]
- }
- 
- final class com.google.firebase.crashlytics/KeyValueBuilder { // com.google.firebase.crashlytics/KeyValueBuilder|null[0]
-@@ -95,11 +102,13 @@ final val com.google.firebase.crashlytics/crashlytics // com.google.firebase.cra
-     final fun (com.google.firebase/Firebase).<get-crashlytics>(): com.google.firebase.crashlytics/FirebaseCrashlytics // com.google.firebase.crashlytics/crashlytics.<get-crashlytics>|<get-crashlytics>@com.google.firebase.Firebase(){}[0]
- final val dev.gitlive.firebase.crashlytics/crashlytics // dev.gitlive.firebase.crashlytics/crashlytics|@dev.gitlive.firebase.Firebase{}crashlytics[0]
-     final fun (dev.gitlive.firebase/Firebase).<get-crashlytics>(): dev.gitlive.firebase.crashlytics/FirebaseCrashlytics // dev.gitlive.firebase.crashlytics/crashlytics.<get-crashlytics>|<get-crashlytics>@dev.gitlive.firebase.Firebase(){}[0]
--final val dev.gitlive.firebase.crashlytics/ios // dev.gitlive.firebase.crashlytics/ios|@dev.gitlive.firebase.crashlytics.FirebaseCrashlytics{}ios[0]
--    final fun (dev.gitlive.firebase.crashlytics/FirebaseCrashlytics).<get-ios>(): swiftPMImport.dev.gitlive.firebase.crashlytics/FIRCrashlytics // dev.gitlive.firebase.crashlytics/ios.<get-ios>|<get-ios>@dev.gitlive.firebase.crashlytics.FirebaseCrashlytics(){}[0]
- 
- final fun (com.google.firebase.crashlytics/FirebaseCrashlytics).com.google.firebase.crashlytics/recordException(kotlin/Throwable, kotlin/Function1<com.google.firebase.crash
++runs:
++  using: "composite"
++  steps:
++    - name: Set up JDK
++      uses: actions/setup-java@v6
++      with:
++        distribution: 'temurin'
++        java-version: '21'
++    - name: Set up Node.js
++      uses: actions/setup-node@v6
++      with:
++        node-version: '24'
++    - name: Gradle cache
++      uses: gradle/actions/setup-gradle@v4
++    - name: Firebase emulator cache
++      uses: actions/cache@v5
++      with:
++        path: ~/.cache/firebase/emulators
++        key: firebase-emulators-${{ runner.os }}-${{ hashFiles('test/firebase.json') }}
++        restore-keys: |
++          firebase-emulators-${{ runner.os }}-
++    - name: Install Firebase tools
++      shell: bash
++      run: npm install -g firebase-tools wait-on
++    - name: Install the test functions
++      shell: bash
++      run: npm install --prefix test/functions
++    - name: Start the Firebase emulators
++      shell: bash
++      run: |
++        firebase emulators:start --config=./test/firebase.json --project fir-kotlin-sdk --only auth,firestore,storage,functions > emulators.log 2>&1 &
++        wait-on -t 180000 tcp:127.0.0.1:9099 tcp:127.0.0.1:8080 tcp:127.0.0.1:9199 tcp:127.0.0.1:5001
 ```
 
-**File**: `firebase-crashlytics/api/jvm/firebase-crashlytics.api` (added, +34/-0)
+**File**: `.github/workflows/sample_notes_kmp.yml` (added, +113/-0)
 ```diff
-@@ -0,0 +1,34 @@
-+public final class dev/gitlive/firebase/crashlytics/CrashlyticsKt {
-+	public static final fun crashlytics (Ldev/gitlive/firebase/Firebase;Ldev/gitlive/firebase/FirebaseApp;)Ldev/gitlive/firebase/crashlytics/FirebaseCrashlytics;
-+	public static final fun getAndroid (Ldev/gitlive/firebase/crashlytics/FirebaseCrashlytics;)Lcom/google/firebase/crashlytics/FirebaseCrashlytics;
-+	public static final fun getCrashlytics (Ldev/gitlive/firebase/Firebase;)Ldev/gitlive/firebase/crashlytics/FirebaseCrashlytics;
-+	public static final fun recordException (Lcom/google/firebase/crashlytics/FirebaseCrashlytics;Ljava/lang/Throwable;Ljava/util/Map;)V
-+	public static final fun setCustomKeys (Lcom/google/firebase/crashlytics/FirebaseCrashlytics;Ljava/util/Map;)V
+@@ -0,0 +1,113 @@
++# Runs the ported Firebase Notes sample (samples/notes-kmp) against the Firebase emulators on every platform the shared
++# module targets: the Android app and shared flow on a Gradle managed emulator, the shared flow on an iOS simulator, in
++# headless Chrome for JS and Wasm, and on the JVM. It runs on pull requests that touch the sample, and by hand.
++name: Sample Notes KMP
++
++on:
++  workflow_dispatch:
++  pull_request:
++    paths:
++      - 'samples/notes-kmp/**'
++      - '.github/workflows/sample_notes_kmp.yml'
++      - '.github/actions/sample_emulators/**'
++
++concurrency:
++  group: sample-notes-kmp-${{ github.head_ref || github.ref }}
++  cancel-in-progress: true
++
++jobs:
++  android:
++    name: Android emulator
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v7
++      - name: Enable KVM group perms
++        run: |
++          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
++          sudo udevadm control --reload-rules
++          sudo udevadm trigger --name-match=kvm
++      - uses: ./.github/actions/sample_emulators
++      - name: Accept Android SDK licenses
++        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
++      - name: Run the shared flow and the app on the emulator
++        working-directory: samples/notes-kmp
++        run: >
++          ./gradlew :shared:gradleManagedDeviceDebugAndroidTest :app:gradleManagedDeviceDebugAndroidTest
++          --continue --no-parallel --max-workers=1
++          -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect
++          -Pandroid.experimental.testOptions.managedDevices.emulator.showKernelLogging=true
++      - uses: actions/upload-artifact@v4
++        if: always()
++        with:
++          name: android-reports
++          path: |
++            samples/notes-kmp/**/build/reports/androidTests/
++            samples/notes-kmp/**/build/outputs/androidTest-results/
++          if-no-files-found: ignore
++
++  ios:
++    name: iOS simulator
++    runs-on: macos-latest
++    steps:
++      - uses: actions/checkout@v7
++      - uses: maxim-lobanov/setup-xcode@v1
++        with:
++          xcode-version: '26.4.1'
++      - name: Boot an iOS simulator
++        run: |
++          set -euo pipefail
++          udid=$(xcrun simctl list devices available -j | python3 -c "
++          import json, sys
++          devices = json.load(sys.stdin)['devices']
++          for runtime, entries in devices.items():
++              if 'iOS' in runtime and entries:
++                  print(entries[0]['udid']); break
++          else:
++              sys.exit('No available iOS simulator')
++          ")
++          xcrun simctl boot "$udid"
++          xcrun simctl bootstatus "$udid" -b
++      - uses: ./.github/actions/sample_emulators
++      - name: Run the shared flow on the simulator
++        working-directory: samples/notes-kmp
++        run: ./gradlew :shared:iosSimulatorArm64Test
++      - uses: actions/upload-artifact@v4
++        if: always()
++        with:
++          name: ios-reports
++          path: samples/notes-kmp/shared/build/reports/tests/iosSimulatorArm64Test/
++          if-no-files-found: ignore
++
++  web:
++    name: Headless Chrome (JS and Wasm)
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v7
++      - uses: ./.github/actions/sample_emulators
++      - name: Run the shared flow in the browser
++        working-directory: samples/notes-kmp
++        run: ./gradlew :shared:jsBrowserTest :shared:wasmJsBrowserTest --continue
++      - uses: actions/upload-artifact@v4
++        if: always()
++        with:
++          name: web-reports
++          path: |
++            samples/notes-kmp/shared/build/reports/tests/jsBrowserTest/
++            samples/notes-kmp/shared/build/reports/tests/wasmJsBrowserTest/
++          if-no-files-found: ignore
++
++  jvm:
++    name: JVM
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v7
++      - uses: ./.github/actions/sample_emulators
++      - name: Run the shared flow on the JVM
++        working-directory: samples/notes-kmp
++        run: ./gradlew :shared:jvmTest
++      - uses: actions/upload-artifact@v4
++        if: always()
++        with:
++          name: jvm-reports
++          path: samples/notes-kmp/shared/build/reports/tests/jvmTest/
++          if-no-files-found: ignore
+```
+
+**File**: `samples/notes-kmp/README.md` (added, +69/-0)
+```diff
+@@ -0,0 +1,69 @@
++# Firebase Notes: an Android app ready to be ported to Kotlin Multiplatform
++
++A small notes app written against the [Firebase Android SDK](https://firebase.google.com/docs/android/setup), the
++starting point of a demonstration of porting a Firebase Android app to Kotlin Multiplatform with the
++[Firebase Kotlin SDK](../../README.md). It uses ten Firebase products the way an Android app does, and every line that
++has to change in the port carries a `// KMP:` comment saying what it becomes. The [migration guide](../../documentation/migrate-from-android.md)
++explains the rules behind those comments.
++
++The app signs in anonymously, keeps the user's notes in Cloud Firestore, uploads each note's text to Cloud Storage,
++calls a Cloud Function, reads its limits from Remote Config, and reports events, failures, traces, the installation id
++and the messaging token through Analytics, Crashlytics, Performance Monitoring, Installations and Cloud Messaging.
++
++## Running it
++
++The app is configured in code (`NotesFirebase`) against the Firebase emulators, so it needs no `google-services.json`.
++Start the emulators from the repository's `test` directory, whose `firebase.json` declares them and whose `functions`
++hold the `echo` function the app calls, and run the app on an Android emulator, which reaches them on `10.0.2.2`:
++
++```
++cd ../../test && npm --prefix functions install && npx firebase-tools emulators:start --project fir-kotlin-sdk
++./gradlew :app:installDebug
++```
++
++Set `NotesFirebase.EMULATOR_HOST` to `null` to use a real project instead; the options then need your own project's values.
++
++## How the code is laid out for the port
++
++The sources are already split the way the Kotlin Multiplatform project will be:
++
++| Directory | Today | After the port |
++| --- | --- | --- |
++| `app/src/main/kotlin/dev/gitlive/notes/shared/` | the Firebase code, with no Android UI in it | `shared/src/commonMain/kotlin/dev/gitlive/notes/shared/`, compiled for Android, iOS, JS, Wasm and the JVM |
++| `app/src/main/kotlin/dev/gitlive/notes/shared/platform/` | the Firebase code only Android can have | `shared/src/androidMain/…/platform/`, with `expect` declarations in `commonMain` where common code calls it |
++| `app/src/main/kotlin/dev/gitlive/notes/` | `NotesApplication` and `MainActivity` | the Android app, unchanged, depending on `:shared` |
++
++The build files carry the same comments: the Firebase BoM and `com.google.firebase:firebase-<module>` dependencies of
++`app/build.gradle.kts` become `dev.gitlive:firebase-<module>` in the shared module's `commonMain`, and the
++kotlinx.serialization plugin joins the shared module so the model class can be `@Serializable`.
++
++## What changes, by kind
++
++Most of the Firebase code moves without edits: `FirebaseApp.getApps(context)` and `initializeApp(context, options)`,
++`useEmulator`, anonymous and email sign-in, the auth state listener, `collection().document().update(field, value)`,
++`delete()`, `FieldValue.serverTimestamp()`, `orderBy` and `addSnapshotListener(listener)`, `putBytes`, `getBytes` and
++`getDownloadUrl`, `getHttpsCallable().call(data)`, `setConfigSettingsAsync`, `fetchAndActivate`, `getLong` and
++`getString`, `logEvent(name, Bundle)` with the `Event` and `Param` constants, `setUserId` and `setUserProperty`,
++`log`, `setCustomKey` and `recordException`, `newTrace().start()`/`stop()`, `FirebaseInstallations.getId()`,
++`isAutoInitEnabled`, `getToken()` and `subscribeToTopic`, and `Task.await()` on all of them. Each kind of change the
++compiler will ask for appears at least once:
++
++| Kind of change | Where | What it becomes |
++| --- | --- | --- |
++| The dependency | `app/build.gradle.kts` | `api("dev.gitlive:firebase-<module>")` in the shared module's `commonMain`, so the app still sees the Firebase types it uses; the BoM and `kotlinx-coroutines-play-services` go |
++| A member deprecated with an error because it maps a class by reflection | `NotesRepository.add`, `save` | `addData`, `setData` from `com.google.firebase.serialization` |
++| A class-taking read that is not declared, as `java.lang.Class` is JVM-only | `NotesRepository.load`, `listen` | the reified `toObject<Note>()`, `toObjects<Note>()` |
++| The mapping annotations | `Note` | `@Serializable`, kotlinx.serialization's `@SerialName` and `@Transient`, and `@DocumentId`/`@ServerTimestamp` from `com.google.firebase.serialization` |
++| A member deprecated with an error because it takes or returns a JVM type | `NotesRepository.createdOn`, `NoteAttachments.upload`, `NotesBackend.echo` | `toKotlinInstant()`, `putStream(RawSource)`, `setTimeout(Duration)` |
++| An Android resource in the API | `NotesSettings.load` | `setDefaultsAsync(Map)` |
++| `Task<Void>` named in a signature | `NotesRepository.save` | `Task<Nothing?>`; inferred types, as in `rename`, need nothing |
++| An Android type in the signature, so the member is not declared | `platform/ActivityScopedNotes.kt` | stays in `androidMain` (its read still b
+```
+
+**File**: `samples/notes-kmp/app/build.gradle.kts` (added, +50/-0)
+```diff
+@@ -0,0 +1,50 @@
++// The Android app module. Lines marked "KMP:" change when the app is ported: the Firebase dependencies move to the shared
++// module's commonMain, as the Firebase Kotlin SDK modules of the same names, and this module depends on `:shared`.
++plugins {
++    id("com.android.application")
++    id("org.jetbrains.kotlin.android")
++    // The Google Services plugin is not applied: Firebase is configured in code (see NotesFirebase), which keeps the
++    // sample self-contained. An app that applies it keeps doing so here, on the Android app, after the port.
 +}
 +
-+public final class dev/gitlive/firebase/crashlytics/FirebaseCrashlytics {
-+	public final fun deleteUnsentReports ()V
-+	public final fun didCrashOnPreviousExecution ()Z
-+	public fun equals (Ljava/lang/Object;)Z
-+	public final fun getCompat ()Lcom/google/firebase/crashlytics/FirebaseCrashlytics;
-+	public fun hashCode ()I
-+	public final fun log (Ljava/lang/String;)V
-+	public final fun recordException (Ljava/lang/Throwable;)V
-+	public final fun recordException (Ljava/lang/Throwable;Ljava/util/Map;)V
-+	public final fun sendUnsentReports ()V
-+	public final fun setCrashlyticsCollectionEnabled (Z)V
-+	public final fun setCustomKey (Ljava/lang/String;D)V
-+	public final fun setCustomKey (Ljava/lang/String;F)V
-+	public final fun setCustomKey (Ljava/lang/String;I)V
-+	public final fun setCustomKey (Ljava/lang/String;J)V
-+	public final fun setCustomKey (Ljava/lang/String;Ljava/lang/String;)V
-+	public final fun setCustomKey (Ljava/lang/String;Z)V
-+	public final fun setCustomKeys (Ljava/util/Map;)V
-+	public final fun setUserId (Ljava/lang/String;)V
-+	public fun toString ()Ljava/lang/String;
++android {
++    namespace = "dev.gitlive.notes"
++    compileSdk = 34
++
++    defaultConfig {
++        applicationId = "dev.gitlive.notes"
++        minSdk = 23
++        targetSdk = 34
++        versionCode = 1
++        versionName = "1.0"
++        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
++    }
++    testOptions {
++        animationsDisabled = true
++        managedDevices.allDevices.create<com.android.build.api.dsl.ManagedVirtualDevice>("gradleManagedDevice") {
++            device = "Pixel 2"
++            apiLevel = 33
++            systemImageSource = "google-atd"
++            require64Bit = true
++        }
++    }
++
++    compileOptions {
++        sourceCompatibility = JavaVersion.VERSION_17
++        targetCompatibility = JavaVersion.VERSION_17
++    }
 +}
 +
-+public class dev/gitlive/firebase/crashlytics/FirebaseCrashlyticsException : com/google/firebase/FirebaseException {
-+	public fun <init> (Ljava/lang/String;)V
++kotlin {
++    compilerOptions {
++        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
++    }
 +}
 +
++dependencies {
++    implementation(project(":shared"))
++    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
++    androidTestImplementation("androidx.test:runner:1.6.2")
++    androidTestImplementation("androidx.test:core:1.6.1")
++    androidTestImplementation("androidx.test.ext:junit:1.2.1")
++}
 ```
 
-**File**: `firebase-crashlytics/build.gradle.kts` (modified, +42/-3)
+**File**: `samples/notes-kmp/app/src/androidTest/kotlin/dev/gitlive/notes/MainActivityTest.kt` (added, +65/-0)
 ```diff
-@@ -84,7 +84,9 @@ kotlin {
-         }
-     }
- 
--    // jvm()
-+    if (supportedPlatforms.contains(TargetPlatform.Jvm)) {
-+        jvm()
-+    }
- 
-     if (supportedPlatforms.contains(TargetPlatform.Ios)) {
-         iosArm64()
-@@ -113,6 +115,33 @@ kotlin {
-         }
-     }
- 
-+    if (supportedPlatforms.contains(TargetPlatform.WasmJs)) {
-+        @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
-+        wasmJs {
-+            nodejs()
-+            browser {
-+                testTask {
-+                    useKarma {
-+                        useChromeHeadless()
-+                    }
-+                }
-+            }
-+        }
-+    }
+@@ -0,0 +1,65 @@
++package dev.gitlive.notes
 +
-+    if (supportedPlatforms.contains(TargetPlatform.Js)) {
-+        js(IR) {
-+            useCommonJs()
-+            browser {
-+                testTask {
-+                    useKarma {
-+                        useChromeHeadless()
-+                    }
-+                }
-+            }
-+        }
-+    }
-+
-     sourceSets {
-         all {
-             languageSettings.apply {
-@@ -154,8 +183,18 @@ kotlin {
-             }
-         }
- 
--//        getByName("jvmMain") {
--//        }
-+        // The header stubs and the wrapper's Android code are shared by the Android and JVM targets: firebase-java-sdk
-+        // ports the Android Crashlytics API as a no-op, so the stubs are stripped on both and bind to its classes.
-+        if (supportedPlatforms.contains(TargetPlatform.Jvm)) {
-+            getByName("jvmMain") {
-+                kotlin.srcDir("src/androidMain/kotlin")
-+            }
-+            getByName("jvmTest") {
-+                dependencies {
-+                    implementation(kotlin("test-junit"))
-+                }
-+            }
-+        }
-     }
- }
- 
-```
-
-**File**: `firebase-crashlytics/src/commonMain/kotlin/dev/gitlive/firebase/crashlytics/crashlytics.kt` (modified, +7/-0)
-```diff
-@@ -4,6 +4,9 @@
- 
- @file:JvmName("CrashlyticsKt")
- @file:JvmMultifileClass
-+// The wrapper delegates to the com.google.firebase.crashlytics layer, which is a no-op on JS and Wasm (there is no
-+// Crashlytics JS SDK) and says so with @UnsupportedOnJs on every member; the wrapper's own documentation says the same.
-+@file:OptIn(UnsupportedOnJs::class)
- 
- package dev.gitlive.firebase.crashlytics
- 
-@@ -14,6 +17,7 @@ import com.google.firebase.crashlytics.CustomKeysAndValues
- import dev.gitlive.firebase.Firebase
- import dev.gitlive.firebase.FirebaseApp
- import dev.gitlive.firebase.FirebaseException
-+import dev.gitlive.firebase.UnsupportedOnJs
- import com.google.firebase.Firebase as CompatFirebase
- import com.google.firebase.crashlytics.FirebaseCrashlytics as CompatFirebaseCrashlytics
- import com.google.firebase.crashlytics.crashlytics as compatCrashlytics
-@@ -38,6 +42,9 @@ public fun Firebase.crashlytics(app: FirebaseApp): FirebaseCrashlytics = crashly
-  *
-  * By default, Firebase Crashlytics is automatically initialized.
-  *
-+ * Reports are sent from Android and Apple. Crashlytics has no client for the JVM, JS or Wasm, where every call is accepted
-+ * and dropped (recorded exceptions and log messages go to the platform log) so that shared code compiles and runs everywhere.
-+ *
-  * Call [Firebase.crashlytics] to get the singleton instance of
-  * [FirebaseCrashlytics].
-  *
-```
-
-**File**: `firebase-crashlytics/src/jsMain/kotlin/com/google/firebase/crashlytics/FirebaseCrashlytics.js.kt` (added, +145/-0)
-```diff
-@@ -0,0 +1,145 @@
-+/*
-+ * Copyright (c) 2026 GitLive Ltd.  Use of this source code is governed by the Apache 2.0 license.
-+ */
-+
-+package com.google.firebase.crashlytics
-+
-+import com.google.android.gms.tasks.Task
-+import com.google.android.gms.tasks.TaskCompletionSource
-+import com.google.firebase.FirebaseApp
-+import dev.gitlive.firebase.UnsupportedOnJs
++import android.view.View
++import android.view.ViewGroup
++import android.widget.Button
++import android.widget.EditText
++import android.widget.TextView
++import androidx.test.core.app.ActivityScenario
++import androidx.test.ext.junit.runners.AndroidJUnit4
++import org.junit.Assert.assertTrue
++import org.junit.Test
++import org.junit.runner.RunWith
++import java.util.concurrent.TimeUnit
 +
 +/**
-+ * Crashlytics has no JS SDK, so on JS and Wasm this is a no-op: recorded exceptions and log messages are written to the
-+ * console and dropped, custom keys and the user ID are dropped, there are never unsent reports or a previous crash, and
-+ * the collection flag is kept in memory. Every member carries [UnsupportedOnJs], as the firebase-java-sdk stand-in does
-+ * the same on the JVM.
++ * Launches the app on the device against the Firebase emulators (reached on 10.0.2.2), waits for it to sign in, adds a
++ * note through the UI and waits for the note to come back through the snapshot listener, then calls the backend.
 + */
-+public actual class FirebaseCrashlytics private constructor() {
++@RunWith(AndroidJUnit4::class)
++class MainActivityTest {
 +
-+    private var collectionEnabled = true
++    @Test
++    fun signsInAddsANoteAndCallsTheBackend() {
++        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
++            val status = scenario.awaitText("status") { it.startsWith("Signed in as") || it.startsWith("Start-up failed") }
++            assertTrue("the app signed in: $status", status.startsWith("Signed in as"))
 +
-+    /** A task completed with false: nothing is reported, so nothing is ever unsent. */
-+    @UnsupportedOnJs
-+    public actual fun checkForUnsentReports(): Task<Boolean> = TaskCompletionSource<Boolean>().apply { setResult(false) }.task
++            scenario.onActivity { activity ->
++                activity.view<EditText>().setText("hello from the Android app")
++                activity.view<Button> { it.text == "Add note" }.performClick()
++            }
++            val added = scenario.awaitText("status") { it.startsWith("Added ") || it.startsWith("Adding failed") }
++            assertTrue("the note was added with its attachment: $added", added.startsWith("Added ") && "note.txt" in added)
++            val list = scenario.awaitText("list") { "hello from the Android app" in it }
++            assertTrue("the listener delivered the note with its server timestamp: $list", "saving…" !in list)
 +
-+    @UnsupportedOnJs
-+    public actual fun deleteUnsentReports(): Unit = Unit
-+
-+    /** Always false: no crash is recorded. */
-+    @UnsupportedOnJs
-+    public actual fun didCrashOnPreviousExecution(): Boolean = false
-+
-+    /** The value set with [setCrashlyticsCollectionEnabled], true by default; nothing is collected either way. */
-+    @UnsupportedOnJs
-+    public actual val isCrashlyticsCollectionEnabled: Boolean get() = collectionEnabled
-+
-+    /** Written to the console, as there is no report to attach it to. */
-+    @UnsupportedOnJs
-+    public actual fun log(message: String) {
-+        println("Crashlytics log: $message")
-+    }
-+
-+    /** Written to the console, as there is no report to send. */
-+    @UnsupportedOnJs
-+    public actual fun recordException(throwable: Throwable) {
-+        println("Crashlytics recorded exception: ${throwable.stackTraceToString()}")
-+    }
-+
-+    @UnsupportedOnJs
-+    public actual fun recordException(throwable: Throwable, keysAndValues: CustomKeysAndValues): Unit = recordException(throwable)
-+
-+    @UnsupportedOnJs
-+    public actual fun sendUnsentReports(): Unit = Unit
-+
-+    @UnsupportedOnJs
-+    public actual fun setCrashlyticsCollectionEnabled(enabled: Boolean) {
-+        collectionEnabled = enabled
-+    }
-+
-+    /** Null restores the default, which is enabled. */
-+    @UnsupportedOnJs
-+    public actual fun setCrashlyticsCollectionEnabled(enabled: Boolean?) {
-+        collectionEnabled = enabled ?: true
-+    }
-+
-+    @UnsupportedOnJs
-+    public actual fun setCustomKey(key: String, value: Boolean): Unit = Unit
-+
-+    @UnsupportedOnJs
-+    public actual fun setCustomKey(key: String, value: Double): Unit = Unit
-+
-+    @UnsupportedOnJs
-+    public actual fun setCustomKey(key: String, value: Float): Unit = Unit
-+
-+    @UnsupportedOnJs
-+    public actual fun setCustomKey(key: String, value: Int): Unit = Unit
-+
-+    @UnsupportedOnJs
-+    public actual fun setCustomKey(key: String, value: Long): Unit = Unit
-+
-+    @UnsupportedOnJs
-+    public actual fun setCustomKey(key: String, value: String): Unit = Unit
-+
-+    @UnsupportedOnJs
-+    public actual fun setCustomKeys(keysAndValues: CustomKeysAndValues): Unit = Unit
-+
-+    @UnsupportedOnJs
-+    public actual fun setUserId(identifier: String): Unit = Unit
-+
-+    override fun toString(): String = "FirebaseCrashlytics"
-+
-+    public actual companion object {
-+        private val instance = FirebaseCrashlytics()
-+
-+        /** The no-op singleton; like the Android SDK, it needs the default [FirebaseApp] to be initialized. */
-+        @UnsupportedOnJs
-+        public actual fun getInstance(): FirebaseCrashlytics {
-+            FirebaseApp.getInstance()
-+            return instance
++            scenario.onActivity { activity -> activity.view<Button> { it.text == "Call backend" }.performClick() }
++            val backend = scenario.awaitText("status") { it.startsWith("Backend") }
++            assertTrue("the echo function answered: $backend", backend.startsWith("Backend says: "))
 +        }
 +    }
++
++    /** Polls the activity's status or notes text until [predicate] holds, failing the test if two minutes pass first. */
++    private fun ActivityScenario<MainActivity>.awaitText(which: String, predicate: (String) -> Boolean): String {
++        val deadline = System.nanoTime() + TimeUnit.MINUTES.toNanos(2)
++        var last = ""
++        while (System.nanoTime() < deadline) {
++            onActivity { activity ->
++                // The status is the first TextView after the buttons, the notes list the second.
++                val texts = activity.views<TextView>().filterNot { it is EditText || it is Button }
++                last = (if (which == "status") texts[0] else texts[1]).text.toString()
++            }
++            if (predicate(last)) return last
++            Thread.sleep(500)
++        }
++        throw AssertionError("the $which text did not change as expected within two minutes, last seen: $last")
++    }
++
++    private inline fun <reified V : View> MainActivity.view(noinline matches: (V) -> Boolean = { true }): V = views<V>().first(matches)
++
++    private inline fun <reified V : View> MainActivity.views(): List<V> = descendants(findViewById(android.R.id.content)).filterIsInstance<V>()
++
++    private fun descendants(view: View): List<View> =
++        listOf(view) + if (view is ViewGroup) (0 until view.childCount).flatMap { descendants(view.getChildAt(it)) } else emptyList()
 +}
-+
-+/** Custom keys and values, held in memory like the Apple implementation; nothing reads them on JS. */
-+public actual class CustomKeysAndValues internal constructor(internal val keysAndValues: Map<String, Any>) {
-+
-+    override fun toString(): String = "CustomKeysAndValues($keysAndValues)"
-+
-+    public actual class Builder actual constructor() {
-+        private val keysAndValues = mutableMapOf<String, Any>()
-+
-+        public actual fun putString(key: String, value: String): Builder = apply { keysAndValues[key] = value }
-+        public actual fun putBoolean(key: String, value: Boolean): Builder = apply { keysAndValues[key] = value }
-+        public actual fun putDouble(key: String, value: Double): Builder = apply { keysAndValues[key] = value }
-+        public actual fun putFloat(key: String, value: Float): Builder = apply { keysAndValues[key] = value }
-+        public actual fun putLong(key: String, value: Long): Builder = apply { keysAndValues[key] = value }
-+        public actual fun putInt(key: String, value: Int): Builder = apply { keysAndValues[key] = value }
-+        public actual fun build(): CustomKeysAndValues = Custom
 ```
 
----
-
-### Incident Patch 2: `e1f45af5` (2026-11-09)
-**Commit Message**: Bring the migration guide up to date with the whole compatibility layer (#949)
-
-* Bring the migration guide up to date with the whole compatibility layer
-
-The guide still described firebase-app and firebase-installations as the only migrated modules. It now names every module
-of the layer, extends the checklist with the kinds of members the later modules added (the other JVM types and their
-kotlinx-io and kotlin.time counterparts, the reflective custom-class members and the SDK's mapping annotations, the
-@UnsupportedOnJs opt-in, and the members left out with the exclusions file that lists them), and adds a worked
-custom-class example whose diagnostics and fixed code were compiled against the Firestore module for JS and the JVM.
-
-* Say the SDK's reflective mapping exists on the JVM as well
-
-**File**: `documentation/migrate-from-android.md` (modified, +132/-22)
+**File**: `samples/notes-kmp/app/src/main/AndroidManifest.xml` (added, +39/-0)
 ```diff
-@@ -11,34 +11,61 @@ JVM the SDK adds nothing to your app: it depends on the official Firebase Androi
- the real classes exactly as before. On iOS, JS and Wasm the same declarations are implemented on top of the Firebase iOS
- SDK and the Firebase JS SDK.
- 
--> This guide covers the `com.google.firebase` API only, and the modules migrated so far: `firebase-app` (`FirebaseApp`,
--> `FirebaseOptions`, `Timestamp`, the exceptions, `Task` and `Task.await()`) and `firebase-installations`. The Kotlin-first
--> `dev.gitlive.firebase` API, which the SDK also provides, is described in the [README](../README.md#kotlin-first-design).
-+> This guide covers the `com.google.firebase` API only. Every module of the SDK provides it: `firebase-app` (`FirebaseApp`,
-+> `FirebaseOptions`, `Timestamp`, the exceptions, `Task` and `Task.await()`), `firebase-installations`, `firebase-crashlytics`,
-+> `firebase-config`, `firebase-functions`, `firebase-analytics`, `firebase-auth`, `firebase-perf`, `firebase-messaging`,
-+> `firebase-storage`, `firebase-database` and `firebase-firestore`. The Kotlin-first `dev.gitlive.firebase` API, which the SDK
-+> also provides, is described in the [README](../README.md#kotlin-first-design).
- 
- ## Checklist for a migration
- 
- Most Firebase code moves to `commonMain` unchanged. Before you start, look for the few things that cannot cross the
- platform boundary; the compiler will find them for you in step 3, but it helps to know what to expect.
- 
--1. **JVM time types in your own signatures.** `java.util.Date` or `java.time.Instant` in a class you are moving must
--   become `kotlin.time.Instant`. `android.content.Context` can stay: the SDK provides the class in common code (on the
--   platforms that have no context it is a placeholder that platform code creates with `Context()`), so the members that
--   take or return a context keep the Android SDK's exact signatures.
--2. **Members that take or return a JVM time type.** `Timestamp(Date)`, `Timestamp(Instant)`, `toDate()` and
--   `toInstant()` exist in common code but are deprecated with an error whose message names the replacement, and where
--   the replacement is a drop-in expression the IDE quick-fix applies it. Android code in `androidMain` keeps calling
--   them as before.
--3. **`Parcelable`.** `Timestamp` is `Parcelable` on Android only. Passing it through an `Intent` or `Bundle` stays in
-+1. **JVM types in your own signatures.** `java.util.Date` or `java.time.Instant` in a class you are moving must become
-+   `kotlin.time.Instant`, `java.util.concurrent.TimeUnit` a `kotlin.time.Duration`, `java.io.File` a kotlinx-io `Path`,
-+   `java.io.InputStream` a kotlinx-io `RawSource` and `java.nio.ByteBuffer` a `ByteArray`. `android.content.Context` can
-+   stay: the SDK provides the class in common code (on the platforms that have no context it is a placeholder that
-+   platform code creates with `Context()`), so the members that take or return a context keep the Android SDK's exact
-+   signatures, and `android.net.Uri` and the subset of `android.os.Bundle` that analytics events use are provided too.
-+2. **Members that take or return a JVM type.** `Timestamp(Date)`, `Timestamp(Instant)`, `toDate()`, `toInstant()`,
-+   `DocumentSnapshot.getDate`, `loadBundle(InputStream)`, `getFile(File)`, `putStream(InputStream)`,
-+   `setTimeout(Long, TimeUnit)` and the other members of this kind exist in common code but are deprecated with an error
-+   whose message names the replacement (`Timestamp(Instant)` with a `kotlin.time.Instant`, `getFile(Path)`,
-+   `putStream(RawSource)`, `setTimeout(Duration)`, and so on), and where the replacement is a drop-in expression the IDE
-+   quick-fix applies it. Android code in `androidMain` keeps calling them as before.
-+3. **Custom classes.** The Android SDK maps your model classes by reflection, which only exists on Android and the JVM, so the
-+   writes that take one (`set(Any)`, `update(Map)` and `add(Any)` on Firestore, `setValue(Any?)` and
-+   `updateChildren(Map)` on the database) are deprecated with an error, and the class-taking reads (`toObject(Class)`,
-+   `toObjects(Class)`, `getValue(Class)` and `getValue(GenericTypeIndicator)`) are not declared in common code at all,
-+   as `java.lang.Class` is JVM-only (see item 8), so they are reported as unresolved. The replacements map a
-+   `@Serializable` class with kotlinx.serialization on every platform: `setData`, `updateData` and `addData`, and the
-+   reified `toObject<T>()`, `toObjects<T>()`, `getField<T>()`, `dataObjects<T>()` and `getValue<T>()` in
-+   `com.google.firebase.serialization`. Plain values and maps work through them too. The SDK's mapping annotations
-+   (`@PropertyName`, `@Exclude`, `@DocumentId`, `@ServerTimestamp`, `@IgnoreExtraProperties`, `@ThrowOnExtraProperties`)
-+   are deprecated with a `ReplaceWith` towards kotlinx.serialization's `@SerialName` and `@Transient` and the
-+   `com.google.firebase.serialization` annotations of the same names. See [Custom classe
+@@ -0,0 +1,39 @@
++<?xml version="1.0" encoding="utf-8"?>
++<manifest xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:tools="http://schemas.android.com/tools">
++
++    <uses-permission android:name="android.permission.INTERNET" />
++
++    <application
++        android:name=".NotesApplication"
++        android:label="@string/app_name"
++        android:usesCleartextTraffic="true">
++
++        <activity
++            android:name=".MainActivity"
++            android:exported="true">
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++            </intent-filter>
++        </activity>
++
++        <!-- The google_app_id resource that Analytics needs would also let FirebaseInitProvider initialise the default app
++             from resources, ahead of NotesFirebase and without the emulator setup; the sample initialises in code instead. -->
++        <provider
++            android:name="com.google.firebase.provider.FirebaseInitProvider"
++            android:authorities="${applicationId}.firebaseinitprovider"
++            tools:node="remove" />
++
++        <!-- Android-only: a FirebaseMessagingService is an android.app.Service. KMP: the service stays declared here and
++             its class moves to shared/src/androidMain (or stays in the app); see NotesMessagingService. -->
++        <service
++            android:name=".shared.platform.NotesMessagingService"
++            android:exported="false">
++            <intent-filter>
++                <action android:name="com.google.firebase.MESSAGING_EVENT" />
++            </intent-filter>
++        </service>
++    </application>
++
++</manifest>
+```
+
+**File**: `samples/notes-kmp/app/src/main/kotlin/dev/gitlive/notes/MainActivity.kt` (added, +150/-0)
+```diff
+@@ -0,0 +1,150 @@
++// The Android UI; stays in the app module after the port and keeps using the shared classes as it does here.
++package dev.gitlive.notes
++
++import android.app.Activity
++import android.os.Bundle
++import android.text.InputType
++import android.util.TypedValue
++import android.widget.Button
++import android.widget.EditText
++import android.widget.LinearLayout
++import android.widget.ScrollView
++import android.widget.TextView
++import dev.gitlive.notes.shared.Note
++import dev.gitlive.notes.shared.NoteAttachments
++import dev.gitlive.notes.shared.NotesBackend
++import dev.gitlive.notes.shared.NotesMessaging
++import dev.gitlive.notes.shared.NotesRepository
++import dev.gitlive.notes.shared.NotesSession
++import dev.gitlive.notes.shared.NotesSettings
++import dev.gitlive.notes.shared.NotesTelemetry
++import dev.gitlive.notes.shared.platform.listenWhile
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.SupervisorJob
++import kotlinx.coroutines.cancel
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.tasks.await
++import java.text.DateFormat
++import java.util.Date
++
++class MainActivity : Activity() {
++    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
++    private val session = NotesSession()
++    private val repository = NotesRepository()
++    private val attachments = NoteAttachments()
++    private val backend = NotesBackend()
++    private val settings = NotesSettings()
++    private val messaging = NotesMessaging()
++    private lateinit var telemetry: NotesTelemetry
++
++    private lateinit var input: EditText
++    private lateinit var status: TextView
++    private lateinit var list: TextView
++    private var started = false
++    private var listening = false
++
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++        telemetry = NotesTelemetry(applicationContext)
++        setContentView(buildLayout())
++
++        scope.launch {
++            try {
++                val user = telemetry.traced("sign_in") { session.signIn() }
++                telemetry.identify(user)
++                listenIfVisible()
++                settings.load()
++                input.hint = "A note of up to ${settings.maxNoteLength} characters"
++                status.text = "Signed in as ${user.uid.take(8)}, installation ${telemetry.installationId().take(8)}, messaging token ${messaging.token().take(8)}"
++            } catch (e: Exception) {
++                telemetry.failed("Start-up failed", e)
++                status.text = "Start-up failed: ${e.message}"
++            }
++        }
++    }
++
++    override fun onStart() {
++        super.onStart()
++        started = true
++        listenIfVisible()
++    }
++
++    override fun onStop() {
++        started = false
++        listening = false // the Activity-scoped listener removes itself when the activity stops
++        super.onStop()
++    }
++
++    /** Listens to the signed-in user's notes while the activity is visible; on a fresh install the user arrives after onStart. */
++    private fun listenIfVisible() {
++        if (!started || listening || session.user == null) return
++        listening = true
++        repository.listenWhile(this, ::showNotes) { status.text = "Listening failed: ${it.message}" }
++    }
++
++    override fun onDestroy() {
++        scope.cancel()
++        super.onDestroy()
++    }
++
++    private fun addNote() {
++        val limit = settings.maxNoteLength.toInt().takeIf { it > 0 } ?: Int.MAX_VALUE // 0 until the settings have loaded
++        val text = input.text.toString().trim().take(limit)
++        if (text.isEmpty()) return
++        if (session.user == null) { // the note would land under an anonymous placeholder instead of the user's collection
++            status.text = "Still signing in, try again in a moment"
++            return
++        }
++        input.text.clear()
++        scope.launch {
++            try {
++                val document = repository.add(text).await()
++                telemetry.noteAdded(text.length)
++                val url = attachments.uploadText(document.id, "note.txt", text)
++                repository.rename(document.id, text).await()
++                status.text = "Added ${document.id} with attachment $url"
++            } catch (e: Exception) {
++                telemetry.failed("Adding a note failed", e)
++                status.text = "Adding failed: ${e.message}"
++            }
++        }
++    }
++
++    private fun callBackend() {
++        scope.launch {
++            try {
++                status.text = "Backend says: ${backend.echo(settings.greeting)}"
++            } catch (e: Exception) {
++                telemetry.failed("Calling the backend failed", e)
++                status.text = "Backend call failed: ${e.message}"
++            }
++        }
++    }
++
++    private fun showNotes(notes: List<Note>) {
++        val format = DateFormat.getDateTimeInstance()
++        list.text = notes.joinToString("\n\n") 
+```
+
+**File**: `samples/notes-kmp/app/src/main/kotlin/dev/gitlive/notes/NotesApplication.kt` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++// The Android app; stays in the app module after the port.
++package dev.gitlive.notes
++
++import android.app.Application
++import dev.gitlive.notes.shared.NotesFirebase
++import dev.gitlive.notes.shared.NotesMessaging
++
++class NotesApplication : Application() {
++
++    override fun onCreate() {
++        super.onCreate()
++        // KMP: unchanged; the iOS, JS and wasmJs apps call NotesFirebase.ensureInitialized(Context()) from their entry points.
++        NotesFirebase.ensureInitialized(this)
++        NotesMessaging().enable()
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #977** (2026-12-07): Merge v3.0.0 into master (@nbransby)
 - **PR #976** (2026-12-07): Release 3.0.0 (@nbransby)
 - **PR #975** (2026-12-07): Give firebase-crashlytics JVM, JS and Wasm targets and fix the messaging JS import (@nbransby)
+- **PR #974** (2026-12-08): Add the Kotlin Multiplatform port of the Notes sample and run it on every platform (@nbransby)
 - **PR #970** (2026-11-29): Release 3.0.0-rc1 (@nbransby)
 - **PR #969** (2026-11-29): Check that every available Android SDK member is visible to common code (@nbransby)
-- **PR #968** (2026-11-29): Bump Kotlin to 2.4.21 (@nbransby)
 
 ---
 
@@ -1447,38 +1531,65 @@ custom-class example whose diagnostics and fixed code were compiled against the 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Give firebase-crashlytics JVM, JS and Wasm targets and fix the messaging JS impo
+## X. Add the Kotlin Multiplatform port of the Notes sample and run it on every platfo
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitLiveApp/firebase-kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/actions/sample_emulators/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitLiveApp/firebase-kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8b55a533`: Give firebase-crashlytics JVM, JS and Wasm targets and fix the messaging JS import. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `decc09bb`: Add the Kotlin Multiplatform port of the Notes sample and run it on every platform. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/sample_emulators/action.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-session ID and analytics data reset do nothing, as the JS SDK has no equivalent, and carry `@UnsupportedOnJs`. Crashlytics has no client for the JVM, JS or wasmJs
-at all: `firebase-crashlytics` still publishes those targets, with the Firebase Java SDK's no-op on the JVM and the module's own no-op on JS and wasmJs, so a shared module
-that uses it compiles everywhere and reports from Android and Apple; every `FirebaseCrashlytics` member carries `@UnsupportedOnJs`. For a step-by-step walkthrough of moving Android SDK code
-| &nbsp;&nbsp;of which compile everywhere but do nothing or fail on JS and Wasm (`@UnsupportedOnJs`)         |    41 |   1.3% |         1.4% |
-The 41 `@UnsupportedOnJs` members are the whole `FirebaseCrashlytics` API (there is no Crashlytics JS SDK; the builders of its
-custom keys work), the analytics session timeout, session ID and data reset, the auth custom domain, the
+name: 'Sample emulators'
+description: 'Sets up the JDK, Node and Gradle, and starts the Firebase emulators the Notes sample talks to'
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up JDK
+      uses: actions/setup-java@v6
+      with:
+        distribution: 'temurin'
+        java-version: '21'
+    - name: Set up Node.js
+      uses: actions/setup-node@v6
+      with:
+        node-version: '24'
+    - name: Gradle cache
+      uses: gradle/actions/setup-gradle@v4
+    - name: Firebase emulator cache
+      uses: actions/cache@v5
+      with:
+        path: ~/.cache/firebase/emulators
+        key: firebase-emulators-${{ runner.os }}-${{ hashFiles('test/firebase.json') }}
+        restore-keys: |
+          firebase-emulators-${{ runner.os }}-
+    - name: Install Firebase tools
+      shell: bash
+      run: npm install -g firebase-tools wait-on
+    - name: Install the test functions
+      shell: bash
+      run: npm install --prefix test/functions
+    - name: Start the Firebase emulators
+      shell: bash
+      run: |
+        firebase emulators:start --config=./test/firebase.json --project fir-kotlin-sdk --only auth,firestore,storage,functions > emulators.log 2>&1 &
+        wait-on -t 180000 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-session ID and analytics data reset do nothing, as the JS SDK has no equivalent, and carry `@UnsupportedOnJs`. For a step-by-step walkthrough of moving Android SDK code
-| &nbsp;&nbsp;of which compile everywhere but do nothing or fail on JS and Wasm (`@UnsupportedOnJs`)         |    21 |   0.7% |         0.7% |
-The 21 `@UnsupportedOnJs` members are the analytics session timeout, session ID and data reset, the auth custom domain, the
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8b55a533` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `decc09bb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

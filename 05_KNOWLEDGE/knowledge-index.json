@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T05:56:32.167Z",
+  "last_updated": "2026-12-11T06:07:21.888Z",
   "total_verified_learnings": 9283,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33768,
+  "total_items": 33777,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238018,7 +238018,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/vit-base-patch16-224",
       "source_version": "hf-google-vit-base-patch16-224",
-      "content_hash": "d7874c523403967089154a1f7180c59774ac1717dd4b894858a7a0df16c82462",
+      "content_hash": "9bdb1b9a6b92d08c10e96864efe3a32889943c31cb0f70eedb23edd5192f2ef6",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md",
       "promoted_rules": [],
@@ -238027,7 +238027,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T00:57:19.784Z",
+      "verified_at": "2026-12-11T06:07:06.156Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238044,9 +238044,9 @@
       "title": "Research & Knowledge Intelligence: google/vit-base-patch16-224 Core Invariants",
       "repository": "google/vit-base-patch16-224",
       "source_version": "hf-google-vit-base-patch16-224",
-      "content_hash": "91fe258aa46d76a3970bf39c89191ed9781aeac44362bd592e39746cb1b9d66d",
+      "content_hash": "d0223a968dc2b3bc695f5f0101ec113b4070a7e85e970a3c33276acd3e61e027",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T00:57:20.422Z"
+      "persisted_at": "2026-12-11T06:07:06.823Z"
     },
     "rule-8491": {
       "learning_id": "rule-8491",
@@ -238082,9 +238082,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-vit-base-patch16-224-learnings Core Invariants",
       "repository": "hf-google-vit-base-patch16-224-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4b839357cb89ff6f0e58ad535b416c961b3187388bdc2b635e0fc1015ed2926",
+      "content_hash": "9a908f33eb8c724af1628961fcea859f5285a8b86b6ddc0f2476987e31251229",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T00:57:39.969Z"
+      "persisted_at": "2026-12-11T06:07:20.249Z"
     },
     "candidate_directive-metro-file-map-fix-crash-on-a-package-subpath-ending-in-such-as-pkg": {
       "item_id": "candidate_directive-metro-file-map-fix-crash-on-a-package-subpath-ending-in-such-as-pkg",
@@ -253988,8 +253988,8 @@
       "slug": "zeronsh-zeron",
       "platform": "github",
       "source_url": "https://github.com/zeronsh/zeron",
-      "source_version": "ce699da6",
-      "content_hash": "38137fbd8c39d280bfc88e3ab81d702d113c92dd734e2d0fbd3d05ba2046d481",
+      "source_version": "63316a82",
+      "content_hash": "ea817548c897b42409182c5f78b545e2629f1a66c8cece91de71e28238ca7a3f",
       "dossier_path": "07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
       "promoted_rules": [
@@ -254087,6 +254087,11 @@
           "number": 13139,
           "title": "harden DeviceRoom DO load, CF internal DO errors, and error fingerprintin",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13410,
+          "title": "eliminate choppy scrolling, thread-open flash, and duplicate blur passes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254094,7 +254099,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T11:33:42.656Z",
+      "verified_at": "2026-12-11T06:07:07.609Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254148,10 +254153,10 @@
       "relative_path": "08_VERIFICATION/zeronsh-zeron-verification-protocol-empirical-defect-shield-for-zeronsh-zeron.md",
       "title": "Verification Protocol: Empirical Defect Shield for zeronsh/zeron",
       "repository": "zeronsh/zeron",
-      "source_version": "ce699da6",
-      "content_hash": "d102486ab37c9f6846977ec5251c7aa2f32994584a1a89e82aea26a09a512fb0",
+      "source_version": "63316a82",
+      "content_hash": "a6bd3c56242c8cc533642c4a709773dab8a40f670b375e699790502e41999646",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T11:33:43.832Z"
+      "persisted_at": "2026-12-11T06:07:08.866Z"
     },
     "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf": {
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
@@ -254319,9 +254324,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zeronsh-zeron-learnings",
       "repository": "zeronsh-zeron-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa912f6dfe8c27abc4025af786ca45f901748170f1e6273385136d8b2b5b5ac9",
+      "content_hash": "62dc567b2c54186f7315a008edf29a7de893b6f461d8b7cc1df879ffdb37a1d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T11:33:55.039Z"
+      "persisted_at": "2026-12-11T06:07:19.669Z"
     },
     "candidate_directive-chat-template-mutation-via-gguf-metadata-partitioning": {
       "item_id": "candidate_directive-chat-template-mutation-via-gguf-metadata-partitioning",
@@ -450065,14 +450070,19 @@
       "slug": "gitliveapp-firebase-kotlin-sdk",
       "platform": "github",
       "source_url": "https://github.com/GitLiveApp/firebase-kotlin-sdk",
-      "source_version": "3e85c14e",
-      "content_hash": "7792e93e1cdd41c104e0fdb157017de72b58076aadd841ad63d583f0d8f37264",
+      "source_version": "decc09bb",
+      "content_hash": "ad0116fef3f652531a62a76067e741b59e50a1b253c65594787c182687aa948e",
       "dossier_path": "07_PROJECT_LEARNING/gitliveapp-firebase-kotlin-sdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitliveapp-firebase-kotlin-sdk-learnings.md",
       "promoted_rules": [
         {
           "number": 12842,
           "title": "Give firebase-crashlytics JVM, JS and Wasm targets and fix the messaging JS impo",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13411,
+          "title": "Add the Kotlin Multiplatform port of the Notes sample and run it on every platfo",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -450081,7 +450091,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T00:22:09.879Z",
+      "verified_at": "2026-12-11T06:07:12.793Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -450148,9 +450158,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitliveapp-firebase-kotlin-sdk-learnings",
       "repository": "gitliveapp-firebase-kotlin-sdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2a9deb6e5399bb55f0a39b36a38f9c0e82f930142c5068248ec05e6e2f81ea5",
+      "content_hash": "0173b8b19337a4cfedc7ea9a4962b6bbebfd8cacbc406d450be49265965ae84b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:22:26.335Z"
+      "persisted_at": "2026-12-11T06:07:21.888Z"
     },
     "rule-12843": {
       "learning_id": "rule-12843",
@@ -470919,6 +470929,118 @@
       "content_hash": "1298049d299dcf21404f566836a757a14f5d505f3f60800a9e6dc0dc4fce9ed7",
       "domain_letter": "H",
       "persisted_at": "2026-12-11T05:56:29.461Z"
+    },
+    "rule-13410": {
+      "learning_id": "rule-13410",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13410,
+      "title": "eliminate choppy scrolling, thread-open flash, and duplicate blur passes",
+      "source_url": "https://github.com/zeronsh/zeron",
+      "source_version": "63316a82",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T06:07:07.609Z"
+    },
+    "candidate_directive-eliminate-choppy-scrolling-thread-open-flash-and-duplicate-blur-passes": {
+      "item_id": "candidate_directive-eliminate-choppy-scrolling-thread-open-flash-and-duplicate-blur-passes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2YH9-eliminate-choppy-scrolling-thread-open-flash-and-duplicate-blur-passes.md",
+      "title": "eliminate choppy scrolling, thread-open flash, and duplicate blur passes",
+      "repository": "zeronsh/zeron",
+      "source_version": "63316a82",
+      "content_hash": "9e91b4956081ed9e92a6fa8404c4853914412e04809c693a72869e6c5763f1a9",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T06:07:08.305Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-zeronsh-zeron-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-zeronsh-zeron-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zeronsh-zeron-research-knowledge-intelligence-zeronsh-zeron-core-invariants.md",
+      "title": "Research & Knowledge Intelligence: zeronsh/zeron Core Invariants",
+      "repository": "zeronsh/zeron",
+      "source_version": "63316a82",
+      "content_hash": "b6a222cc0da462efc93ae8b0d52a3254cf4c716bf13e940014779f3472808d19",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T06:07:08.608Z"
+    },
+    "rule-13411": {
+      "learning_id": "rule-13411",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13411,
+      "title": "Add the Kotlin Multiplatform port of the Notes sample and run it on every platfo",
+      "source_url": "https://github.com/GitLiveApp/firebase-kotlin-sdk",
+      "source_version": "decc09bb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T06:07:12.793Z"
+    },
+    "candidate_directive-add-the-kotlin-multiplatform-port-of-the-notes-sample-and-run-it-on-every-platfo": {
+      "item_id": "candidate_directive-add-the-kotlin-multiplatform-port-of-the-notes-sample-and-run-it-on-every-platfo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-38JU-add-the-kotlin-multiplatform-port-of-the-notes-sample-and-run-it-on-every-platfo.md",
+      "title": "Add the Kotlin Multiplatform port of the Notes sample and run it on every platfo",
+      "repository": "gitliveapp-firebase-kotlin-sdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d071d9c56fe8174b988e2b12dd5c8b681d09037d4d2d42d7f47abc89355aed7f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T06:07:21.357Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-gitliveapp-firebase-kotlin-sdk-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-gitliveapp-firebase-kotlin-sdk-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-gitliveapp-firebase-kotlin-sdk-quality-verification-intelligence-gitliveapp-fire.md",
+      "title": "Quality & Verification Intelligence: GitLiveApp/firebase-kotlin-sdk Core Invariants",
+      "repository": "GitLiveApp/firebase-kotlin-sdk",
+      "source_version": "decc09bb",
+      "content_hash": "dbdb84117ed20fab616ae85afd66341d6ce2aa2684738582f94100b0cc368812",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T06:07:13.721Z"
+    },
+    "candidate_directive-zgx-eliminate-choppy-scrolling-thread-open-flash-and-duplicate-blur-passes": {
+      "item_id": "candidate_directive-zgx-eliminate-choppy-scrolling-thread-open-flash-and-duplicate-blur-passes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-36TS-zgx-eliminate-choppy-scrolling-thread-open-flash-and-duplicate-blur-passes.md",
+      "title": "zgx): eliminate choppy scrolling, thread-open flash, and duplicate blur passes",
+      "repository": "zeronsh-zeron-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c39183c1eba975488eece2f956f4d1d8a8aedcb1415776dea6859b1a45655e5a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T06:07:19.124Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-zeronsh-zeron-learnings-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-zeronsh-zeron-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zeronsh-zeron-learnings-research-knowledge-intelligence-zeronsh-zeron-learnings-.md",
+      "title": "Research & Knowledge Intelligence: zeronsh-zeron-learnings Core Invariants",
+      "repository": "zeronsh-zeron-learnings",
+      "source_version": "HEAD",
+      "content_hash": "48a64fc15827e43949d36c0cc5a590ae11732937e501e2157dc59bff1c04100c",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T06:07:19.418Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-core-": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-core-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-gitliveapp-firebase-kotlin-sdk-learnings-quality-verification-intelligence-gitli.md",
+      "title": "Quality & Verification Intelligence: gitliveapp-firebase-kotlin-sdk-learnings Core Invariants",
+      "repository": "gitliveapp-firebase-kotlin-sdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a1ac10f777ac1b03b168de90db0a9141ae100f5e7f2601c99c95d6c63f5e81fc",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T06:07:21.621Z"
     }
   },
   "ai-builder-brain": {

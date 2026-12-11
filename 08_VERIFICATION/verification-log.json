@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-HXDS",
-    "timestamp": "2026-12-09T07:11:25.504Z",
-    "repository": "volcengine/OpenViking",
-    "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "837b44abd4d03332b0fb0668d542b8afe8ebae44cdb212053a45b00dd07dc166",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-YL8M",
-    "timestamp": "2026-12-09T07:24:22.918Z",
-    "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
-    "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
-    "contentHash": "bc6460dfa7741f8b4753e0e3ef7d874c8d08bdcdcbe3c35ec523d605e247a35a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-YWJW",
-    "timestamp": "2026-12-09T07:24:37.580Z",
-    "repository": "apache/pinot",
-    "learningId": "learn-github-apache-pinot",
-    "contentHash": "c349ef58b553125837d016f4fbea808df84f6806d69feb21decc2dfe92f26355",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-CDT1",
     "timestamp": "2026-12-09T07:35:06.469Z",
     "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
@@ -7490,6 +7445,51 @@
     "repository": "tailscale/tailscale",
     "learningId": "learn-github-tailscale-tailscale",
     "contentHash": "4ad283e93062e820710c806cf9f2c46f99139f131ab84eeef65d423c7d0dc130",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-2X2W",
+    "timestamp": "2026-12-11T06:07:06.488Z",
+    "repository": "google/vit-base-patch16-224",
+    "learningId": "learn-huggingface-google-vit-base-patch16-224",
+    "contentHash": "9bdb1b9a6b92d08c10e96864efe3a32889943c31cb0f70eedb23edd5192f2ef6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-2Y7G",
+    "timestamp": "2026-12-11T06:07:07.948Z",
+    "repository": "zeronsh/zeron",
+    "learningId": "learn-github-zeronsh-zeron",
+    "contentHash": "ea817548c897b42409182c5f78b545e2629f1a66c8cece91de71e28238ca7a3f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-3275",
+    "timestamp": "2026-12-11T06:07:13.121Z",
+    "repository": "GitLiveApp/firebase-kotlin-sdk",
+    "learningId": "learn-github-gitliveapp-firebase-kotlin-sdk",
+    "contentHash": "ad0116fef3f652531a62a76067e741b59e50a1b253c65594787c182687aa948e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

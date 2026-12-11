@@ -17989,3 +17989,6 @@ Every entry in this ledger must capture:
 | `learn-github-vanniktech-gradle-maven-publish-plugin` | `https://github.com/vanniktech/gradle-maven-publish-plugin` | `9c109159` | Multi-dimensional audit evidence | 2026-12-11T05:56:16.057Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `51bb5e8e` | Multi-dimensional audit evidence | 2026-12-11T05:56:19.472Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `efede00b` | Multi-dimensional audit evidence | 2026-12-11T05:56:21.426Z |
+| `learn-huggingface-google-vit-base-patch16-224` | `https://huggingface.co/google/vit-base-patch16-224` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-11T06:07:06.495Z |
+| `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `63316a82` | Multi-dimensional audit evidence | 2026-12-11T06:07:07.954Z |
+| `learn-github-gitliveapp-firebase-kotlin-sdk` | `https://github.com/GitLiveApp/firebase-kotlin-sdk` | `decc09bb` | Multi-dimensional audit evidence | 2026-12-11T06:07:13.127Z |

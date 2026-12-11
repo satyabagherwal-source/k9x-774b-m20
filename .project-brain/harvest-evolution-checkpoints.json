@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T05:56:32.383Z",
+  "last_updated": "2026-12-11T06:07:22.105Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T12:56:50.826Z",
@@ -503,7 +503,7 @@
       "staged_for_review": 1
     },
     "zeronsh-zeron-learnings.md": {
-      "processed_at": "2026-12-09T11:33:54.075Z",
+      "processed_at": "2026-12-11T06:07:18.385Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2593,7 +2593,7 @@
       "staged_for_review": 1
     },
     "hf-google-vit-base-patch16-224-learnings.md": {
-      "processed_at": "2026-12-06T00:57:39.673Z",
+      "processed_at": "2026-12-11T06:07:19.906Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4578,7 +4578,7 @@
       "staged_for_review": 1
     },
     "gitliveapp-firebase-kotlin-sdk-learnings.md": {
-      "processed_at": "2026-12-08T00:22:24.559Z",
+      "processed_at": "2026-12-11T06:07:20.549Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4718,7 +4718,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9660,
+  "total_dossiers_evaluated": 9663,
   "total_canonical_promoted": 870,
-  "total_staged_for_review": 7194
+  "total_staged_for_review": 7196
 }

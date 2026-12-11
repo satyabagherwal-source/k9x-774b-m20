@@ -17956,3 +17956,6 @@
 | `CYCLE-20261211-OZ77` | `2026-12-11T05:56:16.051Z` | `vanniktech/gradle-maven-publish-plugin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13407` | Yes (`cd40e4c2...`) |
 | `CYCLE-20261211-P1U3` | `2026-12-11T05:56:19.467Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13408` | Yes (`e97346f4...`) |
 | `CYCLE-20261211-P3CC` | `2026-12-11T05:56:21.420Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13409` | Yes (`4ad283e9...`) |
+| `CYCLE-20261211-2X2W` | `2026-12-11T06:07:06.488Z` | `google/vit-base-patch16-224` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md` | Yes (`9bdb1b9a...`) |
+| `CYCLE-20261211-2Y7G` | `2026-12-11T06:07:07.948Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13410` | Yes (`ea817548...`) |
+| `CYCLE-20261211-3275` | `2026-12-11T06:07:13.121Z` | `GitLiveApp/firebase-kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13411` | Yes (`ad0116fe...`) |

@@ -1235,8 +1235,8 @@
     "sourceUrl": "https://huggingface.co/google/vit-base-patch16-224",
     "sourceVersion": "hf-google-vit-base-patch16-224",
     "license": "Open-Source",
-    "contentHash": "d7874c523403967089154a1f7180c59774ac1717dd4b894858a7a0df16c82462",
-    "lastHarvestedAt": "2026-12-06T00:57:20.144Z",
+    "contentHash": "9bdb1b9a6b92d08c10e96864efe3a32889943c31cb0f70eedb23edd5192f2ef6",
+    "lastHarvestedAt": "2026-12-11T06:07:06.495Z",
     "learningId": "learn-huggingface-google-vit-base-patch16-224"
   },
   "hf-google-gemma-4-31b-it": {
@@ -3433,10 +3433,10 @@
     "repository": "zeronsh/zeron",
     "platform": "github",
     "sourceUrl": "https://github.com/zeronsh/zeron",
-    "sourceVersion": "ce699da6",
+    "sourceVersion": "63316a82",
     "license": "MIT",
-    "contentHash": "38137fbd8c39d280bfc88e3ab81d702d113c92dd734e2d0fbd3d05ba2046d481",
-    "lastHarvestedAt": "2026-12-09T11:33:42.985Z",
+    "contentHash": "ea817548c897b42409182c5f78b545e2629f1a66c8cece91de71e28238ca7a3f",
+    "lastHarvestedAt": "2026-12-11T06:07:07.954Z",
     "learningId": "learn-github-zeronsh-zeron"
   },
   "welldone-software-why-did-you-render": {
@@ -8143,10 +8143,10 @@
     "repository": "GitLiveApp/firebase-kotlin-sdk",
     "platform": "github",
     "sourceUrl": "https://github.com/GitLiveApp/firebase-kotlin-sdk",
-    "sourceVersion": "3e85c14e",
+    "sourceVersion": "decc09bb",
     "license": "Apache-2.0",
-    "contentHash": "7792e93e1cdd41c104e0fdb157017de72b58076aadd841ad63d583f0d8f37264",
-    "lastHarvestedAt": "2026-12-08T00:22:10.202Z",
+    "contentHash": "ad0116fef3f652531a62a76067e741b59e50a1b253c65594787c182687aa948e",
+    "lastHarvestedAt": "2026-12-11T06:07:13.127Z",
     "learningId": "learn-github-gitliveapp-firebase-kotlin-sdk"
   },
   "igorescodro-alkaa": {

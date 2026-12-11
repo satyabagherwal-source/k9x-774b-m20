@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T05:56:29.066Z",
+  "updated_at": "2026-12-11T06:07:20.890Z",
   "stats": {
-    "total_discovered": 16912,
-    "approved_pending_harvest": 16074,
+    "total_discovered": 16915,
+    "approved_pending_harvest": 16077,
     "harvested_count": 0,
     "rejected_count": 838,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16043,
+      "COMMUNITY_AND_EXPERT": 16046,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 212,
       "ENGINEERING_BLOGS": 8,
@@ -366228,6 +366228,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
         "fileName": "kuddev-pebrel-learnings.md"
+      }
+    },
+    "SRC-DCCC31830CC6": {
+      "id": "SRC-DCCC31830CC6",
+      "url": "https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146",
+      "title": "https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T06:07:18.551Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
+        "fileName": "zeronsh-zeron-learnings.md"
+      }
+    },
+    "SRC-9E2AA88FD468": {
+      "id": "SRC-9E2AA88FD468",
+      "url": "https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438",
+      "title": "https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T06:07:18.676Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
+        "fileName": "zeronsh-zeron-learnings.md"
+      }
+    },
+    "SRC-72F52BF90F8F": {
+      "id": "SRC-72F52BF90F8F",
+      "url": "https://firebase.google.com/docs/android/setup",
+      "title": "https://firebase.google.com/docs/android/setup",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T06:07:20.890Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitliveapp-firebase-kotlin-sdk-learnings.md",
+        "fileName": "gitliveapp-firebase-kotlin-sdk-learnings.md"
       }
     }
   }
