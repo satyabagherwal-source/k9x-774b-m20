@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T22:24:01.377Z",
-  "total_verified_learnings": 9287,
+  "last_updated": "2026-12-11T22:35:29.676Z",
+  "total_verified_learnings": 9288,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34218,
+  "total_items": 34221,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f47e38c258e786029a07951b71b0513afdf337eaca1ada310f7f13517faa8656",
+      "content_hash": "b8ff14232c95284f4410047719e94d860b985e08cd43098a2e3560aaf88741ad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T22:01:12.475Z"
+      "persisted_at": "2026-12-11T22:35:29.676Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -218454,7 +218454,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/BAAI/bge-m3",
       "source_version": "hf-baai-bge-m3",
-      "content_hash": "5cf8c07913926948aa09ea42bd6ea68a6e7c9e48b3f67db75f1afa0299aad5a0",
+      "content_hash": "6e7b63752c44bc9481a129bb158541cee90571dc0678ea1e6145a0a0b9b17ca7",
       "dossier_path": "07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md",
       "promoted_rules": [
@@ -218479,7 +218479,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T07:42:58.799Z",
+      "verified_at": "2026-12-11T22:34:43.565Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218496,9 +218496,9 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-m3 Core Invariants",
       "repository": "BAAI/bge-m3",
       "source_version": "hf-baai-bge-m3",
-      "content_hash": "bf98b55aac6b10482c2699fb0198ccc3ed8469db24967df75dd98bbef020d096",
+      "content_hash": "7897698425f02a20472cdc1ee8b039e9990dd72ae787c391c9c79fd362b2a2b4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T07:42:59.400Z"
+      "persisted_at": "2026-12-11T22:34:44.186Z"
     },
     "learn-github-nvidia-cuda-rust": {
       "learning_id": "learn-github-nvidia-cuda-rust",
@@ -219194,9 +219194,9 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-m3-learnings Core Invariants",
       "repository": "hf-baai-bge-m3-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4d00296aca426632fa172086533d012012d2521c8b5304951ab5b568288a070",
+      "content_hash": "6b31a19376545bb29a27fc022f985741d52a5e0d631a3860813cb3fc973f1ef2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T07:43:20.181Z"
+      "persisted_at": "2026-12-11T22:35:25.199Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants",
@@ -305637,9 +305637,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e34beb74a1a9cdfb99cd922b326792d8c3553371dba7736fdca2f139ed6d2602",
+      "content_hash": "b86d9e3b9b9d25d519219d7cca7d77abb5cd7be8afde85b22cf04406f39f7c57",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T22:01:11.840Z"
+      "persisted_at": "2026-12-11T22:35:29.090Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -462280,9 +462280,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee399075b6e800ab08c2bca3817a249f46e10c8bd93754a4d76b8f8ffbfb1acb",
+      "content_hash": "58cd81d94666b0aea555df38e43b2597ab3f02edd3fa7e77981d1257495da75b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T22:01:12.178Z"
+      "persisted_at": "2026-12-11T22:35:29.392Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -475774,13 +475774,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5VLC-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DZ0S-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "18e0694179c1d06f3d3854d9973508b277f2dac68699574e10f7ae694b3029e3",
+      "content_hash": "927d6499ab9034ade4d31ded09fc0b20c67f70bb5d21a8a210943f7fd47d1e91",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T22:01:11.478Z"
+      "persisted_at": "2026-12-11T22:35:28.781Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -477482,6 +477482,57 @@
       "content_hash": "98d684b9a7b29c2c978d57b316906c4e4d9ac042938022ee8f1dd254e749871b",
       "domain_letter": "I",
       "persisted_at": "2026-12-11T22:23:59.287Z"
+    },
+    "learn-huggingface-facebook-universal-brain-base": {
+      "learning_id": "learn-huggingface-facebook-universal-brain-base",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "facebook/universal-brain-base",
+      "repository": "facebook/universal-brain-base",
+      "slug": "hf-facebook-universal-brain-base",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/facebook/universal-brain-base",
+      "source_version": "hf-facebook-universal-brain-base",
+      "content_hash": "5141dc314d0247d12f4aac6cd9ab84fe739522e0da76f18756d75bf9fd11f157",
+      "dossier_path": "07_PROJECT_LEARNING/hf-facebook-universal-brain-base-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-facebook-universal-brain-base-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-11T22:34:41.029Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-facebook-universal-brain-base-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-facebook-universal-brain-base-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-universal-brain-base-research-knowledge-intelligence-facebook-univer.md",
+      "title": "Research & Knowledge Intelligence: facebook/universal-brain-base Core Invariants",
+      "repository": "facebook/universal-brain-base",
+      "source_version": "hf-facebook-universal-brain-base",
+      "content_hash": "20e8b21a46dbdd798476e9e014a5da738b0d63263d89c7308536daa98bf89cd1",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T22:34:41.645Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-facebook-universal-brain-base-learnings-core-": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-facebook-universal-brain-base-learnings-core-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-universal-brain-base-learnings-research-knowledge-intelligence-hf-fa.md",
+      "title": "Research & Knowledge Intelligence: hf-facebook-universal-brain-base-learnings Core Invariants",
+      "repository": "hf-facebook-universal-brain-base-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e04f44e915b29def08ccada7925dde3dc3f05ccbc5a7b3126541bb6a9b4d363a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T22:35:24.484Z"
     }
   },
   "ai-builder-brain": {

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-VVYJ",
-    "timestamp": "2026-12-10T00:10:03.019Z",
-    "repository": "yvgude/lean-ctx",
-    "learningId": "learn-github-yvgude-lean-ctx",
-    "contentHash": "c1207b2a535b51c7d81f11bc99ff03eda77d66445ac5d4e13a2e6ce5d48c773e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-W3UW",
-    "timestamp": "2026-12-10T00:10:13.256Z",
-    "repository": "sigstore/cosign",
-    "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "62c8253cdbadbea6a9229137c78dfad34d6a4beaa181344e298d7e8f3667debd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-9OFW",
     "timestamp": "2026-12-10T00:20:46.460Z",
     "repository": "Contrastive-LM/CLM-v0.1-8B",
@@ -7492,6 +7462,36 @@
     "contentHash": "82b0ddbca9345269a225201075400c630d57e1c3a03d4465dace4ca8890c61c3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-CYEP",
+    "timestamp": "2026-12-11T22:34:41.329Z",
+    "repository": "facebook/universal-brain-base",
+    "learningId": "learn-huggingface-facebook-universal-brain-base",
+    "contentHash": "5141dc314d0247d12f4aac6cd9ab84fe739522e0da76f18756d75bf9fd11f157",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-D0D7",
+    "timestamp": "2026-12-11T22:34:43.867Z",
+    "repository": "BAAI/bge-m3",
+    "learningId": "learn-huggingface-baai-bge-m3",
+    "contentHash": "6e7b63752c44bc9481a129bb158541cee90571dc0678ea1e6145a0a0b9b17ca7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

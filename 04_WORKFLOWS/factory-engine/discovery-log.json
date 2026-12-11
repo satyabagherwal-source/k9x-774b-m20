@@ -23926,5 +23926,17 @@
     "qualityScore": 5691,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-11T21:24:54.228Z"
+  },
+  {
+    "name": "facebook/universal-brain-base",
+    "fullName": "facebook/universal-brain-base",
+    "url": "https://huggingface.co/facebook/universal-brain-base",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: facebook/universal-brain-base (285 likes, 19657 downloads)",
+    "likes": 285,
+    "downloads": 19657,
+    "qualityScore": 4850,
+    "discoveredAt": "2026-12-11T22:32:26.452Z"
   }
 ]

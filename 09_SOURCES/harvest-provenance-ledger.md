@@ -18237,3 +18237,6 @@ Every entry in this ledger must capture:
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `4e48c94a` | Multi-dimensional audit evidence | 2026-12-11T22:12:12.355Z |
 | `learn-huggingface-google-bert-bert-base-uncased` | `https://huggingface.co/google-bert/bert-base-uncased` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-11T22:23:42.702Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `95ca488c` | Multi-dimensional audit evidence | 2026-12-11T22:23:53.365Z |
+| `learn-huggingface-facebook-universal-brain-base` | `https://huggingface.co/facebook/universal-brain-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-11T22:34:41.335Z |
+| `learn-huggingface-baai-bge-m3` | `https://huggingface.co/BAAI/bge-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-11T22:34:43.872Z |
+| `learn-dom-d-58fb3c79` | `project://hf-facebook-universal-brain-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebook-universal-brain-base-learnings.md` | 2026-12-11T22:35:23.968Z |

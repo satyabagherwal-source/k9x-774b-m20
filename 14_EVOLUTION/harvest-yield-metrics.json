@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T22:23:53.371Z",
-  "total_cycles_completed": 17183,
-  "total_learnings_persisted": 17183,
+  "last_updated": "2026-12-11T22:34:43.878Z",
+  "total_cycles_completed": 17185,
+  "total_learnings_persisted": 17185,
   "total_rules_promoted": 14687,
   "history": [
-    {
-      "timestamp": "2026-12-11T07:28:54.277Z",
-      "repository": "zai-org/GLM-5.3",
-      "learningId": "learn-huggingface-zai-org-glm-5-3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T07:29:02.854Z",
-      "repository": "modelcontextprotocol/kotlin-sdk",
-      "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T07:29:04.688Z",
       "repository": "moby/buildkit",
@@ -1403,6 +1389,20 @@
       "repository": "dosco/deeporg",
       "learningId": "learn-github-dosco-deeporg",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:41.341Z",
+      "repository": "facebook/universal-brain-base",
+      "learningId": "learn-huggingface-facebook-universal-brain-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T22:34:43.878Z",
+      "repository": "BAAI/bge-m3",
+      "learningId": "learn-huggingface-baai-bge-m3",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

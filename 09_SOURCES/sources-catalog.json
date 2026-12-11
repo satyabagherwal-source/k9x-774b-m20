@@ -735,8 +735,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-m3",
     "sourceVersion": "hf-baai-bge-m3",
     "license": "Open-Source",
-    "contentHash": "5cf8c07913926948aa09ea42bd6ea68a6e7c9e48b3f67db75f1afa0299aad5a0",
-    "lastHarvestedAt": "2026-12-10T07:42:59.077Z",
+    "contentHash": "6e7b63752c44bc9481a129bb158541cee90571dc0678ea1e6145a0a0b9b17ca7",
+    "lastHarvestedAt": "2026-12-11T22:34:43.872Z",
     "learningId": "learn-huggingface-baai-bge-m3"
   },
   "hf-qwen-qwen3-0.6b": {
@@ -14678,5 +14678,15 @@
     "contentHash": "1d05156dbd2dfa6079bd3863314d3d3698919a983a70440f6dd6deddd1fdbce3",
     "lastHarvestedAt": "2026-12-11T21:28:34.803Z",
     "learningId": "learn-github-droidrun-mobilerun"
+  },
+  "hf-facebook-universal-brain-base": {
+    "repository": "facebook/universal-brain-base",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/facebook/universal-brain-base",
+    "sourceVersion": "hf-facebook-universal-brain-base",
+    "license": "Open-Source",
+    "contentHash": "5141dc314d0247d12f4aac6cd9ab84fe739522e0da76f18756d75bf9fd11f157",
+    "lastHarvestedAt": "2026-12-11T22:34:41.335Z",
+    "learningId": "learn-huggingface-facebook-universal-brain-base"
   }
 }

@@ -18204,3 +18204,6 @@
 | `CYCLE-20261211-K1J1` | `2026-12-11T22:12:12.349Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13563` | Yes (`0bac442a...`) |
 | `CYCLE-20261211-YU7D` | `2026-12-11T22:23:42.697Z` | `google-bert/bert-base-uncased` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md` | Yes (`49838dee...`) |
 | `CYCLE-20261211-Z2FK` | `2026-12-11T22:23:53.360Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13564` | Yes (`82b0ddbc...`) |
+| `CYCLE-20261211-CYEP` | `2026-12-11T22:34:41.329Z` | `facebook/universal-brain-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-universal-brain-base-learnings.md` | Yes (`5141dc31...`) |
+| `CYCLE-20261211-D0D7` | `2026-12-11T22:34:43.867Z` | `BAAI/bge-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md` | Yes (`6e7b6375...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T22:35:23.968Z` | `hf-facebook-universal-brain-base` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-58FB3C79` [Domain D] | Yes (`43e3fdd3...`) |
