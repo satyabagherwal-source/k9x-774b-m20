@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T06:31:02.946Z",
+  "last_updated": "2026-12-11T06:41:56.627Z",
   "total_records": 3797,
   "domains": {
     "A": {
@@ -12201,11 +12201,11 @@
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings-researc.md",
-      "repository": "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings",
-      "content_hash": "3ce5b4f012534fb60417d0998b0a1735a06cbd03f596ccac1dd27d94ac1f4802",
-      "created_at": "2026-12-10T07:02:09.072Z"
+      "title": "Research & Knowledge Intelligence: hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings-researc.md",
+      "repository": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings",
+      "content_hash": "6b45cf0b4d044b39261aaa4849f11d13355585e05e7de06ba43f15fa28eca21c",
+      "created_at": "2026-12-11T06:41:54.491Z"
     },
     "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -14211,8 +14211,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "repository": "nats-io/nats-server",
-      "content_hash": "8c1b64670fa5dc2a8d76fd11f1e105fec0fda8e0ab2694153173146b0024bc8c",
-      "created_at": "2026-12-09T21:35:52.959Z"
+      "content_hash": "f023176cf0169e4839d7c37100b4248d48d75b61e09cd25d10a44e8084f1e146",
+      "created_at": "2026-12-11T06:41:43.715Z"
     },
     "DOM-D-3A6226D8": {
       "record_id": "DOM-D-3A6226D8",
@@ -14322,8 +14322,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-learnings-technical-construction-intelligence-nats-io-nats-s.md",
       "repository": "nats-io-nats-server-learnings",
-      "content_hash": "86b970dafe433bff6931113b9bf2fbbeaf046f74ac3daef396cdee97ac7410ee",
-      "created_at": "2026-12-09T21:36:06.135Z"
+      "content_hash": "0f9f774499d5277137d8f8c9020a6f7e106dada7c9a5a62b9ab0991b25b25ab1",
+      "created_at": "2026-12-11T06:41:56.627Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria",
@@ -17629,8 +17629,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/paraphrase-multilingual-mpnet-base-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-research-knowledg.md",
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
-      "content_hash": "4de5b28a1cb9bc8ac733050e3f4e4f6ff49c111fb131d79961c538e0994bfbe8",
-      "created_at": "2026-12-06T01:30:28.030Z"
+      "content_hash": "3fa17b27767736477ceeb03243af801d73e1271a631f52ccdb3c3186d9b71e1c",
+      "created_at": "2026-12-11T06:41:34.346Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
@@ -23367,8 +23367,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "795f228d90b8abf061607b7a94371cde1f292a6ffa71571c67231f25286d48e0",
-      "created_at": "2026-12-09T19:35:26.267Z"
+      "content_hash": "e6347f36b0ca67a655c9e4d4a9f89a999c12b7557bada76bff6cf44bfcd38582",
+      "created_at": "2026-12-11T06:41:49.420Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian",
@@ -31702,8 +31702,8 @@
       "title": "Architecture Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-architecture-intelligence-1jehuang-jcode-core-invariants.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "80efebc4eee5df86e21509fbf9cfd349e42e3fde43bff642da5013b8606b7f1e",
-      "created_at": "2026-12-09T12:15:16.300Z"
+      "content_hash": "1061e715d4afd5cf2772c5c9eda34a67e709070b9e68b1af06c647e885df5014",
+      "created_at": "2026-12-11T06:41:36.080Z"
     },
     "domain_intelligence-architecture-intelligence-1jehuang-jcode-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-1jehuang-jcode-learnings-core-invariants",
@@ -31711,8 +31711,8 @@
       "title": "Architecture Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-learnings-architecture-intelligence-1jehuang-jcode-learnings-core.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "e0e64fb8715c5c7843a16bad126367128f4471298926a7d1f41019c11bc0bffd",
-      "created_at": "2026-12-09T12:15:25.935Z"
+      "content_hash": "5efd0ac27ee85d8b5483951abf13eb4e0daeaf4afeeea7465578c87821a4b9b9",
+      "created_at": "2026-12-11T06:41:53.363Z"
     },
     "domain_intelligence-architecture-intelligence-sqlpage-sqlpage-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sqlpage-sqlpage-core-invariants",

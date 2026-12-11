@@ -17964,3 +17964,7 @@
 | `CYCLE-20261211-XD65` | `2026-12-11T06:30:47.021Z` | `google/gemma-4-31B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md` | Yes (`8d158ad0...`) |
 | `CYCLE-20261211-XEMW` | `2026-12-11T06:30:48.920Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13412` | Yes (`5b5a94f0...`) |
 | `CYCLE-20261211-XIJ0` | `2026-12-11T06:30:53.964Z` | `igorescodro/alkaa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13413` | Yes (`f0de0e55...`) |
+| `CYCLE-20261211-B8DX` | `2026-12-11T06:41:34.005Z` | `sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings.md` | Yes (`4ce68202...`) |
+| `CYCLE-20261211-B9HL` | `2026-12-11T06:41:35.433Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13414` | Yes (`374574e1...`) |
+| `CYCLE-20261211-BFEK` | `2026-12-11T06:41:43.100Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13415` | Yes (`fe3a9e7f...`) |
+| `CYCLE-20261211-BJT5` | `2026-12-11T06:41:48.809Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13416` | Yes (`27b41b4b...`) |

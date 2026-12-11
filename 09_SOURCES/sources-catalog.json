@@ -1265,8 +1265,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
     "sourceVersion": "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
     "license": "Open-Source",
-    "contentHash": "422268c10925b2078bbce21ed12c791145a2d05fc65720b7cc251bdccad3d16a",
-    "lastHarvestedAt": "2026-12-06T01:30:27.680Z",
+    "contentHash": "4ce6820286baf5abfff95870f9e85fdb8dbdbe5d88b190a44b80e35fbf571f6c",
+    "lastHarvestedAt": "2026-12-11T06:41:34.012Z",
     "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2"
   },
   "autonomous-ai-openharness": {
@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "80594934",
+    "sourceVersion": "1043eca7",
     "license": "Apache-2.0",
-    "contentHash": "1648fffa66c20f5918b6cdd32485ad4771c679dfa016019c3e55ec87595dbc19",
-    "lastHarvestedAt": "2026-12-09T19:35:25.668Z",
+    "contentHash": "27b41b4bee635d2a13db9e35f624f41ccc1cf17ad61f6006dc65a16f9aa3f93f",
+    "lastHarvestedAt": "2026-12-11T06:41:48.815Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "0f1c1cf5",
+    "sourceVersion": "52e1224a",
     "license": "MIT",
-    "contentHash": "5b2c231d92f547b3e6ef9db8934734665d5880a5fa13fd6ed9479bde2d3c2a1c",
-    "lastHarvestedAt": "2026-12-09T12:15:15.501Z",
+    "contentHash": "374574e1d855803225a67a8e7fad801f7ceaa2a60c6241bf6270e8f36b988c11",
+    "lastHarvestedAt": "2026-12-11T06:41:35.440Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {
@@ -7263,10 +7263,10 @@
     "repository": "nats-io/nats-server",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats-server",
-    "sourceVersion": "0d274097",
+    "sourceVersion": "398dbe22",
     "license": "Apache-2.0",
-    "contentHash": "87ac7784d52a653e5507f4e7f25720d5e138664899ca0dbb08f4809744b23d32",
-    "lastHarvestedAt": "2026-12-09T21:35:52.383Z",
+    "contentHash": "fe3a9e7fc867a28f998fc9fe42b6ea44bbda67e3afd7b938ab153ffacc012bdb",
+    "lastHarvestedAt": "2026-12-11T06:41:43.105Z",
     "learningId": "learn-github-nats-io-nats-server"
   },
   "str4d-rage": {

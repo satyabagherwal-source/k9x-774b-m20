@@ -17997,3 +17997,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-gemma-4-31b-it` | `https://huggingface.co/google/gemma-4-31B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-11T06:30:47.027Z |
 | `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `a1fe0a68` | Multi-dimensional audit evidence | 2026-12-11T06:30:48.927Z |
 | `learn-github-igorescodro-alkaa` | `https://github.com/igorescodro/alkaa` | `d9793cc5` | Multi-dimensional audit evidence | 2026-12-11T06:30:53.974Z |
+| `learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-11T06:41:34.012Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `52e1224a` | Multi-dimensional audit evidence | 2026-12-11T06:41:35.440Z |
+| `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `398dbe22` | Multi-dimensional audit evidence | 2026-12-11T06:41:43.105Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `1043eca7` | Multi-dimensional audit evidence | 2026-12-11T06:41:48.815Z |

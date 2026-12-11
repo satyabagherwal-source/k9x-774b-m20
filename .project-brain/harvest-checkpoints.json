@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T06:30:53.988Z",
+  "last_updated": "2026-12-11T06:41:48.825Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1670,14 +1670,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-      "content_hash": "422268c10925b2078bbce21ed12c791145a2d05fc65720b7cc251bdccad3d16a",
-      "verified_at": "2026-12-06T01:30:27.691Z",
+      "content_hash": "4ce6820286baf5abfff95870f9e85fdb8dbdbe5d88b190a44b80e35fbf571f6c",
+      "verified_at": "2026-12-11T06:41:34.021Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T01:30:27.691Z"
+      "last_updated": "2026-12-11T06:41:34.021Z"
     },
     "Bingsu/adetailer": {
       "repository": "Bingsu/adetailer",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "1648fffa66c20f5918b6cdd32485ad4771c679dfa016019c3e55ec87595dbc19",
-      "verified_at": "2026-12-09T19:35:25.677Z",
+      "content_hash": "27b41b4bee635d2a13db9e35f624f41ccc1cf17ad61f6006dc65a16f9aa3f93f",
+      "verified_at": "2026-12-11T06:41:48.824Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T19:35:25.677Z"
+      "last_updated": "2026-12-11T06:41:48.824Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "5b2c231d92f547b3e6ef9db8934734665d5880a5fa13fd6ed9479bde2d3c2a1c",
-      "verified_at": "2026-12-09T12:15:15.514Z",
+      "content_hash": "374574e1d855803225a67a8e7fad801f7ceaa2a60c6241bf6270e8f36b988c11",
+      "verified_at": "2026-12-11T06:41:35.450Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T12:15:15.514Z"
+      "last_updated": "2026-12-11T06:41:35.450Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",
@@ -10941,14 +10941,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-server",
-      "content_hash": "87ac7784d52a653e5507f4e7f25720d5e138664899ca0dbb08f4809744b23d32",
-      "verified_at": "2026-12-09T21:35:52.391Z",
+      "content_hash": "fe3a9e7fc867a28f998fc9fe42b6ea44bbda67e3afd7b938ab153ffacc012bdb",
+      "verified_at": "2026-12-11T06:41:43.114Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T21:35:52.391Z"
+      "last_updated": "2026-12-11T06:41:43.114Z"
     },
     "str4d/rage": {
       "repository": "str4d/rage",

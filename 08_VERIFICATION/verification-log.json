@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-QC76",
-    "timestamp": "2026-12-09T07:45:57.570Z",
-    "repository": "watchexec/watchexec",
-    "learningId": "learn-github-watchexec-watchexec",
-    "contentHash": "9fd4985b022b5f3fb0e72dadf448523aac6f438b89bb1fd401e072d024d96e10",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-QITW",
-    "timestamp": "2026-12-09T07:46:06.164Z",
-    "repository": "openyurtio/openyurt",
-    "learningId": "learn-github-openyurtio-openyurt",
-    "contentHash": "d5e14d115f4ef50eab091293dd919293f40997261f9049eeb47b3e780b3a6352",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-3VQH",
-    "timestamp": "2026-12-09T07:56:29.417Z",
-    "repository": "Reson8/Rumble-2-Flash",
-    "learningId": "learn-huggingface-reson8-rumble-2-flash",
-    "contentHash": "b9a42b9024ec99ff670fc29efbfdb1bc37f051d3748bed2074ed620747cb6ec6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-429D",
-    "timestamp": "2026-12-09T07:56:37.873Z",
-    "repository": "NihilDigit/piko",
-    "learningId": "learn-github-nihildigit-piko",
-    "contentHash": "85b1a9c466302fd8392ab5408a417c311021399a8f165efeef1a32668acab149",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-42X6",
     "timestamp": "2026-12-09T07:56:38.730Z",
     "repository": "hashicorp/terraform",
@@ -7490,6 +7430,66 @@
     "repository": "igorescodro/alkaa",
     "learningId": "learn-github-igorescodro-alkaa",
     "contentHash": "f0de0e55b9c2adf1e6202a96d166f1f36b70b6147d2688737ce15828b49e5e05",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-B8DX",
+    "timestamp": "2026-12-11T06:41:34.005Z",
+    "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+    "contentHash": "4ce6820286baf5abfff95870f9e85fdb8dbdbe5d88b190a44b80e35fbf571f6c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-B9HL",
+    "timestamp": "2026-12-11T06:41:35.433Z",
+    "repository": "1jehuang/jcode",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "374574e1d855803225a67a8e7fad801f7ceaa2a60c6241bf6270e8f36b988c11",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-BFEK",
+    "timestamp": "2026-12-11T06:41:43.100Z",
+    "repository": "nats-io/nats-server",
+    "learningId": "learn-github-nats-io-nats-server",
+    "contentHash": "fe3a9e7fc867a28f998fc9fe42b6ea44bbda67e3afd7b938ab153ffacc012bdb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-BJT5",
+    "timestamp": "2026-12-11T06:41:48.809Z",
+    "repository": "matrixorigin/matrixone",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "27b41b4bee635d2a13db9e35f624f41ccc1cf17ad61f6006dc65a16f9aa3f93f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

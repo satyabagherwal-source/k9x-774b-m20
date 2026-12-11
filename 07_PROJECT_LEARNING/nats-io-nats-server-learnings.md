@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source**: github ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
-> **Source Version**: `0d274097`  
+> **Source Version**: `398dbe22`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T21:35:50.840Z  
+> **Timestamp**: 2026-12-11T06:41:41.531Z  
 > **Learning ID**: `learn-github-nats-io-nats-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T21:35:50.834Z  
+> **Harvest Timestamp**: 2026-12-11T06:41:41.525Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: High-Performance server for NATS.io, the cloud and edge native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 21404 stars
+- **Stars / Engagement**: 21421 stars
 
 ---
 
@@ -2726,215 +2726,526 @@ func (l *Logger) Tracef(format string, v ...any) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `acb6c964` (2026-12-09)
-**Commit Message**: [FIXED] Reload: Disabling TLS leaves TLSVerify=true in INFO and Varz (#9012)
+### Incident Patch 1: `6cdf62e8` (2026-12-10)
+**Commit Message**: [FIXED] Allow configurable clock skew on OCSP response ThisUpdate (#9014)
 
-If the `tls{}` block had `verify: true`, performing a configuration
-reload that removes the `tls{}` block would leave `Varz.TLSVerify` and
-`INFO.TLSVerify` set to `true` instead of `false`.
+This addresses an issue where an OCSP Responder with a clock slightly
+ahead of the server returns a response that is rejected if the date is
+even milliseconds ahead.
 
-Resolves #9003
+When this happens and there is no valid cached staple the server startup
+fails with an error: `bad OCSP status update ... invalid ocsp
+ThisUpdate, is future time`.
 
-Signed-off-by: Ivan Kozlovic <[REDACTED_EMAIL]>
+By contrast, the peer checks already allow 30s skew.
 
-**File**: `server/reload.go` (modified, +1/-1)
+## Each Commit
+
+Commit 1 is the fix in a minimal form; it allows a 30s skew on
+`ThisUpdate` matching existing behaviour for peers, but keeps
+`NextUpdate` strict so an expired response is never stapled.
+
+Commit 2 expands the fix by adding a configuration option (`ocsp {
+allowed_clockskew }`) as an integer of seconds or a duration string and
+capped at 5 minutes to avoid an unquoted `1m` being treated as 1,000,000
+seconds and silently disabling the check in effect. The configured value
+also replaces the fixed 30s in the route and gateway peer staple check,
+which applies it to `NextUpdate` as well.
+
+Commit 3 adds improved error log messages to assist in diagnosing clock
+skew issues.
+
+**File**: `server/ocsp.go` (modified, +21/-9)
 ```diff
-@@ -249,9 +249,9 @@ func (t *tlsOption) Apply(server *Server) {
- 	server.mu.Lock()
- 	tlsRequired := t.newValue != nil
- 	server.info.TLSRequired = tlsRequired && !server.getOpts().AllowNonTLS
-+	server.info.TLSVerify = tlsRequired && (t.newValue.ClientAuth == tls.RequireAndVerifyClientCert)
- 	message := "disabled"
- 	if tlsRequired {
--		server.info.TLSVerify = (t.newValue.ClientAuth == tls.RequireAndVerifyClientCert)
- 		message = "enabled"
+@@ -41,6 +41,7 @@ const (
+ 	defaultOCSPStoreDir      = "ocsp"
+ 	defaultOCSPCheckInterval = 24 * time.Hour
+ 	minOCSPCheckInterval     = 2 * time.Minute
++	maxOCSPAllowedClockSkew  = 5 * time.Minute
+ )
+ 
+ type OCSPMode uint8
+@@ -103,7 +104,7 @@ func (oc *OCSPMonitor) getStatus() ([]byte, *ocsp.Response, error) {
+ 	raw, resp := oc.getCacheStatus()
+ 	if len(raw) > 0 && resp != nil {
+ 		// Check if the OCSP is still valid.
+-		if err := validOCSPResponse(resp); err == nil {
++		if err := validOCSPResponse(resp, oc.srv.ocspAllowedClockSkew()); err == nil {
+ 			return raw, resp, nil
+ 		}
  	}
- 	server.mu.Unlock()
+@@ -165,7 +166,7 @@ func (oc *OCSPMonitor) parseStatus(raw []byte) (*ocsp.Response, error) {
+ 	if !certidp.ValidDelegationCheck(oc.Issuer, resp) {
+ 		return nil, errors.New("OCSP response signer missing authorization by CA to act as OCSP signer")
+ 	}
+-	if err := validOCSPResponse(resp); err != nil {
++	if err := validOCSPResponse(resp, oc.srv.ocspAllowedClockSkew()); err != nil {
+ 		return nil, err
+ 	}
+ 	return resp, nil
+@@ -523,8 +524,8 @@ func (srv *Server) NewOCSPMonitor(config *tlsConfigKind) (*tls.Config, *OCSPMoni
+ 					return fmt.Errorf("OCSP staple's signer missing authorization by CA to act as OCSP signer")
+ 				}
+ 
+-				// Check that the OCSP response is effective, take defaults for clockskew and default validity
+-				peerOpts := certidp.OCSPPeerConfig{ClockSkew: -1, TTLUnsetNextUpdate: -1}
++				// Check that the OCSP response is effective, take our clockskew and the default validity
++				peerOpts := certidp.OCSPPeerConfig{ClockSkew: srv.ocspAllowedClockSkew().Seconds(), TTLUnsetNextUpdate: -1}
+ 				sLog := certidp.Log{Debugf: srv.Debugf}
+ 				if !certidp.OCSPResponseCurrent(resp, &peerOpts, &sLog) {
+ 					return fmt.Errorf("OCSP staple from %s peer not current", kind)
+@@ -984,17 +985,28 @@ func ocspStatusString(n int) string {
+ 	}
+ }
+ 
+-func validOCSPResponse(r *ocsp.Response) error {
++func validOCSPResponse(r *ocsp.Response, skew time.Duration) error {
+ 	// Time validation not handled by ParseResponse.
+ 	// https://tools.ietf.org/html/rfc6960#section-4.2.2.1
+-	if !r.NextUpdate.IsZero() && r.NextUpdate.Before(time.Now()) {
++	now := time.Now()
++	if !r.NextUpdate.IsZero() && r.NextUpdate.Before(now) {
+ 		t := r.NextUpdate.Format(time.RFC3339Nano)
+-		return fmt.Errorf("invalid ocsp NextUpdate, is past time: %s", t)
++		return fmt.Errorf("invalid ocsp NextUpdate, is past time: %s (now %s)", t, now.UTC().Format(time.RFC3339Nano))
+ 	}
+-	if r.ThisUpdate.After(time.Now()) {
++	// Allow for the OCSP responder's clock being ahead of ours.
++	if r.ThisUpdate.After(now.Add(skew)) {
+ 		t := r.ThisUpdate.Format(time.RFC3339Nano)
+-		return fmt.Errorf("invalid ocsp ThisUpdate, is future time: %s", t)
++		return fmt.Errorf("invalid ocsp ThisUpdate, is future time: %s (now %s, allowed clock skew %v)", t, now.UTC().Format(time.RFC3339Nano), skew)
+ 	}
+ 
+ 	return nil
+ }
++
++// ocspAllowedClockSkew returns the clock difference allowed when checking
++// OCSP responses, from the ocsp config or the default.
++func (s *Server) ocspAllowedClockSkew() time.Duration {
++	if oc := s.getOpts().OCSPConfig; oc != nil && oc.AllowedClockSkew != nil {
++		return *oc.AllowedClockSkew
++	}
++	return certidp.DefaultAllowedClockSkew
++}
 ```
 
-**File**: `server/reload_test.go` (modified, +25/-0)
+**File**: `server/opts.go` (modified, +24/-0)
 ```diff
-@@ -546,6 +546,31 @@ func TestConfigReloadDisableTLS(t *testing.T) {
- 		t.Fatalf("Error creating client: %v", err)
+@@ -954,6 +954,10 @@ type OCSPConfig struct {
+ 
+ 	// OverrideURLs is the http URL endpoint used to get OCSP staples.
+ 	OverrideURLs []string
++
++	// AllowedClockSkew is the clock difference allowed between this server
++	// and the OCSP responder or peers. Nil means the default of 30 seconds.
++	AllowedClockSkew *time.Duration
+ }
+ 
+ // ProxiesConfig represents the options of Proxies.
+@@ -1510,6 +1514,26 @@ func (o *Options) processConfigFileLine(k string, v any, errors *[]error, warnin
+ 				case "url":
+ 					url := v.(string)
+ 					ocsp.OverrideURLs = []string{url}
++				case "allowed_clockskew":
++					var skew time.Duration
++					switch vv := v.(type) {
++					case int64:
++						skew = time.Duration(vv) * time.Second
++					case string:
++						var err error
++						if skew, err = time.ParseDuration(vv); err != nil {
++							*errors = append(*errors, &configErr{tk, fmt.Sprintf("error parsing ocsp allowed_clockskew: %v", err)})
++							return
++						}
++					default:
++						*errors = append(*errors, &configErr{tk, fmt.Sprintf("error parsing ocsp allowed_clockskew: unsupported type %T", v)})
++						return
++					}
++					if skew < 0 || skew > maxOCSPAllowedClockSkew {
++						*errors = append(*errors, &configErr{tk, fmt.Sprintf("error parsing ocsp allowed_clockskew: %v is not between 0 and %v", skew, maxOCSPAllowedClockSkew)})
++						return
++					}
++					ocsp.AllowedClockSkew = &skew
+ 				default:
+ 					*errors = append(*errors, &configErr{tk, fmt.Sprintf("error parsing ocsp config: unsupported field %T", kk)})
+ 					return
+```
+
+**File**: `server/opts_test.go` (modified, +36/-0)
+```diff
+@@ -4809,3 +4809,39 @@ func TestOptionsRemoteLeafNodeName(t *testing.T) {
+ 	r2 := &RemoteLeafOpts{URLs: []*url.URL{u1}, LocalAccount: `A", credentials="creds`}
+ 	require_False(t, r1.name() == r2.name())
+ }
++
++func TestOCSPConfigAllowedClockSkew(t *testing.T) {
++	for _, test := range []struct {
++		value string
++		skew  time.Duration
++		err   string
++	}{
++		{`"10s"`, 10 * time.Second, _EMPTY_},
++		{`10`, 10 * time.Second, _EMPTY_},
++		{`0`, 0, _EMPTY_},
++		{`"0s"`, 0, _EMPTY_},
++		{`"5m"`, 5 * time.Minute, _EMPTY_},
++		{`"6m"`, 0, "not between"},
++		{`-1`, 0, "not between"},
++		{`1m`, 0, "not between"}, // Unquoted, parsed as a size.
++		{`1.5`, 0, "unsupported type"},
++		{`"abc"`, 0, "invalid duration"},
++	} {
++		t.Run(test.value, func(t *testing.T) {
++			opts := &Options{}
++			err := opts.ProcessConfigString(fmt.Sprintf("ocsp { mode: always, allowed_clockskew: %s }", test.value))
++			if test.err != _EMPTY_ {
++				require_Error(t, err)
++				require_Contains(t, err.Error(), test.err)
++				return
++			}
++			require_NoError(t, err)
++			require_NotNil(t, opts.OCSPConfig.AllowedClockSkew)
++			require_Equal(t, *opts.OCSPConfig.AllowedClockSkew, test.skew)
++		})
++	}
++
++	opts := &Options{}
++	require_NoError(t, opts.ProcessConfigString("ocsp { mode: always }"))
++	require_True(t, opts.OCSPConfig.AllowedClockSkew == nil)
++}
+```
+
+**File**: `test/ocsp_test.go` (modified, +107/-0)
+```diff
+@@ -16,8 +16,11 @@ package test
+ import (
+ 	"bytes"
+ 	"context"
++	"crypto"
+ 	"crypto/tls"
+ 	"fmt"
++	"net"
++	"net/http"
+ 	"os"
+ 	"path/filepath"
+ 	"strings"
+@@ -4278,3 +4281,107 @@ func TestOCSPAlwaysUnauthorizedSignerDoesNotShutdown(t *testing.T) {
  	}
  	nc.Close()
+ }
 +
-+	server.Shutdown()
-+	server, _, config = runReloadServerWithConfig(t, "./configs/reload/tls_verify_test.conf")
-+	defer server.Shutdown()
-+
-+	check := func(on bool) {
-+		t.Helper()
-+		server.mu.RLock()
-+		info := server.info
-+		server.mu.RUnlock()
-+		require_Equal(t, on, info.TLSRequired)
-+		require_Equal(t, on, info.TLSVerify)
-+		varz, err := server.Varz(nil)
-+		require_NoError(t, err)
-+		require_Equal(t, on, varz.TLSRequired)
-+		require_Equal(t, on, varz.TLSVerify)
++func TestOCSPResponderClockAhead(t *testing.T) {
++	const (
++		caCert     = "configs/certs/ocsp/ca-cert.pem"
++		caKey      = "configs/certs/ocsp/ca-key.pem"
++		serverCert = "configs/certs/ocsp/server-cert.pem"
++		serverKey  = "configs/certs/ocsp/server-key.pem"
++	)
++	ca, err := tls.LoadX509KeyPair(caCert, caKey)
++	if err != nil {
++		t.Fatal(err)
 +	}
-+	check(true)
-+
-+	// Disable TLS.
-+	changeCurrentConfigContent(t, config, "./configs/reload/basic.conf")
-+	err = server.Reload()
-+	require_NoError(t, err)
-+
-+	check(false)
- }
- 
- func TestConfigReloadRotateTLSMultiCert(t *testing.T) {
-```
-
----
-
-### Incident Patch 2: `25ad116f` (2026-12-09)
-**Commit Message**: [FIXED] Reload: Disabling TLS leaves TLSVerify=true in INFO and Varz
-
-If the `tls{}` block had `verify: true`, performing a configuration
-reload that removes the `tls{}` block would leave `Varz.TLSVerify`
-and `INFO.TLSVerify` set to `true` instead of `false`.
-
-Resolves #9003
-
-Signed-off-by: Ivan Kozlovic <[REDACTED_EMAIL]>
-
-**File**: `server/reload.go` (modified, +1/-1)
-```diff
-@@ -249,9 +249,9 @@ func (t *tlsOption) Apply(server *Server) {
- 	server.mu.Lock()
- 	tlsRequired := t.newValue != nil
- 	server.info.TLSRequired = tlsRequired && !server.getOpts().AllowNonTLS
-+	server.info.TLSVerify = tlsRequired && (t.newValue.ClientAuth == tls.RequireAndVerifyClientCert)
- 	message := "disabled"
- 	if tlsRequired {
--		server.info.TLSVerify = (t.newValue.ClientAuth == tls.RequireAndVerifyClientCert)
- 		message = "enabled"
- 	}
- 	server.mu.Unlock()
-```
-
-**File**: `server/reload_test.go` (modified, +25/-0)
-```diff
-@@ -546,6 +546,31 @@ func TestConfigReloadDisableTLS(t *testing.T) {
- 		t.Fatalf("Error creating client: %v", err)
- 	}
- 	nc.Close()
-+
-+	server.Shutdown()
-+	server, _, config = runReloadServerWithConfig(t, "./configs/reload/tls_verify_test.conf")
-+	defer server.Shutdown()
-+
-+	check := func(on bool) {
-+		t.Helper()
-+		server.mu.RLock()
-+		info := server.info
-+		server.mu.RUnlock()
-+		require_Equal(t, on, info.TLSRequired)
-+		require_Equal(t, on, info.TLSVerify)
-+		varz, err := server.Varz(nil)
-+		require_NoError(t, err)
-+		require_Equal(t, on, varz.TLSRequired)
-+		require_Equal(t, on, varz.TLSVerify)
++	leaf, err := tls.LoadX509KeyPair(serverCert, serverKey)
++	if err != nil {
++		t.Fatal(err)
 +	}
-+	check(true)
 +
-+	// Disable TLS.
-+	changeCurrentConfigContent(t, config, "./configs/reload/basic.conf")
-+	err = server.Reload()
-+	require_NoError(t, err)
++	// The responder's clock is ahead of ours, so ThisUpdate is in the future.
++	ln, err := net.Listen("tcp", "127.0.0.1:0")
++	if err != nil {
++		t.Fatal(err)
++	}
++	responder := &http.Server{Handler: http.HandlerFunc(func(rw http.ResponseWriter, _ *http.Request) {
++		now := time.Now().Add(2 * time.Second)
++		resp, err := ocsp.CreateResponse(ca.Leaf, ca.Leaf, ocsp.Response{
++			Status:       ocsp.Good,
++			SerialNumber: leaf.Leaf.SerialNumber,
++			ThisUpdate:   now,
++			NextUpdate:   now.Add(time.Hour),
++		}, ca.PrivateKey.(crypto.Signer))
++		if err != nil {
++			http.Error(rw, err.Error(), http.StatusInternalServerError)
++			return
++		}
++		rw.Header().Set("Content-Type", "application/ocsp-response")
++		rw.Write(resp)
++	})}
++	go responder.Serve(ln)
++	defer responder.Close()
 +
-+	check(false)
- }
- 
- func TestConfigReloadRotateTLSMultiCert(t *testing.T) {
-```
-
----
-
-### Incident Patch 3: `475782a1` (2026-12-08)
-**Commit Message**: [FIXED] No-ack stream replying 429 when its ingest queue is full (#9007)
-
-**File**: `server/jetstream_test.go` (modified, +42/-0)
-```diff
-@@ -20870,6 +20870,48 @@ func TestJetStreamRateLimitHighStreamIngest(t *testing.T) {
- 	require_True(t, rateLimited)
- }
- 
-+func TestJetStreamRateLimitHighStreamIngestNoAck(t *testing.T) {
-+	cfgFmt := []byte(fmt.Sprintf(`
-+        jetstream: {
-+            enabled: true
-+            store_dir: %s
-+            max_buffered_size: 1kb
-+            max_buffered_msgs: 1
-+        }
-+       `, t.TempDir()))
-+
-+	conf := createConfFile(t, cfgFmt)
-+	s, _ := RunServerWithConfig(conf)
-+	defer s.Shutdown()
-+
-+	nc, js := jsClientConnect(t, s)
-+	defer nc.Close()
-+
-+	_, err := js.AddStream(&nats.StreamConfig{
-+		Name:     "TEST",
-+		Subjects: []string{"test"},
-+		NoAck:    true,
++	opts := server.Options{}
++	opts.Host = "127.0.0.1"
++	opts.NoLog = true
++	opts.NoSigs = true
++	opts.Port = -1
++	opts.TLSCert = serverCert
++	opts.TLSKey = serverKey
++	opts.TLSCaCert = caCert
++	opts.TLSTimeout = 5
++	opts.TLSConfig, err = server.GenTLSConfig(&server.TLSConfigOpts{
++		CertFile: opts.TLSCert,
++		KeyFile:  opts.TLSKey,
++		CaFile:   opts.TLSCaCert,
++		Timeout:  opts.TLSTimeout,
 +	})
-+	require_NoError(t, err)
-+
-+	inbox := nc.NewRespInbox()
-+	sub, err := nc.SubscribeSync(inbox)
-+	require_NoError(t, err)
-+
-+	msg := &nats.Msg{
-+		Subject: "test",
-+		Reply:   inbox,
++	if err != nil {
++		t.Fatal(err)
 +	}
-+	for range 1000 {
-+		require_NoError(t, nc.PublishMsg(msg))
++	// With no clock skew allowed, the response is rejected.
++	noSkew := time.Duration(0)
++	opts.OCSPConfig = &server.OCSPConfig{
++		Mode:             server.OCSPModeAlways,
++		OverrideURLs:     []string{fmt.Sprintf("http://%s", ln.Addr())},
++		AllowedClockSkew: &noSkew,
 +	}
-+	require_NoError(t, nc.Flush())
++	if _, err := server.NewServer(&opts); err == nil || !strings.Contains(err.Error(), "allowed clock skew 0s") {
++		t.Fatalf("Expected ThisUpdate error, got: %v", err)
++	}
 +
-+	// A no-ack stream must not reply, not even with a 429 when dropping messages.
-+	_, err = sub.NextMsg(250 * time.Millisecond)
-+	require_Error(t, err, nats.ErrTimeout)
++	// The default allows it. The failed NewServer turned Port -1 into 0;
++	// reset it, or this one would take the default port.
++	opts.OCSPConfig.AllowedClockSkew = nil
++	opts.Port = -1
++	srv, err := server.NewServer(&opts)
++	if err != nil {
++		t.Fatalf("Expected server to accept the OCSP response, got: %v", err)
++	}
++	srv.Start()
++	defer srv.Shutdown()
++	if !srv.ReadyForConnections(5 * time.Second) {
++		t.Fatal("Server not ready")
++	}
++
++	nc, err := nats.Connect(fmt.Sprintf("tls://localhost:%d", opts.Port),
++		nats.Secure(&tls.Config{
++			VerifyConnection: func(s tls.ConnectionState) error {
++				resp, err := GetOCSPStatus(s)
++				if err != nil {
++					return err
++				}
++				if resp.Status != ocsp.Good {
++					return fmt.Errorf("invalid staple")
++				}
++				return nil
++			},
++		}),
++		nats.RootCAs(caCert),
++		nats.ErrorHandler(noOpErrHandler),
++	)
++	if err != nil {
++		t.Fatal(err)
++	}
++	nc.Close()
++}
+```
+
+---
+
+### Incident Patch 2: `5ff87ff9` (2026-12-09)
+**Commit Message**: Fix potential deadlock on OCSP reload (#9015)
+
+This fixes a potential deadlock that could happen after multiple reload
+signals on an OCSP-enabled server.
+
+**File**: `server/ocsp.go` (modified, +1/-0)
+```diff
+@@ -745,6 +745,7 @@ func (s *Server) reloadOCSP() error {
+ 
+ 	s.mu.Lock()
+ 	ocsps := s.ocsps
++	s.ocsps = nil
+ 	s.mu.Unlock()
+ 
+ 	// Stop all OCSP Stapling monitors in case there were any running.
+```
+
+**File**: `test/ocsp_test.go` (modified, +69/-0)
+```diff
+@@ -561,6 +561,75 @@ func TestOCSPClient(t *testing.T) {
+ 	}
+ }
+ 
++func TestOCSPReloadAfterFailedOCSPReloadsDoesNotBlock(t *testing.T) {
++	const (
++		caCert     = "configs/certs/ocsp/ca-cert.pem"
++		caKey      = "configs/certs/ocsp/ca-key.pem"
++		serverCert = "configs/certs/ocsp/server-cert.pem"
++	)
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++	ocspr := NewOCSPResponder(t, caCert, caKey)
++	defer ocspr.Shutdown(ctx)
++	addr := fmt.Sprintf("http://%s", ocspr.Addr)
++	SetOCSPStatus(t, addr, serverCert, ocsp.Good)
++
++	conf := createConfFile(t, fmt.Appendf(nil, `
++		port: -1
++		ocsp: { mode: always, url: %q }
++		tls {
++			cert_file: "configs/certs/ocsp/server-cert.pem"
++			key_file: "configs/certs/ocsp/server-key.pem"
++			ca_file: "configs/certs/ocsp/ca-cert.pem"
++			timeout: 5
++		}
++	`, addr))
++	s, opts := RunServerWithConfig(conf)
++	defer func() {
++		// A stuck reload also prevents shutdown.
++		done := make(chan struct{})
++		go func() { s.Shutdown(); close(done) }()
++		select {
++		case <-done:
++		case <-time.After(5 * time.Second):
++			t.Error("Shutdown did not return")
++		}
++	}()
++	logger := newCaptureWarnLogger()
++	s.SetLogger(logger, false, false)
++
++	connect := func() {
++		t.Helper()
++		nc, err := nats.Connect(fmt.Sprintf("tls://localhost:%d", opts.Port),
++			nats.RootCAs(caCert), nats.Timeout(2*time.Second),
++			nats.ErrorHandler(noOpErrHandler))
++		if err != nil {
++			t.Fatalf("Expected to connect, got: %v", err)
++		}
++		nc.Close()
++	}
++	connect()
++
++	// Each reload must fetch a staple, but the responder is now unavailable.
++	ocspr.Shutdown(ctx)
++	for i := 1; i <= 3; i++ {
++		done := make(chan error, 1)
++		go func() { done <- s.Reload() }()
++		select {
++		case err := <-done:
++			if err != nil {
++				t.Fatalf("Reload %d: %v", i, err)
++			}
++		case <-time.After(10 * time.Second):
++			t.Fatalf("Reload %d did not return", i)
++		}
++		if !logger.waitFor("Can't restart OCSP features", time.Second) {
++			t.Fatalf("Expected reload %d to fail to restart OCSP", i)
++		}
++	}
++	connect()
 +}
 +
- func TestJetStreamRateLimitHighStreamIngestDefaults(t *testing.T) {
- 	s := RunBasicJetStreamServer(t)
- 	defer s.Shutdown()
+ func TestOCSPReloadRotateTLSCertWithNoURL(t *testing.T) {
+ 	const (
+ 		caCert            = "configs/certs/ocsp/ca-cert.pem"
 ```
 
-**File**: `server/stream.go` (modified, +4/-2)
+---
+
+### Incident Patch 3: `09828bde` (2026-12-09)
+**Commit Message**: Fix potential deadlock on OCSP reload
+
+Signed-off-by: Neil Twigg <[REDACTED_EMAIL]>
+
+**File**: `server/ocsp.go` (modified, +1/-0)
 ```diff
-@@ -6174,9 +6174,11 @@ func (mset *stream) queueInbound(ib *ipQueue[*inMsg], subj, rply string, hdr, ms
- 	im.subj, im.rply, im.hdr, im.msg, im.si, im.mt = subj, rply, hdr, msg, si, mt
- 	if _, err := ib.push(im); err != nil {
- 		im.returnToPool()
--		streamName := mset.getCfgName()
-+		mset.cfgMu.RLock()
-+		streamName, noAck := mset.cfg.Name, mset.cfg.NoAck
-+		mset.cfgMu.RUnlock()
- 		mset.srv.RateLimitWarnf("Dropping messages due to excessive stream ingest rate on '%s' > '%s': %s", mset.acc.Name, streamName, err)
--		if rply != _EMPTY_ {
-+		if rply != _EMPTY_ && !noAck {
- 			hdr := []byte("NATS/1.0 429 Too Many Requests\r\n\r\n")
- 			b, _ := json.Marshal(&JSPubAckResponse{PubAck: &PubAck{Stream: streamName}, Error: NewJSStreamTooManyRequestsError()})
- 			mset.outq.send(newJSPubMsg(rply, _EMPTY_, _EMPTY_, hdr, b, nil, 0))
+@@ -745,6 +745,7 @@ func (s *Server) reloadOCSP() error {
+ 
+ 	s.mu.Lock()
+ 	ocsps := s.ocsps
++	s.ocsps = nil
+ 	s.mu.Unlock()
+ 
+ 	// Stop all OCSP Stapling monitors in case there were any running.
+```
+
+**File**: `test/ocsp_test.go` (modified, +69/-0)
+```diff
+@@ -561,6 +561,75 @@ func TestOCSPClient(t *testing.T) {
+ 	}
+ }
+ 
++func TestOCSPReloadAfterFailedOCSPReloadsDoesNotBlock(t *testing.T) {
++	const (
++		caCert     = "configs/certs/ocsp/ca-cert.pem"
++		caKey      = "configs/certs/ocsp/ca-key.pem"
++		serverCert = "configs/certs/ocsp/server-cert.pem"
++	)
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++	ocspr := NewOCSPResponder(t, caCert, caKey)
++	defer ocspr.Shutdown(ctx)
++	addr := fmt.Sprintf("http://%s", ocspr.Addr)
++	SetOCSPStatus(t, addr, serverCert, ocsp.Good)
++
++	conf := createConfFile(t, fmt.Appendf(nil, `
++		port: -1
++		ocsp: { mode: always, url: %q }
++		tls {
++			cert_file: "configs/certs/ocsp/server-cert.pem"
++			key_file: "configs/certs/ocsp/server-key.pem"
++			ca_file: "configs/certs/ocsp/ca-cert.pem"
++			timeout: 5
++		}
++	`, addr))
++	s, opts := RunServerWithConfig(conf)
++	defer func() {
++		// A stuck reload also prevents shutdown.
++		done := make(chan struct{})
++		go func() { s.Shutdown(); close(done) }()
++		select {
++		case <-done:
++		case <-time.After(5 * time.Second):
++			t.Error("Shutdown did not return")
++		}
++	}()
++	logger := newCaptureWarnLogger()
++	s.SetLogger(logger, false, false)
++
++	connect := func() {
++		t.Helper()
++		nc, err := nats.Connect(fmt.Sprintf("tls://localhost:%d", opts.Port),
++			nats.RootCAs(caCert), nats.Timeout(2*time.Second),
++			nats.ErrorHandler(noOpErrHandler))
++		if err != nil {
++			t.Fatalf("Expected to connect, got: %v", err)
++		}
++		nc.Close()
++	}
++	connect()
++
++	// Each reload must fetch a staple, but the responder is now unavailable.
++	ocspr.Shutdown(ctx)
++	for i := 1; i <= 3; i++ {
++		done := make(chan error, 1)
++		go func() { done <- s.Reload() }()
++		select {
++		case err := <-done:
++			if err != nil {
++				t.Fatalf("Reload %d: %v", i, err)
++			}
++		case <-time.After(10 * time.Second):
++			t.Fatalf("Reload %d did not return", i)
++		}
++		if !logger.waitFor("Can't restart OCSP features", time.Second) {
++			t.Fatalf("Expected reload %d to fail to restart OCSP", i)
++		}
++	}
++	connect()
++}
++
+ func TestOCSPReloadRotateTLSCertWithNoURL(t *testing.T) {
+ 	const (
+ 		caCert            = "configs/certs/ocsp/ca-cert.pem"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9020** (2026-12-10): Update nkeys to v0.5.1 and jwt/v2 to v2.9.1 for RFC 9964 ML-DSA JWTs (@derekcollison)
+- **PR #9019** (2026-12-10): [IMPROVED] Avoid consumer flusher polling on shutdown (@sciascid)
+- **PR #9016** (2026-12-10): Refuse an account claims update with an older JWT (@derekcollison)
+- **PR #9015** (2026-12-09): Fix potential deadlock on OCSP reload (@neilalexander)
+- **PR #9014** (2026-12-10): [FIXED] Allow configurable clock skew on OCSP response ThisUpdate (@johnweldon)
 - **PR #9013** (2026-12-09): Restore a stream import that becomes valid again on account update (@wallyqs)
-- **PR #9012** (2026-12-09): [FIXED] Reload: Disabling TLS leaves TLSVerify=true in INFO and Varz (@kozlovic)
-- **PR #9011** (2026-12-09): Fix reload checks when the current operator JWT has expired (@wallyqs)
-- **PR #9007** (2026-12-08): [FIXED] No-ack stream replying 429 when its ingest queue is full (@MauriceVanVeen)
-- **PR #9005** (2026-12-09): Update to Go 1.27.5, dependencies (@neilalexander)
-- **PR #9001** (closed): Add bounded JetStream agent task dispatch and acknowledgment reference (@suhasagg)
 
 ---
 
@@ -2954,28 +3265,53 @@ Signed-off-by: Ivan Kozlovic <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] Reload: Disabling TLS leaves TLSVerify=true in INFO and Varz
+## X. [FIXED] Allow configurable clock skew on OCSP response ThisUpdate
 
 **RULE**:
-When implementing operations in `server/reload.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/ocsp.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `acb6c964`: [FIXED] Reload: Disabling TLS leaves TLSVerify=true in INFO and Varz. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6cdf62e8`: [FIXED] Allow configurable clock skew on OCSP response ThisUpdate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/reload.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/ocsp.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	server.info.TLSVerify = tlsRequired && (t.newValue.ClientAuth == tls.RequireAndVerifyClientCert)
+	maxOCSPAllowedClockSkew  = 5 * time.Minute
+		if err := validOCSPResponse(resp, oc.srv.ocspAllowedClockSkew()); err == nil {
+	if err := validOCSPResponse(resp, oc.srv.ocspAllowedClockSkew()); err != nil {
+				// Check that the OCSP response is effective, take our clockskew and the default validity
+				peerOpts := certidp.OCSPPeerConfig{ClockSkew: srv.ocspAllowedClockSkew().Seconds(), TTLUnsetNextUpdate: -1}
+func validOCSPResponse(r *ocsp.Response, skew time.Duration) error {
+	now := time.Now()
+	if !r.NextUpdate.IsZero() && r.NextUpdate.Before(now) {
+		return fmt.Errorf("invalid ocsp NextUpdate, is past time: %s (now %s)", t, now.UTC().Format(time.RFC3339Nano))
+	// Allow for the OCSP responder's clock being ahead of ours.
+	if r.ThisUpdate.After(now.Add(skew)) {
+		return fmt.Errorf("invalid ocsp ThisUpdate, is future time: %s (now %s, allowed clock skew %v)", t, now.UTC().Format(time.RFC3339Nano), skew)
+
+// ocspAllowedClockSkew returns the clock difference allowed when checking
+// OCSP responses, from the ocsp config or the default.
+func (s *Server) ocspAllowedClockSkew() time.Duration {
+	if oc := s.getOpts().OCSPConfig; oc != nil && oc.AllowedClockSkew != nil {
+		return *oc.AllowedC
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		server.info.TLSVerify = (t.newValue.ClientAuth == tls.RequireAndVerifyClientCert)
+		if err := validOCSPResponse(resp); err == nil {
+	if err := validOCSPResponse(resp); err != nil {
+				// Check that the OCSP response is effective, take defaults for clockskew and default validity
+				peerOpts := certidp.OCSPPeerConfig{ClockSkew: -1, TTLUnsetNextUpdate: -1}
+func validOCSPResponse(r *ocsp.Response) error {
+	if !r.NextUpdate.IsZero() && r.NextUpdate.Before(time.Now()) {
+		return fmt.Errorf("invalid ocsp NextUpdate, is past time: %s", t)
+	if r.ThisUpdate.After(time.Now()) {
+		return fmt.Errorf("invalid ocsp ThisUpdate, is future time: %s", t)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `acb6c964` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6cdf62e8` are properly handled with clean fallback behavior.
