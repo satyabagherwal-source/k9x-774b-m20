@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T06:52:49.823Z",
+  "last_updated": "2026-12-11T07:03:49.307Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1700,14 +1700,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lilylilith-qi_2-1_anyangle",
-      "content_hash": "12d50e2e11c1e16b8d9d504c19cf0702fde0b18fa927022eeebed569341a792e",
-      "verified_at": "2026-12-06T01:50:40.645Z",
+      "content_hash": "d3b807d873924b933af40bdb41bff2e6eca80ef75d14e3b7eeba5dc437ccae6c",
+      "verified_at": "2026-12-11T07:03:34.925Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T01:50:40.645Z"
+      "last_updated": "2026-12-11T07:03:34.925Z"
     },
     "BAAI/bge-large-en-v1.5": {
       "repository": "BAAI/bge-large-en-v1.5",
@@ -3456,14 +3456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-openziti-zrok",
-      "content_hash": "b4fc1a30cf37dee0b81ecb30a8831b7ea840a64ccd79a5e7b1241606077816c8",
-      "verified_at": "2026-12-09T20:50:03.642Z",
+      "content_hash": "e2e72b2517940e3403b98572c5e63d0c17dc254fc9d610a6c5714310013b1dce",
+      "verified_at": "2026-12-11T07:03:46.681Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T20:50:03.642Z"
+      "last_updated": "2026-12-11T07:03:46.681Z"
     },
     "crate/crate": {
       "repository": "crate/crate",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "5d7801bdcb7a16e1354302d8332a6b17f939d8cd61a4ec035348564782a53c01",
-      "verified_at": "2026-12-09T20:01:25.293Z",
+      "content_hash": "864048d19e329eb91d82dfe97c29d421f1746f40d7fdaf668ca054881f71c732",
+      "verified_at": "2026-12-11T07:03:49.306Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T20:01:25.293Z"
+      "last_updated": "2026-12-11T07:03:49.306Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -11046,14 +11046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-loft-sh-vcluster",
-      "content_hash": "06b41cceda41b78fa702ef6a28e9d5a4796ac198fe8ac3d386afbfc6037f5af6",
-      "verified_at": "2026-12-08T23:06:19.857Z",
+      "content_hash": "8b2bf43a449b63bbe8737302e2824019a1600abc84125ef575899256a2af7944",
+      "verified_at": "2026-12-11T07:03:44.839Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T23:06:19.857Z"
+      "last_updated": "2026-12-11T07:03:44.839Z"
     },
     "arkivanov/Decompose": {
       "repository": "arkivanov/Decompose",

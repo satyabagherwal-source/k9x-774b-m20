@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T06:52:57.666Z",
+  "last_updated": "2026-12-11T07:03:59.971Z",
   "total_verified_learnings": 9283,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33792,
+  "total_items": 33800,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -226268,8 +226268,8 @@
       "slug": "loft-sh-vcluster",
       "platform": "github",
       "source_url": "https://github.com/loft-sh/vcluster",
-      "source_version": "d2308aec",
-      "content_hash": "06b41cceda41b78fa702ef6a28e9d5a4796ac198fe8ac3d386afbfc6037f5af6",
+      "source_version": "2f2b1add",
+      "content_hash": "8b2bf43a449b63bbe8737302e2824019a1600abc84125ef575899256a2af7944",
       "dossier_path": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "promoted_rules": [
@@ -226347,6 +226347,11 @@
           "number": 12997,
           "title": "stop tenant labels from forging helm releases or retargeting endpointsl",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13418,
+          "title": "do not disable the cloud-node-lifecycle controller removed in 1.37",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226354,7 +226359,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T23:06:19.537Z",
+      "verified_at": "2026-12-11T07:03:44.475Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226396,10 +226401,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "repository": "loft-sh/vcluster",
-      "source_version": "d2308aec",
-      "content_hash": "07b09a56be96e2fb7fcec2af2e41a2431ce750b45416c4ed6198efcb038793e1",
+      "source_version": "2f2b1add",
+      "content_hash": "7e155165cd979d0ea407a51ba80cbb63c527433337eaa1c0cc6f4c2f5b7e1384",
       "domain_letter": "L",
-      "persisted_at": "2026-12-08T23:06:20.414Z"
+      "persisted_at": "2026-12-11T07:03:45.473Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster",
@@ -226568,9 +226573,9 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "de3d9ac82c3ef06847bdc287a2ae1c014826a0b841c5a4de11a29a0123e5587a",
+      "content_hash": "cc50ee3ee39a3f1916b04893e29f9653183f5f7e662bd5f0b1d6014608f1f4aa",
       "domain_letter": "L",
-      "persisted_at": "2026-12-08T23:06:25.468Z"
+      "persisted_at": "2026-12-11T07:03:56.569Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings",
@@ -226580,9 +226585,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh-vcluster-learnings",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "53b5fe416de17c1fa3c462ce5b205a4a4bff05b5cd951b3ca7c654c3118f925b",
+      "content_hash": "0e479aa04aa8ee507aec33c7a68780551b64555990d7add4994ef93e3f398909",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T23:06:25.944Z"
+      "persisted_at": "2026-12-11T07:03:57.085Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -228626,8 +228631,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "544ffdd9",
-      "content_hash": "5d7801bdcb7a16e1354302d8332a6b17f939d8cd61a4ec035348564782a53c01",
+      "source_version": "d913de36",
+      "content_hash": "864048d19e329eb91d82dfe97c29d421f1746f40d7fdaf668ca054881f71c732",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -228765,6 +228770,11 @@
           "number": 13215,
           "title": "skip uv sync in HTTP server launcher when .venv exists",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13420,
+          "title": "keep the developer's sync settings out of the suite",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228772,7 +228782,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T20:01:24.878Z",
+      "verified_at": "2026-12-11T07:03:48.945Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228814,10 +228824,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "544ffdd9",
-      "content_hash": "1236b53582cd7b58f50bf5d70a9258b1f85a80f5157ba3713f69882faefe8baf",
+      "source_version": "d913de36",
+      "content_hash": "e2cf23a4ad3b7532d86ee2a6d772599744e4db05fde639481d9102d255cedf15",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T20:01:26.118Z"
+      "persisted_at": "2026-12-11T07:03:49.912Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -228826,10 +228836,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "544ffdd9",
-      "content_hash": "7673b4400ad2600218f42cec3770c834a14fe74036a6387dd076d5671e155376",
+      "source_version": "d913de36",
+      "content_hash": "d7fd8be6dce1a576b8cc5b4fb0e06665d57436b0c7cc842eb24f396024631727",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T20:01:26.447Z"
+      "persisted_at": "2026-12-11T07:03:50.187Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -228838,10 +228848,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "544ffdd9",
-      "content_hash": "031ff2d9ae5fa3c45821c2ca8414a0732931e8ca68faa838cdb863859772a118",
+      "source_version": "d913de36",
+      "content_hash": "f1142ae50899a8b42293d7e1135097729f7afc649caa2fbc2cc5482ac079e63c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T20:01:26.740Z"
+      "persisted_at": "2026-12-11T07:03:50.438Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -239078,7 +239088,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/lilylilith/QI_2.1_AnyAngle",
       "source_version": "hf-lilylilith-qi_2.1_anyangle",
-      "content_hash": "12d50e2e11c1e16b8d9d504c19cf0702fde0b18fa927022eeebed569341a792e",
+      "content_hash": "d3b807d873924b933af40bdb41bff2e6eca80ef75d14e3b7eeba5dc437ccae6c",
       "dossier_path": "07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md",
       "promoted_rules": [],
@@ -239087,7 +239097,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T01:50:40.336Z",
+      "verified_at": "2026-12-11T07:03:34.566Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239104,9 +239114,9 @@
       "title": "Research & Knowledge Intelligence: lilylilith/QI_2.1_AnyAngle Core Invariants",
       "repository": "lilylilith/QI_2.1_AnyAngle",
       "source_version": "hf-lilylilith-qi_2.1_anyangle",
-      "content_hash": "e426249ec84ec72019d0d03a430ac0af0dadf6626cd46f353fde506ac1e79c93",
+      "content_hash": "649827b71249f74cce27665ed3a137824f5b3ab0019aaa619cf2d8bd7312d2d2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T01:50:40.909Z"
+      "persisted_at": "2026-12-11T07:03:35.241Z"
     },
     "learn-github-biomejs-biome": {
       "learning_id": "learn-github-biomejs-biome",
@@ -261241,9 +261251,9 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "7572aa2b991e3ff8473983290aeb34b1a453bc0982401b89ccad0dafccd71869",
+      "content_hash": "69222db01aa44662fc29442d07e4165903a9d009c8645fc56e761ac54e1ad1fb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T13:57:37.905Z"
+      "persisted_at": "2026-12-11T07:03:59.431Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin",
@@ -261253,9 +261263,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ffd5f8ef6a36169c7387c85fb1759a79be4bd34688311caa77159ef14d1edf8",
+      "content_hash": "dc357cc914ce2520ed82fea6c0412e5e89c8f4b0a7ec99e61e70173fff58f3d3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T13:57:38.148Z"
+      "persisted_at": "2026-12-11T07:03:59.728Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le",
@@ -261265,9 +261275,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "02cc0f60df698192f55eadf535dd2a547bd21fec3844ceca4f805caea44741d3",
+      "content_hash": "921901d0c62ce85a11a17de5cf4ab4f3c8ff6af94c49b8cbd3098b45f333c480",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T13:57:38.365Z"
+      "persisted_at": "2026-12-11T07:03:59.971Z"
     },
     "learn-github-lottie-react-native-lottie-react-native": {
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
@@ -274246,8 +274256,8 @@
       "slug": "openziti-zrok",
       "platform": "github",
       "source_url": "https://github.com/openziti/zrok",
-      "source_version": "d8e5316d",
-      "content_hash": "dabb4604d2657a7ca9ad91de59950f11e692bad43d8d8707cab5636913e888dd",
+      "source_version": "02cfe8d9",
+      "content_hash": "e2e72b2517940e3403b98572c5e63d0c17dc254fc9d610a6c5714310013b1dce",
       "dossier_path": "07_PROJECT_LEARNING/openziti-zrok-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/openziti-zrok-learnings.md",
       "promoted_rules": [
@@ -274260,6 +274270,11 @@
           "number": 9088,
           "title": "Empirical Invariant Guard in agent-smoke.yml",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13419,
+          "title": "add .nfpreview.yml so pull request previews build only when the docs site change",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274267,7 +274282,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-19T18:06:25.445Z",
+      "verified_at": "2026-12-11T07:03:46.306Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274309,10 +274324,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openziti-zrok-architecture-intelligence-openziti-zrok-core-invariants.md",
       "title": "Architecture Intelligence: openziti/zrok Core Invariants",
       "repository": "openziti/zrok",
-      "source_version": "d8e5316d",
-      "content_hash": "9945f3a0bfb22840f09f606c5be5565e0096881668bed760359d549ad242434a",
+      "source_version": "02cfe8d9",
+      "content_hash": "94c57f364c593d8a2cb0ba04376fd94684ec6adba592fcf9ca5afc47b8753ea9",
       "domain_letter": "G",
-      "persisted_at": "2026-11-19T18:06:26.013Z"
+      "persisted_at": "2026-12-11T07:03:47.311Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-openziti-zrok": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-openziti-zrok",
@@ -274321,10 +274336,10 @@
       "relative_path": "08_VERIFICATION/openziti-zrok-verification-protocol-empirical-defect-shield-for-openziti-zrok.md",
       "title": "Verification Protocol: Empirical Defect Shield for openziti/zrok",
       "repository": "openziti/zrok",
-      "source_version": "dee52cf5",
-      "content_hash": "2c6733a9cbf3adb79ca7da1476f873feb72ce29a7f641f6efe398f2d1b871063",
+      "source_version": "02cfe8d9",
+      "content_hash": "eb2b6879fe4b5c42ddad2198c0bdfd0272f8fe5cadacb0dcf4c159eba9719dc0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T20:50:04.423Z"
+      "persisted_at": "2026-12-11T07:03:47.592Z"
     },
     "rule-8778": {
       "learning_id": "rule-8778",
@@ -274396,9 +274411,9 @@
       "title": "Architecture Intelligence: openziti-zrok-learnings Core Invariants",
       "repository": "openziti-zrok-learnings",
       "source_version": "HEAD",
-      "content_hash": "e05a480e27fc72f608a08572b86ea968d8f9e10f392f4d5b14e5c7eadf5b4241",
+      "content_hash": "3ee880577219adfd27633dcfb37db5929c34f02dc0fbfa007001989d5c02c471",
       "domain_letter": "G",
-      "persisted_at": "2026-11-18T00:27:32.646Z"
+      "persisted_at": "2026-12-11T07:03:58.061Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-openziti-zrok-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-openziti-zrok-learnings",
@@ -274408,9 +274423,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for openziti-zrok-learnings",
       "repository": "openziti-zrok-learnings",
       "source_version": "HEAD",
-      "content_hash": "99dc19c91795a139a0593591de8f9642c9ffb18e8b84ae294860c628196f9729",
+      "content_hash": "f687e947ae0e9c2d104ac71b23523a8991205ad06e9e5666c7766ad867c1cee7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T20:50:11.775Z"
+      "persisted_at": "2026-12-11T07:03:58.335Z"
     },
     "learn-github-inikulin-parse5": {
       "learning_id": "learn-github-inikulin-parse5",
@@ -379424,10 +379439,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/loft-sh-vcluster-agent-contract-loft-sh-vcluster-autonomous-specialist-persona.md",
       "title": "Agent Contract: loft-sh/vcluster Autonomous Specialist Persona",
       "repository": "loft-sh/vcluster",
-      "source_version": "d2308aec",
-      "content_hash": "1e1cfa619bf6dd0a7ebf0ebce937d65218ae25ca1764c609bf6d725b361ef9fe",
+      "source_version": "2f2b1add",
+      "content_hash": "f07b0617aa676aa7755e5fcfd3de6572a5ea8fbcf770bcb8621295e246b54641",
       "domain_letter": "L",
-      "persisted_at": "2026-12-08T23:06:20.662Z"
+      "persisted_at": "2026-12-11T07:03:45.756Z"
     },
     "rule-10972": {
       "learning_id": "rule-10972",
@@ -379475,9 +379490,9 @@
       "title": "Agent Contract: loft-sh-vcluster-learnings Autonomous Specialist Persona",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b282a7ad4ee388e5208ce0849d73b8c88e643820c9deaa31b42fea357603750",
+      "content_hash": "b9742004d963d95f863b0d813d9dd8dda01323e1bf374782cea2b7c3509415e5",
       "domain_letter": "L",
-      "persisted_at": "2026-12-08T23:06:25.720Z"
+      "persisted_at": "2026-12-11T07:03:56.843Z"
     },
     "rule-10973": {
       "learning_id": "rule-10973",
@@ -471263,6 +471278,108 @@
       "content_hash": "2c60ba485f491ebd5465ed4c763f74a2c27ccbed345e11967675125c85d58edd",
       "domain_letter": "G",
       "persisted_at": "2026-12-11T06:52:54.982Z"
+    },
+    "rule-13418": {
+      "learning_id": "rule-13418",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13418,
+      "title": "do not disable the cloud-node-lifecycle controller removed in 1.37",
+      "source_url": "https://github.com/loft-sh/vcluster",
+      "source_version": "2f2b1add",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T07:03:44.475Z"
+    },
+    "candidate_directive-do-not-disable-the-cloud-node-lifecycle-controller-removed-in-1-37": {
+      "item_id": "candidate_directive-do-not-disable-the-cloud-node-lifecycle-controller-removed-in-1-37",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3RIV-do-not-disable-the-cloud-node-lifecycle-controller-removed-in-1-37.md",
+      "title": "do not disable the cloud-node-lifecycle controller removed in 1.37",
+      "repository": "loft-sh/vcluster",
+      "source_version": "2f2b1add",
+      "content_hash": "99430ac047bf32c951eb7d1d87a60929ef897de59be264b08e8a4c82f7e7a12c",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-11T07:03:45.180Z"
+    },
+    "rule-13419": {
+      "learning_id": "rule-13419",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13419,
+      "title": "add .nfpreview.yml so pull request previews build only when the docs site change",
+      "source_url": "https://github.com/openziti/zrok",
+      "source_version": "02cfe8d9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T07:03:46.306Z"
+    },
+    "candidate_directive-add-nfpreview-yml-so-pull-request-previews-build-only-when-the-docs-site-change": {
+      "item_id": "candidate_directive-add-nfpreview-yml-so-pull-request-previews-build-only-when-the-docs-site-change",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-418O-add-nfpreview-yml-so-pull-request-previews-build-only-when-the-docs-site-change.md",
+      "title": "add .nfpreview.yml so pull request previews build only when the docs site change",
+      "repository": "openziti-zrok-learnings",
+      "source_version": "HEAD",
+      "content_hash": "88e3c958f8c671514333335d715a587cde55f4ba7acec9c3002ef437f8bf9e17",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T07:03:57.769Z"
+    },
+    "rule-13420": {
+      "learning_id": "rule-13420",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13420,
+      "title": "keep the developer's sync settings out of the suite",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "d913de36",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T07:03:48.945Z"
+    },
+    "candidate_directive-keep-the-developer-s-sync-settings-out-of-the-suite": {
+      "item_id": "candidate_directive-keep-the-developer-s-sync-settings-out-of-the-suite",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3UYF-keep-the-developer-s-sync-settings-out-of-the-suite.md",
+      "title": "keep the developer's sync settings out of the suite",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "d913de36",
+      "content_hash": "302639731b23e711150c91975695defff33186b7eb9f0579faa8013e8025780d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T07:03:49.628Z"
+    },
+    "candidate_directive-k8s-do-not-disable-the-cloud-node-lifecycle-controller-removed-in-1-37": {
+      "item_id": "candidate_directive-k8s-do-not-disable-the-cloud-node-lifecycle-controller-removed-in-1-37",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-402T-k8s-do-not-disable-the-cloud-node-lifecycle-controller-removed-in-1-37.md",
+      "title": "k8s): do not disable the cloud-node-lifecycle controller removed in 1.37",
+      "repository": "loft-sh-vcluster-learnings",
+      "source_version": "HEAD",
+      "content_hash": "509b7df530cc71fa5436c011e3130cbaca93f62709adcaaacf039ac5ef8a71ce",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-11T07:03:56.266Z"
+    },
+    "candidate_directive-test-keep-the-developer-s-sync-settings-out-of-the-suite": {
+      "item_id": "candidate_directive-test-keep-the-developer-s-sync-settings-out-of-the-suite",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-42AQ-test-keep-the-developer-s-sync-settings-out-of-the-suite.md",
+      "title": "test: keep the developer's sync settings out of the suite",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9db63c21fd4e40e5282a76f8040d1003fcbfa27be4c1dc059b9cb11ce9879756",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T07:03:59.142Z"
     }
   },
   "ai-builder-brain": {

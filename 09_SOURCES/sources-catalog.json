@@ -45,8 +45,8 @@
     "sourceUrl": "https://huggingface.co/lilylilith/QI_2.1_AnyAngle",
     "sourceVersion": "hf-lilylilith-qi_2.1_anyangle",
     "license": "Open-Source",
-    "contentHash": "12d50e2e11c1e16b8d9d504c19cf0702fde0b18fa927022eeebed569341a792e",
-    "lastHarvestedAt": "2026-12-06T01:50:40.637Z",
+    "contentHash": "d3b807d873924b933af40bdb41bff2e6eca80ef75d14e3b7eeba5dc437ccae6c",
+    "lastHarvestedAt": "2026-12-11T07:03:34.916Z",
     "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle"
   },
   "hf-baai-bge-large-en-v1.5": {
@@ -2213,10 +2213,10 @@
     "repository": "openziti/zrok",
     "platform": "github",
     "sourceUrl": "https://github.com/openziti/zrok",
-    "sourceVersion": "dee52cf5",
+    "sourceVersion": "02cfe8d9",
     "license": "Apache-2.0",
-    "contentHash": "b4fc1a30cf37dee0b81ecb30a8831b7ea840a64ccd79a5e7b1241606077816c8",
-    "lastHarvestedAt": "2026-12-09T20:50:03.633Z",
+    "contentHash": "e2e72b2517940e3403b98572c5e63d0c17dc254fc9d610a6c5714310013b1dce",
+    "lastHarvestedAt": "2026-12-11T07:03:46.672Z",
     "learningId": "learn-github-openziti-zrok"
   },
   "crate-crate": {
@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "544ffdd9",
+    "sourceVersion": "d913de36",
     "license": "Apache-2.0",
-    "contentHash": "5d7801bdcb7a16e1354302d8332a6b17f939d8cd61a4ec035348564782a53c01",
-    "lastHarvestedAt": "2026-12-09T20:01:25.282Z",
+    "contentHash": "864048d19e329eb91d82dfe97c29d421f1746f40d7fdaf668ca054881f71c732",
+    "lastHarvestedAt": "2026-12-11T07:03:49.297Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -7333,10 +7333,10 @@
     "repository": "loft-sh/vcluster",
     "platform": "github",
     "sourceUrl": "https://github.com/loft-sh/vcluster",
-    "sourceVersion": "d2308aec",
+    "sourceVersion": "2f2b1add",
     "license": "Apache-2.0",
-    "contentHash": "06b41cceda41b78fa702ef6a28e9d5a4796ac198fe8ac3d386afbfc6037f5af6",
-    "lastHarvestedAt": "2026-12-08T23:06:19.849Z",
+    "contentHash": "8b2bf43a449b63bbe8737302e2824019a1600abc84125ef575899256a2af7944",
+    "lastHarvestedAt": "2026-12-11T07:03:44.830Z",
     "learningId": "learn-github-loft-sh-vcluster"
   },
   "arkivanov-decompose": {

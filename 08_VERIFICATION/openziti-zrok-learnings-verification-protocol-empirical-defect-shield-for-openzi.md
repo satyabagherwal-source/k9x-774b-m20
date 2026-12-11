@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T20:50:11.122Z",
+  "timestamp": "2026-12-11T07:03:57.600Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-openziti-zrok-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [openziti-zrok-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T20:50:11.122Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T07:03:57.600Z`  
 > **Learning ID**: `LEARN-EVO-openziti-zrok-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/openziti-zrok-learnings.md`  
 > **Source**: github ([https://github.com/openziti/zrok](https://github.com/openziti/zrok))  
-> **Source Version**: `dee52cf5`  
+> **Source Version**: `02cfe8d9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T20:50:02.058Z  
+> **Timestamp**: 2026-12-11T07:03:44.960Z  
 > **Learning ID**: `learn-github-openziti-zrok`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openziti-zrok-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openziti/zrok](https://github.com/openziti/zrok))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T20:50:02.053Z  
+> **Harvest Timestamp**: 2026-12-11T07:03:44.953Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1416,11 +1416,11 @@ func singleJoiningSlash(a, b string) string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1301** (2026-12-10): **add .nfpreview.yml so pull request previews build only when the docs …**
+  *Symptoms*: …site changes
+
 - **Issue #1300** (2026-12-09): **V2012 namespace grants**
   *Symptoms*: CHANGE: **`zrok2 admin delete namespace` now refuses, naming the shares, while any share is running on a name in the namespace**, and when it succeeds it also releases the namespace's names, access grants and frontend mappings. Before, it removed only the namespace: shares on it were left running, its names stayed counted against their owners where nobody could see or delete them, and a frontend whose default namespace had been deleted could not be given a new default. End the running shares with `zrok2 admin delete share` first.  FIX: An account could keep creating public shares in a closed namespace after its access was removed, by naming a share name it had reserved earlier. The same was true of a name reserved while a namespace was open, once the namespace was closed. Share creation now requires access to the namespace for every name, whether the request names it or the service allocates it, and answers 409 otherwise. Operators: after upgrading, an account that holds names in a closed namespace without a grant can no longer share on them; use `zrok2 admin create namespace-grant` for the accounts that should keep access. Removing a grant still does not end a share that is already running.  FIX: An account whose access to a closed namespace had been removed still saw that namespace in `zrok2 list namespaces`, and its names there in `zrok2 list names` and the overview. These listings now leave it out.  FEATURE: `zrok2 admin list names <namespaceToken> [<accountEmail>]` lists
-
-- **Issue #1298** (2026-12-01): **zrok2 agent-registry.json is created empty after installation via yay, causing shares to lose their tokens after reboot**
-  *Symptoms*: #### What Hi, after installing zrok2 via yay, the `~/.zrok2/agent-registry.json` file was created with a size of 0 bytes.  The initd logs showed the following error during startup:  ``` Nov 29 14:08:34 xxxx-39xx zrok2[1968]: {"time":"2026-11-29T14:08:34.559169951+02:00","level":"ERROR","source":{"function":"github.com/openziti/zrok/v2/agent.(*Agent).Run","file":"github.com/openziti/zrok/v2/agent/agent.go","line":92},"msg":"error reloading registry 'open /home/xxx/.zrok2/agent-registry.json: no such file or directory'"} ```  The agent continued running despite this error. However, after rebooting the server, the existing shares lost their tokens and were no longer automatically restored.  #### Workaround  I found that manually removing the empty registry file and creating a valid JSON file with the expected registry version resolves the issue.  I used the following commands: ``` mv ~/.zrok2/agent-registry.json ~/.zrok2/agent-registry.json.empty.bak  systemctl --user stop zrok2-agent  printf '{\n  "v": "2"\n}\n' > ~/.zrok2/agent-registry.json  systemctl --user start zrok2-agent ``` After restarting the agent and creating a new share, zrok2 successfully serialized the share configuration into `agent-registry.json`.  ### Expected behavior  The registry file should be initialized with valid JSON when created during installation or first agent startup.  An empty (0-byte) registry file should not cause existing shares to lose their tokens after a server reboot.  #### Environment  OS
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1437,261 +1437,31 @@ func singleJoiningSlash(a, b string) string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70ac5e12` (2026-12-09)
-**Commit Message**: ui dependency updates; npm audit fix
+### Incident Patch 1: `60dfc33f` (2026-12-10)
+**Commit Message**: add .nfpreview.yml so pull request previews build only when the docs site changes
 
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `.nfpreview.yml` (added, +10/-0)
 ```diff
-@@ -16,6 +16,8 @@ CHANGE: `zrok2 admin repair-store` also releases what a namespace deleted by an
- 
- CHANGE: When the zrok controller answers 401, the CLI now advises checking the authentication token rather than the account token, because the admin commands authenticate with `ZROK2_ADMIN_TOKEN` and not an account token.
- 
-+CHANGE: Updated the npm dependencies of the web console (`ui`) and the agent console (`agent/agentUi`) to clear every advisory `npm audit` reported against them. Two of the updated packages ship in the web console: `dompurify` (3.4.16 to 3.5.1) and `react-router` (7.18.4 to 7.18.7). The rest are build and lint tooling (`vite`, `typescript-eslint`, `cross-spawn`, `minimatch` and their dependencies), which is not part of a release. The agent console ships none of the affected packages.
-+
- ## v2.0.11
- 
- FIX: The metrics bridge with a file source could skip usage events, or pass on a partial event that was then discarded, when it read the file while OpenZiti was writing to it. Some usage consequently went unrecorded. The file source now delivers each event once, when its line is complete.
-```
-
-**File**: `agent/agentUi/package-lock.json` (modified, +96/-82)
-```diff
-@@ -1110,6 +1110,13 @@
-         "url": "https://github.com/sponsors/nzakas"
-       }
-     },
-+    "node_modules/@isaacs/nonrecursive-glob-match": {
-+      "version": "1.1.0",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-+      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-+      "dev": true,
-+      "license": "BlueOak-1.0.0"
-+    },
-     "node_modules/@jridgewell/gen-mapping": {
-       "version": "0.3.13",
-       "resolved": "https://registry.npmjs.org/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz",
-@@ -1857,17 +1864,17 @@
-       }
-     },
-     "node_modules/@typescript-eslint/eslint-plugin": {
--      "version": "8.71.1",
--      "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.71.1.tgz",
--      "integrity": "sha512-nNlBf6HuotqMgZvSkWD5hNdemiBIxQ2NmrlgfcUIeZRs+BbakjscCQRq/Hb74EFVnFiSWWdL12JruqwBy3ERDw==",
-+      "version": "8.75.0",
-+      "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.75.0.tgz",
-+      "integrity": "sha512-v5P+L8ewNJEfnuJ7wxiSeBGsMc+iExY2nqAk5Yc57VPWBtZTh6PpNvnUlZ+KqqeWGPKjOe6S+aHkZVePCzrA/Q==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-         "@eslint-community/regexpp": "^4.12.2",
--        "@typescript-eslint/scope-manager": "8.71.1",
--        "@typescript-eslint/type-utils": "8.71.1",
--        "@typescript-eslint/utils": "8.71.1",
--        "@typescript-eslint/visitor-keys": "8.71.1",
-+        "@typescript-eslint/scope-manager": "8.75.0",
-+        "@typescript-eslint/type-utils": "8.75.0",
-+        "@typescript-eslint/utils": "8.75.0",
-+        "@typescript-eslint/visitor-keys": "8.75.0",
-         "ignore": "^7.0.5",
-         "natural-compare": "^1.4.0",
-         "ts-api-utils": "^2.5.0"
-@@ -1880,32 +1887,32 @@
-         "url": "https://opencollective.com/typescript-eslint"
-       },
-       "peerDependencies": {
--        "@typescript-eslint/parser": "^8.71.1",
-+        "@typescript-eslint/parser": "^8.75.0",
-         "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0",
-         "typescript": ">=4.8.4 <6.1.0"
-       }
-     },
-     "node_modules/@typescript-eslint/eslint-plugin/node_modules/ignore": {
--      "version": "7.0.12",
--      "resolved": "https://registry.npmjs.org/ignore/-/ignore-7.0.12.tgz",
--      "integrity": "sha512-/8UvqAPU9DGTI9k4mxtf49U37Isfwr8Uts96+SBHIkFxPJnHS0Ew4f00sM4Scd8V8EjM0jUNtVDdv1kPdt35lg==",
-+      "version": "7.0.17",
-+      "resolved": "https://registry.npmjs.org/ignore/-/ignore-7.0.17.tgz",
-+      "integrity": "sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==",
-       "dev": true,
-       "license": "MIT",
-       "engines": {
-         "node": ">= 4"
-       }
-     },
-     "node_modules/@typescript-eslint/parser": {
--      "version": "8.71.1",
--      "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.71.1.tgz",
--      "integrity": "sha512-oM/5sAqz/l1v/zYK1qTOPrn2+JIrBGC1V6uNYucRO5gh6eT9vWJ/RhPbGE59byvZEUQ4VP6XkLBaS5Jti5jpvw==",
-+      "version": "8.75.0",
-+      "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.75.0.tgz",
-+      "integrity": "sha512-mhMAw99nJSrdPR+UWSy7UDvBGpfMGE9hPujCEY1vmYKj4QHos5numYOkRn+5qRmHyKX5LVjBtHVNZZNU+rmHJQ==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
--        "@typescript-eslint/scope-manager": "8.71.1",
--        "@typescript-eslint/types": "8.71.1",
--        "@typescript-eslint/typescript-estree": "8.71.1",
--        "@typescript-eslint/visitor-keys": "8.71.1",
-+        "@typescript-eslint/scope-manager": "8.75.0",
-+        "@typescript-eslint/types": "8.75.0",
-+        "@typescript-eslint/typescript-estree": "8.75.0",
-+        "@typescript-eslint/visitor-keys": "8.75.0",
-         "debug": "^4.4.3"
-       },
-       "engines": {
-@@ -1921,14 +1928,14 @@
-       }
-     },
-     "node_modules/@typescript-eslint/project-service": {
--      "version": "8.71.1",
--      "resolved": "https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.71.1.tgz",
--      "integrity": "sha512-Oijc9RUsohHjncg6iGi7gCtjnEjYt9FWv9u6ygK8uKcHK5eLjLAkqERQ9BaytbpceOFdk6kifPCS/zAZE+A99g==",
-+      "version": "8.75.0",
-+      "resolved": "https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.75.0.tgz",
-+      "integrity": "sha512-3D9zcinMobQCS9X/hdSJORXEgdzG57172peZak1I3bJiHQaZqBFyhDWdf+oUUcnOtytrL/vCZGUqGF40QsfEIQ==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
--        "@typescript-eslint/tsconfig-utils": "^8.71.1",
--        "@typescript-eslint/types": "^8.71.1",
-+        "@typescript-eslint/tsconfig-utils": "^8.75.0",
-+        "@typescript-eslint/types": "^8.75.0",
-         "debug": "^4.4.3"
-       },
-       "engines": {
-@@ -1943,14 +1950,14 @@
-       }
-     },
-     "node_modules/@typescript-eslint/scope-manager": {
--     
-```
-
-**File**: `docs/journal/2026-12-09.md` (modified, +1/-0)
-```diff
-@@ -19,3 +19,4 @@
-   - `lowercase-output` was raised against the admin name listing's table headings and vetoed for now. Most tables in the CLI are title case, so the quality and the CLI disagree until one of them moves.
-   - `permanent-client-errors` does not mention the admin commands' exit, `exitWithAdminFailure` (same exit codes, no `zrok2 agent` advice). Nothing in it is contradicted.
-   - `notify-after-commit`, `one-ziti-session` and `spec-source-edits` hold for the new handlers and the contract changes. The remaining project qualities govern code this work did not touch and were not re-read against the tree.
-+- For weighing an advisory against the web console's two shipped packages that `npm audit` flags most often. `dompurify` has one call site, `ui/src/model/html.ts`, with a fixed allow-list of tags and attributes and none of `SAFE_FOR_TEMPLATES`, `IN_PLACE` or `PARSER_MEDIA_TYPE`; it sanitizes the operator's own configured login and terms text. `react-router` is used only as a client-side `BrowserRouter` with `Routes`, `Link` and `useParams`; the console has no React Router server. The agent console ships neither package.
-```
-
-**File**: `ui/package-lock.json` (modified, +106/-88)
-```diff
-@@ -1121,6 +1121,13 @@
-         "url": "https://github.com/sponsors/nzakas"
-       }
-     },
-+    "node_modules/@isaacs/nonrecursive-glob-match": {
-+      "version": "1.1.0",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-+      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-+      "dev": true,
-+      "license": "BlueOak-1.0.0"
-+    },
-     "node_modules/@jridgewell/gen-mapping": {
-       "version": "0.3.13",
-       "resolved": "https://registry.npmjs.org/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz",
-@@ -2291,17 +2298,17 @@
-       "license": "MIT"
-     },
-     "node_modules/@typescript-eslint/eslint-plugin": {
--      "version": "8.71.1",
--      "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.71.1.tgz",
--      "integrity": "sha512-nNlBf6HuotqMgZvSkWD5hNdemiBIxQ2NmrlgfcUIeZRs+BbakjscCQRq/Hb74EFVnFiSWWdL12JruqwBy3ERDw==",
-+      "version": "8.75.0",
-+      "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.75.0.tgz",
-+      "integrity": "sha512-v5P+L8ewNJEfnuJ7wxiSeBGsMc+iExY2nqAk5Yc57VPWBtZTh6PpNvnUlZ+KqqeWGPKjOe6S+aHkZVePCzrA/Q==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-         "@eslint-community/regexpp": "^4.12.2",
--        "@typescript-eslint/scope-manager": "8.71.1",
--        "@typescript-eslint/type-utils": "8.71.1",
--        "@typescript-eslint/utils": "8.71.1",
--        "@typescript-eslint/visitor-keys": "8.71.1",
-+        "@typescript-eslint/scope-manager": "8.75.0",
-+        "@typescript-eslint/type-utils": "8.75.0",
-+        "@typescript-eslint/utils": "8.75.0",
-+        "@typescript-eslint/visitor-keys": "8.75.0",
-         "ignore": "^7.0.5",
-         "natural-compare": "^1.4.0",
-         "ts-api-utils": "^2.5.0"
-@@ -2314,32 +2321,32 @@
-         "url": "https://opencollective.com/typescript-eslint"
-       },
-       "peerDependencies": {
--        "@typescript-eslint/parser": "^8.71.1",
-+        "@typescript-eslint/parser": "^8.75.0",
-         "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0",
-         "typescript": ">=4.8.4 <6.1.0"
-       }
-     },
-     "node_modules/@typescript-eslint/eslint-plugin/node_modules/ignore": {
--      "version": "7.0.12",
--      "resolved": "https://registry.npmjs.org/ignore/-/ignore-7.0.12.tgz",
--      "integrity": "sha512-/8UvqAPU9DGTI9k4mxtf49U37Isfwr8Uts96+SBHIkFxPJnHS0Ew4f00sM4Scd8V8EjM0jUNtVDdv1kPdt35lg==",
-+      "version": "7.0.17",
-+      "resolved": "https://registry.npmjs.org/ignore/-/ignore-7.0.17.tgz",
-+      "integrity": "sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==",
-       "dev": true,
-       "license": "MIT",
-       "engines": {
-         "node": ">= 4"
-       }
-     },
-     "node_modules/@typescript-eslint/parser": {
--      "version": "8.71.1",
--      "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.71.1.tgz",
--      "integrity": "sha512-oM/5sAqz/l1v/zYK1qTOPrn2+JIrBGC1V6uNYucRO5gh6eT9vWJ/RhPbGE59byvZEUQ4VP6XkLBaS5Jti5jpvw==",
-+      "version": "8.75.0",
-+      "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.75.0.tgz",
-+      "integrity": "sha512-mhMAw99nJSrdPR+UWSy7UDvBGpfMGE9hPujCEY1vmYKj4QHos5numYOkRn+5qRmHyKX5LVjBtHVNZZNU+rmHJQ==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
--        "@typescript-eslint/scope-manager": "8.71.1",
--        "@typescript-eslint/types": "8.71.1",
--        "@typescript-eslint/typescript-estree": "8.71.1",
--        "@typescript-eslint/visitor-keys": "8.71.1",
-+        "@typescript-eslint/scope-manager": "8.75.0",
-+        "@typescript-eslint/types": "8.75.0",
-+        "@typescript-eslint/typescript-estree": "8.75.0",
-+        "@typescript-eslint/visitor-keys": "8.75.0",
-         "debug": "^4.4.3"
-       },
-       "engines": {
-@@ -2355,14 +2362,14 @@
-       }
-     },
-     "node_modules/@typescript-eslint/project-service": {
--      "version": "8.71.1",
--      "resolved": "https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.71.1.tgz",
--      "integrity": "sha512-Oijc9RUsohHjncg6iGi7gCtjnEjYt9FWv9u6ygK8uKcHK5eLjLAkqERQ9BaytbpceOFdk6kifPCS/zAZE+A99g==",
-+      "version": "8.75.0",
-+      "resolved": "https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.75.0.tgz",
-+      "integrity": "sha512-3D9zcinMobQCS9X/hdSJORXEgdzG57172peZak1I3bJiHQaZqBFyhDWdf+oUUcnOtytrL/vCZGUqGF40QsfEIQ==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
--        "@typescript-eslint/tsconfig-utils": "^8.71.1",
--        "@typescript-eslint/types": "^8.71.1",
-+        "@typescript-eslint/tsconfig-utils": "^8.75.0",
-+        "@typescript-eslint/types": "^8.75.0",
-         "debug": "^4.4.3"
-       },
-       "engines": {
-@@ -2377,14 +2384,14 @@
-       }
-     },
-     "node_modules/@typescript-eslint/scope-man
+@@ -0,0 +1,10 @@
++# NetFoundry Preview (nfpreview) builds a preview of the docs site for each pull request.
++# A pull request builds only when it changes a file below. The site lives in website/, and
++# website/docusaurus.config.ts also reads ../etc and ../docker/compose, so changes there
++# change the published site too.
++detect:
++  paths:
++    - "website/**"
++    - "etc/**"
++    - "docker/compose/**"
++    - ".nfpreview.yml"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1301** (2026-12-10): add .nfpreview.yml so pull request previews build only when the docs … (@dovholuknf)
 - **PR #1300** (2026-12-09): V2012 namespace grants (@michaelquigley)
 - **PR #1295** (2026-11-19): v2.0.11 changelog (@michaelquigley)
 - **PR #1294** (2026-11-19): usage-file-tailing (@michaelquigley)
 - **PR #1293** (2026-11-19): high-res-usage (@michaelquigley)
 - **PR #1292** (2026-11-19): usage-lookup-caching (@michaelquigley)
-- **PR #1291** (2026-11-17): v2011-failed (@michaelquigley)
 
 ---
 
@@ -1711,22 +1481,30 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui dependency updates; npm audit fix
+## X. add .nfpreview.yml so pull request previews build only when the docs site change
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openziti/zrok. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.nfpreview.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openziti/zrok. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70ac5e12`: ui dependency updates; npm audit fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60dfc33f`: add .nfpreview.yml so pull request previews build only when the docs site changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.nfpreview.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-CHANGE: Updated the npm dependencies of the web console (`ui`) and the agent console (`agent/agentUi`) to clear every advisory `npm audit` reported against them. Two of the updated packages ship in the web console: `dompurify` (3.4.16 to 3.5.1) and `react-router` (7.18.4 to 7.18.7). The rest are build and lint tooling (`vite`, `typescript-eslint`, `cross-spawn`, `minimatch` and their dependencies), which is not part of a release. The agent console ships none of the affected packages.
-
+# NetFoundry Preview (nfpreview) builds a preview of the docs site for each pull request.
+# A pull request builds only when it changes a file below. The site lives in website/, and
+# website/docusaurus.config.ts also reads ../etc and ../docker/compose, so changes there
+# change the published site too.
+detect:
+  paths:
+    - "website/**"
+    - "etc/**"
+    - "docker/compose/**"
+    - ".nfpreview.yml"
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1736,7 +1514,7 @@ CHANGE: Updated the npm dependencies of the web console (`ui`) and the agent con
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70ac5e12` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60dfc33f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

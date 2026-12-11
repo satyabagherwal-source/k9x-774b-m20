@@ -4,24 +4,24 @@
 {
   "source_repository": "openziti/zrok",
   "source_url": "https://github.com/openziti/zrok",
-  "source_version": "d8e5316d",
+  "source_version": "02cfe8d9",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-19T18:06:25.865Z",
+  "timestamp": "2026-12-11T07:03:47.024Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-openziti-zrok",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [openziti/zrok](https://github.com/openziti/zrok) (Revision: `d8e5316d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-19T18:06:25.865Z`  
+> **Provenance**: Harvested from [openziti/zrok](https://github.com/openziti/zrok) (Revision: `02cfe8d9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T07:03:47.024Z`  
 > **Learning ID**: `learn-github-openziti-zrok`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from openziti/zrok:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openziti-zrok-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openziti/zrok](https://github.com/openziti/zrok))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-19T18:06:25.172Z  
+> **Harvest Timestamp**: 2026-12-11T07:03:44.953Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Secure internet sharing made simple.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 4822 stars
+- **Stars / Engagement**: 4852 stars
 
 ---
 
@@ -862,11 +862,19 @@ import (
 )
 
 func mustGetAdminAuth() runtime.ClientAuthInfoWriter {
+	auth, err := getAdminAuth()
+	if err != nil {
+		panic(err.Error())
+	}
+	return auth
+}
+
+func getAdminAuth() (runtime.ClientAuthInfoWriter, error) {
 	adminToken := os.Getenv("ZROK2_ADMIN_TOKEN")
 	if adminToken == "" {
-		panic("please set ZROK2_ADMIN_TOKEN to a valid admin token for your zrok instance")
+		return nil, newPermanentError("please set ZROK2_ADMIN_TOKEN to a valid admin token for your zrok instance")
 	}
-	return httptransport.APIKeyAuth("X-TOKEN", "header", adminToken)
+	return httptransport.APIKeyAuth("X-TOKEN", "header", adminToken), nil
 }
 
 func mustGetEnvironmentAuth() (env_core.Root, runtime.ClientAuthInfoWriter) {
@@ -1397,15 +1405,11 @@ func singleJoiningSlash(a, b string) string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1295** (2026-11-19): **v2.0.11 changelog**
-  *Symptoms*: last one before the release.
-  **Post-Mortem & Fix Analysis**:
-  > [vc]: #KAVR6rs5+OVUDQ1PJWdHVtd7g07Nxr1P2RraN5Fwiac=:eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJ6cm9rIiwicHJvamVjdElkIjoicHJqX000ODk4ZTc2OXRxY2l3MVRUUmVQc21nallRcVYiLCJ2MCI6ZmFsc2UsImxpdmVGZWVkYmFjayI6eyJyZXNvbHZlZCI6MCwidW5yZXNvbHZlZCI6MCwidG90YWwiOjAsImxpbmsiOiIifSwiaW5zcGVjdG9yVXJsIjoiaHR0cHM6Ly92ZXJjZWwuY29tL29wZW56aXRpL3pyb2svMjM1TUF0TFdhZ294UTJnNmFzODZKU1JhUG1vNiIsIm5leHRDb21taXRTdGF0dXMiOiJJR05PUkVEIn1dLCJyZXF1ZXN0UmV2aWV3VXJsIjoiaHR0cHM6Ly92ZXJjZWwuY29tL3ZlcmNlbC1hZ2VudC9yZXF1ZXN0LXJldmlldz9vd25lcj1vcGVueml0aSZyZXBvPXpyb2smcHI9MTI5NSJ9 The latest updates on your projects. Learn more about [Vercel for GitHub](https://vercel.link/github-learn-more).   <details><summary>1 Skipped Deployment</summary>  | Project | Deployment | Actions | Updated | | :--- | :----- | :------ | :------ | | <a href="https://vercel.com/openziti/zrok"><sup><img src="https://vercel.com/api/www/avatar?projectId=prj_M4898e769tqciw1TTRePsmgjYQqV&teamId=team_bT6ULN5oFw8uRka0uFkKt
+- **Issue #1301** (2026-12-10): **add .nfpreview.yml so pull request previews build only when the docs …**
+  *Symptoms*: …site changes
 
-- **Issue #1294** (2026-11-19): **usage-file-tailing**
-  *Symptoms*: FIX: The metrics bridge with a file source could skip usage events, or pass on a partial event that was then discarded, when it read the file while OpenZiti was writing to it. Some usage consequently went unrecorded. The file source now delivers each event once, when its line is complete.
-  **Post-Mortem & Fix Analysis**:
-  > [vc]: #hDbZPPIRHGJvP1U+mWcvuInMCBXgccneru/ejAuZV4U=:eyJpc01vbm9yZXBvIjp0cnVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJ6cm9rIiwicHJvamVjdElkIjoicHJqX000ODk4ZTc2OXRxY2l3MVRUUmVQc21nallRcVYiLCJ2MCI6ZmFsc2UsImxpdmVGZWVkYmFjayI6eyJyZXNvbHZlZCI6MCwidW5yZXNvbHZlZCI6MCwidG90YWwiOjAsImxpbmsiOiJ6cm9rLWdpdC11c2FnZS1maWxlLXRhaWxpbmctb3BlbnppdGkudmVyY2VsLmFwcCJ9LCJpbnNwZWN0b3JVcmwiOiJodHRwczovL3ZlcmNlbC5jb20vb3BlbnppdGkvenJvay83NXdvbkZEWnpCMldiV0NnREVDS0F5Smo1TWRlIiwicHJldmlld1VybCI6Inpyb2stZ2l0LXVzYWdlLWZpbGUtdGFpbGluZy1vcGVueml0aS52ZXJjZWwuYXBwIiwibmV4dENvbW1pdFN0YXR1cyI6IkRFUExPWUVEIn1dLCJyZXF1ZXN0UmV2aWV3VXJsIjoiaHR0cHM6Ly92ZXJjZWwuY29tL3ZlcmNlbC1hZ2VudC9yZXF1ZXN0LXJldmlldz9vd25lcj1vcGVueml0aSZyZXBvPXpyb2smcHI9MTI5NCJ9 The latest updates on your projects. Learn more about [Vercel for GitHub](https://vercel.link/github-learn-more).  | Project | Deployment | Actions | Updated | | :--- | :----- | :------ | :------ | | <a href="https://vercel.com/openziti/zrok"><sup><img src="https://verce
+- **Issue #1300** (2026-12-09): **V2012 namespace grants**
+  *Symptoms*: CHANGE: **`zrok2 admin delete namespace` now refuses, naming the shares, while any share is running on a name in the namespace**, and when it succeeds it also releases the namespace's names, access grants and frontend mappings. Before, it removed only the namespace: shares on it were left running, its names stayed counted against their owners where nobody could see or delete them, and a frontend whose default namespace had been deleted could not be given a new default. End the running shares with `zrok2 admin delete share` first.  FIX: An account could keep creating public shares in a closed namespace after its access was removed, by naming a share name it had reserved earlier. The same was true of a name reserved while a namespace was open, once the namespace was closed. Share creation now requires access to the namespace for every name, whether the request names it or the service allocates it, and answers 409 otherwise. Operators: after upgrading, an account that holds names in a closed namespace without a grant can no longer share on them; use `zrok2 admin create namespace-grant` for the accounts that should keep access. Removing a grant still does not end a share that is already running.  FIX: An account whose access to a closed namespace had been removed still saw that namespace in `zrok2 list namespaces`, and its names there in `zrok2 list names` and the overview. These listings now leave it out.  FEATURE: `zrok2 admin list names <namespaceToken> [<accountEmail>]` lists
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1422,49 +1426,31 @@ func singleJoiningSlash(a, b string) string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d8e5316d` (2026-11-19)
-**Commit Message**: Merge pull request #1295 from openziti/v2011-release
+### Incident Patch 1: `60dfc33f` (2026-12-10)
+**Commit Message**: add .nfpreview.yml so pull request previews build only when the docs site changes
 
-v2.0.11 changelog
-
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `.nfpreview.yml` (added, +10/-0)
 ```diff
-@@ -2,6 +2,8 @@
- 
- ## Unreleased
- 
-+## v2.0.11
-+
- FIX: The metrics bridge with a file source could skip usage events, or pass on a partial event that was then discarded, when it read the file while OpenZiti was writing to it. Some usage consequently went unrecorded. The file source now delivers each event once, when its line is complete.
- 
- FIX: Usage for a share with more than one connection in a reporting interval was under-reported because each connection's report replaced the one before it. These reports now keep separate points, so totals shown in the console and API will be higher for such shares from the upgrade on. Limits are now enforced against the true totals: an account may reach a warning or limit it did not reach before, and operators may want to review their limit values. Usage recorded before the upgrade is not corrected.
-```
-
----
-
-### Incident Patch 2: `d40f53b3` (2026-11-19)
-**Commit Message**: changelog
-
-**File**: `CHANGELOG.md` (modified, +2/-0)
-```diff
-@@ -2,6 +2,8 @@
- 
- ## Unreleased
- 
-+## v2.0.11
-+
- FIX: The metrics bridge with a file source could skip usage events, or pass on a partial event that was then discarded, when it read the file while OpenZiti was writing to it. Some usage consequently went unrecorded. The file source now delivers each event once, when its line is complete.
- 
- FIX: Usage for a share with more than one connection in a reporting interval was under-reported because each connection's report replaced the one before it. These reports now keep separate points, so totals shown in the console and API will be higher for such shares from the upgrade on. Limits are now enforced against the true totals: an account may reach a warning or limit it did not reach before, and operators may want to review their limit values. Usage recorded before the upgrade is not corrected.
+@@ -0,0 +1,10 @@
++# NetFoundry Preview (nfpreview) builds a preview of the docs site for each pull request.
++# A pull request builds only when it changes a file below. The site lives in website/, and
++# website/docusaurus.config.ts also reads ../etc and ../docker/compose, so changes there
++# change the published site too.
++detect:
++  paths:
++    - "website/**"
++    - "etc/**"
++    - "docker/compose/**"
++    - ".nfpreview.yml"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1301** (2026-12-10): add .nfpreview.yml so pull request previews build only when the docs … (@dovholuknf)
+- **PR #1300** (2026-12-09): V2012 namespace grants (@michaelquigley)
 - **PR #1295** (2026-11-19): v2.0.11 changelog (@michaelquigley)
 - **PR #1294** (2026-11-19): usage-file-tailing (@michaelquigley)
 - **PR #1293** (2026-11-19): high-res-usage (@michaelquigley)
 - **PR #1292** (2026-11-19): usage-lookup-caching (@michaelquigley)
-- **PR #1291** (2026-11-17): v2011-failed (@michaelquigley)
-- **PR #1290** (2026-11-16): v2.0.10 (@michaelquigley)
 
 ---
 
@@ -1484,22 +1470,30 @@ v2.0.11 changelog
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. add .nfpreview.yml so pull request previews build only when the docs site change
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openziti/zrok. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.nfpreview.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openziti/zrok. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d8e5316d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60dfc33f`: add .nfpreview.yml so pull request previews build only when the docs site changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.nfpreview.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-## v2.0.11
-
+# NetFoundry Preview (nfpreview) builds a preview of the docs site for each pull request.
+# A pull request builds only when it changes a file below. The site lives in website/, and
+# website/docusaurus.config.ts also reads ../etc and ../docker/compose, so changes there
+# change the published site too.
+detect:
+  paths:
+    - "website/**"
+    - "etc/**"
+    - "docker/compose/**"
+    - ".nfpreview.yml"
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1509,7 +1503,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d8e5316d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60dfc33f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

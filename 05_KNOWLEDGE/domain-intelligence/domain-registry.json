@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T06:52:57.154Z",
+  "last_updated": "2026-12-11T07:03:59.431Z",
   "total_records": 3797,
   "domains": {
     "A": {
@@ -14406,8 +14406,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "repository": "loft-sh/vcluster",
-      "content_hash": "07b09a56be96e2fb7fcec2af2e41a2431ce750b45416c4ed6198efcb038793e1",
-      "created_at": "2026-12-08T23:06:20.414Z"
+      "content_hash": "7e155165cd979d0ea407a51ba80cbb63c527433337eaa1c0cc6f4c2f5b7e1384",
+      "created_at": "2026-12-11T07:03:45.473Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants",
@@ -14475,8 +14475,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-learnings-deployment-operations-intelligence-loft-sh-vcluster-l.md",
       "repository": "loft-sh-vcluster-learnings",
-      "content_hash": "de3d9ac82c3ef06847bdc287a2ae1c014826a0b841c5a4de11a29a0123e5587a",
-      "created_at": "2026-12-08T23:06:25.468Z"
+      "content_hash": "cc50ee3ee39a3f1916b04893e29f9653183f5f7e662bd5f0b1d6014608f1f4aa",
+      "created_at": "2026-12-11T07:03:56.569Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -14747,8 +14747,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "1236b53582cd7b58f50bf5d70a9258b1f85a80f5157ba3713f69882faefe8baf",
-      "created_at": "2026-12-09T20:01:26.118Z"
+      "content_hash": "e2cf23a4ad3b7532d86ee2a6d772599744e4db05fde639481d9102d255cedf15",
+      "created_at": "2026-12-11T07:03:49.912Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -17803,8 +17803,8 @@
       "title": "Research & Knowledge Intelligence: lilylilith/QI_2.1_AnyAngle Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lilylilith-qi_2-1_anyangle-research-knowledge-intelligence-lilylilith-qi_2-1_.md",
       "repository": "lilylilith/QI_2.1_AnyAngle",
-      "content_hash": "e426249ec84ec72019d0d03a430ac0af0dadf6626cd46f353fde506ac1e79c93",
-      "created_at": "2026-12-06T01:50:40.909Z"
+      "content_hash": "649827b71249f74cce27665ed3a137824f5b3ab0019aaa619cf2d8bd7312d2d2",
+      "created_at": "2026-12-11T07:03:35.241Z"
     },
     "domain_intelligence-architecture-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-biomejs-biome-core-invariants",
@@ -23463,8 +23463,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "7572aa2b991e3ff8473983290aeb34b1a453bc0982401b89ccad0dafccd71869",
-      "created_at": "2026-12-07T13:57:37.905Z"
+      "content_hash": "69222db01aa44662fc29442d07e4165903a9d009c8645fc56e761ac54e1ad1fb",
+      "created_at": "2026-12-11T07:03:59.431Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",
@@ -26163,8 +26163,8 @@
       "title": "Architecture Intelligence: openziti/zrok Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openziti-zrok-architecture-intelligence-openziti-zrok-core-invariants.md",
       "repository": "openziti/zrok",
-      "content_hash": "9945f3a0bfb22840f09f606c5be5565e0096881668bed760359d549ad242434a",
-      "created_at": "2026-11-19T18:06:26.013Z"
+      "content_hash": "94c57f364c593d8a2cb0ba04376fd94684ec6adba592fcf9ca5afc47b8753ea9",
+      "created_at": "2026-12-11T07:03:47.311Z"
     },
     "domain_intelligence-technical-construction-intelligence-alibaba-zvec-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-alibaba-zvec-core-invariants",
@@ -26190,8 +26190,8 @@
       "title": "Architecture Intelligence: openziti-zrok-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openziti-zrok-learnings-architecture-intelligence-openziti-zrok-learnings-core-i.md",
       "repository": "openziti-zrok-learnings",
-      "content_hash": "e05a480e27fc72f608a08572b86ea968d8f9e10f392f4d5b14e5c7eadf5b4241",
-      "created_at": "2026-11-18T00:27:32.646Z"
+      "content_hash": "3ee880577219adfd27633dcfb37db5929c34f02dc0fbfa007001989d5c02c471",
+      "created_at": "2026-12-11T07:03:58.061Z"
     },
     "domain_intelligence-technical-construction-intelligence-inikulin-parse5-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-inikulin-parse5-core-invariants",

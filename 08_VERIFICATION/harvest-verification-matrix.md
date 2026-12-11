@@ -17970,3 +17970,7 @@
 | `CYCLE-20261211-BJT5` | `2026-12-11T06:41:48.809Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13416` | Yes (`27b41b4b...`) |
 | `CYCLE-20261211-PHBF` | `2026-12-11T06:52:38.763Z` | `Bingsu/adetailer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | Yes (`49c25e51...`) |
 | `CYCLE-20261211-PPU8` | `2026-12-11T06:52:49.808Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13417` | Yes (`e5ac5a4e...`) |
+| `CYCLE-20261211-3JLQ` | `2026-12-11T07:03:34.910Z` | `lilylilith/QI_2.1_AnyAngle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md` | Yes (`d3b807d8...`) |
+| `CYCLE-20261211-3R93` | `2026-12-11T07:03:44.823Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13418` | Yes (`8b2bf43a...`) |
+| `CYCLE-20261211-3SOA` | `2026-12-11T07:03:46.666Z` | `openziti/zrok` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13419` | Yes (`e2e72b25...`) |
+| `CYCLE-20261211-3UP7` | `2026-12-11T07:03:49.291Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13420` | Yes (`864048d1...`) |

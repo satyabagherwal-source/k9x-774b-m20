@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T13:57:37.468Z",
+  "timestamp": "2026-12-11T07:03:58.964Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-doobidoo-mcp-memory-service-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [doobidoo-mcp-memory-service-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T13:57:37.468Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T07:03:58.964Z`  
 > **Learning ID**: `LEARN-EVO-doobidoo-mcp-memory-service-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source**: github ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
-> **Source Version**: `820c7f00`  
+> **Source Version**: `d913de36`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T13:57:31.726Z  
+> **Timestamp**: 2026-12-11T07:03:47.681Z  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T13:57:31.014Z  
+> **Harvest Timestamp**: 2026-12-11T07:03:47.674Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2192 stars
+- **Stars / Engagement**: 2204 stars
 
 ---
 
@@ -395,9 +395,7 @@ async function main() {
 const fs = require('fs').promises;
 const path = require('path');
 const { resolveConfigPath } = require('../utilities/config-loader');
-const { applySelfSignedCertsOption } = require('../utilities/tls-options');
-const https = require('https');
-const http = require('http');
+const { queryHttpMemories, resolveHttpConfig } = require('../utilities/memory-client');
 
 // Import utilities
 const { detectProjectContext } = require('../utilities/project-detector');
@@ -428,78 +426,10 @@ async function loadConfig() {
  * Query memory service for relevant memories
  */
 async function queryMemoryService(endpoint, apiKey, query, allowSelfSignedCerts = false) {
-    return new Promise((resolve, reject) => {
-        const url = new URL('/mcp', endpoint);
-        const isHttps = url.protocol === 'https:';
-        const postData = JSON.stringify({
-            jsonrpc: '2.0',
-            id: 1,
-            method: 'tools/call',
-            params: {
-                name: 'retrieve_memory',
-                arguments: {
-                    query: query.semanticQuery || '',
-                    n_results: query.limit || 5
-                }
-            }
-        });
-
-        const options = {
-            hostname: url.hostname,
-            port: url.port ? Number(url.port) : (isHttps ? 443 : 80),
-            path: url.pathname,
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Content-Length': Buffer.byteLength(postData),
-                'Authorization': `Bearer ${apiKey}`
-            }
-        };
-
-        applySelfSignedCertsOption(options, isHttps, allowSelfSignedCerts, '[Memory Retrieval]');
-
-        const req = (isHttps ? https : http).request(options, (res) => {
-            let data = '';
-            res.on('data', (chunk) => {
-                data += chunk;
-            });
-            res.on('end', () => {
-                try {
-                    const response = JSON.parse(data);
-                    if (response.result && response.result.content) {
-                        let textData = response.result.content[0].text;
-                        
-                        try {
-                            // Convert Python dict format to JSON format safely
-                            textData = textData
-                                .replace(/'/g, '"')
-                                .replace(/True/g, 'true')
-                                .replace(/False/g, 'false')
-                                .replace(/None/g, 'null');
-                            
-                            const memories = JSON.parse(textData);
-                            resolve(memories.results || memories.memories || []);
-                        } catch (conversionError) {
-                            console.warn('[Memory Retrieval] Could not parse memory response:', conversionError.message);
-                            resolve([]);
-                        }
-                    } else {
-                        resolve([]);
-                    }
-                } catch (parseError) {
-                    console.warn('[Memory Retrieval] Parse error:', parseError.message);
-                    resolve([]);
-                }
-            });
-        });
-
-        req.on('error', (error) => {
-            console.warn('[Memory Retrieval] Network error:', error.message);
-            resolve([]);
-        });
-
-        req.write(postData);
-        req.end();
+    return queryHttpMemories(endpoint, apiKey, query?.semanticQuery || '', {
+        limit: query?.limit || 5,
+        allowSelfSignedCerts,
+        logPrefix: '[Memory Retrieval]',
     });
 }
 
@@ -537,11 +467,12 @@ async function retrieveMemories(context) {
         };
         
         // Query memory service
+        const { endpoint, apiKey } = resolveHttpConfig(config.memoryService);
         const memories = await queryMemoryService(
-            config.memoryService.endpoint,
-            config.memoryService.apiKey,
+            endpoint,
+            apiKey,
             memoryQuery,
-            config.memoryService.allowSelfSignedCerts === true
+            config.memoryService?.allowSelfSignedCerts === true
         );
         
         if (memories.length > 0) {
@@ -620,8 +551,6 @@ module.exports = {
     description: 'Retrieve relevant memories on user request',
     trigger: 'manual', // This hook is triggered manually
     handler: retrieveMemories,
-    // Exported for testing
-    _internal: { queryMemoryService },
     config: {
         async: true,
         timeout: 10000,
@@ -1130,7 +1059,7 @@ function extractToolName(payload) {
     let toolName = payload.tool_name || '';
 
     // Strip mcp__servername__ prefix if present
-    // Examples: mcp__memory__retrieve_memory -> retrieve_memory
+    // Examples: mcp__memory__memory_search -> memory_search
     //           mcp__shodh-cloudflare__recall -> recall
     //           mcp__my_custom_server__get_data -> get_data
     // Use non-greedy match to handle server names with underscores
@@ -1233,7 +1162,7 @@ function readStdin() {
 
 // Run main
 main().catch(error => {
-    console.error('[PermissionRequest Hook] Fatal e
+    console.error('[PermissionRequest Hook] Fatal error
 ```
 
 ### Core Architecture Module: `claude-hooks/core/session-end-harvest.js`
@@ -2045,9 +1974,7 @@ function detectStorageBackendFallback(config) {
 const fs = require('fs').promises;
 const path = require('path');
 const { resolveConfigPath } = require('../utilities/config-loader');
-const { applySelfSignedCertsOption } = require('../utilities/tls-options');
-const https = require('https');
-const http = require('http');
+const { queryHttpMemories, resolveHttpConfig } = require('../utilities/memory-client');
 
 // Import utilities
 const { analyzeConversation, detectTopicChanges } = require('../utilities/conversation-analyzer');
@@ -2095,120 +2022,23 @@ async function loadConfig() {
  * Query memory service for topic-specific memories
  */
 async function queryMemoryService(endpoint, apiKey, query, options = {}) {
-    return new Promise((resolve, reject) => {
-        const {
-            limit = 5,
-            excludeHashes = [],
-            allowSelfSignedCerts = false
-        } = options;
+    const {
+        limit = 5,
+        excludeHashes = [],
+        allowSelfSignedCerts = false
+    } = options;
 
-        const url = new URL('/mcp', endpoint);
-        const isHttps = url.protocol === 'https:';
-        const postData = JSON.stringify({
-            jsonrpc: '2.0',
-            id: Date.now(),
-            method: 'tools/call',
-            params: {
-                name: 'retrieve_memory',
-                arguments: {
-                    query: query,
-                    limit: limit
-                }
-            }
-        });
-
-        const requestOptions = {
-            hostname: url.hostname,
-            port: url.port,
-            path: url.pathname,
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${apiKey}`,
-                'Content-Length': Buffer.byteLength(postData)
-            },
-            timeout: 5000
-        };
-
-        applySelfSignedCertsOption(requestOptions, isHttps, allowSelfSignedCerts);
-
-        const req = (isHttps ? https : http).request(requestOptions, (res) => {
-            let data = '';
-            
-            res.on('data', (chunk) => {
-                data += chunk;
-            });
-            
-            res.on('end', () => {
-                try {
-                    const response = JSON.parse(data);
-                    
-                    if (response.error) {
-                        console.error('[Topic Change Hook] Memory service error:', response.error);
-                        resolve([]);
-                        return;
-                    }
-
-                    // Parse memory results from response
-                    const memories = parseMemoryResults(response.result);
-                    
-                    // Filter out already loaded memories
-                    const filteredMemories = memories.filter(memory => 
-                        !excludeHashes.includes(memory.content_hash)
-                    );
-                    
-                    console.log(`[Topic Change Hook] Retrieved ${filteredMemories.length} new memories for topic query`);
-                    resolve(filteredMemories);
-                    
-                } catch (parseError) {
-                    console.error('[Topic Change Hook] Failed to parse memory response:', parseError.message);
-                    resolve([]);
-                }
-            });
-        });
-
-        req.on('error', (error) => {
-            console.error('[Topic Change Hook] Memory service request failed:', error.message);
-            resolve([]);
-        });
-
-        req.on('timeout', () => {
-            console.error('[Topic Change Hook] Memory service request timed out');
-            req.destroy();
-            resolve([]);
-        });
-
-        req.write(postData);
-        req.end();
+    const filteredMemories = await queryHttpMemories(endpoint, apiKey, query, {
+        limit,
+        excludeHashes,
+        allowSelfSignedCerts,
+        logPrefix: '[Topic Change Hook]',
+        // Up to three queries run in a row; 5s each keeps the old worst case.
+        timeoutMs: 5000,
     });
-}
 
-/**
- * Parse memory results from MCP response
- */
-function parseMemoryResults(result) {
-    try {
-        if (result && result.content && result.content[0] && result.content[0].text) {
-            const text = result.content[0].text;
-            
-            // Try to extract results array from the response text
-            const resultsMatch = text.match(/'results':\s*(\[[\s\S]*?\])/);
-            if (resultsMatch) {
-                // The reply is data from the network: convert the Python literal
-                // to JSON and parse it. It was passed to eval() before.
-                const resultsArray = JSON.parse(resultsMatch[1]
-                    .replace(/'/g, '"')
-                    .replace(/True/g, 'true')
-                    .replace(/False/g, 'false')
-                    .replace(/None/g, 'null'));
-                return resultsArray || [];
-            }
-        }
-        return [];
-    } catch (error) {
-        console.error('[Topic Change Hook] Error parsing memory results:', error.message);
-        return [];
-    }
+    console.log(`[Topic Change Hook] Retrieved ${filteredMemories.length} new memories for topic query`);
+    return filteredMemories;
 }
 
 /**
@@ -2338,7 +2168,99 @@ async function onTopicChange(context) {
         const queries = generateTopicQueries(currentAnalysis, changes);
         
         if (queries.length === 0) {
-            console.log('[Topic Change Hook] No actionable queries generat
+            console.log('[Topic Change Hook] No actionable queries generated');
+            conversationState.previousAnalysis = currentAnalysis;
+            return;
+        }
+
+        // Query memory service for each topic
+        const { endpoint, apiKey } = resolveHttpConfig(config.memoryService);
+        const allMemories = [];
+        for (const queryObj of queries) {
+            const memories = await queryMemoryService(
+                endpoint,
+                apiKey,
+                queryObj.query,
+                {
+                    limit: 2,
+                    excludeHashes: Array.from(conversationState.loadedMemoryHashes),
+                    allowSelfSignedCerts: config.memoryService?.allowSelfSignedCerts === true
+                }
+            );
+            
+            // Add query context to memories
+            memories.forEach(memory => {
+                memory.queryContext = queryObj;
+            });
+            
+            allMemories.push(...memories);
+        }
+
+        if (allMemories.length === 0) {
+            console.log('[Topic Change Hook] No new relevant memories found');
+            conversationState.previousAnalysis = currentAnalysis;
+            return;
+        }
+
+        // Score memories for relevance
+        const projectContext = conversationState.sessionContext || { name: 'unknown' };
+        const scoredMemories = scoreMemoryRelevance(allMemories, projectContext, {
+            includeConversationContext: true,
+            conversationAnalysis: currentAnalysis
+        });
+
+        // Select top memories for context update
+        const selectedMemories = scoredMemories
+            .filter(memory => memory.relevanceScore > 0.3)
+            .slice(0, maxMemoriesPerUpdate);
+
+        if (selectedMemories.length === 0) {
+            console.log('[Topic Change Hook] No high-relevance memories found');
+            conversationState.previousAnalysis = currentAnalysis;
+            return;
+        }
+
+        // Track loaded memories
+        selectedMemories.forEach(memory => {
+            conversationState.loadedMemoryHashes.add(memory.content_hash);
+        });
+
+        // Format context update
+        const contextUpdate = formatContextUpdate(selectedMemories, currentAnalysis, changes);
+        
+        if (contextUpdate) {
+            // In a real implementation, this would inject the context into the conversation
+            console.log('[Topic Change Hook] Context update generated:');
+            console.log(contextUpdate);
+            
+            // For now, we'll simulate the context injection
+            if (context.onContextUpdate && typeof context.onContextUpdate === 'function') {
+                context.onContextUpdate(contextUpdate);
+            }
+        }
+
+        // Update conversation state
+        conversationState.previousAnalysis = currentAnalysis;
+        conversationState.topicChangeCount++;
+
+        console.log(`[Topic Change Hook] Topic change processing completed (${conversationState.topicChangeCount} changes total)`);
+
+    } catch (error) {
+        console.error('[Topic Change Hook] Error processing topic change:', error.message);
+    }
+}
+
+/**
+ * Initialize topic change tracking for a new session
+ * @param {object} sessionContext - Session context information
+ */
+function initializeTopicTracking(sessionContext) {
+    console.log('[Topic Change Hook] Initializing topic tracking for new session');
+    
+    conversationState = {
+        previousAnalysis: null,
+        loadedMemoryHashes: new Set(),
+        session
 ```
 
 ### Core Architecture Module: `claude-hooks/install_hooks.py`
@@ -2928,11 +2850,11 @@ Commands:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2217** (2026-12-10): **[Bug]: Hybrid search: unscoped BM25 LIMIT and narrow `n_results * 2` pool drop in-store matches at small limits**
+  *Symptoms*: ### Bug Description  On a multi-store `sqlite_vec` database (`default` and `docs`), two candidate-selection bugs in `src/mcp_memory_service/storage/mixins/hybrid.py` (`v13.2.0`) cause strong in-store keyword matches to disappear from `memory_search(mode="hybrid", store="default", limit=5)` — even when the same memory jumps straight to **Rank 1** at `limit=10`:  1. **Unscoped BM25 `LIMIT` causes cross-store starvation (follow-up to #1466):**    While the vector leg (`RetrieveMixin.retrieve()`) already filters `AND store = ?` before KNN selection, `HybridMixin._search_bm25()` (lines 82–89) executes `ORDER BY rank LIMIT ?` across *all* stores and relies on `_only_in_store()` (lines 218–243) to discard other stores after fusion. When a secondary store (e.g., `docs`) has strong lexical matches, its rows consume most or all of the `n_results * 2` BM25 slots before being discarded. If an in-store target is pushed out of the unscoped BM25 top `n_results * 2` and is also outside the vector top `n_results * 2`, it never enters either candidate pool.  2. **Narrow `n_results * 2` candidate pool creates a score cliff under `weighted_average` fusion:**    `retrieve_hybrid()` (lines 262–263) fetches `n_results * 2` candidates per leg (only `10` at `limit=5`). Even when an in-store target *does* enter the BM25 pool (e.g., BM25 rank 1 in `default`, normalized via `_normalize_bm25_score` as `x / (1 + x) < 1.0`, say `0.95`), if its store-scoped vector rank is `> 10` (e.g., rank 12–13), it is ab
+
 - **Issue #2211** (2026-12-06): **Memory.to_dict() lets metadata keys override content_hash, type and the timestamps**
   *Symptoms*: `Memory.to_dict()` lets a key in `metadata` replace the memory's own fields. A memory whose metadata JSON holds a `content_hash` key comes back from every search with that value as its hash, not the hash of the row.  `models/memory.py`, in `to_dict()`:  ```python return {     "content": self.content,     "content_hash": self.content_hash,     ...     "updated_at_iso": self.updated_at_iso,     **self.metadata,     "tags": self.tags,  # override any leaked metadata["tags"] } ```  The spread comes after the fixed fields, so any metadata key with one of their names wins. #467 put `tags` back after the spread when it showed up there. The other eleven fields were left as they were.  ## How it showed up  The labeling export for #1460 dropped 49 of 18,718 candidate pairs on my store without a reason, and #2210 made it say why: `21 notes: not found by hash`. Those 21 hashes are in no table. Each one is the `content_hash` value inside the metadata of a live row. The neighbour search returned the metadata's hash, the listing had the row's hash, and the lookup by hash found nothing.  On a store with 10,139 live memories, the number of rows whose metadata carries one of the fixed field names:  | key in metadata | rows | |---|---| | `tags` | 3,014 (already handled) | | `type` | 2,522 | | `timestamp` | 358 | | `content_hash` | 347, of which 67 differ from the row's hash | | `created_at_iso` | 296 |  So it is not only the hash. For 2,522 rows the dict's `type` is whatever the metadata says, 
-
-- **Issue #2203** (2026-12-05): **fix(api): reject unknown tag_match values on GET /api/memories**
-  *Symptoms*: Fixes #2204  ## What this changes  `GET /api/memories` now accepts only `tag_match=any` or `tag_match=all`. Anything else returns 422 instead of being treated as `any`.  ## Why  `tag_match` was a free-form string. The storage layer only checks `tag_match == "all"`, so `?tag=a,b&tag_match=ALL` (or a typo like `and`) silently returned memories matching *any* tag, with a 200. The caller asked for an intersection and got a union. `storage/base.py` already rejects invalid values in `delete_memories`; the list endpoint did not.  ## How it was verified  New test `test_list_memories_rejects_unknown_tag_match` (3 values: `ALL`, `and`, empty) in `tests/web/api/test_memories_api.py`, going through the real app and sqlite-vec storage.  ``` # without the src/ change 3 failed, 53 deselected   (assert 200 == 422)  # with the change .venv/bin/pytest tests/web tests/unit/test_memory_service.py tests/unit/test_memory_service_unified.py -q 979 passed, 3 skipped ```  Ran on a Colab CPU VM (Python 3.13); `tests/web/api/test_memories_api.py` re-run separately: 56 passed. I did not run the full suite or the ML-model tests.  ## Changelog fragment  `changelog.d/2203.fixed.md` (renamed to the PR number if different).  ## Notes for the reviewer  Clients that sent an unknown value used to get OR results and will now get a 422. I found no caller in the repo (dashboard, hooks, scripts) that does this.  Follow-up, not in this PR: the MCP `memory_list` / `memory_search` handlers pass `tag_match` through wit
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2949,280 +2871,479 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `820c7f00` (2026-12-06)
-**Commit Message**: fix(mcp): reject invalid tag_match values on HTTP MCP calls (#2213)
+### Incident Patch 1: `9f595b13` (2026-12-10)
+**Commit Message**: test: keep the developer's sync settings out of the suite (#2229)
 
-* fix(mcp): reject invalid tag_match values
+* test: keep the developer's sync settings out of the suite
 
-* fix(mcp): keep tag validation within complexity budget
+config/base.py loads the nearest .env at import with override=False, and in
+a worktree that file is usually a symlink to the one the local server runs
+on. Five of its settings reached the tests:
 
----------
+MCP_AGENT_ID stamped every stored memory, so metadata gained an agent_id
+key and agent-scoped reads for another agent came back empty. Three tests
+failed on such a machine and passed in CI.
 
-Co-authored-by: ducanhnguyen223 <[REDACTED_EMAIL]>
+MCP_SYNC_EVENTLOG turned the event log on for every store.
 
-**File**: `changelog.d/2206.fixed.md` (added, +1/-0)
+MCP_SYNC_PEERS, MCP_SYNC_PEER_URL and MCP_SYNC_PEER_API_KEY gave the
+scheduler a real peer. The test that runs a sync cycle on a hub without
+peers then pulled from that peer and pushed its test memory to it. The file
+took three minutes instead of five seconds.
+
+conftest sets all five to empty before the first import. Removing them
+would not help: load_dotenv only skips a variable that is present.
+
+* docs(changelog): add the fragment for #2229
+
+**File**: `changelog.d/2229.internal.md` (added, +8/-0)
 ```diff
-@@ -0,0 +1 @@
-+- **Reject invalid `tag_match` values on HTTP MCP list and search calls (#2206).** The `/mcp` shim called shared handlers without the SDK's input validation, so unsupported values silently fell back to matching any tag. The affected handlers now reject values outside `any` and `all` while preserving tolerance for unrelated extra arguments.
+@@ -0,0 +1,8 @@
++- **A local test run used the developer's sync settings, and one test pushed to the developer's hub (#2229).**
++  `config/base.py` loads the nearest `.env` at import, and in a worktree that file is
++  usually a symlink to the one the local server runs on. `MCP_AGENT_ID` stamped every
++  stored memory, so three tests failed locally and passed in CI. `MCP_SYNC_PEERS` gave
++  the scheduler a real peer, so the test for a hub without peers pulled from it and
++  pushed its test memory to it. `tests/conftest.py` now sets those two,
++  `MCP_SYNC_EVENTLOG`, `MCP_SYNC_PEER_URL` and `MCP_SYNC_PEER_API_KEY` to empty before
++  the first import.
 ```
 
-**File**: `src/mcp_memory_service/server/handlers/memory.py` (modified, +15/-0)
+**File**: `tests/conftest.py` (modified, +29/-0)
 ```diff
-@@ -877,10 +877,23 @@ async def handle_retrieve_with_quality_boost(server, arguments: dict) -> List[ty
-         )]
+@@ -40,6 +40,35 @@
+ # still exercises the real ONNX path. setdefault so a test can opt back in explicitly.
+ os.environ.setdefault('MCP_MEMORY_ONNX_ALLOW_DOWNLOAD', '0')
  
- 
-+class _InvalidTagMatchError(ValueError):
-+    """Raised when a tool's advertised tag-match enum is not respected."""
++# Keep the developer's sync setup out of the suite. config/base.py loads the
++# nearest .env at import with override=False, and a worktree's .env is usually a
++# symlink to the one the local server runs on. These settings changed what the
++# tests saw or did, so runs failed on such a machine and passed in CI, which has
++# no .env:
++#
++#   MCP_AGENT_ID       stamped every stored memory with that agent. Metadata gained
++#                      an agent_id key and agent-scoped reads for any other agent
++#                      came back empty.
++#   MCP_SYNC_EVENTLOG  turned the sync event log on for every store, a path most
++#                      tests never set up.
++#   MCP_SYNC_PEERS, MCP_SYNC_PEER_URL, MCP_SYNC_PEER_API_KEY
++#                      gave the scheduler a real peer. A test that runs a sync cycle
++#                      "on a hub without peers" then pulled from the developer's hub
++#                      and pushed its own test memory to it, the same class of
++#                      accident the guards below exist for.
++#
++# Set to empty rather than removed: load_dotenv only skips a variable that is
++# present, so a deleted one would be loaded again. Every reader treats empty as
++# unset. Tests that need one of these set it per test with monkeypatch.
++for _sync_var in (
++    'MCP_AGENT_ID',
++    'MCP_SYNC_EVENTLOG',
++    'MCP_SYNC_PEERS',
++    'MCP_SYNC_PEER_URL',
++    'MCP_SYNC_PEER_API_KEY',
++):
++    os.environ[_sync_var] = ''
 +
-+
-+def _validate_tag_match(arguments: dict) -> None:
-+    """Reject invalid tag-match values without validating unrelated arguments."""
-+    tag_match = arguments.get("tag_match", "any")
-+    if tag_match not in ("any", "all"):
-+        raise _InvalidTagMatchError("Invalid tag_match: expected 'any' or 'all'")
-+
-+
- async def handle_memory_list(server, arguments: dict) -> List[types.TextContent]:
-     """Unified handler for listing memories with pagination and optional filters."""
-     from ...services.memory_service import normalize_tags
- 
-+    _validate_tag_match(arguments)
-+
-     try:
-         # Initialize storage when needed
-         await server._ensure_storage_initialized()
-@@ -1744,6 +1757,8 @@ async def handle_memory_search(server, arguments: dict) -> List[types.TextConten
-     """Unified handler for memory search with flexible modes and filters."""
-     from ...services.memory_service import MemoryService, normalize_tags
- 
-+    _validate_tag_match(arguments)
-+
-     try:
-         # Initialize storage lazily when needed
-         storage = await server._ensure_storage_initialized()
-```
-
-**File**: `tests/web/api/test_jsonrpc_endpoint.py` (modified, +75/-0)
-```diff
-@@ -64,6 +64,81 @@ async def mock_user():
-     app.dependency_overrides.clear()
- 
- 
-+@pytest.mark.integration
-+@pytest.mark.parametrize(
-+    "tool_name,arguments,bad_tag_match",
-+    [
-+        pytest.param(
-+            "memory_list",
-+            {"tags": ["alpha", "beta"]},
-+            "ALL",
-+            id="memory-list-uppercase",
-+        ),
-+        pytest.param(
-+            "memory_search",
-+            {
-+                "query": "tag matching",
-+                "tags": ["alpha", "beta"],
-+            },
-+            "ALL",
-+            id="memory-search-uppercase",
-+        ),
-+        pytest.param(
-+            "memory_list",
-+            {"tags": ["alpha", "beta"]},
-+            "and",
-+            id="memory-list-alias",
-+        ),
-+        pytest.param(
-+            "memory_search",
-+            {"query": "tag matching", "tags": ["alpha", "beta"]},
-+            "and",
-+            id="memory-search-alias",
-+        ),
-+    ],
-+)
-+def test_mcp_rejects_invalid_tag_match(test_app, tool_name, arguments, bad_tag_match):
-+    """HTTP MCP must reject invalid tag-match enums like the SDK transports."""
-+    response = test_app.post(
-+        "/mcp",
-+        json={
-+            "jsonrpc": "2.0",
-+            "id": 1,
-+            "method": "tools/call",
-+            "params": {
-+                "name": tool_name,
-+                "arguments": {**arguments, "tag_match": bad_tag_match},
-+            },
-+        },
-+    )
-+
-+    assert response.status_code == 200
-+    result = response.json()["result"]
-+    assert result["isError"] is True
-+    assert "tag_match" in result["content"][0]["text"]
-+
-+
-+@pytest.mark.integration
-+def test_mcp_keeps_unrelated_out_of_schema_arguments_accepted(test_app):
-+    """The narrow enum fix must not turn the HTTP shim into generic schema validation."""
-+    response = test_app.post(
-+        "/mcp",
-+        json={
-+            "jsonrpc": "2.0",
-+            "id": 1,
-+            "method": "tools/call",
-+            "params": {
-+                "name": "memory_list",
-+                "arguments": {"tag_match": "any", "legacy_extra": "ignored"},
-+            },
-+        },
-+    )
-+
-+    assert response.status_code == 200
-+    result = response.json()["result"]
-+    assert result.get("isError") is not True
-+
-+
- @pytest.mark.integration
- def test_initialized_notification_returns_202_with_empty_body(test_app):
-     """
+ # Scrub the settings that decide the embedding dimension (#234). Unlike the
+ # setdefault calls above, these are removed rather than defaulted, and the
+ # difference is the point: an outer value winning is exactly the bug. Whatever a
 ```
 
 ---
 
-### Incident Patch 2: `0d08430c` (2026-12-06)
-**Commit Message**: fix(models): keep a memory's own fields when metadata carries the same key (#2211) (#2212)
+### Incident Patch 2: `ebcaf8b9` (2026-12-09)
+**Commit Message**: fix(time-parser): keep the year typed after a month name (#1997) (#2227)
 
-Memory.to_dict() spread metadata after the fixed fields, so a metadata key
-named content_hash, type, content or one of the timestamp names replaced the
-field. Search results for such a memory carried a hash no row has, and
-from_dict() on that dict built a memory with the wrong hash.
+"january 2025" and "december 2024" resolved to the most recent January
+and December, because the month-name branch of parse_time_expression
+called get_month_range() without a year. Only the sides of a between or
+from/to range kept it.
 
-Spread metadata first and set the fields after it, as #467 did for tags.
+The month-name branch now reads a four-digit year right after the month,
+as whole words, before it falls back to the bare month. Recall's
+extract_time_expression takes the year along with the month, so
+"memories from january 2025" no longer searches for the text "2025".
+A month name without a year is unchanged.
 
-**File**: `changelog.d/2211.fixed.md` (added, +8/-0)
+**File**: `changelog.d/1997.fixed.md` (added, +6/-0)
 ```diff
-@@ -0,0 +1,8 @@
-+- **A `content_hash` key in a memory's metadata replaced the memory's hash in search results (#2211).**
-+  `Memory.to_dict()` spread `metadata` over the dict after the memory's own fields, so a
-+  metadata key named `content_hash`, `type`, `content` or one of the timestamp names won.
-+  Search results for such a memory carried a hash no row has: the contradiction scan could
-+  not look the memory up and left its pairs alone, and `from_dict()` on that dict built a
-+  memory with the wrong hash. On one store 347 of 10,139 memories had the key and 67 of
-+  them a hash that differed. The memory's own fields are set after the spread now, as #467
-+  already did for `tags`.
+@@ -0,0 +1,6 @@
++- **A year typed after a month name was ignored outside a range (#1997).**
++  `memory_search(time_expr="january 2025")`, the HTTP time search and recall
++  ("memories from january 2025") searched the most recent January instead, and
++  recall also searched for the text "2025". Only `between` and `from ... to`
++  ranges kept the year. A month name followed by a year now means that month of
++  that year; a month name alone is still the most recent one.
 ```
 
-**File**: `src/mcp_memory_service/models/memory.py` (modified, +4/-2)
+**File**: `src/mcp_memory_service/utils/time_parser.py` (modified, +12/-2)
 ```diff
-@@ -384,7 +384,10 @@ def to_dict(self) -> Dict[str, Any]:
-             updated_at_iso=self.updated_at_iso
-         )
+@@ -93,6 +93,9 @@
+ )
+ _BARE_MONTH = re.compile(PATTERNS["month_name"].pattern)
+ _RANGE_MONTH_YEAR = re.compile(rf"{PATTERNS['month_name'].pattern}\s+(\d{{4}})")
++# The same "march 2024" anywhere in a query. Whole words only, so a longer
++# number ("march 20245") is not cut down to a year.
++_MONTH_YEAR = re.compile(rf"\b{_RANGE_MONTH_YEAR.pattern}\b")
+ PATTERNS["date_range"] = re.compile(
+     rf"between\s+(\S[^&]{{0,50}}?)\s+and\s+"
+     rf"({_RANGE_DAYPART_ENDPOINT.pattern}|{_RANGE_MONTH_YEAR.pattern}|{_RANGE_ENDPOINT}|now)"
+@@ -448,7 +451,14 @@ def parse_time_expression(
+             period = this_period_match.group(1)
+             return get_this_period_range(period)
          
-+        # metadata goes first: a key in it that carries the name of one of the
-+        # memory's own fields must not replace that field (#2211, #467).
-         return {
-+            **self.metadata,
-             "content": self.content,
-             "content_hash": self.content_hash,
-             "tags_str": ",".join(self.tags) if self.tags else "",
-@@ -398,8 +401,7 @@ def to_dict(self) -> Dict[str, Any]:
-             "created_at_iso": self.created_at_iso,
-             "updated_at": self.updated_at,
-             "updated_at_iso": self.updated_at_iso,
--            **self.metadata,
--            "tags": self.tags,  # override any leaked metadata["tags"]
-+            "tags": self.tags,
-         }
- 
-     @classmethod
+-        # Month names
++        # A month name with a year right after it keeps that year
++        # ("january 2025"), as the sides of a range already do.
++        month_year_match = _MONTH_YEAR.search(query)
++        if month_year_match:
++            month_name, year = month_year_match.groups()
++            return get_month_range(month_name, int(year))
++
++        # Month names without a year: the most recent such month
+         month_match = PATTERNS["month_name"].search(query)
+         if month_match:
+             month_name = month_match.group(1)
+@@ -855,7 +865,7 @@ def extract_time_expression(query: str) -> Tuple[str, Tuple[Optional[float], Opt
+         r'\b\d+\s+years?\s+ago\b',
+         r'\blast\s+(day|week|month|year|summer|spring|winter|fall|autumn)\b',
+         r'\bthis\s+(day|week|month|year|summer|spring|winter|fall|autumn)\b',
+-        r'\b(january|february|march|april|may|june|july|august|september|october|november|december)\b',
++        r'\b(january|february|march|april|may|june|july|august|september|october|november|december)(?:\s+\d{4})?\b',
+         rf'\bbetween\s+\S[^&]{{0,50}}?\s+and\s+(?:{_RANGE_DAYPART_ENDPOINT.pattern}|{_RANGE_MONTH_YEAR.pattern}|{_RANGE_ENDPOINT}|now)\b',
+         r'\bin\s+the\s+(morning|afternoon|evening|night|noon|midnight)\b',
+         r'\b(?:recently|lately|recent)\b',
 ```
 
-**File**: `tests/unit/test_memory_to_dict_metadata_override.py` (added, +72/-0)
+**File**: `tests/test_time_parser.py` (modified, +33/-0)
 ```diff
-@@ -0,0 +1,72 @@
-+"""Memory.to_dict(): a key in metadata never replaces the memory's own fields (#2211).
+@@ -129,6 +129,25 @@ def test_month_names(self):
+         expected_year = current_year if 1 <= current_month else current_year - 1
+         assert start_dt.month == 1
+         assert start_dt.year == expected_year
 +
-+The dict spread metadata after the fixed fields, so a metadata key named
-+content_hash, type or one of the timestamp names won. On a real store that
-+handed the contradiction detector hashes no row has.
++    def test_month_name_keeps_its_year(self, monkeypatch):
++        """Issue #1997: a year after a month name was dropped outside a range."""
++        _freeze_clock(monkeypatch, date(2026, 11, 15))
++        for query, first, last in (
++            ("january 2025", date(2025, 1, 1), date(2025, 1, 31)),
++            ("december 2024", date(2024, 12, 1), date(2024, 12, 31)),
++            ("memories from january 2025", date(2025, 1, 1), date(2025, 1, 31)),
++        ):
++            start_ts, end_ts = parse_time_expression(query)
++            assert datetime.fromtimestamp(start_ts).date() == first, query
++            assert datetime.fromtimestamp(end_ts).date() == last, query
++
++        # Without a year right after it, a month name is still the most recent
++        # such month, and a number elsewhere in the query is not its year.
++        latest_january = parse_time_expression("january")
++        assert datetime.fromtimestamp(latest_january[0]).date() == date(2026, 1, 1)
++        for query in ("january notes from 2024", "january 20245"):
++            assert parse_time_expression(query) == latest_january, query
+     
+     def test_seasons(self):
+         """Test parsing season names"""
+@@ -644,6 +663,20 @@ def test_extract_between_month_years(self):
+         assert from_cleaned == "find meetings about budget"
+         assert (from_start, from_end) == (start_ts, end_ts)
+ 
++    def test_extract_month_name_keeps_its_year(self, monkeypatch):
++        """Issue #1997: recall searched the latest January and kept "2025" as text."""
++        _freeze_clock(monkeypatch, date(2026, 11, 15))
++        cleaned, (start_ts, end_ts) = extract_time_expression(
++            "memories from january 2025"
++        )
++        assert "memories" in cleaned
++        assert "2025" not in cleaned
++        assert datetime.fromtimestamp(start_ts).date() == date(2025, 1, 1)
++        assert datetime.fromtimestamp(end_ts).date() == date(2025, 1, 31)
++
++        _, bare_month = extract_time_expression("memories from january")
++        assert bare_month == parse_time_expression("january")
++
+     def test_extract_time_expression(self):
+         """Test extracting time expressions from queries"""
+         # Test extraction with semantic content
+```
+
+---
+
+### Incident Patch 3: `d913de36` (2026-12-10)
+**Commit Message**: fix(hybrid): push store filter into BM25 SQL and raise candidate pool floor (#2222)
+
+* fix(hybrid): push store filter into BM25 SQL and raise candidate pool floor
+
+* fix: pin hybrid fusion mode in regression test and update docstrings
+
+---------
+
+Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
+
+**File**: `changelog.d/2217.fixed.md` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++- **Store-scoped hybrid search dropped matching memories in small result limits (#2217, lokeshanand1).**
++  `HybridMixin._search_bm25()` ran FTS5 `ORDER BY rank LIMIT ?` across all stores before `_only_in_store()` filtered out other stores, and `retrieve_hybrid()` requested only `n_results * 2` candidates per leg instead of enforcing a minimum candidate pool (`30`). Strong BM25 hits in other stores or semantically closer notes in the same store could push valid keyword matches out of the candidate window. `_search_bm25()` now filters `m.store = ?` directly in SQL when scoped, normalizes `"all"` alongside `None`, and enforces `_MIN_HYBRID_CANDIDATE_POOL = 30` across both legs.
+```
+
+**File**: `src/mcp_memory_service/storage/mixins/hybrid.py` (modified, +46/-13)
+```diff
+@@ -11,6 +11,8 @@
+ 
+ logger = logging.getLogger(__name__)
+ 
++_MIN_HYBRID_CANDIDATE_POOL = 30
++
+ 
+ class HybridMixin:
+     """Mixin providing hybrid BM25 + vector search."""
+@@ -34,6 +36,7 @@ async def _search_bm25(
+         sanitize_query: bool = True,
+         include_superseded: bool = False,
+         as_of: Optional[float] = None,
++        store: Optional[str] = None,
+     ) -> List[Tuple[str, float]]:
+         """Perform BM25 keyword search using FTS5."""
+         try:
+@@ -78,15 +81,23 @@ async def _search_bm25(
+                 else " AND (m.superseded_by IS NULL OR m.superseded_by = '')"
+             )
+ 
++            effective_store = None if store in (None, "all") else store
++            store_filter = " AND m.store = ?" if effective_store is not None else ""
++            params: Tuple[object, ...] = (
++                (fts_query, effective_store, n_results)
++                if effective_store is not None
++                else (fts_query, n_results)
++            )
++
+             def search_fts():
+                 cursor = self.conn.execute(f'''
+                     SELECT m.content_hash, bm25(memory_content_fts) as rank
+                     FROM memory_content_fts f
+                     JOIN memories m ON f.rowid = m.id
+-                    WHERE memory_content_fts MATCH ? AND m.deleted_at IS NULL AND (m.embedding_pending IS NULL OR m.embedding_pending = 0){superseded_filter}
++                    WHERE memory_content_fts MATCH ? AND m.deleted_at IS NULL AND (m.embedding_pending IS NULL OR m.embedding_pending = 0){superseded_filter}{store_filter}
+                     ORDER BY rank
+                     LIMIT ?
+-                ''', (fts_query, n_results))
++                ''', params)
+                 return cursor.fetchall()
+ 
+             results = await self._execute_with_retry(search_fts)
+@@ -218,10 +229,12 @@ def fetch_batch(ph=ph, b=batch):
+     def _only_in_store(self, results: List[MemoryQueryResult], store: Optional[str]) -> List[MemoryQueryResult]:
+         """Store isolation (#1466): drop results whose row is not in ``store``.
+ 
+-        BM25 is not store-aware, so both fusion paths run their results through
+-        this before truncating. ``store=None`` means every store.
++        ``_search_bm25()`` now filters by ``store`` at the SQL level (#2217),
++        and both fusion paths still pass merged results through this
++        fail-closed guard before truncating. ``store=None`` or ``"all"`` means
++        every store.
+         """
+-        if store is None or not results:
++        if store is None or store == "all" or not results:
+             return results
+         hashes = [r.memory.content_hash for r in results]
+         in_store = set()
+@@ -254,23 +267,43 @@ async def retrieve_hybrid(
+     ) -> List[MemoryQueryResult]:
+         """Hybrid search combining BM25 keyword matching and vector similarity.
+ 
+-        When ``store`` is given, results are scoped to that partition: the vector
+-        half already filters by store, and a final store filter is applied over the
+-        merged set so the (store-unaware) BM25 half cannot leak other partitions.
++        When ``store`` is given (other than ``None`` or ``"all"``), both the
++        BM25 half (via SQL-level ``m.store = ?`` filtering in ``_search_bm25()``)
++        and the vector half scope candidates to that partition, and
++        ``_only_in_store()`` is still applied over the merged set as a
++        fail-closed guard before truncating.
+         """
+         try:
+-            bm25_task = asyncio.create_task(self._search_bm25(query, n_results * 2, include_superseded=include_superseded, as_of=as_of))
+-            vector_task = asyncio.create_task(self.retrieve(query, n_results * 2, include_superseded=include_superseded, store=store, as_of=as_of))
++            effective_store = None if store in (None, "all") else store
++            pool_k = max(n_results * 2, _MIN_HYBRID_CANDIDATE_POOL)
++            bm25_task = asyncio.create_task(
++                self._search_bm25(
++                    query,
++                    pool_k,
++                    include_superseded=include_superseded,
++                    as_of=as_of,
++                    store=effective_store,
++                )
++            )
++            vector_task = asyncio.create_task(
++                self.retrieve(
++                    query,
++                    pool_k,
++                    include_superseded=include_superseded,
++                    store=effective_store,
++                    as_of=as_of,
++                )
++            )
+ 
+             bm25_results, vector_results = await asyncio.gather(bm25_task, vector_task)
+ 
+             from ...config import MCP_HYBRID_FUSION_METHOD
+             if MCP_HYBRID_FUSION_METHOD == 'rrf':
+                 # Fuse everything, then scope to the store before truncating, as the
+-                # weighted path below does: BM25 hits can come from any store.
++                # weighted path below does.
+                 # Issue #1724: as_
+```
+
+**File**: `tests/unit/test_hybrid_store_scope_2217.py` (added, +234/-0)
+```diff
+@@ -0,0 +1,234 @@
++"""Store isolation and candidate-pool floor for hybrid BM25 + vector search (#2217).
++
++Two bugs in ``HybridMixin`` dropped in-store matches on store-scoped hybrid
++queries at small limits:
++
++1. ``_search_bm25()`` ran ``ORDER BY rank LIMIT ?`` across all stores before
++   ``_only_in_store()`` post-filtered, so strong lexical matches in another store
++   consumed all BM25 candidate slots.
++2. ``retrieve_hybrid()`` fetched only ``n_results * 2`` candidates per leg, so
++   a target with strong BM25 score sitting outside top-``2 * n_results`` vector
++   candidates received ``semantic_score = 0.0`` under weighted fusion.
 +"""
 +
++import math
++import os
++import shutil
++import tempfile
++import time
++
 +import pytest
++import pytest_asyncio
 +
 +from mcp_memory_service.models.memory import Memory
++from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
++from mcp_memory_service.utils.hashing import generate_content_hash
 +
-+CREATED = 1_700_000_000.0
-+CREATED_ISO = "2023-11-14T22:13:20Z"
++
++class _ControlledEmbeddingStorage(SqliteVecMemoryStorage):
++    """Real SqliteVecMemoryStorage whose embeddings follow explicit cosine targets."""
++
++    def _generate_embedding(self, text: str) -> list[float]:
++        # Dimension 384 (default all-MiniLM-L6-v2). Vector component [0, 1] lets tests
++        # control semantic ordering deterministically while running real sqlite-vec
++        # KNN and SQLite FTS5 BM25 queries end-to-end.
++        dim = self.embedding_dimension or 384
++        vec = [0.0] * dim
++        if "SEMANTIC_CLOSE_" in text:
++            # Cosine similarity ~0.82 -> semantic component ~0.574 (typical top-10 vector hits)
++            idx = int(text.split("SEMANTIC_CLOSE_")[1].split()[0])
++            angle = 0.61 + 0.005 * idx
++            vec[0] = math.cos(angle)
++            vec[1] = math.sin(angle)
++        elif "LEXICAL_TARGET" in text:
++            # Cosine ~0.73 -> semantic component ~0.511 (outside top-10 semantic ranks)
++            vec[0] = math.cos(0.75)
++            vec[1] = math.sin(0.75)
++        elif "QUERY_ANCHOR" in text:
++            vec[0] = 1.0
++            vec[1] = 0.0
++        else:
++            # Unrelated background notes with low similarity so IDF stays realistic
++            vec[0] = math.cos(1.2)
++            vec[1] = math.sin(1.2)
++        return vec
 +
 +
-+def _memory(metadata: dict) -> Memory:
++@pytest_asyncio.fixture
++async def multi_store_storage():
++    tmp = tempfile.mkdtemp(prefix="mcp-test-hybrid-2217-")
++    db_path = os.path.join(tmp, "hybrid.db")
++    storage = _ControlledEmbeddingStorage(db_path)
++    await storage.initialize()
++    yield storage
++    await storage.close()
++    shutil.rmtree(tmp, ignore_errors=True)
++
++
++def _make_memory(content: str, offset: float = 0.0) -> Memory:
++    now = time.time() + offset
 +    return Memory(
-+        content="the cache TTL is five minutes",
-+        content_hash="row-hash",
-+        tags=["cache", "ttl"],
-+        memory_type="note",
-+        metadata=metadata,
-+        created_at=CREATED,
-+        created_at_iso=CREATED_ISO,
-+        updated_at=CREATED,
-+        updated_at_iso=CREATED_ISO,
++        content=content,
++        content_hash=generate_content_hash(content),
++        tags=["hybrid-2217"],
++        created_at=now,
++        updated_at=now,
 +    )
 +
 +
-+OWN_FIELDS = {
-+    "content": "the cache TTL is five minutes",
-+    "content_hash": "row-hash",
-+    "tags_str": "cache,ttl",
-+    "type": "note",
-+    "timestamp": CREATED,
-+    "timestamp_float": CREATED,
-+    "timestamp_str": CREATED_ISO,
-+    "created_at": CREATED,
-+    "created_at_iso": CREATED_ISO,
-+    "updated_at": CREATED,
-+    "updated_at_iso": CREATED_ISO,
-+    "tags": ["cache", "ttl"],
-+}
++@pytest.mark.asyncio
++async def test_bm25_store_scope_prevents_cross_store_starvation(multi_store_storage):
++    """Strong lexical hits in another store must not starve the queried store's BM25 leg."""
++    for i in range(12):
++        ok, msg = await multi_store_storage.store(
++            _make_memory(
++                f"zephyrtoken zephyrtoken docs calibration manual entry {i}",
++                offset=i * 0.001,
++            ),
++            skip_semantic_dedup=True,
++            store="docs",
++        )
++        assert ok, msg
++
++    target = _make_memory("zephyrtoken default target note", offset=1.0)
++    ok, msg = await multi_store_storage.store(
++        target,
++        skip_semantic_dedup=True,
++        store="default",
++    )
++    assert ok, msg
++
++    scoped_bm25 = await multi_store_storage._search_bm25(
++        "zephyrtoken",
++        n_results=5,
++        store="default",
++    )
++    assert [ch for ch, _ in scoped_bm25] == [target.content_hash]
++
++    # Store="all" or store=None remains unscoped across all partitions.
++    all_bm25 = await multi_store_storage._search_bm25(
++        "zephyrtoken",
++        n_results=5,
++        store="all",
++    )
++    assert len(all_bm25) == 5
++    assert target.content_hash not in {ch for ch, _ in all_bm25}
 +
 +
-+@pytest.mark.parametrize("key", sorted(OWN_FIELDS))
-+def test_metadata_key_does_not_replace_the_field(key):
-+    result = _memory({key: "from-metadata"}).to_dict()
++@pytest.mark.asyncio
++async def test_retrieve_hybrid_small_limit_keeps_lexical_target_with_other_store_noise(
++    multi_store_storage,
++    monkeypatch,
++):
++    """Store-scoped hybrid search surfaces an in-store lexical match outside vector top-10."""
++    # Populate 12 lexical distractors in "docs" (stronger TF than default target).
++    for i in range(12):
++        ok, msg = await multi_store_storage.store(
++            _make_memory(
++                f"quasarflag quasarflag quasarflag docs reference {i}",
++                offset=i * 0.001,
++            ),
++            skip_semantic_dedup=True,
++            store="docs",
++        )
++        assert ok, msg
 +
-+    assert result[key] == OWN_FIELDS[key]
-+
-+
-+def test_other_metadata_keys_still_reach_the_dict():
-+    result = _memory({"content_hash": "from-metadata", "quality_score": 0.8}).to_dict()
-+
-+    assert result["quality_score"] == 0.8
-+    assert result["content_hash"] == "row-hash"
-+
-+
-+def test_metadata_itself_is_left_alone():
-+    memory = _memory({"content_hash": "from-metadata"})
-+
-+    memory.to_dict()
-+
-+    assert memory.metadata == {"content_hash": "from-metadata"}
-+
-+
-+def test_round_trip_keeps_the_row_hash():
-+    result = Memory.from_dict(_memory({"content_hash": "from-metadata"}).to_dict())
-+
-+    assert result.content_hash == "row-hash"
-+    assert "content_hash" not in result.metadata
++    # Populate background corpus notes so IDF reflects realistic multi-store selectivity.
++    for i in range(40):
++        ok, msg 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2213** (2026-12-06): fix(mcp): reject invalid tag_match values on HTTP MCP calls (@ducanhnguyen223)
-- **PR #2212** (2026-12-06): fix(models): keep a memory's own fields when metadata carries the same key (#2211) (@doobidoo)
-- **PR #2210** (2026-12-06): --exclude-tag on export, and a summary for the pairs left out (@Yoel-qin)
-- **PR #2209** (2026-12-06): --queue: the update window as a ranked labeling queue after the fifth real-store run (@Yoel-qin)
-- **PR #2208** (2026-12-05): ci(release): sync the plugin mirror when a release is published (@doobidoo)
-- **PR #2205** (2026-12-05): fix(plugin): ship no placeholder API key and point the install line at the plugin repository (@doobidoo)
+- **PR #2233** (2026-12-10): feat(nli): --queue-cap on export, so one note cannot fill the top of the queue (@Yoel-qin)
+- **PR #2232** (2026-12-10): fix(video): bump remotion to ^4.0.410 (GHSA-2jqp-f4gr-44fr, GHSA-g6pc-6676-c23j) (@ujjwalD16)
+- **PR #2229** (2026-12-10): test: keep the developer's sync settings out of the suite (@doobidoo)
+- **PR #2227** (2026-12-09): fix(time-parser): keep the year typed after a month name (#1997) (@bardrop)
+- **PR #2224** (2026-12-09): fix(windows): skip uv sync in HTTP server launcher when .venv exists (@doobidoo)
+- **PR #2223** (2026-12-09): chore(deps): bump the uv group with 9 updates (@dependabot[bot])
 
 ---
 
@@ -3242,21 +3363,28 @@ Spread metadata first and set the fields after it, as #467 did for tags.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): reject invalid tag_match values on HTTP MCP calls
+## X. test: keep the developer's sync settings out of the suite
 
 **RULE**:
-When implementing operations in `changelog.d/2206.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/2229.internal.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `820c7f00`: mcp): reject invalid tag_match values on HTTP MCP calls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9f595b13`: test: keep the developer's sync settings out of the suite. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2206.fixed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2229.internal.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **Reject invalid `tag_match` values on HTTP MCP list and search calls (#2206).** The `/mcp` shim called shared handlers without the SDK's input validation, so unsupported values silently fell back to matching any tag. The affected handlers now reject values outside `any` and `all` while preserving tolerance for unrelated extra arguments.
+- **A local test run used the developer's sync settings, and one test pushed to the developer's hub (#2229).**
+  `config/base.py` loads the nearest `.env` at import, and in a worktree that file is
+  usually a symlink to the one the local server runs on. `MCP_AGENT_ID` stamped every
+  stored memory, so three tests failed locally and passed in CI. `MCP_SYNC_PEERS` gave
+  the scheduler a real peer, so the test for a hub without peers pulled from it and
+  pushed its test memory to it. `tests/conftest.py` now sets those two,
+  `MCP_SYNC_EVENTLOG`, `MCP_SYNC_PEER_URL` and `MCP_SYNC_PEER_API_KEY` to empty before
+  the first import.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3266,7 +3394,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `820c7f00` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9f595b13` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4,17 +4,17 @@
 {
   "source_repository": "loft-sh/vcluster",
   "source_url": "https://github.com/loft-sh/vcluster",
-  "source_version": "d2308aec",
+  "source_version": "2f2b1add",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T23:06:20.159Z",
+  "timestamp": "2026-12-11T07:03:45.179Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-loft-sh-vcluster",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [loft-sh/vcluster](https://github.com/loft-sh/vcluster) (Revision: `d2308aec`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T23:06:20.159Z`  
+> **Provenance**: Harvested from [loft-sh/vcluster](https://github.com/loft-sh/vcluster) (Revision: `2f2b1add`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T07:03:45.179Z`  
 > **Learning ID**: `learn-github-loft-sh-vcluster`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T23:06:18.364Z  
+> **Harvest Timestamp**: 2026-12-11T07:03:43.202Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: vCluster creates tenant clusters: fully isolated environments delivered as managed Kubernetes, or as the foundation for Slurm, Ray, Run:ai and inference clusters. Each gets its own API server, CRDs and RBAC, and runs on an existing cluster or standalone on bare metal. CNCF Certified Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11431 stars
+- **Stars / Engagement**: 11439 stars
 
 ---
 
@@ -355,6 +355,7 @@ package constants
 // Please refer to https://github.com/coredns/deployment/blob/master/kubernetes/CoreDNS-k8s_version.md
 
 var CoreDNSVersionMap = map[string]string{
+	"1.37": "coredns/coredns:1.14.6",
 	"1.36": "coredns/coredns:1.14.2",
 	"1.35": "coredns/coredns:1.14.1",
 	"1.34": "coredns/coredns:1.12.1",
@@ -651,7 +652,7 @@ import (
 )
 
 const (
-	DefaultImage = "coredns/coredns:1.14.2"
+	DefaultImage = "coredns/coredns:1.14.6"
 	// DefaultImageRegistry is prepended to the CoreDNS image when no custom
 	// image registry is configured, so the rendered image is always fully
 	// qualified (registry-less names are not reliably resolved on all runtimes).
@@ -1378,1009 +1379,636 @@ func toTLSConfig(certificates *Certificates) (*tls.Config, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `007a745d` (2026-12-08)
-**Commit Message**: fix(syncer): stop tenant labels from forging helm releases or retargeting endpointslices on the host (#2800)
+### Incident Patch 1: `af4f1286` (2026-10-21)
+**Commit Message**: fix(k8s): do not disable the cloud-node-lifecycle controller removed in 1.37
 
-* fix(syncer): stop tenant labels from forging Helm releases or retargeting EndpointSlices on the host
+The default control plane started the controller manager with
+--controllers=...,-cloud-node-lifecycle. Kubernetes 1.37 removed that
+controller (a no-op placeholder in 1.36) and the controller manager rejects
+unknown controller names, even with a "-" prefix, so the v1.37.1 distro exited
+at startup:
 
-* fix: addresses PR suggestions
+  "cloud-node-lifecycle" is not in the list of known controllers
 
-* test(syncer): cover endpointSlice service-name relabel end to end
+and the syncer crash-looped. Drop the entry from both lists that carried it.
+Disabling a placeholder that does nothing changes no behavior on 1.30 to 1.36.
 
-* fix(syncer): clean up host slices on service delete and unselected eso objects
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Monorepo-Commit: 1ec20878035e3b5a466a3205a9c19ac9a81d95d9
 
-* fix(syncer): attach tenant endpointslices only after vcluster created the host service
-
-* test(e2e): cover helm configmap import round trip and fit secret import to from-host sync
-
-* fix(syncer): delete stale host endpointslice when its service collides
-
-* fix(syncer): drop helm owner label from cert-manager secret template annotation
-
-* test(e2e): cover tenant endpointslice for an imported host service
-
-* test(e2e): cover eso templatefrom label entries on the host secret
-
-* fix(syncer): keep host endpointslice labels when the service lookup fails
-
-* fix(syncer): require this vcluster's marker label on an owned host service
-
-isOwnHostService only checked that the marker label was present, so a host
-service created by another vcluster with matching name and namespace
-annotations counted as 
-
-**File**: `e2e/test_core/sync/test_pods.go` (modified, +159/-0)
+**File**: `pkg/k8s/k8s.go` (modified, +5/-2)
 ```diff
-@@ -516,6 +516,120 @@ func PodSyncSpec() {
- 				})
- 			})
- 
-+			It("should not let a tenant Secret or ConfigMap labelled like a Helm release reach the host as a release record", func(ctx context.Context) {
-+				// GHSA-3j6c-xf77-p979: Helm on the host reads Secrets (or ConfigMaps with HELM_DRIVER=configmap)
-+				// labelled owner=helm,name=<release> in the vCluster namespace as revisions of that release, so the
-+				// owner label must never reach the host copy.
-+				suffix := random.String(6)
-+				ns := "pod-helm-labels-test-" + suffix
-+				createTestNamespace(ctx, ns)
-+
-+				// the release the tenant targets is the vCluster's own Helm release in its host namespace
-+				release := vClusterName
-+				helmLabels := map[string]string{translate.HelmOwnerLabel: "helm", "name": release}
-+				labelledAtCreate := "helm-labelled-at-create-" + suffix
-+				labelledLater := "helm-labelled-later-" + suffix
-+				podName := "pod-helm-labels-" + suffix
-+				hostNS := vClusterHostNamespace(vClusterName)
-+				// the start of a gzipped, base64 encoded release, which is all a record needs for this test
-+				const releasePayload = "H4sI"
-+
-+				By("Creating a helm.sh/release.v1 Secret and a ConfigMap with the Helm labels, and one of each without", func() {
-+					for name, objLabels := range map[string]map[string]string{labelledAtCreate: helmLabels, labelledLater: nil} {
-+						Eventually(func(g Gomega) {
-+							_, err := vClusterClient.CoreV1().Secrets(ns).Create(ctx, &corev1.Secret{
-+								ObjectMeta: metav1.ObjectMeta{Name: name, Labels: objLabels},
-+								Type:       "helm.sh/release.v1",
-+								Data:       map[string][]byte{"release": []byte(releasePayload)},
-+							}, metav1.CreateOptions{})
-+							if !kerrors.IsAlreadyExists(err) {
-+								g.Expect(err).To(Succeed())
-+							}
-+							_, err = vClusterClient.CoreV1().ConfigMaps(ns).Create(ctx, &corev1.ConfigMap{
-+								ObjectMeta: metav1.ObjectMeta{Name: name, Labels: objLabels},
-+								Data:       map[string]string{"release": releasePayload},
-+							}, metav1.CreateOptions{})
-+							if !kerrors.IsAlreadyExists(err) {
-+								g.Expect(err).To(Succeed())
-+							}
-+						}).WithContext(ctx).WithPolling(constants.PollingInterval).WithTimeout(constants.PollingTimeout).Should(Succeed())
-+					}
-+				})
-+
-+				By("Creating a pod that references all of them, so they are synced to the host", func() {
-+					volumes := []corev1.Volume{}
-+					mounts := []corev1.VolumeMount{}
-+					for _, name := range []string{labelledAtCreate, labelledLater} {
-+						volumes = append(volumes,
-+							corev1.Volume{Name: "secret-" + name, VolumeSource: corev1.VolumeSource{Secret: &corev1.SecretVolumeSource{SecretName: name}}},
-+							corev1.Volume{Name: "cm-" + name, VolumeSource: corev1.VolumeSource{ConfigMap: &corev1.ConfigMapVolumeSource{LocalObjectReference: corev1.LocalObjectReference{Name: name}}}},
-+						)
-+						mounts = append(mounts,
-+							corev1.VolumeMount{Name: "secret-" + name, MountPath: "/secret-" + name, ReadOnly: true},
-+							corev1.VolumeMount{Name: "cm-" + name, MountPath: "/cm-" + name, ReadOnly: true},
-+						)
-+					}
-+					// retried, because the namespace's default service account may not exist yet
-+					Eventually(func(g Gomega) {
-+						_, err := vClusterClient.CoreV1().Pods(ns).Create(ctx, &corev1.Pod{
-+							ObjectMeta: metav1.ObjectMeta{Name: podName},
-+							Spec: corev1.PodSpec{
-+								Containers: []corev1.Container{{
-+									Name:            testingContainerName,
-+									Image:           testingContainerImage,
-+									ImagePullPolicy: corev1.PullIfNotPresent,
-+									SecurityContext: defaultSecurityContext(),
-+									VolumeMounts:    mounts,
-+								}},
-+								Volumes: volumes,
-+							},
-+						}, metav1.CreateOptions{})
-+						if kerrors.IsAlreadyExists(err) {
-+							return
-+						}
-+						g.Expect(err).To(Succeed())
-+					}).WithContext(ctx).WithPolling(constants.PollingInterval).WithTimeout(constants.PollingTimeout).Should(Succeed())
-+				})
-+
-+				pLabelledAtCreate := translate.SingleNamespaceHostName(labelledAtCreate, ns, vClusterName)
-+				pLabelledLater := translate.SingleNamespaceHostName(labelledLater, ns, vClusterName)
-+				for _, kind := range []string{"Secret", "ConfigMap"} {
-+					expectHelmLabelsKeptOffHostObject(ctx, hostClient, kind, hostNS, pLabelledAtCreate, release)
-+
-+					By("Waiting for the unlabelled "+kind+" to be synced to the host", func() {
-+						Eventually(func(g Gomega) {
-+							_, err := hostObjectLabels(ctx, hostClient, kind, hostNS, pLabelledLater)
-+							g.Expect(err).To(Succeed())
-+						}).WithContext(ctx).WithPolling(constants.PollingInterval).WithTimeout(constants.PollingTimeoutLong).Should(Succeed())
-+					})
-+				}
-+
-+				By("Adding the Helm labels to the synced Secret and ConfigMap", func() {
-+					Expect(retry.RetryOnConflict(retry.DefaultRetry, func() error {
-+						secret, err := vClusterClient.CoreV1().Secrets(ns).Get(ctx, labelledLater, metav1.GetOptions{})
-+						if err != ni
-```
-
-**File**: `e2e/test_core/sync/test_servicesync.go` (modified, +215/-0)
-```diff
-@@ -14,10 +14,12 @@ import (
- 	. "github.com/onsi/gomega"
- 	appsv1 "k8s.io/api/apps/v1"
- 	corev1 "k8s.io/api/core/v1"
-+	discoveryv1 "k8s.io/api/discovery/v1"
- 	kerrors "k8s.io/apimachinery/pkg/api/errors"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/util/intstr"
- 	"k8s.io/client-go/kubernetes"
-+	"k8s.io/utils/ptr"
- )
- 
- // ServiceSyncSpec registers the spec.
-@@ -627,6 +629,202 @@ func ServiceSyncSpec() {
- 				})
- 			})
- 
-+			It("keeps the host EndpointSlice service-name label translated when the tenant relabels the slice", func(ctx context.Context) {
-+				// GHSA-3j6c-xf77-p979: a tenant must not be able to point its host EndpointSlice at an arbitrary host
-+				// Service by changing the service-name label after the slice was created.
-+				ns := "default"
-+				suffix := random.String(6)
-+				firstSvc := "eps-relabel-first-" + suffix
-+				secondSvc := "eps-relabel-second-" + suffix
-+				missingSvc := "eps-relabel-missing-" + suffix
-+				sliceName := "eps-relabel-" + suffix
-+				hostSliceName := translate.SingleNamespaceHostName(sliceName, ns, vClusterName)
-+
-+				for _, name := range []string{firstSvc, secondSvc} {
-+					By("creating selectorless Service "+name+" in vcluster", func() {
-+						_, err := vClusterClient.CoreV1().Services(ns).Create(ctx, &corev1.Service{
-+							ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: ns},
-+							Spec: corev1.ServiceSpec{
-+								Ports: []corev1.ServicePort{{Name: "http", Port: 80, Protocol: corev1.ProtocolTCP}},
-+							},
-+						}, metav1.CreateOptions{})
-+						Expect(err).To(Succeed())
-+					})
-+					DeferCleanup(func(ctx context.Context) {
-+						err := vClusterClient.CoreV1().Services(ns).Delete(ctx, name, metav1.DeleteOptions{})
-+						if kerrors.IsNotFound(err) {
-+							return
-+						}
-+						Expect(err).To(Succeed())
-+					})
-+				}
-+
-+				By("creating a tenant EndpointSlice for the first Service", func() {
-+					_, err := vClusterClient.DiscoveryV1().EndpointSlices(ns).Create(ctx, &discoveryv1.EndpointSlice{
-+						ObjectMeta: metav1.ObjectMeta{
-+							Name:      sliceName,
-+							Namespace: ns,
-+							Labels:    map[string]string{translate.K8sServiceNameLabel: firstSvc},
-+						},
-+						AddressType: discoveryv1.AddressTypeIPv4,
-+						Endpoints:   []discoveryv1.Endpoint{{Addresses: []string{"1.1.1.1"}}},
-+						Ports:       []discoveryv1.EndpointPort{{Name: ptr.To("http"), Port: ptr.To(int32(80))}},
-+					}, metav1.CreateOptions{})
-+					Expect(err).To(Succeed())
-+				})
-+				DeferCleanup(func(ctx context.Context) {
-+					err := vClusterClient.DiscoveryV1().EndpointSlices(ns).Delete(ctx, sliceName, metav1.DeleteOptions{})
-+					if kerrors.IsNotFound(err) {
-+						return
-+					}
-+					Expect(err).To(Succeed())
-+				})
-+
-+				expectHostServiceNameLabel(ctx, hostClient, vClusterNamespace, hostSliceName,
-+					translate.SingleNamespaceHostName(firstSvc, ns, vClusterName), firstSvc)
-+
-+				By("relabelling the tenant EndpointSlice to the second Service", func() {
-+					Eventually(func(g Gomega) {
-+						slice, err := vClusterClient.DiscoveryV1().EndpointSlices(ns).Get(ctx, sliceName, metav1.GetOptions{})
-+						g.Expect(err).To(Succeed())
-+						slice.Labels[translate.K8sServiceNameLabel] = secondSvc
-+						_, err = vClusterClient.DiscoveryV1().EndpointSlices(ns).Update(ctx, slice, metav1.UpdateOptions{})
-+						g.Expect(err).To(Succeed())
-+					}).WithContext(ctx).WithPolling(constants.PollingInterval).WithTimeout(constants.PollingTimeout).Should(Succeed())
-+				})
-+
-+				expectHostServiceNameLabel(ctx, hostClient, vClusterNamespace, hostSliceName,
-+					translate.SingleNamespaceHostName(secondSvc, ns, vClusterName), secondSvc)
-+
-+				By("relabelling the tenant EndpointSlice to a Service that does not exist", func() {
-+					Eventually(func(g Gomega) {
-+						slice, err := vClusterClient.DiscoveryV1().EndpointSlices(ns).Get(ctx, sliceName, metav1.GetOptions{})
-+						g.Expect(err).To(Succeed())
-+						slice.Labels[translate.K8sServiceNameLabel] = missingSvc
-+						_, err = vClusterClient.DiscoveryV1().EndpointSlices(ns).Update(ctx, slice, metav1.UpdateOptions{})
-+						g.Expect(err).To(Succeed())
-+					}).WithContext(ctx).WithPolling(constants.PollingInterval).WithTimeout(constants.PollingTimeout).Should(Succeed())
-+				})
-+
-+				// the slice is no longer synced, so its host copy must not stay attached to the last host Service
-+				By("waiting for the host EndpointSlice to be deleted", func() {
-+					Eventually(func(g Gomega) {
-+						_, err := hostClient.DiscoveryV1().EndpointSlices(vClusterNamespace).Get(ctx, hostSliceName, metav1.GetOptions{})
-+						g.Expect(kerrors.IsNotFound(err)).To(BeTrue(), "host EndpointSlice %s should be deleted, err: %v", hostSliceName, err)
-+					}).WithContext(ctx).WithPolling(constants.PollingInterval).WithTimeout(constants.PollingTimeoutLong).Should(Succeed())
-+				})
-+			})
-+
-+			It("deletes the host EndpointSlice when the tenant deletes the Service it is labelled with", func(ctx context.Con
-```
-
-**File**: `pkg/controllers/resources/configmaps/to_host_syncer.go` (modified, +7/-1)
-```diff
-@@ -78,6 +78,8 @@ func (s *configMapSyncer) SyncToHost(ctx *synccontext.SyncContext, event *syncco
- 	}
- 
- 	pObj := translate.HostMetadata(event.Virtual, s.VirtualToHost(ctx, types.NamespacedName{Name: event.Virtual.Name, Namespace: event.Virtual.Namespace}, event.Virtual))
-+	// a host ConfigMap labelled owner=helm would be read by Helm on the host as a release revision
-+	pObj.Labels = translate.DropHelmOwnerLabel(pObj.Labels)
- 	err := pro.ApplyPatchesHostObject(ctx, nil, pObj, event.Virtual, ctx.Config.Sync.ToHost.ConfigMaps.Patches, false)
- 	if err != nil {
- 		return ctrl.Result{}, err
-@@ -136,7 +138,11 @@ func (s *configMapSyncer) Sync(ctx *synccontext.SyncContext, event *synccontext.
- 
- 	// bi-directional sync of annotations and labels
- 	event.Virtual.Annotations, event.Host.Annotations = translate.AnnotationsBidirectionalUpdate(event)
--	event.Virtual.Labels, event.Host.Labels = translate.LabelsBidirectionalUpdate(event)
-+	// the Helm owner label is excluded from the merge and dropped on every sync from host objects vCluster created,
-+	// which also cleans up host objects an older version synced with it, without removing it from the virtual object.
-+	// Imported host objects keep it, so Helm on the host still finds its own release records.
-+	event.Virtual.Labels, event.Host.Labels = translate.LabelsBidirectionalUpdate(event, translate.HelmOwnerLabel)
-+	event.Host.Labels = translate.DropHelmOwnerLabelFromManagedHost(event.Host.Labels)
- 
- 	// bidirectional sync
- 	event.Virtual.Data, event.Host.Data, err = patcher.MergeBidirectional(event.VirtualOld.Data, event.Virtual.Data, event.HostOld.Data, event.Host.Data)
-```
-
-**File**: `pkg/controllers/resources/configmaps/to_host_syncer_test.go` (modified, +163/-0)
-```diff
-@@ -1,6 +1,7 @@
- package configmaps
- 
- import (
-+	"maps"
- 	"testing"
- 
- 	"github.com/loft-sh/vcluster/pkg/constants"
-@@ -12,6 +13,7 @@ import (
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/runtime"
- 	"k8s.io/apimachinery/pkg/runtime/schema"
-+	"sigs.k8s.io/controller-runtime/pkg/client"
- )
- 
- func TestSync(t *testing.T) {
-@@ -60,6 +62,34 @@ func TestSync(t *testing.T) {
- 	syncedRequestLabeledConfigMap.Labels["app"] = "test"
- 	// own copy, because Sync in the cases above writes to syncedConfigMap
- 	syncedUnlabeledConfigMap := syncedConfigMap.DeepCopy()
-+	// a tenant labels its ConfigMap like a Helm release record of the vcluster release
-+	helmLabeledConfigMap := baseConfigMap.DeepCopy()
-+	helmLabeledConfigMap.Labels = map[string]string{
-+		translate.HelmOwnerLabel: "helm",
-+		"name":                   "my-vc",
-+	}
-+	// the host copy keeps the tenant's other labels, but never the owner label
-+	syncedHelmLabeledConfigMap := syncedConfigMap.DeepCopy()
-+	syncedHelmLabeledConfigMap.Labels["name"] = "my-vc"
-+	// a host copy an older version synced with the raw owner label
-+	legacyHelmLabeledConfigMap := syncedHelmLabeledConfigMap.DeepCopy()
-+	legacyHelmLabeledConfigMap.Labels[translate.HelmOwnerLabel] = "helm"
-+	// set explicitly, because the test fixtures leave out the marker label vCluster puts on the host objects it creates
-+	legacyHelmLabeledConfigMap.Labels[translate.MarkerLabel] = translate.VClusterName
-+	// a Helm release record created on the host, without the marker label, and imported into the virtual cluster
-+	importedHelmRecordLabels := map[string]string{
-+		translate.HelmOwnerLabel: "helm",
-+		"name":                   "host-release",
-+		"status":                 "deployed",
-+	}
-+	importedHelmRecordConfigMap := syncedConfigMap.DeepCopy()
-+	importedHelmRecordConfigMap.Labels = maps.Clone(importedHelmRecordLabels)
-+	virtualImportedHelmRecordConfigMap := baseConfigMap.DeepCopy()
-+	virtualImportedHelmRecordConfigMap.Labels = maps.Clone(importedHelmRecordLabels)
-+	markedVirtualImportedHelmRecordConfigMap := virtualImportedHelmRecordConfigMap.DeepCopy()
-+	markedVirtualImportedHelmRecordConfigMap.Labels[translate.MarkerLabel] = translate.VClusterName
-+	// own copy of the host config map before the tenant added the Helm labels
-+	syncedUnlabeledHelmConfigMap := syncedConfigMap.DeepCopy()
- 	basePod := &corev1.Pod{
- 		ObjectMeta: metav1.ObjectMeta{
- 			Name:      "test",
-@@ -170,6 +200,129 @@ func TestSync(t *testing.T) {
- 				assert.NilError(t, err)
- 			},
- 		},
-+		{
-+			Name: "Helm owner label is not copied to a new host config map",
-+			InitialVirtualState: []runtime.Object{
-+				helmLabeledConfigMap,
-+				basePod,
-+			},
-+			ExpectedPhysicalState: map[schema.GroupVersionKind][]runtime.Object{
-+				corev1.SchemeGroupVersion.WithKind("ConfigMap"): {
-+					syncedHelmLabeledConfigMap,
-+				},
-+			},
-+			Sync: func(ctx *synccontext.RegisterContext) {
-+				syncCtx, syncer := syncertesting.FakeStartSyncer(t, ctx, New)
-+				_, err := syncer.(*configMapSyncer).SyncToHost(syncCtx, synccontext.NewSyncToHostEvent(helmLabeledConfigMap.DeepCopy()))
-+				assert.NilError(t, err)
-+				assertNoHelmReleaseRecords(t, syncCtx, "test", "my-vc")
-+			},
-+		},
-+		{
-+			Name: "Helm owner label added later is not copied to the host config map",
-+			InitialVirtualState: []runtime.Object{
-+				helmLabeledConfigMap,
-+				basePod,
-+			},
-+			InitialPhysicalState: []runtime.Object{
-+				syncedUnlabeledHelmConfigMap,
-+			},
-+			ExpectedPhysicalState: map[schema.GroupVersionKind][]runtime.Object{
-+				corev1.SchemeGroupVersion.WithKind("ConfigMap"): {
-+					syncedHelmLabeledConfigMap,
-+				},
-+			},
-+			Sync: func(ctx *synccontext.RegisterContext) {
-+				syncCtx, syncer := syncertesting.FakeStartSyncer(t, ctx, New)
-+				_, err := syncer.(*configMapSyncer).Sync(syncCtx, synccontext.NewSyncEventWithOld(syncedUnlabeledHelmConfigMap.DeepCopy(), syncedUnlabeledHelmConfigMap.DeepCopy(), baseConfigMap.DeepCopy(), helmLabeledConfigMap.DeepCopy()))
-+				assert.NilError(t, err)
-+				assertNoHelmReleaseRecords(t, syncCtx, "test", "my-vc")
-+			},
-+		},
-+		{
-+			Name: "Helm owner label is dropped from a host config map synced by an older version",
-+			InitialVirtualState: []runtime.Object{
-+				helmLabeledConfigMap,
-+				basePod,
-+			},
-+			InitialPhysicalState: []runtime.Object{
-+				legacyHelmLabeledConfigMap,
-+			},
-+			ExpectedVirtualState: map[schema.GroupVersionKind][]runtime.Object{
-+				corev1.SchemeGroupVersion.WithKind("ConfigMap"): {
-+					helmLabeledConfigMap,
-+				},
-+			},
-+			ExpectedPhysicalState: map[schema.GroupVersionKind][]runtime.Object{
-+				corev1.SchemeGroupVersion.WithKind("ConfigMap"): {
-+					syncedHelmLabeledConfigMap,
-+				},
-+			},
-+			Sync: func(ctx *synccontext.RegisterContext) {
-+				syncCtx, syncer := syncertesting.FakeStartSyncer(t, ctx, New)
-+				// nothing changed since the last sync, as after a restart once the caches are filled
-+				_, err := syncer.(*configMapSyncer).Sync(syncCtx, syncc
-```
-
-**File**: `pkg/controllers/resources/endpointslices/syncer.go` (modified, +99/-5)
-```diff
-@@ -1,6 +1,7 @@
- package endpointslices
- 
- import (
-+	"context"
- 	"errors"
- 	"fmt"
- 
-@@ -16,10 +17,14 @@ import (
- 	corev1 "k8s.io/api/core/v1"
- 	discoveryv1 "k8s.io/api/discovery/v1"
- 	kerrors "k8s.io/apimachinery/pkg/api/errors"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/types"
- 	"k8s.io/klog/v2"
- 	ctrl "sigs.k8s.io/controller-runtime"
-+	"sigs.k8s.io/controller-runtime/pkg/builder"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
-+	"sigs.k8s.io/controller-runtime/pkg/handler"
-+	"sigs.k8s.io/controller-runtime/pkg/source"
- )
- 
- func New(ctx *synccontext.RegisterContext) (syncertypes.Object, error) {
-@@ -57,13 +62,62 @@ func (s *endpointSliceSyncer) Syncer() syncertypes.Sync[client.Object] {
- 	return syncer.ToGenericSyncer(s)
- }
- 
-+var _ syncertypes.ControllerModifier = &endpointSliceSyncer{}
-+
-+// ModifyController also reconciles the EndpointSlices labelled with the name of a Service when that Service changes:
-+//   - a virtual Service: after the tenant deletes it, the host copy of such a slice is removed, so it does not stay
-+//     attached to a host Service that is created later under the same name.
-+//   - a host Service: the service-name label is set only once vCluster created its copy of the virtual Service, and
-+//     removed again when someone else created a host Service under that name, see isOwnHostService.
-+func (s *endpointSliceSyncer) ModifyController(ctx *synccontext.RegisterContext, bld *builder.Builder) (*builder.Builder, error) {
-+	virtualClient := ctx.VirtualManager.GetClient()
-+	syncContext := ctx.ToSyncContext("endpointslice-service-watch")
-+	return bld.
-+		Watches(&corev1.Service{}, handler.EnqueueRequestsFromMapFunc(func(ctx context.Context, obj client.Object) []ctrl.Request {
-+			return endpointSlicesForService(ctx, virtualClient, obj)
-+		})).
-+		WatchesRawSource(source.Kind(ctx.HostManager.GetCache(), client.Object(&corev1.Service{}), handler.EnqueueRequestsFromMapFunc(func(ctx context.Context, obj client.Object) []ctrl.Request {
-+			return endpointSlicesForHostService(ctx, syncContext, virtualClient, obj)
-+		}))), nil
-+}
-+
-+// endpointSlicesForHostService returns a request for each virtual EndpointSlice labelled with the name of the virtual
-+// Service the host service maps to. In synced namespaces this also maps a host service vCluster did not create.
-+func endpointSlicesForHostService(ctx context.Context, syncContext *synccontext.SyncContext, virtualClient client.Reader, hostService client.Object) []ctrl.Request {
-+	vName := mappings.HostToVirtual(syncContext, hostService.GetName(), hostService.GetNamespace(), hostService, mappings.Services())
-+	if vName.Name == "" {
-+		return nil
-+	}
-+
-+	return endpointSlicesForService(ctx, virtualClient, &corev1.Service{ObjectMeta: metav1.ObjectMeta{Name: vName.Name, Namespace: vName.Namespace}})
-+}
-+
-+// endpointSlicesForService returns a request for each virtual EndpointSlice labelled with the name of the service.
-+func endpointSlicesForService(ctx context.Context, virtualClient client.Reader, service client.Object) []ctrl.Request {
-+	slices := &discoveryv1.EndpointSliceList{}
-+	err := virtualClient.List(ctx, slices, client.InNamespace(service.GetNamespace()), client.MatchingLabels{translate.K8sServiceNameLabel: service.GetName()})
-+	if err != nil {
-+		klog.FromContext(ctx).Error(err, "Error listing the endpointSlices of a service", "service", client.ObjectKeyFromObject(service).String())
-+		return nil
-+	}
-+
-+	requests := make([]ctrl.Request, 0, len(slices.Items))
-+	for _, slice := range slices.Items {
-+		requests = append(requests, ctrl.Request{NamespacedName: types.NamespacedName{Namespace: slice.Namespace, Name: slice.Name}})
-+	}
-+	return requests
-+}
-+
- func (s *endpointSliceSyncer) SyncToHost(ctx *synccontext.SyncContext, event *synccontext.SyncToHostEvent[*discoveryv1.EndpointSlice]) (ctrl.Result, error) {
- 	if event.HostOld != nil {
- 		return patcher.DeleteVirtualObject(ctx, event.Virtual, event.HostOld, "host object was deleted")
- 	}
- 
--	pObj := s.translate(ctx, event.Virtual)
--	err := pro.ApplyPatchesHostObject(ctx, nil, pObj, event.Virtual, ctx.Config.Sync.ToHost.EndpointSlices.Patches, false)
-+	pObj, err := s.translate(ctx, event.Virtual)
-+	if err != nil {
-+		return ctrl.Result{}, err
-+	}
-+	err = pro.ApplyPatchesHostObject(ctx, nil, pObj, event.Virtual, ctx.Config.Sync.ToHost.EndpointSlices.Patches, false)
- 	if err != nil {
- 		return ctrl.Result{}, err
- 	}
-@@ -101,7 +155,15 @@ func (s *endpointSliceSyncer) Sync(ctx *synccontext.SyncContext, event *synccont
- 
- 	// bi-directional sync of annotations and labels
- 	event.Virtual.Annotations, event.Host.Annotations = translate.AnnotationsBidirectionalUpdate(event, s.excludedAnnotations...)
--	event.Virtual.Labels, event.Host.Labels = translate.LabelsBidirectionalUpdate(event)
-+	// the service-name label is excluded from the bi-directional merge and always derived from the virtual
-+	// object, otherwise a tenant could point the host EndpointSlice at an arbitrar
-```
-
-**File**: `pkg/controllers/resources/endpointslices/syncer_collision_test.go` (modified, +28/-3)
-```diff
-@@ -84,15 +84,20 @@ func TestReconcileDoesNotDeleteCollidingHostEndpointSlice(t *testing.T) {
- // prod-x-team/web, a service with a selector, and team/web-x-prod, a service without a selector,
- // translate to the same host service name. Reconciling an endpoint slice of team/web-x-prod must
- // neither delete a host endpoint slice nor sync a host endpoint slice that would add endpoints to
--// the host service of prod-x-team/web.
-+// the host service of prod-x-team/web. A host copy of the endpoint slice that an older version
-+// synced is deleted, since it would stay attached to that host service.
- func TestReconcileDoesNotSyncEndpointSliceOfCollidingService(t *testing.T) {
- 	victimService := types.NamespacedName{Namespace: "prod-x-team", Name: "web"}
- 	attackerService := types.NamespacedName{Namespace: "team", Name: "web-x-prod"}
- 	attacker := types.NamespacedName{Namespace: attackerService.Namespace, Name: "web-x-prod-abcde"}
-+	attackerHostName := translate.SingleNamespaceHostName(attacker.Name, attacker.Namespace, translate.VClusterName)
-+	victimHostServiceName := translate.SingleNamespaceHostName(victimService.Name, victimService.Namespace, translate.VClusterName)
- 
- 	testCases := []struct {
- 		name          string
- 		physicalState []runtime.Object
-+		// remaining is the number of host endpoint slices of physicalState the reconcile keeps
-+		remaining int
- 	}{
- 		{
- 			name: "host endpoint slice is missing",
-@@ -103,12 +108,32 @@ func TestReconcileDoesNotSyncEndpointSliceOfCollidingService(t *testing.T) {
- 				&discoveryv1.EndpointSlice{
- 					ObjectMeta: metav1.ObjectMeta{
- 						Namespace: testingutil.DefaultTestTargetNamespace,
--						Name:      translate.SingleNamespaceHostName(attacker.Name, attacker.Namespace, translate.VClusterName),
-+						Name:      attackerHostName,
- 						Labels:    map[string]string{translate.K8sServiceNameLabel: "other"},
- 					},
- 					AddressType: discoveryv1.AddressTypeIPv4,
- 				},
- 			},
-+			remaining: 1,
-+		},
-+		{
-+			// an older version copied the service-name label as is, so the tenant could attach the host copy
-+			// to the host service of prod-x-team/web
-+			name: "host endpoint slice was synced by an older version",
-+			physicalState: []runtime.Object{
-+				&discoveryv1.EndpointSlice{
-+					ObjectMeta: metav1.ObjectMeta{
-+						Namespace: testingutil.DefaultTestTargetNamespace,
-+						Name:      attackerHostName,
-+						Labels:    map[string]string{translate.K8sServiceNameLabel: victimHostServiceName},
-+						Annotations: map[string]string{
-+							translate.NameAnnotation:      attacker.Name,
-+							translate.NamespaceAnnotation: attacker.Namespace,
-+						},
-+					},
-+					AddressType: discoveryv1.AddressTypeIPv4,
-+				},
-+			},
- 		},
- 	}
- 
-@@ -154,7 +179,7 @@ func TestReconcileDoesNotSyncEndpointSliceOfCollidingService(t *testing.T) {
- 
- 			pEndpointSlices := &discoveryv1.EndpointSliceList{}
- 			assert.NilError(t, pClient.List(t.Context(), pEndpointSlices))
--			assert.Equal(t, len(pEndpointSlices.Items), len(tc.physicalState), "host endpoint slices were deleted or created")
-+			assert.Equal(t, len(pEndpointSlices.Items), tc.remaining, "host endpoint slices were deleted or created")
- 			for _, pEndpointSlice := range pEndpointSlices.Items {
- 				assert.Equal(t, pEndpointSlice.Labels[translate.K8sServiceNameLabel], "other")
- 				assert.Equal(t, pEndpointSlice.Annotations[translate.NameAnnotation], "", "host endpoint slice was taken over")
-```
-
-**File**: `pkg/controllers/resources/endpointslices/syncer_test.go` (modified, +481/-0)
-```diff
-@@ -1,12 +1,17 @@
- package endpointslices
- 
- import (
-+	"context"
-+	"errors"
-+	"sort"
- 	"testing"
- 
-+	"github.com/loft-sh/vcluster/pkg/scheme"
- 	"github.com/loft-sh/vcluster/pkg/specialservices"
- 	"github.com/loft-sh/vcluster/pkg/syncer"
- 	"github.com/loft-sh/vcluster/pkg/syncer/synccontext"
- 	syncertesting "github.com/loft-sh/vcluster/pkg/syncer/testing"
-+	testingutil "github.com/loft-sh/vcluster/pkg/util/testing"
- 	"github.com/loft-sh/vcluster/pkg/util/translate"
- 	"gotest.tools/assert"
- 	corev1 "k8s.io/api/core/v1"
-@@ -16,8 +21,23 @@ import (
- 	"k8s.io/apimachinery/pkg/runtime/schema"
- 	"k8s.io/apimachinery/pkg/types"
- 	ctrl "sigs.k8s.io/controller-runtime"
-+	"sigs.k8s.io/controller-runtime/pkg/client"
- )
- 
-+var errServiceGet = errors.New("host api unavailable")
-+
-+// failServiceGetClient fails every Get of a Service, like a host API server that is briefly unavailable.
-+type failServiceGetClient struct {
-+	client.Client
-+}
-+
-+func (c failServiceGetClient) Get(ctx context.Context, key client.ObjectKey, obj client.Object, opts ...client.GetOption) error {
-+	if _, ok := obj.(*corev1.Service); ok {
-+		return errServiceGet
-+	}
-+	return c.Client.Get(ctx, key, obj, opts...)
-+}
-+
- func newFakeSyncer(t *testing.T, ctx *synccontext.RegisterContext) (*synccontext.SyncContext, *endpointSliceSyncer) {
- 	specialservices.Default = specialservices.NewDefaultServiceSyncer()
- 
-@@ -67,10 +87,22 @@ func TestExistingEndpointSlices(t *testing.T) {
- 				translate.HostNameAnnotation:      translate.Default.HostName(nil, vService.Name, vEndpointSlice.Namespace).Name,
- 			},
- 			Labels: map[string]string{
-+				// set explicitly, because the test fixtures leave out the marker label vCluster puts on the host
-+				// objects it creates
-+				translate.MarkerLabel:    translate.VClusterName,
- 				translate.NamespaceLabel: vEndpointSlice.Namespace,
- 			},
- 		},
- 	}
-+	// the same host service, but created on the host and imported, so it has no marker label
-+	importedPService := pService.DeepCopy()
-+	delete(importedPService.Labels, translate.MarkerLabel)
-+	// the same host service, but created by another vCluster, so its marker label names that vCluster
-+	otherVClusterPService := pService.DeepCopy()
-+	otherVClusterPService.Labels[translate.MarkerLabel] = "other-vcluster"
-+	// a host service vCluster created, but for another virtual service that maps to the same host name
-+	foreignPService := pService.DeepCopy()
-+	foreignPService.Annotations[translate.NameAnnotation] = "other-service"
- 	expectedEndpointSlice := &discoveryv1.EndpointSlice{
- 		ObjectMeta: metav1.ObjectMeta{
- 			Name:      translate.Default.HostName(nil, vEndpointSlice.Name, vEndpointSlice.Namespace).Name,
-@@ -95,8 +127,102 @@ func TestExistingEndpointSlices(t *testing.T) {
- 			},
- 		},
- 	}
-+	// kube-proxy attaches the host EndpointSlice to no host service
-+	unattachedEndpointSlice := expectedEndpointSlice.DeepCopy()
-+	delete(unattachedEndpointSlice.Labels, translate.K8sServiceNameLabel)
-+	reconcile := func(ctx *synccontext.RegisterContext, fakeSyncer *endpointSliceSyncer) {
-+		syncController, err := syncer.NewSyncController(ctx, fakeSyncer)
-+		assert.NilError(t, err)
-+
-+		_, err = syncController.Reconcile(ctx, ctrl.Request{NamespacedName: types.NamespacedName{
-+			Namespace: vEndpointSlice.Namespace,
-+			Name:      vEndpointSlice.Name,
-+		}})
-+		assert.NilError(t, err)
-+	}
- 
- 	syncertesting.RunTests(t, []*syncertesting.SyncTest{
-+		{
-+			Name: "Tenant EndpointSlice is not attached to a host service vCluster did not create",
-+			InitialVirtualState: []runtime.Object{
-+				vEndpointSlice,
-+				vService,
-+			},
-+			InitialPhysicalState: []runtime.Object{
-+				importedPService,
-+			},
-+			ExpectedPhysicalState: map[schema.GroupVersionKind][]runtime.Object{
-+				discoveryv1.SchemeGroupVersion.WithKind("EndpointSlice"): {
-+					unattachedEndpointSlice,
-+				},
-+			},
-+			Sync: func(ctx *synccontext.RegisterContext) {
-+				_, fakeSyncer := newFakeSyncer(t, ctx)
-+				reconcile(ctx, fakeSyncer)
-+			},
-+		},
-+		{
-+			Name: "Tenant EndpointSlice is not attached to a host service of another vCluster",
-+			InitialVirtualState: []runtime.Object{
-+				vEndpointSlice,
-+				vService,
-+			},
-+			InitialPhysicalState: []runtime.Object{
-+				otherVClusterPService,
-+			},
-+			ExpectedPhysicalState: map[schema.GroupVersionKind][]runtime.Object{
-+				discoveryv1.SchemeGroupVersion.WithKind("EndpointSlice"): {
-+					unattachedEndpointSlice,
-+				},
-+			},
-+			Sync: func(ctx *synccontext.RegisterContext) {
-+				_, fakeSyncer := newFakeSyncer(t, ctx)
-+				reconcile(ctx, fakeSyncer)
-+			},
-+		},
-+		{
-+			Name: "Tenant EndpointSlice is not attached to a host service vCluster created for another virtual service",
-+			InitialVirtualState: []runtime.Object{
-+				vEndpointSlice,
-+				vService,
-+			},
-+			InitialPhysicalState: []runtime.Object{
-+				foreignPService,
-+			},
-+			Sync: func(ctx *synccontext.RegisterContext) {
-+				// ReconcileStart already skips the slice in this case, so the label translatio
-```
-
-**File**: `pkg/controllers/resources/endpointslices/translate.go` (modified, +72/-12)
-```diff
-@@ -1,28 +1,92 @@
- package endpointslices
- 
- import (
-+	"fmt"
-+
- 	"github.com/loft-sh/vcluster/pkg/mappings"
-+	"github.com/loft-sh/vcluster/pkg/specialservices"
- 	"github.com/loft-sh/vcluster/pkg/syncer/synccontext"
- 	"github.com/loft-sh/vcluster/pkg/util/translate"
-+	corev1 "k8s.io/api/core/v1"
- 	discoveryv1 "k8s.io/api/discovery/v1"
-+	kerrors "k8s.io/apimachinery/pkg/api/errors"
- 	"k8s.io/apimachinery/pkg/types"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- )
- 
--func (s *endpointSliceSyncer) translate(ctx *synccontext.SyncContext, vObj client.Object) *discoveryv1.EndpointSlice {
-+func (s *endpointSliceSyncer) translate(ctx *synccontext.SyncContext, vObj client.Object) (*discoveryv1.EndpointSlice, error) {
- 	endpointSlice := translate.HostMetadata(vObj.(*discoveryv1.EndpointSlice),
- 		s.VirtualToHost(ctx, types.NamespacedName{Name: vObj.GetName(), Namespace: vObj.GetNamespace()}, vObj),
- 		s.excludedAnnotations...)
- 
--	virtualSvcName := endpointSlice.GetLabels()[translate.K8sServiceNameLabel]
--	vcName := endpointSlice.GetLabels()[translate.MarkerLabel]
--	namespace := endpointSlice.GetLabels()[translate.NamespaceLabel]
--	hostSvcName := translateSvcName(virtualSvcName, namespace, vcName)
--
- 	// in case of selector-less service, we need to add "kubernetes.io/service-name" label manually
--	endpointSlice.Labels[translate.K8sServiceNameLabel] = hostSvcName
-+	var err error
-+	endpointSlice.Labels, err = s.translateServiceNameLabel(ctx, vObj, endpointSlice.Namespace, endpointSlice.Labels)
-+	if err != nil {
-+		return nil, err
-+	}
- 	s.translateSpec(ctx, endpointSlice)
--	return endpointSlice
-+	return endpointSlice, nil
-+}
-+
-+// translateServiceNameLabel sets the "kubernetes.io/service-name" label of the host EndpointSlice in hostNamespace to
-+// the host name of the virtual service the virtual EndpointSlice belongs to. The value is never copied from the
-+// virtual object as is, because kube-proxy attaches every EndpointSlice carrying that label to the named host service.
-+// The label is only set when that host service is vCluster's own copy of the virtual service, see isOwnHostService.
-+// Until vCluster creates that copy the label is left off, and the host service watch in ModifyController sets it then.
-+func (s *endpointSliceSyncer) translateServiceNameLabel(ctx *synccontext.SyncContext, vObj client.Object, hostNamespace string, hostLabels map[string]string) (map[string]string, error) {
-+	virtualSvcName := vObj.GetLabels()[translate.K8sServiceNameLabel]
-+	if virtualSvcName == "" {
-+		delete(hostLabels, translate.K8sServiceNameLabel)
-+		return hostLabels, nil
-+	}
-+
-+	// the services mapper maps default/kubernetes to the vCluster's own host service, whose endpoints vCluster manages
-+	// itself, so a tenant EndpointSlice must never be attached to it
-+	if (types.NamespacedName{Name: virtualSvcName, Namespace: vObj.GetNamespace()}) == specialservices.DefaultKubernetesSvcKey {
-+		delete(hostLabels, translate.K8sServiceNameLabel)
-+		return hostLabels, nil
-+	}
-+
-+	virtualSvc := types.NamespacedName{Name: virtualSvcName, Namespace: vObj.GetNamespace()}
-+	hostSvc := mappings.VirtualToHost(ctx, virtualSvc.Name, virtualSvc.Namespace, mappings.Services())
-+	if hostSvc.Name == "" || hostSvc.Namespace != hostNamespace {
-+		delete(hostLabels, translate.K8sServiceNameLabel)
-+		return hostLabels, nil
-+	}
-+	own, err := s.isOwnHostService(ctx, hostSvc, virtualSvc)
-+	if err != nil {
-+		return nil, err
-+	} else if !own {
-+		delete(hostLabels, translate.K8sServiceNameLabel)
-+		return hostLabels, nil
-+	}
-+
-+	if hostLabels == nil {
-+		hostLabels = map[string]string{}
-+	}
-+	hostLabels[translate.K8sServiceNameLabel] = hostSvc.Name
-+	return hostLabels, nil
-+}
-+
-+// isOwnHostService reports whether hostSvc is the host service vCluster created for virtualSvc. It must carry this
-+// vCluster's marker label, which vCluster puts on every host object it creates and a tenant can't set, and belong to
-+// virtualSvc.
-+// A host service that does not exist yet is not owned, because anyone may create it under that name first.
-+func (s *endpointSliceSyncer) isOwnHostService(ctx *synccontext.SyncContext, hostSvc, virtualSvc types.NamespacedName) (bool, error) {
-+	hostService := &corev1.Service{}
-+	err := ctx.HostClient.Get(ctx, hostSvc, hostService)
-+	if kerrors.IsNotFound(err) {
-+		return false, nil
-+	} else if err != nil {
-+		return false, fmt.Errorf("get host service %s: %w", hostSvc.String(), err)
-+	}
-+
-+	// mappings.IsManaged is not used here, because it also reports every host object that is in the name mapping
-+	// store as managed, which includes a host service that was created on the host and imported
-+	return hostService.Labels[translate.MarkerLabel] == translate.VClusterName &&
-+		hostService.Annotations[translate.NameAnnotation] == virtualSvc.Name &&
-+		hostService.Annotations[translate.NamespaceAnnotation] == virtualSvc.Namespace, nil
- }
- 
- func (s *endpointSliceSyncer) translateSpec(ctx *synccontext.SyncContext, endpointSlice *discoveryv1.
+@@ -184,7 +184,10 @@ func StartK8S(ctx context.Context, serviceCIDR string, vConfig *config.VirtualCl
+ 					// such as AWS or GCP or we fallback to our in-built cloud controller manager.
+ 					args = append(args, "--cloud-provider=external")
+ 				} else if vConfig.IsVirtualSchedulerEnabled() {
+-					controllers := "--controllers=*,-nodeipam,-persistentvolume-binder,-attachdetach,-persistentvolume-expander,-cloud-node-lifecycle,-ttl"
++					// Do not disable cloud-node-lifecycle: Kubernetes 1.37 removed that controller, a no-op
++					// placeholder in 1.36, and the controller manager rejects unknown names, even with a
++					// "-" prefix.
++					controllers := "--controllers=*,-nodeipam,-persistentvolume-binder,-attachdetach,-persistentvolume-expander,-ttl"
+ 					if vConfig.Sync.ToHost.ResourceClaimTemplates.Enabled {
+ 						// if resource claim templates are synced, we need to disable resourceclaim controller in the virtual cluster
+ 						controllers += ",-resourceclaim-controller"
+@@ -195,7 +198,7 @@ func StartK8S(ctx context.Context, serviceCIDR string, vConfig *config.VirtualCl
+ 					args = append(args, "--pvclaimbinder-sync-period=60s")
+ 					args = append(args, "--horizontal-pod-autoscaler-sync-period=60s")
+ 				} else {
+-					controllers := "--controllers=*,-nodeipam,-nodelifecycle,-persistentvolume-binder,-attachdetach,-persistentvolume-expander,-cloud-node-lifecycle,-ttl"
++					controllers := "--controllers=*,-nodeipam,-nodelifecycle,-persistentvolume-binder,-attachdetach,-persistentvolume-expander,-ttl"
+ 					if vConfig.Sync.ToHost.ResourceClaimTemplates.Enabled {
+ 						// if resource claim templates are synced, we need to disable resourceclaim controller in the virtual cluster
+ 						controllers += ",-resourceclaim-controller"
 ```
 
 ---
 
-### Incident Patch 2: `d2308aec` (2026-12-08)
-**Commit Message**: fix(auth): increase auth intercept coverage (#2864)
+### Incident Patch 2: `52423239` (2026-12-10)
+**Commit Message**: chore(deps): update module go.opentelemetry.io/otel/trace to v1.47.0 [security] (#2821)
 
-* fix(auth): increase auth intercept coverage
+Co-authored-by: ops-dependency-updater[bot] <362065877+ops-dependency-updater[bot]@users.noreply.github.com>
+Monorepo-Commit: e65193b7f0e0c2f82e497e9573f6e9ae2579031b
 
-* fix: expand to all subresources
-
-Monorepo-Commit: 526ccb3bbb0b3577590c1b25e432600cf31563a6
-
-**File**: `pkg/server/server.go` (modified, +6/-1)
+**File**: `go.mod` (modified, +4/-3)
 ```diff
-@@ -209,9 +209,14 @@ func (s *Server) ServeOnListenerTLS(ctx *synccontext.ControllerContext) error {
- 	redirectAuthResources := []delegatingauthorizer.GroupVersionResourceVerb{
- 		{
- 			GroupVersionResource: corev1.SchemeGroupVersion.WithResource("services"),
--			Verb:                 "create",
-+			Verb:                 "create,update",
- 			SubResource:          "",
- 		},
-+		{
-+			GroupVersionResource: corev1.SchemeGroupVersion.WithResource("nodes"),
-+			Verb:                 "update,patch",
-+			SubResource:          "*",
-+		},
- 	}
- 	redirectAuthNonResources := []delegatingauthorizer.PathVerb{}
- 	redirectAuthResources = append(redirectAuthResources, s.redirectResources...)
+@@ -193,6 +193,7 @@ require (
+ 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
+ 	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.45.0 // indirect
+ 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.45.0 // indirect
++	go.opentelemetry.io/otel/log v1.47.0 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.4 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+ 	go.yaml.in/yaml/v4 v4.0.0-rc.2 // indirect
+@@ -275,10 +276,10 @@ require (
+ 	go.etcd.io/etcd/client/v3 v3.6.16
+ 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.68.0 // indirect
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0 // indirect
+-	go.opentelemetry.io/otel v1.45.0 // indirect
+-	go.opentelemetry.io/otel/metric v1.45.0 // indirect
++	go.opentelemetry.io/otel v1.47.0 // indirect
++	go.opentelemetry.io/otel/metric v1.47.0 // indirect
+ 	go.opentelemetry.io/otel/sdk v1.45.0 // indirect
+-	go.opentelemetry.io/otel/trace v1.45.0 // indirect
++	go.opentelemetry.io/otel/trace v1.47.0 // indirect
+ 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
+ 	go.uber.org/zap v1.27.1
 ```
 
-**File**: `pkg/server/server_test.go` (modified, +233/-1)
+**File**: `go.sum` (modified, +10/-8)
 ```diff
-@@ -1,6 +1,238 @@
- package server
+@@ -508,8 +508,8 @@ github.com/stretchr/testify v1.3.0/go.mod h1:M5WIy9Dh21IEIfnGCwXGc5bZfKNJtfHm1UV
+ github.com/stretchr/testify v1.6.1/go.mod h1:6Fq8oRcR53rry900zMqJjRRixrwX3KX962/h/Wwjteg=
+ github.com/stretchr/testify v1.7.0/go.mod h1:6Fq8oRcR53rry900zMqJjRRixrwX3KX962/h/Wwjteg=
+ github.com/stretchr/testify v1.7.2/go.mod h1:R6va5+xMeoiuVRoj+gSkQ7d3FALtqAAGI1FQKckRals=
+-github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=
+-github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
++github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
++github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
+ github.com/tcnksm/go-gitconfig v0.1.2 h1:iiDhRitByXAEyjgBqsKi9QU4o2TNtv9kPP3RgPgXBPw=
+ github.com/tcnksm/go-gitconfig v0.1.2/go.mod h1:/8EhP4H7oJZdIPyT+/UIsG87kTzrzM4UsLGSItWYCpE=
+ github.com/tidwall/gjson v1.18.0 h1:FIDeeyB800efLX89e5a8Y0BNH+LOngJyGrIWxG2FKQY=
+@@ -562,20 +562,22 @@ go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.6
+ go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.68.0/go.mod h1:Sje3i3MjSPKTSPvVWCaL8ugBzJwik3u4smCjUeuupqg=
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0 h1:OyrsyzuttWTSur2qN/Lm0m2a8yqyIjUVBZcxFPuXq2o=
+ go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0/go.mod h1:C2NGBr+kAB4bk3xtMXfZ94gqFDtg/GkI7e9zqGh5Beg=
+-go.opentelemetry.io/otel v1.45.0 h1:pdrWmLHofpubmArBv1LgFSv1Z0Ie/ppdZzu+kUN5EeU=
+-go.opentelemetry.io/otel v1.45.0/go.mod h1:XZxIqPapzEYnhNSScF5DIqXhm/rYi0FzCe2XddAwZfQ=
++go.opentelemetry.io/otel v1.47.0 h1:j7ALJ/zgkS7Z6aeJW09p8VC9804bC+PpeTfCD4XPnOM=
++go.opentelemetry.io/otel v1.47.0/go.mod h1:8wS9O2qfXrYrzp6hIF/HOYJJf/wIhFPhR2xLuP+iXQU=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.45.0 h1:QRefszxJmfPdjXUUm3j6iDzY03mTPXMjqErFqQ67vUg=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.45.0/go.mod h1:Tiz03lTBVBrm7eWZBOidzEaYaJa8tjwGUGv6d8mlTyk=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.45.0 h1:fG5MCxGz8+2VtrN/WgqSpJFctVz24gpxj8CxkKmc8Ww=
+ go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.45.0/go.mod h1:BmAYTn+3ysbRe+IU2msxmf5Rx3g6DHvex+tWI3LdhYI=
+-go.opentelemetry.io/otel/metric v1.45.0 h1:7Eg1uH7CJ5cXv9is6tnBe1FI6rj1nwUdbFypRm3br/M=
+-go.opentelemetry.io/otel/metric v1.45.0/go.mod h1:HAPbm1nd3p1PmFH7v2dR+6BjXxw+Lq4a2+pndMAm08s=
++go.opentelemetry.io/otel/log v1.47.0 h1:cOTS1CcLbSQeZKanGJ+0JpF/+t4PELi3O3bbl2lqCcI=
++go.opentelemetry.io/otel/log v1.47.0/go.mod h1:9byitSQ5pLC6PpqwGXjqdMKya6ZTswHRZh2vvXT33nw=
++go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9a3UdWY=
++go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
+ go.opentelemetry.io/otel/sdk v1.45.0 h1:4VVSMgQ83dUgW2aoX5f6JgLvHwIvzcuLnF9lUdCSpCw=
+ go.opentelemetry.io/otel/sdk v1.45.0/go.mod h1:Sr40LgXV7DsKMMJMKOhUWOgMWTfAaqvm2kF0g7ilwuA=
+ go.opentelemetry.io/otel/sdk/metric v1.45.0 h1:oVFszMfyj1Am6s24Vtc7wBb8BKLcwepJjNEYILuiE3o=
+ go.opentelemetry.io/otel/sdk/metric v1.45.0/go.mod h1:vUWUxDZvu1WVRj8JA8S0AdhsPrZoDpA2DdZauIh4mDA=
+-go.opentelemetry.io/otel/trace v1.45.0 h1:l/mP6Uv7oNO7/TblbhpbgMidxhq1uO/rPsikOyVhxag=
+-go.opentelemetry.io/otel/trace v1.45.0/go.mod h1:qoJJA2xNMnxRrdISU/kLtfUH2wNeQbiv+jhs/CxI8bc=
++go.opentelemetry.io/otel/trace v1.47.0 h1:JOjX/Oci8K94QHddo+bbfya/Ai/nf6/dt9ZfrFNWSrM=
++go.opentelemetry.io/otel/trace v1.47.0/go.mod h1:jNaSLa2PZEYFG6fRjJABAu+bw4FS08uDmPg28lTghu0=
+ go.opentelemetry.io/proto/otlp v1.11.0 h1:5rrYs0Ykyj50sdU/JU0x8etU+LubXWb+gED6TbEdMIk=
+ go.opentelemetry.io/proto/otlp v1.11.0/go.mod h1:SmVizdCOAm3XBtG1g1NnOdhW6jtddT72hLMhv8VwA8E=
+ go.uber.org/atomic v1.4.0/go.mod h1:gD2HeocX3+yG+ygLZcrzQJaqmWj9AIm7n08wl/qW/PE=
+```
+
+**File**: `vendor/go.opentelemetry.io/otel/.golangci.yml` (modified, +5/-10)
+```diff
+@@ -143,8 +143,7 @@ linters:
+         - name: constant-logical-expr
+         - name: context-as-argument
+           arguments:
+-            - allow-types-before: '*testing.T'
+-          disabled: true
++            - allow-types-before: '*testing.T,*testing.B'
+         - name: context-keys-type
+         - name: deep-exit
+         - name: defer
+@@ -231,13 +230,6 @@ linters:
+           - revive
+         path: schema/v.*/types/.*
+         text: avoid meaningless package names
+-      # TODO: Having appropriate comments for exported objects helps development,
+-      # even for objects in internal packages. Appropriate comments for all
+-      # exported objects should be added and this exclusion removed.
+-      - linters:
+-          - revive
+-        path: .*internal/.*
+-        text: exported (method|function|type|const) (.+) should have comment or be unexported
+       # Yes, they are, but it's okay in a test.
+       - linters:
+           - revive
+@@ -273,7 +265,10 @@ formatters:
+     - golines
+   settings:
+     gofumpt:
+-      extra-rules: true
++      extra:
++        group-params: true
++        clothe-returns: true
++        balance-calls: true
+     goimports:
+       local-prefixes:
+         - go.opentelemetry.io/otel
+```
+
+**File**: `vendor/go.opentelemetry.io/otel/CHANGELOG.md` (modified, +120/-1)
+```diff
+@@ -11,6 +11,121 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
+ <!-- Released section -->
+ <!-- Don't change this section unless doing release -->
  
--import "testing"
++## [1.47.0/0.69.0/0.23.0/0.1.0] - 2026-10-02
++
++This release contains the first stable release of the OpenTelemetry Go Logs API and SDK.
++Our project stability guarantees now apply to the following modules:
++
++- `go.opentelemetry.io/otel/log`
++- `go.opentelemetry.io/otel/sdk/log`
++
++See our [versioning policy](VERSIONING.md) for more information about these stability guarantees.
++
++### Added
++
++- Add `String` method for `KeyValue` type in `go.opentelemetry.io/otel/attribute`. (#8205)
++- Add `String` method for `Set` type in `go.opentelemetry.io/otel/attribute`. (#8347)
++- Add `WithMaxExportBatchSize` to `go.opentelemetry.io/otel/sdk/metric` to configure the maximum export batch size for `PeriodicReader`. (#8960)
++- Add `WithAttributeValueDepthLimit`, `DefaultAttributeValueDepthLimit`, and `SpanLimits.AttributeValueDepthLimit` in `go.opentelemetry.io/otel/sdk/trace` to configure the maximum depth of span, event, link, and instrumentation scope attribute values. (#8938)
++- Add `WithAttributeValueDepthLimit` in `go.opentelemetry.io/otel/sdk/log` to configure the maximum depth of log record and instrumentation scope attribute values. (#8938)
++- Add `WithMaxResponseSize` to `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp`,
++  `go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp`, and
++  `go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp`. (#8941)
++- Add experimental `ProbabilitySampler` in `go.opentelemetry.io/otel/sdk/trace/x` that conforms to the [OpenTelemetry specification's threshold-based sampling algorithm](https://opentelemetry.io/docs/specs/otel/trace/sdk/#probabilitysampler). (#8123)
++- Add experimental `*Binder` extension interfaces in `go.opentelemetry.io/otel/metric/x` for instruments that support binding attributes ahead of time. (#8760)
++- Add the experimental `Finisher` synchronous metric instrument extension interface to `go.opentelemetry.io/otel/metric/x`. (#8906)
++
++### Changed
++
++- Use the [OpenTelemetry Attribute Collection representation for non-OTLP protocols](https://opentelemetry.io/docs/specs/otel/common/#attribute-collection-representation-for-non-otlp) for metric data diffs in `go.opentelemetry.io/otel/sdk/metric/metricdata/metricdatatest`. (#8993)
++- Apply a maximum depth of 64 by default to span, event, link, log record, and instrumentation scope attribute values in `go.opentelemetry.io/otel/sdk/trace` and `go.opentelemetry.io/otel/sdk/log`. (#8938)
++- Reduce allocations when applying attribute value length limits in `go.opentelemetry.io/otel/sdk/trace` and `go.opentelemetry.io/otel/sdk/log` by rebuilding composite values only when truncation is needed. (#8912)
++- Decode `traceparent` using a hex lookup table in `go.opentelemetry.io/otel/propagation`, which rejects the specification-disallowed upper-case characters without a separate scan of the header. (#8739)
++- Decode all characters at constant indices in `TraceIDFromHex` and `SpanIDFromHex` in `go.opentelemetry.io/otel/trace` to eliminate bounds checks. (#8740)
++
++### Fixed
++
++- Count valid U+FFFD replacement characters toward attribute value length limits in `go.opentelemetry.io/otel/trace`, `go.opentelemetry.io/otel/sdk/trace`, and `go.opentelemetry.io/otel/sdk/log`.
++- Truncate string attribute values to empty strings when the configured length limit is zero, including malformed UTF-8, in `go.opentelemetry.io/otel/trace`, `go.opentelemetry.io/otel/sdk/trace`, and `go.opentelemetry.io/otel/sdk/log`. (#9054)
++- Fix a data race in `NewPeriodicReader` where `r.inst` was assigned after the background goroutine was launched in `go.opentelemetry.io/otel/sdk/metric`. (#9028)
++- Prevent precision loss for large `int64` values in `Sum`, `Histogram`, and `ExponentialHistogram` aggregations in `go.opentelemetry.io/otel/sdk/metric`. (#8981)
++- Ensure `grpc.DialOption` values passed via `WithDialOption` take precedence over conflicting internally-computed defaults in
++  `go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc`,
++  `go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc`, and
++  `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc`. (#8805, #8834, #8836)
++- Treat overflowing `OTEL_METRIC_EXPORT_INTERVAL` and `OTEL_METRIC_EXPORT_TIMEOUT` values as invalid in `go.opentelemetry.io/otel/sdk/metric`. (#8800)
++- Prevent a panic in `NewFixedSizeReservoir` and `FixedSizeReservoirProvider` when given a negative size in `go.opentelemetry.io/otel/sdk/metric/exemplar`; negative sizes are now clamped to zero, consistent with a size of zero. (#8832)
++- Preserve exponential histogram `ZeroThreshold` during OTLP metric export in `go.opentelemetry.io/otel/exporters/otlp/otlpmetric`. (#8801)
++- Ensure metric helpers in `go.opentelemetry.io/otel/semconv/v1.32.0`, `go.opentelemetry.io/otel/se
+```
+
+**File**: `vendor/go.opentelemetry.io/otel/CLAUDE.md` (removed, +0/-3)
+```diff
+@@ -1,3 +0,0 @@
+-# Instructions for Claude Code
+-
+-@AGENTS.md
+```
+
+**File**: `vendor/go.opentelemetry.io/otel/CODEOWNERS` (modified, +1/-1)
+```diff
+@@ -12,6 +12,6 @@
+ #  https://help.github.com/en/articles/about-code-owners
+ #
+ 
+-* @MrAlias @XSAM @dashpole @pellared @dmathieu @flc1125
++* @MrAlias @XSAM @dashpole @pellared @dmathieu @flc1125 @ps-mir
+ 
+ CODEOWNERS @MrAlias @pellared @dashpole @XSAM @dmathieu
+```
+
+**File**: `vendor/go.opentelemetry.io/otel/CONTRIBUTING.md` (modified, +11/-9)
+```diff
+@@ -779,7 +779,7 @@ func newInstrumentation() (*instrumentation, error) {
+     if !x.Observability.Enabled() {
+         return nil, nil
+     }
+- 
++
+     meter := otel.GetMeterProvider().Meter(
+         "<component-package-name>",
+         metric.WithInstrumentationVersion(sdk.Version()),
+@@ -949,7 +949,7 @@ func BenchmarkExportSpans(b *testing.B) {
+         {"ObsDisabled", false},
+         {"ObsEnabled", true},
+     }
+- 
++
+     for _, scenario := range scenarios {
+         b.Run(scenario.name, func(b *testing.B) {
+             b.Setenv(
+@@ -980,7 +980,7 @@ func newInstrumentation() (*instrumentation, error) {
+     if !x.Observability.Enabled() {
+         return nil, nil
+     }
+- 
++
+     m := otel.GetMeterProvider().Meter(/* initialize meter */)
+     counter, err := otelconv.NewSDKComponentCounter(m)
+ 	// Use the partially initialized counter if available.
+@@ -996,7 +996,7 @@ func newInstrumentation() *instrumentation {
+     if !x.Observability.Enabled() {
+         return nil, nil
+     }
+- 
++
+     m := otel.GetMeterProvider().Meter(/* initialize meter */)
+     counter, err := otelconv.NewSDKComponentCounter(m)
+ 	if err != nil {
+@@ -1023,7 +1023,7 @@ func (e *Exporter) ExportSpans(ctx context.Context, spans []trace.ReadOnlySpan)
+     if e.inst.Enabled(ctx) {
+         e.inst.recordSpanExportStarted(ctx, len(spans))
+     }
+- 
++
+     err := e.doExport(ctx, spans)
+ 
+     if e.inst.Enabled(ctx) {
+@@ -1043,11 +1043,11 @@ func (e *Exporter) ExportSpans(ctx context.Context, spans []trace.ReadOnlySpan)
+ func (e *Exporter) ExportSpans(ctx context.Context, spans []trace.ReadOnlySpan) error {
+     // ❌ Do not break the context propagation.
+     e.inst.recordSpanExportStarted(context.Background(), len(spans))
+- 
++
+     err := e.doExport(ctx, spans)
+ 
+ 	/* ... */
+- 
++
+     return err
+ }
+ ```
+@@ -1118,7 +1118,7 @@ func TestObservability(t *testing.T) {
+ 
+ 	// Reset component ID counter to ensure deterministic component names.
+ 	componentIDCounter.Store(0)
+- 
++
+ 	/* ... test code ... */
+ }
+ ```
+@@ -1203,18 +1203,20 @@ For more information about the maintainer role, see the [community repository](h
+ ### Approvers
+ 
+ - [Flc](https://github.com/flc1125), Independent
++- [Puneet Singh](https://github.com/ps-mir), Independent
+ 
+ For more information about the approver role, see the [community repository](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md#approver).
+ 
+ ### Triagers
+ 
+-- [Alex Kats](https://github.com/akats7), Capital One
++- [Marc Schäfer](https://github.com/marcschaeferger), T&A SYSTEME GmbH
+ 
+ For more information about the triager role, see the [community repository](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md#triager).
+ 
+ ### Emeritus
+ 
+ - [Aaron Clawson](https://github.com/MadVikingGod)
++- [Alex Kats](https://github.com/akats7)
+ - [Anthony Mirabella](https://github.com/Aneurysm9)
+ - [Cheng-Zhen Yang](https://github.com/scorpionknifes)
+ - [Chester Cheung](https://github.com/hanyuancheung)
+```
+
+**File**: `vendor/go.opentelemetry.io/otel/Makefile` (modified, +24/-6)
+```diff
+@@ -69,8 +69,13 @@ $(GORELEASE): PACKAGE=golang.org/x/exp/cmd/gorelease
+ GOVULNCHECK = $(TOOLS)/govulncheck
+ $(TOOLS)/govulncheck: PACKAGE=golang.org/x/vuln/cmd/govulncheck
+ 
++AFFECTEDMODS = $(TOOLS)/affectedmods
++AFFECTEDMODS_FILES := $(sort $(shell find $(TOOLS_MOD_DIR)/affectedmods -type f))
++$(TOOLS)/affectedmods: PACKAGE=go.opentelemetry.io/otel/$(TOOLS_MOD_DIR)/affectedmods
++$(TOOLS)/affectedmods: $(AFFECTEDMODS_FILES)
++
+ .PHONY: tools
+-tools: $(CROSSLINK) $(GOLANGCI_LINT) $(MISSPELL) $(GOCOVMERGE) $(STRINGER) $(VERIFYREADMES) $(MULTIMOD) $(SEMCONVKIT) $(GOTMPL) $(GORELEASE)
++tools: $(CROSSLINK) $(GOLANGCI_LINT) $(MISSPELL) $(GOCOVMERGE) $(STRINGER) $(VERIFYREADMES) $(MULTIMOD) $(SEMCONVKIT) $(GOTMPL) $(GORELEASE) $(AFFECTEDMODS)
+ 
+ # Virtualized python tools via docker
+ 
+@@ -125,9 +130,11 @@ go-work: $(CROSSLINK)
+ 
+ # Build
+ 
+-.PHONY: build
++.PHONY: build cross-build
+ 
+ build: $(OTEL_GO_MOD_DIRS:%=build/%) $(OTEL_GO_MOD_DIRS:%=build-tests/%)
++# Cross-platform builds cannot execute the binaries produced by build-tests (go test), so use a compile-only target.
++cross-build: $(OTEL_GO_MOD_DIRS:%=build/%)
+ build/%: DIR=$*
+ build/%:
+ 	@echo "$(GO) build $(DIR)/..." \
+@@ -163,6 +170,9 @@ test/%:
+ 		| grep -v third_party \
+ 		| xargs $(GO) test -timeout $(TIMEOUT)s $(ARGS)
+ 
++.PHONY: test-tools
++test-tools: test/$(TOOLS_MOD_DIR)
++
+ COVERAGE_MODE    = atomic
+ COVERAGE_PROFILE = coverage.out
+ .PHONY: test-coverage
+@@ -187,15 +197,23 @@ benchmark/%:
+ 
+ # sdk/metric is split into two shards to work around CodSpeed limitations.
+ # See https://github.com/CodSpeedHQ/codspeed-go/issues/56
+-BENCHMARK_SHARDS := $(filter-out ./sdk/metric,$(OTEL_GO_MOD_DIRS)) ./sdk/metric/root ./sdk/metric/internal
+-benchmark/./sdk/metric/root:
++BENCHMARK_SHARDS := $(filter-out ./sdk/metric,$(OTEL_GO_MOD_DIRS)) ./sdk/metric/. ./sdk/metric/internal
++benchmark/./sdk/metric/.:
+ 	cd ./sdk/metric && $(GO) test -run='^$$' -bench=. $(ARGS) . ./exemplar/...
+-benchmark/./sdk/metric/internal:
+-	cd ./sdk/metric && $(GO) test -run='^$$' -bench=. $(ARGS) ./internal/...
+ 
+ print-sharded-benchmarks:
+ 	@echo $(BENCHMARK_SHARDS) | jq -cR 'split(" ")'
+ 
++# Print the JSON list of benchmark shards whose code changed since
++# BASE_REF (default: main). Filters print-sharded-benchmarks
++# down to shards whose underlying module contains a changed *.go file.
++# Non-Go changes (docs, workflows, Makefile, go.mod/go.sum, tooling) emit [].
++# Override the diff base via BASE_REF, or pass ARGS=-all to emit the full list.
++BASE_REF ?= main
++.PHONY: print-affected-benchmarks
++print-affected-benchmarks:
++	@$(MAKE) -s print-sharded-benchmarks | $(GO) -C $(TOOLS_MOD_DIR) run ./affectedmods $(if $(strip $(BASE_REF)),-base=$(BASE_REF),) $(ARGS)
++
+ .PHONY: golangci-lint golangci-lint-fix
+ golangci-lint-fix: ARGS=--fix
+ golangci-lint-fix: golangci-lint
+```
+
+---
+
+### Incident Patch 3: `2f2b1add` (2026-12-10)
+**Commit Message**: fix(etcd): use revision-checked deletes for Kine
+
+Monorepo-Commit: 4c8158c9068f4a9ec51d5c8ae7e36433d2b5ae4d
+
+**File**: `pkg/etcd/client.go` (modified, +31/-6)
+```diff
+@@ -319,13 +319,38 @@ func (c *client) Update(ctx context.Context, key string, revision int64, value [
+ }
+ 
+ func (c *client) Delete(ctx context.Context, key string) error {
+-	_, err := c.c.Txn(ctx).
+-		Then(
+-			clientv3.OpGet(key),
+-			clientv3.OpDelete(key),
+-		).
++	// Kine requires the current modification revision to delete an existing key.
++	// Its unconditional Get+Delete transaction can return Succeeded:false without
++	// an RPC error, so checking only the error would silently leave the key intact.
++	current, err := c.c.Get(ctx, key, clientv3.WithKeysOnly())
++	if err != nil {
++		return err
++	}
++	if len(current.Kvs) == 0 {
++		return nil
++	}
++
++	resp, err := c.c.Txn(ctx).
++		If(clientv3.Compare(clientv3.ModRevision(key), "=", current.Kvs[0].ModRevision)).
++		Then(clientv3.OpDelete(key)).
++		Else(clientv3.OpGet(key)).
+ 		Commit()
+-	return err
++	if err != nil {
++		return err
++	}
++	if resp.Succeeded {
++		return nil
++	}
++
++	// A concurrent delete is also a success, but only if the failure branch
++	// confirms that the key no longer exists.
++	if len(resp.Responses) == 1 {
++		current := resp.Responses[0].GetResponseRange()
++		if current != nil && len(current.Kvs) == 0 && current.Count == 0 {
++			return nil
++		}
++	}
++	return fmt.Errorf("%w: key %s changed before deletion", ErrConflict, key)
+ }
+ 
+ func (c *client) DeletePrefix(ctx context.Context, prefix string) error {
+```
+
+**File**: `pkg/etcd/client_delete_test.go` (added, +195/-0)
+```diff
+@@ -0,0 +1,195 @@
++package etcd
++
 +import (
 +	"context"
-+	"crypto/tls"
-+	"crypto/x509"
-+	"fmt"
++	"errors"
 +	"net"
-+	"net/http"
-+	"strings"
 +	"sync"
-+	"sync/atomic"
 +	"testing"
 +	"time"
 +
-+	"github.com/loft-sh/vcluster/pkg/config"
-+	"github.com/loft-sh/vcluster/pkg/constants"
-+	"github.com/loft-sh/vcluster/pkg/syncer/synccontext"
-+	authorizationv1 "k8s.io/api/authorization/v1"
-+	corev1 "k8s.io/api/core/v1"
-+	"k8s.io/apiserver/pkg/server/dynamiccertificates"
-+	certutil "k8s.io/client-go/util/cert"
-+	"sigs.k8s.io/controller-runtime/pkg/client"
-+	"sigs.k8s.io/controller-runtime/pkg/client/fake"
-+	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
++	"go.etcd.io/etcd/api/v3/etcdserverpb"
++	"go.etcd.io/etcd/api/v3/mvccpb"
++	clientv3 "go.etcd.io/etcd/client/v3"
++	"google.golang.org/grpc"
++	"google.golang.org/grpc/codes"
++	"google.golang.org/grpc/status"
++	"gotest.tools/v3/assert"
 +)
 +
-+type staticCertSyncer struct {
-+	dynamiccertificates.CertKeyContentProvider
-+}
-+
-+func (staticCertSyncer) AddListener(dynamiccertificates.Listener) {}
-+
-+func (staticCertSyncer) RunOnce(context.Context) error { return nil }
-+
-+func (staticCertSyncer) Run(ctx context.Context, _ int) { <-ctx.Done() }
-+
-+func TestServeOnListenerTLSAuthorizesInterceptedRequests(t *testing.T) {
-+	// keep delegated authentication off any cluster the test happens to run in
-+	t.Setenv("KUBERNETES_SERVICE_HOST", "")
-+
-+	certPEM, keyPEM, err := certutil.GenerateSelfSignedCertKey("127.0.0.1", nil, nil)
-+	if err != nil {
-+		t.Fatalf("generate serving cert: %v", err)
-+	}
-+	servingCert, err := dynamiccertificates.NewStaticCertKeyContent("test", certPEM, keyPEM)
-+	if err != nil {
-+		t.Fatalf("load serving cert: %v", err)
-+	}
-+	rootCAs := x509.NewCertPool()
-+	if !rootCAs.AppendCertsFromPEM(certPEM) {
-+		t.Fatal("add serving cert to the root pool")
-+	}
-+
-+	var reviews atomic.Int32
-+	var lastReview atomic.Pointer[authorizationv1.ResourceAttributes]
-+	virtualClient := fake.NewClientBuilder().
-+		WithIndex(&corev1.Node{}, constants.IndexByHostName, func(client.Object) []string { return nil }).
-+		WithInterceptorFuncs(interceptor.Funcs{
-+			Create: func(ctx context.Context, c client.WithWatch, obj client.Object, opts ...client.CreateOption) error {
-+				sar, ok := obj.(*authorizationv1.SubjectAccessReview)
-+				if !ok {
-+					return c.Create(ctx, obj, opts...)
-+				}
-+				reviews.Add(1)
-+				lastReview.Store(sar.Spec.ResourceAttributes.DeepCopy())
-+				sar.Status.Allowed = false
-+				return nil
-+			},
-+		}).Build()
-+
-+	// stands in for the filters NewServer installs, which handle these requests with privileged clients
-+	var mu sync.Mutex
-+	reached := map[string]int{}
-+	mux := http.NewServeMux()
-+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-+		mu.Lock()
-+		reached[r.Method+" "+r.URL.Path]++
-+		mu.Unlock()
-+		w.Header().Set("Content-Type", "application/json")
-+		_, _ = w.Write([]byte("{}"))
-+	})
-+	reachedCount := func(key string) int {
-+		mu.Lock()
-+		defer mu.Unlock()
-+		return reached[key]
-+	}
-+
-+	s := &Server{
-+		uncachedVirtualClient: virtualClient,
-+		cachedVirtualClient:   virtualClient,
-+		certSyncer:            staticCertSyncer{CertKeyContentProvider: servingCert},
-+		handler:               mux,
-+	}
-+
-+	listener, err := net.Listen("tcp", "127.0.0.1:0")
-+	if err != nil {
-+		t.Fatalf("find a free port: %v", err)
-+	}
-+	port := listener.Addr().(*net.TCPAddr).Port
-+	_ = listener.Close()
-+
-+	vConfig := &config.VirtualClusterConfig{}
-+	vConfig.ControlPlane.Proxy.BindAddress = "127.0.0.1"
-+	vConfig.ControlPlane.Proxy.Port = port
-+
-+	stop := make(chan struct{})
-+	serveErr := make(chan error, 1)
-+	go func() {
-+		serveErr <- s.ServeOnListenerTLS(&synccontext.ControllerContext{
-+			Config:              vConfig,
-+			StopChan:            stop,
-+			HostNamespaceClient: virtualClient,
-+		})
-+	}()
-+	t.Cleanup(func() {
-+		close(stop)
-+		select {
-+		case <-serveErr:
-+		case <-time.After(10 * time.Second):
-+			t.Error("server did not stop")
-+		}
-+	})
-+
-+	httpClient := &http.Client{
-+		Timeout:   5 * time.Second,
-+		Transport: &http.Transport{TLSClientConfig: &tls.Config{RootCAs: rootCAs, MinVersion: tls.VersionTLS12}},
-+	}
-+	baseURL := fmt.Sprintf("https://127.0.0.1:%d", port)
-+
-+	deadline := time.Now().Add(30 * time.Second)
-+	for {
-+		resp, err := httpClient.Get(baseURL + "/version")
-+		if err == nil {
-+			_ = resp.Body.Close()
-+			break
-+		}
-+		select {
-+		case err := <-serveErr:
-+			serveErr <- err
-+			t.Fatalf("server stopped before serving: %v", err)
-+		default:
-+		}
-+		if time.Now().After(deadline) {
-+			t.Fatalf("server did not start serving: %v", err)
-+		}
-+		time.Sleep(100 * time.Millisecond)
-+	}
++func TestDeleteKine(t *testing.T) {
++	t.Parallel()
 +
 +	tests := []struct {
-+		name       string
-+		method     string
-+		path       string
-+		wantStatus int
-+		wantPassed bool
-+		wantReview authorizationv1.ResourceAttributes
++		name         string
++		revision     int64
++		afterRead    func(*kineDeleteServer)
++		readErr      error
++		txnErr       error
++		wantRevision int64
++		wantConflict bool
++		wantCode     codes.Code
 +	}{
++		{name: "existing key is removed", revision: 42},
++		{name: "missing key is already deleted"},
 +		{
-+			name: "services create", method: http.MethodPost, path: "/api/v1/namespaces/default/services", wantStatus: http.StatusForbidden,
-+			wantReview: authorizationv1.ResourceAttributes{Namespace: "default", Verb: "create", Version: "v1", Resource: "services"},
++			name: "concurrent update returns conflict", revision: 42,
++			afterRead:    func(s *kineDeleteServer) { s.revision = 43 },
++			wantRevision: 43, wantConflict: true,
 +		},
 +		{
-+			name: "services update", method: http.MethodPut, path: "/api/v1/namespaces/default/services/target", wantStatus: http.StatusF
++			name: "concurrent removal is already deleted", revision: 42,
++			afterRead: func(s *kineDeleteServer) { s.revision = 0 },
++		},
++		{
++			name: "read error is returned", revision: 42,
++			readErr:      status.Error(codes.PermissionDenied, "read denied"),
++			wantRevision: 42, wantCode: codes.PermissionDenied,
++		},
++		{
++			name: "transaction error is returned", revision: 42,
++			txnErr:       status.Error(codes.PermissionDenied, "delete denied"),
++			wantRevision: 42, wantCode: codes.PermissionDenied,
++		},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			t.Parallel()
++			server := &kineDeleteServer{
++				revision: tt.revision, afterRead: tt.afterRead,
++				readErr: tt.readErr, txnErr: tt.txnErr,
++			}
++			c := newKineDeleteClient(t, server)
++			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
++			defer cancel()
++
++			err := c.Delete(ctx, "/registry/test")
++			switch {
++			case tt.wantConflict:
++				assert.Assert(t, errors.Is(err, ErrConflict), "expected conflict, got %v", err)
++			case tt.wantCode != codes.OK:
++				assert.Equal(t, status.Code(err), tt.wantCode)
++			default:
++				assert.NilError(t, err)
++			}
++			assert.Equal(t, server.currentRevision(), tt.wantRevision, "delete must change the backing store, not merely return nil")
++
++			if err == nil {
++				assert.NilError(t, c.Delete(ctx, "/registry/test"), "deleting again must be idempotent")
++				assert.Equal(t, server.currentRevision(), int64(0))
++			}
++		})
++	}
++}
++
++func newKineDeleteClient(t *testing.T, server *kineDeleteServer) *client {
++	t.Helper()
++	listener, err := net.Listen("tcp", "127.0.0.1:0")
++	assert.NilError(t, err)
++	grpcServer := grpc.NewServer()
++	etcdserverpb.RegisterKVServer(grpcServer, server)
++	go func() { _ = grpcServer.Serve(listener) }()
++	t.Cleanup(func() {
++		grpcServer.Stop()
++		_ = listener.Close()
++	})
++
++	etcdClient, err := clientv3.New(clientv3.Config{
++		Endpoints:   []string{listener.Addr().String()},
++		DialTimeout: 5 * time.Second,
++	})
++	assert.NilError(t, err)
++	t.Cleanup(func() { _ = etcdClient.Close() })
++	return &client{c: etcdClient}
++}
++
++// kineDeleteServer models the two transaction shapes Kine accepts. Since
++// v0.17.6.vcluster.0, its SQL delete requires the current modification revision:
++// an unconditional Get+Delete transaction supplies zero and returns
++// Succeeded:false without an RPC error for a live key. Exercise the real client
++// over gRPC so an injected delete callback cannot hide that response.
++type kineDeleteServer struct {
++	etcdserverpb.UnimplementedKVServer
++	mu        sync.Mutex
++	revision  int64
++	afterRead func(*kineDeleteServer)
++	readErr   error
++	txnErr    error
++}
++
++func (s *kineDeleteServer) currentRevision() int64 {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	return s.revision
++}
++
++func (s *kineDeleteServer) rangeResponse(key []byte) *etcdserverpb.RangeResponse {
++	response := &etcdserverpb.RangeResponse{Header: &etcdserverpb.ResponseHeader{Revision: 100}}
++	if s.revision != 0 {
++		response.Kvs = []*mvccpb.KeyValue{{Key: key, ModRevision: s.revision}}
++		response.Count = 1
++	}
++	return response
++}
++
++func (s *kineDeleteServer) Range(_ context.Context, request *etcdserverpb.RangeRequest) (*etcdserverpb.RangeResponse, error) {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	if s.readErr != nil {
++		return nil, s.readErr
++	}
++	response := s.rangeResponse(request.Key)
++	if s.afterRead != nil {
++		s.afterRead(s)
++		s.afterRead = nil
++	}
++	return response, nil
++}
++
++func (s *kineDeleteServer) Txn(_ context.Context, request *etcdserverpb.TxnRequest) (*etcdserverpb.TxnResponse, error) {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	if s.txnErr != nil {
++		return nil, s.txnErr
++	}
++
++	var key []byte
++	var revision int64
++	switch {
++	case len(request.Compare) == 0 && len(request.Failure) == 0 &&
++		len(request.Success) == 2 && request.Success[0].GetRequestRange() != nil &&
++		request.Success[1].GetRequestDeleteRange() != nil:
++		key = request.Success[1].GetRequestDeleteRange().Key
++	case len(request.Compare) == 1 &&
++		request.Compare[0].Target == etcdserverpb.Compa
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4306** (2026-12-04): fix(cli): return `[]` instead of `null` for `vcluster certs check --output json` (@Neerajpathak07)
-- **PR #4305** (2026-12-03): fix(cli): return `[]` instead of `null` for `vcluster list --output json` with no clusters (@Neerajpathak07)
-- **PR #4300** (2026-11-30): fix(syncer): keep snapshot and restore request labels off host objects (backport v0.35) (@FabianKramm)
-- **PR #4299** (2026-11-30): fix(syncer): keep snapshot and restore request labels off host objects (backport v0.36) (@FabianKramm)
-- **PR #4291** (2026-11-23): fix(telemetry): send a config summary and an error category from the control plane (backport v0.35 oss) (@loft-bot)
-- **PR #4290** (2026-11-23): fix(telemetry): send a config summary and an error category from the control plane (backport v0.36 oss) (@loft-bot)
+- **PR #4319** (2026-12-10): fix(syncer): stop tenant labels from forging helm releases or retargeting endpointslices on the host (backport v0.36 oss) (@loft-bot)
+- **PR #4318** (2026-12-10): fix(syncer): skip host objects that belong to another virtual object (backport v0.35 oss) (@loft-bot)
+- **PR #4317** (2026-12-10): fix(syncer): skip host objects that belong to another virtual object (backport v0.36 oss) (@loft-bot)
+- **PR #4316** (2026-12-10): fix(syncer): apply the node selector to pods that set nodeName (backport v0.35 oss) (@loft-bot)
+- **PR #4315** (2026-12-10): fix(syncer): apply the node selector to pods that set nodeName (backport v0.36 oss) (@loft-bot)
+- **PR #4314** (2026-12-10): fix(auth): increase auth intercept coverage (backport v0.35 oss) (@loft-bot)
 
 ---
 
@@ -2400,50 +2028,36 @@ Monorepo-Commit: 526ccb3bbb0b3577590c1b25e432600cf31563a6
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. syncer): stop tenant labels from forging helm releases or retargeting endpointsl
+## X. k8s): do not disable the cloud-node-lifecycle controller removed in 1.37
 
 **RULE**:
-When implementing operations in `e2e/test_core/sync/test_pods.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/k8s/k8s.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `007a745d`: syncer): stop tenant labels from forging helm releases or retargeting endpointslices on the host. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af4f1286`: k8s): do not disable the cloud-node-lifecycle controller removed in 1.37. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e/test_core/sync/test_pods.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/k8s/k8s.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			It("should not let a tenant Secret or ConfigMap labelled like a Helm release reach the host as a release record", func(ctx context.Context) {
-				// GHSA-3j6c-xf77-p979: Helm on the host reads Secrets (or ConfigMaps with HELM_DRIVER=configmap)
-				// labelled owner=helm,name=<release> in the vCluster namespace as revisions of that release, so the
-				// owner label must never reach the host copy.
-				suffix := random.String(6)
-				ns := "pod-helm-labels-test-" + suffix
-				createTestNamespace(ctx, ns)
-
-				// the release the tenant targets is the vCluster's own Helm release in its host namespace
-				release := vClusterName
-				helmLabels := map[string]string{translate.HelmOwnerLabel: "helm", "name": release}
-				labelledAtCreate := "helm-labelled-at-create-" + suffix
-				labelledLater := "helm-labelled-later-" + suffix
-				podName := "pod-helm-labels-" + suffix
-				hostNS := vClusterHostNamespace(vClusterName)
-				// the start of a gzipped, base64 encoded release, which is all a record needs for this test
-				const releasePayload = "H4sI"
-
-				By("Creating a helm.sh/release.v1 Secret and a ConfigMap with the Helm labels, and one of each without", func() {
-					for name, objLabel
+					// Do not disable cloud-node-lifecycle: Kubernetes 1.37 removed that controller, a no-op
+					// placeholder in 1.36, and the controller manager rejects unknown names, even with a
+					// "-" prefix.
+					controllers := "--controllers=*,-nodeipam,-persistentvolume-binder,-attachdetach,-persistentvolume-expander,-ttl"
+					controllers := "--controllers=*,-nodeipam,-nodelifecycle,-persistentvolume-binder,-attachdetach,-persistentvolume-expander,-ttl"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+					controllers := "--controllers=*,-nodeipam,-persistentvolume-binder,-attachdetach,-persistentvolume-expander,-cloud-node-lifecycle,-ttl"
+					controllers := "--controllers=*,-nodeipam,-nodelifecycle,-persistentvolume-binder,-attachdetach,-persistentvolume-expander,-cloud-node-lifecycle,-ttl"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `007a745d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af4f1286` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

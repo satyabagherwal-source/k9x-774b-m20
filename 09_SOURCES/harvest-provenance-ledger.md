@@ -18003,3 +18003,7 @@ Every entry in this ledger must capture:
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `1043eca7` | Multi-dimensional audit evidence | 2026-12-11T06:41:48.815Z |
 | `learn-huggingface-bingsu-adetailer` | `https://huggingface.co/Bingsu/adetailer` | `hf-bingsu-` | Multi-dimensional audit evidence | 2026-12-11T06:52:38.769Z |
 | `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `1656992c` | Multi-dimensional audit evidence | 2026-12-11T06:52:49.814Z |
+| `learn-huggingface-lilylilith-qi_2-1_anyangle` | `https://huggingface.co/lilylilith/QI_2.1_AnyAngle` | `hf-lilylil` | Multi-dimensional audit evidence | 2026-12-11T07:03:34.916Z |
+| `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `2f2b1add` | Multi-dimensional audit evidence | 2026-12-11T07:03:44.830Z |
+| `learn-github-openziti-zrok` | `https://github.com/openziti/zrok` | `02cfe8d9` | Multi-dimensional audit evidence | 2026-12-11T07:03:46.672Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `d913de36` | Multi-dimensional audit evidence | 2026-12-11T07:03:49.297Z |
