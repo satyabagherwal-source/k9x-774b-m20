@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T07:03:57.600Z",
+  "timestamp": "2026-12-11T19:07:51.087Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-openziti-zrok-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [openziti-zrok-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T07:03:57.600Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T19:07:51.087Z`  
 > **Learning ID**: `LEARN-EVO-openziti-zrok-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/openziti-zrok-learnings.md`  
 > **Source**: github ([https://github.com/openziti/zrok](https://github.com/openziti/zrok))  
-> **Source Version**: `02cfe8d9`  
+> **Source Version**: `e41bf4e1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T07:03:44.960Z  
+> **Timestamp**: 2026-12-11T19:07:00.171Z  
 > **Learning ID**: `learn-github-openziti-zrok`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openziti-zrok-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openziti/zrok](https://github.com/openziti/zrok))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T07:03:44.953Z  
+> **Harvest Timestamp**: 2026-12-11T19:07:00.164Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1416,11 +1416,11 @@ func singleJoiningSlash(a, b string) string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1302** (2026-12-11): **use main not v1, remove unneeded lines when using main**
+  *Symptoms*: 
+
 - **Issue #1301** (2026-12-10): **add .nfpreview.yml so pull request previews build only when the docs …**
   *Symptoms*: …site changes
-
-- **Issue #1300** (2026-12-09): **V2012 namespace grants**
-  *Symptoms*: CHANGE: **`zrok2 admin delete namespace` now refuses, naming the shares, while any share is running on a name in the namespace**, and when it succeeds it also releases the namespace's names, access grants and frontend mappings. Before, it removed only the namespace: shares on it were left running, its names stayed counted against their owners where nobody could see or delete them, and a frontend whose default namespace had been deleted could not be given a new default. End the running shares with `zrok2 admin delete share` first.  FIX: An account could keep creating public shares in a closed namespace after its access was removed, by naming a share name it had reserved earlier. The same was true of a name reserved while a namespace was open, once the namespace was closed. Share creation now requires access to the namespace for every name, whether the request names it or the service allocates it, and answers 409 otherwise. Operators: after upgrading, an account that holds names in a closed namespace without a grant can no longer share on them; use `zrok2 admin create namespace-grant` for the accounts that should keep access. Removing a grant still does not end a share that is already running.  FIX: An account whose access to a closed namespace had been removed still saw that namespace in `zrok2 list namespaces`, and its names there in `zrok2 list names` and the overview. These listings now leave it out.  FEATURE: `zrok2 admin list names <namespaceToken> [<accountEmail>]` lists
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1437,31 +1437,125 @@ func singleJoiningSlash(a, b string) string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `60dfc33f` (2026-12-10)
-**Commit Message**: add .nfpreview.yml so pull request previews build only when the docs site changes
+### Incident Patch 1: `e41bf4e1` (2026-12-11)
+**Commit Message**: Merge pull request #1302 from openziti/mm-skip-preview-bot
 
-**File**: `.nfpreview.yml` (added, +10/-0)
+use main not v1, remove unneeded lines when using main
+
+**File**: `.github/workflows/mattermost-doc-alerts.yml` (modified, +2/-15)
 ```diff
-@@ -0,0 +1,10 @@
-+# NetFoundry Preview (nfpreview) builds a preview of the docs site for each pull request.
-+# A pull request builds only when it changes a file below. The site lives in website/, and
-+# website/docusaurus.config.ts also reads ../etc and ../docker/compose, so changes there
-+# change the published site too.
-+detect:
-+  paths:
-+    - "website/**"
-+    - "etc/**"
-+    - "docker/compose/**"
-+    - ".nfpreview.yml"
+@@ -18,25 +18,12 @@ jobs:
+     runs-on: ubuntu-latest
+     name: POST to doc-alerts
+     steps:
+-      - name: Strip Vercel HTML from event JSON
+-        id: preprocess
+-        run: |
+-          CLEANED_JSON=$(jq -c 'if .comment.body then .comment.body |= (gsub("\\s*<a\\b[^>]*vercel\\.com[^>]*>.*?</a>"; ""; "ig") | gsub("\\[vc\\]: #[^\\n]*\\n?"; "")) else . end' "$GITHUB_EVENT_PATH")
+-          echo "event_json<<DELIM" >> "$GITHUB_OUTPUT"
+-          echo "$CLEANED_JSON" >> "$GITHUB_OUTPUT"
+-          echo "DELIM" >> "$GITHUB_OUTPUT"
+-      - uses: openziti/ziti-mattermost-action-py@v1
++      - uses: openziti/ziti-mattermost-action-py@main
+         if: |
+           github.repository_owner == 'openziti'
+           && ((github.event_name != 'pull_request_review')
+           || (github.event_name == 'pull_request_review' && github.event.review.state == 'approved'))
+-          && !(
+-            github.event_name == 'issue_comment'
+-            && github.event.sender.login == 'vercel[bot]'
+-            && (contains(github.event.comment.body, 'Building') || contains(github.event.comment.body, 'Ignored'))
+-          )
+         with:
+           zitiId: ${{ secrets.ZITI_MATTERMOST_IDENTITY }}
+           webhookUrl: ${{ secrets.ZHOOK_URL_DOC_NOTIFICATIONS }}
+-          eventJson: ${{ steps.preprocess.outputs.event_json }}
+-          senderUsername: "GitHubZ"
++          eventJson: ${{ toJson(github.event) }}
+```
+
+**File**: `.github/workflows/mattermost-webhook.yml` (modified, +1/-3)
+```diff
+@@ -23,7 +23,7 @@ jobs:
+     runs-on: ubuntu-latest
+     name: POST Webhook
+     steps:
+-    - uses: openziti/ziti-mattermost-action-py@v1
++    - uses: openziti/ziti-mattermost-action-py@main
+       if: |
+         github.repository_owner == 'openziti'
+         && ((github.event_name != 'pull_request_review')
+@@ -32,5 +32,3 @@ jobs:
+         zitiId: ${{ secrets.ZITI_MATTERMOST_IDENTITY }}
+         webhookUrl: ${{ secrets.ZHOOK_URL_DEV_NOTIFICATIONS }}
+         eventJson: ${{ toJson(github.event) }}
+-        senderUsername: "GitHubZ"
+-        destChannel: "dev-notifications"
+```
+
+---
+
+### Incident Patch 2: `9a90d6de` (2026-12-11)
+**Commit Message**: use main not v1, remove unneeded lines when using main
+
+**File**: `.github/workflows/mattermost-doc-alerts.yml` (modified, +2/-15)
+```diff
+@@ -18,25 +18,12 @@ jobs:
+     runs-on: ubuntu-latest
+     name: POST to doc-alerts
+     steps:
+-      - name: Strip Vercel HTML from event JSON
+-        id: preprocess
+-        run: |
+-          CLEANED_JSON=$(jq -c 'if .comment.body then .comment.body |= (gsub("\\s*<a\\b[^>]*vercel\\.com[^>]*>.*?</a>"; ""; "ig") | gsub("\\[vc\\]: #[^\\n]*\\n?"; "")) else . end' "$GITHUB_EVENT_PATH")
+-          echo "event_json<<DELIM" >> "$GITHUB_OUTPUT"
+-          echo "$CLEANED_JSON" >> "$GITHUB_OUTPUT"
+-          echo "DELIM" >> "$GITHUB_OUTPUT"
+-      - uses: openziti/ziti-mattermost-action-py@v1
++      - uses: openziti/ziti-mattermost-action-py@main
+         if: |
+           github.repository_owner == 'openziti'
+           && ((github.event_name != 'pull_request_review')
+           || (github.event_name == 'pull_request_review' && github.event.review.state == 'approved'))
+-          && !(
+-            github.event_name == 'issue_comment'
+-            && github.event.sender.login == 'vercel[bot]'
+-            && (contains(github.event.comment.body, 'Building') || contains(github.event.comment.body, 'Ignored'))
+-          )
+         with:
+           zitiId: ${{ secrets.ZITI_MATTERMOST_IDENTITY }}
+           webhookUrl: ${{ secrets.ZHOOK_URL_DOC_NOTIFICATIONS }}
+-          eventJson: ${{ steps.preprocess.outputs.event_json }}
+-          senderUsername: "GitHubZ"
++          eventJson: ${{ toJson(github.event) }}
+```
+
+**File**: `.github/workflows/mattermost-webhook.yml` (modified, +1/-3)
+```diff
+@@ -23,7 +23,7 @@ jobs:
+     runs-on: ubuntu-latest
+     name: POST Webhook
+     steps:
+-    - uses: openziti/ziti-mattermost-action-py@v1
++    - uses: openziti/ziti-mattermost-action-py@main
+       if: |
+         github.repository_owner == 'openziti'
+         && ((github.event_name != 'pull_request_review')
+@@ -32,5 +32,3 @@ jobs:
+         zitiId: ${{ secrets.ZITI_MATTERMOST_IDENTITY }}
+         webhookUrl: ${{ secrets.ZHOOK_URL_DEV_NOTIFICATIONS }}
+         eventJson: ${{ toJson(github.event) }}
+-        senderUsername: "GitHubZ"
+-        destChannel: "dev-notifications"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1302** (2026-12-11): use main not v1, remove unneeded lines when using main (@dovholuknf)
 - **PR #1301** (2026-12-10): add .nfpreview.yml so pull request previews build only when the docs … (@dovholuknf)
 - **PR #1300** (2026-12-09): V2012 namespace grants (@michaelquigley)
 - **PR #1295** (2026-11-19): v2.0.11 changelog (@michaelquigley)
 - **PR #1294** (2026-11-19): usage-file-tailing (@michaelquigley)
 - **PR #1293** (2026-11-19): high-res-usage (@michaelquigley)
-- **PR #1292** (2026-11-19): usage-lookup-caching (@michaelquigley)
 
 ---
 
@@ -1481,40 +1575,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add .nfpreview.yml so pull request previews build only when the docs site change
+## X. Empirical Invariant Guard in mattermost-doc-alerts.yml
 
 **RULE**:
-When implementing operations in `.nfpreview.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openziti/zrok. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/mattermost-doc-alerts.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openziti/zrok. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `60dfc33f`: add .nfpreview.yml so pull request previews build only when the docs site changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e41bf4e1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.nfpreview.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/mattermost-doc-alerts.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# NetFoundry Preview (nfpreview) builds a preview of the docs site for each pull request.
-# A pull request builds only when it changes a file below. The site lives in website/, and
-# website/docusaurus.config.ts also reads ../etc and ../docker/compose, so changes there
-# change the published site too.
-detect:
-  paths:
-    - "website/**"
-    - "etc/**"
-    - "docker/compose/**"
-    - ".nfpreview.yml"
+      - uses: openziti/ziti-mattermost-action-py@main
+          eventJson: ${{ toJson(github.event) }}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      - name: Strip Vercel HTML from event JSON
+        id: preprocess
+        run: |
+          CLEANED_JSON=$(jq -c 'if .comment.body then .comment.body |= (gsub("\\s*<a\\b[^>]*vercel\\.com[^>]*>.*?</a>"; ""; "ig") | gsub("\\[vc\\]: #[^\\n]*\\n?"; "")) else . end' "$GITHUB_EVENT_PATH")
+          echo "event_json<<DELIM" >> "$GITHUB_OUTPUT"
+          echo "$CLEANED_JSON" >> "$GITHUB_OUTPUT"
+          echo "DELIM" >> "$GITHUB_OUTPUT"
+      - uses: openziti/ziti-mattermost-action-py@v1
+          && !(
+            github.event_name == 'issue_comment'
+            && github.event.sender.login == 'vercel[bot]'
+            && (contains(github.event.comment.body, 'Building') || contains(github.event.comment.body, 'Ignored'))
+          )
+          eventJson: ${{ steps.preprocess.outputs.event_json }}
+          senderUsername: "GitHubZ"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `60dfc33f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e41bf4e1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

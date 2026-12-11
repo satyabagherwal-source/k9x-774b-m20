@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-11T18:02:14.481Z",
+  "updated_at": "2026-12-11T19:07:46.581Z",
   "statistics": {
-    "total_nodes": 896,
-    "total_edges": 328,
+    "total_nodes": 897,
+    "total_edges": 330,
     "domain_distribution": {
       "D": 475,
       "M": 1,
-      "H": 210,
+      "H": 211,
       "J": 27,
       "K": 75,
       "L": 20,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 318,
+      "CONSTRAINED_BY_ARCHITECTURE": 320,
       "VERIFIED_BY_TEST": 6,
       "STYLED_BY_DESIGN": 4
     }
@@ -19986,6 +19986,30 @@
       ],
       "created_at": "2026-12-11T18:02:14.481Z",
       "updated_at": "2026-12-11T18:02:14.481Z"
+    },
+    "DOM-H-CB31AA31": {
+      "id": "DOM-H-CB31AA31",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): invertase/react-native-firebase",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md`  \n> **Source**: github ([https://githu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md`  \n> **Source**: github ([https://githu",
+      "confidence": 0.71,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://invertase-react-native-firebase/invertase-react-native-firebase-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T19:07:07.358Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (invertase-react-native-firebase)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "M",
+        "D"
+      ],
+      "created_at": "2026-12-11T19:07:46.580Z",
+      "updated_at": "2026-12-11T19:07:46.580Z"
     }
   },
   "edges": [
@@ -23268,6 +23292,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-L-5EA58618 [L] with Domain G",
       "created_at": "2026-12-11T18:01:29.216Z"
+    },
+    {
+      "id": "EDGE-1DE0DDD2B1EB",
+      "sourceId": "DOM-H-CB31AA31",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-CB31AA31 [H] with Domain M",
+      "created_at": "2026-12-11T19:07:46.581Z"
+    },
+    {
+      "id": "EDGE-9E50E9BB2EA7",
+      "sourceId": "DOM-H-CB31AA31",
+      "targetId": "NODE-D-domain-bridge-d",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-CB31AA31 [H] with Domain D",
+      "created_at": "2026-12-11T19:07:46.581Z"
     }
   ]
 }

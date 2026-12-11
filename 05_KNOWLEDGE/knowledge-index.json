@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T18:51:58.695Z",
+  "last_updated": "2026-12-11T19:07:52.088Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34149,
+  "total_items": 34151,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114075,9 +114075,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
       "source_version": "hf-deepseek-ai-deepseek-v4.1-flash",
-      "content_hash": "12a54461e88e9c48fa017cb7c9506cd020c132d53b38e54b7393dc3f56063594",
+      "content_hash": "85f581552f58b2a188fa40cfc9da9c677db782dd3968f4c4498ed236dfc84a5e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T03:44:35.456Z"
+      "persisted_at": "2026-12-11T19:06:46.675Z"
     },
     "candidate_directive-ios-js-timers-when-the-system-clock-changes": {
       "item_id": "candidate_directive-ios-js-timers-when-the-system-clock-changes",
@@ -114147,9 +114147,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b00c08b1c6216dce76f6e8edf0e1cfd9684497b66672a846cf8f16847d38483",
+      "content_hash": "cf6432f13c73e64bb365375b84a8c033dc76941f7a2a8505b675d12c2bd933e2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T03:44:57.270Z"
+      "persisted_at": "2026-12-11T19:07:07.009Z"
     },
     "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core",
@@ -223659,8 +223659,8 @@
       "slug": "invertase-react-native-firebase",
       "platform": "github",
       "source_url": "https://github.com/invertase/react-native-firebase",
-      "source_version": "db84c9a7",
-      "content_hash": "8c8067aa01e202f622c9faeb7b1f416b714d403b0f7ae0ccba781345e773dd58",
+      "source_version": "db5fbf8f",
+      "content_hash": "24667893c0604ff1d1fec3180d325699b2dd7ae3e3f4e70818c7cb3551917395",
       "dossier_path": "07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
       "promoted_rules": [
@@ -223715,7 +223715,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T16:55:15.467Z",
+      "verified_at": "2026-12-11T19:06:54.637Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223757,10 +223757,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-technical-construction-intelligence-invertase-re.md",
       "title": "Technical Construction Intelligence: invertase/react-native-firebase Core Invariants",
       "repository": "invertase/react-native-firebase",
-      "source_version": "db84c9a7",
-      "content_hash": "6acdaba00859c22f73dc8dac971a9f65c722c4ca9ce8dcea8d7b57d72d7cf53a",
+      "source_version": "db5fbf8f",
+      "content_hash": "ec90f4b57b68655d97fd409a256c6f17972cd646e78a1eca4d98ef1c28bccb23",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T16:55:16.572Z"
+      "persisted_at": "2026-12-11T19:06:55.516Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-invertase-react-native-firebas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-invertase-react-native-firebas",
@@ -224354,9 +224354,9 @@
       "title": "Technical Construction Intelligence: invertase-react-native-firebase-learnings Core Invariants",
       "repository": "invertase-react-native-firebase-learnings",
       "source_version": "HEAD",
-      "content_hash": "1aa33ee2aa8f9e5449349ef0dfa14608d5449d5e9c1ed94afdc21ef026026138",
+      "content_hash": "26bfeaa23f42afe6de6e50aa687bb5918241497ae240094e0647f7e61e8ed620",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T16:55:33.591Z"
+      "persisted_at": "2026-12-11T19:07:50.336Z"
     },
     "learn-huggingface-black-forest-labs-flux-1-schnell": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-schnell",
@@ -274721,8 +274721,8 @@
       "slug": "openziti-zrok",
       "platform": "github",
       "source_url": "https://github.com/openziti/zrok",
-      "source_version": "02cfe8d9",
-      "content_hash": "e2e72b2517940e3403b98572c5e63d0c17dc254fc9d610a6c5714310013b1dce",
+      "source_version": "e41bf4e1",
+      "content_hash": "a3cd4191c637976c66a9bcd53ec9a9ba3ff656164fe8066595e9b5322e4daa87",
       "dossier_path": "07_PROJECT_LEARNING/openziti-zrok-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/openziti-zrok-learnings.md",
       "promoted_rules": [
@@ -274740,6 +274740,11 @@
           "number": 13419,
           "title": "add .nfpreview.yml so pull request previews build only when the docs site change",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13542,
+          "title": "Empirical Invariant Guard in mattermost-doc-alerts.yml",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274747,7 +274752,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T07:03:46.306Z",
+      "verified_at": "2026-12-11T19:07:01.830Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274789,10 +274794,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openziti-zrok-architecture-intelligence-openziti-zrok-core-invariants.md",
       "title": "Architecture Intelligence: openziti/zrok Core Invariants",
       "repository": "openziti/zrok",
-      "source_version": "02cfe8d9",
-      "content_hash": "94c57f364c593d8a2cb0ba04376fd94684ec6adba592fcf9ca5afc47b8753ea9",
+      "source_version": "e41bf4e1",
+      "content_hash": "69834613037d5bd2f20e4ae4968a790defa9fe923a4ea0a41bbba0702f1dac6f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T07:03:47.311Z"
+      "persisted_at": "2026-12-11T19:07:03.043Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-openziti-zrok": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-openziti-zrok",
@@ -274801,10 +274806,10 @@
       "relative_path": "08_VERIFICATION/openziti-zrok-verification-protocol-empirical-defect-shield-for-openziti-zrok.md",
       "title": "Verification Protocol: Empirical Defect Shield for openziti/zrok",
       "repository": "openziti/zrok",
-      "source_version": "02cfe8d9",
-      "content_hash": "eb2b6879fe4b5c42ddad2198c0bdfd0272f8fe5cadacb0dcf4c159eba9719dc0",
+      "source_version": "e41bf4e1",
+      "content_hash": "7c78ad632d9ed9e8a170502cced997212d8f78553bcb99393f00db0c38e62ab2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T07:03:47.592Z"
+      "persisted_at": "2026-12-11T19:07:03.383Z"
     },
     "rule-8778": {
       "learning_id": "rule-8778",
@@ -274876,9 +274881,9 @@
       "title": "Architecture Intelligence: openziti-zrok-learnings Core Invariants",
       "repository": "openziti-zrok-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ee880577219adfd27633dcfb37db5929c34f02dc0fbfa007001989d5c02c471",
+      "content_hash": "cbedaa5a71bbff31d8b71a56a9d7c5a436bab15aee96cb0e785c2d1bf70f08a8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T07:03:58.061Z"
+      "persisted_at": "2026-12-11T19:07:51.712Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-openziti-zrok-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-openziti-zrok-learnings",
@@ -274888,9 +274893,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for openziti-zrok-learnings",
       "repository": "openziti-zrok-learnings",
       "source_version": "HEAD",
-      "content_hash": "f687e947ae0e9c2d104ac71b23523a8991205ad06e9e5666c7766ad867c1cee7",
+      "content_hash": "05112b37ba86057697911ec984ae38ae418d7ab022d285d339f8c0e8c805d098",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T07:03:58.335Z"
+      "persisted_at": "2026-12-11T19:07:52.088Z"
     },
     "learn-github-inikulin-parse5": {
       "learning_id": "learn-github-inikulin-parse5",
@@ -300638,7 +300643,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
       "source_version": "hf-deepseek-ai-deepseek-v4.1-flash",
-      "content_hash": "f3de182224d9b8a30aaf4989f0c1e8d5b50ddf4e00ab8606eece0caa7d92a70f",
+      "content_hash": "644b55b768c1e911b1835e7e69f1b3d49a4616bbaf91825bd8632ccdbabf3f4d",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md",
       "promoted_rules": [],
@@ -300647,7 +300652,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T03:44:34.777Z",
+      "verified_at": "2026-12-11T19:06:45.807Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -476460,6 +476465,32 @@
       "content_hash": "2fa74132cd23d8ef05dd6b9789640b2759dcc3f2160c8c78c5ff585e033dd828",
       "domain_letter": "I",
       "persisted_at": "2026-12-11T18:51:55.323Z"
+    },
+    "rule-13542": {
+      "learning_id": "rule-13542",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13542,
+      "title": "Empirical Invariant Guard in mattermost-doc-alerts.yml",
+      "source_url": "https://github.com/openziti/zrok",
+      "source_version": "e41bf4e1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T19:07:01.830Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-mattermost-doc-alerts-yml": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-mattermost-doc-alerts-yml",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YYS2-empirical-invariant-guard-in-mattermost-doc-alerts-yml.md",
+      "title": "Empirical Invariant Guard in mattermost-doc-alerts.yml",
+      "repository": "openziti-zrok-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7c6e40899dd75ec56c0febb9c1dd47f806252149eea0dbf6ed7b825aeac8a5f9",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-11T19:07:51.315Z"
     }
   },
   "ai-builder-brain": {

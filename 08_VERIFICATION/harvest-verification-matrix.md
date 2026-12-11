@@ -18155,3 +18155,7 @@
 | `CYCLE-20261211-ZPG3` | `2026-12-11T18:40:26.259Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13540` | Yes (`a236bea0...`) |
 | `CYCLE-20261211-E7PX` | `2026-12-11T18:51:43.125Z` | `inclusionAI/Ming-Image-0.1-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md` | Yes (`53aa7172...`) |
 | `CYCLE-20261211-EA9P` | `2026-12-11T18:51:46.429Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13541` | Yes (`1cff666b...`) |
+| `CYCLE-20261211-XKJY` | `2026-12-11T19:06:46.222Z` | `deepseek-ai/DeepSeek-V4.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md` | Yes (`644b55b7...`) |
+| `CYCLE-20261211-XRDC` | `2026-12-11T19:06:55.056Z` | `invertase/react-native-firebase` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md` | Yes (`24667893...`) |
+| `CYCLE-20261211-XWX7` | `2026-12-11T19:07:02.251Z` | `openziti/zrok` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13542` | Yes (`a3cd4191...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T19:07:46.587Z` | `invertase-react-native-firebase` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CB31AA31` [Domain H] | Yes (`f02128b1...`) |

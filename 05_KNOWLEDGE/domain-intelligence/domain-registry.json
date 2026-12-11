@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T18:51:58.190Z",
-  "total_records": 3852,
+  "last_updated": "2026-12-11T19:07:51.712Z",
+  "total_records": 3853,
   "domains": {
     "A": {
       "total": 38,
@@ -2235,7 +2235,7 @@
       ]
     },
     "H": {
-      "total": 987,
+      "total": 988,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3223,7 +3223,8 @@
         "DOM-H-9CA466AE",
         "DOM-H-C20F8942",
         "DOM-H-7D09F366",
-        "DOM-H-5D67563A"
+        "DOM-H-5D67563A",
+        "DOM-H-CB31AA31"
       ]
     },
     "I": {
@@ -10792,8 +10793,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-research-knowledge-intelligence-deepseek-ai-d.md",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "content_hash": "12a54461e88e9c48fa017cb7c9506cd020c132d53b38e54b7393dc3f56063594",
-      "created_at": "2026-12-10T03:44:35.456Z"
+      "content_hash": "85f581552f58b2a188fa40cfc9da9c677db782dd3968f4c4498ed236dfc84a5e",
+      "created_at": "2026-12-11T19:06:46.675Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-react-native-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-react-native-core-invariants",
@@ -10861,8 +10862,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-learnings",
-      "content_hash": "4b00c08b1c6216dce76f6e8edf0e1cfd9684497b66672a846cf8f16847d38483",
-      "created_at": "2026-12-10T03:44:57.270Z"
+      "content_hash": "cf6432f13c73e64bb365375b84a8c033dc76941f7a2a8505b675d12c2bd933e2",
+      "created_at": "2026-12-11T19:07:07.009Z"
     },
     "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core",
@@ -13641,8 +13642,8 @@
       "title": "Technical Construction Intelligence: invertase/react-native-firebase Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-technical-construction-intelligence-invertase-re.md",
       "repository": "invertase/react-native-firebase",
-      "content_hash": "6acdaba00859c22f73dc8dac971a9f65c722c4ca9ce8dcea8d7b57d72d7cf53a",
-      "created_at": "2026-12-09T16:55:16.572Z"
+      "content_hash": "ec90f4b57b68655d97fd409a256c6f17972cd646e78a1eca4d98ef1c28bccb23",
+      "created_at": "2026-12-11T19:06:55.516Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -13744,8 +13745,8 @@
       "title": "Technical Construction Intelligence: invertase-react-native-firebase-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-learnings-technical-construction-intelligence-in.md",
       "repository": "invertase-react-native-firebase-learnings",
-      "content_hash": "1aa33ee2aa8f9e5449349ef0dfa14608d5449d5e9c1ed94afdc21ef026026138",
-      "created_at": "2026-12-09T16:55:33.591Z"
+      "content_hash": "26bfeaa23f42afe6de6e50aa687bb5918241497ae240094e0647f7e61e8ed620",
+      "created_at": "2026-12-11T19:07:50.336Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-schnell-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-schnell-core-invariants",
@@ -26218,8 +26219,8 @@
       "title": "Architecture Intelligence: openziti/zrok Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openziti-zrok-architecture-intelligence-openziti-zrok-core-invariants.md",
       "repository": "openziti/zrok",
-      "content_hash": "94c57f364c593d8a2cb0ba04376fd94684ec6adba592fcf9ca5afc47b8753ea9",
-      "created_at": "2026-12-11T07:03:47.311Z"
+      "content_hash": "69834613037d5bd2f20e4ae4968a790defa9fe923a4ea0a41bbba0702f1dac6f",
+      "created_at": "2026-12-11T19:07:03.043Z"
     },
     "domain_intelligence-technical-construction-intelligence-alibaba-zvec-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-alibaba-zvec-core-invariants",
@@ -26245,8 +26246,8 @@
       "title": "Architecture Intelligence: openziti-zrok-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openziti-zrok-learnings-architecture-intelligence-openziti-zrok-learnings-core-i.md",
       "repository": "openziti-zrok-learnings",
-      "content_hash": "3ee880577219adfd27633dcfb37db5929c34f02dc0fbfa007001989d5c02c471",
-      "created_at": "2026-12-11T07:03:58.061Z"
+      "content_hash": "cbedaa5a71bbff31d8b71a56a9d7c5a436bab15aee96cb0e785c2d1bf70f08a8",
+      "created_at": "2026-12-11T19:07:51.712Z"
     },
     "domain_intelligence-technical-construction-intelligence-inikulin-parse5-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-inikulin-parse5-core-invariants",
@@ -67783,6 +67784,54 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-11T18:02:14.425Z"
+    },
+    "DOM-H-CB31AA31": {
+      "record_id": "DOM-H-CB31AA31",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        },
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): invertase/react-native-firebase",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md`  \n> **Source**: github ([https://github.com/invertase/react-native-firebase](https://github.com/invertase/react-native-firebase))  \n> **Source Version**: `db5fbf8f`  \n> **License**: NOASSERTION  \n>",
+      "content_hash": "f02128b1d083dbf9a7f0387f69b60db10297af95fef844e5a0a1d082349efae7",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md`  \n> **Source**: github ([https://githu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md`  \n> **Source**: github ([https://githu",
+      "provenance": {
+        "source_uri": "project://invertase-react-native-firebase/invertase-react-native-firebase-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T19:07:07.358Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (invertase-react-native-firebase)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of invertase-react-native-firebase"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M",
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.71,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T19:07:46.510Z"
     }
   }
 }

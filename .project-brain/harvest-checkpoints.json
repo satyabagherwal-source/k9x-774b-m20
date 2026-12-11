@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T18:51:46.444Z",
+  "last_updated": "2026-12-11T19:07:02.269Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -635,14 +635,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
-      "content_hash": "f3de182224d9b8a30aaf4989f0c1e8d5b50ddf4e00ab8606eece0caa7d92a70f",
-      "verified_at": "2026-12-10T03:44:35.134Z",
+      "content_hash": "644b55b768c1e911b1835e7e69f1b3d49a4616bbaf91825bd8632ccdbabf3f4d",
+      "verified_at": "2026-12-11T19:06:46.239Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T03:44:35.134Z"
+      "last_updated": "2026-12-11T19:06:46.239Z"
     },
     "akatz-ai/MiniMax-H3-Character-Swap-LoRA": {
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
@@ -3456,14 +3456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-openziti-zrok",
-      "content_hash": "e2e72b2517940e3403b98572c5e63d0c17dc254fc9d610a6c5714310013b1dce",
-      "verified_at": "2026-12-11T07:03:46.681Z",
+      "content_hash": "a3cd4191c637976c66a9bcd53ec9a9ba3ff656164fe8066595e9b5322e4daa87",
+      "verified_at": "2026-12-11T19:07:02.268Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T07:03:46.681Z"
+      "last_updated": "2026-12-11T19:07:02.268Z"
     },
     "crate/crate": {
       "repository": "crate/crate",
@@ -5466,14 +5466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-invertase-react-native-firebase",
-      "content_hash": "8c8067aa01e202f622c9faeb7b1f416b714d403b0f7ae0ccba781345e773dd58",
-      "verified_at": "2026-12-09T16:55:15.833Z",
+      "content_hash": "24667893c0604ff1d1fec3180d325699b2dd7ae3e3f4e70818c7cb3551917395",
+      "verified_at": "2026-12-11T19:06:55.074Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T16:55:15.833Z"
+      "last_updated": "2026-12-11T19:06:55.074Z"
     },
     "PeerDB-io/peerdb": {
       "repository": "PeerDB-io/peerdb",

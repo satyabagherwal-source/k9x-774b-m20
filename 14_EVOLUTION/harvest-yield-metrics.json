@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T18:51:46.441Z",
-  "total_cycles_completed": 17137,
-  "total_learnings_persisted": 17137,
-  "total_rules_promoted": 14660,
+  "last_updated": "2026-12-11T19:07:02.265Z",
+  "total_cycles_completed": 17140,
+  "total_learnings_persisted": 17140,
+  "total_rules_promoted": 14661,
   "history": [
-    {
-      "timestamp": "2026-12-11T04:42:57.639Z",
-      "repository": "metalbear-co/mirrord",
-      "learningId": "learn-github-metalbear-co-mirrord",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T04:54:01.031Z",
-      "repository": "Qwen/Qwen3-VL-8B-Instruct",
-      "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T04:54:12.015Z",
-      "repository": "gardener/gardener",
-      "learningId": "learn-github-gardener-gardener",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T04:54:14.073Z",
       "repository": "zama-ai/tfhe-rs",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-11T18:51:46.441Z",
       "repository": "1jehuang/jcode",
       "learningId": "learn-github-1jehuang-jcode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T19:06:46.235Z",
+      "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T19:06:55.070Z",
+      "repository": "invertase/react-native-firebase",
+      "learningId": "learn-github-invertase-react-native-firebase",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T19:07:02.265Z",
+      "repository": "openziti/zrok",
+      "learningId": "learn-github-openziti-zrok",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
