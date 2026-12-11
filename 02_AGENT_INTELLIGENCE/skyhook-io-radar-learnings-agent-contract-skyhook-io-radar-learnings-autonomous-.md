@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T11:58:22.346Z",
+  "timestamp": "2026-12-11T21:15:28.833Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T11:58:22.346Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T21:15:28.833Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `f5461fe8`  
+> **Source Version**: `af414a24`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T11:58:14.066Z  
+> **Timestamp**: 2026-12-11T21:15:14.699Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T11:58:14.058Z  
+> **Harvest Timestamp**: 2026-12-11T21:15:14.691Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4413 stars
+- **Stars / Engagement**: 4417 stars
 
 ---
 
@@ -1211,6 +1211,10 @@ type ConnectionStatus struct {
 	// answers again. Absent means no signal: reachable, or an older Radar.
 	// Set by the publisher; callers leave it empty.
 	APIUnreachableSince string `json:"apiUnreachableSince,omitempty"`
+	// AutoRetryStopped: Radar has stopped reconnecting on its own (desktop
+	// app, after repeated failures) and waits for the user to retry. Set by
+	// the publisher; callers leave it false.
+	AutoRetryStopped bool `json:"autoRetryStopped,omitempty"`
 }
 
 var (
@@ -1452,17 +1456,11 @@ func updateConnectionStatusLocked(status ConnectionStatus) (ConnectionStatus, bo
 	status.DisconnectedAt = outageStart(connectionStatus, status, time.Now())
 	status.ConnectionID = servingIDLocked()
 	status.APIUnreachableSince = apiUnreachableSinceLocked(status)
+	status.AutoRetryStopped = status.State == StateDisconnected && automaticRetriesStopped()
 	if connectionStatus == status {
 		return status, false
 	}
-	connectionStatus = status
-
-	// Owed survives a failed recovery probe with a different classification.
-	switch {
-	case status.State == StateConnected || status.ErrorType == switchStoppedErrorType:
-		runtimeAuthRecoveryOwed.Store(false)
-	case status.State == StateDisconnected && isAuthClassification(status.ErrorType):
-		runtimeAuthRecoveryOwed.Stor
+	connectio
 ```
 
 ### Core Architecture Module: `internal/k8s/coredns_rules.go`
@@ -2361,967 +2359,927 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43e51ee8` (2026-12-10)
-**Commit Message**: perf(ui): code-split non-Home views, drawers, dock, and enable k8s-ui tree-shaking (#3207)
+### Incident Patch 1: `af414a24` (2026-12-11)
+**Commit Message**: Emerald accent and Radar Cloud dark surfaces across the app (#3218)
 
 ## Summary
 
-Code-split non-Home views, drawers, overlays, integration workspaces,
-and the bottom terminal/logs dock behind `React.lazy`, and enable
-tree-shaking on `@skyhook-io/k8s-ui` (`sideEffects`).
+Radar's accent moves from mid-blue to emerald, the colour Radar Cloud
+already uses, and dark mode takes Radar Cloud's surfaces, so the two
+products read as one. The change is set where the look is set
+(`variables.css`); other pages only stop hard-coding a brand step where
+they meant "the accent".
 
-This reduces startup JavaScript parsed and retained on the Home screen
-by **78%** (`8.03 MiB → 1.77 MiB`) across Radar's standalone and
-embedded runtimes (macOS WKWebView, Windows WebView2, Linux WebKitGTK,
-and browser/in-cluster), removing `@xyflow/react`, `@xterm/xterm`, all
-237 resource renderers (`ResourceRendererDispatch` / `resourceHosts`),
-all 7 integration workspaces, `SettingsDialog`, and `DiagnoseSurface`
-from initial page load. *(In Radar Hub, `RadarApp` defers the non-Home
-views, drawers, workspaces, `@xyflow/react`, `@xterm/xterm`, and
-`resourceHosts`; Hub's own `FleetInvestigationHost` shell still imports
-`DiagnoseSurface` directly and can be split separately in Hub.)*
+## What changed
 
-### What changed
+- **Brand scale → emerald** (`--brand-50`…`--brand-900`). White on
+`#10B981` is 2.5:1, so light mode fills buttons and active toggles one
+step darker (`brand-700`), and dark mode puts dark ink on the bright
+emerald (`--on-brand`).
+- **Dark surfaces** follow Radar Cloud: a darker canvas with the nav
+rail at the canvas colour, panels above it, and floating surfaces
+(menus, popovers, dialogs) a step above the panels instead of equal to
+them. Wells and fields are a small step below their panel, so inner
+cards read the same in a drawer and in the expanded view.
+- **Active toggles read the accent.** Topology's view switch, the
+GitOps, Traffic and filter-rail toggles and the filter count used a
+fixed `skyhook-500/600` step; they now use `bg-accent text-on-brand`, so
+they get the readable fill in bot
 
-- **`web/src/App.tsx` & `web/src/utils/lazyNamed.ts`**:
-- Keeps `<HomeView>` eager for zero-latency initial paint; wraps
-non-Home views (`TopologyCanvas`, `ResourcesView`, `TimelineView`,
-`HelmV
-
-**File**: `packages/k8s-ui/package.json` (modified, +6/-0)
+**File**: `DESIGN.md` (modified, +17/-17)
 ```diff
-@@ -1,6 +1,12 @@
- {
-   "name": "@skyhook-io/k8s-ui",
-   "version": "0.2.0",
-+  "sideEffects": [
-+    "*.css",
-+    "./src/components/ui/monacoEditorFeatures.ts",
-+    "./src/components/ui/monacoRuntime.ts",
-+    "./src/components/ui/monacoYaml.worker.ts"
-+  ],
-   "repository": {
-     "type": "git",
-     "url": "https://github.com/skyhook-io/radar",
-```
-
-**File**: `packages/k8s-ui/src/components/dock/BottomDock.tsx` (modified, +7/-1)
-```diff
-@@ -23,7 +23,7 @@ interface BottomDockProps {
- export function BottomDock({ renderTabContent, renderTabHeaderExtra, leftOffset: leftOffsetProp, defaultHeight }: BottomDockProps) {
-   const { tabs, activeTabId, isExpanded, leftOffset: leftOffsetCtx, height, isMaximized, isResizing, setHeight, setMaximized, setResizing, removeTab, setActiveTab, toggleExpanded, closeAll } = useDock()
-   const leftOffset = leftOffsetProp ?? leftOffsetCtx
--  const prevDefaultHeight = useRef(defaultHeight)
-+  const prevDefaultHeight = useRef<number | undefined>(undefined)
-   useEffect(() => {
-     if (defaultHeight != null && defaultHeight !== prevDefaultHeight.current) {
-       setHeight(defaultHeight)
-@@ -66,6 +66,12 @@ export function BottomDock({ renderTabContent, renderTabHeaderExtra, leftOffset:
-     return () => {
-       document.removeEventListener('mousemove', handleMouseMove)
-       document.removeEventListener('mouseup', handleMouseUp)
-+      if (isDragging.current) {
-+        isDragging.current = false
-+        setResizing(false)
-+        document.body.style.cursor = ''
-+        document.body.style.userSelect = ''
-+      }
-     }
-   }, [setHeight, setResizing])
+@@ -6,7 +6,7 @@ Source files: `packages/k8s-ui/src/theme/variables.css` (tokens), `tailwind-them
  
-```
-
-**File**: `web/scripts/check-startup-bundle.mjs` (modified, +16/-9)
-```diff
-@@ -1,11 +1,12 @@
- #!/usr/bin/env node
--// Guard: Monaco, ELK, and Shiki stay out of what the browser loads at startup.
--// Both are loaded on first use (the YAML editor, the first traffic layout);
--// one static import of either from startup code would quietly put megabytes
--// back on every page load. Walks the built index.html's entry script,
--// modulepreload links and stylesheets, follows each chunk's static imports
--// (dynamic import() calls are the point and are not followed), and looks for
--// content each library carries rather than chunk names alone.
-+// Guard: Monaco, ELK, Shiki, XYFlow, and xterm stay out of what the browser
-+// loads at startup. Each is loaded on first use (YAML editor, traffic layout,
-+// syntax-highlighted code viewer, topology graph, bottom terminal/logs dock);
-+// one static import of any from startup code would quietly put megabytes back
-+// on every page load. Walks the built index.html's entry script, modulepreload
-+// links and stylesheets, follows each chunk's static imports (dynamic import()
-+// calls are the point and are not followed), and looks for content each library
-+// carries rather than chunk names alone.
- //
- // Usage: node scripts/check-startup-bundle.mjs [dist-dir]   (default: dist)
- import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-@@ -25,6 +26,12 @@ const LIBRARIES = [
-     js: ['createHighlighterCore', 'vscode-oniguruma', 'createOnigurumaEngine', 'ShikiError'],
-     css: [],
-   },
-+  {
-+    name: 'XYFlow / xterm',
-+    files: /^(?:xyflow|xterm|ui)-/i,
-+    js: ['react-flow__renderer', 'xterm-helper-textarea'],
-+    css: ['.react-flow__edgelabel-renderer', '.xterm-helper-textarea'],
-+  },
- ]
+ ## 1. Visual Theme & Atmosphere
  
- // Markers that must not appear in ANY emitted dist/assets/ chunk — importing
-@@ -120,9 +127,9 @@ const kb = (file) => `${(statSync(file).size / 1024).toFixed(0)} kB`
- const listing = [...startup].sort().map((f) => `  ${relative(dist, f)}  ${kb(f)}`).join('\n')
+-Cool, professional, data-dense. A barely-blue-tinted neutral palette — not generic gray, not flashy. Light mode defaults to cool off-white surfaces; dark mode to deep navy-black. The brand accent is a refined mid-blue (`#4A7CC9` light / `#6A9FE0` dark) — saturated enough to stand out, restrained enough for a tool you stare at all day. Information density is high (K8s dashboards), so the palette relies on subtle background layering and muted borders rather than heavy visual chrome.
++Cool, professional, data-dense. A barely-blue-tinted neutral palette — not generic gray, not flashy. Light mode defaults to cool off-white surfaces; dark mode to deep navy-black. The brand accent is emerald (`#047857` light / `#10B981` dark): saturated enough to stand out, restrained enough for a tool you stare at all day. Information density is high (K8s dashboards), so the palette relies on subtle background layering and muted borders rather than heavy visual chrome.
  
- if (offenders.length) {
--  console.error('Monaco, ELK, or Shiki regressed into the startup bundle (or emitted full Shiki grammars/WASM). Load via dynamic import() from shiki/core.\n')
-+  console.error('Monaco, ELK, Shiki, XYFlow, or xterm regressed into the startup bundle (or emitted full Shiki grammars/WASM). Load via dynamic import().\n')
-   console.error(offenders.map((o) => `  ${o}`).join('\n'))
-   console.error(`\nStartup files:\n${listing}`)
-   process.exit(1)
- }
--console.log(`Startup bundle is free of Monaco, ELK, and Shiki (${startup.size} files):\n${listing}`)
-+console.log(`Startup bundle is free of Monaco, ELK, Shiki, XYFlow, and xterm (${startup.size} files):\n${listing}`)
-```
-
-**File**: `web/src/App.tsx` (modified, +205/-142)
-```diff
-@@ -1,43 +1,28 @@
--import { useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef } from 'react'
-+import { Suspense, useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef, type ReactNode } from 'react'
- import { flushSync } from 'react-dom'
- import { isRightsizingScanPath, useClearLinkedIssue } from './utils/page-links'
-+import { lazyNamed } from './utils/lazyNamed'
- import { startViewTransitionSafe } from '@skyhook-io/k8s-ui/utils/view-transition'
- import { englishPlural } from '@skyhook-io/k8s-ui/utils/pluralize'
- import { useQueryClient } from '@tanstack/react-query'
- import { useNavigate, useLocation, useSearchParams, useNavigationType, NavigationType } from 'react-router-dom'
- import { issueSubjectParams } from './components/share/shareLink'
- import { HomeView } from './components/home/HomeView'
--import { DebugOverlay } from './components/DebugOverlay'
- import { GlobalDiagnoseButton } from './components/diagnose/LocalDiagnoseAction'
- import { switchInProgress } from './api/contextSwitch'
- import { connectionHeaderValue } from './api/connectionBinding'
- import { ContextSwitchActions } from './components/ContextSwitchActions'
- import { investigationWorkspaceSearch, isInvestigationWorkspacePath, useDiagnoseLayout } from './components/diagnose/DiagnoseContext'
--import { DiagnoseSurface } from './components/diagnose/DiagnoseSurface'
--import { type IssueTimelineEventTarget, TopologyGraph, TopologySearch, TopologyBreadcrumb, TopologyFilterSidebar, TopologyControls, FreshnessControl, gitOpsRouteForKind, gitOpsRouteForResource, ScopePill, PaneLoader, usePhoneLayout, PHONE_MEDIA_QUERY, passesKindFilter, isStandaloneReplicaSet } from '@skyhook-io/k8s-ui'
-+import { type IssueTimelineEventTarget, gitOpsRouteForKind, gitOpsRouteForResource, ScopePill, PaneLoader, usePhoneLayout, PHONE_MEDIA_QUERY, passesKindFilter, isStandaloneReplicaSet } from '@skyhook-io/k8s-ui'
- import { resetNavigationMap } from '@skyhook-io/k8s-ui/utils/navigation'
- import { topologyNodeResourceKind } from '@skyhook-io/k8s-ui/utils/topology-neighborhood'
- import { useAPIResources, findAPIResourceForRoute } from './api/apiResources'
--import { TimelineView } from './components/timeline/TimelineView'
--import { ResourcesView } from './components/resources/ResourcesView'
- import { serializeColumnFilters } from './components/resources/resource-utils'
--import { ResourceDetailDrawer } from './components/resources/ResourceDetailDrawer'
- import { DrawerHostProvider } from './context/DrawerHost'
--import { WorkloadViewRoute } from './components/workload/WorkloadView'
--import { CompareViewRoute } from './components/compare/CompareViewRoute'
--import { HelmView } from './components/helm/HelmView'
--import { HelmCompareRoute } from './components/helm/HelmCompareRoute'
--import { TrafficView } from './components/traffic/TrafficView'
--import { CostView } from './components/cost/CostView'
--import { AuditView } from './components/audit/AuditView'
--import { IssuesPane } from './components/issues/IssuesPane'
- import { TimelineNavigationProvider, canOpenTimelineEvent, openTimelineEventIn } from './context/TimelineNavigation'
--import { GitOpsView } from './components/gitops/GitOpsView'
- import { gitopsTableChange } from './components/gitops/gitopsRowEvents'
--import { ApplicationsView } from './components/applications/ApplicationsView'
--import { HelmReleaseDrawer } from './components/helm/HelmReleaseDrawer'
- import { PortForwardProvider, PortForwardIndicator, PortForwardPanel } from './components/portforward/PortForwardManager'
--import { DockProvider, BottomDock, useDock, useDockReservedHeight, useOpenLocalTerminal } from './components/dock'
-+import { DockProvider, useDock, useDockReservedHeight, useOpenLocalTerminal } from './components/dock/DockContext'
- import { TerminalPreferences } from './components/dock/TerminalPreferences'
- import { DURATION_DOCK, overlayExitMs } from '@skyhook-io/k8s-ui/utils/animation'
- import { ContextSwitcher } from './components/ContextSwitcher'
-@@ -47,7 +32,7 @@ import { CloudFunnelButton } from './components/CloudFunnelButton'
- import { resolveFleetTakeovers } from './utils/fleetTakeovers'
- import { useNavCustomization } from './context/NavCustomization'
- import { PrimaryNavRail } from './components/nav/PrimaryNavRail'
--import { resourceExpandedPath, resourceKindListNamespaceFilterTooltip, resourceKindListTitle, useResourceHostFeatures } from './integrations/resourceHosts'
-+import { resourceExpandedPath, resourceKindListNamespaceFilterTooltip, resourceKindListTitle, useResourceHostFeatures } from './integrations/resourceHostMeta'
- import { workspaceContextSwitchSearch, workspaceForPath, workspaceForView, workspaceLabels } from './integrations/workspaceRoutes'
- import { WorkspaceScreen } from './integrations/workspaceScreens'
- import { currentPageLabel, fromDrawerState } from './utils/page-links'
-@@ -69,15 +54,14 @@ import { COMMUNITY_SLACK_URL } from './components/community'
- import { ErrorBoundary } from './comp
-```
-
-**File**: `web/src/RadarApp.gpus.test.tsx` (modified, +10/-7)
-```diff
-@@ -238,13 +238,16 @@ it.each(['memory', 'browser', 'browser-back'] as const)(
-       await flushQueries()
+ **Key characteristics:**
+ - Light/dark via `light-dark()` CSS function + `.dark` class toggle
+@@ -21,15 +21,15 @@ Cool, professional, data-dense. A barely-blue-tinted neutral palette — not gen
+ ### Backgrounds
+ | Token | CSS Variable | Light | Dark | Use for |
+ |-------|-------------|-------|------|---------|
+-| `bg-theme-base` | `--bg-base` | `#F0F3F9` | `#0B0F1E` | Page background, header, toolbar chrome |
+-| `bg-theme-surface` | `--bg-surface` | `#F8FBFE` | `#14192A` | Panels: cards, tables, side panes, graph nodes |
+-| `bg-theme-raised` | `--bg-raised` | = surface | = surface | Small things that float over the page: menus, popovers, dialogs, chart tooltips, canvas controls |
+-| `bg-theme-sheet` | `--bg-sheet` | = surface | = surface | Drawers and side sheets. `bg-theme-sheet-expanded` (= base) is a drawer opened to full page |
+-| `bg-theme-well` | `--bg-well` | = base | = base | A recessed area inside a panel or sheet: inner cards (`.card-inner`, `.card-inner-lg`), code and log blocks, inline code chips |
+-| `bg-theme-field` | `--bg-field` | = base | = base | Text inputs, selects and checkboxes drawn as wells |
+-| `bg-theme-elevated` | `--bg-elevated` | `#E6ECF5` | `#1E2338` | Fills inside a panel: inputs, chips, count badges, header strips, subtle hover fills. Never a floating surface |
+-| `bg-theme-hover` | `--bg-hover` | `#DDE5F2` | `#282E48` | Hover states on interactive elements |
+-| `bg-theme-active` | `--bg-active` | `#D3DCEC` | `#1C2840` | Active/pressed states |
++| `bg-theme-base` | `--bg-base` | `#F0F3F9` | `#050B14` | Page background, header, toolbar chrome |
++| `bg-theme-surface` | `--bg-surface` | `#F8FBFE` | `#0E1A2C` | Panels: cards, tables, side panes, graph nodes |
++| `bg-theme-raised` | `--bg-raised` | `#FFFFFF` | `#17253D` | Small things that float over the page: menus, popovers, dialogs, chart tooltips, canvas controls |
++| `bg-theme-sheet` | `--bg-sheet` | = surface | = surface | Drawers and side sheets. `bg-theme-sheet-expanded` (= sheet) is a drawer opened to full page |
++| `bg-theme-well` | `--bg-well` | `#F1F4F9` | `#0A1626` | A recessed area inside a panel or sheet: inner cards (`.card-inner`, `.card-inner-lg`), code and log blocks, inline code chips |
++| `bg-theme-field` | `--bg-field` | = well | = well | Text inputs, selects and checkboxes drawn as wells |
++| `bg-theme-elevated` | `--bg-elevated` | `#EBEFF6` | `#142238` | Fills inside a panel: inputs, chips, count badges, header strips, subtle hover fills. Never a floating surface |
++| `bg-theme-hover` | `--bg-hover` | `#E1E7F2` | `#1F2F4A` | Hover states on interactive elements |
++| `bg-theme-active` | `--bg-active` | `#D3DCEC` | `#283B59` tinted with brand | Active/pressed states |
  
-       // Switch Who holds GPUs toggle to "Namespace" and click the "ml" row.
--      const byNamespaceBtn = [...app.host.querySelectorAll('button')].find(
--        (b) => b.textContent?.trim() === 'Namespace',
--      )
--      expect(
--        byNamespaceBtn,
--        `Namespace toggle not found; urls=${JSON.stringify(app.fetchMock.mock.calls.map(([u]) => String(u)))} text=${app.host.textContent?.slice(0, 400)}`,
--      ).toBeTruthy()
-+      const byNamespaceBtn = await vi.waitFor(() => {
-+        const btn = [...app.host.querySelectorAll('button')].find(
-+          (b) => b.textContent?.trim() === 'Namespace',
-+        )
-+        expect(
-+          btn,
-+          `Namespace toggle not found; urls=${JSON.stringify(app.fetchMock.mock.calls.map(([u]) => String(u)))} text=${app.host.textContent?.slice(0, 400)}`,
-+        ).toBeTruthy()
-+        return btn!
-+      })
-       await act(async () => {
-         byNamespaceBtn!.click()
-       })
+ ### Text
+ | Token | CSS Variable | Light | Dark | Use for |
+@@ -43,19 +43,19 @@ Cool, professional, data-dense. A barely-blue-tinted neutral palette — not gen
+ ### Borders
+ | Token | CSS Variable | Light | Dark | Use for |
+ |-------|-------------|-------|------|---------|
+-| `border-theme-border` | `--border-default` | `#D8E0EE` | `#222840` | Standard borders (cards, inputs, dividers) |
+-| `border-theme-border-light` | `--border-light` | `#CDD6E8` | `#2C324A` | Slightly heavier borders |
++| `border-theme-border` | `--border-default` | `#D8E0EE` | `#22304A` | Standard borders (cards, inputs, dividers) |
++| `border-theme-border-light` | `--border-light` | `#CDD6E8` | `#2A3853` | Slightly heavier borders |
+ | `border-theme-border-subtle` | `--border-subtle` | `rgba(74,100,180,0.07)` | `rgba(255,255,255,0.04)` | Very subtle separators |
+ 
+ ### Brand & Accent
+ | Token | CSS Variable | Light | Dark | Use for |
+ |-------|-------------|-------|------|---------|
+-| `bg-accent` / `text-accent` | `--accent` | `#4A7CC9` | `#6A9FE0` | Primary actions, active states, links |
+-| `bg-accent-light` | `--accent-light` | `#3B66A8` | `#8BB5EA` | Hover on accent elements |
+-| `bg-accent
 ```
 
-**File**: `web/src/RadarApp.settings.test.tsx` (modified, +7/-3)
+**File**: `packages/k8s-ui/src/components/checks/ChecksView.tsx` (modified, +1/-1)
 ```diff
-@@ -22,7 +22,9 @@ it('opens the requested Settings pane from an embedded view', async () => {
-       await act(async () => {
-         window.dispatchEvent(new CustomEvent('radar:open-settings', { detail: { section } }))
-       })
--      expect([...document.querySelectorAll('[role="tab"][aria-selected="true"]')].map((tab) => tab.textContent)).toContain(label)
-+      await vi.waitFor(() => {
-+        expect([...document.querySelectorAll('[role="tab"][aria-selected="true"]')].map((tab) => tab.textContent)).toContain(label)
-+      }, { timeout: 5000 })
-     }
-   } finally {
-     act(() => root.unmount())
-@@ -48,10 +50,12 @@ it('falls back to Overview on radar:open-settings for cost when cost is disabled
-     await act(async () => {
-       window.dispatchEvent(new CustomEvent('radar:open-settings', { detail: { section: 'cost' } }))
-     })
-+    await vi.waitFor(() => {
-+      const selected = [...document.querySelectorAll('[role="dialog"] [role="tab"][aria-selected="true"]')].map((tab) => tab.textContent?.trim())
-+      expect(selected).toContain('Overview')
-+    }, { timeout: 5000 })
-     const tabs = [...document.querySelectorAll('[role="dialog"] [role="tab"]')].map((tab) => tab.textContent?.trim())
--    const selected = [...document.querySelectorAll('[role="dialog"] [role="tab"][aria-selected="true"]')].map((tab) => tab.textContent?.trim())
-     expect(tabs).not.toContain('Cost')
--    expect(selected).toContain('Overview')
-   } finally {
-     act(() => root.unmount())
-     client.clear()
+@@ -1042,7 +1042,7 @@ function ClusterFilter({
+                   onClick={() => onToggle(o.id)}
+                   className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm text-theme-text-secondary transition-colors hover:bg-theme-hover hover:text-theme-text-primary"
+                 >
+-                  <span className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-sm border ${on ? 'border-[var(--color-radar-accent,var(--accent))] bg-[var(--color-radar-accent,var(--accent))] text-white' : 'border-theme-border'}`}>
++                  <span className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-sm border ${on ? 'border-[var(--color-radar-accent,var(--accent))] bg-[var(--color-radar-accent,var(--accent))] text-on-brand' : 'border-theme-border'}`}>
+                     {on && <span className="text-[9px] leading-none">✓</span>}
+                   </span>
+                   <span className="min-w-0 truncate">
 ```
 
-**File**: `web/src/components/topology/TopologyCanvas.tsx` (added, +169/-0)
+**File**: `packages/k8s-ui/src/components/gitops/GitOpsGraphFilterRail.tsx` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,169 @@
-+import { useState, type Dispatch, type SetStateAction } from 'react'
-+import {
-+  TopologyGraph,
-+  TopologySearch,
-+  TopologyBreadcrumb,
-+  TopologyFilterSidebar,
-+  TopologyControls,
-+  FreshnessControl,
-+  type FreshnessConnection,
-+} from '@skyhook-io/k8s-ui'
-+import type { Topology, TopologyNode, GroupingMode, NodeKind, TopologyMode } from '../../types'
+@@ -100,7 +100,7 @@ export function GitOpsGraphFilterRail({
+               onClick={() => onPresetChange(value)}
+               className={`rounded-md px-2 py-1.5 text-left text-[11px] font-medium transition-colors ${
+                 preset === value
+-                  ? 'bg-skyhook-500 text-on-brand'
++                  ? 'bg-accent text-on-brand'
+                   : 'bg-theme-elevated text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
+               }`}
+             >
+```
+
+**File**: `packages/k8s-ui/src/components/gitops/GitOpsTableView.tsx` (modified, +3/-3)
+```diff
+@@ -997,7 +997,7 @@ function GitOpsFilterSidebar({
+                 onClick={() => onModeChange(item)}
+                 className={`rounded-md px-2 py-1.5 text-left text-[11px] transition-colors ${
+                   mode === item
+-                    ? 'bg-skyhook-500 text-on-brand'
++                    ? 'bg-accent text-on-brand'
+                     : 'bg-theme-elevated text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
+                 }`}
+               >
+@@ -1057,7 +1057,7 @@ function GitOpsFilterSidebar({
+                     lifecycleFilter === value
+                       ? value === 'terminating'
+                         ? 'bg-orange-500 text-white'
+-                        : 'bg-skyhook-500 text-on-brand'
++                        : 'bg-accent text-on-brand'
+                       : 'bg-theme-elevated text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
+                   }`}
+                 >
+@@ -1113,7 +1113,7 @@ export function GitOpsIconToggle({ active, label, icon: Icon, onClick }: { activ
+         type="button"
+         onClick={onClick}
+         className={`inline-flex h-8 w-8 items-center justify-center transition-colors ${
+-          active ? 'bg-skyhook-500 text-on-brand' : 'bg-theme-base text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
++          active ? 'bg-accent text-on-brand' : 'bg-theme-base text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
+         }`}
+       >
+         <Icon className="h-3.5 w-3.5" />
+```
+
+**File**: `packages/k8s-ui/src/components/gitops/tree/GitOpsTreeGraph.tsx` (modified, +1/-1)
+```diff
+@@ -344,7 +344,7 @@ function GitOpsTreeToolbar({
+             className={clsx(
+               'rounded-md px-2.5 py-1 text-xs transition-colors',
+               preset === value
+-                ? 'bg-skyhook-600 text-on-brand'
++                ? 'bg-accent text-on-brand'
+                 : 'text-theme-text-secondary hover:bg-theme-elevated hover:text-theme-text-primary'
+             )}
+           >
+```
+
+**File**: `packages/k8s-ui/src/components/shared/FilterRailPanel.tsx` (modified, +1/-1)
+```diff
+@@ -44,7 +44,7 @@ export function FilterRailPanel({
+           <SlidersHorizontal className="h-4 w-4 text-theme-text-secondary" aria-hidden />
+           Filters
+           {activeCount > 0 && (
+-            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-skyhook-500 px-1 text-[10px] font-semibold leading-none text-on-brand">
++            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold leading-none text-on-brand">
+               {activeCount}
+             </span>
+           )}
+```
+
+**File**: `packages/k8s-ui/src/components/topology/TopologyControls.tsx` (modified, +3/-3)
+```diff
+@@ -168,7 +168,7 @@ export function TopologyControls({
+           onClick={() => onViewModeChange('resources')}
+           className={`px-2.5 py-1 text-xs rounded-md transition-colors ${
+             viewMode === 'resources'
+-              ? 'bg-skyhook-600 text-on-brand'
++              ? 'bg-accent text-on-brand'
+               : 'text-theme-text-secondary hover:text-theme-text-primary hover:bg-theme-elevated'
+           }`}
+         >
+@@ -201,7 +201,7 @@ export function TopologyControls({
+             onClick={() => onViewModeChange('traffic')}
+             className={`px-2.5 py-1 text-xs rounded-md transition-colors whitespace-nowrap ${
+               viewMode === 'traffic'
+-                ? 'bg-skyhook-600 text-on-brand'
++                ? 'bg-accent text-on-brand'
+                 : 'text-theme-text-secondary hover:text-theme-text-primary hover:bg-theme-elevated'
+             }`}
+           >
+@@ -213,7 +213,7 @@ export function TopologyControls({
+             onClick={() => onViewModeChange('fleet')}
+             className={`px-2.5 py-1 text-xs rounded-md transition-colors ${
+               viewMode === 'fleet'
+-                ? 'bg-skyhook-600 text-on-brand'
++                ? 'bg-accent text-on-brand'
+                 : 'text-theme-text-secondary hover:text-theme-text-primary hover:bg-theme-elevated'
+             }`}
+             title="Cluster API fleet view — shows only CAPI resources and nodes"
+```
+
+**File**: `packages/k8s-ui/src/components/ui/SummaryTile.tsx` (modified, +1/-1)
+```diff
+@@ -43,7 +43,7 @@ export function SummaryTile({
+   const value$ = loading ? (
+     <div className="my-1 h-3.5 w-8 animate-pulse rounded bg-theme-hover" aria-hidden />
+   ) : (
+-    <div className={`text-sm font-semibold ${toneClass}`}>{value}</div>
++    <div className={`num text-sm font-semibold ${toneClass}`}>{value}</div>
+   )
+   const label$ = phoneLabel ? (
+     <div className="text-xs text-theme-text-tertiary">
+```
+
+---
+
+### Incident Patch 2: `3dc849cd` (2026-12-11)
+**Commit Message**: Stop a failing kubeconfig sign-in plugin from running dozens of times (#2600)
+
+## What is wrong today
+
+When a kubeconfig user signs in through an exec credential plugin
+(kubelogin, `aws eks get-token`, `gke-gcloud-auth-plugin`, a custom
+script) and the plugin fails:
+
+- **Startup runs the plugin dozens of times.** `InitializeCluster`
+starts the `/version` check and subsystem init (discovery plus about 30
+RBAC checks) at the same time. client-go runs exec plugins one at a
+time, so the queued calls keep running the failing plugin after the
+check has already failed. With a plugin that sleeps 2 s and exits 1,
+main runs it 19-24 times in the first 20 seconds (5 of 5 runs). A
+browser sign-in plugin opens a tab on every run.
+- **Opening the page while Radar is connecting adds more runs.**
+`/api/capabilities` only skips its RBAC checks when fully disconnected.
+On main, a request sent 3 s after startup gets no answer within 30 s
+while the plugin keeps running.
+- **A plugin waiting on a sign-in nobody finishes looks like a network
+timeout,** so the page treats it as one and keeps retrying on its own
+schedule.
+- **The error screen doesn't show the real error.** It shows `exit code
+1`. For non-
+
+**File**: `cmd/desktop/main.go` (modified, +3/-0)
+```diff
+@@ -251,6 +251,9 @@ func main() {
+ 
+ 	app.SetGlobals(cfg)
+ 	versionpkg.SetDesktop(true)
++	// Someone is at the window to click Retry, so stop re-running a failing
++	// sign-in plugin (which may open a browser tab each time) after a few tries.
++	k8s.SetAutomaticRetryLimit(3)
+ 	// Installs the in-app updater can't replace (AppImage, .deb/.rpm, a folder
+ 	// Radar can't write to) get no updater (below) and no cleanup of an .old
+ 	// file Radar didn't make; the UI says how to update instead.
+```
+
+**File**: `docs/connection-lifecycle.md` (modified, +2/-2)
+```diff
+@@ -32,7 +32,7 @@ The live update stream's change reader, deferred-sync watch and topology builds
+ 
+ The outage timestamp (`disconnectedAt`) starts when a context first reports disconnected. It carries through errors and connecting statuses for the same context, including retries. A connected status clears it. Changing contexts ends the previous context's outage and starts a fresh timestamp if the new context reports disconnected.
+ 
+-A first load, then a switch from A to B (`performContextSwitch` in `internal/k8s/context_manager.go`). IDs are a 10-character boot nonce and a counter that every admission in the process increments; the IDs below are examples. Startup installs a candidate and runs cache initialization in parallel with its connectivity check. It takes the operation gate for admission, so offline settings saves can complete while the caches warm up.
++A first load, then a switch from A to B (`performContextSwitch` in `internal/k8s/context_manager.go`). IDs are a 10-character boot nonce and a counter that every admission in the process increments; the IDs below are examples. Startup installs a candidate and checks connectivity first; cache initialization starts only once that check passes, because each discovery, permission and list call runs the exec credential plugin again. It takes the operation gate for admission, so offline settings saves can complete while the caches warm up.
+ 
+ ```mermaid
+ sequenceDiagram
+@@ -41,7 +41,7 @@ sequenceDiagram
+   participant A as Cluster A
+   participant B as Cluster B
+   Note over Radar: start · nothing serving · writes get 503
+-  Radar->>A: install a candidate, probe and build caches in parallel
++  Radar->>A: install a candidate, probe, then build caches
+   Radar->>Radar: admit K7QXM2RDTA-1
+   Radar-->>Tab: connected A · K7QXM2RDTA-1
+   Tab->>Radar: writes send X-Radar-Connection: K7QXM2RDTA-1
+```
+
+**File**: `internal/app/bootstrap.go` (modified, +27/-47)
+```diff
+@@ -9,7 +9,6 @@ import (
+ 	"path/filepath"
+ 	"slices"
+ 	"strings"
+-	"sync/atomic"
+ 	"time"
+ 
+ 	"k8s.io/apimachinery/pkg/util/validation"
+@@ -38,6 +37,9 @@ import (
+ 
+ var clusterConnectionProbe = k8s.TestClusterConnection
+ 
++// Replaced in tests to observe when boot starts subsystem init.
++var initSubsystems = (*k8s.Connection).InitSubsystems
 +
-+export interface TopologyCanvasProps {
-+  isMobile: boolean
-+  filterSidebarCollapsed: boolean
-+  onToggleFilterSidebar: () => void
-+  filterSidebarNodes: TopologyNode[]
-+  sidebarKinds: Set<NodeKind>
-+  onToggleKind: (kind: NodeKind) => void
-+  onShowAllKinds: () => void
-+  onHideAllKinds: () => void
-+  hiddenKinds?: string[]
-+  onEnableHiddenKind: (kind: string) => void
-+  topologyWithAudit: Topology | null
-+  filteredTopology: Topology | null
-+  displayedTopology: Topology | null
-+  topologyMode: TopologyMode
-+  onTopologyModeChange: (mode: TopologyMode) => void
-+  groupingMode: GroupingMode
-+  effectiveGroupingMode: GroupingMode
-+  onGroupingModeChange: (mode: GroupingMode) => void
-+  hideGroupHeader: boolean
-+  hasNamespaceFilter: boolean
-+  showPolicyEffect: boolean
-+  onShowPolicyEffectChange: (show: boolean) => void
-+  showFleetMode: boolean
-+  onNavigateToTraffic?: () => void
-+  onNodeClick: (node: TopologyNode) => void
-+  selectedNodeId?: string
-+  onDownloadBlob?: (blob: Blob, filename: string) => void
-+  topologyPaused: boolean
-+  onTogglePause: () => void
-+  namespaces: string[]
-+  onSelectNamespace: (ns: string) => void
-+  onClearNamespace: () => void
-+  topologyFocus: { id: string; nonce: number } | null
-+  setTopologyFocus: Dispatch<SetStateAction<{ id: string; nonce: number } | null>>
-+  connectionState?: FreshnessConnection
+ // AppConfig holds all parsed configuration for the Radar application.
+ type AppConfig struct {
+ 	Kubeconfig     string
+@@ -601,9 +603,11 @@ func CreateServer(cfg AppConfig) *server.Server {
+ // Progress is broadcast via SSE so the browser can show updates.
+ // Callbacks must be registered via RegisterCallbacks before calling this.
+ //
+-// The /version connectivity check runs in parallel with subsystem init
+-// (RBAC checks + informer sync) so neither blocks the other. If the
+-// connectivity check fails, subsystem init is canceled immediately.
++// The /version connectivity check runs first, as a context switch does.
++// Subsystem init (discovery, RBAC checks, informers) starts only after it
++// passes: each of those calls runs the exec credential plugin, so starting
++// them alongside a failing check ran a broken or browser-based plugin dozens
++// of times at once.
+ func InitializeCluster() {
+ 	log.Printf("── Kubernetes initialization · %s ─────────────────────────", k8s.SanitizeForLog(k8s.GetContextName()))
+ 
+@@ -620,20 +624,11 @@ func InitializeCluster() {
+ 		ProgressMsg: "Testing cluster connectivity...",
+ 	})
+ 
+-	// Run connectivity check and subsystem init in parallel.
+-	// Subsystem init (RBAC + informers) makes API calls that implicitly
+-	// verify connectivity, so starting them together saves ~1-2s.
+-	// If /version fails, we cancel subsystem init via context.
+ 	// Derived from the operation context so a context switch or retry
+-	// cancels our goroutines immediately.
++	// cancels this attempt immediately.
+ 	ctx, cancel := context.WithCancel(operation)
+ 	defer cancel()
+ 
+-	// Gate: subsystem progress messages only update the UI after /version
+-	// confirms connectivity. Before that the user sees "Testing cluster
+-	// connectivity..." / "Retrying cluster connectivity..." from CheckClusterAccess.
+-	var connected atomic.Bool
+-
+ 	// Exec credential plugins (EKS, GKE) may need 7-10s on first invocation
+ 	// to refresh SSO/OAuth tokens. Give them a longer deadline so the retry
+ 	// loop has room for two full attempts. Without exec auth, 10s is plenty
+@@ -643,34 +638,17 @@ func InitializeCluster() {
+ 		versionDeadline = 25 * time.Second
+ 	}
+ 	versionCtx, versionCancel := context.WithTimeout(ctx, versionDeadline)
+-
+-	versionErr := make(chan error, 1)
+-	go func() {
+-		defer versionCancel()
+-		versionErr <- CheckClusterAccess(versionCtx)
+-	}()
+-
+-	subsystemErr := make(chan error, 1)
+-	go func() {
+-		subsystemErr <- build.InitSubsystems(ctx, func(msg string) {
+-			if connected.Load() {
+-				k8s.SetConnectionStatusIfCurrent(operation, k8s.ConnectionStatus{
+-					State:       k8s.StateConnecting,
+-					Context:     k8s.GetContextName(),
+-					ProgressMsg: msg,
+-				})
+-			}
+-		})
+-	}()
+-
+-	// Wait for connectivity check first
+-	if err := <-versionErr; err != nil {
+-		cancel() // Cancel subsystem init — RBAC goroutines will see ctx.Err()
+-
+-		// Update status IMMEDIATELY so the UI shows the error page.
+-		// Don't wait for subsystem drain — exec credential plugins serialize
+-		// API calls, so draining 20+ RBAC checks can take 30+ seconds.
++	err := CheckClusterAccess(versionCtx)
++	versionCancel()
++	if err != nil {
+ 		errorType := k8s.ClassifyError(err)
++		// A plugin waiting on a sign-in nobody finished times out like a slow
++		// network. With the endpoint answering, it is the plugin: report it as
++		// a sign-in failure so the server's reconnect loop owns the retries
++		// instead of the page re-running the plugin on its own schedule.
++		if k8s.CurrentCredentialPluginStuck(ctx, err) {
++			errorType = "auth-plugin-stuck"
++		}
+ 		k8s.SetConnectionStatusIfCurrent(operation, k8s.ConnectionStatus{
+ 			State:     k8s.StateDisconnected,
+ 			Context:   k8s.GetContextName(),
+@@ -679,12 +657,9 @@ func InitializeCluster() {
+ 		})
+ 		log.Printf("[ops] InitializeCluster FAILED: %v (errorType=%s, %v elapsed)", err, errorType, time.Since(clusterStart))
+ 
+-		// The timeline may still be opening. Let startup finish while this
+-		// candidate closes. A Retry waits for the same Close before reopening.
+-		go build.Close()
++		build.Close()
+ 		return
+ 	}
+-	connected.Store(true)
+ 	k8s.LogTiming(" Cluster access check: %v", time.Since(clusterStart))
+ 
+ 	// Connectivity confirmed — kick off progress updates for remaining init
+@@ -694,8 +669,13 @@ func InitializeCluster() {
+ 		ProgressMsg: "Loading workloads...",
+ 	})
+ 
+-	// Connectivity confirmed — wait for subsystem init to finish
+-	if err := <-subsystemErr; err != nil {
++	if err := initSubsystems(build, ctx, func(msg string) {
++		k8s.SetConnectionStatusIfCurrent(operation, k8s.ConnectionStatus{
++			State:       k8s.StateConnecting,
++			Conte
+```
+
+**File**: `internal/app/bootstrap_test.go` (modified, +98/-34)
+```diff
+@@ -5,12 +5,12 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"io"
++	"net"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"path/filepath"
+ 	"slices"
+ 	"strings"
+-	"sync"
+ 	"testing"
+ 	"time"
+ 
+@@ -575,18 +575,6 @@ func TestValidateNamespaceFanout(t *testing.T) {
+ 	}
+ }
+ 
+-type startupCloseStore struct {
+-	timeline.EventStore
+-	release <-chan struct{}
+-	closed  chan<- struct{}
+-}
+-
+-func (s startupCloseStore) Close() error {
+-	<-s.release
+-	defer close(s.closed)
+-	return s.EventStore.Close()
+-}
+-
+ func TestInitializeClusterClosesFailedCandidate(t *testing.T) {
+ 	for _, scenario := range []string{"access", "subsystems", "admission"} {
+ 		t.Run(scenario, func(t *testing.T) {
+@@ -609,17 +597,7 @@ func TestInitializeClusterClosesFailedCandidate(t *testing.T) {
+ 			})
+ 			t.Cleanup(func() { k8s.RegisterIntegrationBuilder(nil) })
+ 			binding := make(chan *timeline.StoreBinding, 1)
+-			release, closed := make(chan struct{}), make(chan struct{})
+-			releaseClose := sync.OnceFunc(func() { close(release) })
+-			defer releaseClose()
+ 			k8s.RegisterTimelineInit(func(b *timeline.StoreBinding) error {
+-				if scenario == "access" {
+-					if err := b.InitStore(timeline.DefaultStoreConfig()); err != nil {
+-						t.Error(err)
+-					} else {
+-						timeline.SetStoreForTest(startupCloseStore{b.Store(), release, closed})
+-					}
+-				}
+ 				binding <- b
+ 				if scenario == "subsystems" {
+ 					return errors.New("cannot initialize timeline")
+@@ -631,12 +609,6 @@ func TestInitializeClusterClosesFailedCandidate(t *testing.T) {
+ 			t.Cleanup(func() { clusterConnectionProbe = previousProbe })
+ 			clusterConnectionProbe = func(ctx context.Context) error {
+ 				if scenario == "access" {
+-					select {
+-					case b := <-binding:
+-						binding <- b
+-					case <-ctx.Done():
+-						return ctx.Err()
+-					}
+ 					return errors.New("connection refused")
+ 				}
+ 				return nil
+@@ -656,17 +628,19 @@ func TestInitializeClusterClosesFailedCandidate(t *testing.T) {
+ 				t.Fatal("startup waited for the failed candidate's timeline to close")
+ 			}
+ 			if scenario == "access" {
+-				releaseClose()
+ 				select {
+-				case <-closed:
+-				case <-time.After(5 * time.Second):
+-					t.Fatal("access failure did not close the startup timeline")
++				case <-binding:
++					t.Fatal("access failure initialized the startup timeline")
++				default:
+ 				}
+ 			}
+ 			if k8s.Current() != build || !build.PortForwards().Closed() || build.ID() != "" ||
+-				!(<-binding).Retired() || k8s.ServingConnectionID() != "" {
++				k8s.ServingConnectionID() != "" {
+ 				t.Fatal("startup failure left the candidate open or lost its identity")
+ 			}
++			if scenario != "access" && !(<-binding).Retired() {
++				t.Fatal("startup failure left the timeline binding open")
++			}
+ 			if promoted, syncing := build.SnapshotCaches(); promoted != nil || syncing != nil {
+ 				t.Fatal("startup failure left a cache attached")
+ 			}
+@@ -685,3 +659,93 @@ func TestInitializeClusterClosesFailedCandidate(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func stubBootProbes(t *testing.T, probeErr error, initErr error) (probes, inits *int, order *[]string) {
++	t.Helper()
++	k8s.ResetTestState()
++	t.Cleanup(k8s.ResetTestState)
++	previousProbe, previousInit := clusterConnectionProbe, initSubsystems
++	t.Cleanup(func() { clusterConnectionProbe, initSubsystems = previousProbe, previousInit })
++	probes, inits, order = new(int), new(int), &[]string{}
++	clusterConnectionProbe = func(context.Context) error {
++		*probes++
++		*order = append(*order, "version")
++		return probeErr
++	}
++	initSubsystems = func(*k8s.Connection, context.Context, func(string)) error {
++		*inits++
++		*order = append(*order, "subsystems")
++		return initErr
++	}
++	return probes, inits, order
 +}
 +
-+export function TopologyCanvas({
-+  isMobile,
-+  filterSidebarCollapsed,
-+  onToggleFilterSidebar,
-+  filterSidebarNodes,
-+  sidebarKinds,
-+  onToggleKind,
-+  onShowAllKinds,
-+  onHideAllKinds,
-+  hiddenKinds,
-+  onEnableHiddenKind,
-+  topologyWithAudit,
-+  filteredTopology,
-+  displayedTopology,
-+  topologyMode,
-+  onTopologyModeChange,
-+  groupingMode,
-+  effectiveGroupingMode,
-+  onGroupingModeChange,
-+  hideGroupHeader,
-+  hasNamespaceFilter,
-+  showPolicyEffect,
-+  onShowPolicyEffectChange,
-+  showFleetMode,
-+  onNavigateToTraffic,
-+  onNodeClick,
-+  selectedNodeId,
-+  onDownloadBlob,
-+  topologyPaused,
-+  onTogglePause,
-+  namespaces,
-+  onSelectNamespace,
-+  onClearNamespace,
-+  topologyFocus,
-+  setTopologyFocus,
-+  connectionState,
-+}: TopologyCanvasProps) {
-+  const [topologyPane, setTopologyPane] = useState<HTMLDivElement | null>(null)
++func TestInitializeClusterSkipsSubsystemsWhenVersionCheckFails(t *testing.T) {
++	_, inits, _ := stubBootProbes(t, errors.New("getting credentials: exec: executable kubelogin failed with exit code 1"), nil)
 +
-+  return (
-+    <div className={isMobile ? 'relative flex flex-1 min-w-0 min-h-0' : 'contents'}>
-+      {/* Filter sidebar. On phones, expanded it overlays the graph
-+          instead of squeezing it. */}
-+      <div className={isMobile && !filterSidebarCollapsed ? 'absolute inset-y-0 left-0 z-20 flex shadow-theme-lg' : 'contents'}>
-+        <TopologyFilterSidebar
-+          nodes={filterSidebarNodes}
-+          visibleKinds={sidebarKinds}
-+          onToggleKind={onToggleKind}
-+          onShowAll={onShowAllKinds}
-+          onHideAll={onHideAllKinds}
-+          collapsed={filterSidebarCollapsed}
-+          onToggleCollapse={onToggleFilterSidebar}
-+          hiddenKinds={hiddenKinds}
-+          onEnableHiddenKind={onEnableHiddenKind}
-+        />
-+      </div>
++	InitializeCluster()
 +
-+      <div ref={setTopologyPane} className="flex-1 relative">
-+        <TopologyGraph
-+          topology={topologyWithAudit}
-+          viewMode={topologyMode}
-+          groupingMode={effectiveGroupingMode}
-+          hideGroupHeader={hideGroupHeader}
-+          onNodeClick={onNodeClick}
-+          selectedNodeId={selectedNodeId}
-+          onDownloadBlob={onDownloadBlob}
-+          paused={topologyPaused}
-+          onTogglePause={onTogglePause}
-+          onMaximizeNamespace={onSelectNamespace}
-+          namespacesKey={namespaces.join(',')}
-+          focusNodeId={topologyFocus?.id}
-+          focusNonce={topologyFocus?.nonce}
-+        >
-+          {/* Overlay row: left column (namespace breadcrumb over search)
-+              + controls. items-start pins the controls to the top even
-+              when the breadcrumb grows the left column; w-full so
-+              justify-between spans the canvas. Phones: the controls
-+              wrap below the search instead of running off the canvas. */}
-+          <div className="flex w-full items-start justify-between gap-2 phone:flex-wrap">
-+            <div className="flex flex-col items-start gap-2">
-+              {namespaces.length === 1 && (
-+                <TopologyBreadcrumb
-+                  namespace={namespaces[0]}
-+                  onClear={onClearNamespace}
-+                />
-+              )}
-+              <TopologySearch
-+                nodes={filteredTopology?.nodes ?? []}
-+                allNodes={displayedTopology?.nodes}
-+                viewModeLabel={topologyMode === 'fleet' ? 'Fleet' : topologyMode === 'traff
++	if *inits != 0 {
++		t.Fatalf("subsystem init ran %d times after a failed version check, want 0", *inits)
++	}
++	if status := k8s.GetConnectionStatus(); status.State != k8s.StateDisconnected || status.ErrorType != "auth" {
++		t.Fatalf("status = %+v, want disconnected with auth error", status)
++	}
++}
++
++func TestInitializeClusterStartsSubsystemsAfterVersionCheckPasses(t *testing.T) {
++	_, _, order := stubBootProbes(t, nil, errors.New("stop after init"))
++
++	InitializeCluster()
++
++	if strings.Join(*order, ",") != "version,subsystems" {
++		t.Fatalf("boot order = %v, want version check then subsystem init", *order)
++	}
++}
++
++func bootWithHungPlugin(t *testing.T, endpoint string) {
++	t.Helper()
++	stubBootProbes(t, fmt.Errorf("auth plugin timeout: %w", context.DeadlineExceeded), nil)
++	prevExec := k8s.SetTestContextUsesExec(true)
++	prevConfig := k8s.SetTestConfig(&rest.Config{Host: endpoint, TLSClientConfig: rest.TLSClientConfig{Insecure: true}})
++	t.Cleanup(func() {
++		k8s.SetTestContextUsesExec(prevExec)
++		k8s.SetTestConfig(prevConfig)
++	})
++	InitializeCluster()
++
 ```
 
-**File**: `web/src/components/ui/ErrorBoundary.test.tsx` (modified, +50/-1)
+**File**: `internal/k8s/connection_state.go` (modified, +22/-0)
 ```diff
-@@ -6,18 +6,22 @@ import { ErrorBoundary } from './ErrorBoundary'
- // that only latched would keep the fallback on screen for the rest of the
- // session. These drive the lifecycle hooks directly - a caught error needs a
- // real render loop, which the SSR-string tests used elsewhere here cannot give.
--const caught = (resetKey: string) => ({
-+const caught = (resetKey: string, prevActive?: boolean) => ({
-   hasError: true,
-   error: new Error("Cannot read properties of undefined (reading 'nodeCount')"),
-+  dismissed: false,
-   resetKey,
-+  prevActive,
- })
- 
- describe('ErrorBoundary reset', () => {
-   it('clears a caught error when resetKey changes', () => {
-     expect(ErrorBoundary.getDerivedStateFromProps({ children: null, resetKey: '/topology' }, caught('/'))).toEqual({
-       hasError: false,
-       error: null,
-+      dismissed: false,
-       resetKey: '/topology',
-+      prevActive: undefined,
-     })
-   })
- 
-@@ -50,6 +54,51 @@ describe('ErrorBoundary reset', () => {
-     expect(ErrorBoundary.getDerivedStateFromError(new Error('boom'))).toEqual({
-       hasError: true,
-       error: new Error('boom'),
-+      dismissed: false,
-+    })
-+  })
-+
-+  it('keeps hasError latched on dismiss and resets when an animated overlay reopens', () => {
-+    let dismissedCalled = false
-+    const boundary = new ErrorBoundary({
-+      children: 'child',
-+      resetKey: 'default/app',
-+      overlay: true,
-+      active: true,
-+      onDismiss: () => { dismissedCalled = true },
-+    })
-+    boundary.state = caught('default/app', true)
-+    boundary.setState = (updater: any) => {
-+      const patch = typeof updater === 'function' ? updater(boundary.state, boundary.props) : updater
-+      boundary.state = { ...boundary.state, ...patch }
-+    }
-+
-+    boundary.handleDismiss()
-+    expect(dismissedCalled).toBe(true)
-+    expect(boundary.state.hasError).toBe(true)
-+    expect(boundary.state.dismissed).toBe(true)
-+    expect(boundary.render()).toBeNull()
-+
-+    // Exit animation (active: true -> false) keeps error + dismissal latched.
-+    const closing = ErrorBoundary.getDerivedStateFromProps(
-+      { children: 'child', resetKey: 'default/app', overlay: true, active: false },
-+      boundary.state,
-+    )
-+    expect(closing?.hasError).toBe(true)
-+    expect(closing?.dismissed).toBe(true)
-+    expect(closing?.prevActive).toBe(false)
-+
-+    // Reopening the same overlay (active: false -> true) during exit clears both.
-+    const reopened = ErrorBoundary.getDerivedStateFromProps(
-+      { children: 'child', resetKey: 'default/app', overlay: true, active: true },
-+      closing!,
-+    )
-+    expect(reopened).toEqual({
-+      hasError: false,
-+      error: null,
-+      dismissed: false,
-+      resetKey: 'default/app',
-+      prevActive: true,
-     })
-   })
- })
-```
-
----
-
-### Incident Patch 2: `0ac2bcae` (2026-12-10)
-**Commit Message**: Show a Flux HelmRelease mid-upgrade as Progressing, not Released (#3222)
-
-## Summary
-
-While Flux installs or upgrades a HelmRelease, its `Ready` condition is
-`Unknown` and `Released` still describes the **previous** revision, so
-Radar showed **Released** (healthy) for the whole upgrade, including one
-that is about to fail. It now shows the reconcile reason (for example
-**Progressing**) at the unknown level until Flux reports the result.
-
-## What changed
-
-- `getFluxHelmReleaseStatus`: `Ready=Unknown` returns its reason (or
-`Reconciling`) at the unknown level. `Released=True` stands in only when
-there is no `Ready` condition at all. This applies to the HelmRelease
-list, the resource drawer's status, and the generic resource status
-built on it. The GitOps page computes its own status and already showed
-Progressing.
-
-## Screenshots
-
-**HelmRelease list: an upgrade in flight reads Progressing**
-
-![HelmRelease list: an upgrade in flight reads
-Progressing](https://github.com/user-attachments/assets/d9a7d3c1-0a94-4b6c-8901-b0fe8f7b80a5)
-
-## Testing
-
-- New `getFluxHelmReleaseStatus` test case.
-- Live on an EKS test cluster running Flux: a throwaway HelmRelease
-upgraded to an image tag that n
-
-**File**: `packages/k8s-ui/src/components/resources/resource-utils-flux.test.ts` (modified, +9/-0)
-```diff
-@@ -7,6 +7,7 @@ import {
-   getExternalArtifactGenerator,
-   getExternalArtifactRevision,
-   getExternalArtifactStatus,
-+  getFluxHelmReleaseStatus,
-   isArtifactGeneratorPaused,
-   shortArtifactRevision,
- } from './resource-utils-flux'
-@@ -77,3 +78,11 @@ describe('ArtifactGenerator helpers', () => {
-     expect(getArtifactGeneratorStatus({ ...ag, status: ready('False') }).text).toBe('Not Ready')
-   })
- })
-+
-+describe('getFluxHelmReleaseStatus', () => {
-+  it('reads an upgrade in flight as unknown, not the previous release', () => {
-+    const upgrading = { status: { conditions: [{ type: 'Ready', status: 'Unknown', reason: 'Progressing' }, { type: 'Released', status: 'True' }] } }
-+    expect(getFluxHelmReleaseStatus(upgrading)).toMatchObject({ text: 'Progressing', level: 'unknown' })
-+    expect(getFluxHelmReleaseStatus({ status: { conditions: [{ type: 'Released', status: 'True' }] } }).level).toBe('healthy')
-+  })
-+})
-```
-
-**File**: `packages/k8s-ui/src/components/resources/resource-utils-flux.ts` (modified, +5/-0)
-```diff
-@@ -82,6 +82,11 @@ export function getFluxHelmReleaseStatus(hr: any): StatusBadge {
-     }
-     return { text: 'Failed', color: healthColors.unhealthy, level: 'unhealthy' }
-   }
-+  // Ready=Unknown is an install or upgrade in flight; Released still describes
-+  // the previous revision then, so it only stands in when Ready is absent.
-+  if (readyCondition?.status === 'Unknown') {
-+    return { text: readyCondition.reason || 'Reconciling', color: healthColors.unknown, level: 'unknown' }
-+  }
-   if (releasedCondition?.status === 'True') {
-     return { text: 'Released', color: healthColors.healthy, level: 'healthy' }
-   }
-```
-
----
-
-### Incident Patch 3: `cb6270f7` (2026-12-10)
-**Commit Message**: Keep the header loading while custom resources sync, and quiet the issues loading notice (#3210)
-
-## Summary
-
-Right after Radar connects to a cluster with many CRDs, the header's
-status dot turned green ("Connected") while Issues still said resources
-were loading, and the issues notice looked like a warning. Both
-described the same moment differently: Radar had finished API discovery,
-but its custom-resource watches were still on their first list, which
-the issue checks wait for. This makes the header tell the truth during
-that window and makes the issues notice read as an FYI rather than a
-problem.
-
-## What changed
-
-**Header loading state**
-- `DynamicResourceCache.FirstSyncPending()` (pkg/k8score) reports
-whether any watched custom resource is still on its first sync. A watch
-that has stalled past its initial window doesn't count, so a broken CRD
-can't hold the header in "loading" forever.
-- The dashboard adds `custom resources` to `partialData` while that
-holds, and the header reads "Loading custom resources…" with its pulsing
-dot.
-- The dashboard and issues queries poll every 5 seconds while something
-is loading (otherwise their normal 30 seconds), so neither the dot nor
-the not
-
-**File**: `internal/server/dashboard.go` (modified, +3/-0)
-```diff
-@@ -437,6 +437,9 @@ func (s *Server) handleDashboard(w http.ResponseWriter, r *http.Request) {
- 		resp.PartialData = append(resp.PartialData, "custom resources")
- 	} else {
- 		resp.NetworkPolicyCoverage = s.getDashboardNetworkPolicyCoverage(r, cache, namespaces)
-+		if dyn := conn.DynamicResourceCache(); dyn != nil && dyn.FirstSyncPending() {
-+			resp.PartialData = append(resp.PartialData, "custom resources")
-+		}
- 	}
- 	resp.Audit = s.getDashboardAudit(r, cache, namespaces)
- 	resp.GitOpsControllers = s.getDashboardGitOpsControllers(cache, namespaces)
-```
-
-**File**: `pkg/k8score/dynamic_cache.go` (modified, +15/-0)
-```diff
-@@ -1740,6 +1740,21 @@ func (d *DynamicResourceCache) WatchedGVRs() []schema.GroupVersionResource {
- 	return d.distinctGVRsLocked()
+@@ -50,6 +50,10 @@ type ConnectionStatus struct {
+ 	// answers again. Absent means no signal: reachable, or an older Radar.
+ 	// Set by the publisher; callers leave it empty.
+ 	APIUnreachableSince string `json:"apiUnreachableSince,omitempty"`
++	// AutoRetryStopped: Radar has stopped reconnecting on its own (desktop
++	// app, after repeated failures) and waits for the user to retry. Set by
++	// the publisher; callers leave it false.
++	AutoRetryStopped bool `json:"autoRetryStopped,omitempty"`
  }
  
-+// FirstSyncPending reports a watch still on its first list. A stalled watch
-+// doesn't count: its observation reads sync_stalled, and readers report it as
-+// not loaded rather than loading.
-+func (d *DynamicResourceCache) FirstSyncPending() bool {
-+	if d == nil {
+ var (
+@@ -291,6 +295,7 @@ func updateConnectionStatusLocked(status ConnectionStatus) (ConnectionStatus, bo
+ 	status.DisconnectedAt = outageStart(connectionStatus, status, time.Now())
+ 	status.ConnectionID = servingIDLocked()
+ 	status.APIUnreachableSince = apiUnreachableSinceLocked(status)
++	status.AutoRetryStopped = status.State == StateDisconnected && automaticRetriesStopped()
+ 	if connectionStatus == status {
+ 		return status, false
+ 	}
+@@ -308,6 +313,7 @@ func updateConnectionStatusLocked(status ConnectionStatus) (ConnectionStatus, bo
+ 
+ func connectionStatusChanged(status ConnectionStatus) {
+ 	if status.State == StateConnected {
++		resetAutomaticRetries()
+ 		resetInconclusiveStreak()
+ 	}
+ 	if status.State == StateDisconnected && runtimeAuthRecoveryOwed.Load() {
+@@ -316,6 +322,22 @@ func connectionStatusChanged(status ConnectionStatus) {
+ 	notifyConnectionChange(status)
+ }
+ 
++// publishAutomaticRetriesStopped flags the current disconnect so the error
++// screen stops saying Radar keeps checking in the background.
++func publishAutomaticRetriesStopped() {
++	connectionStatusMu.Lock()
++	status := connectionStatus
++	// A Retry may have reset the count after the caller decided to stop.
++	if status.State != StateDisconnected || status.AutoRetryStopped || !automaticRetriesStopped() {
++		connectionStatusMu.Unlock()
++		return
++	}
++	status.AutoRetryStopped = true
++	connectionStatus = status
++	connectionStatusMu.Unlock()
++	notifyConnectionChange(status)
++}
++
+ func notifyConnectionChange(status ConnectionStatus) {
+ 	connectionCallbacksMu.RLock()
+ 	callbacks := make([]ConnectionChangeCallback, len(connectionCallbacks))
+```
+
+**File**: `internal/k8s/context_manager.go` (modified, +9/-0)
+```diff
+@@ -242,6 +242,7 @@ var ErrReconnectSuperseded = errors.New("reconnect superseded by a newer operati
+ var ErrRetryAfterStop = errors.New("the cluster switch was stopped, so there is no connection to retry")
+ 
+ func PerformContextSwitch(newContext string) error {
++	resetAutomaticRetries()
+ 	return performContextSwitch(newContext, 0, false, nil)
+ }
+ 
+@@ -315,6 +316,11 @@ func credentialPluginStuck(ctx context.Context, prepared *preparedContext, probe
+ 	return getRuntimeAuthEndpointProbe()(endpointCtx, prepared.config) == nil
+ }
+ 
++// CurrentCredentialPluginStuck applies the same rule to the active context.
++func CurrentCredentialPluginStuck(ctx context.Context, probeErr error) bool {
++	return credentialPluginStuck(ctx, &preparedContext{usesExec: UsesExecAuth(), config: GetConfig()}, probeErr)
++}
++
+ // checkedSwitch carries a context that was prepared and found reachable
+ // before the switch took contextOpMu.
+ type checkedSwitch struct {
+@@ -335,6 +341,7 @@ func PerformCheckedContextSwitch(ctx context.Context, newContext string) error {
+ }
+ 
+ func performCheckedContextSwitch(ctx context.Context, newContext string, tracker *ContextSwitchTracker) error {
++	resetAutomaticRetries()
+ 	checked := &checkedSwitch{ctx: ctx, tracker: tracker}
+ 	if !shouldCheckBeforeSwitch(newContext) {
+ 		return performContextSwitch(newContext, 0, false, checked)
+@@ -389,6 +396,8 @@ func RetryLocalConnection(ctx context.Context) error {
+ }
+ 
+ func retryCurrentConnection(retry *checkedSwitch) error {
++	// A user's Retry gives automatic reconnects a fresh budget.
++	resetAutomaticRetries()
+ 	if err := contextOperationsBlockedErr(); err != nil {
+ 		return fmt.Errorf("%w: %w", ErrContextSwitchPreflight, err)
+ 	}
+```
+
+**File**: `internal/k8s/runtime_auth_recovery.go` (modified, +80/-1)
+```diff
+@@ -6,12 +6,13 @@ import (
+ 	"fmt"
+ 	"log"
+ 	"strings"
++	"sync"
+ 	"sync/atomic"
+ 	"time"
+ )
+ 
+ const (
+-	defaultRuntimeAuthRecoveryInitialInterval = 30 * time.Second
++	defaultRuntimeAuthRecoveryInitialInterval = 5 * time.Second
+ 	defaultRuntimeAuthRecoveryMaxInterval     = 5 * time.Minute
+ 	// A hung exec plugin leaks a blocked goroutine per probe (client-go
+ 	// serializes plugin invocations process-wide, so at most one child
+@@ -40,15 +41,61 @@ var (
+ 	// nil selects the production reconnect path; tests replace it to isolate
+ 	// recovery-loop timing and retry behavior.
+ 	runtimeAuthReconnect func(string, uint64) error
++
++	// Zero means retry forever. The desktop app sets a limit: someone is at
++	// the screen to click Retry, and each retry re-runs the credential
++	// plugin, which for a browser sign-in opens a new tab.
++	runtimeAuthRecoveryRetryLimit atomic.Int32
++	// Guards the two counters below. A reset and the counting of a failure
++	// must not interleave, or a Retry could land between the generation
++	// check and the increment.
++	runtimeAuthRecoveryCountMu sync.Mutex
++	// Failed automatic retries since the last connect, Retry, or switch.
++	runtimeAuthRecoveryFailures int32
++	// Bumped by each reset, so a probe that started before a Retry or
++	// switch doesn't count against the next attempt's budget.
++	runtimeAuthRecoveryResets uint64
+ )
+ 
++// SetAutomaticRetryLimit stops automatic reconnects after limit consecutive
++// failures, until the user retries or switches context. Desktop only. It
++// applies only to contexts that use an exec credential plugin: retrying a
++// static token or certificate runs nothing, and keeps picking up a re-login
++// that rewrites the kubeconfig (oc login).
++func SetAutomaticRetryLimit(limit int) {
++	runtimeAuthRecoveryRetryLimit.Store(int32(limit))
++}
++
++func automaticRetriesStopped() bool {
++	runtimeAuthRecoveryCountMu.Lock()
++	defer runtimeAuthRecoveryCountMu.Unlock()
++	return automaticRetriesStoppedLocked()
++}
++
++func automaticRetriesStoppedLocked() bool {
++	limit := runtimeAuthRecoveryRetryLimit.Load()
++	return limit > 0 && runtimeAuthRecoveryFailures >= limit
++}
++
++// resetAutomaticRetries is called when the user retries or switches context,
++// and on every successful connect.
++func resetAutomaticRetries() {
++	runtimeAuthRecoveryCountMu.Lock()
++	defer runtimeAuthRecoveryCountMu.Unlock()
++	runtimeAuthRecoveryResets++
++	runtimeAuthRecoveryFailures = 0
++}
++
+ // startRuntimeAuthRecovery keeps a headless deployment (MCP-only, no browser
+ // tab) from wedging permanently after an auth failure: nothing else would
+ // ever retry once the user restores credentials, so the server re-probes on a
+ // backoff and reconnects itself. Browser sessions benefit too — the reconnect
+ // surfaces through SSE and the status poll. The worker reads its target from
+ // the live connection status, so one worker serves consecutive episodes.
+ func startRuntimeAuthRecovery() {
++	if automaticRetriesStopped() {
++		return
++	}
+ 	if !runtimeAuthRecoveryActive.CompareAndSwap(false, true) {
+ 		select {
+ 		case runtimeAuthRecoveryNudge <- struct{}{}:
+@@ -112,6 +159,9 @@ func runRuntimeAuthRecovery() {
+ 			continue
+ 		}
+ 		contextName := status.Context
++		runtimeAuthRecoveryCountMu.Lock()
++		observedResets := runtimeAuthRecoveryResets
++		runtimeAuthRecoveryCountMu.Unlock()
+ 		ctx, cancel := context.WithTimeout(context.Background(), connectionTestOperationTimeout())
+ 		err := getRuntimeAuthProbe()(ctx)
+ 		cancel()
+@@ -131,6 +181,9 @@ func runRuntimeAuthRecovery() {
+ 			}
+ 		}
+ 		if err != nil {
++			if recordAutomaticRetryFailure(observedResets) {
++				return
++			}
+ 			interval = nextRuntimeAuthRecoveryInterval(interval, err, maxInterval, hungInterval)
+ 			continue
+ 		}
+@@ -143,6 +196,9 @@ func runRuntimeAuthRecovery() {
+ 		}
+ 		if switchErr != nil {
+ 			log.Printf("[k8s] Automatic reconnect failed for context %q: %v", SanitizeForLog(contextName), switchErr)
++			if recordAutomaticRetryFailure(observedResets) {
++				return
++			}
+ 			interval = nextRuntimeAuthRecoveryInterval(interval, switchErr, maxInterval, hungInterval)
+ 			continue
+ 		}
+@@ -152,6 +208,29 @@ func runRuntimeAuthRecovery() {
+ 	}
+ }
+ 
++// recordAutomaticRetryFailure counts a failed automatic retry and reports
++// whether automatic retries have now stopped.
++func recordAutomaticRetryFailure(observedResets uint64) bool {
++	if !UsesExecAuth() {
 +		return false
 +	}
-+	for _, gvr := range d.WatchedGVRs() {
-+		if o := d.Observation(gvr); o.State == DynamicObservationSyncing && o.ReasonCode == "initial_sync" {
-+			return true
++	runtimeAuthRecoveryCountMu.Lock()
++	if runtimeAuthRecoveryResets != observedResets {
++		runtimeAuthRecoveryCountMu.Unlock()
++		return false
++	}
++	runtimeAuthRecoveryFailures++
++	failures := runtimeAuthRecoveryFailures
++	stopped := automaticRetriesStoppedLocked()
++	runtimeAuthRecoveryCountMu.Unlock()
++	if !stopped {
++		return false
++	}
++	log.Printf("[k8s] Stopped automatic reconnects after %d failed attempts; waiting for Retry", failures)
++	publishAutomaticRetriesStopped()
++	return true
++}
++
+ func runtimeAuthRecoveryStillOwed() bool {
+ 	return runtimeAuthRecoveryOwed.Load() && Ge
+```
+
+**File**: `internal/k8s/runtime_auth_test.go` (modified, +167/-0)
+```diff
+@@ -1722,3 +1722,170 @@ func TestAuthRecoveryReopensClosedCandidateWithoutBrowser(t *testing.T) {
+ 		t.Fatalf("recovery effects = %+v, want [%+v]", effects, want)
+ 	}
+ }
++
++func TestRuntimeAuthRecoveryFirstRetryIsQuick(t *testing.T) {
++	ResetTestState()
++	t.Cleanup(ResetTestState)
++	if initial, _, _ := runtimeAuthRecoveryIntervals(); initial != 5*time.Second {
++		t.Fatalf("first automatic retry after %v, want 5s", initial)
++	}
++}
++
++func waitForRecoveryWorkerExit(t *testing.T) {
++	t.Helper()
++	deadline := time.Now().Add(2 * time.Second)
++	for runtimeAuthRecoveryActive.Load() {
++		if time.Now().After(deadline) {
++			t.Fatal("recovery worker did not stop")
 +		}
++		time.Sleep(time.Millisecond)
 +	}
-+	return false
 +}
 +
- // distinctGVRsLocked returns the unique GVRs that have at least one informer,
- // collapsing the per-namespace keys. Caller must hold d.mu.
- func (d *DynamicResourceCache) distinctGVRsLocked() []schema.GroupVersionResource {
-```
-
-**File**: `pkg/k8score/dynamic_cache_observation_test.go` (modified, +42/-0)
-```diff
-@@ -115,6 +115,9 @@ func TestDynamicResourceObservationTracksOnDemandSyncAndExactGVR(t *testing.T) {
- 	if syncing.Scope != DynamicObservationScopeCluster || syncing.ReasonCode != "initial_sync" {
- 		t.Fatalf("syncing scope/reason = %+v", syncing)
- 	}
-+	if !cache.FirstSyncPending() {
-+		t.Fatal("a watch on its first list is not reported as pending")
-+	}
- 	if got := cache.Observation(colliding); got.State != DynamicObservationUnwatched {
- 		t.Fatalf("same-named GVR inherited observation from another group: %+v", got)
- 	}
-@@ -134,6 +137,9 @@ func TestDynamicResourceObservationTracksOnDemandSyncAndExactGVR(t *testing.T) {
- 	if !cache.WaitForSync(observed, 3*time.Second) {
- 		t.Fatal("on-demand informer did not sync")
- 	}
-+	if cache.FirstSyncPending() {
-+		t.Fatal("a synced watch is still reported as pending")
-+	}
- 	watched := cache.Observation(observed)
- 	if watched.State != DynamicObservationSynced || watched.ReasonCode != "informer_synced" {
- 		t.Fatalf("watched observation = %+v", watched)
-@@ -794,3 +800,39 @@ func TestDynamicReadableObjectAnswersOnlyFromSyncedServingInformers(t *testing.T
- 		t.Fatalf("after the replacement: found=%v ok=%v; want the unloaded cluster-wide informer to prove nothing", found, ok)
- 	}
- }
-+
-+// A watch past the stall threshold reads as not loaded, so it no longer counts
-+// as a first sync in progress.
-+func TestFirstSyncPendingSkipsStalledWatches(t *testing.T) {
-+	gvr := schema.GroupVersionResource{Group: "example.io", Version: "v1", Resource: "widgets"}
-+	dyn := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(), map[schema.GroupVersionResource]string{gvr: "WidgetList"})
-+	release := make(chan struct{})
-+	defer close(release)
-+	dyn.PrependReactor("list", "widgets", func(k8stesting.Action) (bool, runtime.Object, error) {
-+		<-release
-+		return false, nil, nil
++func TestRuntimeAuthRecoveryStopsAfterRetryLimitUntilUserRetries(t *testing.T) {
++	ResetTestState()
++	t.Cleanup(ResetTestState)
++	prevExec := SetTestContextUsesExec(true)
++	t.Cleanup(func() { SetTestContextUsesExec(prevExec) })
++	setRuntimeAuthRecoveryIntervalsForTest(time.Millisecond, 2*time.Millisecond)
++	SetAutomaticRetryLimit(3)
++	var probes atomic.Int32
++	setRuntimeAuthProbe(func(context.Context) error {
++		probes.Add(1)
++		return errors.New("getting credentials: exec: executable kubelogin failed with exit code 1")
 +	})
-+	d, err := NewDynamicResourceCache(DynamicCacheConfig{DynamicClient: dyn})
-+	if err != nil {
-+		t.Fatal(err)
++	disconnected := ConnectionStatus{State: StateDisconnected, Context: "desktop-context", ErrorType: "auth"}
++
++	SetConnectionStatus(disconnected)
++	waitForRecoveryWorker(t)
++	waitForRecoveryWorkerExit(t)
++	time.Sleep(20 * time.Millisecond)
++	if got := probes.Load(); got != 3 {
++		t.Fatalf("automatic retries = %d, want 3 then stop", got)
 +	}
-+	t.Cleanup(d.Stop)
-+	if d.FirstSyncPending() {
-+		t.Fatal("no watch, yet a first sync is pending")
++	if status := GetConnectionStatus(); !status.AutoRetryStopped {
++		t.Fatalf("status = %+v, want AutoRetryStopped", status)
 +	}
-+	if err := d.startWatching(gvr, ""); err != nil {
-+		t.Fatal(err)
++	if !RuntimeAuthRecoveryOwed() {
++		t.Fatal("recovery debt cleared while still disconnected; the browser would start retrying")
 +	}
-+	if !d.FirstSyncPending() {
-+		t.Fatal("a fresh watch is not reported as pending")
++
++	// Retry runs the user's reconnect, which fails here, and the handler
++	// publishes the failure. That must restart the automatic cycle.
++	// The Retry may run the plugin once itself; count only what follows.
++	_ = RetryCurrentConnection()
++	afterRetry := probes.Load()
++	SetConnectionStatus(disconnected)
++	if GetConnectionStatus().AutoRetryStopped {
++		t.Fatal("status still says retries stopped right after the user retried")
 +	}
-+	d.mu.Lock()
-+	d.informers[informerKey{gvr: gvr}].startedAt = time.Now().Add(-time.Minute)
-+	d.mu.Unlock()
-+	if d.FirstSyncPending() {
-+		t.Fatal("a stalled watch is still reported as pending")
++	waitForRecoveryWorker(t)
++	waitForRecoveryWorkerExit(t)
++	if got := probes.Load() - afterRetry; got != 3 {
++		t.Fatalf("automatic retries after Retry = %d, want 3", got)
 +	}
-+	if (*DynamicResourceCache)(nil).FirstSyncPending() {
-+		t.Fatal("nil cache reports a pending sync")
++
++	// Switching context also gives the next outage a fresh budget.
++	_ = PerformContextSwitch("desktop-context")
++	afterSwitch := probes.Load()
++	SetConnectionStatus(disconnected)
++	waitForRecoveryWorker(t)
++	waitForRecoveryWorkerExit(t)
++	if got := probes.Load() - afterSwitch; got != 3 {
++		t.Fatalf("automatic retries after a context switch = %d, want 3", got)
++	}
++
++	// A successful connect resets the count for the next outage.
++	t.Cleanup(SnapshotTestConnection())
++	PublishTestConnectionStatus(ConnectionStatus{State: StateConnected, Context: "desktop-context"})
++	afterConnect := probes.Load()
++	SetConnectionStatus(disconnected)
++	waitForRecoveryWorker(t)
++	waitForRecoveryWorkerExit(t)
++	if got := probes.Load() - afterConnect; got != 3 {
++		t.Fatalf("automatic retries after reconnecting = %d, want 3", got)
 +	}
 +}
-```
-
-**File**: `web/src/api/client.ts` (modified, +10/-2)
-```diff
-@@ -12,6 +12,7 @@ import { knownKindForPluralWithGroup, pluralToKind } from '@skyhook-io/k8s-ui/ut
- import { useEffect, useRef, useCallback, useMemo, useState } from 'react'
- import { argoSyncOptionsForRequest, issueOccurrence, issueRowKey, type IssueRowChange } from '@skyhook-io/k8s-ui'
- import { useClusterConnected } from '../context/clusterConnected'
-+import { dashboardClusterLoadState } from '../types/clusterLoadState'
- import type { KueueAdmissionResponse, KueuePositionResponse } from '@skyhook-io/k8s-ui/types/scheduling'
- import type { KueueQueueMembership, KueueQueueWorkloadsResponse } from '@skyhook-io/k8s-ui/types/kueue-queues'
- import { kueueQueueRetryable } from '@skyhook-io/k8s-ui/utils/kueue-queue-workloads'
-@@ -111,6 +112,9 @@ import type { DeploymentMode } from '../types'
- const DASHBOARD_REFRESH_INTERVAL_MS = 30_000;
- const AUDIT_REFRESH_INTERVAL_MS = 60_000;
- const ISSUES_REFRESH_INTERVAL_MS = 30_000;
-+// While Radar is still loading part of the cluster, the answer changes within
-+// seconds, so the loading state shouldn't outlive the load by a whole cycle.
-+const WARMUP_REFRESH_INTERVAL_MS = 5_000;
- const COST_REFRESH_INTERVAL_MS = 60_000;
- const CAPACITY_REFRESH_INTERVAL_MS = 30_000;
- const COST_DISCOVERY_RETRY_INTERVAL_MS = 5_000;
-@@ -771,7 +775,8 @@ export function useDashboard(
-     queryFn: () => fetchJSON(`/dashboard${params}`),
-     enabled: options?.enabled ?? true,
-     staleTime: 15000, // 15 seconds
--    refetchInterval: DASHBOARD_REFRESH_INTERVAL_MS,
-+    refetchInterval: (query) =>
-+      dashboardClusterLoadState(query.state.data).loading ? WARMUP_REFRESH_INTERVAL_MS : DASHBOARD_REFRESH_INTERVAL_MS,
-   });
- }
- 
-@@ -932,7 +937,10 @@ export function useIssues(namespaces: string[] = [], enabled = true, kind?: stri
-     queryKey: view ? [...key, view] : key,
-     queryFn: ({ signal }) => fetchJSON(`/issues${query ? `?${query}` : ''}`, signal),
-     staleTime: 30000,
--    refetchInterval: ISSUES_REFRESH_INTERVAL_MS,
-+    refetchInterval: (query) =>
-+      query.state.data?.unchecked_sources?.some((source) => source.reason === 'kind_sync_pending')
-+        ? WARMUP_REFRESH_INTERVAL_MS
-+        : ISSUES_REFRESH_INTERVAL_MS,
-     enabled,
-   });
- }
-```
-
-**File**: `web/src/components/home/HomeView.tsx` (modified, +50/-27)
-```diff
-@@ -34,8 +34,8 @@ import {
- import { formatCompactAge } from '@skyhook-io/k8s-ui/utils/format'
- import { ClusterHealthCard } from './ClusterHealthCard'
- import { AlertTriangle, CheckCircle, Loader2, Shield } from 'lucide-react'
--import { uncheckedSourceLines } from '../issues/uncheckedSources'
--import { UncheckedSourceHelp } from '../issues/UncheckedSourceHelp'
-+import { uncheckedSourceNotice, type UncheckedNotice } from '../issues/uncheckedSources'
-+import { UncheckedLoadingLine, UncheckedSourceHelp } from '../issues/UncheckedSourceHelp'
- import { clsx } from 'clsx'
- import { getVersionUpdateStatus } from '../../utils/version'
- import { RadarVersionLine } from './RadarVersionLine'
-@@ -274,7 +274,7 @@ export function HomeView({ namespaces, fallbackClusterLoadState, onNavigateToVie
-             issues={issues}
-             issueCount={issueCount}
-             visibility={issuesData?.visibility}
--            uncheckedLines={uncheckedSourceLines(issuesData?.unchecked_sources)}
-+            uncheckedNotice={uncheckedSourceNotice(issuesData?.unchecked_sources)}
-             onRetryIssues={() => { void refetchIssues({ cancelRefetch: false }) }}
-             hasData={!!issuesData}
-             isLoading={issuesLoading && !issuesData}
-@@ -326,9 +326,9 @@ interface ProblemsPanelProps {
-   issues: Issue[]
-   issueCount: number
-   visibility?: IssuesResponse['visibility']
--  /** One line per issue source Radar couldn't check. Any line means an
--   *  empty list isn't an all-clear. */
--  uncheckedLines?: string[]
-+  /** The issue sources Radar couldn't check. Any line means an empty list
-+   *  isn't an all-clear. */
-+  uncheckedNotice?: UncheckedNotice
-   onRetryIssues: () => void
-   hasData: boolean
-   isLoading: boolean
-@@ -344,7 +344,7 @@ export function ProblemsPanel({
-   issues,
-   issueCount,
-   visibility,
--  uncheckedLines = [],
-+  uncheckedNotice = NO_UNCHECKED,
-   onRetryIssues,
-   hasData,
-   isLoading,
-@@ -355,7 +355,11 @@ export function ProblemsPanel({
-   onNavigateToIssue,
-   onResourceClick,
- }: ProblemsPanelProps) {
-+  const { lines: uncheckedLines, loadingKinds, onlyLoading } = uncheckedNotice
-   const unchecked = uncheckedLines.length > 0
-+  const uncheckedHelp = (
-+    <UncheckedSourceHelp onRetry={onRetryIssues} isRefreshing={isRefreshing} loadingKinds={loadingKinds} />
-+  )
-   // While rows swap their age and chip for Investigate, those two lose their
-   // tooltips: hovering them is what swaps them out, and the tooltip would open
-   // over the action under a pointer that hasn't moved since.
-@@ -365,18 +369,22 @@ export function ProblemsPanel({
-   const hasHardError = !!error && !hasData
-   const hasLimitedVisibility = !!visibility?.impact
-   const isTruncated = issueCount > totalReturned
-+  // A first load clears on its own, so it doesn't color the panel.
-+  const uncheckedGap = unchecked && !onlyLoading
-   const titleClass = hasCriticalIssues
-     ? 'text-red-500'
--    : hasIssues || hasHardError || hasLimitedVisibility || unchecked
-+    : hasIssues || hasHardError || hasLimitedVisibility || uncheckedGap
-       ? 'text-amber-500'
-       : 'text-theme-text-secondary'
-   const countClass = hasHardError
-     ? 'status-unknown'
-     : hasCriticalIssues
-       ? 'status-unhealthy'
--      : hasIssues || hasLimitedVisibility || unchecked
-+      : hasIssues || hasLimitedVisibility || uncheckedGap
-         ? 'status-degraded'
--        : 'status-healthy'
-+        : unchecked
-+          ? 'status-unknown'
-+          : 'status-healthy'
-   const countLabel = isLoading ? '...' : hasHardError ? 'error' : String(issueCount)
- 
-   return (
-@@ -426,10 +434,16 @@ export function ProblemsPanel({
-               </ProblemsPanelNotice>
-             )}
-             {(issues.length > 0 || hasLimitedVisibility) && unchecked && (
--              <ProblemsPanelNotice tone="warning">
--                {uncheckedLines.map((line) => <p key={line}>{line}</p>)}
--                <UncheckedSourceHelp onRetry={onRetryIssues} isRefreshing={isRefreshing} />
--              </ProblemsPanelNotice>
-+              onlyLoading ? (
-+                <ProblemsPanelNotice tone="quiet" loading>
-+                  <p><UncheckedLoadingLine kinds={loadingKinds} /></p>
-+                </ProblemsPanelNotice>
-+              ) : (
-+                <ProblemsPanelNotice tone="warning">
-+                  {uncheckedLines.map((line) => <p key={line}>{line}</p>)}
-+                  {uncheckedHelp}
-+                </ProblemsPanelNotice>
-+              )
-             )}
-             {isTruncated && (
-               <ProblemsPanelNotice tone="neutral">
-@@ -440,19 +454,23 @@ export function ProblemsPanel({
-             {issues.length === 0 ? (
-               <ProblemsPanelState
-                 icon={
--                  hasLimitedVisibility || unchecked
--                    ? <AlertTriangle className="h-5 w-5 text-amber-500" />
--                    : <CheckCircle className="h-5 w-5 text-green-500" />
-+                  onlyLoading && !hasLimitedVisibility
-+ 
-```
-
-**File**: `web/src/components/home/ProblemsPanel.test.tsx` (modified, +24/-2)
-```diff
-@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
- import { renderToString } from 'react-dom/server'
- import type { Issue } from '@skyhook-io/k8s-ui'
- import { ProblemsPanel } from './HomeView'
--import { uncheckedSourceLines } from '../issues/uncheckedSources'
-+import { uncheckedSourceNotice } from '../issues/uncheckedSources'
- import type { IssuesResponse } from '../../api/client'
- 
- vi.mock('../diagnose/LocalDiagnoseAction', () => ({ IssueDiagnoseButton: () => null, useIssueDiagnoseShown: () => true }))
-@@ -21,7 +21,7 @@ function render(props: { issues?: Issue[]; unchecked?: IssuesResponse['unchecked
-     <ProblemsPanel
-       issues={issues}
-       issueCount={issues.length}
--      uncheckedLines={uncheckedSourceLines(props.unchecked)}
-+      uncheckedNotice={uncheckedSourceNotice(props.unchecked)}
-       onRetryIssues={() => {}}
-       visibility={props.visibility}
-       hasData
-@@ -82,3 +82,25 @@ describe('Home Active Issues when Radar could not read Helm releases', () => {
-     expect(html.split(generic).length - 1).toBe(1)
-   })
- })
 +
-+describe('Home Active Issues while Radar is still loading', () => {
-+  const loading: IssuesResponse['unchecked_sources'] = [
-+    { source: 'kueue', reason: 'kind_sync_pending', kinds: [{ group: 'kueue.x-k8s.io', kind: 'ClusterQueue' }] },
-+  ]
++func TestRuntimeAuthRecoveryKeepsRetryingWithoutLimit(t *testing.T) {
++	ResetTestState()
++	t.Cleanup(ResetTestState)
++	setRuntimeAuthRecoveryIntervalsForTest(time.Millisecond, 2*time.Millisecond)
++	var probes atomic.Int32
++	setRuntimeAuthProbe(func(context.Context) error {
++		probes.Add(1)
++		return errors.New("getting credentials: exec: executable kubelogin failed with exit code 1")
++	})
 +
-+  it('says so in one quiet line above the rows, not as a warning', () => {
-+    const html = render({ issues: [issue], unchecked: loading })
-+    expect(html).toContain('Still loading')
-+    expect(html).toContain('so their issues may not show yet.')
-+    expect(html).toContain('loading-border')
-+    expect(html).not.toContain('bg-amber-500/10')
-+    expect(html).not.toContain('Why is this shown?')
-+  })
++	SetConnectionStatus(ConnectionStatus{State: StateDisconnected, Context: "server-context", ErrorType: "auth"})
++	deadline := time.Now().Add(2 * time.Second)
++	for probes.Load() < 10 {
++		if time.Now().After(deadline) {
++			t.Fatalf("automatic retries = %d, want server mode to keep going", probes.Load())
++		}
++		time.Sleep(time.Millisecond)
++	}
++	if !runtimeAuthRecoveryActive.Load() || GetConnectionStatus().AutoRetryStopped {
++		t.Fatal("server mode stopped retrying")
++	}
++}
 +
-+  it('reads an empty list as not found yet', () => {
-+    const html = render({ unchecked: loading })
-+    expect(html).toContain('No issues found yet')
-+    expect(html).not.toContain('text-amber-500')
-+    expect(html).not.toContain('No active issues')
-+  })
-+})
-```
-
-**File**: `web/src/components/issues/IssuesPane.tsx` (modified, +14/-8)
-```diff
-@@ -36,8 +36,8 @@ import { SharedInstallAiLine } from "../cloudHints/SharedInstallAiLine";
- import { useDiagnose } from "../diagnose/DiagnoseContext";
- import { useCloudHintsEnabled } from "../cloudHints/cloudHints";
- import { recordUsageEvent } from "../../api/usage-data";
--import { uncheckedSourceLines, uncheckedSubjectWhy } from "./uncheckedSources";
--import { UncheckedSourceHelp } from "./UncheckedSourceHelp";
-+import { uncheckedSourceNotice, uncheckedSubjectWhy } from "./uncheckedSources";
-+import { UncheckedLoadingLine, UncheckedSourceHelp } from "./UncheckedSourceHelp";
- import { useClearLinkedIssue } from "../../utils/page-links";
- import { useIssueExpansion, useIssueRowNotes } from "./useIssueExpansion";
- import {
-@@ -367,7 +367,8 @@ export function IssuesPane({
-   const [onlyNew, setOnlyNew] = useState(false);
-   // The filter lives in the row: once the row is gone, so is the filter.
-   const filterNew = onlyNew && sinceRowVisible;
--  const uncheckedLines = subject ? [] : uncheckedSourceLines(data?.unchecked_sources);
-+  const uncheckedNotice = uncheckedSourceNotice(subject ? [] : data?.unchecked_sources);
-+  const uncheckedLines = uncheckedNotice.lines;
-   // With a subject set, the tiles and the list both describe the subject.
-   const scopeIssues = subjectState
-     ? subjectState.state === "found" ? subjectState.issues : []
-@@ -518,12 +519,17 @@ export function IssuesPane({
-       {/* Unchecked-source honesty: the rows can't include issues from a
-           source Radar couldn't check. With no rows the empty state below says
-           it instead. */}
--      {issueCount > 0 && uncheckedLines.length > 0 && (
-+      {issueCount > 0 && uncheckedNotice.onlyLoading && (
-+        <p className="loading-border relative rounded-lg border border-theme-border px-3 py-1.5 text-xs text-theme-text-tertiary">
-+          <UncheckedLoadingLine kinds={uncheckedNotice.loadingKinds} />
-+        </p>
-+      )}
-+      {issueCount > 0 && uncheckedLines.length > 0 && !uncheckedNotice.onlyLoading && (
-         <div className="flex items-start gap-2 rounded-lg border border-theme-border bg-theme-elevated px-3 py-2 text-xs text-theme-text-secondary">
-           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
-           <div className="min-w-0 flex-1">
-             {uncheckedLines.map((line) => <p key={line}>{line}</p>)}
--            <UncheckedSourceHelp onRetry={() => { void refetch({ cancelRefetch: false }); }} isRefreshing={isFetching} />
-+            <UncheckedSourceHelp onRetry={() => { void refetch({ cancelRefetch: false }); }} isRefreshing={isFetching} loadingKinds={uncheckedNotice.loadingKinds} />
-           </div>
-         </div>
-       )}
-@@ -604,9 +610,9 @@ export function IssuesPane({
-         <EmptyState
-           tone="neutral"
-           variant="card"
--          headline="No issues found"
--          body={uncheckedLines.join(" ")}
--          action={<UncheckedSourceHelp onRetry={() => { void refetch({ cancelRefetch: false }); }} isRefreshing={isFetching} />}
-+          headline={uncheckedNotice.onlyLoading ? "No issues found yet" : "No issues found"}
-+          body={uncheckedNotice.onlyLoading ? <UncheckedLoadingLine kinds={uncheckedNotice.loadingKinds} /> : uncheckedLines.join(" ")}
-+          action={uncheckedNotice.onlyLoading ? undefined : <UncheckedSourceHelp onRetry={() => { void refetch({ cancelRefetch: false }); }} isRefreshing={isFetching} />}
-         />
-       ) : !subject && error && issueCount === 0 ? (
-         <EmptyState
-```
-
-**File**: `web/src/components/issues/UncheckedSourceHelp.test.tsx` (modified, +17/-0)
-```diff
-@@ -40,3 +40,20 @@ it('keeps the coverage warning visible when help closes and prevents duplicate r
-     host.remove()
-   }
- })
++func TestRuntimeAuthRecoveryProbeFromBeforeRetryDoesNotCount(t *testing.T) {
++	ResetTestState()
++	t.Cleanup(ResetTestState)
++	prevExec := SetTestContextUsesExec(true)
++	t.Cleanup(func() { SetTestContextUsesExec(prevExec) })
++	setRuntimeAuthRecoveryIntervalsForTest(time.Millisecond, 2*time.Millisecond)
++	SetAutomaticRetryLimit(1)
++	started, release := make(chan struct{}), make(chan struct{})
++	var probes atomic.Int32
++	setRuntimeAuthProbe(func(context.Context) error {
++		if probes.Add(1) == 1 {
++			close(started)
++			<-release
++		}
++		return errors.New("getting credentials: exec: executable kubelogin failed with exit code 1")
++	})
 +
-+it('names what is still loading beside the other gaps', async () => {
-+  const host = document.createElement('div')
-+  document.body.append(host)
-+  const root = createRoot(host)
-+  try {
-+    await act(async () => root.render(
-+      <UncheckedSourceHelp onRetry={vi.fn()} isRefreshing={false} loadingKinds={['ClusterQueues', 'Secrets']} />,
-+    ))
-+    await act(async () => host.querySelector<HTMLButtonElement>('button[aria-expanded]')?.click())
-+    expect(host.textContent).toContain('Radar is still loading ClusterQueues and Secrets from the cluster.')
-+    expect([...host.querySelectorAll('button')].some((b) => b.textContent === 'Check again')).toBe(true)
-+  } finally {
-+    await act(async () => root.unmount())
-+    host.remove()
-+  }
-+})
++	SetConnectionStatus(ConnectionStatus{State: StateDisconnected, Context: "desktop-context", ErrorType: "auth"})
++	<-started
++	resetAutomaticRetries() // the user clicked Retry while that probe 
 ```
 
 #### Recent Merged Pull Requests:
@@ -3329,8 +3287,8 @@ the not
 - **PR #3221** (2026-12-10): Pod problem filters for Failing and Degraded pods (@nadaverell)
 - **PR #3220** (2026-12-10): Treat a DaemonSet with no matching nodes as healthy (@nadaverell)
 - **PR #3219** (2026-12-11): Drawings on page headers (@nadaverell)
+- **PR #3218** (2026-12-11): Emerald accent and Radar Cloud dark surfaces across the app (@nadaverell)
 - **PR #3215** (2026-12-11): Stop Radar Cloud install paths from setting rbac.secrets (@nadaverell)
-- **PR #3214** (2026-12-11): Let Radar Cloud tiers get the Helm roles separately (@nadaverell)
 
 ---
 
@@ -3350,36 +3308,43 @@ the not
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): code-split non-Home views, drawers, dock, and enable k8s-ui tree-shaking
+## X. Emerald accent and Radar Cloud dark surfaces across the app
 
 **RULE**:
-When implementing operations in `packages/k8s-ui/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `DESIGN.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43e51ee8`: ui): code-split non-Home views, drawers, dock, and enable k8s-ui tree-shaking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af414a24`: Emerald accent and Radar Cloud dark surfaces across the app. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/package.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `DESIGN.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  "sideEffects": [
-    "*.css",
-    "./src/components/ui/monacoEditorFeatures.ts",
-    "./src/components/ui/monacoRuntime.ts",
-    "./src/components/ui/monacoYaml.worker.ts"
-  ],
+Cool, professional, data-dense. A barely-blue-tinted neutral palette — not generic gray, not flashy. Light mode defaults to cool off-white surfaces; dark mode to deep navy-black. The brand accent is emerald (`#047857` light / `#10B981` dark): saturated enough to stand out, restrained enough for a tool you stare at all day. Information density is high (K8s dashboards), so the palette relies on subtle background layering and muted borders rather than heavy visual chrome.
+| `bg-theme-base` | `--bg-base` | `#F0F3F9` | `#050B14` | Page background, header, toolbar chrome |
+| `bg-theme-surface` | `--bg-surface` | `#F8FBFE` | `#0E1A2C` | Panels: cards, tables, side panes, graph nodes |
+| `bg-theme-raised` | `--bg-raised` | `#FFFFFF` | `#17253D` | Small things that float over the page: menus, popovers, dialogs, chart tooltips, canvas controls |
+| `bg-theme-sheet` | `--bg-sheet` | = surface | = surface | Drawers and side sheets. `bg-theme-sheet-expanded` (= sheet) is a drawer opened to full page |
+| `bg-theme-well` | `--bg-well` | `#F1F4F9` | `#0A1626` | A recessed area inside a panel or sheet: inner cards (`.card-inner`, `.card-inner-lg`), code and log blocks, inline code chips |
+| `bg-them
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Cool, professional, data-dense. A barely-blue-tinted neutral palette — not generic gray, not flashy. Light mode defaults to cool off-white surfaces; dark mode to deep navy-black. The brand accent is a refined mid-blue (`#4A7CC9` light / `#6A9FE0` dark) — saturated enough to stand out, restrained enough for a tool you stare at all day. Information density is high (K8s dashboards), so the palette relies on subtle background layering and muted borders rather than heavy visual chrome.
+| `bg-theme-base` | `--bg-base` | `#F0F3F9` | `#0B0F1E` | Page background, header, toolbar chrome |
+| `bg-theme-surface` | `--bg-surface` | `#F8FBFE` | `#14192A` | Panels: cards, tables, side panes, graph nodes |
+| `bg-theme-raised` | `--bg-raised` | = surface | = surface | Small things that float over the page: menus, popovers, dialogs, chart tooltips, canvas controls |
+| `bg-theme-sheet` | `--bg-sheet` | = surface | = surface | Drawers and side sheets. `bg-theme-sheet-expanded` (= base) is a drawer opened to full page |
+| `bg-theme-well` | `--bg-well` | = base | = base | A recessed area inside a panel or sheet: inner cards (`.card-inner`, `.card-inner-lg`), code and log blocks, inline code chips |
+| `bg
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43e51ee8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af414a24` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

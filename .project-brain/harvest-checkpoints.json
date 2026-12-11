@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T21:02:27.874Z",
+  "last_updated": "2026-12-11T21:15:23.625Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -800,14 +800,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "b93b476fa6894c801bcc2e3417a62909180dd24ecfd511307646bf566b3291a8",
-      "verified_at": "2026-12-10T06:03:07.239Z",
+      "content_hash": "1778b036cbf7b534a1e0182caf7fb74326743cfbd775347b50b18ae77728576d",
+      "verified_at": "2026-12-11T21:15:06.499Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T06:03:07.239Z"
+      "last_updated": "2026-12-11T21:15:06.499Z"
     },
     "canberkkkkkk/ema-lightning": {
       "repository": "canberkkkkkk/ema-lightning",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "1d73728f59c9873fe02b6af72b4f67dd733e24bf2f0e6e2d0a192dfff747d821",
-      "verified_at": "2026-12-08T19:03:31.861Z",
+      "content_hash": "1f07ebc25dd318b19ce2a58688021326b2099527fce80e821bfb8fda8ac74822",
+      "verified_at": "2026-12-11T21:15:23.624Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T19:03:31.861Z"
+      "last_updated": "2026-12-11T21:15:23.624Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5211,14 +5211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "733d20d69a7cff2e27c1814ae886dfa660174c3cbe700310766b6cb4bf52891b",
-      "verified_at": "2026-12-11T11:58:16.049Z",
+      "content_hash": "dfdc1c804d9195bef26075da31e16459e826492bc6b8053a173477faa8dbc287",
+      "verified_at": "2026-12-11T21:15:16.753Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T11:58:16.049Z"
+      "last_updated": "2026-12-11T21:15:16.753Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",

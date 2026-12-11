@@ -18216,3 +18216,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-qwen3-8-27b-gguf` | `https://huggingface.co/unsloth/Qwen3.8-27B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-11T21:02:13.890Z |
 | `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `99d8b270` | Multi-dimensional audit evidence | 2026-12-11T21:02:24.650Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `9fcc3731` | Multi-dimensional audit evidence | 2026-12-11T21:02:27.863Z |
+| `learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-11T21:15:06.487Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `af414a24` | Multi-dimensional audit evidence | 2026-12-11T21:15:16.741Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `30304fa7` | Multi-dimensional audit evidence | 2026-12-11T21:15:23.611Z |
+| `learn-dom-d-fe56655b` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-11T21:16:11.329Z |

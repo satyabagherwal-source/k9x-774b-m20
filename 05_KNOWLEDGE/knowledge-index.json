@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T21:02:36.660Z",
+  "last_updated": "2026-12-11T21:16:12.888Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34182,
+  "total_items": 34184,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -215754,7 +215754,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "b93b476fa6894c801bcc2e3417a62909180dd24ecfd511307646bf566b3291a8",
+      "content_hash": "1778b036cbf7b534a1e0182caf7fb74326743cfbd775347b50b18ae77728576d",
       "dossier_path": "07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md",
       "promoted_rules": [],
@@ -215763,7 +215763,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T06:03:06.940Z",
+      "verified_at": "2026-12-11T21:15:06.046Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215780,9 +215780,9 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF Core Invariants",
       "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "0a1cf3ff0ad15c987a15c37ebc878a524bc3ac149373ee4791cf4c5b4542f75e",
+      "content_hash": "0a47f54f6cc18e12f36e1ee578ed5c3695f226eda468dac695d9d4b5a9a77331",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T06:03:07.513Z"
+      "persisted_at": "2026-12-11T21:15:06.971Z"
     },
     "learn-github-karakeep-app-karakeep": {
       "learning_id": "learn-github-karakeep-app-karakeep",
@@ -215920,9 +215920,9 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings Core Invariants",
       "repository": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8ebd5cba767f31986d69fdf37434070fb7ef57f47b2edad7c7e8a327a023d3d",
+      "content_hash": "8d9874c4f74ff28811d3a2d5cb58db8ca2f91b3e5bc1d0edff958d847eb0b942",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T06:03:26.793Z"
+      "persisted_at": "2026-12-11T21:15:27.828Z"
     },
     "candidate_directive-docker-pin-node-js-to-24-22-3-for-the-november-2026-security-release": {
       "item_id": "candidate_directive-docker-pin-node-js-to-24-22-3-for-the-november-2026-security-release",
@@ -235145,8 +235145,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "f5461fe8",
-      "content_hash": "733d20d69a7cff2e27c1814ae886dfa660174c3cbe700310766b6cb4bf52891b",
+      "source_version": "af414a24",
+      "content_hash": "dfdc1c804d9195bef26075da31e16459e826492bc6b8053a173477faa8dbc287",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -235279,6 +235279,11 @@
           "number": 13480,
           "title": "code-split non-Home views, drawers, dock, and enable k8s-ui tree-shaking",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13554,
+          "title": "Emerald accent and Radar Cloud dark surfaces across the app",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235286,7 +235291,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T11:58:15.590Z",
+      "verified_at": "2026-12-11T21:15:16.306Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235328,10 +235333,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "f5461fe8",
-      "content_hash": "f6e8d2919b7b0f27addccfeb6af5bfc587bb7ce5841af10e95833377dd2dedea",
+      "source_version": "af414a24",
+      "content_hash": "ca57d7cdb47c47d82438072064f0ea30f1d74c01604c2c9e8b36d36b93112128",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T11:58:16.886Z"
+      "persisted_at": "2026-12-11T21:15:17.624Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -235340,10 +235345,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "f5461fe8",
-      "content_hash": "89e3cdd59c160b57752b707963283bf0779c99c7ce3696aa46e2aa13c28e4a7f",
+      "source_version": "af414a24",
+      "content_hash": "98ff5e9695a9b719dc5a9d3c835b1ad7588e985ce007ee4978a42cfd60a2cc04",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T11:58:17.565Z"
+      "persisted_at": "2026-12-11T21:15:18.335Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -235377,9 +235382,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "83a99a38f484b1def7e82ae97511cd7498d587335788d8e85279924220198b6b",
+      "content_hash": "9d8393eff44b9549300a32ad57622135bb451c1d8f34f68e891fc8be58079781",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T11:58:22.957Z"
+      "persisted_at": "2026-12-11T21:15:29.454Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -235389,9 +235394,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "3029892aaf71708587b9b0aa9346a1f8a1f7cd6148229b6bc5ff3f8067eb252c",
+      "content_hash": "d9bebc0bec4eb97c13cac678424a96dd56b0c5d74b0c9b45e3789641e558f21f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T11:58:23.642Z"
+      "persisted_at": "2026-12-11T21:15:30.128Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -235909,8 +235914,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "0cca9ae5",
-      "content_hash": "ee5bebe6abb6c6aeab7171df4298bc2d6c684042a1f633093b58dc3db5f62784",
+      "source_version": "30304fa7",
+      "content_hash": "1f07ebc25dd318b19ce2a58688021326b2099527fce80e821bfb8fda8ac74822",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -236455,7 +236460,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T17:18:49.825Z",
+      "verified_at": "2026-12-11T21:15:23.177Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236497,10 +236502,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "abbfa029",
-      "content_hash": "59d3dd5199162604d53a789f6affa459c07f32aa8fee9ec6f9796dc770919329",
+      "source_version": "30304fa7",
+      "content_hash": "99fe386f5cd1d2c9e707373e22d65352478276730f9a050b73de83bec7d06dbc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T19:03:32.560Z"
+      "persisted_at": "2026-12-11T21:15:24.095Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -237955,9 +237960,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "1badc3af0f77d26d1c0b84b978a7479ea226c46e60e57631a92a1d21850032d0",
+      "content_hash": "fbb7575e7c97c740c2dadfdb65b831e18356f7a2f405ca7bff365ec350a52111",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T17:19:00.447Z"
+      "persisted_at": "2026-12-11T21:16:12.888Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -263446,10 +263451,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/skyhook-io-radar-agent-contract-skyhook-io-radar-autonomous-specialist-persona.md",
       "title": "Agent Contract: skyhook-io/radar Autonomous Specialist Persona",
       "repository": "skyhook-io/radar",
-      "source_version": "f5461fe8",
-      "content_hash": "1fc6717f2d2450ee1acc9f3f5df77e01e896329b2a150c7437fab420f325daf7",
+      "source_version": "af414a24",
+      "content_hash": "10279ae85fdc546a7ea79cc0bbb085302d6ad0d3d59e7d0f44c212eda30782ed",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T11:58:17.244Z"
+      "persisted_at": "2026-12-11T21:15:18.006Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-image-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-image-learnings-core-inv",
@@ -299012,9 +299017,9 @@
       "title": "Agent Contract: skyhook-io-radar-learnings Autonomous Specialist Persona",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c6975e466ee2c4ac8a9e52b6718400e819e6738c4d3d0bb27d1fc7231983b40",
+      "content_hash": "759935014807dc069ffeb64ee9eb3f048187da5d3ca22c7469a58b64633f5811",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T11:58:23.321Z"
+      "persisted_at": "2026-12-11T21:15:29.810Z"
     },
     "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo": {
       "learning_id": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
@@ -476952,6 +476957,32 @@
       "content_hash": "165d859393e15fceaae57f6b3fe4f1f0791bf17f031d0861788daaeffeff34b7",
       "domain_letter": "K",
       "persisted_at": "2026-12-11T21:02:35.967Z"
+    },
+    "rule-13554": {
+      "learning_id": "rule-13554",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13554,
+      "title": "Emerald accent and Radar Cloud dark surfaces across the app",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "af414a24",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T21:15:16.306Z"
+    },
+    "candidate_directive-emerald-accent-and-radar-cloud-dark-surfaces-across-the-app": {
+      "item_id": "candidate_directive-emerald-accent-and-radar-cloud-dark-surfaces-across-the-app",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J3IQ-emerald-accent-and-radar-cloud-dark-surfaces-across-the-app.md",
+      "title": "Emerald accent and Radar Cloud dark surfaces across the app",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "76d4a325ea7855c1e1950b39de78edb06e55cd81a3907b483877f5a36c59bde5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T21:15:29.051Z"
     }
   },
   "ai-builder-brain": {

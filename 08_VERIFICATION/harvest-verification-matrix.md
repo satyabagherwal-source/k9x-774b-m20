@@ -18183,3 +18183,7 @@
 | `CYCLE-20261211-21Z0` | `2026-12-11T21:02:13.884Z` | `unsloth/Qwen3.8-27B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md` | Yes (`e5325f62...`) |
 | `CYCLE-20261211-2A9X` | `2026-12-11T21:02:24.645Z` | `kumahq/kuma` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13552` | Yes (`2319e713...`) |
 | `CYCLE-20261211-2CR6` | `2026-12-11T21:02:27.858Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13553` | Yes (`4aa399d1...`) |
+| `CYCLE-20261211-IM41` | `2026-12-11T21:15:06.481Z` | `DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md` | Yes (`1778b036...`) |
+| `CYCLE-20261211-IU0V` | `2026-12-11T21:15:16.735Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13554` | Yes (`dfdc1c80...`) |
+| `CYCLE-20261211-IZBP` | `2026-12-11T21:15:23.605Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`1f07ebc2...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T21:16:11.329Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FE56655B` [Domain D] | Yes (`68480d4d...`) |
