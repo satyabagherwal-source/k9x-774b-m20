@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T09:50:38.390Z",
-  "total_cycles_completed": 17011,
-  "total_learnings_persisted": 17011,
-  "total_rules_promoted": 14576,
+  "last_updated": "2026-12-11T10:02:59.324Z",
+  "total_cycles_completed": 17014,
+  "total_learnings_persisted": 17014,
+  "total_rules_promoted": 14580,
   "history": [
-    {
-      "timestamp": "2026-12-10T08:39:05.455Z",
-      "repository": "agentvivekkumar/dontbemichael",
-      "learningId": "learn-github-agentvivekkumar-dontbemichael",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T08:39:16.389Z",
-      "repository": "Comfy-Org/MiniMax-H3",
-      "learningId": "learn-huggingface-comfy-org-minimax-h3",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T08:56:07.212Z",
-      "repository": "timm/mobilenetv3_small_100.lamb_in1k",
-      "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T08:56:11.667Z",
       "repository": "meta/folly",
@@ -1403,6 +1382,27 @@
       "repository": "MaterializeInc/materialize",
       "learningId": "learn-github-materializeinc-materialize",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T10:01:43.215Z",
+      "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+      "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T10:01:48.044Z",
+      "repository": "karmada-io/karmada",
+      "learningId": "learn-github-karmada-io-karmada",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T10:02:59.324Z",
+      "repository": "Kuberwastaken/claurst",
+      "learningId": "learn-github-kuberwastaken-claurst",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

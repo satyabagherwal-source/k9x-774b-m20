@@ -18048,3 +18048,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-11T09:50:22.066Z |
 | `learn-github-easegress-io-easegress` | `https://github.com/easegress-io/easegress` | `c8c3cdf6` | Multi-dimensional audit evidence | 2026-12-11T09:50:31.471Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `e020c863` | Multi-dimensional audit evidence | 2026-12-11T09:50:38.385Z |
+| `learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf` | `https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-11T10:01:43.209Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `b01806a8` | Multi-dimensional audit evidence | 2026-12-11T10:01:48.038Z |
+| `learn-github-kuberwastaken-claurst` | `https://github.com/Kuberwastaken/claurst` | `30f41829` | Multi-dimensional audit evidence | 2026-12-11T10:02:59.318Z |
+| `learn-dom-f-933b80d4` | `project://kuberwastaken-claurst` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuberwastaken-claurst-learnings.md` | 2026-12-11T10:03:33.548Z |

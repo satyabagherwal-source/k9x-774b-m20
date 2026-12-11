@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T09:50:42.276Z",
-    "lastVerified": "2026-12-11T09:50:42.276Z",
+    "lastChecked": "2026-12-11T10:03:03.501Z",
+    "lastVerified": "2026-12-11T10:03:03.501Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -156,8 +156,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T09:10:50.637Z",
-    "lastVerified": "2026-12-11T09:10:50.637Z",
+    "lastChecked": "2026-12-11T10:01:49.791Z",
+    "lastVerified": "2026-12-11T10:01:49.791Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1475,12 +1475,12 @@
     "revisionIdentifier": "09e7a9e4"
   },
   "rustcrypto-hashes": {
-    "name": "RustCrypto/hashes",
+    "name": "hashes",
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T04:05:19.516Z",
-    "lastVerified": "2026-12-11T04:05:19.516Z",
+    "lastChecked": "2026-12-11T10:01:44.506Z",
+    "lastVerified": "2026-12-11T10:01:44.506Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -1489,7 +1489,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "72aa6170"
   },
   "t8y2-dbx": {
     "name": "t8y2/dbx",
@@ -2826,14 +2827,14 @@
     "officialUrl": "https://github.com/karmada-io/karmada",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-10T00:20:55.100Z",
-    "lastVerified": "2026-12-10T00:20:55.100Z",
+    "lastChecked": "2026-12-11T10:01:46.487Z",
+    "lastVerified": "2026-12-11T10:01:46.487Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-karmada-io-karmada",
-    "contentHash": "5ffd3f507ce53999068bc20eb5c58eb91f9335eb2916c0ae21d72d3f43ae0dc6",
+    "contentHash": "c8a56cfa49109e9aab9a9cbf8bd879f5b15458bd3cd6985889b1b7b380fe5efb",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3788,11 +3789,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kuberwastaken-claurst": {
-    "name": "claurst",
+    "name": "Kuberwastaken/claurst",
     "officialUrl": "https://github.com/Kuberwastaken/claurst",
-    "lastChecked": "2026-12-09T15:29:10.848Z",
-    "revisionIdentifier": "62b1b79f",
-    "lastVerified": "2026-12-09T15:29:10.848Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-11T10:01:37.215Z",
+    "lastVerified": "2026-12-11T10:01:37.215Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kuberwastaken-claurst",
+    "contentHash": "6dc9afc527abf9e6704000a77fc8dbf5c532aea58b0cd17800bf38d4d27aa6cc",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-google-bert-bert-base-uncased": {
     "name": "google-bert/bert-base-uncased",
@@ -4508,12 +4519,12 @@
     "lastVerified": "2026-12-10T05:14:27.798Z"
   },
   "helixdb-helix-db": {
-    "name": "HelixDB/helix-db",
+    "name": "helix-db",
     "officialUrl": "https://github.com/HelixDB/helix-db",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T22:31:32.302Z",
-    "lastVerified": "2026-12-09T22:31:32.302Z",
+    "lastChecked": "2026-12-11T10:01:46.891Z",
+    "lastVerified": "2026-12-11T10:01:46.891Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-helixdb-helix-db",
@@ -4522,7 +4533,8 @@
     "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7c9874a0"
   },
   "aome510-spotify-player": {
     "name": "spotify-player",
@@ -7987,12 +7999,12 @@
     "officialUrl": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-06T04:07:10.515Z",
-    "lastVerified": "2026-12-06T04:07:10.515Z",
+    "lastChecked": "2026-12-11T10:01:36.864Z",
+    "lastVerified": "2026-12-11T10:01:36.864Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
-    "contentHash": "cdffad2b84a9a8e72292b38ed7c550816ff713ff9fc069603f1b3a71e8cd62e7",
+    "contentHash": "12a338424a38a440c507c41c059969218b0cc876e546a196bcd0f129440629af",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -10087,9 +10099,9 @@
   "leetcode-mafia-cheetah": {
     "name": "cheetah",
     "officialUrl": "https://github.com/leetcode-mafia/cheetah",
-    "lastChecked": "2026-12-08T03:44:16.708Z",
+    "lastChecked": "2026-12-11T10:01:39.364Z",
     "revisionIdentifier": "e66db5be",
-    "lastVerified": "2026-12-08T03:44:16.708Z"
+    "lastVerified": "2026-12-11T10:01:39.364Z"
   },
   "janreges-siteone-crawler": {
     "name": "siteone-crawler",

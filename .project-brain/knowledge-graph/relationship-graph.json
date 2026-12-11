@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-11T09:27:19.753Z",
+  "updated_at": "2026-12-11T10:03:33.544Z",
   "statistics": {
-    "total_nodes": 882,
+    "total_nodes": 883,
     "total_edges": 322,
     "domain_distribution": {
       "D": 473,
@@ -14,7 +14,7 @@
       "K": 73,
       "L": 19,
       "G": 1,
-      "F": 52,
+      "F": 53,
       "B": 9,
       "E": 3,
       "I": 19,
@@ -19672,6 +19672,28 @@
       ],
       "created_at": "2026-12-11T09:27:19.753Z",
       "updated_at": "2026-12-11T09:27:19.753Z"
+    },
+    "DOM-F-933B80D4": {
+      "id": "DOM-F-933B80D4",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Anthropic OAuth Disconnection in TUI /Connect Selector",
+      "summary": "Desynchronization between CLI routing logic and TUI dialog tree definitions. The TUI hard-coded provider capabilities instead of reading sup -> Never hardcode client-side capability constraints in UI views; drive view option matrices directly from underlying capability-declaration pr",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://kuberwastaken-claurst/kuberwastaken-claurst-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T10:03:03.676Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kuberwastaken-claurst)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-11T10:03:33.544Z",
+      "updated_at": "2026-12-11T10:03:33.544Z"
     }
   },
   "edges": [

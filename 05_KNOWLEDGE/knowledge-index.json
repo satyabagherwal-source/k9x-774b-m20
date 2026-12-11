@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T09:50:46.867Z",
+  "last_updated": "2026-12-11T10:03:37.991Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33950,
+  "total_items": 33960,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -244813,7 +244813,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
       "source_version": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
-      "content_hash": "cdffad2b84a9a8e72292b38ed7c550816ff713ff9fc069603f1b3a71e8cd62e7",
+      "content_hash": "12a338424a38a440c507c41c059969218b0cc876e546a196bcd0f129440629af",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -244822,7 +244822,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T04:07:11.078Z",
+      "verified_at": "2026-12-11T10:01:42.823Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244839,9 +244839,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF Core Invariants",
       "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
       "source_version": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
-      "content_hash": "fab82f6bba78f3936fe580d201700b74140efb331854504f5a5dfbf6c42703d9",
+      "content_hash": "50ad0a9c7f9ca28f9bcc3fa1529e218508df776f2ba7f6a1b7c4a992da72f846",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T04:07:11.787Z"
+      "persisted_at": "2026-12-11T10:01:43.521Z"
     },
     "learn-github-tw93-pake": {
       "learning_id": "learn-github-tw93-pake",
@@ -245244,9 +245244,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d901fd87f5e84f48d9fecb6fe6b42331cfa23465a2723eb27616071682f5d97",
+      "content_hash": "4cd8868eaa3c29b1ea73619dd986e87dee60582623c6f86008d74fd938064a66",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T04:07:25.111Z"
+      "persisted_at": "2026-12-11T10:03:36.194Z"
     },
     "candidate_directive-misconf-use-tls_1_2-as-the-default-security-policy-for-api-gateway-domain-name": {
       "item_id": "candidate_directive-misconf-use-tls_1_2-as-the-default-security-policy-for-api-gateway-domain-name",
@@ -279057,8 +279057,8 @@
       "slug": "karmada-io-karmada",
       "platform": "github",
       "source_url": "https://github.com/karmada-io/karmada",
-      "source_version": "29a1f318",
-      "content_hash": "5ffd3f507ce53999068bc20eb5c58eb91f9335eb2916c0ae21d72d3f43ae0dc6",
+      "source_version": "b01806a8",
+      "content_hash": "c8a56cfa49109e9aab9a9cbf8bd879f5b15458bd3cd6985889b1b7b380fe5efb",
       "dossier_path": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "promoted_rules": [
@@ -279126,6 +279126,11 @@
           "number": 13245,
           "title": "Empirical Invariant Guard in accurate.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13466,
+          "title": "Add SelectVictims client wrapper with timeout",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279133,7 +279138,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T00:20:56.336Z",
+      "verified_at": "2026-12-11T10:01:47.717Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279187,10 +279192,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/karmada-io-karmada-agent-contract-karmada-io-karmada-autonomous-specialist-perso.md",
       "title": "Agent Contract: karmada-io/karmada Autonomous Specialist Persona",
       "repository": "karmada-io/karmada",
-      "source_version": "29a1f318",
-      "content_hash": "bfc4fe7b39f8faeada96448e127f04d7369c47ac81346b88f10ed6a7e2090957",
+      "source_version": "b01806a8",
+      "content_hash": "2f3b055e3677e51350290835e2a6e527d052a495fdc686e83fd4b41cbbba7faf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T00:20:57.576Z"
+      "persisted_at": "2026-12-11T10:01:48.883Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada",
@@ -279199,10 +279204,10 @@
       "relative_path": "08_VERIFICATION/karmada-io-karmada-verification-protocol-empirical-defect-shield-for-karmada-io-.md",
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io/karmada",
       "repository": "karmada-io/karmada",
-      "source_version": "29a1f318",
-      "content_hash": "16e5b7b7b5afc62e392e0fa83c351d21e1e875798e447d703c5b6087eac9c6b8",
+      "source_version": "b01806a8",
+      "content_hash": "6aaeddc51138cbe82d131450607e541adb9d5157e423f5e5cfac630416c25278",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T00:20:57.819Z"
+      "persisted_at": "2026-12-11T10:01:49.110Z"
     },
     "rule-8831": {
       "learning_id": "rule-8831",
@@ -279250,9 +279255,9 @@
       "title": "Agent Contract: karmada-io-karmada-learnings Autonomous Specialist Persona",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "0709f67f15023f4f29231299d76c5c26d1be3609c45ecabc71525b9640d76a50",
+      "content_hash": "c7389a1e70304b4c4e94a8b6b3ec066ab39a8b6676594fc5261c1e95458cb5e1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T00:21:07.463Z"
+      "persisted_at": "2026-12-11T10:03:37.720Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings",
@@ -279262,9 +279267,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io-karmada-learnings",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "a29f24b9ea12e19c862e99174ef576dfbc42eb88464c66cbd1778fc495caf6e1",
+      "content_hash": "efe3b3462ccbccc08325dd73cf21c35a47c9dea2653724eb39faae26f278b9ef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T00:21:07.698Z"
+      "persisted_at": "2026-12-11T10:03:37.991Z"
     },
     "learn-github-digitalbazaar-pyld": {
       "learning_id": "learn-github-digitalbazaar-pyld",
@@ -306515,10 +306520,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-architecture-intelligence-karmada-io-karmada-core-invariants.md",
       "title": "Architecture Intelligence: karmada-io/karmada Core Invariants",
       "repository": "karmada-io/karmada",
-      "source_version": "29a1f318",
-      "content_hash": "f035c35002dccf79bfa59320f0f57bbcfdad3c162451bbf44052a67ab68de18d",
+      "source_version": "b01806a8",
+      "content_hash": "c99fcd57194efd393d00370f19feb7ec7d95ca0af897c8b9d07f90c0cbd2c68c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T00:20:57.311Z"
+      "persisted_at": "2026-12-11T10:01:48.629Z"
     },
     "candidate_directive-helm-allow-initial-cert-provisioning-on-upgrade-in-auto-cert-mode": {
       "item_id": "candidate_directive-helm-allow-initial-cert-provisioning-on-upgrade-in-auto-cert-mode",
@@ -306540,9 +306545,9 @@
       "title": "Architecture Intelligence: karmada-io-karmada-learnings Core Invariants",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb221cb2fdcff552d3222af5a5ee86b5907cf5a0280d7f97159d92a9880f8ff6",
+      "content_hash": "9487a375407ed0cedf77b26213d6451e5fc599f26195243df59381604edc4fbc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T00:21:07.201Z"
+      "persisted_at": "2026-12-11T10:03:37.420Z"
     },
     "rule-9249": {
       "learning_id": "rule-9249",
@@ -340907,14 +340912,29 @@
       "slug": "kuberwastaken-claurst",
       "platform": "github",
       "source_url": "https://github.com/Kuberwastaken/claurst",
-      "source_version": "62b1b79f",
-      "content_hash": "3363025640c1745dc14c30fb5c9576d2f3972387d1839a358515ef28dccbe244",
+      "source_version": "30f41829",
+      "content_hash": "6dc9afc527abf9e6704000a77fc8dbf5c532aea58b0cd17800bf38d4d27aa6cc",
       "dossier_path": "07_PROJECT_LEARNING/kuberwastaken-claurst-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kuberwastaken-claurst-learnings.md",
       "promoted_rules": [
         {
           "number": 10020,
           "title": "price non-Claude models from llm-prices instead of reporting $0",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13467,
+          "title": "Atomic Credential Persistence and Pre-Rename Permission Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13468,
+          "title": "Guarded Recursive Context Transclusion with Anti-Escape Sandboxing",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13469,
+          "title": "Fixed-Point Integer Representation for Concurrent Financial Metrics",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -340923,7 +340943,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-23T04:58:23.452Z",
+      "verified_at": "2026-12-11T10:02:58.977Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -340989,10 +341009,10 @@
       "relative_path": "08_VERIFICATION/kuberwastaken-claurst-verification-protocol-empirical-defect-shield-for-kuberwas.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kuberwastaken/claurst",
       "repository": "Kuberwastaken/claurst",
-      "source_version": "62b1b79f",
-      "content_hash": "82d1399c4d4cc8fc9e26fbd67014a1b4b91f8f7d377c5e4479d473631e07c2d0",
+      "source_version": "30f41829",
+      "content_hash": "fff374e3606752024b09c4a28b64fee857022151f5cdbdca2a394c52f7b02f8c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T04:58:24.371Z"
+      "persisted_at": "2026-12-11T10:03:00.709Z"
     },
     "candidate_directive-core-price-non-claude-models-from-llm-prices-instead-of-reporting-0": {
       "item_id": "candidate_directive-core-price-non-claude-models-from-llm-prices-instead-of-reporting-0",
@@ -341038,9 +341058,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kuberwastaken-claurst-learnings",
       "repository": "kuberwastaken-claurst-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8300070e70ea3352f3e7ffe96823cad30731edc7d27c61b11c2279cf40e6696",
+      "content_hash": "a14e71c00e053b3bdf0d9da6a860aed2a872953288475718f5ed33e0f65732f6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T04:58:34.716Z"
+      "persisted_at": "2026-12-11T10:03:35.434Z"
     },
     "rule-10021": {
       "learning_id": "rule-10021",
@@ -473538,6 +473558,134 @@
       "content_hash": "d7077a95a6a1ff0590a31184b425ec24e5f6ca3bdda3efa7cfc44f368d2c38db",
       "domain_letter": "G",
       "persisted_at": "2026-12-11T09:50:46.096Z"
+    },
+    "rule-13466": {
+      "learning_id": "rule-13466",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13466,
+      "title": "Add SelectVictims client wrapper with timeout",
+      "source_url": "https://github.com/karmada-io/karmada",
+      "source_version": "b01806a8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T10:01:47.717Z"
+    },
+    "candidate_directive-add-selectvictims-client-wrapper-with-timeout": {
+      "item_id": "candidate_directive-add-selectvictims-client-wrapper-with-timeout",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J2MT-add-selectvictims-client-wrapper-with-timeout.md",
+      "title": "Add SelectVictims client wrapper with timeout",
+      "repository": "karmada-io-karmada-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5f11c8854a4401df0e31b6af4f685791494f942615eedf19c24abf0c5f33370c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T10:03:37.122Z"
+    },
+    "rule-13467": {
+      "learning_id": "rule-13467",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13467,
+      "title": "Atomic Credential Persistence and Pre-Rename Permission Invariant",
+      "source_url": "https://github.com/Kuberwastaken/claurst",
+      "source_version": "30f41829",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T10:02:58.977Z"
+    },
+    "rule-13468": {
+      "learning_id": "rule-13468",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13468,
+      "title": "Guarded Recursive Context Transclusion with Anti-Escape Sandboxing",
+      "source_url": "https://github.com/Kuberwastaken/claurst",
+      "source_version": "30f41829",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T10:02:58.977Z"
+    },
+    "rule-13469": {
+      "learning_id": "rule-13469",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13469,
+      "title": "Fixed-Point Integer Representation for Concurrent Financial Metrics",
+      "source_url": "https://github.com/Kuberwastaken/claurst",
+      "source_version": "30f41829",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T10:02:58.977Z"
+    },
+    "candidate_directive-atomic-credential-persistence-and-pre-rename-permission-invariant": {
+      "item_id": "candidate_directive-atomic-credential-persistence-and-pre-rename-permission-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J0E5-atomic-credential-persistence-and-pre-rename-permission-invariant.md",
+      "title": "Atomic Credential Persistence and Pre-Rename Permission Invariant",
+      "repository": "kuberwastaken-claurst-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b3eb2e29a6ccd96dadcfac935d7b4103757211696427e562665f71ec67b2c5af",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-11T10:03:34.207Z"
+    },
+    "candidate_directive-guarded-recursive-context-transclusion-with-anti-escape-sandboxing": {
+      "item_id": "candidate_directive-guarded-recursive-context-transclusion-with-anti-escape-sandboxing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J0E6-guarded-recursive-context-transclusion-with-anti-escape-sandboxing.md",
+      "title": "Guarded Recursive Context Transclusion with Anti-Escape Sandboxing",
+      "repository": "kuberwastaken-claurst-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ded6a8d9f1a1101a816e35c9e28edfd781d1bbfd5b53380d4a9a9416b0cab815",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-11T10:03:34.517Z"
+    },
+    "candidate_directive-fixed-point-integer-representation-for-concurrent-financial-metrics": {
+      "item_id": "candidate_directive-fixed-point-integer-representation-for-concurrent-financial-metrics",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J0E6-fixed-point-integer-representation-for-concurrent-financial-metrics.md",
+      "title": "Fixed-Point Integer Representation for Concurrent Financial Metrics",
+      "repository": "kuberwastaken-claurst-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e8f1d1e86e1378f4b41b1edb7dff9e2a9971febbdf438a09c50d79f678c0efa2",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-11T10:03:34.827Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-core-invariants": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-kuberwastaken-claurst-search-distribution-intelligence-kuberwastaken-claurst-cor.md",
+      "title": "Search & Distribution Intelligence: Kuberwastaken/claurst Core Invariants",
+      "repository": "Kuberwastaken/claurst",
+      "source_version": "30f41829",
+      "content_hash": "d5f73a11b6c78b71ea961aebfedd9e78bc33b08277ca0e67dd03f2f4626fcf68",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-11T10:03:00.450Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-learnings-core-invariants": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-kuberwastaken-claurst-learnings-search-distribution-intelligence-kuberwastaken-c.md",
+      "title": "Search & Distribution Intelligence: kuberwastaken-claurst-learnings Core Invariants",
+      "repository": "kuberwastaken-claurst-learnings",
+      "source_version": "HEAD",
+      "content_hash": "58ed1f2e2e6ddffdeab224e286c2650446a321febac3f1a9e80ad40561d555fe",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-11T10:03:35.135Z"
     }
   },
   "ai-builder-brain": {

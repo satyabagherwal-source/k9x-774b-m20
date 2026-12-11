@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T09:50:47.116Z",
+  "last_updated": "2026-12-11T10:03:38.258Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-11T09:38:51.983Z",
@@ -1583,7 +1583,7 @@
       "staged_for_review": 1
     },
     "karmada-io-karmada-learnings.md": {
-      "processed_at": "2026-12-10T00:21:05.911Z",
+      "processed_at": "2026-12-11T10:03:36.549Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2708,7 +2708,7 @@
       "staged_for_review": 0
     },
     "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md": {
-      "processed_at": "2026-12-06T04:07:24.750Z",
+      "processed_at": "2026-12-11T10:03:35.760Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3733,8 +3733,8 @@
       "staged_for_review": 1
     },
     "kuberwastaken-claurst-learnings.md": {
-      "processed_at": "2026-11-23T04:58:33.657Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-11T10:03:33.549Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "ahmadhassan-bted-jantt-learnings.md": {
@@ -4728,7 +4728,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9711,
-  "total_canonical_promoted": 874,
-  "total_staged_for_review": 7232
+  "total_dossiers_evaluated": 9714,
+  "total_canonical_promoted": 875,
+  "total_staged_for_review": 7235
 }

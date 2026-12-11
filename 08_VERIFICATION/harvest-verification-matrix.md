@@ -18015,3 +18015,7 @@
 | `CYCLE-20261211-2165` | `2026-12-11T09:50:22.061Z` | `Cactus-Compute/whistle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md` | Yes (`cdab4d0d...`) |
 | `CYCLE-20261211-28FE` | `2026-12-11T09:50:31.466Z` | `easegress-io/easegress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7169` | Yes (`5aaae0c6...`) |
 | `CYCLE-20261211-2DRG` | `2026-12-11T09:50:38.380Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13465` | Yes (`53fefa5f...`) |
+| `CYCLE-20261211-GMQR` | `2026-12-11T10:01:43.203Z` | `orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md` | Yes (`12a33842...`) |
+| `CYCLE-20261211-GQGX` | `2026-12-11T10:01:48.033Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13466` | Yes (`c8a56cfa...`) |
+| `CYCLE-20261211-I9GX` | `2026-12-11T10:02:59.313Z` | `Kuberwastaken/claurst` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13467, Rule 13468, Rule 13469` | Yes (`6dc9afc5...`) |
+| `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T10:03:33.548Z` | `kuberwastaken-claurst` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-933B80D4` [Domain F] | Yes (`435ecd2c...`) |

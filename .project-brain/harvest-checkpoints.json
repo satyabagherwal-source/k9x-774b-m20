@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T09:50:38.394Z",
+  "last_updated": "2026-12-11T10:02:59.328Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -245,14 +245,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
-      "content_hash": "cdffad2b84a9a8e72292b38ed7c550816ff713ff9fc069603f1b3a71e8cd62e7",
-      "verified_at": "2026-12-06T04:07:11.467Z",
+      "content_hash": "12a338424a38a440c507c41c059969218b0cc876e546a196bcd0f129440629af",
+      "verified_at": "2026-12-11T10:01:43.218Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T04:07:11.467Z"
+      "last_updated": "2026-12-11T10:01:43.218Z"
     },
     "autotrust/GEV-26B-Decide-NVFP4": {
       "repository": "autotrust/GEV-26B-Decide-NVFP4",
@@ -4341,14 +4341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karmada-io-karmada",
-      "content_hash": "5ffd3f507ce53999068bc20eb5c58eb91f9335eb2916c0ae21d72d3f43ae0dc6",
-      "verified_at": "2026-12-10T00:20:56.684Z",
+      "content_hash": "c8a56cfa49109e9aab9a9cbf8bd879f5b15458bd3cd6985889b1b7b380fe5efb",
+      "verified_at": "2026-12-11T10:01:48.047Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T00:20:56.684Z"
+      "last_updated": "2026-12-11T10:01:48.047Z"
     },
     "milvus-io/bootcamp": {
       "repository": "milvus-io/bootcamp",
@@ -6486,14 +6486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kuberwastaken-claurst",
-      "content_hash": "3363025640c1745dc14c30fb5c9576d2f3972387d1839a358515ef28dccbe244",
-      "verified_at": "2026-11-23T04:58:23.667Z",
+      "content_hash": "6dc9afc527abf9e6704000a77fc8dbf5c532aea58b0cd17800bf38d4d27aa6cc",
+      "verified_at": "2026-12-11T10:02:59.327Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-23T04:58:23.667Z"
+      "last_updated": "2026-12-11T10:02:59.327Z"
     },
     "aws-amplify/amplify-js": {
       "repository": "aws-amplify/amplify-js",

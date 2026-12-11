@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T09:50:46.381Z",
-  "total_records": 3826,
+  "last_updated": "2026-12-11T10:03:37.420Z",
+  "total_records": 3829,
   "domains": {
     "A": {
       "total": 38,
@@ -1443,7 +1443,7 @@
       ]
     },
     "F": {
-      "total": 169,
+      "total": 170,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1613,7 +1613,8 @@
         "DOM-F-76380A5D",
         "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-core-invariants",
         "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-learnings-core-invariants",
-        "DOM-F-965F6969"
+        "DOM-F-965F6969",
+        "DOM-F-933B80D4"
       ]
     },
     "G": {
@@ -3446,7 +3447,7 @@
       ]
     },
     "J": {
-      "total": 72,
+      "total": 74,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -3519,7 +3520,9 @@
         "DOM-J-774AE610",
         "domain_intelligence-search-distribution-intelligence-gnekt-my-brain-is-full-crew-core-invariants",
         "domain_intelligence-search-distribution-intelligence-gnekt-my-brain-is-full-crew-learnings-core-inva",
-        "DOM-J-8E1E601F"
+        "DOM-J-8E1E601F",
+        "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-core-invariants",
+        "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-learnings-core-invariants"
       ]
     },
     "K": {
@@ -19170,8 +19173,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf-research-knowledge-intelligence.md",
       "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
-      "content_hash": "fab82f6bba78f3936fe580d201700b74140efb331854504f5a5dfbf6c42703d9",
-      "created_at": "2026-12-06T04:07:11.787Z"
+      "content_hash": "50ad0a9c7f9ca28f9bcc3fa1529e218508df776f2ba7f6a1b7c4a992da72f846",
+      "created_at": "2026-12-11T10:01:43.521Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-core-invariants",
@@ -19206,8 +19209,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf-learnings-research-knowledge-in.md",
       "repository": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings",
-      "content_hash": "8d901fd87f5e84f48d9fecb6fe6b42331cfa23465a2723eb27616071682f5d97",
-      "created_at": "2026-12-06T04:07:25.111Z"
+      "content_hash": "4cd8868eaa3c29b1ea73619dd986e87dee60582623c6f86008d74fd938064a66",
+      "created_at": "2026-12-11T10:03:36.194Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-learnings-core-invariants",
@@ -33165,8 +33168,8 @@
       "title": "Architecture Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-architecture-intelligence-karmada-io-karmada-core-invariants.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "f035c35002dccf79bfa59320f0f57bbcfdad3c162451bbf44052a67ab68de18d",
-      "created_at": "2026-12-10T00:20:57.311Z"
+      "content_hash": "c99fcd57194efd393d00370f19feb7ec7d95ca0af897c8b9d07f90c0cbd2c68c",
+      "created_at": "2026-12-11T10:01:48.629Z"
     },
     "domain_intelligence-architecture-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -33174,8 +33177,8 @@
       "title": "Architecture Intelligence: karmada-io-karmada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-learnings-architecture-intelligence-karmada-io-karmada-learni.md",
       "repository": "karmada-io-karmada-learnings",
-      "content_hash": "bb221cb2fdcff552d3222af5a5ee86b5907cf5a0280d7f97159d92a9880f8ff6",
-      "created_at": "2026-12-10T00:21:07.201Z"
+      "content_hash": "9487a375407ed0cedf77b26213d6451e5fc599f26195243df59381604edc4fbc",
+      "created_at": "2026-12-11T10:03:37.420Z"
     },
     "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-reanimated-core-": {
       "record_id": "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-reanimated-core-",
@@ -67079,6 +67082,58 @@
       "repository": "easegress-io-easegress-learnings",
       "content_hash": "27f4fcbe77722c50a837a99ba50c3642fe63bcc54397f494050cf73c050e5d4f",
       "created_at": "2026-12-11T09:50:44.752Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: Kuberwastaken/claurst Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-kuberwastaken-claurst-search-distribution-intelligence-kuberwastaken-claurst-cor.md",
+      "repository": "Kuberwastaken/claurst",
+      "content_hash": "d5f73a11b6c78b71ea961aebfedd9e78bc33b08277ca0e67dd03f2f4626fcf68",
+      "created_at": "2026-12-11T10:03:00.450Z"
+    },
+    "DOM-F-933B80D4": {
+      "record_id": "DOM-F-933B80D4",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Anthropic OAuth Disconnection in TUI /Connect Selector",
+      "content": "Never hardcode client-side capability constraints in UI views; drive view option matrices directly from underlying capability-declaration primitives in the core crate.",
+      "content_hash": "435ecd2cfc2fea63d6d7d9be17e45eeae2b775927f055a8348111e9d19717fb2",
+      "summary": "Desynchronization between CLI routing logic and TUI dialog tree definitions. The TUI hard-coded provider capabilities instead of reading sup -> Never hardcode client-side capability constraints in UI views; drive view option matrices directly from underlying capability-declaration pr",
+      "provenance": {
+        "source_uri": "project://kuberwastaken-claurst/kuberwastaken-claurst-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-11T10:03:03.676Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kuberwastaken-claurst)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Closed Issue #300 (\"Anthropic Claude Pro/Max subscription login not reachable from /connect (TUI)\")."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-11T10:03:33.489Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-learnings-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-learnings-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: kuberwastaken-claurst-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-kuberwastaken-claurst-learnings-search-distribution-intelligence-kuberwastaken-c.md",
+      "repository": "kuberwastaken-claurst-learnings",
+      "content_hash": "58ed1f2e2e6ddffdeab224e286c2650446a321febac3f1a9e80ad40561d555fe",
+      "created_at": "2026-12-11T10:03:35.135Z"
     }
   }
 }
