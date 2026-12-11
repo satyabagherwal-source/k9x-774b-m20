@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T02:12:05.726Z",
+  "last_updated": "2026-12-11T02:23:22.372Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1385,14 +1385,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-      "content_hash": "919ae876711442e13690bbe665233062a92c99ce01123b6fa6a584479aa5c5d7",
-      "verified_at": "2026-12-05T21:39:56.975Z",
+      "content_hash": "396d664e2cc96a04b1cc6458f4f28c25b01ce45730f58d64603d9194b4e14255",
+      "verified_at": "2026-12-11T02:23:04.451Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T21:39:56.975Z"
+      "last_updated": "2026-12-11T02:23:04.451Z"
     },
     "pablodawson/MiniMax-H3-360-Orbit-LoRA": {
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "50c252d4cb1419d5ff4a38a5ba8ac51bfe30b24896da1ec87c9ed579ec1b6c16",
-      "verified_at": "2026-12-10T13:39:25.468Z",
+      "content_hash": "667c7a24c94db1ba44726dd71928f27343248b90300fc1066d8223ec6f81bfb7",
+      "verified_at": "2026-12-11T02:23:22.372Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T13:39:25.468Z"
+      "last_updated": "2026-12-11T02:23:22.372Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -9711,14 +9711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prometheus-prometheus",
-      "content_hash": "381c3502a74cbd00d42f2971fc4d339a0dccd534dd47aec778e4a38166f933a5",
-      "verified_at": "2026-12-09T17:19:28.360Z",
+      "content_hash": "a4d061010000f20ab84afa990f9264befb441282f0266e774fd75147fcbbe221",
+      "verified_at": "2026-12-11T02:23:16.456Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T17:19:28.360Z"
+      "last_updated": "2026-12-11T02:23:16.456Z"
     },
     "meilisearch/meilisearch": {
       "repository": "meilisearch/meilisearch",

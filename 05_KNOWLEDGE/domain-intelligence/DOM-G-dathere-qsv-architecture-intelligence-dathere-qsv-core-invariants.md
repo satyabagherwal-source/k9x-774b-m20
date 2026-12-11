@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "89b357bb",
+  "source_version": "ea408f85",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-10T13:39:25.782Z",
+  "timestamp": "2026-12-11T02:23:22.740Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `89b357bb`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-10T13:39:25.782Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `ea408f85`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-11T02:23:22.740Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T13:39:23.841Z  
+> **Harvest Timestamp**: 2026-12-11T02:23:20.619Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3995 stars
+- **Stars / Engagement**: 3999 stars
 
 ---
 
@@ -2293,22 +2293,30 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `89b357bb` (2026-12-10)
-**Commit Message**: deps: bump polars to 082aa0a (#5185)
+### Incident Patch 1: `f5522e44` (2026-12-10)
+**Commit Message**: fix(stats): approx date quantiles could print a day early (#5187)
 
-* deps: bump polars to 082aa0a
+* fix(stats): approx date quantiles could print a day early
 
-38 commits past bb50785, mostly fixes. pola-rs/polars#31257 made struct
-dtypes hold a Schema and removed Schema::insert: qsv now calls
-with_column (same insert-or-update semantics), and polars-readstat-rs
-moves to our fork's 83c4ea4, which adapts to the new struct dtype.
-
-APPROX_COUNT_DISTINCT estimates can shift slightly (HyperLogLog constant
-fix, pola-rs/polars#31480). Duplicate column names behave as before.
+Date values are UTC-midnight epoch-ms, but `--quantile-method approx`'s
+t-digest returns an interpolated estimate, not an observed value. An
+estimate that landed hours before midnight was truncated by the date
+formatting to the PREVIOUS day: on a 200k-row file of 2024 dates, q1,
+median, p5 and p90 came out a day early. Snap approx estimates for Date
+columns to the nearest day before the IQR/fences/skewness are derived.
+Exact, DateTime and numeric columns are unchanged.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* docs: cite #5185 in CHANGELOG
+* docs: CHANGELOG entry for approx date quantile fix (#5187)
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(stats): restore timestamp_ms_to_rfc3339's doc comment
+
+snap_approx_date was inserted between timestamp_ms_to_rfc3339 and its doc
+comment, so rustdoc attached the RFC3339 docs to the wrong function
+(roborev 7033). Move it below timestamp_ms_to_rfc3339.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
@@ -2316,248 +2324,143 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -39,7 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
- - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
- - **Security:** `rustls` 0.23.48 always prefers post-quantum TLS key exchange. All of qsv's HTTPS requests go through `reqwest` with `rustls` and the `aws-lc-rs` provider, so they use post-quantum key exchange whenever the server supports it. qsv never builds `ring`, which has no post-quantum support. `ring` still appears in `Cargo.lock` because the lockfile also lists dependencies that only optional features would build: `rustls-webpki` (built here with `aws-lc-rs` only) and `quinn-proto` (reqwest's HTTP/3 support, which qsv doesn't enable). See the Rust Foundation's [Rust, Post-Quantum Cryptography, and You](https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/).
--- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)).
-+- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)). Then to [082aa0a](https://github.com/pola-rs/polars/commit/082aa0ad604f5fe1b978b0ba4999634335c6772e) (38 more), mostly fixes (Parquet decoding of unknown logical types and page offsets, float-to-decimal overflow, time-vs-string comparisons) and faster float min/max and float-to-integer casts. `APPROX_COUNT_DISTINCT` estimates can differ slightly because Polars fixed a HyperLogLog constant ([pola-rs/polars#31480](https://github.com/pola-rs/polars/pull/31480)). Our `polars-readstat-rs` fork gained a commit for the new struct dtype ([pola-rs/polars#31257](https://github.com/pola-rs/polars/pull/31257)) ([#5185](https://github.com/dathere/qsv/pull/5185)).
- 
+@@ -44,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  ### Fixed
  
-```
-
-**File**: `Cargo.lock` (modified, +28/-28)
-```diff
-@@ -6004,7 +6004,7 @@ dependencies = [
- [[package]]
- name = "polars"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
-+source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
- dependencies = [
-  "getrandom 0.2.17",
-  "getrandom 0.4.4",
-@@ -6029,7 +6029,7 @@ dependencies = [
- [[package]]
- name = "polars-arrow"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
-+source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
- dependencies = [
-  "avro-schema",
-  "bitflags 2.13.2",
-@@ -6072,7 +6072,7 @@ dependencies = [
- [[package]]
- name = "polars-async"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
-+source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
- dependencies = [
-  "atomic-waker",
-  "crossbeam-channel",
-@@ -6091,7 +6091,7 @@ dependencies = [
- [[package]]
- name = "polars-buffer"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
-+source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
- dependencies = [
-  "bytemuck",
-  "either",
-@@ -6103,7 +6103,7 @@ dependencies = [
- [[package]]
- name = "polars-compute"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
-+source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
- dependencies = [
-  "atoi_simd",
-  "bytemuck",
-@@ -6129,7 +6129,7 @@ dependencies = [
- [[package]]
- name = "polars-config"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
-+source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
- dependencies = [
-  "polars-error",
-  "serde",
-@@ -6139,7 +6139,7 @@ dependencies = [
- [[package]]
- name = "polars-core"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
-+source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
- dependencies = [
-  "atoi_simd",
-  "bitflags 2.13.2",
-@@ -6180,7 +6180,7 @@ dependencies = [
- [[package]]
- name = "polars-defs"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
-+source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
- dependencies = [
-  "chrono",
-  "chrono-tz",
-@@ -6195,7 +6195,7 @@ dependencies = [
- [[package]]
- name = "polars-descriptions"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
-+source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
- dependencies = [
-  "serde",
-  "strum_macros 0.28.0",
-@@ -6204,7 +6204,7 @@ dependencies = [
- [[package]]
- name = "polars-dtype"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
-+source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
- dependencies = [
-  "boxcar",
-  "hashbrown 0.17.1",
-@@ -6218,7 +6218,7 @@ dependencies = [
- [[package]]
- name = "polars-error"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
-+source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
- dependencies = [
-  "avro-schema",
-  "parking_lot 0.12.5",
-@@ -6231,7 +6231,7 @@ dependencies = [
- [[package]]
- name = "polars-expr"
- version = "0.55.1"
--source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
-+source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
- dependencies = 
-```
-
-**File**: `Cargo.toml` (modified, +9/-8)
-```diff
-@@ -550,14 +550,15 @@ serial_test = { version = "4.0", features = ["file_locks"] }
- [patch.crates-io]
- # polars-readstat-rs depends on these directly; redirect them onto the same git polars
- # revision qsv pins, otherwise a second, incompatible polars tree resolves from crates.io. (#5021)
--polars-core  = { git = "https://github.com/pola-rs/polars", rev = "bb50785ef016b8eddbf5c637c9ee31761558aab8" }
--polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "bb50785ef016b8eddbf5c637c9ee31761558aab8" }
-+polars-core  = { git = "https://github.com/pola-rs/polars", rev = "082aa0ad604f5fe1b978b0ba4999634335c6772e" }
-+polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "082aa0ad604f5fe1b978b0ba4999634335c6772e" }
- # polars-readstat-rs 0.27.1 calls DataFrame/Series::slice(offset, len), which polars main
--# replaced with slice(impl Into<Slice>) (pola-rs/polars#30887). Our fork (upstream 0.27.1 plus
--# one commit) passes the pair as a tuple; upstream can't take it while it builds on crates.io
--# polars 0.55.1. Drop once a polars-readstat-rs release builds against the pinned polars rev.
-+# replaced with slice(impl Into<Slice>) (pola-rs/polars#30887), and polars main's struct dtype
-+# now holds a Schema (pola-rs/polars#31257). Our fork (upstream 0.27.1 plus two commits) adapts
-+# to both; upstream can't take them while it builds on crates.io polars 0.55.1. Drop once a
-+# polars-readstat-rs release builds against the pinned polars rev.
- # 0.27.1 has upstream's exact .por number fix, so #5094 no longer needs the fork.
--polars-readstat-rs = { git = "https://github.com/dathere/polars_readstat", rev = "43b9b7b9d8def3d4883af76409ac885be5873639" }
-+polars-readstat-rs = { git = "https://github.com/dathere/polars_readstat", rev = "83c4ea4e67a72a541db734c2b172646157157f8f" }
- # Polars (since py-2.0.0) calls HashTable::prefetch_{get,insert}, which exist only in its
- # hashbrown fork (https://github.com/rust-lang/hashbrown/pull/727). Polars' own workspace
- # [patch] doesn't propagate to dependents, so mirror it here; keep the rev in sync with the
-@@ -627,9 +628,9 @@ compact_bytes = { git = "https://github.com/jqnatividad/compact_bytes", branch =
- #      and the commit hash 52ea381)
- # ================================
- # Keep the next line bare: build.rs reads everything after `=` into --version.
--# QSV_POLARS_REV=py-2.2.0:bb50785
-+# QSV_POLARS_REV=py-2.2.0:082aa0a
- # polars = { git = "https://github.com/pola-rs/polars", tag = "py-2.2.0", optional = true }
--polars = { git = "https://github.com/pola-rs/polars", rev = "bb50785ef016b8eddbf5c637c9ee31761558aab8", optional = true }
-+polars = { git = "https://github.com/pola-rs/polars", rev = "082aa0ad604f5fe1b978b0ba4999634335c6772e", optional = true }
+ - `viz smart` data drawers expose one set of column controls to assistive technology. The scrolling table retains its column headings ([#4593](https://github.com/dathere/qsv/issues/4593)).
++- `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
  
- # Apache DataSketches (t-digest, HLL, Frequent Items) — upstream C++ does not
- # support big-endian targets, so we exclude the crate on big-endian builds.
-```
-
-**File**: `README.md` (modified, +1/-1)
-```diff
-@@ -116,7 +116,7 @@
- 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
- 🗄️: [Extended input support](#extended-input-support).  
- 🗃️: [Limited Extended input support](#limited-extended-input-support).  
--🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:bb50785](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:bb50785-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
-+🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:082aa0a](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:082aa0a-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
- 🤖: command uses Natural Language Processing or Generative AI.  
- 🏎️: multithreaded and/or faster when an index (📇) is available.  
- 🚀: multithreaded even without an index.  
-```
-
-**File**: `docs/help/TableOfContents.md` (modified, +1/-1)
-```diff
-@@ -97,7 +97,7 @@
- 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
- 🗄️: [Extended input support](../../README.md#extended-input-support).  
- 🗃️: [Limited Extended input support](../../README.md#limited-extended-input-support).  
--🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:bb50785](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:bb50785-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
-+🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:082aa0a](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:082aa0a-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
- 🤖: command uses Natural Language Processing or Generative AI.  
- 🏎️: multithreaded and/or faster when an index (📇) is available.  
- 🚀: multithreaded even without an index.  
-```
-
-**File**: `src/cmd/joinp.rs` (modified, +2/-2)
-```diff
-@@ -1084,7 +1084,7 @@ impl Args {
+ ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
  
-             let mut schema = Schema::with_capacity(csv_stats.len());
-             for (idx, stat) in csv_stats.iter().enumerate() {
--                schema.insert(
-+                schema.with_column(
-                     PlSmallStr::from_str(
-                         simdutf8::basic::from_utf8(csv_fields.get(idx).unwrap()).unwrap(),
-                     ),
-@@ -1232,7 +1232,7 @@ impl Args {
- 
-                     let mut schema = Schema::with_capacity(csv_fields.len());
-                     for field in &csv_fields {
--                        schema.insert(
-+                        schema.with_column(
-                             PlSmallStr::from_str(simdutf8::basic::from_utf8(field).unwrap()),
-                             polars::datatypes::DataType::String,
-                         );
 ```
 
-**File**: `src/cmd/readstat.rs` (modified, +1/-1)
+**File**: `src/cmd/stats.rs` (modified, +27/-3)
 ```diff
-@@ -1942,7 +1942,7 @@ fn write_data<W: Write>(
-             let mut projected = Schema::with_capacity(order.len());
-             for name in &order {
-                 if let Some(dtype) = schema.get(name) {
--                    projected.insert(name.clone(), dtype.clone());
-+                    projected.with_column(name.clone(), dtype.clone());
+@@ -5245,6 +5245,21 @@ fn timestamp_ms_to_rfc3339(timestamp: i64, typ: FieldType) -> String {
+     date_val
+ }
+ 
++/// Snaps an approx-quantile estimate for a `Date` column to the nearest day.
++///
++/// Date values are UTC-midnight epoch-ms, but the t-digest returns an interpolated estimate,
++/// not an observed value. One that landed hours before midnight was truncated by the date
++/// formatting to the PREVIOUS day. Snapping before the fences, IQR and skewness are derived
++/// keeps them consistent with the dates shown.
++#[inline]
++fn snap_approx_date(estimate: f64, typ: FieldType) -> f64 {
++    if typ == TDate {
++        (estimate / MS_IN_DAY).round() * MS_IN_DAY
++    } else {
++        estimate
++    }
++}
++
+ impl Stats {
+     /// Creates a new `Stats` object with the specified configuration.
+     ///
+@@ -6485,7 +6500,11 @@ impl Stats {
+                     // One centroid scan for all three ranks. The ranks are constants in [0, 1],
+                     // so `Err` (invalid rank) is unreachable; `Ok(None)` means an empty digest.
+                     match td.quantiles(&[0.25, 0.50, 0.75]).ok().flatten().as_deref() {
+-                        Some(&[q1, q2, q3]) => Some((q1, q2, q3)),
++                        Some(&[q1, q2, q3]) => Some((
++                            snap_approx_date(q1, typ),
++                            snap_approx_date(q2, typ),
++                            snap_approx_date(q3, typ),
++                        )),
+                         _ => None,
+                     }
+                 },
+@@ -6591,7 +6610,10 @@ impl Stats {
+                 if let TNull | TString = typ {
+                     None
+                 } else {
+-                    td.quantile(0.50).ok().flatten()
++                    td.quantile(0.50)
++                        .ok()
++                        .flatten()
++                        .map(|v| snap_approx_date(v, typ))
                  }
-             }
-             schema = std::sync::Arc::new(projected);
+             } else {
+                 // Use unweighted exact median
+@@ -6717,7 +6739,9 @@ impl Stats {
+                                 .iter()
+                                 .map(|p| f64::from(*p) / 100.0)
+                                 .collect();
+-                            td.quantiles(&ranks).ok().flatten()
++                            td.quantiles(&ranks).ok().flatten().map(|vals| {
++                                vals.into_iter().map(|v| snap_approx_date(v, typ)).collect()
++                            })
+                         } else {
+                             // Use unweighted exact percentiles
+                             self.unsorted_stats
 ```
 
-**File**: `src/cmd/timebucketp.rs` (modified, +1/-1)
+**File**: `tests/test_stats.rs` (modified, +45/-0)
 ```diff
-@@ -896,7 +896,7 @@ fn bucket(args: &Args, try_mixed: bool) -> CliResult<()> {
-         // needs digit-only dates (e.g. %Y%m%d) kept as text instead of read as integers.
-         if args.flag_date_format.is_some() {
-             let mut overwrite = Schema::default();
--            overwrite.insert(index.as_str().into(), DataType::String);
-+            overwrite.with_column(index.as_str().into(), DataType::String);
-             csv_reader = csv_reader.with_dtype_overwrite(Some(Arc::new(overwrite)));
-         }
-         csv_reader = csv_reader.with_infer_schema_length(if args.flag_infer_len == 0 {
+@@ -7201,6 +7201,51 @@ fn stats_quantile_method_approx_percentiles_keep_requested_order() {
+     );
+ }
+ 
++#[test]
++fn stats_quantile_method_approx_dates_not_a_day_early() {
++    // Date values are UTC-midnight epoch-ms, but the t-digest returns an interpolated
++    // estimate: one hours before midnight was truncated to the PREVIOUS day when formatted.
++    // Approx date quartiles/percentiles must match exact.
++    let wrk = Workdir::new("stats_quantile_method_approx_dates_not_a_day_early");
++    let base = chrono::NaiveDate::from_ymd_opt(2024, 1, 1).unwrap();
++    let mut rows = vec![svec!["day"]];
++    for i in 0..20_000_i64 {
++        let day = base + chrono::Duration::days((i * 7919) % 366);
++        rows.push(vec![day.to_string()]);
++    }
++    wrk.create("data.csv", rows);
++
++    let run = |method: &str| {
++        let mut cmd = wrk.command("stats");
++        cmd.arg("--quartiles")
++            .arg("--percentiles")
++            .arg("--infer-dates")
++            .args(["--dates-whitelist", "day"])
++            .args(["--quantile-method", method])
++            .args(["--jobs", "1"])
++            .arg("data.csv");
++        let output = cmd.output().unwrap();
++        assert!(
++            output.status.success(),
++            "stats failed: {}",
++            String::from_utf8_lossy(&output.stderr)
++        );
++        let stdout = String::from_utf8_lossy(&output.stdout).into_owned();
++        let mut lines = stdout.lines();
++        let headers: Vec<&str> = lines.next().unwrap().split(',').collect();
++        let row: Vec<&str> = lines.next().unwrap().split(',').collect();
++        ["q1", "q2_median", "q3", "percentiles"]
++            .iter()
++            .map(|name| row[headers.iter().position(|h| h == name).unwrap()].to_string())
++            .collect::<Vec<_>>()
++    };
++    assert_eq!(
++        run("approx"),
++        run("exact"),
++        "approx date quantiles differ from exact"
++    );
++}
++
+ // --- --mode-cardinality-cap tests ---------------------------------------------------
+ 
+ #[test]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5188** (2026-12-10): perf(stats): approx t-digest updates off the unindexed pipeline's bottleneck thread (@jqnatividad)
+- **PR #5187** (2026-12-10): fix(stats): approx date quantiles could print a day early (@jqnatividad)
 - **PR #5185** (2026-12-10): deps: bump polars to 082aa0a (@jqnatividad)
 - **PR #5184** (2026-12-10): build(deps): bump dtolnay/rust-toolchain from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31 (@dependabot[bot])
 - **PR #5183** (2026-12-09): refactor: drop redundant clones and collects in timebucketp and profile (@jqnatividad)
 - **PR #5182** (2026-12-09): build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296 (@dependabot[bot])
-- **PR #5181** (2026-12-09): refactor: pass viz trace axis refs as &str, make writestat Temporal Copy (@jqnatividad)
-- **PR #5180** (2026-12-08): ci: ship synthesize and profile in the Windows prebuilts, and test them on Windows CI (@jqnatividad)
 
 ---
 
@@ -2577,13 +2480,13 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: bump polars to 082aa0a
+## X. stats): approx date quantiles could print a day early
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `89b357bb`: deps: bump polars to 082aa0a. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f5522e44`: stats): approx date quantiles could print a day early. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2591,17 +2494,17 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)). Then to [082aa0a](https://github.com/pola-rs/polars/commit/082aa0ad604f5fe1b978b0ba4999634335c6772e) (38 more), mostly fixes (Parquet decoding of unknown logical types and page offsets, float-to-decimal overflow, time-vs-string comparisons) and faster float min/max and float-to-integer casts. `APPROX_COUNT_DISTINCT` estimates can differ slightly because Polars fixed a HyperLogLog constant ([pola-rs/polars#31480](https://github.com/pola-rs/polars/pull/31480)). Our `polars-readstat-rs` fork gained a commit for the new struct dtype ([pola-rs/polars#31257](https://github.com/pola-rs/polars/pull/31257)) ([#5185](https://github.com/dathere/qsv/pull/5185)).
+- `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)).
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `89b357bb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f5522e44` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

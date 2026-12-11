@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T02:12:13.031Z",
+  "updated_at": "2026-12-11T02:23:30.189Z",
   "stats": {
-    "total_discovered": 16818,
-    "approved_pending_harvest": 15981,
+    "total_discovered": 16822,
+    "approved_pending_harvest": 15985,
     "harvested_count": 0,
     "rejected_count": 837,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15950,
+      "COMMUNITY_AND_EXPERT": 15954,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 211,
       "ENGINEERING_BLOGS": 8,
@@ -364167,6 +364167,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
         "fileName": "k3s-io-k3s-learnings.md"
+      }
+    },
+    "SRC-2975DA9ED670": {
+      "id": "SRC-2975DA9ED670",
+      "url": "https://github.com/prometheus/prometheus/pull/19858/changes",
+      "title": "https://github.com/prometheus/prometheus/pull/19858/changes",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T02:23:27.479Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
+        "fileName": "prometheus-prometheus-learnings.md"
+      }
+    },
+    "SRC-B2E8DD155A02": {
+      "id": "SRC-B2E8DD155A02",
+      "url": "https://github.com/prometheus/prometheus/blob/main/tsdb/docs/format/index.md",
+      "title": "https://github.com/prometheus/prometheus/blob/main/tsdb/docs/format/index.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T02:23:27.688Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
+        "fileName": "prometheus-prometheus-learnings.md"
+      }
+    },
+    "SRC-4F4E86FE030C": {
+      "id": "SRC-4F4E86FE030C",
+      "url": "https://github.com/dathere/qsv/issues/4593",
+      "title": "https://github.com/dathere/qsv/issues/4593",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T02:23:30.039Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-21963B8C8D8B": {
+      "id": "SRC-21963B8C8D8B",
+      "url": "https://github.com/dathere/qsv/pull/5187",
+      "title": "https://github.com/dathere/qsv/pull/5187",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T02:23:30.189Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
       }
     }
   }

@@ -17922,3 +17922,6 @@ Every entry in this ledger must capture:
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `ec8b02e7` | Multi-dimensional audit evidence | 2026-12-11T02:11:52.484Z |
 | `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `e9ea7119` | Multi-dimensional audit evidence | 2026-12-11T02:12:00.288Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `af02556a` | Multi-dimensional audit evidence | 2026-12-11T02:12:05.717Z |
+| `learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw` | `https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | `hf-infatos` | Multi-dimensional audit evidence | 2026-12-11T02:23:04.440Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `bbec65ff` | Multi-dimensional audit evidence | 2026-12-11T02:23:16.445Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `ea408f85` | Multi-dimensional audit evidence | 2026-12-11T02:23:22.361Z |

@@ -17889,3 +17889,6 @@
 | `CYCLE-20261211-OEN2` | `2026-12-11T02:11:52.478Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13370` | Yes (`5572f5c5...`) |
 | `CYCLE-20261211-OKNU` | `2026-12-11T02:12:00.282Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13371` | Yes (`3761b8d2...`) |
 | `CYCLE-20261211-OOUN` | `2026-12-11T02:12:05.711Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13372` | Yes (`fb894853...`) |
+| `CYCLE-20261211-2T4J` | `2026-12-11T02:23:04.435Z` | `Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md` | Yes (`396d664e...`) |
+| `CYCLE-20261211-32E0` | `2026-12-11T02:23:16.440Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13373` | Yes (`a4d06101...`) |
+| `CYCLE-20261211-36YC` | `2026-12-11T02:23:22.356Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13374` | Yes (`667c7a24...`) |

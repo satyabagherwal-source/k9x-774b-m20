@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T02:12:13.993Z",
+  "last_updated": "2026-12-11T02:23:31.368Z",
   "total_verified_learnings": 9283,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33673,
+  "total_items": 33678,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "89b357bb",
-      "content_hash": "3b733904844fc0339e9754712d221d6e669603a24347e755403feed1c1571422",
+      "source_version": "ea408f85",
+      "content_hash": "9b1e7a7d7067bccd847e2602ad80daa37c597f2d9b53c1a5e4d8386a0ff81454",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T13:39:26.328Z"
+      "persisted_at": "2026-12-11T02:23:23.404Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "921e1805d1a9291bdd17bccd3fbb6293640b66623f7139e48aed976732851f82",
+      "content_hash": "93f0d6bdd94cec5936dc08ecd2883a92bc1912b4f865f98207644f2680657048",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:27:45.790Z"
+      "persisted_at": "2026-12-11T02:23:31.368Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -218689,8 +218689,8 @@
       "slug": "prometheus-prometheus",
       "platform": "github",
       "source_url": "https://github.com/prometheus/prometheus",
-      "source_version": "a215d6e2",
-      "content_hash": "381c3502a74cbd00d42f2971fc4d339a0dccd534dd47aec778e4a38166f933a5",
+      "source_version": "bbec65ff",
+      "content_hash": "a4d061010000f20ab84afa990f9264befb441282f0266e774fd75147fcbbe221",
       "dossier_path": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "promoted_rules": [
@@ -218798,6 +218798,11 @@
           "number": 13192,
           "title": "tsdb/encoding: reject negative offsets and overflowing values in Decbuf",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13373,
+          "title": "distinguish wl.CorruptionErr from chunk.CorruptionErr more clearly",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218805,7 +218810,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T17:19:27.985Z",
+      "verified_at": "2026-12-11T02:23:16.013Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218859,10 +218864,10 @@
       "relative_path": "08_VERIFICATION/prometheus-prometheus-verification-protocol-empirical-defect-shield-for-promethe.md",
       "title": "Verification Protocol: Empirical Defect Shield for prometheus/prometheus",
       "repository": "prometheus/prometheus",
-      "source_version": "a215d6e2",
-      "content_hash": "c78c595b7690eb0cf0ed8700bc2e018d202c2202d8f191d3cd2c03493f30e203",
+      "source_version": "bbec65ff",
+      "content_hash": "27b5e9926688962fa3893ee7aeea5b15bf9f05971bbec5a0c6005d2ac3383028",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T17:19:29.419Z"
+      "persisted_at": "2026-12-11T02:23:17.547Z"
     },
     "learn-github-lancedb-lancedb": {
       "learning_id": "learn-github-lancedb-lancedb",
@@ -222785,8 +222790,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "89b357bb",
-      "content_hash": "50c252d4cb1419d5ff4a38a5ba8ac51bfe30b24896da1ec87c9ed579ec1b6c16",
+      "source_version": "ea408f85",
+      "content_hash": "667c7a24c94db1ba44726dd71928f27343248b90300fc1066d8223ec6f81bfb7",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -223244,6 +223249,11 @@
           "number": 13364,
           "title": "bump polars to 082aa0a",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13374,
+          "title": "approx date quantiles could print a day early",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223251,7 +223261,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T13:39:25.127Z",
+      "verified_at": "2026-12-11T02:23:21.930Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224768,10 +224778,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "89b357bb",
-      "content_hash": "871a149bc947d1c602a749b6afc20825b655cb4f221dc72455e90065940f4694",
+      "source_version": "ea408f85",
+      "content_hash": "586791c18d87ce02366ca9260fe387c827ec46a789c2f1c9161250fe6c54bc47",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T13:39:26.062Z"
+      "persisted_at": "2026-12-11T02:23:23.106Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -224841,9 +224851,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "d684de650dd72987af0f9c7772e49e508a56e7ae6e9f518a117995fa60b7b84e",
+      "content_hash": "17160787ed4060ce130222903686cacae844d344530872e12fcb79f58c0487e6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T12:27:45.503Z"
+      "persisted_at": "2026-12-11T02:23:31.074Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -231750,7 +231760,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "919ae876711442e13690bbe665233062a92c99ce01123b6fa6a584479aa5c5d7",
+      "content_hash": "396d664e2cc96a04b1cc6458f4f28c25b01ce45730f58d64603d9194b4e14255",
       "dossier_path": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "promoted_rules": [],
@@ -231759,7 +231769,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T21:39:56.633Z",
+      "verified_at": "2026-12-11T02:23:04.023Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231776,9 +231786,9 @@
       "title": "Research & Knowledge Intelligence: Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw Core Invariants",
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "2447d8d47cd694f817d3302163f6fc7efb479130b674631c1b41eed72dd322b6",
+      "content_hash": "6f8eaf103b89a2f3ce8540024d13f00aa71efa8ffca183effd6ab30ead763f8f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T21:39:57.255Z"
+      "persisted_at": "2026-12-11T02:23:04.811Z"
     },
     "learn-huggingface-edge0-edge0-145b-nvfp4": {
       "learning_id": "learn-huggingface-edge0-edge0-145b-nvfp4",
@@ -231973,9 +231983,9 @@
       "title": "Research & Knowledge Intelligence: hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings Core Invariants",
       "repository": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb19054d40b81a044ad6a2f9b766b06feebc908229bfc0c4c5e19abf15a62068",
+      "content_hash": "b8c5962c58126b624038641586c29b6083420ee2fd8e3cd037642b730573e45e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T21:40:16.441Z"
+      "persisted_at": "2026-12-11T02:23:26.909Z"
     },
     "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv",
@@ -272231,9 +272241,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prometheus-prometheus-learnings",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "10e759689576693d48e81d8fe60f752aa01420eee24069657dca56a6d306f725",
+      "content_hash": "aff6fe72689dccaf71b841d78907e593d8dd523190567b043e9a3ddba07829a2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T17:19:34.695Z"
+      "persisted_at": "2026-12-11T02:23:28.784Z"
     },
     "learn-github-stakater-reloader": {
       "learning_id": "learn-github-stakater-reloader",
@@ -310745,10 +310755,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prometheus-prometheus-technical-construction-intelligence-prometheus-prometheus-.md",
       "title": "Technical Construction Intelligence: prometheus/prometheus Core Invariants",
       "repository": "prometheus/prometheus",
-      "source_version": "13e2a415",
-      "content_hash": "685a15c20c4607745276bdeef46d9e887a1b0549ccc4c01570e0f72dd1bf2a5e",
+      "source_version": "bbec65ff",
+      "content_hash": "6784612a1e359ab37fedd00a0edb1f2d4c72eec7cffd77f60774052195b2c9d6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T14:24:10.929Z"
+      "persisted_at": "2026-12-11T02:23:17.190Z"
     },
     "candidate_directive-hybrid-linear-quadratic-attention-state-retention-invariant": {
       "item_id": "candidate_directive-hybrid-linear-quadratic-attention-state-retention-invariant",
@@ -310818,9 +310828,9 @@
       "title": "Technical Construction Intelligence: prometheus-prometheus-learnings Core Invariants",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "a29a61e2b69e5a6b057979a4b6b6fb80a985b7cf5da6ecd2fdbad3dd729d8d19",
+      "content_hash": "ca1d08a87a7a46735c6376a127b7e63af3d7b3c5564249176e51724bf8c8c6b5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T14:24:17.476Z"
+      "persisted_at": "2026-12-11T02:23:28.488Z"
     },
     "learn-huggingface-reson8-rumble-2-flash": {
       "learning_id": "learn-huggingface-reson8-rumble-2-flash",
@@ -469541,6 +469551,70 @@
       "content_hash": "3118c2b0be0c9d67a7aa9f7845adcc09f224550146b56e807cd937fd875be8bd",
       "domain_letter": "D",
       "persisted_at": "2026-12-11T02:12:10.195Z"
+    },
+    "rule-13373": {
+      "learning_id": "rule-13373",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13373,
+      "title": "distinguish wl.CorruptionErr from chunk.CorruptionErr more clearly",
+      "source_url": "https://github.com/prometheus/prometheus",
+      "source_version": "bbec65ff",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T02:23:16.013Z"
+    },
+    "candidate_directive-distinguish-wl-corruptionerr-from-chunk-corruptionerr-more-clearly": {
+      "item_id": "candidate_directive-distinguish-wl-corruptionerr-from-chunk-corruptionerr-more-clearly",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3BEM-distinguish-wl-corruptionerr-from-chunk-corruptionerr-more-clearly.md",
+      "title": "distinguish wl.CorruptionErr from chunk.CorruptionErr more clearly",
+      "repository": "prometheus-prometheus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0b5e16fa49d5a8dec7bdd5f6211eefd0edeed1b3c3e0d26590ea0d48ced1b532",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T02:23:28.132Z"
+    },
+    "rule-13374": {
+      "learning_id": "rule-13374",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13374,
+      "title": "approx date quantiles could print a day early",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "ea408f85",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T02:23:21.930Z"
+    },
+    "candidate_directive-approx-date-quantiles-could-print-a-day-early": {
+      "item_id": "candidate_directive-approx-date-quantiles-could-print-a-day-early",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-378Z-approx-date-quantiles-could-print-a-day-early.md",
+      "title": "approx date quantiles could print a day early",
+      "repository": "dathere/qsv",
+      "source_version": "ea408f85",
+      "content_hash": "6a6ddcc51b626a7dd3ff6777029a91a82b53c5b4c38e267ea9372cdefb7fc4c7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T02:23:22.746Z"
+    },
+    "candidate_directive-stats-approx-date-quantiles-could-print-a-day-early": {
+      "item_id": "candidate_directive-stats-approx-date-quantiles-could-print-a-day-early",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3DDV-stats-approx-date-quantiles-could-print-a-day-early.md",
+      "title": "stats): approx date quantiles could print a day early",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "563909de8c90157ea68074f2d59505e55be6e9d4c6646401422bffee3680c7ea",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-11T02:23:30.698Z"
     }
   },
   "ai-builder-brain": {

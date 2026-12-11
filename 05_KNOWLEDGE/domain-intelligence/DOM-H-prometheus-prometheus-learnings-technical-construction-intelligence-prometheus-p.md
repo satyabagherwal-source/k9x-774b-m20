@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T14:24:16.969Z",
+  "timestamp": "2026-12-11T02:23:27.962Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prometheus-prometheus-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prometheus-prometheus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T14:24:16.969Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T02:23:27.962Z`  
 > **Learning ID**: `LEARN-EVO-prometheus-prometheus-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from prometheus-prometheus-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source**: github ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
-> **Source Version**: `13e2a415`  
+> **Source Version**: `bbec65ff`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T14:24:08.183Z  
+> **Timestamp**: 2026-12-11T02:23:14.644Z  
 > **Learning ID**: `learn-github-prometheus-prometheus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T14:24:08.173Z  
+> **Harvest Timestamp**: 2026-12-11T02:23:14.638Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68217 stars
+- **Stars / Engagement**: 68508 stars
 
 ---
 
@@ -1810,11 +1810,11 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20722** (2026-12-06): **otlp: add feature flag for OpenMetrics float formatting of le and quantile labels**
-  *Symptoms*: #### Which issue(s) does the PR fix:  Part of #20717  #### What does this PR do?  I added the opt-in `--enable-feature=otlp-openmetrics-float-labels` feature flag to format classic histogram `le` and summary `quantile` labels ingested via the OTLP receiver using `labels.FormatOpenMetricsFloat` instead of `strconv.FormatFloat(..., 'f', -1, 64)`.  With the flag enabled, bounds and quantiles such as `0`, `1`, `10`, `0.00001`, and `1e6` format as `0.0`, `1.0`, `10.0`, `1e-05`, and `1e+06` (with `+Inf` unchanged), matching Prometheus 3.0's scrape normalization and NHCB-to-classic conversion. With the flag disabled (the default in Prometheus 3.x), existing series identities are preserved.  The flag is also exposed via `/api/v1/features` as `otlp_receiver.openmetrics_float_labels`. A follow-up PR targeting `release-4.0` will enable this behavior by default in Prometheus 4.0.  #### Alternatives Considered  - Adding a permanent `otlp:` YAML configuration option: I kept this as a `--enable-feature` flag instead of a permanent config setting per OTel-Prom SIG consensus on #20717 so Prometheus 3.x users have a migration window before it becomes the standard behavior in 4.0.  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  ```release-notes [FEATURE] OTLP: Add `otlp-openmetrics-float-labels` feature flag to format classic histogram `le` and summary `quantile` labels as OpenMetrics canonical floats. ``` 
+- **Issue #20804** (2026-12-10): **promql/parser: round duration literals to whole milliseconds**
+  *Symptoms*: Follow-up to #20303 and #20704.  Duration expressions round to whole milliseconds in `promql/durations.go`, while bare duration literals rounded to nanoseconds in the parser and were truncated to milliseconds by the engine. Parenthesizing a literal therefore changed validity or value (e.g. `foo[0.0005]` failed while `foo[(0.0005)]` gave `1ms`, and `foo[0.0015]` gave `1ms` while `foo[(0.0015)]` gave `2ms`).  This rounds bare duration literals in ranges, subquery steps, and offsets to whole milliseconds to match duration expressions, and guards standalone literal conversion against millisecond-rounding `int64` overflow.  ```release-notes [BUGFIX] PromQL: Round duration literals to whole milliseconds to match duration expressions. ```
 
-- **Issue #20716** (2026-12-04): **fix: Improve repo sync source dir setup**
-  *Symptoms*: Use `--show-toplevel` to get the full working directory of the source tree rather than `--show-cdup` which returns an empty string if we're already at the top level. * Add a test to make sure the `LICENSE` file exists in the source_dir.  <!--     - Please give your PR a title in the form "area: short description".  For example "tsdb: reduce disk usage by 95%"      - Please sign CNCF's Developer Certificate of Origin and sign-off your commits by adding the -s / --signoff flag to `git commit`. See https://github.com/apps/dco for more information.      - If the PR adds or changes a behaviour or fixes a bug of an exported API it would need a unit/e2e test.      - Where possible use only exported APIs for tests to simplify the review and make it as close as possible to an actual library usage.      - Performance improvements would need a benchmark test to prove it.      - All exposed objects should have a comment.      - All comments should start with a capital letter and end with a full stop.  -->  #### Which issue(s) does the PR fix: <!-- If it applies. Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`. More at https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword -->  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  <!-- Write NONE on
+- **Issue #20799** (2026-12-10): **tsdb: retain WAL series records for out-of-order samples**
+  *Symptoms*: WAL checkpoints can retain out-of-order samples after dropping their series records, producing unknown-reference warnings during replay. Track each series' newest sample timestamp and preserve its expiry when OOO chunks are removed before the series is deleted.  Includes regression tests for compaction, later deletion and eviction, plus a GC benchmark.  #### Benchmark  `BenchmarkHead_GCWALExpiries` times a single `Head.gc` call, including the WAL expiry tracking added here, on a synthetic head of 200k, 1M or 2M series. Each scenario refills the head with the timer stopped: steady state, 10% series churn, out-of-order chunks removed from series that stay or are deleted, and an ingester-like mix. The overhead follows the number of series that are deleted or lose out-of-order chunks, not the size of the head: about 3% more time and 10% more allocated bytes for the mixed scenario, and about 6% more bytes for churn.  <details> <summary>Benchmark results (main vs this PR, 200k / 1M / 2M series)</summary>  Measured with a WAL, `-benchtime=3x`, 6 runs per side, compared with `benchstat` on an Apple M5 Pro. "main" is `a215d6e23`. `~` means no significant difference.  | Scenario | Series | Time main | Time PR | B/op main | B/op PR | `walExpiries/op` main → PR | |---|---|---|---|---|---|---| | `in_order_churn_10pct_deleted` | 200k | 89.9 ms | 90.5 ms (~) | 17.2 MiB | 18.3 MiB (+6.6%) | 20k → 20k | | | 1M | 501 ms | 512 ms (~) | 71.0 MiB | 75.5 MiB (+6.4%) | 100k → 100k | | | 2M | 1.13 s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1831,191 +1831,1041 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13e2a415` (2026-12-06)
-**Commit Message**: otlp: add feature flag for OpenMetrics float formatting of le and quantile labels (#20722)
+### Incident Patch 1: `af670ea6` (2026-12-08)
+**Commit Message**: fix: distinguish wl.CorruptionErr from chunk.CorruptionErr more clearly
 
-Signed-off-by: David Ashpole <[REDACTED_EMAIL]>
+Having identical error names caused me confusion when working in files that reference both.
+Relying solely on the package qualifier (pkg.CorruptionErr) isn't always enough to prevent accidentally using the wrong one, see https://github.com/prometheus/prometheus/pull/19858/changes
 
-**File**: `cmd/prometheus/features_test.go` (modified, +17/-0)
+Also  removed redundant length checks after a io.ReadFull() call in tsdb/wlog/reader.go, as n == len(buf) is already guaranteed whenever err == nil.
+
+Signed-off-by: Ayoub Mrini <[REDACTED_EMAIL]>
+
+**File**: `tsdb/agent/db.go` (modified, +6/-6)
 ```diff
-@@ -177,3 +177,20 @@ func TestSetFeatureListOptions_OTLPDeltaToCumulativeDeprecated(t *testing.T) {
- 	require.Contains(t, output.String(), "deprecated")
- 	require.Contains(t, output.String(), "Use otlp-native-delta-ingestion instead")
+@@ -511,7 +511,7 @@ func (db *DB) loadWAL(r *wlog.Reader, duplicateRefToValidRef map[chunks.HeadSeri
+ 				series := db.walReplaySeriesPool.Get()[:0]
+ 				series, err = dec.Series(rec, series)
+ 				if err != nil {
+-					errCh <- &wlog.CorruptionErr{
++					errCh <- &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode series: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -523,7 +523,7 @@ func (db *DB) loadWAL(r *wlog.Reader, duplicateRefToValidRef map[chunks.HeadSeri
+ 				samples := db.walReplaySamplesPool.Get()[:0]
+ 				samples, err = dec.Samples(rec, samples)
+ 				if err != nil {
+-					errCh <- &wlog.CorruptionErr{
++					errCh <- &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode samples: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -535,7 +535,7 @@ func (db *DB) loadWAL(r *wlog.Reader, duplicateRefToValidRef map[chunks.HeadSeri
+ 				histograms := db.walReplayHistogramsPool.Get()[:0]
+ 				histograms, err = dec.HistogramSamples(rec, histograms)
+ 				if err != nil {
+-					errCh <- &wlog.CorruptionErr{
++					errCh <- &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode histogram samples: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -547,7 +547,7 @@ func (db *DB) loadWAL(r *wlog.Reader, duplicateRefToValidRef map[chunks.HeadSeri
+ 				floatHistograms := db.walReplayFloatHistogramsPool.Get()[:0]
+ 				floatHistograms, err = dec.FloatHistogramSamples(rec, floatHistograms)
+ 				if err != nil {
+-					errCh <- &wlog.CorruptionErr{
++					errCh <- &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode float histogram samples: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -559,7 +559,7 @@ func (db *DB) loadWAL(r *wlog.Reader, duplicateRefToValidRef map[chunks.HeadSeri
+ 				meta := db.walReplayMetadataPool.Get()[:0]
+ 				meta, err = dec.Metadata(rec, meta)
+ 				if err != nil {
+-					errCh <- &wlog.CorruptionErr{
++					errCh <- &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode metadata: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -846,7 +846,7 @@ func (db *DB) truncate(mint int64) error {
+ 
+ 	if err != nil {
+ 		db.metrics.checkpointCreationFail.Inc()
+-		if _, ok := errors.AsType[*wlog.CorruptionErr](err); ok {
++		if _, ok := errors.AsType[*wlog.WLCorruptionErr](err); ok {
+ 			db.metrics.walCorruptionsTotal.Inc()
+ 		}
+ 		return fmt.Errorf("create checkpoint: %w", err)
+```
+
+**File**: `tsdb/chunks/head_chunks.go` (modified, +19/-19)
+```diff
+@@ -100,18 +100,18 @@ func (ref ChunkDiskMapperRef) GreaterThan(r ChunkDiskMapperRef) bool {
+ 	return s1 > s2 || (s1 == s2 && o1 > o2)
+ }
+ 
+-// CorruptionErr is an error that's returned when corruption is encountered.
+-type CorruptionErr struct {
++// ChunkCorruptionErr is an error that's returned when chunk corruption is encountered.
++type ChunkCorruptionErr struct {
+ 	Dir       string
+ 	FileIndex int
+ 	Err       error
+ }
+ 
+-func (e *CorruptionErr) Error() string {
++func (e *ChunkCorruptionErr) Error() string {
+ 	return fmt.Errorf("corruption in head chunk file %s: %w", segmentFile(e.Dir, e.FileIndex), e.Err).Error()
+ }
+ 
+-func (e *CorruptionErr) Unwrap() error {
++func (e *ChunkCorruptionErr) Unwrap() error {
+ 	return e.Err
+ }
+ 
+@@ -750,21 +750,21 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
+ 	mmapFile, ok := cdm.mmappedChunkFiles[sgmIndex]
+ 	if !ok {
+ 		if sgmIndex > cdm.curFileSequence {
+-			return nil, &CorruptionErr{
++			return nil, &ChunkCorruptionErr{
+ 				Dir:       cdm.dir.Name(),
+ 				FileIndex: -1,
+ 				Err:       fmt.Errorf("head chunk file index %d more than current open file", sgmIndex),
+ 			}
+ 		}
+-		return nil, &CorruptionErr{
++		return nil, &ChunkCorruptionErr{
+ 			Dir:       cdm.dir.Name(),
+ 			FileIndex: sgmIndex,
+ 			Err:       fmt.Errorf("head chunk file index %d does not exist on disk", sgmIndex),
+ 		}
+ 	}
+ 
+ 	if chkStart+MaxChunkLengthFieldSize > mmapFile.byteSlice.Len() {
+-		return nil, &CorruptionErr{
++		return nil, &ChunkCorruptionErr{
+ 			Dir:       cdm.dir.Name(),
+ 			FileIndex: sgmIndex,
+ 			Err:       fmt.Errorf("head chunk file doesn't include enough bytes to read the chunk size data field - required:%v, available:%v", chkStart+MaxChunkLengthFieldSize, mmapFile.byteSlice.Len()),
+@@ -783,15 +783,15 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
+ 	c := mmapFile.byteSlice.Range(chkDataLenStart, chkDataLenStart+MaxChunkLengthFieldSize)
+ 	chkDataLen, n := binary.Uvarint(c)
+ 	if n <= 0 {
+-		return nil, &CorruptionErr{
++		return nil, &ChunkCorruptionErr{
+ 			Dir:       cdm.dir.Name(),
+ 			FileIndex: sgmIndex,
+ 			Err:       fmt.Errorf("reading chunk length failed with %d", n),
+ 		}
+ 	}
+ 
+ 	if chkDataLen > uint64(math.MaxInt) {
+-		return nil, &CorruptionErr{
++		return nil, &ChunkCorruptionErr{
+ 			Dir:       cdm.dir.Name(),
+ 			FileIndex: sgmIndex,
+ 			Err:       fmt.Errorf("chunk length %d exceeds supported size", chkDataLen),
+@@ -800,7 +800,7 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
+ 
+ 	chkDataLenInt := int(chkDataLen)
+ 	if chkDataLenStart > math.MaxInt-n-chkDataLenInt {
+-		return nil, &CorruptionErr{
++		return nil, &ChunkCorruptionErr{
+ 			Dir:       cdm.dir.Name(),
+ 			FileIndex: sgmIndex,
+ 			Err:       fmt.Errorf("chunk data end overflows supported size (start=%d, len=%d, n=%d)", chkDataLenStart, chkDataLenInt, n),
+@@ -810,7 +810,7 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
+ 	// Verify the chunk data end.
+ 	chkDataEnd := chkDataLenStart + n + chkDataLenInt
+ 	if chkDataEnd > mmapFile.byteSlice.Len() {
+-		return nil, &CorruptionErr{
++		return nil, &ChunkCorruptionErr{
+ 			Dir:       cdm.dir.Name(),
+ 			FileIndex: sgmIndex,
+ 			Err:       fmt.Errorf("head chunk file doesn't include enough bytes to read the chunk - required:%v, available:%v", chkDataEnd, mmapFile.byteSlice.Len()),
+@@ -820,7 +820,7 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
+ 	// Check the CRC.
+ 	sum := mmapFile.byteSlice.Range(chkDataEnd, chkDataEnd+CRCSize)
+ 	if err := checkCRC32(mmapFile.byteSlice.Range(chkStart-(SeriesRefSize+2*MintMaxtSize), chkDataEnd), sum); err != nil {
+-		return nil, &CorruptionErr{
++		return nil, &ChunkCorruptionErr{
+ 			Dir:       cdm.dir.Name(),
+ 			FileIndex: sgmIndex,
+ 			Err:       err,
+@@ -835,7 +835,7 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
+ 	// function returns but while the chunk is still in use.
+ 	chk, err := cdm.pool.Get(chunkenc.Encoding(chkEnc), bytes.Clone(chkData))
+ 	if err != nil {
+-		return nil, &CorruptionErr{
++		return nil, &ChunkCorruptionErr{
+ 			Dir:       cdm.dir.Name(),
+ 			FileIndex: sgmIndex,
+ 			Err:       err,
+@@ -883,7 +883,7 @@ func (cdm *ChunkDiskMapper) IterateAllChunks(f func(seriesRef HeadSeriesRef, chu
+ 					// End of segment chunk file content.
+ 					break
+ 				}
+-				return &CorruptionErr{
++				return &ChunkCorruptionErr{
+ 					Dir:       cdm.dir.Name(),
+ 					FileIndex: segID,
+ 					Err: fmt.Errorf("head chunk file has some unread data, but doesn't include enough bytes to read the chunk header"+
+@@ -919,7 +919,7 @@ func (cdm *ChunkDiskMapper) IterateAllChunks(f func(seriesRef HeadSeriesRef, chu
+ 			// In the beginning we only checked for the chunk meta size.
+ 			// Now that we have added the chunk data length, we check for sufficient bytes again.
+ 			if idx+CRCSize > fileEnd {
+-				return &CorruptionErr{
++				retur
+```
+
+**File**: `tsdb/head.go` (modified, +2/-2)
+```diff
+@@ -954,7 +954,7 @@ func (h *Head) Init(minValidTime int64) error {
+ 		if err != nil {
+ 			// TODO(codesome): clear out all m-map chunks here for refSeries.
+ 			h.logger.Error("Loading on-disk chunks failed", "err", err)
+-			if _, ok := errors.AsType[*chunks.CorruptionErr](err); ok {
++			if _, ok := errors.AsType[*chunks.ChunkCorruptionErr](err); ok {
+ 				h.metrics.mmapChunkCorruptionTotal.Inc()
+ 			}
+ 
+@@ -1857,7 +1857,7 @@ func (h *Head) truncateWAL(mint int64) error {
+ 	h.metrics.checkpointCreationTotal.Inc()
+ 	if _, err = wlog.Checkpoint(h.logger, h.wal, first, last, h.keepSeriesInWALCheckpointFn(mint), mint, h.opts.EnableSTStorage.Load()); err != nil {
+ 		h.metrics.checkpointCreationFail.Inc()
+-		if _, ok := errors.AsType[*wlog.CorruptionErr](err); ok {
++		if _, ok := errors.AsType[*wlog.WLCorruptionErr](err); ok {
+ 			h.metrics.walCorruptionsTotal.Inc()
+ 		}
+ 		return fmt.Errorf("create checkpoint: %w", err)
+```
+
+**File**: `tsdb/head_read.go` (modified, +1/-1)
+```diff
+@@ -760,7 +760,7 @@ func (s *memSeries) chunk(id chunks.HeadChunkID, chunkDiskMapper *chunks.ChunkDi
+ 	if ix < len(s.mmappedChunks) {
+ 		chk, err := chunkDiskMapper.Chunk(s.mmappedChunks[ix].ref)
+ 		if err != nil {
+-			if _, ok := errors.AsType[*chunks.CorruptionErr](err); ok {
++			if _, ok := errors.AsType[*chunks.ChunkCorruptionErr](err); ok {
+ 				panic(err)
+ 			}
+ 			return nil, false, false, err
+```
+
+**File**: `tsdb/head_test.go` (modified, +3/-3)
+```diff
+@@ -2598,7 +2598,7 @@ func TestWalRepair_DecodingError(t *testing.T) {
+ 						require.Equal(t, 0.0, prom_testutil.ToFloat64(h.metrics.walCorruptionsTotal))
+ 						initErr := h.Init(math.MinInt64)
+ 
+-						var cerr *wlog.CorruptionErr
++						var cerr *wlog.WLCorruptionErr
+ 						require.ErrorAs(t, initErr, &cerr, "reading the wal didn't return corruption error")
+ 						require.NoError(t, h.Close()) // Head will close the wal as well.
+ 					}
+@@ -2676,7 +2676,7 @@ func TestWblRepair_DecodingError(t *testing.T) {
+ 				var elb *errLoadWbl
+ 				require.ErrorAs(t, initErr, &elb) // Wbl errors are wrapped into errLoadWbl, make sure we can unwrap it.
+ 
+-				var cerr *wlog.CorruptionErr
++				var cerr *wlog.WLCorruptionErr
+ 				require.ErrorAs(t, initErr, &cerr, "reading the wal didn't return corruption error")
+ 				require.NoError(t, h.Close()) // Head will close the wal as well.
+ 			}
+@@ -2744,7 +2744,7 @@ func TestHead_TruncateWAL_IncrementsCorruptionMetricOnCorruptedSegment(t *testin
+ 	h.lastWALTruncationTime.Store(0)
+ 	err = h.truncateWAL(100)
+ 	require.Error(t, err)
+-	var cerr *wlog.CorruptionErr
++	var cerr *wlog.WLCorruptionErr
+ 	require.ErrorAs(t, err, &cerr, "checkpoint creation should report a WAL corruption error")
+ 	require.Equal(t, 1.0, prom_testutil.ToFloat64(h.metrics.walCorruptionsTotal))
+ }
+```
+
+**File**: `tsdb/head_wal.go` (modified, +14/-14)
+```diff
+@@ -109,8 +109,8 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 	)
+ 
+ 	defer func() {
+-		// For CorruptionErr ensure to terminate all workers before exiting.
+-		_, ok := err.(*wlog.CorruptionErr)
++		// For WLCorruptionErr ensure to terminate all workers before exiting.
++		_, ok := err.(*wlog.WLCorruptionErr)
+ 		if ok || seriesCreationErr != nil {
+ 			// The exemplar worker forwards deletions to the processors, so it must exit first.
+ 			close(exemplarsInput)
+@@ -178,7 +178,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				series := h.wlReplaySeriesPool.Get()[:0]
+ 				series, err = dec.Series(r.Record(), series)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode series: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -190,7 +190,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				samples := h.wlReplaySamplesPool.Get()[:0]
+ 				samples, err = dec.Samples(r.Record(), samples)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode samples: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -202,7 +202,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				tstones := h.wlReplaytStonesPool.Get()[:0]
+ 				tstones, err = dec.Tombstones(r.Record(), tstones)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode tombstones: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -214,7 +214,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				exemplars := h.wlReplayExemplarsPool.Get()[:0]
+ 				exemplars, err = dec.Exemplars(r.Record(), exemplars)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode exemplars: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -226,7 +226,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				hists := h.wlReplayHistogramsPool.Get()[:0]
+ 				hists, err = dec.HistogramSamples(r.Record(), hists)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode histograms: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -238,7 +238,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				hists := h.wlReplayFloatHistogramsPool.Get()[:0]
+ 				hists, err = dec.FloatHistogramSamples(r.Record(), hists)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode float histograms: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -250,7 +250,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				meta := h.wlReplayMetadataPool.Get()[:0]
+ 				meta, err := dec.Metadata(r.Record(), meta)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode metadata: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -956,7 +956,7 @@ func (h *Head) loadWBL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 	defer func() {
+ 		// For CorruptionErr ensure to terminate all workers before exiting.
+ 		// We also wrap it to identify OOO WBL corruption.
+-		_, ok := err.(*wlog.CorruptionErr)
++		_, ok := err.(*wlog.WLCorruptionErr)
+ 		if ok {
+ 			err = &errLoadWbl{err: err}
+ 			for i := range concurrency {
+@@ -990,7 +990,7 @@ func (h *Head) loadWBL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				samples := h.wlReplaySamplesPool.Get()[:0]
+ 				samples, err = dec.Samples(rec, samples)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode samples: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -1002,7 +1002,7 @@ func (h *Head) loadWBL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				markers := h.wlReplayMmapMarkersPool.Get()[:0]
+ 				markers, err = dec.MmapMarkers(rec, markers)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode mmap markers: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -1014,7 +1014,7 @@ func (h *Head) loadWBL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				hists := h.wlReplayHistogramsPool.Get()[:0]
+ 				hists, err = dec.HistogramSamples(rec, hists)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.
+```
+
+**File**: `tsdb/wlog/reader.go` (modified, +2/-5)
+```diff
+@@ -129,9 +129,6 @@ func (r *Reader) nextNew() (err error) {
+ 		}
+ 		r.total += int64(n)
+ 
+-		if n != int(length) {
+-			return fmt.Errorf("invalid size: expected %d, got %d", length, n)
+-		}
+ 		if c := crc32.Checksum(buf[:length], castagnoliTable); c != crc {
+ 			return fmt.Errorf("unexpected checksum %x, expected %x", c, crc)
+ 		}
+@@ -159,14 +156,14 @@ func (r *Reader) Err() error {
+ 		return nil
+ 	}
+ 	if b, ok := r.rdr.(*segmentBufReader); ok {
+-		return &CorruptionErr{
++		return &WLCorruptionErr{
+ 			Err:     r.err,
+ 			Dir:     b.segs[b.cur].Dir(),
+ 			Segment: b.segs[b.cur].Index(),
+ 			Offset:  int64(b.off),
+ 		}
+ 	}
+-	return &CorruptionErr{
++	return &WLCorruptionErr{
+ 		Err:     r.err,
+ 		Segment: -1,
+ 		Offset:  r.total,
+```
+
+**File**: `tsdb/wlog/wlog.go` (modified, +5/-5)
+```diff
+@@ -101,22 +101,22 @@ func (s *Segment) Dir() string {
+ 	return s.dir
+ }
+ 
+-// CorruptionErr is an error that's returned when corruption is encountered.
+-type CorruptionErr struct {
++// WLCorruptionErr is an error that's returned when WL corruption is encountered.
++type WLCorruptionErr struct {
+ 	Dir     string
+ 	Segment int
+ 	Offset  int64
+ 	Err     error
+ }
+ 
+-func (e *CorruptionErr) Error() string {
++func (e *WLCorruptionErr) Error() string {
+ 	if e.Segment < 0 {
+ 		return fmt.Sprintf("corruption after %d bytes: %s", e.Offset, e.Err)
+ 	}
+ 	return fmt.Sprintf("corruption in segment %s at %d: %s", SegmentName(e.Dir, e.Segment), e.Offset, e.Err)
+ }
+ 
+-func (e *CorruptionErr) Unwrap() error {
++func (e *WLCorruptionErr) Unwrap() error {
+ 	return e.Err
+ }
+ 
+@@ -403,7 +403,7 @@ func (w *WL) Repair(origErr error) error {
+ 	// But that's not generally applicable if the records have any kind of causality.
+ 	// Maybe as an extra mode in the future if mid-WAL corruptions become
+ 	// a frequent concern.
+-	var cerr *CorruptionErr
++	var cerr *WLCorruptionErr
+ 	if !errors.As(origErr, &cerr) {
+ 		return fmt.Errorf("cannot handle error: %w", origErr)
+ 	}
+```
+
+---
+
+### Incident Patch 2: `bbec65ff` (2026-12-10)
+**Commit Message**: Merge pull request #20804 from roidelapluie/roidelapluie/fix-duration-literal-rounding
+
+promql/parser: round duration literals to whole milliseconds
+
+**File**: `promql/parser/generated_parser.y` (modified, +17/-7)
+```diff
+@@ -602,9 +602,14 @@ paren_expr      : LEFT_PAREN expr RIGHT_PAREN
+ positive_duration_expr : duration_expr
+                         {
+                             if numLit, ok := $1.(*NumberLiteral); ok {
++                                if durationLiteralMsOutOfRange(numLit.Val) {
++                                    yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration out of range")
++                                    $$ = &NumberLiteral{Val: 0} // Return 0 on error.
++                                    break
++                                }
+                                 // The engine evaluates ranges and steps in whole milliseconds, so
+-                                // a literal below 1ms would become a zero range or step.
+-                                if numLit.Val <= 0 || math.Round(numLit.Val*float64(time.Second)) < float64(time.Millisecond) {
++                                // a literal that rounds to less than 1ms would become a zero range or step.
++                                if numLit.Val <= 0 || durationLiteralToDuration(numLit.Val) < time.Millisecond {
+                                     yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration must be at least 1ms")
+                                     $$ = &NumberLiteral{Val: 0} // Return 0 on error.
+                                     break
+@@ -619,7 +624,12 @@ positive_duration_expr : duration_expr
+ offset_expr: expr OFFSET offset_duration_expr
+                         {
+                         if numLit, ok := $3.(*NumberLiteral); ok {
+-                            yylex.(*parser).addOffset($1, time.Duration(math.Round(numLit.Val*float64(time.Second))))
++                            if durationLiteralMsOutOfRange(numLit.Val) {
++                                yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration out of range")
++                                $$ = $1
++                                break
++                            }
++                            yylex.(*parser).addOffset($1, durationLiteralToDuration(numLit.Val))
+                             $$ = $1
+                             break
+                         }
+@@ -687,7 +697,7 @@ matrix_selector : expr LEFT_BRACKET positive_duration_expr RIGHT_BRACKET
+ 
+                         var rangeNl time.Duration
+                         if numLit, ok := $3.(*NumberLiteral); ok {
+-                                rangeNl = time.Duration(math.Round(numLit.Val*float64(time.Second)))
++                                rangeNl = durationLiteralToDuration(numLit.Val)
+                         }
+                         rangeExpr, _ := $3.(*DurationExpr)
+                         $$ = &MatrixSelector{
+@@ -704,11 +714,11 @@ subquery_expr   : expr LEFT_BRACKET positive_duration_expr COLON positive_durati
+                         var rangeNl time.Duration
+                         var stepNl time.Duration
+                         if numLit, ok := $3.(*NumberLiteral); ok {
+-                                rangeNl = time.Duration(math.Round(numLit.Val*float64(time.Second)))
++                                rangeNl = durationLiteralToDuration(numLit.Val)
+                         }
+                         rangeExpr, _ := $3.(*DurationExpr)
+                         if numLit, ok := $5.(*NumberLiteral); ok {
+-                                stepNl = time.Duration(math.Round(numLit.Val*float64(time.Second)))
++                                stepNl = durationLiteralToDuration(numLit.Val)
+                         }
+                         stepExpr, _ := $5.(*DurationExpr)
+                         $$ = &SubqueryExpr{
+@@ -724,7 +734,7 @@ subquery_expr   : expr LEFT_BRACKET positive_duration_expr COLON positive_durati
+                         {
+                         var rangeNl time.Duration
+                         if numLit, ok := $3.(*NumberLiteral); ok {
+-                                rangeNl = time.Duration(math.Round(numLit.Val*float64(time.Second)))
++                                rangeNl = durationLiteralToDuration(numLit.Val)
+                         }
+                         rangeExpr, _ := $3.(*DurationExpr)
+                         $$ = &SubqueryExpr{
+```
+
+**File**: `promql/parser/generated_parser.y.go` (modified, +17/-7)
+```diff
+@@ -1703,9 +1703,14 @@ yydefault:
+ 		yyDollar = yyS[yypt-1 : yypt+1]
+ 		{
+ 			if numLit, ok := yyDollar[1].node.(*NumberLiteral); ok {
++				if durationLiteralMsOutOfRange(numLit.Val) {
++					yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration out of range")
++					yyVAL.node = &NumberLiteral{Val: 0} // Return 0 on error.
++					break
++				}
+ 				// The engine evaluates ranges and steps in whole milliseconds, so
+-				// a literal below 1ms would become a zero range or step.
+-				if numLit.Val <= 0 || math.Round(numLit.Val*float64(time.Second)) < float64(time.Millisecond) {
++				// a literal that rounds to less than 1ms would become a zero range or step.
++				if numLit.Val <= 0 || durationLiteralToDuration(numLit.Val) < time.Millisecond {
+ 					yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration must be at least 1ms")
+ 					yyVAL.node = &NumberLiteral{Val: 0} // Return 0 on error.
+ 					break
+@@ -1719,7 +1724,12 @@ yydefault:
+ 		yyDollar = yyS[yypt-3 : yypt+1]
+ 		{
+ 			if numLit, ok := yyDollar[3].node.(*NumberLiteral); ok {
+-				yylex.(*parser).addOffset(yyDollar[1].node, time.Duration(math.Round(numLit.Val*float64(time.Second))))
++				if durationLiteralMsOutOfRange(numLit.Val) {
++					yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration out of range")
++					yyVAL.node = yyDollar[1].node
++					break
++				}
++				yylex.(*parser).addOffset(yyDollar[1].node, durationLiteralToDuration(numLit.Val))
+ 				yyVAL.node = yyDollar[1].node
+ 				break
+ 			}
+@@ -1780,7 +1790,7 @@ yydefault:
+ 
+ 			var rangeNl time.Duration
+ 			if numLit, ok := yyDollar[3].node.(*NumberLiteral); ok {
+-				rangeNl = time.Duration(math.Round(numLit.Val * float64(time.Second)))
++				rangeNl = durationLiteralToDuration(numLit.Val)
+ 			}
+ 			rangeExpr, _ := yyDollar[3].node.(*DurationExpr)
+ 			yyVAL.node = &MatrixSelector{
+@@ -1796,11 +1806,11 @@ yydefault:
+ 			var rangeNl time.Duration
+ 			var stepNl time.Duration
+ 			if numLit, ok := yyDollar[3].node.(*NumberLiteral); ok {
+-				rangeNl = time.Duration(math.Round(numLit.Val * float64(time.Second)))
++				rangeNl = durationLiteralToDuration(numLit.Val)
+ 			}
+ 			rangeExpr, _ := yyDollar[3].node.(*DurationExpr)
+ 			if numLit, ok := yyDollar[5].node.(*NumberLiteral); ok {
+-				stepNl = time.Duration(math.Round(numLit.Val * float64(time.Second)))
++				stepNl = durationLiteralToDuration(numLit.Val)
+ 			}
+ 			stepExpr, _ := yyDollar[5].node.(*DurationExpr)
+ 			yyVAL.node = &SubqueryExpr{
+@@ -1817,7 +1827,7 @@ yydefault:
+ 		{
+ 			var rangeNl time.Duration
+ 			if numLit, ok := yyDollar[3].node.(*NumberLiteral); ok {
+-				rangeNl = time.Duration(math.Round(numLit.Val * float64(time.Second)))
++				rangeNl = durationLiteralToDuration(numLit.Val)
+ 			}
+ 			rangeExpr, _ := yyDollar[3].node.(*DurationExpr)
+ 			yyVAL.node = &SubqueryExpr{
+```
+
+**File**: `promql/parser/parse.go` (modified, +17/-0)
+```diff
+@@ -1228,6 +1228,23 @@ func durationLiteralOutOfRange(val float64) bool {
+ 	return val > 1<<63/1e9 || val < -(1<<63)/1e9
+ }
+ 
++// durationLiteralMsOutOfRange reports whether val, interpreted as seconds and
++// rounded to whole milliseconds, would overflow a time.Duration.
++func durationLiteralMsOutOfRange(val float64) bool {
++	if math.IsNaN(val) || math.IsInf(val, 0) {
++		return true
++	}
++	milliseconds := math.Round(val * 1000)
++	return milliseconds > float64(math.MaxInt64/int64(time.Millisecond)) || milliseconds < -float64(math.MaxInt64/int64(time.Millisecond))
++}
++
++// durationLiteralToDuration converts a duration literal in seconds to a
++// time.Duration rounded to whole milliseconds, matching duration expression
++// evaluation in promql/durations.go.
++func durationLiteralToDuration(val float64) time.Duration {
++	return time.Duration(math.Round(val*1000)) * time.Millisecond
++}
++
+ // wrapParenDurationExpr marks a duration expression as parenthesised so
+ // Expr.String() round-trips. A bare *NumberLiteral has no Wrapped flag, so it
+ // is wrapped in a unary-plus *DurationExpr (see DurationExpr.writeTo).
+```
+
+**File**: `promql/parser/parse_test.go` (modified, +93/-6)
+```diff
+@@ -2815,35 +2815,122 @@ var testExpr = []struct {
+ 		},
+ 	},
+ 	{
+-		input: `foo[0.0005]`,
++		input: `foo[0.0004]`,
+ 		fail:  true,
+ 		errors: ParseErrors{
+ 			ParseErr{
+ 				PositionRange: posrange.PositionRange{Start: 4, End: 10},
+ 				Err:           errors.New("duration must be at least 1ms"),
+-				Query:         `foo[0.0005]`,
++				Query:         `foo[0.0004]`,
+ 			},
+ 		},
+ 	},
+ 	{
+-		input: `foo[0.0005:1m]`,
++		input: `foo[0.0004:1m]`,
+ 		fail:  true,
+ 		errors: ParseErrors{
+ 			ParseErr{
+ 				PositionRange: posrange.PositionRange{Start: 4, End: 10},
+ 				Err:           errors.New("duration must be at least 1ms"),
+-				Query:         `foo[0.0005:1m]`,
++				Query:         `foo[0.0004:1m]`,
+ 			},
+ 		},
+ 	},
+ 	{
+-		input: `foo[1m:0.0005]`,
++		input: `foo[1m:0.0004]`,
+ 		fail:  true,
+ 		errors: ParseErrors{
+ 			ParseErr{
+ 				PositionRange: posrange.PositionRange{Start: 7, End: 13},
+ 				Err:           errors.New("duration must be at least 1ms"),
+-				Query:         `foo[1m:0.0005]`,
++				Query:         `foo[1m:0.0004]`,
++			},
++		},
++	},
++	{
++		input: `foo[0.0005]`,
++		expected: &MatrixSelector{
++			VectorSelector: &VectorSelector{
++				Name: "foo",
++				LabelMatchers: []*labels.Matcher{
++					MustLabelMatcher(labels.MatchEqual, model.MetricNameLabel, "foo"),
++				},
++				PosRange: posrange.PositionRange{Start: 0, End: 3},
++			},
++			Range:  time.Millisecond,
++			EndPos: 11,
++		},
++	},
++	{
++		input: `foo[0.0015]`,
++		expected: &MatrixSelector{
++			VectorSelector: &VectorSelector{
++				Name: "foo",
++				LabelMatchers: []*labels.Matcher{
++					MustLabelMatcher(labels.MatchEqual, model.MetricNameLabel, "foo"),
++				},
++				PosRange: posrange.PositionRange{Start: 0, End: 3},
++			},
++			Range:  2 * time.Millisecond,
++			EndPos: 11,
++		},
++	},
++	{
++		input: `foo[0.0015:0.0005]`,
++		expected: &SubqueryExpr{
++			Expr: &VectorSelector{
++				Name: "foo",
++				LabelMatchers: []*labels.Matcher{
++					MustLabelMatcher(labels.MatchEqual, model.MetricNameLabel, "foo"),
++				},
++				PosRange: posrange.PositionRange{Start: 0, End: 3},
++			},
++			Range:  2 * time.Millisecond,
++			Step:   time.Millisecond,
++			EndPos: 18,
++		},
++	},
++	{
++		input: `foo offset 0.0005`,
++		expected: &VectorSelector{
++			Name:           "foo",
++			OriginalOffset: time.Millisecond,
++			LabelMatchers: []*labels.Matcher{
++				MustLabelMatcher(labels.MatchEqual, model.MetricNameLabel, "foo"),
++			},
++			PosRange: posrange.PositionRange{Start: 0, End: 17},
++		},
++	},
++	{
++		input: `foo offset 0.0004`,
++		expected: &VectorSelector{
++			Name:           "foo",
++			OriginalOffset: 0,
++			LabelMatchers: []*labels.Matcher{
++				MustLabelMatcher(labels.MatchEqual, model.MetricNameLabel, "foo"),
++			},
++			PosRange: posrange.PositionRange{Start: 0, End: 17},
++		},
++	},
++	{
++		input: `foo[9223372036.8546]`,
++		fail:  true,
++		errors: ParseErrors{
++			ParseErr{
++				PositionRange: posrange.PositionRange{Start: 4, End: 19},
++				Err:           errors.New("duration out of range"),
++				Query:         `foo[9223372036.8546]`,
++			},
++		},
++	},
++	{
++		input: `foo offset 9223372036.8546`,
++		fail:  true,
++		errors: ParseErrors{
++			ParseErr{
++				PositionRange: posrange.PositionRange{Start: 11, End: 26},
++				Err:           errors.New("duration out of range"),
++				Query:         `foo offset 9223372036.8546`,
+ 			},
+ 		},
+ 	},
+```
+
+**File**: `promql/promqltest/testdata/duration_expression.test` (modified, +17/-1)
+```diff
+@@ -159,6 +159,19 @@ load 1ms
+ eval range from 3s to 3s step 1ms m offset (1s1ms)
+   m{} 1999
+ 
++# Bare literals and duration expressions round to whole milliseconds identically.
++eval range from 3s to 3s step 1ms m offset 0.0005
++  m{} 2999
++
++eval range from 3s to 3s step 1ms m offset (0.0005)
++  m{} 2999
++
++eval range from 3s to 3s step 1ms count_over_time(m[0.0015])
++  {} 2
++
++eval range from 3s to 3s step 1ms count_over_time(m[(0.0015)])
++  {} 2
++
+ clear
+ 
+ load 1s
+@@ -297,10 +310,13 @@ eval_fail instant at 10s count_over_time(duration_metric[(1ms/4):1m])
+ eval instant at 10s duration_metric offset (1ms/4)
+   duration_metric 10
+ 
+-# A 1ms literal is the smallest valid range. Smaller literals are parse errors.
++# Literals that round to at least 1ms are valid; smaller literals are parse errors.
+ eval instant at 10s count_over_time(duration_metric[0.001])
+   {} 1
+ 
++eval instant at 10s count_over_time(duration_metric[0.0005])
++  {} 1
++
+ # Only the result of a duration expression must be at least 1ms.
+ eval instant at 10s count_over_time(duration_metric[0.0005 * 4000])
+   {} 2
+```
+
+---
+
+### Incident Patch 3: `5cdadc95` (2026-12-10)
+**Commit Message**: Merge pull request #20242 from roidelapluie/roidelapluie/tsdb-paged-index-v4
+
+TSDB Index V4 Proposal
+
+**File**: `cmd/prometheus/main.go` (modified, +7/-1)
+```diff
+@@ -81,6 +81,7 @@ import (
+ 	"github.com/prometheus/prometheus/tsdb/agent"
+ 	"github.com/prometheus/prometheus/tsdb/chunkenc"
+ 	"github.com/prometheus/prometheus/tsdb/fileutil"
++	"github.com/prometheus/prometheus/tsdb/index"
+ 	"github.com/prometheus/prometheus/util/compression"
+ 	"github.com/prometheus/prometheus/util/documentcli"
+ 	"github.com/prometheus/prometheus/util/features"
+@@ -358,6 +359,9 @@ func (c *flagConfig) setFeatureListOptions(logger *slog.Logger) error {
+ 			case "zstd-scrape":
+ 				c.scrape.EnableZstdScrape = true
+ 				logger.Info("Experimental zstd scrape compression enabled")
++			case "index-v4":
++				c.tsdb.IndexFormatVersion = index.FormatV4
++				logger.Info("Experimental V4 index writing enabled; resulting blocks require V4-capable readers")
+ 			case "use-uncached-io":
+ 				if !fileutil.UncachedIOSupported() {
+ 					return errors.New("experimental Uncached IO is not supported")
+@@ -686,7 +690,7 @@ func main() {
+ 	a.Flag("scrape.discovery-reload-interval", "Interval used by scrape manager to throttle target groups updates.").
+ 		Hidden().Default("5s").SetValue(&cfg.scrape.DiscoveryReloadInterval)
+ 
+-	a.Flag("enable-feature", "Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details.").
++	a.Flag("enable-feature", "Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, index-v4, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details.").
+ 		StringsVar(&cfg.featureList)
+ 
+ 	a.Flag("agent", "Run Prometheus in 'Agent mode'.").BoolVar(&agentMode)
+@@ -2254,6 +2258,7 @@ type tsdbOptions struct {
+ 	CompactionDelayMaxPercent      int
+ 	EnableOverlappingCompaction    bool
+ 	UseUncachedIO                  bool
++	IndexFormatVersion             int
+ 	BlockCompactionExcludeFunc     tsdb.BlockExcludeFilterFunc
+ 	BlockReloadInterval            model.Duration
+ 	EnableSTAsZeroSample           bool
+@@ -2287,6 +2292,7 @@ func (opts tsdbOptions) ToTSDBOptions() tsdb.Options {
+ 		CompactionDelayMaxPercent:      opts.CompactionDelayMaxPercent,
+ 		EnableOverlappingCompaction:    opts.EnableOverlappingCompaction,
+ 		UseUncachedIO:                  opts.UseUncachedIO,
++		IndexFormatVersion:             opts.IndexFormatVersion,
+ 		BlockCompactionExcludeFunc:     opts.BlockCompactionExcludeFunc,
+ 		BlockReloadInterval:            time.Duration(opts.BlockReloadInterval),
+ 		FeatureRegistry:                features.DefaultRegistry,
+```
+
+**File**: `cmd/prometheus/main_test.go` (modified, +18/-0)
+```diff
+@@ -1575,3 +1575,21 @@ func TestFeatureFlagsDocumented(t *testing.T) {
+ 	require.True(t, slices.IsSorted(helpFlags))
+ 	require.ElementsMatch(t, helpFlags, docFlags)
  }
 +
-+func TestSetFeatureListOptions_OTLPOpenMetricsFloatLabels(t *testing.T) {
-+	for _, tc := range []struct {
-+		name     string
-+		features []string
-+		want     bool
-+	}{
-+		{name: "disabled by default", want: false},
-+		{name: "enabled", features: []string{"otlp-openmetrics-float-labels"}, want: true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			c := &flagConfig{featureList: tc.features}
++func TestIndexV4Feature(t *testing.T) {
++	for _, enabled := range []bool{false, true} {
++		t.Run(strconv.FormatBool(enabled), func(t *testing.T) {
++			var c flagConfig
++			if enabled {
++				c.featureList = []string{"index-v4"}
++			}
 +			require.NoError(t, c.setFeatureListOptions(promslog.NewNopLogger()))
-+			require.Equal(t, tc.want, c.web.EnableOTLPOpenMetricsFloatLabels)
++			opts := c.tsdb.ToTSDBOptions()
++			if enabled {
++				require.Equal(t, 4, opts.IndexFormatVersion)
++			} else {
++				require.Zero(t, opts.IndexFormatVersion)
++			}
 +		})
 +	}
 +}
 ```
 
-**File**: `cmd/prometheus/main.go` (modified, +4/-1)
+**File**: `cmd/prometheus/testdata/features.json` (modified, +1/-0)
 ```diff
-@@ -342,6 +342,9 @@ func (c *flagConfig) setFeatureListOptions(logger *slog.Logger) error {
- 				// See proposal: https://github.com/prometheus/proposals/pull/48
- 				c.web.NativeOTLPDeltaIngestion = true
- 				logger.Info("Enabling native ingestion of delta OTLP metrics, storing the raw sample values without conversion. WARNING: Delta support is in an early stage of development. The ingestion and querying process is likely to change over time.")
-+			case "otlp-openmetrics-float-labels":
-+				c.web.EnableOTLPOpenMetricsFloatLabels = true
-+				logger.Info("OTLP OpenMetrics float formatting for classic histogram le and summary quantile labels enabled.")
- 			case "openmetrics2":
- 				c.scrape.EnableOpenMetrics2 = true
- 				logger.Info("Experimental OpenMetrics 2.0 scrape format enabled. To negotiate OpenMetrics 2.0 with targets, add OpenMetricsText2.0.0 and OpenMetricsText2.0.0-rc to scrape_protocols in the configuration. WARNING: OpenMetrics 2.0 is not stable yet, the parser will be made stricter before stabilization and the exposition format may still change.")
-@@ -683,7 +686,7 @@ func main() {
- 	a.Flag("scrape.discovery-reload-interval", "Interval used by scrape manager to throttle target groups updates.").
- 		Hidden().Default("5s").SetValue(&cfg.scrape.DiscoveryReloadInterval)
- 
--	a.Flag("enable-feature", "Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details.").
-+	a.Flag("enable-feature", "Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details.").
- 		StringsVar(&cfg.featureList)
- 
- 	a.Flag("agent", "Run Prometheus in 'Agent mode'.").BoolVar(&agentMode)
-```
-
-**File**: `cmd/prometheus/testdata/features.json` (modified, +2/-1)
-```diff
-@@ -22,7 +22,8 @@
-   },
-   "otlp_receiver": {
-     "delta_conversion": false,
--    "native_delta_ingestion": false
-+    "native_delta_ingestion": false,
-+    "openmetrics_float_labels": false
-   },
-   "prometheus": {
-     "agent_mode": false,
+@@ -278,6 +278,7 @@
+     "delayed_compaction": false,
+     "exemplar_storage": false,
+     "histograms_st_encoding": false,
++    "index_v4": false,
+     "isolation": true,
+     "native_histograms": true,
+     "st_storage": false,
 ```
 
 **File**: `docs/command-line/prometheus.md` (modified, +1/-1)
 ```diff
-@@ -65,7 +65,7 @@ The Prometheus monitoring server
+@@ -66,7 +66,7 @@ The Prometheus monitoring server
  | <code class="text-nowrap">--query.timeout</code> | Maximum time a query may take before being aborted. Use with server mode only. | `2m` |
  | <code class="text-nowrap">--query.max-concurrency</code> | Maximum number of queries executed concurrently. Use with server mode only. | `20` |
  | <code class="text-nowrap">--query.max-samples</code> | Maximum number of samples a single query can load into memory. Note that queries will fail if they try to load more samples than this into memory, so this also limits the number of samples a query can return. Use with server mode only. | `50000000` |
--| <code class="text-nowrap">--enable-feature</code> <code class="text-nowrap">...</code> | Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details. |  |
-+| <code class="text-nowrap">--enable-feature</code> <code class="text-nowrap">...</code> | Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details. |  |
+-| <code class="text-nowrap">--enable-feature</code> <code class="text-nowrap">...</code> | Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details. |  |
++| <code class="text-nowrap">--enable-feature</code> <code class="text-nowrap">...</code> | Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, index-v4, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details. |  |
  | <code class="text-nowrap">--agent</code> | Run Prometheus in 'Agent mode'. |  |
  | <code class="text-nowrap">--log.level</code> | Only log messages with the given severity or above. One of: [debug, info, warn, error] Deprecated: set runtime.log_level in the configuration file instead. | `info` |
  | <code class="text-nowrap">--log.format</code> | Output format of log messages. One of: [logfmt, json] | `logfmt` |
 ```
 
-**File**: `docs/feature_flags.md` (modified, +10/-0)
+**File**: `docs/feature_flags.md` (modified, +17/-0)
 ```diff
-@@ -256,6 +256,16 @@ These may not work well if the `<range>` is not a multiple of the collection int
+@@ -537,3 +537,20 @@ last hour and do not return a warning.
  
- * If there are multiple samples being ingested at the same timestamp, only one of the points is kept - the samples are **not** summed together (this is how Prometheus works in general - duplicate timestamp samples are rejected). Any aggregation will have to be done before sending samples to Prometheus.
- 
-+## OTLP OpenMetrics float label formatting
+ Clients can detect the feature through [`/api/v1/features`](querying/api.md#features),
+ where it is reported as `metadata_default_time_range` in the `api` category.
 +
-+`--enable-feature=otlp-openmetrics-float-labels`
++## V4 index writing
 +
-+Formats classic histogram `le` and summary `quantile` labels ingested via the OTLP receiver using OpenMetrics canonical float formatting (for example, `le="1.0"`, `le="1e-05"`, `quantile="0.0"`, `quantile="1.0"`) instead of Go's decimal `strconv.FormatFloat` formatting (`le="1"`, `le="0.00001"`, `quantile="0"`, `quantile="1"`).
++`--enable-feature=index-v4`
 +
-+This matches [Prometheus 3.0's scrape normalization](migration.md#le-and-quantile-label-values) and NHCB-to-classic conversion, keeping series identity consistent between scraped and OTLP-ingested metrics. Because enabling this flag changes `le` and `quantile` label values for existing OTLP-ingested classic histograms and summaries, it is opt-in in Prometheus 3.x and planned to be enabled by default in Prometheus 4.0.
++Write newly compacted blocks with experimental index format V4. V4 uses paged
++postings-offset tables and 64-bit symbol-table lengths, allowing either table
++to exceed 4 GiB, and removes the 64 GiB total-index file-size limit. Each
++series entry must still start at or before 64 GiB − 16 bytes (due to 32-bit
++aligned series references), and symbol-ID limits remain unchanged. Readers
++support V4 regardless of this writing flag. Without the flag, new blocks
++continue to use V2.
 +
-+Clients can detect the feature through [`/api/v1/features`](querying/api.md#features), where it is reported as `openmetrics_float_labels` in the `otlp_receiver` category.
-+
- ## Metadata Relabeling
- 
- `--enable-feature=metadata-relabeling`
++Every reader of the resulting blocks must support V4 before enabling this flag.
++Older Prometheus releases reject V4 blocks. Disabling the flag does not convert
++existing blocks; oversized tables or indexes exceeding 64 GiB cannot be
++rewritten as V2 without splitting the data. See the [V4 format description](https://github.com/prometheus/prometheus/blob/main/tsdb/docs/format/index.md#version-4).
 ```
 
-**File**: `docs/querying/api.md` (modified, +6/-1)
+**File**: `tsdb/compact.go` (modified, +9/-1)
 ```diff
-@@ -2220,6 +2220,10 @@ To enable native delta ingestion, pass `--enable-feature=otlp-native-delta-inges
- 
- The previous `--enable-feature=otlp-deltatocumulative` flag, which converts delta metrics to cumulative metrics using the OpenTelemetry Collector's [deltatocumulative processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/deltatocumulativeprocessor), is deprecated and will be removed in a future major version.
- 
-+### OTLP OpenMetrics Float Labels
-+
-+To format classic histogram `le` and summary `quantile` labels as OpenMetrics canonical floats (matching Prometheus scrape normalization), pass `--enable-feature=otlp-openmetrics-float-labels`. See [OTLP OpenMetrics float label formatting](../feature_flags.md#otlp-openmetrics-float-label-formatting) for details.
-+
- ## Notifications
- 
- The following endpoints provide information about active status notifications concerning the Prometheus server itself.
-@@ -2318,7 +2322,8 @@ curl http://localhost:9090/api/v1/features
-     },
-     "otlp_receiver": {
-       "delta_conversion": false,
--      "native_delta_ingestion": false
-+      "native_delta_ingestion": false,
-+      "openmetrics_float_labels": false
-     },
-     "prometheus": {
-       "agent_mode": false,
-```
-
-**File**: `storage/remote/otlptranslator/prometheusremotewrite/helper.go` (modified, +10/-2)
-```diff
-@@ -411,7 +411,7 @@ func (c *PrometheusConverter) addHistogramDataPoints(
- 			if pt.Flags().NoRecordedValue() {
- 				val = math.Float64frombits(value.StaleNaN)
- 			}
--			boundStr := strconv.FormatFloat(bound, 'f', -1, 64)
-+			boundStr := formatFloatLabel(bound, settings.EnableOpenMetricsFloatLabels)
- 			bucketLabels := c.addLabels(bucketMetricName, baseLabels, leStr, boundStr)
- 			if _, err := c.appender.Append(0, bucketLabels, startTimestamp, timestamp, val, nil, nil, appOpts); err != nil {
- 				return err
-@@ -603,7 +603,7 @@ func (c *PrometheusConverter) addSummaryDataPoints(
- 			if pt.Flags().NoRecordedValue() {
- 				val = math.Float64frombits(value.StaleNaN)
- 			}
--			percentileStr := strconv.FormatFloat(qt.Quantile(), 'f', -1, 64)
-+			percentileStr := formatFloatLabel(qt.Quantile(), settings.EnableOpenMetricsFloatLabels)
- 			qtlabels := c.addLabels(appOpts.MetricFamilyName, baseLabels, quantileStr, percentileStr)
- 			if _, err := c.appender.Append(0, qtlabels, startTimestamp, timestamp, val, nil, nil, appOpts); err != nil {
- 				return err
-@@ -614,6 +614,14 @@ func (c *PrometheusConverter) addSummaryDataPoints(
- 	return nil
+@@ -88,6 +88,7 @@ type LeveledCompactor struct {
+ 	mergeFunc                   storage.VerticalChunkSeriesMergeFunc
+ 	blockExcludeFunc            BlockExcludeFilterFunc
+ 	postingsEncoder             index.PostingsEncoder
++	indexFormatVersion          int
+ 	postingsDecoderFactory      PostingsDecoderFactory
+ 	enableOverlappingCompaction bool
+ }
+@@ -157,6 +158,9 @@ func NewCompactorMetrics(r prometheus.Registerer) *CompactorMetrics {
  }
  
-+// formatFloatLabel formats a classic histogram le or summary quantile label value.
-+func formatFloatLabel(v float64, openMetricsFloat bool) string {
-+	if openMetricsFloat {
-+		return labels.FormatOpenMetricsFloat(v)
+ type LeveledCompactorOptions struct {
++	// IndexFormatVersion selects the output index format. Zero writes V2.
++	IndexFormatVersion int
++
+ 	// PE specifies the postings encoder. It is called when compactor is writing out the postings for a label name/value pair during compaction.
+ 	// If it is nil then the default encoder is used. At the moment that is the "raw" encoder. See index.EncodePostingsRaw for more.
+ 	PE index.PostingsEncoder
+@@ -223,6 +227,9 @@ func NewLeveledCompactorWithOptions(ctx context.Context, r prometheus.Registerer
+ 	if maxBlockChunkSegmentSize == 0 {
+ 		maxBlockChunkSegmentSize = chunks.DefaultChunkSegmentSize
+ 	}
++	if opts.IndexFormatVersion != 0 && opts.IndexFormatVersion != index.FormatV2 && opts.IndexFormatVersion != index.FormatV4 {
++		return nil, fmt.Errorf("unsupported index write version %d", opts.IndexFormatVersion)
 +	}
-+	return strconv.FormatFloat(v, 'f', -1, 64)
-+}
-+
- // addLabels returns a copy of baseLabels, adding to it the pair model.MetricNameLabel=name.
- // If extras are provided, corresponding label pairs are also added to the returned slice.
- // If extras is uneven length, the last (unpaired) extra will be ignored.
+ 	pe := opts.PE
+ 	if pe == nil {
+ 		pe = index.EncodePostingsRaw
+@@ -240,6 +247,7 @@ func NewLeveledCompactorWithOptions(ctx context.Context, r prometheus.Registerer
+ 		useUncachedIO:               opts.UseUncachedIO,
+ 		mergeFunc:                   mergeFunc,
+ 		postingsEncoder:             pe,
++		indexFormatVersion:          opts.IndexFormatVersion,
+ 		postingsDecoderFactory:      opts.PD,
+ 		enableOverlappingCompaction: opts.EnableOverlappingCompaction,
+ 		blockExcludeFunc:            opts.BlockExcludeFilter,
+@@ -799,7 +807,7 @@ func (c *LeveledCompactor) write(dest string, meta *BlockMeta, blockPopulator Bl
+ 		}
+ 	}
+ 
+-	indexw, err := index.NewWriterWithEncoder(c.ctx, filepath.Join(tmp, indexFilename), c.postingsEncoder)
++	indexw, err := index.NewWriterWithOptions(c.ctx, filepath.Join(tmp, indexFilename), index.WriterOptions{FormatVersion: c.indexFormatVersion, PostingsEncoder: c.postingsEncoder})
+ 	if err != nil {
+ 		return fmt.Errorf("open index writer: %w", err)
+ 	}
 ```
 
-**File**: `storage/remote/otlptranslator/prometheusremotewrite/metrics_to_prw.go` (modified, +4/-0)
+**File**: `tsdb/compact_test.go` (modified, +32/-0)
 ```diff
-@@ -60,6 +60,10 @@ type Settings struct {
- 	// LabelNamePreserveMultipleUnderscores enables preserving of multiple
- 	// consecutive underscores in label names when AllowUTF8 is false.
- 	LabelNamePreserveMultipleUnderscores bool
-+	// EnableOpenMetricsFloatLabels formats classic histogram le and summary
-+	// quantile labels as OpenMetrics canonical floats instead of using
-+	// strconv.FormatFloat.
-+	EnableOpenMetricsFloatLabels bool
+@@ -2679,3 +2679,35 @@ func TestLeveledCompactor_CompactWithBlockPopulator_AbortsIndexWriter(t *testing
+ 		})
+ 	}
  }
++
++func TestCompactorIndexV4(t *testing.T) {
++	ctx := context.Background()
++	dir := t.TempDir()
++	sources := []string{createBlock(t, dir, genSeries(20, 3, 0, 10)), createBlock(t, dir, genSeries(20, 3, 10, 20))}
++	for _, version := range []int{index.FormatV4, index.FormatV2} {
++		c, err := NewLeveledCompactorWithOptions(ctx, nil, nil, []int64{100}, nil, LeveledCompactorOptions{IndexFormatVersion: version})
++		require.NoError(t, err)
++		ids, err := c.Compact(dir, sources, nil)
++		require.NoError(t, err)
++		require.Len(t, ids, 1)
++		output := filepath.Join(dir, ids[0].String())
++		r, err := index.NewFileReader(filepath.Join(output, indexFilename), index.DecodePostingsRaw)
++		require.NoError(t, err)
++		require.Equal(t, version, r.Version())
++		name, value := index.AllPostingsKey()
++		p, err := r.Postings(ctx, name, value)
++		require.NoError(t, err)
++		refs, err := index.ExpandPostings(p)
++		require.NoError(t, err)
++		require.Len(t, refs, 20)
++		var builder labels.ScratchBuilder
++		var metas []chunks.Meta
++		for _, ref := range refs {
++			require.NoError(t, r.Series(ref, &builder, &metas))
++			require.NotEmpty(t, metas)
++		}
++		require.NoError(t, r.Close())
++		// The next iteration compacts V4 input back into V2 output.
++		sources = []string{output}
++	}
++}
+```
+
+**File**: `tsdb/db.go` (modified, +5/-0)
+```diff
+@@ -236,6 +236,9 @@ type Options struct {
+ 	// By default, DefaultPostingsDecoderFactory will be used to create raw posting decoder.
+ 	PostingsDecoderFactory PostingsDecoderFactory
  
- // cachedResourceLabels holds precomputed labels constant for all datapoints in a ResourceMetrics.
++	// IndexFormatVersion selects the format written during compaction. Zero writes V2.
++	IndexFormatVersion int
++
+ 	// UseUncachedIO allows bypassing the page cache when appropriate.
+ 	UseUncachedIO bool
+ 
+@@ -934,6 +937,7 @@ func Open(dir string, l *slog.Logger, r prometheus.Registerer, opts *Options, st
+ 		opts.FeatureRegistry.Set(features.TSDB, "delayed_compaction", opts.EnableDelayedCompaction)
+ 		opts.FeatureRegistry.Set(features.TSDB, "isolation", !opts.IsolationDisabled)
+ 		opts.FeatureRegistry.Set(features.TSDB, "use_uncached_io", opts.UseUncachedIO)
++		opts.FeatureRegistry.Set(features.TSDB, "index_v4", opts.IndexFormatVersion == index.FormatV4)
+ 		opts.FeatureRegistry.Enable(features.TSDB, "native_histograms")
+ 		opts.FeatureRegistry.Set(features.TSDB, "st_storage", opts.EnableSTStorage)
+ 		opts.FeatureRegistry.Enable(features.TSDB, "xor2_encoding")
+@@ -1111,6 +1115,7 @@ func open(dir string, l *slog.Logger, r prometheus.Registerer, opts *Options, rn
+ 			EnableOverlappingCompaction: opts.EnableOverlappingCompaction,
+ 			PD:                          opts.PostingsDecoderFactory,
+ 			UseUncachedIO:               opts.UseUncachedIO,
++			IndexFormatVersion:          opts.IndexFormatVersion,
+ 			BlockExcludeFilter:          opts.BlockCompactionExcludeFunc,
+ 			FloatChunkEncoding:          db.floatChunkEncoding,
+ 		})
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20722** (2026-12-06): otlp: add feature flag for OpenMetrics float formatting of le and quantile labels (@dashpole)
-- **PR #20716** (2026-12-04): fix: Improve repo sync source dir setup (@SuperQ)
-- **PR #20714** (2026-12-04): release-3.17: storage/remote: support experimental queue_config.shard_by_labels (@bwplotka)
-- **PR #20707** (closed): ci: fix repo sync cd to the repository root (@ultrotter)
-- **PR #20703** (2026-12-04): tsdb: abort index writer on failed compaction (@aknuds1)
-- **PR #20699** (2026-12-03): chore(deps): update bufbuild/buf-action action to v1.7.0 (@renovate[bot])
+- **PR #20804** (2026-12-10): promql/parser: round duration literals to whole milliseconds (@roidelapluie)
+- **PR #20799** (closed): tsdb: retain WAL series records for out-of-order samples (@duricanikolic)
+- **PR #20792** (2026-12-09): Release v3.16.7 (@SuperQ)
+- **PR #20790** (2026-12-09): tsdb/index, tsdb/encoding: harden index buffer and symbol decoders against bounds errors (@aknuds1)
+- **PR #20784** (2026-12-08): release-3.17: prepare 3.17.0-rc.1 (@bwplotka)
+- **PR #20778** (2026-12-10): fix: distinguish wl.CorruptionErr from chunk.CorruptionErr more clearly (@machine424)
 
 ---
 
@@ -2035,47 +2885,41 @@ Signed-off-by: David Ashpole <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. otlp: add feature flag for OpenMetrics float formatting of le and quantile label
+## X. distinguish wl.CorruptionErr from chunk.CorruptionErr more clearly
 
 **RULE**:
-When implementing operations in `cmd/prometheus/features_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tsdb/agent/db.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `13e2a415`: otlp: add feature flag for OpenMetrics float formatting of le and quantile labels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af670ea6`: distinguish wl.CorruptionErr from chunk.CorruptionErr more clearly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/prometheus/features_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tsdb/agent/db.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-
-func TestSetFeatureListOptions_OTLPOpenMetricsFloatLabels(t *testing.T) {
-	for _, tc := range []struct {
-		name     string
-		features []string
-		want     bool
-	}{
-		{name: "disabled by default", want: false},
-		{name: "enabled", features: []string{"otlp-openmetrics-float-labels"}, want: true},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			c := &flagConfig{featureList: tc.features}
-			require.NoError(t, c.setFeatureListOptions(promslog.NewNopLogger()))
-			require.Equal(t, tc.want, c.web.EnableOTLPOpenMetricsFloatLabels)
-		})
-	}
-}
+					errCh <- &wlog.WLCorruptionErr{
+					errCh <- &wlog.WLCorruptionErr{
+					errCh <- &wlog.WLCorruptionErr{
+					errCh <- &wlog.WLCorruptionErr{
+					errCh <- &wlog.WLCorruptionErr{
+		if _, ok := errors.AsType[*wlog.WLCorruptionErr](err); ok {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+					errCh <- &wlog.CorruptionErr{
+					errCh <- &wlog.CorruptionErr{
+					errCh <- &wlog.CorruptionErr{
+					errCh <- &wlog.CorruptionErr{
+					errCh <- &wlog.CorruptionErr{
+		if _, ok := errors.AsType[*wlog.CorruptionErr](err); ok {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `13e2a415` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af670ea6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

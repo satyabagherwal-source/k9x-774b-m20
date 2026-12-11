@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-L306",
-    "timestamp": "2026-12-09T03:29:55.830Z",
-    "repository": "erkamyaman/rust-anything",
-    "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "b1921fbdeb6ba73ea94cc81b48afeb60b7a93ef78c63cc5698e5f988c1aa524c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-L8P7",
-    "timestamp": "2026-12-09T03:30:03.211Z",
-    "repository": "skyhook-io/radar",
-    "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "7ad2e5b1edd158c80e640e815c414039bd16bb31556bcca303f4b29acbdde756",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-LD00",
-    "timestamp": "2026-12-09T03:30:08.784Z",
-    "repository": "olric-data/olric",
-    "learningId": "learn-github-olric-data-olric",
-    "contentHash": "532d1bb57369605edc4335881d77fc73ca44f00130bded581454dd36abc9fc27",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-5S1Y",
     "timestamp": "2026-12-09T03:46:01.414Z",
     "repository": "ConceptCountry/qwen-concept-27b",
@@ -7490,6 +7445,51 @@
     "repository": "lancedb/lancedb",
     "learningId": "learn-github-lancedb-lancedb",
     "contentHash": "fb8948533ccab1aa20b4a870e710a39cdc1e589e633d4a200c45aad27bd84f34",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-2T4J",
+    "timestamp": "2026-12-11T02:23:04.435Z",
+    "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
+    "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
+    "contentHash": "396d664e2cc96a04b1cc6458f4f28c25b01ce45730f58d64603d9194b4e14255",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-32E0",
+    "timestamp": "2026-12-11T02:23:16.440Z",
+    "repository": "prometheus/prometheus",
+    "learningId": "learn-github-prometheus-prometheus",
+    "contentHash": "a4d061010000f20ab84afa990f9264befb441282f0266e774fd75147fcbbe221",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-36YC",
+    "timestamp": "2026-12-11T02:23:22.356Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "667c7a24c94db1ba44726dd71928f27343248b90300fc1066d8223ec6f81bfb7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

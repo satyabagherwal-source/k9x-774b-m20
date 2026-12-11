@@ -1055,8 +1055,8 @@
     "sourceUrl": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
     "sourceVersion": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
     "license": "Open-Source",
-    "contentHash": "919ae876711442e13690bbe665233062a92c99ce01123b6fa6a584479aa5c5d7",
-    "lastHarvestedAt": "2026-12-05T21:39:56.967Z",
+    "contentHash": "396d664e2cc96a04b1cc6458f4f28c25b01ce45730f58d64603d9194b4e14255",
+    "lastHarvestedAt": "2026-12-11T02:23:04.440Z",
     "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw"
   },
   "hf-pablodawson-minimax-h3-360-orbit-lora": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "89b357bb",
+    "sourceVersion": "ea408f85",
     "license": "NOASSERTION",
-    "contentHash": "50c252d4cb1419d5ff4a38a5ba8ac51bfe30b24896da1ec87c9ed579ec1b6c16",
-    "lastHarvestedAt": "2026-12-10T13:39:25.460Z",
+    "contentHash": "667c7a24c94db1ba44726dd71928f27343248b90300fc1066d8223ec6f81bfb7",
+    "lastHarvestedAt": "2026-12-11T02:23:22.361Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "a215d6e2",
+    "sourceVersion": "bbec65ff",
     "license": "Apache-2.0",
-    "contentHash": "381c3502a74cbd00d42f2971fc4d339a0dccd534dd47aec778e4a38166f933a5",
-    "lastHarvestedAt": "2026-12-09T17:19:28.350Z",
+    "contentHash": "a4d061010000f20ab84afa990f9264befb441282f0266e774fd75147fcbbe221",
+    "lastHarvestedAt": "2026-12-11T02:23:16.445Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {

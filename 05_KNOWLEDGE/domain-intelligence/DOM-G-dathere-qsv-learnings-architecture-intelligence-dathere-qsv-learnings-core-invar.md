@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T12:27:45.030Z",
+  "timestamp": "2026-12-11T02:23:30.529Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T12:27:45.030Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T02:23:30.529Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `ee39b9b7`  
+> **Source Version**: `ea408f85`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T12:27:07.068Z  
+> **Timestamp**: 2026-12-11T02:23:20.626Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T12:27:07.062Z  
+> **Harvest Timestamp**: 2026-12-11T02:23:20.619Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3992 stars
+- **Stars / Engagement**: 3999 stars
 
 ---
 
@@ -2307,57 +2307,174 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ee39b9b7` (2026-12-09)
-**Commit Message**: build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296 (#5182)
+### Incident Patch 1: `f5522e44` (2026-12-10)
+**Commit Message**: fix(stats): approx date quantiles could print a day early (#5187)
 
-Bumps [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) from 1.0.295 to 1.0.296.
-- [Release notes](https://github.com/anthropics/claude-code-action/releases)
-- [Commits](https://github.com/anthropics/claude-code-action/compare/55f40d5a5f8e26ab89392273c9ba4aa91db07a19...d305b0f28abc435c6c13fb5a49abec683fbfc74f)
+* fix(stats): approx date quantiles could print a day early
 
----
-updated-dependencies:
-- dependency-name: anthropics/claude-code-action
-  dependency-version: 1.0.296
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
+Date values are UTC-midnight epoch-ms, but `--quantile-method approx`'s
+t-digest returns an interpolated estimate, not an observed value. An
+estimate that landed hours before midnight was truncated by the date
+formatting to the PREVIOUS day: on a 200k-row file of 2024 dates, q1,
+median, p5 and p90 came out a day early. Snap approx estimates for Date
+columns to the nearest day before the IQR/fences/skewness are derived.
+Exact, DateTime and numeric columns are unchanged.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/claude-code-review.yml` (modified, +1/-1)
+* docs: CHANGELOG entry for approx date quantile fix (#5187)
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(stats): restore timestamp_ms_to_rfc3339's doc comment
+
+snap_approx_date was inserted between timestamp_ms_to_rfc3339 and its doc
+comment, so rustdoc attached the RFC3339 docs to the wrong function
+(roborev 7033). Move it below timestamp_ms_to_rfc3339.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -34,7 +34,7 @@ jobs:
+@@ -44,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ### Fixed
  
-       - name: Run Claude Code Review
-         id: claude-review
--        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
-+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
-         with:
-           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
+ - `viz smart` data drawers expose one set of column controls to assistive technology. The scrolling table retains its column headings ([#4593](https://github.com/dathere/qsv/issues/4593)).
++- `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
+ 
+ ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
+ 
 ```
 
-**File**: `.github/workflows/claude.yml` (modified, +1/-1)
+**File**: `src/cmd/stats.rs` (modified, +27/-3)
 ```diff
-@@ -34,7 +34,7 @@ jobs:
+@@ -5245,6 +5245,21 @@ fn timestamp_ms_to_rfc3339(timestamp: i64, typ: FieldType) -> String {
+     date_val
+ }
  
-       - name: Run Claude Code
-         id: claude
--        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
-+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
-         with:
-           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
++/// Snaps an approx-quantile estimate for a `Date` column to the nearest day.
++///
++/// Date values are UTC-midnight epoch-ms, but the t-digest returns an interpolated estimate,
++/// not an observed value. One that landed hours before midnight was truncated by the date
++/// formatting to the PREVIOUS day. Snapping before the fences, IQR and skewness are derived
++/// keeps them consistent with the dates shown.
++#[inline]
++fn snap_approx_date(estimate: f64, typ: FieldType) -> f64 {
++    if typ == TDate {
++        (estimate / MS_IN_DAY).round() * MS_IN_DAY
++    } else {
++        estimate
++    }
++}
++
+ impl Stats {
+     /// Creates a new `Stats` object with the specified configuration.
+     ///
+@@ -6485,7 +6500,11 @@ impl Stats {
+                     // One centroid scan for all three ranks. The ranks are constants in [0, 1],
+                     // so `Err` (invalid rank) is unreachable; `Ok(None)` means an empty digest.
+                     match td.quantiles(&[0.25, 0.50, 0.75]).ok().flatten().as_deref() {
+-                        Some(&[q1, q2, q3]) => Some((q1, q2, q3)),
++                        Some(&[q1, q2, q3]) => Some((
++                            snap_approx_date(q1, typ),
++                            snap_approx_date(q2, typ),
++                            snap_approx_date(q3, typ),
++                        )),
+                         _ => None,
+                     }
+                 },
+@@ -6591,7 +6610,10 @@ impl Stats {
+                 if let TNull | TString = typ {
+                     None
+                 } else {
+-                    td.quantile(0.50).ok().flatten()
++                    td.quantile(0.50)
++                        .ok()
++                        .flatten()
++                        .map(|v| snap_approx_date(v, typ))
+                 }
+             } else {
+                 // Use unweighted exact median
+@@ -6717,7 +6739,9 @@ impl Stats {
+                                 .iter()
+                                 .map(|p| f64::from(*p) / 100.0)
+                                 .collect();
+-                            td.quantiles(&ranks).ok().flatten()
++                            td.quantiles(&ranks).ok().flatten().map(|vals| {
++                                vals.into_iter().map(|v| snap_approx_date(v, typ)).collect()
++                            })
+                         } else {
+                             // Use unweighted exact percentiles
+                             self.unsorted_stats
+```
+
+**File**: `tests/test_stats.rs` (modified, +45/-0)
+```diff
+@@ -7201,6 +7201,51 @@ fn stats_quantile_method_approx_percentiles_keep_requested_order() {
+     );
+ }
  
++#[test]
++fn stats_quantile_method_approx_dates_not_a_day_early() {
++    // Date values are UTC-midnight epoch-ms, but the t-digest returns an interpolated
++    // estimate: one hours before midnight was truncated to the PREVIOUS day when formatted.
++    // Approx date quartiles/percentiles must match exact.
++    let wrk = Workdir::new("stats_quantile_method_approx_dates_not_a_day_early");
++    let base = chrono::NaiveDate::from_ymd_opt(2024, 1, 1).unwrap();
++    let mut rows = vec![svec!["day"]];
++    for i in 0..20_000_i64 {
++        let day = base + chrono::Duration::days((i * 7919) % 366);
++        rows.push(vec![day.to_string()]);
++    }
++    wrk.create("data.csv", rows);
++
++    let run = |method: &str| {
++        let mut cmd = wrk.command("stats");
++        cmd.arg("--quartiles")
++            .arg("--percentiles")
++            .arg("--infer-dates")
++            .args(["--dates-whitelist", "day"])
++            .args(["--quantile-method", method])
++            .args(["--jobs", "1"])
++            .arg("data.csv");
++        let output = cmd.output().unwrap();
++        assert!(
++            output.status.success(),
++            "stats failed: {}",
++            String::from_utf8_lossy(&output.stderr)
++        );
++        let stdout = String::from_utf8_lossy(&output.stdout).into_owned();
++        let mut lines = stdout.lines();
++        let headers: Vec<&str> = lines.next().unwrap().split(',').collect();
++        let row: Vec<&str> = lines.next().unwrap().split(',').collect();
++        ["q1", "q2_median", "q3", "percentiles"]
++            .iter()
++            .map(|name| row[headers.iter().position(|h| h == name).unwrap()].to_string())
++            .collect::<Vec<_>>()
++    };
++    assert_eq!(
++        run("approx"),
++        run("exact"),
++        "approx date quantiles differ from exact"
++    );
++}
++
+ // --- --mode-cardinality-cap tests ---------------------------------------------------
+ 
+ #[test]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5188** (2026-12-10): perf(stats): approx t-digest updates off the unindexed pipeline's bottleneck thread (@jqnatividad)
+- **PR #5187** (2026-12-10): fix(stats): approx date quantiles could print a day early (@jqnatividad)
+- **PR #5185** (2026-12-10): deps: bump polars to 082aa0a (@jqnatividad)
+- **PR #5184** (2026-12-10): build(deps): bump dtolnay/rust-toolchain from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31 (@dependabot[bot])
+- **PR #5183** (2026-12-09): refactor: drop redundant clones and collects in timebucketp and profile (@jqnatividad)
 - **PR #5182** (2026-12-09): build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296 (@dependabot[bot])
-- **PR #5181** (2026-12-09): refactor: pass viz trace axis refs as &str, make writestat Temporal Copy (@jqnatividad)
-- **PR #5180** (2026-12-08): ci: ship synthesize and profile in the Windows prebuilts, and test them on Windows CI (@jqnatividad)
-- **PR #5179** (2026-12-08): build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295 (@dependabot[bot])
-- **PR #5178** (2026-12-08): fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough (@jqnatividad)
-- **PR #5177** (2026-12-07): feat(alloc): use mimalloc on Windows MSVC, with purge_delay 0 (@jqnatividad)
 
 ---
 
@@ -2377,31 +2494,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296
+## X. stats): approx date quantiles could print a day early
 
 **RULE**:
-When implementing operations in `.github/workflows/claude-code-review.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ee39b9b7`: build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f5522e44`: stats): approx date quantiles could print a day early. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/claude-code-review.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
+- `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ee39b9b7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f5522e44` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

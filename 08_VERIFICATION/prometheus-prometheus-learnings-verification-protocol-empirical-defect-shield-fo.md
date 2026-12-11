@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T17:19:33.889Z",
+  "timestamp": "2026-12-11T02:23:27.962Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prometheus-prometheus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prometheus-prometheus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T17:19:33.889Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T02:23:27.962Z`  
 > **Learning ID**: `LEARN-EVO-prometheus-prometheus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source**: github ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
-> **Source Version**: `a215d6e2`  
+> **Source Version**: `bbec65ff`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T17:19:26.745Z  
+> **Timestamp**: 2026-12-11T02:23:14.644Z  
 > **Learning ID**: `learn-github-prometheus-prometheus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T17:19:26.739Z  
+> **Harvest Timestamp**: 2026-12-11T02:23:14.638Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68493 stars
+- **Stars / Engagement**: 68508 stars
 
 ---
 
@@ -1807,11 +1807,11 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20792** (2026-12-09): **Release v3.16.7**
-  *Symptoms*: #### Which issue(s) does the PR fix:  Fixes: https://github.com/prometheus/prometheus/issues/20694  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  <!-- Write NONE only if there is no user-facing change.  Otherwise use one of: [FEATURE] [ENHANCEMENT] [PERF] [BUGFIX] [SECURITY] [CHANGE] Following the pattern `[TYPE] Component: description.`  Example: [FEATURE] API: Add `/api/v1/features` endpoint.  Refer to the existing CHANGELOG for inspiration:  https://github.com/prometheus/ prometheus/blob/main/CHANGELOG.md --> ```release-notes NONE ``` 
+- **Issue #20804** (2026-12-10): **promql/parser: round duration literals to whole milliseconds**
+  *Symptoms*: Follow-up to #20303 and #20704.  Duration expressions round to whole milliseconds in `promql/durations.go`, while bare duration literals rounded to nanoseconds in the parser and were truncated to milliseconds by the engine. Parenthesizing a literal therefore changed validity or value (e.g. `foo[0.0005]` failed while `foo[(0.0005)]` gave `1ms`, and `foo[0.0015]` gave `1ms` while `foo[(0.0015)]` gave `2ms`).  This rounds bare duration literals in ranges, subquery steps, and offsets to whole milliseconds to match duration expressions, and guards standalone literal conversion against millisecond-rounding `int64` overflow.  ```release-notes [BUGFIX] PromQL: Round duration literals to whole milliseconds to match duration expressions. ```
 
-- **Issue #20790** (2026-12-09): **tsdb/index, tsdb/encoding: harden index buffer and symbol decoders against bounds errors**
-  *Symptoms*: Harden `tsdb/encoding` and `tsdb/index` against malformed length prefixes, overflowing offsets, oversized counts, and out-of-bounds symbol lookups when reading corrupted TSDB indexes:  - Reject overflowing uvarint lengths in `Decbuf.UvarintBytes` (cherry-picked from #20242), guard `NewDecbufAt`, `NewDecbufUvarintAt`, `NewDecbufRaw`, and `Decbuf.Skip` against negative offsets/lengths and signed `int` overflow on both 32-bit and 64-bit platforms, preserve pre-existing errors in `Decbuf.Skip`, and reject uvarints above `math.MaxUint32` in `Decbuf.Uvarint32` instead of silently truncating them. - Validate symbol counts against the remaining payload in `NewSymbols` and `Symbols.Iter` before allocating or iterating, propagate initial decode errors from `Symbols.Iter`, and guard `Symbols.Lookup` against 32-bit `int(o)` sign wrap. - Fix an off-by-one loop bound (`res <= s.seen`) in `Symbols.ReverseLookup` that read past the final symbol into the trailing CRC32/series bytes when looking up a symbol greater than the table's maximum symbol. - Guard `uint64`-to-`int` offsets across `Reader` and `ReadPostingsOffsetTable` (including `id * seriesByteAlign` multiplication and `int` overflow in `Reader.Series` and `Reader.LabelNamesFor`) against truncation and sign wrap on 32-bit and 64-bit platforms. - Validate postings, label, and chunk counts — and reject label symbol offsets above `math.MaxUint32` — in `DecodePostingsRaw`, `Decoder.LabelNamesOffsetsFor`, and `Decoder.Series` to prevent 32
+- **Issue #20799** (2026-12-10): **tsdb: retain WAL series records for out-of-order samples**
+  *Symptoms*: WAL checkpoints can retain out-of-order samples after dropping their series records, producing unknown-reference warnings during replay. Track each series' newest sample timestamp and preserve its expiry when OOO chunks are removed before the series is deleted.  Includes regression tests for compaction, later deletion and eviction, plus a GC benchmark.  #### Benchmark  `BenchmarkHead_GCWALExpiries` times a single `Head.gc` call, including the WAL expiry tracking added here, on a synthetic head of 200k, 1M or 2M series. Each scenario refills the head with the timer stopped: steady state, 10% series churn, out-of-order chunks removed from series that stay or are deleted, and an ingester-like mix. The overhead follows the number of series that are deleted or lose out-of-order chunks, not the size of the head: about 3% more time and 10% more allocated bytes for the mixed scenario, and about 6% more bytes for churn.  <details> <summary>Benchmark results (main vs this PR, 200k / 1M / 2M series)</summary>  Measured with a WAL, `-benchtime=3x`, 6 runs per side, compared with `benchstat` on an Apple M5 Pro. "main" is `a215d6e23`. `~` means no significant difference.  | Scenario | Series | Time main | Time PR | B/op main | B/op PR | `walExpiries/op` main → PR | |---|---|---|---|---|---|---| | `in_order_churn_10pct_deleted` | 200k | 89.9 ms | 90.5 ms (~) | 17.2 MiB | 18.3 MiB (+6.6%) | 20k → 20k | | | 1M | 501 ms | 512 ms (~) | 71.0 MiB | 75.5 MiB (+6.4%) | 100k → 100k | | | 2M | 1.13 s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1828,388 +1828,1041 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `24bcfb23` (2026-12-09)
-**Commit Message**: tsdb/encoding: reject negative offsets and overflowing values in Decbuf
+### Incident Patch 1: `af670ea6` (2026-12-08)
+**Commit Message**: fix: distinguish wl.CorruptionErr from chunk.CorruptionErr more clearly
 
-Guard NewDecbufAt, NewDecbufUvarintAt, NewDecbufRaw, and Decbuf.Skip against negative offsets or lengths and signed int overflow on 32-bit and 64-bit platforms so malformed index buffers return ErrInvalidSize instead of panicking, preserve pre-existing errors in Decbuf.Skip, and reject uvarints above MaxUint32 in Decbuf.Uvarint32 instead of silently truncating them.
+Having identical error names caused me confusion when working in files that reference both.
+Relying solely on the package qualifier (pkg.CorruptionErr) isn't always enough to prevent accidentally using the wrong one, see https://github.com/prometheus/prometheus/pull/19858/changes
 
-Signed-off-by: Arve Knudsen <[REDACTED_EMAIL]>
+Also  removed redundant length checks after a io.ReadFull() call in tsdb/wlog/reader.go, as n == len(buf) is already guaranteed whenever err == nil.
 
-**File**: `tsdb/encoding/encoding.go` (modified, +28/-12)
+Signed-off-by: Ayoub Mrini <[REDACTED_EMAIL]>
+
+**File**: `tsdb/agent/db.go` (modified, +6/-6)
 ```diff
-@@ -117,18 +117,21 @@ type Decbuf struct {
- // after offset to hold the big endian encoded content length, followed by the contents and the expected
- // checksum.
- func NewDecbufAt(bs ByteSlice, off int, castagnoliTable *crc32.Table) Decbuf {
--	if bs.Len() < off+4 {
-+	bsLen := bs.Len()
-+	// Need at least a 4-byte length prefix and a 4-byte trailing checksum.
-+	if off < 0 || bsLen < 8 || off > bsLen-8 {
- 		return Decbuf{E: ErrInvalidSize}
- 	}
- 	b := bs.Range(off, off+4)
--	l := int(binary.BigEndian.Uint32(b))
-+	l := binary.BigEndian.Uint32(b)
+@@ -511,7 +511,7 @@ func (db *DB) loadWAL(r *wlog.Reader, duplicateRefToValidRef map[chunks.HeadSeri
+ 				series := db.walReplaySeriesPool.Get()[:0]
+ 				series, err = dec.Series(rec, series)
+ 				if err != nil {
+-					errCh <- &wlog.CorruptionErr{
++					errCh <- &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode series: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -523,7 +523,7 @@ func (db *DB) loadWAL(r *wlog.Reader, duplicateRefToValidRef map[chunks.HeadSeri
+ 				samples := db.walReplaySamplesPool.Get()[:0]
+ 				samples, err = dec.Samples(rec, samples)
+ 				if err != nil {
+-					errCh <- &wlog.CorruptionErr{
++					errCh <- &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode samples: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -535,7 +535,7 @@ func (db *DB) loadWAL(r *wlog.Reader, duplicateRefToValidRef map[chunks.HeadSeri
+ 				histograms := db.walReplayHistogramsPool.Get()[:0]
+ 				histograms, err = dec.HistogramSamples(rec, histograms)
+ 				if err != nil {
+-					errCh <- &wlog.CorruptionErr{
++					errCh <- &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode histogram samples: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -547,7 +547,7 @@ func (db *DB) loadWAL(r *wlog.Reader, duplicateRefToValidRef map[chunks.HeadSeri
+ 				floatHistograms := db.walReplayFloatHistogramsPool.Get()[:0]
+ 				floatHistograms, err = dec.FloatHistogramSamples(rec, floatHistograms)
+ 				if err != nil {
+-					errCh <- &wlog.CorruptionErr{
++					errCh <- &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode float histogram samples: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -559,7 +559,7 @@ func (db *DB) loadWAL(r *wlog.Reader, duplicateRefToValidRef map[chunks.HeadSeri
+ 				meta := db.walReplayMetadataPool.Get()[:0]
+ 				meta, err = dec.Metadata(rec, meta)
+ 				if err != nil {
+-					errCh <- &wlog.CorruptionErr{
++					errCh <- &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode metadata: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -846,7 +846,7 @@ func (db *DB) truncate(mint int64) error {
  
--	if bs.Len() < off+4+l+4 {
-+	maxLen := bsLen - off - 8
-+	if uint64(l) > uint64(maxLen) {
- 		return Decbuf{E: ErrInvalidSize}
- 	}
- 
- 	// Load bytes holding the contents plus a CRC32 checksum.
--	b = bs.Range(off+4, off+4+l+4)
-+	b = bs.Range(off+4, off+4+int(l)+4)
- 	dec := Decbuf{B: b[:len(b)-4]}
- 
- 	if castagnoliTable != nil {
-@@ -145,7 +148,8 @@ func NewDecbufAt(bs ByteSlice, off int, castagnoliTable *crc32.Table) Decbuf {
- func NewDecbufUvarintAt(bs ByteSlice, off int, castagnoliTable *crc32.Table) Decbuf {
- 	// We never have to access this method at the far end of the byte slice. Thus just checking
- 	// against the MaxVarintLen32 is sufficient.
--	if bs.Len() < off+binary.MaxVarintLen32 {
-+	bsLen := bs.Len()
-+	if off < 0 || bsLen < binary.MaxVarintLen32 || off > bsLen-binary.MaxVarintLen32 {
- 		return Decbuf{E: ErrInvalidSize}
- 	}
- 	b := bs.Range(off, off+binary.MaxVarintLen32)
-@@ -155,7 +159,8 @@ func NewDecbufUvarintAt(bs ByteSlice, off int, castagnoliTable *crc32.Table) Dec
- 		return Decbuf{E: fmt.Errorf("invalid uvarint %d", n)}
- 	}
- 
--	if bs.Len() < off+n+int(l)+4 {
-+	maxLen := bsLen - off - n - 4
-+	if maxLen < 0 || l > uint64(maxLen) {
- 		return Decbuf{E: ErrInvalidSize}
- 	}
- 
-@@ -171,24 +176,35 @@ func NewDecbufUvarintAt(bs ByteSlice, off int, castagnoliTable *crc32.Table) Dec
- 
- // NewDecbufRaw returns a new decoding buffer of the given length.
- func NewDecbufRaw(bs ByteSlice, length int) Decbuf {
--	if bs.Len() < length {
-+	if length < 0 || bs.Len() < length {
- 		return Decbuf{E: ErrInvalidSize}
- 	}
- 	return Decbuf{B: bs.Range(0, length)}
+ 	if err != nil {
+ 		db.metrics.checkpointCreationFail.Inc()
+-		if _, ok := errors.AsType[*wlog.CorruptionErr](err); ok {
++		if _, ok := errors.AsType[*wlog.WLCorruptionErr](err); ok {
+ 			db.metrics.walCorruptionsTotal.Inc()
+ 		}
+ 		return fmt.Errorf("create checkpoint: %w", err)
+```
+
+**File**: `tsdb/chunks/head_chunks.go` (modified, +19/-19)
+```diff
+@@ -100,18 +100,18 @@ func (ref ChunkDiskMapperRef) GreaterThan(r ChunkDiskMapperRef) bool {
+ 	return s1 > s2 || (s1 == s2 && o1 > o2)
  }
  
--func (d *Decbuf) Uvarint() int      { return int(d.Uvarint64()) }
--func (d *Decbuf) Uvarint32() uint32 { return uint32(d.Uvarint64()) }
--func (d *Decbuf) Be32int() int      { return int(d.Be32()) }
--func (d *Decbuf) Be64int64() int64  { return int64(d.Be64()) }
-+func (d *Decbuf) Uvarint() int     { return int(d.Uvarint64()) }
-+func (d *Decbuf) Be32int() int     { return int(d.Be32()) }
-+func (d *Decbuf) Be64int64() int64 { return int64(d.Be64()) }
-+
-+func (d *Decbuf) Uvarint32() uint32 {
-+	v := d.Uvarint64()
-+	if v > math.MaxUint32 {
-+		d.E = ErrInvalidSize
-+		return 0
-+	}
-+	return uint32(v)
-+}
- 
- // Crc32 returns a CRC32 checksum over the remaining bytes.
- func (d *Decbuf) Crc32(castagnoliTable *crc32.Table) uint32 {
- 	return crc32.Checksum(d.B, castagnoliTable)
+-// CorruptionErr is an error that's returned when corruption is encountered.
+-type CorruptionErr struct {
++// ChunkCorruptionErr is an error that's returned when chunk corruption is encountered.
++type ChunkCorruptionErr struct {
+ 	Dir       string
+ 	FileIndex int
+ 	Err       error
  }
  
- func (d *Decbuf) Skip(l int) {
--	if len(d.B) < l {
-+	if d.E != nil {
-+		return
-+	}
-+	if l < 0 || len(d.B) < l {
- 		d.E = ErrInvalidSize
- 		return
+-func (e *CorruptionErr) Error() string {
++func (e *ChunkCorruptionErr) Error() string {
+ 	return fmt.Errorf("corruption in head chunk file %s: %w", segmentFile(e.Dir, e.FileIndex), e.Err).Error()
+ }
+ 
+-func (e *CorruptionErr) Unwrap() error {
++func (e *ChunkCorruptionErr) Unwrap() error {
+ 	return e.Err
+ }
+ 
+@@ -750,21 +750,21 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
+ 	mmapFile, ok := cdm.mmappedChunkFiles[sgmIndex]
+ 	if !ok {
+ 		if sgmIndex > cdm.curFileSequence {
+-			return nil, &CorruptionErr{
++			return nil, &ChunkCorruptionErr{
+ 				Dir:       cdm.dir.Name(),
+ 				FileIndex: -1,
+ 				Err:       fmt.Errorf("head chunk file index %d more than current open file", sgmIndex),
+ 			}
+ 		}
+-		return nil, &CorruptionErr{
++		return nil, &ChunkCorruptionErr{
+ 			Dir:       cdm.dir.Name(),
+ 			FileIndex: sgmIndex,
+ 			Err:       fmt.Errorf("head chunk file index %d does not exist on disk", sgmIndex),
+ 		}
+ 	}
+ 
+ 	if chkStart+MaxChunkLengthFieldSize > mmapFile.byteSlice.Len() {
+-		return nil, &CorruptionErr{
++		return nil, &ChunkCorruptionErr{
+ 			Dir:       cdm.dir.Name(),
+ 			FileIndex: sgmIndex,
+ 			Err:       fmt.Errorf("head chunk file doesn't include enough bytes to read the chunk size data field - required:%v, available:%v", chkStart+MaxChunkLengthFieldSize, mmapFile.byteSlice.Len()),
+@@ -783,15 +783,15 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
+ 	c := mmapFile.byteSlice.Range(chkDataLenStart, chkDataLenStart+MaxChunkLengthFieldSize)
+ 	chkDataLen, n := binary.Uvarint(c)
+ 	if n <= 0 {
+-		return nil, &CorruptionErr{
++		return nil, &ChunkCorruptionErr{
+ 			Dir:       cdm.dir.Name(),
+ 			FileIndex: sgmIndex,
+ 			Err:       fmt.Errorf("reading chunk length failed with %d", n),
+ 		}
+ 	}
+ 
+ 	if chkDataLen > uint64(math.MaxInt) {
+-		return nil, &CorruptionErr{
++		return nil, &ChunkCorruptionErr{
+ 			Dir:       cdm.dir.Name(),
+ 			FileIndex: sgmIndex,
+ 			Err:       fmt.Errorf("chunk length %d exceeds supported size", chkDataLen),
+@@ -800,7 +800,7 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
+ 
+ 	chkDataLenInt := int(chkDataLen)
+ 	if chkDataLenStart > math.MaxInt-n-chkDataLenInt {
+-		return nil, &CorruptionErr{
++		return nil, &ChunkCorruptionErr{
+ 			Dir:       cdm.dir.Name(),
+ 			FileIndex: sgmIndex,
+ 			Err:       fmt.Errorf("chunk data end overflows supported size (start=%d, len=%d, n=%d)", chkDataLenStart, chkDataLenInt, n),
+@@ -810,7 +810,7 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
+ 	// Verify the chunk data end.
+ 	chkDataEnd := chkDataLenStart + n + chkDataLenInt
+ 	if chkDataEnd > mmapFile.byteSlice.Len() {
+-		return nil, &CorruptionErr{
++		return nil, &ChunkCorruptionErr{
+ 			Dir:       cdm.dir.Name(),
+ 			FileIndex: sgmIndex,
+ 			Err:       fmt.Errorf("head chunk file doesn't include enough bytes to read the chunk - required:%v, available:%v", chkDataEnd, mmapFile.byteSlice.Len()),
+@@ -820,7 +820,7 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
+ 	// Check the CRC.
+ 	sum := mmapFile.byteSlice.Range(chkDataEnd, chkDataEnd+CRCSize)
+ 	if err := checkCRC32(mmapFile.byteSlice.Range(chkStart-(SeriesRefSize+2*MintMaxtSize), chkDataEnd), sum); err != nil {
+-		return nil, &CorruptionErr{
++		return nil, &ChunkCorruptionErr{
+ 			Dir:       cdm.dir.Name(),
+ 			FileIndex: sgmIndex,
+ 			Err:       err,
+@@ -835,7 +835,7 @@ func (cdm *ChunkDiskMapper) Chunk(ref ChunkDiskMapperRef) (chunkenc.Chunk, error
+ 	// function returns but while the chunk is still in use.
+ 	chk, err := cdm.pool.Get(chunkenc.Encoding(chkEnc), bytes.Clone(chkData))
+ 	if err != nil {
+-		return nil, &CorruptionErr{
++		return nil, &ChunkCorruptionErr{
+ 			Dir:       cdm.dir.Name(),
+ 			FileIndex: sgmIndex,
+ 			Err:       err,
+@@ -883,7 +883,7 @@ func (cdm *ChunkDiskMapper) IterateAllChunks(f func(seriesRef HeadSeriesRef, chu
+ 					// End of segment chunk file content.
+ 					break
+ 				}
+-				return &CorruptionErr{
++				return &ChunkCorruptionErr{
+ 					Dir:       cdm.dir.Name(),
+ 					FileIndex: segID,
+ 					Err: fmt.Errorf("head chunk file has some unread data, but doesn't include enough bytes to read the chunk header"+
+@@ -919,7 +919,7 @@ func (cdm *ChunkDiskMapper) IterateAllChunks(f func(seriesRef HeadSeriesRef, chu
+ 			// In the beginning we only checked for the chunk meta size.
+ 			// Now that we have added the chunk data length, we check for sufficient bytes again.
+ 			if idx+CRCSize > fileEnd {
+-				return &CorruptionErr{
++				retur
+```
+
+**File**: `tsdb/head.go` (modified, +2/-2)
+```diff
+@@ -954,7 +954,7 @@ func (h *Head) Init(minValidTime int64) error {
+ 		if err != nil {
+ 			// TODO(codesome): clear out all m-map chunks here for refSeries.
+ 			h.logger.Error("Loading on-disk chunks failed", "err", err)
+-			if _, ok := errors.AsType[*chunks.CorruptionErr](err); ok {
++			if _, ok := errors.AsType[*chunks.ChunkCorruptionErr](err); ok {
+ 				h.metrics.mmapChunkCorruptionTotal.Inc()
+ 			}
+ 
+@@ -1857,7 +1857,7 @@ func (h *Head) truncateWAL(mint int64) error {
+ 	h.metrics.checkpointCreationTotal.Inc()
+ 	if _, err = wlog.Checkpoint(h.logger, h.wal, first, last, h.keepSeriesInWALCheckpointFn(mint), mint, h.opts.EnableSTStorage.Load()); err != nil {
+ 		h.metrics.checkpointCreationFail.Inc()
+-		if _, ok := errors.AsType[*wlog.CorruptionErr](err); ok {
++		if _, ok := errors.AsType[*wlog.WLCorruptionErr](err); ok {
+ 			h.metrics.walCorruptionsTotal.Inc()
+ 		}
+ 		return fmt.Errorf("create checkpoint: %w", err)
+```
+
+**File**: `tsdb/head_read.go` (modified, +1/-1)
+```diff
+@@ -760,7 +760,7 @@ func (s *memSeries) chunk(id chunks.HeadChunkID, chunkDiskMapper *chunks.ChunkDi
+ 	if ix < len(s.mmappedChunks) {
+ 		chk, err := chunkDiskMapper.Chunk(s.mmappedChunks[ix].ref)
+ 		if err != nil {
+-			if _, ok := errors.AsType[*chunks.CorruptionErr](err); ok {
++			if _, ok := errors.AsType[*chunks.ChunkCorruptionErr](err); ok {
+ 				panic(err)
+ 			}
+ 			return nil, false, false, err
+```
+
+**File**: `tsdb/head_test.go` (modified, +3/-3)
+```diff
+@@ -2598,7 +2598,7 @@ func TestWalRepair_DecodingError(t *testing.T) {
+ 						require.Equal(t, 0.0, prom_testutil.ToFloat64(h.metrics.walCorruptionsTotal))
+ 						initErr := h.Init(math.MinInt64)
+ 
+-						var cerr *wlog.CorruptionErr
++						var cerr *wlog.WLCorruptionErr
+ 						require.ErrorAs(t, initErr, &cerr, "reading the wal didn't return corruption error")
+ 						require.NoError(t, h.Close()) // Head will close the wal as well.
+ 					}
+@@ -2676,7 +2676,7 @@ func TestWblRepair_DecodingError(t *testing.T) {
+ 				var elb *errLoadWbl
+ 				require.ErrorAs(t, initErr, &elb) // Wbl errors are wrapped into errLoadWbl, make sure we can unwrap it.
+ 
+-				var cerr *wlog.CorruptionErr
++				var cerr *wlog.WLCorruptionErr
+ 				require.ErrorAs(t, initErr, &cerr, "reading the wal didn't return corruption error")
+ 				require.NoError(t, h.Close()) // Head will close the wal as well.
+ 			}
+@@ -2744,7 +2744,7 @@ func TestHead_TruncateWAL_IncrementsCorruptionMetricOnCorruptedSegment(t *testin
+ 	h.lastWALTruncationTime.Store(0)
+ 	err = h.truncateWAL(100)
+ 	require.Error(t, err)
+-	var cerr *wlog.CorruptionErr
++	var cerr *wlog.WLCorruptionErr
+ 	require.ErrorAs(t, err, &cerr, "checkpoint creation should report a WAL corruption error")
+ 	require.Equal(t, 1.0, prom_testutil.ToFloat64(h.metrics.walCorruptionsTotal))
+ }
+```
+
+**File**: `tsdb/head_wal.go` (modified, +14/-14)
+```diff
+@@ -109,8 +109,8 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 	)
+ 
+ 	defer func() {
+-		// For CorruptionErr ensure to terminate all workers before exiting.
+-		_, ok := err.(*wlog.CorruptionErr)
++		// For WLCorruptionErr ensure to terminate all workers before exiting.
++		_, ok := err.(*wlog.WLCorruptionErr)
+ 		if ok || seriesCreationErr != nil {
+ 			// The exemplar worker forwards deletions to the processors, so it must exit first.
+ 			close(exemplarsInput)
+@@ -178,7 +178,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				series := h.wlReplaySeriesPool.Get()[:0]
+ 				series, err = dec.Series(r.Record(), series)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode series: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -190,7 +190,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				samples := h.wlReplaySamplesPool.Get()[:0]
+ 				samples, err = dec.Samples(r.Record(), samples)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode samples: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -202,7 +202,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				tstones := h.wlReplaytStonesPool.Get()[:0]
+ 				tstones, err = dec.Tombstones(r.Record(), tstones)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode tombstones: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -214,7 +214,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				exemplars := h.wlReplayExemplarsPool.Get()[:0]
+ 				exemplars, err = dec.Exemplars(r.Record(), exemplars)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode exemplars: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -226,7 +226,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				hists := h.wlReplayHistogramsPool.Get()[:0]
+ 				hists, err = dec.HistogramSamples(r.Record(), hists)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode histograms: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -238,7 +238,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				hists := h.wlReplayFloatHistogramsPool.Get()[:0]
+ 				hists, err = dec.FloatHistogramSamples(r.Record(), hists)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode float histograms: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -250,7 +250,7 @@ func (h *Head) loadWAL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				meta := h.wlReplayMetadataPool.Get()[:0]
+ 				meta, err := dec.Metadata(r.Record(), meta)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode metadata: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -956,7 +956,7 @@ func (h *Head) loadWBL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 	defer func() {
+ 		// For CorruptionErr ensure to terminate all workers before exiting.
+ 		// We also wrap it to identify OOO WBL corruption.
+-		_, ok := err.(*wlog.CorruptionErr)
++		_, ok := err.(*wlog.WLCorruptionErr)
+ 		if ok {
+ 			err = &errLoadWbl{err: err}
+ 			for i := range concurrency {
+@@ -990,7 +990,7 @@ func (h *Head) loadWBL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				samples := h.wlReplaySamplesPool.Get()[:0]
+ 				samples, err = dec.Samples(rec, samples)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode samples: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -1002,7 +1002,7 @@ func (h *Head) loadWBL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				markers := h.wlReplayMmapMarkersPool.Get()[:0]
+ 				markers, err = dec.MmapMarkers(rec, markers)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.Errorf("decode mmap markers: %w", err),
+ 						Segment: r.Segment(),
+ 						Offset:  r.Offset(),
+@@ -1014,7 +1014,7 @@ func (h *Head) loadWBL(r *wlog.Reader, syms *labels.SymbolTable, multiRef map[ch
+ 				hists := h.wlReplayHistogramsPool.Get()[:0]
+ 				hists, err = dec.HistogramSamples(rec, hists)
+ 				if err != nil {
+-					decodeErr = &wlog.CorruptionErr{
++					decodeErr = &wlog.WLCorruptionErr{
+ 						Err:     fmt.
+```
+
+**File**: `tsdb/wlog/reader.go` (modified, +2/-5)
+```diff
+@@ -129,9 +129,6 @@ func (r *Reader) nextNew() (err error) {
+ 		}
+ 		r.total += int64(n)
+ 
+-		if n != int(length) {
+-			return fmt.Errorf("invalid size: expected %d, got %d", length, n)
+-		}
+ 		if c := crc32.Checksum(buf[:length], castagnoliTable); c != crc {
+ 			return fmt.Errorf("unexpected checksum %x, expected %x", c, crc)
+ 		}
+@@ -159,14 +156,14 @@ func (r *Reader) Err() error {
+ 		return nil
+ 	}
+ 	if b, ok := r.rdr.(*segmentBufReader); ok {
+-		return &CorruptionErr{
++		return &WLCorruptionErr{
+ 			Err:     r.err,
+ 			Dir:     b.segs[b.cur].Dir(),
+ 			Segment: b.segs[b.cur].Index(),
+ 			Offset:  int64(b.off),
+ 		}
+ 	}
+-	return &CorruptionErr{
++	return &WLCorruptionErr{
+ 		Err:     r.err,
+ 		Segment: -1,
+ 		Offset:  r.total,
+```
+
+**File**: `tsdb/wlog/wlog.go` (modified, +5/-5)
+```diff
+@@ -101,22 +101,22 @@ func (s *Segment) Dir() string {
+ 	return s.dir
+ }
+ 
+-// CorruptionErr is an error that's returned when corruption is encountered.
+-type CorruptionErr struct {
++// WLCorruptionErr is an error that's returned when WL corruption is encountered.
++type WLCorruptionErr struct {
+ 	Dir     string
+ 	Segment int
+ 	Offset  int64
+ 	Err     error
+ }
+ 
+-func (e *CorruptionErr) Error() string {
++func (e *WLCorruptionErr) Error() string {
+ 	if e.Segment < 0 {
+ 		return fmt.Sprintf("corruption after %d bytes: %s", e.Offset, e.Err)
+ 	}
+ 	return fmt.Sprintf("corruption in segment %s at %d: %s", SegmentName(e.Dir, e.Segment), e.Offset, e.Err)
+ }
+ 
+-func (e *CorruptionErr) Unwrap() error {
++func (e *WLCorruptionErr) Unwrap() error {
+ 	return e.Err
+ }
+ 
+@@ -403,7 +403,7 @@ func (w *WL) Repair(origErr error) error {
+ 	// But that's not generally applicable if the records have any kind of causality.
+ 	// Maybe as an extra mode in the future if mid-WAL corruptions become
+ 	// a frequent concern.
+-	var cerr *CorruptionErr
++	var cerr *WLCorruptionErr
+ 	if !errors.As(origErr, &cerr) {
+ 		return fmt.Errorf("cannot handle error: %w", origErr)
  	}
 ```
 
-**File**: `tsdb/encoding/encoding_test.go` (modified, +137/-2)
+---
+
+### Incident Patch 2: `bbec65ff` (2026-12-10)
+**Commit Message**: Merge pull request #20804 from roidelapluie/roidelapluie/fix-duration-literal-rounding
+
+promql/parser: round duration literals to whole milliseconds
+
+**File**: `promql/parser/generated_parser.y` (modified, +17/-7)
 ```diff
-@@ -2,20 +2,33 @@
- // Licensed under the Apache License, Version 2.0 (the "License");
- // you may not use this file except in compliance with the License.
- // You may obtain a copy of the License at
--// http://www.apache.org/licenses/LICENSE-2.0.
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
+@@ -602,9 +602,14 @@ paren_expr      : LEFT_PAREN expr RIGHT_PAREN
+ positive_duration_expr : duration_expr
+                         {
+                             if numLit, ok := $1.(*NumberLiteral); ok {
++                                if durationLiteralMsOutOfRange(numLit.Val) {
++                                    yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration out of range")
++                                    $$ = &NumberLiteral{Val: 0} // Return 0 on error.
++                                    break
++                                }
+                                 // The engine evaluates ranges and steps in whole milliseconds, so
+-                                // a literal below 1ms would become a zero range or step.
+-                                if numLit.Val <= 0 || math.Round(numLit.Val*float64(time.Second)) < float64(time.Millisecond) {
++                                // a literal that rounds to less than 1ms would become a zero range or step.
++                                if numLit.Val <= 0 || durationLiteralToDuration(numLit.Val) < time.Millisecond {
+                                     yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration must be at least 1ms")
+                                     $$ = &NumberLiteral{Val: 0} // Return 0 on error.
+                                     break
+@@ -619,7 +624,12 @@ positive_duration_expr : duration_expr
+ offset_expr: expr OFFSET offset_duration_expr
+                         {
+                         if numLit, ok := $3.(*NumberLiteral); ok {
+-                            yylex.(*parser).addOffset($1, time.Duration(math.Round(numLit.Val*float64(time.Second))))
++                            if durationLiteralMsOutOfRange(numLit.Val) {
++                                yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration out of range")
++                                $$ = $1
++                                break
++                            }
++                            yylex.(*parser).addOffset($1, durationLiteralToDuration(numLit.Val))
+                             $$ = $1
+                             break
+                         }
+@@ -687,7 +697,7 @@ matrix_selector : expr LEFT_BRACKET positive_duration_expr RIGHT_BRACKET
  
- package encoding
+                         var rangeNl time.Duration
+                         if numLit, ok := $3.(*NumberLiteral); ok {
+-                                rangeNl = time.Duration(math.Round(numLit.Val*float64(time.Second)))
++                                rangeNl = durationLiteralToDuration(numLit.Val)
+                         }
+                         rangeExpr, _ := $3.(*DurationExpr)
+                         $$ = &MatrixSelector{
+@@ -704,11 +714,11 @@ subquery_expr   : expr LEFT_BRACKET positive_duration_expr COLON positive_durati
+                         var rangeNl time.Duration
+                         var stepNl time.Duration
+                         if numLit, ok := $3.(*NumberLiteral); ok {
+-                                rangeNl = time.Duration(math.Round(numLit.Val*float64(time.Second)))
++                                rangeNl = durationLiteralToDuration(numLit.Val)
+                         }
+                         rangeExpr, _ := $3.(*DurationExpr)
+                         if numLit, ok := $5.(*NumberLiteral); ok {
+-                                stepNl = time.Duration(math.Round(numLit.Val*float64(time.Second)))
++                                stepNl = durationLiteralToDuration(numLit.Val)
+                         }
+                         stepExpr, _ := $5.(*DurationExpr)
+                         $$ = &SubqueryExpr{
+@@ -724,7 +734,7 @@ subquery_expr   : expr LEFT_BRACKET positive_duration_expr COLON positive_durati
+                         {
+                         var rangeNl time.Duration
+                         if numLit, ok := $3.(*NumberLiteral); ok {
+-                                rangeNl = time.Duration(math.Round(numLit.Val*float64(time.Second)))
++                                rangeNl = durationLiteralToDuration(numLit.Val)
+                         }
+                         rangeExpr, _ := $3.(*DurationExpr)
+                         $$ = &SubqueryExpr{
+```
+
+**File**: `promql/parser/generated_parser.y.go` (modified, +17/-7)
+```diff
+@@ -1703,9 +1703,14 @@ yydefault:
+ 		yyDollar = yyS[yypt-1 : yypt+1]
+ 		{
+ 			if numLit, ok := yyDollar[1].node.(*NumberLiteral); ok {
++				if durationLiteralMsOutOfRange(numLit.Val) {
++					yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration out of range")
++					yyVAL.node = &NumberLiteral{Val: 0} // Return 0 on error.
++					break
++				}
+ 				// The engine evaluates ranges and steps in whole milliseconds, so
+-				// a literal below 1ms would become a zero range or step.
+-				if numLit.Val <= 0 || math.Round(numLit.Val*float64(time.Second)) < float64(time.Millisecond) {
++				// a literal that rounds to less than 1ms would become a zero range or step.
++				if numLit.Val <= 0 || durationLiteralToDuration(numLit.Val) < time.Millisecond {
+ 					yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration must be at least 1ms")
+ 					yyVAL.node = &NumberLiteral{Val: 0} // Return 0 on error.
+ 					break
+@@ -1719,7 +1724,12 @@ yydefault:
+ 		yyDollar = yyS[yypt-3 : yypt+1]
+ 		{
+ 			if numLit, ok := yyDollar[3].node.(*NumberLiteral); ok {
+-				yylex.(*parser).addOffset(yyDollar[1].node, time.Duration(math.Round(numLit.Val*float64(time.Second))))
++				if durationLiteralMsOutOfRange(numLit.Val) {
++					yylex.(*parser).addParseErrf(numLit.PositionRange(), "duration out of range")
++					yyVAL.node = yyDollar[1].node
++					break
++				}
++				yylex.(*parser).addOffset(yyDollar[1].node, durationLiteralToDuration(numLit.Val))
+ 				yyVAL.node = yyDollar[1].node
+ 				break
+ 			}
+@@ -1780,7 +1790,7 @@ yydefault:
  
- import (
- 	"encoding/binary"
-+	"hash/crc32"
- 	"math"
- 	"strconv"
- 	"testing"
+ 			var rangeNl time.Duration
+ 			if numLit, ok := yyDollar[3].node.(*NumberLiteral); ok {
+-				rangeNl = time.Duration(math.Round(numLit.Val * float64(time.Second)))
++				rangeNl = durationLiteralToDuration(numLit.Val)
+ 			}
+ 			rangeExpr, _ := yyDollar[3].node.(*DurationExpr)
+ 			yyVAL.node = &MatrixSelector{
+@@ -1796,11 +1806,11 @@ yydefault:
+ 			var rangeNl time.Duration
+ 			var stepNl time.Duration
+ 			if numLit, ok := yyDollar[3].node.(*NumberLiteral); ok {
+-				rangeNl = time.Duration(math.Round(numLit.Val * float64(time.Second)))
++				rangeNl = durationLiteralToDuration(numLit.Val)
+ 			}
+ 			rangeExpr, _ := yyDollar[3].node.(*DurationExpr)
+ 			if numLit, ok := yyDollar[5].node.(*NumberLiteral); ok {
+-				stepNl = time.Duration(math.Round(numLit.Val * float64(time.Second)))
++				stepNl = durationLiteralToDuration(numLit.Val)
+ 			}
+ 			stepExpr, _ := yyDollar[5].node.(*DurationExpr)
+ 			yyVAL.node = &SubqueryExpr{
+@@ -1817,7 +1827,7 @@ yydefault:
+ 		{
+ 			var rangeNl time.Duration
+ 			if numLit, ok := yyDollar[3].node.(*NumberLiteral); ok {
+-				rangeNl = time.Duration(math.Round(numLit.Val * float64(time.Second)))
++				rangeNl = durationLiteralToDuration(numLit.Val)
+ 			}
+ 			rangeExpr, _ := yyDollar[3].node.(*DurationExpr)
+ 			yyVAL.node = &SubqueryExpr{
+```
+
+**File**: `promql/parser/parse.go` (modified, +17/-0)
+```diff
+@@ -1228,6 +1228,23 @@ func durationLiteralOutOfRange(val float64) bool {
+ 	return val > 1<<63/1e9 || val < -(1<<63)/1e9
+ }
  
- 	"github.com/stretchr/testify/require"
- )
- 
--func TestUvarintBytesOversizedLength(t *testing.T) {
-+type testByteSlice []byte
++// durationLiteralMsOutOfRange reports whether val, interpreted as seconds and
++// rounded to whole milliseconds, would overflow a time.Duration.
++func durationLiteralMsOutOfRange(val float64) bool {
++	if math.IsNaN(val) || math.IsInf(val, 0) {
++		return true
++	}
++	milliseconds := math.Round(val * 1000)
++	return milliseconds > float64(math.MaxInt64/int64(time.Millisecond)) || milliseconds < -float64(math.MaxInt64/int64(time.Millisecond))
++}
 +
-+func (b testByteSlice) Len() int                    { return len(b) }
-+func (b testByteSlice) Range(start, end int) []byte { return b[start:end] }
++// durationLiteralToDuration converts a duration literal in seconds to a
++// time.Duration rounded to whole milliseconds, matching duration expression
++// evaluation in promql/durations.go.
++func durationLiteralToDuration(val float64) time.Duration {
++	return time.Duration(math.Round(val*1000)) * time.Millisecond
++}
 +
-+func TestDecbuf_UvarintBytes_OversizedLength(t *testing.T) {
- 	for _, length := range []uint64{2, 1 << 31, 1 << 32, 1 << 63, math.MaxUint64} {
- 		t.Run(strconv.FormatUint(length, 10), func(t *testing.T) {
- 			data := binary.AppendUvarint(nil, length)
-@@ -26,3 +39,125 @@ func TestUvarintBytesOversizedLength(t *testing.T) {
+ // wrapParenDurationExpr marks a duration expression as parenthesised so
+ // Expr.String() round-trips. A bare *NumberLiteral has no Wrapped flag, so it
+ // is wrapped in a unary-plus *DurationExpr (see DurationExpr.writeTo).
+```
+
+**File**: `promql/parser/parse_test.go` (modified, +93/-6)
+```diff
+@@ -2815,35 +2815,122 @@ var testExpr = []struct {
+ 		},
+ 	},
+ 	{
+-		input: `foo[0.0005]`,
++		input: `foo[0.0004]`,
+ 		fail:  true,
+ 		errors: ParseErrors{
+ 			ParseErr{
+ 				PositionRange: posrange.PositionRange{Start: 4, End: 10},
+ 				Err:           errors.New("duration must be at least 1ms"),
+-				Query:         `foo[0.0005]`,
++				Query:         `foo[0.0004]`,
+ 			},
+ 		},
+ 	},
+ 	{
+-		input: `foo[0.0005:1m]`,
++		input: `foo[0.0004:1m]`,
+ 		fail:  true,
+ 		errors: ParseErrors{
+ 			ParseErr{
+ 				PositionRange: posrange.PositionRange{Start: 4, End: 10},
+ 				Err:           errors.New("duration must be at least 1ms"),
+-				Query:         `foo[0.0005:1m]`,
++				Query:         `foo[0.0004:1m]`,
+ 			},
+ 		},
+ 	},
+ 	{
+-		input: `foo[1m:0.0005]`,
++		input: `foo[1m:0.0004]`,
+ 		fail:  true,
+ 		errors: ParseErrors{
+ 			ParseErr{
+ 				PositionRange: posrange.PositionRange{Start: 7, End: 13},
+ 				Err:           errors.New("duration must be at least 1ms"),
+-				Query:         `foo[1m:0.0005]`,
++				Query:         `foo[1m:0.0004]`,
++			},
++		},
++	},
++	{
++		input: `foo[0.0005]`,
++		expected: &MatrixSelector{
++			VectorSelector: &VectorSelector{
++				Name: "foo",
++				LabelMatchers: []*labels.Matcher{
++					MustLabelMatcher(labels.MatchEqual, model.MetricNameLabel, "foo"),
++				},
++				PosRange: posrange.PositionRange{Start: 0, End: 3},
++			},
++			Range:  time.Millisecond,
++			EndPos: 11,
++		},
++	},
++	{
++		input: `foo[0.0015]`,
++		expected: &MatrixSelector{
++			VectorSelector: &VectorSelector{
++				Name: "foo",
++				LabelMatchers: []*labels.Matcher{
++					MustLabelMatcher(labels.MatchEqual, model.MetricNameLabel, "foo"),
++				},
++				PosRange: posrange.PositionRange{Start: 0, End: 3},
++			},
++			Range:  2 * time.Millisecond,
++			EndPos: 11,
++		},
++	},
++	{
++		input: `foo[0.0015:0.0005]`,
++		expected: &SubqueryExpr{
++			Expr: &VectorSelector{
++				Name: "foo",
++				LabelMatchers: []*labels.Matcher{
++					MustLabelMatcher(labels.MatchEqual, model.MetricNameLabel, "foo"),
++				},
++				PosRange: posrange.PositionRange{Start: 0, End: 3},
++			},
++			Range:  2 * time.Millisecond,
++			Step:   time.Millisecond,
++			EndPos: 18,
++		},
++	},
++	{
++		input: `foo offset 0.0005`,
++		expected: &VectorSelector{
++			Name:           "foo",
++			OriginalOffset: time.Millisecond,
++			LabelMatchers: []*labels.Matcher{
++				MustLabelMatcher(labels.MatchEqual, model.MetricNameLabel, "foo"),
++			},
++			PosRange: posrange.PositionRange{Start: 0, End: 17},
++		},
++	},
++	{
++		input: `foo offset 0.0004`,
++		expected: &VectorSelector{
++			Name:           "foo",
++			OriginalOffset: 0,
++			LabelMatchers: []*labels.Matcher{
++				MustLabelMatcher(labels.MatchEqual, model.MetricNameLabel, "foo"),
++			},
++			PosRange: posrange.PositionRange{Start: 0, End: 17},
++		},
++	},
++	{
++		input: `foo[9223372036.8546]`,
++		fail:  true,
++		errors: ParseErrors{
++			ParseErr{
++				PositionRange: posrange.PositionRange{Start: 4, End: 19},
++				Err:           errors.New("duration out of range"),
++				Query:         `foo[9223372036.8546]`,
++			},
++		},
++	},
++	{
++		input: `foo offset 9223372036.8546`,
++		fail:  true,
++		errors: ParseErrors{
++			ParseErr{
++				PositionRange: posrange.PositionRange{Start: 11, End: 26},
++				Err:           errors.New("duration out of range"),
++				Query:         `foo offset 9223372036.8546`,
+ 			},
+ 		},
+ 	},
+```
+
+**File**: `promql/promqltest/testdata/duration_expression.test` (modified, +17/-1)
+```diff
+@@ -159,6 +159,19 @@ load 1ms
+ eval range from 3s to 3s step 1ms m offset (1s1ms)
+   m{} 1999
+ 
++# Bare literals and duration expressions round to whole milliseconds identically.
++eval range from 3s to 3s step 1ms m offset 0.0005
++  m{} 2999
++
++eval range from 3s to 3s step 1ms m offset (0.0005)
++  m{} 2999
++
++eval range from 3s to 3s step 1ms count_over_time(m[0.0015])
++  {} 2
++
++eval range from 3s to 3s step 1ms count_over_time(m[(0.0015)])
++  {} 2
++
+ clear
+ 
+ load 1s
+@@ -297,10 +310,13 @@ eval_fail instant at 10s count_over_time(duration_metric[(1ms/4):1m])
+ eval instant at 10s duration_metric offset (1ms/4)
+   duration_metric 10
+ 
+-# A 1ms literal is the smallest valid range. Smaller literals are parse errors.
++# Literals that round to at least 1ms are valid; smaller literals are parse errors.
+ eval instant at 10s count_over_time(duration_metric[0.001])
+   {} 1
+ 
++eval instant at 10s count_over_time(duration_metric[0.0005])
++  {} 1
++
+ # Only the result of a duration expression must be at least 1ms.
+ eval instant at 10s count_over_time(duration_metric[0.0005 * 4000])
+   {} 2
+```
+
+---
+
+### Incident Patch 3: `5cdadc95` (2026-12-10)
+**Commit Message**: Merge pull request #20242 from roidelapluie/roidelapluie/tsdb-paged-index-v4
+
+TSDB Index V4 Proposal
+
+**File**: `cmd/prometheus/main.go` (modified, +7/-1)
+```diff
+@@ -81,6 +81,7 @@ import (
+ 	"github.com/prometheus/prometheus/tsdb/agent"
+ 	"github.com/prometheus/prometheus/tsdb/chunkenc"
+ 	"github.com/prometheus/prometheus/tsdb/fileutil"
++	"github.com/prometheus/prometheus/tsdb/index"
+ 	"github.com/prometheus/prometheus/util/compression"
+ 	"github.com/prometheus/prometheus/util/documentcli"
+ 	"github.com/prometheus/prometheus/util/features"
+@@ -358,6 +359,9 @@ func (c *flagConfig) setFeatureListOptions(logger *slog.Logger) error {
+ 			case "zstd-scrape":
+ 				c.scrape.EnableZstdScrape = true
+ 				logger.Info("Experimental zstd scrape compression enabled")
++			case "index-v4":
++				c.tsdb.IndexFormatVersion = index.FormatV4
++				logger.Info("Experimental V4 index writing enabled; resulting blocks require V4-capable readers")
+ 			case "use-uncached-io":
+ 				if !fileutil.UncachedIOSupported() {
+ 					return errors.New("experimental Uncached IO is not supported")
+@@ -686,7 +690,7 @@ func main() {
+ 	a.Flag("scrape.discovery-reload-interval", "Interval used by scrape manager to throttle target groups updates.").
+ 		Hidden().Default("5s").SetValue(&cfg.scrape.DiscoveryReloadInterval)
+ 
+-	a.Flag("enable-feature", "Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details.").
++	a.Flag("enable-feature", "Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, index-v4, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details.").
+ 		StringsVar(&cfg.featureList)
+ 
+ 	a.Flag("agent", "Run Prometheus in 'Agent mode'.").BoolVar(&agentMode)
+@@ -2254,6 +2258,7 @@ type tsdbOptions struct {
+ 	CompactionDelayMaxPercent      int
+ 	EnableOverlappingCompaction    bool
+ 	UseUncachedIO                  bool
++	IndexFormatVersion             int
+ 	BlockCompactionExcludeFunc     tsdb.BlockExcludeFilterFunc
+ 	BlockReloadInterval            model.Duration
+ 	EnableSTAsZeroSample           bool
+@@ -2287,6 +2292,7 @@ func (opts tsdbOptions) ToTSDBOptions() tsdb.Options {
+ 		CompactionDelayMaxPercent:      opts.CompactionDelayMaxPercent,
+ 		EnableOverlappingCompaction:    opts.EnableOverlappingCompaction,
+ 		UseUncachedIO:                  opts.UseUncachedIO,
++		IndexFormatVersion:             opts.IndexFormatVersion,
+ 		BlockCompactionExcludeFunc:     opts.BlockCompactionExcludeFunc,
+ 		BlockReloadInterval:            time.Duration(opts.BlockReloadInterval),
+ 		FeatureRegistry:                features.DefaultRegistry,
+```
+
+**File**: `cmd/prometheus/main_test.go` (modified, +18/-0)
+```diff
+@@ -1575,3 +1575,21 @@ func TestFeatureFlagsDocumented(t *testing.T) {
+ 	require.True(t, slices.IsSorted(helpFlags))
+ 	require.ElementsMatch(t, helpFlags, docFlags)
+ }
++
++func TestIndexV4Feature(t *testing.T) {
++	for _, enabled := range []bool{false, true} {
++		t.Run(strconv.FormatBool(enabled), func(t *testing.T) {
++			var c flagConfig
++			if enabled {
++				c.featureList = []string{"index-v4"}
++			}
++			require.NoError(t, c.setFeatureListOptions(promslog.NewNopLogger()))
++			opts := c.tsdb.ToTSDBOptions()
++			if enabled {
++				require.Equal(t, 4, opts.IndexFormatVersion)
++			} else {
++				require.Zero(t, opts.IndexFormatVersion)
++			}
++		})
++	}
++}
+```
+
+**File**: `cmd/prometheus/testdata/features.json` (modified, +1/-0)
+```diff
+@@ -278,6 +278,7 @@
+     "delayed_compaction": false,
+     "exemplar_storage": false,
+     "histograms_st_encoding": false,
++    "index_v4": false,
+     "isolation": true,
+     "native_histograms": true,
+     "st_storage": false,
+```
+
+**File**: `docs/command-line/prometheus.md` (modified, +1/-1)
+```diff
+@@ -66,7 +66,7 @@ The Prometheus monitoring server
+ | <code class="text-nowrap">--query.timeout</code> | Maximum time a query may take before being aborted. Use with server mode only. | `2m` |
+ | <code class="text-nowrap">--query.max-concurrency</code> | Maximum number of queries executed concurrently. Use with server mode only. | `20` |
+ | <code class="text-nowrap">--query.max-samples</code> | Maximum number of samples a single query can load into memory. Note that queries will fail if they try to load more samples than this into memory, so this also limits the number of samples a query can return. Use with server mode only. | `50000000` |
+-| <code class="text-nowrap">--enable-feature</code> <code class="text-nowrap">...</code> | Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details. |  |
++| <code class="text-nowrap">--enable-feature</code> <code class="text-nowrap">...</code> | Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, index-v4, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details. |  |
+ | <code class="text-nowrap">--agent</code> | Run Prometheus in 'Agent mode'. |  |
+ | <code class="text-nowrap">--log.level</code> | Only log messages with the given severity or above. One of: [debug, info, warn, error] Deprecated: set runtime.log_level in the configuration file instead. | `info` |
+ | <code class="text-nowrap">--log.format</code> | Output format of log messages. One of: [logfmt, json] | `logfmt` |
+```
+
+**File**: `docs/feature_flags.md` (modified, +17/-0)
+```diff
+@@ -537,3 +537,20 @@ last hour and do not return a warning.
+ 
+ Clients can detect the feature through [`/api/v1/features`](querying/api.md#features),
+ where it is reported as `metadata_default_time_range` in the `api` category.
++
++## V4 index writing
++
++`--enable-feature=index-v4`
++
++Write newly compacted blocks with experimental index format V4. V4 uses paged
++postings-offset tables and 64-bit symbol-table lengths, allowing either table
++to exceed 4 GiB, and removes the 64 GiB total-index file-size limit. Each
++series entry must still start at or before 64 GiB − 16 bytes (due to 32-bit
++aligned series references), and symbol-ID limits remain unchanged. Readers
++support V4 regardless of this writing flag. Without the flag, new blocks
++continue to use V2.
++
++Every reader of the resulting blocks must support V4 before enabling this flag.
++Older Prometheus releases reject V4 blocks. Disabling the flag does not convert
++existing blocks; oversized tables or indexes exceeding 64 GiB cannot be
++rewritten as V2 without splitting the data. See the [V4 format description](https://github.com/prometheus/prometheus/blob/main/tsdb/docs/format/index.md#version-4).
+```
+
+**File**: `tsdb/compact.go` (modified, +9/-1)
+```diff
+@@ -88,6 +88,7 @@ type LeveledCompactor struct {
+ 	mergeFunc                   storage.VerticalChunkSeriesMergeFunc
+ 	blockExcludeFunc            BlockExcludeFilterFunc
+ 	postingsEncoder             index.PostingsEncoder
++	indexFormatVersion          int
+ 	postingsDecoderFactory      PostingsDecoderFactory
+ 	enableOverlappingCompaction bool
+ }
+@@ -157,6 +158,9 @@ func NewCompactorMetrics(r prometheus.Registerer) *CompactorMetrics {
+ }
+ 
+ type LeveledCompactorOptions struct {
++	// IndexFormatVersion selects the output index format. Zero writes V2.
++	IndexFormatVersion int
++
+ 	// PE specifies the postings encoder. It is called when compactor is writing out the postings for a label name/value pair during compaction.
+ 	// If it is nil then the default encoder is used. At the moment that is the "raw" encoder. See index.EncodePostingsRaw for more.
+ 	PE index.PostingsEncoder
+@@ -223,6 +227,9 @@ func NewLeveledCompactorWithOptions(ctx context.Context, r prometheus.Registerer
+ 	if maxBlockChunkSegmentSize == 0 {
+ 		maxBlockChunkSegmentSize = chunks.DefaultChunkSegmentSize
+ 	}
++	if opts.IndexFormatVersion != 0 && opts.IndexFormatVersion != index.FormatV2 && opts.IndexFormatVersion != index.FormatV4 {
++		return nil, fmt.Errorf("unsupported index write version %d", opts.IndexFormatVersion)
++	}
+ 	pe := opts.PE
+ 	if pe == nil {
+ 		pe = index.EncodePostingsRaw
+@@ -240,6 +247,7 @@ func NewLeveledCompactorWithOptions(ctx context.Context, r prometheus.Registerer
+ 		useUncachedIO:               opts.UseUncachedIO,
+ 		mergeFunc:                   mergeFunc,
+ 		postingsEncoder:             pe,
++		indexFormatVersion:          opts.IndexFormatVersion,
+ 		postingsDecoderFactory:      opts.PD,
+ 		enableOverlappingCompaction: opts.EnableOverlappingCompaction,
+ 		blockExcludeFunc:            opts.BlockExcludeFilter,
+@@ -799,7 +807,7 @@ func (c *LeveledCompactor) write(dest string, meta *BlockMeta, blockPopulator Bl
+ 		}
+ 	}
+ 
+-	indexw, err := index.NewWriterWithEncoder(c.ctx, filepath.Join(tmp, indexFilename), c.postingsEncoder)
++	indexw, err := index.NewWriterWithOptions(c.ctx, filepath.Join(tmp, indexFilename), index.WriterOptions{FormatVersion: c.indexFormatVersion, PostingsEncoder: c.postingsEncoder})
+ 	if err != nil {
+ 		return fmt.Errorf("open index writer: %w", err)
+ 	}
+```
+
+**File**: `tsdb/compact_test.go` (modified, +32/-0)
+```diff
+@@ -2679,3 +2679,35 @@ func TestLeveledCompactor_CompactWithBlockPopulator_AbortsIndexWriter(t *testing
  		})
  	}
  }
 +
-+func TestNewDecbufAt_InvalidBounds(t *testing.T) {
-+	table := crc32.MakeTable(crc32.Castagnoli)
-+	withLength := func(l uint32) testByteSlice {
-+		b := make([]byte, 8)
-+		binary.BigEndian.PutUint32(b, l)
-+		return testByteSlice(b)
-+	}
-+	cases := []struct {
-+		name string
-+		bs   testByteSlice
-+		off  int
-+	}{
-+		// Negative offsets and off near math.MaxInt previously bypassed bs.Len() < off+4 via signed wrap.
-+		{name: "negative offset", bs: testByteSlice(make([]byte, 16)), off: -1},
-+		{name: "overflowing offset", bs: testByteSlice(make([]byte, 16)), off: math.MaxInt},
-+		// Uses bsLen >= 8 so it exercises off > bsLen-8 rather than short-circuiting on bsLen < 8.
-+		{name: "truncated length header", bs: testByteSlice(make([]byte, 10)), off: 7},
-+		{name: "missing checksum after header", bs: testByteSlice(make([]byte, 7)), off: 0},
-+		// Exercises the exact maxLen+1 boundary (maxLen is 0 on an 8-byte buffer).
-+		{name: "length exceeds remaining bytes", bs: withLength(1), off: 0},
-+		// Wraps to -1 on 32-bit, where off+4+l+4 stayed in-bounds for bs.Range and panicked on b[:len(b)-4].
-+		{name: "max uint32 length", bs: withLength(math.MaxUint32), off: 0},
-+	}
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			var d Decbuf
-+			require.NotPanics(t, func() { d = NewDecbufAt(tc.bs, tc.off, table) })
-+			require.ErrorIs(t, d.Err(), ErrInvalidSize)
-+		})
-+	}
-+}
-+
-+func TestNewDecbufUvarintAt_InvalidBounds(t *testing.T) {
-+	table := crc32.MakeTable(crc32.Castagnoli)
-+	withLength := func(l uint64, trailing int) testByteSlice {
-+		b := binary.AppendUvarint(nil, l)
-+		b = append(b, make([]byte, trailing)...)
-+		return testByteSlice(b)
-+	}
-+	cases := []struct {
-+		name string
-+		bs   testByteSlice
-+		off  int
-+	}{
-+		{name: "negative offset", bs: testByteSlice(make([]byte, 16)), off: -1},
-+		{name: "overflowing offset", bs: testByteSlice(make([]byte, 16)), off: math.MaxInt},
-+		{name: "truncated prefix", bs: testByteSlice(make([]byte, 8)), off: 4},
-+		// A 2-byte uvarint (128) plus 3 trailing bytes passes the MaxVarintLen32 prefix check
-+		// but leaves fewer than 4 bytes for the checksum, exercising maxLen < 0.
-+		{name: "missing checksum after length", bs: withLength(128, 3), off: 0},
-+		// Exercises the exact maxLen+1 boundary (8 trailing bytes minus 4-byte checksum leaves maxLen = 4).
-+		{name: "length exceeds remaining bytes", bs: withLength(5, 8), off: 0},
-+		// 5-byte uvarints up to (1<<35)-1 fit within MaxVarintLen32 and must not wrap int(l):
-+		// MaxUint32 wraps to -1 on 32-bit (panicking on b[:len(b)-4]), and 1<<32 wraps to 0
-+		// (matching the all-zero CRC).
-+		{name: "max uint32 uvarint length", bs: withLength(math.MaxUint32, 8), off: 0},
-+		{name: "32-bit zero wrap uvarint length", bs: withLength(1<<32, 8), off: 0},
-+	}
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			var d Decbuf
-+			require.NotPanics(t, func() { d = NewDecbufUvarintAt(tc.bs, tc.off, table) })
-+			require.ErrorIs(t, d.Err(), ErrInvalidSize)
-+		})
-+	}
-+}
-+
-+func TestNewDecbufRaw_NegativeLength(t *testing.T) {
-+	var raw Decbuf
-+	require.NotPanics(t, func() { raw = NewDecbufRaw(testByteSlice([]byte{1, 2, 3}), -1) })
-+	require.ErrorIs(t, raw.Err(), ErrInvalidSize)
-+}
-+
-+func TestDecbuf_Skip(t *testing.T) {
-+	d := Decbuf{B: []byte{1, 2, 3}}
-+	require.NotPanics(t, func() { d.Skip(-1) })
-+	require.ErrorIs(t, d.Err(), ErrInvalidSize)
-+
-+	// Skip must preserve a prior error (matching other Decbuf methods) instead of
-+	// overwriting it with ErrInvalidSize or advancing the buffer.
-+	for _, skip := range []int{1, -1} {
-+		d = Decbuf{E: ErrInvalidChecksum}
-+		d.Skip(skip)
-+		require.Er
-```
-
----
-
-### Incident Patch 2: `87611ea3` (2026-12-09)
-**Commit Message**: Merge pull request #20601 from aaronjmars/tsdb-bstream-uvarint-overflow
-
-tsdb/chunkenc: reject overflowing varints in readUvarint
-
-**File**: `tsdb/chunkenc/bstream.go` (modified, +12/-1)
-```diff
-@@ -43,6 +43,7 @@ package chunkenc
- 
- import (
- 	"encoding/binary"
-+	"errors"
- 	"io"
- )
- 
-@@ -356,6 +357,10 @@ func (b *bstreamReader) readXOR2Control() (uint8, error) {
- 	return 5, nil
- }
- 
-+// errUvarintOverflow matches encoding/binary: a varint longer than 10 bytes,
-+// or a 10-byte varint whose last byte exceeds 1, does not fit in a uint64.
-+var errUvarintOverflow = errors.New("bstream: varint overflows a 64-bit integer")
-+
- // readUvarint decodes a varint-encoded uint64 using direct method calls,
- // avoiding the io.ByteReader interface dispatch used by binary.ReadUvarint,
- // which causes the receiver to escape to the heap.
-@@ -368,12 +373,18 @@ func (b *bstreamReader) readUvarint() (uint64, error) {
- 			return x, err
- 		}
- 		if byt < 0x80 {
-+			// Tenth byte may only be 0 or 1. A larger value overflows uint64:
-+			// the shift is 63 and bits above bit 0 are discarded.
-+			if s == 63 && byt > 1 {
-+				return x, errUvarintOverflow
-+			}
- 			return x | uint64(byt)<<s, nil
- 		}
- 		x |= uint64(byt&0x7f) << s
- 		s += 7
- 	}
--	return x, io.ErrUnexpectedEOF
-+	// More than ten bytes: overflows, like the tenth-byte case above.
-+	return x, errUvarintOverflow
- }
- 
- // readVarint decodes a varint-encoded int64 using direct method calls,
-```
-
-**File**: `tsdb/chunkenc/bstream_test.go` (modified, +27/-0)
-```diff
-@@ -14,7 +14,9 @@
- package chunkenc
- 
- import (
-+	"encoding/binary"
- 	"fmt"
-+	"math"
- 	"testing"
- 
- 	"github.com/stretchr/testify/require"
-@@ -111,3 +113,28 @@ func TestBstreamReader(t *testing.T) {
- 		require.Equal(t, uint64(v), actual, "v=%d", v)
- 	}
- }
-+
-+func TestBstreamReaderUvarint(t *testing.T) {
-+	for _, v := range []uint64{0, 1, 127, 128, 1 << 32, 1<<63 - 1, 1 << 63, math.MaxUint64} {
-+		r := newBReader(binary.AppendUvarint(nil, v))
-+		got, err := r.readUvarint()
++func TestCompactorIndexV4(t *testing.T) {
++	ctx := context.Background()
++	dir := t.TempDir()
++	sources := []string{createBlock(t, dir, genSeries(20, 3, 0, 10)), createBlock(t, dir, genSeries(20, 3, 10, 20))}
++	for _, version := range []int{index.FormatV4, index.FormatV2} {
++		c, err := NewLeveledCompactorWithOptions(ctx, nil, nil, []int64{100}, nil, LeveledCompactorOptions{IndexFormatVersion: version})
 +		require.NoError(t, err)
-+		require.Equal(t, v, got)
-+	}
-+
-+	// Ten-byte encodings whose last byte is above 1, and encodings longer than
-+	// ten bytes, do not fit in a uint64.
-+	// encoding/binary rejects them, and so should readUvarint.
-+	for _, in := range [][]byte{
-+		{0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x02},
-+		{0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x7f},
-+		{0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x01},
-+	} {
-+		_, n := binary.Uvarint(in)
-+		require.Negative(t, n)
-+
-+		r := newBReader(in)
-+		_, err := r.readUvarint()
-+		require.ErrorIs(t, err, errUvarintOverflow, "input %x", in)
++		ids, err := c.Compact(dir, sources, nil)
++		require.NoError(t, err)
++		require.Len(t, ids, 1)
++		output := filepath.Join(dir, ids[0].String())
++		r, err := index.NewFileReader(filepath.Join(output, indexFilename), index.DecodePostingsRaw)
++		require.NoError(t, err)
++		require.Equal(t, version, r.Version())
++		name, value := index.AllPostingsKey()
++		p, err := r.Postings(ctx, name, value)
++		require.NoError(t, err)
++		refs, err := index.ExpandPostings(p)
++		require.NoError(t, err)
++		require.Len(t, refs, 20)
++		var builder labels.ScratchBuilder
++		var metas []chunks.Meta
++		for _, ref := range refs {
++			require.NoError(t, r.Series(ref, &builder, &metas))
++			require.NotEmpty(t, metas)
++		}
++		require.NoError(t, r.Close())
++		// The next iteration compacts V4 input back into V2 output.
++		sources = []string{output}
 +	}
 +}
 ```
 
----
-
-### Incident Patch 3: `f2c3da8b` (2026-10-30)
-**Commit Message**: tsdb/encoding: reject overflowing length prefixes
-
-Signed-off-by: Julien Pivotto <[REDACTED_EMAIL]>
-Signed-off-by: Arve Knudsen <[REDACTED_EMAIL]>
-
-**File**: `tsdb/encoding/encoding.go` (modified, +1/-1)
+**File**: `tsdb/db.go` (modified, +5/-0)
 ```diff
-@@ -207,7 +207,7 @@ func (d *Decbuf) UvarintBytes() []byte {
- 	if d.E != nil {
- 		return []byte{}
- 	}
--	if len(d.B) < int(l) {
-+	if l > uint64(len(d.B)) {
- 		d.E = ErrInvalidSize
- 		return []byte{}
- 	}
-```
-
-**File**: `tsdb/encoding/encoding_test.go` (added, +28/-0)
-```diff
-@@ -0,0 +1,28 @@
-+// Copyright The Prometheus Authors
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+// http://www.apache.org/licenses/LICENSE-2.0.
+@@ -236,6 +236,9 @@ type Options struct {
+ 	// By default, DefaultPostingsDecoderFactory will be used to create raw posting decoder.
+ 	PostingsDecoderFactory PostingsDecoderFactory
+ 
++	// IndexFormatVersion selects the format written during compaction. Zero writes V2.
++	IndexFormatVersion int
 +
-+package encoding
-+
-+import (
-+	"encoding/binary"
-+	"math"
-+	"strconv"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestUvarintBytesOversizedLength(t *testing.T) {
-+	for _, length := range []uint64{2, 1 << 31, 1 << 32, 1 << 63, math.MaxUint64} {
-+		t.Run(strconv.FormatUint(length, 10), func(t *testing.T) {
-+			data := binary.AppendUvarint(nil, length)
-+			data = append(data, 0)
-+			d := Decbuf{B: data}
-+			require.NotPanics(t, func() { require.Empty(t, d.UvarintBytes()) })
-+			require.ErrorIs(t, d.Err(), ErrInvalidSize)
-+		})
-+	}
-+}
+ 	// UseUncachedIO allows bypassing the page cache when appropriate.
+ 	UseUncachedIO bool
+ 
+@@ -934,6 +937,7 @@ func Open(dir string, l *slog.Logger, r prometheus.Registerer, opts *Options, st
+ 		opts.FeatureRegistry.Set(features.TSDB, "delayed_compaction", opts.EnableDelayedCompaction)
+ 		opts.FeatureRegistry.Set(features.TSDB, "isolation", !opts.IsolationDisabled)
+ 		opts.FeatureRegistry.Set(features.TSDB, "use_uncached_io", opts.UseUncachedIO)
++		opts.FeatureRegistry.Set(features.TSDB, "index_v4", opts.IndexFormatVersion == index.FormatV4)
+ 		opts.FeatureRegistry.Enable(features.TSDB, "native_histograms")
+ 		opts.FeatureRegistry.Set(features.TSDB, "st_storage", opts.EnableSTStorage)
+ 		opts.FeatureRegistry.Enable(features.TSDB, "xor2_encoding")
+@@ -1111,6 +1115,7 @@ func open(dir string, l *slog.Logger, r prometheus.Registerer, opts *Options, rn
+ 			EnableOverlappingCompaction: opts.EnableOverlappingCompaction,
+ 			PD:                          opts.PostingsDecoderFactory,
+ 			UseUncachedIO:               opts.UseUncachedIO,
++			IndexFormatVersion:          opts.IndexFormatVersion,
+ 			BlockExcludeFilter:          opts.BlockCompactionExcludeFunc,
+ 			FloatChunkEncoding:          db.floatChunkEncoding,
+ 		})
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #20804** (2026-12-10): promql/parser: round duration literals to whole milliseconds (@roidelapluie)
+- **PR #20799** (closed): tsdb: retain WAL series records for out-of-order samples (@duricanikolic)
 - **PR #20792** (2026-12-09): Release v3.16.7 (@SuperQ)
 - **PR #20790** (2026-12-09): tsdb/index, tsdb/encoding: harden index buffer and symbol decoders against bounds errors (@aknuds1)
 - **PR #20784** (2026-12-08): release-3.17: prepare 3.17.0-rc.1 (@bwplotka)
-- **PR #20760** (2026-12-08): promtool: accept mixed TLS client credential sources (@suhasagg)
-- **PR #20758** (2026-12-08): promtool: check Alertmanager TLS client files (@suhasagg)
-- **PR #20749** (2026-12-08): ci: fix zizmor workflow path filters for synced repos (@roidelapluie)
+- **PR #20778** (2026-12-10): fix: distinguish wl.CorruptionErr from chunk.CorruptionErr more clearly (@machine424)
 
 ---
 
@@ -2229,69 +2882,41 @@ Signed-off-by: Arve Knudsen <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tsdb/encoding: reject negative offsets and overflowing values in Decbuf
+## X. distinguish wl.CorruptionErr from chunk.CorruptionErr more clearly
 
 **RULE**:
-When implementing operations in `tsdb/encoding/encoding.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tsdb/agent/db.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `24bcfb23`: tsdb/encoding: reject negative offsets and overflowing values in Decbuf. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af670ea6`: distinguish wl.CorruptionErr from chunk.CorruptionErr more clearly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tsdb/encoding/encoding.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tsdb/agent/db.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	bsLen := bs.Len()
-	// Need at least a 4-byte length prefix and a 4-byte trailing checksum.
-	if off < 0 || bsLen < 8 || off > bsLen-8 {
-	l := binary.BigEndian.Uint32(b)
-	maxLen := bsLen - off - 8
-	if uint64(l) > uint64(maxLen) {
-	b = bs.Range(off+4, off+4+int(l)+4)
-	bsLen := bs.Len()
-	if off < 0 || bsLen < binary.MaxVarintLen32 || off > bsLen-binary.MaxVarintLen32 {
-	maxLen := bsLen - off - n - 4
-	if maxLen < 0 || l > uint64(maxLen) {
-	if length < 0 || bs.Len() < length {
-func (d *Decbuf) Uvarint() int     { return int(d.Uvarint64()) }
-func (d *Decbuf) Be32int() int     { return int(d.Be32()) }
-func (d *Decbuf) Be64int64() int64 { return int64(d.Be64()) }
-
-func (d *Decbuf) Uvarint32() uint32 {
-	v := d.Uvarint64()
-	if v > math.MaxUint32 {
-		d.E = ErrInvalidSize
-		return 0
-	}
-	return uint32(v)
-}
-	if d.E != nil {
-		return
-	}
-	if l < 0 || len(d.B) < l {
+					errCh <- &wlog.WLCorruptionErr{
+					errCh <- &wlog.WLCorruptionErr{
+					errCh <- &wlog.WLCorruptionErr{
+					errCh <- &wlog.WLCorruptionErr{
+					errCh <- &wlog.WLCorruptionErr{
+		if _, ok := errors.AsType[*wlog.WLCorruptionErr](err); ok {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if bs.Len() < off+4 {
-	l := int(binary.BigEndian.Uint32(b))
-	if bs.Len() < off+4+l+4 {
-	b = bs.Range(off+4, off+4+l+4)
-	if bs.Len() < off+binary.MaxVarintLen32 {
-	if bs.Len() < off+n+int(l)+4 {
-	if bs.Len() < length {
-func (d *Decbuf) Uvarint() int      { return int(d.Uvarint64()) }
-func (d *Decbuf) Uvarint32() uint32 { return uint32(d.Uvarint64()) }
-func (d *Decbuf) Be32int() int      { return int(d.Be32()) }
-func (d *Decbuf) Be64int64() int64  { return int64(d.Be64()) }
-	if len(d.B) < l {
+					errCh <- &wlog.CorruptionErr{
+					errCh <- &wlog.CorruptionErr{
+					errCh <- &wlog.CorruptionErr{
+					errCh <- &wlog.CorruptionErr{
+					errCh <- &wlog.CorruptionErr{
+		if _, ok := errors.AsType[*wlog.CorruptionErr](err); ok {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `24bcfb23` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af670ea6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
