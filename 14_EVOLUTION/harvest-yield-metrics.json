@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T10:45:58.437Z",
-  "total_cycles_completed": 17024,
-  "total_learnings_persisted": 17024,
+  "last_updated": "2026-12-11T10:58:14.507Z",
+  "total_cycles_completed": 17025,
+  "total_learnings_persisted": 17025,
   "total_rules_promoted": 14586,
   "history": [
-    {
-      "timestamp": "2026-12-10T09:32:01.260Z",
-      "repository": "meilisearch/meilisearch",
-      "learningId": "learn-github-meilisearch-meilisearch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T09:43:36.082Z",
       "repository": "openai/whisper-large-v3",
@@ -1403,6 +1396,13 @@
       "repository": "zama-ai/tfhe-rs",
       "learningId": "learn-github-zama-ai-tfhe-rs",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T10:58:14.507Z",
+      "repository": "Qwen/Qwen-Image-2.1-Turbo",
+      "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

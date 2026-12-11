@@ -375,8 +375,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
     "sourceVersion": "hf-qwen-qwen-image-2.1-turbo",
     "license": "Open-Source",
-    "contentHash": "59c02bc99056a09dcf1c2884705db15bb38af12e1ddf6e3922d2ad2ab7152077",
-    "lastHarvestedAt": "2026-12-06T05:02:38.291Z",
+    "contentHash": "ea1fee152fef515b955deb15298c72cf98a8a99f0b38230e711d9b4879b64481",
+    "lastHarvestedAt": "2026-12-11T10:58:14.500Z",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo"
   },
   "hf-xingchen-agi-xing4.0-29b-a4b": {

@@ -18062,3 +18062,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-conwayresearch-underdog-saluki-27b-1-0` | `https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-11T10:45:46.697Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `eb7373d1` | Multi-dimensional audit evidence | 2026-12-11T10:45:57.992Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `ee931fb1` | Multi-dimensional audit evidence | 2026-12-11T10:45:58.431Z |
+| `learn-huggingface-qwen-qwen-image-2-1-turbo` | `https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-11T10:58:14.500Z |

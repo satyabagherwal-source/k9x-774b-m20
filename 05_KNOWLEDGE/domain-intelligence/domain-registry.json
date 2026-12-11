@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T10:46:05.051Z",
+  "last_updated": "2026-12-11T10:58:30.071Z",
   "total_records": 3831,
   "domains": {
     "A": {
@@ -10564,8 +10564,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c5ea4ff3ff36dd9735f62e6e83f4013cce06f526ddde2751e05f44c408e5630d",
-      "created_at": "2026-12-11T10:36:02.677Z"
+      "content_hash": "febfb6ecefd94e0f9c0c752c75d1c5ade807435f71e66c33578192d1f29aadb7",
+      "created_at": "2026-12-11T10:58:30.071Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -13222,8 +13222,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "a3f236c84f741a531663bcf0dfffd6bdebf90d01964efabfc3be21c78eaf100b",
-      "created_at": "2026-12-11T10:26:27.557Z"
+      "content_hash": "a670e5965d646f1efb16da9e74174facc10c05c5b25974fd51a6953b308dd88e",
+      "created_at": "2026-12-11T10:58:28.023Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -34988,8 +34988,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen-Image-2.1-Turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-turbo-research-knowledge-intelligence-qwen-qwen-image-2-1.md",
       "repository": "Qwen/Qwen-Image-2.1-Turbo",
-      "content_hash": "af9d49d6205e866d0d0a46e1ce65a5363c9ab044b7fd9b70c94d8bc6b835dcb8",
-      "created_at": "2026-12-02T06:35:03.907Z"
+      "content_hash": "45be29a9b22569a5dcd298e3e60bf56e90388c9748172570dc5ca0e918255734",
+      "created_at": "2026-12-11T10:58:14.928Z"
     },
     "DOM-D-8C81E436": {
       "record_id": "DOM-D-8C81E436",
@@ -35039,8 +35039,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen-image-2.1-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-turbo-learnings-research-knowledge-intelligence-hf-qwen-q.md",
       "repository": "hf-qwen-qwen-image-2.1-turbo-learnings",
-      "content_hash": "0d0c495aa16a0901d218a41b3d6356761ea764f78894c371a6fa743c0fa5079f",
-      "created_at": "2026-12-02T06:35:22.482Z"
+      "content_hash": "8061fa38a108a863098650d3988662321e65a3cb595946ed1251bb8617965073",
+      "created_at": "2026-12-11T10:58:26.604Z"
     },
     "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-learnings-core-invariant",

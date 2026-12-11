@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-6HV8",
-    "timestamp": "2026-12-09T12:38:27.572Z",
-    "repository": "karakeep-app/karakeep",
-    "learningId": "learn-github-karakeep-app-karakeep",
-    "contentHash": "bbed116b1f270bdc5c2b20d5f76cc09cbd92a2da54feb057ee18513be20a806e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-6KD9",
     "timestamp": "2026-12-09T12:38:30.813Z",
     "repository": "DNSControl/dnscontrol",
@@ -7492,6 +7477,21 @@
     "contentHash": "b27f9b098d5e011e3d69cadb3ee29ee8faaf681bf0ccf7fd04455229ab92f981",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-HBHA",
+    "timestamp": "2026-12-11T10:58:14.494Z",
+    "repository": "Qwen/Qwen-Image-2.1-Turbo",
+    "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
+    "contentHash": "ea1fee152fef515b955deb15298c72cf98a8a99f0b38230e711d9b4879b64481",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
