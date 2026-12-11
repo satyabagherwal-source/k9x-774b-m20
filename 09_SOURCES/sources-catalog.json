@@ -1105,8 +1105,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2",
     "sourceVersion": "hf-sentence-transformers-all-mpnet-base-v2",
     "license": "Open-Source",
-    "contentHash": "3a58ed8464fbafc49c15e6ddc1806e3d77101a45627a39c56cc4194a6da5ec09",
-    "lastHarvestedAt": "2026-12-05T22:54:09.066Z",
+    "contentHash": "d6c0c28beced3e763313b1aba8be0a2b27bd77ebba973393144c44865698dc38",
+    "lastHarvestedAt": "2026-12-11T03:52:51.673Z",
     "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2"
   },
   "hf-baai-bge-reranker-v2-m3": {
@@ -2223,10 +2223,10 @@
     "repository": "crate/crate",
     "platform": "github",
     "sourceUrl": "https://github.com/crate/crate",
-    "sourceVersion": "5238c289",
+    "sourceVersion": "1616bdb6",
     "license": "Apache-2.0",
-    "contentHash": "09bd5cfb561c0bb1e2b152b7cb74fa58a8d9f05674fd99150c1f6006e19a0489",
-    "lastHarvestedAt": "2026-12-09T16:44:14.115Z",
+    "contentHash": "6268722a0652db76e6905379f13bedf416d4c50f312079e2153a28a374d0cf52",
+    "lastHarvestedAt": "2026-12-11T03:53:05.832Z",
     "learningId": "learn-github-crate-crate"
   },
   "nucleoidai-nucleoid": {
@@ -2783,10 +2783,10 @@
     "repository": "cachix/devenv",
     "platform": "github",
     "sourceUrl": "https://github.com/cachix/devenv",
-    "sourceVersion": "f8f65b8f",
+    "sourceVersion": "a5351a46",
     "license": "Apache-2.0",
-    "contentHash": "d580005853e2b95d69efbb33dc15c5632e6fb596daf239188c316731e6e2d040",
-    "lastHarvestedAt": "2026-12-09T07:35:09.840Z",
+    "contentHash": "01beff3a717eae0823dece224b2d60ca7091d370419ec41e2425978695b5d7f1",
+    "lastHarvestedAt": "2026-12-11T03:52:53.818Z",
     "learningId": "learn-github-cachix-devenv"
   },
   "pubkey-rxdb": {
@@ -6663,10 +6663,10 @@
     "repository": "nginx/kubernetes-ingress",
     "platform": "github",
     "sourceUrl": "https://github.com/nginx/kubernetes-ingress",
-    "sourceVersion": "b6cb934d",
+    "sourceVersion": "5159f84a",
     "license": "Apache-2.0",
-    "contentHash": "fa34543272eafbbdc4585a756c12b9f5c20e5b9d635b852ec9010d8aaf950c6a",
-    "lastHarvestedAt": "2026-12-08T20:01:58.369Z",
+    "contentHash": "ae31705ef5d64c06d2695a285aad043a45ae0f42acf3f7d29f71a308b6317525",
+    "lastHarvestedAt": "2026-12-11T03:53:01.578Z",
     "learningId": "learn-github-nginx-kubernetes-ingress"
   },
   "milvus-io-milvus": {
@@ -8033,10 +8033,10 @@
     "repository": "github/CopilotForXcode",
     "platform": "github",
     "sourceUrl": "https://github.com/github/CopilotForXcode",
-    "sourceVersion": "776d846c",
+    "sourceVersion": "42687669",
     "license": "MIT",
-    "contentHash": "c179b2c1176dba6e999ac2cda1e6a57b7f2dae44ff50c4310881dc4ea95eca02",
-    "lastHarvestedAt": "2026-12-07T18:14:50.720Z",
+    "contentHash": "85914d0cfdcd7df1980b15485526f89ed2f76fb368a963660699120e04f045b6",
+    "lastHarvestedAt": "2026-12-11T03:52:58.499Z",
     "learningId": "learn-github-github-copilotforxcode"
   },
   "tableproapp-tablepro": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T03:39:20.131Z",
+  "last_updated": "2026-12-11T03:53:05.841Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1460,14 +1460,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
-      "content_hash": "3a58ed8464fbafc49c15e6ddc1806e3d77101a45627a39c56cc4194a6da5ec09",
-      "verified_at": "2026-12-05T22:54:09.077Z",
+      "content_hash": "d6c0c28beced3e763313b1aba8be0a2b27bd77ebba973393144c44865698dc38",
+      "verified_at": "2026-12-11T03:52:51.682Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T22:54:09.077Z"
+      "last_updated": "2026-12-11T03:52:51.682Z"
     },
     "BAAI/bge-reranker-v2-m3": {
       "repository": "BAAI/bge-reranker-v2-m3",
@@ -3471,14 +3471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crate-crate",
-      "content_hash": "09bd5cfb561c0bb1e2b152b7cb74fa58a8d9f05674fd99150c1f6006e19a0489",
-      "verified_at": "2026-12-09T16:44:14.127Z",
+      "content_hash": "6268722a0652db76e6905379f13bedf416d4c50f312079e2153a28a374d0cf52",
+      "verified_at": "2026-12-11T03:53:05.841Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T16:44:14.127Z"
+      "last_updated": "2026-12-11T03:53:05.841Z"
     },
     "NucleoidAI/Nucleoid": {
       "repository": "NucleoidAI/Nucleoid",
@@ -4311,14 +4311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cachix-devenv",
-      "content_hash": "d580005853e2b95d69efbb33dc15c5632e6fb596daf239188c316731e6e2d040",
-      "verified_at": "2026-12-09T07:35:09.849Z",
+      "content_hash": "01beff3a717eae0823dece224b2d60ca7091d370419ec41e2425978695b5d7f1",
+      "verified_at": "2026-12-11T03:52:53.827Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T07:35:09.849Z"
+      "last_updated": "2026-12-11T03:52:53.827Z"
     },
     "pubkey/rxdb": {
       "repository": "pubkey/rxdb",
@@ -10056,14 +10056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nginx-kubernetes-ingress",
-      "content_hash": "fa34543272eafbbdc4585a756c12b9f5c20e5b9d635b852ec9010d8aaf950c6a",
-      "verified_at": "2026-12-08T20:01:58.377Z",
+      "content_hash": "ae31705ef5d64c06d2695a285aad043a45ae0f42acf3f7d29f71a308b6317525",
+      "verified_at": "2026-12-11T03:53:01.587Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T20:01:58.377Z"
+      "last_updated": "2026-12-11T03:53:01.587Z"
     },
     "milvus-io/milvus": {
       "repository": "milvus-io/milvus",
@@ -12081,14 +12081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-github-copilotforxcode",
-      "content_hash": "c179b2c1176dba6e999ac2cda1e6a57b7f2dae44ff50c4310881dc4ea95eca02",
-      "verified_at": "2026-12-07T18:14:50.731Z",
+      "content_hash": "85914d0cfdcd7df1980b15485526f89ed2f76fb368a963660699120e04f045b6",
+      "verified_at": "2026-12-11T03:52:58.586Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T18:14:50.731Z"
+      "last_updated": "2026-12-11T03:52:58.586Z"
     },
     "TableProApp/TablePro": {
       "repository": "TableProApp/TablePro",

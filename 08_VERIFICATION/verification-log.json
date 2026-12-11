@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-9EJC",
-    "timestamp": "2026-12-09T04:44:49.752Z",
-    "repository": "MariaDB/server",
-    "learningId": "learn-github-mariadb-server",
-    "contentHash": "3a892490aff9327ab0aed97817475afb810c2fb505ee4884aedb0116aae332a6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-N0KM",
-    "timestamp": "2026-12-09T04:55:24.838Z",
-    "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
-    "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
-    "contentHash": "1549350d71678a238559ef4c531f07338f307a634d14c78cf591cb22d686f1a7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-NDPJ",
-    "timestamp": "2026-12-09T04:55:41.863Z",
-    "repository": "vespa-engine/vespa",
-    "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "b1337d1f7da31ba4cf3b20d4a75127fbe9b832f2e5ed80830f3dfbc3b3c8f674",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-0Y9J",
-    "timestamp": "2026-12-09T05:06:15.031Z",
-    "repository": "nex-agi/Nex-N2.6",
-    "learningId": "learn-huggingface-nex-agi-nex-n2-6",
-    "contentHash": "5eeda5ba88d49194c13446dc3a60a5f4da2ea9b23ed004f296ed518f63064fee",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-14PR",
-    "timestamp": "2026-12-09T05:06:23.391Z",
-    "repository": "kirillzyusko/react-native-keyboard-controller",
-    "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
-    "contentHash": "9397eed73759a0094b1be9a5ab1891413b7dfefa0ba7c06f53644c30393f3dc3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-H6B7",
     "timestamp": "2026-12-09T05:18:51.955Z",
     "repository": "maxwell-model/Maxwell-V1-Flash",
@@ -7492,6 +7417,81 @@
     "contentHash": "ec8787040e864d40bff1db1a8a168d8f50028310d3e55a5efc7237e4db0c3a0f",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-A9XV",
+    "timestamp": "2026-12-11T03:52:51.667Z",
+    "repository": "sentence-transformers/all-mpnet-base-v2",
+    "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
+    "contentHash": "d6c0c28beced3e763313b1aba8be0a2b27bd77ebba973393144c44865698dc38",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-ABLH",
+    "timestamp": "2026-12-11T03:52:53.813Z",
+    "repository": "cachix/devenv",
+    "learningId": "learn-github-cachix-devenv",
+    "contentHash": "01beff3a717eae0823dece224b2d60ca7091d370419ec41e2425978695b5d7f1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-AF7H",
+    "timestamp": "2026-12-11T03:52:58.493Z",
+    "repository": "github/CopilotForXcode",
+    "learningId": "learn-github-github-copilotforxcode",
+    "contentHash": "85914d0cfdcd7df1980b15485526f89ed2f76fb368a963660699120e04f045b6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-AHL0",
+    "timestamp": "2026-12-11T03:53:01.572Z",
+    "repository": "nginx/kubernetes-ingress",
+    "learningId": "learn-github-nginx-kubernetes-ingress",
+    "contentHash": "ae31705ef5d64c06d2695a285aad043a45ae0f42acf3f7d29f71a308b6317525",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-AKV7",
+    "timestamp": "2026-12-11T03:53:05.827Z",
+    "repository": "crate/crate",
+    "learningId": "learn-github-crate-crate",
+    "contentHash": "6268722a0652db76e6905379f13bedf416d4c50f312079e2153a28a374d0cf52",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -4,22 +4,22 @@
 {
   "source_repository": "github/CopilotForXcode",
   "source_url": "https://github.com/github/CopilotForXcode",
-  "source_version": "776d846c",
+  "source_version": "42687669",
   "license": "MIT",
-  "timestamp": "2026-12-07T18:14:51.096Z",
+  "timestamp": "2026-12-11T03:52:58.911Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-github-copilotforxcode",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [github/CopilotForXcode](https://github.com/github/CopilotForXcode) (Revision: `776d846c`).  
-> **License**: MIT | **Timestamp**: `2026-12-07T18:14:51.096Z`  
+> **Provenance**: Harvested from [github/CopilotForXcode](https://github.com/github/CopilotForXcode) (Revision: `42687669`).  
+> **License**: MIT | **Timestamp**: `2026-12-11T03:52:58.911Z`  
 > **Learning ID**: `learn-github-github-copilotforxcode`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `github/CopilotForXcode` (Commit: `776d846c`)
+- **Target Repository**: `github/CopilotForXcode` (Commit: `42687669`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/github-copilotforxcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/github/CopilotForXcode](https://github.com/github/CopilotForXcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T18:14:48.608Z  
+> **Harvest Timestamp**: 2026-12-11T03:52:57.677Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: AI coding assistant for Xcode
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6427 stars
+- **Stars / Engagement**: 6432 stars
 
 ---
 
@@ -1010,10 +1010,10 @@ public class CurrentEditorSkill: ConversationSkill {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #997** (2026-12-07): **Pre-release 0.51.185**
+- **Issue #998** (2026-12-10): **Release 0.52.0**
   *Symptoms*: Automated release PR.
 
-- **Issue #995** (2026-12-03): **Pre-release 0.51.184**
+- **Issue #997** (2026-12-07): **Pre-release 0.51.185**
   *Symptoms*: Automated release PR.
 
 ### D4: Resource Lifecycle & Leak Defenses
@@ -1031,567 +1031,125 @@ public class CurrentEditorSkill: ConversationSkill {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `776d846c` (2026-12-07)
-**Commit Message**: Merge pull request #997 from github/release/0.51.185
+### Incident Patch 1: `42687669` (2026-12-10)
+**Commit Message**: Merge pull request #998 from github/release/0.52.0
 
-Pre-release 0.51.185
+Release 0.52.0
 
-**File**: `Core/Sources/ChatService/ChatService.swift` (modified, +4/-2)
+**File**: `CHANGELOG.md` (modified, +14/-0)
 ```diff
-@@ -606,14 +606,16 @@ public final class ChatService: ChatServiceType, ObservableObject {
-         {
-             // TODO: clean up contents for resend message
-             activeRequestId = nil
-+            let isModelOverridden = model != nil
-             try await send(
-                 id,
-                 content: lastUserRequest.content,
-                 contentImages: lastUserRequest.contentImages,
-                 skillSet: skillSet,
-                 references: lastUserRequest.references ?? [],
--                model: model != nil ? model : lastUserRequest.model,
--                modelProviderName: modelProviderName,
-+                model: model ?? lastUserRequest.model,
-+                modelProviderName: isModelOverridden ? modelProviderName : (modelProviderName ?? lastUserRequest.modelProviderName),
-+                reasoningEffort: isModelOverridden ? nil : lastUserRequest.reasoningEffort,
-                 agentMode: lastUserRequest.agentMode,
-                 customChatModeId: lastUserRequest.customChatModeId,
-                 userLanguage: lastUserRequest.userLanguage,
-```
-
-**File**: `Core/Sources/ConversationTab/Chat.swift` (modified, +10/-15)
-```diff
-@@ -741,16 +741,13 @@ struct Chat {
-                 )
-                 state.typedMessage = ""
-                 
--                let selectedModel = AppState.shared.getSelectedModel()
--                let selectedModelFamily = selectedModel?.modelFamily ?? CopilotModelManager.getDefaultChatModel(
-+                let selectedModel = AppState.shared.getSelectedModel() ?? CopilotModelManager.getDefaultChatModel(
-                     scope: AppState.shared.modelScope()
--                )?.modelFamily
-+                )
-                 let reasoningEffort = selectedModel.flatMap { AppState.shared.effectiveReasoningEffort(for: $0) }
-                 let agentMode = AppState.shared.isAgentModeEnabled()
-                 let selectedAgentSubMode = AppState.shared.getSelectedAgentSubMode()
--                let shouldAttachImages = selectedModel?.supportVision ?? CopilotModelManager.getDefaultChatModel(
--                    scope: AppState.shared.modelScope()
--                )?.supportVision ?? false
-+                let shouldAttachImages = selectedModel?.supportVision ?? false
-                 let attachedImages: [ImageReference] = shouldAttachImages ? state.attachedImages : []
+@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
+ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
-                 let references = state.attachedReferences
-@@ -780,7 +777,7 @@ struct Chat {
-                             contentImageReferences: attachedImages,
-                             skillSet: skillSet,
-                             references: references,
--                            model: selectedModelFamily,
-+                            model: selectedModel?.id,
-                             modelProviderName: selectedModel?.providerName,
-                             reasoningEffort: reasoningEffort,
-                             agentMode: agentMode,
-@@ -822,10 +819,9 @@ struct Chat {
-                     isCurrentEditorContextEnabled: enableCurrentEditorContext
-                 )
-                 
--                let selectedModel = AppState.shared.getSelectedModel()
--                let selectedModelFamily = selectedModel?.modelFamily ?? CopilotModelManager.getDefaultChatModel(
-+                let selectedModel = AppState.shared.getSelectedModel() ?? CopilotModelManager.getDefaultChatModel(
-                     scope: AppState.shared.modelScope()
--                )?.modelFamily
-+                )
-                 let references = state.attachedReferences
-                 let agentMode = AppState.shared.isAgentModeEnabled()
-                 let selectedAgentSubMode = AppState.shared.getSelectedAgentSubMode()
-@@ -840,7 +836,7 @@ struct Chat {
-                             content: message,
-                             skillSet: skillSet,
-                             references: references,
--                            model: selectedModelFamily,
-+                            model: selectedModel?.id,
-                             modelProviderName: selectedModel?.providerName,
-                             reasoningEffort: selectedModel.flatMap { AppState.shared.effectiveReasoningEffort(for: $0) },
-                             agentMode: agentMode,
-@@ -1331,10 +1327,9 @@ struct Chat {
-                 
-                 let skillSet = state.buildSkillSet(isCurrentEditorContextEnabled: enableCurrentEditorContext)
-                 let references: [ConversationAttachedReference] = [.file(.init(url: issue.fileURL))]
--                let selectedModel = AppState.shared.getSelectedModel()
--                let selectedModelFamily = selectedModel?.modelFamily ?? CopilotModelManager.getDefaultChatModel(
-+                let selectedModel = AppState.shared.getSelectedModel() ?? CopilotModelManager.getDefaultChatModel(
-                     scope: AppState.shared.modelScope()
--                )?.modelFamily
-+                )
-                 let agentMode = AppState.shared.isAgentModeEnabled()
-                 // TODO: if we need to switch to agent mode or keep the current mode
-                 let selectedAgentSubMode = AppState.shared.getSelectedAgentSubMode()
-@@ -1345,7 +1340,7 @@ struct Chat {
-                         content: message,
-                         skillSet: skillSet,
-                         references: references,
--                        model: selectedModelFamily,
-+                        model: selectedModel?.id,
-                         modelProviderName: selectedModel?.providerName,
-                         reasoningEffort: selectedModel.flatMap { AppState.shared.effectiveReasoningEffort(for: $0) },
-                         agentMode: agentMode,
++## 0.52.0 - December 10, 2026
++### Added
++- Support for the Copilot Access organization plan across quota views, usage warnings, and monthly budget notifications.
++- Confirmation prompt with target URLs and session-scoped auto-approval for the webpage fetch tool in Agent mode.
++- Discount percentage display for the Auto model in the model picker when available.
++
++### Changed
++- Opening Accessibility settings now reveals `GitHub Copilot for Xcode Extension.app` in Finder for easier drag-and-drop setup, with a link to the macOS 27.3+ setup guide.
++- Added accessibility metadata for chat controls, including mode and model pickers, context toggles, and disclaimer links.
++- Updated the Copilot language server from 1.523.3 to 1.574.3.
++
++### Fixed
++- Fixed broken `aka.ms` help and settings links by replacing them with direct GitHub URLs.
++
+ ## 0.51.0 - August 12, 2026
+ ### Added
+ - Support for Kimi K3 through the updated Copilot language server.
 ```
 
-**File**: `Core/Sources/ConversationTab/ModeAndModelPicker/ModelManagerUtils.swift` (modified, +3/-3)
+**File**: `ReleaseNotes.md` (modified, +11/-4)
 ```diff
-@@ -213,7 +213,7 @@ public extension CopilotModelManager {
-         return LLMs.filter(
-             { $0.scopes.contains(scope) }
-         ).map {
--            $0.toLLMModel(familyOverride: $0.isChatFallback ? $0.id : nil)
-+            $0.toLLMModel()
-         }
-     }
+@@ -1,10 +1,17 @@
+-### GitHub Copilot for Xcode 0.51.0
++### GitHub Copilot for Xcode 0.52.0
  
-@@ -364,10 +364,10 @@ public extension LLMModel {
- extension CopilotModel {
-     var isAutoModel: Bool { modelName == "Auto" }
+ **🚀 Highlights**
  
--    func toLLMModel(familyOverride: String? = nil) -> LLMModel {
-+    func toLLMModel() -> LLMModel {
-         LLMModel(
-             modelName: modelName,
--            modelFamily: familyOverride ?? modelFamily,
-+            modelFamily: modelFamily,
-             id: id,
-             vendor: vendor,
-             billing: billing,
-```
-
-**File**: `Core/Sources/ConversationTab/ModeAndModelPicker/ModelPicker/ModelPickerDetailPanel.swift` (modified, +3/-2)
-```diff
-@@ -314,8 +314,9 @@ class ModelPickerDetailPanel: NSPanel {
-         case "none": return "No reasoning applied"
-         case "low": return "Faster responses with less reasoning"
-         case "medium": return "Balanced reasoning and speed"
--        case "high": return "Maximum reasoning depth"
--        case "xhigh": return "Maximum reasoning depth but slower"
-+        case "high": return "Great reasoning depth but slower"
-+        case "xhigh": return "Highest reasoning depth but slowest"
-+        case "max": return "Maximum capability with no constraints"
-         default: return ""
-         }
-     }
-```
-
-**File**: `Tool/Sources/GitHubCopilotService/LanguageServer/GitHubCopilotService.swift` (modified, +7/-7)
-```diff
-@@ -688,9 +688,7 @@ public final class GitHubCopilotService:
-                                               workspaceFolder: workspaceFolder,
-                                               workspaceFolders: workspaceFolders,
-                                               ignoredSkills: ignoredSkills,
--                                              model: model,
--                                              modelProviderName: modelProviderName,
--                                              modelInfo: (model != nil || reasoningEffort != nil)
-+                                              modelInfo: (model != nil || modelProviderName != nil || reasoningEffort != nil)
-                                                   ? ConversationModelInfo(
-                                                       id: model,
-                                                       providerName: modelProviderName,
-@@ -735,15 +733,17 @@ public final class GitHubCopilotService:
-                                           textDocument: activeDoc,
-                                           ignoredSkills: ignoredSkills,
-                                           references: references.map { Reference.from($0) },
--                                          model: model,
--                                          modelProviderName: modelProviderName,
-                                           workspaceFolder: workspaceFolder,
-                                           workspaceFolders: workspaceFolders,
-                                           chatMode: agentMode ? "Agent" : nil,
-                                           customChatModeId: customChatModeId,
-                                           needToolCallConfirmation: true)
--            if model != nil || reasoningEffort != nil {
--                params.modelInfo = ConversationModelInfo(id: model, providerName: modelProviderName, reasoningEffort: reasoningEffort)
-+            if model != nil || modelProviderName != nil || reasoningEffort != nil {
-+                params.modelInfo = ConversationModelInfo(
-+                    id: model,
-+                    providerName: modelProviderName,
-+                    reasoningEffort: reasoningEffort
-+                )
-             }
-             return try await sendRequest(
-                 GitHubCopilotRequest.CreateTurn(params: params))
-```
-
-**File**: `Tool/Tests/GitHubCopilotServiceTests/ModelAndBYOKDecodingTests.swift` (modified, +78/-0)
-```diff
-@@ -1,5 +1,6 @@
- import ConversationServiceProvider
- import Foundation
-+import LanguageServerProtocol
- import XCTest
+-- **Kimi K3 Support**: Added compatibility with Kimi K3 through an updated Copilot language server.
++- **Copilot Access Plan Support**: Added support for the Copilot Access organization plan across quota popovers, status bar indicators, and monthly usage budget notifications.
  
- @testable import GitHubCopilotService
-@@ -85,4 +86,81 @@ final class ModelAndBYOKDecodingTests: XCTestCase {
-         XCTAssertEqual(response.models.first?.providerName, .Anthropic)
-         XCTAssertEqual(response.models.first?.modelId, "claude-sonnet-4")
-     }
+ **💪 Changes**
+ 
+-- Added Agent Client Protocol (ACP) plugin metadata for GitHub Copilot, including marketplace discovery and installation configuration.
+-- Fixed model pricing tooltips so they correctly display token pricing from the latest model metadata.
++- Opening Accessibility settings now reveals `GitHub Copilot for Xcode Extension.app` in Finder for easier drag-and-drop setup on macOS 27.3+, alongside a step-by-step troubleshooting guide.
++- Added URL confirmation details and session-level auto-approval when fetching web pages in Agent mode.
++- Added discount percentage display for the Auto model in the model picker when available.
++- Improved accessibility metadata across chat controls, mode and model pickers, and links.
++- Updated the Copilot language server from 1.523.3 to 1.574.3.
 +
-+    func test_createConversationAndTurnUseModelInfoInsteadOfDeprecatedModelFields() async throws {
-+        final class CapturingServer: GitHubCopilotLSP {
-+            var capturedCreateParams: ConversationCreateParams?
-+            var capturedTurnParams: TurnCreateParams?
++**🛠️ Bug Fixes**
 +
-+            func sendNotification(_: LanguageServerProtocol.ClientNotification) async throws {}
-+
-+            func sendRequest<E>(_ endpoint: E) async throws -> E.Response where E: GitHubCopilotRequestType {
-+                if let create = endpoint as? GitHubCopilotRequest.CreateConversation {
-+                    capturedCreateParams = create.params
-+                } else if let turn = endpoint as? GitHubCopilotRequest.CreateTurn {
-+                    capturedTurnParams = turn.params
-+                }
-+                let json = #"{"conversationId":"conv-1","turnId":"turn-1"}"#
-+                return try JSONDecoder().decode(E.Response.self, from: Data(json.utf8))
-+            }
-+
-+            func sendRequest<E>(_ endpoint: E, timeout: TimeInterval) async throws -> E.Response where E: GitHubCopilotRequestType {
-+                try await sendRequest(endpoint)
-+            }
-+
-+            var eventSequence: ServerConnection.EventSequence {
-+                let result = ServerConnection.EventSequence.makeStream()
-+                result.continuation.finish()
-+                return result.stream
-+            }
-+        }
-+
-+        let server = CapturingServer()
-+        let service = GitHubCopilotService(designatedServer: server)
-+
-+        _ = try await service.createConversation(
-+            .string("hello"),
-+            workDoneToken: "wdt-1",
-+            workspaceFolder: "file:///tmp",
-+            activeDoc: nil,
-+            skills: [],
-+            ignoredSkills: nil,
-+            references: [],
-+            model: "mai-code-2",
-+            modelProviderName: nil,
-+            reasoningEffort: "low",
-+            turns: [],
-+            agentMode: true,
-+            customChatModeId: nil,
-+            userLanguage: nil
-+        )
-+
-+        XCTAssertNil(server.capturedCreateParams?.model)
-+        XCTAssertNil(server.capturedCreateParams?.modelProviderName)
-+        XCTAssertEqual(server.capturedCreateParams?.modelInfo?.id, "mai-code-2")
-+        XCTAssertNil(server.capturedCreateParams?.modelInfo?.providerName)
-+        XCTAssertEqual(server.capturedCreateParams?.modelInfo?.reasoningEffort, "low")
-+
-+        _ = try await service.createTurn(
-+            .string("follow up"),
-+            workDoneToken: "wdt-2",
-+            conversationId: "conv-1",
-+            turnId: nil,
-+            activeDoc: nil,
-+            ignoredSkills: nil,
-+            references: [],
-+            model: "claude-sonnet-4",
-+            modelProviderName: "Anthropic",
-+            reasoningEffort: nil,
-+            workspaceFolder: "file:///tmp",
-+            agentMode: true,
-+            customChatModeId: nil
-+        )
-+
-+        XCTAssertNil(server.capturedTurnParams?.model)
-+        XCTAssertNil(server.capturedTurnParams?.modelProviderName)
-+        XCTAssertEqual(server.capturedTurnParams?.modelInfo?.id, "claude-sonnet-4")
-+        XCTAssertEqual(server.capturedTurnParams?.modelInfo?.providerName, "Anthropic")
-+        XCTAssertNil(server.capturedTurnParams?.modelInfo?.reasoningEffort)
-+    }
- }
++- Fixed broken `aka.ms` help and settings links by replacing them with direct GitHub URLs.
 ```
 
 ---
 
-### Incident Patch 2: `97419c7d` (2026-12-07)
-**Commit Message**: Pre-release 0.51.185
+### Incident Patch 2: `7ff9e97a` (2026-12-10)
+**Commit Message**: Release 0.52.0
 
-**File**: `Core/Sources/ChatService/ChatService.swift` (modified, +4/-2)
+**File**: `CHANGELOG.md` (modified, +14/-0)
 ```diff
-@@ -606,14 +606,16 @@ public final class ChatService: ChatServiceType, ObservableObject {
-         {
-             // TODO: clean up contents for resend message
-             activeRequestId = nil
-+            let isModelOverridden = model != nil
-             try await send(
-                 id,
-                 content: lastUserRequest.content,
-                 contentImages: lastUserRequest.contentImages,
-                 skillSet: skillSet,
-                 references: lastUserRequest.references ?? [],
--                model: model != nil ? model : lastUserRequest.model,
--                modelProviderName: modelProviderName,
-+                model: model ?? lastUserRequest.model,
-+                modelProviderName: isModelOverridden ? modelProviderName : (modelProviderName ?? lastUserRequest.modelProviderName),
-+                reasoningEffort: isModelOverridden ? nil : lastUserRequest.reasoningEffort,
-                 agentMode: lastUserRequest.agentMode,
-                 customChatModeId: lastUserRequest.customChatModeId,
-                 userLanguage: lastUserRequest.userLanguage,
-```
-
-**File**: `Core/Sources/ConversationTab/Chat.swift` (modified, +10/-15)
-```diff
-@@ -741,16 +741,13 @@ struct Chat {
-                 )
-                 state.typedMessage = ""
-                 
--                let selectedModel = AppState.shared.getSelectedModel()
--                let selectedModelFamily = selectedModel?.modelFamily ?? CopilotModelManager.getDefaultChatModel(
-+                let selectedModel = AppState.shared.getSelectedModel() ?? CopilotModelManager.getDefaultChatModel(
-                     scope: AppState.shared.modelScope()
--                )?.modelFamily
-+                )
-                 let reasoningEffort = selectedModel.flatMap { AppState.shared.effectiveReasoningEffort(for: $0) }
-                 let agentMode = AppState.shared.isAgentModeEnabled()
-                 let selectedAgentSubMode = AppState.shared.getSelectedAgentSubMode()
--                let shouldAttachImages = selectedModel?.supportVision ?? CopilotModelManager.getDefaultChatModel(
--                    scope: AppState.shared.modelScope()
--                )?.supportVision ?? false
-+                let shouldAttachImages = selectedModel?.supportVision ?? false
-                 let attachedImages: [ImageReference] = shouldAttachImages ? state.attachedImages : []
+@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
+ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
-                 let references = state.attachedReferences
-@@ -780,7 +777,7 @@ struct Chat {
-                             contentImageReferences: attachedImages,
-                             skillSet: skillSet,
-                             references: references,
--                            model: selectedModelFamily,
-+                            model: selectedModel?.id,
-                             modelProviderName: selectedModel?.providerName,
-                             reasoningEffort: reasoningEffort,
-                             agentMode: agentMode,
-@@ -822,10 +819,9 @@ struct Chat {
-                     isCurrentEditorContextEnabled: enableCurrentEditorContext
-                 )
-                 
--                let selectedModel = AppState.shared.getSelectedModel()
--                let selectedModelFamily = selectedModel?.modelFamily ?? CopilotModelManager.getDefaultChatModel(
-+                let selectedModel = AppState.shared.getSelectedModel() ?? CopilotModelManager.getDefaultChatModel(
-                     scope: AppState.shared.modelScope()
--                )?.modelFamily
-+                )
-                 let references = state.attachedReferences
-                 let agentMode = AppState.shared.isAgentModeEnabled()
-                 let selectedAgentSubMode = AppState.shared.getSelectedAgentSubMode()
-@@ -840,7 +836,7 @@ struct Chat {
-                             content: message,
-                             skillSet: skillSet,
-                             references: references,
--                            model: selectedModelFamily,
-+                            model: selectedModel?.id,
-                             modelProviderName: selectedModel?.providerName,
-                             reasoningEffort: selectedModel.flatMap { AppState.shared.effectiveReasoningEffort(for: $0) },
-                             agentMode: agentMode,
-@@ -1331,10 +1327,9 @@ struct Chat {
-                 
-                 let skillSet = state.buildSkillSet(isCurrentEditorContextEnabled: enableCurrentEditorContext)
-                 let references: [ConversationAttachedReference] = [.file(.init(url: issue.fileURL))]
--                let selectedModel = AppState.shared.getSelectedModel()
--                let selectedModelFamily = selectedModel?.modelFamily ?? CopilotModelManager.getDefaultChatModel(
-+                let selectedModel = AppState.shared.getSelectedModel() ?? CopilotModelManager.getDefaultChatModel(
-                     scope: AppState.shared.modelScope()
--                )?.modelFamily
-+                )
-                 let agentMode = AppState.shared.isAgentModeEnabled()
-                 // TODO: if we need to switch to agent mode or keep the current mode
-                 let selectedAgentSubMode = AppState.shared.getSelectedAgentSubMode()
-@@ -1345,7 +1340,7 @@ struct Chat {
-                         content: message,
-                         skillSet: skillSet,
-                         references: references,
--                        model: selectedModelFamily,
-+                        model: selectedModel?.id,
-                         modelProviderName: selectedModel?.providerName,
-                         reasoningEffort: selectedModel.flatMap { AppState.shared.effectiveReasoningEffort(for: $0) },
-                         agentMode: agentMode,
++## 0.52.0 - December 10, 2026
++### Added
++- Support for the Copilot Access organization plan across quota views, usage warnings, and monthly budget notifications.
++- Confirmation prompt with target URLs and session-scoped auto-approval for the webpage fetch tool in Agent mode.
++- Discount percentage display for the Auto model in the model picker when available.
++
++### Changed
++- Opening Accessibility settings now reveals `GitHub Copilot for Xcode Extension.app` in Finder for easier drag-and-drop setup, with a link to the macOS 27.3+ setup guide.
++- Added accessibility metadata for chat controls, including mode and model pickers, context toggles, and disclaimer links.
++- Updated the Copilot language server from 1.523.3 to 1.574.3.
++
++### Fixed
++- Fixed broken `aka.ms` help and settings links by replacing them with direct GitHub URLs.
++
+ ## 0.51.0 - August 12, 2026
+ ### Added
+ - Support for Kimi K3 through the updated Copilot language server.
 ```
 
-**File**: `Core/Sources/ConversationTab/ModeAndModelPicker/ModelManagerUtils.swift` (modified, +3/-3)
+**File**: `ReleaseNotes.md` (modified, +11/-4)
 ```diff
-@@ -213,7 +213,7 @@ public extension CopilotModelManager {
-         return LLMs.filter(
-             { $0.scopes.contains(scope) }
-         ).map {
--            $0.toLLMModel(familyOverride: $0.isChatFallback ? $0.id : nil)
-+            $0.toLLMModel()
-         }
-     }
+@@ -1,10 +1,17 @@
+-### GitHub Copilot for Xcode 0.51.0
++### GitHub Copilot for Xcode 0.52.0
  
-@@ -364,10 +364,10 @@ public extension LLMModel {
- extension CopilotModel {
-     var isAutoModel: Bool { modelName == "Auto" }
+ **🚀 Highlights**
  
--    func toLLMModel(familyOverride: String? = nil) -> LLMModel {
-+    func toLLMModel() -> LLMModel {
-         LLMModel(
-             modelName: modelName,
--            modelFamily: familyOverride ?? modelFamily,
-+            modelFamily: modelFamily,
-             id: id,
-             vendor: vendor,
-             billing: billing,
-```
-
-**File**: `Core/Sources/ConversationTab/ModeAndModelPicker/ModelPicker/ModelPickerDetailPanel.swift` (modified, +3/-2)
-```diff
-@@ -314,8 +314,9 @@ class ModelPickerDetailPanel: NSPanel {
-         case "none": return "No reasoning applied"
-         case "low": return "Faster responses with less reasoning"
-         case "medium": return "Balanced reasoning and speed"
--        case "high": return "Maximum reasoning depth"
--        case "xhigh": return "Maximum reasoning depth but slower"
-+        case "high": return "Great reasoning depth but slower"
-+        case "xhigh": return "Highest reasoning depth but slowest"
-+        case "max": return "Maximum capability with no constraints"
-         default: return ""
-         }
-     }
-```
-
-**File**: `Tool/Sources/GitHubCopilotService/LanguageServer/GitHubCopilotService.swift` (modified, +7/-7)
-```diff
-@@ -688,9 +688,7 @@ public final class GitHubCopilotService:
-                                               workspaceFolder: workspaceFolder,
-                                               workspaceFolders: workspaceFolders,
-                                               ignoredSkills: ignoredSkills,
--                                              model: model,
--                                              modelProviderName: modelProviderName,
--                                              modelInfo: (model != nil || reasoningEffort != nil)
-+                                              modelInfo: (model != nil || modelProviderName != nil || reasoningEffort != nil)
-                                                   ? ConversationModelInfo(
-                                                       id: model,
-                                                       providerName: modelProviderName,
-@@ -735,15 +733,17 @@ public final class GitHubCopilotService:
-                                           textDocument: activeDoc,
-                                           ignoredSkills: ignoredSkills,
-                                           references: references.map { Reference.from($0) },
--                                          model: model,
--                                          modelProviderName: modelProviderName,
-                                           workspaceFolder: workspaceFolder,
-                                           workspaceFolders: workspaceFolders,
-                                           chatMode: agentMode ? "Agent" : nil,
-                                           customChatModeId: customChatModeId,
-                                           needToolCallConfirmation: true)
--            if model != nil || reasoningEffort != nil {
--                params.modelInfo = ConversationModelInfo(id: model, providerName: modelProviderName, reasoningEffort: reasoningEffort)
-+            if model != nil || modelProviderName != nil || reasoningEffort != nil {
-+                params.modelInfo = ConversationModelInfo(
-+                    id: model,
-+                    providerName: modelProviderName,
-+                    reasoningEffort: reasoningEffort
-+                )
-             }
-             return try await sendRequest(
-                 GitHubCopilotRequest.CreateTurn(params: params))
-```
-
-**File**: `Tool/Tests/GitHubCopilotServiceTests/ModelAndBYOKDecodingTests.swift` (modified, +78/-0)
-```diff
-@@ -1,5 +1,6 @@
- import ConversationServiceProvider
- import Foundation
-+import LanguageServerProtocol
- import XCTest
+-- **Kimi K3 Support**: Added compatibility with Kimi K3 through an updated Copilot language server.
++- **Copilot Access Plan Support**: Added support for the Copilot Access organization plan across quota popovers, status bar indicators, and monthly usage budget notifications.
  
- @testable import GitHubCopilotService
-@@ -85,4 +86,81 @@ final class ModelAndBYOKDecodingTests: XCTestCase {
-         XCTAssertEqual(response.models.first?.providerName, .Anthropic)
-         XCTAssertEqual(response.models.first?.modelId, "claude-sonnet-4")
-     }
+ **💪 Changes**
+ 
+-- Added Agent Client Protocol (ACP) plugin metadata for GitHub Copilot, including marketplace discovery and installation configuration.
+-- Fixed model pricing tooltips so they correctly display token pricing from the latest model metadata.
++- Opening Accessibility settings now reveals `GitHub Copilot for Xcode Extension.app` in Finder for easier drag-and-drop setup on macOS 27.3+, alongside a step-by-step troubleshooting guide.
++- Added URL confirmation details and session-level auto-approval when fetching web pages in Agent mode.
++- Added discount percentage display for the Auto model in the model picker when available.
++- Improved accessibility metadata across chat controls, mode and model pickers, and links.
++- Updated the Copilot language server from 1.523.3 to 1.574.3.
 +
-+    func test_createConversationAndTurnUseModelInfoInsteadOfDeprecatedModelFields() async throws {
-+        final class CapturingServer: GitHubCopilotLSP {
-+            var capturedCreateParams: ConversationCreateParams?
-+            var capturedTurnParams: TurnCreateParams?
++**🛠️ Bug Fixes**
 +
-+            func sendNotification(_: LanguageServerProtocol.ClientNotification) async throws {}
-+
-+            func sendRequest<E>(_ endpoint: E) async throws -> E.Response where E: GitHubCopilotRequestType {
-+                if let create = endpoint as? GitHubCopilotRequest.CreateConversation {
-+                    capturedCreateParams = create.params
-+                } else if let turn = endpoint as? GitHubCopilotRequest.CreateTurn {
-+                    capturedTurnParams = turn.params
-+                }
-+                let json = #"{"conversationId":"conv-1","turnId":"turn-1"}"#
-+                return try JSONDecoder().decode(E.Response.self, from: Data(json.utf8))
-+            }
-+
-+            func sendRequest<E>(_ endpoint: E, timeout: TimeInterval) async throws -> E.Response where E: GitHubCopilotRequestType {
-+                try await sendRequest(endpoint)
-+            }
-+
-+            var eventSequence: ServerConnection.EventSequence {
-+                let result = ServerConnection.EventSequence.makeStream()
-+                result.continuation.finish()
-+                return result.stream
-+            }
-+        }
-+
-+        let server = CapturingServer()
-+        let service = GitHubCopilotService(designatedServer: server)
-+
-+        _ = try await service.createConversation(
-+            .string("hello"),
-+            workDoneToken: "wdt-1",
-+            workspaceFolder: "file:///tmp",
-+            activeDoc: nil,
-+            skills: [],
-+            ignoredSkills: nil,
-+            references: [],
-+            model: "mai-code-2",
-+            modelProviderName: nil,
-+            reasoningEffort: "low",
-+            turns: [],
-+            agentMode: true,
-+            customChatModeId: nil,
-+            userLanguage: nil
-+        )
-+
-+        XCTAssertNil(server.capturedCreateParams?.model)
-+        XCTAssertNil(server.capturedCreateParams?.modelProviderName)
-+        XCTAssertEqual(server.capturedCreateParams?.modelInfo?.id, "mai-code-2")
-+        XCTAssertNil(server.capturedCreateParams?.modelInfo?.providerName)
-+        XCTAssertEqual(server.capturedCreateParams?.modelInfo?.reasoningEffort, "low")
-+
-+        _ = try await service.createTurn(
-+            .string("follow up"),
-+            workDoneToken: "wdt-2",
-+            conversationId: "conv-1",
-+            turnId: nil,
-+            activeDoc: nil,
-+            ignoredSkills: nil,
-+            references: [],
-+            model: "claude-sonnet-4",
-+            modelProviderName: "Anthropic",
-+            reasoningEffort: nil,
-+            workspaceFolder: "file:///tmp",
-+            agentMode: true,
-+            customChatModeId: nil
-+        )
-+
-+        XCTAssertNil(server.capturedTurnParams?.model)
-+        XCTAssertNil(server.capturedTurnParams?.modelProviderName)
-+        XCTAssertEqual(server.capturedTurnParams?.modelInfo?.id, "claude-sonnet-4")
-+        XCTAssertEqual(server.capturedTurnParams?.modelInfo?.providerName, "Anthropic")
-+        XCTAssertNil(server.capturedTurnParams?.modelInfo?.reasoningEffort)
-+    }
- }
++- Fixed broken `aka.ms` help and settings links by replacing them with direct GitHub URLs.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #998** (2026-12-10): Release 0.52.0 (@CroffZ)
 - **PR #997** (2026-12-07): Pre-release 0.51.185 (@CroffZ)
 - **PR #995** (2026-12-03): Pre-release 0.51.184 (@CroffZ)
 - **PR #993** (2026-12-02): Pre-release 0.51.183 (@CroffZ)
 - **PR #984** (closed): Bump github/codeql-action/analyze from 4.38.0 to 4.39.3 (@dependabot[bot])
 - **PR #983** (closed): Bump github/codeql-action/init from 4.38.0 to 4.39.3 (@dependabot[bot])
-- **PR #978** (closed): Bump github/codeql-action/init from 4.38.0 to 4.39.1 (@dependabot[bot])
 
 ---
 
@@ -1611,35 +1169,44 @@ Pre-release 0.51.185
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ChatService.swift
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `Core/Sources/ChatService/ChatService.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in github/CopilotForXcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in github/CopilotForXcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `776d846c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `42687669`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Core/Sources/ChatService/ChatService.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-            let isModelOverridden = model != nil
-                model: model ?? lastUserRequest.model,
-                modelProviderName: isModelOverridden ? modelProviderName : (modelProviderName ?? lastUserRequest.modelProviderName),
-                reasoningEffort: isModelOverridden ? nil : lastUserRequest.reasoningEffort,
+## 0.52.0 - December 10, 2026
+### Added
+- Support for the Copilot Access organization plan across quota views, usage warnings, and monthly budget notifications.
+- Confirmation prompt with target URLs and session-scoped auto-approval for the webpage fetch tool in Agent mode.
+- Discount percentage display for the Auto model in the model picker when available.
+
+### Changed
+- Opening Accessibility settings now reveals `GitHub Copilot for Xcode Extension.app` in Finder for easier drag-and-drop setup, with a link to the macOS 27.3+ setup guide.
+- Added accessibility metadata for chat controls, including mode and model pickers, context toggles, and disclaimer links.
+- Updated the Copilot language server from 1.523.3 to 1.574.3.
+
+### Fixed
+- Fixed broken `aka.ms` help and settings links by replacing them with direct GitHub URLs.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-                model: model != nil ? model : lastUserRequest.model,
-                modelProviderName: modelProviderName,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `776d846c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `42687669` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source**: github ([https://github.com/crate/crate](https://github.com/crate/crate))  
-> **Source Version**: `5238c289`  
+> **Source Version**: `1616bdb6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T16:44:12.238Z  
+> **Timestamp**: 2026-12-11T03:53:04.259Z  
 > **Learning ID**: `learn-github-crate-crate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate/crate](https://github.com/crate/crate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T16:44:12.232Z  
+> **Harvest Timestamp**: 2026-12-11T03:53:04.255Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -555,321 +555,103 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5238c289` (2026-12-09)
-**Commit Message**: Fix ILIKE for non-ascii chars
+### Incident Patch 1: `7b4890a8` (2026-12-09)
+**Commit Message**: Fix handling of partition column access in WHERE via _doc
 
-Previously, ILIKE worked correctly for non-ascii chars in the WHERE
-clause (LuceneQuery), but not when evaluated elsewhere, e.g. in the
-`SELECT` list. Add the missing pattern flag to fix it.
+It couldn't resolve the partitions because the partition expression
+lookup failed.
+Fixes https://github.com/crate/crate/issues/20805
 
-Fixes: #20783
-
-**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +9/-1)
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +3/-0)
 ```diff
-@@ -46,4 +46,12 @@ series.
- Fixes
- =====
+@@ -55,3 +55,6 @@ Fixes
  
--None
-+- Fixed an issue that caused :ref:`ILIKE <sql_dql_like>` to work correctly, by
-+  ignoring the case of non-ASCII letters, e.g. ``'MÜLLER' ILIKE 'müller'``, only
-+  in the ``WHERE`` clause on indexed ``TEXT`` columns, but not in the
-+  ``SELECT``, e.g.::
+   returned rows where ``name`` was ``MÜLLER``, but with ``false`` for the
+   ``ILIKE`` expression in the select list.
 +
-+      SELECT name ILIKE 'müller' FROM t WHERE name ILIKE 'müller';
-+
-+  returned rows where ``name`` was ``MÜLLER``, but with ``false`` for the
-+  ``ILIKE`` expression in the select list.
++- Fixed an issue that caused filtering on a partitioned by column as part of a
++  ``_doc[...]`` expression to result in a ``NullPointerException``.
 ```
 
-**File**: `server/src/main/java/io/crate/expression/operator/LikeOperators.java` (modified, +1/-1)
-```diff
-@@ -126,7 +126,7 @@ public Query likeQuery(String fqColumn, String pattern, Character escapeChar, bo
- 
-             @Override
-             public int patternFlags() {
--                return Pattern.DOTALL | Pattern.CASE_INSENSITIVE;
-+                return Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.DOTALL;
-             }
-         };
- 
-```
-
-**File**: `server/src/test/java/io/crate/expression/operator/LikeOperatorTest.java` (modified, +43/-0)
-```diff
-@@ -233,4 +233,47 @@ public void test_like_ilike_with_trailing_escape_char_throws_error() {
-             .isExactlyInstanceOf(IllegalArgumentException.class)
-             .hasMessage("pattern 'abc' must not end with escape character 'c'");
-     }
-+
-+    @Test
-+    public void test_like_with_non_ascii_letters() {
-+        // Literal value and pattern, normalized
-+        assertNormalize("'Müller' like 'Müller'", isLiteral(true));
-+        assertNormalize("'Москва' like 'Моск%'", isLiteral(true));
-+        assertNormalize("'Élan' like '_lan'", isLiteral(true));
-+        assertNormalize("'MÜLLER' like 'müller'", isLiteral(false));
-+        assertNormalize("'Москва' like 'москва'", isLiteral(false));
-+        assertNormalize("'MÜLLER' not like 'müller'", isLiteral(true));
-+
-+        // Literal (precompiled) pattern, evaluated per row
-+        assertEvaluate("name like 'Müller'", true, Literal.of("Müller"));
-+        assertEvaluate("name like 'müller'", false, Literal.of("MÜLLER"));
-+        assertEvaluate("name like 'МОСК%'", false, Literal.of("москва"));
-+        assertEvaluate("name like 'élan'", false, Literal.of("ÉLAN"));
-+        assertEvaluate("name not like 'müller'", true, Literal.of("MÜLLER"));
-+
-+        // Non-literal pattern
-+        assertEvaluate("name like timezone", true, Literal.of("Москва"), Literal.of("Моск_а"));
-+        assertEvaluate("name like timezone", false, Literal.of("МОСКВА"), Literal.of("москва"));
-+    }
-+
-+    @Test
-+    public void test_ilike_with_non_ascii_letters() {
-+        // Literal value and pattern, normalized
-+        assertNormalize("'MÜLLER' ilike 'müller'", isLiteral(true));
-+        assertNormalize("'Москва' ilike 'москва'", isLiteral(true));
-+        assertNormalize("'Élan' ilike 'élan'", isLiteral(true));
-+        assertNormalize("'MÜLLER' not ilike 'müller'", isLiteral(false));
-+
-+        // Literal (precompiled) pattern, evaluated per row
-+        assertEvaluate("name ilike 'müller'", true, Literal.of("MÜLLER"));
-+        assertEvaluate("name ilike 'МОСК%'", true, Literal.of("москва"));
-+        assertEvaluate("name ilike '_lan'", true, Literal.of("élan"));
-+        assertEvaluate("name ilike 'élan'", true, Literal.of("ÉLAN"));
-+        assertEvaluate("name not ilike 'müller'", false, Literal.of("MÜLLER"));
-+
-+        // Non-literal pattern
-+        assertEvaluate("name ilike timezone", true, Literal.of("MÜLLER"), Literal.of("müller"));
-+        assertEvaluate("name ilike timezone", true, Literal.of("МОСКВА"), Literal.of("москва"));
-+        assertEvaluate("name ilike timezone", false, Literal.of("MÜLLER"), Literal.of("muller"));
-+    }
- }
-```
-
-**File**: `server/src/test/java/io/crate/expression/operator/any/AnyLikeOperatorTest.java` (modified, +8/-0)
+**File**: `server/src/main/java/io/crate/metadata/PartitionReferenceResolver.java` (modified, +6/-1)
 ```diff
 @@ -27,6 +27,7 @@
+ 
+ import io.crate.expression.reference.ReferenceResolver;
+ import io.crate.expression.reference.partitioned.PartitionExpression;
++import io.crate.metadata.doc.SysColumns;
+ 
+ public class PartitionReferenceResolver implements ReferenceResolver<PartitionExpression> {
+ 
+@@ -43,7 +44,11 @@ public PartitionReferenceResolver(List<PartitionExpression> partitionExpressions
+ 
+     @Override
+     public PartitionExpression getImplementation(Reference ref) {
+-        PartitionExpression expression = expressionMap.get(ref.column());
++        ColumnIdent column = ref.column();
++        if (column.name().equals(SysColumns.Names.DOC)) {
++            column = column.shiftRight();
++        }
++        PartitionExpression expression = expressionMap.get(column);
+         assert expression != null : "granularity < PARTITION should have been resolved already";
+         return expression;
+     }
+```
+
+**File**: `server/src/test/java/io/crate/analyze/SelectStatementAnalyzerTest.java` (modified, +28/-0)
+```diff
+@@ -49,6 +49,8 @@
+ import org.joda.time.PeriodType;
  import org.junit.Test;
  
- import io.crate.expression.scalar.ScalarTestCase;
-+import io.crate.expression.symbol.Literal;
- 
- public class AnyLikeOperatorTest extends ScalarTestCase {
- 
-@@ -147,4 +148,11 @@ public void test_any_like_ilike_with_trailing_escape_character() {
-     public void test_only_rhs_arg_can_be_pattern() {
-         assertEvaluate("'a%' like any(['a__'])", false);
++import com.carrotsearch.hppc.IntIndexedContainer;
++
+ import io.crate.analyze.relations.AnalyzedRelation;
+ import io.crate.analyze.relations.DocTableRelation;
+ import io.crate.analyze.relations.TableFunctionRelation;
+@@ -61,6 +63,7 @@
+ import io.crate.exceptions.SchemaUnknownException;
+ import io.crate.exceptions.UnsupportedFeatureException;
+ import io.crate.exceptions.UnsupportedFunctionException;
++import io.crate.execution.dsl.phases.RoutedCollectPhase;
+ import io.crate.execution.engine.aggregation.impl.average.AverageAggregation;
+ import io.crate.expression.operator.EqOperator;
+ import io.crate.expression.operator.GteOperator;
+@@ -87,7 +90,9 @@
+ import io.crate.expression.symbol.Symbols;
+ import io.crate.metadata.FunctionType;
+ import io.crate.metadata.RelationName;
++import io.crate.metadata.Routing;
+ import io.crate.metadata.sys.SysNodesTableInfo;
++import io.crate.planner.node.dql.Collect;
+ import io.crate.sql.parser.ParsingException;
+ import io.crate.sql.tree.BitString;
+ import io.crate.sql.tree.ColumnPolicy;
+@@ -3254,4 +3259,27 @@ public void test_having_expression_must_have_bool_type() throws Exception {
+                 .hasMessage("Predicate must have type boolean. Got `count(*)` of type bigint");
+         }
      }
 +
 +    @Test
-+    public void test_any_ilike_with_non_ascii_letters() {
-+        assertNormalize("'MÜLLER' ilike any (['müller', 'foo'])", isLiteral(true));
-+        assertEvaluate("'Москва' ilike any (['МОСКВА'])", true);
-+        assertEvaluate("name ilike any (['élan', 'foo'])", true, Literal.of("ÉLAN"));
-+    }
- }
-```
-
-**File**: `server/src/test/java/io/crate/expression/operator/any/AnyNotLikeOperatorTest.java` (modified, +8/-0)
-```diff
-@@ -27,6 +27,7 @@
- import org.junit.Test;
- 
- import io.crate.expression.scalar.ScalarTestCase;
-+import io.crate.expression.symbol.Literal;
- 
- public class AnyNotLikeOperatorTest extends ScalarTestCase {
- 
-@@ -141,4 +142,11 @@ public void test_any_not_like_ilike_with_trailing_escape_character() {
-     public void test_only_rhs_arg_can_be_pattern() {
-         assertEvaluate("'a%' not like any(['a__'])", true);
-     }
++    public void test_can_access_partition_column_as_part_of_doc_in_where_clause() throws Exception {
++        String createTable = "create table tbl (x int, o object as (p int)) partitioned by (o['p'])";
++        try (var executor = SQLExecutor.of(clusterService)
++                .addTable(createTable, List.of("1"), List.of("2"))) {
++            Collect collect = executor.plan("select * from tbl where _doc['o']['p'] = 1");
++            RoutedCollectPhase collectPhase = (RoutedCollectPhase) collect.collectPhase();
++            Routing routing = collectPhase.routing();
++            Map<String, IntIndexedContainer> indices = routing.locations().values().iterator().next();
++            assertThat(indices).hasSize(1);
 +
-+    @Test
-+    public void test_any_not_ilike_with_non_ascii_letters() {
-+        assertNormalize("'MÜLLER' not ilike any (['müller'])", isLiteral(false));
-+        assertEvaluate("'Москва' not ilike any (['МОСКВА'])", false);
-+        assertEvaluate("name not ilike any (['élan'])", false, Literal.of("ÉLAN"));
-+    }
- }
-```
-
-**File**: `server/src/test/java/io/crate/integrationtests/LuceneQueryBuilderIntegrationTest.java` (modified, +0/-1)
-```diff
-@@ -26,7 +26,6 @@
- import static io.crate.testing.Asserts.assertThat;
- import static io.crate.testing.DataTypeTesting.randomType;
- import static io.crate.testing.TestingHelpers.printedTable;
--import static org.assertj.core.api.Assertions.assertThat;
- 
- import java.util.List;
- import java.util.function.Supplier;
-```
-
----
-
-### Incident Patch 2: `c66cd72b` (2026-12-04)
-**Commit Message**: Fix `= []` filter on object array subcolumns
-
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +3/-0)
-```diff
-@@ -46,6 +46,9 @@ series.
- Fixes
- =====
- 
-+- Fixed an issue that caused ``= []`` filter on sub-columns of object arrays to
-+  return incorrect results.
++            collect = executor.plan("select * from tbl where _doc['o']['p'] = 3");
++            collectPhase = (RoutedCollectPhase) collect.collectPhase();
++            assertThat(collectPhase.where()).isLiteral(false);
 +
- - Improved the error message returned if trying to filter on a non-boolean
-   expression.
- 
-```
-
-**File**: `server/src/main/java/io/crate/expression/operator/DistinctFrom.java` (modified, +1/-4)
-```diff
-@@ -131,12 +131,9 @@ public Query toQuery(Function function, LuceneQueryBuilder.Context context) {
-                 );
-             case ArrayType.ID -> EqOperator.termsAndGenericFilter(
-                 function,
--                storageIdentifier,
--                dataType,
-+                ref,
-                 (Collection<?>) value,
-                 context,
--                ref.hasDocValues(),
--                ref.indexType(),
-                 BooleanClause.Occur.MUST_NOT
-             );
-             default -> {
-```
-
-**File**: `server/src/main/java/io/crate/expression/operator/EqOperator.java` (modified, +12/-23)
-```diff
-@@ -134,12 +134,9 @@ public Query toQuery(Function function, Context context) {
-             );
-             case ArrayType.ID -> termsAndGenericFilter(
-                 function,
--                storageIdentifier,
--                dataType,
-+                ref,
-                 (Collection<?>) value,
--                context,
--                ref.hasDocValues(),
--                ref.indexType());
-+                context);
-             default -> fromPrimitive(dataType, storageIdentifier, value, ref.hasDocValues(), ref.indexType());
-         };
-     }
-@@ -190,20 +187,14 @@ public static Function of(Symbol first, Symbol second) {
-     }
- 
-     private static Query termsAndGenericFilter(Function function,
--                                               String column,
--                                               DataType<?> arrayType,
-+                                               Reference ref,
-                                                Collection<?> values,
--                                               Context context,
--                                               boolean hasDocValues,
--                                               IndexType indexType) {
-+                                               Context context) {
-         return termsAndGenericFilter(
-             function,
--            column,
--            arrayType,
-+            ref,
-             values,
-             context,
--            hasDocValues,
--            indexType,
-             Occur.MUST
-         );
-     }
-@@ -214,27 +205,25 @@ private static Query termsAndGenericFilter(Function function,
-      *                       whole query. This is used for cases like IS DISTINCT FROM.
-      */
-     public static Query termsAndGenericFilter(Function function,
--                                              String column,
--                                              DataType<?> arrayType,
-+                                              Reference ref,
-                                               Collection<?> values,
-                                               Context context,
--                                              boolean hasDocValues,
--                                              IndexType indexType,
-                                               Occur termQueryOccur) {
-+        String column = ref.storageIdent();
-+        DataType<?> arrayType = ref.valueType();
-         var canUseArrayLengthIndex = context.tableInfo().versionCreated().onOrAfter(Version.V_5_9_0);
-         BooleanQuery.Builder filterClauses = new BooleanQuery.Builder();
-         Query genericFunctionFilter = genericFunctionFilter(function, context);
-         if (values.isEmpty()) {
-             if (canUseArrayLengthIndex) {
-                 var arrayLengthTermQuery = ArrayIndexer.arrayLengthTermQuery(
--                    context.tableInfo().getReference(column),
-+                    ref,
-                     0,
-                     context.tableInfo()::getReference);
-                 return termQueryOccur == Occur.MUST_NOT ? Queries.not(arrayLengthTermQuery) : arrayLengthTermQuery;
-             } else {
-                 // `arrayRef = []` - termsQuery would be null
--
--                if (hasDocValues == false) {
-+                if (ref.hasDocValues() == false) {
-                     //  Cannot use NumTermsPerDocQuery if column store is disabled, for example, ARRAY(GEO_SHAPE).
-                     return genericFunctionFilter;
-                 }
-@@ -254,7 +243,7 @@ public static Query termsAndGenericFilter(Function function,
-             // wrap boolTermsFilter and genericFunction filter in an additional BooleanFilter to control the ordering of the filters
-             // termsFilter is applied first
-             // afterwards the more expensive genericFunctionFilter
--            Query termsQuery = termsQuery(column, arrayType, flattenUnique(values), hasDocValues, indexType);
-+            Query termsQuery = termsQuery(column, arrayType, flattenUnique(values), ref.hasDocValues(), ref.indexType());
-             if (termsQuery == null) {
-                 return genericFunctionFilter;
-             }
-@@ -324,7 +313,7 @@ public static Query refEqObject(Function eq,
-             Query innerQuery;
-             if (DataTypes.isArray(innerType)) {
-                 innerQuery = termsAndGenericFilter(
--                    eq, nestedStorageIdentifier, innerType, (Collection<?>) innerValue, context, childRef.hasDocValues(), childRef.indexType(), termQueryOccur);
-+                    eq, childRef, (Collection<?>) innerValue, context, termQueryOccur);
-             } else {
-                 innerQuery = fromPrimitive(innerType, nestedStorageIdentifier, innerValue, childRef.hasDocValues(), childRef.indexType());
-                 // instead of adding a MUST_NOT clause for the negation, we negate the innerQuery to also match null values
-```
-
-**File**: `server/src/test/java/io/crate/lucene/ArrayLengthQueryBuilderTest.java` (modified, +21/-0)
-```diff
-@@ -24,6 +24,8 @@
- import static org.assertj.core.api.Assertions.assertThat;
- 
- import java.util.List;
-+import java.util.Map;
-+import java.util.concurrent.atomic.AtomicLong;
- 
- import org.apache.lucene.search.Query;
- import org.assertj.core.api.Assertions;
-@@ -140,4 +142,23 @@ public void test_array_length_on_object_arrays_subcolumn() {
-         assertThat(query).isExactlyInstanceOf(GenericFunctionQuery.class);
-         assertThat(query).hasToString("(array_length(o_array[1]['xs'], 1) >= 1)");
-     }
-+
-+    @Test
-+    public void test_empty_object_array_subcolumn_equals_empty_array() throws Exception {
-+        var nextOid = new AtomicLong();
-+        QueryTester.Builder builder = new QueryTester.Builder(
-+            THREAD_POOL,
-+            clusterService,
-+            Version.CURRENT,
-+            "create table t2 (arr array(object as (x integer)))",
-+            nextOid::incrementAndGet
-+        );
-+        builder.indexValue("arr", List.of());
-+        builder.indexValue("arr", List.of(Map.of("x", 1)));
-+
-+        try (QueryTester tester = builder.build()) {
-+            assertThat(tester.toQuery("arr['x'] = []")).hasToString("_array_length_1:[0 TO 0]");
-+            assertThat(tester.runQuery("arr", "arr['x'] = []")).containsExactly(List.of());
++            collect = executor.plan("select * from tbl");
++            collectPhase = (RoutedCollectPhase) collect.collectPhase();
++            routing = collectPhase.routing();
++            indices = routing.locations().values().iterator().next();
++            assertThat(indices).hasSize(2);
 +        }
 +    }
  }
@@ -877,164 +659,309 @@ Fixes: #20783
 
 ---
 
-### Incident Patch 3: `dd0226e8` (2026-12-07)
-**Commit Message**: Fix validation for subscript expressions as target in update statements
+### Incident Patch 2: `1616bdb6` (2026-12-09)
+**Commit Message**: Fix `IS DISTINCT FROM` filters on array columns
 
-Closes https://github.com/crate/crate/issues/20773
+IS DISTINCT FROM cannot use the terms pre-filter because distinct arrays
+can share values or contain the same values in a different order.
 
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +4/-0)
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +4/-0)
 ```diff
-@@ -46,6 +46,10 @@ series.
- Fixes
- =====
+@@ -53,6 +53,10 @@ Fixes
+ - Fixed an issue that caused ``IS DISTINCT FROM`` filters on object columns to
+   miss rows if only some sub-columns are different.
  
-+- Fixed an issue that caused ``UPDATE`` statements trying to update an element
-+  of an object using another column as subscript key to raise a
-+  ``ClassCastException`` instead of a more user-friendly error.
++- Fixed an issue that caused ``IS DISTINCT FROM`` filters on arrays to miss
++  rows if the arrays had partially overlapping values or contained the same
++  values in a different order.
 +
- - Fixed an issue where using the ``_doc`` system column in the ``RETURNING``
-   clause of ``INSERT`` or ``UPDATE`` statements returned ``NULL`` instead of
-   the written row, e.g.::
+ - Fixed an issue that caused :ref:`ILIKE <sql_dql_like>` to work correctly, by
+   ignoring the case of non-ASCII letters, e.g. ``'MÜLLER' ILIKE 'müller'``, only
+   in the ``WHERE`` clause on indexed ``TEXT`` columns, but not in the
 ```
 
-**File**: `server/src/main/java/io/crate/analyze/UpdateAnalyzer.java` (modified, +8/-10)
+**File**: `server/src/main/java/io/crate/expression/operator/EqOperator.java` (modified, +6/-0)
 ```diff
-@@ -62,7 +62,6 @@
- import io.crate.sql.tree.Expression;
- import io.crate.sql.tree.Update;
- import io.crate.types.ArrayType;
--import io.crate.types.IntegerType;
- import io.crate.types.ObjectType;
+@@ -240,6 +240,12 @@ public static Query termsAndGenericFilter(Function function,
+             // There is no benefit of using array length queries for eqOperator on non-empty arrays,
+             // see https://github.com/crate/crate/pull/16479#issuecomment-2310825868
  
- /**
-@@ -195,17 +194,16 @@ private LinkedHashMap<Reference, Symbol> getAssignments(List<Assignment<Expressi
-                 Symbol baseCol = args.get(0);
-                 Symbol indexToUpdate = args.get(1);
- 
--                if (baseCol instanceof Reference targetCol) {
-+                if (baseCol instanceof Reference targetCol
-+                        && targetCol.valueType() instanceof ArrayType<?> targeArrayType) {
-                     rejectUpdatesToFieldsOfObjectArrays(tableInfo, targetCol, IS_OBJECT_ARRAY);
--                    assert targetCol.valueType() instanceof ArrayType<?> : "targetCol should be an array type.";
--                    assert indexToUpdate.valueType() instanceof IntegerType : "indexToUpdate should be an integer type.";
- 
-                     SimpleReference arrayElementRefForValueNormalization =
-                         new SimpleReference(
-                             targetCol.relation(),
-                             targetCol.column(),
-                             targetCol.granularity(),
--                            ((ArrayType<?>) targetCol.valueType()).innerType(),
-+                            targeArrayType.innerType(),
-                             targetCol.indexType(),
-                             targetCol.isNullable(),
-                             targetCol.hasDocValues(),
-@@ -227,11 +225,11 @@ private LinkedHashMap<Reference, Symbol> getAssignments(List<Assignment<Expressi
-                     rejectUpdatesToFieldsOfObjectArrays(tableInfo, targetCol, IS_OBJECT_ARRAY);
-                 }
-             }
--            throw new IllegalArgumentException(
--                String.format(
--                    Locale.ENGLISH,
--                    "cannot use expression %s as a left side of an assignment",
--                    assignment.columnName()));
-+            throw new IllegalArgumentException(String.format(
-+                Locale.ENGLISH,
-+                "Can't use `%s` as left side of an assignment. Must use column or column[integer-index]",
-+                target
-+            ));
-         }
-         for (var e : arraySetFunctionAllocator.allocate().entrySet()) {
-             if (assignmentByTargetCol.put(e.getKey(), e.getValue()) != null) {
++            // IS DISTINCT FROM cannot use the terms query as a pre-filter because distinct arrays can
++            // share values or contain the same values in a different order.
++            if (termQueryOccur == Occur.MUST_NOT) {
++                return genericFunctionFilter;
++            }
++
+             // wrap boolTermsFilter and genericFunction filter in an additional BooleanFilter to control the ordering of the filters
+             // termsFilter is applied first
+             // afterwards the more expensive genericFunctionFilter
 ```
 
-**File**: `server/src/test/java/io/crate/analyze/UpdateAnalyzerTest.java` (modified, +44/-7)
+**File**: `server/src/test/java/io/crate/expression/predicate/DistinctFromTest.java` (modified, +6/-4)
 ```diff
-@@ -34,6 +34,7 @@
- 
- import java.io.IOException;
- import java.util.HashMap;
-+import java.util.LinkedHashMap;
- import java.util.List;
- import java.util.Map;
- 
-@@ -53,7 +54,9 @@
- import io.crate.expression.operator.EqOperator;
- import io.crate.expression.operator.LtOperator;
- import io.crate.expression.predicate.NotPredicate;
-+import io.crate.expression.scalar.ArraySetFunction;
- import io.crate.expression.scalar.CurrentDateFunction;
-+import io.crate.expression.scalar.arithmetic.ArrayFunction;
- import io.crate.expression.scalar.cast.ImplicitCastFunction;
- import io.crate.expression.symbol.Assignments;
- import io.crate.expression.symbol.DynamicReference;
-@@ -618,7 +621,7 @@ public void test_update_returning_with_multiple_values_altered_in_returning_clau
-     public void test_using_array_literal_as_a_left_side_of_an_assignment() {
-         assertThatThrownBy(() -> e.analyze("UPDATE users SET [1][1] = 1"))
-             .isExactlyInstanceOf(IllegalArgumentException.class)
--            .hasMessage("cannot use expression [1][1] as a left side of an assignment");
-+            .hasMessage("Can't use `1` as left side of an assignment. Must use column or column[integer-index]");
+@@ -284,22 +284,24 @@ public void test_is_distinct_on_null_array_uses_field_exists() throws Exception
      }
  
      @Test
-@@ -641,23 +644,23 @@ public void test_update_array_of_objects_subarray_by_elements() throws IOExcepti
+-    public void test_is_distinct_on_array_uses_array_term_query() throws Exception {
++    public void test_is_distinct_on_array_uses_generic_filter() throws Exception {
+         QueryTester.Builder builder = new QueryTester.Builder(
+             THREAD_POOL,
+             clusterService,
+             Version.CURRENT,
+             "create table tbl (arr array(integer))");
+         builder.indexValue("arr", List.of());
+         builder.indexValue("arr", List.of(1, 2));
++        builder.indexValue("arr", List.of(1, 3));
++        builder.indexValue("arr", List.of(2, 1));
+         builder.indexValue("arr", null);
+         try (QueryTester tester = builder.build()) {
+-            Query query = tester.toQuery("arr IS DISTINCT FROM [1]");
++            Query query = tester.toQuery("arr IS DISTINCT FROM [1, 2]");
+             assertThat(query)
+-                .hasToString("-arr:{1} +(arr IS DISTINCT FROM [1])");
++                .hasToString("(arr IS DISTINCT FROM [1, 2])");
  
-         assertThatThrownBy(() -> e.analyze("update t set a['b'][1][1] = 10;"))
-             .isExactlyInstanceOf(IllegalArgumentException.class)
--            .hasMessage("cannot use expression \"a\"['b'][1][1] as a left side of an assignment");
-+            .hasMessage("Can't use `a[1]['b'][1]` as left side of an assignment. Must use column or column[integer-index]");
-         assertThatThrownBy(() -> e.analyze("update t set a[1][1]['b'] = 10;"))
-             .isExactlyInstanceOf(IllegalArgumentException.class)
--            .hasMessage("cannot use expression \"a\"[1][1]['b'] as a left side of an assignment");
-+            .hasMessage("Can't use `a[1]['b'][1]` as left side of an assignment. Must use column or column[integer-index]");
-         assertThatThrownBy(() -> e.analyze("update t set a[1]['b'][1] = 10;"))
-             .isExactlyInstanceOf(IllegalArgumentException.class)
--            .hasMessage("cannot use expression \"a\"[1]['b'][1] as a left side of an assignment");
-+            .hasMessage("Can't use `a[1]['b'][1]` as left side of an assignment. Must use column or column[integer-index]");
- 
-         assertThatThrownBy(() -> e.analyze("update t set a['b'][1]::array(integer)[1] = 10;"))
-             .isExactlyInstanceOf(IllegalArgumentException.class)
--            .hasMessage("cannot use expression CAST(\"a\"['b'][1] AS ARRAY(integer))[1] as a left side of an assignment");
-+            .hasMessage("Can't use `a[1]['b'][1]` as left side of an assignment. Must use column or column[integer-index]");
-         assertThatThrownBy(() -> e.analyze("update t set a[1]['b']::array(integer)[1] = 10;"))
-             .isExactlyInstanceOf(IllegalArgumentException.class)
--            .hasMessage("cannot use expression CAST(\"a\"[1]['b'] AS ARRAY(integer))[1] as a left side of an assignment");
-+            .hasMessage("Can't use `a[1]['b'][1]` as left side of an assignment. Must use column or column[integer-index]");
-         assertThatThrownBy(() -> e.analyze("update t set a[1]::object['b'][1] = 10;"))
-             .isExactlyInstanceOf(IllegalArgumentException.class)
--            .hasMessage("cannot use expression CAST(\"a\"[1] AS object)['b'][1] as a left side of an assignment");
-+            .hasMessage("Can't use `a[1]['b'][1]` as left side of an assignment. Must use column or column[integer-index]");
- 
-         assertThatThrownBy(() -> e.analyze("update t set a[1]['b'] = [10];"))
-             .isExactlyInstanceOf(IllegalArgumentException.class)
-@@ -743,4 +746,38 @@ public void test_non_deterministic_function_is_not_normalized() {
-                     ).hasDataType(DataTypes.TIMESTAMPZ)
+             assertThat(tester.runQuery("arr", "arr IS DISTINCT FROM [1, 2]")).containsExactly(
+-                List.of(), null
++                List.of(), List.of(1, 3), List.of(2, 1), null
              );
+         }
+     }
+```
+
+**File**: `server/src/test/java/io/crate/integrationtests/LuceneQueryBuilderIntegrationTest.java` (modified, +52/-0)
+```diff
+@@ -469,4 +469,56 @@ public void testAnyOnNestedArray() {
+             .as("query doesn't match")
+             .hasRowCount(0L);
      }
 +
 +    @Test
-+    public void test_subscript_update_with_invalid_target_expression() throws Exception {
-+        e.addTable("create table t (intkey integer, strkey text, o object, arr int[])");
-+        assertThatThrownBy(() -> e.analyze("update t set o[strkey] = 10"))
-+            .isExactlyInstanceOf(IllegalArgumentException.class)
-+            .hasMessage("Can't use `o[strkey]` as left side of an assignment. Must use column or column[integer-index]");
-+        assertThatThrownBy(() -> e.analyze("update t set o[intkey] = 10"))
-+            .isExactlyInstanceOf(UnsupportedFunctionException.class);
++    public void test_is_distinct_from_on_object_with_array_child() {
++        execute("create table t (id int, obj object as (a array(integer), b integer)) " +
++                "clustered into 1 shards with (number_of_replicas = 0)");
++        execute("insert into t (id, obj) values " +
++                "(1, {a=[1, 2], b=1}), " +
++                "(2, {a=[1, 3], b=1}), " +
++                "(3, {a=[2, 1], b=1}), " +
++                "(4, {a=[1, 1, 2], b=1}), " +
++                "(5, {a=[1, 2, null], b=1}), " +
++                "(6, {a=[], b=1}), " +
++                "(7, {a=null, b=1})");
++        execute("refresh table t");
 +
-+        AnalyzedUpdateStatement update = e.analyze("update t set arr[strkey] = 10");
-+        LinkedHashMap<Reference, Symbol> assignmentByTargetCol = update.assignmentByTargetCol();
-+        assertThat(assignmentByTargetCol).hasToString("{arr=array_set(arr, [strkey], [10])}");
-+        assertThat(assignmentByTargetCol.values().iterator().next()).isFunction(
-+            ArraySetFunction.NAME,
-+            x -> assertThat(x).
++        assertThat(execute("select id from t " +
++                           "where obj is distinct from {a=[1, 2], b=1} " +
++                           "order by id"))
++            .hasRows("2", "3", "4", "5", "6", "7");
++    }
++
++    @Test
++    public void test_is_distinct_from_on_object_with_multidimensional_array_child() {
++        execute("create table t (id int, obj object as (a array(array(integer)))) " +
++                "clustered into 1 shards with (number_of_replicas = 0)");
++        execute("insert into t (id, obj) values " +
++                "(1, {a=[[1], [2]]}), " +
++                "(2, {a=[[1, 2]]}), " +
++                "(3, {a=[[2], [1]]})");
++        execute("refresh table t");
++
++        assertThat(execute("select id from t " +
++                           "where obj is distinct from {a=[[1], [2]]} " +
++                           "order by id"))
++            .hasRows("2", "3");
++    }
++
++    @Test
++    public void test_is_distinct_from_on_array_of_objects() {
++        execute("create table t (id int, arr array(object as (x integer))) " +
++                "clustered into 1 shards with (number_of_replicas = 0)");
++        execute("insert into t (id, arr) values " +
++                "(1, [{x=1}]), " +
++                "(2, [{x=2}]), " +
++                "(3, [{x=1}, null])");
++        execute("refresh table t");
++
++        assertThat(execute("select id from t " +
++                           "where arr is distinct from [{x=1}] " +
++                           "order by id"))
++            .hasRows("2", "3");
++    }
+ }
+```
+
+---
+
+### Incident Patch 3: `c77ceb24` (2026-12-06)
+**Commit Message**: Fix `IS DISTINCT FROM` filters on object columns
+
+Object child inequality queries were combined with MUST, requiring every
+sub-column to be different. Combine them with SHOULD and require at least
+one match, so an object is distinct if at least one subcolumn is different.
+
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +3/-0)
+```diff
+@@ -50,6 +50,9 @@ Fixes
+   and the child was updated.
+   Note that in 6.6.0 clustering by full objects will be disallowed.
+ 
++- Fixed an issue that caused ``IS DISTINCT FROM`` filters on object columns to
++  miss rows if only some sub-columns are different.
++
+ - Fixed an issue that caused :ref:`ILIKE <sql_dql_like>` to work correctly, by
+   ignoring the case of non-ASCII letters, e.g. ``'MÜLLER' ILIKE 'müller'``, only
+   in the ``WHERE`` clause on indexed ``TEXT`` columns, but not in the
+```
+
+**File**: `server/src/main/java/io/crate/expression/operator/EqOperator.java` (modified, +46/-18)
+```diff
+@@ -308,27 +308,23 @@ public static Query refEqObject(Function eq,
+             if (context.tableInfo().partitionedBy().contains(childColumn)) {
+                 continue;
+             }
+-            var childRef = context.getRef(childColumn);
+-            var nestedStorageIdentifier = childRef != null ? childRef.storageIdent() : childColumn.fqn();
+-            Query innerQuery;
+-            if (DataTypes.isArray(innerType)) {
+-                innerQuery = termsAndGenericFilter(
+-                    eq, childRef, (Collection<?>) innerValue, context, termQueryOccur);
+-            } else {
+-                innerQuery = fromPrimitive(innerType, nestedStorageIdentifier, innerValue, childRef.hasDocValues(), childRef.indexType());
+-                // instead of adding a MUST_NOT clause for the negation, we negate the innerQuery to also match null values
+-                if (termQueryOccur == Occur.MUST_NOT) {
+-                    innerQuery = Queries.not(innerQuery);
+-                }
+-            }
+-            if (innerQuery == null) {
+-                continue;
++            boolean added = addObjectChildQuery(
++                boolBuilder,
++                eq,
++                childColumn,
++                innerType,
++                innerValue,
++                context,
++                termQueryOccur
++            );
++            if (added) {
++                preFilters++;
+             }
+-
+-            preFilters++;
+-            boolBuilder.add(innerQuery, Occur.MUST);
+         }
+         if (preFilters > 0 && preFilters == value.size() && preFilters == type.innerTypes().size()) {
++            if (termQueryOccur == Occur.MUST_NOT) {
++                boolBuilder.setMinimumNumberShouldMatch(1);
++            }
+             return boolBuilder.build();
+         } else {
+             Query genericEqFilter = genericFunctionFilter(eq, context);
+@@ -340,4 +336,36 @@ public static Query refEqObject(Function eq,
+             }
+         }
+     }
++
++    private static boolean addObjectChildQuery(BooleanQuery.Builder boolBuilder,
++                                               Function eq,
++                                               ColumnIdent childColumn,
++                                               DataType<?> childType,
++                                               Object value,
++                                               Context context,
++                                               Occur termQueryOccur) {
++        var childRef = context.getRef(childColumn);
++        var storageIdentifier = childRef != null ? childRef.storageIdent() : childColumn.fqn();
++        Query query;
++        if (DataTypes.isArray(childType)) {
++            query = termsAndGenericFilter(
++                eq,
++                childRef,
++                (Collection<?>) value,
++                context,
++                termQueryOccur
++            );
++        } else {
++            query = fromPrimitive(childType, storageIdentifier, value, childRef.hasDocValues(), childRef.indexType());
++            // instead of adding a MUST_NOT clause for the negation, we negate the query to also match null values
++            if (termQueryOccur == Occur.MUST_NOT) {
++                query = Queries.not(query);
++            }
++        }
++        if (query == null) {
++            return false;
++        }
++        boolBuilder.add(query, termQueryOccur == Occur.MUST_NOT ? Occur.SHOULD : Occur.MUST);
++        return true;
++    }
+ }
+```
+
+**File**: `server/src/test/java/io/crate/expression/predicate/DistinctFromTest.java` (modified, +24/-3)
+```diff
+@@ -210,14 +210,34 @@ public void test_is_distinct_on_object_with_known_childs() throws Exception {
+         try (QueryTester tester = builder.build()) {
+             Query query = tester.toQuery("obj IS DISTINCT FROM {a=1}");
+             assertThat(query)
+-                .hasToString("+(+*:* -obj.a:[1 TO 1])");
++                .hasToString("((+*:* -obj.a:[1 TO 1]))~1");
+ 
+             assertThat(tester.runQuery("obj", "obj IS DISTINCT FROM {a=1}")).containsExactly(
+                 Map.of(), Map.of("a", 2, "b", 2), null
+             );
+         }
+     }
+ 
++    @Test
++    public void test_is_distinct_on_object_matches_if_one_child_is_different() throws Exception {
++        QueryTester.Builder builder = new QueryTester.Builder(
++            THREAD_POOL,
++            clusterService,
++            Version.CURRENT,
++            "create table tbl (obj object as (a integer, b integer))");
++        builder.indexValue("obj", Map.of("a", 1, "b", 1));
++        builder.indexValue("obj", Map.of("a", 1, "b", 2));
++        try (QueryTester tester = builder.build()) {
++            Query query = tester.toQuery("obj IS DISTINCT FROM {a=1, b=1}");
++            assertThat(query)
++                .hasToString("((+*:* -obj.a:[1 TO 1]) (+*:* -obj.b:[1 TO 1]))~1");
++
++            assertThat(tester.runQuery("obj", "obj IS DISTINCT FROM {a=1, b=1}")).containsExactly(
++                Map.of("a", 1, "b", 2)
++            );
++        }
++    }
++
+     @Test
+     public void test_is_distinct_on_object_including_unknown_childs() throws Exception {
+         QueryTester.Builder builder = new QueryTester.Builder(
+@@ -228,14 +248,15 @@ public void test_is_distinct_on_object_including_unknown_childs() throws Excepti
+         builder.indexValue("obj", Map.of());
+         builder.indexValue("obj", Map.of("a", 1));
+         builder.indexValue("obj", Map.of("a", 2, "b", 2));
++        builder.indexValue("obj", Map.of("a", 2, "b", 3));
+         builder.indexValue("obj", null);
+         try (QueryTester tester = builder.build()) {
+             var query = tester.toQuery("obj IS DISTINCT FROM {a=2, b=2}");
+             assertThat(query)
+-                .hasToString("+(+*:* -obj.a:[2 TO 2]) #(obj IS DISTINCT FROM {\"a\"=2, \"b\"=2})");
++                .hasToString("(+*:* -obj.a:[2 TO 2]) #(obj IS DISTINCT FROM {\"a\"=2, \"b\"=2})");
+ 
+             assertThat(tester.runQuery("obj", "obj IS DISTINCT FROM {a=2, b=2}")).containsExactly(
+-                Map.of(), Map.of("a", 1), null
++                Map.of(), Map.of("a", 1), Map.of("a", 2, "b", 3), null
+             );
+         }
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20826** (2026-12-09): Fix ILIKE for non-ascii chars (@matriv)
-- **PR #20825** (2026-12-09): Reflect release 6.5.3 (@BaurzhanSakhariev)
-- **PR #20824** (2026-12-09): Bump version to 6.5.4-SNAPSHOT (@BaurzhanSakhariev)
-- **PR #20823** (2026-12-09): Release 6.5.3 (@BaurzhanSakhariev)
-- **PR #20822** (2026-12-09): Fix `= []` filter on object array subcolumns (backport #20780) (@mergify[bot])
-- **PR #20820** (2026-12-09): Account for tombstones when throttling DELETE (backport #20733) (@mergify[bot])
+- **PR #20840** (2026-12-10): Fix `IS DISTINCT FROM` filters on object columns (backport #20784) (@mergify[bot])
+- **PR #20838** (2026-12-10): Improve error message if the OpenDAL native library cannot be loaded (backport #20813) (@mergify[bot])
+- **PR #20836** (2026-12-10): Don't stop MetadataTracker on IncompatibleSchemaForRestoreException (backport #20778) (@mergify[bot])
+- **PR #20835** (2026-12-09): Reject updating children of clustered by object columns (backport #20816) (@mergify[bot])
+- **PR #20834** (2026-12-09): Fix handling of partition column access in WHERE via _doc (backport #20821) (@mergify[bot])
+- **PR #20827** (2026-12-09): Fix ILIKE for non-ascii chars (backport #20826) (@mergify[bot])
 
 ---
 
@@ -1054,13 +981,13 @@ Closes https://github.com/crate/crate/issues/20773
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ILIKE for non-ascii chars
+## X. handling of partition column access in WHERE via _doc
 
 **RULE**:
 When implementing operations in `docs/appendices/release-notes/6.5.4.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5238c289`: ILIKE for non-ascii chars. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b4890a8`: handling of partition column access in WHERE via _doc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.4.rst`.
@@ -1068,22 +995,16 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-- Fixed an issue that caused :ref:`ILIKE <sql_dql_like>` to work correctly, by
-  ignoring the case of non-ASCII letters, e.g. ``'MÜLLER' ILIKE 'müller'``, only
-  in the ``WHERE`` clause on indexed ``TEXT`` columns, but not in the
-  ``SELECT``, e.g.::
 
-      SELECT name ILIKE 'müller' FROM t WHERE name ILIKE 'müller';
-
-  returned rows where ``name`` was ``MÜLLER``, but with ``false`` for the
-  ``ILIKE`` expression in the select list.
+- Fixed an issue that caused filtering on a partitioned by column as part of a
+  ``_doc[...]`` expression to result in a ``NullPointerException``.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-None
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5238c289` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b4890a8` are properly handled with clean fallback behavior.

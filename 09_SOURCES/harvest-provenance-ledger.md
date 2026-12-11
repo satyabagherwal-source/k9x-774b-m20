@@ -17947,3 +17947,8 @@ Every entry in this ledger must capture:
 | `learn-github-siteline-swiftui-introspect` | `https://github.com/siteline/swiftui-introspect` | `44764c65` | Multi-dimensional audit evidence | 2026-12-11T03:39:12.956Z |
 | `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `18d0a785` | Multi-dimensional audit evidence | 2026-12-11T03:39:20.119Z |
 | `learn-dom-d-c553d8ba` | `project://caviraoss-longmemory` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md` | 2026-12-11T03:40:04.752Z |
+| `learn-huggingface-sentence-transformers-all-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/all-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-11T03:52:51.673Z |
+| `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `a5351a46` | Multi-dimensional audit evidence | 2026-12-11T03:52:53.818Z |
+| `learn-github-github-copilotforxcode` | `https://github.com/github/CopilotForXcode` | `42687669` | Multi-dimensional audit evidence | 2026-12-11T03:52:58.499Z |
+| `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `5159f84a` | Multi-dimensional audit evidence | 2026-12-11T03:53:01.578Z |
+| `learn-github-crate-crate` | `https://github.com/crate/crate` | `1616bdb6` | Multi-dimensional audit evidence | 2026-12-11T03:53:05.832Z |

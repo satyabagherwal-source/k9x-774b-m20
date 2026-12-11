@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T03:40:05.283Z",
+  "last_updated": "2026-12-11T03:53:13.757Z",
   "total_records": 3788,
   "domains": {
     "A": {
@@ -16241,8 +16241,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-mpnet-base-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-mpnet-base-v2-research-knowledge-intelligence-sente.md",
       "repository": "sentence-transformers/all-mpnet-base-v2",
-      "content_hash": "beeb3c606d0762ded10d43e115e86ff8ab2c9eeb04dc5bb34e46be2666dbb468",
-      "created_at": "2026-12-05T22:54:09.459Z"
+      "content_hash": "30afda410a647d3cebac19e10b0b73b67b79d797a5b79c4287cde33448e3ab57",
+      "created_at": "2026-12-11T03:52:51.991Z"
     },
     "domain_intelligence-technical-construction-intelligence-typedb-typedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-typedb-typedb-core-invariants",
@@ -16301,8 +16301,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-mpnet-base-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-mpnet-base-v2-learnings-research-knowledge-intellig.md",
       "repository": "hf-sentence-transformers-all-mpnet-base-v2-learnings",
-      "content_hash": "d3f7666e46cb8d4a692168aeafde5943f9682507179d2f3e58ec588c490aea68",
-      "created_at": "2026-12-05T22:54:31.876Z"
+      "content_hash": "8a01aa8b9842c0921999dbc484d7becd2011291083fc01ac333b7fa0d8314b23",
+      "created_at": "2026-12-11T03:53:11.864Z"
     },
     "domain_intelligence-technical-construction-intelligence-typedb-typedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-typedb-typedb-learnings-core-invariants",
@@ -20438,8 +20438,8 @@
       "title": "Architecture Intelligence: cachix/devenv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-architecture-intelligence-cachix-devenv-core-invariants.md",
       "repository": "cachix/devenv",
-      "content_hash": "57f1bb89266150f911933963887d468b3755c6ddcb1ea9fb0811c613de8a20d5",
-      "created_at": "2026-12-09T07:35:10.442Z"
+      "content_hash": "be3c231add1ae80bb67a6a95da6c1b2cbe4299aeb9adcdc8587350428590c5a0",
+      "created_at": "2026-12-11T03:52:54.421Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-core-invariants",
@@ -20456,8 +20456,8 @@
       "title": "Architecture Intelligence: cachix-devenv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-learnings-architecture-intelligence-cachix-devenv-learnings-core-i.md",
       "repository": "cachix-devenv-learnings",
-      "content_hash": "0f507f6cd7490ac1b3f105c70717d7d773bb90a4935d5d12467757e0e7e82641",
-      "created_at": "2026-12-09T07:35:27.118Z"
+      "content_hash": "a464d5527dab8a16fd6251bd22edbbe2214609d5368aede11ecec63cbc9d5eb4",
+      "created_at": "2026-12-11T03:53:10.984Z"
     },
     "DOM-D-B43360BC": {
       "record_id": "DOM-D-B43360BC",
@@ -26037,8 +26037,8 @@
       "title": "Architecture Intelligence: nginx/kubernetes-ingress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-architecture-intelligence-nginx-kubernetes-ingress-core.md",
       "repository": "nginx/kubernetes-ingress",
-      "content_hash": "7c1ca9279cd06fed77b750ccd14c8a7176a13abf3b1f2bffdd3ba7b6d744bef9",
-      "created_at": "2026-12-08T20:01:58.684Z"
+      "content_hash": "7b28e682ed791ee93564b8752dafae0e911362ac5ff991272d93f0693df94ebf",
+      "created_at": "2026-12-11T03:53:02.197Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants",
@@ -26448,8 +26448,8 @@
       "title": "Quality & Verification Intelligence: crate/crate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-crate-crate-quality-verification-intelligence-crate-crate-core-invariants.md",
       "repository": "crate/crate",
-      "content_hash": "e04229584de77e4179ebaac8d23f77e07e52cc5539f047d81e2888aee01838ca",
-      "created_at": "2026-12-09T16:44:14.928Z"
+      "content_hash": "f401ebbdf6148be8bfbe250e097d901fd0798949104e541dbf94322734dc472c",
+      "created_at": "2026-12-11T03:53:06.427Z"
     },
     "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants",
@@ -54803,8 +54803,8 @@
       "title": "Product Intelligence: github/CopilotForXcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-github-copilotforxcode-product-intelligence-github-copilotforxcode-core-invarian.md",
       "repository": "github/CopilotForXcode",
-      "content_hash": "718bb934329b88fe4a4441edc833b5df04860a4c945d8108e1e6232bcb33b1af",
-      "created_at": "2026-12-07T18:14:51.518Z"
+      "content_hash": "2af43c158cf25f3efe677df8c7581f1cfa83bf6cd2f76e1b640bb7b1b9583bd1",
+      "created_at": "2026-12-11T03:52:59.189Z"
     },
     "DOM-D-A0C79471": {
       "record_id": "DOM-D-A0C79471",
@@ -54905,8 +54905,8 @@
       "title": "Product Intelligence: github-copilotforxcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-github-copilotforxcode-learnings-product-intelligence-github-copilotforxcode-lea.md",
       "repository": "github-copilotforxcode-learnings",
-      "content_hash": "a674b0fd1a63a0ebc1ba81b664cd5b44c3255a2c0f1ca2990802e2d49ef2b324",
-      "created_at": "2026-12-07T18:14:56.821Z"
+      "content_hash": "3c2d5b903459b049eedb060f61c950396293d39ee8fb350180842db87d569ded",
+      "created_at": "2026-12-11T03:53:13.757Z"
     },
     "domain_intelligence-research-knowledge-intelligence-caveman-so-caveling-2-mini-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-caveman-so-caveling-2-mini-core-invariants",

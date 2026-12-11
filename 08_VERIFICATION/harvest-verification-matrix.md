@@ -17914,3 +17914,8 @@
 | `CYCLE-20261211-SQ7Q` | `2026-12-11T03:39:12.950Z` | `siteline/swiftui-introspect` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13384` | Yes (`935176f2...`) |
 | `CYCLE-20261211-SVQP` | `2026-12-11T03:39:20.113Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md` | Yes (`ec878704...`) |
 | `CYCLE-2026-12-11-PROJ-EVOLVE` | `2026-12-11T03:40:04.752Z` | `caviraoss-longmemory` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C553D8BA` [Domain D] | Yes (`41b8e0de...`) |
+| `CYCLE-20261211-A9XV` | `2026-12-11T03:52:51.667Z` | `sentence-transformers/all-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md` | Yes (`d6c0c28b...`) |
+| `CYCLE-20261211-ABLH` | `2026-12-11T03:52:53.813Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13385` | Yes (`01beff3a...`) |
+| `CYCLE-20261211-AF7H` | `2026-12-11T03:52:58.493Z` | `github/CopilotForXcode` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/github-copilotforxcode-learnings.md` | Yes (`85914d0c...`) |
+| `CYCLE-20261211-AHL0` | `2026-12-11T03:53:01.572Z` | `nginx/kubernetes-ingress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13386` | Yes (`ae31705e...`) |
+| `CYCLE-20261211-AKV7` | `2026-12-11T03:53:05.827Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13387` | Yes (`6268722a...`) |

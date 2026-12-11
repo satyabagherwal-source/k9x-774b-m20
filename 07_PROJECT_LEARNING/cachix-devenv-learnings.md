@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source**: github ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
-> **Source Version**: `f8f65b8f`  
+> **Source Version**: `a5351a46`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T07:35:08.333Z  
+> **Timestamp**: 2026-12-11T03:52:52.170Z  
 > **Learning ID**: `learn-github-cachix-devenv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T07:35:08.328Z  
+> **Harvest Timestamp**: 2026-12-11T03:52:52.163Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast, Declarative, Reproducible, and Composable Developer Environments using Nix
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7883 stars
+- **Stars / Engagement**: 7888 stars
 
 ---
 
@@ -1706,272 +1706,324 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6c757a7d` (2026-12-08)
-**Commit Message**: languages.haskell: strip date suffixes from GHC versions for HLS (#3421)
+### Incident Patch 1: `2f7a28cb` (2026-12-09)
+**Commit Message**: fix(gc): skip project initialization during garbage collection (#3436)
 
-GHC now publishes date-suffixed patch releases, and nixos-26.11 ships
-one (9.12.4.20261102) as its default compiler. devenv derives the
-Haskell Language Server's supportedGhcVersions by stripping dots from
-the GHC version, producing 912420261102 - a value HLS's version enum
-rejects, failing devenv evaluation with:
+Run `devenv gc` against the Nix store without project initialization. Test empty directories, existing lockfiles, and stale global GC roots.
 
-    error: each element in supportedGhcVersions must be one of [...]
-    but is: [ "912420261102" ]
-
-HLS keys its compilers on the base release version, so drop version
-components after the third: a date-suffixed patch release maps to the
-identifier its base release uses (9.12.4.20261102 -> 9124), while
-shorter versions (9.6.7 -> 967, 9.12 -> 912) are unchanged.
-
-Co-authored-by: Zev Isert <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +6/-0)
-```diff
-@@ -15,6 +15,12 @@
- 
- ### Bug Fixes
- 
-+- Fixed `languages.haskell` failing to evaluate on nixpkgs channels that
-+  ship date-suffixed GHC patch releases (nixos-26.11's `9.12.4.20261102`).
-+  The Haskell Language Server's `supportedGhcVersions` now receives the
-+  base release identifier (`9124`) instead of the dots-stripped full
-+  version (`912420261102`), which the language server's version enum
-+  rejects.
- - Fixed nested input overrides in `devenv.yaml` being silently ignored below the first level ([#3378](https://github.com/cachix/devenv/issues/3378)).
- - Fixed terminal replies arriving out of order in `devenv shell`, which could break color detection in commands such as `gh`.
- - On macOS, `devenv shell` rescans watched files after FSEvents drops notifications without restarting the event stream ([#3403](https://github.com/cachix/devenv/issues/3403)).
-```
-
-**File**: `src/modules/languages/haskell.nix` (modified, +11/-2)
-```diff
-@@ -12,8 +12,17 @@ let
-     makeWrapper ${cfg.stack.package}/bin/stack $out/bin/stack \
-       ${lib.concatMapStringsSep " \\\n      " (arg: "--add-flags \"${arg}\"") cfg.stack.args}
-   '';
--  # ghc.version with removed dots
--  ghcVersion = lib.replaceStrings [ "." ] [ "" ] cfg.package.version;
-+  # HLS keys its compilers on the base release version, but GHC now publishes
-+  # date-suffixed patch releases (9.12.4.20261102 ships in nixos-26.11).
-+  # Stripping dots alone yields "912420261102", which haskell-language-server's
-+  # supportedGhcVersions enum rejects. Drop version components after the third
-+  # so a date-suffixed patch release maps to the identifier its base release
-+  # uses (9.12.4.20261102 -> 9124); shorter versions (9.6.7 -> 967,
-+  # 9.12 -> 912) are unchanged.
-+  ghcVersion = let
-+    parts = lib.splitVersion cfg.package.version;
-+    base = lib.take (if lib.length parts > 3 then 3 else lib.length parts) parts;
-+  in lib.concatStrings base;
- in
- {
-   imports = [
-```
-
----
-
-### Incident Patch 2: `8df36949` (2026-12-08)
-**Commit Message**: fix(hook): restore terminal I/O for zsh auto-activation (#3434)
-
-Use zsh’s terminal device for the spawned devenv shell when startup hooks temporarily redirect the standard streams. Add an isolated PTY regression test for the first prompt.
-
-Fixes #3430.
+Fixes #3426.
 
 Assisted by Codex.
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -15,6 +15,7 @@
+@@ -16,6 +16,7 @@
  
  ### Bug Fixes
  
-+- Fixed zsh auto-activation opening a devenv shell with no visible output when prompt initialization redirects terminal I/O, as with Powerlevel10k instant prompt ([#3430](https://github.com/cachix/devenv/issues/3430)).
++- `devenv gc` no longer creates a project lock file or `.devenv` state directory in the current directory ([#3426](https://github.com/cachix/devenv/issues/3426)).
+ - Fixed zsh auto-activation opening a devenv shell with no visible output when prompt initialization redirects terminal I/O, as with Powerlevel10k instant prompt ([#3430](https://github.com/cachix/devenv/issues/3430)).
  - Fixed `languages.haskell` failing to evaluate on nixpkgs channels that
    ship date-suffixed GHC patch releases (nixos-26.11's `9.12.4.20261102`).
-   The Haskell Language Server's `supportedGhcVersions` now receives the
 ```
 
-**File**: `devenv/hooks/hook.posix.sh` (modified, +11/-1)
+**File**: `devenv/src/devenv/gc.rs` (modified, +45/-24)
 ```diff
-@@ -75,7 +75,13 @@ _devenv_hook_check() {
-         # Mark activated before launching so exiting the shell (or a SIGINT/
-         # failure inside it) doesn't re-launch on the next prompt redraw.
-         _DEVENV_HOOK_ACTIVATED="$PWD"
--        _DEVENV_HOOK_DIR="$project_dir" _DEVENV_CALLER=hook _DEVENV_SHELL_HINT=@DEVENV_SHELL_HINT@ devenv shell@DEVENV_SHELL_ARGS@
-+        # Prompt setup can temporarily redirect zsh's standard streams. Use
-+        # its terminal device for the child shell while that redirect is active.
-+        if [[ @DEVENV_SHELL_HINT@ == zsh && -o interactive && -c "${TTY:-}" && ( ! -t 0 || ! -t 1 ) ]]; then
-+            _devenv_hook_start_shell "$project_dir" <"$TTY" >"$TTY" 2>&1
-+        else
-+            _devenv_hook_start_shell "$project_dir"
-+        fi
-         local exit_dir_file="$project_dir/.devenv/exit-dir"
-         if [[ -f "$exit_dir_file" ]]; then
-             local target_dir
-@@ -98,3 +104,7 @@ _devenv_hook_check() {
-         _DEVENV_HOOK_UNTRUSTED="$PWD"
-     fi
- }
-+
-+_devenv_hook_start_shell() {
-+    _DEVENV_HOOK_DIR="$1" _DEVENV_CALLER=hook _DEVENV_SHELL_HINT=@DEVENV_SHELL_HINT@ devenv shell@DEVENV_SHELL_ARGS@
-+}
-```
-
-**File**: `tests/hook-zsh-startup-stdio/.test.sh` (added, +44/-0)
-```diff
-@@ -0,0 +1,44 @@
-+#!/usr/bin/env bash
-+set -euo pipefail
-+
-+export ZDOTDIR="$PWD/zdot"
-+mkdir -p "$ZDOTDIR"
-+devenv hook zsh > "$ZDOTDIR/devenv-hook.zsh"
-+
-+cat > "$ZDOTDIR/.zshrc" <<'EOF'
-+PROMPT='outer-prompt> '
-+
-+# Simulate a prompt that redirects I/O during startup and restores it in precmd.
-+exec {input_fd}<&0 {output_fd}>&1 {error_fd}>&2 </dev/null >startup.log 2>&1
-+restore_stdio() {
-+  exec 0<&$input_fd 1>&$output_fd 2>&$error_fd
-+  precmd_functions=(${precmd_functions:#restore_stdio})
-+}
-+precmd_functions=(restore_stdio)
-+
-+devenv() {
-+  case "$1" in
-+    hook-should-activate) print -r -- "$PWD" ;;
-+    shell)
-+      if [[ -t 0 && -t 1 && -t 2 ]]; then
-+        print -r -- 'devenv received terminal I/O'
-+      else
-+        print -r -- 'devenv inherited redirected I/O'
-+      fi
-+      ;;
-+  esac
-+}
-+
-+source "$ZDOTDIR/devenv-hook.zsh"
-+EOF
-+
-+# Skip system zsh startup files so completion setup on the runner cannot prompt.
-+devenv-run-tests pty startup.typescript 'env -u DEVENV_ROOT zsh -d -i' >/dev/null <<'EOF'
-+expect:outer-prompt>
-+send:exit\n
-+EOF
-+
-+if ! grep -aFq 'devenv received terminal I/O' startup.typescript; then
-+  cat startup.typescript startup.log >&2
-+  exit 1
-+fi
-```
-
-**File**: `tests/hook-zsh-startup-stdio/devenv.nix` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+{ pkgs, ... }:
-+
-+{
-+  packages = [ pkgs.zsh ];
-+}
-```
-
----
-
-### Incident Patch 3: `3dbbf333` (2026-12-07)
-**Commit Message**: test(asm): build and run a native program on each Linux platform
-
-The test built an x86_64 Linux program, so it failed on aarch64-linux.
-
-**File**: `tests/asm/.test-config.yml` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+supported_systems:
-+  - aarch64-linux
-+  - x86_64-linux
-```
-
-**File**: `tests/asm/devenv.nix` (modified, +27/-13)
-```diff
-@@ -1,19 +1,33 @@
-+{ pkgs, ... }:
-+let
-+  host = pkgs.stdenv.hostPlatform;
-+in
- {
-   languages.asm = {
-     enable = true;
--    x86_64.nasm.enable = true;
--  };
--  enterTest = ''
--    if ! command -v nasm >/dev/null; then
--      echo "ERROR: nasm not found"
--    fi
--    if ! command -v asm-lsp >/dev/null; then
--      echo "ERROR: asm-lsp not found"
--      exit 1
--    fi
-+  }
-+  // (
-+    if host.isx86_64 then
-+      { x86_64.nasm.enable = true; }
-+    else if host.isAarch64 then
-+      { arm.enable = true; }
-+    else
-+      throw "tests/asm does not support ${host.system}"
-+  );
+@@ -2,44 +2,65 @@ use std::path::{Path, PathBuf};
+ use std::sync::atomic::{AtomicU64, Ordering};
  
--    nasm -f elf64 test_hello_world.asm -o test_hello_world.o
--    ld test_hello_world.o -o test_hello_world
--    ./test_hello_world
-+  enterTest = ''
-+    ${
-+      if host.isx86_64 then
-+        ''
-+          nasm -f elf64 test_hello_world.asm -o test_hello_world.o
-+          ld test_hello_world.o -o test_hello_world
-+        ''
-+      else
-+        ''
-+          cc -nostdlib -static test_hello_world_aarch64_linux.s -o test_hello_world
-+        ''
+ use devenv_activity::{Activity, ActivityInstrument, activity};
+-use miette::Result;
++use devenv_core::store::{GcOptions, Store};
++use devenv_core::{NixSettings, StoreSettings};
++use devenv_nix_backend::CNixStore;
++use miette::{IntoDiagnostic, Result, WrapErr};
+ use tokio::fs;
+ 
+ use super::Devenv;
+ 
++/// Garbage collect devenv environments using the Nix store.
++pub async fn collect_garbage(nix_settings: &NixSettings) -> Result<(u64, u64)> {
++    let home_gc = devenv_core::paths::resolve_home()?.join("gc");
++    let store_settings = StoreSettings::default();
++    let _gc_registration = crate::backend::init_nix(nix_settings, &store_settings)?;
++    let _logger = devenv_nix_backend::logger::setup_nix_logger()
++        .wrap_err("Failed to set up activity logger")?;
++    let store = CNixStore::new(crate::backend::open_store(&store_settings)?);
++    gc_environments(&home_gc, &store).await
++}
++
+ impl Devenv {
+     /// Garbage collect devenv environments and store paths.
+     /// Returns (paths_deleted, bytes_freed).
+     pub async fn gc(&self) -> Result<(u64, u64)> {
+-        let (to_gc, _removed_symlinks) = {
+-            let activity = activity!(INFO, operation, "Scanning environment history");
+-            cleanup_symlinks(&self.devenv_home_gc, &activity)
+-                .in_activity(&activity)
+-                .await
+-        };
++        gc_environments(&self.devenv_home_gc, self.backend().store()).await
 +    }
-+    [[ "$(./test_hello_world)" == "Hello, World!" ]]
-+    asm-lsp version
-   '';
++}
+ 
+-        let stats = {
+-            let activity = activity!(INFO, operation, "Running garbage collection");
+-            self.backend().gc(to_gc).in_activity(&activity).await?
+-        };
+-        let paths_deleted = stats.paths_deleted;
+-        let bytes_freed = stats.bytes_freed;
++async fn gc_environments(home_gc: &Path, store: &dyn Store) -> Result<(u64, u64)> {
++    let to_gc = {
++        let activity = activity!(INFO, operation, "Scanning environment history");
++        cleanup_symlinks(home_gc, &activity)
++            .in_activity(&activity)
++            .await?
++    };
+ 
+-        Ok((paths_deleted, bytes_freed))
+-    }
++    let activity = activity!(INFO, operation, "Running garbage collection");
++    let stats = store
++        .collect_garbage(GcOptions {
++            paths: Some(to_gc.into_iter().map(Into::into).collect()),
++            max_freed: 0,
++        })
++        .in_activity(&activity)
++        .await?;
++    Ok((stats.paths_deleted, stats.bytes_freed))
+ }
+ 
+-async fn cleanup_symlinks(root: &Path, activity: &Activity) -> (Vec<PathBuf>, Vec<PathBuf>) {
++async fn cleanup_symlinks(root: &Path, activity: &Activity) -> Result<Vec<PathBuf>> {
+     use futures::StreamExt;
+     use tokio_stream::wrappers::ReadDirStream;
+ 
+-    if !root.exists() {
+-        fs::create_dir_all(root)
+-            .await
+-            .expect("Failed to create gc directory");
+-    }
+-
+-    let read_dir = fs::read_dir(root).await.expect("Failed to read directory");
++    let path = root.display();
++    fs::create_dir_all(root)
++        .await
++        .into_diagnostic()
++        .wrap_err_with(|| format!("Failed to create GC roots directory {path}"))?;
++    let read_dir = fs::read_dir(root)
++        .await
++        .into_diagnostic()
++        .wrap_err_with(|| format!("Failed to read GC roots directory {path}"))?;
+ 
+     let paths: Vec<_> = ReadDirStream::new(read_dir)
+         .filter_map(|e| async { e.ok() })
+@@ -96,5 +117,5 @@ async fn cleanup_symlinks(root: &Path, activity: &Activity) -> (Vec<PathBuf>, Ve
+         )),
+     );
+ 
+-    (to_gc, removed_symlinks)
++    Ok(to_gc)
  }
 ```
 
-**File**: `tests/asm/test_hello_world_aarch64_linux.s` (added, +19/-0)
+**File**: `devenv/src/devenv/mod.rs` (modified, +4/-3)
 ```diff
-@@ -0,0 +1,19 @@
-+.global _start
+@@ -5,6 +5,8 @@ mod gc;
+ mod machines;
+ mod search;
+ 
++pub use gc::collect_garbage;
 +
-+.section .rodata
-+msg:
-+	.ascii "Hello, World!\n"
-+	len = . - msg
+ use self::dotenv::{DotenvConfig, DotenvEnvironment};
+ use super::{processes, tasks, util};
+ use crate::terminal::IsForegroundTerminal as _;
+@@ -185,9 +187,8 @@ pub struct DevenvOptions {
+     /// Process whose exit revokes anonymous `as_path` files. `None` discovers
+     /// the consuming shell automatically for environment exports.
+     pub secretspec_file_owner: Option<u32>,
+-    /// Whether a `devenv.nix` project file is required. Commands that operate
+-    /// outside of a project (e.g. `gc`) set this to `false` so they can run
+-    /// from any directory.
++    /// Whether to require a `devenv.nix` file when there is no external source
++    /// or module option override.
+     pub require_project_file: bool,
+ }
+ 
+```
+
+**File**: `devenv/src/lib.rs` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ mod util;
+ 
+ pub use devenv::{
+     ClientRunMode, DIRENVRC, DIRENVRC_VERSION, Devenv, DevenvOptions, ProcessOptions,
+-    ProcessStartOutcome, SecretsNeedPrompting, SecretsPromptSource, ShellCommand,
++    ProcessStartOutcome, SecretsNeedPrompting, SecretsPromptSource, ShellCommand, collect_garbage,
+     format_shell_exports, is_ai_agent, load_cachix_secretspec, push_shell_fragment,
+ };
+ pub use devenv_tasks as tasks;
+```
+
+**File**: `devenv/src/main.rs` (modified, +34/-28)
+```diff
+@@ -451,12 +451,14 @@ fn prepare_command(mut cli: Cli, invocation: &Invocation) -> Result<PreparedComm
+         .as_deref()
+         .map(|path| devenv_core::paths::resolve_against(path, start_dir.unwrap_or(Path::new("."))));
+     let command = cli.command;
++    let is_gc = matches!(&command, Commands::Gc {});
++    let project_start_dir = start_dir.filter(|_| !is_gc);
+     let has_overrides = !cli.input_overrides.nix_module_options.is_empty();
+     let mut from_source = cli.from.clone();
+     let mut project_root = None;
+     if from_source.is_none()
+         && !has_overrides
+-        && let Some(cwd) = start_dir
++        && let Some(cwd) = project_start_dir
+     {
+         project_root = devenv_core::paths::find_project_root(cwd);
+         if let Some(root) = project_root.as_deref() {
+@@ -483,7 +485,7 @@ fn prepare_command(mut cli: Cli, invocation: &Invocation) -> Result<PreparedComm
+ 
+     let discovered_root = project_root
+         .as_deref()
+-        .or(start_dir)
++        .or(project_start_dir)
+         .filter(|r| Some(*r) != original_cwd.as_deref())
+         .map(Path::to_path_buf);
+     // When discovery moves us into a parent root, remember the directory the
+@@ -542,20 +544,24 @@ fn prepare_command(mut cli: Cli, invocation: &Invocation) -> Result<PreparedComm
+     let refresh_fetchers = matches!(&command, Commands::Update { .. });
+ 
+     let input_overrides = InputOverrides::from(cli.input_overrides);
+-    let mut project = ProjectConfig::new(".");
+-    project.input_overrides = input_overrides.override_inputs.clone();
+-    project.source = from_source.as_deref().map(|reference| {
+-        ProjectSource::from_reference(reference, &env::current_dir().unwrap_or_default())
+-    });
+-    let update = match &command {
+-        Commands::Update { name: Some(name) } => UpdatePolicy::Input(name),
+-        Commands::Update { name: None } => UpdatePolicy::All,
+-        _ => UpdatePolicy::Preserve,
++    let config = if is_gc {
++        devenv_core::Config::default()
++    } else {
++        let mut project = ProjectConfig::new(".");
++        project.input_overrides = input_overrides.override_inputs.clone();
++        project.source = from_source.as_deref().map(|reference| {
++            ProjectSource::from_reference(reference, &env::current_dir().unwrap_or_default())
++        });
++        let update = match &command {
++            Commands::Update { name: Some(name) } => UpdatePolicy::Input(name),
++            Commands::Update { name: None } => UpdatePolicy::All,
++            _ => UpdatePolicy::Preserve,
++        };
++        let resolved = resolve_project(&project, nix_options.clone(), update)?;
++        resolved.config.check_version(crate_version!())?;
++        resolved.write_lock()?;
++        resolved.config
+     };
+-    let resolved = resolve_project(&project, nix_options.clone(), update)?;
+-    resolved.config.check_version(crate_version!())?;
+-    resolved.write_lock()?;
+-    let config = resolved.config;
+ 
+     // --- Resolved settings ---
+ 
+@@ -601,8 +607,6 @@ fn prepare_command(mut cli: Cli, invocation: &Invocation) -> Result<PreparedComm
+     // --- Command execution ---
+ 
+     let is_testing = matches!(&command, Commands::Test { .. });
+-    // `gc` operates on the global devenv store and doesn't need a project.
+-    let require_project_file = !matches!(&command, Commands::Gc { .. });
+     let test_environment = TestEnvironment::for_command(&command)?;
+ 
+     // The frontend must prepare the PTY session before `Devenv` is constructed.
+@@ -651,7 +655,7 @@ fn prepare_command(mut cli: Cli, invocation: &Invocation) -> Result<PreparedComm
+         expose_secretspec_values_to_nix,
+         redact_shell_output: use_pty,
+         secretspec_file_owner,
+-        require_project_file,
++        require_project_file: true,
+     };
+ 
+     Ok(PreparedCommand {
+@@ -1105,7 +1109,7 @@ fn launch_repl_thread(devenv: devenv::Devenv) -> Result<()> {
+         .map_err(|e| miette::miette!("REPL thread panicked: {}", panic_message(e)))?
+ }
+ 
+-/// Run the backend: construct Devenv and dispatch the command.
++/// Run a command on the backend thread.
+ #[instrument(
+     name = "devenv",
+     skip_all,
+@@ -1133,6 +1137,15 @@ async fn run_backend(
+         shell_keybindings,
+     } = backend;
+ 
++    if matches!(&command, Commands::Gc {}) {
++        let (paths_deleted, bytes_freed) =
++            devenv::collect_garbage(&devenv_options.nix_settings).await?;
++        let mb_freed = bytes_freed / (1024 * 1024);
++        return Ok(CommandResult::Print(format!(
++            "Done. Deleted {paths_deleted} store paths, freed {mb_freed} MB.\n"
++        )));
++    }
 +
-+.text
+     let devenv = Devenv::new(devenv_options, shutdown.clone()).await?;
+ 
+     // Commands that evaluate the environment need the ports already assigned
+@@ -1421,19 +1434,12 @@ async fn dispatch_command(
+             let output = devenv.search(&name).await?;
+             Ok(CommandResult::Print(output))
+         }
+-        Commands::Gc {} => {
+-            let (paths_deleted,
+```
+
+**File**: `tests/cli/.test.sh` (modified, +25/-0)
+```diff
+@@ -212,6 +212,31 @@ rm -rf test-from-only
+ step "-O packages:pkgs appends ad-hoc packages"
+ devenv -O packages:pkgs "hello" shell -- hello | matches "Hello, world"
+ 
++step "gc leaves the current directory and project lock untouched"
++(
++  gc_dir=$(mktemp -d)
++  trap 'rm -rf "$gc_dir"' EXIT
++  export DEVENV_HOME="$gc_dir/devenv-home"
++  # Nix rejects symlinked store parents, including /tmp on macOS.
++  gc_store_root="$(cd "$gc_dir" && pwd -P)/store"
++  gc_args=(--nix-option store "local?root=$gc_store_root" gc)
 +
-+_start:
-+	mov x0, #1      // stdout
-+	ldr x1, =msg    // message pointer
-+	mov x2, #len    // message length
-+	mov x8, #64     // sys_write
-+	svc #0
++  mkdir -p "$gc_dir/empty" "$gc_dir/project" "$DEVENV_HOME/gc"
++  ln -s "$gc_dir/missing" "$DEVENV_HOME/gc/stale"
++  cd "$gc_dir/empty"
++  devenv "${gc_args[@]}"
++  [[ -z "$(ls -A)" ]] || fail "gc wrote files in an empty directory"
++  [[ ! -L "$DEVENV_HOME/gc/stale" ]] || fail "gc left a stale global root"
 +
-+	mov x0, #0      // exit code 0
-+	mov x8, #93     // sys_exit
-+	svc #0
++  cd "$gc_dir/project"
++  printf '{}\n' > devenv.nix
++  printf '{"nodes":{"root":{}},"root":"root","version":7}\n' > "$gc_dir/expected.lock"
++  cp "$gc_dir/expected.lock" devenv.lock
++  devenv "${gc_args[@]}"
++  cmp -s devenv.lock "$gc_dir/expected.lock" || fail "gc changed the project lock"
++  [[ ! -e .devenv ]] || fail "gc created a project state directory"
++)
++
+ # Containers are Linux-only.
+ if [[ "$(uname)" == "Linux" ]]; then
+   step "container build fails without required inputs, then succeeds"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3443** (2026-12-10): Show the Discord member count in the docs navbar (@domenkozar)
+- **PR #3438** (2026-12-10): deps: bump SecretSpec to 0.22.0 (@domenkozar)
+- **PR #3437** (2026-12-09): docs(intellij): link the Python venv using `files` (@itsabdelrahman)
+- **PR #3436** (2026-12-09): fix(gc): skip project initialization during garbage collection (@domenkozar)
 - **PR #3435** (2026-12-08): Upgrade walkdir to 3 (@domenkozar)
 - **PR #3434** (2026-12-08): fix(hook): restore terminal I/O for zsh auto-activation (@domenkozar)
-- **PR #3433** (2026-12-08): docs: register six missing language pages (@domenkozar)
-- **PR #3432** (2026-12-08): docs: explain SecretSpec selection with devenv profiles (@domenkozar)
-- **PR #3428** (2026-12-07): chore(deps): bump cachix/cachix-action from 17 to 18 (@dependabot[bot])
-- **PR #3427** (closed): fix(gc): keep project files untouched during garbage collection (@NginxL)
 
 ---
 
@@ -1991,13 +2043,13 @@ The test built an x86_64 Linux program, so it failed on aarch64-linux.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. languages.haskell: strip date suffixes from GHC versions for HLS
+## X. gc): skip project initialization during garbage collection
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6c757a7d`: languages.haskell: strip date suffixes from GHC versions for HLS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2f7a28cb`: gc): skip project initialization during garbage collection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2005,12 +2057,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Fixed `languages.haskell` failing to evaluate on nixpkgs channels that
-  ship date-suffixed GHC patch releases (nixos-26.11's `9.12.4.20261102`).
-  The Haskell Language Server's `supportedGhcVersions` now receives the
-  base release identifier (`9124`) instead of the dots-stripped full
-  version (`912420261102`), which the language server's version enum
-  rejects.
+- `devenv gc` no longer creates a project lock file or `.devenv` state directory in the current directory ([#3426](https://github.com/cachix/devenv/issues/3426)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2020,4 +2067,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6c757a7d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2f7a28cb` are properly handled with clean fallback behavior.

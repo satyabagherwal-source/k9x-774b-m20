@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T03:39:25.315Z",
+  "updated_at": "2026-12-11T03:53:10.221Z",
   "stats": {
-    "total_discovered": 16842,
-    "approved_pending_harvest": 16004,
+    "total_discovered": 16843,
+    "approved_pending_harvest": 16005,
     "harvested_count": 0,
     "rejected_count": 838,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15973,
+      "COMMUNITY_AND_EXPERT": 15974,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 212,
       "ENGINEERING_BLOGS": 8,
@@ -364688,6 +364688,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/siteline-swiftui-introspect-learnings.md",
         "fileName": "siteline-swiftui-introspect-learnings.md"
+      }
+    },
+    "SRC-FEE6773F072D": {
+      "id": "SRC-FEE6773F072D",
+      "url": "https://github.com/cachix/devenv/issues/3426",
+      "title": "https://github.com/cachix/devenv/issues/3426",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T03:53:10.221Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
       }
     }
   }

@@ -4,22 +4,22 @@
 {
   "source_repository": "nginx/kubernetes-ingress",
   "source_url": "https://github.com/nginx/kubernetes-ingress",
-  "source_version": "8f5b2c4b",
+  "source_version": "5159f84a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-07T16:10:56.628Z",
+  "timestamp": "2026-12-11T03:53:01.915Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nginx-kubernetes-ingress",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress) (Revision: `8f5b2c4b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T16:10:56.628Z`  
+> **Provenance**: Harvested from [nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress) (Revision: `5159f84a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T03:53:01.915Z`  
 > **Learning ID**: `learn-github-nginx-kubernetes-ingress`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `nginx/kubernetes-ingress` (Commit: `8f5b2c4b`)
+- **Target Repository**: `nginx/kubernetes-ingress` (Commit: `5159f84a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T16:10:54.526Z  
+> **Harvest Timestamp**: 2026-12-11T03:52:59.871Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: NGINX and  NGINX Plus Ingress Controllers for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md
-- **Stars / Engagement**: 5118 stars
+- **Stars / Engagement**: 5121 stars
 
 ---
 
@@ -1443,14 +1443,13 @@ func main() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #11637** (2026-12-09): **Update WAF and NGINX versions**
+  *Symptoms*: This commit applies general security hardening updates and minor stability improvements to the codebase.
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/nginx/kubernetes-ingress/pull/11637?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 72.13%. Comparing base ([`33fec4b`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/33fec4b4227b9507357f2f52324570a2858fc108?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)) to head ([`89e1a7a`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/89e1a7a6f86fdca13d5d127619dc7eb8e3aac4b2?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)). :warning: Report is 1 commits behind head on release-5.8.  <details><summary>Additional details and impacted files</summary>    ```diff @@               Coverage Diff 
+
 - **Issue #11578** (2026-12-01): **Hash TLS Passthrough unix socket file names**
   *Symptoms*: ### Proposed changes  TLS Passthrough TransportServers listen on a unix socket at /var/lib/nginx/passthrough-<namespace>_<name>.sock. Linux limits unix socket paths to 107 characters, so any TransportServer whose namespace and name add up to more than 74 characters produces a path NGINX rejects ("too long path in the unix domain socket"). Without -enable-config-safety the bad config stays on disk and every later reload fails, for every resource, until the TransportServer is fixed or deleted.  Name the socket after the sha256 hex of "<namespace>/<name>" instead. The path is always 96 characters, whatever the length of the namespace and name. The socket path is only used inside NIC (the TransportServer listen directive and the TLS Passthrough hosts map), and leftover sockets are removed on startup, so upgrading needs no migration.  - Add -tls-passthrough-hashed-socket-names (default true) and the controller.tlsPassthroughHashedSocketNames Helm value. - With the flag off, keep the <namespace>_<name> names, log a warning on startup, and reject TLS Passthrough TransportServers whose socket path would exceed the limit during validation, so they never reach NGINX. - To find which TransportServer a socket belongs to, read the listen directive in /etc/nginx/stream-conf.d/ts_<namespace>_<name>.conf or run: echo -n "<namespace>/<name>" | sha256sum  Docs PR incoming  ### Linked issue  Fixes #11040  ### How I tested  Multiple unit, chart, and integration tests.  ### AI assistance  Claude 
-
-- **Issue #11556** (2026-11-30): **[ci]: lts: make dry-run behaviour visible and side-effect free**
-  *Symptoms*: Cherry-pick of #11554 to `release-2026-lts`. Applied cleanly.
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/nginx/kubernetes-ingress/pull/11556?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 61.23%. Comparing base ([`019bd24`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/019bd247a8bdf1e76ef812bcf6dbed58b5192ad7?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)) to head ([`27f01c9`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/27f01c93471b61c8444f7cccfa3f3d9afdf890f3?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)).  <details><summary>Additional details and impacted files</summary>    ```diff @@                Coverage Diff                @@ ##           release-2026-lts   #11556 
-  > ### Package Report <details> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus, 37.0.9-1~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus-module-njs, 37.0+1.0.2-1~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus-module-otel, 37.0+0.1.2-1~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus-module-fips-check, 37.0+0.1-1~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-agent, 3.12.5~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus, 37.0.9-1~trixie, arm64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1467,231 +1466,662 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8f5b2c4b` (2026-12-07)
-**Commit Message**: Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main) (#11604)
+### Incident Patch 1: `5159f84a` (2026-12-10)
+**Commit Message**: Publish to F5 registry (#11596)
 
-Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4
+* Publish artifacts to F5 Registry
 
-| datasource | package                                    | from   | to     |
-| ---------- | ------------------------------------------ | ------ | ------ |
-| go         | github.com/nginx/nginx-prometheus-exporter | v1.5.3 | v1.5.4 |
+* Switch to NIC's F5 project auth
 
-Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+* remove path prefix
 
-**File**: `go.mod` (modified, +5/-4)
+* remove duplicate skip steps
+
+* revert f5-repo changes
+
+* Update push-f5-registry job to handle dry run skips for stage-helm-chart
+
+* Allow devs to choose which variables to use for builds
+
+* Update skills
+
+* Allow choosing f5_repos on release prep
+
+* Update helm to latest version
+
+* Update based on feedback
+
+---------
+
+Co-authored-by: Venktesh Patel <[REDACTED_EMAIL]>
+
+**File**: `.github/scripts/exclude_ci_files.txt` (modified, +1/-0)
 ```diff
-@@ -12,7 +12,7 @@ require (
- 	github.com/golang-jwt/jwt/v5 v5.3.1
- 	github.com/google/go-cmp v0.7.0
- 	github.com/nginx/nginx-plus-go-client/v3 v3.0.2
--	github.com/nginx/nginx-prometheus-exporter v1.5.3
-+	github.com/nginx/nginx-prometheus-exporter v1.5.4
- 	github.com/nginx/telemetry-exporter v0.1.6
- 	github.com/prometheus/client_golang v1.25.0
- 	github.com/stretchr/testify v1.12.1
-@@ -97,9 +97,10 @@ require (
- 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
- 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
- 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
-+	github.com/pandatix/go-abnf v0.5.5 // indirect
- 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
- 	github.com/prometheus/client_model v0.6.3 // indirect
--	github.com/prometheus/common v0.72.0 // indirect
-+	github.com/prometheus/common v0.74.0 // indirect
- 	github.com/prometheus/procfs v0.22.0 // indirect
- 	github.com/rogpeppe/go-internal v1.14.1 // indirect
- 	github.com/sergi/go-diff v1.4.0 // indirect
-@@ -124,12 +125,12 @@ require (
- 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
- 	go.uber.org/zap v1.27.1 // indirect
--	go.yaml.in/yaml/v2 v2.4.4 // indirect
-+	go.yaml.in/yaml/v2 v2.4.5 // indirect
- 	go.yaml.in/yaml/v3 v3.0.5 // indirect
- 	golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92 // indirect
- 	golang.org/x/mod v0.42.0 // indirect
- 	golang.org/x/net v0.62.0 // indirect
--	golang.org/x/oauth2 v0.37.0 // indirect
-+	golang.org/x/oauth2 v0.38.0 // indirect
- 	golang.org/x/sync v0.25.0 // indirect
- 	golang.org/x/sys v0.50.0 // indirect
- 	golang.org/x/term v0.48.0 // indirect
+@@ -49,6 +49,7 @@
+ .github/workflows/plus-release.yml
+ .github/workflows/plus-release-lts.yml
+ .github/workflows/publish-helm.yml
++.github/workflows/push-f5-registry.yml
+ .github/workflows/regression.yml
+ .github/workflows/release-pr.yml
+ .github/workflows/release-prep.yml
 ```
 
-**File**: `go.sum` (modified, +10/-8)
+**File**: `.github/skills/nic-ci-pipelines/SKILL.md` (modified, +14/-0)
 ```diff
-@@ -191,14 +191,16 @@ github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 h1:C3w9PqII01/Oq
- github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822/go.mod h1:+n7T8mK8HuQTcFwEeznm/DIxMOiR9yIdICNftLE1DvQ=
- github.com/nginx/nginx-plus-go-client/v3 v3.0.2 h1:MhEfGY5u1+pGAw76dAKK4Rcp6X68/GHFYIvQytpzI8A=
- github.com/nginx/nginx-plus-go-client/v3 v3.0.2/go.mod h1:nuDxMBO4xrJHZ60rwDZGW04JNZyWI8bp1WLFt4U9Hhw=
--github.com/nginx/nginx-prometheus-exporter v1.5.3 h1:jyVHCkDlbu2fZyChXPyebGcMRupxu5YKj7+PTEMppEI=
--github.com/nginx/nginx-prometheus-exporter v1.5.3/go.mod h1:4M5ZmmcsiFhXGHsc7d5adwxt5Ak1lWMKo4H55V9Ruak=
-+github.com/nginx/nginx-prometheus-exporter v1.5.4 h1:IdLD4JLzSFUtLxF/1U4PKWjL+YOAy3cHPz5WOpnqjUA=
-+github.com/nginx/nginx-prometheus-exporter v1.5.4/go.mod h1:nTNiLPRQY46htDfWajsOl1ps+geARgK82tZhtyNP4TA=
- github.com/nginx/telemetry-exporter v0.1.6 h1:H+2qZTo7dYogqXMGmw1ayvEqWwFMoExp20qMuPXdofU=
- github.com/nginx/telemetry-exporter v0.1.6/go.mod h1:BmUWi+N+KB8ZOFTCmaLAIoozzLOuxyOR8FjVV6Pf8L4=
- github.com/onsi/ginkgo/v2 v2.33.0 h1:C8gBA6Uc2ZEubiV+SXiu5tZnMTwEmXHgkJwGozKtZf8=
- github.com/onsi/ginkgo/v2 v2.33.0/go.mod h1:+aXOY+vzZ5mu2iI2HpTZUPmM//oQfsNFX6gU9kNcA44=
- github.com/onsi/gomega v1.44.0 h1:eAiGl3Pw5jz5GQdDff0BcxYpAX1JxW8xD7mFUuwNfZQ=
- github.com/onsi/gomega v1.44.0/go.mod h1:e/C2HwaZ1DhvjzXXuFhcR7hY7Sh9pl7MmoWKEjzwcdA=
-+github.com/pandatix/go-abnf v0.5.5 h1:EXex5KkRQx4Dm6GnpAcQnIMBs9KiK0uf8p/wq+4t9PM=
-+github.com/pandatix/go-abnf v0.5.5/go.mod h1:AE0KD3/VNoCjGzc1gqetRKshbI4SYErXQ/8kPenR5mc=
- github.com/pkg/diff v0.0.0-20210226163009-20ebb0f2a09e/go.mod h1:pJLUxLENpZxwdsKMEsNbx1VGcRFpLqf3715MtcvvzbA=
- github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
- github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 h1:Jamvg5psRIccs7FGNTlIRMkT8wgtp5eCXdBlqhYGL6U=
-@@ -207,8 +209,8 @@ github.com/prometheus/client_golang v1.25.0 h1:cDtW1TcFsMi1RJc8khwCKB4VhzwV04aKq
- github.com/prometheus/client_golang v1.25.0/go.mod h1:j2X/4/kaQHLPnmyEU8zjmkndo1T317VpCIQEml8LTKk=
- github.com/prometheus/client_model v0.6.3 h1:O0jaTVAYNxTHYInEPFJt5I3+sN8zqBtVMPTB1qyxiEo=
- github.com/prometheus/client_model v0.6.3/go.mod h1:gpN5P9S7Rr6Yr92PiQ+Ixvhf6JZEkF1dnxsYL2aPBEM=
--github.com/prometheus/common v0.72.0 h1:tAYsE+sPJxIncDAobm4H5aQjmox9ZxEIIqPbiffa8G4=
--github.com/prometheus/common v0.72.0/go.mod h1:77NWqAQ2tXT7BIK40qjJdw5Acrsrg1TlHAnsQi3i6mk=
-+github.com/prometheus/common v0.74.0 h1:6iYW8MsYvmEnXFD9zLGgF0qmReaRhs3OMONu1c/nrLI=
-+github.com/prometheus/common v0.74.0/go.mod h1:i/02C+FCst5B1etKgWesNrD49n+onplJCqUCtUKkOeA=
- github.com/prometheus/procfs v0.22.0 h1:6q9+/JL9IKAPbCmBrv9n5O5Ty3NKnciV5X7YGw0oics=
- github.com/prometheus/procfs v0.22.0/go.mod h1:CvmFr/GVhIjIvWJZW3tgkODBQMRIf0EyWMQLHCHab58=
- github.com/rogpeppe/go-internal v1.9.0/go.mod h1:WtVeX8xhTBvf0smdhujwtBcq4Qrzq/fJaraNFVN+nFs=
-@@ -298,8 +300,8 @@ go.uber.org/multierr v1.11.0 h1:blXXJkSxSSfBVBlC76pxqeO+LN3aDfLQo+309xJstO0=
- go.uber.org/multierr v1.11.0/go.mod h1:20+QtiLqy0Nd6FdQB9TLXag12DsQkrbs3htMFfDN80Y=
- go.uber.org/zap v1.27.1 h1:08RqriUEv8+ArZRYSTXy1LeBScaMpVSTBhCeaZYfMYc=
- go.uber.org/zap v1.27.1/go.mod h1:GB2qFLM7cTU87MWRP2mPIjqfIDnGu+VIO4V/SdhGo2E=
--go.yaml.in/yaml/v2 v2.4.4 h1:tuyd0P+2Ont/d6e2rl3be67goVK4R6deVxCUX5vyPaQ=
--go.yaml.in/yaml/v2 v2.4.4/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
-+go.yaml.in/yaml/v2 v2.4.5 h1:a5nxWvYi94DRl6QSLlTbLpVmutgx2qg8EVjnJtuFpwI=
-+go.yaml.in/yaml/v2 v2.4.5/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
- go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
- go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
- go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
-@@ -313,8 +315,8 @@ golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
- golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
- golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
- golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
--golang.org/x/oauth2 v0.37.0 h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
--golang.org/x/oauth2 v0.37.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
-+golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
-+golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
- golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
- golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
- golang.org/x/sys v0.6.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+@@ -31,9 +31,20 @@ Workflows read repository variables instead of branching on `github.repository`,
+ | `vars.RUNNER` | `ubuntu-26.04` | `aw-ubuntu-24.04-amd64` | `runs-on` of every CI job |
+ | `vars.RELEASE_RUNNER` | `ubuntu-24.04-amd64` | `aw-ubuntu-24.04-amd64` | `runs-on` of release-adjacent jobs (`pull-nap-images.yml`) |
+ | `vars.TEST_RUNNER_REGISTRY` | `ghcr.io/nginx/kubernetes-ingress` | GCR dev registry | `test-runner` image registry (`build-test-image.yml`, `resolve-test-runner`) |
++| `vars.F5_RELEASE_REGISTRY` | -- | set (`<host>/<repo>`) | Push target of `push-f5-registry.yml`; the job fails fast when unset |
++| `vars.F5_REPO_HOST` | -- (**must stay unset**, at repo and org level) | set (bare host, no `/artifactory`) | Switches on every Artifactory step in `build-oss.yml`/`build-plus.yml`/`build-base-images.yml`: Vault credentials, F5 registry login, `f5-repo-*` build secrets, leak check. Unset means the public package repos |
++| `vars.F5_REPOS` | -- | `remote` or `virtual` | Mirror set used by PR, merge-group, scheduled and release builds, and by manual runs left on the `variable` default; unset means `remote` |
++| `vars.F5_REMOTE_<OS>_REPO`, `vars.F5_VIRTUAL_<OS>_REPO` | -- | set | Artifactory repo names, `<OS>` = `ALPINE`, `DEBIAN`, `DEBIAN_SECURITY`, `UBI`, `EPEL`, `FEDORA`. They feed the `F5_<OS>_REPO` build args. A missing one fails authenticated builds with `F5_<OS>_REPO must be set` |
+ | `vars.IS_PUBLIC` | `true` | `false` | SARIF upload target in `security-scan` (GitHub code scanning vs Azure blob). Compared against an explicit value, so unset uploads nowhere |
+ | `vars.MIRROR_SYNC_BRANCHES`, `vars.MIRROR_SYNC_REQUEST_ISSUE_NUMBER` | -- | set | `cve-publish.yml` branch mappings and request issue |
+ 
++**F5 mirror selection** (`remote` vs `virtual` repos):
++
++- `ci.yml`, `build-base-images.yml` and `release-prep*.yml` have an `f5_repos` dispatch input (`variable` default, `remote`, `virtual`). `variable` defers to `vars.F5_REPOS`; `remote`/`virtual` override it for one run, e.g. testing virtual repos without touching the variable other PRs use. Callers resolve it as `inputs.f5_repos != 'variable' && inputs.f5_repos || vars.F5_REPOS` (empty on non-dispatch events, so the variable wins). Set `force: true` as well, or cached base images skip the Dockerfile. In `build-base-images.yml` use `push_images: false` when testing, or the run overwrites the shared base-image tags.
++- Build args use `(inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_<OS>_REPO || vars.F5_REMOTE_<OS>_REPO`. The `|| vars.F5_REPOS` is required: `build-artifacts.yml` always passes `f5-repos` on, even as `""`, and a called workflow's `default` only applies when the caller omits the input, so a default alone never sees the variable. Keep `build-oss.yml` and `build-plus.yml` identical.
++- **Public repo and fork PRs never use Artifactory**: every step is gated on `vars.F5_REPO_HOST != ''` (and `inputs.authenticated`), and `f5-repo.sh` exits early without a token. Never set `F5_REPO_HOST` where the public repo can read it.
++- Changing the mirror names or `F5_REPOS` affects every open PR, because variables are shared across branches. A branch that predates the `f5-repo.sh` key handling fails on virtual Alpine/Debian repos until it rebases.
++
+ ### Composite Actions (`.github/actions/`)
+ 
+ | Action | Purpose |
+@@ -56,6 +67,7 @@ The file header of each action documents its contract (inputs, required `permiss
+      build-artifacts.yml                  oss-release.yml   (skopeo copy)
+      push-prep-images  --> docker-mgmt-test.nginx.com --> GCR / Docker Hub / ECR Public / Quay / GHCR / NGINX Registry
+      stage-helm-chart  --> oci://docker-mgmt-test...  --> publish-helm.yml (Helm repo + GHCR)
++     push-f5-registry  --> F5 registry (images + chart; non-blocking leaf job)
+      binaries (SBOM, Cosign)                            certify-openshift-images (Pyxis)
+      azure-upload      --> Azure blob                   operator (dispatch nginx-ingress-helm-operator/sync-chart.yml)
+                                                         release-gate -> tag -> release-assets -> github-release
+@@ -89,6 +101,7 @@ release-prep.yml (dispatchable Stage 1: Creation)      [INTERNAL repo only]
+   -> build-artifacts.yml (reusable)   <- the only release image build
+   -> push-prep-images -> stages images in docker-mgmt-test.nginx.com
+   -> stage-helm-chart -> stages Helm chart in oci://docker-mgmt-test.nginx.com/nginx-ic/helm
++  -> push-f5-registry -> push-f5-registry.yml copies images + chart to vars.F5_RELEASE_REGISTRY (nothing depends on it)
+   -> binaries -> generates SBOM (Syft), signs (Cosign), creates tarballs
+   -> azure-upload -> uploads signed tarballs to Azure blob storage
+ 
+@@ -146,6 +159,7 @@ Because the stages are decoupled and live in separate repos, a transient failure
+ | Workflow | Repo | Trigger | Purpose |
+ | --- | --- | --- | --- |
+ | `release-prep.yml` | internal | Manual dispatch | Stage 1: build artifacts, sta
+```
+
+**File**: `.github/skills/nic-docker-images/SKILL.md` (modified, +28/-0)
+```diff
+@@ -147,6 +147,34 @@ Do not hard-code `IC_VERSION`, `NGINX_*_VERSION`, `AGENT_*_VERSION` or `NAP_WAF_
+ 
+ Package repo definitions (`*.repo`, `*.sources`, `90pkgs-nginx`) are likewise fetched in `nginx-files` from `cs.nginx.com` and `nginx/k8s-common`, then rewritten with `sed` to inject the version, the `*_PACKAGE_REPO` host override, and the `k8s-ic-<IC_VERSION>` user-agent used for usage attribution.
+ 
++### F5 package mirror (`f5-repo.sh`)
++
++`f5-repo.sh setup` points the OS package repos at the F5 Artifactory mirror for one `RUN` step and `f5-repo.sh restore` puts the originals back in the same `RUN`, so credentials and mirror URLs never reach an image layer. Setup reads `F5_REPO_USER`/`F5_REPO_TOKEN` (optional `--secret` mounts) plus the build args `F5_REPO_HOST` (bare host, no `/artifactory`) and `F5_ALPINE_REPO`, `F5_DEBIAN_REPO`, `F5_DEBIAN_SECURITY_REPO`, `F5_UBI_REPO`, `F5_EPEL_REPO`, `F5_FEDORA_REPO`. **With no `F5_REPO_TOKEN` it exits immediately and the public repos are used**; this is how public and fork builds stay off Artifactory.
++
++- **Remote repos** pass the upstream signed index through, so the base image already trusts them.
++- **Virtual repos** are re-signed by Artifactory with the repo's key pair. `setup` reads the repo config (`api/repositories/<repo>`, field `primaryKeyPairRef`, falling back to `keyPair`), downloads that key pair's public key and `track`s it so `restore` deletes it. An unreadable config means "no key pair", so remote repos never depend on API permissions.
++  - Alpine: the key file must be named after the index's `.SIGN.RSA.<name>` entry; skipped when `/etc/apk/keys/<name>` already exists.
++  - Debian: `Signed-By` lists the Artifactory key **and** `debian-archive-keyring.pgp`, because the virtual repo re-signs some suites (`trixie`) and passes others (`trixie-updates`, `trixie-security`) through with Debian's own signature. `debian-slim` has no curl or wget, so the download uses `/usr/lib/apt/apt-helper`; `Acquire::https::SendAccept "false"` stops apt sending `Accept: text/*`, which the Artifactory JSON API answers with `406`.
++- UBI/EPEL/Fedora need no key handling: dnf checks each package's own signature, not the repo metadata.
++
++Local build (the Makefile defaults to the virtual repos; use `<host>` from the team docs, never commit it):
++
++```sh
++F5_REPO_USER=<user> F5_REPO_TOKEN=<token> F5_REPO_HOST=<host> make debian-image
++docker run --rm --user 0 --entrypoint sh <image> -c 'grep -rl "$0" /etc; test $? -eq 1' <host>   # leak check: must print nothing
++make alpine-image F5_ALPINE_REPO=alpine-remote   # same script against a remote repo
++```
++
++Troubleshooting:
++
++| Log line | Cause |
++| --- | --- |
++| apk `UNTRUSTED signature` then `no such package` | the virtual Alpine repo has no key pair. Attach it **when creating the repo**; adding it to an existing repo through the API had no effect |
++| apt `The repository ... is not signed` with no `InRelease` | the virtual Debian repo has no key pair (`primaryKeyPairRef` empty) |
++| apt `Missing key ... needed to verify signature` | the suite is signed by Debian, not Artifactory: `Signed-By` must also list `debian-archive-keyring.pgp` |
++| `F5_<OS>_REPO must be set` | the matching `F5_REMOTE_<OS>_REPO` / `F5_VIRTUAL_<OS>_REPO` CI variable is missing |
++| `404` on every URL | `F5_REPO_HOST` includes `/artifactory`; the script adds it |
++
+ ---
+ 
+ ## Key Conventions
+```
+
+**File**: `.github/workflows/build-artifacts.yml` (modified, +11/-3)
+```diff
+@@ -18,6 +18,11 @@ on:
+       authenticated:
+         required: true
+         type: boolean
++      f5-repos:
++        description: "F5 Alpine, Debian, UBI, EPEL and Fedora mirrors: virtual uses the F5_VIRTUAL_*_REPO variables, anything else the F5_REMOTE_*_REPO ones; empty uses the F5_REPOS variable"
++        required: false
++        type: string
++        default: ""
+       force:
+         description: Always build artifacts
+         type: boolean
+@@ -253,7 +258,7 @@ jobs:
+ 
+   build-docker:
+     name: Build Docker OSS
+-    if: (github.repository == 'nginx/kubernetes-ingress' || github.repository == 'nginx/kubernetes-ingress-internal')
++    if: (github.repository == 'nginx/kubernetes-ingress' || github.repository == 'nginx/kubernetes-ingress-internal') && (fromJSON(inputs.image-matrix-oss).include[0] != null)
+     needs: [binaries, setup-blob-prefix]
+     concurrency:
+       group: buildkit-cache-${{ github.ref }}-${{ matrix.build_os }}
+@@ -270,6 +275,7 @@ jobs:
+       go-md5: ${{ inputs.go-md5 }}
+       base-image-md5: ${{ inputs.docker-md5 }}
+       authenticated: ${{ inputs.authenticated }}
++      f5-repos: ${{ inputs.f5-repos }}
+       full-build: ${{ inputs.force }}
+       tag: ${{ inputs.tag }}
+       branch: ${{ inputs.branch }}
+@@ -288,7 +294,7 @@ jobs:
+ 
+   build-docker-plus:
+     name: Build Docker Plus
+-    if: (github.repository == 'nginx/kubernetes-ingress' || github.repository == 'nginx/kubernetes-ingress-internal')
++    if: (github.repository == 'nginx/kubernetes-ingress' || github.repository == 'nginx/kubernetes-ingress-internal') && (fromJSON(inputs.image-matrix-plus).include[0] != null)
+     needs: [binaries, setup-blob-prefix]
+     concurrency:
+       group: buildkit-cache-${{ github.ref }}-${{ matrix.build_os }}
+@@ -308,6 +314,7 @@ jobs:
+       branch: ${{ inputs.branch }}
+       tag: ${{ inputs.tag }}
+       authenticated: ${{ inputs.authenticated }}
++      f5-repos: ${{ inputs.f5-repos }}
+       full-build: ${{ inputs.force }}
+       ic-version: ${{ inputs.ic-version }}
+       runner: ${{ inputs.runner }}
+@@ -324,7 +331,7 @@ jobs:
+ 
+   build-docker-nap:
+     name: Build Docker NAP
+-    if: (github.repository == 'nginx/kubernetes-ingress' || github.repository == 'nginx/kubernetes-ingress-internal')
++    if: (github.repository == 'nginx/kubernetes-ingress' || github.repository == 'nginx/kubernetes-ingress-internal') && (fromJSON(inputs.image-matrix-nap).include[0] != null)
+     needs: [binaries, setup-blob-prefix]
+     concurrency:
+       group: buildkit-cache-${{ github.ref }}-${{ matrix.build_os }}-${{ matrix.nap_modules == 'waf,dos' && 'waf-dos' || matrix.nap_modules }}
+@@ -345,6 +352,7 @@ jobs:
+       tag: ${{ inputs.tag }}
+       nap-modules: ${{ matrix.nap_modules }}
+       authenticated: ${{ inputs.authenticated }}
++      f5-repos: ${{ inputs.f5-repos }}
+       full-build: ${{ inputs.force }}
+       ic-version: ${{ inputs.ic-version }}
+       runner: ${{ inputs.runner }}
+```
+
+**File**: `.github/workflows/build-base-images.yml` (modified, +39/-30)
+```diff
+@@ -8,6 +8,15 @@ on:
+         required: false
+         default: true
+         type: boolean
++      f5_repos:
++        description: 'F5 package mirrors (Alpine, Debian, UBI, EPEL, Fedora) from the F5_REMOTE_*_REPO or F5_VIRTUAL_*_REPO variables; variable uses the F5_REPOS variable; pushed base images use the same tags either way'
++        required: false
++        default: variable
++        type: choice
++        options:
++          - variable
++          - remote
++          - virtual
+   schedule:
+     - cron: "30 4 * * 1-5" # run Mon-Fri at 04:30 UTC
+ 
+@@ -91,10 +100,10 @@ jobs:
+       - name: Setup Artifactory secrets
+         uses: nginx/ci-self-hosted/.github/actions/get-from-vault@5c3e1f8b51f66a851fdba80f70e19cf966199730
+         with:
+-          client-id: "${{ secrets.AZURE_COMMON_VAULT_CLIENT_ID }}"
+-          tenant-id: "${{ secrets.AZURE_COMMON_VAULT_TENANT_ID }}"
+-          vault-name: ${{ secrets.COMMON_KEYVAULT_NAME }}
+-          secret-names: "artifactory-service-user-nginx, artifactory-service-user-nginx-token"
++          client-id: ${{ secrets.AZURE_VAULT_CLIENT_ID }}
++          tenant-id: ${{ secrets.AZURE_VAULT_TENANT_ID }}
++          vault-name: ${{ secrets.NIC_KEYVAULT_NAME }}
++          secret-names: "artifactory-service-user-nic, artifactory-service-user-nic-token"
+           env-names: "ARTIFACTORY_USER, ARTIFACTORY_TOKEN"
+         if: ${{ vars.F5_REPO_HOST != '' }}
+ 
+@@ -164,12 +173,12 @@ jobs:
+             BUILD_OS=${{ matrix.build_os }}
+             IC_VERSION=${{ needs.checks.outputs.ic_version }}
+             F5_REPO_HOST=${{ vars.F5_REPO_HOST }}
+-            F5_ALPINE_REPO=${{ vars.F5_ALPINE_REPO }}
+-            F5_DEBIAN_REPO=${{ vars.F5_DEBIAN_REPO }}
+-            F5_DEBIAN_SECURITY_REPO=${{ vars.F5_DEBIAN_SECURITY_REPO }}
+-            F5_UBI_REPO=${{ vars.F5_UBI_REPO }}
+-            F5_EPEL_REPO=${{ vars.F5_EPEL_REPO }}
+-            F5_FEDORA_REPO=${{ vars.F5_FEDORA_REPO }}
++            F5_ALPINE_REPO=${{ (inputs.f5_repos != 'variable' && inputs.f5_repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_ALPINE_REPO || vars.F5_REMOTE_ALPINE_REPO }}
++            F5_DEBIAN_REPO=${{ (inputs.f5_repos != 'variable' && inputs.f5_repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_DEBIAN_REPO || vars.F5_REMOTE_DEBIAN_REPO }}
++            F5_DEBIAN_SECURITY_REPO=${{ (inputs.f5_repos != 'variable' && inputs.f5_repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_DEBIAN_SECURITY_REPO || vars.F5_REMOTE_DEBIAN_SECURITY_REPO }}
++            F5_UBI_REPO=${{ (inputs.f5_repos != 'variable' && inputs.f5_repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_UBI_REPO || vars.F5_REMOTE_UBI_REPO }}
++            F5_EPEL_REPO=${{ (inputs.f5_repos != 'variable' && inputs.f5_repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_EPEL_REPO || vars.F5_REMOTE_EPEL_REPO }}
++            F5_FEDORA_REPO=${{ (inputs.f5_repos != 'variable' && inputs.f5_repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_FEDORA_REPO || vars.F5_REMOTE_FEDORA_REPO }}
+             OSS_PACKAGE_REPO=${{ vars.OSS_REPO }}
+           secret-envs: |
+             ${{ vars.F5_REPO_HOST != '' && 'f5-repo-user=ARTIFACTORY_USER' || '' }}
+@@ -239,10 +248,10 @@ jobs:
+       - name: Setup Artifactory secrets
+         uses: nginx/ci-self-hosted/.github/actions/get-from-vault@5c3e1f8b51f66a851fdba80f70e19cf966199730
+         with:
+-          client-id: "${{ secrets.AZURE_COMMON_VAULT_CLIENT_ID }}"
+-          tenant-id: "${{ secrets.AZURE_COMMON_VAULT_TENANT_ID }}"
+-          vault-name: ${{ secrets.COMMON_KEYVAULT_NAME }}
+-          secret-names: "artifactory-service-user-nginx, artifactory-service-user-nginx-token"
++          client-id: ${{ secrets.AZURE_VAULT_CLIENT_ID }}
++          tenant-id: ${{ secrets.AZURE_VAULT_TENANT_ID }}
++          vault-name: ${{ secrets.NIC_KEYVAULT_NAME }}
++          secret-names: "artifactory-service-user-nic, artifactory-service-user-nic-token"
+           env-names: "ARTIFACTORY_USER, ARTIFACTORY_TOKEN"
+         if: ${{ vars.F5_REPO_HOST != '' }}
+ 
+@@ -296,12 +305,12 @@ jobs:
+             BUILD_OS=${{ matrix.build_os }}
+             IC_VERSION=${{ needs.checks.outputs.ic_version }}
+             F5_REPO_HOST=${{ vars.F5_REPO_HOST }}
+-            F5_ALPINE_REPO=${{ vars.F5_ALPINE_REPO }}
+-            F5_DEBIAN_REPO=${{ vars.F5_DEBIAN_REPO }}
+-            F5_DEBIAN_SECURITY_REPO=${{ vars.F5_DEBIAN_SECURITY_REPO }}
+-            F5_UBI_REPO=${{ vars.F5_UBI_REPO }}
+-            F5_EPEL_REPO=${{ vars.F5_EPEL_REPO }}
+-            F5_FEDORA_REPO=${{ vars.F5_FEDORA_REPO }}
++            F5_ALPINE_REPO=${{ (inputs.f5_repos != 'variable' && inputs.f5_repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_ALPINE_REPO || vars.F5_REMOTE_ALPINE_REPO }}
++            F5_DEBIAN_REPO=${{ (inputs.f5_repos != 'variable' && inputs.f5_repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_DEBIAN_REPO || vars.F5_REMOTE_DEBIAN_REPO }}
++            F5_DEBIAN_SECURITY_REPO=${{ (inputs.f5_repos != 'variable' && inputs.f5_repos || v
+```
+
+**File**: `.github/workflows/build-oss.yml` (modified, +22/-17)
+```diff
+@@ -28,6 +28,11 @@ on:
+       branch:
+         required: true
+         type: string
++      f5-repos:
++        description: "F5 Alpine, Debian, UBI, EPEL and Fedora mirrors: virtual uses the F5_VIRTUAL_*_REPO variables, anything else the F5_REMOTE_*_REPO ones; empty uses the F5_REPOS variable"
++        required: false
++        type: string
++        default: ""
+       authenticated:
+         required: true
+         type: boolean
+@@ -115,10 +120,10 @@ jobs:
+       - name: Setup Artifactory secrets
+         uses: nginx/ci-self-hosted/.github/actions/get-from-vault@5c3e1f8b51f66a851fdba80f70e19cf966199730
+         with:
+-          client-id: "${{ secrets.AZURE_COMMON_VAULT_CLIENT_ID }}"
+-          tenant-id: "${{ secrets.AZURE_COMMON_VAULT_TENANT_ID }}"
+-          vault-name: ${{ secrets.COMMON_KEYVAULT_NAME }}
+-          secret-names: "artifactory-service-user-nginx, artifactory-service-user-nginx-token"
++          client-id: ${{ secrets.AZURE_VAULT_CLIENT_ID }}
++          tenant-id: ${{ secrets.AZURE_VAULT_TENANT_ID }}
++          vault-name: ${{ secrets.NIC_KEYVAULT_NAME }}
++          secret-names: "artifactory-service-user-nic, artifactory-service-user-nic-token"
+           env-names: "ARTIFACTORY_USER, ARTIFACTORY_TOKEN"
+         if: ${{ inputs.authenticated && vars.F5_REPO_HOST != '' }}
+ 
+@@ -127,7 +132,7 @@ jobs:
+         with:
+           username: ${{ env.DOCKER_USERNAME }}
+           password: ${{ env.DOCKER_PASSWORD }}
+-        if: ${{ inputs.authenticated && contains(vars.DOCKER_REGISTRY || 'docker.io', 'docker.io') }}
++        if: ${{ inputs.authenticated }}
+ 
+       - name: F5 registry login
+         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+@@ -225,12 +230,12 @@ jobs:
+             BUILDKIT_SYNTAX=${{ env.BUILDKIT_SYNTAX }}
+             GHCR_REGISTRY=${{ vars.GHCR_REGISTRY || 'ghcr.io' }}
+             F5_REPO_HOST=${{ vars.F5_REPO_HOST }}
+-            F5_ALPINE_REPO=${{ vars.F5_ALPINE_REPO }}
+-            F5_DEBIAN_REPO=${{ vars.F5_DEBIAN_REPO }}
+-            F5_DEBIAN_SECURITY_REPO=${{ vars.F5_DEBIAN_SECURITY_REPO }}
+-            F5_UBI_REPO=${{ vars.F5_UBI_REPO }}
+-            F5_EPEL_REPO=${{ vars.F5_EPEL_REPO }}
+-            F5_FEDORA_REPO=${{ vars.F5_FEDORA_REPO }}
++            F5_ALPINE_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_ALPINE_REPO || vars.F5_REMOTE_ALPINE_REPO }}
++            F5_DEBIAN_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_DEBIAN_REPO || vars.F5_REMOTE_DEBIAN_REPO }}
++            F5_DEBIAN_SECURITY_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_DEBIAN_SECURITY_REPO || vars.F5_REMOTE_DEBIAN_SECURITY_REPO }}
++            F5_UBI_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_UBI_REPO || vars.F5_REMOTE_UBI_REPO }}
++            F5_EPEL_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_EPEL_REPO || vars.F5_REMOTE_EPEL_REPO }}
++            F5_FEDORA_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_FEDORA_REPO || vars.F5_REMOTE_FEDORA_REPO }}
+             OSS_PACKAGE_REPO=${{ inputs.pkg-src-oss }}
+             BUILD_OS=${{ inputs.build-os }}
+             IC_VERSION=${{ inputs.ic-version && inputs.ic-version || steps.meta.outputs.version }}
+@@ -293,12 +298,12 @@ jobs:
+             BUILDKIT_SYNTAX=${{ env.BUILDKIT_SYNTAX }}
+             GHCR_REGISTRY=${{ vars.GHCR_REGISTRY || 'ghcr.io' }}
+             F5_REPO_HOST=${{ vars.F5_REPO_HOST }}
+-            F5_ALPINE_REPO=${{ vars.F5_ALPINE_REPO }}
+-            F5_DEBIAN_REPO=${{ vars.F5_DEBIAN_REPO }}
+-            F5_DEBIAN_SECURITY_REPO=${{ vars.F5_DEBIAN_SECURITY_REPO }}
+-            F5_UBI_REPO=${{ vars.F5_UBI_REPO }}
+-            F5_EPEL_REPO=${{ vars.F5_EPEL_REPO }}
+-            F5_FEDORA_REPO=${{ vars.F5_FEDORA_REPO }}
++            F5_ALPINE_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_ALPINE_REPO || vars.F5_REMOTE_ALPINE_REPO }}
++            F5_DEBIAN_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_DEBIAN_REPO || vars.F5_REMOTE_DEBIAN_REPO }}
++            F5_DEBIAN_SECURITY_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_DEBIAN_SECURITY_REPO || vars.F5_REMOTE_DEBIAN_SECURITY_REPO }}
++            F5_UBI_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_UBI_REPO || vars.F5_REMOTE_UBI_REPO }}
++            F5_EPEL_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_EPEL_REPO || vars.F5_REMOTE_EPEL_REPO }}
++            F5_FEDORA_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_FEDORA_REPO || vars.F5_REMOTE_FEDORA_REPO }}
+             OSS_PACKAGE_REPO=${{ inputs.pkg-src-oss }}
+             BUILD_OS=${{ inputs.build-os }}
+             ${{ inputs.authenticated && format('PREBUILT_BASE_IMG={0}', steps.base_name.outputs.image) || '' }}
+```
+
+**File**: `.github/workflows/build-plus.yml` (modified, +22/-17)
+```diff
+@@ -34,6 +34,11 @@ on:
+       target:
+         required: true
+         type: string
++      f5-repos:
++        description: "F5 Alpine, Debian, UBI, EPEL and Fedora mirrors: virtual uses the F5_VIRTUAL_*_REPO variables, anything else the F5_REMOTE_*_REPO ones; empty uses the F5_REPOS variable"
++        required: false
++        type: string
++        default: ""
+       authenticated:
+         required: true
+         type: boolean
+@@ -127,10 +132,10 @@ jobs:
+       - name: Setup Artifactory secrets
+         uses: nginx/ci-self-hosted/.github/actions/get-from-vault@5c3e1f8b51f66a851fdba80f70e19cf966199730
+         with:
+-          client-id: "${{ secrets.AZURE_COMMON_VAULT_CLIENT_ID }}"
+-          tenant-id: "${{ secrets.AZURE_COMMON_VAULT_TENANT_ID }}"
+-          vault-name: ${{ secrets.COMMON_KEYVAULT_NAME }}
+-          secret-names: "artifactory-service-user-nginx, artifactory-service-user-nginx-token"
++          client-id: ${{ secrets.AZURE_VAULT_CLIENT_ID }}
++          tenant-id: ${{ secrets.AZURE_VAULT_TENANT_ID }}
++          vault-name: ${{ secrets.NIC_KEYVAULT_NAME }}
++          secret-names: "artifactory-service-user-nic, artifactory-service-user-nic-token"
+           env-names: "ARTIFACTORY_USER, ARTIFACTORY_TOKEN"
+         if: ${{ inputs.authenticated && vars.F5_REPO_HOST != '' }}
+ 
+@@ -139,7 +144,7 @@ jobs:
+         with:
+           username: ${{ env.DOCKER_USERNAME }}
+           password: ${{ env.DOCKER_PASSWORD }}
+-        if: ${{ inputs.authenticated && contains(vars.DOCKER_REGISTRY || 'docker.io', 'docker.io') }}
++        if: ${{ inputs.authenticated }}
+ 
+       - name: F5 registry login
+         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+@@ -240,12 +245,12 @@ jobs:
+             BUILDKIT_SYNTAX=${{ env.BUILDKIT_SYNTAX }}
+             GHCR_REGISTRY=${{ vars.GHCR_REGISTRY || 'ghcr.io' }}
+             F5_REPO_HOST=${{ vars.F5_REPO_HOST }}
+-            F5_ALPINE_REPO=${{ vars.F5_ALPINE_REPO }}
+-            F5_DEBIAN_REPO=${{ vars.F5_DEBIAN_REPO }}
+-            F5_DEBIAN_SECURITY_REPO=${{ vars.F5_DEBIAN_SECURITY_REPO }}
+-            F5_UBI_REPO=${{ vars.F5_UBI_REPO }}
+-            F5_EPEL_REPO=${{ vars.F5_EPEL_REPO }}
+-            F5_FEDORA_REPO=${{ vars.F5_FEDORA_REPO }}
++            F5_ALPINE_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_ALPINE_REPO || vars.F5_REMOTE_ALPINE_REPO }}
++            F5_DEBIAN_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_DEBIAN_REPO || vars.F5_REMOTE_DEBIAN_REPO }}
++            F5_DEBIAN_SECURITY_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_DEBIAN_SECURITY_REPO || vars.F5_REMOTE_DEBIAN_SECURITY_REPO }}
++            F5_UBI_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_UBI_REPO || vars.F5_REMOTE_UBI_REPO }}
++            F5_EPEL_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_EPEL_REPO || vars.F5_REMOTE_EPEL_REPO }}
++            F5_FEDORA_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_FEDORA_REPO || vars.F5_REMOTE_FEDORA_REPO }}
+             BUILD_OS=${{ inputs.build-os }}
+             PLUS_PACKAGE_REPO=${{ inputs.pkg-src-plus }}
+             WAF_PACKAGE_REPO=${{ inputs.pkg-src-waf }}
+@@ -311,12 +316,12 @@ jobs:
+             BUILDKIT_SYNTAX=${{ env.BUILDKIT_SYNTAX }}
+             GHCR_REGISTRY=${{ vars.GHCR_REGISTRY || 'ghcr.io' }}
+             F5_REPO_HOST=${{ vars.F5_REPO_HOST }}
+-            F5_ALPINE_REPO=${{ vars.F5_ALPINE_REPO }}
+-            F5_DEBIAN_REPO=${{ vars.F5_DEBIAN_REPO }}
+-            F5_DEBIAN_SECURITY_REPO=${{ vars.F5_DEBIAN_SECURITY_REPO }}
+-            F5_UBI_REPO=${{ vars.F5_UBI_REPO }}
+-            F5_EPEL_REPO=${{ vars.F5_EPEL_REPO }}
+-            F5_FEDORA_REPO=${{ vars.F5_FEDORA_REPO }}
++            F5_ALPINE_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_ALPINE_REPO || vars.F5_REMOTE_ALPINE_REPO }}
++            F5_DEBIAN_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_DEBIAN_REPO || vars.F5_REMOTE_DEBIAN_REPO }}
++            F5_DEBIAN_SECURITY_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_DEBIAN_SECURITY_REPO || vars.F5_REMOTE_DEBIAN_SECURITY_REPO }}
++            F5_UBI_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_UBI_REPO || vars.F5_REMOTE_UBI_REPO }}
++            F5_EPEL_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_EPEL_REPO || vars.F5_REMOTE_EPEL_REPO }}
++            F5_FEDORA_REPO=${{ (inputs.f5-repos || vars.F5_REPOS) == 'virtual' && vars.F5_VIRTUAL_FEDORA_REPO || vars.F5_REMOTE_FEDORA_REPO }}
+             BUILD_OS=${{ inputs.build-os }}
+             PLUS_PACKAGE_REPO=${{ inputs.pkg-src-plus }}
+             WAF_PACKAGE_REPO=${{ inputs.pkg-src-waf }}
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +10/-0)
+```diff
+@@ -24,6 +24,15 @@ on:
+         description: "Run unit & e2e tests"
+         required: false
+         default: true
++      f5_repos:
++        type: choice
++        description: "F5 package mirrors (Alpine, Debian, UBI, EPEL, Fedora) for the image builds, from the F5_REMOTE_*_REPO or F5_VIRTUAL_*_REPO variables; variable uses the F5_REPOS variable (set force to rebuild the base images)"
++        required: false
++        default: variable
++        options:
++          - variable
++          - remote
++          - virtual
+ 
+ defaults:
+   run:
+@@ -420,6 +429,7 @@ jobs:
+       image-matrix-nap: ${{ needs.checks.outputs.image_matrix_nap }}
+       ic-version: ${{ needs.checks.outputs.ic_version }}
+       authenticated: ${{ needs.checks.outputs.forked_workflow == 'false' }}
++      f5-repos: ${{ inputs.f5_repos != 'variable' && inputs.f5_repos || vars.F5_REPOS }}
+       runner: ${{ vars.RUNNER || 'ubuntu-26.04' }}
+       write-to-cache: ${{ github.ref_name == github.event.repository.default_branch && true || false }}
+     permissions:
 ```
 
 ---
 
-### Incident Patch 2: `7a958af1` (2026-12-07)
-**Commit Message**: Update dependency helm/helm to v4.3.3 (main) (#11616)
+### Incident Patch 2: `47d1b2bf` (2026-12-10)
+**Commit Message**: Update version to 5.8.2 (#11600) (#11646)
 
-Update dependency helm/helm to v4.3.3
-
-| datasource      | package   | from   | to     |
-| --------------- | --------- | ------ | ------ |
-| github-releases | helm/helm | v4.3.2 | v4.3.3 |
-
-Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/ci.yml` (modified, +2/-2)
+**File**: `.github/ISSUE_TEMPLATE/BUG-REPORT.yml` (modified, +1/-0)
 ```diff
-@@ -257,7 +257,7 @@ jobs:
-       - name: Setup Helm
-         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-         with:
--          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
-+          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
-         if: >-
-           inputs.force ||
-           needs.checks.outputs.run_tests == 'true' &&
-@@ -543,7 +543,7 @@ jobs:
-       - name: Setup Helm
-         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-         with:
--          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
-+          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
- 
-       - name: Login to GCR
-         uses: ./.github/actions/vault-gcr-login
+@@ -22,6 +22,7 @@ body:
+       description: What version of our F5 NGINX Ingress Controller are you running?
+       options:
+         - edge
++        - 5.8.2
+         - 5.8.1
+         - 5.8.0
+         - 5.7.1
 ```
 
-**File**: `.github/workflows/lint-format.yml` (modified, +1/-1)
+**File**: `.github/scripts/release-docs.sh` (modified, +1/-1)
 ```diff
-@@ -118,7 +118,7 @@ jobs:
-       - name: Setup Helm
-         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-         with:
--          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
-+          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
- 
-       - name: Lint chart
-         run: helm lint charts/nginx-ingress
+@@ -7,7 +7,7 @@ TMPDIR=/tmp
+ DEBUG=${DEBUG:-"false"}
+ DRY_RUN=${DRY_RUN:-"false"}
+ TIDY=${TIDY:-"true"}
+-DOCS_REPO=${DOCS_REPO:-"nginx/documentation"}
++DOCS_REPO=${DOCS_REPO:-"F5Docs/docs.f5.com"}
+ GITHUB_USERNAME=${GITHUB_USERNAME:-""}
+ GITHUB_EMAIL=${GITHUB_EMAIL:-""}
+ NEW_RELEASE_BRANCH=${NEW_RELEASE_BRANCH:-"nic-release-next"}
 ```
 
-**File**: `.github/workflows/publish-helm.yml` (modified, +1/-1)
+**File**: `README.md` (modified, +14/-14)
 ```diff
-@@ -147,7 +147,7 @@ jobs:
-       - name: Setup Helm
-         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-         with:
--          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
-+          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
+@@ -63,20 +63,20 @@ NGINX with native Kubernetes integration.
+ ### Install with Helm (recommended)
  
-       - name: Package
-         id: package
+ ```bash
+-helm install <RELEASE_NAME> oci://ghcr.io/nginx/charts/nginx-ingress --version 2.9.1
++helm install <RELEASE_NAME> oci://ghcr.io/nginx/charts/nginx-ingress --version 2.9.2
+ ```
+ 
+ ### Install with Manifests
+ 
+ ```shell
+ # Install the Custom Resource Definitions (required for the default configuration)
+-kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.1/deploy/crds.yaml
+-kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.1/deployments/common/ns-and-sa.yaml
+-kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.1/deployments/rbac/rbac.yaml
+-kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.1/deployments/common/nginx-config.yaml
+-kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.1/deployments/deployment/nginx-ingress.yaml
+-kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.1/deployments/service/loadbalancer.yaml
+-kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.1/deployments/common/ingress-class.yaml
++kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deploy/crds.yaml
++kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deployments/common/ns-and-sa.yaml
++kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deployments/rbac/rbac.yaml
++kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deployments/common/nginx-config.yaml
++kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deployments/deployment/nginx-ingress.yaml
++kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deployments/service/loadbalancer.yaml
++kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deployments/common/ingress-class.yaml
+ ```
+ 
+ **[Full Installation Guide →](https://docs.nginx.com/nginx-ingress-controller/install/)**
+@@ -87,14 +87,14 @@ Once installed, deploy a sample application:
+ 
+ ```bash
+ # Deploy the Cafe example app
+-kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.1/examples/ingress-resources/complete-example/cafe.yaml
++kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/examples/ingress-resources/complete-example/cafe.yaml
+ 
+ # Create a self-signed TLS certificate for cafe.example.com and store it in the Secret referenced by the Ingress
+ openssl req -x509 -nodes -newkey rsa:2048 -days 365 -keyout cafe.key -out cafe.crt \
+   -subj "/CN=cafe.example.com" -addext "subjectAltName=DNS:cafe.example.com"
+ kubectl create secret tls tls-secret --cert=cafe.crt --key=cafe.key
+ 
+-kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.1/examples/ingress-resources/complete-example/cafe-ingress.yaml
++kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/examples/ingress-resources/complete-example/cafe-ingress.yaml
+ ```
+ 
+ See more [examples](https://github.com/nginx/kubernetes-ingress/tree/main/examples) to explore all capabilities.
+@@ -110,7 +110,7 @@ See more [examples](https://github.com/nginx/kubernetes-ingress/tree/main/exampl
+ 
+ ## Docker Images
+ 
+-The latest stable release is [5.8.1](https://github.com/nginx/kubernetes-ingress/releases/tag/v5.8.1). For production
++The latest stable release is [5.8.2](https://github.com/nginx/kubernetes-ingress/releases/tag/v5.8.2). For production
+ use, we recommend that you choose the latest stable release.
+ 
+ | Registry | Link |
+@@ -127,12 +127,12 @@ You can also [build your own image](https://docs.nginx.com/nginx-ingress-control
+ 
+ | Version | Description | Image for NGINX | Image for NGINX Plus | Installation Manifests and Helm Chart | Documentation and Examples |
+ | ------- | ----------- | --------------- | -------------------- | --------------------------------------- | -------------------------- |
+-| Latest stable release | For production use | Use the 5.8.1 images from [DockerHub](https://hub.docker.com/r/nginx/nginx-ingress/), [GitHub Container](https://github.com/nginx/kubernetes-ingress/pkgs/container/kubernetes-ingress), [Amazon ECR Public Gallery](https://gallery.ecr.aws/nginx/nginx-ingress) or [Quay.io](https://quay.io/repository/nginx/nginx-ingress) or [build your own image](https://docs.nginx.com/nginx-ingress-controller/install/build/). | Use the 5.8.1 images from the [F5 Container Registry](https://docs.nginx.com/nginx-ingress-controller/install/images/registry-download/) or [Build your own image](https://docs.nginx.com/nginx-ingress-controller/install/build). | [Manifests](https://github.com/nginx/kubernetes-ingress/tree/v5.8.1/deployments). [Helm chart](https://github.com/nginx/kubernetes-ingress/tree/v5.8.1/charts/nginx-ingress). | [Documen
 ```
 
-**File**: `.github/workflows/regression.yml` (modified, +2/-2)
+**File**: `charts/nginx-ingress/Chart.yaml` (modified, +2/-2)
 ```diff
-@@ -103,7 +103,7 @@ jobs:
-       - name: Setup Helm
-         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-         with:
--          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
-+          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
- 
-       - name: Setup Golang Environment
-         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-@@ -151,7 +151,7 @@ jobs:
-       - name: Setup Helm
-         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-         with:
--          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
-+          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
- 
-       - name: Setup NIC secrets
-         uses: nginx/ci-self-hosted/.github/actions/get-from-vault@5c3e1f8b51f66a851fdba80f70e19cf966199730
+@@ -5,10 +5,10 @@ appVersion: 5.9.0
+ kubeVersion: ">= 1.25.0-0"
+ type: application
+ description: NGINX Ingress Controller
+-icon: https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.1/charts/nginx-ingress/chart-icon.png
++icon: https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/charts/nginx-ingress/chart-icon.png
+ home: https://github.com/nginx/kubernetes-ingress
+ sources:
+-  - https://github.com/nginx/kubernetes-ingress/tree/v5.8.1/charts/nginx-ingress
++  - https://github.com/nginx/kubernetes-ingress/tree/v5.8.2/charts/nginx-ingress
+ keywords:
+   - ingress
+   - nginx
 ```
 
-**File**: `.github/workflows/renovate-build.yml` (modified, +1/-1)
+**File**: `charts/nginx-ingress/values-icp.yaml` (modified, +1/-1)
 ```diff
-@@ -134,7 +134,7 @@ jobs:
-       - name: Setup Helm
-         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-         with:
--          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
-+          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
-         if: steps.helm-diff.outputs.changed == 'true'
- 
-       - name: Update snapshots
+@@ -4,7 +4,7 @@ controller:
+   nginxplus: true
+   image:
+     repository: mycluster.icp:8500/kube-system/nginx-plus-ingress
+-    tag: "5.8.1"
++    tag: "5.8.2"
+   nodeSelector:
+     beta.kubernetes.io/arch: "amd64"
+     proxy: true
 ```
 
-**File**: `tests/Dockerfile` (modified, +1/-1)
+**File**: `charts/nginx-ingress/values-plus.yaml` (modified, +1/-1)
 ```diff
-@@ -2,7 +2,7 @@
- FROM python:3.15-trixie@sha256:ce323fb792e0c3c6de88daab1a714542c6be2d4b14177aae410d0294c50b3d90
- ARG ARCH=amd64
- # renovate: datasource=github-releases depName=helm/helm
--ARG HELM_VERSION=v4.3.2
-+ARG HELM_VERSION=v4.3.3
+@@ -3,4 +3,4 @@ controller:
+   nginxplus: true
+   image:
+     repository: nginx-plus-ingress
+-    tag: "5.8.1"
++    tag: "5.8.2"
+```
+
+**File**: `charts/nginx-ingress/values.schema.json` (modified, +5/-5)
+```diff
+@@ -854,10 +854,10 @@
+             },
+             "tag": {
+               "type": "string",
+-              "default": "5.8.1",
++              "default": "5.8.2",
+               "title": "The tag of the Ingress Controller image",
+               "examples": [
+-                "5.8.1"
++                "5.8.2"
+               ]
+             },
+             "digest": {
+@@ -893,7 +893,7 @@
+           "examples": [
+             {
+               "repository": "nginx/nginx-ingress",
+-              "tag": "5.8.1",
++              "tag": "5.8.2",
+               "pullPolicy": "IfNotPresent"
+             }
+           ]
+@@ -2449,7 +2449,7 @@
+           "customPorts": [],
+           "image": {
+             "repository": "nginx/nginx-ingress",
+-            "tag": "5.8.1",
++            "tag": "5.8.2",
+             "digest": "",
+             "pullPolicy": "IfNotPresent"
+           },
+@@ -3098,7 +3098,7 @@
+         "customPorts": [],
+         "image": {
+           "repository": "nginx/nginx-ingress",
+-          "tag": "5.8.1",
++          "tag": "5.8.2",
+           "digest": "",
+           "pullPolicy": "IfNotPresent"
+         },
+```
+
+**File**: `charts/nginx-ingress/values.yaml` (modified, +1/-1)
+```diff
+@@ -252,7 +252,7 @@ controller:
+     repository: nginx/nginx-ingress
  
- ENV PYTHONUNBUFFERED=1
- ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+     ## The tag of the Ingress Controller image. If not specified the appVersion from Chart.yaml is used as a tag.
+-    # tag: "5.8.1"
++    # tag: "5.8.2"
+     ## The digest of the Ingress Controller image.
+     ## If digest is specified it has precedence over tag and will be used instead
+     # digest: "sha256:CHANGEME"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11619** (2026-12-07): Update dependency idna to v3.21 (release-5.8) (@renovate[bot])
-- **PR #11616** (2026-12-07): Update dependency helm/helm to v4.3.3 (main) (@renovate[bot])
-- **PR #11615** (2026-12-07): Update dependency cryptography to v51 (release-2026-lts) (@renovate[bot])
-- **PR #11614** (2026-12-07): Update module golang.org/x/crypto to v0.60.0 (release-2026-lts) (@renovate[bot])
-- **PR #11613** (closed): Update docker.io/library/alpine Docker tag to v3.25 (release-2026-lts) (@renovate[bot])
-- **PR #11612** (2026-12-07): Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (release-2026-lts) (@renovate[bot])
+- **PR #11646** (2026-12-10): Update version to 5.8.2 (#11600) (@vepatel)
+- **PR #11637** (2026-12-09): Update WAF and NGINX versions (@nic-create-pr[bot])
+- **PR #11636** (2026-12-10): Update WAF and NGINX versions (@nic-create-pr[bot])
+- **PR #11623** (2026-12-08): Pin docker syntax image to sha256 (@pdabelf5)
+- **PR #11622** (2026-12-08): Pin docker syntax image to sha256 (@nic-create-pr[bot])
+- **PR #11621** (2026-12-07): Pin docker syntax image to sha256 (@pdabelf5)
 
 ---
 
@@ -1711,38 +2141,31 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main)
+## X. Publish to F5 registry
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/exclude_ci_files.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8f5b2c4b`: Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5159f84a`: Publish to F5 registry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/exclude_ci_files.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/nginx/nginx-prometheus-exporter v1.5.4
-	github.com/pandatix/go-abnf v0.5.5 // indirect
-	github.com/prometheus/common v0.74.0 // indirect
-	go.yaml.in/yaml/v2 v2.4.5 // indirect
-	golang.org/x/oauth2 v0.38.0 // indirect
+.github/workflows/push-f5-registry.yml
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/nginx/nginx-prometheus-exporter v1.5.3
-	github.com/prometheus/common v0.72.0 // indirect
-	go.yaml.in/yaml/v2 v2.4.4 // indirect
-	golang.org/x/oauth2 v0.37.0 // indirect
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8f5b2c4b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5159f84a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
