@@ -775,8 +775,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "6f24e93045546f87f0f1d7751e70918ba986395fa4319806a07b9e0f9cca959d",
-    "lastHarvestedAt": "2026-12-06T06:10:26.293Z",
+    "contentHash": "b4704820c32e263bdbf924777af85e91b028e05cdf877f2753025476a03a7a38",
+    "lastHarvestedAt": "2026-12-11T12:09:45.404Z",
     "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf"
   },
   "hf-timm-mobilenetv3_small_100.lamb_in1k": {
@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "0f8d669b",
+    "sourceVersion": "a831afec",
     "license": "Apache-2.0",
-    "contentHash": "882e960772776bf1ac87dc66ef63fbbbf11e28429f8bcaccfc95a3d1a373c51d",
-    "lastHarvestedAt": "2026-12-11T06:18:11.428Z",
+    "contentHash": "f550a37360c00c4dcd5a78bb626e990fed0d7de8231d04ae8d17215f80683ad0",
+    "lastHarvestedAt": "2026-12-11T12:09:56.722Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -3463,10 +3463,10 @@
     "repository": "okteto/okteto",
     "platform": "github",
     "sourceUrl": "https://github.com/okteto/okteto",
-    "sourceVersion": "f942e95a",
+    "sourceVersion": "721121cd",
     "license": "Apache-2.0",
-    "contentHash": "449987766f6874a7ff25534093f601100bc70256ac9949ded538ab7bc7e9186f",
-    "lastHarvestedAt": "2026-12-10T02:23:26.466Z",
+    "contentHash": "5f5938dbf7d9cc6ad1b2a5d303ff1f2ee56b05f26dd99883c974746b53432d43",
+    "lastHarvestedAt": "2026-12-11T12:09:55.987Z",
     "learningId": "learn-github-okteto-okteto"
   },
   "supervc-stack-vectorchord": {
@@ -8503,10 +8503,10 @@
     "repository": "rainbow-me/rainbow",
     "platform": "github",
     "sourceUrl": "https://github.com/rainbow-me/rainbow",
-    "sourceVersion": "7623594a",
+    "sourceVersion": "441a97c4",
     "license": "GPL-3.0",
-    "contentHash": "b1c253c4706707fb1c6e27c208b7311d426296b13cfabc4159152c1ed6aab0e3",
-    "lastHarvestedAt": "2026-12-08T05:45:37.126Z",
+    "contentHash": "5bd16aa597876a2d9a730bcf80f45f5471888e88c86f10b92408fe34da6ffc7b",
+    "lastHarvestedAt": "2026-12-11T12:09:52.832Z",
     "learningId": "learn-github-rainbow-me-rainbow"
   },
   "zoontek-react-native-permissions": {

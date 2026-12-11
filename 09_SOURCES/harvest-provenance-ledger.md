@@ -18075,3 +18075,7 @@ Every entry in this ledger must capture:
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `75ece74f` | Multi-dimensional audit evidence | 2026-12-11T11:45:38.279Z |
 | `learn-huggingface-facebook-sam3` | `https://huggingface.co/facebook/sam3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-11T11:58:05.055Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `f5461fe8` | Multi-dimensional audit evidence | 2026-12-11T11:58:16.037Z |
+| `learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-11T12:09:45.404Z |
+| `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `441a97c4` | Multi-dimensional audit evidence | 2026-12-11T12:09:52.832Z |
+| `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `721121cd` | Multi-dimensional audit evidence | 2026-12-11T12:09:55.987Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `a831afec` | Multi-dimensional audit evidence | 2026-12-11T12:09:56.722Z |

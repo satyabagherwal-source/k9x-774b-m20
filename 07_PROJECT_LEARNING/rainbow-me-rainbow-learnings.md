@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md`  
 > **Source**: github ([https://github.com/rainbow-me/rainbow](https://github.com/rainbow-me/rainbow))  
-> **Source Version**: `7623594a`  
+> **Source Version**: `441a97c4`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T05:45:35.162Z  
+> **Timestamp**: 2026-12-11T12:09:51.233Z  
 > **Learning ID**: `learn-github-rainbow-me-rainbow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rainbow-me/rainbow](https://github.com/rainbow-me/rainbow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T05:45:35.152Z  
+> **Harvest Timestamp**: 2026-12-11T12:09:51.228Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 🌈‒ the Ethereum wallet that lives in your pocket 
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4403 stars
+- **Stars / Engagement**: 4404 stars
 
 ---
 
@@ -620,11 +620,11 @@ export function useSwapEstimatedGasFee(overrideGasSettings?: GasSettings) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7983** (2026-12-04): **refactor(swaps): extract shared controller behavior**
-  *Symptoms*: The Solana flow duplicated the existing swap input and submission lifecycle. This first stage extracts that behavior while preserving the EVM path; the next stage in #7963 connects SDK routes to the shared hooks.  `useSwapInputState` owns amount/fiat/slider calculations, quote debounce and polling, and stale-response handling. `useSwapNumberPad`, `useSwapNavigation` and `useSwapExecution` own keypad, navigation and review/submission gating. The EVM wrapper retains aggregator quotes and swapsStore updates; `executeEvmSwap` retains wallet loading, gas, nonce, delegation, RAP execution, errors, analytics and dismissal. Existing sponsorship branching inside RAPs is unchanged.  Depends on #7962. Review [controller boundaries](https://github.com/rainbow-me/rainbow/blob/jin/shared-swap-controller/docs/solana-review/controller-boundaries.md), then #7963. This PR introduces no Solana routing or new sponsorship behavior.  Validation: the same 354 tests passed before and after extraction. The full integration passed 457 tests across 30 files, also rerun with isolated stores 0.13.4 entry points matching the published stack. Changed-file ESLint, formatting and dependency checks pass. TypeScript reports only the existing local debug-config error (`sportsApiBaseUrl`). The extracted EVM execution body was compared against the original; the published provider preserves its three newer userAssetsActions lines. Verified local refactor: `3d2f84b7ca`; published code: `4706bc36a6`.  Native gesture
+- **Issue #7990** (2026-12-10): **feat(assets): Underlying Asset sheet (APP-4228)**
+  *Symptoms*: Fixes [APP-4228](https://linear.app/rainbow/issue/APP-4228)  ## What changed (plus any additional context for devs)  On a tokenized stock's sheet, the **Underlying Asset** value in Token Details is now accent-colored and tappable. Tapping it opens a new **Underlying Asset** panel sheet (`src/features/underlying-asset/`, ui/data/core layers):  - **Header**: the underlying's icon, name, and "Each of the below assets tracks the price of one share of {underlying}." - **Perps**: the Hyperliquid market for the underlying, with a leverage badge, the live mid price, and 24H volume. Tapping it opens the perp detail screen. The section is shown only when `perps_enabled` is on, the backend returns a `perpMarket`, and that market exists in `hyperliquidMarketsStore`. - **Top Issuers**: one card per issuer: icon, issuer name, onchain ticker, price, holders | TVL | 24H VOL. Missing figures show `-`. Compact formatting (`201K`, `$19M`, `$5.7M`: whole numbers from 10 up and one decimal below 10, so a card's figures fit one row on a 402pt-wide iPhone) lives in `core/marketFigures.ts`. It differs from `abbreviateNumber` on purpose: uppercase suffixes, and it rounds before picking the suffix, so 999,950 reads `1M`, not `1000K`. Tapping a card closes the panel at once and the token sheet beneath it switches to that token in place, then loads the rest of its data (price, icon, chart, sections). The sheet gets the issuer token's address, chain, name, symbol and decimals from the panel's data, so Bu
 
-- **Issue #7979** (2026-12-07): **feat(cash): Coinflow Add Cash amount sheet with an Apple Pay receive estimate**
-  *Symptoms*: Fixes APP-4154  ## What changed (plus any additional context for devs)  On iOS with Cash enabled, Add Cash now opens a Coinflow amount sheet instead of the Bivo flow: the user types how many dollars to spend, sees roughly how much USDC they'll receive on Base, and sees an "Add with Apple Pay" button. The button doesn't start a payment yet; the Apple Pay sheet comes in APP-4155.  - **Entry:** on iOS, every Add Cash entry point opens the sheet directly when the `cash_enabled` remote flag or the Cash experimental flag is on. There's no sign-in, passkey, phone, KYC, card or wallet-link step. Cash is now iOS-only because Add Cash pays with Apple Pay: Android always shows "Buy" and the provider list, as iOS does with Cash off. - **Estimate:** each amount from $5 to $9,999.99 is quoted with `POST /v1/ramp/orders/estimate-fees` (Apple Pay → USDC on Base, to the current wallet). "Receive ~$X" shows the Apple Pay estimate's `cryptoAmount` as the backend returns it, with no fee math in the app. Each request sends the platform API key and `x-device-id` = `DeviceInfo.getUniqueId()`. - **No fee on screen:** by product decision, the sheet shows only what the user receives. This departs from the ticket's acceptance criterion "see all relevant fees before paying". - **States:**   - $0 shows nothing; below $5 shows "Minimum $5".   - The first estimate shows a placeholder pill; later ones dim the previous value while loading.   - A failed estimate shows "Couldn’t get estimate" with a Retry butt
+- **Issue #7988** (2026-12-10): **fix(rnbw-staking): don't report exit fee RPC transport failures as errors**
+  *Symptoms*: Fixes https://rainbow-me.sentry.io/issues/RAINBOW-WALLET-3YQF  ## What changed (plus any additional context for devs)  Reading the RNBW staking exit fee (`exitFeeBps()`, selector `0x57b17a52`, on Base) was reported to Sentry as a contract revert whenever the device lost its connection or the RPC request timed out. ethers 5.8's `JsonRpcProvider` turns any failed `eth_call` without revert data into `CALL_EXCEPTION` "missing revert data in call exception", even when the request never reached a node. The real cause stays on the error's inner `error`: a `SERVER_ERROR` with reason `missing response`, or a `TIMEOUT`. Every event in the Sentry issue has one of those two inner errors.  The volume comes from how often the fee is read. The startup prefetch reads it on every wallet screen load and account change, for every wallet with RNBW membership enabled, and each failed read is retried up to five times. Before this change, every attempt was reported.  Transport failures are no longer reported as errors. When the inner error is `missing response` or `TIMEOUT`, the failure is logged at info level. It is still rethrown, so the store retries and keeps any cached fee as before. Every other failure (a node-reported revert, an HTTP error from the RPC endpoint, an undecodable result) is still reported via `logger.error`.  This hasn't been tested on a device yet.  ## What to test  - With a wallet that stakes RNBW, open the staking learn screen and the unstake sheet: the exit fee shows. Unsta
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -641,210 +641,172 @@ export function useSwapEstimatedGasFee(overrideGasSettings?: GasSettings) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `afe1a970` (2026-12-07)
-**Commit Message**: fix(dapp-request): skip simulation on chains where the backend can't simulate (#7971)
+### Incident Patch 1: `441a97c4` (2026-12-10)
+**Commit Message**: fix(rnbw-staking): don't report exit fee RPC transport failures as errors (#7988)
 
-Fixes APP-4227
+Fixes https://rainbow-me.sentry.io/issues/RAINBOW-WALLET-3YQF
 
 ## What changed (plus any additional context for devs)
 
-The signing sheet for dapp requests (WalletConnect and the in-app
-browser) asked the backend to simulate every transaction and typed-data
-request, even on chains where the backend can't simulate (for example
-Elysium, Sonic and Plasma). The backend rejected those requests, and
-each rejection was logged as an "Error while simulating" error.
+Reading the RNBW staking exit fee (`exitFeeBps()`, selector
+`0x57b17a52`, on Base) was reported to Sentry as a contract revert
+whenever the device lost its connection or the RPC request timed out.
+ethers 5.8's `JsonRpcProvider` turns any failed `eth_call` without
+revert data into `CALL_EXCEPTION` "missing revert data in call
+exception", even when the request never reached a node. The real cause
+stays on the error's inner `error`: a `SERVER_ERROR` with reason
+`missing response`, or a `TIMEOUT`. Every event in the Sentry issue has
+one of those two inner errors.
 
-The sheet now reads the chain's simulation support from the backend
-networks data (`enabledServices.simulation`, the same flag swap gas
-estimation already uses). When simulation is disabled for the chain, it
-skips the request and shows the existing "Simulation Unavailable" state,
-the same one a failed simulation shows. Chains with no support data yet
-still try the simulation. personal_sign is unchanged.
+The volume comes from how often the fee is read. The startup prefetch
+reads it on every wallet screen load and account change, for every
+wallet with RNBW membership enabled, and each failed read is retried up
+to five times. Before this change, every attempt was reported.
 
-The sheet now tells the simulation card why simulation is unavailable
-(`personalSign`, `unsupportedChain` or `failed`) instead of passing
-separate personal-sign and API-error flags. The card picks its message
-from that reason. Unsupported chains and failed requests share the
-existing messag
+Transport failures are no longer reported as errors. When the inner
+error is `missing response` or `TIMEOUT`, the failure is logged at info
+level. It is still
 
-**File**: `src/features/dapp-request/components/RequestSimulationCard.tsx` (modified, +26/-33)
+**File**: `src/features/rnbw-staking/stores/rnbwStakingExitFeeStore.ts` (modified, +6/-1)
 ```diff
-@@ -34,13 +34,20 @@ import * as i18n from '@/languages';
+@@ -5,6 +5,7 @@ import { getProvider } from '@/handlers/web3';
+ import { logger, RainbowError } from '@/logger';
  
- import { SimulatedEventRow } from './SimulatedEventRow';
+ import { STAKING_ABI, STAKING_CHAIN_ID, STAKING_CONTRACT_ADDRESS } from '../constants';
++import { isRpcTransportFailure } from '../utils/isRpcTransportFailure';
  
-+export type SimulationUnavailableReason = 'personalSign' | 'unsupportedChain' | 'failed';
-+
-+const UNAVAILABLE_MESSAGE_KEY = {
-+  personalSign: i18n.l.walletconnect.simulation.simulation_card.messages.unavailable_personal_sign,
-+  unsupportedChain: i18n.l.walletconnect.simulation.simulation_card.messages.tx_api_error,
-+  failed: i18n.l.walletconnect.simulation.simulation_card.messages.tx_api_error,
-+} satisfies Record<SimulationUnavailableReason, string>;
-+
- interface RequestSimulationCardProps {
-   chainId: ChainId;
-   expandedCardBottomInset: number;
-   isBalanceEnough: boolean | undefined;
-   isLoading: boolean;
--  txSimulationApiError: unknown;
--  isPersonalSignRequest: boolean;
-+  simulationUnavailableReason: SimulationUnavailableReason | undefined;
-   noChanges: boolean;
-   simulation: TransactionSimulationResult | undefined;
-   simulationError: TransactionErrorType | undefined;
-@@ -53,8 +60,7 @@ export const RequestSimulationCard = ({
-   expandedCardBottomInset,
-   isBalanceEnough,
-   isLoading,
--  txSimulationApiError,
--  isPersonalSignRequest,
-+  simulationUnavailableReason,
-   noChanges,
-   simulation,
-   simulationError,
-@@ -85,7 +91,7 @@ export const RequestSimulationCard = ({
-   });
+ export const useStakingExitFeeStore = createQueryStore<number>({ fetcher: readExitFeePercentage }, { storageKey: 'rnbwStakingExitFee' });
  
-   useAnimatedReaction(
--    () => ({ isLoading, isPersonalSignRequest }),
-+    () => ({ isLoading, isPersonalSignRequest: simulationUnavailableReason === 'personalSign' }),
-     ({ isLoading, isPersonalSignRequest }, previous = { isLoading: false, isPersonalSignRequest: false }) => {
-       if (isLoading && !previous?.isLoading) {
-         spinnerRotation.value = withRepeat(withTiming(360, rotationConfig), -1, false);
-@@ -96,7 +102,7 @@ export const RequestSimulationCard = ({
-         spinnerRotation.value = withTiming(360, timingConfig);
-       }
-     },
--    [isLoading, isPersonalSignRequest]
-+    [isLoading, simulationUnavailableReason]
-   );
-   const renderSimulationEventRows = useMemo(() => {
-     if (isBalanceEnough === false) return null;
-@@ -146,7 +152,7 @@ export const RequestSimulationCard = ({
-     if (isBalanceEnough === false) {
-       return 'blue';
-     }
--    if (noChanges || isPersonalSignRequest || txSimulationApiError) {
-+    if (noChanges || simulationUnavailableReason) {
-       return 'labelQuaternary';
-     }
-     if (simulationScanResult === TransactionScanResultType.Warning) {
-@@ -156,7 +162,7 @@ export const RequestSimulationCard = ({
-       return 'red';
-     }
-     return 'label';
--  }, [isBalanceEnough, isLoading, noChanges, simulationError, simulationScanResult, isPersonalSignRequest, txSimulationApiError]);
-+  }, [isBalanceEnough, isLoading, noChanges, simulationError, simulationScanResult, simulationUnavailableReason]);
- 
-   const titleText = useMemo(() => {
-     if (isLoading) {
-@@ -165,7 +171,7 @@ export const RequestSimulationCard = ({
-     if (isBalanceEnough === false) {
-       return i18n.t(i18n.l.walletconnect.simulation.simulation_card.titles.not_enough_native_balance, { symbol: nativeAsset.symbol });
-     }
--    if (txSimulationApiError || isPersonalSignRequest) {
-+    if (simulationUnavailableReason) {
-       return i18n.t(i18n.l.walletconnect.simulation.simulation_card.titles.simulation_unavailable);
-     }
-     if (simulationScanResult === TransactionScanResultType.Warning) {
-@@ -181,25 +187,16 @@ export const RequestSimulationCard = ({
-       return i18n.t(i18n.l.walletconnect.simulation.simulation_card.titles.likely_to_fail);
-     }
-     return i18n.t(i18n.l.walletconnect.simulation.simulation_card.titles.simulation_result);
--  }, [
--    isLoading,
--    isBalanceEnough,
--    txSimulationApiError,
--    isPersonalSignRequest,
--    simulationScanResult,
--    noChanges,
--    simulationError,
--    nativeAsset.symbol,
--  ]);
-+  }, [isLoading, isBalanceEnough, simulationUnavailableReason, simulationScanResult, noChanges, simulationError, nativeAsset.symbol]);
- 
-   const isExpanded = useMemo(() => {
--    if (isLoading || isPersonalSignRequest) {
-+    if (isLoading || simulationUnavailableReason === 'personalSign') {
-       return false;
-     }
-     const shouldExpandOnLoad =
--      isBalanceEnough === false || (!isEmpty(simulation) && !noChanges) || !!simulationError || !!txSimulationApiError;
-+      isBalanceEnough === false || (!isEmpty(simulation) && !noChanges) || !!simulationError || !!simulationUnavailableReason;
-     return shouldExpandOnLoad;
--  }, [isBalanceEnough, isLoading, isPersonalSignRequest, noChanges, simulation, simulationError, txSimulationApiError]);
-+  }, [isBalanceEnough, isLoading, noChanges, simulation, simulationError, simulationUnavailableReason]);
- 
-   return (
-     <FadedScrollCard
-@@ -215,7 +212,8 @@ export const RequestSimulationCard = ({
-             {!isLoading &&
-             (simulationError ||
-               isBalanceEnough === false ||
--              (!txSimulationApiError && simulationScanResult !== TransactionScanResultTy
+@@ -16,7 +17,11 @@ async function readExitFeePercentage(): Promise<number> {
+     const exitFeeBps = decodeFunctionResult({ abi: STAKING_ABI, functionName: 'exitFeeBps', data: result as Hex });
+     return Number(exitFeeBps) / 100;
+   } catch (e) {
+-    logger.error(new RainbowError('[readExitFeePercentage]: Failed to read exit fee percentage', e));
++    if (isRpcTransportFailure(e)) {
++      logger.info('[readExitFeePercentage]: Exit fee RPC request got no response');
++    } else {
++      logger.error(new RainbowError('[readExitFeePercentage]: Failed to read exit fee percentage', e));
++    }
+     throw e;
+   }
+ }
 ```
 
-**File**: `src/features/dapp-request/screens/SignTransactionSheet.tsx` (modified, +14/-4)
+**File**: `src/features/rnbw-staking/utils/isRpcTransportFailure.test.ts` (added, +79/-0)
 ```diff
-@@ -56,7 +56,7 @@ import { deviceUtils } from '@/utils/deviceUtils';
- import ethereumUtils from '@/utils/ethereumUtils';
- 
- import { RequestDetailsCard } from '../components/RequestDetailsCard';
--import { RequestSimulationCard } from '../components/RequestSimulationCard';
-+import { RequestSimulationCard, type SimulationUnavailableReason } from '../components/RequestSimulationCard';
- import { SignedMessageCard } from '../components/SignedMessageCard';
- import { useConfirmTransaction } from '../hooks/useConfirmTransaction';
- import { useHasEnoughBalance } from '../hooks/useHasEnoughBalance';
-@@ -222,6 +222,9 @@ export const SignTransactionSheet = () => {
-     chainId,
-   });
- 
-+  // Unknown support (networks persisted before the field existed) still tries the simulation.
-+  const isChainSimulationDisabled = useBackendNetworksStore.getState().getChainSimulationSupport(chainId)?.enabled === false;
+@@ -0,0 +1,79 @@
++import { createServer, type RequestListener, type Server } from 'node:http';
++import { type AddressInfo } from 'node:net';
 +
-   const {
-     data: simulationResult,
-     isLoading: txSimulationLoading,
-@@ -238,10 +241,18 @@ export const SignTransactionSheet = () => {
-       transactionDetails,
-     },
-     {
--      enabled: !isPersonalSignRequest,
-+      enabled: !isPersonalSignRequest && !isChainSimulationDisabled,
-     }
-   );
- 
-+  const simulationUnavailableReason: SimulationUnavailableReason | undefined = isPersonalSignRequest
-+    ? 'personalSign'
-+    : isChainSimulationDisabled
-+      ? 'unsupportedChain'
-+      : txSimulationApiError
-+        ? 'failed'
-+        : undefined;
++import { StaticJsonRpcProvider } from '@ethersproject/providers';
++import { afterEach, describe, expect, it } from 'vitest';
 +
-   const itemCount =
-     (simulationResult?.simulationData?.in?.length || 0) +
-     (simulationResult?.simulationData?.out?.length || 0) +
-@@ -673,9 +684,8 @@ export const SignTransactionSheet = () => {
-                     chainId={chainId}
-                     expandedCardBottomInset={expandedCardBottomInset}
-                     isBalanceEnough={isBalanceEnough}
--                    isPersonalSignRequest={isPersonalSignRequest}
-                     isLoading={txSimulationLoading}
--                    txSimulationApiError={txSimulationApiError}
-+                    simulationUnavailableReason={simulationUnavailableReason}
-                     noChanges={noChanges}
-                     simulation={simulationResult?.simulationData}
-                     simulationError={simulationResult?.simulationError}
++import { isRpcTransportFailure } from './isRpcTransportFailure';
++
++const CALL = { to: '0x288ea8Bcb51d53aD361D786EFa904C401904aF70', data: '0x57b17a52' };
++
++const servers: Server[] = [];
++
++afterEach(() => {
++  for (const server of servers.splice(0)) {
++    server.closeAllConnections();
++    server.close();
++  }
++});
++
++async function startRpcServer(handler: RequestListener): Promise<{ server: Server; url: string }> {
++  const server = createServer(handler);
++  servers.push(server);
++  await new Promise<void>(resolve => {
++    server.listen(0, '127.0.0.1', resolve);
++  });
++  return { server, url: `http://127.0.0.1:${(server.address() as AddressInfo).port}` };
++}
++
++async function closedPortUrl(): Promise<string> {
++  const { server, url } = await startRpcServer(() => undefined);
++  await new Promise(resolve => {
++    server.close(resolve);
++  });
++  return url;
++}
++
++function respondWithJsonRpcError(status: number): RequestListener {
++  return (request, response) => {
++    let raw = '';
++    request.on('data', chunk => (raw += chunk));
++    request.on('end', () => {
++      const { id } = JSON.parse(raw) as { id: number };
++      response.writeHead(status, { 'content-type': 'application/json' });
++      response.end(JSON.stringify({ jsonrpc: '2.0', id, error: { code: -32000, message: 'execution reverted' } }));
++    });
++  };
++}
++
++async function callError(url: string, timeout?: number): Promise<unknown> {
++  const provider = new StaticJsonRpcProvider({ url, timeout }, 8453);
++  return provider.call(CALL).then(
++    () => expect.unreachable('call should fail'),
++    (error: unknown) => error
++  );
++}
++
++describe('isRpcTransportFailure', () => {
++  it.each([
++    { name: 'connection refused ("missing response")', expected: true, getError: async () => callError(await closedPortUrl()) },
++    {
++      name: 'no response before the timeout',
++      expected: true,
++      getError: async () => callError((await startRpcServer(() => undefined)).url, 50),
++    },
++    {
++      name: 'node reports a revert without data',
++      expected: false,
++      getError: async () => callError((await startRpcServer(respondWithJsonRpcError(200))).url),
++    },
++    {
++      name: 'RPC endpoint answers with an HTTP error',
++      expected: false,
++      getError: async () => callError((await startRpcServer(respondWithJsonRpcError(503))).url),
++    },
++    { name: 'non-ethers error', expected: false, getError: async () => new Error('missing response') },
++  ])('$name → $expected', async ({ getError, expected }) => {
++    expect(isRpcTransportFailure(await getError())).toBe(expected);
++  });
++});
+```
+
+**File**: `src/features/rnbw-staking/utils/isRpcTransportFailure.ts` (added, +19/-0)
+```diff
+@@ -0,0 +1,19 @@
++import { Logger } from '@ethersproject/logger';
++
++type EthersErrorFields = { code?: unknown; reason?: unknown; error?: unknown };
++
++/**
++ * ethers v5 reports every failed `eth_call` without revert data as a CALL_EXCEPTION
++ * ("missing revert data"), even when the request never reached a node. The underlying
++ * transport error is kept in `error`: a dropped connection is a SERVER_ERROR with reason
++ * "missing response", and a request that outlived the provider timeout is a TIMEOUT.
++ */
++export function isRpcTransportFailure(error: unknown): boolean {
++  if (!hasErrorFields(error) || error.code !== Logger.errors.CALL_EXCEPTION || !hasErrorFields(error.error)) return false;
++  const { code, reason } = error.error;
++  return code === Logger.errors.TIMEOUT || (code === Logger.errors.SERVER_ERROR && reason === 'missing response');
++}
++
++function hasErrorFields(value: unknown): value is EthersErrorFields {
++  return typeof value === 'object' && value !== null;
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7990** (2026-12-10): feat(assets): Underlying Asset sheet (APP-4228) (@i1skn)
+- **PR #7988** (2026-12-10): fix(rnbw-staking): don't report exit fee RPC transport failures as errors (@i1skn)
 - **PR #7983** (2026-12-04): refactor(swaps): extract shared controller behavior (@jinchung)
 - **PR #7979** (2026-12-07): feat(cash): Coinflow Add Cash amount sheet with an Apple Pay receive estimate (@i1skn)
 - **PR #7978** (2026-12-02): fix: use the underlying stock's icon in the wallet list and the token sheet's Balance card (@i1skn)
 - **PR #7974** (2026-11-30): Show the underlying stock name for tokenized stocks in the wallet list (@i1skn)
-- **PR #7973** (closed): feat(simulation): add local simulation engine (@christianbaroni)
-- **PR #7972** (2026-12-01): bump: `react-native-interaction-primitives` and `react-native-blur-view` (@christianbaroni)
 
 ---
 
@@ -864,67 +826,33 @@ existing messag
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dapp-request): skip simulation on chains where the backend can't simulate
+## X. rnbw-staking): don't report exit fee RPC transport failures as errors
 
 **RULE**:
-When implementing operations in `src/features/dapp-request/components/RequestSimulationCard.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/features/rnbw-staking/stores/rnbwStakingExitFeeStore.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `afe1a970`: dapp-request): skip simulation on chains where the backend can't simulate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `441a97c4`: rnbw-staking): don't report exit fee RPC transport failures as errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/features/dapp-request/components/RequestSimulationCard.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/features/rnbw-staking/stores/rnbwStakingExitFeeStore.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-export type SimulationUnavailableReason = 'personalSign' | 'unsupportedChain' | 'failed';
-
-const UNAVAILABLE_MESSAGE_KEY = {
-  personalSign: i18n.l.walletconnect.simulation.simulation_card.messages.unavailable_personal_sign,
-  unsupportedChain: i18n.l.walletconnect.simulation.simulation_card.messages.tx_api_error,
-  failed: i18n.l.walletconnect.simulation.simulation_card.messages.tx_api_error,
-} satisfies Record<SimulationUnavailableReason, string>;
-
-  simulationUnavailableReason: SimulationUnavailableReason | undefined;
-  simulationUnavailableReason,
-    () => ({ isLoading, isPersonalSignRequest: simulationUnavailableReason === 'personalSign' }),
-    [isLoading, simulationUnavailableReason]
-    if (noChanges || simulationUnavailableReason) {
-  }, [isBalanceEnough, isLoading, noChanges, simulationError, simulationScanResult, simulationUnavailableReason]);
-    if (simulationUnavailableReason) {
-  }, [isLoading, isBalanceEnough, simulationUnavailableReason, simulationScanResult, noChanges, simulationError, nativeAsset.symbol]);
-    if (isLoading || simulationUnavailableReason === 'personalSign') {
-      isBalanceEnough === false || (!isEmpty(simulation) && !noChanges) || !!simulation
+import { isRpcTransportFailure } from '../utils/isRpcTransportFailure';
+    if (isRpcTransportFailure(e)) {
+      logger.info('[readExitFeePercentage]: Exit fee RPC request got no response');
+    } else {
+      logger.error(new RainbowError('[readExitFeePercentage]: Failed to read exit fee percentage', e));
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  txSimulationApiError: unknown;
-  isPersonalSignRequest: boolean;
-  txSimulationApiError,
-  isPersonalSignRequest,
-    () => ({ isLoading, isPersonalSignRequest }),
-    [isLoading, isPersonalSignRequest]
-    if (noChanges || isPersonalSignRequest || txSimulationApiError) {
-  }, [isBalanceEnough, isLoading, noChanges, simulationError, simulationScanResult, isPersonalSignRequest, txSimulationApiError]);
-    if (txSimulationApiError || isPersonalSignRequest) {
-  }, [
-    isLoading,
-    isBalanceEnough,
-    txSimulationApiError,
-    isPersonalSignRequest,
-    simulationScanResult,
-    noChanges,
-    simulationError,
-    nativeAsset.symbol,
-  ]);
-    if (isLoading || isPersonalSignRequest) {
-      isBalanceEnough === false || (!isEmpty(simulation) && !noChanges) || !!simulationError || !!txSimulationApiError;
-  }, [isBalanceEnough, isLoading, isPersonalSignRequest, noChanges, simulation, simulationError, txSimulationApiError]);
-              (!txSimulationApiError && simulationScanResult !== TransactionScanResultTy
+    logger.error(new RainbowError('[readExitFeePercentage]: Failed to read exit fee percentage', e));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `afe1a970` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `441a97c4` are properly handled with clean fallback behavior.

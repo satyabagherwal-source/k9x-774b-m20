@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T11:58:25.397Z",
+  "last_updated": "2026-12-11T12:10:05.162Z",
   "total_records": 3831,
   "domains": {
     "A": {
@@ -9937,8 +9937,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "851790056154f94c7eb6d5677dbe54099a4d4a4b75b891635d5a091e90da4da7",
-      "created_at": "2026-12-11T06:18:12.037Z"
+      "content_hash": "91f41ed853c831e07ddd0ec9d8f765fd5254c114e4d9d08c5fc3f062a0f7196e",
+      "created_at": "2026-12-11T12:09:57.419Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -16892,8 +16892,8 @@
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "repository": "okteto/okteto",
-      "content_hash": "25edf54ec6ceb18cee7d63b840bffb4a38375ed793d405b8550f0ca0b9db3341",
-      "created_at": "2026-12-10T02:23:27.044Z"
+      "content_hash": "8cb6b492582f7339a3cfdff2df3b9cd5b2bd996074fa57ee22b684e8f1929113",
+      "created_at": "2026-12-11T12:09:56.653Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants",
@@ -16979,8 +16979,8 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-learnings-content-information-intelligence-okteto-okteto-learnings.md",
       "repository": "okteto-okteto-learnings",
-      "content_hash": "e3bf88575fff7aa39a3de67ea80cc42dda16770cb2952761789994a5f15f0602",
-      "created_at": "2026-12-10T02:23:41.157Z"
+      "content_hash": "7352e6e14eb4de9d76080576b561a92c3aa7a678cf8a78faca8f8b8c3bfb0d88",
+      "created_at": "2026-12-11T12:10:05.162Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
@@ -20082,8 +20082,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-research-knowledge-intelligen.md",
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
-      "content_hash": "dbbb2acedc8a9f00a14f53e06f8f241dbe8e6f37c36ef77d4b261d96d86b4363",
-      "created_at": "2026-12-06T06:10:26.677Z"
+      "content_hash": "aa552ebbe5e19c31ecee566704027a57a8924ad95e3e5c1f568d20847c8e54f2",
+      "created_at": "2026-12-11T12:09:45.727Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -20127,8 +20127,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-learnings-research-knowledge-.md",
       "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
-      "content_hash": "93ec09cc194722a699953976b31a2d5616d7b9fbb3e464fca289b1855d3a1cdf",
-      "created_at": "2026-12-06T06:10:38.609Z"
+      "content_hash": "c5089147bab8349c3cc8247ea36a17205c50416e04b76b168e561a1821ce2ffe",
+      "created_at": "2026-12-11T12:10:01.007Z"
     },
     "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-learnings-core-invariants",
@@ -36613,8 +36613,8 @@
       "title": "Technical Construction Intelligence: rainbow-me/rainbow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rainbow-me-rainbow-technical-construction-intelligence-rainbow-me-rainbow-core-i.md",
       "repository": "rainbow-me/rainbow",
-      "content_hash": "45cb126b4efa5c13772c51eb680282277cd16f3e09a975bf26c7274fe57d7f93",
-      "created_at": "2026-11-20T04:58:03.957Z"
+      "content_hash": "462dde9508f758a86540e959fcc08888ea5c9a30863a0621841e938bbd6c1022",
+      "created_at": "2026-12-11T12:09:53.441Z"
     },
     "domain_intelligence-technical-construction-intelligence-rainbow-me-rainbow-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rainbow-me-rainbow-learnings-core-invariants",
@@ -36622,8 +36622,8 @@
       "title": "Technical Construction Intelligence: rainbow-me-rainbow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rainbow-me-rainbow-learnings-technical-construction-intelligence-rainbow-me-rain.md",
       "repository": "rainbow-me-rainbow-learnings",
-      "content_hash": "2327896305160bd822a1e5be61f7e714cdba4d0164f683e4aff053afbc6f31a1",
-      "created_at": "2026-11-20T04:58:13.997Z"
+      "content_hash": "4efd0a43ff30b73e78d2e75444b7a2d78f54103eb151d1b6f9605b250b272c20",
+      "created_at": "2026-12-11T12:10:02.232Z"
     },
     "domain_intelligence-search-distribution-intelligence-crawlcove-hreflang-checker-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-crawlcove-hreflang-checker-core-invariants",

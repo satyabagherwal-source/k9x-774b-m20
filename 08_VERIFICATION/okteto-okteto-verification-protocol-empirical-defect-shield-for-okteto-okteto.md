@@ -4,22 +4,22 @@
 {
   "source_repository": "okteto/okteto",
   "source_url": "https://github.com/okteto/okteto",
-  "source_version": "f942e95a",
+  "source_version": "721121cd",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T02:23:26.789Z",
+  "timestamp": "2026-12-11T12:09:56.323Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-okteto-okteto",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [okteto/okteto](https://github.com/okteto/okteto) (Revision: `f942e95a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T02:23:26.789Z`  
+> **Provenance**: Harvested from [okteto/okteto](https://github.com/okteto/okteto) (Revision: `721121cd`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T12:09:56.323Z`  
 > **Learning ID**: `learn-github-okteto-okteto`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `okteto/okteto` (Commit: `f942e95a`)
+- **Target Repository**: `okteto/okteto` (Commit: `721121cd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/okteto-okteto-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/okteto/okteto](https://github.com/okteto/okteto))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T02:23:25.494Z  
+> **Harvest Timestamp**: 2026-12-11T12:09:54.324Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Develop your applications directly in your Kubernetes Cluster
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 3558 stars
+- **Stars / Engagement**: 3557 stars
 
 ---
 
@@ -1208,543 +1208,116 @@ func (e *jsonExecutor) cleanUp(err error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f942e95a` (2026-12-09)
-**Commit Message**: fix: update vulnerable dependencies (#5326)
+### Incident Patch 1: `721121cd` (2026-12-10)
+**Commit Message**: security: pin pre-commit hooks to latest SHA (#5322)
 
-- Update kubectl from 1.35.11 to 1.36.8 (fixes CVE-2026-39821, CVE-2026-78661, CVE-2026-78669, CVE-2026-56851)
-- Update syncthing from 2.1.3 to 2.2.0 in the image and the CLI download (fixes 16 HIGH: Go stdlib, x/crypto, x/net and x/text CVEs)
-- Update helm 3 from 3.22.1 to 3.22.2 (fixes CVE-2026-111943)
-- Update busybox from 1.36.1 to 1.37.0 (fixes CVE-2022-48174, CVE-2023-42363, CVE-2023-42364, CVE-2023-42365, CVE-2023-42366)
-- Update github.com/andybalholm/brotli from v1.2.0 to v1.2.8 (fixes GO-2026-6888)
-- Update golang.org/x/net from v0.62.0 to v0.64.0 (fixes CVE-2026-97044, CVE-2026-97047)
-
-Resolves 22 HIGH severity vulnerabilities reported by Trivy, plus the busybox and brotli CVEs that Grype reports.
-
+Signed-off-by: John Bampton <[REDACTED_EMAIL]>
 Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
+Co-authored-by: Javier Lopez <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `Dockerfile` (modified, +6/-6)
+**File**: `.pre-commit-config.yaml` (modified, +6/-6)
 ```diff
-@@ -1,19 +1,19 @@
- # Base image versions - Centralized version control for easier updates
- # Kubernetes tools (kubectl, Helm 3, Helm 4, kustomize)
--ARG KUBECTL_VERSION=1.35.11
--ARG HELM3_VERSION=3.22.1
-+ARG KUBECTL_VERSION=1.36.8
-+ARG HELM3_VERSION=3.22.2
- ARG HELM4_VERSION=4.3.2
- ARG KUSTOMIZE_VERSION=5.8.2
- # Okteto components
--ARG SYNCTHING_VERSION=2.1.3
--ARG SYNCTHING_SHA=sha256:8c8ff37ab6aa8be23b700648a90fa9412e214852e9fd6ea8477c8334792daec0
-+ARG SYNCTHING_VERSION=2.2.0
-+ARG SYNCTHING_SHA=sha256:49a99e4b6c1304ecd7b726a0fc04c6481a51aa47b5b1cecfb7b595f2ef4f9078
- # Base images
- ARG GOLANG_VERSION=1.26.11
- ARG GOLANG_SHA=sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52
- ARG ALPINE_VERSION=3.23
- ARG ALPINE_SHA=sha256:85fe1e81d6758c208f3e1eed4338a1997e19d4be002d4dd32d3100c9a8c010a0
--ARG BUSYBOX_VERSION=1.36.1
--ARG BUSYBOX_SHA=sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
-+ARG BUSYBOX_VERSION=1.37.0
-+ARG BUSYBOX_SHA=sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
- ARG DEBIAN_BOOKWORM_SLIM_SHA=sha256:0104b334637a5f19aa9c983a91b54c89887c0984081f2068983107a6f6c21eeb
- ARG GIT_VERSION=2.56.1
- # Minimum ca-certificates: 20261020-r0 drops the emSign roots behind the eMudhra compromise (CVE-2026-111943)
-```
-
-**File**: `go.mod` (modified, +3/-3)
-```diff
-@@ -37,7 +37,7 @@ require (
- 	github.com/spf13/cobra v1.10.2
- 	github.com/src-d/enry/v2 v2.1.0
- 	github.com/stern/stern v1.22.0
--	golang.org/x/crypto v0.59.0
-+	golang.org/x/crypto v0.60.0
- 	golang.org/x/oauth2 v0.37.0
- 	golang.org/x/sync v0.25.0
- 	golang.org/x/term v0.48.0
-@@ -62,7 +62,7 @@ require (
- 	github.com/VividCortex/ewma v1.2.0 // indirect
- 	github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d // indirect
- 	github.com/agext/levenshtein v1.2.3
--	github.com/andybalholm/brotli v1.2.0 // indirect
-+	github.com/andybalholm/brotli v1.2.8 // indirect
- 	github.com/anmitsu/go-shlex v0.0.0-20200514113438-38f4b401e2be // indirect
- 	github.com/bgentry/go-netrc v0.0.0-20140422174119-9fd32a8b3d3d // indirect
- 	github.com/chai2010/gettext-go v1.0.2 // indirect
-@@ -134,7 +134,7 @@ require (
- 	go.opentelemetry.io/otel/sdk v1.47.0 // indirect
- 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
- 	go.opentelemetry.io/proto/otlp v1.11.1 // indirect
--	golang.org/x/net v0.62.0 // indirect
-+	golang.org/x/net v0.64.0 // indirect
- 	golang.org/x/sys v0.50.0 // indirect
- 	golang.org/x/text v0.44.0 // indirect
- 	golang.org/x/time v0.16.0 // indirect
-```
-
-**File**: `go.sum` (modified, +6/-6)
-```diff
-@@ -78,8 +78,8 @@ github.com/agext/levenshtein v1.2.3 h1:YB2fHEn0UJagG8T1rrWknE3ZQzWM06O8AMAatNn7l
- github.com/agext/levenshtein v1.2.3/go.mod h1:JEDfjyjHDjOF/1e4FlBE/PkbqA9OfWu2ki2W0IB5558=
- github.com/anchore/go-struct-converter v0.1.0 h1:2rDRssAl6mgKBSLNiVCMADgZRhoqtw9dedlWa0OhD30=
- github.com/anchore/go-struct-converter v0.1.0/go.mod h1:rYqSE9HbjzpHTI74vwPvae4ZVYZd1lue2ta6xHPdblA=
--github.com/andybalholm/brotli v1.2.0 h1:ukwgCxwYrmACq68yiUqwIWnGY0cTPox/M94sVwToPjQ=
--github.com/andybalholm/brotli v1.2.0/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
-+github.com/andybalholm/brotli v1.2.8 h1:H9F6r7RNwzSRsx/lytpIYkbjNFMt2yNBwsJ2+0gpx78=
-+github.com/andybalholm/brotli v1.2.8/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
- github.com/anmitsu/go-shlex v0.0.0-20200514113438-38f4b401e2be h1:9AeTilPcZAjCFIImctFaOjnTIavg87rW78vTPkQqLI8=
- github.com/anmitsu/go-shlex v0.0.0-20200514113438-38f4b401e2be/go.mod h1:ySMOLuWl6zY27l47sB3qLNK6tF2fkHG55UZxx8oIVo4=
- github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPdPJAN/hZIm0C4OItdklCFmMRWYpio=
-@@ -742,8 +742,8 @@ golang.org/x/crypto v0.0.0-20190605123033-f99c8df09eb5/go.mod h1:yigFU9vqHzYiE8U
- golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8UmvKecakEJjdnWj3jj499lnFckfCI=
- golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
- golang.org/x/crypto v0.0.0-20220622213112-05595931fe9d/go.mod h1:IxCIyHEi3zRg3s0A5j5BB6A9Jmi73HwBIUl50j+osU4=
--golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
--golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
-+golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
-+golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
- golang.org/x/exp v0.0.0-20190121172915-509febef88a4/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
- golang.org/x/exp v0.0.0-20190306152737-a1d7652674e8/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
- golang.org/x/exp v0.0.0-20190510132918-efd6b22b2522/go.mod h1:ZjyILWgesfNpC6sMxTJOJm9Kp84zZh5NQWvqDGG3Qr8=
-@@ -791,8 +791,8 @@ golang.org/x/net v0.0.0-20210226172049-e18ecbb05110/go.mod h1:m0MpNAwzfU5UDzcl9v
- golang.org/x/net v0.0.0-20211112202133-69e39bad7dc2/go.mod h1:9nx3DQGgdP8bBQD5qxJ1jj9UTztislL4KSBs9R2vV5Y=
- golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug+ECip1KBveYUHfp+8e9klMJ9c=
- golang.org/x/net v0.7.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
--golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
--golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
-+golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
-+golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
- golang.org/x/oauth2 v0.0.0-20180821212333-d2e6202438be/go.mod h1:N/0e6XlmueqKjAGxoOufVs8QHGRruUQn6yWY3a++T0U=
- golang.org/x/oauth2 v0.0.0-20190226205417-e64efc72b421/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
- golang.org/x/oauth2 v0.0.0-20190604053449-0f29369cfe45/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
-```
-
-**File**: `pkg/syncthing/install.go` (modified, +1/-1)
-```diff
-@@ -30,7 +30,7 @@ import (
- )
+@@ -27,15 +27,15 @@ repos:
  
- const (
--	syncthingVersion          = "2.1.3"
-+	syncthingVersion          = "2.2.0"
- 	syncthingVersionStringNew = 3
- 	syncthingVersionStringOld = 2
- )
+   # check for secrets
+   - repo: https://github.com/gitleaks/gitleaks
+-    rev: v8.30.0
++    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
+     hooks:
+       - id: gitleaks
+         name: run gitleaks
+         description: detect hardcoded secrets with gitleaks
+ 
+   # general checks for the repository
+   - repo: https://github.com/pre-commit/pre-commit-hooks
+-    rev: v6.0.0
++    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+     hooks:
+       - id: check-added-large-files
+         description: prevent giant files from being committed
+@@ -78,7 +78,7 @@ repos:
+ 
+   # check spelling through all the repository
+   - repo: https://github.com/codespell-project/codespell
+-    rev: v2.4.1
++    rev: 57b21406f092110c18776e39b0bda50d37c945c8 # frozen: v2.4.3
+     hooks:
+       - id: codespell
+         name: run codespell
+@@ -87,7 +87,7 @@ repos:
+ 
+   # markdown checks
+   - repo: https://github.com/igorshubovych/markdownlint-cli
+-    rev: v0.47.0
++    rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47 # frozen: v0.50.1
+     hooks:
+       - id: markdownlint
+         name: run markdownlint
+@@ -98,7 +98,7 @@ repos:
+ 
+   # shell checks
+   - repo: https://github.com/shellcheck-py/shellcheck-py
+-    rev: v0.11.0.1
++    rev: a6564f5d57444e123433a5c9af733e3975c77229 # frozen: v0.11.0.1-1
+     hooks:
+       - id: shellcheck
+         name: run shellcheck
+@@ -107,7 +107,7 @@ repos:
+ 
+   # yaml files check
+   - repo: https://github.com/adrienverge/yamllint
+-    rev: v1.37.1
++    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530 # frozen: v1.38.0
+     hooks:
+       - id: yamllint
+         name: run yamllint
 ```
 
 ---
 
-### Incident Patch 2: `222bc677` (2026-12-09)
-**Commit Message**: fix: clean up logging, command output and remote runner inputs (#5320)
+### Incident Patch 2: `cf2e71fb` (2026-12-10)
+**Commit Message**: build(deps): bump renovatebot/github-action from 48.0.0 to 48.0.1 (#5319)
 
-* fix: clean up logging, command output and remote runner inputs
+Bumps [renovatebot/github-action](https://github.com/renovatebot/github-action) from 48.0.0 to 48.0.1.
+- [Release notes](https://github.com/renovatebot/github-action/releases)
+- [Changelog](https://github.com/renovatebot/github-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/renovatebot/github-action/compare/v48.0.0...v48.0.1)
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+---
+updated-dependencies:
+- dependency-name: renovatebot/github-action
+  dependency-version: 48.0.1
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
-
-* fix: address review feedback
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
-
-* fix: address review feedback
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
-
-* fix: address review feedback
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
-
-* test: tidy up the deploy variables test
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
-
-* chore: trigger CI
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
-
-* fix: address review feedback
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: Javier Lopez <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.circleci/config.yml` (modified, +1/-0)
+**File**: `.github/workflows/renovate.yml` (modified, +1/-1)
 ```diff
-@@ -171,6 +171,7 @@ jobs:
-           command: |
-             export OKTETO_PATH=$(pwd)/artifacts/bin/okteto-Linux-x86_64
-             $(pwd)/artifacts/bin/okteto-Linux-x86_64 context use $OKTETO_CONTEXT --token ${OKTETO_API_INTEGRATION_TOKEN}
-+            export OKTETO_TOKEN=${OKTETO_API_INTEGRATION_TOKEN}
-             make integration-actions
+@@ -18,7 +18,7 @@ jobs:
+         uses: actions/checkout@v7
  
-   e2e-build:
-```
-
-**File**: `cmd/build/v2/smartbuild/hasher.go` (modified, +1/-1)
-```diff
-@@ -174,7 +174,7 @@ func (sh *serviceHasher) hash(buildInfo *build.Info, commitHash string, diff str
- 	fmt.Fprintf(&b, "image:%s;", buildInfo.Image)
- 
- 	hashFrom := b.String()
--	sh.ioCtrl.Logger().Infof("hashing build info: %s", hashFrom)
-+	sh.ioCtrl.Logger().Infof("hashing build info: commit %s, target %s, image %s", commitHash, buildInfo.Target, buildInfo.Image)
- 	oktetoBuildHash := sha256.Sum256([]byte(hashFrom))
- 	return hex.EncodeToString(oktetoBuildHash[:])
- }
-```
-
-**File**: `cmd/deploy/remote.go` (modified, +19/-13)
-```diff
-@@ -185,21 +185,27 @@ func (rd *remoteDeployer) Deploy(ctx context.Context, deployOptions *Options) er
- 
- // GetCommandFlags returns the remote-run flags with the name and the variables, quoted for the shell
- func GetCommandFlags(name string, vars []string) ([]string, error) {
--	var commandFlags []string
--	commandFlags = append(commandFlags, remote.CommandFlag("name", name))
--	if len(vars) > 0 {
--		var varsToAddForDeploy []string
--		variables, err := env.Parse(vars)
--		if err != nil {
--			return nil, err
--		}
--		for _, v := range variables {
--			varsToAddForDeploy = append(varsToAddForDeploy, remote.CommandFlag("var", v.Name+"="+v.Value))
--		}
--		commandFlags = append(commandFlags, strings.Join(varsToAddForDeploy, " "))
-+	varFlags, err := GetVarFlags(vars)
-+	if err != nil {
-+		return nil, err
- 	}
-+	return append([]string{remote.CommandFlag("name", name)}, varFlags...), nil
-+}
- 
--	return commandFlags, nil
-+// GetVarFlags returns the remote-run flags with the variables, quoted for the shell
-+func GetVarFlags(vars []string) ([]string, error) {
-+	if len(vars) == 0 {
-+		return nil, nil
-+	}
-+	variables, err := env.Parse(vars)
-+	if err != nil {
-+		return nil, err
-+	}
-+	var varFlags []string
-+	for _, v := range variables {
-+		varFlags = append(varFlags, remote.CommandFlag("var", v.Name+"="+v.Value))
-+	}
-+	return []string{strings.Join(varFlags, " ")}, nil
- }
- 
- func (*remoteDeployer) CleanUp(_ context.Context, _ error) {
-```
-
-**File**: `cmd/deploy/remote_test.go` (modified, +7/-0)
-```diff
-@@ -215,6 +215,13 @@ func TestGetCommandFlags(t *testing.T) {
- 	}
- }
- 
-+func TestGetVarFlagsLeavesOutTheName(t *testing.T) {
-+	flags, err := GetVarFlags([]string{"A=multi word value", "B=1"})
-+
-+	require.NoError(t, err)
-+	assert.Equal(t, []string{"--var 'A=multi word value' --var B=1"}, flags)
-+}
-+
- func Test_newRemoteDeployer(t *testing.T) {
- 	getBuildEnvVars := func() map[string]string { return nil }
- 	getDependencyEnvVars := func(_ environGetter) map[string]string { return nil }
-```
-
-**File**: `cmd/pipeline/deploy.go` (modified, +1/-1)
-```diff
-@@ -370,7 +370,7 @@ func (pc *Command) deployPipeline(ctx context.Context, opts *DeployOptions, out
- 		}
- 		pipelineOpts.WorkflowID = opts.WorkflowID
- 		pipelineOpts.ParentWorkflowID = opts.ParentWorkflowID
--		oktetoLog.Infof("deploy pipeline %s defined on file='%s' repository=%s branch=%s on namespace=%s", opts.Name, opts.File, opts.Repository, opts.Branch, opts.Namespace)
-+		oktetoLog.Infof("deploy pipeline %s defined on file='%s' repository=%s branch=%s on namespace=%s", opts.Name, opts.File, repository.NewRepository(opts.Repository).GetAnonymizedRepo(), opts.Branch, opts.Namespace)
- 
- 		resp, err = pc.okClient.Pipeline().Deploy(ctx, pipelineOpts)
- 		exit <- err
-```
-
-**File**: `cmd/pipeline/deploy_test.go` (modified, +35/-0)
-```diff
-@@ -14,6 +14,7 @@
- package pipeline
- 
- import (
-+	"bytes"
- 	"context"
- 	"encoding/base64"
- 	"errors"
-@@ -29,9 +30,11 @@ import (
- 	"github.com/okteto/okteto/pkg/analytics"
- 	"github.com/okteto/okteto/pkg/cmd/pipeline"
- 	"github.com/okteto/okteto/pkg/constants"
-+	oktetoLog "github.com/okteto/okteto/pkg/log"
- 	"github.com/okteto/okteto/pkg/model/utils"
- 	"github.com/okteto/okteto/pkg/okteto"
- 	"github.com/okteto/okteto/pkg/types"
-+	"github.com/sirupsen/logrus"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 	apiv1 "k8s.io/api/core/v1"
-@@ -235,6 +238,38 @@ func TestDeployPipelineSuccessful(t *testing.T) {
- 	assert.NoError(t, err)
- }
- 
-+func TestDeployPipelineDoesNotLogTheRepositoryUserInfo(t *testing.T) {
-+	out := &bytes.Buffer{}
-+	oktetoLog.Init(logrus.InfoLevel)
-+	oktetoLog.SetOutputFormat(oktetoLog.PlainFormat)
-+	oktetoLog.SetOutput(out)
-+	t.Cleanup(func() { oktetoLog.Init(logrus.InfoLevel) })
-+	okteto.CurrentStore = &okteto.ContextStore{
-+		CurrentContext: "test",
-+		Contexts: map[string]*okteto.Context{
-+			"test": {},
-+		},
-+	}
-+	pc := &Command{
-+		okClient: &client.FakeOktetoClient{
-+			PipelineClient: client.NewFakePipelineClient(&client.FakePipelineResponses{
-+				DeployResponse: &types.GitDeployResponse{Action: &types.Action{ID: "test", Name: "test"}},
-+			}),
-+		},
-+		k8sClientProvider: test.NewFakeK8sProvider(),
-+	}
-+	opts := &DeployOptions{
-+		Repository: "https://user:abc123@gitlab.example.com/group/repo.git",
-+		Name:       "test",
-+	}
-+
-+	err := pc.ExecuteDeployPipeline(context.Background(), opts)
-+
-+	require.NoError(t, err)
-+	require.Contains(t, out.String(), "repository=https://gitlab.example.com/group/repo")
-+	require.NotContains(t, out.String(), "abc123")
-+}
-+
- func TestDeployPipelineSuccessfulWithWait(t *testing.T) {
- 	ctx := context.Background()
- 	okteto.CurrentStore = &okteto.ContextStore{
-```
-
-**File**: `cmd/test/cmd.go` (modified, +2/-1)
-```diff
-@@ -400,7 +400,8 @@ func doRun(ctx context.Context, servicesToTest []string, options *Options, ioCtr
- 
- 		ctxCwd := path.Clean(path.Join(cwd, test.Context))
- 
--		commandFlags, err := deployCMD.GetCommandFlags(name, options.Variables)
-+		// the test name reaches remote-run in the RUN line, through TestName
-+		commandFlags, err := deployCMD.GetVarFlags(options.Variables)
- 		if err != nil {
- 			return metadata, err
- 		}
-```
-
-**File**: `cmd/utils/displayer/collapse_tty.go` (removed, +0/-409)
-```diff
-@@ -1,409 +0,0 @@
--// Copyright 2023 The Okteto Authors
--// Licensed under the Apache License, Version 2.0 (the "License");
--// you may not use this file except in compliance with the License.
--// You may obtain a copy of the License at
--//
--// http://www.apache.org/licenses/LICENSE-2.0
--//
--// Unless required by applicable law or agreed to in writing, software
--// distributed under the License is distributed on an "AS IS" BASIS,
--// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--// See the License for the specific language governing permissions and
--// limitations under the License.
--
--package displayer
--
--import (
--	"bufio"
--	"bytes"
--	"context"
--	"errors"
--	"fmt"
--	"os"
--	"regexp"
--	"runtime"
--	"strings"
--	"sync"
--	"text/template"
--	"time"
--
--	"github.com/manifoldco/promptui"
--	"github.com/manifoldco/promptui/screenbuf"
--	oktetoLog "github.com/okteto/okteto/pkg/log"
--	"golang.org/x/term"
--)
--
--const ansi = "[\u001B\u009B][[\\]()#;?]*(?:(?:(?:[a-zA-Z\\d]*(?:;[a-zA-Z\\d]*)*)?\u0007)|(?:(?:\\d{1,4}(?:;\\d{0,4})*)?[\\dA-PRZcf-ntqry=><~]))"
--
--var (
--	spinnerChars = []string{"⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"}
--	cursorUp     = "\x1b[1A"
--	resetLine    = "\x1b[0G"
--	re           = regexp.MustCompile(ansi)
--)
--
--// TTYCollapseDisplayer displays with a screenbuf
--type TTYCollapseDisplayer struct {
--	err                   error
--	commandContext        context.Context
--	stdoutScanner         *bufio.Scanner
--	stderrScanner         *bufio.Scanner
--	screenbuf             *screenbuf.ScreenBuf
--	cancel                context.CancelFunc
--	command               string
--	linesToDisplay        []string
--	numberOfLines         int
--	buildingpreviousLines int
--	isBuilding            bool
--}
--
--// Display displays the command output
--func (d *TTYCollapseDisplayer) Display(commandName string) {
--	d.command = commandName
--
--	d.hideCursor()
--	d.commandContext, d.cancel = context.WithCancel(context.Background())
--	wg := &sync.WaitGroup{}
--	wgDelta := 0
--	if d.stdoutScanner != nil {
--		wgDelta++
--	}
--	if d.stderrScanner != nil {
--		wgDelta++
--	}
--	wg.Add(wgDelta)
--
--	commandChan := make(chan bool, 1)
--	go d.displayCommand(commandChan)
--	if d.stdoutScanner != nil {
--		go d.displayStdout(wg)
--	}
--	if d.stderrScanner != nil {
--		go d.displayStderr(wg)
--	}
--	wg.Wait()
--	d.cancel()
--	<-commandChan
--}
--
--func (d *TTYCollapseDisplayer) displayCommand(commandChan chan bool) {
--	t := time.NewTicker(50 * time.Millisecond)
--	shouldExit := false
--	for {
--		for i := 0; i < len(spinnerChars); i++ {
--			select {
--			case <-t.C:
--				width, _, err := term.GetSize(int(os.Stdout.Fd()))
--				if err != nil {
--					oktetoLog.Infof("Error getting terminal size: %s", err)
--				}
--				commandLines := renderCommand(spinnerChars[i], d.command, width)
--				for _, commandLine := range commandLines {
--					if _, err := d.screenbuf.Write(commandLine); err != nil {
--						oktetoLog.Infof("Error writing command line: %s", err)
--					}
--				}
--				lines := renderLines(d.linesToDisplay, width)
--				for _, line := range lines {
--					if _, err := d.screenbuf.Write(line); err != nil {
--						oktetoLog.Infof("Error writing line: %s", err)
--					}
--				}
--				d.screenbuf.Flush()
--			case <-d.commandContext.Done():
--				shouldExit = true
--			}
--			if shouldExit {
--				break
--			}
--		}
--		if shouldExit {
--			break
--		}
--	}
--	commandChan <- true
--}
--
--func (d *TTYCollapseDisplayer) displayStdout(wg *sync.WaitGroup) {
--	for d.stdoutScanner.Scan() {
--		select {
--		case <-d.commandContext.Done():
--		default:
--			line := strings.TrimSpace(d.stdoutScanner.Text())
--			if isTopDisplay(line) {
--				prevState := d.isBuilding
--				d.isBuilding = checkIfIsBuildingLine(line)
--				if d.isBuilding && d.isBuilding != prevState {
--					d.buildingpreviousLines = len(d.linesToDisplay)
--				}
--				sanitizedLine := strings.ReplaceAll(line, cursorUp, "")
--				sanitizedLine = strings.ReplaceAll(sanitizedLine, resetLine, "")
--				d.linesToDisplay = append(d.linesToDisplay[:d.buildingpreviousLines-1], sanitizedLine)
--			} else {
--				if len(d.linesToDisplay) >= d.numberOfLines {
--					d.linesToDisplay = d.linesToDisplay[1:]
--				}
--				d.linesToDisplay = append(d.linesToDisplay, line)
--			}
--			if os.Stdout == oktetoLog.GetOutput() {
--				oktetoLog.AddToBuffer(oktetoLog.InfoLevel, "%s", line)
--			}
--			continue
--		}
--		break
--	}
--	if d.stdoutScanner.Err() != nil {
--		oktetoLog.Infof("Error reading command output: %s", d.stdoutScanner.Err().Error())
--	}
--	wg.Done()
--}
--
--func checkIfIsBuildingLine(line string) bool {
--	if strings.Contains(line, "Building") {
--		return !strings.Contains(line, "FINISHED")
--	}
--	return false
--}
--
--func (d *TTYCollapseDisplayer) displayStderr(wg *sync.WaitGroup) {
--	for d.stderrScanner.Scan() {
--		select {
--		case <-d.commandContext.Done():
--		default:
--			line := strings.TrimSpace(d.stderrScanner.Text())
--			d.err = errors.New(line)
--			if len(d.linesToDisplay) >= d.numberOfLines {
--				d.linesToDisplay = d.linesToDisplay[1:
+       - name: Run Renovate
+-        uses: renovatebot/github-action@v48.0.0
++        uses: renovatebot/github-action@v48.0.1
+         with:
+           configurationFile: .github/renovate.json
+           token: ${{ secrets.RENOVATEBOT_GITHUB_TOKEN }}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5332** (closed): Bump okteto/golang-ci to 2.11.0 (Go 1.27.5) (@devin-ai-integration[bot])
+- **PR #5331** (2026-12-10): [Backport release-3.26] fix: update vulnerable dependencies (@jLopezbarb)
+- **PR #5330** (2026-12-10): chore(deps): Update module github.com/cheggaaa/pb/v3 to v3.3.0 (@oktetobot)
 - **PR #5327** (2026-12-09): [Backport release-3.26] fix: clean up logging, command output and remote runner inputs (@jLopezbarb)
 - **PR #5326** (2026-12-09): fix: update vulnerable dependencies (@jLopezbarb)
-- **PR #5320** (2026-12-09): fix: clean up logging, command output and remote runner inputs (@jLopezbarb)
-- **PR #5315** (2026-12-01): [Backport release-3.26] fix: update vulnerable dependencies (helm4 4.3.2, git 2.56.1, kubectl 1.35.11, x/crypto v0.59.0) (@github-actions[bot])
-- **PR #5313** (2026-12-01): [Backport release-3.26] fix(analytics): stop a proxy that doesn't answer from stalling commands (@github-actions[bot])
-- **PR #5312** (2026-12-01): test(configmaps): fix flaky TestWaitForStatus on Windows (@jLopezbarb)
+- **PR #5322** (2026-12-10): security: pin pre-commit hooks to latest SHA (@jbampton)
 
 ---
 
@@ -1764,41 +1337,41 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update vulnerable dependencies
+## X. security: pin pre-commit hooks to latest SHA
 
 **RULE**:
-When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.pre-commit-config.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f942e95a`: update vulnerable dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `721121cd`: security: pin pre-commit hooks to latest SHA. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.pre-commit-config.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-ARG KUBECTL_VERSION=1.36.8
-ARG HELM3_VERSION=3.22.2
-ARG SYNCTHING_VERSION=2.2.0
-ARG SYNCTHING_SHA=sha256:49a99e4b6c1304ecd7b726a0fc04c6481a51aa47b5b1cecfb7b595f2ef4f9078
-ARG BUSYBOX_VERSION=1.37.0
-ARG BUSYBOX_SHA=sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    rev: 57b21406f092110c18776e39b0bda50d37c945c8 # frozen: v2.4.3
+    rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47 # frozen: v0.50.1
+    rev: a6564f5d57444e123433a5c9af733e3975c77229 # frozen: v0.11.0.1-1
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530 # frozen: v1.38.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-ARG KUBECTL_VERSION=1.35.11
-ARG HELM3_VERSION=3.22.1
-ARG SYNCTHING_VERSION=2.1.3
-ARG SYNCTHING_SHA=sha256:8c8ff37ab6aa8be23b700648a90fa9412e214852e9fd6ea8477c8334792daec0
-ARG BUSYBOX_VERSION=1.36.1
-ARG BUSYBOX_SHA=sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+    rev: v8.30.0
+    rev: v6.0.0
+    rev: v2.4.1
+    rev: v0.47.0
+    rev: v0.11.0.1
+    rev: v1.37.1
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f942e95a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `721121cd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

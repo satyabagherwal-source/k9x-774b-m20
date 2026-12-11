@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T11:58:26.096Z",
+  "last_updated": "2026-12-11T12:10:05.677Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-11T11:09:30.223Z",
@@ -738,7 +738,7 @@
       "staged_for_review": 0
     },
     "okteto-okteto-learnings.md": {
-      "processed_at": "2026-12-10T02:23:38.688Z",
+      "processed_at": "2026-12-11T12:10:02.798Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1168,7 +1168,7 @@
       "staged_for_review": 1
     },
     "rainbow-me-rainbow-learnings.md": {
-      "processed_at": "2026-12-08T05:45:51.034Z",
+      "processed_at": "2026-12-11T12:10:01.340Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2783,7 +2783,7 @@
       "staged_for_review": 0
     },
     "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md": {
-      "processed_at": "2026-12-06T06:10:38.182Z",
+      "processed_at": "2026-12-11T12:10:00.650Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4728,7 +4728,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9744,
+  "total_dossiers_evaluated": 9747,
   "total_canonical_promoted": 875,
-  "total_staged_for_review": 7256
+  "total_staged_for_review": 7259
 }

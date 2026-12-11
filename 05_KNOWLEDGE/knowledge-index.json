@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-11T11:58:25.778Z",
+  "last_updated": "2026-12-11T12:10:05.439Z",
   "total_verified_learnings": 9286,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33990,
+  "total_items": 33996,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112826,10 +112826,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "0f8d669b",
-      "content_hash": "851790056154f94c7eb6d5677dbe54099a4d4a4b75b891635d5a091e90da4da7",
+      "source_version": "a831afec",
+      "content_hash": "91f41ed853c831e07ddd0ec9d8f765fd5254c114e4d9d08c5fc3f062a0f7196e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T06:18:12.037Z"
+      "persisted_at": "2026-12-11T12:09:57.419Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
@@ -112838,10 +112838,10 @@
       "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "0f8d669b",
-      "content_hash": "ff56e62af3548f9273d5b3c1237762bc85941fe0f3f259c1f51e2fdb70f83b1d",
+      "source_version": "a831afec",
+      "content_hash": "ddd1ea318abc6f3b7d8344407d933ba65af9ea1c6d3090233bd9b40be65637ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T06:18:12.303Z"
+      "persisted_at": "2026-12-11T12:09:57.686Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -235453,8 +235453,8 @@
       "slug": "okteto-okteto",
       "platform": "github",
       "source_url": "https://github.com/okteto/okteto",
-      "source_version": "f942e95a",
-      "content_hash": "449987766f6874a7ff25534093f601100bc70256ac9949ded538ab7bc7e9186f",
+      "source_version": "721121cd",
+      "content_hash": "5f5938dbf7d9cc6ad1b2a5d303ff1f2ee56b05f26dd99883c974746b53432d43",
       "dossier_path": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "promoted_rules": [
@@ -235517,6 +235517,11 @@
           "number": 11009,
           "title": "reuse the build context saved by BuildKit across checkouts, behind a fla",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13482,
+          "title": "pin pre-commit hooks to latest SHA",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235524,7 +235529,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T02:23:26.171Z",
+      "verified_at": "2026-12-11T12:09:55.627Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235566,10 +235571,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "repository": "okteto/okteto",
-      "source_version": "f942e95a",
-      "content_hash": "25edf54ec6ceb18cee7d63b840bffb4a38375ed793d405b8550f0ca0b9db3341",
+      "source_version": "721121cd",
+      "content_hash": "8cb6b492582f7339a3cfdff2df3b9cd5b2bd996074fa57ee22b684e8f1929113",
       "domain_letter": "I",
-      "persisted_at": "2026-12-10T02:23:27.044Z"
+      "persisted_at": "2026-12-11T12:09:56.653Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto",
@@ -236398,9 +236403,9 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3bf88575fff7aa39a3de67ea80cc42dda16770cb2952761789994a5f15f0602",
+      "content_hash": "7352e6e14eb4de9d76080576b561a92c3aa7a678cf8a78faca8f8b8c3bfb0d88",
       "domain_letter": "I",
-      "persisted_at": "2026-12-10T02:23:41.157Z"
+      "persisted_at": "2026-12-11T12:10:05.162Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings",
@@ -236410,9 +236415,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for okteto-okteto-learnings",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad57f41888e36d051609fa430b2245e8a1891b6760c7500cf650875be1a970e3",
+      "content_hash": "0635ed9048f5610b09920efb44ff4fc550d9f14903f4d386ee8d9a13826bc457",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T02:23:41.389Z"
+      "persisted_at": "2026-12-11T12:10:05.439Z"
     },
     "learn-huggingface-nomic-ai-nomic-embed-text-v1-5": {
       "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
@@ -249236,7 +249241,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
       "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
-      "content_hash": "6f24e93045546f87f0f1d7751e70918ba986395fa4319806a07b9e0f9cca959d",
+      "content_hash": "b4704820c32e263bdbf924777af85e91b028e05cdf877f2753025476a03a7a38",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -249245,7 +249250,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T06:10:25.890Z",
+      "verified_at": "2026-12-11T12:09:45.065Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249262,9 +249267,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF Core Invariants",
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
       "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
-      "content_hash": "dbbb2acedc8a9f00a14f53e06f8f241dbe8e6f37c36ef77d4b261d96d86b4363",
+      "content_hash": "aa552ebbe5e19c31ecee566704027a57a8924ad95e3e5c1f568d20847c8e54f2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T06:10:26.677Z"
+      "persisted_at": "2026-12-11T12:09:45.727Z"
     },
     "learn-github-sharkdp-fd": {
       "learning_id": "learn-github-sharkdp-fd",
@@ -249540,9 +249545,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "93ec09cc194722a699953976b31a2d5616d7b9fbb3e464fca289b1855d3a1cdf",
+      "content_hash": "c5089147bab8349c3cc8247ea36a17205c50416e04b76b168e561a1821ce2ffe",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T06:10:38.609Z"
+      "persisted_at": "2026-12-11T12:10:01.007Z"
     },
     "candidate_directive-build-update-gradle-wrapper-to-9-9-1": {
       "item_id": "candidate_directive-build-update-gradle-wrapper-to-9-9-1",
@@ -265753,8 +265758,8 @@
       "slug": "rainbow-me-rainbow",
       "platform": "github",
       "source_url": "https://github.com/rainbow-me/rainbow",
-      "source_version": "7623594a",
-      "content_hash": "b1c253c4706707fb1c6e27c208b7311d426296b13cfabc4159152c1ed6aab0e3",
+      "source_version": "441a97c4",
+      "content_hash": "5bd16aa597876a2d9a730bcf80f45f5471888e88c86f10b92408fe34da6ffc7b",
       "dossier_path": "07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
       "promoted_rules": [
@@ -265787,6 +265792,11 @@
           "number": 12895,
           "title": "skip simulation on chains where the backend can't simulate",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13481,
+          "title": "don't report exit fee RPC transport failures as errors",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -265794,7 +265804,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T05:45:36.711Z",
+      "verified_at": "2026-12-11T12:09:52.484Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265848,10 +265858,10 @@
       "relative_path": "08_VERIFICATION/rainbow-me-rainbow-verification-protocol-empirical-defect-shield-for-rainbow-me-.md",
       "title": "Verification Protocol: Empirical Defect Shield for rainbow-me/rainbow",
       "repository": "rainbow-me/rainbow",
-      "source_version": "7623594a",
-      "content_hash": "568d9f883cf07769839943c614afb3559f60833f4c3b3e798815ca97771fa88f",
+      "source_version": "441a97c4",
+      "content_hash": "c121ee9447aa7988abe6a47901f628757973ed1c4338336e2fd06e2950fc6d1e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T05:45:38.315Z"
+      "persisted_at": "2026-12-11T12:09:53.706Z"
     },
     "candidate_directive-rnbw-staking-read-the-exit-fee-in-its-own-store": {
       "item_id": "candidate_directive-rnbw-staking-read-the-exit-fee-in-its-own-store",
@@ -265885,9 +265895,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rainbow-me-rainbow-learnings",
       "repository": "rainbow-me-rainbow-learnings",
       "source_version": "HEAD",
-      "content_hash": "40b10b6df1b51d5c98185aa753f3c5339990297e53ae6e1a344c9cd6316dff45",
+      "content_hash": "0b927b5f33b4aa5946e22dc1891cffb69acdaac77fb3210b61383dc65c828503",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T05:45:52.309Z"
+      "persisted_at": "2026-12-11T12:10:02.504Z"
     },
     "rule-8678": {
       "learning_id": "rule-8678",
@@ -318374,10 +318384,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rainbow-me-rainbow-technical-construction-intelligence-rainbow-me-rainbow-core-i.md",
       "title": "Technical Construction Intelligence: rainbow-me/rainbow Core Invariants",
       "repository": "rainbow-me/rainbow",
-      "source_version": "38757729",
-      "content_hash": "45cb126b4efa5c13772c51eb680282277cd16f3e09a975bf26c7274fe57d7f93",
+      "source_version": "441a97c4",
+      "content_hash": "462dde9508f758a86540e959fcc08888ea5c9a30863a0621841e938bbd6c1022",
       "domain_letter": "H",
-      "persisted_at": "2026-11-20T04:58:03.957Z"
+      "persisted_at": "2026-12-11T12:09:53.441Z"
     },
     "candidate_directive-dapp-request-show-simulation-unavailable-when-the-backend-simulation-fails": {
       "item_id": "candidate_directive-dapp-request-show-simulation-unavailable-when-the-backend-simulation-fails",
@@ -318399,9 +318409,9 @@
       "title": "Technical Construction Intelligence: rainbow-me-rainbow-learnings Core Invariants",
       "repository": "rainbow-me-rainbow-learnings",
       "source_version": "HEAD",
-      "content_hash": "2327896305160bd822a1e5be61f7e714cdba4d0164f683e4aff053afbc6f31a1",
+      "content_hash": "4efd0a43ff30b73e78d2e75444b7a2d78f54103eb151d1b6f9605b250b272c20",
       "domain_letter": "H",
-      "persisted_at": "2026-11-20T04:58:13.997Z"
+      "persisted_at": "2026-12-11T12:10:02.232Z"
     },
     "candidate_directive-keyword-led-first-screen-animated-demo-recorded-against-seo-test-site": {
       "item_id": "candidate_directive-keyword-led-first-screen-animated-demo-recorded-against-seo-test-site",
@@ -325446,13 +325456,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-test_partial_upgrade-sh",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-M1XQ-empirical-invariant-guard-in-test_partial_upgrade-sh.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1JEI-empirical-invariant-guard-in-test_partial_upgrade-sh.md",
       "title": "Empirical Invariant Guard in test_partial_upgrade.sh",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
-      "source_version": "HEAD",
-      "content_hash": "94914099c1d36fe420b69bc8901f24ad9ae85f22ff0801b0e3d714f8d7e3003d",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "source_version": "a831afec",
+      "content_hash": "82a47bd2fcb018124450dbb2fd5b1e4380492991e58b01c5506d4da507be3034",
       "domain_letter": "D",
-      "persisted_at": "2026-11-21T01:08:38.609Z"
+      "persisted_at": "2026-12-11T12:09:57.118Z"
     },
     "domain_intelligence-quality-verification-intelligence-jhspetersson-fselect-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-jhspetersson-fselect-learnings-core-invariants",
@@ -474128,6 +474138,82 @@
       "content_hash": "16421cbd1179784839c68468e0dff646a36bb8b70931d126e752f753ac294cff",
       "domain_letter": "G",
       "persisted_at": "2026-12-11T11:58:22.553Z"
+    },
+    "rule-13481": {
+      "learning_id": "rule-13481",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13481,
+      "title": "don't report exit fee RPC transport failures as errors",
+      "source_url": "https://github.com/rainbow-me/rainbow",
+      "source_version": "441a97c4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T12:09:52.484Z"
+    },
+    "candidate_directive-don-t-report-exit-fee-rpc-transport-failures-as-errors": {
+      "item_id": "candidate_directive-don-t-report-exit-fee-rpc-transport-failures-as-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1GCF-don-t-report-exit-fee-rpc-transport-failures-as-errors.md",
+      "title": "don't report exit fee RPC transport failures as errors",
+      "repository": "rainbow-me/rainbow",
+      "source_version": "441a97c4",
+      "content_hash": "d149540b9f3e52afb0e0bd9b3394d9ff43ee7bd4b7418c498418c5d6a95dafc5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T12:09:53.152Z"
+    },
+    "rule-13482": {
+      "learning_id": "rule-13482",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13482,
+      "title": "pin pre-commit hooks to latest SHA",
+      "source_url": "https://github.com/okteto/okteto",
+      "source_version": "721121cd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-11T12:09:55.627Z"
+    },
+    "candidate_directive-pin-pre-commit-hooks-to-latest-sha": {
+      "item_id": "candidate_directive-pin-pre-commit-hooks-to-latest-sha",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1ISJ-pin-pre-commit-hooks-to-latest-sha.md",
+      "title": "pin pre-commit hooks to latest SHA",
+      "repository": "okteto/okteto",
+      "source_version": "721121cd",
+      "content_hash": "575fcc113faaae4d6379fc0a95b09ee43bdb9ceb70cbb464ec5d64c57a8ea261",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T12:09:56.324Z"
+    },
+    "candidate_directive-rnbw-staking-don-t-report-exit-fee-rpc-transport-failures-as-errors": {
+      "item_id": "candidate_directive-rnbw-staking-don-t-report-exit-fee-rpc-transport-failures-as-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1N4C-rnbw-staking-don-t-report-exit-fee-rpc-transport-failures-as-errors.md",
+      "title": "rnbw-staking): don't report exit fee RPC transport failures as errors",
+      "repository": "rainbow-me-rainbow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "17f4e73f49f841e21f645b4f8c7501609cf9ca49ae3387c0da7ac963b63c43c9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-11T12:10:01.933Z"
+    },
+    "candidate_directive-security-pin-pre-commit-hooks-to-latest-sha": {
+      "item_id": "candidate_directive-security-pin-pre-commit-hooks-to-latest-sha",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1PDN-security-pin-pre-commit-hooks-to-latest-sha.md",
+      "title": "security: pin pre-commit hooks to latest SHA",
+      "repository": "okteto-okteto-learnings",
+      "source_version": "HEAD",
+      "content_hash": "86dfc0ad7ad85309f5ffaaa0b155f84912c2bb463d6638b5f2ef357c5f530d20",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-11T12:10:04.860Z"
     }
   },
   "ai-builder-brain": {
