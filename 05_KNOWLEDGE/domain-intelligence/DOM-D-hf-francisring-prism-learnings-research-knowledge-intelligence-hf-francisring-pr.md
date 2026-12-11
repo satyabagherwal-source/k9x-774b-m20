@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T05:36:34.010Z",
+  "timestamp": "2026-12-11T11:34:36.492Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-francisring-prism-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-francisring-prism-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T05:36:34.010Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-11T11:34:36.492Z`  
 > **Learning ID**: `LEARN-EVO-hf-francisring-prism-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-francisri`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T05:36:17.364Z  
+> **Timestamp**: 2026-12-11T11:34:16.528Z  
 > **Learning ID**: `learn-huggingface-francisring-prism`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-francisring-prism-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/FrancisRing/Prism](https://huggingface.co/FrancisRing/Prism))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T05:36:17.251Z  
+> **Harvest Timestamp**: 2026-12-11T11:34:16.386Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---

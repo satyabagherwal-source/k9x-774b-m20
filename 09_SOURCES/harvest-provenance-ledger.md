@@ -18067,3 +18067,6 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `87f8fe91` | Multi-dimensional audit evidence | 2026-12-11T11:09:23.618Z |
 | `learn-huggingface-microsoft-frognano-4b-2609` | `https://huggingface.co/microsoft/FrogNano-4B-2609` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-11T11:20:34.844Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `43c76ae0` | Multi-dimensional audit evidence | 2026-12-11T11:20:47.324Z |
+| `learn-huggingface-francisring-prism` | `https://huggingface.co/FrancisRing/Prism` | `hf-francis` | Multi-dimensional audit evidence | 2026-12-11T11:34:17.490Z |
+| `learn-github-timvisee-ffsend` | `https://github.com/timvisee/ffsend` | `bb81ec0f` | Multi-dimensional audit evidence | 2026-12-11T11:34:20.428Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `1386f6a2` | Multi-dimensional audit evidence | 2026-12-11T11:34:29.878Z |

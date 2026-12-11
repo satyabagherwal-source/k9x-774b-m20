@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-KP8M",
-    "timestamp": "2026-12-09T12:49:30.310Z",
-    "repository": "maotoumao/MusicFree",
-    "learningId": "learn-github-maotoumao-musicfree",
-    "contentHash": "911949825ef039a9ea45125d0110309717be66d2fb2cec48f54a8d3e561524c4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-KTN3",
-    "timestamp": "2026-12-09T12:49:36.015Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "b17fc168015ad6b6c09101cce58d40715eaeafa7f1bde35c19d5635afe0f5c1a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-KVSW",
-    "timestamp": "2026-12-09T12:49:38.816Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "cc715df8050b9b3c109c1b7dec9240d44170034520ed1a948d554f6b1eb28f76",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-4WKI",
     "timestamp": "2026-12-09T13:05:12.930Z",
     "repository": "SyzygyResearch/Majorana-1",
@@ -7490,6 +7445,51 @@
     "repository": "projectdiscovery/nuclei",
     "learningId": "learn-github-projectdiscovery-nuclei",
     "contentHash": "ac6bb8edfc5b07d31370f8b2b254fe606dd673473de58cd2baa77ddcc2a203c3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-ROGC",
+    "timestamp": "2026-12-11T11:34:17.484Z",
+    "repository": "FrancisRing/Prism",
+    "learningId": "learn-huggingface-francisring-prism",
+    "contentHash": "17d3adb0bc36d1fe5e16344480495eb2fbc84ddf7db9ca49ec057579daadce5a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-RQPY",
+    "timestamp": "2026-12-11T11:34:20.422Z",
+    "repository": "timvisee/ffsend",
+    "learningId": "learn-github-timvisee-ffsend",
+    "contentHash": "68248b66af84b5a57fe8fa2d1aecfbdae8c63892def62e9ed7464a1cefcd2aa2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-RY0G",
+    "timestamp": "2026-12-11T11:34:29.872Z",
+    "repository": "trufflesecurity/trufflehog",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "92a3bd12cbcfeb5a9abf31ec51b8e7983922dda66f104b26fe8ac612c3529662",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-11T11:20:51.968Z",
+  "updated_at": "2026-12-11T11:34:34.598Z",
   "stats": {
-    "total_discovered": 16975,
-    "approved_pending_harvest": 16135,
+    "total_discovered": 16976,
+    "approved_pending_harvest": 16136,
     "harvested_count": 0,
     "rejected_count": 840,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16105,
+      "COMMUNITY_AND_EXPERT": 16106,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 8,
@@ -367600,6 +367600,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
         "fileName": "projectdiscovery-nuclei-learnings.md"
+      }
+    },
+    "SRC-22CA4B6B6E44": {
+      "id": "SRC-22CA4B6B6E44",
+      "url": "https://github.com/openssl/openssl/releases/download/openssl-3.0.15/openssl-3.0.15.tar.gz",
+      "title": "https://github.com/openssl/openssl/releases/download/openssl-3.0.15/openssl-3.0.15.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-11T11:34:34.598Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/timvisee-ffsend-learnings.md",
+        "fileName": "timvisee-ffsend-learnings.md"
       }
     }
   }

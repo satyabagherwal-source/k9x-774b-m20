@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-11T11:20:47.333Z",
+  "last_updated": "2026-12-11T11:34:29.890Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1865,14 +1865,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-francisring-prism",
-      "content_hash": "bbfd28ab3fc08cd8e0f8946ab071dc1d65d307b9bf982faf454a868955d773e1",
-      "verified_at": "2026-12-06T05:36:18.380Z",
+      "content_hash": "17d3adb0bc36d1fe5e16344480495eb2fbc84ddf7db9ca49ec057579daadce5a",
+      "verified_at": "2026-12-11T11:34:17.503Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T05:36:18.380Z"
+      "last_updated": "2026-12-11T11:34:17.503Z"
     },
     "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2": {
       "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "ea4bd20d40b8d5f390c82cffbf4bb8ac8e93879b218cd71fc689d065ed1fcc37",
-      "verified_at": "2026-12-11T05:45:22.773Z",
+      "content_hash": "92a3bd12cbcfeb5a9abf31ec51b8e7983922dda66f104b26fe8ac612c3529662",
+      "verified_at": "2026-12-11T11:34:29.890Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T05:45:22.773Z"
+      "last_updated": "2026-12-11T11:34:29.890Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -7086,14 +7086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-timvisee-ffsend",
-      "content_hash": "6e58ba8325487361a2a27a1480fda036537978c7b3fce35ab2e475b0a74c663e",
-      "verified_at": "2026-12-09T17:30:08.893Z",
+      "content_hash": "68248b66af84b5a57fe8fa2d1aecfbdae8c63892def62e9ed7464a1cefcd2aa2",
+      "verified_at": "2026-12-11T11:34:20.439Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T17:30:08.893Z"
+      "last_updated": "2026-12-11T11:34:20.439Z"
     },
     "margelo/react-native-mmkv": {
       "repository": "margelo/react-native-mmkv",

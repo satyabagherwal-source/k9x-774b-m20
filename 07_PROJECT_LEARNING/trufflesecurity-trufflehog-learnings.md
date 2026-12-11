@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source**: github ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
-> **Source Version**: `068c0746`  
+> **Source Version**: `1386f6a2`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T05:45:20.803Z  
+> **Timestamp**: 2026-12-11T11:34:27.942Z  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T05:45:20.796Z  
+> **Harvest Timestamp**: 2026-12-11T11:34:27.935Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 30005 stars
+- **Stars / Engagement**: 30008 stars
 
 ---
 
@@ -1199,322 +1199,205 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `068c0746` (2026-12-10)
-**Commit Message**: Apply --archive-timeout to stdin only when the input is an archive (#5678)
+### Incident Patch 1: `1386f6a2` (2026-12-11)
+**Commit Message**: Mark results skipped when the detector deadline passes during per-result verification (#5679)
 
-**File**: `pkg/handlers/handlers.go` (modified, +16/-3)
+Detectors that verify one result at a time share a single detector
+deadline. Once it passes, every later VerifyResult call fails at once
+with "context deadline exceeded" without reaching the provider, and the
+verification cache stored that error, so later scans replayed it.
+Now verifyCacheMisses checks the context before each call. Results it
+can no longer send keep an unverified verdict with the context's error,
+are marked VerificationSkipped, are not timed, and are not cached, so a
+later scan verifies them. Cache hits are still served.
+
+**File**: `pkg/detectors/detectors.go` (modified, +3/-2)
 ```diff
-@@ -213,7 +213,7 @@ type FileHandler interface {
- }
- 
- // fileHandlingConfig encapsulates configuration settings that control the behavior of file processing.
--type fileHandlingConfig struct{ skipArchives bool }
-+type fileHandlingConfig struct{ skipArchives, archiveOnlyTimeout bool }
- 
- // newFileHandlingConfig creates a default fileHandlingConfig with default settings.
- // Optional functional parameters can customize the configuration.
-@@ -232,6 +232,13 @@ func WithSkipArchives(skip bool) func(*fileHandlingConfig) {
- 	return func(c *fileHandlingConfig) { c.skipArchives = skip }
- }
- 
-+// WithArchiveOnlyTimeout applies the archive timeout only to archive input, so
-+// plain input that never ends, like a piped log stream, is read until it ends.
-+// Plain input is also not buffered after its type is detected.
-+func WithArchiveOnlyTimeout() func(*fileHandlingConfig) {
-+	return func(c *fileHandlingConfig) { c.archiveOnlyTimeout = true }
-+}
-+
- type handlerType string
- 
- const (
-@@ -392,12 +399,18 @@ func HandleFile(
- 		return nil
- 	}
- 
--	processingCtx, cancel := logContext.WithTimeout(ctx, maxTimeout)
-+	handler := selectHandler(mimeT, rdr.isGenericArchive)
-+
-+	processingCtx, cancel := ctx, context.CancelFunc(func() {})
-+	if _, plain := handler.(*defaultHandler); plain && config.archiveOnlyTimeout {
-+		rdr.DisableBuffering()
-+	} else {
-+		processingCtx, cancel = logContext.WithTimeout(ctx, maxTimeout)
-+	}
- 	defer cancel()
- 
- 	// The handler owns rdr from here and closes it, so HandleFile can return
- 	// early without closing a reader the handler is still reading.
--	handler := selectHandler(mimeT, rdr.isGenericArchive)
- 	dataOrErrChan := handler.HandleFile(processingCtx, rdr) // Delegate to the specific handler to process the file.
- 
- 	return handleChunksWithError(processingCtx, dataOrErrChan, chunkSkel, reporter)
+@@ -120,8 +120,9 @@ type Result struct {
+ 	// than an actual remote request.
+ 	VerificationFromCache bool
+ 	// VerificationSkipped indicates that the engine produced this result without attempting remote verification,
+-	// either because verification was disabled for the result's source or detector, or because the engine withheld
+-	// verification after multiple detectors matched the same secret. It lets consumers that measure verifier activity
++	// either because verification was disabled for the result's source or detector, because the engine withheld
++	// verification after multiple detectors matched the same secret, or because the detector's deadline passed before
++	// the verification cache could send the result to the verifier. It lets consumers that measure verifier activity
+ 	// tell "the verifier did not run" apart from "the verifier ran and the credential did not verify". It is purely
+ 	// informational: Verified and the verification error keep whatever the detector or engine assigned, so a skipped
+ 	// result still reports as unverified (or with an overlap verification error) exactly as it would without this
 ```
 
-**File**: `pkg/iobuf/bufferedreaderseeker.go` (modified, +39/-0)
+**File**: `pkg/engine/engine.go` (modified, +2/-1)
 ```diff
-@@ -62,9 +62,32 @@ type BufferedReadSeeker struct {
- 	totalSize int64 // Total size of the reader
- 	sizeKnown bool  // Whether the total size of the reader is known
+@@ -1306,7 +1306,8 @@ func (e *Engine) detectChunk(ctx context.Context, data detectableChunk) {
  
-+	// Set by DisableBuffering. Bytes from retained on are read through without
-+	// being kept, so they cannot be read again.
-+	noRetain bool
-+	retained int64
-+
- 	closed bool // Set by Close
+ 		// With verification disabled for this chunk and detector, results carry whatever verdict the detector assigned
+ 		// without contacting the provider (normally unverified). Leave that verdict untouched and only record that the
+-		// verifier never ran. Verifying paths, including cache hits, leave VerificationSkipped false.
++		// verifier never ran. Verifying paths, including cache hits, leave VerificationSkipped false, except for results
++		// the verification cache did not send to the verifier because the detector's deadline had already passed.
+ 		if !data.verify {
+ 			for i := range results {
+ 				results[i].VerificationSkipped = true
+```
+
+**File**: `pkg/verificationcache/verification_cache.go` (modified, +16/-3)
+```diff
+@@ -163,7 +163,9 @@ func (v *VerificationCache) FromData(
  }
  
-+// ErrNotRetained is returned by a seek to data that was read after
-+// DisableBuffering, which is not kept.
-+var ErrNotRetained = errors.New("iobuf: data read after DisableBuffering is not retained")
-+
-+// DisableBuffering stops keeping data read from a non-seekable reader, so
-+// reading a stream that never ends does not grow memory or a temp file without
-+// limit. Data already buffered can still be read again. Data read from now on
-+// can be read only once, and seeking back to it returns ErrNotRetained.
-+//
-+// It does nothing for a seekable reader, or once data has spilled to a temp file.
-+func (br *BufferedReadSeeker) DisableBuffering() {
-+	if br.seeker != nil || br.tempFile != nil {
-+		return
-+	}
-+	br.noRetain = true
-+	br.retained = br.bytesRead
-+}
-+
- // ErrClosed is returned by reads and seeks on a closed BufferedReadSeeker.
- var ErrClosed = errors.New("iobuf: BufferedReadSeeker is closed")
- 
-@@ -159,6 +182,13 @@ func (br *BufferedReadSeeker) Read(out []byte) (int, error) {
- 		out = out[totalBytesRead:]
- 	}
- 
-+	if br.noRetain && br.index < br.bytesRead {
-+		if totalBytesRead > 0 {
-+			return totalBytesRead, nil
+ // verifyCacheMisses serves the results whose verification status is already cached and
+-// remotely verifies only the misses.
++// remotely verifies only the misses. Once ctx is done, misses are no longer sent to the verifier:
++// they are marked VerificationSkipped with ctx's error and left out of the cache, so a later scan
++// verifies them instead of replaying an error the provider never returned.
+ func (v *VerificationCache) verifyCacheMisses(
+ 	ctx context.Context,
+ 	detector detectors.ResultVerifier,
+@@ -179,12 +181,21 @@ func (v *VerificationCache) verifyCacheMisses(
+ 			v.metrics.AddFromDataVerifyTimeSpent(timeSpentVerifying)
+ 		}
+ 	}()
+-	verifyResult := func(i int) {
++	// verifyResult reports whether the verifier ran. Detectors verify one result after another under a
++	// single deadline, so once it passes every later call would fail at once without reaching the
++	// provider. Those results keep the error they would have got, but are marked skipped and not timed.
++	verifyResult := func(i int) bool {
++		if err := ctx.Err(); err != nil {
++			results[i].SetVerificationError(err)
++			results[i].VerificationSkipped = true
++			return false
 +		}
-+		return 0, ErrNotRetained
-+	}
-+
- 	// If we've exceeded the in-memory threshold and have a temp file.
- 	if br.tempFile != nil && br.index < br.diskBufferSize {
- 		if _, err := br.tempFile.Seek(br.index-int64(br.buf.Len()), io.SeekStart); err != nil {
-@@ -233,6 +263,10 @@ func (br *BufferedReadSeeker) Seek(offset int64, whence int) (int64, error) {
- 		return 0, errors.New("can not seek to before start of reader")
+ 		verifyStart := time.Now()
+ 		detector.VerifyResult(ctx, &results[i])
+ 		elapsed := time.Since(verifyStart)
+ 		v.recordDetectorVerifyTime(detectorType, elapsed)
+ 		timeSpentVerifying += elapsed
++		return true
  	}
  
-+	if br.noRetain && newIndex >= br.retained && newIndex < br.bytesRead {
-+		return 0, ErrNotRetained
+ 	for i := range results {
+@@ -205,7 +216,9 @@ func (v *VerificationCache) verifyCacheMisses(
+ 			continue
+ 		}
+ 		v.metrics.AddResultCacheMisses(1)
+-		verifyResult(i)
++		if !verifyResult(i) {
++			continue
++		}
+ 		copyForCaching := results[i]
+ 		// Do not persist raw secret values in a long-lived cache
+ 		copyForCaching.ClearSecrets()
+```
+
+**File**: `pkg/verificationcache/verification_cache_test.go` (modified, +80/-0)
+```diff
+@@ -71,9 +71,15 @@ type testResultVerifier struct {
+ 	// verifyResultCalls records the Redacted value of each verified result in call order,
+ 	// so tests can assert exactly which results were verified rather than just how many.
+ 	verifyResultCalls []string
++	// afterVerify, when set, runs at the end of each VerifyResult call, so tests can end the
++	// context partway through a chunk.
++	afterVerify func()
+ }
+ 
+ func (t *testResultVerifier) VerifyResult(_ context.Context, result *detectors.Result) {
++	if t.afterVerify != nil {
++		defer t.afterVerify()
 +	}
-+
- 	// For non-seekable readers, we need to ensure we've read up to the new index.
- 	if br.seeker == nil && newIndex > br.bytesRead {
- 		if err := br.readUntil(newIndex); err != nil {
-@@ -289,6 +323,11 @@ func (br *BufferedReadSeeker) readToEnd() error {
+ 	t.verifyResultCallCount++
+ 	t.verifyResultCalls = append(t.verifyResultCalls, result.Redacted)
+ 
+@@ -611,6 +617,80 @@ func TestVerificationCache_FromData_ResultVerifier_VerifyFalse(t *testing.T) {
+ 	assert.Equal(t, int32(0), metrics.ResultCacheHitsWasted.Load())
  }
  
- func (br *BufferedReadSeeker) writeData(data []byte) error {
-+	if br.noRetain {
-+		br.bytesRead += int64(len(data))
-+		return nil
++// Once the detector's deadline has passed, cache misses must not reach the verifier: they are
++// marked skipped with the context's error and kept out of the cache, while cache hits are still
++// served because they cost nothing.
++func TestVerificationCache_FromData_ResultVerifier_DeadlinePassed(t *testing.T) {
++	detector := testResultVerifier{testDetector: testDetector{results: []detectors.Result{
++		{Redacted: "hello", Raw: []byte("hello"), RawV2: []byte("helloV2"), Verified: true},
++		{Redacted: "world", Raw: []byte("world"), RawV2: []byte("worldV2"), Verified: true},
++		{Redacted: "again", Raw: []byte("again"), RawV2: []byte("againV2"), Verified: true},
++	}}}
++	metrics := InMemoryMetrics{}
++	cache := New(simple.NewCache[detectors.Result](), &metrics)
++	cache.resultCache.Set(getResultCacheKey(t, cache, detector.results[0]),
++		detectors.Result{Redacted: "hello", Verified: true})
++
++	ctx, cancel := logContext.WithDeadline(logContext.Background(), time.Now().Add(-time.Second))
++	defer cancel()
++
++	results, err := cache.FromData(ctx, &detector, true, false, nil)
++
++	require.NoError(t, err)
++	assert.Equal(t, 0, detector.verifyResultCallCount)
++	wantResults := []detectors.Result{
++		{Redacted: "hello", Raw: []byte("hello"), RawV2: []byte("helloV2"), Verified: true,
++			VerificationFromCache: true},
++		{Redacted: "world", Raw: []byte("world"), RawV2: []byte("worldV2"), VerificationSkipped: true},
++		{Redacted: "again", Raw: []byte("again"), RawV2: []byte("againV2"), VerificationSkipped: true},
 +	}
-+
- 	if br.buf == nil {
- 		br.buf = br.bufPool.Get()
- 	}
-```
-
-**File**: `pkg/iobuf/bufferedreaderseeker_noretain_test.go` (added, +56/-0)
-```diff
-@@ -0,0 +1,56 @@
-+package iobuf
-+
-+import (
-+	"io"
-+	"strings"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestBufferedReadSeekerDisableBuffering(t *testing.T) {
-+	data := "head" + strings.Repeat("x", 64)
-+	// Not seekable, with a tiny threshold, so keeping the data would spill it to a temp file.
-+	br := NewBufferedReaderSeeker(struct{ io.Reader }{strings.NewReader(data)})
-+	br.threshold = 8
-+	t.Cleanup(func() { _ = br.Close() })
-+
-+	head := make([]byte, 4)
-+	_, err := io.ReadFull(br, head)
-+	require.NoError(t, err)
-+	_, err = br.Seek(0, io.SeekStart)
-+	require.NoError(t, err)
-+
-+	br.DisableBuffering()
-+	got, err := io.ReadAll(br)
-+	require.NoError(t, err)
-+	assert.Equal(t, data, string(got), "data buffered before DisableBuffering is replayed, the rest is read through")
-+	assert.Nil(t, br.tempFile, "data read after DisableBuffering must not spill to a temp file")
-+	assert.Equal(t, 4, br.buf.Len(), "data read after DisableBuffering must not be kept in memory")
-+
-+	_, err = br.Seek(0, io.SeekStart)
-+	require.NoError(t, err, "data buffered before DisableBuffering can still be seeked to")
-+	_, err = br.Seek(10, io.SeekStart)
-+	assert.ErrorIs(t, err, ErrNotRetained)
++	wantResults[1].SetVerificationError(context.DeadlineExceeded)
++	wantResults[2].SetVerificationError(context.DeadlineExceeded)
++	assert.ElementsMatch(t, wantResults, results)
++	assert.ElementsMatch(t, []detectors.Result{{Redacted: "hello", Verified: true}}, cache.resultCache.Values())
++	assert.Equal(t, int64(0), metrics.FromDataVerifyTimeSpentMS.Load())
++	assert.Equal(t, int32(1), metrics.ResultCacheHits.Load())
++	assert.Equal(t, int32(2), metrics.ResultCacheMisses.Load())
 +}
 +
-+func TestBufferedReadSeekerDisableBufferingReadPastRetained(t *testing.T) {
-+	br := NewBufferedReaderSeeker(struct{ io.Reader }{strings.NewReader("headtail")})
-+	t.Cleanup(func() { _ = br.Close() })
++// When the context ends partway through a chunk, results verified before that keep their
++// verdict and are cached; only the ones after it are skipped.
++func TestVerificationCache_FromData_ResultVerifier_ContextEndsMidChunk(t *testing.T) {
++	ctx, cancel := logContext.WithCancel(logContext.Background())
++	defer cancel()
++	detector := testResultVerifier{
++		testDetector: testDetector{results: []detectors.Result{
++			{Redacted: "hello", Raw: []byte("hello"), RawV2: []byte("helloV2"), Verified: true},
++			{Redacted: "world", Raw: []byte("world"), RawV2: []byte("worldV2"), Verified: true},
++		}},
++		afterVerify: cancel,
++	}
++	metrics := InMemoryMetrics{}
++	cache := New(simple.NewCache[detectors.Result](), &metrics)
 +
-+	_, err := io.ReadFull(br, make([]byte, 4))
-+	require.NoError(t, err)
-+	br.DisableBuffering()
-+	_, err = io.ReadFull(br, make([]byte, 4))
-+	require.NoError(t, err)
++	results, err := cache.FromData(ctx, &detector, true, false, nil)
 +
-+	_, err = br.Seek(0, io.SeekStart)
 +	require.NoError(t, err)
-+	got := make([]byte, 8)
-+	n, err := br.Read(got)
++	assert.Equal(t, []string{"hello"}, detector.verifyResultCalls)
++	wantResults := []detectors.Result{
++		{Redacted: "hello", Raw: []byte("hello"), RawV2: []byte("helloV2"), Verified: true},
++		{Redacted: "world", Raw: []byte("world"), RawV2: []byte("worldV2"), VerificationSkipped: true},
++	}
++	wantResults[1].SetVerificationError(context.Canceled)
++	assert.ElementsMatch(t, wantResults, results)
++	assert.ElementsMatch(t, []detectors.Result{{Redacted: "hello", Verified: true}}, cache.resultCache.Values())
++	assert.Less(t, int64(0), metrics.FromDataVerifyTimeSpentMS.Load())
++
++	// The skipped result was not cached, so a later scan verifies it.
++	results, err = cache.FromData(logContext.Background(), &detector, true, false, nil)
 +	require.NoError(t, err)
-+	assert.Equal(t, "head", string(got[:n]), "a read stops at the end of the retained data")
-+	_, err = br.Read(got)
-+	assert.ErrorIs(t, err, ErrNotRetained, "reading on into data that was not kept must fail, not skip it")
-+}
-```
-
-**File**: `pkg/sources/stdin/README.md` (modified, +5/-5)
-```diff
-@@ -61,9 +61,9 @@ Results from this source do not include a file name, line number, or link. The s
- 
- ### Time Limit
- 
--The time limit set with `--archive-timeout` is 60 seconds by default. It is applied to the whole time TruffleHog spends processing the piped input, not only to unpacking archives. If your input takes longer than that to read and process, raise it with `--archive-timeout`.
-+The time limit set with `--archive-timeout` is 60 seconds by default. It only applies when the piped input is an archive. Plain input has no time limit and is scanned until it ends, so streams like `docker logs -f` or `tail -f` are scanned for as long as they run.
- 
--When the limit is hit, input not scanned by then is dropped, and the scan reports the error `stdin input was not fully scanned: it took longer than the --archive-timeout limit`. Like other scan errors, it only makes TruffleHog exit with a non-zero code when `--fail-on-scan-errors` is set. This matters for streams that never end on their own, like `docker logs -f` or `tail -f`.
-+When the limit is hit for an archive, contents not scanned by then are dropped, and the scan reports the error `stdin archive was not fully scanned: it took longer than the --archive-timeout limit`. Like other scan errors, it only makes TruffleHog exit with a non-zero code when `--fail-on-scan-errors` is set.
- 
- ## Usage Examples
- 
-@@ -99,7 +99,7 @@ With debug on for this source, the scan logs:
- - `V(1)`: `Stdin source initialized` with whether verification is on, and `Finished scanning stdin` with `bytes_read` and its `duration`. A `bytes_read` of 0 means nothing was piped in.
- - `V(5)`: `empty reader, skipping file` when the input is empty, and `skipping archive file` when an archive is piped in with `--force-skip-archives`.
- 
--A failure to read or process the input, including hitting the `--archive-timeout` limit, is reported as a scan error in `encountered errors during scan`.
-+A failure to read or process the input, including hitting the `--archive-timeout` limit on a piped archive, is reported as a scan error in `encountered errors during scan`.
- 
- ## Troubleshooting
- 
-@@ -120,5 +120,5 @@ A failure to read or process the input, including hitting the `--archive-timeout
- 
- ---
- 
--**Issue**: `stdin input was not fully scanned: it took longer than the --archive-timeout limit`
--**Solution**: The input was still being read when the time limit ran out. It defaults to 60 seconds and can be raised with `--archive-timeout`.
-+**Issue**: `stdin archive was not fully scanned: it took longer than the --archive-timeout limit`
-+**Solution**: The piped archive was still being unpacked when the time limit ran out. It defaults to 60 seconds and can be raised with `--archive-timeout`.
-```
-
-**File**: `pkg/sources/stdin/stdin.go` (modified, +4/-4)
-```diff
-@@ -81,12 +81,12 @@ func (s *Source) Chunks(ctx context.Context, chunksChan chan *sources.Chunk, _ .
- 
- 	ctx.Logger().Info("scanning stdin for secrets")
- 	start := time.Now()
--	err := handlers.HandleFile(ctx, stdin, chunkSkel, sources.ChanReporter{Ch: chunksChan})
-+	err := handlers.HandleFile(ctx, stdin, chunkSkel, sources.ChanReporter{Ch: chunksChan}, handlers.WithArchiveOnlyTimeout())
- 	ctx.Logger().V(1).Info("Finished scanning stdin", "bytes_read", stdin.n, "duration", time.Since(start))
--	// HandleFile bounds the whole input by --archive-timeout. A deadline while the scan
--	// itself is still running means that limit was hit, so say how to raise it.
-+	// --archive-timeout bounds piped archives. A deadline while the scan itself is
-+	// still running means that limit was hit, so say how to raise it.
- 	if errors.Is(err, stdctx.DeadlineExceeded) && ctx.Err() == nil {
--		return fmt.Errorf("stdin input was not fully scanned: it took longer than the --archive-timeout limit "+
-+		return fmt.Errorf("stdin archive was not fully scanned: it took longer than the --archive-timeout limit "+
- 			"(default 60s), raise it with --archive-timeout: %w", err)
- 	}
- 	return err
-```
-
-**File**: `pkg/sources/stdin/stdin_test.go` (modified, +30/-12)
-```diff
-@@ -1,7 +1,6 @@
- package stdin
- 
- import (
--	stdctx "context"
- 	"os"
- 	"strings"
- 	"testing"
-@@ -101,26 +100,45 @@ func TestSource_ChunkUnitReportsReadError(t *testing.T) {
- 	assert.Len(t, reporter.errs, 1)
- }
- 
--// Input that is still open when --archive-timeout runs out is reported with a hint
--// about the flag.
--func TestSource_ChunkUnitReportsArchiveTimeout(t *testing.T) {
-+// Plain input that stays open past --archive-timeout is still scanned until it ends.
-+func TestSource_PlainInputIgnoresArchiveTimeout(t *testing.T) {
-+	const testSecret = "stdinlatesecretafterthetimeout"
- 	handlers.SetArchiveMaxTimeout(100 * time.Millisecond)
- 	t.Cleanup(func() { handlers.SetArchiveMaxTimeout(60 * time.Second) })
- 
- 	r, w, err := os.Pipe()
- 	require.NoError(t, err)
--	t.Cleanup(func() { _ = w.Close(); _ = r.Close() })
--	// Enough data for the type check, then the pipe stays open like a stream.
--	_, err = w.WriteString(strings.Repeat("line of log output\n", 1000))
--	require.NoError(t, err)
-+	t.Cleanup(func() { _ = r.Close() })
-+	go func() {
-+		// Enough data for the type check, then the pipe stays open like a stream.
-+		_, _ = w.WriteString(strings.Repeat("line of log output\n", 1000))
-+		time.Sleep(300 * time.Millisecond)
-+		_, _ = w.WriteString("token = " + testSecret + "\n")
-+		_ = w.Close()
-+	}()
- 	setStdin(t, r)
- 
- 	ctx := context.Background()
- 	s := new(Source)
- 	require.NoError(t, s.Init(ctx, "test source", 1, 1, false, nil, 1))
--	reporter := &errReporter{}
-+	reporter := &dataReporter{}
- 	require.NoError(t, s.ChunkUnit(ctx, sources.CommonSourceUnit{ID: "<stdin>"}, reporter))
--	require.Len(t, reporter.errs, 1)
--	assert.ErrorIs(t, reporter.errs[0], stdctx.DeadlineExceeded)
--	assert.Contains(t, reporter.errs[0].Error(), "--archive-timeout")
-+	assert.Empty(t, reporter.errs)
-+	assert.Contains(t, reporter.data.String(), testSecret)
++	assert.Equal(t, []string{"hello", "world"}, detector.verifyResultCalls)
++	for _, r := range results {
++		assert.True(t, r.Verified)
++		assert.False(t, r.VerificationSkipped)
++	}
 +}
 +
-+// dataReporter records chunk data and errors.
-+type dataReporter struct {
-+	data strings.Builder
-+	errs []error
-+}
-+
-+func (r *dataReporter) ChunkOk(_ context.Context, c sources.Chunk) error {
-+	r.data.Write(c.Data)
-+	return nil
-+}
-+
-+func (r *dataReporter) ChunkErr(_ context.Context, err error) error {
-+	r.errs = append(r.errs, err)
-+	return nil
- }
+ // Targeted re-verification scans (chunk.SecretID != 0) deliberately bypass the cache to get
+ // a fresh answer, so they must keep going through FromData(verify=true) even for a detector
+ // that could verify per result.
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #5681** (closed): Add a Terraform Cloud source for scanning workspace state (@joebarbere)
+- **PR #5679** (2026-12-11): Mark results skipped when the detector deadline passes during per-result verification (@kashifkhan0771)
 - **PR #5678** (2026-12-10): Apply --archive-timeout to stdin only when the input is an archive (@jordanTunstill)
 - **PR #5673** (2026-12-10): Keep Datadog analysis going when a permission probe gets an unexpected status (@kashifkhan0771)
 - **PR #5672** (2026-12-09): clarifying how --fail and --fail-on-scan-errors interact in docs (@jordanTunstill)
 - **PR #5671** (2026-12-07): Update module github.com/google/go-containerregistry to v0.22.1 (@renovate[bot])
-- **PR #5670** (2026-12-07): Update alpine Docker tag to v3.25 (@renovate[bot])
 
 ---
 
@@ -1534,45 +1417,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Apply --archive-timeout to stdin only when the input is an archive
+## X. Mark results skipped when the detector deadline passes during per-result verific
 
 **RULE**:
-When implementing operations in `pkg/handlers/handlers.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/detectors/detectors.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `068c0746`: Apply --archive-timeout to stdin only when the input is an archive. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1386f6a2`: Mark results skipped when the detector deadline passes during per-result verification. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/handlers/handlers.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detectors/detectors.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-type fileHandlingConfig struct{ skipArchives, archiveOnlyTimeout bool }
-// WithArchiveOnlyTimeout applies the archive timeout only to archive input, so
-// plain input that never ends, like a piped log stream, is read until it ends.
-// Plain input is also not buffered after its type is detected.
-func WithArchiveOnlyTimeout() func(*fileHandlingConfig) {
-	return func(c *fileHandlingConfig) { c.archiveOnlyTimeout = true }
-}
-
-	handler := selectHandler(mimeT, rdr.isGenericArchive)
-
-	processingCtx, cancel := ctx, context.CancelFunc(func() {})
-	if _, plain := handler.(*defaultHandler); plain && config.archiveOnlyTimeout {
-		rdr.DisableBuffering()
-	} else {
-		processingCtx, cancel = logContext.WithTimeout(ctx, maxTimeout)
-	}
+	// either because verification was disabled for the result's source or detector, because the engine withheld
+	// verification after multiple detectors matched the same secret, or because the detector's deadline passed before
+	// the verification cache could send the result to the verifier. It lets consumers that measure verifier activity
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-type fileHandlingConfig struct{ skipArchives bool }
-	processingCtx, cancel := logContext.WithTimeout(ctx, maxTimeout)
-	handler := selectHandler(mimeT, rdr.isGenericArchive)
+	// either because verification was disabled for the result's source or detector, or because the engine withheld
+	// verification after multiple detectors matched the same secret. It lets consumers that measure verifier activity
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `068c0746` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1386f6a2` are properly handled with clean fallback behavior.

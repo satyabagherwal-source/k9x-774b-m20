@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T11:20:54.229Z",
+  "last_updated": "2026-12-11T11:34:39.217Z",
   "total_records": 3831,
   "domains": {
     "A": {
@@ -14545,8 +14545,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "167e356abff88026ebfd9e823a9d774c7d2ee60be7a613583c663b625f79227c",
-      "created_at": "2026-12-11T05:45:23.581Z"
+      "content_hash": "8b465c377b70c6630911d70c7132ffa00c5cbd4b3934d9347b20f0e4bd518551",
+      "created_at": "2026-12-11T11:34:30.686Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -19857,8 +19857,8 @@
       "title": "Research & Knowledge Intelligence: FrancisRing/Prism Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-francisring-prism-research-knowledge-intelligence-francisring-prism-core-inva.md",
       "repository": "FrancisRing/Prism",
-      "content_hash": "917dd09c50d417df4ec10145c2d2f50b2a9c42e0076c8a59ef2ce139155e0c5c",
-      "created_at": "2026-12-06T05:36:18.748Z"
+      "content_hash": "f32e92a9f07079f4dc095e7c1c1d384f6dc4fdf63363e5d9b857c5be0f300397",
+      "created_at": "2026-12-11T11:34:17.928Z"
     },
     "domain_intelligence-technical-construction-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dathere-qsv-core-invariants",
@@ -19917,8 +19917,8 @@
       "title": "Research & Knowledge Intelligence: hf-francisring-prism-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-francisring-prism-learnings-research-knowledge-intelligence-hf-francisring-pr.md",
       "repository": "hf-francisring-prism-learnings",
-      "content_hash": "6f54a99ee2bd9cd50650eab575dce1cb00e3480ecaa13a68daf9ac2af7795d05",
-      "created_at": "2026-12-06T05:36:34.191Z"
+      "content_hash": "f586b2920961ed721372f9825031e6d2b49d6d5f5732929b9d070663a405087b",
+      "created_at": "2026-12-11T11:34:36.666Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nerkyor-qwen3-8-27b-coder390-efficientthink-opus": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nerkyor-qwen3-8-27b-coder390-efficientthink-opus",
@@ -24289,8 +24289,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "ba94925e472bbc24edb956be66e6576f3ac2262ce4c85a853154c3af26968f24",
-      "created_at": "2026-12-11T05:45:32.803Z"
+      "content_hash": "3031c9f79a1cb6166b678f2ecf951428c5f115c5cf874faba47502316c3f19ae",
+      "created_at": "2026-12-11T11:34:39.217Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",
@@ -65357,8 +65357,8 @@
       "title": "Product Intelligence: timvisee/ffsend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-timvisee-ffsend-product-intelligence-timvisee-ffsend-core-invariants.md",
       "repository": "timvisee/ffsend",
-      "content_hash": "4d4193e061185c3c5a9a34fae0766bc124e7ebd315e04686c4a4c0a8b1cdb532",
-      "created_at": "2026-12-09T17:30:09.526Z"
+      "content_hash": "7eea88986995dbc0f557e41d0b7e8e0ab3a7fa2657d2e1825f2e798d904e2b42",
+      "created_at": "2026-12-11T11:34:21.289Z"
     },
     "domain_intelligence-product-intelligence-timvisee-ffsend-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-timvisee-ffsend-learnings-core-invariants",
@@ -65366,8 +65366,8 @@
       "title": "Product Intelligence: timvisee-ffsend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-timvisee-ffsend-learnings-product-intelligence-timvisee-ffsend-learnings-core-in.md",
       "repository": "timvisee-ffsend-learnings",
-      "content_hash": "50fe297f572a355030c726c126ee1833e79d87b15fb35553ee17f30fe16a01ef",
-      "created_at": "2026-12-09T17:30:19.020Z"
+      "content_hash": "05cac887379342735ee167a12a6ed47f0074cde2f748f3ed4237c3e0b5c9f82f",
+      "created_at": "2026-12-11T11:34:35.523Z"
     },
     "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-core-invariants",

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-11T11:20:47.330Z",
-  "total_cycles_completed": 17029,
-  "total_learnings_persisted": 17029,
-  "total_rules_promoted": 14588,
+  "last_updated": "2026-12-11T11:34:29.886Z",
+  "total_cycles_completed": 17032,
+  "total_learnings_persisted": 17032,
+  "total_rules_promoted": 14590,
   "history": [
-    {
-      "timestamp": "2026-12-10T09:54:50.513Z",
-      "repository": "erkamyaman/unslop-anything",
-      "learningId": "learn-github-erkamyaman-unslop-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T09:54:53.002Z",
-      "repository": "DNSControl/dnscontrol",
-      "learningId": "learn-github-dnscontrol-dnscontrol",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-10T10:07:51.825Z",
-      "repository": "MiniMaxAI/MiniMax-H3",
-      "learningId": "learn-huggingface-minimaxai-minimax-h3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-10T10:08:04.268Z",
       "repository": "RustCrypto/hashes",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-11T11:20:47.330Z",
       "repository": "projectdiscovery/nuclei",
       "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T11:34:17.499Z",
+      "repository": "FrancisRing/Prism",
+      "learningId": "learn-huggingface-francisring-prism",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T11:34:20.435Z",
+      "repository": "timvisee/ffsend",
+      "learningId": "learn-github-timvisee-ffsend",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-11T11:34:29.886Z",
+      "repository": "trufflesecurity/trufflehog",
+      "learningId": "learn-github-trufflesecurity-trufflehog",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -18034,3 +18034,6 @@
 | `CYCLE-20261211-VNRX` | `2026-12-11T11:09:23.613Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13475` | Yes (`4d4dc291...`) |
 | `CYCLE-20261211-A1P3` | `2026-12-11T11:20:34.839Z` | `microsoft/FrogNano-4B-2609` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md` | Yes (`d8aeef5d...`) |
 | `CYCLE-20261211-ABBR` | `2026-12-11T11:20:47.319Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13476` | Yes (`ac6bb8ed...`) |
+| `CYCLE-20261211-ROGC` | `2026-12-11T11:34:17.484Z` | `FrancisRing/Prism` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-francisring-prism-learnings.md` | Yes (`17d3adb0...`) |
+| `CYCLE-20261211-RQPY` | `2026-12-11T11:34:20.422Z` | `timvisee/ffsend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13477` | Yes (`68248b66...`) |
+| `CYCLE-20261211-RY0G` | `2026-12-11T11:34:29.872Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13478` | Yes (`92a3bd12...`) |

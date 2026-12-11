@@ -225,8 +225,8 @@
     "sourceUrl": "https://huggingface.co/FrancisRing/Prism",
     "sourceVersion": "hf-francisring-prism",
     "license": "Open-Source",
-    "contentHash": "bbfd28ab3fc08cd8e0f8946ab071dc1d65d307b9bf982faf454a868955d773e1",
-    "lastHarvestedAt": "2026-12-06T05:36:18.369Z",
+    "contentHash": "17d3adb0bc36d1fe5e16344480495eb2fbc84ddf7db9ca49ec057579daadce5a",
+    "lastHarvestedAt": "2026-12-11T11:34:17.490Z",
     "learningId": "learn-huggingface-francisring-prism"
   },
   "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "068c0746",
+    "sourceVersion": "1386f6a2",
     "license": "AGPL-3.0",
-    "contentHash": "ea4bd20d40b8d5f390c82cffbf4bb8ac8e93879b218cd71fc689d065ed1fcc37",
-    "lastHarvestedAt": "2026-12-11T05:45:22.761Z",
+    "contentHash": "92a3bd12cbcfeb5a9abf31ec51b8e7983922dda66f104b26fe8ac612c3529662",
+    "lastHarvestedAt": "2026-12-11T11:34:29.878Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -4643,10 +4643,10 @@
     "repository": "timvisee/ffsend",
     "platform": "github",
     "sourceUrl": "https://github.com/timvisee/ffsend",
-    "sourceVersion": "2c63a28d",
+    "sourceVersion": "bb81ec0f",
     "license": "GPL-3.0",
-    "contentHash": "6e58ba8325487361a2a27a1480fda036537978c7b3fce35ab2e475b0a74c663e",
-    "lastHarvestedAt": "2026-12-09T17:30:08.884Z",
+    "contentHash": "68248b66af84b5a57fe8fa2d1aecfbdae8c63892def62e9ed7464a1cefcd2aa2",
+    "lastHarvestedAt": "2026-12-11T11:34:20.428Z",
     "learningId": "learn-github-timvisee-ffsend"
   },
   "margelo-react-native-mmkv": {

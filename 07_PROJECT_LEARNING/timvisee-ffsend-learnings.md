@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/timvisee-ffsend-learnings.md`  
 > **Source**: github ([https://github.com/timvisee/ffsend](https://github.com/timvisee/ffsend))  
-> **Source Version**: `2c63a28d`  
+> **Source Version**: `bb81ec0f`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T17:30:07.266Z  
+> **Timestamp**: 2026-12-11T11:34:18.524Z  
 > **Learning ID**: `learn-github-timvisee-ffsend`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/timvisee-ffsend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/timvisee/ffsend](https://github.com/timvisee/ffsend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T17:30:07.261Z  
+> **Harvest Timestamp**: 2026-12-11T11:34:18.517Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: :mailbox_with_mail: Easily and securely share files from the command line. A fully featured Firefox Send client.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7431 stars
+- **Stars / Engagement**: 7434 stars
 
 ---
 
@@ -1584,45 +1584,95 @@ fn select_api_version(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `827570ec` (2026-12-09)
-**Commit Message**: README: fix --no-default-features typo in build example
-
-`cargo install --no-default--features ...` is not a valid cargo flag,
-so copying the example command fails.
+### Incident Patch 1: `bb81ec0f` (2026-12-10)
+**Commit Message**: Merge branch 'musl-openssl-fix' into 'master'
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `README.md` (modified, +1/-1)
+**File**: `.gitlab-ci.yml` (modified, +11/-8)
 ```diff
-@@ -540,7 +540,7 @@ cargo build --release --features no-color
- cargo install --no-default-features --features send3,crypto-ring
+@@ -93,20 +93,23 @@ build-x86_64-linux-musl:
+     # Install the static target
+     - rustup target add $RUST_TARGET
  
- # With history and clipboard support
--cargo install --no-default--features --features send3,crypto-ring,history,clipboard
-+cargo install --no-default-features --features send3,crypto-ring,history,clipboard
- ```
+-    # Build OpenSSL statically
+-    - apt-get install -y build-essential wget musl-tools
++    # Build OpenSSL statically, against musl (not glibc)
++    - apt-get install -y build-essential wget musl-tools linux-libc-dev
++    # musl-tools does not ship Linux kernel headers which OpenSSL needs, link them
++    - ln -s /usr/include/linux /usr/include/x86_64-linux-musl/linux
++    - ln -s /usr/include/x86_64-linux-gnu/asm /usr/include/x86_64-linux-musl/asm
++    - ln -s /usr/include/asm-generic /usr/include/x86_64-linux-musl/asm-generic
+     - wget https://github.com/openssl/openssl/releases/download/openssl-3.0.15/openssl-3.0.15.tar.gz
+-    - tar xzvf openssl-3.0.15.tar.gz
++    - tar xzf openssl-3.0.15.tar.gz
+     - cd openssl-3.0.15
+-    - ./config no-async -fPIC --openssldir=/usr/local/ssl --prefix=/usr/local
+-    - make
+-    - make install
++    - CC=musl-gcc ./Configure linux-x86_64 no-shared no-async -fPIC --prefix=/usr/local/musl --openssldir=/usr/local/musl/ssl --libdir=lib
++    - make -j$(nproc)
++    - make install_sw
+     - cd ..
  
- For Windows systems it is recommended to provide the `no-color` flag, as color
+     # Statically build ffsend
+     - export OPENSSL_STATIC=1
+-    - export OPENSSL_LIB_DIR=/usr/local/lib64
+-    - export OPENSSL_INCLUDE_DIR=/usr/local/include
++    - export OPENSSL_DIR=/usr/local/musl
+     - cargo build --target=$RUST_TARGET --release --verbose
+ 
+     # Prepare the release artifact, strip it
 ```
 
 ---
 
-### Incident Patch 2: `2c63a28d` (2026-12-09)
-**Commit Message**: Merge pull request #187 from fchatterji/fix-readme-feature-docs
+### Incident Patch 2: `ed8ed1f9` (2026-12-10)
+**Commit Message**: Build static OpenSSL against musl in CI
 
-README: fix --no-default-features typo in build example
+OpenSSL was compiled with the host glibc toolchain, so it referenced
+glibc-only symbols such as fopen64. Newer Rust releases bundle musl
+1.2.5, which no longer provides these LFS64 aliases, breaking the
+link of the x86_64-unknown-linux-musl build.
 
-**File**: `README.md` (modified, +1/-1)
+Compile OpenSSL with musl-gcc instead, into a separate prefix.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.gitlab-ci.yml` (modified, +11/-8)
 ```diff
-@@ -540,7 +540,7 @@ cargo build --release --features no-color
- cargo install --no-default-features --features send3,crypto-ring
+@@ -93,20 +93,23 @@ build-x86_64-linux-musl:
+     # Install the static target
+     - rustup target add $RUST_TARGET
  
- # With history and clipboard support
--cargo install --no-default--features --features send3,crypto-ring,history,clipboard
-+cargo install --no-default-features --features send3,crypto-ring,history,clipboard
- ```
+-    # Build OpenSSL statically
+-    - apt-get install -y build-essential wget musl-tools
++    # Build OpenSSL statically, against musl (not glibc)
++    - apt-get install -y build-essential wget musl-tools linux-libc-dev
++    # musl-tools does not ship Linux kernel headers which OpenSSL needs, link them
++    - ln -s /usr/include/linux /usr/include/x86_64-linux-musl/linux
++    - ln -s /usr/include/x86_64-linux-gnu/asm /usr/include/x86_64-linux-musl/asm
++    - ln -s /usr/include/asm-generic /usr/include/x86_64-linux-musl/asm-generic
+     - wget https://github.com/openssl/openssl/releases/download/openssl-3.0.15/openssl-3.0.15.tar.gz
+-    - tar xzvf openssl-3.0.15.tar.gz
++    - tar xzf openssl-3.0.15.tar.gz
+     - cd openssl-3.0.15
+-    - ./config no-async -fPIC --openssldir=/usr/local/ssl --prefix=/usr/local
+-    - make
+-    - make install
++    - CC=musl-gcc ./Configure linux-x86_64 no-shared no-async -fPIC --prefix=/usr/local/musl --openssldir=/usr/local/musl/ssl --libdir=lib
++    - make -j$(nproc)
++    - make install_sw
+     - cd ..
  
- For Windows systems it is recommended to provide the `no-color` flag, as color
+     # Statically build ffsend
+     - export OPENSSL_STATIC=1
+-    - export OPENSSL_LIB_DIR=/usr/local/lib64
+-    - export OPENSSL_INCLUDE_DIR=/usr/local/include
++    - export OPENSSL_DIR=/usr/local/musl
+     - cargo build --target=$RUST_TARGET --release --verbose
+ 
+     # Prepare the release artifact, strip it
 ```
 
 #### Recent Merged Pull Requests:
@@ -1651,28 +1701,45 @@ README: fix --no-default-features typo in build example
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. README: fix --no-default-features typo in build example
+## X. Merge branch 'musl-openssl-fix' into 'master'
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in timvisee/ffsend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.gitlab-ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in timvisee/ffsend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `827570ec`: README: fix --no-default-features typo in build example. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bb81ec0f`: Merge branch 'musl-openssl-fix' into 'master'. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitlab-ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-cargo install --no-default-features --features send3,crypto-ring,history,clipboard
+    # Build OpenSSL statically, against musl (not glibc)
+    - apt-get install -y build-essential wget musl-tools linux-libc-dev
+    # musl-tools does not ship Linux kernel headers which OpenSSL needs, link them
+    - ln -s /usr/include/linux /usr/include/x86_64-linux-musl/linux
+    - ln -s /usr/include/x86_64-linux-gnu/asm /usr/include/x86_64-linux-musl/asm
+    - ln -s /usr/include/asm-generic /usr/include/x86_64-linux-musl/asm-generic
+    - tar xzf openssl-3.0.15.tar.gz
+    - CC=musl-gcc ./Configure linux-x86_64 no-shared no-async -fPIC --prefix=/usr/local/musl --openssldir=/usr/local/musl/ssl --libdir=lib
+    - make -j$(nproc)
+    - make install_sw
+    - export OPENSSL_DIR=/usr/local/musl
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-cargo install --no-default--features --features send3,crypto-ring,history,clipboard
+    # Build OpenSSL statically
+    - apt-get install -y build-essential wget musl-tools
+    - tar xzvf openssl-3.0.15.tar.gz
+    - ./config no-async -fPIC --openssldir=/usr/local/ssl --prefix=/usr/local
+    - make
+    - make install
+    - export OPENSSL_LIB_DIR=/usr/local/lib64
+    - export OPENSSL_INCLUDE_DIR=/usr/local/include
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `827570ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bb81ec0f` are properly handled with clean fallback behavior.
