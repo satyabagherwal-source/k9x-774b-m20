@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-5S1Y",
-    "timestamp": "2026-12-09T03:46:01.414Z",
-    "repository": "ConceptCountry/qwen-concept-27b",
-    "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
-    "contentHash": "81c54a95b5b7bf44f6911a5c835b702be5346410336828655ad5824bac18d054",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-5UW8",
     "timestamp": "2026-12-09T03:46:05.096Z",
     "repository": "xevrion/hatchzip",
@@ -7492,6 +7477,21 @@
     "contentHash": "667c7a24c94db1ba44726dd71928f27343248b90300fc1066d8223ec6f81bfb7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261211-HJ9B",
+    "timestamp": "2026-12-11T02:34:31.487Z",
+    "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
+    "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
+    "contentHash": "36a7f632f1e08d548252b0bc690af538d58083610ed3bb001508570f4d3dd742",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-11T02:23:26.248Z",
-    "lastVerified": "2026-12-11T02:23:26.248Z",
+    "lastChecked": "2026-12-11T02:34:42.759Z",
+    "lastVerified": "2026-12-11T02:34:42.759Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -243,9 +243,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-11T01:45:45.779Z",
+    "lastChecked": "2026-12-11T02:34:42.749Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-11T01:45:45.779Z"
+    "lastVerified": "2026-12-11T02:34:42.749Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -951,9 +951,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-10T08:37:19.255Z",
+    "lastChecked": "2026-12-11T02:34:37.744Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-10T08:37:19.255Z"
+    "lastVerified": "2026-12-11T02:34:37.744Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -1059,9 +1059,9 @@
   "burntsushi-ripgrep": {
     "name": "ripgrep",
     "officialUrl": "https://github.com/BurntSushi/ripgrep",
-    "lastChecked": "2026-12-09T06:14:00.962Z",
+    "lastChecked": "2026-12-11T02:34:27.700Z",
     "revisionIdentifier": "3e85c6c1",
-    "lastVerified": "2026-12-09T06:14:00.962Z"
+    "lastVerified": "2026-12-11T02:34:27.700Z"
   },
   "hf-meta-llama-llama-3.1-8b-instruct": {
     "name": "meta-llama/Llama-3.1-8B-Instruct",
@@ -2255,9 +2255,9 @@
   "oceanbase-oceanbase": {
     "name": "oceanbase",
     "officialUrl": "https://github.com/oceanbase/oceanbase",
-    "lastChecked": "2026-12-09T15:16:43.222Z",
+    "lastChecked": "2026-12-11T02:34:40.272Z",
     "revisionIdentifier": "d375c6d7",
-    "lastVerified": "2026-12-09T15:16:43.222Z"
+    "lastVerified": "2026-12-11T02:34:40.272Z"
   },
   "hf-ashmotv-h3-style-transfer-lora": {
     "name": "Ashmotv/H3-Style-Transfer-LoRA",
@@ -5723,12 +5723,12 @@
     "officialUrl": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T21:50:20.365Z",
-    "lastVerified": "2026-12-05T21:50:20.365Z",
+    "lastChecked": "2026-12-11T02:34:30.603Z",
+    "lastVerified": "2026-12-11T02:34:30.603Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
-    "contentHash": "4d25d6f0de8098fcf3d451040288d077d6ff97210335fbea8b4b2bfd95afe934",
+    "contentHash": "36a7f632f1e08d548252b0bc690af538d58083610ed3bb001508570f4d3dd742",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -7487,8 +7487,8 @@
     "officialUrl": "https://github.com/fabio-rovai/open-ontologies",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T17:30:10.168Z",
-    "lastVerified": "2026-12-09T17:30:10.168Z",
+    "lastChecked": "2026-12-11T02:34:35.328Z",
+    "lastVerified": "2026-12-11T02:34:35.328Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fabio-rovai-open-ontologies",
@@ -9171,9 +9171,9 @@
   "juanpe-about-swiftui": {
     "name": "About-SwiftUI",
     "officialUrl": "https://github.com/Juanpe/About-SwiftUI",
-    "lastChecked": "2026-12-07T17:07:38.844Z",
+    "lastChecked": "2026-12-11T02:34:32.913Z",
     "revisionIdentifier": "59a740fc",
-    "lastVerified": "2026-12-07T17:07:38.844Z"
+    "lastVerified": "2026-12-11T02:34:32.913Z"
   },
   "matthart1983-netwatch": {
     "name": "netwatch",

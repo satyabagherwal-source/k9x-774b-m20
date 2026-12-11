@@ -17925,3 +17925,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw` | `https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | `hf-infatos` | Multi-dimensional audit evidence | 2026-12-11T02:23:04.440Z |
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `bbec65ff` | Multi-dimensional audit evidence | 2026-12-11T02:23:16.445Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `ea408f85` | Multi-dimensional audit evidence | 2026-12-11T02:23:22.361Z |
+| `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-12-11T02:34:31.493Z |

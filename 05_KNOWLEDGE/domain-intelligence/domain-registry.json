@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-11T02:23:31.074Z",
+  "last_updated": "2026-12-11T02:34:47.347Z",
   "total_records": 3786,
   "domains": {
     "A": {
@@ -15824,8 +15824,8 @@
       "title": "Research & Knowledge Intelligence: pablodawson/MiniMax-H3-360-Orbit-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pablodawson-minimax-h3-360-orbit-lora-research-knowledge-intelligence-pabloda.md",
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
-      "content_hash": "1b02eeae5eaa519aa2ebb6c856fb93d449be7b2dadd1c1ced19ae8bb6e4f7d13",
-      "created_at": "2026-12-05T21:50:21.653Z"
+      "content_hash": "a2c0d970a74fec906e20231418f08bf520e934c1712c539138f1cbd340d76c4c",
+      "created_at": "2026-12-11T02:34:31.813Z"
     },
     "domain_intelligence-architecture-intelligence-matthart1983-netwatch-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-matthart1983-netwatch-core-invariants",
@@ -15953,8 +15953,8 @@
       "title": "Research & Knowledge Intelligence: hf-pablodawson-minimax-h3-360-orbit-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-research-knowledge-intelligen.md",
       "repository": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
-      "content_hash": "edfeeaa2069669869bfcdd910d165eace90f21d15a7ff0104a753ff475dea871",
-      "created_at": "2026-12-05T21:50:41.637Z"
+      "content_hash": "bcae2020bc763997503af93e5e1645e267953b1e1d0c281ebeecba87eb472408",
+      "created_at": "2026-12-11T02:34:43.330Z"
     },
     "DOM-K-2852CE47": {
       "record_id": "DOM-K-2852CE47",
@@ -19436,8 +19436,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "ede66df819ceb1ba4bf1cc6e1883130853afd05c27e24198fc084e0620047288",
-      "created_at": "2026-12-10T10:24:24.892Z"
+      "content_hash": "0d5ebb8b910e0114684986e0edbbd177c219acc3ec37fbef569fdc7b4dcee89b",
+      "created_at": "2026-12-11T02:34:47.347Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -24957,8 +24957,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "de2fc4c670c60817dfe78b6694d7af4fad6cf69148a70e165145354498921607",
-      "created_at": "2026-12-10T11:34:02.522Z"
+      "content_hash": "905990aec8a1d16b482710515475d06984d0537baf40608f03a195e6eb2e50a4",
+      "created_at": "2026-12-11T02:34:44.771Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
