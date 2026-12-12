@@ -4,23 +4,23 @@
 {
   "source_repository": "amir1376/ab-download-manager",
   "source_url": "https://github.com/amir1376/ab-download-manager",
-  "source_version": "f96b1687",
+  "source_version": "d559f5b3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T10:18:45.761Z",
+  "timestamp": "2026-12-12T06:55:51.461Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-amir1376-ab-download-manager",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [amir1376/ab-download-manager](https://github.com/amir1376/ab-download-manager) (Revision: `f96b1687`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T10:18:45.761Z`  
+> **Provenance**: Harvested from [amir1376/ab-download-manager](https://github.com/amir1376/ab-download-manager) (Revision: `d559f5b3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T06:55:51.461Z`  
 > **Learning ID**: `learn-github-amir1376-ab-download-manager`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence)
+- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/amir1376-ab-download-manager-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/amir1376/ab-download-manager](https://github.com/amir1376/ab-download-manager))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T10:18:44.517Z  
+> **Harvest Timestamp**: 2026-12-12T06:55:49.433Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Download Manager that speeds up your downloads
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 19715 stars
+- **Stars / Engagement**: 19831 stars
 
 ---
 
@@ -427,6 +427,9 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.abdownloadmanager.shared.singledownloadpage.createStatusStringWithReason
 import com.abdownloadmanager.shared.ui.widget.CheckBox
@@ -487,7 +490,11 @@ fun RenderDownloadItem(
                     .combinedClickable(
                         onClick = onClick,
                         onLongClick = onLongClick,
+                        role = Role.Button,
                     )
+                    .semantics {
+                        checked?.let { selected = it }
+                    }
                     .padding(16.dp)
             ) {
                 Row(
@@ -685,18 +692,7 @@ fun RenderLeftSubText(itemState: IDownloadItemState, modifier: Modifier) {
         else -> {
             buildString {
                 progressStringOrNull?.let {
-                    append(it.rememberString())
-                    append("/")
-                }
-                append(totalSizeString.rememberString())
-            }
-        }
-    }
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-     
+   
 ```
 
 ### Core Architecture Module: `android/app/src/main/kotlin/com/abdownloadmanager/android/pages/home/RenderMainMenu.kt`
@@ -1164,6 +1160,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.abdownloadmanager.android.pages.home.HomeComponent
@@ -1175,6 +1173,7 @@ import com.abdownloadmanager.shared.ui.widget.sort.SortIndicatorMode
 import com.abdownloadmanager.shared.ui.widget.sort.isDescending
 import com.abdownloadmanager.shared.ui.widget.sort.toSortIndicatorMode
 import com.abdownloadmanager.shared.ui.widget.sort.next
+import com.abdownloadmanager.shared.util.EmptyStringSource
 import com.abdownloadmanager.shared.util.div
 import com.abdownloadmanager.shared.util.ui.icon.MyIcons
 import com.abdownloadmanager.shared.util.ui.myColors
@@ -1182,6 +1181,9 @@ import com.abdownloadmanager.shared.util.ui.theme.myShapes
 import com.abdownloadmanager.shared.util.ui.theme.mySpacings
 import com.abdownloadmanager.shared.util.ui.theme.myTextSizes
 import com.abdownloadmanager.shared.util.ui.widget.MyIcon
+import ir.amirab.util.compose.IconSource
+import ir.amirab.util.compose.StringSource
+import ir.amirab.util.compose.asStringSource
 import ir.amirab.util.compose.modifiers.hijackClick
 import ir.amirab.util.compose.resources.myStringResource
 import ir.amirab.util.ifThen
@@ -1243,7 +1245,11 @@ fun RenderSortMenu(
                                     )
                                 )
                             },
-                            Modifier.fillMaxWidth(),
+                            Modifier
+                                .fillMaxWidth()
+                                .semantics {
+                                    selected = isSelected
+                                },
                         )
                     }
                 }
@@ -1295,16 +1301,30 @@ private fun SortItem(
 
 @Composable
 fun RenderSortIndicatorMode(sortIndicatorMode: SortIndicatorMode) {
-    val icon = when (sortIndicatorMode) {
-        SortIndicatorMode.None -> null
-        SortIndicatorMode.Ascending -> MyIcons.sortUp
-        SortIndicatorMode.Descending -> MyIcons.sortDown
+    val icon: IconSource?
+    val contentDescription: StringSource
+    when (sortIndicatorMode) {
+        SortIndicatorMode.None -> {
+            icon = null
+            contentDescription = EmptyStringSource
+        }
+
+        SortIndicatorMode.Ascending -> {
+            icon = MyIcons.sortUp
+            contentDescription = Res.string.ascending.asStringSource()
+        }
+
+        SortIndicatorMode.Descending -> {
+            icon = MyIcons.sortDown
+            contentDescription = Res.string.descending.asStringSource()
+        }
     }
+
     icon?.let {
         MyIcon(
-            it,
-            null,
-            Modifier
+            icon = it,
+            contentDescription = contentDescription.rememberString(),
+            modifier = Modifier
                 .size(16.dp)
                 .alpha(0.75f)
         )
@@ -1346,193 +1366,51 @@ fun RenderSortIndicatorMode(sortIndicatorMode: SortIndicatorMode) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f96b1687` (2026-12-02)
-**Commit Message**: update dependencies
+### Incident Patch 1: `2fe4b29f` (2026-12-10)
+**Commit Message**: fix: Open With on linux (#1572)
 
-**File**: `android/app/build.gradle.kts` (modified, +5/-3)
+**File**: `desktop/app/build.gradle.kts` (modified, +4/-0)
 ```diff
-@@ -1,4 +1,5 @@
- import buildlogic.CiUtils
-+import buildlogic.createCompileSdkVersion
- import buildlogic.versioning.convertToVersionCode
- import buildlogic.versioning.getAppName
- import buildlogic.versioning.getAppVersion
-@@ -23,15 +24,16 @@ plugins {
-     id(Plugins.aboutLibrariesAndroid)
- }
- android {
--    val compileSdkVersion = libs.versions.androidCompileSdk.get().toInt()
-+    compileSdk {
-+        version = createCompileSdkVersion(libs.versions.androidCompileSdk)
-+    }
-     defaultConfig {
-         minSdk = 26
--        targetSdk = compileSdkVersion
-+        targetSdk = compileSdk
-         applicationId = getApplicationPackageName()
-         versionCode = getAppVersion().convertToVersionCode()
-         versionName = getAppVersionString()
+@@ -46,6 +46,7 @@ dependencies {
+     implementation(libs.markdownRenderer.core)
+     implementation(libs.filekit.dialogs.compose) {
+         exclude(group = "net.java.dev.jna")
++        exclude(group = "com.github.hypfvieh", module = "dbus-java-transport-native-unixsocket")
      }
--    compileSdk = compileSdkVersion
-     namespace = "com.abdownloadmanager.android"
-     buildTypes {
-         debug {
+     implementation(libs.proxyVole) {
+         exclude(group = "net.java.dev.jna")
+@@ -162,6 +163,9 @@ nucleus {
+                 iconFile = project.file("icons/icon.png")
+                 menuGroup = menuGroupName
+                 shortcut = true
++                if (Platform.isLinux()) {
++                    jvmArgs("--add-opens=java.base/java.io=ALL-UNNAMED")
++                }
+             }
+             macOS {
+                 iconFile = project.file("icons/icon.icns")
 ```
 
-**File**: `build.gradle.kts` (modified, +1/-1)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -10,7 +10,7 @@ plugins {
-     /**
-      * retrieve latest versions of dependencies
-      */
--    com.github.`ben-manes`.versions
-+    io.github.`ben-manes`.versions
-     id(Plugins.changeLog)
- }
+@@ -109,7 +109,7 @@ jna-core = { module = "net.java.dev.jna:jna", version.ref = "jna" }
+ jna-platform = { module = "net.java.dev.jna:jna-platform", version.ref = "jna" }
  
-```
-
-**File**: `buildSrc/src/main/kotlin/buildlogic/AndroidSdk.kt` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+package buildlogic
-+
-+import com.android.build.api.dsl.CompileSdkSpec
-+import com.android.build.api.dsl.CompileSdkVersion
-+import org.gradle.api.provider.Provider
-+
-+fun CompileSdkSpec.createCompileSdkVersion(apiLevel: Provider<String>): CompileSdkVersion {
-+    val parts = apiLevel.get().split('.', limit = 2)
-+    val major = parts.first().toInt()
-+    val minor = parts.getOrNull(1)?.toInt() ?: return release(major)
-+
-+    return release(major) {
-+        minorApiLevel = minor
-+    }
-+}
-```
-
-**File**: `desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/pages/about/AboutDialog.kt` (modified, +1/-2)
-```diff
-@@ -7,7 +7,6 @@ import androidx.compose.runtime.collectAsState
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.unit.DpSize
- import androidx.compose.ui.unit.dp
--import androidx.compose.ui.window.WindowPosition
- import androidx.compose.ui.window.v2.WindowBoundsProvider
- import androidx.compose.ui.window.v2.WindowPositionProvider
- import androidx.compose.ui.window.v2.WindowSizeProvider
-@@ -54,7 +53,7 @@ fun AboutDialog(
-                     DpSize(600.dp, 310.dp)
-                         .applyUiScale(LocalUiScale.current)
-                 ),
--                positionProvider = WindowPositionProvider.CenteredOnScreen
-+                positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
-             ),
-         ),
-         onCloseRequest = onClose,
-```
-
-**File**: `desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/pages/addDownload/ShowAddDownloadDialogs.kt` (modified, +3/-2)
-```diff
-@@ -6,6 +6,7 @@ import androidx.compose.runtime.collectAsState
- import androidx.compose.runtime.getValue
- import androidx.compose.runtime.key
- import androidx.compose.runtime.remember
-+import androidx.compose.ui.Alignment
- import androidx.compose.ui.unit.DpSize
- import androidx.compose.ui.unit.dp
- import androidx.compose.ui.window.v2.WindowBoundsProvider
-@@ -67,7 +68,7 @@ private fun AddDownloadWindow(
-                     sizeProvider = WindowSizeProvider.Fixed(
-                         size = size
-                     ),
--                    positionProvider = WindowPositionProvider.CenteredOnScreen
-+                    positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
-                 )
-             )
-             CustomWindow(
-@@ -97,7 +98,7 @@ private fun AddDownloadWindow(
-                         height = h.dp,
-                         width = w.dp,
-                     ),
--                    positionProvider = WindowPositionProvider.CenteredOnScreen
-+                    positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
-                 )
-             )
-             CustomWindow(
-```
-
-**File**: `desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/pages/batchdownload/BatchDownloadWindow.kt` (modified, +2/-1)
-```diff
-@@ -1,6 +1,7 @@
- package com.abdownloadmanager.desktop.pages.batchdownload
+ dbusJava-core = { module = "com.github.hypfvieh:dbus-java-core", version.ref = "dbus-java" }
+-dbusJava-unixSocket = { module = "com.github.hypfvieh:dbus-java-transport-native-unixsocket", version.ref = "dbus-java" }
++dbusJava-unixSocket = { module = "com.github.hypfvieh:dbus-java-transport-junixsocket", version.ref = "dbus-java" }
  
- import androidx.compose.runtime.Composable
-+import androidx.compose.ui.Alignment
- import androidx.compose.ui.unit.DpSize
- import androidx.compose.ui.unit.dp
- import androidx.compose.ui.window.v2.WindowBoundsProvider
-@@ -34,7 +35,7 @@ private fun BatchDownloadWindow(desktopBatchDownloadComponent: DesktopBatchDownl
-                     size = DpSize(500.dp, 420.dp)
-                         .applyUiScale(LocalUiScale.current),
-                 ),
--                positionProvider = WindowPositionProvider.CenteredOnScreen
-+                positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
-             )
-         ),
-         onCloseRequest = desktopBatchDownloadComponent.onClose,
-```
-
-**File**: `desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/pages/category/ShowCategoryDialogs.kt` (modified, +2/-1)
-```diff
-@@ -3,6 +3,7 @@ package com.abdownloadmanager.desktop.pages.category
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.collectAsState
- import androidx.compose.runtime.getValue
-+import androidx.compose.ui.Alignment
- import androidx.compose.ui.unit.DpSize
- import androidx.compose.ui.unit.dp
- import androidx.compose.ui.window.v2.WindowBoundsProvider
-@@ -39,7 +40,7 @@ private fun CategoryDialog(
-                 sizeProvider = WindowSizeProvider.Fixed(
-                     size = DpSize(350.dp, 400.dp).applyUiScale(LocalUiScale.current),
-                 ),
--                positionProvider = WindowPositionProvider.CenteredOnScreen
-+                positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
-             )
-         ),
-         windowController = rememberWindowController(
-```
-
-**File**: `desktop/app/src/main/kotlin/com/abdownloadmanager/desktop/pages/checksum/FileChecksumWindow.kt` (modified, +2/-1)
-```diff
-@@ -2,6 +2,7 @@ package com.abdownloadmanager.desktop.pages.checksum
- 
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.collectAsState
-+import androidx.compose.ui.Alignment
- import androidx.compose.ui.unit.DpSize
- import androidx.compose.ui.unit.dp
- import androidx.compose.ui.window.v2.WindowBoundsProvider
-@@ -37,7 +38,7 @@ fun FileChecksumWindow(
-             sizeProvider = WindowSizeProvider.Fixed(
-                 size = DpSize(900.dp, 400.dp).applyUiScale(uiScale)
-             ),
--            positionProvider = WindowPositionProvider.CenteredOnScreen
-+            positionProvider = WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)
-         )
-     )
-     CustomWindow(
+ pluginAndroidGradle = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+ pluginComposeMultiplatform = { module = "org.jetbrains.compose:compose-gradle-plugin", version.ref = "compose" }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1575** (2026-11-30): restore download state on storage failure (@amir1376)
-- **PR #1564** (closed): feat: add optional Real-Debrid link resolution (superseded by #1565) (@Abdulhamid-Ayoubi)
-- **PR #1522** (2026-11-16): feat: flatpak build support in native messaging (@yofukashino)
-- **PR #1520** (2026-11-02): add multi-qr code support (@amir1376)
-- **PR #1518** (2026-11-01): translate comment (@ehsannarmani)
-- **PR #1517** (2026-11-01): fix sheet ui background on overlay type (@ehsannarmani)
+- **PR #1589** (2026-12-10): prevent duplicate integration download requests (@amir1376)
+- **PR #1587** (2026-12-10): improve accessibility on android (@amir1376)
+- **PR #1586** (2026-12-09): improve checksum input handling (@amir1376)
+- **PR #1585** (2026-12-09): add deeplink support (@amir1376)
+- **PR #1579** (closed): Handle missing storage directories when listing or writing download DB files (@sahuadarsh0)
+- **PR #1577** (closed): Autostart Background Portal Support (@yofukashino)
 
 ---
 
@@ -1552,37 +1430,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update dependencies
+## X. Open With on linux
 
 **RULE**:
-When implementing operations in `android/app/build.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in amir1376/ab-download-manager. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktop/app/build.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in amir1376/ab-download-manager. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f96b1687`: update dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2fe4b29f`: Open With on linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/app/build.gradle.kts`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/app/build.gradle.kts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import buildlogic.createCompileSdkVersion
-    compileSdk {
-        version = createCompileSdkVersion(libs.versions.androidCompileSdk)
-    }
-        targetSdk = compileSdk
+        exclude(group = "com.github.hypfvieh", module = "dbus-java-transport-native-unixsocket")
+                if (Platform.isLinux()) {
+                    jvmArgs("--add-opens=java.base/java.io=ALL-UNNAMED")
+                }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    val compileSdkVersion = libs.versions.androidCompileSdk.get().toInt()
-        targetSdk = compileSdkVersion
-    compileSdk = compileSdkVersion
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f96b1687` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2fe4b29f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

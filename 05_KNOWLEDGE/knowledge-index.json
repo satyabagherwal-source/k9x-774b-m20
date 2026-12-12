@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T06:44:51.863Z",
+  "last_updated": "2026-12-12T06:56:00.304Z",
   "total_verified_learnings": 9294,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34413,
+  "total_items": 34415,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "22accb60afedaeb09034381cc4ac70e91187157a290eb1d5cb9dbcbb0e995647",
+      "content_hash": "3484c302a63423c2d69fc8489bbc7e177044da15fca42868efdeedd6f5ba4f69",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T06:31:40.468Z"
+      "persisted_at": "2026-12-12T06:56:00.068Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "85fd72ab1bac918fd0e97528295b9cf258ea38dd03d08af87e2fd2e2c3a464f3",
+      "content_hash": "587d32700551d9497e5967dba37c94c770ae087c17803a99f2122ce7a3d1a006",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T06:31:40.710Z"
+      "persisted_at": "2026-12-12T06:56:00.304Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -237268,7 +237268,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/intfloat/multilingual-e5-small",
       "source_version": "hf-intfloat-multilingual-e5-small",
-      "content_hash": "dea17fa07839d5144c47ba247a01005a70dab117ddbd9fd2e471d73b3fe5b9ec",
+      "content_hash": "752c46513a4ebce5d3a699a3143e1e12d7a3da5a6a447363ab160652045be311",
       "dossier_path": "07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md",
       "promoted_rules": [],
@@ -237277,7 +237277,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T05:30:26.262Z",
+      "verified_at": "2026-12-12T06:55:44.255Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237294,9 +237294,9 @@
       "title": "Research & Knowledge Intelligence: intfloat/multilingual-e5-small Core Invariants",
       "repository": "intfloat/multilingual-e5-small",
       "source_version": "hf-intfloat-multilingual-e5-small",
-      "content_hash": "d8dd9246de5c9ce543022657e5153b84f460d3288c454d9ea6d074ff176209d2",
+      "content_hash": "4d492d47ac4f0eff222caa3b38113eb02d0e0b1fcd684cc71a15c3f26dbf4708",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T05:30:26.910Z"
+      "persisted_at": "2026-12-12T06:55:44.932Z"
     },
     "learn-github-agent-of-empires-agent-of-empires": {
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
@@ -237951,9 +237951,9 @@
       "title": "Research & Knowledge Intelligence: hf-intfloat-multilingual-e5-small-learnings Core Invariants",
       "repository": "hf-intfloat-multilingual-e5-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3772dc926a928f6cfd6fa4bd3a54a7514d8a85243973ec48280127a171c815d",
+      "content_hash": "a3b23497cd229b5edeec94d17bc9183dfc374b64d945b4a40fb82144c167ab58",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T05:30:44.770Z"
+      "persisted_at": "2026-12-12T06:55:56.744Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants",
@@ -267889,9 +267889,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2b3edb8013f2356f31c3c632bdf1a40ed285a21ad948bb973a912cd5f3c297a",
+      "content_hash": "044baaf73cae58020d979eaeb38a2d88d75261dd424fee744ff19cc17faafb7e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T06:31:40.193Z"
+      "persisted_at": "2026-12-12T06:55:59.782Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -300032,8 +300032,8 @@
       "slug": "amir1376-ab-download-manager",
       "platform": "github",
       "source_url": "https://github.com/amir1376/ab-download-manager",
-      "source_version": "8aa7705a",
-      "content_hash": "d51b875f158ab621e78edf9bf25574cc9c7491e3722e62d42df883d6819239e5",
+      "source_version": "d559f5b3",
+      "content_hash": "ef73c4b6c5d4639211138a1f09d7c13273d264523b3878080624f50c4af97395",
       "dossier_path": "07_PROJECT_LEARNING/amir1376-ab-download-manager-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/amir1376-ab-download-manager-learnings.md",
       "promoted_rules": [
@@ -300056,6 +300056,11 @@
           "number": 13271,
           "title": "improve accessibility on android",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13623,
+          "title": "Open With on linux",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -300063,7 +300068,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T04:17:48.767Z",
+      "verified_at": "2026-12-12T06:55:50.769Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300105,10 +300110,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-amir1376-ab-download-manager-architecture-intelligence-amir1376-ab-download-mana.md",
       "title": "Architecture Intelligence: amir1376/ab-download-manager Core Invariants",
       "repository": "amir1376/ab-download-manager",
-      "source_version": "f96b1687",
-      "content_hash": "1b20dcc51b5a39cdf9220a4f01da0de58899f61ed8814bec7b7966bf4ef50729",
+      "source_version": "d559f5b3",
+      "content_hash": "d0dab5097d60f96445ce8edc08f31e3518f106cbfc3deed5265413dbd465ad45",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T10:18:46.013Z"
+      "persisted_at": "2026-12-12T06:55:51.753Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-amir1376-ab-download-manager": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-amir1376-ab-download-manager",
@@ -300117,10 +300122,10 @@
       "relative_path": "08_VERIFICATION/amir1376-ab-download-manager-verification-protocol-empirical-defect-shield-for-a.md",
       "title": "Verification Protocol: Empirical Defect Shield for amir1376/ab-download-manager",
       "repository": "amir1376/ab-download-manager",
-      "source_version": "f96b1687",
-      "content_hash": "3aef19bc4945e91ed3ee35727b901ff47a811832346fe6f6edbfdc72fc958041",
+      "source_version": "d559f5b3",
+      "content_hash": "1f9b4c4ea8714f604b2212a0dea0699a5935b567b812fd25a7a0d818fb3fabbf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T10:18:46.249Z"
+      "persisted_at": "2026-12-12T06:55:52.026Z"
     },
     "rule-9115": {
       "learning_id": "rule-9115",
@@ -300168,9 +300173,9 @@
       "title": "Architecture Intelligence: amir1376-ab-download-manager-learnings Core Invariants",
       "repository": "amir1376-ab-download-manager-learnings",
       "source_version": "HEAD",
-      "content_hash": "c499cf477e0691fa3ad69281b1b2413817b2810a5dcd1d2ec38b432cabc0584a",
+      "content_hash": "1bdec8a0043ed236223d18d6f730c7785851299438624de6d53903dcae5eb26e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T04:17:57.465Z"
+      "persisted_at": "2026-12-12T06:55:58.131Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-amir1376-ab-download-manager-l": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-amir1376-ab-download-manager-l",
@@ -300180,9 +300185,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for amir1376-ab-download-manager-learnings",
       "repository": "amir1376-ab-download-manager-learnings",
       "source_version": "HEAD",
-      "content_hash": "df44021ae2dca7619b02c25562794da9555e891483728e901199950ed7ffe684",
+      "content_hash": "ead6da5c3b0eced03c0287d1d88b12fbf273b7fc86900d4825a21bf8086867c5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T04:17:57.948Z"
+      "persisted_at": "2026-12-12T06:55:58.398Z"
     },
     "candidate_directive-meta-send-subscribe-snapshots-through-the-notification-queue": {
       "item_id": "candidate_directive-meta-send-subscribe-snapshots-through-the-notification-queue",
@@ -466747,13 +466752,13 @@
       "item_id": "candidate_directive-graph-skip-repeated-type-head-parsing-in-member-resolution",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ECML-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9MVF-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
       "title": "graph): skip repeated type head parsing in member resolution",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "50acd72682945ceac38d2b6b22a9bcf4cab47f0b5c3e0e3352bdd7b675498058",
+      "content_hash": "99605502cb10f526999e16da5f57e51324796d4d848517f82c0ced865e7fb1a5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T06:31:39.889Z"
+      "persisted_at": "2026-12-12T06:55:59.503Z"
     },
     "rule-13269": {
       "learning_id": "rule-13269",
@@ -480336,6 +480341,32 @@
       "content_hash": "1d536fc30efb7fec6937bbed2d17679f32d3d68a70601294ac206c24369dc2da",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T06:44:51.863Z"
+    },
+    "rule-13623": {
+      "learning_id": "rule-13623",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13623,
+      "title": "Open With on linux",
+      "source_url": "https://github.com/amir1376/ab-download-manager",
+      "source_version": "d559f5b3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T06:55:50.769Z"
+    },
+    "candidate_directive-open-with-on-linux": {
+      "item_id": "candidate_directive-open-with-on-linux",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9LLQ-open-with-on-linux.md",
+      "title": "Open With on linux",
+      "repository": "amir1376-ab-download-manager-learnings",
+      "source_version": "HEAD",
+      "content_hash": "76768c6300969b6707a2b5a80e15e58def1967bd88923b4a2881df24148ce529",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T06:55:57.855Z"
     }
   },
   "ai-builder-brain": {

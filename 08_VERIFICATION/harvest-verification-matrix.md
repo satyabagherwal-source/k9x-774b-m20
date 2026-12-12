@@ -18317,3 +18317,5 @@
 | `CYCLE-20261212-U5UC` | `2026-12-12T06:43:57.588Z` | `pierridotite/mobile-agent-testers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13622` | Yes (`52b9b826...`) |
 | `CYCLE-20261212-UB8C` | `2026-12-12T06:44:04.572Z` | `someengineering/fixinventory` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md` | Yes (`9e33452c...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T06:44:50.070Z` | `someengineering-fixinventory` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-DA30AD9E` [Domain D] | Yes (`3b1f3c67...`) |
+| `CYCLE-20261212-9BDJ` | `2026-12-12T06:55:44.599Z` | `intfloat/multilingual-e5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-intfloat-multilingual-e5-small-learnings.md` | Yes (`752c4651...`) |
+| `CYCLE-20261212-9GEL` | `2026-12-12T06:55:51.117Z` | `amir1376/ab-download-manager` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13623` | Yes (`ef73c4b6...`) |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T06:44:52.207Z",
+  "last_updated": "2026-12-12T06:56:00.539Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T03:59:56.429Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-12T06:31:39.017Z",
+      "processed_at": "2026-12-12T06:55:58.679Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2573,7 +2573,7 @@
       "staged_for_review": 1
     },
     "hf-intfloat-multilingual-e5-small-learnings.md": {
-      "processed_at": "2026-12-11T05:30:44.443Z",
+      "processed_at": "2026-12-12T06:55:56.372Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3368,7 +3368,7 @@
       "staged_for_review": 0
     },
     "amir1376-ab-download-manager-learnings.md": {
-      "processed_at": "2026-12-10T04:17:56.180Z",
+      "processed_at": "2026-12-12T06:55:57.080Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4768,7 +4768,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10020,
+  "total_dossiers_evaluated": 10023,
   "total_canonical_promoted": 897,
-  "total_staged_for_review": 7426
+  "total_staged_for_review": 7428
 }

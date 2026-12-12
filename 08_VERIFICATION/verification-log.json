@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-D5LE",
-    "timestamp": "2026-12-10T07:23:22.898Z",
-    "repository": "google/electra-base-discriminator",
-    "learningId": "learn-huggingface-google-electra-base-discriminator",
-    "contentHash": "a5de79015f2efeec8ffe19fc7a237a27d70c8f3d97eb0012b239aed2ab28a958",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-D82Y",
-    "timestamp": "2026-12-10T07:23:26.122Z",
-    "repository": "astral-sh/ruff",
-    "learningId": "learn-github-astral-sh-ruff",
-    "contentHash": "8adecc5ada87f17a2b45a993992687181224a0ebf31b4f22a62a0ccd87628950",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-DBI3",
     "timestamp": "2026-12-10T07:23:30.555Z",
     "repository": "Tencent-TDS/KuiklyUI",
@@ -7492,6 +7462,36 @@
     "contentHash": "9e33452cce8cd107d191817d5c35e97e6379a6d36ccad935c4cc790df5e6d6a7",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-9BDJ",
+    "timestamp": "2026-12-12T06:55:44.599Z",
+    "repository": "intfloat/multilingual-e5-small",
+    "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
+    "contentHash": "752c46513a4ebce5d3a699a3143e1e12d7a3da5a6a447363ab160652045be311",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-9GEL",
+    "timestamp": "2026-12-12T06:55:51.117Z",
+    "repository": "amir1376/ab-download-manager",
+    "learningId": "learn-github-amir1376-ab-download-manager",
+    "contentHash": "ef73c4b6c5d4639211138a1f09d7c13273d264523b3878080624f50c4af97395",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

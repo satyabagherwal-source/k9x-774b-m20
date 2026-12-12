@@ -1205,8 +1205,8 @@
     "sourceUrl": "https://huggingface.co/intfloat/multilingual-e5-small",
     "sourceVersion": "hf-intfloat-multilingual-e5-small",
     "license": "Open-Source",
-    "contentHash": "dea17fa07839d5144c47ba247a01005a70dab117ddbd9fd2e471d73b3fe5b9ec",
-    "lastHarvestedAt": "2026-12-11T05:30:26.602Z",
+    "contentHash": "752c46513a4ebce5d3a699a3143e1e12d7a3da5a6a447363ab160652045be311",
+    "lastHarvestedAt": "2026-12-12T06:55:44.606Z",
     "learningId": "learn-huggingface-intfloat-multilingual-e5-small"
   },
   "hf-argmaxinc-whisperkit-coreml": {
@@ -6533,10 +6533,10 @@
     "repository": "amir1376/ab-download-manager",
     "platform": "github",
     "sourceUrl": "https://github.com/amir1376/ab-download-manager",
-    "sourceVersion": "8aa7705a",
+    "sourceVersion": "d559f5b3",
     "license": "Apache-2.0",
-    "contentHash": "d51b875f158ab621e78edf9bf25574cc9c7491e3722e62d42df883d6819239e5",
-    "lastHarvestedAt": "2026-12-10T04:17:49.159Z",
+    "contentHash": "ef73c4b6c5d4639211138a1f09d7c13273d264523b3878080624f50c4af97395",
+    "lastHarvestedAt": "2026-12-12T06:55:51.123Z",
     "learningId": "learn-github-amir1376-ab-download-manager"
   },
   "bitnami-sealed-secrets": {

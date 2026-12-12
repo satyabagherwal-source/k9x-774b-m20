@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T06:44:04.585Z",
-  "total_cycles_completed": 17290,
-  "total_learnings_persisted": 17290,
-  "total_rules_promoted": 14747,
+  "last_updated": "2026-12-12T06:55:51.130Z",
+  "total_cycles_completed": 17292,
+  "total_learnings_persisted": 17292,
+  "total_rules_promoted": 14748,
   "history": [
-    {
-      "timestamp": "2026-12-11T15:49:11.609Z",
-      "repository": "nvidia/Nemotron-3-Diarization",
-      "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T15:49:22.134Z",
-      "repository": "zulip/zulip",
-      "learningId": "learn-github-zulip-zulip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T15:49:22.472Z",
       "repository": "goharbor/harbor",
@@ -1403,6 +1389,20 @@
       "repository": "someengineering/fixinventory",
       "learningId": "learn-github-someengineering-fixinventory",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T06:55:44.612Z",
+      "repository": "intfloat/multilingual-e5-small",
+      "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T06:55:51.130Z",
+      "repository": "amir1376/ab-download-manager",
+      "learningId": "learn-github-amir1376-ab-download-manager",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

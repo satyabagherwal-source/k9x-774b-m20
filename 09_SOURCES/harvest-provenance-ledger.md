@@ -18350,3 +18350,5 @@ Every entry in this ledger must capture:
 | `learn-github-pierridotite-mobile-agent-testers` | `https://github.com/pierridotite/mobile-agent-testers` | `c402b903` | Multi-dimensional audit evidence | 2026-12-12T06:43:57.595Z |
 | `learn-github-someengineering-fixinventory` | `https://github.com/someengineering/fixinventory` | `298d940a` | Multi-dimensional audit evidence | 2026-12-12T06:44:04.578Z |
 | `learn-dom-d-da30ad9e` | `project://someengineering-fixinventory` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/someengineering-fixinventory-learnings.md` | 2026-12-12T06:44:50.070Z |
+| `learn-huggingface-intfloat-multilingual-e5-small` | `https://huggingface.co/intfloat/multilingual-e5-small` | `hf-intfloa` | Multi-dimensional audit evidence | 2026-12-12T06:55:44.606Z |
+| `learn-github-amir1376-ab-download-manager` | `https://github.com/amir1376/ab-download-manager` | `d559f5b3` | Multi-dimensional audit evidence | 2026-12-12T06:55:51.123Z |

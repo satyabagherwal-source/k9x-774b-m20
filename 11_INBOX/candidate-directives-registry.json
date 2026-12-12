@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T06:44:09.624Z",
+  "last_updated": "2026-12-12T06:55:59.503Z",
   "directives": [
     {
       "id": "CD-001",
@@ -129943,11 +129943,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-ECML",
+      "id": "CD-9MVF",
       "directive_title": "graph): skip repeated type head parsing in member resolution",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ECML-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-9MVF-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-12",
@@ -137648,6 +137648,35 @@
       "source_repo": "pierridotite-mobile-agent-testers",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-593C57-empirical-invariant-guard-in-args-sh.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-9LLQ",
+      "directive_title": "Open With on linux",
+      "source_repo": "amir1376-ab-download-manager-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9LLQ-open-with-on-linux.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-A4CE06",
+      "directive_title": "Open With on linux",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "amir1376-ab-download-manager",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A4CE06-open-with-on-linux.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-7267D3",
+      "directive_title": "graph): skip repeated type head parsing in member resolution",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7267D3-graph-skip-repeated-type-head-parsing-in.md",
       "staged_date": "2026-12-12"
     }
   ]

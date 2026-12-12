@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T06:44:04.590Z",
+  "last_updated": "2026-12-12T06:55:51.134Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1580,14 +1580,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-intfloat-multilingual-e5-small",
-      "content_hash": "dea17fa07839d5144c47ba247a01005a70dab117ddbd9fd2e471d73b3fe5b9ec",
-      "verified_at": "2026-12-11T05:30:26.611Z",
+      "content_hash": "752c46513a4ebce5d3a699a3143e1e12d7a3da5a6a447363ab160652045be311",
+      "verified_at": "2026-12-12T06:55:44.614Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T05:30:26.611Z"
+      "last_updated": "2026-12-12T06:55:44.614Z"
     },
     "argmaxinc/whisperkit-coreml": {
       "repository": "argmaxinc/whisperkit-coreml",
@@ -9876,14 +9876,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-amir1376-ab-download-manager",
-      "content_hash": "d51b875f158ab621e78edf9bf25574cc9c7491e3722e62d42df883d6819239e5",
-      "verified_at": "2026-12-10T04:17:49.169Z",
+      "content_hash": "ef73c4b6c5d4639211138a1f09d7c13273d264523b3878080624f50c4af97395",
+      "verified_at": "2026-12-12T06:55:51.134Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T04:17:49.169Z"
+      "last_updated": "2026-12-12T06:55:51.134Z"
     },
     "bitnami/sealed-secrets": {
       "repository": "bitnami/sealed-secrets",

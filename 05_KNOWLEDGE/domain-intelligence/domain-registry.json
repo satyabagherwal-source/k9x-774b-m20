@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T06:44:51.496Z",
+  "last_updated": "2026-12-12T06:55:59.782Z",
   "total_records": 3886,
   "domains": {
     "A": {
@@ -17208,8 +17208,8 @@
       "title": "Research & Knowledge Intelligence: intfloat/multilingual-e5-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-intfloat-multilingual-e5-small-research-knowledge-intelligence-intfloat-multi.md",
       "repository": "intfloat/multilingual-e5-small",
-      "content_hash": "d8dd9246de5c9ce543022657e5153b84f460d3288c454d9ea6d074ff176209d2",
-      "created_at": "2026-12-11T05:30:26.910Z"
+      "content_hash": "4d492d47ac4f0eff222caa3b38113eb02d0e0b1fcd684cc71a15c3f26dbf4708",
+      "created_at": "2026-12-12T06:55:44.932Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-core-invariants",
@@ -17295,8 +17295,8 @@
       "title": "Research & Knowledge Intelligence: hf-intfloat-multilingual-e5-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-intfloat-multilingual-e5-small-learnings-research-knowledge-intelligence-hf-i.md",
       "repository": "hf-intfloat-multilingual-e5-small-learnings",
-      "content_hash": "a3772dc926a928f6cfd6fa4bd3a54a7514d8a85243973ec48280127a171c815d",
-      "created_at": "2026-12-11T05:30:44.770Z"
+      "content_hash": "a3b23497cd229b5edeec94d17bc9183dfc374b64d945b4a40fb82144c167ab58",
+      "created_at": "2026-12-12T06:55:56.744Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-koderover-zadig-learnings-core-invariants",
@@ -25057,8 +25057,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "e2b3edb8013f2356f31c3c632bdf1a40ed285a21ad948bb973a912cd5f3c297a",
-      "created_at": "2026-12-12T06:31:40.193Z"
+      "content_hash": "044baaf73cae58020d979eaeb38a2d88d75261dd424fee744ff19cc17faafb7e",
+      "created_at": "2026-12-12T06:55:59.782Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -31442,8 +31442,8 @@
       "title": "Architecture Intelligence: amir1376/ab-download-manager Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-amir1376-ab-download-manager-architecture-intelligence-amir1376-ab-download-mana.md",
       "repository": "amir1376/ab-download-manager",
-      "content_hash": "1b20dcc51b5a39cdf9220a4f01da0de58899f61ed8814bec7b7966bf4ef50729",
-      "created_at": "2026-12-04T10:18:46.013Z"
+      "content_hash": "d0dab5097d60f96445ce8edc08f31e3518f106cbfc3deed5265413dbd465ad45",
+      "created_at": "2026-12-12T06:55:51.753Z"
     },
     "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-core-invariants",
@@ -31460,8 +31460,8 @@
       "title": "Architecture Intelligence: amir1376-ab-download-manager-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-amir1376-ab-download-manager-learnings-architecture-intelligence-amir1376-ab-dow.md",
       "repository": "amir1376-ab-download-manager-learnings",
-      "content_hash": "c499cf477e0691fa3ad69281b1b2413817b2810a5dcd1d2ec38b432cabc0584a",
-      "created_at": "2026-12-10T04:17:57.465Z"
+      "content_hash": "1bdec8a0043ed236223d18d6f730c7785851299438624de6d53903dcae5eb26e",
+      "created_at": "2026-12-12T06:55:58.131Z"
     },
     "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-learnings-core-invari": {
       "record_id": "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-learnings-core-invari",
