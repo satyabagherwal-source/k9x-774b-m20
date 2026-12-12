@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T13:32:34.060Z",
-  "total_cycles_completed": 17374,
-  "total_learnings_persisted": 17374,
+  "last_updated": "2026-12-12T13:44:50.356Z",
+  "total_cycles_completed": 17375,
+  "total_learnings_persisted": 17375,
   "total_rules_promoted": 14831,
   "history": [
-    {
-      "timestamp": "2026-12-11T21:44:30.268Z",
-      "repository": "aws-amplify/amplify-js",
-      "learningId": "learn-github-aws-amplify-amplify-js",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T21:44:41.300Z",
       "repository": "matrixorigin/matrixone",
@@ -1403,6 +1396,13 @@
       "repository": "CrossPaste/crosspaste-desktop",
       "learningId": "learn-github-crosspaste-crosspaste-desktop",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T13:44:50.356Z",
+      "repository": "microsoft/FrogNano-4B-2609",
+      "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

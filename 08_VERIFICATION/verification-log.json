@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-07B8",
-    "timestamp": "2026-12-10T13:17:13.604Z",
-    "repository": "mesamirh/MovieBox-Tui",
-    "learningId": "learn-github-mesamirh-moviebox-tui",
-    "contentHash": "4dc3fc408fad42749b2e799632cb249b4bfb68ee33b16609d6385f384a8e8cab",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-0BW3",
     "timestamp": "2026-12-10T13:17:19.539Z",
     "repository": "darrylmorley/whatcable",
@@ -7492,6 +7477,21 @@
     "contentHash": "6e9ef81c79c0c62667c93061a348544c1e4f89d1e3cfc46f9e72d17158e99f12",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-VEZR",
+    "timestamp": "2026-12-12T13:44:50.344Z",
+    "repository": "microsoft/FrogNano-4B-2609",
+    "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
+    "contentHash": "3ef6a9feb6dcaaf244460150c99024648c80174de4dbc1c77ec66c4f400000bc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

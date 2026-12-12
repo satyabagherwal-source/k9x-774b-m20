@@ -18417,3 +18417,4 @@
 | `CYCLE-20261212-FGYA` | `2026-12-12T13:32:26.386Z` | `Phocinae/Phocinae-Largha-150M-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | Yes (`09d4c1dc...`) |
 | `CYCLE-20261212-FJAV` | `2026-12-12T13:32:29.431Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13698` | Yes (`b537c6d6...`) |
 | `CYCLE-20261212-FMV2` | `2026-12-12T13:32:34.046Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13699` | Yes (`6e9ef81c...`) |
+| `CYCLE-20261212-VEZR` | `2026-12-12T13:44:50.344Z` | `microsoft/FrogNano-4B-2609` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md` | Yes (`3ef6a9fe...`) |

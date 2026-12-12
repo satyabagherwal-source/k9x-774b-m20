@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T13:32:42.337Z",
+  "last_updated": "2026-12-12T13:45:04.800Z",
   "total_records": 3926,
   "domains": {
     "A": {
@@ -19874,8 +19874,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/FrogNano-4B-2609 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-frognano-4b-2609-research-knowledge-intelligence-microsoft-frognano.md",
       "repository": "microsoft/FrogNano-4B-2609",
-      "content_hash": "14deed2853ac761e5381919dad7f76e43deafb2f8ee46bbe8c495e027dff2c27",
-      "created_at": "2026-12-11T11:20:35.145Z"
+      "content_hash": "79ef5751322ecb59d7c5083f78838ba684dcc1af61bdf3347b032eaef085f1b8",
+      "created_at": "2026-12-12T13:44:50.663Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-core-invariants",
@@ -19943,8 +19943,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-frognano-4b-2609-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-frognano-4b-2609-learnings-research-knowledge-intelligence-hf-micro.md",
       "repository": "hf-microsoft-frognano-4b-2609-learnings",
-      "content_hash": "2b0a7ee39aab08a027d3c388ee979b857cb92965d6a7f8661ced6e55143a05d2",
-      "created_at": "2026-12-11T11:20:51.453Z"
+      "content_hash": "c025db72226413859827bd9cbb4b1a1c50aa565060ae6f8743060331cb03265d",
+      "created_at": "2026-12-12T13:45:02.191Z"
     },
     "domain_intelligence-research-knowledge-intelligence-francisring-prism-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-francisring-prism-core-invariants",
@@ -33022,8 +33022,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "6a873fce4d444f6742649341b0f31ee0498ddaff9e53bcd51df0e6bea559d2d3",
-      "created_at": "2026-12-12T13:03:32.004Z"
+      "content_hash": "97eddef7f4a8d532c55d6f0d6a9173f7181d7fbf570a293c0fc8e8323ba9efb2",
+      "created_at": "2026-12-12T13:45:04.800Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",

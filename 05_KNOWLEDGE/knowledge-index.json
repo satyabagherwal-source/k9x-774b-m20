@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T13:32:42.688Z",
+  "last_updated": "2026-12-12T13:45:05.925Z",
   "total_verified_learnings": 9298,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "202b0ac1059a363ba1a91ba7a04cf084288dce7fb760f82d64effbd54be7ba32",
+      "content_hash": "767f3c5cb8596bc83f4799c6391107ae00fee62c62bf5ebf2e94d1bfdc96ce88",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T13:03:32.431Z"
+      "persisted_at": "2026-12-12T13:45:05.297Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -248519,7 +248519,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/microsoft/FrogNano-4B-2609",
       "source_version": "hf-microsoft-frognano-4b-2609",
-      "content_hash": "d8aeef5d8ac6e15a77d6f93236b713673a361ddad95f49976ed50c2bd36bdd57",
+      "content_hash": "3ef6a9feb6dcaaf244460150c99024648c80174de4dbc1c77ec66c4f400000bc",
       "dossier_path": "07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md",
       "promoted_rules": [],
@@ -248528,7 +248528,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T11:20:34.531Z",
+      "verified_at": "2026-12-12T13:44:50.010Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248545,9 +248545,9 @@
       "title": "Research & Knowledge Intelligence: microsoft/FrogNano-4B-2609 Core Invariants",
       "repository": "microsoft/FrogNano-4B-2609",
       "source_version": "hf-microsoft-frognano-4b-2609",
-      "content_hash": "14deed2853ac761e5381919dad7f76e43deafb2f8ee46bbe8c495e027dff2c27",
+      "content_hash": "79ef5751322ecb59d7c5083f78838ba684dcc1af61bdf3347b032eaef085f1b8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T11:20:35.145Z"
+      "persisted_at": "2026-12-12T13:44:50.663Z"
     },
     "learn-github-max-sixty-worktrunk": {
       "learning_id": "learn-github-max-sixty-worktrunk",
@@ -248786,9 +248786,9 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-frognano-4b-2609-learnings Core Invariants",
       "repository": "hf-microsoft-frognano-4b-2609-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b0a7ee39aab08a027d3c388ee979b857cb92965d6a7f8661ced6e55143a05d2",
+      "content_hash": "c025db72226413859827bd9cbb4b1a1c50aa565060ae6f8743060331cb03265d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T11:20:51.453Z"
+      "persisted_at": "2026-12-12T13:45:02.191Z"
     },
     "learn-huggingface-francisring-prism": {
       "learning_id": "learn-huggingface-francisring-prism",
@@ -306221,9 +306221,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a873fce4d444f6742649341b0f31ee0498ddaff9e53bcd51df0e6bea559d2d3",
+      "content_hash": "97eddef7f4a8d532c55d6f0d6a9173f7181d7fbf570a293c0fc8e8323ba9efb2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T13:03:32.004Z"
+      "persisted_at": "2026-12-12T13:45:04.800Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -462929,9 +462929,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "268dd1b99d8e1126d1224ef9b361893017fa63cf402f31f65e6d9a057c0eea08",
+      "content_hash": "699673008f80e646a54a4e7d1793fe09dbc312e6066860ce16afd3a6bc61d395",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T13:03:32.230Z"
+      "persisted_at": "2026-12-12T13:45:05.062Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -476428,13 +476428,13 @@
       "item_id": "candidate_directive-requirements-replace-orjson-with-meteorjson",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EAGY-requirements-replace-orjson-with-meteorjson.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VPXQ-requirements-replace-orjson-with-meteorjson.md",
       "title": "requirements: Replace orjson with meteorjson.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f285415ff0caf48163380e10897e6957bad5f95dc0ded822cb135362a402bc6f",
+      "content_hash": "0d194b838be980d43bfeba798d99ab1b4c8c32f0adb1207464dcd367b9de9298",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T13:03:31.716Z"
+      "persisted_at": "2026-12-12T13:45:04.527Z"
     },
     "candidate_directive-portal-preserve-role-list-sorting-after-refresh": {
       "item_id": "candidate_directive-portal-preserve-role-list-sorting-after-refresh",
@@ -482888,13 +482888,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4DGB-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VR0K-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0085dea35af17d96607258f71ff14cf587989d98796339f97babceeba1247639",
+      "content_hash": "306468e8e41c8841c67c0cb9557cba21b5c778904801995672648d9af0409a2c",
       "domain_letter": "M",
-      "persisted_at": "2026-12-12T11:31:50.172Z"
+      "persisted_at": "2026-12-12T13:45:05.925Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",
