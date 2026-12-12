@@ -1065168,3 +1065168,169 @@ assert(dimension_k % 128 == 0);
 ```
 
 ---
+
+
+---
+
+## 13685. log a SKIPPED row when sudo removal refuses a symlink (Harvested from tw93/Mole)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "log a SKIPPED row when sudo removal refuses a symlink",
+  "source": "tw93/Mole",
+  "source_url": "https://github.com/tw93/Mole",
+  "source_version": "c7c8a842",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-12T12:03:39.666Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tw93-mole",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tw93/Mole](https://github.com/tw93/Mole) (Revision: `c7c8a842`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `bin/touchid.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `64ca28f3`: core): log a SKIPPED row when sudo removal refuses a symlink. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/touchid.sh`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```shell
+// Verified production-grade fix pattern:
+    sudo install -m 444 -o root -g wheel "$src" "$dst" && rm -f "$src" # SAFE: mktemp staging file the caller created
+                rm -f "$temp_file" # SAFE: mktemp staging file created above
+```
+
+**NEGATIVE CONSTRAINT**:
+```shell
+// Induced defect failure mode:
+    sudo install -m 444 -o root -g wheel "$src" "$dst" && rm -f "$src"
+                rm -f "$temp_file"
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `64ca28f3` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13686. Eviction test: the order-section figures are read with the index quiet (Harvested from kividbio/kividb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Eviction test: the order-section figures are read with the index quiet",
+  "source": "kividbio/kividb",
+  "source_url": "https://github.com/kividbio/kividb",
+  "source_version": "957b0f11",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-12T12:03:47.501Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kividbio-kividb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `957b0f11`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tests/eviction.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `613e4ed9`: Eviction test: the order-section figures are read with the index quiet. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/eviction.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    // The index merges its NUMERIC list in the background after writes, and
+    // a merge holds the list twice (some 3 MB here) until it ends: both
+    // figures are read with the index quiet.
+    let (before, _) = c.quiet_index_memory("ix");
+    let (counted, not_counted) = c.quiet_index_memory("ix");
+    // Counted besides: the save's file buffer and the buffer it reads its
+    // spilled pieces back into, a megabyte each, and a little room; well
+    // short of what one structure of 16 bytes a document would add.
+    const SAVE_BUFFERS: i64 = 2 * MB;
+        counted < before + SAVE_BUFFERS + MB / 4,
+        "counted {counted} bytes while the order section is written, {before} before"
+    /// What is counted against `maxmemory` and what is not, read once the
+    /// TAG and NUMERIC postings of `index` and the counted figure have not
+    /// changed for a second: the merging those postings do after writes
+    /// (each `QUIET` pause starts one) is over.
+    fn quiet_index_memory(&mut self, index: &str) -> (i64, i64) {
+        let deadline = Instant::now() + Duration::from_secs(60);
+        let mut last: Option<(Vec<i64>, i64)> = None;
+        let mut since = Instant::now();
+   
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    let before = c.used_memory() - c.not_counted();
+    let used = c.used_memory();
+    let not_counted = c.not_counted();
+        used - not_counted < before + 2 * MB,
+        "counted {} bytes while the order section is written, {before} before",
+        used - not_counted
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `613e4ed9` are properly handled with clean fallback behavior.

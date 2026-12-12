@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T11:47:43.434Z",
+  "last_updated": "2026-12-12T12:03:48.564Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -245,14 +245,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
-      "content_hash": "12a338424a38a440c507c41c059969218b0cc876e546a196bcd0f129440629af",
-      "verified_at": "2026-12-11T10:01:43.218Z",
+      "content_hash": "c44af7a1518da65ab00b591ee911e5a89727e0874c4531fa9eb1b808b1d49fff",
+      "verified_at": "2026-12-12T12:03:32.283Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T10:01:43.218Z"
+      "last_updated": "2026-12-12T12:03:32.283Z"
     },
     "autotrust/GEV-26B-Decide-NVFP4": {
       "repository": "autotrust/GEV-26B-Decide-NVFP4",
@@ -11106,14 +11106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-mole",
-      "content_hash": "413b988d22a5c596f50ee23a74ecdfa1af12ec36185923a75f012e8fca08d090",
-      "verified_at": "2026-12-10T08:21:50.823Z",
+      "content_hash": "d0be16276cc3f8cb97024da4f31d47c0ebc02a74ef77cfd3308c58fdbb5ee476",
+      "verified_at": "2026-12-12T12:03:40.766Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T08:21:50.823Z"
+      "last_updated": "2026-12-12T12:03:40.766Z"
     },
     "siderolabs/talos": {
       "repository": "siderolabs/talos",
@@ -20406,14 +20406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kividbio-kividb",
-      "content_hash": "aff9159243b23c8aaafe2dea13c923202839a8f29b323d6b9aeae8eb6dd0d464",
-      "verified_at": "2026-12-10T08:37:28.016Z",
+      "content_hash": "80251eff8082b25f58fb33c5de8a15c547ad11d9cfd50ac0cbc1e45aec540aed",
+      "verified_at": "2026-12-12T12:03:48.563Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T08:37:28.016Z"
+      "last_updated": "2026-12-12T12:03:48.563Z"
     },
     "yetone/magpie": {
       "repository": "yetone/magpie",

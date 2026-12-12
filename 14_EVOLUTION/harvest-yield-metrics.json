@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T11:47:43.431Z",
-  "total_cycles_completed": 17355,
-  "total_learnings_persisted": 17355,
-  "total_rules_promoted": 14814,
+  "last_updated": "2026-12-12T12:03:48.559Z",
+  "total_cycles_completed": 17358,
+  "total_learnings_persisted": 17358,
+  "total_rules_promoted": 14816,
   "history": [
-    {
-      "timestamp": "2026-12-11T20:26:27.741Z",
-      "repository": "GitoxideLabs/gitoxide",
-      "learningId": "learn-github-gitoxidelabs-gitoxide",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T20:26:37.634Z",
-      "repository": "rustls/rustls",
-      "learningId": "learn-github-rustls-rustls",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T20:37:48.539Z",
-      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T20:38:04.720Z",
       "repository": "lioensky/VCPToolBox",
@@ -1403,6 +1382,27 @@
       "repository": "Cactus-Compute/whistle",
       "learningId": "learn-huggingface-cactus-compute-whistle",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T12:03:32.279Z",
+      "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+      "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T12:03:40.762Z",
+      "repository": "tw93/Mole",
+      "learningId": "learn-github-tw93-mole",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T12:03:48.559Z",
+      "repository": "kividbio/kividb",
+      "learningId": "learn-github-kividbio-kividb",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

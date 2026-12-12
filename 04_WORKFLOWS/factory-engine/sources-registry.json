@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T11:47:47.198Z",
-    "lastVerified": "2026-12-12T11:47:47.198Z",
+    "lastChecked": "2026-12-12T12:03:52.822Z",
+    "lastVerified": "2026-12-12T12:03:52.822Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T11:10:35.971Z",
+    "lastChecked": "2026-12-12T12:03:43.575Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T11:10:35.971Z"
+    "lastVerified": "2026-12-12T12:03:43.575Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -476,9 +476,9 @@
   "open-policy-agent-gatekeeper": {
     "name": "gatekeeper",
     "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "lastChecked": "2026-12-11T13:45:27.373Z",
+    "lastChecked": "2026-12-12T12:03:35.954Z",
     "revisionIdentifier": "134f98ca",
-    "lastVerified": "2026-12-11T13:45:27.373Z"
+    "lastVerified": "2026-12-12T12:03:35.954Z"
   },
   "nolabs-ai-nono": {
     "name": "nono",
@@ -2135,9 +2135,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-12T05:36:57.814Z",
+    "lastChecked": "2026-12-12T12:03:38.399Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-12T05:36:57.814Z"
+    "lastVerified": "2026-12-12T12:03:38.399Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -7025,5 +7025,63 @@
     "lastChecked": "2026-12-12T11:46:20.773Z",
     "revisionIdentifier": "72d4da36",
     "lastVerified": "2026-12-12T11:46:20.773Z"
+  },
+  "bgreenwell-doxx": {
+    "name": "doxx",
+    "officialUrl": "https://github.com/bgreenwell/doxx",
+    "lastChecked": "2026-12-12T12:03:28.375Z",
+    "revisionIdentifier": "062819a1",
+    "lastVerified": "2026-12-12T12:03:28.375Z"
+  },
+  "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
+    "name": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T12:03:31.026Z",
+    "lastVerified": "2026-12-12T12:03:31.026Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
+    "contentHash": "c44af7a1518da65ab00b591ee911e5a89727e0874c4531fa9eb1b808b1d49fff",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tw93-mole": {
+    "name": "tw93/Mole",
+    "officialUrl": "https://github.com/tw93/Mole",
+    "sourceType": "github",
+    "technology": "Shell",
+    "lastChecked": "2026-12-12T12:03:38.644Z",
+    "lastVerified": "2026-12-12T12:03:38.644Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tw93-mole",
+    "contentHash": "d0be16276cc3f8cb97024da4f31d47c0ebc02a74ef77cfd3308c58fdbb5ee476",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 18,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kividbio-kividb": {
+    "name": "kividbio/kividb",
+    "officialUrl": "https://github.com/kividbio/kividb",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T12:03:46.491Z",
+    "lastVerified": "2026-12-12T12:03:46.491Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kividbio-kividb",
+    "contentHash": "80251eff8082b25f58fb33c5de8a15c547ad11d9cfd50ac0cbc1e45aec540aed",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

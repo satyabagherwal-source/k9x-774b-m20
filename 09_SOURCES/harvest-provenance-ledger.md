@@ -18431,3 +18431,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-12T11:47:43.426Z |
 | `learn-dom-h-2055e140` | `project://hf-cactus-compute-whistle` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md` | 2026-12-12T11:48:10.903Z |
 | `learn-dom-h-cc0c1bda` | `project://hf-cactus-compute-whistle` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md` | 2026-12-12T11:48:42.845Z |
+| `learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf` | `https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-12T12:03:32.269Z |
+| `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `c7c8a842` | Multi-dimensional audit evidence | 2026-12-12T12:03:40.753Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `957b0f11` | Multi-dimensional audit evidence | 2026-12-12T12:03:48.549Z |

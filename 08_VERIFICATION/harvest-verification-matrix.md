@@ -18398,3 +18398,6 @@
 | `CYCLE-20261212-OSZI` | `2026-12-12T11:47:43.422Z` | `Cactus-Compute/whistle` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13683, Rule 13684` | Yes (`3077e89f...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T11:48:10.903Z` | `hf-cactus-compute-whistle` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-2055E140` [Domain H] | Yes (`4ee0ad30...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T11:48:42.845Z` | `hf-cactus-compute-whistle` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CC0C1BDA` [Domain H] | Yes (`a052c44f...`) |
+| `CYCLE-20261212-9546` | `2026-12-12T12:03:32.262Z` | `orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md` | Yes (`c44af7a1...`) |
+| `CYCLE-20261212-9BNU` | `2026-12-12T12:03:40.746Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13685` | Yes (`d0be1627...`) |
+| `CYCLE-20261212-9HOE` | `2026-12-12T12:03:48.542Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13686` | Yes (`80251eff...`) |

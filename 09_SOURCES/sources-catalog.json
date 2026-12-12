@@ -235,8 +235,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
     "sourceVersion": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "12a338424a38a440c507c41c059969218b0cc876e546a196bcd0f129440629af",
-    "lastHarvestedAt": "2026-12-11T10:01:43.209Z",
+    "contentHash": "c44af7a1518da65ab00b591ee911e5a89727e0874c4531fa9eb1b808b1d49fff",
+    "lastHarvestedAt": "2026-12-12T12:03:32.269Z",
     "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf"
   },
   "hf-autotrust-gev-26b-decide-nvfp4": {
@@ -7373,10 +7373,10 @@
     "repository": "tw93/Mole",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Mole",
-    "sourceVersion": "729d13c1",
+    "sourceVersion": "c7c8a842",
     "license": "GPL-3.0",
-    "contentHash": "413b988d22a5c596f50ee23a74ecdfa1af12ec36185923a75f012e8fca08d090",
-    "lastHarvestedAt": "2026-12-10T08:21:50.815Z",
+    "contentHash": "d0be16276cc3f8cb97024da4f31d47c0ebc02a74ef77cfd3308c58fdbb5ee476",
+    "lastHarvestedAt": "2026-12-12T12:03:40.753Z",
     "learningId": "learn-github-tw93-mole"
   },
   "siderolabs-talos": {
@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "960e14b6",
+    "sourceVersion": "957b0f11",
     "license": "AGPL-3.0",
-    "contentHash": "aff9159243b23c8aaafe2dea13c923202839a8f29b323d6b9aeae8eb6dd0d464",
-    "lastHarvestedAt": "2026-12-10T08:37:28.004Z",
+    "contentHash": "80251eff8082b25f58fb33c5de8a15c547ad11d9cfd50ac0cbc1e45aec540aed",
+    "lastHarvestedAt": "2026-12-12T12:03:48.549Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {
