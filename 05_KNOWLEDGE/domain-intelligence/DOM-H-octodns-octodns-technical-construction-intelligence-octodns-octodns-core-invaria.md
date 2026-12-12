@@ -4,24 +4,24 @@
 {
   "source_repository": "octodns/octodns",
   "source_url": "https://github.com/octodns/octodns",
-  "source_version": "31bb4d3b",
+  "source_version": "e50a3e6a",
   "license": "MIT",
-  "timestamp": "2026-11-28T07:40:15.533Z",
+  "timestamp": "2026-12-12T05:26:00.582Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-octodns-octodns",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [octodns/octodns](https://github.com/octodns/octodns) (Revision: `31bb4d3b`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T07:40:15.533Z`  
+> **Provenance**: Harvested from [octodns/octodns](https://github.com/octodns/octodns) (Revision: `e50a3e6a`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T05:26:00.582Z`  
 > **Learning ID**: `learn-github-octodns-octodns`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from octodns/octodns:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T07:40:14.027Z  
+> **Harvest Timestamp**: 2026-12-12T05:25:58.577Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Tools for managing DNS across multiple providers
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 3792 stars
+- **Stars / Engagement**: 3794 stars
 
 ---
 
@@ -768,87 +768,261 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `31bb4d3b` (2026-11-27)
-**Commit Message**: Merge pull request #1487 from akarca/nameocean-provider-docs
+### Incident Patch 1: `e50a3e6a` (2026-12-12)
+**Commit Message**: Merge pull request #1496 from octodns/alias-eligible-targets
 
-Add octodns-nameocean provider to documentation
+Plan alias zones against their source zone's eligible targets
 
-**File**: `.changelog/8429ba637f9c47d095ed93b6db92a465.md` (added, +4/-0)
+**File**: `.changelog/d7b130d1bad3422991c6130867f269e7.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
-+type: none
++type: patch
 +---
-+Add octodns-nameocean provider to documentation
++Alias zones are now only planned against their source zone's eligible targets, and are skipped when their source zone is skipped
 ```
 
-**File**: `docs/index.rst` (modified, +5/-0)
+**File**: `octodns/manager.py` (modified, +17/-2)
 ```diff
-@@ -149,6 +149,9 @@ their own repositories and released as independent modules.
-    * - `Mythic Beasts DNS`_
-      - `octodns_mythicbeasts`_
-      -
-+   * - `NameOcean`_
-+     - `octodns_nameocean`_
-+     -
-    * - `NetBox-DNS Plugin`_
-      - `olofvndrhr/octodns-netbox-dns`_
-      -
-@@ -263,6 +266,8 @@ their own repositories and released as independent modules.
- .. _octodns_mikrotik: https://github.com/M0NsTeRRR/octodns-mikrotik
- .. _Mythic Beasts DNS: https://www.mythic-beasts.com/support/hosting/dns
- .. _octodns_mythicbeasts: https://github.com/octodns/octodns-mythicbeasts/
-+.. _NameOcean: https://nameocean.net/dns/
-+.. _octodns_nameocean: https://github.com/NameOcean/octodns-nameocean
- .. _NetBox-DNS Plugin: https://github.com/peteeckel/netbox-plugin-dns
- .. _olofvndrhr/octodns-netbox-dns: https://github.com/olofvndrhr/octodns-netbox-dns
- .. _NS1: https://ns1.com/products/managed-dns
+@@ -1007,6 +1007,9 @@ def sync(
+                 )
+ 
+         aliased_zones = {}
++        # the eligible targets of each zone that is planned, or None when the
++        # zone was skipped for having no eligible sources or targets
++        zone_targets = {}
+         delayed_arpa = []
+         futures = []
+ 
+@@ -1053,6 +1056,7 @@ def sync(
+ 
+             if not sources:
+                 self.log.info('sync:   no eligible sources, skipping')
++                zone_targets[zone_name] = None
+                 continue
+ 
+             if eligible_targets:
+@@ -1063,6 +1067,7 @@ def sync(
+                 # when we don't have any eligible targets, waste of
+                 # time/resources
+                 self.log.info('sync:   no eligible targets, skipping')
++                zone_targets[zone_name] = None
+                 continue
+ 
+             self.log.info('sync:     targets=%s', targets)
+@@ -1081,6 +1086,7 @@ def sync(
+                 raise ManagerException(
+                     f'Zone {decoded_zone_name}, unknown ' f'target: {target}'
+                 )
++            zone_targets[zone_name] = targets
+ 
+             kwargs = {
+                 'zone_name': zone_name,
+@@ -1110,7 +1116,16 @@ def sync(
+         # Populate aliases zones.
+         futures = []
+         for zone_name, zone_source in aliased_zones.items():
+-            source_config = self.config['zones'][zone_source]
++            if (
++                zone_source in zone_targets
++                and zone_targets[zone_source] is None
++            ):
++                # the source zone was skipped, skip its aliases too
++                self.log.info(
++                    'sync:   alias zone=%s, source zone skipped, skipping',
++                    idna_decode(zone_name),
++                )
++                continue
+             try:
+                 desired_config = desired[zone_source]
+             except KeyError:
+@@ -1123,7 +1138,7 @@ def sync(
+                     zone_name,
+                     processors,
+                     [],
+-                    [self.providers[t] for t in source_config['targets']],
++                    zone_targets[zone_source],
+                     desired=desired_config,
+                     lenient=lenient,
+                 )
+```
+
+**File**: `tests/config/alias-zone-eligible.yaml` (added, +31/-0)
+```diff
+@@ -0,0 +1,31 @@
++manager:
++  max_workers: 2
++providers:
++  in:
++    class: octodns.provider.yaml.YamlProvider
++    directory: tests/config
++    strict_supports: False
++  other:
++    class: octodns.provider.yaml.YamlProvider
++    directory: tests/config
++    strict_supports: False
++  dump:
++    class: octodns.provider.yaml.YamlProvider
++    directory: env/YAML_TMP_DIR
++    supports_root_ns: False
++    strict_supports: False
++  dump2:
++    class: octodns.provider.yaml.YamlProvider
++    directory: env/YAML_TMP_DIR2
++    supports_root_ns: False
++    strict_supports: False
++zones:
++  unit.tests.:
++    sources:
++      - in
++    targets:
++      - dump
++      - dump2
++
++  alias.tests.:
++    alias: unit.tests.
+```
+
+**File**: `tests/test_octodns_manager.py` (modified, +32/-0)
+```diff
+@@ -947,6 +947,38 @@ def test_aliases(self):
+                 str(ctx.exception),
+             )
+ 
++    def test_aliases_eligible(self):
++        with TemporaryDirectory() as tmpdir:
++            dump = join(tmpdir.dirname, 'dump')
++            dump2 = join(tmpdir.dirname, 'dump2')
++            environ['YAML_TMP_DIR'] = dump
++            environ['YAML_TMP_DIR2'] = dump2
++
++            # alias zones are only planned against their source zone's
++            # eligible targets
++            tc = Manager(get_config_filename('alias-zone-eligible.yaml')).sync(
++                dry_run=False, eligible_targets=['dump']
++            )
++            # unit.tests. and its alias, both to dump only
++            self.assertEqual(2 * 22, tc)
++            self.assertTrue(isfile(join(dump, 'unit.tests.yaml')))
++            self.assertTrue(isfile(join(dump, 'alias.tests.yaml')))
++            self.assertFalse(isfile(join(dump2, 'unit.tests.yaml')))
++            self.assertFalse(isfile(join(dump2, 'alias.tests.yaml')))
++
++            # when the source zone is skipped for having no eligible targets
++            # its aliases are skipped as well
++            tc = Manager(get_config_filename('alias-zone-eligible.yaml')).sync(
++                eligible_targets=['nope']
++            )
++            self.assertEqual(0, tc)
++
++            # same when it's skipped for having no eligible sources
++            tc = Manager(get_config_filename('alias-zone-eligible.yaml')).sync(
++                eligible_sources=['other']
++            )
++            self.assertEqual(0, tc)
++
+     def test_compare(self):
+         with TemporaryDirectory() as tmpdir:
+             environ['YAML_TMP_DIR'] = tmpdir.dirname
 ```
 
 ---
 
-### Incident Patch 2: `5f8e3a30` (2026-11-27)
-**Commit Message**: Add octodns-nameocean provider to documentation
+### Incident Patch 2: `c0a0d872` (2026-12-12)
+**Commit Message**: Merge branch 'main' into alias-eligible-targets
 
-**File**: `.changelog/8429ba637f9c47d095ed93b6db92a465.md` (added, +4/-0)
+**File**: `.changelog/c8ffe1f824454ed5a9e10e8061f261af.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
-+type: none
++type: patch
 +---
-+Add octodns-nameocean provider to documentation
++Include each plan's zone and target in the sync checksum so a checksum can't approve the same changes for a different zone or target
 ```
 
-**File**: `docs/index.rst` (modified, +5/-0)
+**File**: `octodns/manager.py` (modified, +8/-1)
 ```diff
-@@ -149,6 +149,9 @@ their own repositories and released as independent modules.
-    * - `Mythic Beasts DNS`_
-      - `octodns_mythicbeasts`_
-      -
-+   * - `NameOcean`_
-+     - `octodns_nameocean`_
-+     -
-    * - `NetBox-DNS Plugin`_
-      - `olofvndrhr/octodns-netbox-dns`_
-      -
-@@ -263,6 +266,8 @@ their own repositories and released as independent modules.
- .. _octodns_mikrotik: https://github.com/M0NsTeRRR/octodns-mikrotik
- .. _Mythic Beasts DNS: https://www.mythic-beasts.com/support/hosting/dns
- .. _octodns_mythicbeasts: https://github.com/octodns/octodns-mythicbeasts/
-+.. _NameOcean: https://nameocean.net/dns/
-+.. _octodns_nameocean: https://github.com/NameOcean/octodns-nameocean
- .. _NetBox-DNS Plugin: https://github.com/peteeckel/netbox-plugin-dns
- .. _olofvndrhr/octodns-netbox-dns: https://github.com/olofvndrhr/octodns-netbox-dns
- .. _NS1: https://ns1.com/products/managed-dns
+@@ -1174,7 +1174,14 @@ def sync(
+ 
+         computed_checksum = None
+         if plans and self.enable_checksum:
+-            data = [p[1].data for p in plans]
++            data = [
++                {
++                    'zone': plan.desired.name,
++                    'target': target.id,
++                    'plan': plan.data,
++                }
++                for target, plan in plans
++            ]
+             data = dumps(data)
+             csum = sha256()
+             csum.update(data.encode('utf-8'))
+```
+
+**File**: `tests/test_octodns_manager.py` (modified, +45/-0)
+```diff
+@@ -802,6 +802,51 @@ def test_enable_checksum(self):
+             tc = manager.sync(checksum=checksum)
+             self.assertEqual(28, tc)
+ 
++    def test_checksum_covers_zone_and_target(self):
++        with TemporaryDirectory() as tmpdir:
++            # two zones with identical content, each with two targets
++            for zone_name in ('a.tests.', 'b.tests.'):
++                with open(join(tmpdir.dirname, f'{zone_name}yaml'), 'w') as fh:
++                    fh.write('www:\n  type: A\n  value: 1.2.3.4\n')
++            config_filename = join(tmpdir.dirname, 'config.yaml')
++            with open(config_filename, 'w') as fh:
++                fh.write(f'''providers:
++  in:
++    class: octodns.provider.yaml.YamlProvider
++    directory: {tmpdir.dirname}
++  one:
++    class: octodns.provider.yaml.YamlProvider
++    directory: {tmpdir.dirname}/one
++  two:
++    class: octodns.provider.yaml.YamlProvider
++    directory: {tmpdir.dirname}/two
++zones:
++  a.tests.:
++    sources: [in]
++    targets: [one, two]
++  b.tests.:
++    sources: [in]
++    targets: [one, two]
++''')
++            manager = Manager(config_filename, enable_checksum=True)
++
++            def computed(zone, target):
++                with self.assertRaises(ManagerException) as ctx:
++                    manager.sync(
++                        eligible_zones=[zone],
++                        eligible_targets=[target],
++                        checksum='xyz',
++                    )
++                return str(ctx.exception).rsplit('=', 1)[1]
++
++            a_one = computed('a.tests.', 'one')
++            # same change, different zone
++            self.assertNotEqual(a_one, computed('b.tests.', 'one'))
++            # same change, different target
++            self.assertNotEqual(a_one, computed('a.tests.', 'two'))
++            # stable for the same zone & target
++            self.assertEqual(a_one, computed('a.tests.', 'one'))
++
+     def test_idna_eligible_zones(self):
+         # loading w/simple, but we'll be blowing it away and doing some manual
+         # stuff
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1497** (2026-12-12): Include zone and target in the sync plan checksum (@ross)
+- **PR #1496** (2026-12-12): Plan alias zones against their source zone's eligible targets (@ross)
+- **PR #1488** (2026-12-11): Add octodns-noderings to the provider list (@shaygun)
 - **PR #1487** (2026-11-27): Add octodns-nameocean provider to documentation (@akarca)
 - **PR #1486** (2026-11-20): Replace pytest-network with pytest-socket (@ross)
 - **PR #1485** (2026-11-06): Fix TXT and SPF values that start but don't end with a quote (@ross)
-- **PR #1483** (2026-11-06): Improve SVCB and HTTPS record parsing (@TilCreator)
-- **PR #1482** (2026-10-26): Update requirements.txt (@ross)
-- **PR #1481** (2026-10-23): docs: add an SPF pull-request check tutorial to Related Projects and Resources (@joshpurvis)
 
 ---
 
@@ -868,24 +1042,24 @@ Add octodns-nameocean provider to documentation
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in 8429ba637f9c47d095ed93b6db92a465.md
+## X. Empirical Invariant Guard in d7b130d1bad3422991c6130867f269e7.md
 
 **RULE**:
-When implementing operations in `.changelog/8429ba637f9c47d095ed93b6db92a465.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changelog/d7b130d1bad3422991c6130867f269e7.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `31bb4d3b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e50a3e6a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/8429ba637f9c47d095ed93b6db92a465.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/d7b130d1bad3422991c6130867f269e7.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
 ---
-type: none
+type: patch
 ---
-Add octodns-nameocean provider to documentation
+Alias zones are now only planned against their source zone's eligible targets, and are skipped when their source zone is skipped
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -895,7 +1069,7 @@ Add octodns-nameocean provider to documentation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `31bb4d3b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e50a3e6a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

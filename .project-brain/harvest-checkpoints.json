@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T05:14:28.177Z",
+  "last_updated": "2026-12-12T05:26:05.055Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1460,14 +1460,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
-      "content_hash": "d6c0c28beced3e763313b1aba8be0a2b27bd77ebba973393144c44865698dc38",
-      "verified_at": "2026-12-11T03:52:51.682Z",
+      "content_hash": "4c6dc07003790de368684186e0fc4ed7069db342d9f02a6ac130e76cb3c43ec2",
+      "verified_at": "2026-12-12T05:25:50.172Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T03:52:51.682Z"
+      "last_updated": "2026-12-12T05:25:50.172Z"
     },
     "BAAI/bge-reranker-v2-m3": {
       "repository": "BAAI/bge-reranker-v2-m3",
@@ -7881,14 +7881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-citusdata-citus",
-      "content_hash": "c7d9709ae1e69eb38f572a272fd92a1598cf6ae79e4b0660080af0277330f338",
-      "verified_at": "2026-12-10T02:46:37.248Z",
+      "content_hash": "68df2fa9a652eb779d33c8ed63bddc7b976d677562c6bb1a6846177c6fa04f50",
+      "verified_at": "2026-12-12T05:26:05.055Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T02:46:37.248Z"
+      "last_updated": "2026-12-12T05:26:05.055Z"
     },
     "reshaped-ui/reshaped": {
       "repository": "reshaped-ui/reshaped",
@@ -8316,14 +8316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-octodns-octodns",
-      "content_hash": "2136da9b58e978d83255379c18cf3ade3d2b99093cda3aaab2314ead6b19b0cb",
-      "verified_at": "2026-11-28T07:40:15.311Z",
+      "content_hash": "2b730f7a2c45e23e068ee52c4d3053ba34e57ab30b6e0c557d9f442f21db372b",
+      "verified_at": "2026-12-12T05:26:00.259Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T07:40:15.311Z"
+      "last_updated": "2026-12-12T05:26:00.259Z"
     },
     "Netflix/dynomite": {
       "repository": "Netflix/dynomite",
@@ -9186,14 +9186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-u-root-u-root",
-      "content_hash": "0e6614b8d08d411fc4b44c82da15f8495b5a7c42b400e2dd306b933d66784b92",
-      "verified_at": "2026-12-04T07:17:44.172Z",
+      "content_hash": "aceb0924af4369b2441d546aca7b8c46ee7eababab43ff5623221ea340363d9e",
+      "verified_at": "2026-12-12T05:25:52.910Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T07:17:44.172Z"
+      "last_updated": "2026-12-12T05:25:52.910Z"
     },
     "shoutem/ui": {
       "repository": "shoutem/ui",

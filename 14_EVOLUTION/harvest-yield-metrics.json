@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T05:14:28.173Z",
-  "total_cycles_completed": 17269,
-  "total_learnings_persisted": 17269,
-  "total_rules_promoted": 14737,
+  "last_updated": "2026-12-12T05:26:05.051Z",
+  "total_cycles_completed": 17273,
+  "total_learnings_persisted": 17273,
+  "total_rules_promoted": 14740,
   "history": [
-    {
-      "timestamp": "2026-12-11T14:24:11.786Z",
-      "repository": "react-hook-form/react-hook-form",
-      "learningId": "learn-github-react-hook-form-react-hook-form",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T14:24:14.426Z",
-      "repository": "gardener/gardener",
-      "learningId": "learn-github-gardener-gardener",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T14:37:15.007Z",
-      "repository": "moonshotai/Kimi-K3",
-      "learningId": "learn-huggingface-moonshotai-kimi-k3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T14:37:29.957Z",
-      "repository": "weaviate/weaviate",
-      "learningId": "learn-github-weaviate-weaviate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T14:49:59.746Z",
       "repository": "stabilityai/stable-diffusion-xl-base-1.0",
@@ -1403,6 +1375,34 @@
       "repository": "openai/clip-vit-base-patch32",
       "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T05:25:50.169Z",
+      "repository": "sentence-transformers/all-mpnet-base-v2",
+      "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T05:25:52.907Z",
+      "repository": "u-root/u-root",
+      "learningId": "learn-github-u-root-u-root",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T05:26:00.256Z",
+      "repository": "octodns/octodns",
+      "learningId": "learn-github-octodns-octodns",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T05:26:05.051Z",
+      "repository": "citusdata/citus",
+      "learningId": "learn-github-citusdata-citus",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

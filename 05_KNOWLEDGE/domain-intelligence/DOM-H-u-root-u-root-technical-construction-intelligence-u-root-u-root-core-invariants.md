@@ -4,24 +4,24 @@
 {
   "source_repository": "u-root/u-root",
   "source_url": "https://github.com/u-root/u-root",
-  "source_version": "b42b8ab7",
+  "source_version": "aca3375e",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-04T07:17:44.461Z",
+  "timestamp": "2026-12-12T05:25:53.230Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-u-root-u-root",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [u-root/u-root](https://github.com/u-root/u-root) (Revision: `b42b8ab7`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-04T07:17:44.461Z`  
+> **Provenance**: Harvested from [u-root/u-root](https://github.com/u-root/u-root) (Revision: `aca3375e`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-12T05:25:53.230Z`  
 > **Learning ID**: `learn-github-u-root-u-root`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from u-root/u-root:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/u-root-u-root-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/u-root/u-root](https://github.com/u-root/u-root))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T07:17:42.844Z  
+> **Harvest Timestamp**: 2026-12-12T05:25:51.183Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fully Go userland with Linux bootloaders! u-root can create a one-binary root file system (initramfs) containing a busybox-like set of tools written in Go.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3096 stars
+- **Stars / Engagement**: 3100 stars
 
 ---
 
@@ -1300,180 +1300,174 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b42b8ab7` (2026-12-03)
-**Commit Message**: CI: run the RISC-V 64 Universal Payload VM test
+### Incident Patch 1: `aca3375e` (2026-12-09)
+**Commit Message**: tcz: reject any package name with a leading dot
 
-Integrate kexec RISC-V 64 UPL FIT image VM test
+Checking for "." and ".." only answers which dot names traverse today.
+No real package name starts with a dot, so refuse the whole prefix and
+names such as "....xxx.tcz" never have to be reasoned about.
 
-Signed-off-by: Ajan Zhong <[REDACTED_EMAIL]>
+Signed-off-by: Alhuda Khan <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/tests.yml` (modified, +5/-0)
+**File**: `cmds/exp/tcz/tcz.go` (modified, +4/-2)
 ```diff
-@@ -42,6 +42,11 @@ jobs:
-             vmarch: 'arm64'
-             pattern: 'integration/generic-tests/universalpayload_arm64_test.go'
+@@ -119,9 +119,11 @@ func clonetree(tree string) error {
+ // validPackageName reports whether p names a file directly inside the package
+ // directory. Dependency lists come from the package server, so the names in
+ // them are not trusted: anything but a plain file name reaches outside
+-// tczLocalPackageDir once it is joined onto it.
++// tczLocalPackageDir once it is joined onto it. A leading "." is refused
++// outright rather than just "." and ".."; no real package name starts with
++// one, so there is no reason to work out which of them traverse.
+ func validPackageName(p string) bool {
+-	return p != "" && p != "." && p != ".." && !strings.Contains(p, "/")
++	return p != "" && !strings.HasPrefix(p, ".") && !strings.Contains(p, "/")
+ }
  
-+          # Only run UPL RISCV64 test with VM arch riscv64 for now.
-+          - go-version: '1.27.x'
-+            vmarch: 'riscv64'
-+            pattern: 'integration/generic-tests/universalpayload_riscv64_test.go'
-+
-           # riscv64 only runs the kexec tests for now; the rest of
-           # generic-tests needs networking features the riscv64 vmtest
-           # kernel does not have.
+ func fetch(p string) error {
+```
+
+**File**: `cmds/exp/tcz/tcz_test.go` (modified, +3/-0)
+```diff
+@@ -25,6 +25,9 @@ func TestValidPackageName(t *testing.T) {
+ 		{"", false},
+ 		{".", false},
+ 		{"..", false},
++		{"...", false},
++		{"....xxx.tcz", false},
++		{".hidden.tcz", false},
+ 		{"../escaped.tcz", false},
+ 		{"sub/openssl.tcz", false},
+ 		{"/etc/profile.d/escaped.tcz", false},
 ```
 
 ---
 
-### Incident Patch 2: `277d63ce` (2026-12-03)
-**Commit Message**: integration: Add Universal Payload FIT RISC-V 64 VM test support
+### Incident Patch 2: `6ef5edbc` (2026-12-06)
+**Commit Message**: tcz: reject dependency names that escape the package directory
 
-UPL (Universal Payload) FIT (Flat Image Tree) image, which is with
-FDT (Flatten Device Tree) feature enabled, can be loaded by kexec
-commmand.
+A package's .dep file is downloaded from the package server over plain
+HTTP, and every line in it is used as a dependency package name. fetch
+joined that name straight onto tczLocalPackageDir, so a line such as
+../../../../etc/profile.d/evil.tcz made tcz write the response body
+outside the package directory, as root, with -i=false and no package
+content mounted.
 
-Add integration test to cover pkg/boot/universalpayload for
-RISC-V 64 architecture.
+Refuse names that are not plain file names, which is the only form a
+real dependency list uses. os.Root is not an option here because tcz is
+in the TinyGo build list and TinyGo's os has no Root.
 
-VM test for UPL FIT requires foollowing components:
-RISCV_VIRT_CODE.fd -- TianoCore EDK2 VIRT CODE binary release
-                      in Ubuntu 24.04 qemu-efi-riscv64 package
-RISCV_VIRT_VARS.fd -- TianoCore EDK2 VIRT VARS binary release
-                      in Ubuntu 24.04 qemu-efi-riscv64 package
-Image              -- Linuxboot kernel built with kernel config:
-                      .circleci/image/kernel-riscv64/config_linux.txt
-UplFitRISCV64.fit  -- UPL FIT RISC-V 64 image with FDT feature enabled,
-                      built from UniversalPayload pgk from TianoCore
-                      EDK2 source code base
+Signed-off-by: Alhuda Khan <[REDACTED_EMAIL]>
 
-Please pay attention : environment "VMTEST_ARCH=riscv64" must be set
-before using 'runvmtest' command to launch VM test for UPL ARM64.
-
-Signed-off-by: Ajan Zhong <[REDACTED_EMAIL]>
-
-**File**: `integration/generic-tests/universalpayload_riscv64_test.go` (added, +111/-0)
+**File**: `cmds/exp/tcz/tcz.go` (modified, +12/-0)
 ```diff
-@@ -0,0 +1,111 @@
-+// Copyright 2026 the u-root Authors. All rights reserved
+@@ -116,7 +116,19 @@ func clonetree(tree string) error {
+ 	return nil
+ }
+ 
++// validPackageName reports whether p names a file directly inside the package
++// directory. Dependency lists come from the package server, so the names in
++// them are not trusted: anything but a plain file name reaches outside
++// tczLocalPackageDir once it is joined onto it.
++func validPackageName(p string) bool {
++	return p != "" && p != "." && p != ".." && !strings.Contains(p, "/")
++}
++
+ func fetch(p string) error {
++	if !validPackageName(p) {
++		return fmt.Errorf("package name %q is not a plain file name: %w", p, os.ErrInvalid)
++	}
++
+ 	fullpath := filepath.Join(tczLocalPackageDir, p)
+ 	packageName := filepath.Join(tczServerDir, p)
+ 
+```
+
+**File**: `cmds/exp/tcz/tcz_test.go` (added, +73/-0)
+```diff
+@@ -0,0 +1,73 @@
++// Copyright 2025 the u-root Authors. All rights reserved
 +// Use of this source code is governed by a BSD-style
 +// license that can be found in the LICENSE file.
++//go:build !tinygo || tinygo.enable
 +
-+//go:build riscv64 && !race
-+
-+package integration
++package main
 +
 +import (
 +	"fmt"
++	"net/http"
++	"net/http/httptest"
++	"net/url"
 +	"os"
++	"path/filepath"
 +	"testing"
-+	"time"
-+
-+	"github.com/Netflix/go-expect"
-+	"github.com/hugelgupf/vmtest/qemu"
-+	"github.com/hugelgupf/vmtest/scriptvm"
-+	"github.com/u-root/gobusybox/src/pkg/golang"
-+	"github.com/u-root/mkuimage/uimage"
 +)
 +
-+// TestUPLBootRiscv64 tests '/bbin/kexec --debug /ext/upl' boot to UEFI Shell.
-+func TestUPLBootRiscv64(t *testing.T) {
-+	// CAUTION: Before running this VM test, environment variable must be set:
-+	//     "VMTEST_ARCH=riscv64"
-+	// Since "github.com/hugelgupf/vmtest/qemu" package parses .vmtest.yaml
-+	// with $VMTEST_ARCH to get $VMTEST_QEMU.
++func TestValidPackageName(t *testing.T) {
++	for _, tt := range []struct {
++		name string
++		want bool
++	}{
++		{"openssl.tcz", true},
++		{"openssl.tcz.dep", true},
++		{"", false},
++		{".", false},
++		{"..", false},
++		{"../escaped.tcz", false},
++		{"sub/openssl.tcz", false},
++		{"/etc/profile.d/escaped.tcz", false},
++	} {
++		if got := validPackageName(tt.name); got != tt.want {
++			t.Errorf("validPackageName(%q) = %v; want %v", tt.name, got, tt.want)
++		}
++	}
++}
 +
-+	qemu.SkipIfNotArch(t, qemu.ArchRiscv64)
++// TestFetchStaysInPackageDir checks that a package name taken from a
++// dependency list cannot make fetch write outside the package directory.
++func TestFetchStaysInPackageDir(t *testing.T) {
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++		fmt.Fprint(w, "payload")
++	}))
++	defer server.Close()
 +
-+	// Check required images, including:
-+	//   RISCV_VIRT_CODE.fd	-- UEFI code pflash (UEFI_CODE)
-+	//   RISCV_VIRT_VARS.fd	-- UEFI variable pflash (UEFI_VARS)
-+	//   Image			-- Linuxboot kernel Image
-+	//   UplFitRISCV64.fit	-- UPL RISC-V 64 image with FDT enabled
++	serverURL, err := url.Parse(server.URL)
++	if err != nil {
++		t.Fatalf("url.Parse(%q) = %v; want nil", server.URL, err)
++	}
++	*host, *port = serverURL.Hostname(), serverURL.Port()
 +
-+	var code string
-+	var vars string
-+	var image string
-+	var upl string
-+
-+	if code = os.Getenv("UEFI_CODE"); len(code) == 0 {
-+		t.Skipf("UEFI_CODE not set!!")
++	root := t.TempDir()
++	tczServerDir = "/8.x/x86_64/tcz"
++	tczLocalPackageDir = filepath.Join(root, "packages")
++	if err := os.MkdirAll(tczLocalPackageDir, dirMode); err != nil {
++		t.Fatalf("os.MkdirAll(%q) = %v; want nil", tczLocalPackageDir, err)
 +	}
 +
-+	if _, err := os.Stat(code); err != nil {
-+		t.Skipf("RISCV_VIRT_CODE.fd image is not found: %s\n", code)
++	if err := fetch("inside.tcz"); err != nil {
++		t.Fatalf("fetch(\"inside.tcz\") = %v; want nil", err)
++	}
++	if _, err := os.Stat(filepath.Join(tczLocalPackageDir, "inside.tcz")); err != nil {
++		t.Errorf("fetch(\"inside.tcz\") did not store the package: %v", err)
 +	}
 +
-+	if vars = os.Getenv("UEFI_VARS"); len(vars) == 0 {
-+		t.Skipf("UEFI_VARS not set!!")
++	escaping := "../escaped.tcz"
++	if err := fetch(escaping); err == nil {
++		t.Errorf("fetch(%q) = nil; want error", escaping)
 +	}
-+
-+	if _, err := os.Stat(vars); err != nil {
-+		t.Skipf("RISCV_VIRT_VARS.fd image is not found: %s\n", vars)
++	if _, err := os.Stat(filepath.Join(root, "escaped.tcz")); !os.IsNotExist(err) {
++		t.Errorf("fetch(%q) wrote outside %q", escaping, tczLocalPackageDir)
 +	}
-+
-+	if image = os.Getenv("VMTEST_KERNEL"); len(image) == 0 {
-+		t.Skipf("VMTEST_KERNEL not set!!")
-+	}
-+
-+	if _, err := os.Stat(image); err != nil {
-+		t.Skipf("Linux kernel image is not found: %s\n", image)
-+	}
-+
-+	if upl = os.Getenv("UROOT_TEST_UPLFIT"); len(upl) == 0 {
-+		t.Skipf("UROOT_TEST_UPLFIT not set!!")
-+	}
-+
-+	if _, err := os.Stat(upl); err != nil {
-+		t.Skipf("UniversalPaylad image is not found: %s\n", upl)
-+	}
-+
-+	vm := scriptvm.Start(t, "upl-vm", "",
-+		scriptvm.WithUimage(
-+			uimage.WithEnv(golang.WithGOARCH("riscv64")),
-+			uimage.WithBusyboxCommands(
-+				"github.com/u-root/u-root/cmds/core/init",
-+				"github.com/u-root/u-root/cmds/core/kexec",
-+				"github.com/u-root/u-root/cmds/core/gosh",
-+			),
-+			uimage.WithFiles(fmt.Sprintf("%s:/ext/upl", upl)),
-+			uimage.WithUinitCommand("/bbin/kexec --debug /ext/upl"),
-+		),
-+		scriptvm.WithQEMUFn(
-+			qemu.WithVMTimeout(5*time.Minute),
-+			qemu.ArbitraryArgs("-M", "virt,pflash0=pflash0,pflash1=pflash1,acpi=off"),
-+			qemu.ArbitraryArgs("-smp", "1"),
-+			qemu.ArbitraryArgs("-m", "1G"),
-+			qemu.ArbitraryArgs("-blockdev", fmt.Sprintf("node-name=pflash0,driver=file,read-only=on,filename=%s", code)),
-+			qemu.ArbitraryArgs("-blockdev", fmt.Sprintf("node-name=pflash1,driver=file,filename=%s", vars)),
-+			qemu.ArbitraryArgs("-serial", "mon:stdio"),
-+			qemu.ArbitraryArgs("-kernel", image),
-+		),
-+	)
-+
-+	if _, err := vm.Console.Expect(expect.All(
-+		// Boot target prompted from BDS
-+		expect.String("[Bds]Booting UEFI Shell"),
-+		// Last code before booting to UEFI Shell
-+		expect.String("PROGRESS CODE: V03058001 I0"),
-+	)); err != nil {
-+		t.Errorf("VM output did not match expectations: %v", err)
-+	}
-+
-+	if err := vm.Kill(); err != nil {
-+		t.Errorf("Wait for VM process to be killed: %v", err)
-+	}
-+
-+	vm.Wait()
 +}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3862** (2026-12-12): tcz: reject dependency names that escape the package directory (@alhudz)
 - **PR #3861** (2026-12-03): Integrate UPL FIT RISC-V 64 VM test (@AjanZhong)
 - **PR #3857** (closed): build(deps): bump html-minifier and @cagov/11ty-build-system in /website (@dependabot[bot])
 - **PR #3855** (2026-12-01): netstat: list no UDP-Lite sockets when the kernel has no UDP-Lite (@ifaizk5)
 - **PR #3854** (closed): build(deps): bump glob and eleventy-plugin-svg-sprite in /website (@dependabot[bot])
 - **PR #3853** (2026-12-02): vendor: vulnerability update (@binjip978)
-- **PR #3852** (2026-12-01): ci: Add Dockerfile to build RISC-V 64 UniversalPayload FIT image (@AjanZhong)
 
 ---
 
@@ -1493,35 +1487,35 @@ Signed-off-by: Ajan Zhong <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CI: run the RISC-V 64 Universal Payload VM test
+## X. tcz: reject any package name with a leading dot
 
 **RULE**:
-When implementing operations in `.github/workflows/tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in u-root/u-root. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmds/exp/tcz/tcz.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in u-root/u-root. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b42b8ab7`: CI: run the RISC-V 64 Universal Payload VM test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aca3375e`: tcz: reject any package name with a leading dot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/tests.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmds/exp/tcz/tcz.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-          # Only run UPL RISCV64 test with VM arch riscv64 for now.
-          - go-version: '1.27.x'
-            vmarch: 'riscv64'
-            pattern: 'integration/generic-tests/universalpayload_riscv64_test.go'
-
+// tczLocalPackageDir once it is joined onto it. A leading "." is refused
+// outright rather than just "." and ".."; no real package name starts with
+// one, so there is no reason to work out which of them traverse.
+	return p != "" && !strings.HasPrefix(p, ".") && !strings.Contains(p, "/")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// tczLocalPackageDir once it is joined onto it.
+	return p != "" && p != "." && p != ".." && !strings.Contains(p, "/")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b42b8ab7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aca3375e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

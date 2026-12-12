@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-WMJ3",
-    "timestamp": "2026-12-10T06:14:32.463Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "82e194c3ed3312e3b5b891286e0e25bead6432a93077be461247a420131a0c3a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-WO7D",
-    "timestamp": "2026-12-10T06:14:34.633Z",
-    "repository": "dragonflydb/dragonfly",
-    "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "ee7aee282dbb7259d6803b902ee11e63c70af0208d7d832784c3bd51ad101d0a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-CBKI",
-    "timestamp": "2026-12-10T06:26:44.754Z",
-    "repository": "Cloudflare/clef",
-    "learningId": "learn-huggingface-cloudflare-clef",
-    "contentHash": "1a786019c99539c3a3acb79e3a398a96a72385c4d77a809fed8d444d3e4e18c8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-CN75",
-    "timestamp": "2026-12-10T06:26:59.825Z",
-    "repository": "duckdb/duckdb",
-    "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "adda6ae4bcfbcfc6fac660cc197c8baee398c95a48593ee781e9f54f9b24be3b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-RI9S",
     "timestamp": "2026-12-10T06:38:33.280Z",
     "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
@@ -7492,6 +7432,66 @@
     "contentHash": "a0911917116bf38722c4ab868882c4c666edad7f0769b0be135a79be73f3c3a2",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-1OZW",
+    "timestamp": "2026-12-12T05:25:50.156Z",
+    "repository": "sentence-transformers/all-mpnet-base-v2",
+    "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
+    "contentHash": "4c6dc07003790de368684186e0fc4ed7069db342d9f02a6ac130e76cb3c43ec2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-1R3Y",
+    "timestamp": "2026-12-12T05:25:52.894Z",
+    "repository": "u-root/u-root",
+    "learningId": "learn-github-u-root-u-root",
+    "contentHash": "aceb0924af4369b2441d546aca7b8c46ee7eababab43ff5623221ea340363d9e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-1WS4",
+    "timestamp": "2026-12-12T05:26:00.244Z",
+    "repository": "octodns/octodns",
+    "learningId": "learn-github-octodns-octodns",
+    "contentHash": "2b730f7a2c45e23e068ee52c4d3053ba34e57ab30b6e0c557d9f442f21db372b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-20H9",
+    "timestamp": "2026-12-12T05:26:05.037Z",
+    "repository": "citusdata/citus",
+    "learningId": "learn-github-citusdata-citus",
+    "contentHash": "68df2fa9a652eb779d33c8ed63bddc7b976d677562c6bb1a6846177c6fa04f50",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

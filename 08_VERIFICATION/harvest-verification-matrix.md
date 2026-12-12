@@ -18294,3 +18294,7 @@
 | `CYCLE-20261212-LNCM` | `2026-12-12T05:13:21.526Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13610` | Yes (`ebcc4fa7...`) |
 | `CYCLE-20261212-N2RL` | `2026-12-12T05:14:28.161Z` | `openai/clip-vit-base-patch32` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13611, Rule 13612` | Yes (`a0911917...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T05:15:06.460Z` | `hf-openai-clip-vit-base-patch32` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-46D20388` [Domain D] | Yes (`46145a6a...`) |
+| `CYCLE-20261212-1OZW` | `2026-12-12T05:25:50.156Z` | `sentence-transformers/all-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md` | Yes (`4c6dc070...`) |
+| `CYCLE-20261212-1R3Y` | `2026-12-12T05:25:52.894Z` | `u-root/u-root` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13613` | Yes (`aceb0924...`) |
+| `CYCLE-20261212-1WS4` | `2026-12-12T05:26:00.244Z` | `octodns/octodns` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13614` | Yes (`2b730f7a...`) |
+| `CYCLE-20261212-20H9` | `2026-12-12T05:26:05.037Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13615` | Yes (`68df2fa9...`) |

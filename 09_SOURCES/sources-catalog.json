@@ -1105,8 +1105,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2",
     "sourceVersion": "hf-sentence-transformers-all-mpnet-base-v2",
     "license": "Open-Source",
-    "contentHash": "d6c0c28beced3e763313b1aba8be0a2b27bd77ebba973393144c44865698dc38",
-    "lastHarvestedAt": "2026-12-11T03:52:51.673Z",
+    "contentHash": "4c6dc07003790de368684186e0fc4ed7069db342d9f02a6ac130e76cb3c43ec2",
+    "lastHarvestedAt": "2026-12-12T05:25:50.162Z",
     "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2"
   },
   "hf-baai-bge-reranker-v2-m3": {
@@ -5173,10 +5173,10 @@
     "repository": "citusdata/citus",
     "platform": "github",
     "sourceUrl": "https://github.com/citusdata/citus",
-    "sourceVersion": "9f1b87b8",
+    "sourceVersion": "fb79c10b",
     "license": "AGPL-3.0",
-    "contentHash": "c7d9709ae1e69eb38f572a272fd92a1598cf6ae79e4b0660080af0277330f338",
-    "lastHarvestedAt": "2026-12-10T02:46:37.236Z",
+    "contentHash": "68df2fa9a652eb779d33c8ed63bddc7b976d677562c6bb1a6846177c6fa04f50",
+    "lastHarvestedAt": "2026-12-12T05:26:05.044Z",
     "learningId": "learn-github-citusdata-citus"
   },
   "reshaped-ui-reshaped": {
@@ -5463,10 +5463,10 @@
     "repository": "octodns/octodns",
     "platform": "github",
     "sourceUrl": "https://github.com/octodns/octodns",
-    "sourceVersion": "31bb4d3b",
+    "sourceVersion": "e50a3e6a",
     "license": "MIT",
-    "contentHash": "2136da9b58e978d83255379c18cf3ade3d2b99093cda3aaab2314ead6b19b0cb",
-    "lastHarvestedAt": "2026-11-28T07:40:15.304Z",
+    "contentHash": "2b730f7a2c45e23e068ee52c4d3053ba34e57ab30b6e0c557d9f442f21db372b",
+    "lastHarvestedAt": "2026-12-12T05:26:00.250Z",
     "learningId": "learn-github-octodns-octodns"
   },
   "netflix-dynomite": {
@@ -6043,10 +6043,10 @@
     "repository": "u-root/u-root",
     "platform": "github",
     "sourceUrl": "https://github.com/u-root/u-root",
-    "sourceVersion": "b42b8ab7",
+    "sourceVersion": "aca3375e",
     "license": "BSD-3-Clause",
-    "contentHash": "0e6614b8d08d411fc4b44c82da15f8495b5a7c42b400e2dd306b933d66784b92",
-    "lastHarvestedAt": "2026-12-04T07:17:44.164Z",
+    "contentHash": "aceb0924af4369b2441d546aca7b8c46ee7eababab43ff5623221ea340363d9e",
+    "lastHarvestedAt": "2026-12-12T05:25:52.900Z",
     "learningId": "learn-github-u-root-u-root"
   },
   "shoutem-ui": {

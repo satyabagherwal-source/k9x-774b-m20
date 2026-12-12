@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T05:15:11.678Z",
+  "last_updated": "2026-12-12T05:26:11.804Z",
   "directives": [
     {
       "id": "CD-001",
@@ -137405,6 +137405,59 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-12",
       "domain_letter": "A"
+    },
+    {
+      "id": "CD-1RDA",
+      "directive_title": "reject any package name with a leading dot",
+      "source_repo": "u-root/u-root",
+      "source_commit": "aca3375e",
+      "staged_file": "11_INBOX/candidate-directives/CD-1RDA-reject-any-package-name-with-a-leading-dot.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-25P8",
+      "directive_title": "Empirical Invariant Guard in d7b130d1bad3422991c6130867f269e7.md",
+      "source_repo": "octodns-octodns-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-25P8-empirical-invariant-guard-in-d7b130d1bad3422991c6130867f269e7-md.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-20RN",
+      "directive_title": "Skip the Citus backend startup in logical decoding callbacks",
+      "source_repo": "citusdata/citus",
+      "source_commit": "fb79c10b",
+      "staged_file": "11_INBOX/candidate-directives/CD-20RN-skip-the-citus-backend-startup-in-logical-decoding-callbacks.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-2440",
+      "directive_title": "tcz: reject any package name with a leading dot",
+      "source_repo": "u-root-u-root-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2440-tcz-reject-any-package-name-with-a-leading-dot.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-26DE19",
+      "directive_title": "Empirical Invariant Guard in d7b130d1bad3422991c6130867f269e7.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "octodns-octodns",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-26DE19-empirical-invariant-guard-in-d7b130d1bad.md",
+      "staged_date": "2026-12-12"
     }
   ]
 }

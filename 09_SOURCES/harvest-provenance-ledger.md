@@ -18327,3 +18327,7 @@ Every entry in this ledger must capture:
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `0dffafa7` | Multi-dimensional audit evidence | 2026-12-12T05:13:21.531Z |
 | `learn-huggingface-openai-clip-vit-base-patch32` | `https://huggingface.co/openai/clip-vit-base-patch32` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-12T05:14:28.166Z |
 | `learn-dom-d-46d20388` | `project://hf-openai-clip-vit-base-patch32` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md` | 2026-12-12T05:15:06.460Z |
+| `learn-huggingface-sentence-transformers-all-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/all-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-12T05:25:50.162Z |
+| `learn-github-u-root-u-root` | `https://github.com/u-root/u-root` | `aca3375e` | Multi-dimensional audit evidence | 2026-12-12T05:25:52.900Z |
+| `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `e50a3e6a` | Multi-dimensional audit evidence | 2026-12-12T05:26:00.250Z |
+| `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `fb79c10b` | Multi-dimensional audit evidence | 2026-12-12T05:26:05.044Z |

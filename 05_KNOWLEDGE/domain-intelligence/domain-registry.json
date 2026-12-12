@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T05:15:12.072Z",
+  "last_updated": "2026-12-12T05:26:12.176Z",
   "total_records": 3878,
   "domains": {
     "A": {
@@ -13287,8 +13287,8 @@
       "title": "Technical Construction Intelligence: u-root/u-root Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-u-root-u-root-technical-construction-intelligence-u-root-u-root-core-invariants.md",
       "repository": "u-root/u-root",
-      "content_hash": "65f2d7641502d224adf7e964ee0b103b9cd53163588a3d3de6312975065524f1",
-      "created_at": "2026-12-04T07:17:44.687Z"
+      "content_hash": "03a9905abce508ea03e6c284b4bee79d5e0513404590fdc4ecd511e6dd1c5520",
+      "created_at": "2026-12-12T05:25:53.509Z"
     },
     "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-core-invariants",
@@ -13314,8 +13314,8 @@
       "title": "Technical Construction Intelligence: u-root-u-root-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-u-root-u-root-learnings-technical-construction-intelligence-u-root-u-root-learni.md",
       "repository": "u-root-u-root-learnings",
-      "content_hash": "707660480b727ffc5c5487d9f2a3e88b5165e09a801eb5dff5801673b2414caa",
-      "created_at": "2026-12-04T07:17:55.104Z"
+      "content_hash": "2a6d7ed7e0e1c27925b52faa51ea1c420b08fa0703ab56d5381ba5389110cd98",
+      "created_at": "2026-12-12T05:26:10.059Z"
     },
     "DOM-D-AB4CCCBB": {
       "record_id": "DOM-D-AB4CCCBB",
@@ -16331,8 +16331,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-mpnet-base-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-mpnet-base-v2-research-knowledge-intelligence-sente.md",
       "repository": "sentence-transformers/all-mpnet-base-v2",
-      "content_hash": "30afda410a647d3cebac19e10b0b73b67b79d797a5b79c4287cde33448e3ab57",
-      "created_at": "2026-12-11T03:52:51.991Z"
+      "content_hash": "d0a58943db5a43de2130629a1712926ccb8f0987d490539b854ad3d86f8a2fe2",
+      "created_at": "2026-12-12T05:25:50.487Z"
     },
     "domain_intelligence-technical-construction-intelligence-typedb-typedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-typedb-typedb-core-invariants",
@@ -16391,8 +16391,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-mpnet-base-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-mpnet-base-v2-learnings-research-knowledge-intellig.md",
       "repository": "hf-sentence-transformers-all-mpnet-base-v2-learnings",
-      "content_hash": "8a01aa8b9842c0921999dbc484d7becd2011291083fc01ac333b7fa0d8314b23",
-      "created_at": "2026-12-11T03:53:11.864Z"
+      "content_hash": "03bc70c458c60eea0e5fd4816411a384f32dd06038132faf7a0878ed17046c92",
+      "created_at": "2026-12-12T05:26:10.960Z"
     },
     "domain_intelligence-technical-construction-intelligence-typedb-typedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-typedb-typedb-learnings-core-invariants",
@@ -28759,8 +28759,8 @@
       "title": "Architecture Intelligence: citusdata/citus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-citusdata-citus-architecture-intelligence-citusdata-citus-core-invariants.md",
       "repository": "citusdata/citus",
-      "content_hash": "bf70c69cbcd6f842efc7f779e3c4dd64c7e0934371dcb48a4f4248979b525bee",
-      "created_at": "2026-12-10T02:46:38.080Z"
+      "content_hash": "e96edbe422a4805221e7a38875deaca851c437580148a8dffbe9876748cd6654",
+      "created_at": "2026-12-12T05:26:05.730Z"
     },
     "DOM-H-13452896": {
       "record_id": "DOM-H-13452896",
@@ -34225,8 +34225,8 @@
       "title": "Technical Construction Intelligence: octodns/octodns Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-technical-construction-intelligence-octodns-octodns-core-invaria.md",
       "repository": "octodns/octodns",
-      "content_hash": "dd999922872e161ae334207b76c0cea37ed175c39abc64b07671033f6c66d7b6",
-      "created_at": "2026-11-28T07:40:15.736Z"
+      "content_hash": "8780d54c199f0f752f093c85f7b6c33026fd1f4c6f65f42158d048d1c26fd7b6",
+      "created_at": "2026-12-12T05:26:00.866Z"
     },
     "DOM-D-9B951EAF": {
       "record_id": "DOM-D-9B951EAF",
@@ -36730,8 +36730,8 @@
       "title": "Technical Construction Intelligence: octodns-octodns-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-learnings-technical-construction-intelligence-octodns-octodns-le.md",
       "repository": "octodns-octodns-learnings",
-      "content_hash": "fcbc8fff461ae0623a2768ec25f3b5c272f0a5509e1fc79acc4202e3e907e3b5",
-      "created_at": "2026-11-28T07:40:49.709Z"
+      "content_hash": "fe115e2665339693ec6a12eb4541df9419f0423bf60c554dcd163e658be23cb3",
+      "created_at": "2026-12-12T05:26:12.176Z"
     },
     "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants",
