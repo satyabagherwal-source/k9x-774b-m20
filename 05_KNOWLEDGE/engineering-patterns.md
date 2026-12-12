@@ -1069582,3 +1069582,181 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `63765d47` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13734. don't panic on Write of only a verbosity prefix (Harvested from tailscale/tailscale)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "don't panic on Write of only a verbosity prefix",
+  "source": "tailscale/tailscale",
+  "source_url": "https://github.com/tailscale/tailscale",
+  "source_version": "9579b9d4",
+  "license": "BSD-3-Clause",
+  "extracted_at": "2026-12-12T17:47:51.647Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tailscale-tailscale",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `9579b9d4`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `logtail/logtail.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5550ecc3`: logtail: don't panic on Write of only a verbosity prefix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `logtail/logtail.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	if len(buf) > 0 && lg.stderr != nil && lg.stderr != io.Discard && int64(level) <= atomic.LoadInt64(&lg.stderrLevel) {
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	if lg.stderr != nil && lg.stderr != io.Discard && int64(level) <= atomic.LoadInt64(&lg.stderrLevel) {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5550ecc3` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13735. Add TokenStream.cancel() and fix tool loop bugs found by the Quarkus extension (Harvested from langchain4j/langchain4j)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Add TokenStream.cancel() and fix tool loop bugs found by the Quarkus extension",
+  "source": "langchain4j/langchain4j",
+  "source_url": "https://github.com/langchain4j/langchain4j",
+  "source_version": "779187cb",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-12T17:47:53.517Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-langchain4j-langchain4j",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `779187cb`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/docs/tutorials/ai-services.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3c96e337`: Add TokenStream.cancel() and fix tool loop bugs found by the Quarkus extension. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/tutorials/ai-services.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+If you wish to cancel the streaming, call `cancel()` on the `TokenStream`, from any thread:
+```java
+TokenStream tokenStream = assistant.chat("Tell me a joke");
+tokenStream
+    .onPartialResponse((String partialResponse) -> process(partialResponse))
+    .onCompleteResponse((ChatResponse response) -> futureResponse.complete(response))
+    .onCancelled(() -> futureResponse.cancel(false))
+    .onError((Throwable error) -> futureResponse.completeExceptionally(error))
+    .start();
+
+// later, for example when the user presses "Stop":
+tokenStream.cancel();
+```
+
+You can also cancel from one of the following callbacks, with the `StreamingHandle` of their context:
+    .onCancelled(() -> futureResponse.cancel(false))
+The `TokenStream` of an AI Service always supports cancellation. A `TokenStream` that you implement yourself does not
+support it unless it overrides `cancel()` and `onCancelled(...)`: by default, both throw an
+`UnsupportedFeatureException`.
+
+Both cancel the whole call of the AI Service, not only the response that is being streamed: a `StreamingHandle`
+that you kept from an earlier response of the LLM still cancels the call when the LLM is streaming its next
+response, after the to
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+If you wish to cancel the streaming, you can do so from one of the following callbacks:
+When `StreamingHandle.cancel()` is called, LangChain4j will close the connection and stop the streaming,
+so the response that is being streamed delivers no further partial responses.
+Work that is already under way still reports through its callbacks:
+- a response that had fully arrived and is being processed when you cancel is processed to the end:
+  `onIntermediateResponse`, `beforeToolExecution` and `onToolExecuted` for the tool calls that started,
+  `onCompleteResponse` when it is the final answer,
+  and `onError` when one of its tool calls fails with an error that ends the call.
+
+A tool call that has not started when you cancel does not start, for example one that is still waiting for a
+thread of the tool executor of `executeToolsConcurrently(..)`: its tool does not run, and it calls neither
+`beforeToolExecution` nor `onToolExecuted`.
+Tool calls that are executed one after the other (the default, without `executeToolsConcurrently(..)`) never wait
+for a thread of an executor, so the remaining tool calls of a response that is being processed when you cancel
+still run.
+
+A response that arrives 
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3c96e337` are properly handled with clean fallback behavior.

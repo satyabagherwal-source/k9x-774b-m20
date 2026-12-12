@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-Q2PE",
-    "timestamp": "2026-12-11T04:05:08.786Z",
-    "repository": "watchexec/watchexec",
-    "learningId": "learn-github-watchexec-watchexec",
-    "contentHash": "659f97fa18036693eac9527bd462e427388a80f9e34a072dff68cfa1e16462e8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-Q9SI",
-    "timestamp": "2026-12-11T04:05:17.970Z",
-    "repository": "TableProApp/TablePro",
-    "learningId": "learn-github-tableproapp-tablepro",
-    "contentHash": "fc1390ce45413e59c5ef8721ae6cca2eedb2b32c54728c56392038cc6f82c214",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-QCDG",
-    "timestamp": "2026-12-11T04:05:21.316Z",
-    "repository": "RustCrypto/hashes",
-    "learningId": "learn-github-rustcrypto-hashes",
-    "contentHash": "6a7006e9207df23923ca0f66124c9957099236fd09ad37a3ebb4031de61efbc4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-QDAR",
     "timestamp": "2026-12-11T04:05:22.515Z",
     "repository": "kubernetes-sigs/aws-load-balancer-controller",
@@ -7492,6 +7447,51 @@
     "contentHash": "c3917e0f70b893fcfdea802f11f0a6c9b8d0719dc14be89254ac4c89ada8a609",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-JPMC",
+    "timestamp": "2026-12-12T17:47:40.788Z",
+    "repository": "meta-models/Muse-Spark-Open-816B-A42B",
+    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
+    "contentHash": "540a6738b1b735da60d9ddcd8ddc0b79eb770b747344cfc0c305f598a04bd090",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-JYN1",
+    "timestamp": "2026-12-12T17:47:52.477Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "ab6b0573f2fa09d13be2b8b416de445c7ab3c1169a7bce195ace703268e42b99",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-K02N",
+    "timestamp": "2026-12-12T17:47:54.335Z",
+    "repository": "langchain4j/langchain4j",
+    "learningId": "learn-github-langchain4j-langchain4j",
+    "contentHash": "153eca1d01dc71b1a37db46f74dc0ced389755c6f2a05ce59ac57e7eb5345f60",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

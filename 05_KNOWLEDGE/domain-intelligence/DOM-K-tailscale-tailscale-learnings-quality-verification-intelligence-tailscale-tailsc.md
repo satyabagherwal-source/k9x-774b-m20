@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T10:20:39.523Z",
+  "timestamp": "2026-12-12T17:47:59.265Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T10:20:39.523Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T17:47:59.265Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale-tailscale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `08caf267`  
+> **Source Version**: `9579b9d4`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T10:19:47.548Z  
+> **Timestamp**: 2026-12-12T17:47:50.826Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T10:19:47.539Z  
+> **Harvest Timestamp**: 2026-12-12T17:47:50.821Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40159 stars
+- **Stars / Engagement**: 40722 stars
 
 ---
 
@@ -828,14 +828,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #22739** (2026-12-01): **Stale LAN routes after network change with an Exit Node**
-  *Symptoms*: When a device is already using an Exit Node with "Allow local network access" disabled and then joins a different network, the router config keeps the LAN prefixes of the old network and never picks up the new ones. The same applies to guest VM networks (Hyper-V, WSL) that appear after the Exit Node was enabled. It stays that way until an unrelated reconfig (e.g., toggling connectivity off and on).  On Windows, this means traffic to a subnet route or a DNS resolver that overlaps the new LAN goes out the physical interface and gets dropped by the killswitch, instead of going through the tunnel. On macOS, where there is no such killswitch, it may leak traffic to the new LAN directly, but I haven't confirmed that.  It looks like `LocalBackend.linkChange` only calls `authReconfig` when LAN access is allowed, even though the router config depends on the local interfaces either way. We need to reconfigure on a major link change whenever an Exit Node is in use.
+- **Issue #23120** (2026-12-12): **VC 299393140 of the `arm64_v8a` APK `SigAbrt`’d, via `Si_tKill`, on `FP5:15/AQ3A.240912.001/VT34`.**
+  *Symptoms*: ### What is the issue?  ~~~ASM 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Build fingerprint: 'Fairphone/FP5/FP5:15/AQ3A.240912.001/VT34:user/release-keys' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Revision: '0' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: ABI: 'arm64' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Timestamp: 2026-12-07 18:35:00.113316468+0000 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Process uptime: 18716s 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Cmdline: com.tailscale.ipn 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: pid: 9567, tid: 9614, name: Thread-21  >>> com.tailscale.ipn <<< 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: uid: 10415 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr -------- 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x0  0000000000000000  x1  000000000000258e  x2  0000000000000006  x3  0000000000000008 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x4  0000000000000001  x5  0000000000000001  x6  0000000000000000  x7  0000000000000000 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x8  0000
 
-- **Issue #22718** (2026-12-01): **"bad tailscale-authstate2 cookie" error with GitHub signin on Firefox**
-  *Symptoms*: ### What is the issue?  I tried to signin trough my browser (Firefox) to the tailscale console trough the github identity provider, everytime I get "bad tailscale-authstate2 cookie". When trying this in chrominium I do not get this issue.   ### Steps to reproduce  - go to https://tailscale.com/ - go to login - click Sign in with github - click authorize tailscale   ### Are there any recent changes that introduced the issue?  _No response_  ### OS  Linux  ### OS version  Ubuntu 26.04   ### Tailscale version   1.104.7  ### Other software  Firefox  ### Bug report  _No response_
-  **Post-Mortem & Fix Analysis**:
-  > I cannot reproduce this with a vanilla Firefox install, or with tweaking cookie settings in Enhanced Tracking Protection (which was my first guess as a cause).  Do you have any extensions or non-default configuration in Firefox that may be relevant? Could you inspect the request that returns that "bad tailscale-authstate2 cookie" in the Network tab of Developer Tools and paste here the value of the `x-tailscale-request-id` response header?
-  > I have alot of extensions and configuration but I can't think of any that would cause this issue, I tried with my adblocker disabled but that gave the same result.  Here is the result of the reqeusted value: REQ-20261201152301c4b5da65cdc2690. If you need anything else, let me know.
+- **Issue #23088** (2026-12-11): **controlclient: data race on Direct.serverLegacyKey when a login and a logout overlap**
+  *Symptoms*: ### What is the issue?  `(*Direct).doLogin` in `control/controlclient/direct.go` reads `c.serverLegacyKey` without holding `c.mu` when it signs the register request:  ```go err = signRegisterRequest(c.polc, &request, c.serverURL, c.serverLegacyKey, machinePrivKey.Public()) ```  (line 787 at v1.106.4). The same function writes that field under `c.mu` when it first fetches the control server's keys (lines 694–697), and it already copies the field into a local `serverKey` under the lock at the top (line 648). When two `doLogin` calls run at once, the race detector flags it. That happens with a login (`TryLogin` from `authRoutine`) and a logout (`TryLogout`) that both start before the server keys have been fetched.  We hit it with `tsnet`. A program starts a `tsnet.Server` whose state already exists, which kicks off the background login, then immediately calls `LocalClient().Logout()`:  ``` WARNING: DATA RACE Read by goroutine 11620:   tailscale.com/control/controlclient.(*Direct).doLogin()        direct.go:813   tailscale.com/control/controlclient.(*Direct).doLoginOrRegen() direct.go:576   tailscale.com/control/controlclient.(*Direct).TryLogin()       direct.go:564   tailscale.com/control/controlclient.(*Auto).authRoutine()      auto.go:355  Previous write by goroutine 11632:   tailscale.com/control/controlclient.(*Direct).doLogin()        direct.go:717   tailscale.com/control/controlclient.(*Direct).TryLogout()      direct.go:549   tailscale.com/control/controlclient.(*Auto).Lo
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -852,638 +849,406 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `08caf267` (2026-12-03)
-**Commit Message**: Add e2e test for upgrading k8s operator (#22360)
+### Incident Patch 1: `5550ecc3` (2026-09-30)
+**Commit Message**: logtail: don't panic on Write of only a verbosity prefix
 
-* cmd/k8s-operator/e2e: consolidate shared test helpers and fix PeerRelay test
+After stripping a [v1]/[v2] prefix, Write indexed buf[len(buf)-1]
+with no length check, panicking on inputs like Write([]byte("[v1] ")).
+Skip the stderr echo when nothing remains after the prefix.
 
-Move the readiness and reachability checks for ingress, ProxyGroup and API
-server proxy tests into shared helpers in helpers_test.go so the upcoming
-upgrade/downgrade suite can reuse them.
+Fixes #21546
 
-Also change the PeerRelay verify helpers from exact-equality to subset
-checks so this does not fail in real clusters once the Service gets a
-LoadBalancer address.
+Signed-off-by: Aniket <[REDACTED_EMAIL]>
 
-Updates tailscale/corp#34562
-
-Signed-off-by: Becky Pauley <[REDACTED_EMAIL]>
-
-* cmd/k8s-operator/e2e: add test for upgrade/downgrade of the operator
-
-TestOperatorVersionChange installs the operator at one version, performs
-baseline checks, changes the operator to another version, and asserts the
-resources stay healthy across the change.
-
-Tests can be run as an upgrade, downgrade or a round-trip (upgrade then
-rollback). After each version change, the test re-verifies every managed
-resource (ingress, egress, ProxyGroup, API server proxy, PeerRelay),
-confirms the operator and proxy workloads actually rolled to the new image,
-and performs connectivity checks.
-
-Also skip rebuilding and side-loading a kind image 
-
-**File**: `cmd/k8s-operator/e2e/apiserverproxy_test.go` (modified, +5/-18)
+**File**: `logtail/logtail.go` (modified, +1/-1)
 ```diff
-@@ -15,7 +15,6 @@ import (
- 	corev1 "k8s.io/api/core/v1"
- 	rbacv1 "k8s.io/api/rbac/v1"
- 	apierrors "k8s.io/apimachinery/pkg/api/errors"
--	"k8s.io/apimachinery/pkg/api/meta"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/client-go/kubernetes"
- 	"k8s.io/client-go/rest"
-@@ -93,9 +92,7 @@ func TestAPIServerProxyGroupAuth(t *testing.T) {
+@@ -1246,7 +1246,7 @@ func (lg *Logger) Write(buf []byte) (int, error) {
+ 	inLen := len(buf) // length as provided to us, before modifications to downstream writers
  
- 	proxyURL := waitForKubeAPIServerProxyReady(t, pg.Name)
- 
--	proxyCl, err := client.New(&rest.Config{Host: proxyURL}, client.Options{
--		HTTPClient: newHTTPClient(tnClient),
--	})
-+	proxyCl, err := apiServerProxyClient(proxyURL)
- 	if err != nil {
- 		t.Fatalf("creating client for %s: %v", proxyURL, err)
+ 	level, buf := parseAndRemoveLogLevel(buf)
+-	if lg.stderr != nil && lg.stderr != io.Discard && int64(level) <= atomic.LoadInt64(&lg.stderrLevel) {
++	if len(buf) > 0 && lg.stderr != nil && lg.stderr != io.Discard && int64(level) <= atomic.LoadInt64(&lg.stderrLevel) {
+ 		if buf[len(buf)-1] == '\n' {
+ 			lg.stderr.Write(buf)
+ 		} else {
+```
+
+**File**: `logtail/logtail_test.go` (modified, +19/-0)
+```diff
+@@ -1096,3 +1096,22 @@ func BenchmarkWriteJSON(b *testing.B) {
+ 		must.Get(lg.Write(testdataJSONLog))
  	}
-@@ -262,29 +259,19 @@ func applyProxyGroupProxyClass(t *testing.T) string {
- // TLS cert issued, and the Tailscale Service advertised by the replicas.
- func waitForKubeAPIServerProxyReady(t *testing.T, pgName string) string {
- 	t.Helper()
--
--	pg := &tsapi.ProxyGroup{ObjectMeta: metav1.ObjectMeta{Name: pgName}}
-+	var pg *tsapi.ProxyGroup
- 	trigger := triggerReconcile(t, client.ObjectKey{Name: pgName}, &tsapi.ProxyGroup{}, 30*time.Second)
- 
- 	if err := tstest.WaitFor(5*time.Minute, func() error {
- 		trigger()
--		if err := get(t.Context(), kubeClient, pg); err != nil {
-+		var err error
-+		pg, err = proxyGroupReady(t.Context(), pgName)
+ }
++
++func TestLoggerWriteOnlyVerbosityPrefix(t *testing.T) {
++	var stderr bytes.Buffer
++	lg := &Logger{
++		clock:       tstime.StdClock{},
++		buffer:      NewMemoryBuffer(1024),
++		stderr:      &stderr,
++		stderrLevel: 2,
++	}
++	for _, inBuf := range [][]byte{[]byte("[v1] "), []byte("[v2] ")} {
++		n, err := lg.Write(inBuf)
 +		if err != nil {
- 			return err
- 		}
--
--		if !tsoperator.ProxyGroupIsReady(pg) {
--			ready := meta.FindStatusCondition(pg.Status.Conditions, string(tsapi.ProxyGroupReady))
--			if ready == nil {
--				return fmt.Errorf("ProxyGroup %s has no %s condition yet", pgName, tsapi.ProxyGroupReady)
--			}
--
--			return fmt.Errorf("ProxyGroup %s not ready: reason=%s message=%q", pgName, ready.Reason, ready.Message)
--		}
--
- 		if pg.Status.URL == "" {
- 			return fmt.Errorf("ProxyGroup %s is ready but status.url is not set yet", pgName)
- 		}
--
- 		return nil
- 	}); err != nil {
- 		t.Fatalf("waiting for ProxyGroup %s to be ready: %v", pgName, err)
++			t.Error(err)
++		}
++		if n != len(inBuf) {
++			t.Errorf("logger.Write(%q) wrote %d bytes, expected %d", inBuf, n, len(inBuf))
++		}
++	}
++}
 ```
 
-**File**: `cmd/k8s-operator/e2e/doc.go` (modified, +34/-0)
+---
+
+### Incident Patch 2: `9579b9d4` (2026-12-12)
+**Commit Message**: tool/listpkgs: fix --affected-by-tag for external test packages
+
+When only an external test package (package foo_test or main_test)
+depended on a tag-affected package, computeAffected recorded the
+synthetic package's PkgPath (foo_test or foo.test) rather than foo,
+causing the output loop to drop foo. Map synthetic test package IDs
+back to their base import path, avoid propagating _test.go-only tag
+mentions to reverse dependencies, and allow comma-separated tags in
+--affected-by-tag.
+
+Updates tailscale/corp#53324
+
+Change-Id: Ic720b2096e20b177559a1b89cb688cdff5832ec8
+Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+
+**File**: `tool/listpkgs/listpkgs.go` (modified, +74/-23)
 ```diff
-@@ -3,6 +3,21 @@
+@@ -29,7 +29,7 @@ var (
+ 	withTagsAllStr    = flag.String("with-tags-all", "", "if non-empty, a comma-separated list of builds tags to require (a package will only be listed if it contains all of these build tags)")
+ 	withoutTagsAnyStr = flag.String("without-tags-any", "", "if non-empty, a comma-separated list of build constraints to exclude (a package will be omitted if it contains any of these build tags)")
+ 	shard             = flag.String("shard", "", "if non-empty, a string of the form 'N/M' to only print packages in shard N of M (e.g. '1/3', '2/3', '3/3/' for different thirds of the list)")
+-	affectedByTag     = flag.String("affected-by-tag", "", "if non-empty, only list packages whose test binary would be affected by the presence or absence of this build tag")
++	affectedByTag     = flag.String("affected-by-tag", "", "if non-empty, a comma-separated list of build tags; only list packages whose test binary would be affected by the presence or absence of any of these build tags")
+ 	hasRootTests      = flag.Bool("has-root-tests", false, "list packages (as ./relative/path) containing _test.go files that call tstest.RequireRoot")
+ 	hasGoGenerate     = flag.Bool("has-go-generate", false, "only list packages that contain at least one //go:generate directive")
+ )
+@@ -79,7 +79,7 @@ func main() {
  
- // Package e2e runs end-to-end tests for the Tailscale Kubernetes operator.
- //
-+// There are two modes, one mode can run at a time:
-+//
-+//   - Standard mode (default): runs the full suite against the operator's
-+//     managed resources.
-+//   - Upgrade/downgrade mode (--from-version set): runs only
-+//     TestOperatorVersionChange, which installs the operator at one version,
-+//     changes it to another, and asserts the managed resources stay healthy
-+//     across the change. The rest of the suite is skipped, since this mode
-+//     installs and upgrades the operator and can conflict with other tests.
-+//
-+// The standard-mode requirements and flags are described first, followed by
-+// upgrade/downgrade mode.
-+//
-+// # Standard mode
-+//
- // To run without arguments, it requires:
- //
- // * Kubernetes cluster with local kubeconfig for it (direct connection, no API server proxy)
-@@ -36,4 +51,23 @@
- // * go
- // * container runtime with the docker daemon API available
- // * devcontrol: ./tool/go run --tags=tailscale_saas ./cmd/devcontrol --generate-test-devices=k8s-operator-e2e --scenario-output-dir=/tmp/k8s-operator-e2e --test-dns=http://localhost:8055
-+//
-+// # Upgrade/downgrade mode
-+//
-+// This mode runs TestOperatorVersionChange and skips the rest of the suite. The
-+// operator is installed at --from-version and then changed to --to-version. Each
-+// takes any git ref - a version tag, commit SHA, or "HEAD" for the current
-+// checkout. --round-trip then changes back to --from-version in the same run,
-+// exercising the change in both directions. The test is direction-neutral: pass
-+// the older version as --from-version for an upgrade, or as --to-version for a
-+// downgrade.
-+//
-+// For example, to upgrade from a released version to the current checkout against
-+// devcontrol:
-+//
-+// go test -timeout=30m -v ./cmd/k8s-operator/e2e/ --build --cluster --devcontrol --from-version=v1.104.7 --to-version=HEAD
-+//
-+// To test an upgrade/downgrade round-trip against a real cluster and tailnet:
-+//
-+// go test -timeout=30m -v ./cmd/k8s-operator/e2e/ --build --registry my-registry --from-version=v1.104.7 --to-version=HEAD --round-trip
- package e2e
+ 	var affected map[string]bool // PkgPath → true
+ 	if *affectedByTag != "" {
+-		affected = computeAffected(pkgs, *affectedByTag)
++		affected = computeAffected(pkgs, strings.Split(*affectedByTag, ","))
+ 	}
+ 
+ 	seen := map[string]bool{}
+@@ -147,24 +147,31 @@ Pkg:
+ }
+ 
+ // computeAffected returns the set of package paths whose test binaries would
+-// differ with vs without the given build tag. It finds packages that directly
+-// mention the tag, then propagates transitively via reverse dependencies.
+-func computeAffected(pkgs []*packages.Package, tag string) map[string]bool {
++// differ with vs without any of the given build tags. It finds packages that
++// directly mention any tag, then propagates non-test mentions transitively via
++// reverse dependencies.
++func computeAffected(pkgs []*packages.Package, tags []string) map[string]bool {
+ 	// Build a map from package ID to package for quick lookup.
+ 	byID := make(map[string]*packages.Package, len(pkgs))
+ 	for _, pkg := range pkgs {
+ 		byID[pkg.ID] = pkg
+ 	}
+ 
+-	// First pass: find directly affected package IDs.
++	// First pass: find directly affected package IDs. A mention in a
++	// non-test file propagates through reverse dependencies; a mention
++	// only in a _test.go file affects only that package's test binary.
+ 	directlyAffected := make(map[string]bool)
++	affected := make(map[string]bool)
+ 	for _, pkg := range pkgs {
+-		if hasBuildTag(pkg, tag) {
++		nonTest, test := pkgMentionsTags(pkg, tags)
++		if nonTest {
+ 			directlyAffected[pkg.ID] = true
++		} else if test {
++			affected[basePkgPath(pkg)] = true
+ 		}
+ 	}
+ 
+-	// Build reverse dependency graph: importedID → []importingID.
++	// Build reverse dependency graph: importedID -> []importingID.
+ 	reverseDeps := make(map[string][]string)
+ 	for _, pkg := range pkgs {
+ 		for _, imp := range pkg.Imports {
+@@ -190,41 +197,85 @@ func computeAffected(pkgs []*packages.Package, tag string) map[string]bool {
+ 		}
+ 	}
+ 
+-	// Map affected IDs back to PkgPaths. For-test variants like
+-	// "foo [foo.test]" share the same PkgPath as "foo", so the
+-	// result naturally deduplicates.
+-	affected := make(map[string]bool)
++	// Map affected IDs back to base import paths so synthetic test
++	// variants (such as "foo_test [foo.test]" and "foo.test") mark "foo".
+ 	for id := range affectedIDs {
+ 		if pkg, ok := byID[id]; ok {
+-			affected[pkg.PkgPath] = true
++			affected[basePkgPath(pkg)] = true
+ 		}
+ 	}
+ 	return affected
+ }
+ 
++// basePkgPath returns the underlying import path for pkg, mapping synthetic
++// test packages produced by [packages.Config.Tests] back to the package being
++// tested.
++func basePkgPath(pkg *packages.Package) string {
++	if pkg.ID != pkg.PkgPath {
++		if _, after, ok := strings.Cut(pkg.ID, " ["); ok {
++			if base, ok := strings.CutSuffix(after, ".test]"); ok {
++				return base
++			}
++		}
++	}
++	return strings.TrimSuffix(pkg.PkgPath, ".test")
++}
++
+ func isThirdParty(pkg string) bool {
+ 	return strings.HasPrefix(pkg, "tailscale.com/tempfork/")
+ }
+ 
+-// hasBuildTag reports whether any source file in pkg mentions `tag`
+-// in a //go:build constraint.
++// hasBuildTag reports whether any source file in pkg mentions tag
++// in a //go:build constraint or filename suffix.
+ func hasBuildTag(pkg *packages.Package, tag string) bool {
+ 	all := slices.Concat(pkg.CompiledGoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
+-	suffix := "_" + tag + ".go"
+ 	for _, name := range all {
+-		if strings.HasSuffix(name, suffix) {
++		if fileHasBuildTag(name, tag) {
+ 			return true
+ 		}
+-		ok, err := fileMentionsTag(name, tag)
+-		if err != nil {
+-			log.Printf("reading %s: %v", name, err)
++	}
++	return false
++}
++
++// pkgMentionsTags reports whether pkg directl
 ```
 
-**File**: `cmd/k8s-operator/e2e/helpers_test.go` (modified, +152/-0)
+**File**: `tool/listpkgs/listpkgs_test.go` (added, +223/-0)
 ```diff
-@@ -9,6 +9,7 @@ import (
- 	"crypto/tls"
- 	"encoding/json"
- 	"fmt"
-+	"net"
+@@ -0,0 +1,223 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package main
++
++import (
++	"os"
++	"os/exec"
++	"path/filepath"
++	"runtime"
++	"slices"
++	"strings"
++	"testing"
++
++	"golang.org/x/tools/go/packages"
++)
++
++func TestBasePkgPath(t *testing.T) {
++	tests := []struct {
++		id      string
++		pkgPath string
++		want    string
++	}{
++		{
++			id:      "example.com/foo",
++			pkgPath: "example.com/foo",
++			want:    "example.com/foo",
++		},
++		{
++			id:      "example.com/foo [example.com/foo.test]",
++			pkgPath: "example.com/foo",
++			want:    "example.com/foo",
++		},
++		{
++			id:      "example.com/foo_test [example.com/foo.test]",
++			pkgPath: "example.com/foo_test",
++			want:    "example.com/foo",
++		},
++		{
++			id:      "example.com/foo.test",
++			pkgPath: "example.com/foo.test",
++			want:    "example.com/foo",
++		},
++		{
++			id:      "example.com/foo_test",
++			pkgPath: "example.com/foo_test",
++			want:    "example.com/foo_test",
++		},
++		{
++			id:      "example.com/foo_test_test [example.com/foo_test.test]",
++			pkgPath: "example.com/foo_test_test",
++			want:    "example.com/foo_test",
++		},
++		{
++			id:      "example.com/helper [example.com/foo.test]",
++			pkgPath: "example.com/helper",
++			want:    "example.com/foo",
++		},
++	}
++	for _, tc := range tests {
++		pkg := &packages.Package{ID: tc.id, PkgPath: tc.pkgPath}
++		if got := basePkgPath(pkg); got != tc.want {
++			t.Errorf("basePkgPath(ID=%q, PkgPath=%q) = %q, want %q", tc.id, tc.pkgPath, got, tc.want)
++		}
++	}
++}
++
++func TestAffectedByTag(t *testing.T) {
++	modDir := t.TempDir()
++	files := map[string]string{
++		"go.mod": "module example.com/mod\n\ngo 1.24\n",
++
++		// leaf is directly tagged with mytag.
++		"leaf/leaf_tagged.go":   "//go:build mytag\n\npackage leaf\n\nfunc Value() int { return 1 }\n",
++		"leaf/leaf_untagged.go": "//go:build !mytag\n\npackage leaf\n\nfunc Value() int { return 0 }\n",
++
++		// leaf2 is directly tagged with othertag for comma-separated tag tests.
++		"leaf2/leaf2_tagged.go":   "//go:build othertag\n\npackage leaf2\n\nfunc Value() int { return 2 }\n",
++		"leaf2/leaf2_untagged.go": "//go:build !othertag\n\npackage leaf2\n\nfunc Value() int { return 0 }\n",
++
++		// direct imports leaf from non-test code.
++		"direct/direct.go": "package direct\n\nimport \"example.com/mod/leaf\"\n\nfunc F() int { return leaf.Value() }\n",
++
++		// inttest imports leaf only from an internal test file.
++		"inttest/inttest.go":      "package inttest\n\nfunc F() int { return 1 }\n",
++		"inttest/inttest_test.go": "package inttest\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/leaf\"\n)\n\nfunc TestF(t *testing.T) { _ = leaf.Value() }\n",
++
++		// exttest imports leaf only from an external test package.
++		"exttest/exttest.go":      "package exttest\n\nfunc F() int { return 1 }\n",
++		"exttest/exttest_test.go": "package exttest_test\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/exttest\"\n\t\"example.com/mod/leaf\"\n)\n\nfunc TestF(t *testing.T) { _ = exttest.F() + leaf.Value() }\n",
++
++		// transext imports direct (a transitive dep on leaf) only from an external test package.
++		"transext/transext.go":      "package transext\n\nfunc F() int { return 1 }\n",
++		"transext/transext_test.go": "package transext_test\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/direct\"\n)\n\nfunc TestF(t *testing.T) { _ = direct.F() }\n",
++
++		// onlyext has only an external test file (no non-test Go files) importing leaf.
++		"onlyext/onlyext_test.go": "package onlyext_test\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/leaf\"\n)\n\nfunc TestF(t *testing.T) { _ = leaf.Value() }\n",
++
++		// cmdext is a main package whose package main_test imports leaf.
++		"cmdext/main.go":      "package main\n\nfunc main() {}\n",
++		"cmdext/main_test.go": "package main_test\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/leaf\"\n)\n\nfunc TestMain(t *testing.T) { _ = leaf.Value() }\n",
++
++		// taggedext has an external test file directly tagged with mytag and no other tests.
++		"taggedext/taggedext.go":      "package taggedext\n\nfunc F() int { return 1 }\n",
++		"taggedext/taggedext_test.go": "//go:build mytag\n\npackage taggedext_test\n\nimport \"testing\"\n\nfunc TestTagged(t *testing.T) {}\n",
++
++		// taggedextboth has a mytag-constrained external test alongside an untagged external test.
++		"taggedextboth/taggedextboth.go":        "package taggedextboth\n\nfunc F() int { return 1 }\n",
++		"taggedextboth/taggedextboth_test.go":   "package taggedextboth_test\n\nimport \"testing\"\n\nfunc TestUntagged(t *testing.T) {}\n",
++		"taggedextboth/taggedextboth_m_test.go": "//go:build mytag\n\npackage taggedextboth_test\n\nimport \"testing\"\n\nfunc TestTagged(t *testing.T) {}\n",
++
++		// taggedextneg has an external test file directly tagged with !mytag.
++		"taggedextneg/taggedextneg.go":      "package taggedextneg\n\nfunc F() int { return 1 }\n",
++		"taggedextneg/taggedextneg_test.go": "//go:build !mytag\n\npackage taggedextneg_test\n\nimport \"te
+```
+
+---
+
+### Incident Patch 3: `01ed241d` (2026-12-12)
+**Commit Message**: ipn/ipnlocal: expose tailscaled build version in user metrics
+
+Expose the short daemon version as a single tailscaled_build_info
+gauge so operators can track fleet upgrades and spot version drift
+using their existing Prometheus targets.
+
+RELNOTE: Client metrics now report the running tailscaled version.
+
+Fixes #23136
+
+Change-Id: I1b619db52bbe50163e44ea44b19e3274cd316f51
+Signed-off-by: eth2353 <[REDACTED_EMAIL]>
+
+**File**: `ipn/ipnlocal/local.go` (modified, +9/-0)
+```diff
+@@ -611,6 +611,15 @@ func NewLocalBackend(logf logger.Logf, logID logid.PublicID, sys *tsd.System, lo
+ 	ctx, cancel := context.WithCancelCause(context.Background())
+ 	clock := tstime.StdClock{}
+ 
++	type buildLabels struct{ Version string }
++	buildInfo := usermetric.NewMultiLabelMapWithRegistry[buildLabels](
++		sys.UserMetricsRegistry(),
++		"tailscaled_build_info",
++		"gauge",
++		"Build information about the running Tailscale daemon.",
++	)
++	buildInfo.Add(buildLabels{Version: version.Short()}, 1)
++
+ 	m := metrics{
+ 		advertisedRoutes: sys.UserMetricsRegistry().NewGauge(
+ 			"tailscaled_advertised_routes", "Number of advertised network routes (e.g. by a subnet router)"),
+```
+
+**File**: `ipn/ipnlocal/local_test.go` (modified, +20/-0)
+```diff
+@@ -14,6 +14,7 @@ import (
+ 	"math"
+ 	"net"
  	"net/http"
++	"net/http/httptest"
  	"net/netip"
- 	"slices"
-@@ -19,7 +20,9 @@ import (
- 
- 	appsv1 "k8s.io/api/apps/v1"
- 	corev1 "k8s.io/api/core/v1"
-+	"k8s.io/apimachinery/pkg/api/meta"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/client-go/rest"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- 	"tailscale.com/client/tailscale/v2"
- 	"tailscale.com/ipn/store/mem"
-@@ -31,6 +34,13 @@ import (
- 	"tailscale.com/types/logger"
- )
- 
-+const (
-+	tsNamespace          = "tailscale"
-+	LabelParentType      = "tailscale.com/parent-resource-type"
-+	LabelParentName      = "tailscale.com/parent-resource"
-+	LabelParentNamespace = "tailscale.com/parent-resource-ns"
-+)
-+
- func generateName(prefix string) string {
- 	return fmt.Sprintf("%s-%s", prefix, strings.ToLower(rand.Text()))
- }
-@@ -347,6 +357,148 @@ func waitForProxyClassReady(t *testing.T, name string) {
- 	}
+ 	"os"
+ 	"path/filepath"
+@@ -39,6 +40,7 @@ import (
+ 	"tailscale.com/drive/driveimpl"
+ 	"tailscale.com/envknob"
+ 	"tailscale.com/feature"
++	"tailscale.com/feature/buildfeatures"
+ 	_ "tailscale.com/feature/condregister/portmapper"
+ 	_ "tailscale.com/feature/guivisibility"
+ 	"tailscale.com/health"
+@@ -83,6 +85,7 @@ import (
+ 	"tailscale.com/util/syspolicy/rsop"
+ 	"tailscale.com/util/syspolicy/setting"
+ 	"tailscale.com/util/syspolicy/source"
++	"tailscale.com/version"
+ 	"tailscale.com/wgengine"
+ 	"tailscale.com/wgengine/filter"
+ 	"tailscale.com/wgengine/filter/filtertype"
+@@ -340,6 +343,23 @@ func (panicOnUseTransport) RoundTrip(*http.Request) (*http.Response, error) {
+ 	panic("unexpected HTTP request")
  }
  
-+// proxyGroupReady fetches the named ProxyGroup and returns it only if it reports
-+// Ready. It does not poll itself, so callers control timing.
-+func proxyGroupReady(ctx context.Context, name string) (*tsapi.ProxyGroup, error) {
-+	pg := &tsapi.ProxyGroup{ObjectMeta: metav1.ObjectMeta{Name: name}}
-+	if err := get(ctx, kubeClient, pg); err != nil {
-+		return nil, err
++func TestBuildInfoMetric(t *testing.T) {
++	if !buildfeatures.HasUserMetrics {
++		t.Skip("user metrics disabled")
 +	}
-+	if !tsoperator.ProxyGroupIsReady(pg) {
-+		if ready := meta.FindStatusCondition(pg.Status.Conditions, string(tsapi.ProxyGroupReady)); ready != nil {
-+			return nil, fmt.Errorf("ProxyGroup %s not ready: reason=%s message=%q", name, ready.Reason, ready.Message)
-+		}
-+		return nil, fmt.Errorf("ProxyGroup %s has no %s condition yet", name, tsapi.ProxyGroupReady)
-+	}
-+	return pg, nil
-+}
++	reg := newTestLocalBackend(t).UserMetricsRegistry()
++	w := httptest.NewRecorder()
++	reg.Handler(w, httptest.NewRequest("GET", "/metrics", nil))
 +
-+// waitForProxyGroupReady waits until the named ProxyGroup reports Ready.
-+func waitForProxyGroupReady(t *testing.T, name string) {
-+	t.Helper()
-+	trigger := triggerReconcile(t, client.ObjectKey{Name: name}, &tsapi.ProxyGroup{}, 30*time.Second)
-+	if err := tstest.WaitFor(5*time.Minute, func() error {
-+		trigger()
-+		_, err := proxyGroupReady(t.Context(), name)
-+		return err
-+	}); err != nil {
-+		t.Fatalf("waiting for ProxyGroup %s to become ready: %v", name, err)
++	want := fmt.Sprintf(`# TYPE tailscaled_build_info gauge
++# HELP tailscaled_build_info Build information about the running Tailscale daemon.
++tailscaled_build_info{version=%q} 1
++`, version.Short())
++	if got := w.Body.String(); !strings.Contains(got, want) {
++		t.Errorf("want build metric %q, got:\n%s", want, got)
 +	}
 +}
 +
-+func apiServerProxyClient(proxyURL string) (client.Client, error) {
-+	return client.New(&rest.Config{Host: proxyURL}, client.Options{
-+		HTTPClient: newHTTPClient(tnClient),
-+	})
-+}
-+
-+// proxyDeviceIPForService returns the proxy device IP matching the family of the
-+// named Service's primary ClusterIP, read from the proxy's state Secret.
-+func proxyDeviceIPForService(t *testing.T, svcName string) string {
-+	t.Helper()
-+	var proxyIP string
-+	if err := tstest.WaitFor(2*time.Minute, func() error {
-+		var secrets corev1.SecretList
-+		if err := kubeClient.List(t.Context(), &secrets,
-+			client.InNamespace(tsNamespace),
-+			client.MatchingLabels{LabelParentName: svcName, LabelParentNamespace: ns},
-+		); err != nil {
-+			return err
-+		}
-+		if len(secrets.Items) == 0 {
-+			return fmt.Errorf("no state Secret for Service %s yet", svcName)
-+		}
-+		var deviceIPs []string
-+		if err := json.Unmarshal(secrets.Items[0].Data[kubetypes.KeyDeviceIPs], &deviceIPs); err != nil {
-+			return fmt.Errorf("decoding device IPs: %w", err)
-+		}
-+		svc := &corev1.Service{ObjectMeta: objectMeta(ns, svcName)}
-+		if err := get(t.Context(), kubeClient, svc); err != nil {
-+			return err
-+		}
-+		proxyIP = ipMatchingFamily(deviceIPs, svc.Spec.ClusterIP)
-+		if proxyIP == "" {
-+			return fmt.Errorf("device has no IP matching Service %s ClusterIP family", svcName)
-+		}
-+		return nil
-+	}); err != nil {
-+		t.Fatalf("waiting for matching-family proxy IP for Service %s: %v", svcName, err)
-+	}
-+	return proxyIP
-+}
-+
-+// requireL3ProxyReachable curls the singleton L3 ingress proxy over the tailnet
-+// using the proxy device IP matching the Service's primary ClusterIP family.
-+func requireL3ProxyReachable(t *testing.T, svcName string) {
-+	t.Helper()
-+	proxyIP := proxyDeviceIPForService(t, svcName)
-+	if err := testIngressIsReachable(t, newHTTPClient(tnClient), "http://"+net.JoinHostPort(proxyIP, "80")); err != nil {
-+		t.Fatalf("L3 ingress %s not reachable: %v", svcName, err)
-+	}
-+}
-+
-+// waitForL3HAIngressReady waits until the L3 ingress Service is
-+// IngressSvcConfigured and has a LoadBalancer IP assigned.
-+func waitForL3HAIngressReady(t *testing.T, svcName string) {
-+	t.Helper()
-+	forceReconcile := triggerReconcile(t, client.ObjectKey{Namespace: ns, Name: svcName}, &corev1.Service{}, 30*time.Second)
-+	if err := tstest.WaitFor(5*time.Minute, func() error {
-+		forceReconcile()
-+		svc := &corev1.Service{ObjectMeta: objectMeta(ns, svcName)}
-+		if err := get(t.Context(), kubeClient, svc); err != nil {
-+			return err
-+		}
-+		c := meta.FindStatusCondition(svc.Status.Conditions, string(tsapi.IngressSvcConfigured))
-+		if c == nil || c.Status != metav1.ConditionTrue {
-+			return fmt.Errorf("Service %s not IngressSvcConfigured yet", svcName)
-+		}
-+		if len(svc.Status.LoadBalancer.Ingress) == 0 {
-+			return fmt.Errorf("Service %s has no L
-```
-
-**File**: `cmd/k8s-operator/e2e/ingress_test.go` (modified, +8/-49)
-```diff
-@@ -186,49 +186,8 @@ func TestL3HAIngress(t *testing.T) {
- 			}
- 			createAndCleanup(t, kubeClient, svc)
- 
--			var svcIPs []string
--			forceReconcile := triggerReconcile(t,
--				client.ObjectKey{Namespace: ns, Name: svc.Name},
--				&corev1.Service{}, 30*time.Second)
--
--			// Wait for Service to be ready
--			if err := tstest.WaitFor(5*time.Minute, func() error {
--				maybeReadySvc := &corev1.Service{ObjectMeta: objectMeta(ns, svc.Name)}
--				forceReconcile()
--				if err := get(t.Context(), kubeClient, maybeReadySvc); err != nil {
--					return err
--				}
--				for _, cond := range maybeReadySvc.Status.Conditions {
--					if cond.Type == string(tsapi.IngressSvcConfigured) && cond.Status == metav1.ConditionTrue {
--						if len(maybeReadySvc.Status.LoadBalancer.Ingress) == 0 {
--							return fmt.Errorf("Service does not have an IP assigned yet")
--						}
--						tsSvc, err := tsClient.VIPServices().Get(t.Context(), "svc:default-"+svc.Name)
--						if err != nil {
--							return fmt.Errorf("getting Tailscale Service: %w", err)
--						}
--						ips := make([]string, 0, len(maybeReadySvc.Spec.ClusterIPs))
--						for _, clusterIP := range maybeReadySvc.Spec.ClusterIPs {
--							ip := ipMatchingFamily(tsSvc.Addrs, clusterIP)
--							if ip == "" {
--								return fmt.Errorf("Tailscale Service has no IP matching Kubernetes ClusterIP %s family", clusterIP)
--							}
--							ips = append(ips, ip)
--						}
--						svcIPs = ips
--						return nil
--					}
--				}
--				return fmt.Errorf("Service is not ready yet")
--			}); err != nil {
--				t.Fatalf("error waiting for the Service to become ready: %v", err)
--			}
--
--			for _, svcIP := range svcIPs {
--				if err := testIngressIsReachable(t, newHTTPClient(tnClient), "http://"+net.JoinHostPort(svcIP, "80")); err != nil {
--					t.Fatal(err)
--				}
--			}
-+			waitForL3HAIngressReady(t, svc.Name)
-+			requireL3HAReachable(t, svc.Name)
- 		})
- 	}
- }
-@@ -279,10 +238,10 @@ func TestL7Ingress(t *testing.T) {
- 			createAndCleanup(t, kubeClient, ingress)
- 			hostname, err := waitForIngressHostname(t, ns, ingress.Name)
- 			if err != nil {
--				t.Fatalf("error waiting for Ingress hostname: %v", err)
-+				t.Fatalf("waiting for Ingress %s hostname: %v", ingress.Name, err)
- 			}
- 			if err := testIngressIsReachable(t, newHTTPClient(tnClient), fmt.Sprintf("https://%s:443", hostname)); err != nil {
--				t.Fatal(err)
-+				t.Fatalf("Ingress %s not reachable: %v", ingress.Name, err)
- 			}
- 		})
- 	}
-@@ -383,10 +342,10 @@ func TestL7HAIngress(t *testing.T) {
- 
- 			hostname, err := waitForIngressHostname(t, ns, ingress.Name)
- 			if err != nil {
--				t.Fatalf("error waiting for Ingress hostname: %v", err)
-+				t.Fatalf("waiting for Ingress %s hostname: %v", ingress.Name, err)
- 			}
- 			if err := testIngressIsReachable(t, newHTTPClient(tnClient), fmt.Sprintf("https://%s:443", hostname)); err != nil {
--				t.Fatal(err)
-+				t.Fatalf("Ingress %s not reachable: %v", ingress.Name, err)
- 			}
- 		})
- 	}
-@@ -466,10 +425,10 @@ func TestL7HAIngressMultiTailnet(t *testing.T) {
- 	}
- 	hostname, err := waitForIngressHostname(t, ns, ingress.Name)
- 	if err != nil {
--		t.Fatalf("error waiting for Ingress hostname: %v", err)
-+		t.Fatalf("waiting for Ingress %s hostname: %v", ingress.Name, err)
- 	}
- 	if err := testIngressIsReachable(t, newHTTPClient(secondTNClient), fmt.Sprintf("https://%s:443", hostname)); err != nil {
--		t.Fatal(err)
-+		t.Fatalf("Ingress %s not reachable: %v", ingress.Name, err)
- 	}
- }
- 
-```
-
-**File**: `cmd/k8s-operator/e2e/internal/build/build.go` (modified, +79/-0)
-```diff
-@@ -109,6 +109,85 @@ func Tag(dir string) (tag string, dirty bool, err error) {
- 	return tag, dirty, nil
- }
- 
-+// WorktreeForRef creates a detached git worktree of ref under a temp dir and
-+// returns its path plus a cleanup func. Point Opts.Dir at it to build that ref's
-+// images, chart, and CRDs; repoRoot may be any path inside the repository.
-+func WorktreeForRef(ctx context.Context, repoRoot, ref string) (dir string, cleanup func(), err error) {
-+	dir, err = os.MkdirTemp("", "ts-k8s-e2e-worktree-")
-+	if err != nil {
-+		return "", nil, fmt.Errorf("failed to create worktree temp dir: %w", err)
-+	}
-+	cmd := exec.CommandContext(ctx, "git", "worktree", "add", "--detach", dir, ref)
-+	cmd.Dir = repoRoot
-+	if out, err := cmd.CombinedOutput(); err != nil {
-+		os.RemoveAll(dir)
-+		return "", nil, fmt.Errorf("git worktree add %s at %q: %w: %s", ref, dir, err, out)
-+	}
-+	cleanup = func() {
-+		// --force because the e2e build writes into the worktree (generated
-+		// CRDs, chart artifacts), leaving it dirty.
-+		rm := exec.Command("git", "worktree", "remove", "--force", dir)
-+		rm.Dir = repoRoot
-+		if _, err := rm.CombinedOutput(); err != nil {
-+			// Best-effort: fall back to removing the dir and pruning the
-+			// stale worktree registration.
-+			os.RemoveAll(dir)
-+			prune := exec.Command("git", "worktree", "prune")
-+			prune.Dir = repoRoot
-+			prune.Run()
-+		}
-+	}
-+	return dir, cleanup, nil
-+}
-+
-+// RemoveLeakedWorktrees removes leftover ts-k8s-e2e-worktree-* worktrees from a prior
-+// interrupted run, which would otherwise accumulate. It force-removes any
-+// ts-k8s-e2e-worktree-* worktree that is not locked. It is best-effort:
-+// individual failures are ignored.
-+func RemoveLeakedWorktrees(ctx context.Context, repoRoot string) {
-+	for _, path := range leakedWorktrees(ctx, repoRoot) {
-+		rm := exec.CommandContext(ctx, "git", "worktree", "remove", "--force", path)
-+		rm.Dir = repoRoot
-+		if err := rm.Run(); err != nil {
-+			os.RemoveAll(path)
-+		}
-+	}
-+	// Drop any registrations left pointing at now-removed directories.
-+	prune := exec.CommandContext(ctx, "git", "worktree", "prune")
-+	prune.Dir = repoRoot
-+	prune.Run()
-+}
-+
-+// leakedWorktrees returns the paths of registered worktrees whose directory
-+// basename starts with the ts-k8s-e2e-worktree- prefix and that are not locked.
-+func leakedWorktrees(ctx context.Context, repoRoot string) []string {
-+	list := exec.CommandContext(ctx, "git", "worktree", "list", "--porcelain")
-+	list.Dir = repoRoot
-+	out, err := list.Output()
-+	if err != nil {
-+		return nil
-+	}
-+	var leaked []string
-+	// Porcelain output is one blank-line-separated stanza per worktree: a
-+	// "worktree <path>" line followed by attribute lines (e.g. "locked").
-+	for _, stanza := range strings.Split(strings.TrimSpace(string(out)), "\n\n") {
-+		var path string
-+		var locked bool
-+		for _, line := range strings.Split(stanza, "\n") {
-+			switch {
-+			case strings.HasPrefix(line, "worktree "):
-+				path = strings.TrimPrefix(line, "worktree ")
-+			case line == "locked" || strings.HasPrefix(line, "locked "):
-+				locked = true
-+			}
-+		}
-+		if path != "" && !locked && strings.HasPrefix(filepath.Base(path), "ts-k8s-e2e-worktree-") {
-+			leaked = append(leaked, path)
-+		}
-+	}
-+	return leaked
-+}
-+
- // ImageRepo returns the image repository for name: <registry>/<name>, or
- // local/<name> when no registry is configured.
- func ImageRepo(registry, name string) string {
-```
-
-**File**: `cmd/k8s-operator/e2e/peerrelay_test.go` (modified, +17/-8)
-```diff
-@@ -152,10 +152,13 @@ func verifyPeerRelayConfigSecret(t *testing.T, prName string, replica int32, wan
- 	if *conf.RelayServerPort != wantPort {
- 		t.Fatalf("config Secret %s: RelayServerPort = %d, want %d", s.Name, *conf.RelayServerPort, wantPort)
- 	}
--	// The kind cluster's LoadBalancer Services never get an address, so the config's advertised endpoints must be
--	// exactly the spec's static endpoints.
--	if !slices.Equal(conf.RelayServerStaticEndpoints, wantStaticEndpoints) {
--		t.Fatalf("config Secret %s: RelayServerStaticEndpoints = %v, want %v", s.Name, conf.RelayServerStaticEndpoints, wantStaticEndpoints)
-+	// On a real cloud cluster the replica's LoadBalancer Service is assigned public addresses that the reconciler
-+	// advertises alongside the static endpoints, so the config must contain the static endpoints rather than list
-+	// them exclusively.
-+	for _, w := range wantStaticEndpoints {
-+		if !slices.Contains(conf.RelayServerStaticEndpoints, w) {
-+			t.Fatalf("config Secret %s: RelayServerStaticEndpoints = %v, missing static endpoint %v", s.Name, conf.RelayServerStaticEndpoints, w)
-+		}
- 	}
- }
- 
-@@ -188,8 +191,10 @@ func waitForPeerRelayReady(t *testing.T, prName string) {
- 	}
- }
- 
--// verifyPeerRelayStatusEndpoints asserts that every replica's status.endpoints entries are exactly the spec's
--// static endpoints. The kind cluster's LoadBalancer Services never get an address, so nothing else may appear.
-+// verifyPeerRelayStatusEndpoints asserts that every replica's status.endpoints contains the spec's static
-+// endpoints. On a real cloud cluster each replica's LoadBalancer Service is also assigned one or more public
-+// addresses, which the reconciler advertises alongside the static endpoints, so we
-+// require the static endpoints to be present rather than to be the only entries.
- func verifyPeerRelayStatusEndpoints(t *testing.T, prName string, replicas int32, want []netip.AddrPort) {
- 	t.Helper()
- 
-@@ -213,9 +218,13 @@ func verifyPeerRelayStatusEndpoints(t *testing.T, prName string, replicas int32,
- 			got = append(got, netip.AddrPortFrom(addr, uint16(ep.Port)))
- 		}
- 
--		if !slices.Equal(got, want) {
--			t.Errorf("PeerRelay %s replica %d: status.endpoints = %v, want %v", prName, i, got, want)
-+		for _, w := range want {
-+			if !slices.Contains(got, w) {
-+				t.Errorf("PeerRelay %s replica %d: status.endpoints = %v, missing static endpoint %v", prName, i, got, w)
-+			}
- 		}
-+
-+		t.Logf("PeerRelay %s replica %d: status.endpoints = %v (static %v)", prName, i, got, want)
- 	}
- }
- 
-```
-
-**File**: `cmd/k8s-operator/e2e/proxygroup_test.go` (modified, +2/-6)
-```diff
-@@ -14,7 +14,6 @@ import (
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- 
- 	"tailscale.com/client/tailscale/v2"
--	tsoperator "tailscale.com/k8s-operator"
- 	tsapi "tailscale.com/k8s-operator/apis/v1alpha1"
- 	"tailscale.com/tstest"
- )
-@@ -192,13 +191,10 @@ func waitForProxyGroupDevices(t *testing.T, name string, replicas int, wantStati
- 	var devices []staticEndpointsDevice
- 	if err := tstest.WaitFor(5*time.Minute, func() error {
- 		trigger()
--		pg := &tsapi.ProxyGroup{ObjectMeta: metav1.ObjectMeta{Name: name}}
--		if err := get(t.Context(), kubeClient, pg); err != nil {
-+		pg, err := proxyGroupReady(t.Context(), name)
-+		if err != nil {
- 			return err
- 		}
--		if !tsoperator.ProxyGroupIsReady(pg) {
--			return fmt.Errorf("ProxyGroup %s not ready: %v", name, pg.Status.Conditions)
--		}
- 		devices = devices[:0]
- 		for _, d := range pg.Status.Devices {
- 			devices = append(devices, staticEndpointsDevice{tailnetIPs: d.TailnetIPs, staticEndpoints: d.StaticEndpoints})
-```
-
-**File**: `cmd/k8s-operator/e2e/setup.go` (modified, +277/-144)
-```diff
-@@ -53,6 +53,7 @@ import (
- 	kzap "sigs.k8s.io/controller-runtime/pkg/log/zap"
- 	"sigs.k8s.io/kind/pkg/apis/config/v1alpha4"
- 	"sigs.k8s.io/kind/pkg/cluster"
-+	"sigs.k8s.io/kind/pkg/cluster/nodes"
- 	"sigs.k8s.io/kind/pkg/cluster/nodeutils"
- 	"sigs.k8s.io/kind/pkg/cmd"
- 
-@@ -77,15 +78,16 @@ const (
- )
- 
- var (
--	tsClient           *tailscale.Client // For API calls to control.
--	tnClient           *tsnet.Server     // For testing real tailnet traffic on first tailnet.
--	secondTSClient     *tailscale.Client // For API calls to the secondary tailnet (_second_tailnet).
--	secondTNClient     *tsnet.Server     // For testing real tailnet traffic on second tailnet.
--	restCfg            *rest.Config      // For constructing a client-go client if necessary.
--	kubeClient         client.WithWatch  // For k8s API calls.
--	clusterLoginServer string
--	clusterIPv4Support bool // whether the test cluster supports IPv4.
--	clusterIPv6Support bool // whether the test cluster supports IPv6.
-+	tsClient             *tailscale.Client // For API calls to control.
-+	tnClient             *tsnet.Server     // For testing real tailnet traffic on first tailnet.
-+	secondTSClient       *tailscale.Client // For API calls to the secondary tailnet (_second_tailnet).
-+	secondTNClient       *tsnet.Server     // For testing real tailnet traffic on second tailnet.
-+	restCfg              *rest.Config      // For constructing a client-go client if necessary.
-+	kubeClient           client.WithWatch  // For k8s API calls.
-+	clusterLoginServer   string
-+	clusterIPv4Support   bool            // whether the test cluster supports IPv4.
-+	clusterIPv6Support   bool            // whether the test cluster supports IPv6.
-+	clusterPrimaryFamily corev1.IPFamily // the cluster's primary IP family (Service.spec.ipFamilies[0]).
- 
- 	//go:embed certs/pebble.minica.crt
- 	pebbleMiniCACert []byte
-@@ -116,6 +118,27 @@ var (
- 	fBuild       = flag.Bool("build", false, "if true, build and deploy the operator and container images from the current checkout; otherwise assume the operator is already running and the required images are available in the registry")
- 	fBaseImage   = flag.String("base-image", "", "if set, use this image as the base for all images built by --build, instead of the default base image in build_docker.sh")
- 	fRegistry    = flag.String("registry", "", `if set, use images from this registry instead of loading them into a kind node. Required with --build when testing against a remote cluster.`)
-+	fFromVersion = flag.String("from-version", "", "git ref to install first; its presence enables the operator version-change test.")
-+	fToVersion   = flag.String("to-version", "", "git ref to change the operator to.")
-+	fRoundTrip   = flag.Bool("round-trip", false, "after changing from --from-version to --to-version, change back to --from-version on the same resources")
-+)
-+
-+func upgradeMode() bool { return *fFromVersion != "" }
-+
-+// Install plumbing shared between runTests (normal mode) and
-+// TestOperatorVersionChange. These are populated by runTests once the
-+// cluster and tailnet credentials are ready, so the test can install the operator
-+// stack from an arbitrary git ref.
-+var (
-+	repoRoot            string // top-level dir of the current checkout.
-+	e2eLogger           *zap.SugaredLogger
-+	helmCfg             *action.Configuration
-+	kindProvider        *cluster.Provider // non-nil when --cluster side-loads images.
-+	kubeconfig          string
-+	operatorCreds       oauthCreds             // operator OAuth client for the first tailnet.
-+	secondOperatorCreds oauthCreds             // operator OAuth client for the second tailnet (empty unless the second tailnet was set up).
-+	imageCAPaths        []string               // extra CA cert paths baked into built images.
-+	relName             = "tailscale-operator" // helm release name.
- )
- 
- func runTests(m *testing.M) (int, error) {
-@@ -124,29 +147,52 @@ func runTests(m *testing.M) (int, error) {
- 	ctx, cancel := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
- 	defer cancel()
- 
-+	// Reject incompatible flag combinations before any setup runs.
-+	run := flag.Lookup("test.run").Value.String()
- 	switch {
-+	// Image delivery: --cluster side-loads into the kind node, --registry pushes.
-+	// --build needs exactly one path to get images onto the cluster.
- 	case *fCluster && *fRegistry != "":
- 		return 0, fmt.Errorf("--cluster side-loads images into the kind node and doesn't take --registry")
- 	case *fBuild && !*fCluster && *fRegistry == "":
- 		return 0, fmt.Errorf("--build without --cluster needs --registry to push images to; there is no kind node to side-load into")
-+
-+	// Upgrade/downgrade mode: runs when using --from-version.
-+	case *fRoundTrip && !upgradeMode():
-+		return 0, fmt.Errorf("--round-trip requires --from-version (it is only meaningful for the version-change test)")
-+	case upgradeMode() && *fToVersion == "":
-+		return 0, fmt.Errorf("--from-version requires --to-version")
-+	cas
+ func newTestLocalBackend(t testing.TB) *LocalBackend {
+ 	bus := eventbustest.NewBus(t)
+ 	return newTestLocalBackendWithSys(t, tsd.NewSystemWithBus(bus))
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #22838** (closed): cmd/tailscaled: don't start logtail for --cleanup (@bradfitz)
-- **PR #22837** (2026-12-03): cmd/tailscaled: skip logtail initialization on --cleanup (@Jimmyman1465)
-- **PR #22834** (2026-12-03): wgengine, wgengine/magicsock, derp/derphttp: add memnet test hooks (@bradfitz)
-- **PR #22833** (2026-12-03): net/memnet: add UDP support (@bradfitz)
-- **PR #22832** (2026-12-03): net/memnet: accept tcp4 and tcp6 in Listener.Dial (@bradfitz)
-- **PR #22816** (2026-12-02): cmd/k8s-operator,k8s-operator: give ProxyGroups the chart imagePullSecrets (cherry-pick #22785) (@BeckyPauley)
+- **PR #23155** (2026-12-12): tool/listpkgs: fix --affected-by-tag for external test packages (@bradfitz)
+- **PR #23149** (2026-12-12): ipn/ipnlocal: expose tailscaled build version in user metrics (@eth2353)
+- **PR #23146** (2026-12-12): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
+- **PR #23138** (2026-12-12): control/controlhttp: wait for synctest bubble goroutines before test completion (@raggi)
+- **PR #23134** (2026-12-11): go.mod: bump golang.org/x/net (@tailscale-code-updater[bot])
+- **PR #23133** (closed): flake.nix,tool: refresh vendor hash after import changes (@mikeodr)
 
 ---
 
@@ -1503,52 +1268,31 @@ Also skip rebuilding and side-loading a kind image
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add e2e test for upgrading k8s operator
+## X. logtail: don't panic on Write of only a verbosity prefix
 
 **RULE**:
-When implementing operations in `cmd/k8s-operator/e2e/apiserverproxy_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `logtail/logtail.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `08caf267`: Add e2e test for upgrading k8s operator. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5550ecc3`: logtail: don't panic on Write of only a verbosity prefix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/k8s-operator/e2e/apiserverproxy_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `logtail/logtail.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	proxyCl, err := apiServerProxyClient(proxyURL)
-	var pg *tsapi.ProxyGroup
-		var err error
-		pg, err = proxyGroupReady(t.Context(), pgName)
-		if err != nil {
+	if len(buf) > 0 && lg.stderr != nil && lg.stderr != io.Discard && int64(level) <= atomic.LoadInt64(&lg.stderrLevel) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	"k8s.io/apimachinery/pkg/api/meta"
-	proxyCl, err := client.New(&rest.Config{Host: proxyURL}, client.Options{
-		HTTPClient: newHTTPClient(tnClient),
-	})
-
-	pg := &tsapi.ProxyGroup{ObjectMeta: metav1.ObjectMeta{Name: pgName}}
-		if err := get(t.Context(), kubeClient, pg); err != nil {
-
-		if !tsoperator.ProxyGroupIsReady(pg) {
-			ready := meta.FindStatusCondition(pg.Status.Conditions, string(tsapi.ProxyGroupReady))
-			if ready == nil {
-				return fmt.Errorf("ProxyGroup %s has no %s condition yet", pgName, tsapi.ProxyGroupReady)
-			}
-
-			return fmt.Errorf("ProxyGroup %s not ready: reason=%s message=%q", pgName, ready.Reason, ready.Message)
-		}
-
-
+	if lg.stderr != nil && lg.stderr != io.Discard && int64(level) <= atomic.LoadInt64(&lg.stderrLevel) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `08caf267` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5550ecc3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

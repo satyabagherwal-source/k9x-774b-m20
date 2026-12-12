@@ -4,22 +4,22 @@
 {
   "source_repository": "langchain4j/langchain4j",
   "source_url": "https://github.com/langchain4j/langchain4j",
-  "source_version": "7a03dde6",
+  "source_version": "779187cb",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T16:48:39.217Z",
+  "timestamp": "2026-12-12T17:47:54.670Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-langchain4j-langchain4j",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `7a03dde6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T16:48:39.217Z`  
+> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `779187cb`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T17:47:54.670Z`  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `langchain4j/langchain4j` (Commit: `7a03dde6`)
+- **Target Repository**: `langchain4j/langchain4j` (Commit: `779187cb`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T16:48:37.271Z  
+> **Harvest Timestamp**: 2026-12-12T17:47:52.703Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13502 stars
+- **Stars / Engagement**: 13505 stars
 
 ---
 
@@ -680,9 +680,12 @@ public open class ChatRequestBuilder(
 ```
 package dev.langchain4j.kotlin.service
 
+import dev.langchain4j.exception.UnsupportedFeatureException
 import dev.langchain4j.kotlin.model.chat.StreamingChatModelReply
 import dev.langchain4j.service.TokenStream
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.channels.ProducerScope
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.buffer
@@ -701,6 +704,8 @@ public const val DEFAULT_BUFFER_CAPACITY: Int = 32768
  *
  * Converts a [TokenStream] into a [Flow] of strings which emits partial responses
  * as they are streamed, and closes when the stream is complete or encounters an error.
+ * Cancelling the collector of the flow cancels the [TokenStream] (see [TokenStream.cancel]), and a [TokenStream]
+ * that is cancelled elsewhere ends the flow with a [CancellationException].
  *
  * @param bufferCapacity The capacity of the buffer used in the flow to control backpressure.
  *    Defaults to [DEFAULT_BUFFER_CAPACITY] if not specified.
@@ -726,8 +731,9 @@ public fun TokenStream.asFlow(
             close()
         }
         onError { close(it) }
+        endWhenCancelled(this@asFlow)
         start()
-        awaitClose()
+        awaitClose { cancelIfSupported(this@asFlow) }
     }.buffer(
         capacity = bufferCapacity, onBufferOverflow = onBufferOverflow
     )
@@ -739,7 +745,8 @@ public fun TokenStream.asFlow(
  * This function utilizes a coroutine-based flow to provide real-time updates of the
  * streaming response. The flow handles partial responses, the final complete response, and
  * errors that may occur during the streaming process. Responses are buffered with the specified
- * capacity.
+ * capacity. Cancelling the collector of the flow cancels the `TokenStream` (see [TokenStream.cancel]), and a
+ * `TokenStream` that is cancelled elsewhere ends the flow with a [CancellationException].
  *
  * @param bufferCapacity The capacity of the flow buffer, which determines how many items can
  *                       be collected before backpressure occurs. Defaults to [DEFAULT_BUFFER_CAPACITY].
@@ -762,9 +769,26 @@ public fun TokenStream.asReplyFlow(
             close()
         }
         onError { throwable -> close(throwable) }
+        endWhenCancelled(this@asReplyFlow)
         start()
-        awaitClose()
+        awaitClose { cancelIfSupported(this@asReplyFlow) }
     }.buffer(capacity = bufferCapacity, onBufferOverflow = onBufferOverflow)
+
+private fun ProducerScope<*>.endWhenCancelled(tokenStream: TokenStream) {
+    try {
+        tokenStream.onCancelled { close(CancellationException("The TokenStream was cancelled")) }
+    } catch (ignored: UnsupportedFeatureException) {
+        // a TokenStream that does not support cancellation is not cancelled elsewhere either
+    }
+}
+
+private fun cancelIfSupported(tokenStream: TokenStream) {
+    try {
+        tokenStream.cancel() // does nothing when the stream has ended
+    } catch (ignored: UnsupportedFeatureException) {
+        // a TokenStream that does not support cancellation runs to its end
+    }
+}
 
 ```
 
@@ -849,60 +873,369 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5ed36ae2` (2026-12-11)
-**Commit Message**: Update dependency io.github.gitflow-incremental-builder:gitflow-incremental-builder to v5 (#7528)
+### Incident Patch 1: `3c96e337` (2026-12-11)
+**Commit Message**: Add TokenStream.cancel() and fix tool loop bugs found by the Quarkus extension (#7526)
 
-This PR contains the following updates:
+<!--
+Thank you so much for your contribution!
 
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-|
-[io.github.gitflow-incremental-builder:gitflow-incremental-builder](https://redirect.github.com/gitflow-incremental-builder/gitflow-incremental-builder)
-| `4.8.1` → `5.0.0` |
-![age](https://developer.mend.io/api/mc/badges/age/maven/io.github.gitflow-incremental-builder:gitflow-incremental-builder/5.0.0?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/io.github.gitflow-incremental-builder:gitflow-incremental-builder/4.8.1/5.0.0?slim=true)
-|
+Please fill in all the sections below.
+Please open the PR as ready for review (not as a draft), with tests and
+documentation already included.
+Please note that PRs with breaking changes, or without tests and
+documentation, will be rejected.
 
----
+Please note that PRs will be reviewed based on the priority of the
+issues they address.
+We ask for your patience. We are doing our best to review your PR as
+quickly as possible.
+Please refrain from pinging and asking when it will be reviewed. Thank
+you for understanding!
+-->
 
-> [!WARNING]
-> Some dependencies could not be looked up. Check the [Dependency
-Dashboard](../issues/2069) for more information.
+## Issue
 
----
+No issue. Follow-up of #7490: with it, quarkus-langchain4j runs the AI
+Service tool loop instead of its own for blocking, `TokenStream` and
+`Multi` methods. That work found four bugs that affect every user, and a
+few gaps the extension has to work around.
 
-### Release Notes
+Closes #
 
-<details>
-<summary>gitflow-incremental-builder/gitflow-incremental-builder
-(io.github.gitflow-incremental-builder:gitflow-incremental-builder)</summary>
+## Change
 
-###
-[`v5.0.0`](https://redirect.github.com/gitflow-incremental-builder/gitflow-incremental-builder/releases/
+### Bugs fixed
 
-**File**: `pom.xml` (modified, +1/-1)
+- **A method with a direct return type returned `null` after an
+immediate tool.** When the LLM first called an ordinary tool and then,
+in a later response, a tool with `ReturnBehavior.IMMEDIATE`, `String
+chat(...)` returned `null` (`Result<St
+
+**File**: `docs/docs/tutorials/ai-services.md` (modified, +53/-19)
 ```diff
-@@ -244,7 +244,7 @@
-             <extension>
-                 <groupId>io.github.gitflow-incremental-builder</groupId>
-                 <artifactId>gitflow-incremental-builder</artifactId>
--                <version>4.8.1</version>
-+                <version>5.0.0</version>
-             </extension>
-         </extensions>
-     </build>
+@@ -725,7 +725,21 @@ it is called instead of `onCompleteResponse(...)` when the invocation suspends.
+ 
+ ### Streaming Cancellation
+ 
+-If you wish to cancel the streaming, you can do so from one of the following callbacks:
++If you wish to cancel the streaming, call `cancel()` on the `TokenStream`, from any thread:
++```java
++TokenStream tokenStream = assistant.chat("Tell me a joke");
++tokenStream
++    .onPartialResponse((String partialResponse) -> process(partialResponse))
++    .onCompleteResponse((ChatResponse response) -> futureResponse.complete(response))
++    .onCancelled(() -> futureResponse.cancel(false))
++    .onError((Throwable error) -> futureResponse.completeExceptionally(error))
++    .start();
++
++// later, for example when the user presses "Stop":
++tokenStream.cancel();
++```
++
++You can also cancel from one of the following callbacks, with the `StreamingHandle` of their context:
+ - `onPartialResponseWithContext(BiConsumer<PartialResponse, PartialResponseContext>)`
+ - `onPartialThinkingWithContext(BiConsumer<PartialThinking, PartialThinkingContext>)`
+ 
+@@ -739,29 +753,49 @@ tokenStream
+         }
+     })
+     .onCompleteResponse((ChatResponse response) -> futureResponse.complete(response))
++    .onCancelled(() -> futureResponse.cancel(false))
+     .onError((Throwable error) -> futureResponse.completeExceptionally(error))
+     .start();
+ ```
+ 
+-When `StreamingHandle.cancel()` is called, LangChain4j will close the connection and stop the streaming,
+-so the response that is being streamed delivers no further partial responses.
+-Work that is already under way still reports through its callbacks:
++The `TokenStream` of an AI Service always supports cancellation. A `TokenStream` that you implement yourself does not
++support it unless it overrides `cancel()` and `onCancelled(...)`: by default, both throw an
++`UnsupportedFeatureException`.
++
++Both cancel the whole call of the AI Service, not only the response that is being streamed: a `StreamingHandle`
++that you kept from an earlier response of the LLM still cancels the call when the LLM is streaming its next
++response, after the tools ran. `TokenStream.cancel()` needs no callback, so it also works before the first partial
++response, between two requests to the LLM, and with a model that gives no `StreamingHandle`. Such a model cannot be
++stopped: it generates its response to the end, and what it streams is dropped.
++
++When the call is cancelled, LangChain4j will close the connection and stop the streaming, call `onCancelled`, and
++invoke no callback any more: no further partial responses, no `onCompleteResponse`, and no `onError` either, also
++when something fails after the cancellation. So register `onCancelled` to end what waits for `onCompleteResponse` or
++`onError` (like the `futureResponse.join()` above).
++Only work that is already under way still reports through its callbacks:
+ - a tool call that is already running calls `onToolExecuted` when it finishes;
+-- a response that had fully arrived and is being processed when you cancel is processed to the end:
+-  `onIntermediateResponse`, `beforeToolExecution` and `onToolExecuted` for the tool calls that started,
+-  `onCompleteResponse` when it is the final answer,
+-  and `onError` when one of its tool calls fails with an error that ends the call.
+-
+-A tool call that has not started when you cancel does not start, for example one that is still waiting for a
+-thread of the tool executor of `executeToolsConcurrently(..)`: its tool does not run, and it calls neither
+-`beforeToolExecution` nor `onToolExecuted`.
+-Tool calls that are executed one after the other (the default, without `executeToolsConcurrently(..)`) never wait
+-for a thread of an executor, so the remaining tool calls of a response that is being processed when you cancel
+-still run.
+-
+-A response that arrives after the cancellation is not processed: no further request is sent to the LLM, and
+-nothing more is delivered. If the AI Service is built with `.compensateOnToolErrors(true)`, cancelling also
+-rolls back the tool calls that already succeeded
++- a response with tool calls that had fully arrived and is being processed when you cancel can still call
++  `onIntermediateResponse`.
++
++A call ends once, either as completed or as cancelled. If you cancel while the final answer is being processed,
++for example while its output guardrails run, it is not delivered: `onCompleteResponse` is not called, `onCancelled`
++is, and listeners get an `AiServiceCancelledEvent`. Once `onCompleteResponse` is called, the call has completed, and
++cancelling does nothing: `onCancelled` is not called. The same holds for `onToolApprovalRequested`.
++The code that calls `cancel()` cannot tell which of the two happened, because the response can complete on another
++thread at the same moment. That is why it should not end what waits for the response itself, and leave that to
++`onCancelled`.
++
++`onCancelled` is called on the thread that cancels, before `cancel()` returns, when t
+```
+
+**File**: `docs/docs/tutorials/observability.md` (modified, +1/-1)
+```diff
+@@ -34,7 +34,7 @@ The following types of events are currently available:
+ | [`AiServiceResponseReceivedEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceResponseReceivedEvent.java) | Invoked when a response from an LLM is received. Contains the LLM response along with the corresponding request. It is important to note that this can be invoked multiple times during a single AiService invocation when tools exist or an output guardrail reprompts the LLM.<br/><br/> Contains information such as the system message and the user message.<br/><br/>Not every invocation will receive this event. If an invocation fails it will receive an [`AiServiceErrorEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceErrorEvent.java) instead, and if it is cancelled, an [`AiServiceCancelledEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceCancelledEvent.java). |
+ | [`AiServiceErrorEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceErrorEvent.java)                       | Fired when an invocation with an LLM fails. The failure could be because of network failure, AiService unavailable, input/output guardrails blocking the request, or many other reasons.<br/><br/>Contains information about the failure that occurred.                                                                                                                                                                                                                                                                                                                                                                       |
+ | [`AiServiceCompletedEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceCompletedEvent.java)               | Invoked when an LLM invocation has completed successfully.<br/><br/>Not every invocation will receive this event. If an invocation fails it will receive an [`AiServiceErrorEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceErrorEvent.java) instead, and if it is cancelled, an [`AiServiceCancelledEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceCancelledEvent.java).<br/><br/>Contains information about the result of the invocation.                                                                                                                                                                                                          |
+-| [`AiServiceCancelledEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceCancelledEvent.java) | Invoked when an invocation is cancelled before it completes: the returned `CompletableFuture` or `Flow.Publisher` subscription is cancelled, or `StreamingHandle.cancel()` is called from a `TokenStream` callback that receives a context, such as `onPartialResponseWithContext` (see [Streaming Cancellation](/tutorials/ai-services#streaming-cancellation)). It means that cancellation was requested: the model provider or a tool may still finish work that was already running. A cancelled invocation receives neither an `AiServiceCompletedEvent` nor an `AiServiceErrorEvent`. No token usage is reported for a request that was cancelled, although the provider may still bill for it. Experimental. |
++| [`AiServiceCancelledEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceCancelledEvent.java) | Invoked when an invocation is cancelled before it completes: the returned `CompletableFuture` or `Flow.Publisher` subscription is cancelled, `TokenStream.cancel()` is called, or `StreamingHandle.cancel()` is called from a `TokenStream` callback that receives a context, such as `onPartialResponseWithContext` (see [Streaming Cancellation](/tutorials/ai-services#streaming-cancellation)). It means that cancellation was requested: the model provider or a tool may still finish work that was already running. A cancelled invocation receives neither an `AiServiceCompletedEvent` nor an `AiServiceErrorEvent`. No token usage is reported for a request that was cancelled, although the provider may still bill for it. Experimental. |
+ | [`AiServiceInvocationSummaryEvent`](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/AiServiceInvocationSummaryEvent.java) | Invoked once per AiService invocation, after its [`AiS
+```
+
+**File**: `docs/docs/tutorials/response-streaming.md` (modified, +3/-0)
+```diff
+@@ -304,3 +304,6 @@ model.chat(userMessage, new StreamingChatResponseHandler() {
+ 
+ When `StreamingHandle.cancel()` is called, LangChain4j will close the connection and stop the streaming.
+ Once `StreamingHandle.cancel()` has been called, `StreamingChatResponseHandler` will not receive any further callbacks.
++
++To cancel a streaming [AI Service](/tutorials/ai-services), call `cancel()` on its `TokenStream`
++(see [Streaming Cancellation](/tutorials/ai-services#streaming-cancellation)).
+```
+
+**File**: `docs/docs/tutorials/tools.md` (modified, +33/-8)
+```diff
+@@ -1616,18 +1616,40 @@ of those calls, and an immediate return does not keep sensitive data away from t
+ 
+ Output guardrails (`@OutputGuardrails`) do not run on an immediate return, because the LLM has not produced a final answer to check. [Tool guardrails](/tutorials/tool-guardrails) do run: the guarded result is what the `Result` holds, and a call that a tool input or output guardrail rejects does not return immediately (the LLM gets the failure message instead).
+ 
++:::note
++A tool choice of `ToolChoice.REQUIRED`, set in the default request parameters of the model or in the
++`ChatRequestParameters` of the AI Service method, applies to every request of an AI Service invocation, also to the
++requests that follow the tool calls. The LLM is then forced to call a tool again after each tool call, until the
++invocation fails because `maxToolCallingRoundTrips` is exceeded. Such an AI Service needs a tool that returns
++immediately, which ends the invocation without another request, or a
++[`chatRequestTransformer`](/tutorials/ai-services#programmatic-chatrequest-rewriting) that sets the tool choice to
++`AUTO` once the request has tool results.
++:::
++
+ #### Non-`Result` AI Service method Return Types
+ 
+ If your AI Service method signatures do not return a `Result` type, then your
+ chat method calls may or may not succeed when there are immediate tool calls based on the following rules:
+ 
+ * If an AI Service method return type is void, the request will succeed.
+-* If there are any non-immediate tool calls, the request will fail with a `IllegalConfigurationException` exception.
++* If there are any non-immediate tool calls (a `TO_LLM` tool before a last `IMMEDIATE_IF_LAST` tool), the request will fail with a `IllegalConfigurationException` exception.
+ * If all tool executions have a null (or void) result and the return type is not a primitive, the request will succeed and the return value will be `null`.
+ * If there is one and only one non-null tool execution result, and the result can be resolved to the return type, then the request will succeed and return that tool result.
+ * If there are multiple non-null tool execution results, the request will fail with a `IllegalConfigurationException` exception.
+ * If there is one tool execution result and it cannot be resolved to the return type, the request will fail with a `IllegalConfigurationException` exception.
+ 
++These rules are about the tool calls of the LLM response that ended the loop, which is the response the
++[immediate-return rule](#immediate-return-rule-with-multiple-tool-calls-in-a-single-response) was applied to. The tool
++calls of the earlier LLM responses, whose results were sent to the LLM, do not count: the LLM can look something up
++with an ordinary tool, then call an immediate tool whose value the method returns. A `Result` lists the tool
++executions of every LLM response.
++
++Whether a request fails under these rules depends on the tools the LLM chose to call in that response, and it is
++only known once they ran: a tool that fails makes the LLM process the results instead of returning immediately. The
++tools have run by then, and their results are in the `ChatMemory`, so the conversation can go on. If the LLM can call
++a tool with `IMMEDIATE_IF_LAST` together with ordinary tools, or several immediate tools that return a value, use
++`Result` as the return type, which has no such limits.
++
+ The tool execution result in these rules is the Java object that a `@Tool` method returned
+ (`ToolExecution.resultObject()`), not the text the LLM would see. A programmatic `ToolExecutor` or an MCP tool usually
+ has no such object, so its result counts as `null`. A
+@@ -2357,8 +2379,9 @@ To let the LLM correct wrong tool arguments instead of ending the call, configur
+ :::
+ 
+ The rollback also happens when you cancel the call: when you cancel the returned `CompletableFuture`,
+-cancel the subscription to the `Flow.Publisher`, or call `cancel()` on the `StreamingHandle` that a
+-`TokenStream` callback receives in its context, for example in `onPartialResponseWithContext`
++cancel the subscription to the `Flow.Publisher`, or call `cancel()` on the `TokenStream` or on the
++`StreamingHandle` that a `TokenStream` callback receives in its context, for example in
++`onPartialResponseWithContext`
+ (see [Streaming Cancellation](/tutorials/ai-services#streaming-cancellation)).
+ This also applies to a "stop" button that cancels the call while the final answer is streaming:
+ the tool calls that already ran are undone, even though only the answer was stopped.
+@@ -2367,16 +2390,18 @@ compensating action is undone. So the rollback can still be running after the ca
+ A tool call that has not started yet when you cancel (for example, one that is still waiting for a thread of the
+ tool executor) does not start at all: its tool does not run, `beforeToolExecution` and `afterToolExecution` are
+ not called, and it fires no `ToolExecutedEvent` or `ToolCompensatedEvent`, since there is nothing to un
+```
+
+**File**: `langchain4j-core/src/main/java/dev/langchain4j/agent/tool/ReturnBehavior.java` (modified, +12/-6)
+```diff
+@@ -48,10 +48,14 @@
+  * If the AI Service has a chat memory, the tool results are added to it before the AI Service returns,
+  * whatever the behavior, so they are sent to the LLM on later calls that use the same memory.
+  * <p>
+- * {@link #IMMEDIATE} and {@link #IMMEDIATE_IF_LAST} are only allowed on AI services declaring
+- * {@code dev.langchain4j.service.Result} as their return type. Using either on a service with
+- * a different return type causes an {@code IllegalConfigurationException} the first time an
+- * immediate return would occur.
++ * {@link #IMMEDIATE} and {@link #IMMEDIATE_IF_LAST} are meant for AI Service methods declaring
++ * {@code dev.langchain4j.service.Result} as their return type, which holds the result of every tool.
++ * A method with another return type can end with an immediate return too, with the tools of the LLM
++ * response that ended the loop (the tools of the earlier responses do not count): a {@code void}
++ * method returns; any other method returns {@code null} when none of these tools returned a value,
++ * or the value that exactly one of them returned, when it is of the return type of the method. In
++ * every other case (one of these tools is {@link #TO_LLM}, several of them returned a value, the
++ * value is of another type) the invocation fails with an {@code IllegalConfigurationException}.
+  */
+ @Experimental
+ public enum ReturnBehavior {
+@@ -81,7 +85,8 @@ public enum ReturnBehavior {
+      *   [IMMEDIATE, TO_LLM]                      -&gt; reprocess
+      * </pre>
+      * <p>
+-     * Only allowed on AI services returning {@code dev.langchain4j.service.Result}.
++     * For AI Service methods that do not return {@code dev.langchain4j.service.Result}, see the
++     * {@link ReturnBehavior class-level Javadoc}.
+      */
+     IMMEDIATE,
+ 
+@@ -110,7 +115,8 @@ public enum ReturnBehavior {
+      *   [TO_LLM, IMMEDIATE_IF_LAST, IMMEDIATE]   -&gt; reprocess  (not last; TO_LLM disqualifies all-immediate rule)
+      * </pre>
+      * <p>
+-     * Only allowed on AI services returning {@code dev.langchain4j.service.Result}.
++     * For AI Service methods that do not return {@code dev.langchain4j.service.Result}, see the
++     * {@link ReturnBehavior class-level Javadoc}.
+      */
+     IMMEDIATE_IF_LAST;
+ }
+```
+
+**File**: `langchain4j-core/src/main/java/dev/langchain4j/observability/api/event/ToolExecutedEvent.java` (modified, +6/-0)
+```diff
+@@ -11,6 +11,12 @@
+ /**
+  * Invoked after the tool is executed.
+  * It is important to note that this can be invoked multiple times within a single AI Service invocation.
++ * <p>
++ * The LLM can call several tools in one response. AI Services fire the events of these tool calls together, once
++ * every tool of the response has ended, in the order of the tool calls in the response, also when the tools ran
++ * concurrently or one of them failed the invocation. So an event is not fired at the time its tool ended, and it
++ * carries no time: to measure a tool, use {@code AiServices.beforeToolExecution(...)} and
++ * {@code AiServices.afterToolExecution(...)}, which are called right before and right after each tool.
+  */
+ public interface ToolExecutedEvent extends AiServiceEvent {
+ 
+```
+
+**File**: `langchain4j-kotlin/revapi.json` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++[
++  {
++    "extension": "revapi.differences",
++    "configuration": {
++      "ignore": true,
++      "differences": [
++        {
++          "code": "java.annotation.attributeValueChanged",
++          "new": "class dev.langchain4j.kotlin.service.TokenStreamExtensionsKt",
++          "annotationType": "kotlin.Metadata",
++          "justification": "kotlin.Metadata is written by the Kotlin compiler and lists every function of the file, private ones included; its new private functions change no public signature"
++        }
++      ]
++    }
++  }
++]
+```
+
+**File**: `langchain4j-kotlin/src/main/kotlin/dev/langchain4j/kotlin/service/TokenStreamExtensions.kt` (modified, +27/-3)
+```diff
+@@ -1,8 +1,11 @@
+ package dev.langchain4j.kotlin.service
+ 
++import dev.langchain4j.exception.UnsupportedFeatureException
+ import dev.langchain4j.kotlin.model.chat.StreamingChatModelReply
+ import dev.langchain4j.service.TokenStream
++import kotlinx.coroutines.CancellationException
+ import kotlinx.coroutines.channels.BufferOverflow
++import kotlinx.coroutines.channels.ProducerScope
+ import kotlinx.coroutines.channels.awaitClose
+ import kotlinx.coroutines.flow.Flow
+ import kotlinx.coroutines.flow.buffer
+@@ -21,6 +24,8 @@ public const val DEFAULT_BUFFER_CAPACITY: Int = 32768
+  *
+  * Converts a [TokenStream] into a [Flow] of strings which emits partial responses
+  * as they are streamed, and closes when the stream is complete or encounters an error.
++ * Cancelling the collector of the flow cancels the [TokenStream] (see [TokenStream.cancel]), and a [TokenStream]
++ * that is cancelled elsewhere ends the flow with a [CancellationException].
+  *
+  * @param bufferCapacity The capacity of the buffer used in the flow to control backpressure.
+  *    Defaults to [DEFAULT_BUFFER_CAPACITY] if not specified.
+@@ -46,8 +51,9 @@ public fun TokenStream.asFlow(
+             close()
+         }
+         onError { close(it) }
++        endWhenCancelled(this@asFlow)
+         start()
+-        awaitClose()
++        awaitClose { cancelIfSupported(this@asFlow) }
+     }.buffer(
+         capacity = bufferCapacity, onBufferOverflow = onBufferOverflow
+     )
+@@ -59,7 +65,8 @@ public fun TokenStream.asFlow(
+  * This function utilizes a coroutine-based flow to provide real-time updates of the
+  * streaming response. The flow handles partial responses, the final complete response, and
+  * errors that may occur during the streaming process. Responses are buffered with the specified
+- * capacity.
++ * capacity. Cancelling the collector of the flow cancels the `TokenStream` (see [TokenStream.cancel]), and a
++ * `TokenStream` that is cancelled elsewhere ends the flow with a [CancellationException].
+  *
+  * @param bufferCapacity The capacity of the flow buffer, which determines how many items can
+  *                       be collected before backpressure occurs. Defaults to [DEFAULT_BUFFER_CAPACITY].
+@@ -82,6 +89,23 @@ public fun TokenStream.asReplyFlow(
+             close()
+         }
+         onError { throwable -> close(throwable) }
++        endWhenCancelled(this@asReplyFlow)
+         start()
+-        awaitClose()
++        awaitClose { cancelIfSupported(this@asReplyFlow) }
+     }.buffer(capacity = bufferCapacity, onBufferOverflow = onBufferOverflow)
++
++private fun ProducerScope<*>.endWhenCancelled(tokenStream: TokenStream) {
++    try {
++        tokenStream.onCancelled { close(CancellationException("The TokenStream was cancelled")) }
++    } catch (ignored: UnsupportedFeatureException) {
++        // a TokenStream that does not support cancellation is not cancelled elsewhere either
++    }
++}
++
++private fun cancelIfSupported(tokenStream: TokenStream) {
++    try {
++        tokenStream.cancel() // does nothing when the stream has ended
++    } catch (ignored: UnsupportedFeatureException) {
++        // a TokenStream that does not support cancellation runs to its end
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7554** (2026-12-11): Docs: link the planned release dates from the stability page (@dliubarskyi)
 - **PR #7551** (2026-12-11): Caching proxy ITs: reach the caching proxies over HTTPS (@dliubarskyi)
-- **PR #7542** (2026-12-11): Docs: use gpt-6-luna as the OpenAI chat model example (@dliubarskyi)
-- **PR #7537** (2026-12-11): MCP ITs: make the jbang test servers and health ITs work on JDK 27 (@dliubarskyi)
-- **PR #7536** (2026-12-11): Bedrock ITs: go back to Claude Haiku 4.5 (@dliubarskyi)
-- **PR #7535** (2026-12-11): Ollama ITs: call tools with llama3.2 in the chat model contract tests (@dliubarskyi)
-- **PR #7534** (2026-12-11): Weaviate: read the named vector that Weaviate 1.39+ creates (backport to 1.19.x) (@dliubarskyi)
+- **PR #7550** (2026-12-11): Docs: trailing-slash URLs, new RAG introduction, page descriptions, release versions, community version workflow, 404 page and context7.json (@dliubarskyi)
+- **PR #7548** (2026-12-11): Docs: add a blog, with a highlights post for 1.25 (@dliubarskyi)
+- **PR #7547** (2026-12-11): Docs: add a "Stability and Versioning" page (@dliubarskyi)
+- **PR #7546** (2026-12-11): Docs: proof line under the hero, "AI Agents in Java" and "When to Use What" pages (@dliubarskyi)
 
 ---
 
@@ -922,31 +1255,69 @@ Dashboard](../issues/2069) for more information.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update dependency io.github.gitflow-incremental-builder:gitflow-incremental-buil
+## X. Add TokenStream.cancel() and fix tool loop bugs found by the Quarkus extension
 
 **RULE**:
-When implementing operations in `pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/docs/tutorials/ai-services.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5ed36ae2`: Update dependency io.github.gitflow-incremental-builder:gitflow-incremental-builder to v5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3c96e337`: Add TokenStream.cancel() and fix tool loop bugs found by the Quarkus extension. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pom.xml`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/tutorials/ai-services.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-                <version>5.0.0</version>
+If you wish to cancel the streaming, call `cancel()` on the `TokenStream`, from any thread:
+```java
+TokenStream tokenStream = assistant.chat("Tell me a joke");
+tokenStream
+    .onPartialResponse((String partialResponse) -> process(partialResponse))
+    .onCompleteResponse((ChatResponse response) -> futureResponse.complete(response))
+    .onCancelled(() -> futureResponse.cancel(false))
+    .onError((Throwable error) -> futureResponse.completeExceptionally(error))
+    .start();
+
+// later, for example when the user presses "Stop":
+tokenStream.cancel();
+```
+
+You can also cancel from one of the following callbacks, with the `StreamingHandle` of their context:
+    .onCancelled(() -> futureResponse.cancel(false))
+The `TokenStream` of an AI Service always supports cancellation. A `TokenStream` that you implement yourself does not
+support it unless it overrides `cancel()` and `onCancelled(...)`: by default, both throw an
+`UnsupportedFeatureException`.
+
+Both cancel the whole call of the AI Service, not only the response that is being streamed: a `StreamingHandle`
+that you kept from an earlier response of the LLM still cancels the call when the LLM is streaming its next
+response, after the to
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-                <version>4.8.1</version>
+If you wish to cancel the streaming, you can do so from one of the following callbacks:
+When `StreamingHandle.cancel()` is called, LangChain4j will close the connection and stop the streaming,
+so the response that is being streamed delivers no further partial responses.
+Work that is already under way still reports through its callbacks:
+- a response that had fully arrived and is being processed when you cancel is processed to the end:
+  `onIntermediateResponse`, `beforeToolExecution` and `onToolExecuted` for the tool calls that started,
+  `onCompleteResponse` when it is the final answer,
+  and `onError` when one of its tool calls fails with an error that ends the call.
+
+A tool call that has not started when you cancel does not start, for example one that is still waiting for a
+thread of the tool executor of `executeToolsConcurrently(..)`: its tool does not run, and it calls neither
+`beforeToolExecution` nor `onToolExecuted`.
+Tool calls that are executed one after the other (the default, without `executeToolsConcurrently(..)`) never wait
+for a thread of an executor, so the remaining tool calls of a response that is being processed when you cancel
+still run.
+
+A response that arrives 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5ed36ae2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3c96e337` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

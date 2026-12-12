@@ -1565,8 +1565,8 @@
     "sourceUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
     "sourceVersion": "hf-meta-models-muse-spark-open-816b-a42b",
     "license": "Open-Source",
-    "contentHash": "85f9a159f7f58eab61987af0a7a28aeb6c17c63cef7dae0a4bbd8fcfeef28052",
-    "lastHarvestedAt": "2026-12-06T09:04:40.618Z",
+    "contentHash": "540a6738b1b735da60d9ddcd8ddc0b79eb770b747344cfc0c305f598a04bd090",
+    "lastHarvestedAt": "2026-12-12T17:47:40.794Z",
     "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b"
   },
   "hf-black-forest-labs-flux-3-image-klein-comfy": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "c11a96d8",
+    "sourceVersion": "9579b9d4",
     "license": "BSD-3-Clause",
-    "contentHash": "387c728feff6fca33f053c27dae30db9e5dc030148f6c1ddeaf171f308fd3bd3",
-    "lastHarvestedAt": "2026-12-12T11:10:36.994Z",
+    "contentHash": "ab6b0573f2fa09d13be2b8b416de445c7ab3c1169a7bce195ace703268e42b99",
+    "lastHarvestedAt": "2026-12-12T17:47:52.484Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "7a03dde6",
+    "sourceVersion": "779187cb",
     "license": "Apache-2.0",
-    "contentHash": "5bf4ee1b4330e5776d2849196ebf0834ced9178026493414c3574b5a338c310b",
-    "lastHarvestedAt": "2026-12-11T16:48:38.890Z",
+    "contentHash": "153eca1d01dc71b1a37db46f74dc0ced389755c6f2a05ce59ac57e7eb5345f60",
+    "lastHarvestedAt": "2026-12-12T17:47:54.341Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {

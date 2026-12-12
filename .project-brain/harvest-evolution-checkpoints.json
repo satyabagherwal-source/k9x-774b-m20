@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T17:34:56.380Z",
+  "last_updated": "2026-12-12T17:48:02.639Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T13:45:02.507Z",
@@ -118,7 +118,7 @@
       "staged_for_review": 1
     },
     "tailscale-tailscale-learnings.md": {
-      "processed_at": "2026-12-12T11:15:51.244Z",
+      "processed_at": "2026-12-12T17:47:59.002Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2863,9 +2863,9 @@
       "staged_for_review": 0
     },
     "hf-meta-models-muse-spark-open-816b-a42b-learnings.md": {
-      "processed_at": "2026-12-06T09:05:50.980Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 1
+      "processed_at": "2026-12-12T17:47:58.241Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 0
     },
     "hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md": {
       "processed_at": "2026-12-06T09:31:26.187Z",
@@ -3353,7 +3353,7 @@
       "staged_for_review": 1
     },
     "langchain4j-langchain4j-learnings.md": {
-      "processed_at": "2026-12-11T16:48:45.096Z",
+      "processed_at": "2026-12-12T17:48:00.574Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4783,7 +4783,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10158,
+  "total_dossiers_evaluated": 10161,
   "total_canonical_promoted": 915,
-  "total_staged_for_review": 7522
+  "total_staged_for_review": 7524
 }

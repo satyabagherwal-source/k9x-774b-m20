@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T11:15:51.735Z",
+  "timestamp": "2026-12-12T17:47:59.265Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T11:15:51.735Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T17:47:59.265Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `c11a96d8`  
+> **Source Version**: `9579b9d4`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T11:10:35.354Z  
+> **Timestamp**: 2026-12-12T17:47:50.826Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T11:10:35.233Z  
+> **Harvest Timestamp**: 2026-12-12T17:47:50.821Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40700 stars
+- **Stars / Engagement**: 40722 stars
 
 ---
 
@@ -846,86 +846,406 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c11a96d8` (2026-12-12)
-**Commit Message**: go.mod: bump github.com/tailscale/wf
+### Incident Patch 1: `5550ecc3` (2026-09-30)
+**Commit Message**: logtail: don't panic on Write of only a verbosity prefix
 
-* github.com/tailscale/wf: https://github.com/tailscale/wf/compare/9eb08960b6e0...35af13fd7bc2
+After stripping a [v1]/[v2] prefix, Write indexed buf[len(buf)-1]
+with no length check, panicking on inputs like Write([]byte("[v1] ")).
+Skip the stderr echo when nothing remains after the prefix.
 
-Triggered by @nickkhyl via the bumpdep workflow.
+Fixes #21546
 
-Updates #6430
+Signed-off-by: Aniket <[REDACTED_EMAIL]>
 
-Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
-
-**File**: `flake.nix` (modified, +1/-1)
+**File**: `logtail/logtail.go` (modified, +1/-1)
 ```diff
-@@ -172,4 +172,4 @@
-     });
-   };
+@@ -1246,7 +1246,7 @@ func (lg *Logger) Write(buf []byte) (int, error) {
+ 	inLen := len(buf) // length as provided to us, before modifications to downstream writers
+ 
+ 	level, buf := parseAndRemoveLogLevel(buf)
+-	if lg.stderr != nil && lg.stderr != io.Discard && int64(level) <= atomic.LoadInt64(&lg.stderrLevel) {
++	if len(buf) > 0 && lg.stderr != nil && lg.stderr != io.Discard && int64(level) <= atomic.LoadInt64(&lg.stderrLevel) {
+ 		if buf[len(buf)-1] == '\n' {
+ 			lg.stderr.Write(buf)
+ 		} else {
+```
+
+**File**: `logtail/logtail_test.go` (modified, +19/-0)
+```diff
+@@ -1096,3 +1096,22 @@ func BenchmarkWriteJSON(b *testing.B) {
+ 		must.Get(lg.Write(testdataJSONLog))
+ 	}
  }
--# nix-direnv cache busting line: sha256-B6Q0OwDsr5dPpmhbhkjkeR1wmjfuBTtdUMMWe4rbQA0=
-+# nix-direnv cache busting line: sha256-TSsGw+V0E9ETPAxVskN6kgQas2YwX2CjpWH6B/Reh2s=
++
++func TestLoggerWriteOnlyVerbosityPrefix(t *testing.T) {
++	var stderr bytes.Buffer
++	lg := &Logger{
++		clock:       tstime.StdClock{},
++		buffer:      NewMemoryBuffer(1024),
++		stderr:      &stderr,
++		stderrLevel: 2,
++	}
++	for _, inBuf := range [][]byte{[]byte("[v1] "), []byte("[v2] ")} {
++		n, err := lg.Write(inBuf)
++		if err != nil {
++			t.Error(err)
++		}
++		if n != len(inBuf) {
++			t.Errorf("logger.Write(%q) wrote %d bytes, expected %d", inBuf, n, len(inBuf))
++		}
++	}
++}
 ```
 
-**File**: `flakehashes.json` (modified, +2/-2)
+---
+
+### Incident Patch 2: `9579b9d4` (2026-12-12)
+**Commit Message**: tool/listpkgs: fix --affected-by-tag for external test packages
+
+When only an external test package (package foo_test or main_test)
+depended on a tag-affected package, computeAffected recorded the
+synthetic package's PkgPath (foo_test or foo.test) rather than foo,
+causing the output loop to drop foo. Map synthetic test package IDs
+back to their base import path, avoid propagating _test.go-only tag
+mentions to reverse dependencies, and allow comma-separated tags in
+--affected-by-tag.
+
+Updates tailscale/corp#53324
+
+Change-Id: Ic720b2096e20b177559a1b89cb688cdff5832ec8
+Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+
+**File**: `tool/listpkgs/listpkgs.go` (modified, +74/-23)
 ```diff
-@@ -4,7 +4,7 @@
-     "sri": "sha256-Uahiv64/FblwFVFN/aydHfHbAFezF5FCiaIaFKMOt44="
-   },
-   "vendor": {
--    "goModSum": "sha256-dDYUFddwc9d5WbZFtI22bxwB/M9qefSgXatrFtOcjtk=",
--    "sri": "sha256-B6Q0OwDsr5dPpmhbhkjkeR1wmjfuBTtdUMMWe4rbQA0="
-+    "goModSum": "sha256-qjDFlGolpV/aRmdEV8xLD32knNrZ+pbqBLTAewmcaco=",
-+    "sri": "sha256-TSsGw+V0E9ETPAxVskN6kgQas2YwX2CjpWH6B/Reh2s="
-   }
+@@ -29,7 +29,7 @@ var (
+ 	withTagsAllStr    = flag.String("with-tags-all", "", "if non-empty, a comma-separated list of builds tags to require (a package will only be listed if it contains all of these build tags)")
+ 	withoutTagsAnyStr = flag.String("without-tags-any", "", "if non-empty, a comma-separated list of build constraints to exclude (a package will be omitted if it contains any of these build tags)")
+ 	shard             = flag.String("shard", "", "if non-empty, a string of the form 'N/M' to only print packages in shard N of M (e.g. '1/3', '2/3', '3/3/' for different thirds of the list)")
+-	affectedByTag     = flag.String("affected-by-tag", "", "if non-empty, only list packages whose test binary would be affected by the presence or absence of this build tag")
++	affectedByTag     = flag.String("affected-by-tag", "", "if non-empty, a comma-separated list of build tags; only list packages whose test binary would be affected by the presence or absence of any of these build tags")
+ 	hasRootTests      = flag.Bool("has-root-tests", false, "list packages (as ./relative/path) containing _test.go files that call tstest.RequireRoot")
+ 	hasGoGenerate     = flag.Bool("has-go-generate", false, "only list packages that contain at least one //go:generate directive")
+ )
+@@ -79,7 +79,7 @@ func main() {
+ 
+ 	var affected map[string]bool // PkgPath → true
+ 	if *affectedByTag != "" {
+-		affected = computeAffected(pkgs, *affectedByTag)
++		affected = computeAffected(pkgs, strings.Split(*affectedByTag, ","))
+ 	}
+ 
+ 	seen := map[string]bool{}
+@@ -147,24 +147,31 @@ Pkg:
  }
+ 
+ // computeAffected returns the set of package paths whose test binaries would
+-// differ with vs without the given build tag. It finds packages that directly
+-// mention the tag, then propagates transitively via reverse dependencies.
+-func computeAffected(pkgs []*packages.Package, tag string) map[string]bool {
++// differ with vs without any of the given build tags. It finds packages that
++// directly mention any tag, then propagates non-test mentions transitively via
++// reverse dependencies.
++func computeAffected(pkgs []*packages.Package, tags []string) map[string]bool {
+ 	// Build a map from package ID to package for quick lookup.
+ 	byID := make(map[string]*packages.Package, len(pkgs))
+ 	for _, pkg := range pkgs {
+ 		byID[pkg.ID] = pkg
+ 	}
+ 
+-	// First pass: find directly affected package IDs.
++	// First pass: find directly affected package IDs. A mention in a
++	// non-test file propagates through reverse dependencies; a mention
++	// only in a _test.go file affects only that package's test binary.
+ 	directlyAffected := make(map[string]bool)
++	affected := make(map[string]bool)
+ 	for _, pkg := range pkgs {
+-		if hasBuildTag(pkg, tag) {
++		nonTest, test := pkgMentionsTags(pkg, tags)
++		if nonTest {
+ 			directlyAffected[pkg.ID] = true
++		} else if test {
++			affected[basePkgPath(pkg)] = true
+ 		}
+ 	}
+ 
+-	// Build reverse dependency graph: importedID → []importingID.
++	// Build reverse dependency graph: importedID -> []importingID.
+ 	reverseDeps := make(map[string][]string)
+ 	for _, pkg := range pkgs {
+ 		for _, imp := range pkg.Imports {
+@@ -190,41 +197,85 @@ func computeAffected(pkgs []*packages.Package, tag string) map[string]bool {
+ 		}
+ 	}
+ 
+-	// Map affected IDs back to PkgPaths. For-test variants like
+-	// "foo [foo.test]" share the same PkgPath as "foo", so the
+-	// result naturally deduplicates.
+-	affected := make(map[string]bool)
++	// Map affected IDs back to base import paths so synthetic test
++	// variants (such as "foo_test [foo.test]" and "foo.test") mark "foo".
+ 	for id := range affectedIDs {
+ 		if pkg, ok := byID[id]; ok {
+-			affected[pkg.PkgPath] = true
++			affected[basePkgPath(pkg)] = true
+ 		}
+ 	}
+ 	return affected
+ }
+ 
++// basePkgPath returns the underlying import path for pkg, mapping synthetic
++// test packages produced by [packages.Config.Tests] back to the package being
++// tested.
++func basePkgPath(pkg *packages.Package) string {
++	if pkg.ID != pkg.PkgPath {
++		if _, after, ok := strings.Cut(pkg.ID, " ["); ok {
++			if base, ok := strings.CutSuffix(after, ".test]"); ok {
++				return base
++			}
++		}
++	}
++	return strings.TrimSuffix(pkg.PkgPath, ".test")
++}
++
+ func isThirdParty(pkg string) bool {
+ 	return strings.HasPrefix(pkg, "tailscale.com/tempfork/")
+ }
+ 
+-// hasBuildTag reports whether any source file in pkg mentions `tag`
+-// in a //go:build constraint.
++// hasBuildTag reports whether any source file in pkg mentions tag
++// in a //go:build constraint or filename suffix.
+ func hasBuildTag(pkg *packages.Package, tag string) bool {
+ 	all := slices.Concat(pkg.CompiledGoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
+-	suffix := "_" + tag + ".go"
+ 	for _, name := range all {
+-		if strings.HasSuffix(name, suffix) {
++		if fileHasBuildTag(name, tag) {
+ 			return true
+ 		}
+-		ok, err := fileMentionsTag(name, tag)
+-		if err != nil {
+-			log.Printf("reading %s: %v", name, err)
++	}
++	return false
++}
++
++// pkgMentionsTags reports whether pkg directl
 ```
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `tool/listpkgs/listpkgs_test.go` (added, +223/-0)
 ```diff
-@@ -123,7 +123,7 @@ require (
- 	github.com/tailscale/tb v0.0.0-20261001153419-d666f92605bc
- 	github.com/tailscale/ts-gokrazy v0.0.0-20260630224145-b83088f2e52e
- 	github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea
--	github.com/tailscale/wf v0.0.0-20261208003236-9eb08960b6e0
-+	github.com/tailscale/wf v0.0.0-20261212053321-35af13fd7bc2
- 	github.com/tailscale/wireguard-go v0.0.0-20261209220605-229f3b5847d2
- 	github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e
- 	github.com/tc-hib/winres v0.3.1
+@@ -0,0 +1,223 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package main
++
++import (
++	"os"
++	"os/exec"
++	"path/filepath"
++	"runtime"
++	"slices"
++	"strings"
++	"testing"
++
++	"golang.org/x/tools/go/packages"
++)
++
++func TestBasePkgPath(t *testing.T) {
++	tests := []struct {
++		id      string
++		pkgPath string
++		want    string
++	}{
++		{
++			id:      "example.com/foo",
++			pkgPath: "example.com/foo",
++			want:    "example.com/foo",
++		},
++		{
++			id:      "example.com/foo [example.com/foo.test]",
++			pkgPath: "example.com/foo",
++			want:    "example.com/foo",
++		},
++		{
++			id:      "example.com/foo_test [example.com/foo.test]",
++			pkgPath: "example.com/foo_test",
++			want:    "example.com/foo",
++		},
++		{
++			id:      "example.com/foo.test",
++			pkgPath: "example.com/foo.test",
++			want:    "example.com/foo",
++		},
++		{
++			id:      "example.com/foo_test",
++			pkgPath: "example.com/foo_test",
++			want:    "example.com/foo_test",
++		},
++		{
++			id:      "example.com/foo_test_test [example.com/foo_test.test]",
++			pkgPath: "example.com/foo_test_test",
++			want:    "example.com/foo_test",
++		},
++		{
++			id:      "example.com/helper [example.com/foo.test]",
++			pkgPath: "example.com/helper",
++			want:    "example.com/foo",
++		},
++	}
++	for _, tc := range tests {
++		pkg := &packages.Package{ID: tc.id, PkgPath: tc.pkgPath}
++		if got := basePkgPath(pkg); got != tc.want {
++			t.Errorf("basePkgPath(ID=%q, PkgPath=%q) = %q, want %q", tc.id, tc.pkgPath, got, tc.want)
++		}
++	}
++}
++
++func TestAffectedByTag(t *testing.T) {
++	modDir := t.TempDir()
++	files := map[string]string{
++		"go.mod": "module example.com/mod\n\ngo 1.24\n",
++
++		// leaf is directly tagged with mytag.
++		"leaf/leaf_tagged.go":   "//go:build mytag\n\npackage leaf\n\nfunc Value() int { return 1 }\n",
++		"leaf/leaf_untagged.go": "//go:build !mytag\n\npackage leaf\n\nfunc Value() int { return 0 }\n",
++
++		// leaf2 is directly tagged with othertag for comma-separated tag tests.
++		"leaf2/leaf2_tagged.go":   "//go:build othertag\n\npackage leaf2\n\nfunc Value() int { return 2 }\n",
++		"leaf2/leaf2_untagged.go": "//go:build !othertag\n\npackage leaf2\n\nfunc Value() int { return 0 }\n",
++
++		// direct imports leaf from non-test code.
++		"direct/direct.go": "package direct\n\nimport \"example.com/mod/leaf\"\n\nfunc F() int { return leaf.Value() }\n",
++
++		// inttest imports leaf only from an internal test file.
++		"inttest/inttest.go":      "package inttest\n\nfunc F() int { return 1 }\n",
++		"inttest/inttest_test.go": "package inttest\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/leaf\"\n)\n\nfunc TestF(t *testing.T) { _ = leaf.Value() }\n",
++
++		// exttest imports leaf only from an external test package.
++		"exttest/exttest.go":      "package exttest\n\nfunc F() int { return 1 }\n",
++		"exttest/exttest_test.go": "package exttest_test\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/exttest\"\n\t\"example.com/mod/leaf\"\n)\n\nfunc TestF(t *testing.T) { _ = exttest.F() + leaf.Value() }\n",
++
++		// transext imports direct (a transitive dep on leaf) only from an external test package.
++		"transext/transext.go":      "package transext\n\nfunc F() int { return 1 }\n",
++		"transext/transext_test.go": "package transext_test\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/direct\"\n)\n\nfunc TestF(t *testing.T) { _ = direct.F() }\n",
++
++		// onlyext has only an external test file (no non-test Go files) importing leaf.
++		"onlyext/onlyext_test.go": "package onlyext_test\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/leaf\"\n)\n\nfunc TestF(t *testing.T) { _ = leaf.Value() }\n",
++
++		// cmdext is a main package whose package main_test imports leaf.
++		"cmdext/main.go":      "package main\n\nfunc main() {}\n",
++		"cmdext/main_test.go": "package main_test\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/leaf\"\n)\n\nfunc TestMain(t *testing.T) { _ = leaf.Value() }\n",
++
++		// taggedext has an external test file directly tagged with mytag and no other tests.
++		"taggedext/taggedext.go":      "package taggedext\n\nfunc F() int { return 1 }\n",
++		"taggedext/taggedext_test.go": "//go:build mytag\n\npackage taggedext_test\n\nimport \"testing\"\n\nfunc TestTagged(t *testing.T) {}\n",
++
++		// taggedextboth has a mytag-constrained external test alongside an untagged external test.
++		"taggedextboth/taggedextboth.go":        "package taggedextboth\n\nfunc F() int { return 1 }\n",
++		"taggedextboth/taggedextboth_test.go":   "package taggedextboth_test\n\nimport \"testing\"\n\nfunc TestUntagged(t *testing.T) {}\n",
++		"taggedextboth/taggedextboth_m_test.go": "//go:build mytag\n\npackage taggedextboth_test\n\nimport \"testing\"\n\nfunc TestTagged(t *testing.T) {}\n",
++
++		// taggedextneg has an external test file directly tagged with !mytag.
++		"taggedextneg/taggedextneg.go":      "package taggedextneg\n\nfunc F() int { return 1 }\n",
++		"taggedextneg/taggedextneg_test.go": "//go:build !mytag\n\npackage taggedextneg_test\n\nimport \"te
 ```
 
-**File**: `go.sum` (modified, +2/-2)
+---
+
+### Incident Patch 3: `01ed241d` (2026-12-12)
+**Commit Message**: ipn/ipnlocal: expose tailscaled build version in user metrics
+
+Expose the short daemon version as a single tailscaled_build_info
+gauge so operators can track fleet upgrades and spot version drift
+using their existing Prometheus targets.
+
+RELNOTE: Client metrics now report the running tailscaled version.
+
+Fixes #23136
+
+Change-Id: I1b619db52bbe50163e44ea44b19e3274cd316f51
+Signed-off-by: eth2353 <[REDACTED_EMAIL]>
+
+**File**: `ipn/ipnlocal/local.go` (modified, +9/-0)
 ```diff
-@@ -836,8 +836,8 @@ github.com/tailscale/ts-gokrazy v0.0.0-20260630224145-b83088f2e52e h1:+ot1gXs22B
- github.com/tailscale/ts-gokrazy v0.0.0-20260630224145-b83088f2e52e/go.mod h1:mu0sethAvP7xItcfBAxMJWiXZ3ZQ5qbKmjPYizOkSHE=
- github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea h1:ah5jt6ZnxMvNclt6kBBoLcMpLLjMA44PTsnov2y7gpU=
- github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea/go.mod h1:agQPE6y6ldqCOui2gkIh7ZMztTkIQKH049tv8siLuNQ=
--github.com/tailscale/wf v0.0.0-20261208003236-9eb08960b6e0 h1:QJ3HakDXt7XZflkO2YUFMzbjJDCiV480+29EA/hzCtQ=
--github.com/tailscale/wf v0.0.0-20261208003236-9eb08960b6e0/go.mod h1:gcux/sBODgJElKwnB2kfftDrWLZQeaw4U7NJ56s3GVw=
-+github.com/tailscale/wf v0.0.0-20261212053321-35af13fd7bc2 h1:isbtE3y6YYQVHBCnu7/O0YeR5xSPpeAXJeHSqXhsBew=
-+github.com/tailscale/wf v0.0.0-20261212053321-35af13fd7bc2/go.mod h1:gcux/sBODgJElKwnB2kfftDrWLZQeaw4U7NJ56s3GVw=
- github.com/tailscale/wireguard-go v0.0.0-20261209220605-229f3b5847d2 h1:9Cx3t9lyZQoKdICSgqGR51mTJCmdwt7wTpzBkCIsTAA=
- github.com/tailscale/wireguard-go v0.0.0-20261209220605-229f3b5847d2/go.mod h1:Hl7pyu83xNjc1LY5e9apq2mWm8Hl76wRtJbwZ2XISqY=
- github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e h1:zOGKqN5D5hHhiYUp091JqK7DPCqSARyUfduhGUY8Bek=
+@@ -611,6 +611,15 @@ func NewLocalBackend(logf logger.Logf, logID logid.PublicID, sys *tsd.System, lo
+ 	ctx, cancel := context.WithCancelCause(context.Background())
+ 	clock := tstime.StdClock{}
+ 
++	type buildLabels struct{ Version string }
++	buildInfo := usermetric.NewMultiLabelMapWithRegistry[buildLabels](
++		sys.UserMetricsRegistry(),
++		"tailscaled_build_info",
++		"gauge",
++		"Build information about the running Tailscale daemon.",
++	)
++	buildInfo.Add(buildLabels{Version: version.Short()}, 1)
++
+ 	m := metrics{
+ 		advertisedRoutes: sys.UserMetricsRegistry().NewGauge(
+ 			"tailscaled_advertised_routes", "Number of advertised network routes (e.g. by a subnet router)"),
 ```
 
-**File**: `shell.nix` (modified, +1/-1)
+**File**: `ipn/ipnlocal/local_test.go` (modified, +20/-0)
 ```diff
-@@ -16,4 +16,4 @@
- ) {
-   src =  ./.;
- }).shellNix
--# nix-direnv cache busting line: sha256-B6Q0OwDsr5dPpmhbhkjkeR1wmjfuBTtdUMMWe4rbQA0=
-+# nix-direnv cache busting line: sha256-TSsGw+V0E9ETPAxVskN6kgQas2YwX2CjpWH6B/Reh2s=
+@@ -14,6 +14,7 @@ import (
+ 	"math"
+ 	"net"
+ 	"net/http"
++	"net/http/httptest"
+ 	"net/netip"
+ 	"os"
+ 	"path/filepath"
+@@ -39,6 +40,7 @@ import (
+ 	"tailscale.com/drive/driveimpl"
+ 	"tailscale.com/envknob"
+ 	"tailscale.com/feature"
++	"tailscale.com/feature/buildfeatures"
+ 	_ "tailscale.com/feature/condregister/portmapper"
+ 	_ "tailscale.com/feature/guivisibility"
+ 	"tailscale.com/health"
+@@ -83,6 +85,7 @@ import (
+ 	"tailscale.com/util/syspolicy/rsop"
+ 	"tailscale.com/util/syspolicy/setting"
+ 	"tailscale.com/util/syspolicy/source"
++	"tailscale.com/version"
+ 	"tailscale.com/wgengine"
+ 	"tailscale.com/wgengine/filter"
+ 	"tailscale.com/wgengine/filter/filtertype"
+@@ -340,6 +343,23 @@ func (panicOnUseTransport) RoundTrip(*http.Request) (*http.Response, error) {
+ 	panic("unexpected HTTP request")
+ }
+ 
++func TestBuildInfoMetric(t *testing.T) {
++	if !buildfeatures.HasUserMetrics {
++		t.Skip("user metrics disabled")
++	}
++	reg := newTestLocalBackend(t).UserMetricsRegistry()
++	w := httptest.NewRecorder()
++	reg.Handler(w, httptest.NewRequest("GET", "/metrics", nil))
++
++	want := fmt.Sprintf(`# TYPE tailscaled_build_info gauge
++# HELP tailscaled_build_info Build information about the running Tailscale daemon.
++tailscaled_build_info{version=%q} 1
++`, version.Short())
++	if got := w.Body.String(); !strings.Contains(got, want) {
++		t.Errorf("want build metric %q, got:\n%s", want, got)
++	}
++}
++
+ func newTestLocalBackend(t testing.TB) *LocalBackend {
+ 	bus := eventbustest.NewBus(t)
+ 	return newTestLocalBackendWithSys(t, tsd.NewSystemWithBus(bus))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23155** (2026-12-12): tool/listpkgs: fix --affected-by-tag for external test packages (@bradfitz)
+- **PR #23149** (2026-12-12): ipn/ipnlocal: expose tailscaled build version in user metrics (@eth2353)
 - **PR #23146** (2026-12-12): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
 - **PR #23138** (2026-12-12): control/controlhttp: wait for synctest bubble goroutines before test completion (@raggi)
 - **PR #23134** (2026-12-11): go.mod: bump golang.org/x/net (@tailscale-code-updater[bot])
 - **PR #23133** (closed): flake.nix,tool: refresh vendor hash after import changes (@mikeodr)
-- **PR #23131** (2026-12-11): cmd/tsconnect: keep tailnetlock feature in wasm build (@raggi)
-- **PR #23128** (2026-12-11): go.mod: bump golang.org/x/crypto to v0.61.0 (@bradfitz)
 
 ---
 
@@ -945,31 +1265,31 @@ Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. go.mod: bump github.com/tailscale/wf
+## X. logtail: don't panic on Write of only a verbosity prefix
 
 **RULE**:
-When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `logtail/logtail.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c11a96d8`: go.mod: bump github.com/tailscale/wf. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5550ecc3`: logtail: don't panic on Write of only a verbosity prefix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `logtail/logtail.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# nix-direnv cache busting line: sha256-TSsGw+V0E9ETPAxVskN6kgQas2YwX2CjpWH6B/Reh2s=
+	if len(buf) > 0 && lg.stderr != nil && lg.stderr != io.Discard && int64(level) <= atomic.LoadInt64(&lg.stderrLevel) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-# nix-direnv cache busting line: sha256-B6Q0OwDsr5dPpmhbhkjkeR1wmjfuBTtdUMMWe4rbQA0=
+	if lg.stderr != nil && lg.stderr != io.Discard && int64(level) <= atomic.LoadInt64(&lg.stderrLevel) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c11a96d8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5550ecc3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

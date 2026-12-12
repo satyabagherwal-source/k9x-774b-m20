@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T17:34:55.790Z",
+  "last_updated": "2026-12-12T17:48:02.126Z",
   "total_records": 3932,
   "domains": {
     "A": {
@@ -12393,8 +12393,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "86b2a42c670770f7368f4ae91892ed268057d40dbbca7caf68e3659c22ef880e",
-      "created_at": "2026-12-11T16:48:39.543Z"
+      "content_hash": "befa541c57d9a8c0a6607be26451c2eb1819fce6d98e382c419178f38b93aa22",
+      "created_at": "2026-12-12T17:47:54.992Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -21269,8 +21269,8 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Spark-Open-816B-A42B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-research-knowledge-intelligence-meta-mo.md",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
-      "content_hash": "c11d4aa5bec4845a65b4b60e9d35b8199b7e4b1b5490708cbef3803d53edd967",
-      "created_at": "2026-12-02T10:39:33.275Z"
+      "content_hash": "e7e9714594dd01b232dd8f59c53a0f7dbf910ce9ec7547a29771301c6bd666f1",
+      "created_at": "2026-12-12T17:47:41.126Z"
     },
     "domain_intelligence-architecture-intelligence-nativescript-nativescript-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nativescript-nativescript-core-invariants",
@@ -21335,8 +21335,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-spark-open-816b-a42b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-learnings-research-knowledge-intelligen.md",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
-      "content_hash": "af9d7eb682177644a82eb74edd3a77c499687b23f98b9eef24cb44437f5ed696",
-      "created_at": "2026-12-02T10:39:51.656Z"
+      "content_hash": "067b24f98e083a2e3e9b3febf002a4ebbcfbaba6b185aaef04953e7ea80d3800",
+      "created_at": "2026-12-12T17:47:58.632Z"
     },
     "domain_intelligence-architecture-intelligence-nativescript-nativescript-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nativescript-nativescript-learnings-core-invariants",
@@ -30474,8 +30474,8 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-learnings-technical-construction-intelligence-langchain4.md",
       "repository": "langchain4j-langchain4j-learnings",
-      "content_hash": "71d5ca0286f9190140a22d66269d98ff402dd432129482b59b25512c43e75b6c",
-      "created_at": "2026-12-11T16:48:46.572Z"
+      "content_hash": "afad38ebe9232976a10221f087558b7174030114fd64377c3a6d32d5214fd748",
+      "created_at": "2026-12-12T17:48:02.126Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants",
@@ -40226,8 +40226,8 @@
       "title": "Quality & Verification Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tailscale-tailscale-quality-verification-intelligence-tailscale-tailscale-core-i.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "2a261fffc4048c92e2b9c94522d4355b1673991912f4968adcef0198ef8dfe4c",
-      "created_at": "2026-12-03T10:19:49.993Z"
+      "content_hash": "8e9dee530d616887bc377592d6a2eebc6460e7be30de424da7c64fdb29c1e054",
+      "created_at": "2026-12-12T17:47:53.128Z"
     },
     "domain_intelligence-technical-construction-intelligence-edge0-audio8-tts-realistic-air-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-edge0-audio8-tts-realistic-air-core-invarian",
@@ -40405,8 +40405,8 @@
       "title": "Quality & Verification Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tailscale-tailscale-learnings-quality-verification-intelligence-tailscale-tailsc.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "f7267a382075239fb90a2985ada52d3c9dacf6f4db59b2f8198b19129e1e7939",
-      "created_at": "2026-12-03T10:20:40.043Z"
+      "content_hash": "770f9dc24192dbc7de0e4c9be214d6e4d873a3231630587e7ddedc10b17f052a",
+      "created_at": "2026-12-12T17:47:59.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterated": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterated",
