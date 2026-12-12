@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-DX8M",
-    "timestamp": "2026-12-11T05:19:40.678Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "19a2ba26c930b285bde21e8abe05ac3bf1a72e446e7c5e836bbbabe5ac202265",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-DYKI",
     "timestamp": "2026-12-11T05:19:42.402Z",
     "repository": "xerj-org/xerj",
@@ -7492,6 +7477,21 @@
     "contentHash": "41ee76ff4e679000b745b7ed37f668ba3dc11583f3dd99fa15303cb97afafb5d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-OKA3",
+    "timestamp": "2026-12-12T19:15:25.995Z",
+    "repository": "datalab-to/indra-ocr",
+    "learningId": "learn-huggingface-datalab-to-indra-ocr",
+    "contentHash": "ac1fa523b1b27978ee9090c1622d51f621bbdda23dcad53247ea0c8c20d05d22",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

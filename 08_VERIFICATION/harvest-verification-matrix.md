@@ -18492,3 +18492,4 @@
 | `CYCLE-20261212-85OU` | `2026-12-12T19:02:40.590Z` | `momenbasel/PureMac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3447` | Yes (`85ab26d7...`) |
 | `CYCLE-20261212-87LO` | `2026-12-12T19:02:43.068Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13743` | Yes (`8d8bc121...`) |
 | `CYCLE-20261212-8CAL` | `2026-12-12T19:02:49.149Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13744` | Yes (`41ee76ff...`) |
+| `CYCLE-20261212-OKA3` | `2026-12-12T19:15:25.995Z` | `datalab-to/indra-ocr` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-datalab-to-indra-ocr-learnings.md` | Yes (`ac1fa523...`) |

@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T19:02:52.887Z",
-    "lastVerified": "2026-12-12T19:02:52.887Z",
+    "lastChecked": "2026-12-12T19:15:37.068Z",
+    "lastVerified": "2026-12-12T19:15:37.068Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T18:26:04.301Z",
+    "lastChecked": "2026-12-12T19:15:37.061Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T18:26:04.301Z"
+    "lastVerified": "2026-12-12T19:15:37.061Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -332,8 +332,8 @@
     "officialUrl": "https://github.com/openziti/zrok",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-12T13:03:16.006Z",
-    "lastVerified": "2026-12-12T13:03:16.006Z",
+    "lastChecked": "2026-12-12T19:15:32.042Z",
+    "lastVerified": "2026-12-12T19:15:32.042Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openziti-zrok",
@@ -2161,9 +2161,9 @@
   "volcengine-minecontext": {
     "name": "MineContext",
     "officialUrl": "https://github.com/volcengine/MineContext",
-    "lastChecked": "2026-12-11T18:13:35.526Z",
+    "lastChecked": "2026-12-12T19:15:34.578Z",
     "revisionIdentifier": "171c7a9e",
-    "lastVerified": "2026-12-11T18:13:35.526Z"
+    "lastVerified": "2026-12-12T19:15:34.578Z"
   },
   "sharkdp-hyperfine": {
     "name": "hyperfine",
@@ -2694,9 +2694,9 @@
   "taubyte-tau": {
     "name": "tau",
     "officialUrl": "https://github.com/taubyte/tau",
-    "lastChecked": "2026-12-11T20:15:18.573Z",
+    "lastChecked": "2026-12-12T19:15:29.585Z",
     "revisionIdentifier": "59816f6f",
-    "lastVerified": "2026-12-11T20:15:18.573Z"
+    "lastVerified": "2026-12-12T19:15:29.585Z"
   },
   "xerj-org-xerj": {
     "name": "xerj-org/xerj",
@@ -8414,5 +8414,36 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "folkbench-folkbench": {
+    "name": "folkbench",
+    "officialUrl": "https://github.com/Folkbench/folkbench",
+    "lastChecked": "2026-12-12T19:15:22.014Z",
+    "revisionIdentifier": "9474530f",
+    "lastVerified": "2026-12-12T19:15:22.014Z"
+  },
+  "hf-datalab-to-indra-ocr": {
+    "name": "datalab-to/indra-ocr",
+    "officialUrl": "https://huggingface.co/datalab-to/indra-ocr",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T19:15:24.636Z",
+    "lastVerified": "2026-12-12T19:15:24.636Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-datalab-to-indra-ocr",
+    "contentHash": "ac1fa523b1b27978ee9090c1622d51f621bbdda23dcad53247ea0c8c20d05d22",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nalexn-clean-architecture-swiftui": {
+    "name": "clean-architecture-swiftui",
+    "officialUrl": "https://github.com/nalexn/clean-architecture-swiftui",
+    "lastChecked": "2026-12-12T19:15:27.250Z",
+    "revisionIdentifier": "9eca97b8",
+    "lastVerified": "2026-12-12T19:15:27.250Z"
   }
 }

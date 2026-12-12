@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T19:02:49.168Z",
+  "last_updated": "2026-12-12T19:15:26.012Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2706,14 +2706,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-datalab-to-indra-ocr",
-      "content_hash": "e9e0090b1fed6341990a3171169f825954fbe8580a8c576bc969f49893618166",
-      "verified_at": "2026-12-06T11:45:45.046Z",
+      "content_hash": "ac1fa523b1b27978ee9090c1622d51f621bbdda23dcad53247ea0c8c20d05d22",
+      "verified_at": "2026-12-12T19:15:26.011Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T11:45:45.046Z"
+      "last_updated": "2026-12-12T19:15:26.011Z"
     },
     "chrisryugj/kordoc": {
       "repository": "chrisryugj/kordoc",

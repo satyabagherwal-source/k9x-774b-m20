@@ -18525,3 +18525,4 @@ Every entry in this ledger must capture:
 | `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `21a1c89d` | Multi-dimensional audit evidence | 2026-12-12T19:02:40.595Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `4a598bf2` | Multi-dimensional audit evidence | 2026-12-12T19:02:43.072Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `59150485` | Multi-dimensional audit evidence | 2026-12-12T19:02:49.154Z |
+| `learn-huggingface-datalab-to-indra-ocr` | `https://huggingface.co/datalab-to/indra-ocr` | `hf-datalab` | Multi-dimensional audit evidence | 2026-12-12T19:15:26.002Z |

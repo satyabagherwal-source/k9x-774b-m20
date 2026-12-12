@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T19:02:49.165Z",
-  "total_cycles_completed": 17446,
-  "total_learnings_persisted": 17446,
+  "last_updated": "2026-12-12T19:15:26.008Z",
+  "total_cycles_completed": 17447,
+  "total_learnings_persisted": 17447,
   "total_rules_promoted": 14878,
   "history": [
-    {
-      "timestamp": "2026-12-12T03:46:48.648Z",
-      "repository": "NVIDIA/cuda-rust",
-      "learningId": "learn-github-nvidia-cuda-rust",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T03:47:01.773Z",
       "repository": "etcd-io/etcd",
@@ -1403,6 +1396,13 @@
       "repository": "paradedb/paradedb",
       "learningId": "learn-github-paradedb-paradedb",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T19:15:26.008Z",
+      "repository": "datalab-to/indra-ocr",
+      "learningId": "learn-huggingface-datalab-to-indra-ocr",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
