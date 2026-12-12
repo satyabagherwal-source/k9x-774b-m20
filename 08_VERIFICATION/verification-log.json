@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-X7YG",
-    "timestamp": "2026-12-10T02:59:02.920Z",
-    "repository": "restatedev/restate",
-    "learningId": "learn-github-restatedev-restate",
-    "contentHash": "2d3106ae920581173e945f1f3bf655912e22fa8087ec48be0c96ec07e497c67b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-XIH7",
-    "timestamp": "2026-12-10T02:59:16.555Z",
-    "repository": "StarRocks/starrocks",
-    "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "13f9c23b6a6244a5939062967e9309806600c96761564449a9c4817d8b9c9cb7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-B1M2",
     "timestamp": "2026-12-10T03:09:47.882Z",
     "repository": "akhilaaa3/Jev-Omni",
@@ -7490,6 +7460,36 @@
     "repository": "ZSeven-W/openpencil",
     "learningId": "learn-github-zseven-w-openpencil",
     "contentHash": "f938f62c76d39cbfea6428c9e810d4740fb4594a75e76a5f776c7ae1633414b3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-PV97",
+    "timestamp": "2026-12-12T02:00:41.083Z",
+    "repository": "zai-org/GLM-5.2",
+    "learningId": "learn-huggingface-zai-org-glm-5-2",
+    "contentHash": "db93f19af0f8d350d80284f80043ab280e988a125d0d3bf7489d24d62474a2f9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-Q19U",
+    "timestamp": "2026-12-12T02:00:48.882Z",
+    "repository": "czy0729/Bangumi",
+    "learningId": "learn-github-czy0729-bangumi",
+    "contentHash": "50c1e7fbe401b1bae2f3f03b8eceeb88c4f7def4e390072513344eec7d07d4ff",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

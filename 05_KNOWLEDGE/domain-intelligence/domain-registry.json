@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T01:48:33.055Z",
+  "last_updated": "2026-12-12T02:00:55.820Z",
   "total_records": 3862,
   "domains": {
     "A": {
@@ -10595,8 +10595,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "4b46b3ba9114e0e71c8d14cd744a8e3372780d94073355f5a342361871b2d448",
-      "created_at": "2026-12-12T01:48:33.055Z"
+      "content_hash": "fbcdfd00facf2fc7286d62953a3c870ba07994bbdf976f22eae33f010ae323aa",
+      "created_at": "2026-12-12T02:00:55.820Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -14462,8 +14462,8 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-2-research-knowledge-intelligence-zai-org-glm-5-2-core-invarian.md",
       "repository": "zai-org/GLM-5.2",
-      "content_hash": "dc1244214e69036b1e1f60f8afbce674c3bfe893e4ac7dd72c7d18c3f36c9bf4",
-      "created_at": "2026-12-10T11:57:23.051Z"
+      "content_hash": "934b39c31706ce0d96be2f62fe916e6123e6d0feecff0feb125c7d92ff6d1ee6",
+      "created_at": "2026-12-12T02:00:41.417Z"
     },
     "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-core-invariants",
@@ -14531,8 +14531,8 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-2-learnings-research-knowledge-intelligence-hf-zai-org-glm-5-2-.md",
       "repository": "hf-zai-org-glm-5.2-learnings",
-      "content_hash": "7f58f61e5ebcecb7dc29ed7b4c4d8bd5734c181723dbbaaa6fcc1ff6a519617c",
-      "created_at": "2026-12-10T11:57:49.555Z"
+      "content_hash": "237a2e6f3567a4134a6285c27ded799d513cf11b212be99329d2a2891cd116e7",
+      "created_at": "2026-12-12T02:00:53.175Z"
     },
     "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-learnings-core-invariants",
@@ -51047,8 +51047,8 @@
       "title": "Architecture Intelligence: czy0729/Bangumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-czy0729-bangumi-architecture-intelligence-czy0729-bangumi-core-invariants.md",
       "repository": "czy0729/Bangumi",
-      "content_hash": "349b9b35da3a74b6b3e01d80be1cda690c2e647dc47fd18860ae1c65db62dcb1",
-      "created_at": "2026-12-09T23:36:21.237Z"
+      "content_hash": "738843cef2459eecdf339d59d5f8e9d1cee7204750009f34a91931db74f8e2f4",
+      "created_at": "2026-12-12T02:00:49.483Z"
     },
     "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants",
@@ -51056,8 +51056,8 @@
       "title": "Architecture Intelligence: czy0729-bangumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-czy0729-bangumi-learnings-architecture-intelligence-czy0729-bangumi-learnings-co.md",
       "repository": "czy0729-bangumi-learnings",
-      "content_hash": "aadd67447854af5514016e73d05092fad669c8985059eadbf497d6a8327963ec",
-      "created_at": "2026-12-09T23:36:28.411Z"
+      "content_hash": "98e5d0be6bad5957f47fb4907dff321600bedbca003b14ab9d1951bc032621f8",
+      "created_at": "2026-12-12T02:00:54.326Z"
     },
     "domain_intelligence-technical-construction-intelligence-baidu-ernie-5-5-flash-base-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-baidu-ernie-5-5-flash-base-core-invariants",

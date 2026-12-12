@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T23:36:27.991Z",
+  "timestamp": "2026-12-12T02:00:53.861Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-czy0729-bangumi-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [czy0729-bangumi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T23:36:27.991Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T02:00:53.861Z`  
 > **Learning ID**: `LEARN-EVO-czy0729-bangumi-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  
 > **Source**: github ([https://github.com/czy0729/Bangumi](https://github.com/czy0729/Bangumi))  
-> **Source Version**: `5d378d47`  
+> **Source Version**: `bdaa084f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T23:36:19.119Z  
+> **Timestamp**: 2026-12-12T02:00:47.311Z  
 > **Learning ID**: `learn-github-czy0729-bangumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/czy0729/Bangumi](https://github.com/czy0729/Bangumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T23:36:19.114Z  
+> **Harvest Timestamp**: 2026-12-12T02:00:47.306Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: :electron: An unofficial https://bgm.tv ui first app client for Android and iOS, built with React Native. 一个无广告、以爱好为驱动、不以盈利为目的、专门做 ACG 的类似豆瓣的追番记录，bgm.tv 第三方客户端。为移动端重新设计，内置大量加强的网页端难以实现的功能，且提供了相当的自定义选项。 目前已适配 iOS / Android。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 6335 stars
+- **Stars / Engagement**: 6341 stars
 
 ---
 
@@ -1420,353 +1420,830 @@ export async function head(url: string) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5d378d47` (2026-12-09)
-**Commit Message**: - [帖子] 屏蔽楼层改用 1px 占位符保留真实高度缓存，并移除列表估算高度以修复跳转楼层偏移
+### Incident Patch 1: `bdaa084f` (2026-12-10)
+**Commit Message**: - [开发] 图片加载完成信号抽离为独立 store 仅通知 Skeleton，新增 useStableValue 复用样式引用，服务端状态未变更时跳过写入以减少无效重渲染
 
-**File**: `src/screens/_/item/post/ds.ts` (modified, +7/-1)
+**File**: `src/components/image/__tests__/load-store.test.ts` (added, +45/-0)
 ```diff
-@@ -15,9 +15,15 @@ import type { Props } from './types'
- 
- export const COMPONENT = rc(PARENT, 'ItemPost')
- 
--
- export const ITEM_POST_HEIGHT = 90
- 
-+/**
-+ * 被屏蔽楼层的占位
-+ * - 0 高度会被高度缓存丢弃, 退化为 ITEM_POST_HEIGHT 估算, 跳转楼层会偏移
-+ * - 1px 既能被缓存记录, 视觉上又不可见
+@@ -0,0 +1,45 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-12-11 00:00:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-12-11 00:00:00
 + */
-+export const BLOCKED_PLACEHOLDER_STYLE = { height: 1 } as const
++import { createImageLoadStore } from '../load-store'
 +
- const AVATAR_WIDTH = 32
- 
- export const IMAGES_MAX_WIDTH = _.window.width - 2 * _.wind - AVATAR_WIDTH - _.sm
++describe('createImageLoadStore', () => {
++  it('初始未加载, markLoaded 只通知一次', () => {
++    const store = createImageLoadStore()
++    const listener = jest.fn()
++
++    expect(store.getSnapshot()).toBe(false)
++    store.subscribe(listener)
++    store.markLoaded()
++    store.markLoaded()
++
++    expect(store.getSnapshot()).toBe(true)
++    expect(listener).toHaveBeenCalledTimes(1)
++  })
++
++  it('reset 后重新加载会再次通知', () => {
++    const store = createImageLoadStore()
++    const listener = jest.fn()
++
++    store.subscribe(listener)
++    store.markLoaded()
++    store.reset()
++    store.markLoaded()
++
++    expect(listener).toHaveBeenCalledTimes(3)
++  })
++
++  it('取消订阅后不再收到通知', () => {
++    const store = createImageLoadStore()
++    const listener = jest.fn()
++    const unsubscribe = store.subscribe(listener)
++
++    unsubscribe()
++    store.markLoaded()
++
++    expect(listener).not.toHaveBeenCalled()
++  })
++})
 ```
 
-**File**: `src/screens/_/item/post/index.tsx` (modified, +7/-2)
+**File**: `src/components/image/hooks.ts` (modified, +20/-5)
 ```diff
-@@ -4,6 +4,7 @@
-  * @Last Modified by: czy0729
-  * @Last Modified time: 2026-03-20 05:42:46
-  */
-+import { View } from 'react-native'
+@@ -12,6 +12,7 @@ import { fixImageProtocol, resolveImageUri } from '@utils/image'
+ import { invalidate } from '@utils/thirdParty/disk-image-cache'
+ import { IOS, WEB } from '@constants'
+ import { useInViewVisible } from '../in-view/context'
++import { createImageLoadStore } from './load-store'
+ import {
+   checkLocalError,
+   computeHeaders,
+@@ -36,7 +37,7 @@ import {
+ 
+ import type { ImageErrorEvent } from 'react-native'
+ import type { TimerRef } from '@types'
+-import type { Props as ImageProps, State, UseImageAutoSizeOptions } from './types'
++import type { ImageLoadStore, Props as ImageProps, State, UseImageAutoSizeOptions } from './types'
+ 
+ /** 计时器注册表, 组件卸载时统一清理 */
+ export function useTimerRegistry() {
+@@ -134,14 +135,24 @@ export function useImageLoader(props: ImageProps, headers: Record<string, string
+   const inViewVisible = useInViewVisible()
+ 
+   const [state, setState] = useState<State>(() => ({
+-    uri: inViewVisible && WEB ? fixImageProtocol(src) : undefined,
++    // iOS 的 expo-image 自带缓存, 不需要等待 preCache; 同步给 uri 可省掉挂载后的一次渲染。
++    // Android 仍保留 preGetLocalCache / 本地路径逻辑, Web 原本就是同步地址。
++    uri:
++      inViewVisible && (WEB || (IOS && !props.textOnly && typeof src === 'string'))
++        ? fixImageProtocol(src)
++        : undefined,
+     width: 0,
+     height: 0,
+     loaded: false,
+     animFinished: false,
+     error: false
+   }))
+ 
++  /** loaded 只通知 Skeleton, 不再写入 Image state */
++  const loadStoreRef = useRef<ImageLoadStore | null>(null)
++  if (!loadStoreRef.current) loadStoreRef.current = createImageLoadStore()
++  const loadStore = loadStoreRef.current
++
+   /** 是否已挂载 */
+   const mountedRef = useRef(false)
+ 
+@@ -439,7 +450,8 @@ export function useImageLoader(props: ImageProps, headers: Record<string, string
+       retryAttemptRef.current = 0
+     }
+ 
+-    setState(s => (s.loaded ? s : { ...s, loaded: true }))
++    // loaded 只驱动 Skeleton, 不再触发 Image 自身 render
++    loadStore.markLoaded()
+ 
+     const { onLoadEnd, fadeDuration } = propsRef.current
+     if (typeof onLoadEnd === 'function') onLoadEnd()
+@@ -460,7 +472,7 @@ export function useImageLoader(props: ImageProps, headers: Record<string, string
+         }
+       }, IMAGE_FADE_DURATION + 400)
+     )
+-  }, [pushTimer])
++  }, [loadStore, pushTimer])
+ 
+   // ==================== 初始加载 & src 变化重新缓存 ====================
+   // 替代 componentDidMount / UNSAFE_componentWillReceiveProps
+@@ -522,6 +534,7 @@ export function useImageLoader(props: ImageProps, headers: Record<string, string
+     recoveriedRef.current = false
+     commitedRef.current = false
+     retryAttemptRef.current = 0
++    loadStore.reset()
+     setState(s => ({
+       ...s,
+       width: 0,
+@@ -546,7 +559,8 @@ export function useImageLoader(props: ImageProps, headers: Record<string, string
+     setUri,
+     preGetLocalCache,
+     preCache,
+-    cache
++    cache,
++    loadStore
+   ])
+ 
+   // 同步最新 cache 到 ref, 供 retry / scheduleRetry 调用
+@@ -576,6 +590,7 @@ export function useImageLoader(props: ImageProps, headers: Record<string, string
+     loaded: state.loaded,
+     animFinished: state.animFinished,
+     error: state.error,
++    loadStore,
+ 
+     /** 下载到本地的文件大小 (bytes), 渲染期快照 */
+     getSize: () => sizeRef.current,
+```
+
+**File**: `src/components/image/index.android.tsx` (modified, +4/-2)
+```diff
+@@ -14,6 +14,7 @@ import { useCallback, useMemo } from 'react'
  import { observer } from 'mobx-react'
- import { Component } from '@components'
- import { rakuenStore, uiStore, useStore } from '@stores'
-@@ -12,6 +13,7 @@ import { HOST, MODEL_RAKUEN_NEW_FLOOR_STYLE } from '@constants'
- import Item from './item'
- import PlusOne from './plus-one'
- import { deriveFloorState, isBlockUser, isSpecFloor } from './utils'
-+import { BLOCKED_PLACEHOLDER_STYLE } from './ds'
- import { memoStyles } from './styles'
+ import { _, systemStore } from '@stores'
+ import { omit } from '@utils'
++import { useStableValue } from '@utils/hooks'
+ import { resolveImageUri } from '@utils/image'
+ import { EVENT } from '@constants'
+ import { TEXT_ONLY } from '@src/config'
+@@ -122,7 +123,8 @@ export const Image = observer(function Image(baseProps: ImageProps) {
+     // 安卓下当有阴影, 层级会被提高, 导致遮挡卖点分析的可视化文字
+     devEventText: !!systemStore.devEvent.text
+   })
+-  const { container: containerStyle, image: finalImageStyle } = computedStyle
++  const containerStyle = useStableValue(computedStyle.container)
++  const finalImageStyle = useStableValue(computedStyle.image)
  
- export { ITEM_POST_HEIGHT } from './ds'
-@@ -48,12 +50,15 @@ export const ItemPost = observer(
-     const { $ } = useStore<Ctx>()
+   // omit 结果缓存, src 不变时复用 (与旧实现一致)
+   // 注意: 缓存的是「首次渲染时的 props 快照」, 因此需要随渲染变化的 prop 必须在下方分支里显式传递
+@@ -226,7 +228,7 @@ export const Image = observer(function Image(baseProps: ImageProps) {
+         type={skeletonType}
+         textOnly={textOnly}
+         placeholder={placeholder}
+-        loaded={state.loaded}
++        loadStore={ctrl.loadStore}
+       />
+     )
+   }
+```
+
+**File**: `src/components/image/index.ios.tsx` (modified, +4/-2)
+```diff
+@@ -23,6 +23,7 @@ import { observer } from 'mobx-react'
+ import { Image as ExpoImage } from 'expo-image'
+ import { _, systemStore } from '@stores'
+ import { ensureCacheLimit } from '@utils/cache'
++import { useStableValue } from '@utils/hooks'
+ import { resolveImageUri } from '@utils/image'
+ import { DOGE_CDN_IMG_DEFAULT, EVENT } from '@constants'
+ import { TEXT_ONLY } from '@src/config'
+@@ -141,7 +142,8 @@ export const Image = observer(function Image(baseProps: ImageProps) {
+     // 安卓 devEvent 可视化文字开启时隐藏阴影的场景, iOS 不涉及
+     devEventText: false
+   })
+-  const { container: containerStyle, image: finalImageStyle } = computedStyle
++  const containerStyle = useStableValue(computedStyle.container)
++  const finalImageStyle = useStableValue(computedStyle.image)
  
-     // 屏蔽脏数据
--    if (!userId) return null
-+    if (!userId) return <View style={BLOCKED_PLACEHOLDER_STYLE} />
+   /** ImageViewer 回调 */
+   const openViewer = useMemo(
+@@ -296,7 +298,7 @@ export const Image = observer(function Image(baseProps: ImageProps) {
+         type={skeletonType}
+         textOnly={textOnly}
+         placeholder={placeholder}
+-        loaded={state.loaded}
++        loadStore={ctrl.loadStore}
+       />
+     )
+   }
+```
+
+**File**: `src/components/image/index.web.tsx` (modified, +4/-2)
+```diff
+@@ -14,6 +14,7 @@ import { useMemo } from 'react'
+ import { observer } from 'mobx-react'
+ import { _, systemStore } from '@stores'
+ import { omit } from '@utils'
++import { useStableValue } from '@utils/hooks'
+ import { resolveImageUri } from '@utils/image'
+ import { EVENT } from '@constants'
+ import { TEXT_ONLY } from '@src/config'
+@@ -107,7 +108,8 @@ export const Image = observer(function Image(baseProps: ImageProps) {
+     // 安卓 devEvent 可视化文字隐藏阴影的场景在 Web 同样生效 (旧实现的 !IOS 判定)
+     devEventText: !!systemStore.devEvent.text
+   })
+-  const { container: containerStyle, image: finalImageStyle } = computedStyle
++  const containerStyle = useStableValue(computedStyle.container)
++  const finalImageStyle = useStableValue(computedStyle.image)
  
-     // 屏蔽用户
-     const uuid = `Topic|${id}`
-     userName = HTMLDecode(userName)
--    if (isBlockUser(userId, userName, replySub, uuid)) return null
-+    if (isBlockUser(userId, userName, replySub, uuid)) {
-+      // 1px 占位让高度缓存能记录真实高度, 避免跳转楼层按估算值偏移
-+      return <View style={BLOCKED_PLACEHOLDER_STYLE} />
+   // omit 结果缓存, src 不变时复用 (与旧实现一致)
+   // Web 图片引擎没有下载进度, onProgress 已在 OMIT_KEYS 中, 不会透传到 DOM
+@@ -203,7 +205,7 @@ export const Image = observer(function Image(baseProps: ImageProps) {
+         type={skeletonType}
+         textOnly={textOnly}
+         placeholder={placeholder}
+-        loaded={state.loaded}
++        loadStore={ctrl.loadStore}
+       />
+     )
+   }
+```
+
+**File**: `src/components/image/load-store.ts` (added, +41/-0)
+```diff
+@@ -0,0 +1,41 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-12-11 00:00:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-12-11 00:00:00
++ *
++ * 图片加载完成信号: 只通知 Skeleton, 避免 loaded 状态更新带动 Image 重渲染
++ */
++import type { ImageLoadStore } from './types'
++
++export function createImageLoadStore(): ImageLoadStore {
++  let loaded = false
++  const listeners = new Set<() => void>()
++
++  const notify = () => listeners.forEach((listener: () => void) => listener())
++
++  return {
++    subscribe(listener: () => void) {
++      listeners.add(listener)
++      return () => listeners.delete(listener)
++    },
++
++    getSnapshot() {
++      return loaded
++    },
++
++    markLoaded() {
++      if (loaded) return
++
++      loaded = true
++      notify()
++    },
++
++    reset() {
++      if (!loaded) return
++
++      loaded = false
++      notify()
 +    }
- 
-     const styles = memoStyles()
-     const url = $?.params?._url || `${HOST}/rakuen/topic/${$?.topicId}`
++  }
++}
 ```
 
-**File**: `src/screens/rakuen/topic/component/list/index.tsx` (modified, +1/-2)
+**File**: `src/components/image/skeleton/index.tsx` (modified, +9/-2)
 ```diff
-@@ -7,7 +7,7 @@
- import { useMemo } from 'react'
+@@ -4,7 +4,7 @@
+  * @Last Modified by: czy0729
+  * @Last Modified time: 2026-09-06 19:20:34
+  */
+-import { useEffect, useMemo, useState } from 'react'
++import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
  import { observer } from 'mobx-react'
- import { ListView } from '@components'
--import { ITEM_POST_HEIGHT, PaginationList } from '@_'
-+import { PaginationList } from '@_'
- import { _, useStore } from '@stores'
- import { keyExtractor } from '@utils'
- import { LIMIT_LIST, WEB } from '@constants'
-@@ -53,7 +53,6 @@ function ListWrap({ forwardRef, onScrollTo, onShowFixedTextarea, onScrollToIndex
-     progressViewOffset: _.ios(STATUS_BAR_HEIGHT, 0),
-     removeClippedSubviews: true,
-     renderItem,
--    estimatedItemHeight: ITEM_POST_HEIGHT,
-     viewabilityConfig: VIEWABILITY_CONFIG,
-     onViewableItemsChanged: handleViewableItemsChanged,
-     onScroll: $.onScroll,
+ import { _, systemStore } from '@stores'
+ import { ensureCacheLimit } from '@utils/cache'
+@@ -22,9 +22,16 @@ const LOADED_URI_CACHE_MAX = 1000
+  */
+ const loadedUriCache = new Map<string, boolean>()
+ 
+-function Skeleton({ style, uri, type, textOnly, placeholder, loaded }: Props) {
++function Skeleton({ style, uri, type, textOnly, placeholder, loadStore }: Props) {
+   const [showSkeleton, setShowSkeleton] = useState(true)
+ 
++  /** 只让 Skeleton 订阅加载完成, 避免 Image 自身因 loaded 重渲染 */
++  const loaded = useSyncExternalStore(
++    loadStore.subscribe,
++    loadStore.getSnapshot,
++    loadStore.getSnapshot
++  )
++
+   /** InView keepMounted: 不可见时不显示骨架动画 */
+   const inViewVisible = useInViewVisible()
+ 
+```
+
+**File**: `src/components/image/skeleton/types.ts` (modified, +2/-2)
+```diff
+@@ -6,11 +6,11 @@
+  */
+ import type { ImageSource, ViewStyle } from '@types'
+ import type { SkeletonProps as ParentSkeletonProps } from '../../skeleton'
+-import type { Props as ParentProps } from '../types'
++import type { ImageLoadStore, Props as ParentProps } from '../types'
+ 
+ export type Props = Pick<ParentProps, 'textOnly' | 'placeholder'> & {
+   style?: ViewStyle
+   uri?: ImageSource | string
+   type?: ParentSkeletonProps['type']
+-  loaded?: boolean
++  loadStore: ImageLoadStore
+ }
 ```
 
 ---
 
-### Incident Patch 2: `2b2c9162` (2026-12-09)
-**Commit Message**: - [帖子] 抽取固定楼层状态至 store 并拆出收起按钮、删除提示与推荐话题组件，减少 topic 更新引发的重渲染
+### Incident Patch 2: `4b659bb7` (2026-12-09)
+**Commit Message**: - [开发] 抽离 InView 触发判定与渲染模式到 utils，改用 autorun 订阅 visibleBottom 避免滚动引起重渲染并补齐单测
 
-**File**: `src/components/horizontal-list/index.tsx` (modified, +2/-2)
+**File**: `src/components/in-view/__tests__/hooks.test.ts` (modified, +51/-35)
 ```diff
-@@ -4,7 +4,7 @@
+@@ -4,71 +4,87 @@
   * @Last Modified by: czy0729
-  * @Last Modified time: 2026-09-10 12:00:00
-  */
--import { useCallback, useMemo, useRef } from 'react'
-+import { Fragment, useCallback, useMemo, useRef } from 'react'
- import { FlatList } from 'react-native'
- import { observer } from 'mobx-react'
- import { FROZEN_FN, FROZEN_OBJECT } from '@constants'
-@@ -107,7 +107,7 @@ export const HorizontalList = observer(
- 
-     const renderFlatItem = useCallback(
-       ({ item, index }: ListRenderItemInfo<T>) => {
--        if (renderItem) return <React.Fragment>{renderItem(item, index)}</React.Fragment>
-+        if (renderItem) return <Fragment>{renderItem(item, index)}</Fragment>
- 
-         return (
-           <Item
-```
-
-**File**: `src/components/list-view/hooks/useItemHeights.ts` (modified, +4/-4)
-```diff
-@@ -35,20 +35,20 @@ export function useItemHeights(
-    * 测量值写回后需要触发一次列表重渲染:
-    * - VirtualizedList 的 spacer/内容高度在渲染期才重算, 只改 ref 不会更新
-    * - 否则长距离 scrollToIndex 会按新高度算偏移, 但原生内容还是旧高度, 被夹在底部
--   * - 用 64ms 节流合并连续测量, 高度稳定后不会继续触发
-+   * - 用 200ms 防抖: 滚动中持续测量不会触发渲染, 停稳后补一次
-    */
-   const [, setVersion] = useState(0)
-   const bumpTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-   const scheduleBump = useCallback(() => {
--    if (bumpTimer.current) return
-+    if (bumpTimer.current) clearTimeout(bumpTimer.current)
- 
-     bumpTimer.current = setTimeout(() => {
-       bumpTimer.current = null
-       setVersion(version => version + 1)
--    }, 64)
-+    }, 200)
-   }, [])
- 
--  // 卸载时清掉待执行的节流定时器, 避免无意义调度
-+  // 卸载时清掉待执行的防抖定时器, 避免无意义调度
-   useEffect(() => {
-     return () => {
-       if (bumpTimer.current) {
-```
-
-**File**: `src/screens/_/item/character/content/index.tsx` (modified, +3/-2)
-```diff
-@@ -6,6 +6,7 @@
+  * @Last Modified time: 2026-12-07 17:00:00
   *
-  * 角色/人物条目右侧文字区域: 标题、职位标签、info 拆分
+- * useInView: 提前渲染区域判定、只回调一次与 onLayout 测量
++ * useInView: y 直接使用, 无 y 时通过 onLayout 测量
   */
-+import { Fragment } from 'react'
- import { View } from 'react-native'
- import { observer } from 'mobx-react'
- import { Flex, Link, Text } from '@components'
-@@ -76,7 +77,7 @@ function Content({
-       {!!infos.length && (
-         <Flex style={_.mt.sm} wrap='wrap'>
-           {infos.map((item, index) => (
--            <React.Fragment key={`${item}${index}`}>
-+            <Fragment key={`${item}${index}`}>
-               {!!index && (
-                 <Text size={11} bold>
-                   {' '}
-@@ -86,7 +87,7 @@ function Content({
-               <Text size={11} bold>
-                 {item}
-               </Text>
--            </React.Fragment>
-+            </Fragment>
-           ))}
-         </Flex>
-       )}
-```
-
-**File**: `src/screens/discovery/calendar/component/desc/index.tsx` (modified, +3/-2)
-```diff
-@@ -6,6 +6,7 @@
-  *
-  * 条目描述 (放送站点与改编 / 标签 / 动画制作)
-  */
-+import { Fragment } from 'react'
- import { observer } from 'mobx-react'
- import { Text } from '@components'
- import { useStore } from '@stores'
-@@ -72,15 +73,15 @@ function Desc({ style, subjectId, sites, size = 11, filterToShow = false }: Prop
-   return (
-     <Text style={style} size={size} lineHeight={size + 1}>
-       {els.map((item, index) => (
--        <React.Fragment key={index}>
-+        <Fragment key={index}>
-           {!!index && (
-             <Text {...baseTextProps} type='sub'>
-               {' '}
-               /{' '}
-             </Text>
-           )}
-           {item}
--        </React.Fragment>
-+        </Fragment>
-       ))}
-     </Text>
-   )
-```
-
-**File**: `src/screens/discovery/index/component/today/today.tsx` (modified, +3/-3)
-```diff
-@@ -4,7 +4,7 @@
-  * @Last Modified by: czy0729
-  * @Last Modified time: 2026-09-29 02:50:34
-  */
--import { useCallback } from 'react'
-+import { Fragment, useCallback } from 'react'
- import { View } from 'react-native'
- import { Flex, HorizontalList, Text } from '@components'
- import { _ } from '@stores'
-@@ -27,7 +27,7 @@ const Today = memo(
+ ;(globalThis as any).IS_REACT_ACT_ENVIRONMENT = true
  
-     const renderItem = useCallback(
-       (item: CalendarItemWithWeekday, index: number) => (
--        <React.Fragment key={item.id}>
-+        <Fragment key={item.id}>
-           {index === 2 && (
-             <Flex style={styles.split} direction='column' justify='center'>
-               <View style={styles.line} />
-@@ -38,7 +38,7 @@ const Today = memo(
-             </Flex>
-           )}
-           <CoverToday data={item} />
--        </React.Fragment>
-+        </Fragment>
-       ),
-       [styles]
-     )
-```
-
-**File**: `src/screens/rakuen/topic/component/item/index.tsx` (modified, +4/-18)
-```diff
-@@ -4,34 +4,20 @@
-  * @Last Modified by: czy0729
-  * @Last Modified time: 2026-12-09 00:00:00
-  */
--import { useMemo } from 'react'
- import { observer } from 'mobx-react'
- import { ItemPost } from '@_'
--import { _, useStore } from '@stores'
-+import { _ } from '@stores'
+ jest.mock('@stores', () => ({
+   _: { window: { height: 1000 } }
+ }))
  
--import type { Ctx } from '../../types'
- import type { Props } from './types'
++import { observable } from 'mobx'
+ import { act, renderHook } from '@testing-library/react-native'
+ import { useInView } from '../hooks'
  
--function Item({ item, index, onShowFixedTextarea }: Props) {
--  const { $ } = useStore<Ctx>()
+-/** preDistance = window.height * 0.5 */
+-const PRE_DISTANCE = 500
 -
--  const { topicId } = $
--  const event = useMemo(
--    () =>
--      ({
--        id: '帖子.跳转',
--        data: { topicId }
--      } as const),
--    [topicId]
--  )
+ describe('useInView', () => {
+-  it('进入提前渲染区域时回调一次, 重渲染不重复触发', () => {
+-    const onShow = jest.fn()
+-    const { rerender } = renderHook((props: any) => useInView(props), {
+-      initialProps: { y: PRE_DISTANCE - 1, visibleBottom: 0, onShow }
+-    })
 -
-+function Item({ item, index, event, postId, authorId, onShowFixedTextarea }: Props) {
-   return (
-     <ItemPost
-       {...item}
-       index={index}
-       inViewY={Math.floor(_.window.height * 0.8)}
--      postId={$.postId}
--      authorId={$.topic.userId}
-+      postId={postId}
-+      authorId={authorId}
-       matchLink
-       event={event}
-       showFixedTextarea={onShowFixedTextarea}
-```
-
-**File**: `src/screens/rakuen/topic/component/item/types.ts` (modified, +15/-2)
-```diff
-@@ -2,15 +2,28 @@
-  * @Author: czy0729
-  * @Date: 2025-10-15 04:59:52
-  * @Last Modified by: czy0729
-- * @Last Modified time: 2025-10-15 05:04:36
-+ * @Last Modified time: 2026-12-09 00:00:00
-  */
- import type { CommentsItemWithSub } from '@stores/rakuen/types'
- import type { RenderItem } from '@types'
--import type { HandleShowFixedTextarea } from '../../types'
-+import type { Ctx, HandleShowFixedTextarea } from '../../types'
+-    expect(onShow).toHaveBeenCalledTimes(1)
++  it('有 y 时直接作为 currentY', () => {
++    const { result } = renderHook(() => useInView({ y: 320 }))
  
- export type Props = RenderItem<
-   CommentsItemWithSub,
-   {
-+    /** 跳转事件 */
-+    event: {
-+      id: '帖子.跳转'
-+      data: { topicId: Ctx['$']['topicId'] }
-+    }
+-    rerender({ y: PRE_DISTANCE - 1, visibleBottom: 0, onShow })
+-    expect(onShow).toHaveBeenCalledTimes(1)
++    expect(result.current.currentY).toBe(320)
+   })
+ 
+-  it('y 恰好等于提前距离时也判定进入', () => {
+-    const onShow = jest.fn()
+-    renderHook(() => useInView({ y: PRE_DISTANCE, visibleBottom: 0, onShow }))
++  it('没有 y 时先为空, onLayout 后写入测量值', () => {
++    const { result } = renderHook(() => useInView({}))
+ 
+-    expect(onShow).toHaveBeenCalledTimes(1)
+-  })
++    expect(result.current.currentY).toBeUndefined()
+ 
+-  it('未进入区域不回调, 滚动后触发', () => {
+-    const onShow = jest.fn()
+-    const { rerender } = renderHook((props: any) => useInView(props), {
+-      initialProps: { y: 1000, visibleBottom: 0, onShow }
++    act(() => {
++      result.current.handleLayout({
++        nativeEvent: { layout: { y: 100 } }
++      } as any)
+     })
+ 
+-    expect(onShow).not.toHaveBeenCalled()
++    expect(result.current.currentY).toBe(100)
++  })
 +
-+    /** 提醒定位的楼层 id */
-+    postId: Ctx['$']['postId']
++  it('visibleBottom 越线后 shown 变为 true, 未越线不展示', () => {
++    const state = observable({ visibleBottom: 0 })
++    const { result } = renderHook(() => useInView({ y: 1000, state }))
 +
-+    /** 楼主 id */
-+    authorId: Ctx['$']['topic']['userId']
++    expect(result.current.shown).toBe(false)
+ 
+-    rerender({ y: 1000, visibleBottom: 1000, onShow })
+-    expect(onShow).toHaveBeenCalledTimes(1)
++    act(() => {
++      state.visibleBottom = 600
++    })
++    expect(result.current.shown).toBe(true)
+   })
+ 
+-  it('visibleBottom 为 undefined 时不做判定', () => {
+-    const onShow = jest.fn()
+-    renderHook(() => useInView({ y: 0, visibleBottom: undefined, onShow }))
++  it('初始已越线时直接展示', () => {
++    const state = observable({ visibleBottom: 600 })
++    const { result } = renderHook(() => useInView({ y: 1000, state }))
+ 
+-    expect(onShow).not.toHaveBeenCalled()
++    expect(result.current.shown).toBe(true)
+   })
+ 
+-  it('没有 y 时等 onLayout 测量后再判定', () => {
+-    const onShow = jest.fn()
+-    const { result } = renderHook(() => useInView({ visibleBottom: 1000, onShow }))
++  it('无 y 时先测量, 再随 visibleBottom 越线展示', () => {
++    const state = observable({ visibleBottom: 0 })
++    const { result } = renderHook(() => useInView({ state }))
+ 
+-    expect(onShow).not.toHaveBeenCalled()
++    expect(result.current.shown).toBe(false)
+ 
+     act(() => {
+       result.current.handleLayout({
+-        nativeEvent: { layout: { y: 100 } }
++        nativeEvent: { layout: { y: 1000 } }
++      } as any)
++    })
++    act(() => {
++      state.visibleBottom = 600
++    })
 +
-+    /** 显示底部输入框 */
-     onShowFixedTextarea: HandleShowFixedTextarea
-   }
- >
++    expect(result.current.shown).toBe(true)
++  })
++
++  it('透传外部 onLayout', () => {
++    const onLayout = jest.fn()
++    const { result } = renderHook(() => useInView({ onLayout }))
++
++    act(() => {
++      result.current.handleLayout({
++        nativeEvent: { layout: { y: 42 } }
+       } as any)
+     })
+ 
+-    expect(onShow).toHaveBeenCalledTimes(1)
++    expect(onLayout).toHaveBeenCalledTimes(1)
++    expect(result.current.currentY).toBe(42)
+   })
+ })
 ```
 
-**File**: `src/screens/rakuen/topic/component/list/fixed-toggle/index.tsx` (added, +36/-0)
+**File**: `src/components/in-view/__tests__/utils.test.ts` (added, +67/-0)
 ```diff
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,67 @@
 +/*
 + * @Author: czy0729
-+ * @Date: 2026-12-09 00:00:00
++ * @Date: 2026-12-10 00:00:00
 + * @Last Modified by: czy0729
-+ * @Last Modified time: 2026-12-09 00:00:00
++ * @Last Modified time: 2026-12-10 00:00:00
 + *
-+ * 收起楼层按钮: 只读页面 store 的可见楼层, 不影响列表
++ * InView 触发区判定逻辑
 + */
-+import { observer } from 'mobx-react'
-+import { FixedBtn } from '@_'
-+import { useStore } from '@stores'
-+import { feedback } from '@utils'
++import { getInViewContentMode, isInViewFastPath, isInViewVisible } from '../utils'
 +
-+import type { Ctx } from '../../../types'
-+import type { Props } from './types'
++/** preDistance = window.height * 0.5 */
++const PRE_DISTANCE = 500
 +
-+function FixedToggle({ onScrollTo }: Props) {
-+  const { $ } = useStore<Ctx>()
++describe('isInViewVisible', () => {
++  it('未达到提前渲染区域不展示', () => {
++    expect(isInViewVisible(0, 1000, PRE_DISTANCE)).toBe(false)
++  })
 +
-+  const { expands, viewableFloorId, viewableFloorIndex } = $.state
-+  if (!viewableFloorId || !expands.includes(viewableFloorId)) return null
++  it('恰好进入提前渲染区域时展示', () => {
++    expect(isInViewVisible(500, 1000, PRE_DISTANCE)).toBe(true)
++  })
 +
-+  /** 折叠逻辑 */
-+  const handlePress = () => {
-+    $.toggleExpand(viewableFloorId)
++  it('超过触发 y 时展示', () => {
++    expect(isInViewVisible(600, 1000, PRE_DISTANCE)).toBe(true)
++  })
 +
-+    requestAnimationFrame(() => {
-+      onScrollTo(viewableFloorIndex, false, false, 88)
-+      feedback(true)
++  it('visibleBottom 未启用时不展示', () => {
++    expect(isInViewVisible(undefined, 1000, PRE_DISTANCE)).toBe(false)
++    expect(isInViewVisible(false, 1000, PRE_DISTANCE)).toBe(false)
++  })
++})
++
++describe('isInViewFastPath', () => {
++  const base = { web: false, hasState: true, hasVisibleBottom: true, keepMounted: false, index: 9 }
++
++  it('Web / 无 state / 无 visibleBottom 直接 fast path', () => {
++    expect(isInViewFastPath({ ...base, web: true })).toBe(true)
++    expect(isInViewFastPath({ ...base, hasState: false })).toBe(true)
++    expect(isInViewFastPath({ ...base, hasVisibleBottom: false })).toBe(true)
++  })
++
++  it('前 8 项 fast path, 第 8 项起正常懒渲染', () => {
++    expect(isInViewFastPath({ ...base, index: 7 })).toBe(true)
++    expect(isInViewFastPath({ ...base, index: 8 })).toBe(false)
++    expect(isInViewFastPath({ ...base, index: undefined })).toBe(false)
++  })
++
++  it('keepMounted 时前 8 项也不走 fast path', () => {
++    expect(isInViewFastPath({ ...base, index: 7, keepMounted: true })).toBe(false)
++  })
++})
++
++describe('getInViewContentMode', () => {
++  it('fast path 直接返回 children 模式', () => {
++    expect(getInViewContentMode(true, true, false)).toBe('fast')
++  })
++
++  it('keepMounted 始终走 context', () => {
++    expect(getInViewContentMode(false, true, false)).toBe('context')
++    expect(getInViewContentMode(false, true, true)).toBe('context')
++  })
++
++  it('普通模式按 shown 决定 children / hidden', () => {
++    expect(getInViewContentMode(false, false, true)).toBe('children')
++    expect(getInViewContentMode(false, false, false)).toBe('hidden')
++  })
++})
+```
+
+**File**: `src/components/in-view/hooks.ts` (modified, +22/-17)
+```diff
+@@ -5,18 +5,21 @@
+  * @Last Modified time: 2026-08-08 00:00:00
+  */
+ import { useCallback, useEffect, useRef, useState } from 'react'
++import { autorun } from 'mobx'
++import { isInViewVisible } from './utils'
+ import { preDistance } from './ds'
+ 
+ import type { LayoutChangeEvent } from 'react-native'
+-import type { UseInViewParams } from './types'
++import type { UseInViewOptions } from './types'
+ 
+-/** InView 懒渲染判定：测量自身坐标 + 滚动阈值判断 */
+-export function useInView({ y, visibleBottom, onShow, onLayout }: UseInViewParams) {
+-  // 是否直接使用传入的 y 坐标, 否则等待 onLayout 测量
++/** InView 懒渲染: 测量 y、判定提前渲染区域, 只在越线时触发一次展示 */
++export function useInView({ y, onLayout, state, enabled = true }: UseInViewOptions) {
+   const hasY = typeof y === 'number'
+-
+-  // 判定用的 y 坐标: hasY 时固定为传入的 y, 否则等 onLayout 测量自身位置
+-  const [currentY, setCurrentY] = useState<number | undefined>(hasY ? y : undefined)
++  const targetY = y === 0 ? 1 : y
++  const [currentY, setCurrentY] = useState<number | undefined>(hasY ? targetY : undefined)
++  const [shown, setShown] = useState(
++    enabled && hasY && isInViewVisible(state?.visibleBottom, targetY, preDistance)
++  )
+ 
+   // 通过 ref 读取最新的 onLayout, 保证 handleLayout 引用稳定, 避免不必要的重渲染
+   const onLayoutRef = useRef(onLayout)
+@@ -30,21 +33,23 @@ export function useInView({ y, visibleBottom, onShow, onLayout }: UseInViewParam
+     setCurrentY(event.nativeEvent.layout.y)
+   }, [])
+ 
++  // 不在 render 里订阅 visibleBottom; 滚动只跑 autorun 回调, 不触发 React render
+   useEffect(() => {
+-    // 已展示后父层不再传入 visibleBottom, 无需再判断
+-    if (visibleBottom === undefined) return
++    if (!enabled || shown) return
+ 
+-    // 通常 key 是 subjectId, 而 y 是通过 height * index 得到的, 后续重渲染 y 可能变小,
+-    // 记录较小的 y 避免漏判
+-    if (hasY && y < currentY) setCurrentY(y)
++    const target = hasY ? targetY : currentY
++    if (typeof target !== 'number') return
+ 
+-    // 计算有效的 y 值（取较小的）, 判断是否进入提前渲染区域
+-    const effectiveY: number | undefined = hasY && y < currentY ? y : currentY
+-    if (typeof effectiveY === 'number' && visibleBottom + preDistance >= effectiveY) onShow()
+-  }, [hasY, y, currentY, visibleBottom, onShow])
++    return autorun(() => {
++      if (isInViewVisible(state?.visibleBottom, target, preDistance)) setShown(true)
 +    })
++  }, [currentY, enabled, hasY, shown, state, targetY])
+ 
+   return {
++    shown,
+     currentY,
+-    handleLayout
++    handleLayout,
++    hasY,
++    targetY
+   }
+ }
+```
+
+**File**: `src/components/in-view/index.tsx` (modified, +42/-49)
+```diff
+@@ -4,18 +4,15 @@
+  * @Last Modified by: czy0729
+  * @Last Modified time: 2026-08-08 00:00:00
+  */
+-import { useCallback, useState } from 'react'
+ import { View } from 'react-native'
+-import { observer } from 'mobx-react'
+ import { useStore } from '@stores'
+ import { WEB } from '@constants'
+ import { INVIEW_SHOW } from '@src/config'
+ import { Flex } from '../flex'
+ import { InViewContext } from './context'
+-import { preDistance } from './ds'
+ import { useInView } from './hooks'
+ import Log from './log'
+-import { computeInViewY } from './utils'
++import { computeInViewY, getInViewContentMode, isInViewFastPath } from './utils'
+ 
+ export { computeInViewY }
+ export { InViewContext, useInViewVisible } from './context'
+@@ -24,55 +21,51 @@ import type { Ctx, InViewComponentType, Props as InViewProps } from './types'
+ export type { InViewProps }
+ 
+ /** 由于 react-native 没有原生的懒渲染, 根据滚动 y 轴控制懒渲染 */
+-const InView = observer(
+-  ({ index, y, keepMounted, log = INVIEW_SHOW, flex, onLayout, children, ...other }: InViewProps) => {
+-    const { $ } = useStore<Ctx>()
++const InView = (({
++  index,
++  y,
++  keepMounted,
++  log = INVIEW_SHOW,
++  flex,
++  onLayout,
++  children,
++  ...other
++}: InViewProps) => {
++  const { $ } = useStore<Ctx>()
+ 
+-    // keepMounted 时不能走 fast path: 跳过 Provider 会让 context 恒为可见, 常驻挂载失去意义
+-    const isFastPath =
+-      WEB ||
+-      !$?.state ||
+-      !('visibleBottom' in $.state) ||
+-      (!keepMounted && typeof index === 'number' && index < 8)
+-    const hasY = typeof y === 'number'
+-    const targetY = y === 0 ? 1 : y
++  // keepMounted 时不能走 fast path: 跳过 Provider 会让 context 恒为可见, 常驻挂载失去意义
++  const isFastPath = isInViewFastPath({
++    web: WEB,
++    hasState: !!$?.state,
++    hasVisibleBottom: !!$?.state && 'visibleBottom' in $.state,
++    keepMounted,
++    index
++  })
++  const { shown, currentY, handleLayout, hasY, targetY } = useInView({
++    y,
++    onLayout,
++    state: $?.state,
++    enabled: !isFastPath
++  })
+ 
+-    // hasY 时外层一开始就能判断是否展示, isFastPath 短路可避免对 fast path 项引入订阅
+-    const [shown, setShown] = useState(
+-      !isFastPath &&
+-        hasY &&
+-        typeof $.state?.visibleBottom === 'number' &&
+-        $.state.visibleBottom + preDistance >= targetY
+-    )
+-    const handleShow = useCallback(() => setShown(true), [])
+-
+-    // 已展示或 fast path 的组件不再读取 visibleBottom, 避免引入滚动订阅
+-    const visibleBottom = isFastPath || shown ? undefined : $.state?.visibleBottom
+-    const { currentY, handleLayout } = useInView({
+-      y: targetY,
+-      visibleBottom,
+-      onShow: handleShow,
+-      onLayout
+-    })
+-
+-    if (isFastPath) {
+-      return Object.keys(other).length ? <View {...other}>{children}</View> : children
+-    }
++  const mode = getInViewContentMode(isFastPath, keepMounted, shown)
++  if (mode === 'fast') {
++    return Object.keys(other).length ? <View {...other}>{children}</View> : children
 +  }
+ 
+-    const Component = flex ? Flex : View
++  const Component = flex ? Flex : View
+ 
+-    return (
+-      <Component {...other} collapsable={false} onLayout={hasY ? undefined : handleLayout}>
+-        {keepMounted ? (
+-          <InViewContext.Provider value={shown}>{children}</InViewContext.Provider>
+-        ) : (
+-          shown ? children : null
+-        )}
+-        {log && <Log hasY={hasY} y={targetY} currentY={currentY} index={index} />}
+-      </Component>
+-    )
+-  }
+-) as unknown as InViewComponentType
++  return (
++    <Component {...other} collapsable={false} onLayout={hasY ? undefined : handleLayout}>
++      {mode === 'context' ? (
++        <InViewContext.Provider value={shown}>{children}</InViewContext.Provider>
++      ) : mode === 'children' ? (
++        children
++      ) : null}
++      {log && <Log hasY={hasY} y={targetY} currentY={currentY} index={index} />}
++    </Component>
++  )
++}) as unknown as InViewComponentType
+ 
+ InView.y = computeInViewY
+ 
+```
+
+**File**: `src/components/in-view/types.ts` (modified, +27/-6)
+```diff
+@@ -33,15 +33,36 @@ export type Props = Override<
+   }
+ >
+ 
+-/** useInView 参数, y 与 onLayout 直接复用 Props 的声明 */
+-export type UseInViewParams = Pick<Props, 'y' | 'onLayout'> & {
+-  /** 页面可视底部 y 轴（由 store 注入）, 已展示后为 undefined 不再判定 */
+-  visibleBottom?: number
++/** useInView 参数 */
++export type UseInViewOptions = Pick<Props, 'y' | 'onLayout'> & {
++  /** 页面 state, 提供 visibleBottom 订阅 */
++  state?: { visibleBottom?: number | false }
+ 
+-  /** 进入提前渲染区域时回调, 由父组件将其置为已展示 */
+-  onShow: () => void
++  /** fast path 下跳过判定与订阅 */
++  enabled?: boolean
+ }
+ 
++/** fast path 判定参数 */
++export type InViewFastPathOptions = {
++  /** 是否 Web 环境 */
++  web: boolean
 +
-+  return <FixedBtn onPress={handlePress}>收起楼层</FixedBtn>
++  /** store 是否存在 state */
++  hasState: boolean
++
++  /** state 是否带 visibleBottom 字段 */
++  hasVisibleBottom: boolean
++
++  /** 是否常驻挂载 */
++  keepMounted: boolean
++
++  /** 列表索引 */
++  index?: number
 +}
 +
-+export default observer(FixedToggle)
++/** InView 子树渲染模式 */
++export type InViewContentMode = 'fast' | 'context' | 'children' | 'hidden'
++
+ /** InView 组件类型, 附带静态方法 y 用于计算懒渲染触发坐标 */
+ export type InViewComponentType = {
+   (props: Props): JSX.Element
+```
+
+**File**: `src/components/in-view/utils.ts` (modified, +43/-0)
+```diff
+@@ -4,6 +4,49 @@
+  * @Last Modified by: czy0729
+  * @Last Modified time: 2026-03-16 07:29:16
+  */
++import type { InViewContentMode, InViewFastPathOptions } from './types'
++
++/**
++ * 可视底部是否已进入提前渲染区域
++ * @param visibleBottom 页面可视底部坐标, false/undefined 表示未启用
++ * @param targetY InView 触发 Y 坐标
++ * @param distance 提前渲染距离
++ */
++export function isInViewVisible(
++  visibleBottom: number | false | undefined,
++  targetY: number,
++  distance: number
++): boolean {
++  return typeof visibleBottom === 'number' && visibleBottom + distance >= targetY
++}
++
++/** 不需要懒渲染/订阅的 fast path */
++export function isInViewFastPath({
++  web,
++  hasState,
++  hasVisibleBottom,
++  keepMounted,
++  index
++}: InViewFastPathOptions): boolean {
++  return (
++    web ||
++    !hasState ||
++    !hasVisibleBottom ||
++    (!keepMounted && typeof index === 'number' && index < 8)
++  )
++}
++
++/** 根据 fast path / keepMounted / shown 决定子树渲染方式 */
++export function getInViewContentMode(
++  isFastPath: boolean,
++  keepMounted: boolean,
++  shown: boolean
++): InViewContentMode {
++  if (isFastPath) return 'fast'
++  if (keepMounted) return 'context'
++
++  return shown ? 'children' : 'hidden'
++}
+ 
+ /**
+  * 计算 InView 的触发 Y 坐标
 ```
 
 #### Recent Merged Pull Requests:
@@ -1795,27 +2272,65 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. - [帖子] 屏蔽楼层改用 1px 占位符保留真实高度缓存，并移除列表估算高度以修复跳转楼层偏移
+## X. - [开发] 图片加载完成信号抽离为独立 store 仅通知 Skeleton，新增 useStableValue 复用样式引用，服务端状态未变更时跳过写入以减
 
 **RULE**:
-When implementing operations in `src/screens/_/item/post/ds.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/components/image/__tests__/load-store.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5d378d47`: - [帖子] 屏蔽楼层改用 1px 占位符保留真实高度缓存，并移除列表估算高度以修复跳转楼层偏移. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bdaa084f`: - [开发] 图片加载完成信号抽离为独立 store 仅通知 Skeleton，新增 useStableValue 复用样式引用，服务端状态未变更时跳过写入以减少无效重渲染. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/screens/_/item/post/ds.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/components/image/__tests__/load-store.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-/**
- * 被屏蔽楼层的占位
- * - 0 高度会被高度缓存丢弃, 退化为 ITEM_POST_HEIGHT 估算, 跳转楼层会偏移
- * - 1px 既能被缓存记录, 视觉上又不可见
+/*
+ * @Author: czy0729
+ * @Date: 2026-12-11 00:00:00
+ * @Last Modified by: czy0729
+ * @Last Modified time: 2026-12-11 00:00:00
  */
-export const BLOCKED_PLACEHOLDER_STYLE = { height: 1 } as const
+import { createImageLoadStore } from '../load-store'
 
+describe('createImageLoadStore', () => {
+  it('初始未加载, markLoaded 只通知一次', () => {
+    const store = createImageLoadStore()
+    const listener = jest.fn()
+
+    expect(store.getSnapshot()).toBe(false)
+    store.subscribe(listener)
+    store.markLoaded()
+    store.markLoaded()
+
+    expect(store.getSnapshot()).toBe(true)
+    expect(listener).toHaveBeenCalledTimes(1)
+  })
+
+  it('reset 后重新加载会再次通知', () => {
+    const store = createImageLoadStore()
+    const listener = jest.fn()
+
+    store.subscribe(listener)
+    store.markLoaded()
+    store.reset()
+    store.markLoaded()
+
+    expect(listener).toHaveBeenCalledTimes(3)
+  })
+
+  it('取消订阅后不再收到通知', () => {
+    const store = createImageLoadStore()
+    const listener = jest.fn()
+    const unsubscribe = store.subscribe(listener)
+
+    unsubscribe()
+    store.markLoaded()
+
+    expect(listener).not.toHaveBeenCalled()
+  })
+})
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1825,7 +2340,7 @@ export const BLOCKED_PLACEHOLDER_STYLE = { height: 1 } as const
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5d378d47` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bdaa084f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

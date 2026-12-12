@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T01:48:24.750Z",
-  "total_cycles_completed": 17221,
-  "total_learnings_persisted": 17221,
-  "total_rules_promoted": 14704,
+  "last_updated": "2026-12-12T02:00:48.893Z",
+  "total_cycles_completed": 17223,
+  "total_learnings_persisted": 17223,
+  "total_rules_promoted": 14705,
   "history": [
-    {
-      "timestamp": "2026-12-11T10:45:46.703Z",
-      "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-      "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T10:45:57.998Z",
-      "repository": "beclab/Olares",
-      "learningId": "learn-github-beclab-olares",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T10:45:58.437Z",
       "repository": "zama-ai/tfhe-rs",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-12T01:48:24.750Z",
       "repository": "ZSeven-W/openpencil",
       "learningId": "learn-github-zseven-w-openpencil",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T02:00:41.095Z",
+      "repository": "zai-org/GLM-5.2",
+      "learningId": "learn-huggingface-zai-org-glm-5-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T02:00:48.893Z",
+      "repository": "czy0729/Bangumi",
+      "learningId": "learn-github-czy0729-bangumi",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
