@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T11:16:31.571Z",
+  "last_updated": "2026-12-12T11:34:23.597Z",
   "total_verified_learnings": 9298,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34568,
+  "total_items": 34586,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -243091,10 +243091,10 @@
       "relative_path": "08_VERIFICATION/apache-pinot-verification-protocol-empirical-defect-shield-for-apache-pinot.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/pinot",
       "repository": "apache/pinot",
-      "source_version": "4b98b1e5",
-      "content_hash": "1c896461971df684c8f22f11569583bcab6eb289410c23a1f725aaa1ffdd3c66",
+      "source_version": "d5df0951",
+      "content_hash": "d915025d4898937e2ac01ee5bbe3b3e0836d359e8ff50da73744a7ef360f38e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:55:31.368Z"
+      "persisted_at": "2026-12-12T11:31:46.518Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -244746,16 +244746,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/d1-3B",
       "source_version": "hf-liquidai-d1-3b",
-      "content_hash": "fab857e076b8329681eb1074ab4b91084d79cc2da03447dff1b9dd5c2c8fe93b",
+      "content_hash": "f977340299af27aef695020042e90c46795c7ce8a057c4f5aa8f683236cc701a",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13676,
+          "title": "Hybrid Linear-Conv / Full-Attention Layer Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13677,
+          "title": "Single-Pass Logit Extraction Invariant (Zero-Token Decision Routing)",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13679,
+          "title": "Dynamic Tile Normalization and Aspect-Ratio Bounding Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T09:38:39.525Z",
+      "verified_at": "2026-12-12T11:31:41.243Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288931,9 +288947,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-pinot-learnings",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "59ca5bff677ef9a8e5359a14bfc5326d0f0518f087e4128871affd9e181f44db",
+      "content_hash": "e722efc66915092d2e26774e484cc8fe8494c5cd3e322359151ae1b8a7a33107",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:55:38.913Z"
+      "persisted_at": "2026-12-12T11:34:23.597Z"
     },
     "learn-huggingface-speridlabs-idol": {
       "learning_id": "learn-huggingface-speridlabs-idol",
@@ -370370,10 +370386,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-pinot-technical-construction-intelligence-apache-pinot-core-invariants.md",
       "title": "Technical Construction Intelligence: apache/pinot Core Invariants",
       "repository": "apache/pinot",
-      "source_version": "698d35c4",
-      "content_hash": "cc1a13cfd69d320b85af8965aaaf62d63f48094d741d5dddf85ed29b0889d032",
+      "source_version": "d5df0951",
+      "content_hash": "c93b0b4a673e0b8905529ac24f4811d5f79f357ed238fc1cd9f6c1cb532f323a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T07:24:38.381Z"
+      "persisted_at": "2026-12-12T11:31:45.699Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-pinot-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-apache-pinot-learnings-core-invariants",
@@ -370383,9 +370399,9 @@
       "title": "Technical Construction Intelligence: apache-pinot-learnings Core Invariants",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "691a397251e150e7314f723ae195ea90aab0cf7a1d7a6abd38f7c2ff98559f3c",
+      "content_hash": "f9dc27f00b90bcdf0afc498ce0d8caf4b186cdb7aa6c795429c5ef5d4d8b672b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T07:24:44.967Z"
+      "persisted_at": "2026-12-12T11:34:22.716Z"
     },
     "rule-10714": {
       "learning_id": "rule-10714",
@@ -482643,6 +482659,228 @@
       "content_hash": "48baaebd026e1ebe0d830a7330882faa17b97868c13eef95f0992e8d1b5098fa",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T11:16:30.918Z"
+    },
+    "rule-13676": {
+      "learning_id": "rule-13676",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13676,
+      "title": "Hybrid Linear-Conv / Full-Attention Layer Invariant",
+      "source_url": "https://huggingface.co/LiquidAI/d1-3B",
+      "source_version": "hf-liquidai-d1-3b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T11:31:41.243Z"
+    },
+    "rule-13677": {
+      "learning_id": "rule-13677",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13677,
+      "title": "Single-Pass Logit Extraction Invariant (Zero-Token Decision Routing)",
+      "source_url": "https://huggingface.co/LiquidAI/d1-3B",
+      "source_version": "hf-liquidai-d1-3b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T11:31:41.243Z"
+    },
+    "rule-13679": {
+      "learning_id": "rule-13679",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13679,
+      "title": "Dynamic Tile Normalization and Aspect-Ratio Bounding Invariant",
+      "source_url": "https://huggingface.co/LiquidAI/d1-3B",
+      "source_version": "hf-liquidai-d1-3b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T11:31:41.243Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-liquidai-d1-3b-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-liquidai-d1-3b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-liquidai-d1-3b-technical-construction-intelligence-liquidai-d1-3b-core-invari.md",
+      "title": "Technical Construction Intelligence: LiquidAI/d1-3B Core Invariants",
+      "repository": "LiquidAI/d1-3B",
+      "source_version": "hf-liquidai-d1-3b",
+      "content_hash": "a0f69b892e537eca98417d330a57dbd79970d57515debd2f61d13473f1e3c2e5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T11:31:42.847Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-liquidai-d1-3b": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-liquidai-d1-3b",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/hf-liquidai-d1-3b-skill-operational-integration-playbook-for-liquidai-d1-3b.md",
+      "title": "Skill: Operational & Integration Playbook for LiquidAI/d1-3B",
+      "repository": "LiquidAI/d1-3B",
+      "source_version": "hf-liquidai-d1-3b",
+      "content_hash": "75d2e93fdf96cd65ae46c336e27ecad65409a2a60a2e58cfd39d59bac1b52f95",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T11:31:43.356Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-liquidai-d1-3b": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-liquidai-d1-3b",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-liquidai-d1-3b-verification-protocol-empirical-defect-shield-for-liquidai-d1-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for LiquidAI/d1-3B",
+      "repository": "LiquidAI/d1-3B",
+      "source_version": "hf-liquidai-d1-3b",
+      "content_hash": "9088a7cfcb928e0b1e71c0bbc28f56c739850a8212642359b5e99cda7215efde",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T11:31:43.909Z"
+    },
+    "candidate_directive-concurrency-permit-decoupling-from-network-i-o-flushes": {
+      "item_id": "candidate_directive-concurrency-permit-decoupling-from-network-i-o-flushes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7M0Q-concurrency-permit-decoupling-from-network-i-o-flushes.md",
+      "title": "Concurrency-Permit Decoupling from Network I/O Flushes",
+      "repository": "apache-pinot-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b915318b94d8ea9516bf5603281228fecfb26a58816f65802763f3834ae7b242",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T11:34:21.244Z"
+    },
+    "candidate_directive-polymorphic-storage-contract-defense-consuming-vs-immutable-segments": {
+      "item_id": "candidate_directive-polymorphic-storage-contract-defense-consuming-vs-immutable-segments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7M0R-polymorphic-storage-contract-defense-consuming-vs-immutable-segments.md",
+      "title": "Polymorphic Storage Contract Defense (Consuming vs Immutable Segments)",
+      "repository": "apache-pinot-learnings",
+      "source_version": "HEAD",
+      "content_hash": "08393803a7d86456b68f9c8b332ed8e81f129e2675fb2920ec7d6315c0420ee1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T11:34:21.736Z"
+    },
+    "candidate_directive-factory-failure-root-cause-preservation-across-dynamic-plugin-loaders": {
+      "item_id": "candidate_directive-factory-failure-root-cause-preservation-across-dynamic-plugin-loaders",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7M0R-factory-failure-root-cause-preservation-across-dynamic-plugin-loaders.md",
+      "title": "Factory Failure Root-Cause Preservation Across Dynamic Plugin Loaders",
+      "repository": "apache-pinot-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c73daebebab7b7cfd78f3bfe4f89c4510ca6fa30190fe2e27fbc0832a1905ddf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T11:34:22.228Z"
+    },
+    "agent_contract-agent-contract-apache-pinot-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-apache-pinot-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/apache-pinot-agent-contract-apache-pinot-autonomous-specialist-persona.md",
+      "title": "Agent Contract: apache/pinot Autonomous Specialist Persona",
+      "repository": "apache/pinot",
+      "source_version": "d5df0951",
+      "content_hash": "df8d18379835e3edad57d07dde84f46b465de8f972dbd81c206cb305fa1cb0e9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T11:31:46.088Z"
+    },
+    "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
+      "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4DGB-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
+      "repository": "zvec-ai-zvec-grep-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0085dea35af17d96607258f71ff14cf587989d98796339f97babceeba1247639",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-12T11:31:50.172Z"
+    },
+    "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
+      "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6BSP-hybrid-linear-conv-full-attention-layer-invariant.md",
+      "title": "Hybrid Linear-Conv / Full-Attention Layer Invariant",
+      "repository": "hf-liquidai-d1-3b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5b363be7d796931a8c10ecb004c950f8b80ca593ea14b538e9d773a593aa5ee0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T11:33:21.340Z"
+    },
+    "candidate_directive-single-pass-logit-extraction-invariant-zero-token-decision-routing": {
+      "item_id": "candidate_directive-single-pass-logit-extraction-invariant-zero-token-decision-routing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6BSQ-single-pass-logit-extraction-invariant-zero-token-decision-routing.md",
+      "title": "Single-Pass Logit Extraction Invariant (Zero-Token Decision Routing)",
+      "repository": "hf-liquidai-d1-3b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3846e708fc70b59186ed2178c60cf5bb3916c66431b951c022659ef47f0f01aa",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T11:33:21.820Z"
+    },
+    "candidate_directive-dynamic-tile-normalization-and-aspect-ratio-bounding-invariant": {
+      "item_id": "candidate_directive-dynamic-tile-normalization-and-aspect-ratio-bounding-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6BSR-dynamic-tile-normalization-and-aspect-ratio-bounding-invariant.md",
+      "title": "Dynamic Tile Normalization and Aspect-Ratio Bounding Invariant",
+      "repository": "hf-liquidai-d1-3b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "edc441440ecee4de41a51da3647ee337f0dff446650a4312cc80f3228b3df60f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T11:33:22.283Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-liquidai-d1-3b-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-liquidai-d1-3b-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-liquidai-d1-3b-learnings-technical-construction-intelligence-hf-liquidai-d1-3.md",
+      "title": "Technical Construction Intelligence: hf-liquidai-d1-3b-learnings Core Invariants",
+      "repository": "hf-liquidai-d1-3b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "04f9b55541ac0a74021b4477ae90e45e792f67c5a290b1ce4573d2cf427a5e96",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T11:33:22.739Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-hf-liquidai-d1-3b-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-hf-liquidai-d1-3b-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/hf-liquidai-d1-3b-learnings-skill-operational-integration-playbook-for-hf-liquid.md",
+      "title": "Skill: Operational & Integration Playbook for hf-liquidai-d1-3b-learnings",
+      "repository": "hf-liquidai-d1-3b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b50ec76843c9b01ab9482af87ba905789f7e069c4c1ec7ee460508c3839ea54f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T11:33:23.177Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-liquidai-d1-3b-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-liquidai-d1-3b-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-liquidai-d1-3b-learnings-verification-protocol-empirical-defect-shield-for-hf.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-liquidai-d1-3b-learnings",
+      "repository": "hf-liquidai-d1-3b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "58c697fc05e7800962f2847bad2544d7d45c5604730199a5aa4d8a4088da6af4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T11:33:23.584Z"
+    },
+    "agent_contract-agent-contract-apache-pinot-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-apache-pinot-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/apache-pinot-learnings-agent-contract-apache-pinot-learnings-autonomous-speciali.md",
+      "title": "Agent Contract: apache-pinot-learnings Autonomous Specialist Persona",
+      "repository": "apache-pinot-learnings",
+      "source_version": "HEAD",
+      "content_hash": "80e6eb819a35cca6e66993c9839b342f32d786a99b13784e8975fd939fd4b6d4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T11:34:23.181Z"
     }
   },
   "ai-builder-brain": {

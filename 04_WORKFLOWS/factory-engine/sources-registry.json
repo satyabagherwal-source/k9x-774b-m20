@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T11:15:16.586Z",
-    "lastVerified": "2026-12-12T11:15:16.586Z",
+    "lastChecked": "2026-12-12T11:31:49.390Z",
+    "lastVerified": "2026-12-12T11:31:49.390Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -193,9 +193,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-12T10:30:36.002Z",
+    "lastChecked": "2026-12-12T11:30:21.538Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-12T10:30:36.002Z"
+    "lastVerified": "2026-12-12T11:30:21.538Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -321,9 +321,9 @@
   "nginx-kubernetes-ingress": {
     "name": "kubernetes-ingress",
     "officialUrl": "https://github.com/nginx/kubernetes-ingress",
-    "lastChecked": "2026-12-11T13:18:18.202Z",
+    "lastChecked": "2026-12-12T11:30:14.040Z",
     "revisionIdentifier": "5159f84a",
-    "lastVerified": "2026-12-11T13:18:18.202Z"
+    "lastVerified": "2026-12-12T11:30:14.040Z"
   },
   "openziti-zrok": {
     "name": "zrok",
@@ -1960,9 +1960,9 @@
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
-    "lastChecked": "2026-12-12T05:13:18.218Z",
+    "lastChecked": "2026-12-12T11:30:16.530Z",
     "revisionIdentifier": "ea511942",
-    "lastVerified": "2026-12-12T05:13:18.218Z"
+    "lastVerified": "2026-12-12T11:30:16.530Z"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -6906,6 +6906,64 @@
     "contentHash": "68b8f9a15617fa3c090b56b030cdfefd87ea51397b3fffe142268b681dc3cf0e",
     "promotedRulesCount": 1,
     "recentFixesCount": 13,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "zvec-ai-zvec-grep": {
+    "name": "zvec-ai/zvec-grep",
+    "officialUrl": "https://github.com/zvec-ai/zvec-grep",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T11:30:09.896Z",
+    "lastVerified": "2026-12-12T11:30:09.896Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-zvec-ai-zvec-grep",
+    "contentHash": "d4cfb47ab2fd4e777bfce7137ab0a8164e161f94641b1e1bae51a96ba594c800",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-liquidai-d1-3b": {
+    "name": "LiquidAI/d1-3B",
+    "officialUrl": "https://huggingface.co/LiquidAI/d1-3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T11:30:09.174Z",
+    "lastVerified": "2026-12-12T11:30:09.174Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-liquidai-d1-3b",
+    "contentHash": "f977340299af27aef695020042e90c46795c7ce8a057c4f5aa8f683236cc701a",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kosi-libs-kodein": {
+    "name": "Kodein",
+    "officialUrl": "https://github.com/kosi-libs/Kodein",
+    "lastChecked": "2026-12-12T11:30:11.527Z",
+    "revisionIdentifier": "8ef0da27",
+    "lastVerified": "2026-12-12T11:30:11.527Z"
+  },
+  "apache-pinot": {
+    "name": "apache/pinot",
+    "officialUrl": "https://github.com/apache/pinot",
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-12T11:30:23.350Z",
+    "lastVerified": "2026-12-12T11:30:23.350Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-apache-pinot",
+    "contentHash": "5af2b67d906f156e8142cef34133820ce53de1686cd78e190269e7847eb47dac",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

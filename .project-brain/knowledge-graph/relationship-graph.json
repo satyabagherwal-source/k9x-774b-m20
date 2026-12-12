@@ -2,19 +2,19 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T11:16:30.408Z",
+  "updated_at": "2026-12-12T11:34:20.545Z",
   "statistics": {
-    "total_nodes": 917,
+    "total_nodes": 920,
     "total_edges": 335,
     "domain_distribution": {
       "D": 482,
       "M": 1,
-      "H": 216,
+      "H": 218,
       "J": 27,
       "K": 78,
       "L": 21,
       "G": 1,
-      "F": 56,
+      "F": 57,
       "B": 11,
       "E": 3,
       "I": 19,
@@ -20446,6 +20446,72 @@
       ],
       "created_at": "2026-12-12T11:16:30.408Z",
       "updated_at": "2026-12-12T11:16:30.408Z"
+    },
+    "DOM-F-42E37CE8": {
+      "id": "DOM-F-42E37CE8",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Cross-Modality Padding State Leak in Conv1D Ring Cache (BUG-LFM-CONV-01)",
+      "summary": "Conv1d filters shifted causal tokens across time steps $T-2, T-1, T$. When inputs are left-padded, the initial tokens $x_0, x_1$ have recept -> Depthwise 1D convolutions in causal language backbones require bilateral zero-masking before and after convolution execution.",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-liquidai-d1-3b/hf-liquidai-d1-3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T11:31:50.618Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-liquidai-d1-3b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-12T11:32:30.940Z",
+      "updated_at": "2026-12-12T11:32:30.940Z"
+    },
+    "DOM-H-C9C327DF": {
+      "id": "DOM-H-C9C327DF",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Extreme Aspect-Ratio Image Tiling Memory Crash (BUG-LFM-VISION-02)",
+      "summary": "Lack of hard clipping against `max_tiles` and missing geometric aspect-ratio tolerance bounds in the dynamic tiling allocator. -> Multimodal dynamic tiling systems must strictly cap the grid area and feature an aspect-ratio tolerance fallback.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-liquidai-d1-3b/hf-liquidai-d1-3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T11:31:50.618Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-liquidai-d1-3b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-12T11:33:20.766Z",
+      "updated_at": "2026-12-12T11:33:20.766Z"
+    },
+    "DOM-H-4BE40772": {
+      "id": "DOM-H-4BE40772",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Offloading Consuming Upsert Segment NPE Under Metadata TTL (BUG-PINOT-UPSERT-01)",
+      "summary": "The method `getMaxComparisonValue(IndexSegment segment)` accepted the top-level interface `IndexSegment` and assumed all implementations pos -> Narrow method signatures to the concrete subtype (`ImmutableSegmentImpl`) rather than relying on runtime reflection across a general abstrac",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://apache-pinot/apache-pinot-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T11:33:23.987Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apache-pinot)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-12T11:34:20.545Z",
+      "updated_at": "2026-12-12T11:34:20.545Z"
     }
   },
   "edges": [

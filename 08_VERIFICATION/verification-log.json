@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-5IKH",
-    "timestamp": "2026-12-10T11:57:22.625Z",
-    "repository": "zai-org/GLM-5.2",
-    "learningId": "learn-huggingface-zai-org-glm-5-2",
-    "contentHash": "422cde96c2bced801079289f43c0561d0ad2486f272f3e05783d872d752e1e16",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-5OFO",
-    "timestamp": "2026-12-10T11:57:30.228Z",
-    "repository": "EL4CTEO/fast-anything",
-    "learningId": "learn-github-el4cteo-fast-anything",
-    "contentHash": "d177d6802d2c80e4058974345d67ed3f009c6d209d850b4b358ca7aebe9e7968",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-5Y0K",
-    "timestamp": "2026-12-10T11:57:42.644Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "9650c27123faa2f56aaed13821fb650a91e7b79159f526f580d93dc0f855691a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-JWHB",
     "timestamp": "2026-12-10T12:08:33.839Z",
     "repository": "openai/gpt-oss-20b",
@@ -7492,6 +7447,51 @@
     "contentHash": "f6e270ecd29046759142ff98a0d336e6fec0d3e3e38e106a8ab52535611a35a3",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-470F",
+    "timestamp": "2026-12-12T11:31:41.823Z",
+    "repository": "LiquidAI/d1-3B",
+    "learningId": "learn-huggingface-liquidai-d1-3b",
+    "contentHash": "f977340299af27aef695020042e90c46795c7ce8a057c4f5aa8f683236cc701a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-4896",
+    "timestamp": "2026-12-12T11:31:43.434Z",
+    "repository": "zvec-ai/zvec-grep",
+    "learningId": "learn-github-zvec-ai-zvec-grep",
+    "contentHash": "d4cfb47ab2fd4e777bfce7137ab0a8164e161f94641b1e1bae51a96ba594c800",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-48LY",
+    "timestamp": "2026-12-12T11:31:43.894Z",
+    "repository": "apache/pinot",
+    "learningId": "learn-github-apache-pinot",
+    "contentHash": "5af2b67d906f156e8142cef34133820ce53de1686cd78e190269e7847eb47dac",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

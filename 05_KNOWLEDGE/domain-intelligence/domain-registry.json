@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T11:16:31.244Z",
-  "total_records": 3912,
+  "last_updated": "2026-12-12T11:34:22.716Z",
+  "total_records": 3918,
   "domains": {
     "A": {
       "total": 40,
@@ -1462,7 +1462,7 @@
       ]
     },
     "F": {
-      "total": 176,
+      "total": 177,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1639,7 +1639,8 @@
         "domain_intelligence-design-intelligence-kuratlielia-uiarc-learnings-core-invariants",
         "domain_intelligence-design-intelligence-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-",
         "DOM-F-C7FC4F49",
-        "DOM-F-3A4956AA"
+        "DOM-F-3A4956AA",
+        "DOM-F-42E37CE8"
       ]
     },
     "G": {
@@ -2264,7 +2265,7 @@
       ]
     },
     "H": {
-      "total": 1007,
+      "total": 1011,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3272,7 +3273,11 @@
         "DOM-H-788C80A1",
         "domain_intelligence-technical-construction-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings",
         "DOM-H-5CEC7E68",
-        "DOM-H-ED8ECAA8"
+        "DOM-H-ED8ECAA8",
+        "domain_intelligence-technical-construction-intelligence-liquidai-d1-3b-core-invariants",
+        "DOM-H-C9C327DF",
+        "domain_intelligence-technical-construction-intelligence-hf-liquidai-d1-3b-learnings-core-invariants",
+        "DOM-H-4BE40772"
       ]
     },
     "I": {
@@ -3514,7 +3519,7 @@
       ]
     },
     "J": {
-      "total": 76,
+      "total": 77,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -3591,7 +3596,8 @@
         "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-core-invariants",
         "domain_intelligence-search-distribution-intelligence-kuberwastaken-claurst-learnings-core-invariants",
         "domain_intelligence-search-distribution-intelligence-meshery-meshery-core-invariants",
-        "domain_intelligence-search-distribution-intelligence-meshery-meshery-learnings-core-invariants"
+        "domain_intelligence-search-distribution-intelligence-meshery-meshery-learnings-core-invariants",
+        "domain_intelligence-search-distribution-intelligence-zvec-ai-zvec-grep-core-invariants"
       ]
     },
     "K": {
@@ -47652,8 +47658,8 @@
       "title": "Technical Construction Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-pinot-technical-construction-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "cc1a13cfd69d320b85af8965aaaf62d63f48094d741d5dddf85ed29b0889d032",
-      "created_at": "2026-12-09T07:24:38.381Z"
+      "content_hash": "c93b0b4a673e0b8905529ac24f4811d5f79f357ed238fc1cd9f6c1cb532f323a",
+      "created_at": "2026-12-12T11:31:45.699Z"
     },
     "DOM-H-CC34C8D8": {
       "record_id": "DOM-H-CC34C8D8",
@@ -47703,8 +47709,8 @@
       "title": "Technical Construction Intelligence: apache-pinot-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-pinot-learnings-technical-construction-intelligence-apache-pinot-learning.md",
       "repository": "apache-pinot-learnings",
-      "content_hash": "691a397251e150e7314f723ae195ea90aab0cf7a1d7a6abd38f7c2ff98559f3c",
-      "created_at": "2026-12-09T07:24:44.967Z"
+      "content_hash": "f9dc27f00b90bcdf0afc498ce0d8caf4b186cdb7aa6c795429c5ef5d4d8b672b",
+      "created_at": "2026-12-12T11:34:22.716Z"
     },
     "domain_intelligence-research-knowledge-intelligence-llamaindex-ocria-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-llamaindex-ocria-1-core-invariants",
@@ -68983,6 +68989,135 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-12T11:16:30.355Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-liquidai-d1-3b-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-liquidai-d1-3b-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: LiquidAI/d1-3B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-liquidai-d1-3b-technical-construction-intelligence-liquidai-d1-3b-core-invari.md",
+      "repository": "LiquidAI/d1-3B",
+      "content_hash": "a0f69b892e537eca98417d330a57dbd79970d57515debd2f61d13473f1e3c2e5",
+      "created_at": "2026-12-12T11:31:42.847Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-zvec-ai-zvec-grep-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-zvec-ai-zvec-grep-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: zvec-ai/zvec-grep Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-zvec-ai-zvec-grep-search-distribution-intelligence-zvec-ai-zvec-grep-core-invari.md",
+      "repository": "zvec-ai/zvec-grep",
+      "content_hash": "b693825fa518183a44c6779ebd495ab3d570e9a90376999604aed46ead756015",
+      "created_at": "2026-12-12T11:31:43.907Z"
+    },
+    "DOM-F-42E37CE8": {
+      "record_id": "DOM-F-42E37CE8",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Cross-Modality Padding State Leak in Conv1D Ring Cache (BUG-LFM-CONV-01)",
+      "content": "Depthwise 1D convolutions in causal language backbones require bilateral zero-masking before and after convolution execution.",
+      "content_hash": "44e91244197280047324272aee15beb3e6b453e78f92aca512e49491e0f17782",
+      "summary": "Conv1d filters shifted causal tokens across time steps $T-2, T-1, T$. When inputs are left-padded, the initial tokens $x_0, x_1$ have recept -> Depthwise 1D convolutions in causal language backbones require bilateral zero-masking before and after convolution execution.",
+      "provenance": {
+        "source_uri": "project://hf-liquidai-d1-3b/hf-liquidai-d1-3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T11:31:50.618Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-liquidai-d1-3b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` specifies `\"conv_L_cache\": 3`, `\"conv_bias\": false`, `\"padding_side\": \"left\"`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T11:32:30.837Z"
+    },
+    "DOM-H-C9C327DF": {
+      "record_id": "DOM-H-C9C327DF",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Extreme Aspect-Ratio Image Tiling Memory Crash (BUG-LFM-VISION-02)",
+      "content": "Multimodal dynamic tiling systems must strictly cap the grid area and feature an aspect-ratio tolerance fallback.",
+      "content_hash": "e51f13e8229b715d5ad7e1efdfbc26750eebadb49666943adc08042b6abacee9",
+      "summary": "Lack of hard clipping against `max_tiles` and missing geometric aspect-ratio tolerance bounds in the dynamic tiling allocator. -> Multimodal dynamic tiling systems must strictly cap the grid area and feature an aspect-ratio tolerance fallback.",
+      "provenance": {
+        "source_uri": "project://hf-liquidai-d1-3b/hf-liquidai-d1-3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T11:31:50.618Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-liquidai-d1-3b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json`: `\"max_tiles\": 10`, `\"min_tiles\": 2`, `\"max_num_patches\": 1024`, `\"max_pixels_tolerance\": 2.0`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T11:33:20.653Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-liquidai-d1-3b-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-liquidai-d1-3b-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-liquidai-d1-3b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-liquidai-d1-3b-learnings-technical-construction-intelligence-hf-liquidai-d1-3.md",
+      "repository": "hf-liquidai-d1-3b-learnings",
+      "content_hash": "04f9b55541ac0a74021b4477ae90e45e792f67c5a290b1ce4573d2cf427a5e96",
+      "created_at": "2026-12-12T11:33:22.739Z"
+    },
+    "DOM-H-4BE40772": {
+      "record_id": "DOM-H-4BE40772",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Offloading Consuming Upsert Segment NPE Under Metadata TTL (BUG-PINOT-UPSERT-01)",
+      "content": "Narrow method signatures to the concrete subtype (`ImmutableSegmentImpl`) rather than relying on runtime reflection across a general abstraction (`IndexSegment`) when behavioral assumptions (like pre-computed column statistics) only exist on the concrete subtype.",
+      "content_hash": "7e012be894632f10a662a99c62e9c673135d2ecef203ffd8a09a0fe1db5372a2",
+      "summary": "The method `getMaxComparisonValue(IndexSegment segment)` accepted the top-level interface `IndexSegment` and assumed all implementations pos -> Narrow method signatures to the concrete subtype (`ImmutableSegmentImpl`) rather than relying on runtime reflection across a general abstrac",
+      "provenance": {
+        "source_uri": "project://apache-pinot/apache-pinot-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T11:33:23.987Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apache-pinot)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `f4859a17`, PR `#20385`, Issue `#20385`. Tests added: `BasePartitionUpsertMetadataManagerTest.testOutOfMetadataTTLSkipsEmptySegment` and `ConcurrentMapPartitionUpsertMetadataManagerTest.testOffloadConsumingSegmentWithMetadataTTL`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T11:34:20.476Z"
     }
   }
 }

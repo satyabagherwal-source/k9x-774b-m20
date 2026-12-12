@@ -18387,3 +18387,9 @@
 | `CYCLE-20261212-IZQP` | `2026-12-12T11:15:12.625Z` | `autotrust/GLM5.3-Flash-E224-DGX-Spark` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13674, Rule 13675` | Yes (`f6e270ec...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T11:15:48.321Z` | `hf-autotrust-glm5.3-flash-e224-dgx-spark` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-ED8ECAA8` [Domain H] | Yes (`ab0ee089...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T11:16:30.412Z` | `volcengine-openviking` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-5B819E5C` [Domain K] | Yes (`d4a3c98c...`) |
+| `CYCLE-20261212-470F` | `2026-12-12T11:31:41.823Z` | `LiquidAI/d1-3B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13676, Rule 13677, Rule 13679` | Yes (`f9773402...`) |
+| `CYCLE-20261212-4896` | `2026-12-12T11:31:43.434Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md` | Yes (`d4cfb47a...`) |
+| `CYCLE-20261212-48LY` | `2026-12-12T11:31:43.894Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13678, Rule 13680, Rule 13681` | Yes (`5af2b67d...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T11:32:30.949Z` | `hf-liquidai-d1-3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-42E37CE8` [Domain F] | Yes (`44e91244...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T11:33:20.773Z` | `hf-liquidai-d1-3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C9C327DF` [Domain H] | Yes (`e51f13e8...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T11:34:20.552Z` | `apache-pinot` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-4BE40772` [Domain H] | Yes (`7e012be8...`) |

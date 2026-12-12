@@ -18420,3 +18420,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark` | `https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-12T11:15:12.631Z |
 | `learn-dom-h-ed8ecaa8` | `project://hf-autotrust-glm5.3-flash-e224-dgx-spark` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md` | 2026-12-12T11:15:48.321Z |
 | `learn-dom-k-5b819e5c` | `project://volcengine-openviking` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/volcengine-openviking-learnings.md` | 2026-12-12T11:16:30.412Z |
+| `learn-huggingface-liquidai-d1-3b` | `https://huggingface.co/LiquidAI/d1-3B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-12T11:31:41.830Z |
+| `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `8391b0d8` | Multi-dimensional audit evidence | 2026-12-12T11:31:43.442Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `d5df0951` | Multi-dimensional audit evidence | 2026-12-12T11:31:43.901Z |
+| `learn-dom-f-42e37ce8` | `project://hf-liquidai-d1-3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md` | 2026-12-12T11:32:30.949Z |
+| `learn-dom-h-c9c327df` | `project://hf-liquidai-d1-3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md` | 2026-12-12T11:33:20.773Z |
+| `learn-dom-h-4be40772` | `project://apache-pinot` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md` | 2026-12-12T11:34:20.552Z |

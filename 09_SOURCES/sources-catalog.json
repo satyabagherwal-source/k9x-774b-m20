@@ -185,8 +185,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/d1-3B",
     "sourceVersion": "hf-liquidai-d1-3b",
     "license": "Open-Source",
-    "contentHash": "fab857e076b8329681eb1074ab4b91084d79cc2da03447dff1b9dd5c2c8fe93b",
-    "lastHarvestedAt": "2026-12-11T09:38:39.888Z",
+    "contentHash": "f977340299af27aef695020042e90c46795c7ce8a057c4f5aa8f683236cc701a",
+    "lastHarvestedAt": "2026-12-12T11:31:41.830Z",
     "learningId": "learn-huggingface-liquidai-d1-3b"
   },
   "hf-cactus-compute-whistle": {
@@ -7133,10 +7133,10 @@
     "repository": "zvec-ai/zvec-grep",
     "platform": "github",
     "sourceUrl": "https://github.com/zvec-ai/zvec-grep",
-    "sourceVersion": "7a9395e0",
+    "sourceVersion": "8391b0d8",
     "license": "Apache-2.0",
-    "contentHash": "37d08c5b4c8ba48f436cc7b084e0701fdf564507680b37ea51658c275843fa78",
-    "lastHarvestedAt": "2026-12-10T03:44:36.512Z",
+    "contentHash": "d4cfb47ab2fd4e777bfce7137ab0a8164e161f94641b1e1bae51a96ba594c800",
+    "lastHarvestedAt": "2026-12-12T11:31:43.442Z",
     "learningId": "learn-github-zvec-ai-zvec-grep"
   },
   "jetbrains-kotlinconf-app": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "4b98b1e5",
+    "sourceVersion": "d5df0951",
     "license": "Apache-2.0",
-    "contentHash": "8427005791799dd0f7f676abdc1c49dd167b60ba0ab241e1b0eb10524fce97f6",
-    "lastHarvestedAt": "2026-12-10T07:55:30.231Z",
+    "contentHash": "5af2b67d906f156e8142cef34133820ce53de1686cd78e190269e7847eb47dac",
+    "lastHarvestedAt": "2026-12-12T11:31:43.901Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {
