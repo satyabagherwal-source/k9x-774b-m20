@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T10:14:20.385Z",
+  "timestamp": "2026-12-12T20:09:58.049Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ontos-ai-knowhere-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ontos-ai-knowhere-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T10:14:20.385Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T20:09:58.049Z`  
 > **Learning ID**: `LEARN-EVO-ontos-ai-knowhere-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ontos-ai-knowhere-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source**: github ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
-> **Source Version**: `e42c2153`  
+> **Source Version**: `0cce2091`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T10:14:13.024Z  
+> **Timestamp**: 2026-12-12T20:09:09.270Z  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T10:14:13.019Z  
+> **Harvest Timestamp**: 2026-12-12T20:09:09.265Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4270 stars
+- **Stars / Engagement**: 4317 stars
 
 ---
 
@@ -1009,11 +1009,11 @@ class ApiTelemetryMiddleware:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #618** (2026-12-10): **[Bug]: PDF ingestion aborts when TOC extraction rejects the confirmed start page**
+  *Symptoms*: ### Affected area  Worker, document parsing  ### What happened  A PDF processed with the Page Memory track failed during document profiling before indexing began. The TOC confirmation pass accepted page 2 as the start. The extraction pass scanned pages 2–6, classified page 2 as non-TOC, and returned 23 TOC entries from page 3. The boundary check stopped at page 2 and discarded all 23 entries. The job surfaced as an `UNKNOWN` parse failure.  ```text RuntimeError: VLM TOC extractor returned no entries for confirmed TOC pages ```  ### What I expected  When the two passes disagree on the start page, the worker should recover a verified TOC start or continue with the existing no-TOC behavior so the PDF can finish parsing and become searchable.  ### Reproduction steps  Use a PDF profiling fixture with stubbed VLM responses to reproduce the sequence observed in the worker logs.  1. Return page 2 as the confirmed TOC start. 2. For the extraction batch over pages 2–6, mark page 3 as TOC with entries and mark pages 2, 4, 5, and 6 as non-TOC. 3. Run Page Memory profiling. The boundary check keeps zero TOC entries, and the document-processing job fails before indexing.  ### Additional context  Observed on a hosted production retry on December 9, 2026. Related issue #321 records a JSON decoding error with the same final exception.
+
 - **Issue #501** (2026-11-06): **[Bug]: V2 full ingestion omits page images for short scanned PDFs**
   *Symptoms*: ## Affected area  REST API, Worker, Document parsing  ## Summary  A one-page, image-only PDF without a table of contents completed a V2 full ingestion job with status `done`. Knowhere classified it as scanned, then used the whole-document path. The result contained one `page` chunk with an empty body, zero page images, and no page asset references. A downstream agent received no content from which to read the scanned fields.  Scanned PDFs should use page-based processing regardless of page count and expose readable page images with page references. A short, text-based PDF without a table of contents can continue to use the whole-document path.  ## Reproduction steps  1. Create a one-page PDF containing only a raster image with legible synthetic text. Use a PDF without a table of contents or a selectable text layer. 2. Submit it through `POST /v2/jobs` with `ingestion_mode: "full"` and complete the file upload. 3. Wait for `done`, then inspect the result archive and published document chunks. Check whether the page chunk contains a page image reference and whether the referenced image is readable.  ## Acceptance criteria  - A one-page scanned PDF produces a readable image for page 1, with its reference available in the published chunks and its image included in the result archive. - Scanned PDFs use page-based processing on both sides of the five-page threshold. - A short, text-based PDF without a table of contents still returns its original text through the whole-document pat
-
-- **Issue #399** (2026-09-09): **Fix retrieval 500 caused by idle-in-transaction connection termination**
-  *Symptoms*: ## Summary  Production retrieval requests can return HTTP 500 when the request-scoped async SQLAlchemy session holds an idle PostgreSQL transaction while the agentic retrieval episode waits on an external LLM/agent call.  ## Production evidence  - Alert window: 2026-09-09 09:49:44–10:24:46 CST - Failing endpoint: `POST /v1/retrieval/query` - Failing API task: `dfeb34741b2748c190c73d0f9d57d1fe` - Task private IP: `10.0.136.212` - Trace: `01a083eb5f607c35931721077dafb81b` - Failure time: 2026-09-09 10:08:27 CST (`02:08:27 UTC`) - HTTP result: `500 Internal Server Error`  Aurora PostgreSQL logged 12 seconds before the API error:  ```text 2026-09-09 02:08:15 UTC:10.0.136.212(...):postgres@knowhere:...:FATAL: terminating connection due to idle-in-transaction timeout ```  The API then attempted the final document hydration query using that closed connection:  ```text asyncpg.exceptions._base.InterfaceError: connection is closed ```  The API invalidated the connection and established a replacement connection about four seconds later. The task remained healthy and was not restarted. No Aurora failover or restart event was found.  ## Root cause  The retrieval route receives a request-scoped `AsyncSession` from `get_db()` and passes it through the retrieval pipeline. In the agentic path:  1. The route performs initial database work. 2. `_run_agent_explore_route()` waits for `harness.run_episode(...)`. 3. The episode took 71.575 seconds in the failing request. 4. The same session/transa
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1030,291 +1030,382 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e42c2153` (2026-12-06)
-**Commit Message**: Merge pull request #611 from Ontos-AI/fix/wangbinqi/sqlalchemy-cancel-cleanup
+### Incident Patch 1: `2d86e1b2` (2026-12-12)
+**Commit Message**: Potential fix for pull request finding 'CodeQL / Unused import'
 
-Return cancelled database connections to the pool
+Co-authored-by: Copilot Autofix powered by AI <62310815+github-advanced-security[bot]@users.noreply.github.com>
 
-**File**: `apps/api/app/repositories/api_key_repository.py` (modified, +4/-3)
+**File**: `packages/shared-python/shared/services/ai/openai_compatible_client_sync.py` (modified, +0/-1)
 ```diff
-@@ -8,6 +8,7 @@
- from sqlalchemy.ext.asyncio import AsyncSession
- 
- from shared.models.database.api_key import APIKey
-+from shared.utils.affected_rows import count_affected_rows
- 
- 
- class APIKeyRepository(BaseRepository[APIKey, dict, dict]):
-@@ -82,19 +83,19 @@ async def update_last_used(self, session: AsyncSession, api_key_id: str) -> bool
-             .where(APIKey.id == api_key_id)
-             .values(last_used_at=datetime.now(timezone.utc).replace(tzinfo=None))
-         )
--        return result.rowcount > 0
-+        return count_affected_rows(result) > 0
- 
-     async def deactivate(self, session: AsyncSession, api_key_id: str) -> bool:
-         """Deactivate an API key."""
-         result = await session.execute(
-             update(APIKey).where(APIKey.id == api_key_id).values(is_active=False)
-         )
--        return result.rowcount > 0
-+        return count_affected_rows(result) > 0
- 
-     async def delete_by_id(self, session: AsyncSession, api_key_id: str) -> bool:
-         """Delete an API key."""
-         result = await session.execute(delete(APIKey).where(APIKey.id == api_key_id))
--        return result.rowcount > 0
-+        return count_affected_rows(result) > 0
- 
-     async def get_by_user_and_name(
-         self, session: AsyncSession, user_id: str, name: str
+@@ -22,7 +22,6 @@
+ from shared.core.exceptions.domain_exceptions import (
+     InvalidByokConfigException,
+     LLMServiceException,
+-    UnavailableException,
+ )
+ from shared.core.exceptions.knowhere_exception import KnowhereException
+ from shared.services.ai.byok_provider_error import classify_byok_provider_error
 ```
 
-**File**: `apps/api/app/repositories/base_repository.py` (modified, +3/-1)
-```diff
-@@ -12,6 +12,8 @@
- from sqlalchemy.future import select
- from sqlalchemy.orm import DeclarativeBase
- 
-+from shared.utils.affected_rows import count_affected_rows
-+
- # Generic type definitions.
- ModelType = TypeVar("ModelType", bound=DeclarativeBase)
- CreateSchemaType = TypeVar("CreateSchemaType")
-@@ -166,7 +168,7 @@ async def delete(self, db: AsyncSession, id: Any) -> bool:
-             raise AttributeError(f"Model {self.model.__name__} does not define an id")
-         result = await db.execute(delete(self.model).where(model_id == id))
-         await db.commit()
--        return result.rowcount > 0
-+        return count_affected_rows(result) > 0
- 
-     async def exists(self, db: AsyncSession, id: Any) -> bool:
-         """
-```
+---
 
-**File**: `apps/api/app/repositories/job_repository.py` (modified, +4/-3)
-```diff
-@@ -15,6 +15,7 @@
- from shared.models.database.job import Job
- from shared.models.database.job_state_history import JobStateHistory
- from shared.models.schemas.job_metadata import JobMetadataHelper
-+from shared.utils.affected_rows import count_affected_rows
- 
- 
- class JobRepository:
-@@ -198,7 +199,7 @@ async def update_job_s3_key(
-             stmt = update(Job).where(Job.job_id == job_id).values(s3_key=s3_key)
-             result = await db.execute(stmt)
-             await db.commit()
--            return result.rowcount > 0
-+            return count_affected_rows(result) > 0
- 
-         except Exception as e:
-             logger.error(f"Failed to update S3 key for job {job_id}: {e}")
-@@ -235,7 +236,7 @@ async def update_job_file_url(
-             result = await db.execute(stmt)
-             await db.commit()
- 
--            if result.rowcount == 0:
-+            if count_affected_rows(result) == 0:
-                 return False
- 
-             # Update Redis cache
-@@ -313,7 +314,7 @@ async def update_job_status(
-             result = await db.execute(stmt)
-             await db.commit()
- 
--            if result.rowcount > 0:
-+            if count_affected_rows(result) > 0:
-                 logger.info(f"Job {job_id} status updated to {status}")
-                 return True
-             return False
-```
+### Incident Patch 2: `0cce2091` (2026-12-12)
+**Commit Message**: Merge pull request #624 from Ontos-AI/fix/wangbinqi/byok-provider-validation
 
-**File**: `apps/api/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ dependencies = [
-     "fastapi==0.135.1",
-     "uvicorn==0.34.3",
-     "starlette==0.52.1",
--    "sqlalchemy==2.0.42",
-+    "sqlalchemy==2.0.58",
-     "alembic==1.13.1",
-     "redis==5.3.1",
-     "celery==5.5.3",
-```
+Validate BYOK endpoints and retry only transient failures
 
-**File**: `apps/api/tests/contract/test_api_pool_cancellation_contract.py` (added, +108/-0)
+**File**: `apps/api/app/services/document_ingestion/service.py` (modified, +6/-1)
 ```diff
-@@ -0,0 +1,108 @@
-+"""Owned PostgreSQL checks for how the API pool treats cancelled database work.
-+
-+A v2 retrieval request is cancelled when its client disconnects. The
-+cancellation can reach SQLAlchemy while it is already closing a connection,
-+and whatever that request left on the connection reaches the pool's reset.
-+"""
-+
-+from __future__ import annotations
-+
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
 +import asyncio
-+from importlib import import_module
-+from types import ModuleType
-+from typing import Any
+ import os
+ import uuid
+ from collections.abc import Callable
+@@ -35,6 +36,7 @@
+ from app.services.document_ingestion.demo_scope import resolve_demo_scope
+ from shared.core.exceptions.domain_exceptions import (
+     ConflictException,
++    InvalidByokConfigException,
+     JobOperationException,
+     NotFoundException,
+     PermissionDeniedException,
+@@ -45,6 +47,7 @@
+ from shared.core.exceptions.webhook_exceptions import WebhookConfigException
+ from shared.models.schemas.job import ConfirmUploadRequest, JobCreateBase, JobCreateV2, JobResponse
+ from shared.models.schemas.job_metadata import JobMetadataHelper
++from shared.services.ai.byok_validation import validate_byok_config
+ from shared.services.http.url_file_type import resolve_file_extension_async
+ from shared.services.http.url_security import validate_http_url_and_resolve_ip_async
+ 
+@@ -170,7 +173,7 @@ async def _create_job_with_command_factory(
+             raise
+         except NotFoundException:
+             raise
+-        except ValidationException:
++        except (InvalidByokConfigException, ValidationException):
+             raise
+         except ConflictException:
+             raise
+@@ -225,6 +228,8 @@ async def _validate_create_payload(
+         api_version: ApiVersion,
+     ) -> str:
+         _validate_public_mode_selector_fields(payload, api_version=api_version)
++        if isinstance(payload, JobCreateV2) and payload.llm_config is not None:
++            await asyncio.to_thread(validate_byok_config, payload.llm_config)
+ 
+         if (
+             isinstance(payload, JobCreateV2)
+```
+
+**File**: `apps/api/tests/contract/test_exception_handlers_contract.py` (modified, +42/-0)
+```diff
+@@ -3,6 +3,9 @@
+ import sys
+ from pathlib import Path
+ from typing import cast
++from unittest.mock import AsyncMock
 +
 +import pytest
-+from sqlalchemy import text
-+from sqlalchemy.engine import URL, make_url
-+from sqlalchemy.util import greenlet_spawn
+ 
+ from fastapi import FastAPI
+ from httpx import ASGITransport, AsyncClient
+@@ -89,3 +92,42 @@ async def test_get_to_post_only_route_returns_method_not_allowed() -> None:
+     assert response_json["success"] is False
+     assert error["code"] == "METHOD_NOT_ALLOWED"
+     assert error["message"] == "Method not allowed"
 +
-+from shared.testing.contract_runtime import (
-+    PostgreSQLProcess,
-+    clear_application_modules,
-+    configure_contract_environment,
-+    get_contract_database_url,
++
++@pytest.mark.parametrize(
++    "base_url",
++    ["https://localhost/v1", "https://user:example@localhost/v1", "http://provider.example.test/v1"],
 +)
-+
-+CANCELLATION_REPEATS: int = 20
-+
-+
-+def loadApiDatabase(
-+    monkeypatch: pytest.MonkeyPatch, postgresql_proc: PostgreSQLProcess
-+) -> ModuleType:
-+    configure_contract_environment(monkeypatch, postgresql_proc)
-+    # Production runs the queue pool; the contract default of NullPool has no slots to leak.
-+    monkeypatch.setenv("DB_USE_NULL_POOL", "false")
-+    url: URL = make_url(get_contract_database_url()).set(database="postgres")
-+    monkeypatch.setenv("DATABASE_URL", url.render_as_string(hide_password=False))
-+    clear_application_modules()
-+    return import_module("shared.core.database")
-+
-+
-+@pytest.mark.asyncio
-+async def test_repeated_cancellation_returns_the_connection(
++async def test_create_job_rejects_unsafe_byok_before_creating_job(
 +    monkeypatch: pytest.MonkeyPatch,
-+    postgresql_proc: PostgreSQLProcess,
++    base_url: str,
 +) -> None:
-+    database: ModuleType = loadApiDatabase(monkeypatch, postgresql_proc)
-+    pool: Any = database.engine.sync_engine.pool
-+    isQueryRunning: asyncio.Event = asyncio.Event()
++    _prepare_api_app_imports()
++    from app.api.v2.routes import jobs
++    from app.core.exception_handlers import setup_exception_handlers
++    from app.services.rate_limit.data_structures import CurrentUser
 +
-+    async def runSlowQuery() -> None:
-+        async with database.AsyncSessionFactory() as session:
-+            await session.scalar(text("SELECT 1"))
-+            isQueryRunning.set()
-+            await session.execute(text("SELECT pg_sleep(30)"))
++    app: FastAPI = FastAPI()
++    app.include_router(jobs.router, prefix="/v2/jobs")
++    setup_exception_handlers(app)
++    app.dependency_overrides[jobs.get_db] = lambda: None
++    app.dependency_overrides[jobs.require_billing_limits] = lambda: CurrentUser("test-user", "guest")
++    app.dependency_overrides[jobs.require_write_permission] = lambda: None
++    create_job: AsyncMock = AsyncMock()
++    monkeypatch.setattr(jobs._document_ingestion_service._creation_service, "create_job", create_job)
 +
++    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
++        response = await client.post("/v2/jobs", json={
++            "source_type": "file",
++            "file_name": "example.png",
++            "llm_config": {
++                "vision": {"api_key": "test-key", "model": "test-model", "base_url": base_url},
++            },
++        })
++
++    assert response.status_code == 422
++    error = response.json()["error"]
++    assert error["code"] == "INVALID_ARGUMENT"
++    assert error["details"]["reason"] == "INVALID_BYOK_CONFIG"
++    assert error["details"]["field"] == "llm_config.vision.base_url"
++    create_job.assert_not_awaited()
+```
+
+**File**: `apps/worker/app/core/tasks/base_task.py` (modified, +5/-1)
+```diff
+@@ -8,7 +8,10 @@
+ from celery import Task
+ from loguru import logger
+ 
+-from shared.core.exceptions.domain_exceptions import UnknownException
++from shared.core.exceptions.domain_exceptions import (
++    InvalidByokConfigException,
++    UnknownException,
++)
+ from shared.core.exceptions.knowhere_exception import KnowhereException
+ from shared.core.logging import LogEvent
+ 
+@@ -17,6 +20,7 @@ class DocumentIngestionBaseTask(Task):
+     """Base task class for worker-side Document Ingestion error handling."""
+ 
+     finalize_job_on_failure: bool = True
++    throws: tuple[type[Exception], ...] = (InvalidByokConfigException,)
+ 
+     def on_success(self, retval, task_id, args, kwargs):
+         """Task success callback."""
+```
+
+**File**: `apps/worker/app/services/document_ingestion/processing_run.py` (modified, +12/-1)
+```diff
+@@ -41,10 +41,15 @@
+     cleanup_stage_tracker,
+     init_stage_tracker,
+ )
++from pydantic import ValidationError
++
+ from shared.core.exceptions.domain_exceptions import (
++    InvalidByokConfigException,
+     UnavailableException,
+ )
+ from shared.models.schemas.job_metadata import JobMetadataHelper
++from shared.models.schemas.llm_config import LLMConfig
++from shared.services.ai.byok_validation import validate_byok_config
+ from shared.services.ai.llm_overrides import cleanup_llm_overrides, init_llm_overrides
+ from shared.services.ai.token_tracking import cleanup_token_tracker, init_token_tracker
+ from shared.services.jobs.lifecycle.service import get_sync_job_lifecycle_service
+@@ -143,10 +148,16 @@ def _run_parse_job(
+ ) -> dict[str, object]:
+     if job_context.parsingOwnerToken is not None:
+         ParsingOwnership().assertOwned(job_id, job_context.parsingOwnerToken)
 +    try:
-+        query: asyncio.Task[None] = asyncio.create_task(runSlowQuery())
-+        await asyncio.wait_for(isQueryRunning.wait(), timeout=10)
-+        await asyncio.sleep(0.2)
-+        # Nested task cancellation or an AnyIO cancel scope delivers the
-+        # cancellation again while SQLAlchemy closes the invalidated connection.
-+        for _ in range(CANCELLATION_REPEATS):
-+            if query.done():
-+                break
-+            query.cancel()
-+            await asyncio.sleep(0)
-+        await asyncio.wait_for(asyncio.gather(query, return_exceptions=True), timeout=10)
++        llm_config: LLMConfig | None = JobMetadataHelper.get_llm_config(job_context.job_metadata)
++    except ValidationError:
++        raise InvalidByokConfigException("The job has an invalid BYOK configuration.") from None
++    if llm_config is not None:
++        validate_byok_config(llm_config)
+     lifecycle_service.update_progress(job_id, progress=10, message="Parsing document...")
+     token_usage_dict = init_token_tracker()
+     stage_timing_dict = init_stage_tracker()
+-    init_llm_overrides(JobMetadataHelper.get_llm_config(job_context.job_metadata))
++    init_llm_overrides(llm_config)
+ 
+     try:
+         prepared_source = prepare_source_file(
+```
+
+**File**: `apps/worker/app/services/document_parser/formats/image/parser.py` (modified, +2/-0)
+```diff
+@@ -173,6 +173,8 @@ def ask_image(
+                 if isinstance(resp, str) and resp.strip().lower() in ("null", "none"):
+                     resp = None
+             return resp
++        except KnowhereException:
++            raise
+         except Exception as e:
+             logger.error(f"Failed to understand image content: {e}\nResponse: {resp}")
+             raise LLMServiceException(
+```
+
+**File**: `apps/worker/tests/contract/test_image_parse_contract.py` (modified, +32/-1)
+```diff
+@@ -2,7 +2,9 @@
+ 
+ import os
+ from pathlib import Path
++from types import SimpleNamespace
+ from typing import Any
++from unittest.mock import Mock
+ 
+ os.environ.setdefault("DATABASE_URL", "postgresql+asyncpg://test:test@localhost/test")
+ os.environ.setdefault("TMP_PATH", "/tmp/knowhere-test")
+@@ -18,7 +20,10 @@
+ from app.services.document_parser.formats.image.parser import parse_image
+ from app.services.document_parser.formats.image.vlm_input import MAX_VLM_FRAMES
+ from app.services.document_parser.orchestration.postprocess import apply_parse_postprocess
+-from shared.core.exceptions.domain_exceptions import ImageParsingException
++from shared.core.exceptions.domain_exceptions import (
++    ImageParsingException,
++    InvalidByokConfigException,
++)
+ from shared.services.ai.summary.model import AssetSummary
+ from shared.services.chunks.dataframe_chunk_converter import dataframe_to_chunks
+ 
+@@ -299,3 +304,29 @@ def test_image_parse_rejects_undecodable_source(tmp_path: Path) -> None:
+         assert exc.details["reason"] == "IMAGE_DECODE_FAILED"
+     else:
+         raise AssertionError("expected ImageParsingException")
 +
-+        assert query.cancelled()
-+        assert pool.checkedout() == 0
-+        async with database.AsyncSessionFactory() as session:
-+            assert await session.scalar(text("SELECT 1")) == 1
-+    finally:
-+        await database.dispose_all_engines()
 +
-+
-+@pytest.mark.asyncio
-+async def test_pool_reset_discards_stranded_writes(
-+    monkeypatch: pytest.MonkeyPatch,
-+    postgresql_proc: PostgreSQLProcess,
++def test_image_parse_preserves_invalid_byok_error(
++    tmp_path: Path, monkeypatch: MonkeyPatch,
 +) -> None:
-+    database: ModuleType = loadApiDatabase(monkeypatch, postgresql_proc)
-+    pool: Any = database.engine.sync_engine.pool
++    from app.services.document_parser.formats.image import parser
 +
-+    def strandWrite() -> None:
-+        # A connection released without its transaction being ended is reset by the pool.
-+        pooledConnection: Any = pool.connect()
-+        cursor: Any = pooledConnection.cursor()
-+        cursor.execute("INSERT INTO pool_reset_probe (value) VALUES (1)")
-+        cursor.close()
-+        pooledConnection.close()
++    source: Path = tmp_path / "example.png"
++    _write_image(source, kind="png")
++    provider_failure: InvalidByokConfigException = InvalidByokConfigException(
++        "The BYOK provider rejected the API key or access to the model."
++    )
++    chat_completion: Mock = Mock(side_effect=provider_failure)
++    client: SimpleNamespace = SimpleNamespace(chat_completion=chat_completion)
++    monkeypatch.setattr(parser, "get_vision_client", lambda **kwargs: (client, "test-model"))
 +
-+    try:
-+        async with database.engine.begin() as connection:
-+            await connection.exec_driver_sql(
-+                "CREATE TABLE IF NOT EXISTS pool_reset_probe (value integer NOT NULL)"
-+            )
-+            await connection.exec_driver_sql("TRUNCATE pool_reset_probe")
++    with pytest.raises(InvalidByokConfigException) as caught:
++        parser.parse_image(
++            str(source),
++            filename=source.name,
++            output_dir=str(tmp_path / "output"),
++            base_llm_paras={"summary_image": True, "frag_desc": ""},
++        )
 +
-+        await greenlet_spawn(strandWrite)
-+
-+        async with database.engine.connect() as connection:
-+            assert await connection.scalar(text("SELECT count(*) FROM pool_reset_probe")) == 0
-+    finally:
-+        async with database.engine.begin() as connection:
-+            await connection.exec_driver_sql("DROP TABLE IF EXISTS pool_reset_probe")
-+        await database.dispose_all_engines()
++    assert caught.value is provider_failure
++    chat_completion.assert_called_once()
 ```
 
-**File**: `packages/shared-python/pyproject.toml` (modified, +1/-1)
+**File**: `packages/shared-python/shared/core/exceptions/domain_exceptions.py` (modified, +19/-0)
 ```diff
-@@ -9,7 +9,7 @@ description = "Knowhere Shared Python Package - Core Infrastructure: Models, Con
- requires-python = ">=3.11"
- dependencies = [
-     # Database
--    "sqlalchemy==2.0.42",
-+    "sqlalchemy==2.0.58",
-     "sqlalchemy[asyncio]",
-     "asyncpg==0.31.0",
-     "psycopg2-binary==2.9.12",
+@@ -99,6 +99,25 @@ def __init__(
+         self.violations = violations
+ 
+ 
++class InvalidByokConfigException(KnowhereException):
++    """The job supplied an unusable OpenAI-compatible provider configuration."""
++
++    def __init__(
++        self,
++        user_message: str,
++        *,
++        field: str = "llm_config",
++        internal_message: str | None = None,
++    ) -> None:
++        super().__init__(
++            code=ErrorCode.INVALID_ARGUMENT,
++            internal_message=internal_message or user_message,
++            user_message=user_message,
++            http_status_code=422,
++            details={"reason": "INVALID_BYOK_CONFIG", "field": field},
++        )
++
++
+ class AuthException(KnowhereException):
+     """
+     Authentication failed. HTTP 401.
 ```
 
-**File**: `packages/shared-python/shared/core/constants/processing.py` (modified, +4/-2)
+**File**: `packages/shared-python/shared/services/ai/byok_provider_error.py` (added, +77/-0)
 ```diff
-@@ -45,8 +45,10 @@ class ProcessingConstants:
-     DB_POOL_TIMEOUT = 30
-     # Pre-ping connections to ensure they are still valid.
-     DB_POOL_PRE_PING = True
--    # Reset-on-return strategy for pooled connections.
--    DB_POOL_RESET_ON_RETURN = "commit"
-+    # Reset-on-return strategy for pooled connections. Sessions end their own
-+    # transactions, so this only reaches a connection whose work was stranded,
-+    # as by a cancelled request; rolling back keeps that half-done work out.
-+    DB_POOL_RESET_ON_RETURN = "rollback"
-     # Maximum connection lifetime in seconds.
-     DB_MAX_CONNECTION_LIFETIME = 3600
- 
-```
-
-**File**: `packages/shared-python/shared/core/state_machine/service.py` (modified, +2/-1)
-```diff
-@@ -39,6 +39,7 @@
- from shared.models.database.job_state_audit_log import JobStateAuditLog
- from shared.services.redis import RedisServiceFactory
- from shared.services.redis.key_builder import RedisKeyType, redis_key_builder
-+from shared.utils.affected_rows import count_affected_rows
- 
- 
- class AsyncStateMachineService:
-@@ -439,7 +440,7 @@ async def _cas_update_state(
-                 updated_at=utc_now_naive(),
-             )
-         )
--        return result.rowcount > 0
-+        return count_affected_rows(result) > 0
- 
-     async def _record_audit_log(
-         self,
+@@ -0,0 +1,77 @@
++"""Classify failures from a caller-configured OpenAI-compatible provider."""
++
++from json import JSONDecodeError
++from ssl import SSLCertVerificationError
++
++import httpx
++import openai
++
++from shared.core.exceptions.domain_exceptions import (
++    InvalidByokConfigException,
++    TimeoutException,
++    UnavailableException,
++    UnknownException,
++)
++from shared.core.exceptions.knowhere_exception import KnowhereException
++
++_TRANSIENT_STATUSES: frozenset[int] = frozenset({408, 429, 500, 502, 503, 504})
++_QUOTA_EXHAUSTED_CODES: frozenset[str] = frozenset({
++    "insufficient_quota", "billing_hard_limit_reached",
++})
++
++
++def classify_byok_provider_error(error: Exception) -> KnowhereException:
++    """Preserve URL policy failures and retry only recognized transient errors."""
++    if isinstance(error, UnicodeEncodeError) or (
++        isinstance(error, openai.APIConnectionError)
++        and isinstance(error.__cause__, httpx.LocalProtocolError)
++    ):
++        return InvalidByokConfigException("The BYOK request could not be encoded for HTTP.")
++    if isinstance(error, openai.APITimeoutError):
++        return TimeoutException(
++            internal_message="The BYOK provider request timed out.",
++            user_message="The BYOK provider timed out. Try again later.",
++            retry_after=1,
++        )
++    if isinstance(error, openai.APIConnectionError):
++        cause: BaseException | None = error.__cause__
++        if isinstance(cause, KnowhereException):
++            return cause
++        while cause is not None:
++            if isinstance(cause, SSLCertVerificationError):
++                return InvalidByokConfigException(
++                    "The BYOK endpoint must have a valid HTTPS certificate."
++                )
++            cause = cause.__cause__
++        if isinstance(error.__cause__, (httpx.NetworkError, httpx.RemoteProtocolError)):
++            return _build_provider_unavailable("The BYOK provider connection failed.")
++    if isinstance(error, openai.APIStatusError):
++        return _classify_provider_status(error)
++    if isinstance(error, (JSONDecodeError, openai.APIResponseValidationError, httpx.DecodingError)):
++        return InvalidByokConfigException(
++            "The BYOK endpoint did not return a valid OpenAI-compatible response."
++        )
++    return UnknownException(
++        original_exception=RuntimeError(f"Unexpected BYOK request failure ({type(error).__name__})."),
++    )
++
++
++def _classify_provider_status(error: openai.APIStatusError) -> KnowhereException:
++    status: int = error.status_code
++    if status == 402 or (isinstance(error.code, str) and error.code in _QUOTA_EXHAUSTED_CODES):
++        return InvalidByokConfigException("The BYOK provider account has insufficient quota.")
++    if status in _TRANSIENT_STATUSES:
++        return _build_provider_unavailable(f"The BYOK provider returned HTTP {status}.")
++    if status in {401, 403}:
++        return InvalidByokConfigException("The BYOK provider rejected the API key or access to the model.")
++    return InvalidByokConfigException(
++        f"The BYOK provider returned HTTP {status}. Check the base URL and model."
++    )
++
++
++def _build_provider_unavailable(internal_message: str) -> UnavailableException:
++    return UnavailableException(
++        internal_message=internal_message,
++        user_message="The BYOK provider is temporarily unavailable. Try again later.",
++        retry_after=1,
++    )
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #611** (2026-12-06): Return cancelled database connections to the pool (@suguanYang)
-- **PR #610** (2026-12-04): Fix the execution-timeout test budget on slow runners (@EricNGOntos)
-- **PR #609** (2026-12-04): chore: promote main to staging (page screen gating, scan evidence in coarse profile, PDF CPU off event loop) (@EricNGOntos)
-- **PR #608** (closed): Time only the cancellation in the indexing execution-timeout test (@suguanYang)
-- **PR #607** (2026-12-04): Give the coarse profile scanning evidence and probe images in one pass (@EricNGOntos)
-- **PR #606** (2026-12-04): Keep PDF CPU work off the worker event loop (@suguanYang)
+- **PR #624** (2026-12-12): Validate BYOK endpoints and retry only transient failures (@suguanYang)
+- **PR #623** (2026-12-11): Bound document worker subprocesses and unblock publication (@suguanYang)
+- **PR #622** (2026-12-10): Batch PDF body text scanning under a shared deadline (@suguanYang)
+- **PR #621** (2026-12-10): Batch PDF text probing under a shared deadline (@suguanYang)
+- **PR #619** (2026-12-10): Recover PDF TOC when extraction rejects the confirmed start (@suguanYang)
+- **PR #617** (2026-12-09): chore: promote main to staging (retrieval without image bytes, DOCX asset filenames, pool cancellation) (@EricNGOntos)
 
 ---
 
@@ -1328,42 +1419,6 @@ Return cancelled database connections to the pool
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Empirical Invariant Guard in api_key_repository.py
-
-**RULE**:
-When implementing operations in `apps/api/app/repositories/api_key_repository.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `e42c2153`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/app/repositories/api_key_repository.py`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-// Verified production-grade fix pattern:
-from shared.utils.affected_rows import count_affected_rows
-        return count_affected_rows(result) > 0
-        return count_affected_rows(result) > 0
-        return count_affected_rows(result) > 0
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-// Induced defect failure mode:
-        return result.rowcount > 0
-        return result.rowcount > 0
-        return result.rowcount > 0
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e42c2153` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

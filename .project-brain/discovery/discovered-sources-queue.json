@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T19:55:07.915Z",
+  "updated_at": "2026-12-12T20:09:57.569Z",
   "stats": {
-    "total_discovered": 17648,
-    "approved_pending_harvest": 16783,
+    "total_discovered": 17653,
+    "approved_pending_harvest": 16787,
     "harvested_count": 0,
-    "rejected_count": 865,
+    "rejected_count": 866,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16737,
+      "COMMUNITY_AND_EXPERT": 16742,
       "OFFICIAL_DOCUMENTATION": 523,
       "STANDARDS_AND_SPECIFICATIONS": 217,
       "ENGINEERING_BLOGS": 9,
@@ -382231,6 +382231,109 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
         "fileName": "melnixdev-seo-crawl-audit-learnings.md"
+      }
+    },
+    "SRC-15E3E4712306": {
+      "id": "SRC-15E3E4712306",
+      "url": "https://fastanything.com/",
+      "title": "https://fastanything.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:09:14.665Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
+      }
+    },
+    "SRC-9EF13FBA0E51": {
+      "id": "SRC-9EF13FBA0E51",
+      "url": "https://raw.githubusercontent.com/EL4CTEO/fast-anything/main/docs/assets/demo.gif",
+      "title": "https://raw.githubusercontent.com/EL4CTEO/fast-anything/main/docs/assets/demo.gif",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:09:14.859Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
+      }
+    },
+    "SRC-EAACE3D82BA8": {
+      "id": "SRC-EAACE3D82BA8",
+      "url": "https://localhost/v1",
+      "title": "https://localhost/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:09:55.754Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
+        "fileName": "ontos-ai-knowhere-learnings.md"
+      }
+    },
+    "SRC-023F2E70393A": {
+      "id": "SRC-023F2E70393A",
+      "url": "https://user:example@localhost/v1",
+      "title": "https://user:example@localhost/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T20:09:56.856Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
+        "fileName": "ontos-ai-knowhere-learnings.md"
+      }
+    },
+    "SRC-9065B06F74A2": {
+      "id": "SRC-9065B06F74A2",
+      "url": "http://provider.example.test/v1",
+      "title": "http://provider.example.test/v1",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-12T20:09:57.569Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
+        "fileName": "ontos-ai-knowhere-learnings.md"
       }
     }
   }

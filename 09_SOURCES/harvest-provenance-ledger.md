@@ -18536,3 +18536,6 @@ Every entry in this ledger must capture:
 | `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `c6585bfc` | Multi-dimensional audit evidence | 2026-12-12T19:54:19.037Z |
 | `learn-dom-j-15a7379c` | `project://melnixdev-seo-crawl-audit` | `2b08f4c7` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md` | 2026-12-12T19:55:02.749Z |
 | `learn-dom-k-2421b851` | `project://tableproapp-tablepro` | `c6585bfc` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md` | 2026-12-12T19:55:53.487Z |
+| `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `b72f9e1a` | Multi-dimensional audit evidence | 2026-12-12T20:08:57.637Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `0cce2091` | Multi-dimensional audit evidence | 2026-12-12T20:09:10.282Z |
+| `learn-dom-d-bf4d2978` | `project://ontos-ai-knowhere` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md` | 2026-12-12T20:09:55.567Z |

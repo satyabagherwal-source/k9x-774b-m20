@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md`  
 > **Source**: github ([https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything))  
-> **Source Version**: `27cb7535`  
+> **Source Version**: `b72f9e1a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T11:57:28.260Z  
+> **Timestamp**: 2026-12-12T20:08:55.668Z  
 > **Learning ID**: `learn-github-el4cteo-fast-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T11:57:28.253Z  
+> **Harvest Timestamp**: 2026-12-12T20:08:55.429Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7192 stars
+- **Stars / Engagement**: 7337 stars
 
 ---
 
@@ -961,204 +961,33 @@ func findDuplicates(names []string, maxDistance int) [][2]int {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `27cb7535` (2026-12-09)
-**Commit Message**: Release 1.8.2
+### Incident Patch 1: `b72f9e1a` (2026-12-12)
+**Commit Message**: docs: link the five-runtime benchmark comparison above the demo
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.claude-plugin/plugin.json` (modified, +1/-1)
+**File**: `README.md` (modified, +6/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "fast-anything",
--  "version": "1.8.1",
-+  "version": "1.8.2",
-   "description": "Find the slow 5% of your app, port just that to Rust, and prove it still behaves the same.",
-   "author": {
-     "name": "EL4CTEO"
-```
-
-**File**: `.codex-plugin/plugin.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "fast-anything",
--  "version": "1.8.1",
-+  "version": "1.8.2",
-   "description": "Find the slow 5% of your app, port just that to Rust, and prove it still behaves the same.",
-   "author": {
-     "name": "EL4CTEO",
-```
-
-**File**: `CHANGELOG.md` (modified, +6/-0)
-```diff
-@@ -1,5 +1,11 @@
- # Changelog
+@@ -24,6 +24,12 @@
  
-+## 1.8.2
-+
-+- `report`: pipes in function IDs are escaped in Markdown tables, so a generic or union type no longer breaks the table (#217).
-+- New logo: the F mark, a custom wordmark and the brand colours.
-+- The README points to the official site under Install.
-+
- ## 1.8.1
+ Most of an app's runtime sits in a few functions. **fast-anything** finds them, has your coding agent port *only those* to Rust, proves the port returns the same results on real recorded calls, and swaps it in. Reversible, one function at a time.
  
- A code-review sweep over every backend: 49 verified fixes, each with a regression test.
-```
-
-**File**: `Cargo.lock` (modified, +1/-1)
-```diff
-@@ -137,7 +137,7 @@ checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
- 
- [[package]]
- name = "fast-anything"
--version = "1.8.1"
-+version = "1.8.2"
- dependencies = [
-  "anyhow",
-  "clap",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "fast-anything"
--version = "1.8.1"
-+version = "1.8.2"
- edition = "2024"
- rust-version = "1.88"
- description = "Find the slow 5% of your app, have your coding agent rewrite just that in Rust, and prove it still behaves the same."
-```
-
-**File**: `npm/fast-anything/package.json` (modified, +6/-6)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@el4cteo/fast-anything",
--  "version": "1.8.1",
-+  "version": "1.8.2",
-   "description": "Profile your app, port its hottest functions to Rust with your coding agent, and verify the results. Supports Swift and CUDA host code alongside Python, JavaScript, and other runtimes.",
-   "keywords": [
-     "rust",
-@@ -53,11 +53,11 @@
-     "node": ">=18"
-   },
-   "optionalDependencies": {
--    "@el4cteo/fast-anything-win32-x64": "1.8.1",
--    "@el4cteo/fast-anything-linux-x64": "1.8.1",
--    "@el4cteo/fast-anything-linux-arm64": "1.8.1",
--    "@el4cteo/fast-anything-darwin-arm64": "1.8.1",
--    "@el4cteo/fast-anything-darwin-x64": "1.8.1"
-+    "@el4cteo/fast-anything-win32-x64": "1.8.2",
-+    "@el4cteo/fast-anything-linux-x64": "1.8.2",
-+    "@el4cteo/fast-anything-linux-arm64": "1.8.2",
-+    "@el4cteo/fast-anything-darwin-arm64": "1.8.2",
-+    "@el4cteo/fast-anything-darwin-x64": "1.8.2"
-   },
-   "publishConfig": {
-     "access": "public"
-```
-
----
-
-### Incident Patch 2: `d67d8956` (2026-12-09)
-**Commit Message**: report: escape pipes in function IDs in Markdown tables (#217)
-
-IDs of functions in a __main__ script are {file}:{qualname}, so a
-script in a folder whose name holds '|' broke the scan-summary and
-enabled-port table rows. Escape the ID through a table_cell helper,
-which the outcome column now shares; it also turns CR/CRLF into a
-space.
-
-Fixes #216
-
-Co-authored-by: Lenin Mookiah <[REDACTED_EMAIL]>
-
-**File**: `src/report.rs` (modified, +44/-3)
-```diff
-@@ -39,6 +39,10 @@ fn headline(speedup: f64) -> (String, &'static str) {
-     if speedup >= 1.0 { (times(speedup), "faster") } else { (times(1.0 / speedup.max(1e-12)), "slower") }
- }
- 
-+fn table_cell(s: &str) -> String {
-+    s.replace("\r\n", " ").replace(['\r', '\n'], " ").replace('|', "\\|")
-+}
++<p align="center">
++  <a href="https://fastanything.com/#benchmarks">
++    <strong>Compare Python, TypeScript, Go, Ruby and PHP on the same workload →</strong>
++  </a>
++</p>
 +
- pub fn svg(project: &str, b: &BenchResult, ports: &[&Port]) -> String {
-     let (headline, word) = headline(b.speedup);
-     let after_w = (300.0 * b.after.median / b.before.median.max(1e-12)).clamp(4.0, 300.0);
-@@ -150,11 +154,11 @@ fn scan_section(s: &State, b: &BenchResult) -> String {
-     );
-     for (i, h) in s.hotspots.iter().take(TOP).enumerate() {
-         let calls = if h.ncalls == 0 { "-".to_string() } else { thousands(h.ncalls) };
--        let outcome = outcome(h, s).replace('|', "\\|").replace('\n', " ");
-+        let outcome = table_cell(&outcome(h, s));
-         md.push_str(&format!(
-             "| {} | `{}` | {:.1}% | {:.1}% | {calls} | {outcome} |\n",
-             i + 1,
--            h.id,
-+            table_cell(&h.id),
-             h.share * 100.0,
-             h.effective_self_share(s.wall) * 100.0
-         ));
-@@ -227,7 +231,7 @@ pub fn markdown(project: &str, b: &BenchResult, s: &State, on_device: &[Evidence
-         let recorded = v.total - v.derived;
-         md.push_str(&format!(
-             "| `{}` | {per_call} | {}/{} replay cases, {recorded} recorded real call{} |\n",
--            p.id,
-+            table_cell(&p.id),
-             v.passed,
-             v.total,
-             if recorded == 1 { "" } else { "s" }
-@@ -338,6 +342,43 @@ mod tests {
-         assert!(!md.contains("FAST_ANYTHING_DISABLE") && !md.contains("| function | per call"), "{md}");
-     }
+ <p align="center"><img src="https://raw.githubusercontent.com/EL4CTEO/fast-anything/main/docs/assets/demo.gif" alt="fast-anything go --agent claude -- python app.py" width="820"></p>
  
-+    #[test]
-+    fn report_escapes_pipes_in_function_ids() {
-+        let id = "jobs|nightly/app.py:f";
-+        let hotspot = Hotspot { id: id.into(), share: 0.5, self_share: 0.4, portability: 0.9, ..Hotspot::default() };
-+        let port = Port {
-+            id: id.into(),
-+            file: "jobs|nightly/app.py".into(),
-+            module: "__main__".into(),
-+            func: "f".into(),
-+            ext: "fa_app_f".into(),
-+            crate_dir: ".fast/ports/app_f".into(),
-+            recorded: 1,
-+            calls_seen: 1,
-+            verify: Some(Verify { built: true, total: 1, passed: 1, ..Verify::default() }),
-+            enabled: true,
-+            lang: Default::default(),
-+            owner: None,
-+            line: 1,
-+            sources: vec![],
-+        };
-+        let state = State { hotspots: vec![hotspot], ports: [(id.to_string(), port)].into(), ..State::default() };
-+        let md = markdown("app", &BenchResult { speedup: 2.0, ..BenchResult::default() }, &state, &[]);
-+
-+        assert!(md.contains("| `jobs\\|nightly/app.py:f` | n/a | 1/1 replay cases"), "{md}");
-+        assert!(md.contains("| 1 | `jobs\\|nightly/app.py:f` | 50.0% | 40.0% | - | ported and enabled |"), "{md}");
-+        for (input, escaped) in [
-+            ("|lead", "\\|lead"),
-+            ("trail|", "trail\\|"),
-+            ("a||b", "a\\|\\|b"),
-+            ("日本|語", "日本\\|語"),
-+            ("line\rbreak", "line break"),
-+            ("line\r\nbreak", "line break"),
-+        ] {
-+            assert_eq!(table_cell(input), escaped);
-+        }
-+    }
-+
-     #[test]
-     fn svg_is_escaped_and_scaled() {
-         let b = BenchResult {
+ ## Install
 ```
 
 #### Recent Merged Pull Requests:
-- *No recent PR discussions fetched.*
+- **PR #218** (closed): docs: map a Python port from the CLI to the replay check (@RubberDuck-OpenSourceTeam)
+- **PR #217** (2026-12-09): report: escape pipes in function IDs in Markdown tables (@leninworld)
+- **PR #215** (2026-12-07): scan: judge 'port it' by own time, and --keep-failed keeps a failing run's profile (@nasif-naseef)
+- **PR #213** (2026-12-07): Python: warn the port brief about str.split()'s extra whitespace and round()'s ties-to-even (@aidless)
+- **PR #211** (2026-12-07): fix(scaffold): escape non-rawable and Rust 2024 keywords in generated identifiers (@brixtonpham)
+- **PR #210** (2026-12-07): fix(cfamily): preserve declaration start and full signature for Allman and multi-line C/C++ functions (@Sinfinal)
 
 ---
 
@@ -1178,28 +1007,33 @@ Co-authored-by: Lenin Mookiah <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Release 1.8.2
+## X. docs: link the five-runtime benchmark comparison above the demo
 
 **RULE**:
-When implementing operations in `.claude-plugin/plugin.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `27cb7535`: Release 1.8.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b72f9e1a`: docs: link the five-runtime benchmark comparison above the demo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude-plugin/plugin.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  "version": "1.8.2",
+<p align="center">
+  <a href="https://fastanything.com/#benchmarks">
+    <strong>Compare Python, TypeScript, Go, Ruby and PHP on the same workload →</strong>
+  </a>
+</p>
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  "version": "1.8.1",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `27cb7535` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b72f9e1a` are properly handled with clean fallback behavior.

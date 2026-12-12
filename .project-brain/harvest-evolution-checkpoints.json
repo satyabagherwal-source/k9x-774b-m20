@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T19:55:55.450Z",
+  "last_updated": "2026-12-12T20:10:01.211Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T19:41:39.606Z",
@@ -218,9 +218,9 @@
       "staged_for_review": 1
     },
     "ontos-ai-knowhere-learnings.md": {
-      "processed_at": "2026-12-08T16:16:02.229Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-12T20:09:55.567Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-comfy-org-relayvsr-learnings.md": {
       "processed_at": "2026-12-09T01:08:05.249Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-12T18:40:27.076Z",
+      "processed_at": "2026-12-12T20:09:59.055Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3748,7 +3748,7 @@
       "staged_for_review": 0
     },
     "el4cteo-fast-anything-learnings.md": {
-      "processed_at": "2026-12-10T11:57:46.963Z",
+      "processed_at": "2026-12-12T20:09:14.265Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4793,7 +4793,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10191,
-  "total_canonical_promoted": 918,
-  "total_staged_for_review": 7543
+  "total_dossiers_evaluated": 10194,
+  "total_canonical_promoted": 919,
+  "total_staged_for_review": 7545
 }

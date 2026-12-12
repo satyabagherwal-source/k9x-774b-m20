@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "fade7ecd",
+    "sourceVersion": "0cce2091",
     "license": "Apache-2.0",
-    "contentHash": "f02c625396dc6d99928a896fa55ddde85ad6d3fe9b8e68a08f996d6c1b234a15",
-    "lastHarvestedAt": "2026-12-11T04:05:24.052Z",
+    "contentHash": "de0b1009725b05a7b98bea4bc1194bfc846f5997ffbcb25a1322ee1cdee9e3c7",
+    "lastHarvestedAt": "2026-12-12T20:09:10.282Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -13233,10 +13233,10 @@
     "repository": "EL4CTEO/fast-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/EL4CTEO/fast-anything",
-    "sourceVersion": "27cb7535",
+    "sourceVersion": "b72f9e1a",
     "license": "Apache-2.0",
-    "contentHash": "d177d6802d2c80e4058974345d67ed3f009c6d209d850b4b358ca7aebe9e7968",
-    "lastHarvestedAt": "2026-12-10T11:57:30.233Z",
+    "contentHash": "10569551ad3dd1e44da794bbdcedfbac39e993e93e9478a48076afcbdbd9e16d",
+    "lastHarvestedAt": "2026-12-12T20:08:57.637Z",
     "learningId": "learn-github-el4cteo-fast-anything"
   },
   "daveebbelaar-bama": {

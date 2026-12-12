@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T19:54:19.045Z",
-  "total_cycles_completed": 17455,
-  "total_learnings_persisted": 17455,
-  "total_rules_promoted": 14884,
+  "last_updated": "2026-12-12T20:09:10.290Z",
+  "total_cycles_completed": 17457,
+  "total_learnings_persisted": 17457,
+  "total_rules_promoted": 14885,
   "history": [
-    {
-      "timestamp": "2026-12-12T04:23:28.375Z",
-      "repository": "rqlite/rqlite",
-      "learningId": "learn-github-rqlite-rqlite",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T04:36:35.776Z",
-      "repository": "ACE-Music/ACE-Music-V1-Flash",
-      "learningId": "learn-huggingface-ace-music-ace-music-v1-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T04:36:43.807Z",
       "repository": "anshpay/simbox",
@@ -1403,6 +1389,20 @@
       "repository": "TableProApp/TablePro",
       "learningId": "learn-github-tableproapp-tablepro",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T20:08:57.646Z",
+      "repository": "EL4CTEO/fast-anything",
+      "learningId": "learn-github-el4cteo-fast-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T20:09:10.290Z",
+      "repository": "Ontos-AI/knowhere",
+      "learningId": "learn-github-ontos-ai-knowhere",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

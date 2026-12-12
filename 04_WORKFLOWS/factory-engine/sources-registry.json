@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T19:54:23.143Z",
-    "lastVerified": "2026-12-12T19:54:23.143Z",
+    "lastChecked": "2026-12-12T20:09:13.980Z",
+    "lastVerified": "2026-12-12T20:09:13.980Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T19:15:37.061Z",
+    "lastChecked": "2026-12-12T20:09:06.438Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T19:15:37.061Z"
+    "lastVerified": "2026-12-12T20:09:06.438Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -643,8 +643,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T13:55:21.026Z",
-    "lastVerified": "2026-12-12T13:55:21.026Z",
+    "lastChecked": "2026-12-12T20:09:01.664Z",
+    "lastVerified": "2026-12-12T20:09:01.664Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -2399,11 +2399,21 @@
     "lastVerified": "2026-12-12T17:57:35.385Z"
   },
   "ontos-ai-knowhere": {
-    "name": "knowhere",
+    "name": "Ontos-AI/knowhere",
     "officialUrl": "https://github.com/Ontos-AI/knowhere",
-    "lastChecked": "2026-12-11T19:06:54.982Z",
-    "revisionIdentifier": "fade7ecd",
-    "lastVerified": "2026-12-11T19:06:54.982Z"
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-12T20:09:09.265Z",
+    "lastVerified": "2026-12-12T20:09:09.265Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "de0b1009725b05a7b98bea4bc1194bfc846f5997ffbcb25a1322ee1cdee9e3c7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "orange-opensource-hurl": {
     "name": "Orange-OpenSource/hurl",
@@ -2922,12 +2932,12 @@
     "lastVerified": "2026-12-11T21:02:15.429Z"
   },
   "kumahq-kuma": {
-    "name": "kumahq/kuma",
+    "name": "kuma",
     "officialUrl": "https://github.com/kumahq/kuma",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-11T21:02:22.915Z",
-    "lastVerified": "2026-12-11T21:02:22.915Z",
+    "lastChecked": "2026-12-12T20:08:59.248Z",
+    "lastVerified": "2026-12-12T20:08:59.248Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kumahq-kuma",
@@ -2936,7 +2946,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "99d8b270"
   },
   "vasu-devs-justhireme": {
     "name": "JustHireMe",
@@ -8588,5 +8599,36 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "el4cteo-fast-anything": {
+    "name": "EL4CTEO/fast-anything",
+    "officialUrl": "https://github.com/EL4CTEO/fast-anything",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T20:08:55.429Z",
+    "lastVerified": "2026-12-12T20:08:55.429Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-el4cteo-fast-anything",
+    "contentHash": "10569551ad3dd1e44da794bbdcedfbac39e993e93e9478a48076afcbdbd9e16d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "istifano-seo-auditor": {
+    "name": "seo-auditor",
+    "officialUrl": "https://github.com/ISTIFANO/seo-auditor",
+    "lastChecked": "2026-12-12T20:08:53.945Z",
+    "revisionIdentifier": "87ba51e6",
+    "lastVerified": "2026-12-12T20:08:53.945Z"
+  },
+  "twostraws-controlroom": {
+    "name": "ControlRoom",
+    "officialUrl": "https://github.com/twostraws/ControlRoom",
+    "lastChecked": "2026-12-12T20:08:56.411Z",
+    "revisionIdentifier": "9f063621",
+    "lastVerified": "2026-12-12T20:08:56.411Z"
   }
 }

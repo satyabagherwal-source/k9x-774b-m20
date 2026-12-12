@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T19:55:54.695Z",
-  "total_records": 3939,
+  "last_updated": "2026-12-12T20:10:00.464Z",
+  "total_records": 3940,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1337,
+      "total": 1338,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1452,7 +1452,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-ukisai-swift-qwen4-35b-a3b-learnings-core-inv",
         "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-base-core-invari",
         "DOM-D-0D18A0FB",
-        "domain_intelligence-research-knowledge-intelligence-hf-thinkingmachines-inkling-2-mini-base-learning"
+        "domain_intelligence-research-knowledge-intelligence-hf-thinkingmachines-inkling-2-mini-base-learning",
+        "DOM-D-BF4D2978"
       ]
     },
     "E": {
@@ -10672,8 +10673,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "aed8fd777d62845483e100ee61fcce910c4a99070222b815a7721c762e3ecfe8",
-      "created_at": "2026-12-12T18:40:28.405Z"
+      "content_hash": "c0ee161c93db3bba97892161a723360efc97bd4b9dcc2ad45760342c21488641",
+      "created_at": "2026-12-12T20:10:00.464Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -40704,8 +40705,8 @@
       "title": "Technical Construction Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ontos-ai-knowhere-technical-construction-intelligence-ontos-ai-knowhere-core-inv.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "f31d1a7462438daa4837956bb77bc70ca34b5e76fdcca6ded14fe2524325f9a5",
-      "created_at": "2026-12-07T10:14:15.056Z"
+      "content_hash": "986ae8dd3955f6f0833625806b1bd00dbc69ece299280806f140ca5ce1e82fdb",
+      "created_at": "2026-12-12T20:09:10.729Z"
     },
     "domain_intelligence-technical-construction-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ontos-ai-knowhere-learnings-core-invariants",
@@ -40713,8 +40714,8 @@
       "title": "Technical Construction Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ontos-ai-knowhere-learnings-technical-construction-intelligence-ontos-ai-knowher.md",
       "repository": "ontos-ai-knowhere-learnings",
-      "content_hash": "05e61d7dc49ede436adc396eea2983596d038da613be1ff09fb822ae8970fc68",
-      "created_at": "2026-12-07T10:14:20.813Z"
+      "content_hash": "2445ce49fb4ee3c317116a33f21e71fbcb699b6049f8b4f072ed5e22a9a85084",
+      "created_at": "2026-12-12T20:09:58.248Z"
     },
     "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-core-invariants",
@@ -42012,8 +42013,8 @@
       "title": "Architecture Intelligence: EL4CTEO/fast-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-el4cteo-fast-anything-architecture-intelligence-el4cteo-fast-anything-core-invar.md",
       "repository": "EL4CTEO/fast-anything",
-      "content_hash": "c2d1d67a90a516fb1049398d90e8f2ef0d99ccea62461a06177f7df5ea1f3f3d",
-      "created_at": "2026-12-10T11:57:31.043Z"
+      "content_hash": "82729a64da89d58499cbfa86cd15f77d2f8d5fe1c8eff41b1f21f1c46c5883ba",
+      "created_at": "2026-12-12T20:08:58.477Z"
     },
     "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-core-invariants",
@@ -42030,8 +42031,8 @@
       "title": "Architecture Intelligence: el4cteo-fast-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-el4cteo-fast-anything-learnings-architecture-intelligence-el4cteo-fast-anything-.md",
       "repository": "el4cteo-fast-anything-learnings",
-      "content_hash": "72352a3412c4de79c165801b4e6ead889dce0ae65c0638cd4020ff7c87e65470",
-      "created_at": "2026-12-10T11:57:48.424Z"
+      "content_hash": "cf03af0d16d29db5d87078ee49ef748a88184e8fb7ad5a22d4a88e5e487d847a",
+      "created_at": "2026-12-12T20:09:15.795Z"
     },
     "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-learnings-core-invariants",
@@ -69541,6 +69542,48 @@
       "confidence": 0.64,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-12T19:55:53.414Z"
+    },
+    "DOM-D-BF4D2978": {
+      "record_id": "DOM-D-BF4D2978",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Ontos-AI/knowhere",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  \n> **Source**: github ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  \n> **Source Version**: `0cce2091`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-s",
+      "content_hash": "67eac11f77db3842d8fde2125074c04c6d65949c9205374dfa1b9a3a503d2401",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  \n> **Source**: github ([https://github.com/Ontos-AI -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  \n> **Source**: github ([https://github.com/Ontos-AI",
+      "provenance": {
+        "source_uri": "project://ontos-ai-knowhere/ontos-ai-knowhere-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T20:09:16.470Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (ontos-ai-knowhere)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of ontos-ai-knowhere"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T20:09:55.489Z"
     }
   }
 }

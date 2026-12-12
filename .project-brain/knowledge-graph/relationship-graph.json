@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T19:55:53.482Z",
+  "updated_at": "2026-12-12T20:09:55.561Z",
   "statistics": {
-    "total_nodes": 927,
+    "total_nodes": 928,
     "total_edges": 338,
     "domain_distribution": {
-      "D": 483,
+      "D": 484,
       "M": 1,
       "H": 222,
       "J": 28,
@@ -20669,6 +20669,28 @@
       ],
       "created_at": "2026-12-12T19:55:53.482Z",
       "updated_at": "2026-12-12T19:55:53.482Z"
+    },
+    "DOM-D-BF4D2978": {
+      "id": "DOM-D-BF4D2978",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): Ontos-AI/knowhere",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  \n> **Source**: github ([https://github.com/Ontos-AI -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  \n> **Source**: github ([https://github.com/Ontos-AI",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://ontos-ai-knowhere/ontos-ai-knowhere-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T20:09:16.470Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (ontos-ai-knowhere)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-12T20:09:55.561Z",
+      "updated_at": "2026-12-12T20:09:55.561Z"
     }
   },
   "edges": [
