@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T02:59:19.392Z",
-  "total_records": 3864,
+  "last_updated": "2026-12-12T03:11:02.347Z",
+  "total_records": 3866,
   "domains": {
     "A": {
       "total": 38,
@@ -1626,7 +1626,7 @@
       ]
     },
     "G": {
-      "total": 610,
+      "total": 612,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2237,7 +2237,9 @@
         "domain_intelligence-architecture-intelligence-jellyfin-swiftfin-core-invariants",
         "domain_intelligence-architecture-intelligence-jellyfin-swiftfin-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-droidrun-mobilerun-core-invariants",
-        "domain_intelligence-architecture-intelligence-droidrun-mobilerun-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-droidrun-mobilerun-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-skytable-skytable-core-invariants",
+        "domain_intelligence-architecture-intelligence-skytable-skytable-learnings-core-invariants"
       ]
     },
     "H": {
@@ -9742,8 +9744,8 @@
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "repository": "encoredev/encore",
-      "content_hash": "2f7dcaa9826184f1bc0afdb2f35908e2805f88f9d1c7679ba5c95ba65f85aa33",
-      "created_at": "2026-12-10T07:43:09.778Z"
+      "content_hash": "4954f3dac066fa591a3e9ca3c619100544d4ea7b7e912d4c00df58a5df30391d",
+      "created_at": "2026-12-12T03:10:49.099Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants",
@@ -9829,8 +9831,8 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-learnings-technical-construction-intelligence-encoredev-encore-.md",
       "repository": "encoredev-encore-learnings",
-      "content_hash": "6a28b10f38256aa71d285ba2df5dd93d3778f04400f58e690ca367abc5112df2",
-      "created_at": "2026-12-10T07:43:21.113Z"
+      "content_hash": "fd5b0eacab60d0533310ee87eb717cf72e3134670c7f7f08291c0c22a24e6ba0",
+      "created_at": "2026-12-12T03:11:00.271Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -33983,8 +33985,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-research-knowledge-intelligence-meta-llama-llama-2-7b-c.md",
       "repository": "meta-llama/Llama-2-7b",
-      "content_hash": "a508422ca7086465de172b60cc07cfad8079bc7825745471e669dcfbfaaac0d3",
-      "created_at": "2026-12-10T13:06:24.466Z"
+      "content_hash": "d27e8eb540bb09b756fb25fdd737d45f3a0674d1e2567fb7a23e4860d2cc0a70",
+      "created_at": "2026-12-12T03:10:39.034Z"
     },
     "DOM-J-3CA866B9": {
       "record_id": "DOM-J-3CA866B9",
@@ -34040,8 +34042,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-learnings-research-knowledge-intelligence-hf-meta-llama.md",
       "repository": "hf-meta-llama-llama-2-7b-learnings",
-      "content_hash": "6e6df77d783ebfc84a4f74b102fe35273593f05eb15e41b41aca4e660d9947b1",
-      "created_at": "2026-12-10T13:06:38.553Z"
+      "content_hash": "87929ee7f60c5bd63117fd2a750b30f0c51a5d6a4f06393c535aa0a68e28ab43",
+      "created_at": "2026-12-12T03:10:57.945Z"
     },
     "DOM-H-DAFF8DAE": {
       "record_id": "DOM-H-DAFF8DAE",
@@ -68080,6 +68082,24 @@
       "repository": "ehl-markets-r2r-learnings",
       "content_hash": "f5c7404771ffcebf6f26539abf74cabc993be3f0228b3b284aa917ea2244f32a",
       "created_at": "2026-12-12T02:24:32.591Z"
+    },
+    "domain_intelligence-architecture-intelligence-skytable-skytable-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-skytable-skytable-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: skytable/skytable Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skytable-skytable-architecture-intelligence-skytable-skytable-core-invariants.md",
+      "repository": "skytable/skytable",
+      "content_hash": "52265e9e35d161a52d1ba35e9c1e06bf7ba10199823b463f243b7f7267dd71d0",
+      "created_at": "2026-12-12T03:10:54.129Z"
+    },
+    "domain_intelligence-architecture-intelligence-skytable-skytable-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-skytable-skytable-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: skytable-skytable-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skytable-skytable-learnings-architecture-intelligence-skytable-skytable-learning.md",
+      "repository": "skytable-skytable-learnings",
+      "content_hash": "9a2e230dada72da5046523300ca4ed915f957a404764655ea1f84f9bd152441f",
+      "created_at": "2026-12-12T03:11:02.347Z"
     }
   }
 }

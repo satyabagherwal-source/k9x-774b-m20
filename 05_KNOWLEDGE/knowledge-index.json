@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T02:59:20.080Z",
-  "total_verified_learnings": 9289,
+  "last_updated": "2026-12-12T03:11:02.687Z",
+  "total_verified_learnings": 9290,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34302,
+  "total_items": 34313,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112370,10 +112370,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "repository": "encoredev/encore",
-      "source_version": "6669784e",
-      "content_hash": "2f7dcaa9826184f1bc0afdb2f35908e2805f88f9d1c7679ba5c95ba65f85aa33",
+      "source_version": "17efd00b",
+      "content_hash": "4954f3dac066fa591a3e9ca3c619100544d4ea7b7e912d4c00df58a5df30391d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T07:43:09.778Z"
+      "persisted_at": "2026-12-12T03:10:49.099Z"
     },
     "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona",
@@ -112394,10 +112394,10 @@
       "relative_path": "08_VERIFICATION/encoredev-encore-verification-protocol-empirical-defect-shield-for-encoredev-enc.md",
       "title": "Verification Protocol: Empirical Defect Shield for encoredev/encore",
       "repository": "encoredev/encore",
-      "source_version": "6669784e",
-      "content_hash": "f2f494170ca1759f660ce1e73126d31fd1999667eb932603eb731d54f71147b0",
+      "source_version": "17efd00b",
+      "content_hash": "180c3d1b5affc124978e14c5035486f21e630c278192c2b8959848cead4fa07c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:43:10.019Z"
+      "persisted_at": "2026-12-12T03:10:49.400Z"
     },
     "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335": {
       "item_id": "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335",
@@ -112515,9 +112515,9 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a28b10f38256aa71d285ba2df5dd93d3778f04400f58e690ca367abc5112df2",
+      "content_hash": "fd5b0eacab60d0533310ee87eb717cf72e3134670c7f7f08291c0c22a24e6ba0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T07:43:21.113Z"
+      "persisted_at": "2026-12-12T03:11:00.271Z"
     },
     "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona",
@@ -112539,9 +112539,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for encoredev-encore-learnings",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "610cc04554210f460a42dafe67d72f5f6ea2e01da788133f6b76687386b6efa1",
+      "content_hash": "9538bf38eb405af4207ab8887569e69d241aec574543b87a5a11105dbe8f8c25",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:43:21.360Z"
+      "persisted_at": "2026-12-12T03:11:00.608Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -229738,7 +229738,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Llama-2-7b",
       "source_version": "hf-meta-llama-llama-2-7b",
-      "content_hash": "04b025e0657e8c59e49ce924b8ee16d4533cc95dd4700aa7f71119a45b15ebbf",
+      "content_hash": "a8a67d6c1b2e2473f03bfd1cfda8e6e9decb325cb5608f1fa9d709c3ad274834",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md",
       "promoted_rules": [
@@ -229763,7 +229763,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T13:06:23.904Z",
+      "verified_at": "2026-12-12T03:10:38.215Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309449,9 +309449,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b Core Invariants",
       "repository": "meta-llama/Llama-2-7b",
       "source_version": "hf-meta-llama-llama-2-7b",
-      "content_hash": "a508422ca7086465de172b60cc07cfad8079bc7825745471e669dcfbfaaac0d3",
+      "content_hash": "d27e8eb540bb09b756fb25fdd737d45f3a0674d1e2567fb7a23e4860d2cc0a70",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T13:06:24.466Z"
+      "persisted_at": "2026-12-12T03:10:39.034Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-learnings-core-invarian",
@@ -309461,9 +309461,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-learnings Core Invariants",
       "repository": "hf-meta-llama-llama-2-7b-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e6df77d783ebfc84a4f74b102fe35273593f05eb15e41b41aca4e660d9947b1",
+      "content_hash": "87929ee7f60c5bd63117fd2a750b30f0c51a5d6a4f06393c535aa0a68e28ab43",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T13:06:38.553Z"
+      "persisted_at": "2026-12-12T03:10:57.945Z"
     },
     "rule-9292": {
       "learning_id": "rule-9292",
@@ -349952,8 +349952,8 @@
       "slug": "encoredev-encore",
       "platform": "github",
       "source_url": "https://github.com/encoredev/encore",
-      "source_version": "6669784e",
-      "content_hash": "34310a7e85d0a976dec305308086f396a8f5366e934db9c24daf6037998da5e0",
+      "source_version": "17efd00b",
+      "content_hash": "3f93dc3ed739b9aaa91a1180e8d574f3dd2dc428cd21f223445e240e240d0025",
       "dossier_path": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "promoted_rules": [
@@ -350001,6 +350001,11 @@
           "number": 13308,
           "title": "print encore version with a v, as releases are tagged",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13591,
+          "title": "serve single-language docs_get guides regardless of version string length",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -350008,7 +350013,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T07:43:08.905Z",
+      "verified_at": "2026-12-12T03:10:47.891Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -478703,6 +478708,163 @@
       "content_hash": "edd44e1d0add0b2e4c9a4fec75676fbff15c93d4258a63f38b7d7f1297b5344e",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T02:46:40.060Z"
+    },
+    "rule-13591": {
+      "learning_id": "rule-13591",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13591,
+      "title": "serve single-language docs_get guides regardless of version string length",
+      "source_url": "https://github.com/encoredev/encore",
+      "source_version": "17efd00b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T03:10:47.891Z"
+    },
+    "candidate_directive-serve-single-language-docs_get-guides-regardless-of-version-string-length": {
+      "item_id": "candidate_directive-serve-single-language-docs_get-guides-regardless-of-version-string-length",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-81V8-serve-single-language-docs_get-guides-regardless-of-version-string-length.md",
+      "title": "serve single-language docs_get guides regardless of version string length",
+      "repository": "encoredev/encore",
+      "source_version": "17efd00b",
+      "content_hash": "2e72f676f2752b156ad33dd6d5a8d29f1ca2d7169c1c2ea4e78fa00d8f9d4631",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T03:10:48.699Z"
+    },
+    "learn-github-skytable-skytable": {
+      "learning_id": "learn-github-skytable-skytable",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "skytable/skytable",
+      "repository": "skytable/skytable",
+      "slug": "skytable-skytable",
+      "platform": "github",
+      "source_url": "https://github.com/skytable/skytable",
+      "source_version": "b5e93bbc",
+      "content_hash": "beb28e511dae074299d880c5701e0863757fdae554426830f6c8a2b3c926053d",
+      "dossier_path": "07_PROJECT_LEARNING/skytable-skytable-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/skytable-skytable-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 13592,
+          "title": "fix release workflow [skip ci]",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-12T03:10:52.887Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-13592": {
+      "learning_id": "rule-13592",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13592,
+      "title": "fix release workflow [skip ci]",
+      "source_url": "https://github.com/skytable/skytable",
+      "source_version": "b5e93bbc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T03:10:52.887Z"
+    },
+    "candidate_directive-fix-release-workflow-skip-ci": {
+      "item_id": "candidate_directive-fix-release-workflow-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-85PX-fix-release-workflow-skip-ci.md",
+      "title": "fix release workflow [skip ci]",
+      "repository": "skytable/skytable",
+      "source_version": "b5e93bbc",
+      "content_hash": "5c601cddb0d24a2a7dedae1350edec7f4d507190ba06128baf0536d6c44af76f",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-12T03:10:53.692Z"
+    },
+    "domain_intelligence-architecture-intelligence-skytable-skytable-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-skytable-skytable-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skytable-skytable-architecture-intelligence-skytable-skytable-core-invariants.md",
+      "title": "Architecture Intelligence: skytable/skytable Core Invariants",
+      "repository": "skytable/skytable",
+      "source_version": "b5e93bbc",
+      "content_hash": "52265e9e35d161a52d1ba35e9c1e06bf7ba10199823b463f243b7f7267dd71d0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T03:10:54.129Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-skytable-skytable": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skytable-skytable",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/skytable-skytable-verification-protocol-empirical-defect-shield-for-skytable-sky.md",
+      "title": "Verification Protocol: Empirical Defect Shield for skytable/skytable",
+      "repository": "skytable/skytable",
+      "source_version": "b5e93bbc",
+      "content_hash": "d24da959501672d140f4424f1290b90221db5f9b881e3c5386aeca5d33b36323",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T03:10:54.437Z"
+    },
+    "candidate_directive-mcp-serve-single-language-docs_get-guides-regardless-of-version-string-length": {
+      "item_id": "candidate_directive-mcp-serve-single-language-docs_get-guides-regardless-of-version-string-length",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8AI8-mcp-serve-single-language-docs_get-guides-regardless-of-version-string-length.md",
+      "title": "mcp): serve single-language docs_get guides regardless of version string length",
+      "repository": "encoredev-encore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "11f296f67310b5637148e7cf19eb1ec77eb5157742e69415e61e45f2a6ab3976",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T03:10:59.895Z"
+    },
+    "candidate_directive-ci-fix-release-workflow-skip-ci": {
+      "item_id": "candidate_directive-ci-fix-release-workflow-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8C3Z-ci-fix-release-workflow-skip-ci.md",
+      "title": "ci: fix release workflow [skip ci]",
+      "repository": "skytable-skytable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50b056ba4d92d405d96adf06122a74a730c379db74ff72b7e1b00d03ef5fff64",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-12T03:11:01.974Z"
+    },
+    "domain_intelligence-architecture-intelligence-skytable-skytable-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-skytable-skytable-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skytable-skytable-learnings-architecture-intelligence-skytable-skytable-learning.md",
+      "title": "Architecture Intelligence: skytable-skytable-learnings Core Invariants",
+      "repository": "skytable-skytable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9a2e230dada72da5046523300ca4ed915f957a404764655ea1f84f9bd152441f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T03:11:02.347Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-skytable-skytable-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skytable-skytable-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/skytable-skytable-learnings-verification-protocol-empirical-defect-shield-for-sk.md",
+      "title": "Verification Protocol: Empirical Defect Shield for skytable-skytable-learnings",
+      "repository": "skytable-skytable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5955910e16f942c7888e13f60fc7234c57c381acdf7bad7d2295495bfecaaa33",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T03:11:02.687Z"
     }
   },
   "ai-builder-brain": {

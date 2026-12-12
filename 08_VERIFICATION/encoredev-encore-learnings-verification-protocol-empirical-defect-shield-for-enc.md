@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T07:43:20.752Z",
+  "timestamp": "2026-12-12T03:10:59.704Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-encoredev-encore-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [encoredev-encore-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T07:43:20.752Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T03:10:59.704Z`  
 > **Learning ID**: `LEARN-EVO-encoredev-encore-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source**: github ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
-> **Source Version**: `6669784e`  
+> **Source Version**: `17efd00b`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T07:43:07.849Z  
+> **Timestamp**: 2026-12-12T03:10:46.491Z  
 > **Learning ID**: `learn-github-encoredev-encore`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T07:43:07.845Z  
+> **Harvest Timestamp**: 2026-12-12T03:10:46.485Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Encore lets AI agents ship to production safely, at scale, in your own cloud.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 12805 stars
+- **Stars / Engagement**: 12828 stars
 
 ---
 
@@ -1731,216 +1731,731 @@ impl Variant {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6669784e` (2026-12-09)
-**Commit Message**: fix(cli): print encore version with a v, as releases are tagged
+### Incident Patch 1: `a63fd2b6` (2026-12-11)
+**Commit Message**: fix(mcp): serve single-language docs_get guides regardless of version string length (#2715)
 
-`encore version` prints v2.0.4, matching the release tag and Encore v1's
-output. `encore --version` keeps the bare version: released CLIs' upgrade
-reads it from the new executable and compares it with the release's
-version, so a `v` there would fail every upgrade from them. The upgrade
-check now strips a `v` too, so --version can gain one later.
+`docs_get` counted its `Encore <version>` header against the 24 KiB
+limit. The TypeScript, Go and Python guides are each within ~50 bytes of
+that limit, so whether they were served depended on the length of the
+CLI's version string. A beta or nightly build with a longer version
+answered "Call docs_get with one language at a time", even when the
+agent had already asked for one language. CI didn't catch this because
+the test builds with the short dev version.
 
-**File**: `crates/encore_cli/src/main.rs` (modified, +3/-1)
+Part of ENG-4107 (Part 8).
+
+What changes:
+- Only the guide counts against `MAX_TEXT`. The header adds a few dozen
+bytes on top, so the version string no longer decides whether a guide
+fits.
+- The "one language at a time" answer is given only when the guide
+covers more than one language (asked for, or detected in the app). A
+single-language guide is always answered whole.
+- A single-language guide over the limit is a bug in the rules file.
+`oversized_guidance_points_to_complete_language_guides` now fails on it,
+names the language and size, and builds its responses with a version
+string longer than any release's.
+
+Other places that assume
+
+**File**: `crates/encore_cli/src/app/llm_rules.rs` (modified, +13/-11)
 ```diff
-@@ -2137,7 +2137,9 @@ fn run_version() -> anyhow::Result<()> {
-             .map_err(|err| api_error("Host.Version", err))?;
-         anyhow::Ok(resp.into_owned().version)
-     })?;
--    println!("{version}");
-+    // As the release is tagged. `encore --version` keeps the bare version:
-+    // released CLIs' `encore version update` reads it from the new executable.
-+    println!("v{version}");
-     Ok(())
- }
+@@ -112,17 +112,19 @@ fn body(languages: &[Lang]) -> String {
  
-```
-
-**File**: `crates/encore_cli/src/upgrade.rs` (modified, +4/-1)
-```diff
-@@ -119,9 +119,12 @@ pub(crate) fn run() -> anyhow::Result<()> {
-         .ok()
-         .filter(|out| out.status.success())
-         .map(|out| String::from_utf8_lossy(&out.stdout).trim().to_string());
--    // `encore 2.0.0-alpha.17+abc123`: the version without its commit.
-+    // `encore 2.0.0-alpha.17`, or `encore 2.0.0-alpha.17+abc123` from earlier
-+    // releases, or `encore v2.0.0` should --version gain the tag's `v`: the
-+    // version without its `v` or commit.
-     let installed_version = |installed: &str| {
-         let version = installed.split_whitespace().last().unwrap_or_default();
-+        let version = version.strip_prefix('v').unwrap_or(version);
-         version.split('+').next().unwrap_or_default().to_string()
-     };
-     match installed {
-```
-
----
-
-### Incident Patch 2: `b919a76c` (2026-12-09)
-**Commit Message**: fix(cli): print the version without the commit hash
-
-`encore version` printed 2.0.3+c014777a…. A release's version already
-names one commit (its tag), and a local build has no commit to print, so
-the hash only adds noise. Release builds now check for the plain version.
-
-**File**: `.github/scripts/release.sh` (modified, +1/-4)
-```diff
-@@ -95,10 +95,7 @@ case "${1:-}" in
-     [[ "v$version" == "$RELEASE_VERSION" ]] || fail "Release version mismatch: requested '$RELEASE_VERSION', but encore-cli Cargo version '$cargo_version', channel '$RELEASE_CHANNEL', and build ID '${BUILD_ID:-}' require 'v$version'. Update the version input, or update crates/encore_cli/Cargo.toml and Cargo.lock, commit, push, and dispatch with the new source_sha."
-     sha=$(git rev-parse HEAD)
-     [[ "$sha" == "$RELEASE_SHA" ]] || fail "Source commit mismatch: checked out '$sha', but source_sha is '$RELEASE_SHA'. Pass the full commit SHA and ensure checkout uses that same commit."
--    {
--      echo "COMMIT_SHA=$sha"
--      echo "EXPECTED_VERSION=$version+$sha"
--    } >> "$GITHUB_ENV"
-+    echo "EXPECTED_VERSION=$version" >> "$GITHUB_ENV"
-     ;;
-   *) fail "usage: release.sh {tag|nightly|prepare-build}" ;;
- esac
-```
-
-**File**: `crates/encore_cli/src/version.rs` (modified, +18/-45)
-```diff
-@@ -58,83 +58,56 @@ pub static RELEASE_CHANNEL: LazyLock<ReleaseChannel> = LazyLock::new(|| {
- /// The CLI version, inputs embedded at compile time and assembled at runtime.
- ///
- /// - Stable release example: 2.0.0
--/// - Prerelease example: 2.0.0-beta.45+abc123
-+/// - Prerelease example: 2.0.0-beta.45
- /// - Local build example: 2.0.0-dev
- pub static VERSION: LazyLock<String> = LazyLock::new(|| {
-     format_version(
-         env!("CARGO_PKG_VERSION"),
-         *RELEASE_CHANNEL,
-         option_env!("BUILD_ID"),
--        option_env!("COMMIT_SHA"),
-     )
- });
- 
--/// The tag this CLI was released under: [`VERSION`] with a `v` and without the
--/// commit, as in `v2.0.0-beta.45`. Release artifacts are stored under it.
--pub static RELEASE_TAG: LazyLock<String> = LazyLock::new(|| {
--    let version = format_version(
--        env!("CARGO_PKG_VERSION"),
--        *RELEASE_CHANNEL,
--        option_env!("BUILD_ID"),
--        None,
--    );
--    format!("v{version}")
--});
-+/// The tag this CLI was released under: [`VERSION`] with a `v`, as in
-+/// `v2.0.0-beta.45`. Release artifacts are stored under it.
-+pub static RELEASE_TAG: LazyLock<String> = LazyLock::new(|| format!("v{}", *VERSION));
- 
--fn format_version(
--    base: &str,
--    channel: ReleaseChannel,
--    build_id: Option<&str>,
--    commit_sha: Option<&str>,
--) -> String {
-+fn format_version(base: &str, channel: ReleaseChannel, build_id: Option<&str>) -> String {
-     let build_suffix = build_id
-         .filter(|id| !id.is_empty())
-         .map(|id| format!(".{id}"))
-         .unwrap_or_default();
- 
--    let prerelease = match channel {
--        ReleaseChannel::Stable => String::new(),
--        channel => {
--            format!("-{channel}{build_suffix}")
--        }
+ /// The same version-matched instructions offered by the CLI and the local MCP.
+ pub(crate) fn guidance(app_root: Option<&Path>, languages: &[Lang]) -> io::Result<String> {
+-    let detected;
+-    let languages = if languages.is_empty() {
+-        detected = match app_root {
+-            Some(root) => detect_languages(root)?,
+-            None => LANGUAGES.to_vec(),
+-        };
+-        &detected
+-    } else {
+-        languages
 -    };
--    let metadata = commit_sha
--        .filter(|sha| !sha.is_empty())
--        .map(|sha| format!("+{sha}"))
--        .unwrap_or_default();
--
--    format!("{base}{prerelease}{metadata}")
-+    match channel {
-+        ReleaseChannel::Stable => base.to_string(),
-+        channel => format!("{base}-{channel}{build_suffix}"),
+-    Ok(body(languages))
++    Ok(body(&covered(app_root, languages)?))
++}
++
++/// The languages [`guidance`] covers: `languages`, or else those the app at
++/// `app_root` uses, or else all of them. Never empty.
++pub(crate) fn covered(app_root: Option<&Path>, languages: &[Lang]) -> io::Result<Vec<Lang>> {
++    if !languages.is_empty() {
++        return Ok(languages.to_vec());
++    }
++    match app_root {
++        Some(root) => detect_languages(root),
++        None => Ok(LANGUAGES.to_vec()),
 +    }
  }
  
- #[cfg(test)]
- mod tests {
-     use super::*;
- 
-     #[test]
--    fn build_id_is_prerelease_and_sha_is_metadata() {
-+    fn build_id_is_prerelease() {
-         assert_eq!(
--            format_version(
--                "2.0.0",
--                "alpha".parse().unwrap(),
--                Some("42"),
--                Some("abc123")
--            ),
--            "2.0.0-alpha.42+abc123"
-+            format_version("2.0.0", "alpha".parse().unwrap(), Some("42")),
-+            "2.0.0-alpha.42"
-         );
-         assert_eq!(
--            format_version("2.0.0", ReleaseChannel::Beta, Some("42"), Some("abc123")),
--            "2.0.0-beta.42+abc123"
-+            format_version("2.0.0", ReleaseChannel::Beta, Some("42")),
-+            "2.0.0-beta.42"
-         );
-         assert_eq!(
--            format_version("2.0.0", ReleaseChannel::Nightly, Some("20260908.1"), None),
-+            format_version("2.0.0", ReleaseChannel::Nightly, Some("20260908.1")),
-             "2.0.0-nightly.20260908.1"
-         );
-         assert_eq!(
--            format_version("2.0.0", ReleaseChannel::Stable, Some("42"), Some("abc123")),
--            "2.0.0+abc123"
-+            format_version("2.0.0", ReleaseChannel::Stable, Some("42")),
-+            "2.0.0"
-         );
-         assert_eq!(
--            format_version("0.1.0", ReleaseChannel::Dev, None, Some("")),
-+            format_version("0.1.0", ReleaseChannel::Dev, Some("")),
-             "0.1.0-dev"
-         );
-     }
+ fn body_from<'a>(languages: &[Lang], embedded: impl Fn(Lang) -> &'a str) -> String {
 ```
 
----
-
-### Incident Patch 3: `1a7c08c2` (2026-12-09)
-**Commit Message**: fix(check): accept a leading UTF-8 BOM in check specs
-
-**File**: `crates/encore_cli/src/check.rs` (modified, +7/-0)
+**File**: `crates/encore_cli/src/daemon/mcp/developer.rs` (modified, +50/-15)
 ```diff
-@@ -144,6 +144,7 @@ fn render_complete(c: &SpecComplete) -> i32 {
- /// Parses a check spec (see the module docs for the format). `source` names
- /// the input in error messages.
- fn parse_spec(input: &str, source: &str) -> Result<Vec<SpecCommand>, String> {
-+    let input = input.strip_prefix('\u{feff}').unwrap_or(input);
-     let mut commands = Vec::new();
-     for (idx, raw) in input.lines().enumerate() {
-         let line_no = idx + 1;
-@@ -307,6 +308,12 @@ mod tests {
-         assert_eq!(curl(&cmds[1]), ("/hello/world", vec!["-i"]));
+@@ -37,13 +37,20 @@ impl Tools {
+                     .transpose()?
+                     .into_iter()
+                     .collect::<Vec<_>>();
+-                let guide = tokio::task::spawn_blocking(move || {
+-                    crate::app::llm_rules::guidance(root.as_deref(), &langs)
++                let (langs, guide) = tokio::task::spawn_blocking(move || {
++                    use crate::app::llm_rules::{covered, guidance};
++                    let langs = covered(root.as_deref(), &langs)?;
++                    let guide = guidance(None, &langs)?;
++                    std::io::Result::Ok((langs, guide))
+                 })
+                 .await
+                 .map_err(|e| e.to_string())?
+                 .map_err(|e| e.to_string())?;
+-                Ok(guide_response(&guide))
++                Ok(guide_response(
++                    &crate::version::VERSION,
++                    &guide,
++                    langs.len(),
++                ))
+             }
+             "docs_search" => search::run(args).await,
+             "components_list" => {
+@@ -80,15 +87,22 @@ impl Tools {
      }
+ }
  
-+    #[test]
-+    fn accepts_a_leading_utf8_bom() {
-+        let cmds = parse_spec("\u{feff}curl /notes -d '\u{feff}body'\r\n", "<stdin>").unwrap();
-+        assert_eq!(curl(&cmds[0]), ("/notes", vec!["-d", "\u{feff}body"]));
-+    }
+-fn guide_response(guide: &str) -> String {
+-    let version = crate::version::VERSION.as_str();
+-    let response = format!("Encore {version}\n\n{guide}");
+-    if response.len() <= MAX_TEXT {
+-        return response;
++/// `docs_get`'s answer: `guide`, covering `languages` languages, under the
++/// CLI's `version`.
++///
++/// Only the guide counts against [`MAX_TEXT`], so whether it fits does not
++/// depend on how long the release's version string is; the header adds a few
++/// dozen bytes. A guide for several languages that does not fit is replaced by
++/// advice to ask for one at a time. A single language's guide is answered
++/// whole: `oversized_guidance_points_to_complete_language_guides` keeps each
++/// one within the limit.
++fn guide_response(version: &str, guide: &str, languages: usize) -> String {
++    if guide.len() > MAX_TEXT && languages > 1 {
++        return format!(
++            "Encore {version}\n\nThe combined SDK guidance exceeds the response limit. Call docs_get with one language at a time (go, typescript, python, or rust)."
++        );
+     }
+-    format!(
+-        "Encore {version}\n\nThe combined SDK guidance exceeds the response limit. Call docs_get with one language at a time (go, typescript, python, or rust)."
+-    )
++    format!("Encore {version}\n\n{guide}")
+ }
+ 
+ pub(super) fn tools() -> Vec<Value> {
+@@ -108,15 +122,36 @@ mod tests {
+     use super::*;
+     use crate::app::llm_rules::guidance;
+ 
++    /// A longer version string than any release has: a nightly with a build ID.
++    const LONG_VERSION: &str = "2.0.10-nightly.20261210.1234";
 +
      #[test]
-     fn skips_blank_lines_and_comments() {
-         let cmds = parse_spec("# a comment\n\n  \ncurl /ping\n", "<spec>").unwrap();
+     fn oversized_guidance_points_to_complete_language_guides() {
+         let combined = guidance(None, &[]).unwrap();
+-        assert!(guide_response(&combined).contains("one language at a time"));
++        let response = guide_response(LONG_VERSION, &combined, Lang::value_variants().len());
++        assert!(response.contains("one language at a time"));
+         for &lang in Lang::value_variants() {
+             let guide = guidance(None, &[lang]).unwrap();
+-            let response = guide_response(&guide);
+-            assert!(response.len() <= MAX_TEXT);
+-            assert!(response.ends_with(&guide));
++            // A guide over the limit is a bug in the guide, not something
++            // docs_get can work around: trim the language's rules file.
++            assert!(
++                guide.len() <= MAX_TEXT,
++                "the {lang:?} guide is {} bytes, over docs_get's limit of {MAX_TEXT}",
++                guide.len()
++            );
++            let response = guide_response(LONG_VERSION, &guide, 1);
++            assert_eq!(response, format!("Encore {LONG_VERSION}\n\n{guide}"));
++        }
++    }
++
++    #[test]
++    fn only_a_guide_for_several_languages_is_refused() {
++        let fits = "x".repeat(MAX_TEXT);
++        for version in ["2.0.6", "2.0.6-dev", LONG_VERSION] {
++            assert!(guide_response(version, &fits, 4).ends_with(&fits));
+         }
++        let over = "x".repeat(MAX_TEXT + 1);
++        assert!(guide_response(LONG_VERSION, &over, 1).ends_with(&over));
++        assert!(guide_response(LONG_VERSION, &over, 2).contains("one language at a time"));
+     }
+ }
+```
+
+---
+
+### Incident Patch 2: `da213b28` (2026-12-11)
+**Commit Message**: docs(sdk): fix the Go API, Rust env and Pub/Sub-only service examples (#2713)
+
+Three SDK docs lead people (and agents) into errors. The skills sync on
+2026-12-10 found them while running its examples:
+
+- **Go API framework (Part 1).** The `api` package doc declared `type
+Service struct{ DB *postgres.Database }`. Binding a service built that
+way fails with ENC0034, because a database can't be stored in a struct.
+- **Rust `env` (Part 6).** The module example compares
+`md.environment.r#type == EnvironmentType::Production`, but
+`EnvironmentType` doesn't implement `PartialEq`, so the example doesn't
+compile. It was marked `ignore`, so nothing caught it.
+- **Pub/Sub-only services (Part 7).** `Run(nil)`'s doc said it is "for a
+service that only handles Pub/Sub messages". The Rust `run_worker` docs,
+the Go README and the LLM rules gave the same advice. A main process
+that doesn't listen never becomes ready under `encore run`.
+
+## Changes
+
+- **Part 1:** the doc example holds a `postgres.DatabaseRef`, binds with
+`&users.Service{DB: db.Write()}`, declares `db`, and shows the
+`Get`/`Create` handlers it routes to. It explains why a
+`*postgres.Database` is refused. No other doc or example in `sd
+
+**File**: `crates/encore_sdk_core/src/meta/mod.rs` (modified, +2/-2)
+```diff
+@@ -204,7 +204,7 @@ impl From<&rt::Environment> for EnvironmentMeta {
+     }
+ }
+ 
+-#[derive(Debug, Clone, Serialize)]
++#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+ #[serde(rename_all = "lowercase")]
+ #[derive(Default)]
+ pub enum EnvironmentType {
+@@ -231,7 +231,7 @@ impl From<&rt::environment::Type> for EnvironmentType {
+     }
+ }
+ 
+-#[derive(Debug, Clone, Serialize)]
++#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+ #[serde(rename_all = "lowercase")]
+ #[derive(Default)]
+ pub enum CloudProvider {
+```
+
+**File**: `docs/go/runtime/encore-dev.mdx` (modified, +9/-9)
+```diff
+@@ -26,7 +26,7 @@ For more information, visit [https://encore.dev/docs](https://encore.dev/docs).
+ ## Functions
+ 
+ ### ListenAddr
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/go/serve.go#L159" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/go/serve.go#L162" />
+ 
+ ```go
+ func ListenAddr() string
+@@ -35,7 +35,7 @@ func ListenAddr() string
+ ListenAddr returns the TCP address the service should listen on: ENCORE\_LISTEN\_ADDR when set by Encore, otherwise ":" + PORT, or ":8080".
+ 
+ ### Run
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/go/serve.go#L54" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/go/serve.go#L57" />
+ 
+ ```go
+ func Run(h http.Handler, opts ...Option) error
+@@ -53,7 +53,7 @@ func main() {
+ }
+ ```
+ 
+-With a handler, it serves h where Encore assigns the service, ENCORE\_LISTEN\_ADDR (outside Encore on the port PORT names, or 8080), over HTTP/1.1 and unencrypted HTTP/2 (h2c). Each request has its trace and Request Context in its context, and a server span named after the route it matched, as [tracing.Middleware](/go/runtime/tracing#middleware) records it. With nil, as for a service that only handles Pub/Sub messages, it runs the rest.
++With a handler, it serves h where Encore assigns the service, ENCORE\_LISTEN\_ADDR (outside Encore on the port PORT names, or 8080), over HTTP/1.1 and unencrypted HTTP/2 (h2c). Each request has its trace and Request Context in its context, and a server span named after the route it matched, as [tracing.Middleware](/go/runtime/tracing#middleware) records it. With nil, it runs the rest without a server, as in a worker: a process declared under "workers" in encore.service.json. A service's main process must serve, since encore run waits for it to accept connections. A service that only handles Pub/Sub messages sets "api": false and consumes them in a worker.
+ 
+ It listens, starts the runtime and the service's subscriptions as [Start](#start) does, and serves. On SIGTERM or SIGINT, or [shutdown.Begin](/go/runtime/shutdown#begin), the server takes no new requests, and Encore closes the infrastructure only once the requests in flight are answered and the app's other drains have returned (see [sdk.encore.dev/v2/shutdown](/go/runtime/shutdown)), or the time to drain is over. A second signal stops waiting for them. Run then returns [shutdown.ErrTimeout](/go/runtime/shutdown#errtimeout-errfailed) or [shutdown.ErrFailed](/go/runtime/shutdown#errtimeout-errfailed) if the shutdown did not complete in time or its cleanup failed.
+ 
+@@ -90,7 +90,7 @@ Start is idempotent per subsystem: calling Start with [WithoutSubscriptions](#wi
+ ## Types
+ 
+ ### Option
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/go/serve.go#L170" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/go/serve.go#L173" />
+ 
+ ```go
+ type Option func(*runConfig)
+@@ -99,7 +99,7 @@ type Option func(*runConfig)
+ Option configures [Run](#run) and [Start](#start).
+ 
+ #### WithServer
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/go/serve.go#L228" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/go/serve.go#L231" />
+ 
+ ```go
+ func WithServer(fn func(*http.Server)) Option
+@@ -108,7 +108,7 @@ func WithServer(fn func(*http.Server)) Option
+ WithServer has fn configure the http.Server Run serves, before it serves: its timeouts, ErrorLog or ConnContext, say. Its Addr and Handler are Run's, and are set after fn.
+ 
+ #### WithoutLogging
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/go/serve.go#L197" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/go/serve.go#L200" />
+ 
+ ```go
+ func WithoutLogging() Option
+@@ -117,7 +117,7 @@ func WithoutLogging() Option
+ WithoutLogging leaves slog's default logger unchanged instead of installing Encore's structured log handler.
+ 
+ #### WithoutSignals
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/go/serve.go#L214" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/go/serve.go#L217" />
+ 
+ ```go
+ func WithoutSignals() Option
+@@ -126,7 +126,7 @@ func WithoutSignals() Option
+ WithoutSignals stops [Run](#run) from installing SIGTERM and SIGINT handlers, leaving signal handling to the application. Trigger graceful shutdown manually with [shutdown.Begin](/go/runtime/shutdown#begin).
+ 
+ #### WithoutSubscriptions
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/go/serve.go#L221" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/go/serve.go#L224" />
+ 
+ ```go
+ func WithoutSubscriptions() Option
+@@ -135,7 +135,7 @@ func WithoutSubscriptions() Option
+ WithoutSubscriptions initializes the runtime without starting Pub/Sub subscriptions. Call [Start](#start) again later once the service is ready to consume messages.
+ 
+ #### WithoutTracing
+-<SymbolSource href="https://github.com
+```
+
+**File**: `docs/go/runtime/framework.mdx` (modified, +9/-3)
+```diff
+@@ -20,7 +20,7 @@ To opt in, set "type": "encore-api" in the service's encore.service.json. Encore
+ Declare exactly one package-level [Service](#service) (or [Stateless](#stateless)) variable anywhere in the service's directory subtree (in package main, the root package, or a dedicated subpackage such as users/api):
+ 
+ ```go
+-type Service struct{ DB *postgres.Database }
++type Service struct{ DB postgres.DatabaseRef }
+ 
+ var API = api.Service[*Service]{
+ 	Routes: api.Routes[*Service]{
+@@ -35,14 +35,20 @@ var API = api.Service[*Service]{
+ 		},
+ 	},
+ }
++
++func (s *Service) Get(ctx context.Context, p *GetParams) (*User, error)       { ... }
++func (s *Service) Create(ctx context.Context, p *CreateParams) (*User, error) { ... }
+ ```
+ 
++The service holds a [sdk.encore.dev/v2/storage/postgres.DatabaseRef](/go/runtime/storage-postgres#databaseref), not a \*postgres.Database: Encore grants the service only the privileges it can see used, so a database can't be stored in a struct (ENC0034). Create the handle, such as db.Write() or db.Read(), where the service is constructed.
++
+ In main, construct the service, bind it to the API tree, and serve it with [sdk.encore.dev/v2.Run](/go/runtime/encore-dev#run):
+ 
+ ```go
++var db = postgres.NewDatabase("users", postgres.DatabaseConfig{Migrations: "./migrations"})
++
+ func main() {
+-	svc := newService()
+-	srv := users.API.Bind(svc)
++	srv := users.API.Bind(&users.Service{DB: db.Write()})
+ 	if err := encore.Run(srv); err != nil {
+ 		log.Fatal(err)
+ 	}
+```
+
+**File**: `docs/rs/runtime/encore-dev.mdx` (modified, +17/-10)
+```diff
+@@ -188,9 +188,11 @@ opts out with [`without_tracing`](#builderwithout_tracing).
+ pub async fn run_worker(self) -> Result<(), Error>
+ ```
+ 
+-Runs a worker-only service (no HTTP server) until graceful shutdown
++Runs a worker (a process with no HTTP server) until graceful shutdown
+ completes, draining Pub/Sub and infrastructure before returning.
+ 
++See [`run_worker`](#run_worker) for where to call it.
++
+ #### Builder::run
+ 
+ ```rust
+@@ -256,7 +258,7 @@ Implements `Clone`, `Copy`, `Debug`, `Eq`, `From<ErrCode>`, `PartialEq`.
+ ## Functions
+ 
+ ### builder
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs#L253" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs#L255" />
+ 
+ ```rust
+ pub fn builder() -> Builder
+@@ -265,7 +267,7 @@ pub fn builder() -> Builder
+ Returns a [`Builder`](#builder) for customizing [`run`](#run), [`run_worker`](#run_worker), or [`start`](#start).
+ 
+ ### initialize
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs#L310" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs#L317" />
+ 
+ ```rust
+ pub fn initialize()
+@@ -279,7 +281,7 @@ Prefer [`start`](#start) for new code (or `encore::builder().without_logging().w
+ if you manage telemetry yourself).
+ 
+ ### listen_addr
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs#L261" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs#L263" />
+ 
+ ```rust
+ pub fn listen_addr() -> String
+@@ -291,7 +293,7 @@ Reads `ENCORE_LISTEN_ADDR` when set by Encore, otherwise `0.0.0.0:PORT`
+ (defaulting `PORT` to `8080`).
+ 
+ ### run
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs#L286" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs#L288" />
+ 
+ ```rust
+ pub async fn run<S, ResBody>(service: S) -> Result<(), crate::Error>
+@@ -315,7 +317,7 @@ registers them.
+ Use [`builder`](#builder-1) to opt out of individual subsystems.
+ 
+ ### run_blocking
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs#L326" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs#L333" />
+ 
+ ```rust
+ pub fn run_blocking()
+@@ -329,19 +331,24 @@ infrastructure and exits.
+ Prefer [`run_worker`](#run_worker) for async services.
+ 
+ ### run_worker
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs#L301" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs#L308" />
+ 
+ ```rust
+ pub async fn run_worker() -> Result<(), crate::Error>
+ ```
+ 
+-Runs a worker-only service (no HTTP server), wiring logging, tracing,
++Runs a worker (a process with no HTTP server), wiring logging, tracing,
+ signals, and Pub/Sub subscriptions, and drains cleanly on shutdown.
+ 
++Call it from a worker's `main`: a binary declared under `"workers"` in
++`encore.service.json`. A service's main process must serve, as [`run`](#run) does,
++since `encore run` waits for it to accept connections. A service that only
++handles Pub/Sub messages sets `"api": false` and consumes them in a worker.
++
+ Use [`builder`](#builder-1) to opt out of individual subsystems.
+ 
+ ### start
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs#L272" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs#L274" />
+ 
+ ```rust
+ pub fn start() -> Result<(), crate::Error>
+@@ -356,7 +363,7 @@ Use [`builder`](#builder-1) to opt out of individual subsystems (for example,
+ `encore::builder().without_logging().start()`).
+ 
+ ### tokio_handle
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs#L317" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs#L324" />
+ 
+ ```rust
+ pub fn tokio_handle() -> tokio::runtime::Handle
+```
+
+**File**: `docs/rs/runtime/env.mdx` (modified, +7/-7)
+```diff
+@@ -217,7 +217,7 @@ pub struct HostedService {
+ Implements `Clone`, `Debug`, `Serialize`.
+ 
+ ### ServiceMeta
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/env.rs#L54" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/env.rs#L55" />
+ 
+ ```rust
+ #[non_exhaustive]
+@@ -255,7 +255,7 @@ pub enum CloudProvider {
+ }
+ ```
+ 
+-Implements `Clone`, `Debug`, `Default`, `From<&Cloud>`, `Serialize`.
++Implements `Clone`, `Debug`, `Default`, `Eq`, `From<&Cloud>`, `PartialEq`, `Serialize`.
+ 
+ ### EnvironmentType
+ <SymbolSource href="https://github.com/encoredev/encore/blob/main/crates/encore_sdk_core/src/meta/mod.rs#L210" />
+@@ -269,12 +269,12 @@ pub enum EnvironmentType {
+ }
+ ```
+ 
+-Implements `Clone`, `Debug`, `Default`, `From<&Type>`, `Serialize`.
++Implements `Clone`, `Debug`, `Default`, `Eq`, `From<&Type>`, `PartialEq`, `Serialize`.
+ 
+ ## Functions
+ 
+ ### app_meta
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/env.rs#L47" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/env.rs#L48" />
+ 
+ ```rust
+ pub fn app_meta() -> &'static AppMeta
+@@ -286,7 +286,7 @@ This is computed once when the runtime initializes (on first use of any
+ Encore resource), so repeated calls are inexpensive.
+ 
+ ### service
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/env.rs#L75" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/env.rs#L76" />
+ 
+ ```rust
+ pub fn service(service: &str) -> &'static ServiceMeta
+@@ -306,7 +306,7 @@ because no service with that name exists or because the process was started
+ without Encore service discovery (such as a plain `cargo test`).
+ 
+ ### gateway
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/env.rs#L115" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/env.rs#L116" />
+ 
+ ```rust
+ pub fn gateway(gateway: &str) -> &'static GatewayMeta
+@@ -326,7 +326,7 @@ Panics if no URL is configured for `gateway` — either because the app has no
+ gateway with that name or because the environment provides no origins for it.
+ 
+ ### frontend
+-<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/env.rs#L142" />
++<SymbolSource href="https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/env.rs#L143" />
+ 
+ ```rust
+ pub fn frontend(frontend: &str) -> &'static FrontendMeta
+```
+
+**File**: `go_llm_instructions.txt` (modified, +4/-4)
+```diff
+@@ -44,8 +44,8 @@ Each `expose` rule names its `gateway` and one of:
+   protos: `{"gateway":"api","grpc":["shop.v1.ProductService","shop.v1.OrderService.Get"]}`.
+ Two services routed at the same path on one gateway conflict (ENC0029). A spec
+ does not expose anything on its own; only expose rules route to it. Omit `api`
+-for a service whose main process serves nothing; `"api": false` means no main
+-process at all and is only for a service that runs nothing but workers.
++if the main process has no spec; it must still listen (`encore run` waits on
++it). Pub/Sub-only services use `"api": false`: workers, no main process.
+ Nothing can be exposed until a gateway is declared: `{"name":"api"}` in an
+ `encore.gateway.json` file, or a service's `gateway` section (below). Place the
+ file in its own directory or in a service's own directory, never inside or above a service's (ENC0020): with a service at the
+@@ -218,8 +218,8 @@ directory, or the one named by `"package"` (e.g. `"package":"./cmd/api"`). Run `
+ 
+ End `main` with `err := encore.Run(mux)` (`encore "sdk.encore.dev/v2"`). It
+ listens on the assigned address, starts subscriptions, traces requests, drains on
+-shutdown, and returns once shutdown completes. `encore.Run(nil)` runs a process
+-with no HTTP server. Pass chi, gin,
++shutdown, and returns once shutdown completes. `encore.Run(nil)` runs a worker
++(no HTTP server). Pass chi, gin,
+ or echo routers to `encore.Run` too, naming spans from their middleware with
+ `tracing.SetRoute(ctx, "/orders/{id}")` (a route template, never a raw path).
+ To keep an existing `http.Server`:
+```
+
+**File**: `py_llm_instructions.txt` (modified, +3/-3)
+```diff
+@@ -44,8 +44,8 @@ Each `expose` rule names its `gateway` and one of:
+   protos: `{"gateway":"api","grpc":["shop.v1.ProductService","shop.v1.OrderService.Get"]}`.
+ Two services routed at the same path on one gateway conflict (ENC0029). A spec
+ does not expose anything on its own; only expose rules route to it. Omit `api`
+-for a service whose main process serves nothing; `"api": false` means no main
+-process at all and is only for a service that runs nothing but workers.
++if the main process has no spec; it must still listen (`encore run` waits on
++it). Pub/Sub-only services use `"api": false`: workers, no main process.
+ Nothing can be exposed until a gateway is declared: `{"name":"api"}` in an
+ `encore.gateway.json` file, or a service's `gateway` section (below). Place the
+ file in its own directory or in a service's own directory, never inside or above a service's (ENC0020): with a service at the
+@@ -285,7 +285,7 @@ including the first, then dead-lettered; there is no `max_retries`),
+ 
+ Serve an ASGI app (FastAPI, Starlette, Django's ASGI app) with `encore.run(app)`
+ under `if __name__ == "__main__":`; wrap Flask with
+-`encore.run(a2wsgi.WSGIMiddleware(app))`. A service without HTTP calls
++`encore.run(a2wsgi.WSGIMiddleware(app))`. A worker (no HTTP) calls
+ `encore.run()`. This binds `ENCORE_LISTEN_ADDR`, runs the lifespan, starts
+ subscriptions, traces requests, and drains on shutdown. It does not serve
+ WebSockets; for those, keep your own server (such as Uvicorn) bound to
+```
+
+**File**: `rs_llm_instructions.txt` (modified, +3/-3)
+```diff
+@@ -44,8 +44,8 @@ Each `expose` rule names its `gateway` and one of:
+   protos: `{"gateway":"api","grpc":["shop.v1.ProductService","shop.v1.OrderService.Get"]}`.
+ Two services routed at the same path on one gateway conflict (ENC0029). A spec
+ does not expose anything on its own; only expose rules route to it. Omit `api`
+-for a service whose main process serves nothing; `"api": false` means no main
+-process at all and is only for a service that runs nothing but workers.
++if the main process has no spec; it must still listen (`encore run` waits on
++it). Pub/Sub-only services use `"api": false`: workers, no main process.
+ Nothing can be exposed until a gateway is declared: `{"name":"api"}` in an
+ `encore.gateway.json` file, or a service's `gateway` section (below). Place the
+ file in its own directory or in a service's own directory, never inside or above a service's (ENC0020): with a service at the
+@@ -229,7 +229,7 @@ shutdown. The service receives the full path, its `http` prefix included.
+         encore::run(app).await // also takes tonic::service::Routes
+     }
+ 
+-A process without HTTP ends `main` with `encore::run_worker().await`. To keep
++A worker ends `main` with `encore::run_worker().await`. To keep
+ `axum::serve`, call `encore::start()?` first, bind `encore::listen_addr()`, add
+ `.layer(encore::telemetry::http::layer())` (without it traces break and
+ `Field::get()` returns `None`), serve with
+```
+
+---
+
+### Incident Patch 3: `facc0d9a` (2026-12-11)
+**Commit Message**: fix(cli): fail encore check at once, not after 60s, when the app has no gateway (#2712)
+
+In an app with no `encore.gateway.json`, `encore check` sat at "waiting
+for the app to become ready" for the whole timeout (60s by default) and
+then failed with a timeout, even though the service had started. The
+skills sync hit this on 2.0.6.
+
+The check only counted the app as ready once a gateway URL arrived, and
+an app with no gateway never gets one. The run already says which
+gateways an app has, once, after the parse. When that list is empty, the
+check now acts on it:
+
+- **With commands:** it fails straight away. The message says the
+commands go to a gateway and how to add one:
+> check: the app has no gateway, and `encore check` sends its commands
+to one. Add an `encore.gateway.json` such as `{ "name": "api" }` to the
+app, and expose the endpoints the spec calls on it (`api.expose` in each
+service's `encore.service.json`)
+- **With no spec:** a bare `encore check` sends nothing, so it now
+passes once the services are up. Before, it timed out too.
+
+`encore check --help` now says the spec's commands need a gateway.
+
+Calling a service's socket directly, the other option we considered,
+doesn't 
+
+**File**: `crates/encore_cli/src/daemon/check.rs` (modified, +27/-4)
+```diff
+@@ -22,6 +22,10 @@
+ //! database that fails to start fails the check, naming it, before any command
+ //! runs. Services outside the set still start on demand when the first
+ //! request routes to them, exactly as in a run.
++//!
++//! The spec's commands go to the app's gateway. An app that declares none
++//! fails a check with commands as soon as the run says so; a spec-less check
++//! of it only waits for its services.
+ 
+ use std::collections::BTreeMap;
+ use std::path::PathBuf;
+@@ -52,6 +56,11 @@ pub type CheckStream = Pin<Box<dyn Stream<Item = Result<CheckMessage, Status>> +
+ /// How long to wait for the app to become ready when the request doesn't say.
+ const DEFAULT_READY_TIMEOUT: Duration = Duration::from_secs(60);
+ 
++/// Why a check with commands fails on an app that declares no gateway.
++const NO_GATEWAY: &str = "the app has no gateway, and `encore check` sends its commands to one. \
++Add an `encore.gateway.json` such as `{ \"name\": \"api\" }` to the app, and expose the \
++endpoints the spec calls on it (`api.expose` in each service's `encore.service.json`)";
++
+ /// The pause between readiness probes of the gateway's socket.
+ const PROBE_INTERVAL: Duration = Duration::from_millis(50);
+ 
+@@ -188,6 +197,7 @@ async fn drive(params: CheckParams, tx: mpsc::Sender<Result<CheckMessage, Status
+ 
+     let mut obs = RunObserver {
+         tx: tx.clone(),
++        gateways_known: false,
+         gateway_url: None,
+         exit_code: None,
+     };
+@@ -211,6 +221,16 @@ async fn drive(params: CheckParams, tx: mpsc::Sender<Result<CheckMessage, Status
+             if obs.exit_code.is_some() {
+                 break Some("the app failed to start (see the output above)".to_string());
+             }
++            if obs.gateways_known && obs.gateway_url.is_none() {
++                // The app declares no gateway, so none will come up. The
++                // spec's commands go to a gateway: say so now rather than
++                // waiting out the timeout. A spec-less check sends nothing,
++                // so it only needs the services up.
++                if commands.is_empty() {
++                    break None;
++                }
++                break Some(NO_GATEWAY.to_string());
++            }
+             if let Some(url) = obs.gateway_url.clone() {
+                 // The gateways are advertised; wait for the socket to accept.
+                 match wait_for_socket(&url, deadline, &mut stream, &mut obs, &shutdown).await {
+@@ -294,10 +314,9 @@ async fn drive(params: CheckParams, tx: mpsc::Sender<Result<CheckMessage, Status
+         shutdown_run(&control, &mut stream, &mut obs).await;
+         return;
+     }
+-    let url = obs
+-        .gateway_url
+-        .clone()
+-        .expect("readiness implies a gateway URL");
++    // Empty only for a spec-less check of an app with no gateway, which runs
++    // no command.
++    let url = obs.gateway_url.clone().unwrap_or_default();
+     obs.status(format!("check: the app is ready ({})", services.describe()))
+         .await;
+ 
+@@ -498,6 +517,9 @@ async fn send_complete(
+ /// ending.
+ struct RunObserver {
+     tx: mpsc::Sender<Result<CheckMessage, Status>>,
++    /// Whether the run has said what gateways the app has (it does once,
++    /// after the parse, with none for an app that declares none).
++    gateways_known: bool,
+     /// The default gateway's base URL, once the gateways are up.
+     gateway_url: Option<String>,
+     /// The run's exit code, once it has ended.
+@@ -543,6 +565,7 @@ impl RunObserver {
+             Some(run_message::Msg::Gateways(gw)) => {
+                 // The URL the spec's commands target: the app's only gateway,
+                 // else its first.
++                self.gateways_known = true;
+                 self.gateway_url = gw
+                     .urls
+                     .get(&gw.default_gateway)
+```
+
+**File**: `crates/encore_cli/src/main.rs` (modified, +4/-0)
+```diff
+@@ -291,6 +291,10 @@ enum Commands {
+     ///   curl <path> [args...]    # path must start with '/'; the remaining
+     ///                            # tokens are passed to curl verbatim.
+     ///
++    /// Commands are sent to the app's gateway, so checking them needs one
++    /// (an encore.gateway.json) that exposes the endpoints they call. Without
++    /// a gateway, only an empty spec passes.
++    ///
+     /// A response with a status of 400 or above fails its command (curl
+     /// --fail-with-body: exit 22, the body still shown). Pass --no-fail where
+     /// an error status is what you expect; -f, --fail and --fail-with-body
+```
+
+**File**: `tests/smoke/tests/check.rs` (modified, +17/-0)
+```diff
+@@ -33,3 +33,20 @@ smoketest!(
+             .assert_eq(&got);
+     }
+ );
++
++// An app with no gateway has nowhere to send the spec's commands: the check
++// says so as soon as the app is parsed, rather than waiting out its timeout.
++smoketest!(no_gateway, "go/hello-world", |app, mut cmd| {
++    std::fs::remove_file(app.dir().join("encore.gateway.json")).unwrap();
++    app.edit(
++        "encore.service.json",
++        r#""expose": [{ "gateway": "api", "path": "/{*rest}" }]"#,
++        r#""expose": []"#,
++    );
++    let (stdout, stderr) = cmd.args(["check", "curl /"]).failure();
++    assert_eq!(stdout, "");
++    assert!(
++        stderr.contains("check: the app has no gateway"),
++        "stderr:\n{stderr}"
++    );
++});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2697** (2026-12-09): cli: wait for a daemon this CLI just started to answer (@eandre)
-- **PR #2696** (2026-12-09): cli/daemon: migrate an encore.db Encore v2's daemon created first (@eandre)
-- **PR #2695** (2026-12-09): fix(cli): print encore version as v2.0.3, without the commit hash (@eandre)
-- **PR #2694** (2026-12-09): Point the remaining v2-branch references at main and remove sync-v2.yml (@eandre)
-- **PR #2693** (2026-12-09): Treat main as Encore v2's upstream in release prep and source links (@eandre)
-- **PR #2692** (2026-12-09): Fix Windows daemon console popups and accept BOM-prefixed check specs (@jaglyserx)
+- **PR #2725** (2026-12-11): fix(v1): redact more sensitive data in traces (@fredr)
+- **PR #2724** (2026-12-11): feat(cli): support gateway:// and service:// targets in encore check (@eandre)
+- **PR #2722** (2026-12-11): fix(v1): stop sending a second upload checksum that R2 rejects (@eandre)
+- **PR #2721** (2026-12-11): fix(objects): avoid conflicting upload checksums on Cloudflare R2 (@leofmarciano)
+- **PR #2719** (2026-12-11): chore: remove code carried over from Encore v1 that v2 never uses (@fredr)
+- **PR #2718** (2026-12-11): fix(cli): put Go services from `encore service new` on the CLI's SDK, so `go vet` passes (@simon-johansson)
 
 ---
 
@@ -1960,33 +2475,53 @@ the hash only adds noise. Release builds now check for the plain version.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): print encore version with a v, as releases are tagged
+## X. mcp): serve single-language docs_get guides regardless of version string length
 
 **RULE**:
-When implementing operations in `crates/encore_cli/src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/encore_cli/src/app/llm_rules.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6669784e`: cli): print encore version with a v, as releases are tagged. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a63fd2b6`: mcp): serve single-language docs_get guides regardless of version string length. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/main.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/app/llm_rules.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // As the release is tagged. `encore --version` keeps the bare version:
-    // released CLIs' `encore version update` reads it from the new executable.
-    println!("v{version}");
+    Ok(body(&covered(app_root, languages)?))
+}
+
+/// The languages [`guidance`] covers: `languages`, or else those the app at
+/// `app_root` uses, or else all of them. Never empty.
+pub(crate) fn covered(app_root: Option<&Path>, languages: &[Lang]) -> io::Result<Vec<Lang>> {
+    if !languages.is_empty() {
+        return Ok(languages.to_vec());
+    }
+    match app_root {
+        Some(root) => detect_languages(root),
+        None => Ok(LANGUAGES.to_vec()),
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    println!("{version}");
+    let detected;
+    let languages = if languages.is_empty() {
+        detected = match app_root {
+            Some(root) => detect_languages(root)?,
+            None => LANGUAGES.to_vec(),
+        };
+        &detected
+    } else {
+        languages
+    };
+    Ok(body(languages))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6669784e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a63fd2b6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

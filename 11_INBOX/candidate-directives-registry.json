@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T02:59:19.029Z",
+  "last_updated": "2026-12-12T03:11:01.974Z",
   "directives": [
     {
       "id": "CD-001",
@@ -136949,6 +136949,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E409CF-requirements-replace-orjson-with-meteorj.md",
       "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-81V8",
+      "directive_title": "serve single-language docs_get guides regardless of version string length",
+      "source_repo": "encoredev/encore",
+      "source_commit": "17efd00b",
+      "staged_file": "11_INBOX/candidate-directives/CD-81V8-serve-single-language-docs_get-guides-regardless-of-version-string-length.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-85PX",
+      "directive_title": "fix release workflow [skip ci]",
+      "source_repo": "skytable/skytable",
+      "source_commit": "b5e93bbc",
+      "staged_file": "11_INBOX/candidate-directives/CD-85PX-fix-release-workflow-skip-ci.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-8AI8",
+      "directive_title": "mcp): serve single-language docs_get guides regardless of version string length",
+      "source_repo": "encoredev-encore-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8AI8-mcp-serve-single-language-docs_get-guides-regardless-of-version-string-length.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-8C3Z",
+      "directive_title": "ci: fix release workflow [skip ci]",
+      "source_repo": "skytable-skytable-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8C3Z-ci-fix-release-workflow-skip-ci.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "A"
     }
   ]
 }

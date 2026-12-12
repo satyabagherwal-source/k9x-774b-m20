@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T02:24:23.989Z",
-    "lastVerified": "2026-12-12T02:24:23.989Z",
+    "lastChecked": "2026-12-12T03:10:50.236Z",
+    "lastVerified": "2026-12-12T03:10:50.236Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T02:59:13.158Z",
-    "lastVerified": "2026-12-12T02:59:13.158Z",
+    "lastChecked": "2026-12-12T03:10:57.235Z",
+    "lastVerified": "2026-12-12T03:10:57.235Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1227,9 +1227,9 @@
   "rustcrypto-hashes": {
     "name": "hashes",
     "officialUrl": "https://github.com/RustCrypto/hashes",
-    "lastChecked": "2026-12-11T21:28:44.083Z",
+    "lastChecked": "2026-12-12T03:10:45.056Z",
     "revisionIdentifier": "72aa6170",
-    "lastVerified": "2026-12-11T21:28:44.083Z"
+    "lastVerified": "2026-12-12T03:10:45.056Z"
   },
   "t8y2-dbx": {
     "name": "t8y2/dbx",
@@ -4539,5 +4539,70 @@
     "lastChecked": "2026-12-12T02:59:10.638Z",
     "revisionIdentifier": "7dc1af6b",
     "lastVerified": "2026-12-12T02:59:10.638Z"
+  },
+  "ekzhang-rustpad": {
+    "name": "rustpad",
+    "officialUrl": "https://github.com/ekzhang/rustpad",
+    "lastChecked": "2026-12-12T03:10:35.047Z",
+    "revisionIdentifier": "54e4a938",
+    "lastVerified": "2026-12-12T03:10:35.047Z"
+  },
+  "hf-meta-llama-llama-2-7b": {
+    "name": "meta-llama/Llama-2-7b",
+    "officialUrl": "https://huggingface.co/meta-llama/Llama-2-7b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T03:10:37.612Z",
+    "lastVerified": "2026-12-12T03:10:37.612Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-llama-llama-2-7b",
+    "contentHash": "a8a67d6c1b2e2473f03bfd1cfda8e6e9decb325cb5608f1fa9d709c3ad274834",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "flipkart-recyclerlistview": {
+    "name": "recyclerlistview",
+    "officialUrl": "https://github.com/Flipkart/recyclerlistview",
+    "lastChecked": "2026-12-12T03:10:40.252Z",
+    "revisionIdentifier": "3485036e",
+    "lastVerified": "2026-12-12T03:10:40.252Z"
+  },
+  "encoredev-encore": {
+    "name": "encoredev/encore",
+    "officialUrl": "https://github.com/encoredev/encore",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T03:10:46.485Z",
+    "lastVerified": "2026-12-12T03:10:46.485Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-encoredev-encore",
+    "contentHash": "3f93dc3ed739b9aaa91a1180e8d574f3dd2dc428cd21f223445e240e240d0025",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "skytable-skytable": {
+    "name": "skytable/skytable",
+    "officialUrl": "https://github.com/skytable/skytable",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T03:10:51.516Z",
+    "lastVerified": "2026-12-12T03:10:51.516Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-skytable-skytable",
+    "contentHash": "beb28e511dae074299d880c5701e0863757fdae554426830f6c8a2b3c926053d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

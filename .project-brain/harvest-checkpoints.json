@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T02:59:02.011Z",
+  "last_updated": "2026-12-12T03:10:53.297Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1280,14 +1280,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-llama-2-7b",
-      "content_hash": "04b025e0657e8c59e49ce924b8ee16d4533cc95dd4700aa7f71119a45b15ebbf",
-      "verified_at": "2026-12-10T13:06:24.184Z",
+      "content_hash": "a8a67d6c1b2e2473f03bfd1cfda8e6e9decb325cb5608f1fa9d709c3ad274834",
+      "verified_at": "2026-12-12T03:10:38.627Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T13:06:24.184Z"
+      "last_updated": "2026-12-12T03:10:38.627Z"
     },
     "mistralai/Mixtral-8x7B-Instruct-v0.1": {
       "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
@@ -6381,14 +6381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skytable-skytable",
-      "content_hash": "9803286a86f8e62790f3c6cca24f9a020784f6ac867f8390597528162dff7d9c",
-      "verified_at": "2026-10-19T00:41:20.309Z",
+      "content_hash": "beb28e511dae074299d880c5701e0863757fdae554426830f6c8a2b3c926053d",
+      "verified_at": "2026-12-12T03:10:53.296Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T00:41:20.309Z"
+      "last_updated": "2026-12-12T03:10:53.296Z"
     },
     "uber/baseweb": {
       "repository": "uber/baseweb",
@@ -7476,14 +7476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-encoredev-encore",
-      "content_hash": "34310a7e85d0a976dec305308086f396a8f5366e934db9c24daf6037998da5e0",
-      "verified_at": "2026-12-10T07:43:09.205Z",
+      "content_hash": "3f93dc3ed739b9aaa91a1180e8d574f3dd2dc428cd21f223445e240e240d0025",
+      "verified_at": "2026-12-12T03:10:48.300Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T07:43:09.205Z"
+      "last_updated": "2026-12-12T03:10:48.300Z"
     },
     "rqlite/rqlite": {
       "repository": "rqlite/rqlite",

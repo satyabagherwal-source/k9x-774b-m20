@@ -4,45 +4,31 @@
 {
   "source_repository": "skytable/skytable",
   "source_url": "https://github.com/skytable/skytable",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_version": "b5e93bbc",
+  "license": "AGPL-3.0",
+  "timestamp": "2026-12-12T03:10:53.692Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-skytable-skytable",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [skytable/skytable](https://github.com/skytable/skytable) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [skytable/skytable](https://github.com/skytable/skytable) (Revision: `b5e93bbc`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-12T03:10:53.692Z`  
+> **Learning ID**: `learn-github-skytable-skytable`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `skytable/skytable` (Commit: `historical`)
+- **Target Repository**: `skytable/skytable` (Commit: `b5e93bbc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skytable-skytable-learnings.md`  
-> **Source**: github ([https://github.com/skytable/skytable](https://github.com/skytable/skytable))  
-> **Source Version**: `146d8664`  
-> **License**: AGPL-3.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T00:41:20.123Z  
-> **Learning ID**: `learn-github-skytable-skytable`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): skytable/skytable
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skytable-skytable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skytable/skytable](https://github.com/skytable/skytable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T00:41:20.117Z  
+> **Harvest Timestamp**: 2026-12-12T03:10:51.516Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Skytable is a modern scalable NoSQL database with BlueQL, designed for performance, scalability and flexibility. Skytable gives you spaces, models, data types, complex collections and more to build powerful experiences
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2663 stars
+- **Stars / Engagement**: 2664 stars
 
 ---
 
@@ -88,7 +74,7 @@ PROVENANCE_END -->
  * You should have received a copy of the GNU Affero General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
-*/
+ */
 
 use {
     crate::{
@@ -227,7 +213,7 @@ macro_rules! cmd {
  * You should have received a copy of the GNU Affero General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
-*/
+ */
 use std::{
     collections::{hash_map::Entry, HashMap, HashSet},
     error::Error,
@@ -243,7 +229,7 @@ pub type CliResult<T> = Result<T, CliArgsError>;
 pub type SingleOption = HashMap<String, String>;
 pub type MultipleOptions = HashMap<String, Vec<String>>;
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 pub enum CliArgsError {
     ArgFmtError(String),
     DuplicateFlag(String),
@@ -522,7 +508,7 @@ impl<Opt: CliArgsOptions> CliCommandData<Opt> {
             None => {
                 if self.flags.contains(option) {
                     Err(CliArgsError::Other(format!(
-                 
+     
 ```
 
 ### Core Architecture Module: `libsky/src/utils.rs`
@@ -550,7 +536,7 @@ impl<Opt: CliArgsOptions> CliCommandData<Opt> {
  * You should have received a copy of the GNU Affero General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
-*/
+ */
 
 use {
     super::variables,
@@ -599,15 +585,13 @@ pub fn get_home_dir() -> Option<PathBuf> {
 ### Core Architecture Module: `server/src/engine/config.rs`
 ```
 /*
- * Created on Fri Sep 22 2023
- *
  * This file is a part of Skytable
  * Skytable (formerly known as TerrabaseDB or Skybase) is a free and open-source
  * NoSQL database written by Sayan Nandan ("the Author") with the
  * vision to provide flexibility in data modelling without compromising
  * on performance, queryability or scalability.
  *
- * Copyright (c) 2023, Sayan Nandan <ohsayan@outlook.com>
+ * Copyright (c) 2026, Sayan Nandan <ohsayan@outlook.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -622,398 +606,258 @@ pub fn get_home_dir() -> Option<PathBuf> {
  * You should have received a copy of the GNU Affero General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
-*/
+ */
 
 use {
-    crate::engine::{error::RuntimeResult, fractal},
-    core::fmt,
-    libsky::cli_utils::{ArgItem, CliMultiCommand, CommandLineArgs, MultipleOptions, SingleOption},
+    crate::engine::{fractal::GENERAL_EXECUTOR_WINDOW, storage::JournalRepairMode, RuntimeResult},
+    libsky::cli_utils::{
+        ArgItem, CliArgsError, CliMultiCommand, CommandLineArgs, MultipleOptions, SingleOption,
+    },
     serde::Deserialize,
-    std::{collections::HashMap, fs},
+    std::{borrow::Borrow, collections::HashMap, fmt, fs, hash::Hash, io, str::FromStr},
 };
 
-/*
-    misc
-*/
+pub type CfgResult<T> = Result<T, CfgError>;
 
-pub type ParsedRawArgs = std::collections::HashMap<String, Vec<String>>;
 pub const ROOT_PASSWORD_MIN_LEN: usize = 16;
+pub(super) const TXT_HELP: &str = include_str!(concat!(env!("OUT_DIR"), "/skyd-help"));
+pub(super) const TXT_HELP_REPAIR: &str = include_str!(concat!(env!("OUT_DIR"), "/skyd-repair"));
+pub(super) const TXT_HELP_COMPACT: &str = include_str!(concat!(env!("OUT_DIR"), "/skyd-compact"));
+pub(super) const TXT_HELP_BACKUP: &str = include_str!(concat!(env!("OUT_DIR"), "/skyd-backup"));
+pub(super) const TXT_HELP_RESTORE: &str = include_str!(concat!(env!("OUT_DIR"), "/skyd-restore"));
 
+/// The return from parsing a configuration file
 #[derive(Debug, PartialEq)]
-pub struct ModifyGuard<T> {
-    val: T,
-    modified: bool,
+pub enum ConfigReturn {
+    /// Don't need to do anything. We've output a message and we're good to exit
+    HelpMessage(String),
+    /// A configuration that we have fully validated was provided
+    Run(Option<Configuration>),
+    // operations
+    /// repair
+    Repair(JournalRepairMode),
+    /// compact
+    Compact,
+    /// backup
+    Backup(BackupSettings),
+    /// restore
+    Restore(RestoreSettings),
 }
-
-impl<T> ModifyGuard<T> {
-    pub const fn new(val: T) -> Self {
-        Self {
-            val,
-            modified: false,
+impl ConfigReturn {
+    #[cfg(test)]
+    pub fn into_config(self) -> Configuration {
+        match self {
+            Self::Run(c) => c.unwrap(),
+            _ => panic!(),
         }
     }
 }
 
-impl<T> core::ops::Deref for ModifyGuard<T> {
-    type Target = T;
-    fn deref(&self) -> &Self::Target {
-        &self.val
+#[derive(Debug, PartialEq)]
+/// Return from parsing CLI configuration
+pub enum CLIConfigParseReturn<T> {
+    /// no config file or config
+    None,
+    /// Output help menu
+    Help(String),
+    /// Output version
+    Version,
+    /// We yielded a config
+    YieldedConfig(T),
+    /// a repair was requested
+    Repair(JournalRepairMode),
+    /// a compact operation was requested
+    Compact,
+    /// a backup operation was requested
+    Backup(BackupSettings),
+    /// a restore operation was requested
+    Restore(RestoreSettings),
+}
+impl<T> CLIConfigParseReturn<T> {
+    #[cfg(test)]
+    pub fn into_config(self) -> T {
+        match self {
+            Self::YieldedConfig(c) => c,
+            _ => panic!(),
+        }
     }
 }
 
-impl<T> core::ops::DerefMut for ModifyGuard<T> {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        self.modified = true;
-        &mut self.val
+pub fn check_configuration() -> CfgResult<ConfigReturn> {
+    // read in our CLI args (since that can tell us whether we need a configuration file)
+    let read_cli_args = CsCli::parse_cli_args(CsCli::get_cli_from_store().into_iter())?;
+    let cli_args = match read_cli_args {
+        CLIConfigParseReturn::None => {
+            // no options were provided in the CLI
+            None
+        }
+        CLIConfigParseReturn::Compact => return Ok(ConfigReturn::Compact),
+        CLIConfigParseReturn::Help(txt) => return Ok(ConfigReturn::HelpMessage(txt)),
+        CLIConfigParseReturn::Version => {
+            // just output the version
+            return Ok(ConfigReturn::HelpMessage(format!(
+                "Skytable Database Server (skyd) v{}",
+                libsky::variables::VERSION
+            )));
+        }
+        CLIConfigParseReturn::Repair(mode) => return Ok(ConfigReturn::Repair(mode)),
+        CLIConfigParseReturn::YieldedConfig(cfg) => Some(cfg),
+        CLIConfigParseReturn::Backup(bkp) => return Ok(ConfigReturn::Backup(bkp)),
+        CLIConfigParseReturn::Restore(restore) => return Ok(ConfigReturn::Restore(restore)),
+    };
+    // see if we have a config file
+    let (mut config_from_file, mut config_from_cli) = (None, None);
+    if let Some(mut args) = cli_args {
+        match args.take_optional_one_raw("config")? {
+            Some(config_file_path) if args.0.is_empty() => {
+                // only have cfg file
+                let file = CsFile::get_file_from_store(&config_file_path).map_err(|e| {
+                    CfgError::HighLevelError(
+                        CsCli::SOURCE,
+                        format!("i/o error when loading config file - {e}"),
+                    )
+                })?;
+                match serde_yaml::from_str::<cfg_file::DecodedConfiguration>(&file) {
+                    Ok(c) => config_from_file = Some(c.into_configuration()?),
+                    Err(e) => {
+                        return Err(CfgError::HighLevelError(
+                            CsFile::SOURCE,
+                            format!("config file parse error - {e}"),
+                        ))
+                    }
+                }
+            }
+            Some(_) => {
+                // have both cli args & cfg file
+                return Err(CfgError::HighLevelError(
+                    CsCli::SOURCE,
+                    "either ONLY pass --config with path to config file or ONLY use CLI args"
+                        .to_owned(),
+                ));
+            }
+            None => {
+                if args.0.is_empty() {
+                    config_from_cli = None;
+                } else {
+                    config_from_cli = parse_configuration_from_argmap::<CsCli, _>(args)?;
+                }
+            }
+        }
     }
+    // read in our environment variables
+    let config_from_env = match CsEnv::parse_env_args()? {
+        Some(config) => parse_configuration_from_argmap::<CsEnv, _>(config)?,
+        None => None,
+    };
+    let (has_cli, has_env, has_file) = (
+        config_from_cli.is_some(),
+        config_from_env.is_some(),
+        config_from_file.is_some(),
+    );
+    let c = match config_from_cli.or(config_from_env).or(config_from_file) {
+        Some(c) if !(has_cli & has_env & has_file) => {
+            if has_cli {
+                c.validate::<CsCli>()
+            } else if has_env {
+                c.validate::<CsEnv>()
+            } else {
+                c.validate::<CsFile>()
+            }?;
+            Some(c)
+        },
+        None if !(has_cli & has_env & has_file) => None,
+        _ => return Err(CfgError::Other(format!("configuration conflict. cli present: {has_cli}, env present: {has_env}, file present: {has_file}"))),
+    };
+    Ok(ConfigReturn::Run(c))
 }
 
 /*
-    configuration
+    parse
 */
 
-#[derive(Debug, PartialEq)]
-/// The final configuration that can be used to start up all services
-pub struct Configuration {
-    pub endpoints: ConfigEndpoint,
-    pub mode: ConfigMode,
-    pub system: ConfigSystem,
-    pub auth: ConfigAuth,
-}
-
-impl Configuration {
-    #[cfg(test)]
-    pub fn new(
-        endpoints: ConfigEndpoint,
-        mode: ConfigMode,
-        system: ConfigSystem,
-        auth: ConfigAuth,
-    ) -> Self {
-        Self {
-            endpoints,
+/// returns config and a boolean indicating whether any values were actually used
+pub fn parse_configuration_from_argmap<Cs, K>(
+    mut args: ParsedRawArgs<K>,
+) -> CfgResult<Option<Configuration>>
+where
+    Cs: ConfigSource,
+    K: Borrow<str> + Eq + Hash + fmt::Debug,
+{
+    let start_l = args.0.len();
+    // auth
+    let auth_driver = args
+        .take_optional_one(Cs::KEY_AUTH_DRIVER)?
+        .unwrap_or(AuthDriver::Pwd);
+    // sys
+    let mode = args
+        .take_optional_one(Cs::KEY_RUN_MODE)?
+        .unwrap_or(ConfigMode::Dev);
+    let sys_rs_window = args
+        .take_optional_one(Cs::KEY_SERVICE_WINDOW)?
+        .unwrap_or(GENERAL_EXECUTOR_WINDOW);
+    let sys_autorecover = args
+        .take_optional_one(Cs::KEY_AUTORECOVER)?
+        .unwrap_or(AutoRecoverMode::default());
+    // tls
+    let tls_cert_path = args.take_optional_one_raw(Cs::KEY_TLS_CERT)?;
+    let tls_pkey_path = args.take_optional_one_raw(Cs::KEY_TLS_PKEY)?;
+    let tls_pass_path = args.take_optional_one_raw(Cs::KEY_TLS_PKEY_PASS)?;
+    // eps
+    let endpoints =
+        parse_endpoints::<Cs, _>(&mut args, tls_cert_path, tls_pkey_path, tls_pass_path)?;
+    let auth_root_password = args.take_optional_one_raw(Cs::KEY_AUTH_ROOT_PASSWORD)?;
+    let ret = if start_l != args.0.len() {
+        Some(Configuration {
             mode,
-            system,
-            auth,
-        }
-    }
-    const DEFAULT_HOST: &'static str = "127.0.0.1";
-    const DEFAULT_PORT_TCP: u16 = 2003;
-    pub fn default_dev_mode(auth: DecodedAuth) -> Self {
-        Self {
-            endpoints: ConfigEndpoint::Insecure(ConfigEndpointTcp {
-                host: Self::DEFAULT_HOST.to_owned(),
-                port: Self::DEFAULT_PORT_TCP,
-            }),
-            mode: ConfigMode::Dev,
-            system: ConfigSystem::new(fractal::GENERAL_EXECUTOR_WINDOW),
-            auth: ConfigAuth::new(auth.plugin, auth.root_pass),
-        }
-    }
+            system: ConfigSystem {
+                reliability_system_window: sys_rs_window,
+                auto_repair_mode: sys_autorecover,
+            },
+            auth: ConfigAuth {
+                plugin: auth_driver,
+                root_key: auth_root_password,
+            },
+            endpoints,
+        })
+    } else {
+        None
+    };
+    args.ensure_empty::<Cs>()?;
+    Ok(ret)
 }
 
-// endpoint config
-
-#[derive(Debug, PartialEq)]
-/// Endpoint configuration (TCP/TLS/TCP+TLS)
-pub enum ConfigEndpoint {
-    Insecure(ConfigEndpointTcp),
-    Secure(ConfigEndpointTls),
-    Multi(ConfigEndpointTcp, ConfigEndpointTls),
-}
-
-#[derive(Debug, PartialEq, Clone)]
-/// TCP endpoint configuration
-pub struct ConfigEndpointTcp {
-    host: String,
-    port: u16,
-}
-
-impl ConfigEndpointTcp {
-    #[cfg(test)]
-    pub fn new(host: String, port: u16) -> Self {
-        Self { host, port }
-    }
-    pub fn host(&self) -> &str {
-        self.host.as_ref()
-    }
-    pub fn port(&self) -> u16 {
-        self.port
-    }
-}
-
-#[derive(Debug, PartialEq)]
-/// TLS endpoint configuration
-pub struct ConfigEndpointTls {
-    pub tcp: ConfigEndpointTcp,
-    cert: String,
-    private_key: String,
-    pkey_pass: String,
-}
-
-impl ConfigEndpointTls {
-    #[cfg(test)]
-    pub fn new(
-        tcp: ConfigEndpointTcp,
-        cert: String,
-        private_key: String,
-        pkey_pass: String,
-    ) -> Self {
-        Self {
-            tcp,
-            cert,
-            private_key,
-            pkey_pass,
-        }
-    }
-    pub fn tcp(&self) -> &ConfigEndpointTcp {
-        &self.tcp
-    }
-    pub fn cert(&self) -> &str {
-        self.cert.as_ref()
-    }
-    pub fn private_key(&self) -> &str {
-        self.private_key.as_ref()
-    }
-    pub fn pkey_pass(&self) -> &str {
-        self.pkey_pass.as_ref()
-    }
-}
-
-/*
-    config mode
-*/
-
-#[derive(Debug, PartialEq, Deserialize, Clone, Copy)]
-/// The configuration mode
-pub enum ConfigMode {
-    /// In [`ConfigMode::Dev`] we're allowed to be more relaxed with settings
-    #[serde(rename = "dev")]
-    Dev,
-    /// In [`ConfigMode::Prod`] we're more stringent with settings
-    #[serde(rename = "prod")]
-    Prod,
-}
-
-#[derive(Debug, PartialEq, Clone, Copy)]
-pub enum BackupType {
-    Direct,
-}
-
-#[derive(Debug, PartialEq)]
-pub struct BackupSettings {
-    pub to: String,
-    pub from: Option<String>,
-    pub kind: BackupType,
-    pub description: Option<String>,
-    pub allow_dirty: bool,
-}
-
-impl BackupSettings {
-    fn new(
-        to: String,
-        from: Option<String>,
-        kind: BackupType,
-        description: Option<String>,
-        allow_dirty: bool,
-    ) -> Self {
-        Self {
-            to,
-            from,
-            kind,
-            description,
-            allow_dirty,
-        }
-    }
-}
-
-#[derive(Debug, PartialEq)]
-pub struct RestoreSettings {
-    pub from: String,
-    pub to: Option<String>,
-    pub flag_allow_incompatible: bool,
-    pub flag_allow_different_host: bool,
-    pub flag_allow_invalid_date: bool,
-    pub flag_delete_on_restore_completion: bool,
-    pub flag_skip_compatibility_check: bool,
-}
-
-impl RestoreSettings {
-    fn new(
-        from: String,
-        to: Option<String>,
-        flag_allow_incompatible: bool,
-        flag_allow_different_host: bool,
-        flag_allow_invalid_date: bool,
-        flag_delete_on_restore_completion: bool,
-        flag_skip_compatibility_check: bool,
-    ) -> Self {
-        Self {
-            from,
-            to,
-            flag_allow_incompatible,
-            flag_allow_different_host,
-            flag_allow_invalid_date,
-            flag_delete_on_restore_completion,
-            flag_skip_compatibility_check,
-        }
-    }
-}
-
-/*
-    config system
-*/
-
-#[derive(Debug, PartialEq)]
-/// System configuration settings
-pub struct ConfigSystem {
-    /// time window in seconds for the reliability system to kick-in automatically
-    pub reliability_system_window: u64,
-}
-
-impl ConfigSystem {
-    pub fn new(reliability_system_window: u64) -> Self {
-        Self {
-            reliability_system_window,
-        }
-    }
-}
-
-/*
-    config auth
-*/
-
-#[derive(Debug, PartialEq, Deserialize, Clone, Copy)]
-pub enum AuthDriver {
-    #[serde(rename = "pwd")]
-    Pwd,
-}
-
-#[derive(Debug, PartialEq, Deserialize, Clone)]
-pub struct ConfigAuth {
-    pub plugin: AuthDriver,
-    pub root_key: String,
-}
-
-impl ConfigAuth {
-    pub fn new(plugin: AuthDriver, root_key: String) -> Self {
-        Self { plugin, root_key }
-    }
-}
-
-/**
-    decoded configuration
-    ---
-    the "raw" configuration that we got from the user. not validated
-*/
-#[derive(Debug, PartialEq, Deserialize)]
-pub struct DecodedConfiguration {
-    system: Option<DecodedSystemConfig>,
-    endpoints: Option<DecodedEPConfig>,
-    auth: Option<DecodedAuth>,
-}
-
-impl Default for DecodedConfiguration {
-    fn default() -> Self {
-        Self {
-            system: Default::default(),
-            endpoints: Default::default(),
-            auth: None,
-        }
-    }
-}
-
-#[derive(Debug, PartialEq, Deserialize)]
-pub struct DecodedAuth {
-    plugin: AuthDriver,
-    root_pass: String,
-}
-
-#[derive(Debug, PartialEq, Deserialize)]
-/// Decoded system configuration
-pub struct DecodedSystemConfig {
-    mode: Option<ConfigMode>,
-    rs_window: Option<u64>,
-}
-
-#[derive(Debug, PartialEq, Deserialize)]
-/// Decoded endpoint configuration
-pub struct DecodedEPConfig {
-    secure: Option<DecodedEPSecureConfig>,
-    insecure: Option<DecodedEPInsecureConfig>,
-}
-
-#[derive(Debug, PartialEq, Deserialize)]
-/// Decoded secure port configuration
-pub struct DecodedEPSecureConfig {
-    host: String,
-    port: u16,
-    cert: String,
-    private_key: String,
-    pkey_passphrase: String,
-}
-
-#[derive(Debug, PartialEq, Deserialize)]
-/// Decoded insecure port configuration
-pub struct DecodedEPInsecureConfig {
-    host: String,
-    port: u16,
-}
-
-impl DecodedEPInsecureConfig {
-    pub fn new(host: &str, port: u16) -> Self {
-        Self {
-            host: host.to_owned(),
-            port,
-        }
-    }
-}
-
-/*
-    errors and misc
-*/
-
-#[derive(Debug)]
-#[cfg_attr(test, derive(PartialEq))]
-/// A configuration error (with an optional error origin source)
-pub struct ConfigError {
-    source: Option<ConfigSource>,
-    kind: ConfigErrorKind,
-}
-
-impl From<libsky::cli_utils::CliArgsError> for ConfigError {
-    fn from(err: libsky::cli_utils::CliArgsError) -> Self {
-        Self::with_src(
-            ConfigSource::Cli,
-            ConfigErrorKind::ErrorString(err.to_string()),
-        )
-    }
-}
-
-impl ConfigError {
-    /// Init config error
-    fn _new(source: Option<ConfigSource>, kind: ConfigErrorKind) -> Self {
-        Self { kind, source }
-    }
-    /// New config error with no source
-    fn new(kind: ConfigErrorKind) -> Self {
-        Self::_new(None, kind)
-    }
-    /// New config error with the given source
-    fn with_src(source: ConfigSource, kind: ConfigErrorKind) -> Self {
-        Self::_new(Some(source), kind)
-    }
-}
-
-impl fmt::Display for ConfigError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match &self.source {
-            Some(src) => write!(f, "config error in {}: ", src.as_str())?,
-            None => {}
-        }
-        match &self.kind {
-            ConfigErrorKind::Conflict => write!(
-                f,
-                "conflicting settings. please choose either CLI or ENV or co
+fn parse_endpoints<Cs, K>(
+    args: &mut ParsedRawArgs<K>,
+    tls_cert_path: Option<String>,
+    tls_pkey_path: Option<String>,
+    tls_pass_path: Option<String>,
+) -> CfgResult<ConfigEndpoint>
+where
+    Cs: ConfigSource,
+    K: Borrow<str> + Eq + Hash + fmt::Debug,
+{
+    match args.take_optional_raw(Cs::KEY_ENDPOINTS) {
+        Some(eps) => {
+            if eps.is_empty() {
+                return Err(CfgError::ParseError(
+                    Cs::KEY_ENDPOINTS,
+                    format!("endpoint configuration cannot be empty"),
+                ));
+            }
+            let mut insec = None;
+            let mut sec = None;
+            for ep in eps {
+                let RawEndpoint {
+                    protocol,
+                    host,
+                    port,
+                } = match RawEndpoint::from_str(&ep) {
+                    Ok(ep) => ep,
+                    Err(e) => return Err(CfgError::ParseError(Cs::KEY_ENDPOINTS, e)),
+                };
+                let base_ep = ConfigEndpointTcp { host, port };
+                match protocol {
+                    EndpointProtoco
 ```
 
 ### Core Architecture Module: `server/src/engine/core/dcl.rs`
@@ -1042,7 +886,7 @@ impl fmt::Display for ConfigError {
  * You should have received a copy of the GNU Affero General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
-*/
+ */
 
 use crate::engine::{
     core::system_db::SystemDatabase,
@@ -1095,16 +939,22 @@ fn guard_root_or_self(me: &ClientLocalState, target_username: &str) -> QueryResu
 }
 
 fn get_user_data<'a>(mut user: UserDecl<'a>) -> Result<(BoxStr, String), QueryError> {
-    let password = match user.options_mut().remove(KEY_PASSWORD) {
+    match user.options_mut().remove(KEY_PASSWORD) {
         Some(DictEntryGeneric::Data(d))
             if d.kind() == TagClass::Str && user.options().is_empty() =>
-        unsafe { d.into_str().unwrap_unchecked() },
+        {
+            let pass = unsafe { d.into_str().unwrap_unchecked() };
+            if pass.is_empty() {
+                Err(QueryError::QExecObjectInvalidProperties)
+            } else {
+                Ok((BoxStr::new(user.username()), pass))
+            }
+        }
         None | Some(_) => {
             // invalid properties
-            return Err(QueryError::QExecDdlInvalidProperties);
+            Err(QueryError::QExecObjectInvalidProperties)
         }
-    };
-    Ok((BoxStr::new(user.username()), password))
+    }
 }
 
 fn create_user(global: &impl GlobalInstanceLike, user: UserDecl) -> QueryResult<()> {
@@ -1171,7 +1021,7 @@ fn drop_user(
  * You should have received a copy of the GNU Affero General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
-*/
+ */
 
 use crate::engine::{
     error::{QueryError, QueryResult},
@@ -1283,7 +1133,7 @@ pub fn inspect(
  * You should have received a copy of the GNU Affero General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
-*/
+ */
 
 use crate::engine::{
     core::{self, dml::QueryExecMeta, model::delta::DataDeltaKind},
@@ -1357,7 +1207,7 @@ pub fn delete(global: &impl GlobalInstanceLike, mut delete: DeleteStatement) -> 
  * You should have received a copy of the GNU Affero General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
-*/
+ */
 
 use crate::engine::{
     core::{
@@ -1527,7 +1377,7 @@ fn prepare_insert(
  * You should have received a copy of the GNU Affero General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
-*/
+ */
 
 mod del;
 mod ins;
@@ -1653,7 +1503,7 @@ pub fn truncate(g: &impl GlobalInstanceLike, stmt: TruncateStmt) -> QueryResult<
  * You should have received a copy of the GNU Affero General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  *
-*/
+ */
 
 use crate::engine::{
     core::{
@@ -1903,14 +1753,11 @@ impl<'g> Iterator for RowIteratorAll<'g> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #393** (2026-09-28): **ci: avoid installs on self-hosted**
+- **Issue #403** (2026-12-10): **ci: correctly upload rel assets [skip ci]**
   *Symptoms*: --- ✔️ By submitting this pull request, I agree to the CLA at: [https://cla.skytable.io/skytable/skytable](https://cla.skytable.io/skytable/skytable) 
 
-- **Issue #392** (2026-09-26): **maintenance patch: 0.8.x patch1**
-  *Symptoms*: We're about to close the 0.8.x branch and put it into maintenance only mode. This PR adds some final patches before the freeze.  Closes #352. Fixes #376.  --- ✔️ By submitting this pull request, I agree to the CLA at: [https://cla.skytable.io/skytable/skytable](https://cla.skytable.io/skytable/skytable) 
-  **Post-Mortem & Fix Analysis**:
-  > Waiting on msvc check
-  > No need to wait for CI. 
+- **Issue #402** (2026-12-10): **ci: ensure latest versions [skip ci]**
+  *Symptoms*: --- ✔️ By submitting this pull request, I agree to the CLA at: [https://cla.skytable.io/skytable/skytable](https://cla.skytable.io/skytable/skytable) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1927,406 +1774,178 @@ impl<'g> Iterator for RowIteratorAll<'g> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `26db3785` (2024-07-23)
-**Commit Message**: server [ql]: Fix segfault resulting from double-free in `Token`
+### Incident Patch 1: `4ca5c582` (2026-12-10)
+**Commit Message**: ci: fix release workflow [skip ci] (#401)
 
-I've clearly been irresponsible and did a DF here. `UnsafeCell`s
-DO run the dtor (and doing the opposite introduced this bug)!
-
-Also: misc changes in the rust client upstream were made and the
-test code was adjusted for the same.
-
-**File**: `Cargo.lock` (modified, +1/-1)
+**File**: `.github/workflows/release.yml` (modified, +3/-3)
 ```diff
-@@ -1388,7 +1388,7 @@ dependencies = [
- [[package]]
- name = "skytable"
- version = "0.8.10"
--source = "git+https://github.com/skytable/client-rust.git?branch=devel#c2337cbbd0a50775bd345d987b747c1e4eb7d6f6"
-+source = "git+https://github.com/skytable/client-rust.git?branch=devel#64aa9a9a9028183fecd88f6853c1c33b21158ba9"
- dependencies = [
-  "async-trait",
-  "bb8",
-```
-
-**File**: `server/src/engine/ql/lex/raw.rs` (modified, +0/-12)
-```diff
-@@ -130,18 +130,6 @@ pub enum Token<'a> {
-     DCList(UnsafeCell<Vec<Datacell>>),
- }
+@@ -1,7 +1,7 @@
+ on:
+-  push:
+-    tags:
+-      - "v*"
++  release:
++    types: [published]
++  workflow_dispatch:
  
--impl<'a> Drop for Token<'a> {
--    fn drop(&mut self) {
--        match self {
--            Self::DCList(dcl) => unsafe {
--                // UNSAFE(@ohsayan): we're cleaning up the value. so all good!
--                core::ptr::drop_in_place(dcl)
--            },
--            _ => {}
--        }
--    }
--}
--
- impl<'a> PartialEq for Token<'a> {
-     fn eq(&self, other: &Self) -> bool {
-         match (self, other) {
-```
-
-**File**: `server/src/engine/tests/client/mod.rs` (modified, +1/-1)
-```diff
-@@ -181,5 +181,5 @@ fn insert_list() {
-         ))
-         .unwrap();
-     assert_eq!(username, "sayan");
--    assert_eq!(bookmarks, data);
-+    assert_eq!(&bookmarks[..], data);
- }
+ name: Release
+ 
 ```
 
 ---
 
-### Incident Patch 2: `c0efcdd2` (2024-08-03)
-**Commit Message**: server unsafe code audit: fixed memory leaks and other violations (#364)
+### Incident Patch 2: `5bb0a887` (2026-12-10)
+**Commit Message**: misc: misc fmt and fixes
 
-* test: Run miri for non I/O tests
-
-* server [safety]: Fix multiple possible safety violations
-
-Multiple fixes were applied:
-- Memory leak in `FixedVec` due to zero length free
-- Possible unsoundess in use of moved boxed slice pointers
-- Fixed user-after-free (UAF) in ordered idx impl
-
-I'm further working on finding and fixing other
-sources of safety violations; even though they may not be "major" but we must
-steer clear of them (such as miri SB violations).
-
-* server [safety]: Fix memory leak in ordered idx iterator
-
-Also note that we now properly classify tests based on leak
-severity for the generic audit routine.
-
-* ci: Do not run miri on every commit
-
-Due to the amount of single core burn miri needs, it is almost
-impractical to run it on every commit with our currently allocated
-CI resources.
-
-We may revisit this in the future.
-
-* server [test]: Further classify tests based on leak severity
-
-**File**: `.github/workflows/miri.yml` (removed, +0/-49)
+**File**: `cli/src/args.rs` (modified, +1/-1)
 ```diff
-@@ -1,49 +0,0 @@
--name: Miri
--
--on: [push, pull_request]
--
--jobs:
--  build:
--    runs-on: ${{ matrix.os }}
--    strategy:
--      matrix:
--        os: [ubuntu-latest, windows-latest, macos-latest]
--
--    steps:
--    - name: Checkout repository
--      uses: actions/checkout@v3
--
--    - name: Install rustup and nightly rust
--      uses: actions-rs/toolchain@v1
--      with:
--        toolchain: nightly
--        profile: minimal
--        override: true
--        components: miri
--
--    - name: Cache cargo registry
--      uses: actions/cache@v3
--      with:
--        path: ~/.cargo/registry
--        key: ${{ runner.os }}-cargo-registry-${{ hashFiles('**/Cargo.lock') }}
--        restore-keys: |
--          ${{ runner.os }}-cargo-registry-
--    
--    - name: Cache cargo index
--      uses: actions/cache@v3
--      with:
--        path: ~/.cargo/git
--        key: ${{ runner.os }}-cargo-index-${{ hashFiles('**/Cargo.lock') }}
--        restore-keys: |
--          ${{ runner.os }}-cargo-index-
--    
--    - name: Cache cargo build
--      uses: actions/cache@v3
--      with:
--        path: target
--        key: ${{ runner.os }}-cargo-build-${{ hashFiles('**/Cargo.lock') }}
--        restore-keys: |
--          ${{ runner.os }}-cargo-build-
--
--    - name: Run miri audit
--      run: make audit
+@@ -22,7 +22,7 @@
+  * You should have received a copy of the GNU Affero General Public License
+  * along with this program. If not, see <https://www.gnu.org/licenses/>.
+  *
+-*/
++ */
+ 
+ use {
+     crate::error::{CliError, CliResult},
 ```
 
-**File**: `CHANGELOG.md` (modified, +3/-0)
+**File**: `cli/src/error.rs` (modified, +1/-1)
 ```diff
-@@ -16,6 +16,9 @@ All changes in this project will be noted in this file.
+@@ -22,7 +22,7 @@
+  * You should have received a copy of the GNU Affero General Public License
+  * along with this program. If not, see <https://www.gnu.org/licenses/>.
+  *
+-*/
++ */
  
- - Server:
-   - Improved diagnostic messages (and output formatting)
-+  - Fixed memory leaks across multiple routines (oarticularly startup routines)
-+  - Fixed potential segfaults (note: these are *potential segfaults* as we were not able to actually reproduce it anywhere despite heavy permutation
-+  testing, but the fixes were made out of an abundance of caution)
- - CLI:
-   - Upgraded client driver to fix loading of large blob/string fetches from the database
+ use core::fmt;
  
 ```
 
-**File**: `harness/src/audit.rs` (modified, +31/-8)
+**File**: `cli/src/main.rs` (modified, +1/-1)
 ```diff
-@@ -29,21 +29,44 @@ use {
- };
+@@ -22,7 +22,7 @@
+  * You should have received a copy of the GNU Affero General Public License
+  * along with this program. If not, see <https://www.gnu.org/licenses/>.
+  *
+-*/
++ */
  
- pub fn audit() -> HarnessResult<()> {
-+    const ENVS_LEAK_STRICT: [(&'static str, &'static str); 2] = [
-+        ("MIRIFLAGS", "-Zmiri-tree-borrows -Zmiri-disable-isolation"),
-+        (
-+            "RUSTFLAGS",
-+            "-A dead_code -A unused_imports -A unused_macros",
-+        ),
-+    ];
-+    const ENVS_LEAK_PERMISSIVE: [(&'static str, &'static str); 2] = [
-+        (
-+            "MIRIFLAGS",
-+            "-Zmiri-tree-borrows -Zmiri-disable-isolation -Zmiri-ignore-leaks",
-+        ),
-+        (
-+            "RUSTFLAGS",
-+            "-A dead_code -A unused_imports -A unused_macros",
-+        ),
-+    ];
-     let mut miri_args = vec!["miri".to_owned(), "test".to_owned()];
-     if let Some(t) = util::get_var(util::VAR_TARGET) {
-         miri_args.push("--target".to_owned());
-         miri_args.push(t);
-     }
-     miri_args.push("-p".to_owned());
-     miri_args.push("skyd".to_owned());
--    let mut cmd = Command::new("cargo");
--    cmd.args(&miri_args)
--        .env(
--            "RUSTFLAGS",
--            "-A dead_code -A unused_imports -A unused_macros",
--        )
--        .env("MIRIFLAGS", "-Zmiri-permissive-provenance");
--    util::handle_child(&format!("audit skyd using miri"), cmd)?;
-+    {
-+        // non-leaky test
-+        let mut cmd = Command::new("cargo");
-+        cmd.args(&miri_args).envs(ENVS_LEAK_STRICT);
-+        util::handle_child(&format!("audit skyd using miri (leak-strict)"), cmd)?;
-+    }
-+    {
-+        // leaky test
-+        let mut cmd = Command::new("cargo");
-+        cmd.args(&miri_args)
-+            .arg("--features=miri-leaks")
-+            .envs(ENVS_LEAK_PERMISSIVE);
-+        util::handle_child(&format!("audit skyd using miri (leak-permissive)"), cmd)?;
-+    }
-     info!("successfully completed audit of skyd (miri)");
-     Ok(())
- }
+ macro_rules! fatal {
+     ($($arg:tt)*) => {{
 ```
 
-**File**: `server/Cargo.toml` (modified, +1/-0)
+**File**: `cli/src/query.rs` (modified, +1/-1)
 ```diff
-@@ -54,6 +54,7 @@ skytable = { git = "https://github.com/skytable/client-rust.git", branch = "deve
+@@ -22,7 +22,7 @@
+  * You should have received a copy of the GNU Affero General Public License
+  * along with this program. If not, see <https://www.gnu.org/licenses/>.
+  *
+-*/
++ */
  
- [features]
- nightly = []
-+miri-leaks = []
- 
- [package.metadata.deb]
- name = "skytable"
+ use {
+     crate::{
 ```
 
-**File**: `server/src/engine/core/dcl.rs` (modified, +4/-4)
+**File**: `cli/src/repl.rs` (modified, +1/-1)
 ```diff
-@@ -29,6 +29,7 @@ use crate::engine::{
-     data::{tag::TagClass, DictEntryGeneric},
-     error::{QueryError, QueryResult},
-     fractal::GlobalInstanceLike,
-+    mem::unsafe_apis::BoxStr,
-     net::protocol::ClientLocalState,
-     ql::dcl::{SysctlCommand, UserDecl, UserDel},
- };
-@@ -73,7 +74,7 @@ fn guard_root_or_self(me: &ClientLocalState, target_username: &str) -> QueryResu
-     Ok(())
- }
+@@ -22,7 +22,7 @@
+  * You should have received a copy of the GNU Affero General Public License
+  * along with this program. If not, see <https://www.gnu.org/licenses/>.
+  *
+-*/
++ */
  
--fn get_user_data<'a>(mut user: UserDecl<'a>) -> Result<(String, String), QueryError> {
-+fn get_user_data<'a>(mut user: UserDecl<'a>) -> Result<(BoxStr, String), QueryError> {
-     let password = match user.options_mut().remove(KEY_PASSWORD) {
-         Some(DictEntryGeneric::Data(d))
-             if d.kind() == TagClass::Str && user.options().is_empty() =>
-@@ -83,8 +84,7 @@ fn get_user_data<'a>(mut user: UserDecl<'a>) -> Result<(String, String), QueryEr
-             return Err(QueryError::QExecDdlInvalidProperties);
-         }
-     };
--    let username = user.username().to_owned();
--    Ok((username, password))
-+    Ok((BoxStr::new(user.username()), password))
- }
- 
- fn create_user(global: &impl GlobalInstanceLike, user: UserDecl) -> QueryResult<()> {
-@@ -93,7 +93,7 @@ fn create_user(global: &impl GlobalInstanceLike, user: UserDecl) -> QueryResult<
-         .state()
-         .namespace()
-         .sys_db()
--        .create_user(global, username.into_boxed_str(), &password)
-+        .create_user(global, username, &password)
- }
- 
- fn alter_user(
+ use {
+     crate::{
 ```
 
-**File**: `server/src/engine/core/index/key.rs` (modified, +1/-1)
+**File**: `cli/src/resp.rs` (modified, +1/-1)
 ```diff
-@@ -393,7 +393,7 @@ fn ensure_ptr_offsets() {
-     );
- }
+@@ -22,7 +22,7 @@
+  * You should have received a copy of the GNU Affero General Public License
+  * along with this program. If not, see <https://www.gnu.org/licenses/>.
+  *
+-*/
++ */
  
--#[sky_macros::test]
-+#[sky_macros::miri_leaky_test] // FIXME(@ohsayan): leak due to EBR
- fn queue_ensure_offsets() {
-     use crate::engine::sync::queue::Queue;
-     let data: Vec<_> = (0..100)
+ use {
+     crossterm::style::Stylize,
 ```
 
-**File**: `server/src/engine/core/mod.rs` (modified, +5/-7)
+**File**: `harness/build.rs` (modified, +1/-1)
 ```diff
-@@ -54,6 +54,7 @@ use {
-             error::{QueryError, QueryResult},
-             fractal::{FractalGNSDriver, GlobalInstanceLike},
-             idx::IndexST,
-+            mem::unsafe_apis::BoxStr,
-         },
-         util::compiler,
-     },
-@@ -90,7 +91,7 @@ impl GlobalNS {
- #[derive(Debug)]
- pub struct GNSData {
-     idx_mdl: RWLIdx<EntityID, Model>,
--    idx: RWLIdx<Box<str>, Space>,
-+    idx: RWLIdx<BoxStr, Space>,
-     sys_db: system_db::SystemDatabase,
- }
+@@ -22,7 +22,7 @@
+  * You should have received a copy of the GNU Affero General Public License
+  * along with this program. If not, see <https://www.gnu.org/licenses/>.
+  *
+-*/
++ */
  
-@@ -104,16 +105,13 @@ impl GNSData {
-     }
-     pub fn ddl_with_all_mut<T>(
-         &self,
--        f: impl FnOnce(&mut HashMap<Box<str>, Space>, &mut HashMap<EntityID, Model>) -> T,
-+        f: impl FnOnce(&mut HashMap<BoxStr, Space>, &mut HashMap<EntityID, Model>) -> T,
-     ) -> T {
-         let mut spaces = self.idx.write();
-         let mut models = self.idx_mdl.write();
-         f(&mut spaces, &mut models)
-     }
--    pub fn ddl_with_spaces_write<T>(
--        &self,
--        f: impl FnOnce(&mut HashMap<Box<str>, Space>) -> T,
--    ) -> T {
-+    pub fn ddl_with_spaces_write<T>(&self, f: impl FnOnce(&mut HashMap<BoxStr, Space>) -> T) -> T {
-         let mut spaces = self.idx.write();
-         f(&mut spaces)
-     }
-@@ -163,7 +161,7 @@ impl GNSData {
-     pub fn idx_models(&self) -> &RWLIdx<EntityID, Model> {
-         &self.idx_mdl
-     }
--    pub fn idx(&self) -> &RWLIdx<Box<str>, Space> {
-+    pub fn idx(&self) -> &RWLIdx<BoxStr, Space> {
-         &self.idx
-     }
-     #[cfg(test)]
+ use std::env;
+ 
 ```
 
-**File**: `server/src/engine/core/model/alt.rs` (modified, +6/-5)
+**File**: `harness/src/audit.rs` (modified, +1/-1)
 ```diff
-@@ -36,6 +36,7 @@ use {
-             error::{QueryError, QueryResult},
-             fractal::GlobalInstanceLike,
-             idx::{IndexST, IndexSTSeqCns, STIndex, STIndexSeq},
-+            mem::unsafe_apis::BoxStr,
-             ql::{
-                 ddl::{
-                     alt::{AlterKind, AlterModel},
-@@ -60,8 +61,8 @@ pub(in crate::engine::core) struct AlterPlan<'a> {
- #[derive(Debug, PartialEq)]
- pub(in crate::engine::core) enum AlterAction<'a> {
-     Ignore,
--    Add(IndexSTSeqCns<Box<str>, Field>),
--    Update(IndexST<Box<str>, Field>),
-+    Add(IndexSTSeqCns<BoxStr, Field>),
-+    Update(IndexST<BoxStr, Field>),
-     Remove(Box<[Ident<'a>]>),
- }
+@@ -21,7 +21,7 @@
+  * You should have received a copy of the GNU Affero General Public License
+  * along with this program. If not, see <https://www.gnu.org/licenses/>.
+  *
+-*/
++ */
  
-@@ -80,7 +81,7 @@ fn no_field(mr: &ModelData, new: &str) -> bool {
-     !mr.fields().st_contains(new)
- }
- 
--fn check_nullable(props: &mut HashMap<Box<str>, DictEntryGeneric>) -> QueryResult<bool> {
-+fn check_nullable(props: &mut HashMap<BoxStr, DictEntryGeneric>) -> QueryResult<bool> {
-     match props.remove("nullable") {
-         Some(DictEntryGeneric::Data(b)) if b.kind() == TagClass::Bool => Ok(b.bool()),
-         Some(_) => Err(QueryError::QExecDdlInvalidProperties),
-@@ -127,7 +128,7 @@ impl<'a> AlterPlan<'a> {
-                     okay &= no_field(mdl, &field_name) & mdl.not_pk(&field_name);
-                     let is_nullable = check_nullable(&mut props)?;
-                     let layers = Field::parse_layers(layers, is_nullable)?;
--                    okay &= add.st_insert(field_name.as_str().into(), layers);
-+                    okay &= add.st_insert(BoxStr::new(field_name.as_str()), layers);
-                 }
-                 can_ignore!(AlterAction::Add(add))
-             }
-@@ -155,7 +156,7 @@ impl<'a> AlterPlan<'a> {
-                     let (anydelta, new_field) =
-                         Self::ldeltas(current_field, layers, is_nullable, &mut no_lock, &mut okay)?;
-                     any_delta += anydelta as usize;
--                    okay &= new_fields.st_insert(field_name.as_str().into(), new_field);
-+                    okay &= new_fields.st_insert(BoxStr::new(field_name.as_str()), new_field);
-                 }
-                 if any_delta == 0 {
-                     AlterAction::Ignore
+ use {
+     crate::{error::HarnessResult, util},
 ```
 
 ---
 
-### Incident Patch 3: `8b530e44` (2026-09-26)
-**Commit Message**: ci: use lld on windows for faster builds
+### Incident Patch 3: `ea375652` (2026-12-10)
+**Commit Message**: server [config]: fix misc bugs
 
-**File**: `.cargo/config.toml` (modified, +3/-0)
+**File**: `server/src/engine/config.rs` (modified, +1/-1)
 ```diff
-@@ -1,2 +1,5 @@
- [env]
- ROOT_DIR = { value = "", relative = true }
+@@ -325,7 +325,7 @@ pub struct Configuration {
+ impl Configuration {
+     pub fn validate<Cs: ConfigSource>(&self) -> CfgResult<()> {
+         if let Some(len) = self.auth.root_key.as_deref().map(|v| v.len()) {
+-            if len <= ROOT_PASSWORD_MIN_LEN {
++            if len < ROOT_PASSWORD_MIN_LEN {
+                 return Err(CfgError::HighLevelError(
+                     Cs::SOURCE,
+                     format!(
+```
+
+**File**: `server/src/engine/tests/cfg.rs` (modified, +9/-0)
+```diff
+@@ -303,6 +303,15 @@ fn test_config_file() {
+     )
+ }
+ 
++#[test]
++fn test_default_config() {
++    CsCli::set_cli_src(intovec!["skyd"]);
++    assert_eq!(
++        config::check_configuration().unwrap(),
++        ConfigReturn::Run(None)
++    );
++}
 +
-+[target.x86_64-pc-windows-msvc]
-+linker = "rust-lld.exe"
+ /*
+     misc
+ */
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #393** (2026-09-28): ci: avoid installs on self-hosted (@ohsayan)
-- **PR #392** (2026-09-26): maintenance patch: 0.8.x patch1 (@ohsayan)
-- **PR #391** (closed): build(deps): bump openssl from 0.10.68 to 0.10.78 (@dependabot[bot])
-- **PR #390** (closed): build(deps): bump rand from 0.8.5 to 0.8.6 (@dependabot[bot])
-- **PR #389** (closed): build(deps): bump rand from 0.8.5 to 0.9.3 (@dependabot[bot])
-- **PR #387** (closed): build(deps): bump time from 0.3.37 to 0.3.47 (@dependabot[bot])
+- **PR #403** (2026-12-10): ci: correctly upload rel assets [skip ci] (@ohsayan)
+- **PR #402** (2026-12-10): ci: ensure latest versions [skip ci] (@ohsayan)
+- **PR #401** (2026-12-10): ci: fix release workflow [skip ci] (@ohsayan)
+- **PR #400** (2026-12-10): ci: update release workflow [skip ci] (@ohsayan)
+- **PR #399** (2026-12-10): version: bump to 0.8.5 (@ohsayan)
+- **PR #398** (2026-12-10): dockerfile: switch to entirely using env vars (@ohsayan)
 
 ---
 
@@ -2346,31 +1965,35 @@ We may revisit this in the future.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server [ql]: Fix segfault resulting from double-free in `Token`
+## X. ci: fix release workflow [skip ci]
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skytable/skytable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skytable/skytable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `26db3785`: server [ql]: Fix segfault resulting from double-free in `Token`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4ca5c582`: ci: fix release workflow [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-source = "git+https://github.com/skytable/client-rust.git?branch=devel#64aa9a9a9028183fecd88f6853c1c33b21158ba9"
+  release:
+    types: [published]
+  workflow_dispatch:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// Anti-pattern to NEVER write (induced failure mode):
-source = "git+https://github.com/skytable/client-rust.git?branch=devel#c2337cbbd0a50775bd345d987b747c1e4eb7d6f6"
+// Induced defect failure mode:
+  push:
+    tags:
+      - "v*"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `26db3785` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4ca5c582` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

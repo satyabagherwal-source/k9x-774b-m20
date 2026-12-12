@@ -18292,3 +18292,6 @@ Every entry in this ledger must capture:
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `c10b25c8` | Multi-dimensional audit evidence | 2026-12-12T02:46:30.907Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `241dc182` | Multi-dimensional audit evidence | 2026-12-12T02:46:32.522Z |
 | `learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1` | `https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-12T02:59:01.999Z |
+| `learn-huggingface-meta-llama-llama-2-7b` | `https://huggingface.co/meta-llama/Llama-2-7b` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-12T03:10:38.616Z |
+| `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `17efd00b` | Multi-dimensional audit evidence | 2026-12-12T03:10:48.290Z |
+| `learn-github-skytable-skytable` | `https://github.com/skytable/skytable` | `b5e93bbc` | Multi-dimensional audit evidence | 2026-12-12T03:10:53.285Z |

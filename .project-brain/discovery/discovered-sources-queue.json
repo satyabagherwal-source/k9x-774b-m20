@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T02:46:39.683Z",
+  "updated_at": "2026-12-12T03:11:01.493Z",
   "stats": {
-    "total_discovered": 17268,
-    "approved_pending_harvest": 16409,
+    "total_discovered": 17276,
+    "approved_pending_harvest": 16417,
     "harvested_count": 0,
     "rejected_count": 859,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16379,
-      "OFFICIAL_DOCUMENTATION": 515,
+      "COMMUNITY_AND_EXPERT": 16386,
+      "OFFICIAL_DOCUMENTATION": 516,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
       "SECURITY_ADVISORIES": 132,
@@ -373913,6 +373913,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
         "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-C504A561363E": {
+      "id": "SRC-C504A561363E",
+      "url": "https://encore.dev/docs",
+      "title": "https://encore.dev/docs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T03:10:58.670Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/encoredev-encore-learnings.md",
+        "fileName": "encoredev-encore-learnings.md"
+      }
+    },
+    "SRC-8EB90428C017": {
+      "id": "SRC-8EB90428C017",
+      "url": "https://github.com/encoredev/encore/blob/main/sdk/go/serve.go",
+      "title": "https://github.com/encoredev/encore/blob/main/sdk/go/serve.go",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T03:10:58.832Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/encoredev-encore-learnings.md",
+        "fileName": "encoredev-encore-learnings.md"
+      }
+    },
+    "SRC-519DB20BF2F5": {
+      "id": "SRC-519DB20BF2F5",
+      "url": "https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs",
+      "title": "https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/runtime.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T03:10:59.080Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/encoredev-encore-learnings.md",
+        "fileName": "encoredev-encore-learnings.md"
+      }
+    },
+    "SRC-43A1DB8C396A": {
+      "id": "SRC-43A1DB8C396A",
+      "url": "https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/env.rs",
+      "title": "https://github.com/encoredev/encore/blob/main/sdk/rs/encore/src/env.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T03:10:59.241Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/encoredev-encore-learnings.md",
+        "fileName": "encoredev-encore-learnings.md"
+      }
+    },
+    "SRC-ACB7C736BD4E": {
+      "id": "SRC-ACB7C736BD4E",
+      "url": "https://github.com/encoredev/encore/blob/main/crates/encore_sdk_core/src/meta/mod.rs",
+      "title": "https://github.com/encoredev/encore/blob/main/crates/encore_sdk_core/src/meta/mod.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T03:10:59.396Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/encoredev-encore-learnings.md",
+        "fileName": "encoredev-encore-learnings.md"
+      }
+    },
+    "SRC-C9D6A248C66C": {
+      "id": "SRC-C9D6A248C66C",
+      "url": "https://github.com/skytable/skytable",
+      "title": "https://github.com/skytable/skytable",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T03:11:01.041Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skytable-skytable-learnings.md",
+        "fileName": "skytable-skytable-learnings.md"
+      }
+    },
+    "SRC-21F8BA91B07E": {
+      "id": "SRC-21F8BA91B07E",
+      "url": "https://docs.skytable.org/",
+      "title": "https://docs.skytable.org/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T03:11:01.297Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skytable-skytable-learnings.md",
+        "fileName": "skytable-skytable-learnings.md"
+      }
+    },
+    "SRC-8C1CF7EC71B5": {
+      "id": "SRC-8C1CF7EC71B5",
+      "url": "https://cla.skytable.io/skytable/skytable",
+      "title": "https://cla.skytable.io/skytable/skytable",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T03:11:01.493Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skytable-skytable-learnings.md",
+        "fileName": "skytable-skytable-learnings.md"
       }
     }
   }
