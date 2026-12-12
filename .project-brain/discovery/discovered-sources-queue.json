@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T07:31:28.504Z",
+  "updated_at": "2026-12-12T07:54:12.306Z",
   "stats": {
-    "total_discovered": 17395,
-    "approved_pending_harvest": 16534,
+    "total_discovered": 17425,
+    "approved_pending_harvest": 16564,
     "harvested_count": 0,
     "rejected_count": 861,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16492,
+      "COMMUNITY_AND_EXPERT": 16522,
       "OFFICIAL_DOCUMENTATION": 521,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -376693,6 +376693,666 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md",
         "fileName": "rook-rook-learnings.md"
+      }
+    },
+    "SRC-94AF123B17C2": {
+      "id": "SRC-94AF123B17C2",
+      "url": "https://github.com/kuratlielia/uiarc",
+      "title": "https://github.com/kuratlielia/uiarc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:07.893Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-67F24D05345D": {
+      "id": "SRC-67F24D05345D",
+      "url": "https://github.com/user-attachments/assets/ebb0f9f0-b629-46eb-8013-5189b6caa1e1",
+      "title": "https://github.com/user-attachments/assets/ebb0f9f0-b629-46eb-8013-5189b6caa1e1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:08.032Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-E03308143C47": {
+      "id": "SRC-E03308143C47",
+      "url": "https://uiarc.dev/components/toggle-group",
+      "title": "https://uiarc.dev/components/toggle-group",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:08.191Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-7336E611C875": {
+      "id": "SRC-7336E611C875",
+      "url": "https://img.shields.io/badge/license-MIT-111111?style=flat-square",
+      "title": "https://img.shields.io/badge/license-MIT-111111?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:08.358Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-F6BA36F0B19C": {
+      "id": "SRC-F6BA36F0B19C",
+      "url": "https://uiarc.dev/docs/installation",
+      "title": "https://uiarc.dev/docs/installation",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:08.500Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-29B6A7AA152A": {
+      "id": "SRC-29B6A7AA152A",
+      "url": "https://img.shields.io/badge/shadcn%20registry-%40uiarc-111111?style=flat-square",
+      "title": "https://img.shields.io/badge/shadcn%20registry-%40uiarc-111111?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:08.650Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-22D0AF447CC8": {
+      "id": "SRC-22D0AF447CC8",
+      "url": "https://github.com/kuratlielia/arc-library/actions/workflows/ci.yml",
+      "title": "https://github.com/kuratlielia/arc-library/actions/workflows/ci.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:08.803Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-870D0D7036DA": {
+      "id": "SRC-870D0D7036DA",
+      "url": "https://img.shields.io/github/actions/workflow/status/kuratlielia/arc-library/ci.yml?branch=main&style=flat-square&label=CI",
+      "title": "https://img.shields.io/github/actions/workflow/status/kuratlielia/arc-library/ci.yml?branch=main&style=flat-square&label=CI",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:08.951Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-68676DBB9BE8": {
+      "id": "SRC-68676DBB9BE8",
+      "url": "https://img.shields.io/badge/components-120-7747ff?style=flat-square",
+      "title": "https://img.shields.io/badge/components-120-7747ff?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:09.103Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-9F933441E7D1": {
+      "id": "SRC-9F933441E7D1",
+      "url": "https://img.shields.io/badge/components-121-7747ff?style=flat-square",
+      "title": "https://img.shields.io/badge/components-121-7747ff?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:09.254Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-8E80C8CF78CE": {
+      "id": "SRC-8E80C8CF78CE",
+      "url": "https://img.shields.io/badge/blocks-22-7747ff?style=flat-square",
+      "title": "https://img.shields.io/badge/blocks-22-7747ff?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:09.407Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-3E5E83F749A4": {
+      "id": "SRC-3E5E83F749A4",
+      "url": "https://img.shields.io/badge/React-19-111111?style=flat-square",
+      "title": "https://img.shields.io/badge/React-19-111111?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:09.558Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-BDA3001DB728": {
+      "id": "SRC-BDA3001DB728",
+      "url": "https://uiarc.dev/pro",
+      "title": "https://uiarc.dev/pro",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:09.730Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-28C363733797": {
+      "id": "SRC-28C363733797",
+      "url": "https://motion.dev/",
+      "title": "https://motion.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:09.870Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-AF6D2744A9B6": {
+      "id": "SRC-AF6D2744A9B6",
+      "url": "https://uiarc.dev/",
+      "title": "https://uiarc.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:10.024Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-76B0B5C24AA1": {
+      "id": "SRC-76B0B5C24AA1",
+      "url": "https://uiarc.dev/docs/theming",
+      "title": "https://uiarc.dev/docs/theming",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:10.178Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-01A72100C080": {
+      "id": "SRC-01A72100C080",
+      "url": "https://uiarc.dev/components/switch",
+      "title": "https://uiarc.dev/components/switch",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:10.326Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-7E741D2AE713": {
+      "id": "SRC-7E741D2AE713",
+      "url": "https://uiarc.dev/components/segmented-control",
+      "title": "https://uiarc.dev/components/segmented-control",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:10.477Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-CD28C8405E27": {
+      "id": "SRC-CD28C8405E27",
+      "url": "https://uiarc.dev/components/rating",
+      "title": "https://uiarc.dev/components/rating",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:10.626Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-B11F1595FBAA": {
+      "id": "SRC-B11F1595FBAA",
+      "url": "https://ui.shadcn.com/schema/registry-item.json",
+      "title": "https://ui.shadcn.com/schema/registry-item.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:10.780Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-2E0587A63FC2": {
+      "id": "SRC-2E0587A63FC2",
+      "url": "https://uiarc.dev/r/arc-motion-tokens.json",
+      "title": "https://uiarc.dev/r/arc-motion-tokens.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:10.929Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-D1AC99744AD8": {
+      "id": "SRC-D1AC99744AD8",
+      "url": "https://uiarc.dev/r/avatar.json",
+      "title": "https://uiarc.dev/r/avatar.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:11.101Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-5A18478E96A8": {
+      "id": "SRC-5A18478E96A8",
+      "url": "https://uiarc.dev/components/ruler-slider",
+      "title": "https://uiarc.dev/components/ruler-slider",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:11.242Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-516996FDD0D8": {
+      "id": "SRC-516996FDD0D8",
+      "url": "https://img.shields.io/badge/components-119-7747ff?style=flat-square",
+      "title": "https://img.shields.io/badge/components-119-7747ff?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:11.400Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-B28F6AB84664": {
+      "id": "SRC-B28F6AB84664",
+      "url": "https://uiarc.dev/components/slider",
+      "title": "https://uiarc.dev/components/slider",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:11.551Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-42D3791ED718": {
+      "id": "SRC-42D3791ED718",
+      "url": "https://uiarc.dev/components/elastic-slider",
+      "title": "https://uiarc.dev/components/elastic-slider",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:11.701Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-74A8AC31AD38": {
+      "id": "SRC-74A8AC31AD38",
+      "url": "https://uiarc.dev/components/range-histogram-slider",
+      "title": "https://uiarc.dev/components/range-histogram-slider",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:11.851Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-C070B3D3BC2B": {
+      "id": "SRC-C070B3D3BC2B",
+      "url": "https://uiarc.dev/r/copy-button.json",
+      "title": "https://uiarc.dev/r/copy-button.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:12.005Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-54F34CC55785": {
+      "id": "SRC-54F34CC55785",
+      "url": "https://uiarc.dev/r/button.json",
+      "title": "https://uiarc.dev/r/button.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:12.155Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
+      }
+    },
+    "SRC-30129B4EDBAD": {
+      "id": "SRC-30129B4EDBAD",
+      "url": "https://uiarc.dev/r/switch.json",
+      "title": "https://uiarc.dev/r/switch.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T07:54:12.306Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+        "fileName": "kuratlielia-uiarc-learnings.md"
       }
     }
   }

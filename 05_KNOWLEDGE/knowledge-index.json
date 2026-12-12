@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T07:42:47.585Z",
-  "total_verified_learnings": 9294,
+  "last_updated": "2026-12-12T07:54:16.441Z",
+  "total_verified_learnings": 9295,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34426,
+  "total_items": 34438,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -214980,8 +214980,8 @@
       "slug": "open-policy-agent-opa",
       "platform": "github",
       "source_url": "https://github.com/open-policy-agent/opa",
-      "source_version": "aea2b9f0",
-      "content_hash": "6cff0c95e8420be12822c54c992fb442ddecbaae046e2cc27438c2ea388dcb4b",
+      "source_version": "2a9196d1",
+      "content_hash": "3f9657b231039db7ac64cee80ab28ba5c88bcc4ffea3f8b299b84dc87f7d7068",
       "dossier_path": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "promoted_rules": [
@@ -215059,6 +215059,11 @@
           "number": 13179,
           "title": "fix TestServerGETBodyIgnored race and make it assert the discard",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13629,
+          "title": "Fix allocator bug for large numbers.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215066,7 +215071,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T13:06:34.011Z",
+      "verified_at": "2026-12-12T07:53:56.626Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215108,10 +215113,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "repository": "open-policy-agent/opa",
-      "source_version": "aea2b9f0",
-      "content_hash": "a26bc6723b552389892c7d7b5320bc4aeb720e9a04140e95071aeced35c888e6",
+      "source_version": "2a9196d1",
+      "content_hash": "8c13f4158396f959cfa5da7d6ea4b89ea8efba97ddf53dc4acb5b8d708868849",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T13:06:34.948Z"
+      "persisted_at": "2026-12-12T07:53:57.667Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa",
@@ -215120,10 +215125,10 @@
       "relative_path": "08_VERIFICATION/open-policy-agent-opa-verification-protocol-empirical-defect-shield-for-open-pol.md",
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent/opa",
       "repository": "open-policy-agent/opa",
-      "source_version": "aea2b9f0",
-      "content_hash": "d448e61569f81a539890783334d2194ae2db0e437defaf363ef09612b34c51ed",
+      "source_version": "2a9196d1",
+      "content_hash": "259cb44327107ad1739c1bf10d118aa1be7daa600679f07668e3cd850e961b8d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T13:06:35.271Z"
+      "persisted_at": "2026-12-12T07:53:57.956Z"
     },
     "learn-github-cilium-cilium": {
       "learning_id": "learn-github-cilium-cilium",
@@ -238651,9 +238656,9 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-31B-it Core Invariants",
       "repository": "google/gemma-4-31B-it",
       "source_version": "hf-google-gemma-4-31b-it",
-      "content_hash": "906e7836c138ed9bd7be349d741da6016c39cfef0188d8f47f30e1c264623d9a",
+      "content_hash": "edca80dfc56f3e030384a6bbde49cd9d9b904a13319b932d7ada618c2b0d1fca",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T06:30:47.493Z"
+      "persisted_at": "2026-12-12T07:53:47.044Z"
     },
     "candidate_directive-nuc-105-list-and-population-sorting-by-key": {
       "item_id": "candidate_directive-nuc-105-list-and-population-sorting-by-key",
@@ -238687,9 +238692,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-31b-it-learnings Core Invariants",
       "repository": "hf-google-gemma-4-31b-it-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ecb18e8fb95a78e6dfe16c2e4442eb320cfeece77f6940cc8837ab56a93e77d",
+      "content_hash": "73d574b614a1bf2d7f4a1d9ec088732f893bcedefe9df171266cbb91e7ce53e4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T06:31:01.259Z"
+      "persisted_at": "2026-12-12T07:54:14.008Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant",
@@ -247896,8 +247901,8 @@
       "slug": "kotest-kotest",
       "platform": "github",
       "source_url": "https://github.com/kotest/kotest",
-      "source_version": "50ae9665",
-      "content_hash": "5d68c071ccd46b5d4b7817a00cb3efa33b6001e3077f497ce0cb6e785cacf17f",
+      "source_version": "a7304032",
+      "content_hash": "a616702cfbbfc035755a1954f0b638350236ecd9ae34b9ed9826cee8aef7b77c",
       "dossier_path": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "promoted_rules": [
@@ -247945,6 +247950,11 @@
           "number": 13276,
           "title": "Generate the RFC 9562 variant in Arb.uuid",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13628,
+          "title": "Fail sequence shouldHaveElementAt when the index is outside the sequence",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247952,7 +247962,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T05:14:30.750Z",
+      "verified_at": "2026-12-12T07:53:53.569Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248006,10 +248016,10 @@
       "relative_path": "08_VERIFICATION/kotest-kotest-verification-protocol-empirical-defect-shield-for-kotest-kotest.md",
       "title": "Verification Protocol: Empirical Defect Shield for kotest/kotest",
       "repository": "kotest/kotest",
-      "source_version": "50ae9665",
-      "content_hash": "65aaf978398e8b04d90de1d7cfbbdf7bcc59b4959c1fcd9673ec6dfe73c5ef96",
+      "source_version": "a7304032",
+      "content_hash": "3c9a4f0fe9cb4ab06688bca07d67581f9294e950e97255ac2bdfe707684adc3e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T05:14:32.285Z"
+      "persisted_at": "2026-12-12T07:53:54.858Z"
     },
     "rule-8536": {
       "learning_id": "rule-8536",
@@ -248268,9 +248278,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kotest-kotest-learnings",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "379872e83f9c7139641c666ad87e3aea52619e45c61c65f0323e623462df2c69",
+      "content_hash": "57b9bbae67be15907399a244f4e4fc6623d490e5c133de4b81a3ee88aeac8ea5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T05:14:47.344Z"
+      "persisted_at": "2026-12-12T07:54:16.441Z"
     },
     "learn-huggingface-microsoft-frognano-4b-2609": {
       "learning_id": "learn-huggingface-microsoft-frognano-4b-2609",
@@ -269254,8 +269264,8 @@
       "slug": "mariadb-server",
       "platform": "github",
       "source_url": "https://github.com/MariaDB/server",
-      "source_version": "08c58268",
-      "content_hash": "e7fc49c6c9a52990bc56a2f943dec7f2965cbd7dbab0f8b6b39e3570b1728028",
+      "source_version": "1ef842e9",
+      "content_hash": "16ca2520958f197ca0d37e1cc0783bb585a1d080047f400c1b24f12c737a021b",
       "dossier_path": "07_PROJECT_LEARNING/mariadb-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mariadb-server-learnings.md",
       "promoted_rules": [
@@ -269318,6 +269328,11 @@
           "number": 13277,
           "title": "Add AppArmor notice for Debian/Ubuntu users during server startup",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13630,
+          "title": "MDEV-43176 Fix my_time_compare() for negative TIME values",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269325,7 +269340,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T05:14:39.194Z",
+      "verified_at": "2026-12-12T07:54:03.491Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269367,10 +269382,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-architecture-intelligence-mariadb-server-core-invariants.md",
       "title": "Architecture Intelligence: MariaDB/server Core Invariants",
       "repository": "MariaDB/server",
-      "source_version": "08c58268",
-      "content_hash": "20709a14831357a747f3de209e25d512cc945b1acd05da380904f0eba2a4438b",
+      "source_version": "1ef842e9",
+      "content_hash": "36eafbceec423fda8461c37bafe51c59c8fcd8ca5a170c70790492e29f201f95",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T05:14:40.447Z"
+      "persisted_at": "2026-12-12T07:54:04.500Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server",
@@ -269379,10 +269394,10 @@
       "relative_path": "08_VERIFICATION/mariadb-server-verification-protocol-empirical-defect-shield-for-mariadb-server.md",
       "title": "Verification Protocol: Empirical Defect Shield for MariaDB/server",
       "repository": "MariaDB/server",
-      "source_version": "08c58268",
-      "content_hash": "4f4f1b59a1956e67103ecdfbe2614b6235519c06b65f27dce0a46202761f1720",
+      "source_version": "1ef842e9",
+      "content_hash": "ceba5ce29aad7c0a01f3db1783d1fec569f893f00d69e8073052524f29e34682",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T05:14:40.775Z"
+      "persisted_at": "2026-12-12T07:54:04.782Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant",
@@ -300749,10 +300764,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-quality-verification-intelligence-kotest-kotest-core-invariants.md",
       "title": "Quality & Verification Intelligence: kotest/kotest Core Invariants",
       "repository": "kotest/kotest",
-      "source_version": "50ae9665",
-      "content_hash": "8736e84ee03904066c8850231242a97315bb92fa51642ecba00542259ab0023b",
+      "source_version": "a7304032",
+      "content_hash": "b51ceabe99948faa744de16fa14289a1e00b1039f9ad048ae0aa059e9ff6a962",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T05:14:31.948Z"
+      "persisted_at": "2026-12-12T07:53:54.576Z"
     },
     "rule-9124": {
       "learning_id": "rule-9124",
@@ -300899,9 +300914,9 @@
       "title": "Quality & Verification Intelligence: kotest-kotest-learnings Core Invariants",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "8eed788684ea837cf00ec1835ca858a0c9a7f5d0c4495b126a1da4c06e2fc5cb",
+      "content_hash": "2b8f0cc618aeede7be908a2e5754fb4b26729611426a1f6c247d69d27aa7e616",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T05:14:47.012Z"
+      "persisted_at": "2026-12-12T07:54:16.159Z"
     },
     "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b": {
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
@@ -480527,6 +480542,171 @@
       "content_hash": "f41381d1218c8af3bb8c8c1dd9e615f658de75e66f65505ebcc8b7bd9b840e06",
       "domain_letter": "D",
       "persisted_at": "2026-12-12T07:31:29.036Z"
+    },
+    "learn-github-kuratlielia-uiarc": {
+      "learning_id": "learn-github-kuratlielia-uiarc",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "kuratlielia/uiarc",
+      "repository": "kuratlielia/uiarc",
+      "slug": "kuratlielia-uiarc",
+      "platform": "github",
+      "source_url": "https://github.com/kuratlielia/uiarc",
+      "source_version": "8302b52e",
+      "content_hash": "bde1995e6b4ee2478d0776cadc11fadb52915690e12f03f57f7292394100df0a",
+      "dossier_path": "07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-12T07:53:45.105Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "candidate_directive-sync-from-source-1925bf3-1-new-item-s": {
+      "item_id": "candidate_directive-sync-from-source-1925bf3-1-new-item-s",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CI9Z-sync-from-source-1925bf3-1-new-item-s.md",
+      "title": "Sync from source 1925bf3: 1 new item(s)",
+      "repository": "kuratlielia-uiarc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a5bef1a6a4c2d32c862c7ed1b1acf07e50746f530adb6836cd26091b5ce42ae3",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-12T07:54:12.748Z"
+    },
+    "domain_intelligence-design-intelligence-kuratlielia-uiarc-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-kuratlielia-uiarc-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kuratlielia-uiarc-design-intelligence-kuratlielia-uiarc-core-invariants.md",
+      "title": "Design Intelligence: kuratlielia/uiarc Core Invariants",
+      "repository": "kuratlielia/uiarc",
+      "source_version": "8302b52e",
+      "content_hash": "98690c4ab2eea5a8994968e97aab099442c4a1d9000310813a3da256df647069",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-12T07:53:46.321Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-kuratlielia-uiarc": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kuratlielia-uiarc",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/kuratlielia-uiarc-verification-protocol-empirical-defect-shield-for-kuratlielia-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for kuratlielia/uiarc",
+      "repository": "kuratlielia/uiarc",
+      "source_version": "8302b52e",
+      "content_hash": "4296916c8ff5af95d9589f98b8ca8d082d3971a99114824f7900cc5e67e561b5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T07:53:46.614Z"
+    },
+    "rule-13628": {
+      "learning_id": "rule-13628",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13628,
+      "title": "Fail sequence shouldHaveElementAt when the index is outside the sequence",
+      "source_url": "https://github.com/kotest/kotest",
+      "source_version": "a7304032",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T07:53:53.569Z"
+    },
+    "candidate_directive-fail-sequence-shouldhaveelementat-when-the-index-is-outside-the-sequence": {
+      "item_id": "candidate_directive-fail-sequence-shouldhaveelementat-when-the-index-is-outside-the-sequence",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CKOB-fail-sequence-shouldhaveelementat-when-the-index-is-outside-the-sequence.md",
+      "title": "Fail sequence shouldHaveElementAt when the index is outside the sequence",
+      "repository": "kotest-kotest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e2c5e8b3f2ec00e9faa6a1acc3a720a956d60229fc18c60fc28183788517ffa8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T07:54:15.852Z"
+    },
+    "rule-13629": {
+      "learning_id": "rule-13629",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13629,
+      "title": "Fix allocator bug for large numbers.",
+      "source_url": "https://github.com/open-policy-agent/opa",
+      "source_version": "2a9196d1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T07:53:56.626Z"
+    },
+    "candidate_directive-fix-allocator-bug-for-large-numbers": {
+      "item_id": "candidate_directive-fix-allocator-bug-for-large-numbers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C6DJ-fix-allocator-bug-for-large-numbers.md",
+      "title": "Fix allocator bug for large numbers.",
+      "repository": "open-policy-agent/opa",
+      "source_version": "2a9196d1",
+      "content_hash": "58138442d129f25acebe9f406ce769208e5608999883ef969f037df4eaccec53",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T07:53:57.324Z"
+    },
+    "rule-13630": {
+      "learning_id": "rule-13630",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13630,
+      "title": "MDEV-43176 Fix my_time_compare() for negative TIME values",
+      "source_url": "https://github.com/MariaDB/server",
+      "source_version": "1ef842e9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T07:54:03.491Z"
+    },
+    "candidate_directive-mdev-43176-fix-my_time_compare-for-negative-time-values": {
+      "item_id": "candidate_directive-mdev-43176-fix-my_time_compare-for-negative-time-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CBOL-mdev-43176-fix-my_time_compare-for-negative-time-values.md",
+      "title": "MDEV-43176 Fix my_time_compare() for negative TIME values",
+      "repository": "MariaDB/server",
+      "source_version": "1ef842e9",
+      "content_hash": "fa1ea0698cda6df5d1e73dc2ad013947d1d77393b6bc2f2eb747d2f78ddf0d25",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T07:54:04.198Z"
+    },
+    "domain_intelligence-design-intelligence-kuratlielia-uiarc-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-kuratlielia-uiarc-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kuratlielia-uiarc-learnings-design-intelligence-kuratlielia-uiarc-learnings-core.md",
+      "title": "Design Intelligence: kuratlielia-uiarc-learnings Core Invariants",
+      "repository": "kuratlielia-uiarc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ed085b12d2e3944e36ed81271340c41bdb1fd425276aafbf1f29b76172951ad5",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-12T07:54:13.066Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-kuratlielia-uiarc-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kuratlielia-uiarc-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/kuratlielia-uiarc-learnings-verification-protocol-empirical-defect-shield-for-ku.md",
+      "title": "Verification Protocol: Empirical Defect Shield for kuratlielia-uiarc-learnings",
+      "repository": "kuratlielia-uiarc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "306e52b7af14562d5e1bf4a2d0562a410444a5a3754dd5b7996aa40e869e9965",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T07:54:13.351Z"
     }
   },
   "ai-builder-brain": {

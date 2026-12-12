@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T07:42:47.069Z",
-  "total_records": 3886,
+  "last_updated": "2026-12-12T07:54:16.159Z",
+  "total_records": 3888,
   "domains": {
     "A": {
       "total": 40,
@@ -1458,7 +1458,7 @@
       ]
     },
     "F": {
-      "total": 171,
+      "total": 173,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1630,7 +1630,9 @@
         "domain_intelligence-design-intelligence-neuralnomadsai-codenomad-learnings-core-invariants",
         "DOM-F-965F6969",
         "DOM-F-933B80D4",
-        "DOM-F-DA7D63DB"
+        "DOM-F-DA7D63DB",
+        "domain_intelligence-design-intelligence-kuratlielia-uiarc-core-invariants",
+        "domain_intelligence-design-intelligence-kuratlielia-uiarc-learnings-core-invariants"
       ]
     },
     "G": {
@@ -11918,8 +11920,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "repository": "open-policy-agent/opa",
-      "content_hash": "a26bc6723b552389892c7d7b5320bc4aeb720e9a04140e95071aeced35c888e6",
-      "created_at": "2026-12-10T13:06:34.948Z"
+      "content_hash": "8c13f4158396f959cfa5da7d6ea4b89ea8efba97ddf53dc4acb5b8d708868849",
+      "created_at": "2026-12-12T07:53:57.667Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants",
@@ -17640,8 +17642,8 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-31B-it Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-31b-it-research-knowledge-intelligence-google-gemma-4-31b-it-c.md",
       "repository": "google/gemma-4-31B-it",
-      "content_hash": "906e7836c138ed9bd7be349d741da6016c39cfef0188d8f47f30e1c264623d9a",
-      "created_at": "2026-12-11T06:30:47.493Z"
+      "content_hash": "edca80dfc56f3e030384a6bbde49cd9d9b904a13319b932d7ada618c2b0d1fca",
+      "created_at": "2026-12-12T07:53:47.044Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -17700,8 +17702,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-31b-it-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-31b-it-learnings-research-knowledge-intelligence-hf-google-gem.md",
       "repository": "hf-google-gemma-4-31b-it-learnings",
-      "content_hash": "5ecb18e8fb95a78e6dfe16c2e4442eb320cfeece77f6940cc8837ab56a93e77d",
-      "created_at": "2026-12-11T06:31:01.259Z"
+      "content_hash": "73d574b614a1bf2d7f4a1d9ec088732f893bcedefe9df171266cbb91e7ce53e4",
+      "created_at": "2026-12-12T07:54:14.008Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant",
@@ -25363,8 +25365,8 @@
       "title": "Architecture Intelligence: MariaDB/server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-architecture-intelligence-mariadb-server-core-invariants.md",
       "repository": "MariaDB/server",
-      "content_hash": "20709a14831357a747f3de209e25d512cc945b1acd05da380904f0eba2a4438b",
-      "created_at": "2026-12-10T05:14:40.447Z"
+      "content_hash": "36eafbceec423fda8461c37bafe51c59c8fcd8ca5a170c70790492e29f201f95",
+      "created_at": "2026-12-12T07:54:04.500Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant",
@@ -31556,8 +31558,8 @@
       "title": "Quality & Verification Intelligence: kotest/kotest Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-quality-verification-intelligence-kotest-kotest-core-invariants.md",
       "repository": "kotest/kotest",
-      "content_hash": "8736e84ee03904066c8850231242a97315bb92fa51642ecba00542259ab0023b",
-      "created_at": "2026-12-10T05:14:31.948Z"
+      "content_hash": "b51ceabe99948faa744de16fa14289a1e00b1039f9ad048ae0aa059e9ff6a962",
+      "created_at": "2026-12-12T07:53:54.576Z"
     },
     "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-core-invariants",
@@ -31574,8 +31576,8 @@
       "title": "Quality & Verification Intelligence: kotest-kotest-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-learnings-quality-verification-intelligence-kotest-kotest-learning.md",
       "repository": "kotest-kotest-learnings",
-      "content_hash": "8eed788684ea837cf00ec1835ca858a0c9a7f5d0c4495b126a1da4c06e2fc5cb",
-      "created_at": "2026-12-10T05:14:47.012Z"
+      "content_hash": "2b8f0cc618aeede7be908a2e5754fb4b26729611426a1f6c247d69d27aa7e616",
+      "created_at": "2026-12-12T07:54:16.159Z"
     },
     "domain_intelligence-design-intelligence-unhappychoice-gitlogue-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-unhappychoice-gitlogue-core-invariants",
@@ -68424,6 +68426,24 @@
       "repository": "someengineering-fixinventory-learnings",
       "content_hash": "884e89d914988672fc76f9f91474d43bf2d7b8ca57772303665e17437cac7f23",
       "created_at": "2026-12-12T06:44:51.496Z"
+    },
+    "domain_intelligence-design-intelligence-kuratlielia-uiarc-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-kuratlielia-uiarc-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: kuratlielia/uiarc Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kuratlielia-uiarc-design-intelligence-kuratlielia-uiarc-core-invariants.md",
+      "repository": "kuratlielia/uiarc",
+      "content_hash": "98690c4ab2eea5a8994968e97aab099442c4a1d9000310813a3da256df647069",
+      "created_at": "2026-12-12T07:53:46.321Z"
+    },
+    "domain_intelligence-design-intelligence-kuratlielia-uiarc-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-kuratlielia-uiarc-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: kuratlielia-uiarc-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kuratlielia-uiarc-learnings-design-intelligence-kuratlielia-uiarc-learnings-core.md",
+      "repository": "kuratlielia-uiarc-learnings",
+      "content_hash": "ed085b12d2e3944e36ed81271340c41bdb1fd425276aafbf1f29b76172951ad5",
+      "created_at": "2026-12-12T07:54:13.066Z"
     }
   }
 }

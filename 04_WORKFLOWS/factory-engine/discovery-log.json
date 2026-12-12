@@ -23995,5 +23995,20 @@
     "qualityScore": 2607,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-12T06:41:49.177Z"
+  },
+  {
+    "name": "uiarc",
+    "fullName": "kuratlielia/uiarc",
+    "url": "https://github.com/kuratlielia/uiarc",
+    "type": "github",
+    "domain": "fullstack-ui",
+    "description": "Arc Library: free, open source React components with calm motion. Copy the code or install with the shadcn CLI.",
+    "stars": 1501,
+    "forks": 74,
+    "openIssues": 21,
+    "language": "TypeScript",
+    "qualityScore": 965,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-12T07:50:53.263Z"
   }
 ]

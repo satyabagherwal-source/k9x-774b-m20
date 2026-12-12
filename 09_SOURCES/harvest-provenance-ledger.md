@@ -18361,3 +18361,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-vit-base-patch16-224` | `https://huggingface.co/google/vit-base-patch16-224` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-12T07:31:10.493Z |
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `0ceb8845` | Multi-dimensional audit evidence | 2026-12-12T07:31:20.701Z |
 | `learn-huggingface-baai-bge-base-en-v1-5` | `https://huggingface.co/BAAI/bge-base-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-12T07:42:30.302Z |
+| `learn-github-kuratlielia-uiarc` | `https://github.com/kuratlielia/uiarc` | `8302b52e` | Multi-dimensional audit evidence | 2026-12-12T07:53:45.532Z |
+| `learn-huggingface-google-gemma-4-31b-it` | `https://huggingface.co/google/gemma-4-31B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-12T07:53:46.668Z |
+| `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `a7304032` | Multi-dimensional audit evidence | 2026-12-12T07:53:53.933Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `2a9196d1` | Multi-dimensional audit evidence | 2026-12-12T07:53:56.991Z |
+| `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `1ef842e9` | Multi-dimensional audit evidence | 2026-12-12T07:54:03.861Z |

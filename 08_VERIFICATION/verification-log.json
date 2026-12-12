@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-I72S",
-    "timestamp": "2026-12-10T07:55:17.716Z",
-    "repository": "astral-sh/uv",
-    "learningId": "learn-github-astral-sh-uv",
-    "contentHash": "481605ba58ee61042311bf9330a9c4cd41b6a149d52f8c833e002b8dd943afb7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-IGQA",
-    "timestamp": "2026-12-10T07:55:30.226Z",
-    "repository": "apache/pinot",
-    "learningId": "learn-github-apache-pinot",
-    "contentHash": "8427005791799dd0f7f676abdc1c49dd167b60ba0ab241e1b0eb10524fce97f6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-WLFB",
-    "timestamp": "2026-12-10T08:06:29.495Z",
-    "repository": "google-t5/t5-small",
-    "learningId": "learn-huggingface-google-t5-t5-small",
-    "contentHash": "e7ca2a03deed5710b073708bdcfee4517165bf97c7913e02ec00998c6c7caa34",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-WNKU",
-    "timestamp": "2026-12-10T08:06:32.286Z",
-    "repository": "pola-rs/polars",
-    "learningId": "learn-github-pola-rs-polars",
-    "contentHash": "d6776e16a13959f191a60f399f37d821148d7081473792beb109314aec0109ce",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-WYWM",
-    "timestamp": "2026-12-10T08:06:46.966Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "fe9b96b14876ec9f3b910a0f8bf46f2faa5459dc213ad51b4a21ab72208a1378",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-Y4UE",
     "timestamp": "2026-12-10T08:07:41.318Z",
     "repository": "datalevin/datalevin",
@@ -7492,6 +7417,81 @@
     "contentHash": "bf58d6fa1e3f2974e9a7669c785b62ee651d3b51a213bab7aef3018bcfe99942",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-BX9Y",
+    "timestamp": "2026-12-12T07:53:45.526Z",
+    "repository": "kuratlielia/uiarc",
+    "learningId": "learn-github-kuratlielia-uiarc",
+    "contentHash": "bde1995e6b4ee2478d0776cadc11fadb52915690e12f03f57f7292394100df0a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-BY5H",
+    "timestamp": "2026-12-12T07:53:46.661Z",
+    "repository": "google/gemma-4-31B-it",
+    "learningId": "learn-huggingface-google-gemma-4-31b-it",
+    "contentHash": "dacf0061326f46b3f86bfe283794f713689770caa6ec232a227982f7499e9c17",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-C3RB",
+    "timestamp": "2026-12-12T07:53:53.927Z",
+    "repository": "kotest/kotest",
+    "learningId": "learn-github-kotest-kotest",
+    "contentHash": "a616702cfbbfc035755a1954f0b638350236ecd9ae34b9ed9826cee8aef7b77c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-C648",
+    "timestamp": "2026-12-12T07:53:56.984Z",
+    "repository": "open-policy-agent/opa",
+    "learningId": "learn-github-open-policy-agent-opa",
+    "contentHash": "3f9657b231039db7ac64cee80ab28ba5c88bcc4ffea3f8b299b84dc87f7d7068",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-CBF3",
+    "timestamp": "2026-12-12T07:54:03.855Z",
+    "repository": "MariaDB/server",
+    "learningId": "learn-github-mariadb-server",
+    "contentHash": "16ca2520958f197ca0d37e1cc0783bb585a1d080047f400c1b24f12c737a021b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

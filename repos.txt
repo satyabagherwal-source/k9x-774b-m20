@@ -5904,3 +5904,7 @@ https://github.com/anshpay/simbox
 # --- Automatically Discovered by AI Scout Engine [2026-12-12T06:43:46.805Z] ---
 # [MOBILE-CROSS-PLATFORM] pierridotite/mobile-agent-testers (2607 score) - AI testers that use your mobile app like real users. 20 Claude Code agents on 20
 https://github.com/pierridotite/mobile-agent-testers
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-12T07:53:37.295Z] ---
+# [FULLSTACK-UI] kuratlielia/uiarc (965 score) - Arc Library: free, open source React components with calm motion. Copy the code 
+https://github.com/kuratlielia/uiarc

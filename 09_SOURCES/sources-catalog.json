@@ -1245,8 +1245,8 @@
     "sourceUrl": "https://huggingface.co/google/gemma-4-31B-it",
     "sourceVersion": "hf-google-gemma-4-31b-it",
     "license": "Open-Source",
-    "contentHash": "8d158ad004f7b65797e529677f10743e52d19bfaa37c737340e784f43095a9f2",
-    "lastHarvestedAt": "2026-12-11T06:30:47.027Z",
+    "contentHash": "dacf0061326f46b3f86bfe283794f713689770caa6ec232a227982f7499e9c17",
+    "lastHarvestedAt": "2026-12-12T07:53:46.668Z",
     "learningId": "learn-huggingface-google-gemma-4-31b-it"
   },
   "hf-baai-bge-base-en-v1.5": {
@@ -5823,10 +5823,10 @@
     "repository": "MariaDB/server",
     "platform": "github",
     "sourceUrl": "https://github.com/MariaDB/server",
-    "sourceVersion": "08c58268",
+    "sourceVersion": "1ef842e9",
     "license": "GPL-2.0",
-    "contentHash": "e7fc49c6c9a52990bc56a2f943dec7f2965cbd7dbab0f8b6b39e3570b1728028",
-    "lastHarvestedAt": "2026-12-10T05:14:39.605Z",
+    "contentHash": "16ca2520958f197ca0d37e1cc0783bb585a1d080047f400c1b24f12c737a021b",
+    "lastHarvestedAt": "2026-12-12T07:54:03.861Z",
     "learningId": "learn-github-mariadb-server"
   },
   "ng-zorro-ng-zorro-antd": {
@@ -6113,10 +6113,10 @@
     "repository": "open-policy-agent/opa",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/opa",
-    "sourceVersion": "aea2b9f0",
+    "sourceVersion": "2a9196d1",
     "license": "Apache-2.0",
-    "contentHash": "6cff0c95e8420be12822c54c992fb442ddecbaae046e2cc27438c2ea388dcb4b",
-    "lastHarvestedAt": "2026-12-10T13:06:34.339Z",
+    "contentHash": "3f9657b231039db7ac64cee80ab28ba5c88bcc4ffea3f8b299b84dc87f7d7068",
+    "lastHarvestedAt": "2026-12-12T07:53:56.991Z",
     "learningId": "learn-github-open-policy-agent-opa"
   },
   "dragonflydb-dragonfly": {
@@ -6783,10 +6783,10 @@
     "repository": "kotest/kotest",
     "platform": "github",
     "sourceUrl": "https://github.com/kotest/kotest",
-    "sourceVersion": "50ae9665",
+    "sourceVersion": "a7304032",
     "license": "Apache-2.0",
-    "contentHash": "5d68c071ccd46b5d4b7817a00cb3efa33b6001e3077f497ce0cb6e785cacf17f",
-    "lastHarvestedAt": "2026-12-10T05:14:31.161Z",
+    "contentHash": "a616702cfbbfc035755a1954f0b638350236ecd9ae34b9ed9826cee8aef7b77c",
+    "lastHarvestedAt": "2026-12-12T07:53:53.933Z",
     "learningId": "learn-github-kotest-kotest"
   },
   "projectcontour-contour": {
@@ -14728,5 +14728,15 @@
     "contentHash": "52b9b8266e76eaeb62a9539a357d0d5936d04af00e5bbbe2620015d44ffc44c3",
     "lastHarvestedAt": "2026-12-12T06:43:57.595Z",
     "learningId": "learn-github-pierridotite-mobile-agent-testers"
+  },
+  "kuratlielia-uiarc": {
+    "repository": "kuratlielia/uiarc",
+    "platform": "github",
+    "sourceUrl": "https://github.com/kuratlielia/uiarc",
+    "sourceVersion": "8302b52e",
+    "license": "MIT",
+    "contentHash": "bde1995e6b4ee2478d0776cadc11fadb52915690e12f03f57f7292394100df0a",
+    "lastHarvestedAt": "2026-12-12T07:53:45.532Z",
+    "learningId": "learn-github-kuratlielia-uiarc"
   }
 }

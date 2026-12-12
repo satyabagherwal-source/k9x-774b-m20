@@ -18328,3 +18328,8 @@
 | `CYCLE-20261212-IVPZ` | `2026-12-12T07:31:10.487Z` | `google/vit-base-patch16-224` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md` | Yes (`94f47006...`) |
 | `CYCLE-20261212-J3LJ` | `2026-12-12T07:31:20.695Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13627` | Yes (`6f90f191...`) |
 | `CYCLE-20261212-XG9J` | `2026-12-12T07:42:30.295Z` | `BAAI/bge-base-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-base-en-v1.5-learnings.md` | Yes (`bf58d6fa...`) |
+| `CYCLE-20261212-BX9Y` | `2026-12-12T07:53:45.526Z` | `kuratlielia/uiarc` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kuratlielia-uiarc-learnings.md` | Yes (`bde1995e...`) |
+| `CYCLE-20261212-BY5H` | `2026-12-12T07:53:46.661Z` | `google/gemma-4-31B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md` | Yes (`dacf0061...`) |
+| `CYCLE-20261212-C3RB` | `2026-12-12T07:53:53.927Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13628` | Yes (`a616702c...`) |
+| `CYCLE-20261212-C648` | `2026-12-12T07:53:56.984Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13629` | Yes (`3f9657b2...`) |
+| `CYCLE-20261212-CBF3` | `2026-12-12T07:54:03.855Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13630` | Yes (`16ca2520...`) |

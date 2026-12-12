@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T07:42:30.311Z",
+  "last_updated": "2026-12-12T07:54:03.872Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1640,14 +1640,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-gemma-4-31b-it",
-      "content_hash": "8d158ad004f7b65797e529677f10743e52d19bfaa37c737340e784f43095a9f2",
-      "verified_at": "2026-12-11T06:30:47.038Z",
+      "content_hash": "dacf0061326f46b3f86bfe283794f713689770caa6ec232a227982f7499e9c17",
+      "verified_at": "2026-12-12T07:53:46.678Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T06:30:47.038Z"
+      "last_updated": "2026-12-12T07:53:46.678Z"
     },
     "BAAI/bge-base-en-v1.5": {
       "repository": "BAAI/bge-base-en-v1.5",
@@ -8856,14 +8856,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mariadb-server",
-      "content_hash": "e7fc49c6c9a52990bc56a2f943dec7f2965cbd7dbab0f8b6b39e3570b1728028",
-      "verified_at": "2026-12-10T05:14:39.619Z",
+      "content_hash": "16ca2520958f197ca0d37e1cc0783bb585a1d080047f400c1b24f12c737a021b",
+      "verified_at": "2026-12-12T07:54:03.871Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T05:14:39.619Z"
+      "last_updated": "2026-12-12T07:54:03.871Z"
     },
     "NG-ZORRO/ng-zorro-antd": {
       "repository": "NG-ZORRO/ng-zorro-antd",
@@ -9291,14 +9291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-opa",
-      "content_hash": "6cff0c95e8420be12822c54c992fb442ddecbaae046e2cc27438c2ea388dcb4b",
-      "verified_at": "2026-12-10T13:06:34.402Z",
+      "content_hash": "3f9657b231039db7ac64cee80ab28ba5c88bcc4ffea3f8b299b84dc87f7d7068",
+      "verified_at": "2026-12-12T07:53:57.000Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T13:06:34.402Z"
+      "last_updated": "2026-12-12T07:53:57.000Z"
     },
     "dragonflydb/dragonfly": {
       "repository": "dragonflydb/dragonfly",
@@ -10236,14 +10236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kotest-kotest",
-      "content_hash": "5d68c071ccd46b5d4b7817a00cb3efa33b6001e3077f497ce0cb6e785cacf17f",
-      "verified_at": "2026-12-10T05:14:31.172Z",
+      "content_hash": "a616702cfbbfc035755a1954f0b638350236ecd9ae34b9ed9826cee8aef7b77c",
+      "verified_at": "2026-12-12T07:53:53.943Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T05:14:31.172Z"
+      "last_updated": "2026-12-12T07:53:53.943Z"
     },
     "projectcontour/contour": {
       "repository": "projectcontour/contour",
@@ -22304,6 +22304,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-12T06:43:57.609Z"
+    },
+    "kuratlielia/uiarc": {
+      "repository": "kuratlielia/uiarc",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-kuratlielia-uiarc",
+      "content_hash": "bde1995e6b4ee2478d0776cadc11fadb52915690e12f03f57f7292394100df0a",
+      "verified_at": "2026-12-12T07:53:45.633Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-12T07:53:45.633Z"
     }
   },
   "repos": {
