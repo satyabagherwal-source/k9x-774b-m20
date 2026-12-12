@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T02:24:31.326Z",
-    "lastVerified": "2026-12-12T02:24:31.326Z",
+    "lastChecked": "2026-12-12T02:35:43.241Z",
+    "lastVerified": "2026-12-12T02:35:43.241Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T01:48:28.382Z",
+    "lastChecked": "2026-12-12T02:35:41.193Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T01:48:28.382Z"
+    "lastVerified": "2026-12-12T02:35:41.193Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -982,8 +982,8 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T20:51:03.526Z",
-    "lastVerified": "2026-12-11T20:51:03.526Z",
+    "lastChecked": "2026-12-12T02:35:35.801Z",
+    "lastVerified": "2026-12-12T02:35:35.801Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -4374,5 +4374,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "smol-rs-smol": {
+    "name": "smol",
+    "officialUrl": "https://github.com/smol-rs/smol",
+    "lastChecked": "2026-12-12T02:35:25.762Z",
+    "revisionIdentifier": "41579301",
+    "lastVerified": "2026-12-12T02:35:25.762Z"
+  },
+  "hf-stabilityai-stable-diffusion-3-medium": {
+    "name": "stabilityai/stable-diffusion-3-medium",
+    "officialUrl": "https://huggingface.co/stabilityai/stable-diffusion-3-medium",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T02:35:28.607Z",
+    "lastVerified": "2026-12-12T02:35:28.607Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
+    "contentHash": "3a5e5d1e1dfd32edd51f97ab83f8629e166f3815982eaccb4519ce7cb987550b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-native-modal-react-native-modal": {
+    "name": "react-native-modal",
+    "officialUrl": "https://github.com/react-native-modal/react-native-modal",
+    "lastChecked": "2026-12-12T02:35:30.893Z",
+    "revisionIdentifier": "3e413c4c",
+    "lastVerified": "2026-12-12T02:35:30.893Z"
+  },
+  "saltstack-salt": {
+    "name": "saltstack/salt",
+    "officialUrl": "https://github.com/saltstack/salt",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-12T02:35:38.106Z",
+    "lastVerified": "2026-12-12T02:35:38.106Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-saltstack-salt",
+    "contentHash": "2b432e8d4dc2ad6b9312040dc5a648daf6fe5e48269d9b185edc28f9a0192bb1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tako8ki-gobang": {
+    "name": "gobang",
+    "officialUrl": "https://github.com/TaKO8Ki/gobang",
+    "lastChecked": "2026-12-12T02:35:38.317Z",
+    "revisionIdentifier": "7b1b5f7e",
+    "lastVerified": "2026-12-12T02:35:38.317Z"
   }
 }

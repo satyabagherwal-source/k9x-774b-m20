@@ -18285,3 +18285,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-bigscience-bloom` | `https://huggingface.co/bigscience/bloom` | `hf-bigscie` | Multi-dimensional audit evidence | 2026-12-12T02:24:12.789Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `27859e63` | Multi-dimensional audit evidence | 2026-12-12T02:24:23.931Z |
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `f2bebfad` | Multi-dimensional audit evidence | 2026-12-12T02:24:27.251Z |
+| `learn-huggingface-stabilityai-stable-diffusion-3-medium` | `https://huggingface.co/stabilityai/stable-diffusion-3-medium` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-12T02:35:29.451Z |
+| `learn-github-saltstack-salt` | `https://github.com/saltstack/salt` | `e25996f4` | Multi-dimensional audit evidence | 2026-12-12T02:35:39.606Z |

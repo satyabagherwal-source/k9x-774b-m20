@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T02:24:38.300Z",
+  "last_updated": "2026-12-12T02:35:46.647Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T00:11:44.808Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-12T01:22:59.151Z",
+      "processed_at": "2026-12-12T02:35:45.265Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2368,7 +2368,7 @@
       "staged_for_review": 0
     },
     "hf-stabilityai-stable-diffusion-3-medium-learnings.md": {
-      "processed_at": "2026-12-10T12:31:45.473Z",
+      "processed_at": "2026-12-12T02:35:43.408Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3133,7 +3133,7 @@
       "staged_for_review": 1
     },
     "saltstack-salt-learnings.md": {
-      "processed_at": "2026-12-10T07:12:54.970Z",
+      "processed_at": "2026-12-12T02:35:44.096Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4743,7 +4743,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9954,
+  "total_dossiers_evaluated": 9957,
   "total_canonical_promoted": 893,
-  "total_staged_for_review": 7384
+  "total_staged_for_review": 7386
 }

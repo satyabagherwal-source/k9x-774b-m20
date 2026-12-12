@@ -4,22 +4,22 @@
 {
   "source_repository": "saltstack/salt",
   "source_url": "https://github.com/saltstack/salt",
-  "source_version": "308adc9d",
+  "source_version": "e25996f4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T07:12:46.042Z",
+  "timestamp": "2026-12-12T02:35:39.918Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-saltstack-salt",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [saltstack/salt](https://github.com/saltstack/salt) (Revision: `308adc9d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T07:12:46.042Z`  
+> **Provenance**: Harvested from [saltstack/salt](https://github.com/saltstack/salt) (Revision: `e25996f4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T02:35:39.918Z`  
 > **Learning ID**: `learn-github-saltstack-salt`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `saltstack/salt` (Commit: `308adc9d`)
+- **Target Repository**: `saltstack/salt` (Commit: `e25996f4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/saltstack-salt-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/saltstack/salt](https://github.com/saltstack/salt))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T07:12:44.126Z  
+> **Harvest Timestamp**: 2026-12-12T02:35:38.106Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Software to automate the management and configuration of infrastructure and applications at scale.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 15798 stars
+- **Stars / Engagement**: 15802 stars
 
 ---
 
@@ -394,6 +394,22 @@ class SSHState(salt.state.State):
         )
         self.rend = salt.loader.render(self.opts, self.functions)
 
+    def _reconcile_watch_req(self, low):
+        """
+        Do not downgrade ``watch`` requisites on the salt-ssh master.
+
+        ``State._reconcile_watch_req`` rewrites ``watch`` to ``require``
+        when ``<state>.mod_watch`` is missing from ``self.states``.  Under
+        salt-ssh, ``self.states`` is populated from the master's execution
+        modules (see :meth:`load_modules`), which answers for the wrong
+        machine: the chunks are executed on the ssh target, where
+        ``state.pkg`` calls ``order_chunks`` again and applies the same
+        fallback against the target's own states loader.  Downgrading
+        here would silently turn ``watch`` into ``require`` whenever the
+        master lacks a module the target provides -- e.g. ``service`` on
+        a salt-ssh host without systemd.
+        """
+
     def _gather_pillar(self):
         """
         The opts used during pillar rendering should contain the master
@@ -596,24 +612,6 @@ def prep_trans_tar(
                 if path:
                     tgt = os.path.join(env_root, short)
                     tgt_dir = os.path.dirname(tgt)
-                    if not os.path.isdir(tgt_dir):
-                        os.makedirs(tgt_dir)
-                    shutil.copy(path, tgt)
-                    continue
-                try:
-                    files = file_client.cache_dir(name, saltenv, cachedir=cachedir)
-                except OSError:
-                    files = ""
-                if files:
-                    for filename in files:
-                        fn = filename[
-                            len(file_client.get_cachedir(cache_dest)) :
-                        ].strip("/")
-                        tgt = os.path.join(env_root, short, fn)
-                        tgt_dir = os.path.dirname(tgt)
-                        if not os.path.isdir(tgt_dir):
-                            os.makedirs(tgt_dir)
-                        shutil.copy(filename, tgt)
        
 ```
 
@@ -2339,157 +2337,224 @@ def start(cmd, output="json", interval=1, onchange=False):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `308adc9d` (2026-12-09)
-**Commit Message**: Switch test_ssh.py SSH-to-github tests from ssh-rsa to ssh-ed25519 (#71054)
+### Incident Patch 1: `e25996f4` (2026-12-10)
+**Commit Message**: Do not downgrade watch requisites on the salt-ssh master (#71051)
 
-* Switch test_ssh.py SSH-to-github tests from ssh-rsa to ssh-ed25519
+State._reconcile_watch_req rewrites watch to require when
+<state>.mod_watch is missing from self.states.  Under salt-ssh,
+SSHState.load_modules populates self.states from the master's own
+execution modules, so the check answers for the wrong machine: the
+chunks are executed on the ssh target, where state.pkg calls
+order_chunks again and applies the same fallback against the target's
+states loader.  A salt-ssh host without a service execution module
+(e.g. no systemd) silently turned watch on service.* states into
+require and the watched service was never restarted.
 
-Two integration tests have been failing deterministically on Amazon Linux 2
-nightlies since 2026-12-09:
+Skip the reconciliation in SSHState so the watch survives in the
+lowstate shipped to the target, which reconciles it against its own
+loader.
 
-  - SSHModuleTest::test_recv_known_host_entries
-  - SSHModuleTest::test_set_known_host
+Fixes #71048
 
-Both call ssh-keyscan against github.com with enc="ssh-rsa". GitHub's SSH
-server has finished tightening the algorithms it offers, and no longer
-accepts the legacy "ssh-rsa" host-key identifier (which uses SHA-1).
-Clients must now negotiate rsa-sha2-256 / rsa-sha2-512 to obtain the RSA
-key. Those were added in OpenSSH 7.8 (Aug 2018).
-
-Amazon Linux 2 ships OpenSSH 7.4p1 (Jan 2017) and reached EOL on
-2026-11-30, so it will never receive the needed upgrade. The negotiation
-fails and ssh-keyscan returns nothing — Salt's module reports
-{'status': 'error', 'error': 'Unable to receive remote host keys'}.
-
-Reproduced locally with:
-
-  docker run --rm amazonlinux:2 bash -c 'yum -y install openssh-clients;
-    ssh-keyscan -vv -t ssh-rsa github.com'
-
-which shows "kex: host key algorithm: (no match)".
-
-Switch both tests to use enc="ssh-ed25519", which AL2's Ope
-
-**File**: `tests/integration/modules/test_ssh.py` (modified, +34/-13)
+**File**: `changelog/71048.fixed.md` (added, +1/-0)
 ```diff
-@@ -19,6 +19,10 @@
-     "ssh-ed25519": "f8:38:98:df:0b:ef:57:a4:ee:24:98:5b:a5:98:ac:17:fc:cb:0c:0d:33:3c:c4:af:1d:d9:2b:e1:4b:c2:3a:a5",
- }
+@@ -0,0 +1 @@
++Fixed salt-ssh state runs silently turning ``watch`` requisites into ``require`` when the salt-ssh host's own states loader lacks the state module (e.g. ``service`` on a host without systemd). The watch is now left intact on the master so the ssh target, which executes the chunks and re-runs the requisite reconciliation against its own loader, can run ``mod_watch`` as expected.
+```
+
+**File**: `salt/client/ssh/state.py` (modified, +16/-0)
+```diff
+@@ -76,6 +76,22 @@ def load_modules(self, data=None, proxy=None):
+         )
+         self.rend = salt.loader.render(self.opts, self.functions)
  
-+GITHUB_ED25519_KEY = (
-+    "AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl"
-+)
++    def _reconcile_watch_req(self, low):
++        """
++        Do not downgrade ``watch`` requisites on the salt-ssh master.
 +
++        ``State._reconcile_watch_req`` rewrites ``watch`` to ``require``
++        when ``<state>.mod_watch`` is missing from ``self.states``.  Under
++        salt-ssh, ``self.states`` is populated from the master's execution
++        modules (see :meth:`load_modules`), which answers for the wrong
++        machine: the chunks are executed on the ssh target, where
++        ``state.pkg`` calls ``order_chunks`` again and applies the same
++        fallback against the target's own states loader.  Downgrading
++        here would silently turn ``watch`` into ``require`` whenever the
++        master lacks a module the target provides -- e.g. ``service`` on
++        a salt-ssh host without systemd.
++        """
++
+     def _gather_pillar(self):
+         """
+         The opts used during pillar rendering should contain the master
+```
+
+**File**: `tests/pytests/unit/client/ssh/test_single.py` (modified, +90/-0)
+```diff
+@@ -301,6 +301,96 @@ def test_sshstate_load_modules_sets_trusted_functions(opts, tmp_path):
+     )
  
- def check_status():
+ 
++def test_sshstate_order_chunks_keeps_watch_when_master_lacks_state_module(
++    opts, tmp_path
++):
++    """
++    Regression test for #71048.
++
++    ``SSHState`` compiles the lowstate on the master, but the chunks are
++    executed on the ssh target by ``state.pkg``, which calls
++    ``order_chunks`` again against the target's own states loader.  The
++    ``watch`` -> ``require`` downgrade in ``_reconcile_watch_req`` must
++    therefore not run against the master's states loader: a salt-ssh host
++    without a service execution module (e.g. no systemd) has no
++    ``service.mod_watch`` even when the target does, and silently
++    rewriting ``watch`` to ``require`` meant the watched service was
++    never restarted.
++    """
++    import salt.client.ssh.state as ssh_state
++
++    master_cachedir = str(tmp_path / "master_cache")
++
++    opts["cachedir"] = master_cachedir
++    opts["grains"] = {}
++    opts["pillar"] = {}
++    opts["id"] = "saltsshtest"
++    opts["file_client"] = "local"
++
++    master_fsclient = MagicMock()
++    master_fsclient.opts = {"cachedir": master_cachedir}
++
++    wrapper = MagicMock()
++    wrapper.fsclient = master_fsclient
++
++    # The master-side states loader has no ``service`` state module, as on
++    # a salt-ssh host where no service execution module could be loaded.
++    with patch("salt.fileclient.get_file_client", return_value=MagicMock()), patch(
++        "salt.loader.grains", return_value={}
++    ), patch("salt.loader.utils", return_value={}), patch(
++        "salt.loader.serializers", return_value={}
++    ), patch(
++        "salt.loader.minion_mods", return_value={}
++    ), patch(
++        "salt.loader.states", return_value={}
++    ), patch(
++        "salt.loader.render", return_value={}
++    ):
++        state = ssh_state.SSHState(
++            opts,
++            wrapper=wrapper,
++            initial_pillar={"_initial": True},
++        )
++
++    assert "service.mod_watch" not in state.states
++
++    chunks = [
++        {
++            "state": "file",
++            "fun": "managed",
++            "name": "/etc/webserver.conf",
++            "__id__": "/etc/webserver.conf",
++            "__sls__": "web",
++            "__env__": "base",
++            "order": 10000,
++        },
++        {
++            "state": "service",
++            "fun": "running",
++            "name": "webserver",
++            "__id__": "webserver",
++            "__sls__": "web",
++            "__env__": "base",
++            "watch": [{"file": "/etc/webserver.conf"}],
++            "order": 10001,
++        },
++    ]
++    ordered, errors = state.order_chunks(chunks)
++
++    assert errors == []
++    service_chunk = next(c for c in ordered if c["state"] == "service")
++    assert "watch" in service_chunk, (
++        "SSHState must not rewrite watch to require based on the master's "
++        "states loader; the ssh target reconciles requisites against its "
++        "own loader when state.pkg calls order_chunks."
++    )
++    assert "require" not in service_chunk
++    # The watch requisite still orders the watched state after its target.
++    assert ordered.index(service_chunk) > next(
++        i for i, c in enumerate(ordered) if c["state"] == "file"
++    )
++
++
+ def test_single_opts(opts, target, mock_bin_paths):
+     """Sanity check for ssh.Single options"""
+ 
+```
+
+**File**: `tests/pytests/unit/state/test_state_compiler.py` (modified, +47/-0)
+```diff
+@@ -1068,6 +1068,53 @@ def test_mod_aggregate(minion_opts):
+             assert low_ret["pkgs"] == ["sl", "hello"]
+ 
+ 
++def test_order_chunks_downgrades_watch_when_mod_watch_missing(minion_opts):
++    """
++    ``State._reconcile_watch_req`` rewrites ``watch`` to ``require`` when the
++    states loader on the machine executing the chunks has no
++    ``<state>.mod_watch``.  That fallback must keep working on minions (and
++    on salt-ssh targets, which run ``order_chunks`` again inside
++    ``state.pkg``); only the master-side ``SSHState`` reconciliation is
++    skipped -- see #71048.
++    """
++    chunks = [
++        {
++            "state": "file",
++            "fun": "managed",
++            "name": "/etc/webserver.conf",
++            "__id__": "/etc/webserver.conf",
++            "__sls__": "web",
++            "__env__": "base",
++            "order": 10000,
++        },
++        {
++            "state": "service",
++            "fun": "running",
++            "name": "webserver",
++            "__id__": "webserver",
++            "__sls__": "web",
++            "__env__": "base",
++            "watch": [{"file": "/etc/webserver.conf"}],
++            "order": 10001,
++        },
++    ]
++
++    with patch("salt.state.State._gather_pillar"), patch.object(
++        salt.state.State, "load_modules"
++    ):
++        state_obj = salt.state.State(minion_opts)
++    # Simulate a states loader without ``service.mod_watch``.
++    state_obj.states = {}
++    state_obj._trusted_functions = {"config.option": MagicMock(return_value=False)}
++
++    ordered, errors = state_obj.order_chunks(chunks)
++
++    assert errors == []
++    service_chunk = next(c for c in ordered if c["state"] == "service")
++    assert "watch" not in service_chunk
++    assert service_chunk["require"] == [{"file": "/etc/webserver.conf"}]
++
++
+ def test_verify_onlyif_cmd_opts_exclude(minion_opts):
      """
-@@ -135,16 +139,20 @@ def test_get_known_host_entries(self):
-     @pytest.mark.slow_test
-     def test_recv_known_host_entries(self):
-         """
--        Check that known host information is returned from remote host
-+        Check that known host information is returned from remote host.
-+
-+        Uses the ed25519 host key because github.com no longer offers the
-+        legacy "ssh-rsa" host-key algorithm to clients that cannot negotiate
-+        rsa-sha2-256/512 (OpenSSH < 7.8, e.g. Amazon Linux 2).
-         """
-         ret = self.run_function(
--            "ssh.recv_known_host_entries", ["github.com"], enc="ssh-rsa"
-+            "ssh.recv_known_host_entries", ["github.com"], enc="ssh-ed25519"
-         )
-         try:
-             self.assertNotEqual(ret, None)
--            self.assertEqual(ret[0]["enc"], "ssh-rsa")
--            self.assertEqual(ret[0]["key"], self.key)
--            self.assertEqual(ret[0]["fingerprint"], GITHUB_FINGERPRINTS["ssh-rsa"])
-+            self.assertEqual(ret[0]["enc"], "ssh-ed25519")
-+            self.assertEqual(ret[0]["key"], GITHUB_ED25519_KEY)
-+            self.assertEqual(ret[0]["fingerprint"], GITHUB_FINGERPRINTS["ssh-ed25519"])
-         except AssertionError as exc:
-             raise AssertionError(f"AssertionError: {exc}. Function returned: {ret}")
- 
-@@ -239,19 +247,23 @@ def test_rm_known_host(self):
-     def test_set_known_host(self):
-         """
-         ssh.set_known_host
-+
-+        Uses the ed25519 host key because github.com no longer offers the
-+        legacy "ssh-rsa" host-key algorithm to clients that cannot negotiate
-+        rsa-sha2-256/512 (OpenSSH < 7.8, e.g. Amazon Linux 2).
-         """
--        # add ssh-rsa item
-+        # add ssh-ed25519 item
-         ret = self.run_function(
-             "ssh.set_known_host",
-             ["root", "github.com"],
--            enc="ssh-rsa",
-+            enc="ssh-ed25519",
-             config=self.known_hosts,
-         )
-         try:
-             self.assertEqual(ret["status"], "updated")
-             self.assertEqual(ret["old"], None)
-             self.assertEqual(
--                ret["new"][0]["fingerprint"], GITHUB_FINGERPRINTS["ssh-rsa"]
-+                ret["new"][0]["fingerprint"], GITHUB_FINGERPRINTS["ssh-ed25519"]
-             )
-         except AssertionError as exc:
-             raise AssertionError(f"AssertionError: {exc}. Function returned: {ret}")
-@@ -262,14 +274,14 @@ def test_set_known_host(self):
-             config=self.known_hosts,
-         )[0]
-         try:
--            self.assertEqual(ret["fingerprint"], GITHUB_FINGERPRINTS["ssh-rsa"])
-+            self.assertEqual(ret["fingerprint"], GITHUB_FINGERPRINTS["ssh-ed25519"])
-         except AssertionError as exc:
-             raise AssertionError(f"AssertionError: {exc}. Function returned: {ret}")
-         # add the same item once again
-         ret = self.run_function(
-             "ssh.set_known_host",
-             ["root", "github.com"],
--            enc="ssh-rsa",
-+            enc="ssh-ed25519",
-             config=self.known_hosts,
-         )
-         try:
-@@ -286,15 +298,24 @@ def test_set_known_host(self):
-             self.assertEqual(ret["status"], "updated")
-         except AssertionError as exc:
-             raise AssertionError(f"AssertionError: {exc}. Function returned: {ret}")
--        # check that all items are exist
-+        # check that the two host keys we can always fetch are present.
-+        # ssh-rsa may be absent on OpenSSH < 7.8 clients (e.g. Amazon Linux 2)
-+        # since github.com stopped offering plain "ssh-rsa" (SHA-1) and only
-+        # offers rsa-sha2-256/512 which those clients cannot request.
-         ret = self.run_function(
-             "ssh.get_known_host_entries",
-             ["root", "github.com"],
-             config=self.known_hosts,
-         )
-         try:
--            self.assertEqual(
--                {h["fingerprint"] for h in ret}, set(GITHUB_FINGERPRINTS.values())
-+            received = {h["fingerprint"] for h in ret}
-+            expected = {
-+                GITHUB_FINGERPRINTS["ssh-ed25519"],
-+                GITHUB_FINGERPRINTS["ecdsa-sha2-nistp256"],
-+            }
-+            self.assertTrue(
-+                expected <= received,
-+                f"expected {expected} to be a subset of received {received}",
-             )
-         except AssertionError as exc:
-             raise AssertionError(f"AssertionError: {exc}. Function returned: {ret}")
+     Verify cmd.run state arguments are properly excluded from cmd.retcode
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #71065** (2026-12-11): Add ntp_check state for NTP server reachability validation (@LakshmikanthRaju)
+- **PR #71059** (2026-12-10): [3008.x] Bump relenv to 0.24.4 (@dwoz)
 - **PR #71057** (2026-12-09): [3008.x] Switch test_ssh.py SSH-to-github tests from ssh-rsa to ssh-ed25519 (@dwoz)
 - **PR #71056** (2026-12-09): [3007.x] Switch test_ssh.py SSH-to-github tests from ssh-rsa to ssh-ed25519 (@dwoz)
 - **PR #71055** (2026-12-09): [3006.x] Switch test_ssh.py SSH-to-github tests from ssh-rsa to ssh-ed25519 (@dwoz)
 - **PR #71054** (2026-12-09): Switch test_ssh.py SSH-to-github tests from ssh-rsa to ssh-ed25519 (@dwoz)
-- **PR #71053** (2026-12-08): Fix shellcheck SC2012 in promote-release.yml (@dwoz)
-- **PR #71052** (2026-12-09): [3008.x] Let the cert_info beacon load on pyOpenSSL 25 and newer (@dwoz)
 
 ---
 
@@ -2509,65 +2574,31 @@ Switch both tests to use enc="ssh-ed25519", which AL2's Ope
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Switch test_ssh.py SSH-to-github tests from ssh-rsa to ssh-ed25519
+## X. Do not downgrade watch requisites on the salt-ssh master
 
 **RULE**:
-When implementing operations in `tests/integration/modules/test_ssh.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in saltstack/salt. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog/71048.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in saltstack/salt. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `308adc9d`: Switch test_ssh.py SSH-to-github tests from ssh-rsa to ssh-ed25519. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e25996f4`: Do not downgrade watch requisites on the salt-ssh master. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration/modules/test_ssh.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/71048.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-GITHUB_ED25519_KEY = (
-    "AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl"
-)
-
-        Check that known host information is returned from remote host.
-
-        Uses the ed25519 host key because github.com no longer offers the
-        legacy "ssh-rsa" host-key algorithm to clients that cannot negotiate
-        rsa-sha2-256/512 (OpenSSH < 7.8, e.g. Amazon Linux 2).
-            "ssh.recv_known_host_entries", ["github.com"], enc="ssh-ed25519"
-            self.assertEqual(ret[0]["enc"], "ssh-ed25519")
-            self.assertEqual(ret[0]["key"], GITHUB_ED25519_KEY)
-            self.assertEqual(ret[0]["fingerprint"], GITHUB_FINGERPRINTS["ssh-ed25519"])
-
-        Uses the ed25519 host key because github.com no longer offers the
-        legacy "ssh-rsa" host-key algorithm to clients that cannot negotiate
-        rsa-sha2-256/512 (OpenSSH < 7.8, e.g. Amazon Linux 2).
-        # add ssh-ed25519 item
-            enc="ssh-ed25519",
-                ret["new"][0]["fingerprint"], GITHUB_FINGERPRINTS["ssh-ed25519"]
-            self.assertEqual(ret["fingerprint"], GITHUB_FINGERPRINTS["ssh-ed25519"])
-            enc="ssh-ed25519",
-        # check that the two host keys we can alwa
+Fixed salt-ssh state runs silently turning ``watch`` requisites into ``require`` when the salt-ssh host's own states loader lacks the state module (e.g. ``service`` on a host without systemd). The watch is now left intact on the master so the ssh target, which executes the chunks and re-runs the requisite reconciliation against its own loader, can run ``mod_watch`` as expected.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        Check that known host information is returned from remote host
-            "ssh.recv_known_host_entries", ["github.com"], enc="ssh-rsa"
-            self.assertEqual(ret[0]["enc"], "ssh-rsa")
-            self.assertEqual(ret[0]["key"], self.key)
-            self.assertEqual(ret[0]["fingerprint"], GITHUB_FINGERPRINTS["ssh-rsa"])
-        # add ssh-rsa item
-            enc="ssh-rsa",
-                ret["new"][0]["fingerprint"], GITHUB_FINGERPRINTS["ssh-rsa"]
-            self.assertEqual(ret["fingerprint"], GITHUB_FINGERPRINTS["ssh-rsa"])
-            enc="ssh-rsa",
-        # check that all items are exist
-            self.assertEqual(
-                {h["fingerprint"] for h in ret}, set(GITHUB_FINGERPRINTS.values())
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `308adc9d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e25996f4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

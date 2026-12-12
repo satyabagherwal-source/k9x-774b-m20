@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T02:24:37.644Z",
+  "last_updated": "2026-12-12T02:35:46.146Z",
   "total_records": 3864,
   "domains": {
     "A": {
@@ -14787,8 +14787,8 @@
       "title": "Research & Knowledge Intelligence: stabilityai/stable-diffusion-3-medium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-3-medium-research-knowledge-intelligence-stabili.md",
       "repository": "stabilityai/stable-diffusion-3-medium",
-      "content_hash": "1180be3a66de20882674a6a91e75d4b5d6a49d71825802221d2f62a4f7ad0d08",
-      "created_at": "2026-12-10T12:31:25.404Z"
+      "content_hash": "be34f33255f7e6ecb8d476ae45460af3b5cb35d9d1c17d1580b3da17e0822128",
+      "created_at": "2026-12-12T02:35:29.771Z"
     },
     "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-core-invariants",
@@ -14865,8 +14865,8 @@
       "title": "Research & Knowledge Intelligence: hf-stabilityai-stable-diffusion-3-medium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-3-medium-learnings-research-knowledge-intelligen.md",
       "repository": "hf-stabilityai-stable-diffusion-3-medium-learnings",
-      "content_hash": "0f010a3bbd002ee663bb8efbbe2df87e5d215ea3717a931e133fd20a58b5c934",
-      "created_at": "2026-12-10T12:31:45.918Z"
+      "content_hash": "8108f9af35a656839be3ea401ad58479b586db7d0935ee164405a5f97c4e4072",
+      "created_at": "2026-12-12T02:35:43.781Z"
     },
     "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sceneview-sceneview-learnings-core-invariants",
@@ -16655,8 +16655,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "75917ffd6210eba46b8f41c77598aa297310a6a0b6fd2c50fc11d48ccffc3491",
-      "created_at": "2026-12-12T01:23:00.009Z"
+      "content_hash": "77e6b9033a5690ae6363121a7b6fb461ffd9a437d4861420e337c8569d0bd7e2",
+      "created_at": "2026-12-12T02:35:46.146Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -24939,8 +24939,8 @@
       "title": "Architecture Intelligence: saltstack/salt Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-saltstack-salt-architecture-intelligence-saltstack-salt-core-invariants.md",
       "repository": "saltstack/salt",
-      "content_hash": "7d951471e91d20b8e3c9071fab190bcaa6885bc125d7d821eaffbd70b6f94ce6",
-      "created_at": "2026-12-10T07:12:46.318Z"
+      "content_hash": "deec8eaf52dbc5df5ebbf193e655a2206df8dd008cf74e3d1c357611854860f7",
+      "created_at": "2026-12-12T02:35:40.190Z"
     },
     "domain_intelligence-product-intelligence-crate-ci-typos-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-crate-ci-typos-learnings-core-invariants",
@@ -25008,8 +25008,8 @@
       "title": "Architecture Intelligence: saltstack-salt-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-saltstack-salt-learnings-architecture-intelligence-saltstack-salt-learnings-core.md",
       "repository": "saltstack-salt-learnings",
-      "content_hash": "050e842383dbeb3c7c6ef9f509020b3ea3e9c8835e78edce7dd97eb34dfac9b9",
-      "created_at": "2026-12-10T07:12:55.620Z"
+      "content_hash": "7eedd98f1b09c0aab818002f2b7b32877ebf0916880e4a0848e6673d8d9f3aba",
+      "created_at": "2026-12-12T02:35:44.719Z"
     },
     "domain_intelligence-technical-construction-intelligence-ydb-platform-ydb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ydb-platform-ydb-learnings-core-invariants",

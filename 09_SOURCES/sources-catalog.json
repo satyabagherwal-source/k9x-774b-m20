@@ -935,8 +935,8 @@
     "sourceUrl": "https://huggingface.co/stabilityai/stable-diffusion-3-medium",
     "sourceVersion": "hf-stabilityai-stable-diffusion-3-medium",
     "license": "Open-Source",
-    "contentHash": "a744c7da78bbbd8fc91a2861294f1be87ae85993e043def0ed7e96e9195cd8af",
-    "lastHarvestedAt": "2026-12-10T12:31:25.024Z",
+    "contentHash": "3a5e5d1e1dfd32edd51f97ab83f8629e166f3815982eaccb4519ce7cb987550b",
+    "lastHarvestedAt": "2026-12-12T02:35:29.451Z",
     "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium"
   },
   "hf-bigscience-bloom": {
@@ -4763,10 +4763,10 @@
     "repository": "saltstack/salt",
     "platform": "github",
     "sourceUrl": "https://github.com/saltstack/salt",
-    "sourceVersion": "308adc9d",
+    "sourceVersion": "e25996f4",
     "license": "Apache-2.0",
-    "contentHash": "94d6de6bc4f0c90bc6277101fa4f6c41fc2069dad7b808673ab7e4e23bf8388f",
-    "lastHarvestedAt": "2026-12-10T07:12:45.713Z",
+    "contentHash": "2b432e8d4dc2ad6b9312040dc5a648daf6fe5e48269d9b185edc28f9a0192bb1",
+    "lastHarvestedAt": "2026-12-12T02:35:39.606Z",
     "learningId": "learn-github-saltstack-salt"
   },
   "etcd-io-etcd": {

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-5ZNA",
-    "timestamp": "2026-12-10T03:33:51.670Z",
-    "repository": "GreptimeTeam/greptimedb",
-    "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "86a5fee161330dc2cd214cb1cb094059bccd8b7412a5f92595f2ee19221de84d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-JS4V",
-    "timestamp": "2026-12-10T03:44:35.119Z",
-    "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
-    "contentHash": "f3de182224d9b8a30aaf4989f0c1e8d5b50ddf4e00ab8606eece0caa7d92a70f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-JT7D",
     "timestamp": "2026-12-10T03:44:36.505Z",
     "repository": "zvec-ai/zvec-grep",
@@ -7490,6 +7460,36 @@
     "repository": "slatedb/slatedb",
     "learningId": "learn-github-slatedb-slatedb",
     "contentHash": "9ad3cedf61ef16ce2487b0628b52abde3753bbff650410301d8c8407949907b0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-YMN9",
+    "timestamp": "2026-12-12T02:35:29.445Z",
+    "repository": "stabilityai/stable-diffusion-3-medium",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
+    "contentHash": "3a5e5d1e1dfd32edd51f97ab83f8629e166f3815982eaccb4519ce7cb987550b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-YUHC",
+    "timestamp": "2026-12-12T02:35:39.600Z",
+    "repository": "saltstack/salt",
+    "learningId": "learn-github-saltstack-salt",
+    "contentHash": "2b432e8d4dc2ad6b9312040dc5a648daf6fe5e48269d9b185edc28f9a0192bb1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
