@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T11:34:22.716Z",
-  "total_records": 3918,
+  "last_updated": "2026-12-12T11:48:47.797Z",
+  "total_records": 3922,
   "domains": {
     "A": {
       "total": 40,
@@ -2265,7 +2265,7 @@
       ]
     },
     "H": {
-      "total": 1011,
+      "total": 1015,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3277,7 +3277,11 @@
         "domain_intelligence-technical-construction-intelligence-liquidai-d1-3b-core-invariants",
         "DOM-H-C9C327DF",
         "domain_intelligence-technical-construction-intelligence-hf-liquidai-d1-3b-learnings-core-invariants",
-        "DOM-H-4BE40772"
+        "DOM-H-4BE40772",
+        "domain_intelligence-technical-construction-intelligence-cactus-compute-whistle-core-invariants",
+        "DOM-H-2055E140",
+        "DOM-H-CC0C1BDA",
+        "domain_intelligence-technical-construction-intelligence-hf-cactus-compute-whistle-learnings-core-inv"
       ]
     },
     "I": {
@@ -31922,8 +31926,8 @@
       "title": "Architecture Intelligence: arkivanov/Decompose Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-arkivanov-decompose-architecture-intelligence-arkivanov-decompose-core-invariant.md",
       "repository": "arkivanov/Decompose",
-      "content_hash": "b1119f43c73256fc95096a059a68b86b460539841418452d6b752ae48e98c445",
-      "created_at": "2026-11-29T21:16:33.966Z"
+      "content_hash": "0783abfa5a33fc4ef5b26ecc82e697c8ebb014f5bb2a84c423431bb7a86d94c8",
+      "created_at": "2026-12-12T11:46:19.172Z"
     },
     "domain_intelligence-technical-construction-intelligence-asciinema-asciinema-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-asciinema-asciinema-learnings-core-invariant",
@@ -31982,8 +31986,8 @@
       "title": "Architecture Intelligence: arkivanov-decompose-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-arkivanov-decompose-learnings-architecture-intelligence-arkivanov-decompose-lear.md",
       "repository": "arkivanov-decompose-learnings",
-      "content_hash": "204c2037185b215e7c08d03eadaaf4265b5eb6c976ecc9ef472075093e651858",
-      "created_at": "2026-11-29T21:16:44.146Z"
+      "content_hash": "1a7b5059c0e352c60e17b6e589e4ebb267ab11eeac9e0419e518704538b9491b",
+      "created_at": "2026-12-12T11:48:45.297Z"
     },
     "DOM-H-75FCE7B9": {
       "record_id": "DOM-H-75FCE7B9",
@@ -32652,8 +32656,8 @@
       "title": "Architecture Intelligence: kubernetes-sigs/aws-load-balancer-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubernetes-sigs-aws-load-balancer-controller-architecture-intelligence-kubernete.md",
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
-      "content_hash": "ccb780e23ba1bea77d6a32a8b75ed8f60a15b122c60f5e64d70b3eff551e9373",
-      "created_at": "2026-12-11T04:05:23.433Z"
+      "content_hash": "d3fd9b1b076ae67e2827f68ee3ef4580d7d999f070d846b24f3a54766e2032a3",
+      "created_at": "2026-12-12T11:46:21.883Z"
     },
     "domain_intelligence-quality-verification-intelligence-cross-encoder-ms-marco-minilm-l6-v2-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-cross-encoder-ms-marco-minilm-l6-v2-core-invar",
@@ -32756,8 +32760,8 @@
       "title": "Architecture Intelligence: kubernetes-sigs-aws-load-balancer-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubernetes-sigs-aws-load-balancer-controller-learnings-architecture-intelligence.md",
       "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
-      "content_hash": "7632330c35f5d0f55f004bd9ec66f2b35de954ce11f3f0f5aed2d71fc2224ef0",
-      "created_at": "2026-12-05T17:21:49.990Z"
+      "content_hash": "33238d0d5814210ad6dc4bb326dcae002d7eb7a38caf867deccfecb27dbd6c21",
+      "created_at": "2026-12-12T11:48:47.797Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-core-invariants",
@@ -69118,6 +69122,92 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-12T11:34:20.476Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-cactus-compute-whistle-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-cactus-compute-whistle-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Cactus-Compute/whistle Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-cactus-compute-whistle-technical-construction-intelligence-cactus-compute-whi.md",
+      "repository": "Cactus-Compute/whistle",
+      "content_hash": "a87f13fef4e9e1421cbf8ecbe72772e3fa66f39ea1f35fcfa19077ed28185472",
+      "created_at": "2026-12-12T11:47:43.944Z"
+    },
+    "DOM-H-2055E140": {
+      "record_id": "DOM-H-2055E140",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Audio Sample Rate Mismatch Causing Silent Gibberish Output (BUG-WHISTLE-01)",
+      "content": "Lean runtimes with no external audio dependencies must enforce rigid runtime assertions on file headers before handing memory to inference kernels.",
+      "content_hash": "4ee0ad30ce1c9d055d9b56380370b26b61af16282d176818e2536a42409d9f03",
+      "summary": "The zero-dependency C++ engine deliberately omitted heavyweight resampling libraries (e.g., `libsamplerate` or `ffmpeg`) to maintain sub-50M -> Lean runtimes with no external audio dependencies must enforce rigid runtime assertions on file headers before handing memory to inference k",
+      "provenance": {
+        "source_uri": "project://hf-cactus-compute-whistle/hf-cactus-compute-whistle-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T11:47:47.348Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-cactus-compute-whistle)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` explicitly pins: `\"sample_rate\": 16000`. README states: *\"Use a 16 kHz WAV file. Install `cactus-compute[mic]` for other sample rates or microphone capture.\"*"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T11:48:10.845Z"
+    },
+    "DOM-H-CC0C1BDA": {
+      "record_id": "DOM-H-CC0C1BDA",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Autoregressive KV-Cache Exceeding Static Wasm Linear Memory (BUG-WHISTLE-02)",
+      "content": "Edge Wasm deployments must replace dynamic vectors with compile-time sized, static cyclic or monotonic buffers matching the maximum structural context limit of the model.",
+      "content_hash": "a052c44fa96a62465018a84d48e5e7bdbbad5bb54211e3c2028e8dfcb46c0a7f",
+      "summary": "Unbounded KV allocations in standard attention. To maintain a strict 16.9 MB model footprint and deterministic peak memory under 50 MB, the  -> Edge Wasm deployments must replace dynamic vectors with compile-time sized, static cyclic or monotonic buffers matching the maximum structur",
+      "provenance": {
+        "source_uri": "project://hf-cactus-compute-whistle/hf-cactus-compute-whistle-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T11:47:47.348Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-cactus-compute-whistle)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` specifications:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T11:48:42.787Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-cactus-compute-whistle-learnings-core-inv": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-cactus-compute-whistle-learnings-core-inv",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-cactus-compute-whistle-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-cactus-compute-whistle-learnings-technical-construction-intelligence-hf-cactu.md",
+      "repository": "hf-cactus-compute-whistle-learnings",
+      "content_hash": "236e4065a3f9046a1701a84105e48eddad0155e99d12491b2cca3bb86f6a6980",
+      "created_at": "2026-12-12T11:48:43.928Z"
     }
   }
 }

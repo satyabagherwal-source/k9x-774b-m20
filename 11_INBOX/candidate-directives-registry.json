@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T11:34:22.228Z",
+  "last_updated": "2026-12-12T11:48:47.543Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1885,13 +1885,13 @@
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop"
     },
     {
-      "id": "CD-GKST",
+      "id": "CD-Q6G5",
       "directive_title": "Empirical Invariant Guard in README.md",
-      "source_repo": "tickernelz/opencode-mem",
-      "source_commit": "56ae92a4",
-      "staged_file": "11_INBOX/candidate-directives/CD-GKST-empirical-invariant-guard-in-readme-md.md",
-      "status": "STAGED_FOR_REVIEW",
-      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "source_repo": "kubernetes-sigs-aws-load-balancer-controller-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q6G5-empirical-invariant-guard-in-readme-md.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-12",
       "domain_letter": "D"
     },
@@ -138682,6 +138682,67 @@
       "source_repo": "apache-pinot",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-850862-flaky-concurrency-accounting-in-table-me.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-Q4IQ",
+      "directive_title": "Empirical Invariant Guard in DefaultStackAnimation.kt",
+      "source_repo": "arkivanov-decompose-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q4IQ-empirical-invariant-guard-in-defaultstackanimation-kt.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-N1KL",
+      "directive_title": "Empirical Invariant Guard in README.md",
+      "source_type": "automated_harvester_candidate",
+      "source_repo": "kubernetes-sigs/aws-load-balancer-controller",
+      "source_commit": "2899b71c",
+      "date_staged": "2026-12-12",
+      "status": "STAGED_FOR_VERIFICATION",
+      "reason": "Missing mandatory **NEGATIVE CONSTRAINT** anti-pattern",
+      "learning_id": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
+      "candidateDomain": "D",
+      "candidateDomainName": "Research & Knowledge Intelligence",
+      "secondaryDomains": [
+        "I",
+        "K"
+      ],
+      "classificationConfidence": 0.1,
+      "intendedFolder": "05_KNOWLEDGE",
+      "intendedPath": "05_KNOWLEDGE/engineering-patterns.md",
+      "isUntrusted": false
+    },
+    {
+      "id": "CD-Q35K",
+      "directive_title": "Group-Quantized Weight Block Alignment",
+      "source_repo": "hf-cactus-compute-whistle-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q35K-group-quantized-weight-block-alignment.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-0118E0",
+      "directive_title": "Empirical Invariant Guard in DefaultStackAnimation.kt",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "arkivanov-decompose",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0118E0-empirical-invariant-guard-in-defaultstac.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-ED25EA",
+      "directive_title": "Empirical Invariant Guard in README.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kubernetes-sigs-aws-load-balancer-controller",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-ED25EA-empirical-invariant-guard-in-readme-md.md",
       "staged_date": "2026-12-12"
     }
   ]

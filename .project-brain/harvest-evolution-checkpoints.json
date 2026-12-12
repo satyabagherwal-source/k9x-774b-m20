@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T11:34:24.011Z",
+  "last_updated": "2026-12-12T11:48:48.350Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T09:56:19.041Z",
@@ -368,7 +368,7 @@
       "staged_for_review": 1
     },
     "arkivanov-decompose-learnings.md": {
-      "processed_at": "2026-11-29T21:16:43.541Z",
+      "processed_at": "2026-12-12T11:48:44.468Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1368,7 +1368,7 @@
       "staged_for_review": 0
     },
     "kubernetes-sigs-aws-load-balancer-controller-learnings.md": {
-      "processed_at": "2026-12-05T17:21:48.652Z",
+      "processed_at": "2026-12-12T11:48:45.815Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2703,8 +2703,8 @@
       "staged_for_review": 1
     },
     "hf-cactus-compute-whistle-learnings.md": {
-      "processed_at": "2026-12-11T09:50:42.477Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-12T11:48:42.845Z",
+      "promoted_canonical": 2,
       "staged_for_review": 0
     },
     "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md": {
@@ -4783,7 +4783,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10080,
-  "total_canonical_promoted": 911,
-  "total_staged_for_review": 7465
+  "total_dossiers_evaluated": 10083,
+  "total_canonical_promoted": 913,
+  "total_staged_for_review": 7467
 }

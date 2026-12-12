@@ -195,8 +195,8 @@
     "sourceUrl": "https://huggingface.co/Cactus-Compute/whistle",
     "sourceVersion": "hf-cactus-compute-whistle",
     "license": "Open-Source",
-    "contentHash": "cdab4d0d35005700c6092bedfc1cf2d0ee12c41e6a425ae3a1c6e17a5d638ac0",
-    "lastHarvestedAt": "2026-12-11T09:50:22.066Z",
+    "contentHash": "3077e89f6fd0adc9f3e825b463118bba2fc5481cef594008afde31375c9e6801",
+    "lastHarvestedAt": "2026-12-12T11:47:43.426Z",
     "learningId": "learn-huggingface-cactus-compute-whistle"
   },
   "hf-qwen-qwen3.8-27b": {
@@ -6703,10 +6703,10 @@
     "repository": "kubernetes-sigs/aws-load-balancer-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-    "sourceVersion": "bce02b87",
+    "sourceVersion": "2899b71c",
     "license": "Apache-2.0",
-    "contentHash": "e0fa904d67347dce5b48f2541b31815835006b174eebafa29ebf8e518d657031",
-    "lastHarvestedAt": "2026-12-11T04:05:22.522Z",
+    "contentHash": "adc3d5d68fb536ea98222822ba415624c6fcce3123a98732ae60f097ea1b5d44",
+    "lastHarvestedAt": "2026-12-12T11:46:21.209Z",
     "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller"
   },
   "qdrant-qdrant": {
@@ -7343,10 +7343,10 @@
     "repository": "arkivanov/Decompose",
     "platform": "github",
     "sourceUrl": "https://github.com/arkivanov/Decompose",
-    "sourceVersion": "a39ecc8b",
+    "sourceVersion": "db3606bb",
     "license": "Apache-2.0",
-    "contentHash": "1ee35b23e2f8d7786db01b41645fe903ea6cf8f310416299daf6ba5a3068605c",
-    "lastHarvestedAt": "2026-11-29T21:16:33.483Z",
+    "contentHash": "698b4cf0cf9dbe9925fea0ed68c941835e02983a1548d4fd4ae257767dfb97bf",
+    "lastHarvestedAt": "2026-12-12T11:46:18.584Z",
     "learningId": "learn-github-arkivanov-decompose"
   },
   "langchain4j-langchain4j": {

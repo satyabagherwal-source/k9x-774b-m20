@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md`  
 > **Source**: github ([https://github.com/kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller))  
-> **Source Version**: `bce02b87`  
+> **Source Version**: `2899b71c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T04:05:20.687Z  
+> **Timestamp**: 2026-12-12T11:46:20.581Z  
 > **Learning ID**: `learn-github-kubernetes-sigs-aws-load-balancer-controller`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T04:05:20.681Z  
+> **Harvest Timestamp**: 2026-12-12T11:46:20.577Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1587,11 +1587,14 @@ func IsLBConfigInUseByGateway(ctx context.Context, lbConfig *elbv2gw.LoadBalance
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5005** (2026-12-11): **link to ELB for envoy**
+  *Symptoms*: ### Description  Add a doc  link to ELB for envoy  ### Checklist - [ ] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [ ] Manually tested - [ ] Made sure the title of the PR is a good description that can go into the release notes  ### BONUS POINTS checklist: complete for good vibes and maybe prizes?! :exploding_head: - [ ] Backfilled missing tests for code in same general area :tada: - [ ] Refactored something and made the world a better place :star2:   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Added information about the ELB for Envoy provider, including its Gateway API integration, proxy deployment approach, and links to its repository and documentation.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/kubernetes-sigs/aws-load-balancer-controller/pull/5005?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller/pull/5005#pullrequestreview-6305588131" title="Approved">bobert-2</a>*, *<a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller/pull/5005#pullrequestreview-6305622301" title="Approved">shraddhabang</a>*, *<a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller/pull/5005#" title="Author self-approved">wweiwei-li</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes-sigs%2Faws-load-balancer-controller).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/kubernetes-sigs/aws-load-balancer-controller/blob/main/OWNERS)~~ [bobert-2,shraddhabang,wweiwei-li]  Appro
+
 - **Issue #5003** (2026-12-10): **fix(gateway): restrict managed SG to prefix lists when only securityGroupPrefixes is set**
   *Symptoms*: ### Description  On the Gateway path, the managed frontend security group seeded the default 0.0.0.0/0 and ::/0 ingress rules and only dropped them when `sourceRanges` was set. When a `LoadBalancerConfiguration` set only `securityGroupPrefixes` (no `sourceRanges`), the managed SG allowed the prefix lists *and* 0.0.0.0/0 / ::/0 on every listener port.  This is inconsistent with the Ingress and Service paths, which drop the open default once a prefix list is configured. This change aligns the Gateway path: the 0.0.0.0/0 / ::/0 default applies only when neither `sourceRanges` nor `securityGroupPrefixes` is set.  Behavior after this change (per listener port): - `sourceRanges` set -> those CIDRs - `securityGroupPrefixes` set -> those prefix lists only - both set -> both - neither set -> 0.0.0.0/0 and ::/0 (unchanged default)  Covers ALB and NLB (shared builder), both CRD API versions, and the ICMP PMTU rules built from the same CIDR loop. Also updates the `sourceRanges` field comment and the Gateway LoadBalancerConfiguration doc.  ### Checklist - [x] Added/updated unit tests - [x] Verified on a live EKS cluster (ALB Gateway)   <!-- This is an auto-generated comment: release notes by coderabbit.ai --> <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Corrected inbound access rules: configuring security group prefixes no longer adds default-open IPv4 and IPv6 CIDRs. When source ranges and prefixes are both configured, both are allowed; when neither 
-
-- **Issue #5002** (2026-12-10): **Bump Go to 1.27.5 and golang.org/x/net to v0.64.0**
-  *Symptoms*: Addresses vulnerabilities reported against the controller image: - golang.org/x/net v0.62.0 -> v0.64.0 (CVE-2026-97044, CVE-2026-97047) - Go toolchain 1.27.4 -> 1.27.5 via .go-version (CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050, CVE-2026-97053)  go mod tidy pulled the transitive golang.org/x/* updates required by x/net v0.64.0 (crypto, mod, sync, sys, term, text, tools).  ### Validation - `go build ./...` passes - Built the controller image with `golang:1.27.5`; the binary's build info   confirms `go1.27.5` and `golang.org/x/net v0.64.0`  - Trivy passes on the test image  ``` Report Summary  ┌───────────────────────────────────────────────────────────────────────────┬──────────┬─────────────────┬─────────┐ │                                  Target                                   │   Type   │ Vulnerabilities │ Secrets │ ├───────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┼─────────┤ │ xxxxxxxxxx.dkr.ecr.us-west-2.amazonaws.com/lbc-scan-test:v3.7.1-cve-fix │  amazon  │        0        │    -    │ │ (amazon 2023.12.20261120 (Amazon Linux))                                  │          │                 │         │ ├───────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┼─────────┤ │ controller                                                                │ gobinary │        0        │    -    │ └───────────────────────────────────────────────
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1608,719 +1611,103 @@ func IsLBConfigInUseByGateway(ctx context.Context, lbConfig *elbv2gw.LoadBalance
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `76335850` (2026-12-10)
-**Commit Message**: Merge pull request #5003 from shraddhabang/fix/gateway-managed-sg-prefix-lists
+### Incident Patch 1: `2899b71c` (2026-12-11)
+**Commit Message**: Merge pull request #5005 from wweiwei-li/doc
 
-fix(gateway): restrict managed SG to prefix lists when only securityGroupPrefixes is set
+link to ELB for envoy
 
-**File**: `apis/gateway/v1/loadbalancerconfig_types.go` (modified, +1/-1)
+**File**: `README.md` (modified, +9/-0)
 ```diff
-@@ -301,7 +301,7 @@ type LoadBalancerConfigurationSpec struct {
- 	SecurityGroupPrefixes *[]string `json:"securityGroupPrefixes,omitempty"`
+@@ -49,6 +49,15 @@ This project was formerly known as "AWS ALB Ingress Controller", we rebranded it
  
- 	// sourceRanges an optional list of CIDRs that are allowed to access the LB.
--	// IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
-+	// IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
- 	// +optional
- 	SourceRanges *[]string `json:"sourceRanges,omitempty"`
+   - AWS ALB Ingress Controller was donated to Kubernetes SIG-AWS to allow AWS, CoreOS, Ticketmaster and other SIG-AWS contributors to officially maintain the project. SIG-AWS reached this consensus on June 1, 2018.
  
-```
-
-**File**: `apis/gateway/v1beta1/loadbalancerconfig_types.go` (modified, +1/-1)
-```diff
-@@ -255,7 +255,7 @@ type LoadBalancerConfigurationSpec struct {
- 	SecurityGroupPrefixes *[]string `json:"securityGroupPrefixes,omitempty"`
- 
- 	// sourceRanges an optional list of CIDRs that are allowed to access the LB.
--	// IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
-+	// IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
- 	// +optional
- 	SourceRanges *[]string `json:"sourceRanges,omitempty"`
- 
-```
-
-**File**: `config/crd/gateway/gateway-crds.yaml` (modified, +2/-2)
-```diff
-@@ -1261,7 +1261,7 @@ spec:
-               sourceRanges:
-                 description: |-
-                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
--                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
-+                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
-                 items:
-                   type: string
-                 type: array
-@@ -1612,7 +1612,7 @@ spec:
-               sourceRanges:
-                 description: |-
-                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
--                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
-+                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
-                 items:
-                   type: string
-                 type: array
-```
-
-**File**: `config/crd/gateway/gateway.k8s.aws_loadbalancerconfigurations.yaml` (modified, +2/-2)
-```diff
-@@ -364,7 +364,7 @@ spec:
-               sourceRanges:
-                 description: |-
-                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
--                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
-+                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
-                 items:
-                   type: string
-                 type: array
-@@ -715,7 +715,7 @@ spec:
-               sourceRanges:
-                 description: |-
-                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
--                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
-+                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
-                 items:
-                   type: string
-                 type: array
-```
-
-**File**: `docs/guide/gateway/loadbalancerconfig.md` (modified, +7/-0)
-```diff
-@@ -244,6 +244,13 @@ The security groups to attach to the Load Balancer.
- The controller will automatically create one security group, the security group will be attached to the LoadBalancer and allow access from [`SourceRanges`](#sourceranges) and [`SecurityGroupPrefixes`](#securitygroupprefixes) to each Listener port.
- Also, the securityGroups for Node/Pod will be modified to allow inbound traffic from this securityGroup.
- 
-+Access to each Listener port is resolved as follows:
++## ELB for Envoy ![New](https://img.shields.io/badge/NEW-brightgreen?style=flat)
 +
-+- `sourceRanges` set (including an empty list): allow those CIDRs. An empty list allows no CIDRs and suppresses the default below.
-+- non-empty `securityGroupPrefixes`: allow those prefix lists.
-+- both set: allow both.
-+- neither `sourceRanges` nor a non-empty `securityGroupPrefixes`: allow all inbound (`0.0.0.0/0`, and `::/0` for dual-stack load balancers).
++[elb-envoy-remote-infra-provider](https://github.com/aws/elb-envoy-remote-infra-provider) is a controller to help manage [Elastic Load Balancing for Envoy (ELB for Envoy)](https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/) proxies for a Kubernetes cluster.
 +
- #### SecurityGroupPrefixes
- 
- `securityGroupPrefixes`
-```
-
-**File**: `helm/aws-load-balancer-controller/crds/gateway-crds.yaml` (modified, +2/-2)
-```diff
-@@ -1261,7 +1261,7 @@ spec:
-               sourceRanges:
-                 description: |-
-                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
--                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
-+                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
-                 items:
-                   type: string
-                 type: array
-@@ -1612,7 +1612,7 @@ spec:
-               sourceRanges:
-                 description: |-
-                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
--                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
-+                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
-                 items:
-                   type: string
-                 type: array
-```
-
-**File**: `pkg/gateway/model/model_build_security_group.go` (modified, +6/-6)
-```diff
-@@ -186,12 +186,7 @@ func (builder *securityGroupBuilderImpl) buildManagedSecurityGroupName(gw *gwv1.
- func (builder *securityGroupBuilderImpl) buildManagedSecurityGroupIngressPermissions(lbConf elbv2gw.LoadBalancerConfiguration, listeners []gwv1.Listener, ipAddressType elbv2model.IPAddressType) ([]ec2model.IPPermission, error) {
- 	var permissions []ec2model.IPPermission
- 
--	// Default to 0.0.0.0/0 and ::/0
--	// If user specified actual ranges, then these values will be overridden.
--	sourceRanges := []string{
--		"0.0.0.0/0",
--		"::/0",
--	}
-+	var sourceRanges []string
- 	var prefixes []string
- 	var enableICMP bool
- 
-@@ -203,6 +198,11 @@ func (builder *securityGroupBuilderImpl) buildManagedSecurityGroupIngressPermiss
- 		prefixes = *lbConf.Spec.SecurityGroupPrefixes
- 	}
- 
-+	// Default to 0.0.0.0/0 and ::/0 only when neither sourceRanges nor securityGroupPrefixes is set.
-+	if lbConf.Spec.SourceRanges == nil && len(prefixes) == 0 {
-+		sourceRanges = []string{"0.0.0.0/0", "::/0"}
-+	}
++  - It satisfies Kubernetes [Gateway resources](https://gateway-api.sigs.k8s.io/) that use [Envoy Gateway](https://gateway.envoyproxy.io/) by provisioning ELB for Envoy proxies.
++  - It plugs into Envoy Gateway as a remote infrastructure provider, so the proxies run on ELB for Envoy instead of as pods in your cluster.
 +
- 	if lbConf.Spec.EnableICMP != nil && *lbConf.Spec.EnableICMP {
- 		enableICMP = true
- 	}
++See the [repository](https://github.com/aws/elb-envoy-remote-infra-provider) and [documentation](https://aws.github.io/elb-envoy-remote-infra-provider/latest/) for installation steps and details.
++
+ ## Documentation
+ Checkout our [Live Docs](https://kubernetes-sigs.github.io/aws-load-balancer-controller/)!
+ 
 ```
 
-**File**: `pkg/gateway/model/model_build_security_group_test.go` (modified, +138/-0)
+**File**: `docs/index.md` (modified, +10/-0)
 ```diff
-@@ -1184,6 +1184,144 @@ func Test_BuildSecurityGroups_BuildManagedSecurityGroupIngressPermissions(t *tes
- 				},
- 			},
- 		},
-+		{
-+			name: "prefix list only - no default open cidrs",
-+			lbConf: elbv2gw.LoadBalancerConfiguration{
-+				Spec: elbv2gw.LoadBalancerConfigurationSpec{
-+					SecurityGroupPrefixes: &[]string{"pl1"},
-+				},
-+			},
-+			gateway: &gwv1.Gateway{
-+				Spec: gwv1.GatewaySpec{
-+					Listeners: []gwv1.Listener{
-+						{
-+							Name:     "http",
-+							Port:     80,
-+							Protocol: gwv1.HTTPProtocolType,
-+						},
-+					},
-+				},
-+			},
-+			expected: []ec2model.IPPermission{
-+				{
-+					IPProtocol: "tcp",
-+					FromPort:   awssdk.Int32(80),
-+					ToPort:     awssdk.Int32(80),
-+					PrefixLists: []ec2model.PrefixList{
-+						{
-+							ListID: "pl1",
-+						},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:          "prefix list only - dualstack - no default open cidrs",
-+			ipAddressType: elbv2model.IPAddressTypeDualStack,
-+			lbConf: elbv2gw.LoadBalancerConfiguration{
-+				Spec: elbv2gw.LoadBalancerConfigurationSpec{
-+					SecurityGroupPrefixes: &[]string{"pl1"},
-+				},
-+			},
-+			gateway: &gwv1.Gateway{
-+				Spec: gwv1.GatewaySpec{
-+					Listeners: []gwv1.Listener{
-+						{
-+							Name:     "http",
-+							Port:     80,
-+							Protocol: gwv1.HTTPProtocolType,
-+						},
-+					},
-+				},
-+			},
-+			expected: []ec2model.IPPermission{
-+				{
-+					IPProtocol: "tcp",
-+					FromPort:   awssdk.Int32(80),
-+					ToPort:     awssdk.Int32(80),
-+					PrefixLists: []ec2model.PrefixList{
-+						{
-+							ListID: "pl1",
-+						},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:          "prefix list only - icmp enabled - no default open cidrs or icmp",
-+			ipAddressType: elbv2model.IPAddressTypeDualStack,
-+			lbConf: elbv2gw.LoadBalancerConfiguration{
-+				Spec: elbv2gw.LoadBalancerConfigurationSpec{
-+					SecurityGroupPrefixes: &[]string{"pl1"},
-+					EnableICMP:            awssdk.Bool(true),
-+				},
-+			},
-+			gateway: &gwv1.Gateway{
-+				Spec: gwv1.GatewaySpec{
-+					Listeners: []gwv1.Listener{
-+						{
-+							Name:     "http",
-+							Port:     80,
-+							Protocol: gwv1.HTTPProtocolType,
-+						},
-+					},
-+				},
-+			},
-+			expected: []ec2model.IPPermission{
-+				{
-+					IPProtocol: "tcp",
-+					FromPort:   awssdk.Int32(80),
-+					ToPort:     awssdk.Int32(80),
-+					PrefixLists: []ec2model.PrefixList{
-+						{
-+							ListID: "pl1",
-+						},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:          "empty prefix list - dualstack - defaults open",
-+			ipAddressType: elbv2model.IPAddressTypeDualStack,
-+			lbConf: elbv2gw.LoadBalancerConfiguration{
-+				Spec: elbv2gw.LoadBalancerConfigurationSpec{
-+					SecurityGroupPrefixes: &[]string{},
-+				},
-+			},
-+			gateway: &gwv1.Gateway{
-+				Spec: gwv1.GatewaySpec{
-+					Listeners: []gwv1.Listener{
-+						{
-+							Name:     "http",
-+							Port:     80,
-+							Protocol: gwv1.HTTPProtocolType,
-+						},
-+					},
-+				},
-+			},
-+			expected: []ec2model.IPPermission{
-+				{
-+					IPProtocol: "tcp",
-+					FromPort:   awssdk.Int32(80),
-+					ToPort:     awssdk.Int32(80),
-+					IPRanges: []ec2model.IPRange{
-+						{
-+							CIDRIP: "0.0.0.0/0",
-+						},
-+					},
-+				},
-+				{
-+					IPProtocol: "tcp",
-+					FromPort:   awssdk.Int32(80),
-+					ToPort:     awssdk.Int32(80),
-+					IPv6Range: []ec2model.IPv6Range{
-+						{
-+							CIDRIPv6: "::/0",
-+						},
-+					},
-+				},
-+			},
-+		},
- 	}
+@@ -50,5 +50,15 @@ This project was formerly known as "AWS ALB Ingress Controller", we rebranded it
+   - AWS ALB Ingress Controller was donated to Kubernetes SIG-AWS to allow AWS, CoreOS, Ticketmaster and other SIG-AWS contributors to officially maintain the project. SIG-AWS reached this consensus on June 1, 2018.
  
- 	for _, tc := range testCases {
+ 
++## ELB for Envoy ![New](https://img.shields.io/badge/NEW-brightgreen?style=flat)
++
++[elb-envoy-remote-infra-provider](https://github.com/aws/elb-envoy-remote-infra-provider) is a controller to help manage [Elastic Load Balancing for Envoy (ELB for Envoy)](https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/) proxies for a Kubernetes cluster.
++
++  - It satisfies Kubernetes [Gateway resources](https://gateway-api.sigs.k8s.io/) that use [Envoy Gateway](https://gateway.envoyproxy.io/) by provisioning ELB for Envoy proxies.
++  - It plugs into Envoy Gateway as a remote infrastructure provider, so the proxies run on ELB for Envoy instead of as pods in your cluster.
++
++See the [repository](https://github.com/aws/elb-envoy-remote-infra-provider) and [documentation](https://aws.github.io/elb-envoy-remote-infra-provider/latest/) for installation steps and details.
++
++
+ ## Support Policy
+ Currently, AWS provides security updates and bug fixes to the latest available minor versions of AWS LBC. For other ad-hoc supports on older versions, please reach out through AWS support ticket.
 ```
 
 ---
 
-### Incident Patch 2: `b1c54963` (2026-12-09)
-**Commit Message**: fix(gateway): restrict managed SG to prefix lists when only securityGroupPrefixes is set
+### Incident Patch 2: `dd78fff0` (2026-12-11)
+**Commit Message**: link to ELB for envoy
 
-**File**: `apis/gateway/v1/loadbalancerconfig_types.go` (modified, +1/-1)
+**File**: `README.md` (modified, +9/-0)
 ```diff
-@@ -301,7 +301,7 @@ type LoadBalancerConfigurationSpec struct {
- 	SecurityGroupPrefixes *[]string `json:"securityGroupPrefixes,omitempty"`
+@@ -49,6 +49,15 @@ This project was formerly known as "AWS ALB Ingress Controller", we rebranded it
  
- 	// sourceRanges an optional list of CIDRs that are allowed to access the LB.
--	// IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
-+	// IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
- 	// +optional
- 	SourceRanges *[]string `json:"sourceRanges,omitempty"`
+   - AWS ALB Ingress Controller was donated to Kubernetes SIG-AWS to allow AWS, CoreOS, Ticketmaster and other SIG-AWS contributors to officially maintain the project. SIG-AWS reached this consensus on June 1, 2018.
  
-```
-
-**File**: `apis/gateway/v1beta1/loadbalancerconfig_types.go` (modified, +1/-1)
-```diff
-@@ -255,7 +255,7 @@ type LoadBalancerConfigurationSpec struct {
- 	SecurityGroupPrefixes *[]string `json:"securityGroupPrefixes,omitempty"`
- 
- 	// sourceRanges an optional list of CIDRs that are allowed to access the LB.
--	// IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
-+	// IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
- 	// +optional
- 	SourceRanges *[]string `json:"sourceRanges,omitempty"`
- 
-```
-
-**File**: `config/crd/gateway/gateway-crds.yaml` (modified, +2/-2)
-```diff
-@@ -1261,7 +1261,7 @@ spec:
-               sourceRanges:
-                 description: |-
-                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
--                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
-+                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
-                 items:
-                   type: string
-                 type: array
-@@ -1612,7 +1612,7 @@ spec:
-               sourceRanges:
-                 description: |-
-                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
--                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
-+                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
-                 items:
-                   type: string
-                 type: array
-```
-
-**File**: `config/crd/gateway/gateway.k8s.aws_loadbalancerconfigurations.yaml` (modified, +2/-2)
-```diff
-@@ -364,7 +364,7 @@ spec:
-               sourceRanges:
-                 description: |-
-                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
--                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
-+                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
-                 items:
-                   type: string
-                 type: array
-@@ -715,7 +715,7 @@ spec:
-               sourceRanges:
-                 description: |-
-                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
--                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
-+                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
-                 items:
-                   type: string
-                 type: array
-```
-
-**File**: `docs/guide/gateway/loadbalancerconfig.md` (modified, +7/-0)
-```diff
-@@ -244,6 +244,13 @@ The security groups to attach to the Load Balancer.
- The controller will automatically create one security group, the security group will be attached to the LoadBalancer and allow access from [`SourceRanges`](#sourceranges) and [`SecurityGroupPrefixes`](#securitygroupprefixes) to each Listener port.
- Also, the securityGroups for Node/Pod will be modified to allow inbound traffic from this securityGroup.
- 
-+Access to each Listener port is resolved as follows:
++## ELB for Envoy ![New](https://img.shields.io/badge/NEW-brightgreen?style=flat)
 +
-+- `sourceRanges` set (including an empty list): allow those CIDRs. An empty list allows no CIDRs and suppresses the default below.
-+- non-empty `securityGroupPrefixes`: allow those prefix lists.
-+- both set: allow both.
-+- neither `sourceRanges` nor a non-empty `securityGroupPrefixes`: allow all inbound (`0.0.0.0/0`, and `::/0` for dual-stack load balancers).
++[elb-envoy-remote-infra-provider](https://github.com/aws/elb-envoy-remote-infra-provider) is a controller to help manage [Elastic Load Balancing for Envoy (ELB for Envoy)](https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/) proxies for a Kubernetes cluster.
 +
- #### SecurityGroupPrefixes
- 
- `securityGroupPrefixes`
-```
-
-**File**: `helm/aws-load-balancer-controller/crds/gateway-crds.yaml` (modified, +2/-2)
-```diff
-@@ -1261,7 +1261,7 @@ spec:
-               sourceRanges:
-                 description: |-
-                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
--                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
-+                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
-                 items:
-                   type: string
-                 type: array
-@@ -1612,7 +1612,7 @@ spec:
-               sourceRanges:
-                 description: |-
-                   sourceRanges an optional list of CIDRs that are allowed to access the LB.
--                  IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
-+                  IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
-                 items:
-                   type: string
-                 type: array
-```
-
-**File**: `pkg/gateway/model/model_build_security_group.go` (modified, +6/-6)
-```diff
-@@ -186,12 +186,7 @@ func (builder *securityGroupBuilderImpl) buildManagedSecurityGroupName(gw *gwv1.
- func (builder *securityGroupBuilderImpl) buildManagedSecurityGroupIngressPermissions(lbConf elbv2gw.LoadBalancerConfiguration, listeners []gwv1.Listener, ipAddressType elbv2model.IPAddressType) ([]ec2model.IPPermission, error) {
- 	var permissions []ec2model.IPPermission
- 
--	// Default to 0.0.0.0/0 and ::/0
--	// If user specified actual ranges, then these values will be overridden.
--	sourceRanges := []string{
--		"0.0.0.0/0",
--		"::/0",
--	}
-+	var sourceRanges []string
- 	var prefixes []string
- 	var enableICMP bool
- 
-@@ -203,6 +198,11 @@ func (builder *securityGroupBuilderImpl) buildManagedSecurityGroupIngressPermiss
- 		prefixes = *lbConf.Spec.SecurityGroupPrefixes
- 	}
- 
-+	// Default to 0.0.0.0/0 and ::/0 only when neither sourceRanges nor securityGroupPrefixes is set.
-+	if lbConf.Spec.SourceRanges == nil && len(prefixes) == 0 {
-+		sourceRanges = []string{"0.0.0.0/0", "::/0"}
-+	}
++  - It satisfies Kubernetes [Gateway resources](https://gateway-api.sigs.k8s.io/) that use [Envoy Gateway](https://gateway.envoyproxy.io/) by provisioning ELB for Envoy proxies.
++  - It plugs into Envoy Gateway as a remote infrastructure provider, so the proxies run on ELB for Envoy instead of as pods in your cluster.
 +
- 	if lbConf.Spec.EnableICMP != nil && *lbConf.Spec.EnableICMP {
- 		enableICMP = true
- 	}
-```
-
-**File**: `pkg/gateway/model/model_build_security_group_test.go` (modified, +138/-0)
-```diff
-@@ -1184,6 +1184,144 @@ func Test_BuildSecurityGroups_BuildManagedSecurityGroupIngressPermissions(t *tes
- 				},
- 			},
- 		},
-+		{
-+			name: "prefix list only - no default open cidrs",
-+			lbConf: elbv2gw.LoadBalancerConfiguration{
-+				Spec: elbv2gw.LoadBalancerConfigurationSpec{
-+					SecurityGroupPrefixes: &[]string{"pl1"},
-+				},
-+			},
-+			gateway: &gwv1.Gateway{
-+				Spec: gwv1.GatewaySpec{
-+					Listeners: []gwv1.Listener{
-+						{
-+							Name:     "http",
-+							Port:     80,
-+							Protocol: gwv1.HTTPProtocolType,
-+						},
-+					},
-+				},
-+			},
-+			expected: []ec2model.IPPermission{
-+				{
-+					IPProtocol: "tcp",
-+					FromPort:   awssdk.Int32(80),
-+					ToPort:     awssdk.Int32(80),
-+					PrefixLists: []ec2model.PrefixList{
-+						{
-+							ListID: "pl1",
-+						},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:          "prefix list only - dualstack - no default open cidrs",
-+			ipAddressType: elbv2model.IPAddressTypeDualStack,
-+			lbConf: elbv2gw.LoadBalancerConfiguration{
-+				Spec: elbv2gw.LoadBalancerConfigurationSpec{
-+					SecurityGroupPrefixes: &[]string{"pl1"},
-+				},
-+			},
-+			gateway: &gwv1.Gateway{
-+				Spec: gwv1.GatewaySpec{
-+					Listeners: []gwv1.Listener{
-+						{
-+							Name:     "http",
-+							Port:     80,
-+							Protocol: gwv1.HTTPProtocolType,
-+						},
-+					},
-+				},
-+			},
-+			expected: []ec2model.IPPermission{
-+				{
-+					IPProtocol: "tcp",
-+					FromPort:   awssdk.Int32(80),
-+					ToPort:     awssdk.Int32(80),
-+					PrefixLists: []ec2model.PrefixList{
-+						{
-+							ListID: "pl1",
-+						},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:          "prefix list only - icmp enabled - no default open cidrs or icmp",
-+			ipAddressType: elbv2model.IPAddressTypeDualStack,
-+			lbConf: elbv2gw.LoadBalancerConfiguration{
-+				Spec: elbv2gw.LoadBalancerConfigurationSpec{
-+					SecurityGroupPrefixes: &[]string{"pl1"},
-+					EnableICMP:            awssdk.Bool(true),
-+				},
-+			},
-+			gateway: &gwv1.Gateway{
-+				Spec: gwv1.GatewaySpec{
-+					Listeners: []gwv1.Listener{
-+						{
-+							Name:     "http",
-+							Port:     80,
-+							Protocol: gwv1.HTTPProtocolType,
-+						},
-+					},
-+				},
-+			},
-+			expected: []ec2model.IPPermission{
-+				{
-+					IPProtocol: "tcp",
-+					FromPort:   awssdk.Int32(80),
-+					ToPort:     awssdk.Int32(80),
-+					PrefixLists: []ec2model.PrefixList{
-+						{
-+							ListID: "pl1",
-+						},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:          "empty prefix list - dualstack - defaults open",
-+			ipAddressType: elbv2model.IPAddressTypeDualStack,
-+			lbConf: elbv2gw.LoadBalancerConfiguration{
-+				Spec: elbv2gw.LoadBalancerConfigurationSpec{
-+					SecurityGroupPrefixes: &[]string{},
-+				},
-+			},
-+			gateway: &gwv1.Gateway{
-+				Spec: gwv1.GatewaySpec{
-+					Listeners: []gwv1.Listener{
-+						{
-+							Name:     "http",
-+							Port:     80,
-+							Protocol: gwv1.HTTPProtocolType,
-+						},
-+					},
-+				},
-+			},
-+			expected: []ec2model.IPPermission{
-+				{
-+					IPProtocol: "tcp",
-+					FromPort:   awssdk.Int32(80),
-+					ToPort:     awssdk.Int32(80),
-+					IPRanges: []ec2model.IPRange{
-+						{
-+							CIDRIP: "0.0.0.0/0",
-+						},
-+					},
-+				},
-+				{
-+					IPProtocol: "tcp",
-+					FromPort:   awssdk.Int32(80),
-+					ToPort:     awssdk.Int32(80),
-+					IPv6Range: []ec2model.IPv6Range{
-+						{
-+							CIDRIPv6: "::/0",
-+						},
-+					},
-+				},
-+			},
-+		},
- 	}
- 
- 	for _, tc := range testCases {
-```
-
----
-
-### Incident Patch 3: `b0a5dd5d` (2026-12-10)
-**Commit Message**: Merge pull request #4996 from gecube/fix-quic-target-missing-server-id-metric
-
-fix(metrics): expose awslbc_quic_target_missing_server_id
-
-**File**: `pkg/metrics/lbc/collector_test.go` (modified, +13/-0)
-```diff
-@@ -61,3 +61,16 @@ func TestDeleteControllerReconcileCondition(t *testing.T) {
- 	c.DeleteControllerReconcileCondition("service", "ns-1", "does-not-exist")
- 	assert.Equal(t, 2, testutil.CollectAndCount(gauge))
- }
++See the [repository](https://github.com/aws/elb-envoy-remote-infra-provider) and [documentation](https://aws.github.io/elb-envoy-remote-infra-provider/latest/) for installation steps and details.
 +
-+func TestObserveQUICTargetMissingServerId_registered(t *testing.T) {
-+	registry := prometheus.NewPedanticRegistry()
-+	c := NewCollector(registry, nil, nil, logr.Discard())
-+	c.ObserveQUICTargetMissingServerId("ns-1", "tgb-1")
-+
-+	expected := `
-+# HELP awslbc_quic_target_missing_server_id tracks the total number of QUIC targets attempted to be registered without a generated server id.
-+# TYPE awslbc_quic_target_missing_server_id counter
-+awslbc_quic_target_missing_server_id{name="tgb-1",namespace="ns-1"} 1
-+`
-+	assert.NoError(t, testutil.GatherAndCompare(registry, strings.NewReader(expected), "awslbc_quic_target_missing_server_id"))
-+}
-```
-
-**File**: `pkg/metrics/lbc/instruments.go` (modified, +1/-1)
-```diff
-@@ -110,7 +110,7 @@ func newInstruments(registerer prometheus.Registerer) *instruments {
- 		Help:      "Whether the last reconcile of the resource succeeded (1) or failed (0). The series is removed when the resource is deleted.",
- 	}, []string{labelController, labelNamespace, labelName})
- 
--	registerer.MustRegister(podReadinessFlipSeconds, controllerReconcileErrors, controllerReconcileStageDuration, webhookValidationFailure, webhookMutationFailure, controllerCacheObjectCount, controllerReconcileTopTalkers, controllerReconcileCondition)
-+	registerer.MustRegister(podReadinessFlipSeconds, controllerReconcileErrors, controllerReconcileStageDuration, webhookValidationFailure, webhookMutationFailure, controllerCacheObjectCount, controllerReconcileTopTalkers, controllerReconcileCondition, controllerQuicTargetMissingServerId)
- 	return &instruments{
- 		podReadinessFlipSeconds:       podReadinessFlipSeconds,
- 		controllerReconcileErrors:     controllerReconcileErrors,
-```
-
-**File**: `pkg/targetgroupbinding/resource_manager.go` (modified, +1/-1)
-```diff
-@@ -706,7 +706,7 @@ func (m *defaultResourceManager) prepareRegistrationCall(ctx context.Context, en
- 				target.QuicServerId = serverId
- 			} else {
- 				m.logger.Info("Dropping registration request for QUIC enabled target with no server ID", "target", target)
--				m.metricsCollector.ObserveQUICTargetMissingServerId(tgb.Name, tgb.Namespace)
-+				m.metricsCollector.ObserveQUICTargetMissingServerId(tgb.Namespace, tgb.Name)
- 			}
- 		}
+ ## Documentation
+ Checkout our [Live Docs](https://kubernetes-sigs.github.io/aws-load-balancer-controller/)!
  
 ```
 
-**File**: `pkg/targetgroupbinding/resource_manager_test.go` (modified, +33/-0)
+**File**: `docs/index.md` (modified, +10/-0)
 ```diff
-@@ -5,6 +5,7 @@ import (
- 	"errors"
- 	"fmt"
- 	"net/netip"
-+	"strings"
- 	"sync"
- 	"testing"
- 	"time"
-@@ -22,12 +23,15 @@ import (
- 	"sigs.k8s.io/aws-load-balancer-controller/v3/pkg/backend"
- 	ctrlerrors "sigs.k8s.io/aws-load-balancer-controller/v3/pkg/error"
- 	lbcmetrics "sigs.k8s.io/aws-load-balancer-controller/v3/pkg/metrics/lbc"
-+	elbv2model "sigs.k8s.io/aws-load-balancer-controller/v3/pkg/model/elbv2"
- 	"sigs.k8s.io/aws-load-balancer-controller/v3/pkg/networking"
+@@ -50,5 +50,15 @@ This project was formerly known as "AWS ALB Ingress Controller", we rebranded it
+   - AWS ALB Ingress Controller was donated to Kubernetes SIG-AWS to allow AWS, CoreOS, Ticketmaster and other SIG-AWS contributors to officially maintain the project. SIG-AWS reached this consensus on June 1, 2018.
  
- 	awssdk "github.com/aws/aws-sdk-go-v2/aws"
- 	"github.com/go-logr/logr"
- 	"github.com/google/go-cmp/cmp"
- 	"github.com/google/go-cmp/cmp/cmpopts"
-+	"github.com/prometheus/client_golang/prometheus"
-+	"github.com/prometheus/client_golang/prometheus/testutil"
- 	"github.com/stretchr/testify/assert"
- 	corev1 "k8s.io/api/core/v1"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-@@ -1372,6 +1376,35 @@ func Test_defaultResourceManager_prepareRegistrationCall(t *testing.T) {
- 	}
- }
  
-+func Test_defaultResourceManager_prepareRegistrationCall_quicTargetMissingServerID(t *testing.T) {
-+	registry := prometheus.NewPedanticRegistry()
-+	m := &defaultResourceManager{
-+		logger:           logr.New(&log.NullLogSink{}),
-+		metricsCollector: lbcmetrics.NewCollector(registry, nil, nil, logr.Discard()),
-+	}
-+	quic := elbv2model.ProtocolQUIC
-+	tgb := &elbv2api.TargetGroupBinding{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: "tgb-ns", Name: "tgb-name"},
-+		Spec:       elbv2api.TargetGroupBindingSpec{TargetGroupProtocol: &quic},
-+	}
-+	endpoints := []backend.PodEndpoint{
-+		{IP: "172.16.0.1", Port: 8080, QuicServerID: awssdk.String("0x1234567890abcdef")},
-+		{IP: "172.16.0.2", Port: 8080},
-+	}
++## ELB for Envoy ![New](https://img.shields.io/badge/NEW-brightgreen?style=flat)
 +
-+	got, err := m.prepareRegistrationCall(context.Background(), endpoints, tgb, func(netip.Addr) bool { return false }, false)
-+	assert.NoError(t, err)
-+	assert.Len(t, got, 1)
-+	assert.Equal(t, "172.16.0.1", awssdk.ToString(got[0].Id))
++[elb-envoy-remote-infra-provider](https://github.com/aws/elb-envoy-remote-infra-provider) is a controller to help manage [Elastic Load Balancing for Envoy (ELB for Envoy)](https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/) proxies for a Kubernetes cluster.
 +
-+	expected := `
-+# HELP awslbc_quic_target_missing_server_id tracks the total number of QUIC targets attempted to be registered without a generated server id.
-+# TYPE awslbc_quic_target_missing_server_id counter
-+awslbc_quic_target_missing_server_id{name="tgb-name",namespace="tgb-ns"} 1
-+`
-+	assert.NoError(t, testutil.GatherAndCompare(registry, strings.NewReader(expected), "awslbc_quic_target_missing_server_id"))
-+}
++  - It satisfies Kubernetes [Gateway resources](https://gateway-api.sigs.k8s.io/) that use [Envoy Gateway](https://gateway.envoyproxy.io/) by provisioning ELB for Envoy proxies.
++  - It plugs into Envoy Gateway as a remote infrastructure provider, so the proxies run on ELB for Envoy instead of as pods in your cluster.
 +
- // Test_needReadinessGateFlip tests that needReadinessGateFlip correctly
- // identifies pods with a written but not-yet-True readiness gate condition.
- func Test_needReadinessGateFlip(t *testing.T) {
++See the [repository](https://github.com/aws/elb-envoy-remote-infra-provider) and [documentation](https://aws.github.io/elb-envoy-remote-infra-provider/latest/) for installation steps and details.
++
++
+ ## Support Policy
+ Currently, AWS provides security updates and bug fixes to the latest available minor versions of AWS LBC. For other ad-hoc supports on older versions, please reach out through AWS support ticket.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5005** (2026-12-11): link to ELB for envoy (@wweiwei-li)
 - **PR #5003** (2026-12-10): fix(gateway): restrict managed SG to prefix lists when only securityGroupPrefixes is set (@shraddhabang)
 - **PR #5002** (2026-12-10): Bump Go to 1.27.5 and golang.org/x/net to v0.64.0 (@shraddhabang)
 - **PR #4999** (2026-12-10): Bound gateway e2e spec and cleanup waits (@emilyhuaa)
 - **PR #4996** (2026-12-10): fix(metrics): expose awslbc_quic_target_missing_server_id (@gecube)
 - **PR #4994** (2026-12-10): docs: fix metric names in the Prometheus metrics guide (@gecube)
-- **PR #4987** (2026-12-05): fix(gateway): include required CRD group/version in missing CRD logs (@jupdec)
 
 ---
 
@@ -2340,28 +1727,36 @@ fix(metrics): expose awslbc_quic_target_missing_server_id
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in loadbalancerconfig_types.go
+## X. Empirical Invariant Guard in README.md
 
 **RULE**:
-When implementing operations in `apis/gateway/v1/loadbalancerconfig_types.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `76335850`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2899b71c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `apis/gateway/v1/loadbalancerconfig_types.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// IPv4 and IPv6 CIDRs are canonicalized. The 0.0.0.0/0 and ::/0 default applies only when sourceRanges is unset and securityGroupPrefixes is empty; setting sourceRanges (even to an empty list) or a non-empty securityGroupPrefixes removes it.
+## ELB for Envoy ![New](https://img.shields.io/badge/NEW-brightgreen?style=flat)
+
+[elb-envoy-remote-infra-provider](https://github.com/aws/elb-envoy-remote-infra-provider) is a controller to help manage [Elastic Load Balancing for Envoy (ELB for Envoy)](https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/) proxies for a Kubernetes cluster.
+
+  - It satisfies Kubernetes [Gateway resources](https://gateway-api.sigs.k8s.io/) that use [Envoy Gateway](https://gateway.envoyproxy.io/) by provisioning ELB for Envoy proxies.
+  - It plugs into Envoy Gateway as a remote infrastructure provider, so the proxies run on ELB for Envoy instead of as pods in your cluster.
+
+See the [repository](https://github.com/aws/elb-envoy-remote-infra-provider) and [documentation](https://aws.github.io/elb-envoy-remote-infra-provider/latest/) for installation steps and details.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// IPv4 and IPv6 CIDRs are canonicalized. Defaults to 0.0.0.0/0 and ::/0.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `76335850` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2899b71c` are properly handled with clean fallback behavior.

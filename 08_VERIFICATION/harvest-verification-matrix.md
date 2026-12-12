@@ -18393,3 +18393,8 @@
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T11:32:30.949Z` | `hf-liquidai-d1-3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-42E37CE8` [Domain F] | Yes (`44e91244...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T11:33:20.773Z` | `hf-liquidai-d1-3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C9C327DF` [Domain H] | Yes (`e51f13e8...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T11:34:20.552Z` | `apache-pinot` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-4BE40772` [Domain H] | Yes (`7e012be8...`) |
+| `CYCLE-20261212-MZIS` | `2026-12-12T11:46:18.580Z` | `arkivanov/Decompose` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13682` | Yes (`698b4cf0...`) |
+| `CYCLE-20261212-N1JP` | `2026-12-12T11:46:21.205Z` | `kubernetes-sigs/aws-load-balancer-controller` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md` | Yes (`adc3d5d6...`) |
+| `CYCLE-20261212-OSZI` | `2026-12-12T11:47:43.422Z` | `Cactus-Compute/whistle` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13683, Rule 13684` | Yes (`3077e89f...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T11:48:10.903Z` | `hf-cactus-compute-whistle` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-2055E140` [Domain H] | Yes (`4ee0ad30...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T11:48:42.845Z` | `hf-cactus-compute-whistle` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CC0C1BDA` [Domain H] | Yes (`a052c44f...`) |

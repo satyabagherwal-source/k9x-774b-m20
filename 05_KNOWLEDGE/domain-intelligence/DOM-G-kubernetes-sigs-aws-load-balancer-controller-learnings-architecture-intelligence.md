@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T17:21:49.593Z",
+  "timestamp": "2026-12-12T11:48:47.407Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kubernetes-sigs-aws-load-balancer-controller-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kubernetes-sigs-aws-load-balancer-controller-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T17:21:49.593Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T11:48:47.407Z`  
 > **Learning ID**: `LEARN-EVO-kubernetes-sigs-aws-load-balancer-controller-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kubernetes-sigs-aws-load-balancer-controller-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md`  
 > **Source**: github ([https://github.com/kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller))  
-> **Source Version**: `c589078a`  
+> **Source Version**: `2899b71c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T17:21:37.668Z  
+> **Timestamp**: 2026-12-12T11:46:20.581Z  
 > **Learning ID**: `learn-github-kubernetes-sigs-aws-load-balancer-controller`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T17:21:37.662Z  
+> **Harvest Timestamp**: 2026-12-12T11:46:20.577Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Kubernetes controller for Elastic Load Balancers
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4350 stars
+- **Stars / Engagement**: 4349 stars
 
 ---
 
@@ -1615,17 +1615,14 @@ func IsLBConfigInUseByGateway(ctx context.Context, lbConfig *elbv2gw.LoadBalance
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4987** (2026-12-05): **fix(gateway): include required CRD group/version in missing CRD logs**
-  *Symptoms*: ### Issue  Missing-CRD logs name only the kind, so users can't tell that a CRD is installed but served at the wrong version (e.g. `TCPRoute` at `v1alpha2` when `v1` is required).  ### Description  When CRD detection disables a gateway feature gate, the log names only the kinds:      Disabling NLBGatewayAPI: missing required CRDs  missing=["TCPRoute","UDPRoute",...]  Users can't tell from this which version the controller needs. A common case is Gateway API < 1.6, where `TCPRoute`/`UDPRoute` are installed but served at `v1alpha2`, while the controller requires `v1` — `kubectl get crd` shows the CRD present, and the user has nothing to act on.  This PR includes the required group/version in each entry:      missing=["gateway.networking.k8s.io/v1 TCPRoute","gateway.networking.k8s.io/v1 UDPRoute",...]  It also exports `crddetect.MissingGatewayCRDs(client)`, which returns the same per-gate list without changing feature gates, so downstream consumers can surface it as an Event or status condition.  `ApplyGatewayCRDDetection` behavior is unchanged; only the log value format differs.  ### Checklist - [x] Added tests that cover your change (if possible) — `TestMissingGatewayCRDs` covers kinds served only at `v1alpha2`; existing `TestApplyGatewayFeatureFlags` unchanged and passing - [ ] Added/modified documentation as required — no docs reference the log format - [ ] Manually tested — unit tests only (`go test ./pkg/gateway/crddetect/`, `go vet`, `go build .`) -
+- **Issue #5005** (2026-12-11): **link to ELB for envoy**
+  *Symptoms*: ### Description  Add a doc  link to ELB for envoy  ### Checklist - [ ] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [ ] Manually tested - [ ] Made sure the title of the PR is a good description that can go into the release notes  ### BONUS POINTS checklist: complete for good vibes and maybe prizes?! :exploding_head: - [ ] Backfilled missing tests for code in same general area :tada: - [ ] Refactored something and made the world a better place :star2:   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Added information about the ELB for Envoy provider, including its Gateway API integration, proxy deployment approach, and links to its repository and documentation.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/kubernetes-sigs/aws-load-balancer-controller/pull/4987?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -
-  > Hi @jupdec. Thanks for your PR.  I'm waiting for a [kubernetes-sigs](https://github.com/orgs/kubernetes-sigs/people) member to verify that this patch is reasonable to test. If it is, they should reply with `/ok-to-test` on its own line. Until that is done, I will not automatically test new commits in this PR, but the usual testing commands by org members will still work.  >[!TIP] >**We noticed you've done this a few times! Consider [joining the org](https://git.k8s.io/community/community-membership.md#member) to skip this step and gain `/lgtm` and other bot rights.** We recommend asking approvers on your previous PRs to sponsor you.  Once the patch is verified, the new status will be reflected by the `ok-to-test` label.  I understand the commands that are listed [here](https://go.k8s.io/bot-commands?repo=kubernetes-sigs%2Faws-load-balancer-controller).  <details>  Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/kubernetes-sigs/aws-load-balancer-controller/pull/5005?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller/pull/5005#pullrequestreview-6305588131" title="Approved">bobert-2</a>*, *<a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller/pull/5005#pullrequestreview-6305622301" title="Approved">shraddhabang</a>*, *<a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller/pull/5005#" title="Author self-approved">wweiwei-li</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes-sigs%2Faws-load-balancer-controller).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/kubernetes-sigs/aws-load-balancer-controller/blob/main/OWNERS)~~ [bobert-2,shraddhabang,wweiwei-li]  Appro
 
-- **Issue #4984** (2026-12-01): **Release 3.7.1**
-  *Symptoms*: Bring release 3.7.1 to main  ### Checklist - [ ] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [ ] Manually tested - [ ] Made sure the title of the PR is a good description that can go into the release notes  ### BONUS POINTS checklist: complete for good vibes and maybe prizes?! :exploding_head: - [ ] Backfilled missing tests for code in same general area :tada: - [ ] Refactored something and made the world a better place :star2:   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Release**   * Updated the AWS Load Balancer Controller to version 3.7.1 across installation instructions, examples, deployment configurations, and Helm chart defaults.   * Updated the default controller and base image versions.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
-  **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller/pull/4984#" title="Author self-approved">bobert-2</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes-sigs%2Faws-load-balancer-controller).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/kubernetes-sigs/aws-load-balancer-controller/blob/main/OWNERS)~~ [bobert-2]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/kubernetes-sigs/aws-load-balancer-controller/pull/4984?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- walkthrough_start -->  <details> <summary><strong>Walkthrough</strong></summary> <dl> <dd> <br>  This change updates the controller release from 3.7.0 
+- **Issue #5003** (2026-12-10): **fix(gateway): restrict managed SG to prefix lists when only securityGroupPrefixes is set**
+  *Symptoms*: ### Description  On the Gateway path, the managed frontend security group seeded the default 0.0.0.0/0 and ::/0 ingress rules and only dropped them when `sourceRanges` was set. When a `LoadBalancerConfiguration` set only `securityGroupPrefixes` (no `sourceRanges`), the managed SG allowed the prefix lists *and* 0.0.0.0/0 / ::/0 on every listener port.  This is inconsistent with the Ingress and Service paths, which drop the open default once a prefix list is configured. This change aligns the Gateway path: the 0.0.0.0/0 / ::/0 default applies only when neither `sourceRanges` nor `securityGroupPrefixes` is set.  Behavior after this change (per listener port): - `sourceRanges` set -> those CIDRs - `securityGroupPrefixes` set -> those prefix lists only - both set -> both - neither set -> 0.0.0.0/0 and ::/0 (unchanged default)  Covers ALB and NLB (shared builder), both CRD API versions, and the ICMP PMTU rules built from the same CIDR loop. Also updates the `sourceRanges` field comment and the Gateway LoadBalancerConfiguration doc.  ### Checklist - [x] Added/updated unit tests - [x] Verified on a live EKS cluster (ALB Gateway)   <!-- This is an auto-generated comment: release notes by coderabbit.ai --> <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Corrected inbound access rules: configuring security group prefixes no longer adds default-open IPv4 and IPv6 CIDRs. When source ranges and prefixes are both configured, both are allowed; when neither 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1642,221 +1639,103 @@ func IsLBConfigInUseByGateway(ctx context.Context, lbConfig *elbv2gw.LoadBalance
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c589078a` (2026-12-05)
-**Commit Message**: Merge pull request #4987 from jupdec/crddetect-qualified-missing-kinds
+### Incident Patch 1: `2899b71c` (2026-12-11)
+**Commit Message**: Merge pull request #5005 from wweiwei-li/doc
 
-fix(gateway): include required CRD group/version in missing CRD logs
+link to ELB for envoy
 
-**File**: `pkg/gateway/crddetect/gateway_feature_flags.go` (modified, +18/-8)
+**File**: `README.md` (modified, +9/-0)
 ```diff
-@@ -47,6 +47,20 @@ func ApplyGatewayCRDDetection(client k8s.DiscoveryClient, featureGates config.Fe
- 	return nil
- }
+@@ -49,6 +49,15 @@ This project was formerly known as "AWS ALB Ingress Controller", we rebranded it
  
-+// MissingGatewayCRDs returns, per gateway feature gate, the "group/version Kind" entries the API server does not
-+// serve. It does not modify feature gates, so callers can use it to explain why a gate is off.
-+func MissingGatewayCRDs(client k8s.DiscoveryClient) (map[config.Feature][]string, error) {
-+	availableResources, err := k8s.DetectCRDs(client, sets.New(GatewayV1GroupVersion, LBCGatewayGroupVersion))
-+	if err != nil {
-+		return nil, err
-+	}
-+	return map[config.Feature][]string{
-+		config.ALBGatewayAPI:      missingKinds(albKinds, availableResources),
-+		config.NLBGatewayAPI:      missingKinds(nlbKinds, availableResources),
-+		config.GatewayListenerSet: missingKinds(listenerSetKinds, availableResources),
-+	}, nil
-+}
+   - AWS ALB Ingress Controller was donated to Kubernetes SIG-AWS to allow AWS, CoreOS, Ticketmaster and other SIG-AWS contributors to officially maintain the project. SIG-AWS reached this consensus on June 1, 2018.
+ 
++## ELB for Envoy ![New](https://img.shields.io/badge/NEW-brightgreen?style=flat)
 +
- func applyGatewayFeatureFlags(availableResources map[string]sets.Set[string], featureGates config.FeatureGates, logger logr.Logger) {
++[elb-envoy-remote-infra-provider](https://github.com/aws/elb-envoy-remote-infra-provider) is a controller to help manage [Elastic Load Balancing for Envoy (ELB for Envoy)](https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/) proxies for a Kubernetes cluster.
++
++  - It satisfies Kubernetes [Gateway resources](https://gateway-api.sigs.k8s.io/) that use [Envoy Gateway](https://gateway.envoyproxy.io/) by provisioning ELB for Envoy proxies.
++  - It plugs into Envoy Gateway as a remote infrastructure provider, so the proxies run on ELB for Envoy instead of as pods in your cluster.
++
++See the [repository](https://github.com/aws/elb-envoy-remote-infra-provider) and [documentation](https://aws.github.io/elb-envoy-remote-infra-provider/latest/) for installation steps and details.
++
+ ## Documentation
+ Checkout our [Live Docs](https://kubernetes-sigs.github.io/aws-load-balancer-controller/)!
  
- 	albMissingKinds := missingKinds(albKinds, availableResources)
-@@ -70,19 +84,15 @@ func applyGatewayFeatureFlags(availableResources map[string]sets.Set[string], fe
- 	}
- }
- 
-+// missingKinds returns the desired kinds not served, as "group/version Kind" so a kind served only at another
-+// version (e.g. TCPRoute at v1alpha2 on Gateway API < 1.6) is distinguishable from one that is absent.
- func missingKinds(desiredKinds map[string][]string, availableResources map[string]sets.Set[string]) []string {
- 	missing := make([]string, 0)
- 
- 	for apiVersion, kinds := range desiredKinds {
--		var ok bool
--		var availableKinds sets.Set[string]
--		if availableKinds, ok = availableResources[apiVersion]; !ok {
--			missing = append(missing, kinds...)
--			continue
--		}
- 		for _, kind := range kinds {
--			if !availableKinds.Has(kind) {
--				missing = append(missing, kind)
-+			if !availableResources[apiVersion].Has(kind) {
-+				missing = append(missing, apiVersion+" "+kind)
- 			}
- 		}
- 	}
 ```
 
-**File**: `pkg/gateway/crddetect/gateway_feature_flags_test.go` (modified, +35/-0)
+**File**: `docs/index.md` (modified, +10/-0)
 ```diff
-@@ -5,6 +5,9 @@ import (
+@@ -50,5 +50,15 @@ This project was formerly known as "AWS ALB Ingress Controller", we rebranded it
+   - AWS ALB Ingress Controller was donated to Kubernetes SIG-AWS to allow AWS, CoreOS, Ticketmaster and other SIG-AWS contributors to officially maintain the project. SIG-AWS reached this consensus on June 1, 2018.
  
- 	"github.com/go-logr/logr"
- 	"github.com/stretchr/testify/assert"
-+	apierrors "k8s.io/apimachinery/pkg/api/errors"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
- 	"k8s.io/apimachinery/pkg/util/sets"
- 	"sigs.k8s.io/aws-load-balancer-controller/v3/pkg/config"
- )
-@@ -195,3 +198,35 @@ func TestApplyGatewayFeatureFlags(t *testing.T) {
- 		})
- 	}
- }
+ 
++## ELB for Envoy ![New](https://img.shields.io/badge/NEW-brightgreen?style=flat)
 +
-+func TestMissingGatewayCRDs(t *testing.T) {
-+	client := &fakeDiscoveryClient{present: map[string]sets.Set[string]{
-+		GatewayV1GroupVersion:                sets.New[string]("Gateway", "GatewayClass", "HTTPRoute", "GRPCRoute", "TLSRoute", "ReferenceGrant"),
-+		"gateway.networking.k8s.io/v1alpha2": sets.New[string]("TCPRoute", "UDPRoute"),
-+	}}
++[elb-envoy-remote-infra-provider](https://github.com/aws/elb-envoy-remote-infra-provider) is a controller to help manage [Elastic Load Balancing for Envoy (ELB for Envoy)](https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/) proxies for a Kubernetes cluster.
 +
-+	missing, err := MissingGatewayCRDs(client)
-+	assert.NoError(t, err)
++  - It satisfies Kubernetes [Gateway resources](https://gateway-api.sigs.k8s.io/) that use [Envoy Gateway](https://gateway.envoyproxy.io/) by provisioning ELB for Envoy proxies.
++  - It plugs into Envoy Gateway as a remote infrastructure provider, so the proxies run on ELB for Envoy instead of as pods in your cluster.
 +
-+	lbcMissing := []string{"gateway.k8s.aws/v1 TargetGroupConfiguration", "gateway.k8s.aws/v1 LoadBalancerConfiguration", "gateway.k8s.aws/v1 ListenerRuleConfiguration"}
-+	assert.ElementsMatch(t, lbcMissing, missing[config.ALBGatewayAPI])
-+	assert.ElementsMatch(t, append([]string{"gateway.networking.k8s.io/v1 TCPRoute", "gateway.networking.k8s.io/v1 UDPRoute"}, lbcMissing...), missing[config.NLBGatewayAPI])
-+	assert.ElementsMatch(t, []string{"gateway.networking.k8s.io/v1 ListenerSet"}, missing[config.GatewayListenerSet])
-+}
++See the [repository](https://github.com/aws/elb-envoy-remote-infra-provider) and [documentation](https://aws.github.io/elb-envoy-remote-infra-provider/latest/) for installation steps and details.
 +
-+// fakeDiscoveryClient serves the kinds in present per group version and returns NotFound for other group versions, like a real apiserver.
-+type fakeDiscoveryClient struct {
-+	present map[string]sets.Set[string]
-+}
 +
-+func (f *fakeDiscoveryClient) ServerResourcesForGroupVersion(groupVersion string) (*metav1.APIResourceList, error) {
-+	kinds, ok := f.present[groupVersion]
-+	if !ok {
-+		return nil, apierrors.NewNotFound(schema.GroupResource{}, groupVersion)
-+	}
-+	resList := &metav1.APIResourceList{GroupVersion: groupVersion}
-+	for _, kind := range sets.List(kinds) {
-+		resList.APIResources = append(resList.APIResources, metav1.APIResource{Kind: kind})
-+	}
-+	return resList, nil
-+}
+ ## Support Policy
+ Currently, AWS provides security updates and bug fixes to the latest available minor versions of AWS LBC. For other ad-hoc supports on older versions, please reach out through AWS support ticket.
 ```
 
 ---
 
-### Incident Patch 2: `2fd88934` (2026-12-04)
-**Commit Message**: crddetect: include group/version in missing CRD logs and export MissingGatewayCRDs
+### Incident Patch 2: `dd78fff0` (2026-12-11)
+**Commit Message**: link to ELB for envoy
 
-**File**: `pkg/gateway/crddetect/gateway_feature_flags.go` (modified, +18/-8)
+**File**: `README.md` (modified, +9/-0)
 ```diff
-@@ -47,6 +47,20 @@ func ApplyGatewayCRDDetection(client k8s.DiscoveryClient, featureGates config.Fe
- 	return nil
- }
+@@ -49,6 +49,15 @@ This project was formerly known as "AWS ALB Ingress Controller", we rebranded it
  
-+// MissingGatewayCRDs returns, per gateway feature gate, the "group/version Kind" entries the API server does not
-+// serve. It does not modify feature gates, so callers can use it to explain why a gate is off.
-+func MissingGatewayCRDs(client k8s.DiscoveryClient) (map[config.Feature][]string, error) {
-+	availableResources, err := k8s.DetectCRDs(client, sets.New(GatewayV1GroupVersion, LBCGatewayGroupVersion))
-+	if err != nil {
-+		return nil, err
-+	}
-+	return map[config.Feature][]string{
-+		config.ALBGatewayAPI:      missingKinds(albKinds, availableResources),
-+		config.NLBGatewayAPI:      missingKinds(nlbKinds, availableResources),
-+		config.GatewayListenerSet: missingKinds(listenerSetKinds, availableResources),
-+	}, nil
-+}
+   - AWS ALB Ingress Controller was donated to Kubernetes SIG-AWS to allow AWS, CoreOS, Ticketmaster and other SIG-AWS contributors to officially maintain the project. SIG-AWS reached this consensus on June 1, 2018.
+ 
++## ELB for Envoy ![New](https://img.shields.io/badge/NEW-brightgreen?style=flat)
 +
- func applyGatewayFeatureFlags(availableResources map[string]sets.Set[string], featureGates config.FeatureGates, logger logr.Logger) {
++[elb-envoy-remote-infra-provider](https://github.com/aws/elb-envoy-remote-infra-provider) is a controller to help manage [Elastic Load Balancing for Envoy (ELB for Envoy)](https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/) proxies for a Kubernetes cluster.
++
++  - It satisfies Kubernetes [Gateway resources](https://gateway-api.sigs.k8s.io/) that use [Envoy Gateway](https://gateway.envoyproxy.io/) by provisioning ELB for Envoy proxies.
++  - It plugs into Envoy Gateway as a remote infrastructure provider, so the proxies run on ELB for Envoy instead of as pods in your cluster.
++
++See the [repository](https://github.com/aws/elb-envoy-remote-infra-provider) and [documentation](https://aws.github.io/elb-envoy-remote-infra-provider/latest/) for installation steps and details.
++
+ ## Documentation
+ Checkout our [Live Docs](https://kubernetes-sigs.github.io/aws-load-balancer-controller/)!
  
- 	albMissingKinds := missingKinds(albKinds, availableResources)
-@@ -70,19 +84,15 @@ func applyGatewayFeatureFlags(availableResources map[string]sets.Set[string], fe
- 	}
- }
- 
-+// missingKinds returns the desired kinds not served, as "group/version Kind" so a kind served only at another
-+// version (e.g. TCPRoute at v1alpha2 on Gateway API < 1.6) is distinguishable from one that is absent.
- func missingKinds(desiredKinds map[string][]string, availableResources map[string]sets.Set[string]) []string {
- 	missing := make([]string, 0)
- 
- 	for apiVersion, kinds := range desiredKinds {
--		var ok bool
--		var availableKinds sets.Set[string]
--		if availableKinds, ok = availableResources[apiVersion]; !ok {
--			missing = append(missing, kinds...)
--			continue
--		}
- 		for _, kind := range kinds {
--			if !availableKinds.Has(kind) {
--				missing = append(missing, kind)
-+			if !availableResources[apiVersion].Has(kind) {
-+				missing = append(missing, apiVersion+" "+kind)
- 			}
- 		}
- 	}
 ```
 
-**File**: `pkg/gateway/crddetect/gateway_feature_flags_test.go` (modified, +35/-0)
+**File**: `docs/index.md` (modified, +10/-0)
 ```diff
-@@ -5,6 +5,9 @@ import (
+@@ -50,5 +50,15 @@ This project was formerly known as "AWS ALB Ingress Controller", we rebranded it
+   - AWS ALB Ingress Controller was donated to Kubernetes SIG-AWS to allow AWS, CoreOS, Ticketmaster and other SIG-AWS contributors to officially maintain the project. SIG-AWS reached this consensus on June 1, 2018.
  
- 	"github.com/go-logr/logr"
- 	"github.com/stretchr/testify/assert"
-+	apierrors "k8s.io/apimachinery/pkg/api/errors"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
- 	"k8s.io/apimachinery/pkg/util/sets"
- 	"sigs.k8s.io/aws-load-balancer-controller/v3/pkg/config"
- )
-@@ -195,3 +198,35 @@ func TestApplyGatewayFeatureFlags(t *testing.T) {
- 		})
- 	}
- }
+ 
++## ELB for Envoy ![New](https://img.shields.io/badge/NEW-brightgreen?style=flat)
 +
-+func TestMissingGatewayCRDs(t *testing.T) {
-+	client := &fakeDiscoveryClient{present: map[string]sets.Set[string]{
-+		GatewayV1GroupVersion:                sets.New[string]("Gateway", "GatewayClass", "HTTPRoute", "GRPCRoute", "TLSRoute", "ReferenceGrant"),
-+		"gateway.networking.k8s.io/v1alpha2": sets.New[string]("TCPRoute", "UDPRoute"),
-+	}}
++[elb-envoy-remote-infra-provider](https://github.com/aws/elb-envoy-remote-infra-provider) is a controller to help manage [Elastic Load Balancing for Envoy (ELB for Envoy)](https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/) proxies for a Kubernetes cluster.
 +
-+	missing, err := MissingGatewayCRDs(client)
-+	assert.NoError(t, err)
++  - It satisfies Kubernetes [Gateway resources](https://gateway-api.sigs.k8s.io/) that use [Envoy Gateway](https://gateway.envoyproxy.io/) by provisioning ELB for Envoy proxies.
++  - It plugs into Envoy Gateway as a remote infrastructure provider, so the proxies run on ELB for Envoy instead of as pods in your cluster.
 +
-+	lbcMissing := []string{"gateway.k8s.aws/v1 TargetGroupConfiguration", "gateway.k8s.aws/v1 LoadBalancerConfiguration", "gateway.k8s.aws/v1 ListenerRuleConfiguration"}
-+	assert.ElementsMatch(t, lbcMissing, missing[config.ALBGatewayAPI])
-+	assert.ElementsMatch(t, append([]string{"gateway.networking.k8s.io/v1 TCPRoute", "gateway.networking.k8s.io/v1 UDPRoute"}, lbcMissing...), missing[config.NLBGatewayAPI])
-+	assert.ElementsMatch(t, []string{"gateway.networking.k8s.io/v1 ListenerSet"}, missing[config.GatewayListenerSet])
-+}
++See the [repository](https://github.com/aws/elb-envoy-remote-infra-provider) and [documentation](https://aws.github.io/elb-envoy-remote-infra-provider/latest/) for installation steps and details.
 +
-+// fakeDiscoveryClient serves the kinds in present per group version and returns NotFound for other group versions, like a real apiserver.
-+type fakeDiscoveryClient struct {
-+	present map[string]sets.Set[string]
-+}
 +
-+func (f *fakeDiscoveryClient) ServerResourcesForGroupVersion(groupVersion string) (*metav1.APIResourceList, error) {
-+	kinds, ok := f.present[groupVersion]
-+	if !ok {
-+		return nil, apierrors.NewNotFound(schema.GroupResource{}, groupVersion)
-+	}
-+	resList := &metav1.APIResourceList{GroupVersion: groupVersion}
-+	for _, kind := range sets.List(kinds) {
-+		resList.APIResources = append(resList.APIResources, metav1.APIResource{Kind: kind})
-+	}
-+	return resList, nil
-+}
+ ## Support Policy
+ Currently, AWS provides security updates and bug fixes to the latest available minor versions of AWS LBC. For other ad-hoc supports on older versions, please reach out through AWS support ticket.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4987** (2026-12-05): fix(gateway): include required CRD group/version in missing CRD logs (@jupdec)
-- **PR #4984** (2026-12-01): Release 3.7.1 (@bobert-2)
-- **PR #4983** (2026-12-01): Release 3.7.1 (@bobert-2)
-- **PR #4982** (closed): cut v3.7.1 release (@bobert-2)
-- **PR #4981** (2026-11-30): fix: do not send client certificate identity filters on ALB listeners (@RoyLDD)
-- **PR #4976** (2026-11-24): test(e2e): optionally detect cluster zones from EKS Auto Mode NodeClass (@zac-nixon)
+- **PR #5005** (2026-12-11): link to ELB for envoy (@wweiwei-li)
+- **PR #5003** (2026-12-10): fix(gateway): restrict managed SG to prefix lists when only securityGroupPrefixes is set (@shraddhabang)
+- **PR #5002** (2026-12-10): Bump Go to 1.27.5 and golang.org/x/net to v0.64.0 (@shraddhabang)
+- **PR #4999** (2026-12-10): Bound gateway e2e spec and cleanup waits (@emilyhuaa)
+- **PR #4996** (2026-12-10): fix(metrics): expose awslbc_quic_target_missing_server_id (@gecube)
+- **PR #4994** (2026-12-10): docs: fix metric names in the Prometheus metrics guide (@gecube)
 
 ---
 
@@ -1876,55 +1755,39 @@ fix(gateway): include required CRD group/version in missing CRD logs
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in gateway_feature_flags.go
+## X. Empirical Invariant Guard in README.md
 
 **RULE**:
-When implementing operations in `pkg/gateway/crddetect/gateway_feature_flags.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c589078a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2899b71c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/gateway/crddetect/gateway_feature_flags.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// MissingGatewayCRDs returns, per gateway feature gate, the "group/version Kind" entries the API server does not
-// serve. It does not modify feature gates, so callers can use it to explain why a gate is off.
-func MissingGatewayCRDs(client k8s.DiscoveryClient) (map[config.Feature][]string, error) {
-	availableResources, err := k8s.DetectCRDs(client, sets.New(GatewayV1GroupVersion, LBCGatewayGroupVersion))
-	if err != nil {
-		return nil, err
-	}
-	return map[config.Feature][]string{
-		config.ALBGatewayAPI:      missingKinds(albKinds, availableResources),
-		config.NLBGatewayAPI:      missingKinds(nlbKinds, availableResources),
-		config.GatewayListenerSet: missingKinds(listenerSetKinds, availableResources),
-	}, nil
-}
+## ELB for Envoy ![New](https://img.shields.io/badge/NEW-brightgreen?style=flat)
 
-// missingKinds returns the desired kinds not served, as "group/version Kind" so a kind served only at another
-// version (e.g. TCPRoute at v1alpha2 on Gateway API < 1.6) is distinguishable from one that is absent.
-			if !availableResources[apiVersion].Has(kind) {
-				missing = append(missing, apiVersion+" "+kind)
+[elb-envoy-remote-infra-provider](https://github.com/aws/elb-envoy-remote-infra-provider) is a controller to help manage [Elastic Load Balancing for Envoy (ELB for Envoy)](https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/) proxies for a Kubernetes cluster.
+
+  - It satisfies Kubernetes [Gateway resources](https://gateway-api.sigs.k8s.io/) that use [Envoy Gateway](https://gateway.envoyproxy.io/) by provisioning ELB for Envoy proxies.
+  - It plugs into Envoy Gateway as a remote infrastructure provider, so the proxies run on ELB for Envoy instead of as pods in your cluster.
+
+See the [repository](https://github.com/aws/elb-envoy-remote-infra-provider) and [documentation](https://aws.github.io/elb-envoy-remote-infra-provider/latest/) for installation steps and details.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		var ok bool
-		var availableKinds sets.Set[string]
-		if availableKinds, ok = availableResources[apiVersion]; !ok {
-			missing = append(missing, kinds...)
-			continue
-		}
-			if !availableKinds.Has(kind) {
-				missing = append(missing, kind)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c589078a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2899b71c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

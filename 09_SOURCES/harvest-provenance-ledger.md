@@ -18426,3 +18426,8 @@ Every entry in this ledger must capture:
 | `learn-dom-f-42e37ce8` | `project://hf-liquidai-d1-3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md` | 2026-12-12T11:32:30.949Z |
 | `learn-dom-h-c9c327df` | `project://hf-liquidai-d1-3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-liquidai-d1-3b-learnings.md` | 2026-12-12T11:33:20.773Z |
 | `learn-dom-h-4be40772` | `project://apache-pinot` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md` | 2026-12-12T11:34:20.552Z |
+| `learn-github-arkivanov-decompose` | `https://github.com/arkivanov/Decompose` | `db3606bb` | Multi-dimensional audit evidence | 2026-12-12T11:46:18.584Z |
+| `learn-github-kubernetes-sigs-aws-load-balancer-controller` | `https://github.com/kubernetes-sigs/aws-load-balancer-controller` | `2899b71c` | Multi-dimensional audit evidence | 2026-12-12T11:46:21.209Z |
+| `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-12T11:47:43.426Z |
+| `learn-dom-h-2055e140` | `project://hf-cactus-compute-whistle` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md` | 2026-12-12T11:48:10.903Z |
+| `learn-dom-h-cc0c1bda` | `project://hf-cactus-compute-whistle` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md` | 2026-12-12T11:48:42.845Z |

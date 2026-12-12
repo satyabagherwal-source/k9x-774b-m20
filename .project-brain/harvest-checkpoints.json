@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T11:31:43.955Z",
+  "last_updated": "2026-12-12T11:47:43.434Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -185,14 +185,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cactus-compute-whistle",
-      "content_hash": "cdab4d0d35005700c6092bedfc1cf2d0ee12c41e6a425ae3a1c6e17a5d638ac0",
-      "verified_at": "2026-12-11T09:50:22.075Z",
+      "content_hash": "3077e89f6fd0adc9f3e825b463118bba2fc5481cef594008afde31375c9e6801",
+      "verified_at": "2026-12-12T11:47:43.434Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T09:50:22.075Z"
+      "last_updated": "2026-12-12T11:47:43.434Z"
     },
     "Open-Source-Legal/OpenContracts": {
       "repository": "Open-Source-Legal/OpenContracts",
@@ -10116,14 +10116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
-      "content_hash": "e0fa904d67347dce5b48f2541b31815835006b174eebafa29ebf8e518d657031",
-      "verified_at": "2026-12-11T04:05:22.532Z",
+      "content_hash": "adc3d5d68fb536ea98222822ba415624c6fcce3123a98732ae60f097ea1b5d44",
+      "verified_at": "2026-12-12T11:46:21.276Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T04:05:22.532Z"
+      "last_updated": "2026-12-12T11:46:21.276Z"
     },
     "qdrant/qdrant": {
       "repository": "qdrant/qdrant",
@@ -11061,14 +11061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arkivanov-decompose",
-      "content_hash": "1ee35b23e2f8d7786db01b41645fe903ea6cf8f310416299daf6ba5a3068605c",
-      "verified_at": "2026-11-29T21:16:33.491Z",
+      "content_hash": "698b4cf0cf9dbe9925fea0ed68c941835e02983a1548d4fd4ae257767dfb97bf",
+      "verified_at": "2026-12-12T11:46:18.591Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T21:16:33.491Z"
+      "last_updated": "2026-12-12T11:46:18.591Z"
     },
     "langchain4j/langchain4j": {
       "repository": "langchain4j/langchain4j",
