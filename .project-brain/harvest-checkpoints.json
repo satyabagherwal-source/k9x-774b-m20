@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T17:09:15.688Z",
+  "last_updated": "2026-12-12T17:20:31.763Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2316,14 +2316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nguyenphutrong-quotio",
-      "content_hash": "13f17ef1ba0b1567eae7c33be9648fc18bd0355f3dc30736b3ec9bf52d6e9d3f",
-      "verified_at": "2026-11-27T11:33:45.886Z",
+      "content_hash": "d889434135f234f14292bc4eb8eaaf66789e423c9f524651aca3b50ce9654758",
+      "verified_at": "2026-12-12T17:20:16.734Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T11:33:45.886Z"
+      "last_updated": "2026-12-12T17:20:16.734Z"
     },
     "pathwaycom/serviette": {
       "repository": "pathwaycom/serviette",
@@ -2391,14 +2391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein",
-      "content_hash": "07c3be1b661612f0d895f54a31ab6cbbacc453b4d436caba0f8e4cc2338c7803",
-      "verified_at": "2026-12-06T08:25:07.000Z",
+      "content_hash": "7190e8c083f8193c2ccb2659fcdca71b4a16db6c2362bd05259d7aafff10ff14",
+      "verified_at": "2026-12-12T17:20:14.454Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T08:25:07.000Z"
+      "last_updated": "2026-12-12T17:20:14.454Z"
     },
     "pyannote/speaker-diarization-community-1": {
       "repository": "pyannote/speaker-diarization-community-1",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "675b13df50193cd16710086600a076f7ba91a2aa2dc2bf7629356c9de0a1c5c5",
-      "verified_at": "2026-12-12T16:31:31.129Z",
+      "content_hash": "ab3d464c8b7d84d03d25f04d4d5a38e27bbecf2c15a3e7772222bee5fd0c0245",
+      "verified_at": "2026-12-12T17:20:31.762Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T16:31:31.129Z"
+      "last_updated": "2026-12-12T17:20:31.762Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",

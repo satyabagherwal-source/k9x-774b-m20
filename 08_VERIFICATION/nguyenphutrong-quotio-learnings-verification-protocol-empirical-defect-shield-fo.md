@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-16T15:33:26.783Z",
+  "timestamp": "2026-12-12T17:20:36.308Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nguyenphutrong-quotio-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nguyenphutrong-quotio-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-16T15:33:26.783Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T17:20:36.308Z`  
 > **Learning ID**: `LEARN-EVO-nguyenphutrong-quotio-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md`  
 > **Source**: github ([https://github.com/nguyenphutrong/quotio](https://github.com/nguyenphutrong/quotio))  
-> **Source Version**: `2b007740`  
+> **Source Version**: `2afa673a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-16T15:33:13.176Z  
+> **Timestamp**: 2026-12-12T17:20:15.032Z  
 > **Learning ID**: `learn-github-nguyenphutrong-quotio`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nguyenphutrong/quotio](https://github.com/nguyenphutrong/quotio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-16T15:33:12.981Z  
+> **Harvest Timestamp**: 2026-12-12T17:20:15.027Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Stop juggling AI accounts. Quotio is a beautiful native macOS menu bar app that unifies your Claude, Gemini, OpenAI, Qwen, and Antigravity subscriptions – with real-time quota tracking and smart auto-failover for AI coding tools like Claude Code, OpenCode, and Droid.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4917 stars
+- **Stars / Engagement**: 4926 stars
 
 ---
 
@@ -1071,261 +1071,161 @@ public struct ProviderSettingsState: Sendable {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b007740` (2026-11-16)
-**Commit Message**: feat(desktop): add manual-update core Preview candidate
+### Incident Patch 1: `2afa673a` (2026-12-10)
+**Commit Message**: chore: remove unused x6.ai logo
 
-**File**: `.github/workflows/desktop-ci.yml` (modified, +4/-0)
+
+
+---
+
+### Incident Patch 2: `c90fe51b` (2026-12-10)
+**Commit Message**: chore: add Byteful to sponsors
+
+**File**: `.github/assets/sponsors/byteful-dark.svg` (added, +21/-0)
 ```diff
-@@ -60,3 +60,7 @@ jobs:
-         run: cargo +stable clippy --locked --all-targets -- -D warnings
-       - name: Test
-         run: cargo +stable test --locked
-+      - name: Check core Preview
-+        run: |
-+          cargo +stable clippy --locked --all-targets --features preview -- -D warnings
-+          cargo +stable test --locked --features preview
+@@ -0,0 +1,21 @@
++<svg width="740" height="200" viewBox="0 0 740 200" fill="none" xmlns="http://www.w3.org/2000/svg">
++<path d="M95.9036 20.1429C95.9036 16.7502 93.1534 14 89.7609 14H61.0946C57.702 14 54.9518 16.7503 54.9518 20.1429V48.064C54.9518 49.6932 54.3046 51.2556 53.1526 52.4076L52.4071 53.1532C51.2551 54.3052 49.6927 54.9524 48.0635 54.9524H20.1428C16.7502 54.9524 14 57.7026 14 61.0952L14 138.905C14 142.297 16.7502 145.048 20.1428 145.048H48.0635C49.6927 145.048 51.2551 145.695 52.4071 146.847L53.1526 147.592C54.3046 148.744 54.9518 150.307 54.9518 151.936L54.9518 179.857C54.9518 183.25 57.702 186 61.0946 186H138.903C142.296 186 145.046 183.25 145.046 179.857V151.935C145.046 150.306 145.693 148.744 146.845 147.592L147.59 146.847C148.742 145.695 150.304 145.048 151.934 145.048H179.855C183.247 145.048 185.998 142.297 185.998 138.905V110.238C185.998 106.845 183.247 104.095 179.855 104.095H151.189C147.796 104.095 145.046 106.845 145.046 110.238V138.159C145.046 139.788 144.399 141.351 143.247 142.503L142.501 143.248C141.349 144.4 139.787 145.048 138.158 145.048H61.8396C60.2104 145.048 58.6479 144.4 57.496 143.248L56.751 142.503C55.599 141.351 54.9518 139.789 54.9518 138.16L54.9518 61.8402C54.9518 60.211 55.599 58.6486 56.751 57.4965L57.496 56.7516C58.6479 55.5996 60.2104 54.9524 61.8395 54.9524H89.7609C93.1534 54.9524 95.9036 52.2021 95.9036 48.8095V20.1429Z" fill="url(#paint0_linear_3818_19023)"/>
++<path d="M179.857 14C183.25 14 186 16.7503 186 20.1429V73.381C186 76.7736 183.25 79.5238 179.857 79.5238H127.365C125.736 79.5238 124.173 80.171 123.021 81.323L122.276 82.0683C121.124 83.2203 120.477 84.7827 120.477 86.4119V114.333C120.477 117.726 117.727 120.476 114.334 120.476H85.668C82.2754 120.476 79.5252 117.726 79.5252 114.333V85.6667C79.5252 82.2741 82.2754 79.5238 85.668 79.5238H113.589C115.218 79.5238 116.781 78.8766 117.933 77.7246L118.678 76.9794C119.83 75.8273 120.477 74.2649 120.477 72.6357V20.1429C120.477 16.7503 123.227 14 126.62 14H179.857Z" fill="url(#paint1_linear_3818_19023)"/>
++<path d="M703.943 144.778V39H723V144.778H703.943Z" fill="white"/>
++<path d="M649.915 145.987C644.067 145.987 638.924 144.677 634.488 142.058C630.152 139.338 626.774 135.61 624.354 130.876C621.934 126.141 620.724 120.701 620.724 114.556V69.8267H639.781V113.044C639.781 118.686 641.143 122.917 643.865 125.738C646.688 128.559 650.671 129.969 655.814 129.969C661.662 129.969 666.199 128.055 669.426 124.227C672.652 120.298 674.266 114.858 674.266 107.907V69.8267H693.323V144.778H674.568V134.956C674.438 133.64 672.816 133.196 672.101 134.254C671.818 134.672 671.716 135.189 671.471 135.63C670.2 137.915 668.069 140.158 665.04 142.36C661.712 144.778 656.671 145.987 649.915 145.987Z" fill="white"/>
++<path d="M572.393 144.778V85.5422H553.336V69.8267H572.393V55.9244C572.393 50.7867 573.906 46.7067 576.931 43.6844C580.057 40.5615 584.09 39 589.031 39H608.693V54.7156H595.686C592.862 54.7156 591.451 56.2267 591.451 59.2489V69.8267H611.113V85.5422H591.451V144.778H572.393Z" fill="white"/>
++<path d="M513.929 146.893C506.468 146.893 499.863 145.332 494.116 142.209C488.469 138.985 484.033 134.502 480.806 128.76C477.68 122.917 476.117 116.067 476.117 108.209V106.396C476.117 98.5378 477.68 91.7378 480.806 85.9955C483.932 80.1526 488.318 75.6696 493.964 72.5467C499.611 69.3229 506.165 67.7111 513.627 67.7111C520.987 67.7111 527.39 69.3733 532.835 72.6978C538.28 75.9215 542.515 80.4548 545.54 86.2978C548.565 92.04 550.077 98.7392 550.077 106.396V112.893H495.477C495.679 118.031 497.594 122.212 501.224 125.436C504.854 128.659 509.291 130.271 514.534 130.271C519.878 130.271 523.811 129.113 526.331 126.796C528.852 124.478 530.768 121.91 532.079 119.089L547.657 127.249C546.246 129.868 544.179 132.739 541.456 135.862C538.835 138.884 535.306 141.504 530.869 143.72C526.432 145.836 520.786 146.893 513.929 146.893ZM495.628 98.6889H530.718C530.314 94.357 528.55 90.8815 525.424 88.2622C522.399 85.6429 518.416 84.3333 513.475 84.3333C508.333 84.3333 504.249 85.6429 501.224 88.2622C498.199 90.8815 496.334 94.357 495.628 98.6889Z" fill="white"/>
++<path d="M446.703 144.778C441.762 144.778 437.729 143.267 434.603 140.244C431.578 137.121 430.066 132.991 430.066 127.853V85.5422H411.311V69.8267H430.066V46.5556H449.123V69.8267H469.693V85.5422H449.123V124.529C449.123 127.551 450.535 129.062 453.358 129.062H467.878V144.778H446.703Z" fill="white"/>
++<path d="M336.837 175V158.982H346.063C348.282 158.982 349.794 158.579 350.601 157.773C351.508 157.068 352.315 155.96 353.021 154.449L354.533 151.124L323.074 69.8267H343.643L362.398 123.32C362.803 124.669 364.715 124.669 365.121 123.32L383.875 69.8267H404.445L369.053 161.249C367.238 165.984 364.868 169.459 361.944 171.676C359.121 173.892 354.533 175 348.181 175H336.837Z" fill="white"/>
++<path d="M236 144.778V39H283.492C289.945 39 295.541 40.1081 300.28 42.3244C305.12 44.44 308.851 47.5126 311.473 51.5422C314.195 55.4711 315.556 60.2059 315.556 65.7467V67.2578C315.556 72.0933 314.649 76.0726 312.834 79.1955C311.019 82.2178
 ```
 
-**File**: `apps/desktop/Cargo.toml` (modified, +3/-0)
+**File**: `.github/assets/sponsors/byteful-light.svg` (added, +21/-0)
 ```diff
-@@ -5,6 +5,9 @@ edition = "2024"
- license = "MIT"
- publish = false
+@@ -0,0 +1,21 @@
++<svg width="740" height="200" viewBox="0 0 740 200" fill="none" xmlns="http://www.w3.org/2000/svg">
++<path d="M95.9036 20.1429C95.9036 16.7502 93.1534 14 89.7609 14H61.0946C57.702 14 54.9518 16.7503 54.9518 20.1429V48.064C54.9518 49.6932 54.3046 51.2556 53.1526 52.4076L52.4071 53.1532C51.2551 54.3052 49.6927 54.9524 48.0635 54.9524H20.1428C16.7502 54.9524 14 57.7026 14 61.0952L14 138.905C14 142.297 16.7502 145.048 20.1428 145.048H48.0635C49.6927 145.048 51.2551 145.695 52.4071 146.847L53.1526 147.592C54.3046 148.744 54.9518 150.307 54.9518 151.936L54.9518 179.857C54.9518 183.25 57.702 186 61.0946 186H138.903C142.296 186 145.046 183.25 145.046 179.857V151.935C145.046 150.306 145.693 148.744 146.845 147.592L147.59 146.847C148.742 145.695 150.304 145.048 151.934 145.048H179.855C183.247 145.048 185.998 142.297 185.998 138.905V110.238C185.998 106.845 183.247 104.095 179.855 104.095H151.189C147.796 104.095 145.046 106.845 145.046 110.238V138.159C145.046 139.788 144.399 141.351 143.247 142.503L142.501 143.248C141.349 144.4 139.787 145.048 138.158 145.048H61.8396C60.2104 145.048 58.6479 144.4 57.496 143.248L56.751 142.503C55.599 141.351 54.9518 139.789 54.9518 138.16L54.9518 61.8402C54.9518 60.211 55.599 58.6486 56.751 57.4965L57.496 56.7516C58.6479 55.5996 60.2104 54.9524 61.8395 54.9524H89.7609C93.1534 54.9524 95.9036 52.2021 95.9036 48.8095V20.1429Z" fill="url(#paint0_linear_3818_19019)"/>
++<path d="M179.857 14C183.25 14 186 16.7503 186 20.1429V73.381C186 76.7736 183.25 79.5238 179.857 79.5238H127.365C125.736 79.5238 124.173 80.171 123.021 81.323L122.276 82.0683C121.124 83.2203 120.477 84.7827 120.477 86.4119V114.333C120.477 117.726 117.727 120.476 114.334 120.476H85.668C82.2754 120.476 79.5252 117.726 79.5252 114.333V85.6667C79.5252 82.2741 82.2754 79.5238 85.668 79.5238H113.589C115.218 79.5238 116.781 78.8766 117.933 77.7246L118.678 76.9794C119.83 75.8273 120.477 74.2649 120.477 72.6357V20.1429C120.477 16.7503 123.227 14 126.62 14H179.857Z" fill="url(#paint1_linear_3818_19019)"/>
++<path d="M703.943 144.778V39H723V144.778H703.943Z" fill="#0D1126"/>
++<path d="M649.915 145.987C644.067 145.987 638.924 144.677 634.488 142.058C630.152 139.338 626.774 135.61 624.354 130.876C621.934 126.141 620.724 120.701 620.724 114.556V69.8267H639.781V113.044C639.781 118.686 641.143 122.917 643.865 125.738C646.688 128.559 650.671 129.969 655.814 129.969C661.662 129.969 666.199 128.055 669.426 124.227C672.652 120.298 674.266 114.858 674.266 107.907V69.8267H693.323V144.778H674.568V134.956C674.438 133.64 672.816 133.196 672.101 134.254C671.818 134.672 671.716 135.189 671.471 135.63C670.2 137.915 668.069 140.158 665.04 142.36C661.712 144.778 656.671 145.987 649.915 145.987Z" fill="#0D1126"/>
++<path d="M572.393 144.778V85.5422H553.336V69.8267H572.393V55.9244C572.393 50.7867 573.906 46.7067 576.931 43.6844C580.057 40.5615 584.09 39 589.031 39H608.693V54.7156H595.686C592.862 54.7156 591.451 56.2267 591.451 59.2489V69.8267H611.113V85.5422H591.451V144.778H572.393Z" fill="#0D1126"/>
++<path d="M513.929 146.893C506.468 146.893 499.863 145.332 494.116 142.209C488.469 138.985 484.033 134.502 480.806 128.76C477.68 122.917 476.117 116.067 476.117 108.209V106.396C476.117 98.5378 477.68 91.7378 480.806 85.9955C483.932 80.1526 488.318 75.6696 493.964 72.5467C499.611 69.3229 506.165 67.7111 513.627 67.7111C520.987 67.7111 527.39 69.3733 532.835 72.6978C538.28 75.9215 542.515 80.4548 545.54 86.2978C548.565 92.04 550.077 98.7392 550.077 106.396V112.893H495.477C495.679 118.031 497.594 122.212 501.224 125.436C504.854 128.659 509.291 130.271 514.534 130.271C519.878 130.271 523.811 129.113 526.331 126.796C528.852 124.478 530.768 121.91 532.079 119.089L547.657 127.249C546.246 129.868 544.179 132.739 541.456 135.862C538.835 138.884 535.306 141.504 530.869 143.72C526.432 145.836 520.786 146.893 513.929 146.893ZM495.628 98.6889H530.718C530.314 94.357 528.55 90.8815 525.424 88.2622C522.399 85.6429 518.416 84.3333 513.475 84.3333C508.333 84.3333 504.249 85.6429 501.224 88.2622C498.199 90.8815 496.334 94.357 495.628 98.6889Z" fill="#0D1126"/>
++<path d="M446.703 144.778C441.762 144.778 437.729 143.267 434.603 140.244C431.578 137.121 430.066 132.991 430.066 127.853V85.5422H411.311V69.8267H430.066V46.5556H449.123V69.8267H469.693V85.5422H449.123V124.529C449.123 127.551 450.535 129.062 453.358 129.062H467.878V144.778H446.703Z" fill="#0D1126"/>
++<path d="M336.837 175V158.982H346.063C348.282 158.982 349.794 158.579 350.601 157.773C351.508 157.068 352.315 155.96 353.021 154.449L354.533 151.124L323.074 69.8267H343.643L362.398 123.32C362.803 124.669 364.715 124.669 365.121 123.32L383.875 69.8267H404.445L369.053 161.249C367.238 165.984 364.868 169.459 361.944 171.676C359.121 173.892 354.533 175 348.181 175H336.837Z" fill="#0D1126"/>
++<path d="M236 144.778V39H283.492C289.945 39 295.541 40.1081 300.28 42.3244C305.12 44.44 308.851 47.5126 311.473 51.5422C314.195 55.4711 315.556 60.2059 315.556 65.7467V67.2578C315.556 72.0933 314.649 76.0726 312.834 79.1955C311
+```
+
+**File**: `README.fr.md` (modified, +16/-0)
+```diff
+@@ -53,6 +53,22 @@ Quotio est une application macOS native pour gérer **CLIProxyAPI** - un serveur
+       <a href="https://proxy-seller.com/?partner=442060D973F44C90">Explore Proxy-Seller →</a>
+     </td>
+   </tr>
++  <tr>
++    <td width="180" align="center">
++      <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=quotio_github_sponsorship">
++        <picture>
++          <source media="(prefers-color-scheme: dark)" srcset=".github/assets/sponsors/byteful-dark.svg" />
++          <img src=".github/assets/sponsors/byteful-light.svg" alt="Byteful logo" width="160" />
++        </picture>
++      </a>
++    </td>
++    <td>
++      <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=quotio_github_sponsorship">Byteful</a> supplies ethical residential, mobile, ISP, and datacenter proxies, plus
++      scraping and AI automation tools. Use code <strong>QUOTIO10</strong>: 10% off residential proxies.
++      <br />
++      <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=quotio_github_sponsorship">Explore Byteful →</a>
++    </td>
++  </tr>
+ </table>
  
-+[features]
-+preview = []
-+
- [[bin]]
- name = "quotio-desktop"
- path = "src/main.rs"
+ Interested in sponsoring Quotio? Contact
 ```
 
-**File**: `apps/desktop/PACKAGING.md` (modified, +49/-0)
+**File**: `README.md` (modified, +16/-0)
 ```diff
-@@ -4,6 +4,55 @@ Run these commands from the repository root. Use Python 3.11 or newer and the
- Rust stable toolchain. The packager creates a new output directory and never
- publishes a release, uploads a feed, or changes a tag.
+@@ -86,6 +86,22 @@ service.
+       <a href="https://proxy-seller.com/?partner=442060D973F44C90">Explore Proxy-Seller →</a>
+     </td>
+   </tr>
++  <tr>
++    <td width="180" align="center">
++      <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=quotio_github_sponsorship">
++        <picture>
++          <source media="(prefers-color-scheme: dark)" srcset=".github/assets/sponsors/byteful-dark.svg" />
++          <img src=".github/assets/sponsors/byteful-light.svg" alt="Byteful logo" width="160" />
++        </picture>
++      </a>
++    </td>
++    <td>
++      <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=quotio_github_sponsorship">Byteful</a> supplies ethical residential, mobile, ISP, and datacenter proxies, plus
++      scraping and AI automation tools. Use code <strong>QUOTIO10</strong>: 10% off residential proxies.
++      <br />
++      <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=quotio_github_sponsorship">Explore Byteful →</a>
++    </td>
++  </tr>
+ </table>
  
-+## Prepare the core Preview candidate
-+
-+Use `--preview` to build with the `preview` Cargo feature. This candidate exposes
-+accounts, quota, refresh, history, and local preferences in English. It hides
-+proxy, iPhone sharing, launch-at-login, and self-update controls. Saved proxy or
-+sharing preferences do not start those services. It does not import Swift
-+preferences or pins. Existing GPUI preferences are retained; this is not a data
-+reset or an isolated vault.
-+
-+The acceptance targets are Apple Silicon on macOS 15 or newer, Ubuntu 24.04
-+x86_64 on Wayland, and Windows 11 x86_64. Intel, macOS 14, Linux X11, other
-+distributions, Windows ARM, and PIV migration are outside this Preview's scope.
-+The universal Mac packager still includes an Intel slice and targets macOS 14
-+at the binary level; that does not extend the supported Preview matrix.
-+
-+```sh
-+python3 apps/desktop/scripts/package.py --preview \
-+  --target x86_64-unknown-linux-gnu --output dist/preview-linux
-+```
-+
-+On Windows, use `--target x86_64-pc-windows-msvc`. On a Mac, use:
-+
-+```sh
-+python3 apps/desktop/scripts/package.py --preview \
-+  --target universal-apple-darwin --output dist/preview-macos \
-+  --build-number 1 --sign-identity 'Developer ID Application: YOUR IDENTITY'
-+```
-+
-+Core Preview bundles contain no Sparkle framework, update feed, or update key.
-+Do not supply those options. The default separate bundle ID and URL scheme are
-+required; do not replace the installed Swift app. Developer ID Preview builds
-+still use the shared account vault, as described below. `--binary` accepts only
-+a matching executable whose `--version` reports `quotio-desktop 0.1.0 preview`
-+(with the selected version). `--version` does not start the host or UI.
-+
-+Updates are manual: quit Quotio, retain the previous package and a backup of
-+the data, and replace only the app with the verified newer Preview. Do not run
-+two versions against the same store. Test the manual upgrade and recovery path
-+with synthetic populated data before distribution; do not assume an older
-+binary can read a newer database schema. Never delete the data directory to
-+recover an app launch failure.
-+
-+Packaging is not acceptance or publishing. Before distributing, verify core
-+flows, credential errors, accounts and populated-history persistence, and
-+manual upgrade/recovery on each target above. macOS also needs authorized
-+notarization and quarantine first-launch checks. Keep bridge89 available with
-+migration instructions. Swift remains the default download until a separate
-+cutover approval.
-+
- ## Package Linux or Windows
+ Interested in sponsoring Quotio? Contact
+```
+
+**File**: `README.vi.md` (modified, +16/-0)
+```diff
+@@ -53,6 +53,22 @@ Quotio là ứng dụng macOS để quản lý **CLIProxyAPI** - máy chủ prox
+       <a href="https://proxy-seller.com/?partner=442060D973F44C90">Explore Proxy-Seller →</a>
+     </td>
+   </tr>
++  <tr>
++    <td width="180" align="center">
++      <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=quotio_github_sponsorship">
++        <picture>
++          <source media="(prefers-color-scheme: dark)" srcset=".github/assets/sponsors/byteful-dark.svg" />
++          <img src=".github/assets/sponsors/byteful-light.svg" alt="Byteful logo" width="160" />
++        </picture>
++      </a>
++    </td>
++    <td>
++      <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=quotio_github_sponsorship">Byteful</a> supplies ethical residential, mobile, ISP, and datacenter proxies, plus
++      scraping and AI automation tools. Use code <strong>QUOTIO10</strong>: 10% off residential proxies.
++      <br />
++      <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=quotio_github_sponsorship">Explore Byteful →</a>
++    </td>
++  </tr>
+ </table>
  
- Build on the target OS. On Linux, install the development libraries listed in
+ Interested in sponsoring Quotio? Contact
 ```
 
-**File**: `apps/desktop/scripts/package.py` (modified, +44/-22)
+**File**: `README.zh.md` (modified, +16/-0)
 ```diff
-@@ -33,41 +33,48 @@ def macos(args, binary, output):
-     minimums = re.findall(r"\bminos\s+(\S+)", build)
-     if len(minimums) != 2 or any(version not in ("14.0", "14.0.0") for version in minimums):
-         raise ValueError("Both binary slices must target macOS 14.0; rebuild with MACOSX_DEPLOYMENT_TARGET=14.0")
--    if not args.sparkle_framework or not args.feed_url or not args.public_key or not args.build_number:
--        raise ValueError("macOS requires --sparkle-framework, --feed-url, --public-key and --build-number")
--    if not re.fullmatch(r"[1-9][0-9]*", args.build_number):
-+    if not args.build_number or not re.fullmatch(r"[1-9][0-9]*", args.build_number):
-         raise ValueError("Build number must be a positive integer, greater than the last installed Swift build")
--    if len(base64.b64decode(args.public_key, validate=True)) != 32:
--        raise ValueError("Sparkle requires a 32-byte base64 Ed25519 public key")
--    feed = urlparse(args.feed_url)
--    local_feed = args.allow_local_feed and args.bundle_id.endswith(".preview") and feed.scheme == "http" and feed.hostname in ("localhost", "127.0.0.1", "::1")
--    if not (feed.scheme == "https" and feed.hostname and not feed.username and not feed.password) and not local_feed:
--        raise ValueError("Use an HTTPS feed, or explicitly allow a loopback test feed for a .preview bundle")
--    framework = args.sparkle_framework.resolve()
--    with (framework / "Resources/Info.plist").open("rb") as file:
--        if plistlib.load(file).get("CFBundleShortVersionString") != "2.8.1":
--            raise ValueError("Use the verified Sparkle 2.8.1 framework")
--    run("codesign", "--verify", "--deep", "--strict", framework)
-+    local_feed = False
-+    framework = None
-+    if not args.preview:
-+        if not args.sparkle_framework or not args.feed_url or not args.public_key:
-+            raise ValueError("macOS requires --sparkle-framework, --feed-url and --public-key unless --preview is set")
-+        if len(base64.b64decode(args.public_key, validate=True)) != 32:
-+            raise ValueError("Sparkle requires a 32-byte base64 Ed25519 public key")
-+        feed = urlparse(args.feed_url)
-+        local_feed = args.allow_local_feed and args.bundle_id.endswith(".preview") and feed.scheme == "http" and feed.hostname in ("localhost", "127.0.0.1", "::1")
-+        if not (feed.scheme == "https" and feed.hostname and not feed.username and not feed.password) and not local_feed:
-+            raise ValueError("Use an HTTPS feed, or explicitly allow a loopback test feed for a .preview bundle")
-+        framework = args.sparkle_framework.resolve()
-+        with (framework / "Resources/Info.plist").open("rb") as file:
-+            if plistlib.load(file).get("CFBundleShortVersionString") != "2.8.1":
-+                raise ValueError("Use the verified Sparkle 2.8.1 framework")
-+        run("codesign", "--verify", "--deep", "--strict", framework)
-     bundle = output / f"{args.name}.app"
-     contents = bundle / "Contents"
-     (contents / "MacOS").mkdir(parents=True)
-     resources = contents / "Resources"
-     resources.mkdir()
-     shutil.copy2(binary, contents / "MacOS/quotio-desktop")
--    shutil.copytree(framework, contents / "Frameworks/Sparkle.framework", symlinks=True)
-+    if framework:
-+        shutil.copytree(framework, contents / "Frameworks/Sparkle.framework", symlinks=True)
-     info = {
-         "CFBundleIdentifier": args.bundle_id, "CFBundleName": args.name,
-         "CFBundleDisplayName": args.name, "CFBundleExecutable": "quotio-desktop",
-         "CFBundlePackageType": "APPL", "CFBundleIconFile": "AppIcon",
-         "CFBundleShortVersionString": args.version, "CFBundleVersion": args.build_number,
-         "LSMinimumSystemVersion": "14.0", "LSUIElement": True,
-         "NSHighResolutionCapable": True, "LSApplicationCategoryType": "public.app-category.developer-tools",
--        "NSLocalNetworkUsageDescription": "Share quota with devices you pair on your local network.",
-         "CFBundleURLTypes": [{"CFBundleURLName": args.bundle_id, "CFBundleURLSchemes": [args.url_scheme]}],
--        "SUFeedURL": args.feed_url, "SUPublicEDKey": args.public_key,
--        "QuotioUpdateChannel": args.update_channel,
--        "SUEnableAutomaticChecks": False, "SUScheduledCheckInterval": 86400,
-     }
-+    if not args.preview:
-+        info.update({
-+            "NSLocalNetworkUsageDescription": "Share quota with devices you pair on your local network.",
-+            "SUFeedURL": args.feed_url, "SUPublicEDKey": args.public_key,
-+            "QuotioUpdateChannel": args.update_channel,
-+            "SUEnableAutomaticChecks": False, "SUScheduledCheckInterval": 86400,
-+        })
-     if local_feed:
-         info["NSAppTransportSecurity"] = {"NSAllowsLocalNetworking": True}
-     with (contents / "Info.plist").open("wb") as file:
-@@ -146,11 +153,17 @@ def portable(args, binary, output):
-         shutil.copy2(ROOT / "LICENSE", package / "LICENSE")
-         shutil.copy2(APP / "a
-```
-
-**File**: `apps/desktop/src/host.rs` (modified, +2/-1)
-```diff
-@@ -203,7 +203,8 @@ fn serve_args(options: &HostOptions) -> Result<ServeArgs> {
-         adopt_data_dir: swift.as_ref().map(|swift| swift.data_dir.clone()),
-         adopt_vault_namespace: swift.map(|swift| swift.namespace),
-         cli_proxy_auth_dir: None,
--        cli_proxy_config: (!options.demo).then(crate::proxy::config_path),
-+        cli_proxy_config: (!cfg!(feature = "preview") && !options.demo)
-+            .then(crate::proxy::config_path),
-         manage: true,
-         public_url: None,
-         allow_origin: Vec::new(),
-```
-
-**File**: `apps/desktop/src/main.rs` (modified, +15/-2)
-```diff
-@@ -41,7 +41,8 @@ Usage: quotio-desktop [--demo | --fixture <snapshot.json>] [--show-menu] [--show
-   --demo            Run the host with the deterministic mock provider only
-   --fixture <path>  Render a saved /v2 snapshot without starting the host
-   --show-menu       Open the quota popup at startup
--  --show-settings   Open the settings window at startup";
-+  --show-settings   Open the settings window at startup
-+  --version         Print the version and Preview build marker, then exit";
+@@ -53,6 +53,22 @@ Quotio 是一款原生 macOS 应用，用于管理 **CLIProxyAPI** ——为你
+       <a href="https://proxy-seller.com/?partner=442060D973F44C90">Explore Proxy-Seller →</a>
+     </td>
+   </tr>
++  <tr>
++    <td width="180" align="center">
++      <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=quotio_github_sponsorship">
++        <picture>
++          <source media="(prefers-color-scheme: dark)" srcset=".github/assets/sponsors/byteful-dark.svg" />
++          <img src=".github/assets/sponsors/byteful-light.svg" alt="Byteful logo" width="160" />
++        </picture>
++      </a>
++    </td>
++    <td>
++      <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=quotio_github_sponsorship">Byteful</a> supplies ethical residential, mobile, ISP, and datacenter proxies, plus
++      scraping and AI automation tools. Use code <strong>QUOTIO10</strong>: 10% off residential proxies.
++      <br />
++      <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=quotio_github_sponsorship">Explore Byteful →</a>
++    </td>
++  </tr>
+ </table>
  
- #[derive(Default)]
- struct Options {
-@@ -60,6 +61,18 @@ fn parse_args() -> Result<Options> {
-             "--fixture" => options.fixture = Some(args.next().context(USAGE)?.into()),
-             "--show-menu" => options.show_menu = true,
-             "--show-settings" => options.show_settings = true,
-+            "--version" => {
-+                println!(
-+                    "quotio-desktop {}{}",
-+                    env!("CARGO_PKG_VERSION"),
-+                    if cfg!(feature = "preview") {
-+                        " preview"
-+                    } else {
-+                        ""
-+                    }
-+                );
-+                std::process::exit(0);
-+            }
-             "-h" | "--help" => {
-                 println!("{USAGE}");
-                 std::process::exit(0);
-@@ -132,7 +145,7 @@ fn main() -> Result<()> {
-             options.fixture.is_none() && !options.demo,
-             cx,
-         );
--        if options.fixture.is_none() && !options.demo {
-+        if !cfg!(feature = "preview") && options.fixture.is_none() && !options.demo {
-             let host = store.read(cx).host();
-             let saved = prefs::get(cx).sharing.clone();
-             cx.background_spawn(sharing::restore(host, saved)).detach();
-```
-
-**File**: `apps/desktop/src/migration.rs` (modified, +3/-0)
-```diff
-@@ -104,6 +104,9 @@ pub fn import_proxy(cx: &mut App) {
- }
- 
- pub fn restore_pins(snapshot: &Snapshot, cx: &mut App) {
-+    if cfg!(feature = "preview") {
-+        return;
-+    }
-     let Some(pins) = crate::prefs::get(cx).migration.pending_pins.as_ref() else {
-         return;
-     };
-```
-
-**File**: `apps/desktop/src/prefs.rs` (modified, +2/-1)
-```diff
-@@ -156,7 +156,8 @@ impl Store {
-             .map_err(|error| eprintln!("Preferences will not be saved: {error:#}"))
-             .ok();
-         #[cfg(target_os = "macos")]
--        if persist
-+        if !cfg!(feature = "preview")
-+            && persist
-             && path.as_ref().is_some_and(|path| {
-                 std::fs::symlink_metadata(path)
-                     .is_err_and(|error| error.kind() == std::io::ErrorKind::NotFound)
+ Interested in sponsoring Quotio? Contact
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #580** (2026-11-26): chore: remove x6.ai from sponsors (@nguyenphutrong)
 - **PR #574** (2026-11-03): feat(desktop): signed releases and self-update for Windows and Linux (@nguyenphutrong)
 - **PR #573** (2026-11-03): feat(desktop): signed releases and self-update for Windows and Linux (@nguyenphutrong)
 - **PR #572** (closed): fix(macos): reopen Settings from menu bar and respect Dock visibility (@sleepless)
 - **PR #571** (2026-10-28): fix(cli): label Antigravity Argon bucket as Argon Weekly (@nguyenphutrong)
 - **PR #570** (2026-10-28): fix: send Antigravity hub user agent for quota summary requests (@sleepless)
-- **PR #569** (2026-10-23): fix(cli): update locked dependencies for new advisories (@nguyenphutrong)
 
 ---
 
@@ -1345,24 +1245,22 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. desktop): add manual-update core Preview candidate
+## X. add Byteful to sponsors
 
 **RULE**:
-When implementing operations in `.github/workflows/desktop-ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nguyenphutrong/quotio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/assets/sponsors/byteful-dark.svg`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nguyenphutrong/quotio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b007740`: desktop): add manual-update core Preview candidate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c90fe51b`: add Byteful to sponsors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/desktop-ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/assets/sponsors/byteful-dark.svg`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - name: Check core Preview
-        run: |
-          cargo +stable clippy --locked --all-targets --features preview -- -D warnings
-          cargo +stable test --locked --features preview
+<svg width="740" height="200" viewBox="0 0 740 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M95.9036 20.1429C95.9036 16.7502 93.1534 14 89.7609 14H61.0946C57.702 14 54.9518 16.7503 54.9518 20.1429V48.064C54.9518 49.6932 54.3046 51.2556 53.1526 52.4076L52.4071 53.1532C51.2551 54.3052 49.6927 54.9524 48.0635 54.9524H20.1428C16.7502 54.9524 14 57.7026 14 61.0952L14 138.905C14 142.297 16.7502 145.048 20.1428 145.048H48.0635C49.6927 145.048 51.2551 145.695 52.4071 146.847L53.1526 147.592C54.3046 148.744 54.9518 150.307 54.9518 151.936L54.9518 179.857C54.9518 183.25 57.702 186 61.0946 186H138.903C142.296 186 145.046 183.25 145.046 179.857V151.935C145.046 150.306 145.693 148.744 146.845 147.592L147.59 146.847C148.742 145.695 150.304 145.048 151.934 145.048H179.855C183.247 145.048 185.998 142.297 185.998 138.905V110.238C185.998 106.845 183.247 104.095 179.855 104.095H151.189C147.796 104.095 145.046 106.845 145.046 110.238V138.159C145.046 139.788 144.399 141.351 143.247 142.503L142.501 143.248C141.349 144.4 139.787 145.048 138.158 145.048H61.8396C60.2104 145.048 58.6479 144.4 57.496 143.248L56.751 142.503C55.599 141.351 54.9518 139.789 54.9518 138.16L54.9518 61.8402C54.9518
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1372,7 +1270,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b007740` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c90fe51b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

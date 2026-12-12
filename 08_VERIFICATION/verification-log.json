@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-SVQP",
-    "timestamp": "2026-12-11T03:39:20.113Z",
-    "repository": "CaviraOSS/LongMemory",
-    "learningId": "learn-github-caviraoss-longmemory",
-    "contentHash": "ec8787040e864d40bff1db1a8a168d8f50028310d3e55a5efc7237e4db0c3a0f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-A9XV",
-    "timestamp": "2026-12-11T03:52:51.667Z",
-    "repository": "sentence-transformers/all-mpnet-base-v2",
-    "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
-    "contentHash": "d6c0c28beced3e763313b1aba8be0a2b27bd77ebba973393144c44865698dc38",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-ABLH",
-    "timestamp": "2026-12-11T03:52:53.813Z",
-    "repository": "cachix/devenv",
-    "learningId": "learn-github-cachix-devenv",
-    "contentHash": "01beff3a717eae0823dece224b2d60ca7091d370419ec41e2425978695b5d7f1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-AF7H",
     "timestamp": "2026-12-11T03:52:58.493Z",
     "repository": "github/CopilotForXcode",
@@ -7490,6 +7445,51 @@
     "repository": "cilium/cilium",
     "learningId": "learn-github-cilium-cilium",
     "contentHash": "6b152071f8b9899594b60f4c88606670c1a7f564bd3799a02f711cfc2523b01e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-KFAE",
+    "timestamp": "2026-12-12T17:20:14.438Z",
+    "repository": "black-forest-labs/flux-3-image-klein",
+    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein",
+    "contentHash": "7190e8c083f8193c2ccb2659fcdca71b4a16db6c2362bd05259d7aafff10ff14",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-KH1R",
+    "timestamp": "2026-12-12T17:20:16.719Z",
+    "repository": "nguyenphutrong/quotio",
+    "learningId": "learn-github-nguyenphutrong-quotio",
+    "contentHash": "d889434135f234f14292bc4eb8eaaf66789e423c9f524651aca3b50ce9654758",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-KSN7",
+    "timestamp": "2026-12-12T17:20:31.747Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "ab3d464c8b7d84d03d25f04d4d5a38e27bbecf2c15a3e7772222bee5fd0c0245",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

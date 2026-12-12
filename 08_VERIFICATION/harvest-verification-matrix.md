@@ -18463,3 +18463,6 @@
 | `CYCLE-20261212-608M` | `2026-12-12T17:09:01.750Z` | `LiquidAI/LFM2.5-24B-A2B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md` | Yes (`bb62d335...`) |
 | `CYCLE-20261212-62F4` | `2026-12-12T17:09:04.576Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13728` | Yes (`4e448d4d...`) |
 | `CYCLE-20261212-6AZD` | `2026-12-12T17:09:15.673Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13729` | Yes (`6b152071...`) |
+| `CYCLE-20261212-KFAE` | `2026-12-12T17:20:14.438Z` | `black-forest-labs/flux-3-image-klein` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | Yes (`7190e8c0...`) |
+| `CYCLE-20261212-KH1R` | `2026-12-12T17:20:16.719Z` | `nguyenphutrong/quotio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13730` | Yes (`d8894341...`) |
+| `CYCLE-20261212-KSN7` | `2026-12-12T17:20:31.747Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13731` | Yes (`ab3d464c...`) |

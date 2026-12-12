@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T17:09:22.871Z",
+  "last_updated": "2026-12-12T17:20:39.584Z",
   "total_verified_learnings": 9298,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34721,
+  "total_items": 34725,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236160,8 +236160,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "436dfe74",
-      "content_hash": "675b13df50193cd16710086600a076f7ba91a2aa2dc2bf7629356c9de0a1c5c5",
+      "source_version": "558316cd",
+      "content_hash": "ab3d464c8b7d84d03d25f04d4d5a38e27bbecf2c15a3e7772222bee5fd0c0245",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -236709,6 +236709,11 @@
           "number": 13662,
           "title": "Draft NUC 201 Property Picks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13731,
+          "title": "Draft NUC 202 Most Quantifiers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236716,7 +236721,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T16:31:30.741Z",
+      "verified_at": "2026-12-12T17:20:31.396Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236758,10 +236763,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "436dfe74",
-      "content_hash": "849d2680f13dfc0a1497aaadb31925af05087b297fd310db7eea27c21bc43a25",
+      "source_version": "558316cd",
+      "content_hash": "e5a5d2b22a19b9805e68da4874215125091288291db494a59e7b2ae8a9090866",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T16:31:31.737Z"
+      "persisted_at": "2026-12-12T17:20:32.365Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -236770,10 +236775,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "436dfe74",
-      "content_hash": "4546bac67d5181376bc1f3f96e83b1cf4fb820027dfe9aaf5bf4ee74f7ba7e46",
+      "source_version": "558316cd",
+      "content_hash": "d0deb15cd4d2f211ae5ce952e6e45ec9a99c83d006167ad4ea4d0a0951cbebe5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T16:31:31.985Z"
+      "persisted_at": "2026-12-12T17:20:32.643Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -238236,9 +238241,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "63e4d5a0e8ee9d299608409f5109e6dba55a508b54c4e074086e1faa699fd43c",
+      "content_hash": "697fb6eb679c836dc0af0e4cdb9fb8dcd6886208e8d487b477da12ef6b223d2c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T16:31:38.102Z"
+      "persisted_at": "2026-12-12T17:20:39.299Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -238248,9 +238253,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "7eb49f126f3f10d466040051ad93e5e930804c03abd0b5ae8bf7d0257c68fc43",
+      "content_hash": "55f21c9fdb0e89afbeeb7a13e459f40b8b24ce526d57686e14de756736d57e31",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T16:31:38.373Z"
+      "persisted_at": "2026-12-12T17:20:39.584Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -253768,7 +253773,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
       "source_version": "hf-black-forest-labs-flux-3-image-klein",
-      "content_hash": "07c3be1b661612f0d895f54a31ab6cbbacc453b4d436caba0f8e4cc2338c7803",
+      "content_hash": "7190e8c083f8193c2ccb2659fcdca71b4a16db6c2362bd05259d7aafff10ff14",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md",
       "promoted_rules": [
@@ -253793,7 +253798,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T08:25:06.656Z",
+      "verified_at": "2026-12-12T17:20:14.090Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253810,9 +253815,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein Core Invariants",
       "repository": "black-forest-labs/flux-3-image-klein",
       "source_version": "hf-black-forest-labs-flux-3-image-klein",
-      "content_hash": "fa7b78743a75d273d8b749b03fe5449ca1264915b3ee8f5dea268c4e8f1ac501",
+      "content_hash": "f9f1a076ae0b92aaf51f7b0ce15d4a61a839592363e2f82710d5bd7eb6bd65d2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T10:20:24.798Z"
+      "persisted_at": "2026-12-12T17:20:14.773Z"
     },
     "learn-github-tw93-mole": {
       "learning_id": "learn-github-tw93-mole",
@@ -254171,9 +254176,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1dfd3c9f5943875f3ac60dc98014645545b410e1a9b135d5728d0f6009a2b12",
+      "content_hash": "1cbcdaa467e1eac7fca7378bf0a261a3b47165520542f4edb3f72160effcdb34",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T10:20:29.932Z"
+      "persisted_at": "2026-12-12T17:20:37.673Z"
     },
     "candidate_directive-clean-bound-container-cache-enumeration": {
       "item_id": "candidate_directive-clean-bound-container-cache-enumeration",
@@ -272749,14 +272754,19 @@
       "slug": "nguyenphutrong-quotio",
       "platform": "github",
       "source_url": "https://github.com/nguyenphutrong/quotio",
-      "source_version": "3b797f02",
-      "content_hash": "13f17ef1ba0b1567eae7c33be9648fc18bd0355f3dc30736b3ec9bf52d6e9d3f",
+      "source_version": "2afa673a",
+      "content_hash": "d889434135f234f14292bc4eb8eaaf66789e423c9f524651aca3b50ce9654758",
       "dossier_path": "07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nguyenphutrong-quotio-learnings.md",
       "promoted_rules": [
         {
           "number": 8751,
           "title": "add manual-update core Preview candidate",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13730,
+          "title": "add Byteful to sponsors",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -272765,7 +272775,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T11:33:45.559Z",
+      "verified_at": "2026-12-12T17:20:16.373Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272807,10 +272817,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nguyenphutrong-quotio-technical-construction-intelligence-nguyenphutrong-quotio-.md",
       "title": "Technical Construction Intelligence: nguyenphutrong/quotio Core Invariants",
       "repository": "nguyenphutrong/quotio",
-      "source_version": "3b797f02",
-      "content_hash": "958f2bafa486ca463ceb11c3dbb84b033b3b6c6cf8dffe546db3a9a191754e9b",
+      "source_version": "2afa673a",
+      "content_hash": "83ebfb12cee5e727a0d2f8af57d7655de31f137a4c13c852c3e01f03be84df32",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T11:33:46.135Z"
+      "persisted_at": "2026-12-12T17:20:17.356Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nguyenphutrong-quotio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nguyenphutrong-quotio",
@@ -272819,10 +272829,10 @@
       "relative_path": "08_VERIFICATION/nguyenphutrong-quotio-verification-protocol-empirical-defect-shield-for-nguyenph.md",
       "title": "Verification Protocol: Empirical Defect Shield for nguyenphutrong/quotio",
       "repository": "nguyenphutrong/quotio",
-      "source_version": "2b007740",
-      "content_hash": "27e0e12cde86d7b0763ed466ae7b0cf6b82136bb311fbceaec063860d73eef09",
+      "source_version": "2afa673a",
+      "content_hash": "64800d8b164734fa669bcacc054f7e2433ae67a4fc5c90b78b5db31f7d004560",
       "domain_letter": "K",
-      "persisted_at": "2026-11-16T15:33:14.644Z"
+      "persisted_at": "2026-12-12T17:20:17.623Z"
     },
     "rule-8752": {
       "learning_id": "rule-8752",
@@ -272870,9 +272880,9 @@
       "title": "Technical Construction Intelligence: nguyenphutrong-quotio-learnings Core Invariants",
       "repository": "nguyenphutrong-quotio-learnings",
       "source_version": "HEAD",
-      "content_hash": "b153bd653d3ca287af177ee0125847226341be03a3984a1b15283afc6f689289",
+      "content_hash": "039c6588bbeb7de1e532bd16f417fd57b9bac0f1d16fe59846c3af3943d8772b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T11:34:29.290Z"
+      "persisted_at": "2026-12-12T17:20:36.774Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nguyenphutrong-quotio-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nguyenphutrong-quotio-learning",
@@ -272882,9 +272892,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nguyenphutrong-quotio-learnings",
       "repository": "nguyenphutrong-quotio-learnings",
       "source_version": "HEAD",
-      "content_hash": "21d45c512ef96402e8b25549ddbebe4b65f1dc778663cfc8f24a4a65b9cc9d9b",
+      "content_hash": "3d7c5629d54daaeed1b141e62296088688b5769241191bce757ea88a6f573bbd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-16T15:33:27.126Z"
+      "persisted_at": "2026-12-12T17:20:37.063Z"
     },
     "candidate_directive-reverse_tunnel-changes-to-let-the-downstream-drain-gracefully": {
       "item_id": "candidate_directive-reverse_tunnel-changes-to-let-the-downstream-drain-gracefully",
@@ -484846,6 +484856,58 @@
       "content_hash": "b158275486d5bf3a9856fabc0cb5c89feffa43bcf7ccf10d44c23e60b1ad181d",
       "domain_letter": "B",
       "persisted_at": "2026-12-12T17:09:22.294Z"
+    },
+    "rule-13730": {
+      "learning_id": "rule-13730",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13730,
+      "title": "add Byteful to sponsors",
+      "source_url": "https://github.com/nguyenphutrong/quotio",
+      "source_version": "2afa673a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T17:20:16.373Z"
+    },
+    "candidate_directive-add-byteful-to-sponsors": {
+      "item_id": "candidate_directive-add-byteful-to-sponsors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KWAQ-add-byteful-to-sponsors.md",
+      "title": "add Byteful to sponsors",
+      "repository": "nguyenphutrong-quotio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bbf564f42a88b35fb29cf4047cd9cf76761a99e09c41bec564cc98c623620a37",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T17:20:36.484Z"
+    },
+    "rule-13731": {
+      "learning_id": "rule-13731",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13731,
+      "title": "Draft NUC 202 Most Quantifiers",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "558316cd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T17:20:31.396Z"
+    },
+    "candidate_directive-draft-nuc-202-most-quantifiers": {
+      "item_id": "candidate_directive-draft-nuc-202-most-quantifiers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KY93-draft-nuc-202-most-quantifiers.md",
+      "title": "Draft NUC 202 Most Quantifiers",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5c95c54a0630f252adee9aad95f0e5ec6435a3a46c94c05c1308ad9cdbc47ed6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T17:20:39.018Z"
     }
   },
   "ai-builder-brain": {

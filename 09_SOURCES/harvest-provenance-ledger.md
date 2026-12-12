@@ -18496,3 +18496,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-12T17:09:01.756Z |
 | `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `0c30c0f9` | Multi-dimensional audit evidence | 2026-12-12T17:09:04.582Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `3b58f53e` | Multi-dimensional audit evidence | 2026-12-12T17:09:15.679Z |
+| `learn-huggingface-black-forest-labs-flux-3-image-klein` | `https://huggingface.co/black-forest-labs/flux-3-image-klein` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-12T17:20:14.444Z |
+| `learn-github-nguyenphutrong-quotio` | `https://github.com/nguyenphutrong/quotio` | `2afa673a` | Multi-dimensional audit evidence | 2026-12-12T17:20:16.725Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `558316cd` | Multi-dimensional audit evidence | 2026-12-12T17:20:31.753Z |

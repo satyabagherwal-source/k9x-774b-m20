@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T17:09:23.111Z",
+  "last_updated": "2026-12-12T17:20:39.822Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T13:45:02.507Z",
@@ -168,9 +168,9 @@
       "staged_for_review": 1
     },
     "nguyenphutrong-quotio-learnings.md": {
-      "processed_at": "2026-11-27T11:34:28.744Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-12T17:20:35.660Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "sqldelight-sqldelight-learnings.md": {
       "processed_at": "2026-11-19T03:39:52.457Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-12T16:31:36.922Z",
+      "processed_at": "2026-12-12T17:20:38.014Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2853,8 +2853,8 @@
       "staged_for_review": 0
     },
     "hf-black-forest-labs-flux-3-image-klein-learnings.md": {
-      "processed_at": "2026-12-06T08:26:53.817Z",
-      "promoted_canonical": 2,
+      "processed_at": "2026-12-12T17:20:37.323Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-pyannote-speaker-diarization-community-1-learnings.md": {
@@ -4783,7 +4783,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10152,
+  "total_dossiers_evaluated": 10155,
   "total_canonical_promoted": 915,
-  "total_staged_for_review": 7518
+  "total_staged_for_review": 7520
 }

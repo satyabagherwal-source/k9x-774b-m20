@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T17:09:22.599Z",
+  "last_updated": "2026-12-12T17:20:39.299Z",
   "total_records": 3932,
   "domains": {
     "A": {
@@ -17011,8 +17011,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "849d2680f13dfc0a1497aaadb31925af05087b297fd310db7eea27c21bc43a25",
-      "created_at": "2026-12-12T16:31:31.737Z"
+      "content_hash": "e5a5d2b22a19b9805e68da4874215125091288291db494a59e7b2ae8a9090866",
+      "created_at": "2026-12-12T17:20:32.365Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17461,8 +17461,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "63e4d5a0e8ee9d299608409f5109e6dba55a508b54c4e074086e1faa699fd43c",
-      "created_at": "2026-12-12T16:31:38.102Z"
+      "content_hash": "697fb6eb679c836dc0af0e4cdb9fb8dcd6886208e8d487b477da12ef6b223d2c",
+      "created_at": "2026-12-12T17:20:39.299Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -21104,8 +21104,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-research-knowledge-intelligence-black-fo.md",
       "repository": "black-forest-labs/flux-3-image-klein",
-      "content_hash": "fa7b78743a75d273d8b749b03fe5449ca1264915b3ee8f5dea268c4e8f1ac501",
-      "created_at": "2026-12-02T10:20:24.798Z"
+      "content_hash": "f9f1a076ae0b92aaf51f7b0ce15d4a61a839592363e2f82710d5bd7eb6bd65d2",
+      "created_at": "2026-12-12T17:20:14.773Z"
     },
     "domain_intelligence-architecture-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tw93-mole-core-invariants",
@@ -21173,8 +21173,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
-      "content_hash": "d1dfd3c9f5943875f3ac60dc98014645545b410e1a9b135d5728d0f6009a2b12",
-      "created_at": "2026-12-02T10:20:29.932Z"
+      "content_hash": "1cbcdaa467e1eac7fca7378bf0a261a3b47165520542f4edb3f72160effcdb34",
+      "created_at": "2026-12-12T17:20:37.673Z"
     },
     "domain_intelligence-architecture-intelligence-tw93-mole-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tw93-mole-learnings-core-invariants",
@@ -25871,8 +25871,8 @@
       "title": "Technical Construction Intelligence: nguyenphutrong/quotio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nguyenphutrong-quotio-technical-construction-intelligence-nguyenphutrong-quotio-.md",
       "repository": "nguyenphutrong/quotio",
-      "content_hash": "958f2bafa486ca463ceb11c3dbb84b033b3b6c6cf8dffe546db3a9a191754e9b",
-      "created_at": "2026-11-27T11:33:46.135Z"
+      "content_hash": "83ebfb12cee5e727a0d2f8af57d7655de31f137a4c13c852c3e01f03be84df32",
+      "created_at": "2026-12-12T17:20:17.356Z"
     },
     "domain_intelligence-technical-construction-intelligence-nguyenphutrong-quotio-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nguyenphutrong-quotio-learnings-core-invaria",
@@ -25880,8 +25880,8 @@
       "title": "Technical Construction Intelligence: nguyenphutrong-quotio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nguyenphutrong-quotio-learnings-technical-construction-intelligence-nguyenphutro.md",
       "repository": "nguyenphutrong-quotio-learnings",
-      "content_hash": "b153bd653d3ca287af177ee0125847226341be03a3984a1b15283afc6f689289",
-      "created_at": "2026-11-27T11:34:29.290Z"
+      "content_hash": "039c6588bbeb7de1e532bd16f417fd57b9bac0f1d16fe59846c3af3943d8772b",
+      "created_at": "2026-12-12T17:20:36.774Z"
     },
     "domain_intelligence-technical-construction-intelligence-webrecorder-pywb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-webrecorder-pywb-core-invariants",
