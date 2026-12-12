@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T21:54:51.496Z",
-  "total_records": 3950,
+  "last_updated": "2026-12-12T22:06:29.451Z",
+  "total_records": 3952,
   "domains": {
     "A": {
       "total": 40,
@@ -2276,7 +2276,7 @@
       ]
     },
     "H": {
-      "total": 1021,
+      "total": 1023,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3298,7 +3298,9 @@
         "DOM-H-14621B50",
         "DOM-H-C8464B95",
         "domain_intelligence-technical-construction-intelligence-apache-arrow-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-apache-arrow-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-apache-arrow-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-vasu-devs-justhireme-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-vasu-devs-justhireme-learnings-core-invarian"
       ]
     },
     "I": {
@@ -16741,8 +16743,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "c3a7f93b50895a5e412902d3445eeb901a2859dcc10906362967473c051f299f",
-      "created_at": "2026-12-12T21:54:51.496Z"
+      "content_hash": "55d393f6955bc5404da3f3e59fec7ced60e635cd768ef5b0525dfd97b4e86863",
+      "created_at": "2026-12-12T22:06:29.451Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19600,8 +19602,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "2e3ca027bde851bb4d2409c803fb0ef5bcb5782ac76c0a28fdee9d9067d5114d",
-      "created_at": "2026-12-12T21:54:50.276Z"
+      "content_hash": "217e7a751c46f427951d84376e13799ad5f16da7e6570d8449badee13164fecf",
+      "created_at": "2026-12-12T22:06:27.980Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -69750,6 +69752,24 @@
       "repository": "seo-skills-seo-audit-skill-learnings",
       "content_hash": "0f365707d863316ef669537f8180cd5db1248671aac7eadbf0172325d0c3d310",
       "created_at": "2026-12-12T21:43:41.832Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-vasu-devs-justhireme-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-vasu-devs-justhireme-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: vasu-devs/JustHireMe Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vasu-devs-justhireme-technical-construction-intelligence-vasu-devs-justhireme-co.md",
+      "repository": "vasu-devs/JustHireMe",
+      "content_hash": "6e1d5be2667e087323f2b2b7282f6767c112e21354a1a76c26943279a1ab1ef9",
+      "created_at": "2026-12-12T22:06:18.949Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-vasu-devs-justhireme-learnings-core-invarian": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-vasu-devs-justhireme-learnings-core-invarian",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: vasu-devs-justhireme-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vasu-devs-justhireme-learnings-technical-construction-intelligence-vasu-devs-jus.md",
+      "repository": "vasu-devs-justhireme-learnings",
+      "content_hash": "d99383fca5106cd3e2ecfc05c5e1d6be527a4f12088c4458b3b756e6e9ee4cbc",
+      "created_at": "2026-12-12T22:06:24.936Z"
     }
   }
 }

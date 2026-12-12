@@ -18554,3 +18554,4 @@ Every entry in this ledger must capture:
 | `learn-dom-d-56c4e85b` | `project://hf-steelmanlabs-dexter-1-0.8b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-steelmanlabs-dexter-1-0.8b-learnings.md` | 2026-12-12T21:18:58.426Z |
 | `learn-github-seo-skills-seo-audit-skill` | `https://github.com/seo-skills/seo-audit-skill` | `e313e429` | Multi-dimensional audit evidence | 2026-12-12T21:43:25.057Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `6190ea2d` | Multi-dimensional audit evidence | 2026-12-12T21:43:36.147Z |
+| `learn-github-vasu-devs-justhireme` | `https://github.com/vasu-devs/JustHireMe` | `dfa993c9` | Multi-dimensional audit evidence | 2026-12-12T22:06:18.159Z |

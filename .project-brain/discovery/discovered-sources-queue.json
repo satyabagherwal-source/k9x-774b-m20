@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T21:43:40.896Z",
+  "updated_at": "2026-12-12T22:06:24.166Z",
   "stats": {
-    "total_discovered": 17692,
-    "approved_pending_harvest": 16826,
+    "total_discovered": 17701,
+    "approved_pending_harvest": 16835,
     "harvested_count": 0,
     "rejected_count": 866,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16769,
+      "COMMUNITY_AND_EXPERT": 16778,
       "OFFICIAL_DOCUMENTATION": 531,
       "STANDARDS_AND_SPECIFICATIONS": 221,
       "ENGINEERING_BLOGS": 9,
@@ -383192,6 +383192,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seo-skills-seo-audit-skill-learnings.md",
         "fileName": "seo-skills-seo-audit-skill-learnings.md"
+      }
+    },
+    "SRC-B6B7C81D0665": {
+      "id": "SRC-B6B7C81D0665",
+      "url": "https://github.com/vasu-devs/JustHireMe",
+      "title": "https://github.com/vasu-devs/JustHireMe",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T22:06:22.803Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
+        "fileName": "vasu-devs-justhireme-learnings.md"
+      }
+    },
+    "SRC-8AF0F7EA7FED": {
+      "id": "SRC-8AF0F7EA7FED",
+      "url": "https://remoteok.com/api",
+      "title": "https://remoteok.com/api",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T22:06:22.996Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
+        "fileName": "vasu-devs-justhireme-learnings.md"
+      }
+    },
+    "SRC-B7B7CC845CE0": {
+      "id": "SRC-B7B7CC845CE0",
+      "url": "https://remotive.com/api/remote-jobs",
+      "title": "https://remotive.com/api/remote-jobs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T22:06:23.205Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
+        "fileName": "vasu-devs-justhireme-learnings.md"
+      }
+    },
+    "SRC-421DFD778454": {
+      "id": "SRC-421DFD778454",
+      "url": "https://jobicy.com/api/v2/remote-jobs?count=50",
+      "title": "https://jobicy.com/api/v2/remote-jobs?count=50",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T22:06:23.371Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
+        "fileName": "vasu-devs-justhireme-learnings.md"
+      }
+    },
+    "SRC-FE296EA552B2": {
+      "id": "SRC-FE296EA552B2",
+      "url": "https://jobicy.com/feed/newjobs",
+      "title": "https://jobicy.com/feed/newjobs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T22:06:23.547Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
+        "fileName": "vasu-devs-justhireme-learnings.md"
+      }
+    },
+    "SRC-FF02336EC0CC": {
+      "id": "SRC-FF02336EC0CC",
+      "url": "https://weworkremotely.com/remote-jobs.rss",
+      "title": "https://weworkremotely.com/remote-jobs.rss",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T22:06:23.692Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
+        "fileName": "vasu-devs-justhireme-learnings.md"
+      }
+    },
+    "SRC-A1963ED726C7": {
+      "id": "SRC-A1963ED726C7",
+      "url": "https://github.com/advisories/GHSA-v6wh-96g9-6wx3",
+      "title": "https://github.com/advisories/GHSA-v6wh-96g9-6wx3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T22:06:23.852Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
+        "fileName": "vasu-devs-justhireme-learnings.md"
+      }
+    },
+    "SRC-D58928359024": {
+      "id": "SRC-D58928359024",
+      "url": "https://github.com/advisories/GHSA-fx2h-pf6j-xcff",
+      "title": "https://github.com/advisories/GHSA-fx2h-pf6j-xcff",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T22:06:24.011Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
+        "fileName": "vasu-devs-justhireme-learnings.md"
+      }
+    },
+    "SRC-EEFED5DC839B": {
+      "id": "SRC-EEFED5DC839B",
+      "url": "https://www.siddhvasudev.com/lab/gate",
+      "title": "https://www.siddhvasudev.com/lab/gate",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T22:06:24.166Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md",
+        "fileName": "vasu-devs-justhireme-learnings.md"
       }
     }
   }

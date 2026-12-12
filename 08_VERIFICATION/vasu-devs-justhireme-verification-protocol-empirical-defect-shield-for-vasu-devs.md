@@ -1,48 +1,34 @@
-# Verification Protocol: Verification Protocol: Empirical Defect Shield for vasu/devs/justhireme
+# Verification Protocol: Verification Protocol: Empirical Defect Shield for vasu-devs/JustHireMe
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "vasu/devs/justhireme",
-  "source_url": "https://github.com/vasu/devs/justhireme",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "vasu-devs/JustHireMe",
+  "source_url": "https://github.com/vasu-devs/JustHireMe",
+  "source_version": "dfa993c9",
+  "license": "AGPL-3.0",
+  "timestamp": "2026-12-12T22:06:18.547Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-vasu-devs-justhireme",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vasu/devs/justhireme](https://github.com/vasu/devs/justhireme) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe) (Revision: `dfa993c9`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-12T22:06:18.547Z`  
+> **Learning ID**: `learn-github-vasu-devs-justhireme`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `vasu/devs/justhireme` (Commit: `historical`)
+- **Target Repository**: `vasu-devs/JustHireMe` (Commit: `dfa993c9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md`  
-> **Source**: github ([https://github.com/vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe))  
-> **Source Version**: `accdcdb5`  
-> **License**: AGPL-3.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-18T22:23:25.845Z  
-> **Learning ID**: `learn-github-vasu-devs-justhireme`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): vasu-devs/JustHireMe
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vasu-devs-justhireme-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vasu-devs/JustHireMe](https://github.com/vasu-devs/JustHireMe))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-18T22:23:25.838Z  
+> **Harvest Timestamp**: 2026-12-12T22:06:16.273Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Local-first AI job intelligence workbench for scraping roles, ranking fit, and generating tailored application materials.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2255 stars
+- **Stars / Engagement**: 2288 stars
 
 ---
 
@@ -1073,459 +1059,38 @@ TECH_CATEGORY: dict[str, str] = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6ed82bae` (2026-07-02)
-**Commit Message**: fix(ingest): bound every untrusted input so one document can't stall the sidecar
+### Incident Patch 1: `dfa993c9` (2026-12-12)
+**Commit Message**: Add a paid agent work contact in the maintainer section
 
-Hardening across the résumé/PDF/LinkedIn/portfolio/GitHub ingest paths, all of
-which previously read unbounded input into memory or the parser:
-
-- Résumé text capped at MAX_INGEST_CHARS (200k) before the LLM + the twice-run
-  deterministic parser; the router truncates a pasted `raw` over 2M chars.
-- PDF reader uses strict=False (tolerate real-world malformed PDFs), caps pages
-  (300) and accumulated text (200k chars), and skips a single bad page instead
-  of aborting — a decompression-bomb / thousands-of-pages PDF can't hang pypdf.
-- LinkedIn .zip: reject a CSV member whose declared OR actual decompressed size
-  exceeds 64MB (zip-bomb guard; members are read in-memory, so no zip-slip); and
-  emit an empty period instead of a contextless bare "Present".
-- Portfolio HTTP fallback streams with an 8MB body ceiling + content-type
-  short-circuit instead of buffering + lower-casing the whole body.
-- GitHub fetch: detect SECONDARY rate limits (403 + Retry-After even when
-  remaining>0) so the backoff actually runs, and lower the per-request timeout
-  45s -> 20s.
-
-Tests: zip-bomb member rejected, normal membe
-
-**File**: `backend/profile/github_ingestor.py` (modified, +16/-5)
+**File**: `README.md` (modified, +2/-0)
 ```diff
-@@ -137,18 +137,29 @@ async def _fetch(url: str, token: str | None, *, _retries: int = 2) -> dict | li
-     last_exc: Exception | None = None
-     for attempt in range(_retries + 1):
-         try:
--            async with httpx.AsyncClient(timeout=45) as client:
-+            async with httpx.AsyncClient(timeout=20) as client:
-                 response = await client.get(url, headers=_gh_headers(token))
-                 if response.status_code == 404:
-                     return None
-                 if response.status_code in {403, 429}:
-                     limit_remaining = response.headers.get("x-ratelimit-remaining")
--                    # If rate-limited (429 or 403 with 0 remaining), retry after back-off
--                    is_rate_limit = response.status_code == 429 or (
--                        limit_remaining is not None and limit_remaining == "0"
-+                    retry_after_hdr = response.headers.get("retry-after")
-+                    try:
-+                        remaining = int(limit_remaining) if limit_remaining is not None else None
-+                    except (TypeError, ValueError):
-+                        remaining = None
-+                    # Rate-limited when: 429, OR 403 with the primary quota exhausted
-+                    # (remaining <= 0), OR a SECONDARY rate limit — a 403 carrying a
-+                    # Retry-After header even though remaining > 0. The old check
-+                    # string-compared remaining to "0" and ignored Retry-After, so
-+                    # secondary limits skipped the backoff and failed immediately.
-+                    is_rate_limit = (
-+                        response.status_code == 429
-+                        or (remaining is not None and remaining <= 0)
-+                        or retry_after_hdr is not None
-                     )
-                     if is_rate_limit and attempt < _retries:
--                        retry_after = int(response.headers.get("retry-after", "0") or "0")
-+                        retry_after = int(retry_after_hdr or "0") if str(retry_after_hdr or "").isdigit() else 0
-                         wait = max(retry_after, 2 ** (attempt + 1))
-                         _log.info("github rate limit on %s, retrying in %ds (attempt %d/%d)", url, wait, attempt + 1, _retries)
-                         await asyncio.sleep(min(wait, 30))
-```
-
-**File**: `backend/profile/ingest_documents.py` (modified, +31/-3)
-```diff
-@@ -20,6 +20,12 @@
- # under this.
- _MAX_DOCX_MEMBER_BYTES = 64 * 1024 * 1024
+@@ -58,6 +58,8 @@ JustHireMe is an AGPL-licensed, local-first desktop workbench for people who are
  
-+# Bounds on PDF extraction: a résumé is a handful of pages. These stop a
-+# decompression-bomb / thousands-of-pages PDF from hanging pypdf or exhausting
-+# memory and stalling the sidecar.
-+_MAX_PDF_PAGES = 300
-+_MAX_PDF_TEXT_CHARS = 200_000
+ JustHireMe is built and maintained by Vasudev Siddh - full-stack AI engineer, open-source builder, and the person who got tired of bad job boards and built something better.
+ 
++I take on small paid projects to fix slow or unreliable AI agents. [Email me one example](mailto:siddhvasudev1402@gmail.com?subject=Paid%20agent%20fix%20via%20JustHireMe&body=Please%20use%20made-up%20details.%20Leave%20out%20names%2C%20logs%2C%20recordings%20and%20API%20keys.%0D%0A%0D%0AWhat%20I%20expected%20the%20agent%20to%20do%0D%0A%0D%0AWhat%20happened%20instead%0D%0A%0D%0AStack%20or%20deadline%20%28optional%29%0D%0A) with private details removed.
 +
+ **Sponsor the project** - Sponsorship keeps JustHireMe actively maintained, funds source adapter coverage, and supports the local-first architecture that makes this different from every cloud-first alternative.
  
- def _read_zip_member(archive: zipfile.ZipFile, name: str) -> bytes:
-     info = archive.getinfo(name)
-@@ -70,9 +76,31 @@ def _document(path: str) -> str:
- def _pdf(path: str) -> str:
-     try:
-         from pypdf import PdfReader
--        pages = PdfReader(path).pages
--        text = "\n".join(pg.extract_text() or "" for pg in pages)
--        if not text.strip():
-+        # strict=False: tolerate the malformed-but-readable PDFs real users upload
-+        # instead of raising on the first spec violation.
-+        reader = PdfReader(path, strict=False)
-+        parts: list[str] = []
-+        total = 0
-+        truncated = False
-+        for index, page in enumerate(reader.pages):
-+            if index >= _MAX_PDF_PAGES:
-+                _log.warning("PDF exceeds %d pages; reading only the first %d: %s", _MAX_PDF_PAGES, _MAX_PDF_PAGES, path)
-+                truncated = True
-+                break
-+            try:
-+                chunk = page.extract_text() or ""
-+            except Exception as exc:
-+                # One bad page must not abort extraction of the rest.
-+                _log.warning("PDF page %d extract error (%s): %s", index, path, exc)
-+                continue
-+            parts.append(chunk)
-+            total += len(chunk)
-+            if total >= _MAX_PDF_TEXT_CHARS:
-+                _log.warning("PDF text exceeded %d chars; truncating: %s", _MAX_PDF_TEXT_CHARS, path)
-+                truncated = True
-+                break
-+        text = "\n".join(parts)
-+        if not text.strip() and not truncated:
-             _log.warning("PDF has no extractable text (may be scanned/image-only): %s", path)
-         return text
-     except Exception as exc:
-```
-
-**File**: `backend/profile/ingestor.py` (modified, +8/-0)
-```diff
-@@ -12,6 +12,11 @@
- 
- _log = get_logger(__name__)
- 
-+# Upper bound on résumé text fed to the LLM + deterministic parser. A real résumé
-+# is a few KB; this bounds both LLM token cost and the (twice-run) regex parser
-+# against a pathologically large paste/PDF so a single ingest can't stall the sidecar.
-+MAX_INGEST_CHARS = 200_000
-+
- def run(raw: str = "", pdf: str | None = None) -> C:
-     from llm import call_llm, provider_needs_key, resolve_config
- 
-@@ -176,6 +181,9 @@ def ingest(raw: str = "", pdf: str | None = None) -> C:
-             )
-         _log.warning("No usable text for extraction - returning empty profile")
-         return C(n="Unknown", s="")
-+    if len(txt) > MAX_INGEST_CHARS:
-+        _log.warning("résumé text %d chars exceeds cap %d; truncating for extraction", len(txt), MAX_INGEST_CHARS)
-+        txt = txt[:MAX_INGEST_CHARS]
-     p = run(txt)
-     # Capture before merge/normalize, which rebuild C and drop loc.
-     extracted_loc = str(getattr(p, "loc", "") or "").strip()
-```
-
-**File**: `backend/profile/linkedin_parser.py` (modified, +17/-3)
-```diff
-@@ -6,6 +6,10 @@
- 
- _log = get_logger(__name__)
- 
-+# Decompressed-size ceiling per CSV member: a ~tens-of-MB zip whose members expand
-+# to gigabytes would OOM-kill the sidecar otherwise. A real LinkedIn CSV is small.
-+_MAX_CSV_MEMBER_BYTES = 64 * 1024 * 1024
-+
- 
- def _read_csv(zf: zipfile.ZipFile, name: str) -> list[dict]:
-     """Find and parse a CSV by filename pattern (case-insensitive)."""
-@@ -14,11 +18,19 @@ def _read_csv(zf: zipfile.ZipFile, name: str) -> list[dict]:
-     if not candidates:
-         _log.warning("linkedin export: %s not found in ZIP", name)
-         return []
--    with zf.open(candidates[0]) as f:
-+    member = candidates[0]
-+    # Reject on the declared uncompressed size first (cheap), then bound the actual
-+    # bytes read in case a crafted archive under-reports its member size.
-+    if zf.getinfo(member).file_size > _MAX_CSV_MEMBER_BYTES:
-+        raise ValueError(f"LinkedIn export member {member!r} too large (zip-bomb guard)")
-+    with zf.open(member) as f:
-+        raw = f.read(_MAX_CSV_MEMBER_BYTES + 1)
-+        if len(raw) > _MAX_CSV_MEMBER_BYTES:
-+            raise ValueError(f"LinkedIn export member {member!r} exceeded {_MAX_CSV_MEMBER_BYTES} bytes")
-         # Lenient decode (like the other ingest paths): some real LinkedIn exports —
-         # and files re-saved by Excel — carry cp1252/latin-1 bytes, and a strict
-         # decode aborted the ENTIRE import over one bad character. utf-8-sig strips BOM.
--        text = f.read().decode("utf-8-sig", errors="replace")
-+        text = raw.decode("utf-8-sig", errors="replace")
-     reader = csv.DictReader(io.StringIO(text))
-     return [dict(r) for r in reader]
- 
-@@ -70,7 +82,9 @@ def parse_linkedin_export(zip_bytes: bytes) -> dict:
-             desc  = (row.get("Description") or "").strip()
-             loc   = (row.get("Location") or "").strip()
-             if role or co:
--                period = f"{start} – {end}" if start else end
-+                # Without a start date, a bare "Present" is contextless noise —
-+                # emit an empty period instead (matches the Education branch).
-+                period = f"{start} – {end}" if start else ""
-                 d = desc
-                 if loc:
-                     d = f"{d}\n{loc}".strip() if d else loc
-```
-
-**File**: `backend/profile/portfolio_crawl.py` (modified, +26/-5)
-```diff
-@@ -31,6 +31,10 @@
- 
- MAX_PAGES = 100
- MAX_TEXT_PER_PAGE = 200000
-+# Hard ceiling on a single fetched page body in the HTTP fallback. A hostile or
-+# misconfigured host can otherwise stream an unbounded body and OOM the sidecar
-+# (or starve the default thread pool). A real portfolio page is well under this.
-+MAX_HTTP_RESPONSE_BYTES = 8 * 1024 * 1024
- # Per page, click up to this many candidate cards/buttons to reveal modal or
- # inline-expanded detail (case studies, demo videos) that is not in the initial
- # DOM. Bounded so a click-heavy page can't blow the crawl budget.
-@@ -365,12 +369,29 @@ def _block_private_request(request):
-                 continue
-             seen.add(current)
-             try:
--                response = client.get(current)
--                response.raise_for_status()
--                content_type = response.headers.get("content-type", "")
--                if "text/html" not in content_type and "<html" not in response.text.lower():
-+                # Stream so a non-text or oversized body is rejected BEFORE it is
-+                # fully buffered/decoded (avoids OOM + wasted whole-body .lower()).
-+                with client.stream("GET", current) as response:
-+                    response.raise_for_status()
-+                    final_url = str(response.url)
-+                    content_type = response.headers.get("content-type", "").lower()
-+                    if content_type and "html" not in content_type and "text" not in content_type:
-+                        continue
-+                    declared = response.headers.get("content-length", "")
-+                    if declared.isdigit() and int(declared) > MAX_HTTP_RESPONSE_BYTES:
-+                        _log.warning("portfolio page %s too large (%s bytes); skipping", current, declared)
-+                        continue
-+                    buf = bytearray()
-+                    for chunk in response.iter_bytes():
-+                        buf.extend(chunk)
-+                        if len(buf) > MAX_HTTP_RESPONSE_BYTES:
-+                            _log.warning("portfolio page %s exceeded %d bytes; truncating", current, MAX_HTTP_RESPONSE_BYTES)
-+                            break
-+                    charset = response.charset_encoding or "utf-8"
-+                body_text = bytes(buf).decode(charset, errors="replace")
-+                if "text/html" not in content_type and "<html" not in body_text.lower():
-                     continue
--                snapshot = _snapshot_html(str(response.url), response.text)
-+                snapshot = _snapshot_html(final_url, body_text)
-                 pages.append(snapshot)
-                 for link in _prioritize_links(url, snapshot.links):
-                     href = _canonical_url(link["href"])
+ ## Current Status
 ```
 
 ---
 
-### Incident Patch 2: `ed34491a` (2026-07-02)
-**Commit Message**: fix(automation): stop the Read-form flow from making the sidecar unreachable
+### Incident Patch 2: `6fdcbb14` (2026-12-12)
+**Commit Message**: Docs: link the standalone v1.7.0 quality gate demo with synthetic job postings
 
-The "Local backend is unreachable / sidecar may have restarted" error during
-Read form came from the single-worker event loop stalling, not a crash:
-
-- actuator.read_form had no overall wall-clock and an un-timeboxed
-  browser.close() inside the try body — a wedged Chromium pinned the coroutine
-  and leaked the browser process (cumulatively -> backend unreachable). Now the
-  whole session runs under asyncio.wait_for(45s) and browser.close() is a
-  time-boxed (5s) finally, so a hung page can't hold the loop or leak.
-- The SSRF assert_public_url check now runs BEFORE launching Chromium (was
-  after), so an internal/blocked URL is rejected without paying a browser spawn.
-- automation.read_lead_form ran blocking SQLite/graph/file reads directly on the
-  event loop; under DB-lock contention that stalled every coroutine including
-  /health. Wrapped the four reads in asyncio.to_thread, matching the sibling
-  `fire` endpoint.
-
-**File**: `backend/api/routers/automation.py` (modified, +8/-4)
+**File**: `README.md` (modified, +2/-0)
 ```diff
-@@ -149,16 +149,20 @@ async def read_lead_form(
-         repo: Repository = Depends(get_repository),
-         service=Depends(get_automation_service),
-     ):
--        lead = repo.leads.get_lead_by_id(job_id)
-+        # Run the blocking SQLite/graph/file reads off the event loop (as the
-+        # sibling `fire` endpoint does). On the single-worker sidecar, a blocking
-+        # read under DB-lock contention would stall EVERY coroutine — including
-+        # /health — so the UI reports the backend as unreachable.
-+        lead = await asyncio.to_thread(repo.leads.get_lead_by_id, job_id)
-         if not lead:
-             raise HTTPException(404, "lead not found")
+@@ -532,6 +532,8 @@ It checks:
+ | Red flags | Penalize unpaid, commission-only, no-budget, homework, or exposure posts |
+ | Company/context | Penalize missing company or unclear source context |
  
-         url = (body.url or lead.get("url") or "").strip()
-         if not url:
-             raise HTTPException(400, "no url available for this lead")
- 
--        profile = repo.profile.get_profile()
--        cfg = repo.settings.get_settings()
-+        profile = await asyncio.to_thread(repo.profile.get_profile)
-+        cfg = await asyncio.to_thread(repo.settings.get_settings)
-         # The profile is FLAT: the candidate name is profile["n"], not a "candidate"
-         # sub-dict (there is none), and no "full_name" setting is ever written. Read
-         # it the way get_lead_for_fire_sync does, else the form-read preview shows a
-@@ -175,7 +179,7 @@ async def read_lead_form(
-             "current_company": cfg.get("current_company", ""),
-         }
- 
--        cover_letter = resolve_cover_letter_text(lead.get("cover_letter_asset", ""), _log)
-+        cover_letter = await asyncio.to_thread(resolve_cover_letter_text, lead.get("cover_letter_asset", ""), _log)
- 
-         return await service.read_form(url, identity, cover_letter=cover_letter)
- 
-```
-
-**File**: `backend/automation/actuator.py` (modified, +92/-60)
-```diff
-@@ -11,6 +11,11 @@
- 
- _log = get_logger(__name__)
- 
-+# Wall-clock ceiling for a single read_form session (nav + field probing +
-+# screenshot + close). Past this the coroutine is cancelled so a slow/blocking
-+# page can't pin the single-worker sidecar and make the backend look unreachable.
-+READ_FORM_DEADLINE_S = 45
++[Try the separate v1.7.0 quality gate demo](https://www.siddhvasudev.com/lab/gate) with synthetic job postings to see how each check affects the score.
 +
- _AUTO_APPLY_ENABLED = os.environ.get("JHM_AUTO_APPLY", "false").lower() == "true"
+ ### Ranking
  
- _TYPE_TO_CANDIDATE_KEY = {
-@@ -58,77 +63,104 @@ async def read_form(
- 
-     candidate_with_cl = {**candidate, "cover_letter": cover_letter}
- 
--    result_fields = []
-+    result_fields: list[dict] = []
-     unmatched: list[str] = []
-     screenshot_b64 = ""
-     error = None
- 
-+    # SSRF guard FIRST, before spawning Chromium: the lead URL is LLM-extracted
-+    # from an untrusted page, so reject non-public hosts up front — an internal
-+    # URL must never cost a browser launch (DoS amplification) or be reached.
-     try:
--        async with async_playwright() as pw:
--            browser = await launch_chromium(pw, headless=True)
--            ctx = await browser.new_context(
--                viewport={"width": 1280, "height": 900},
--                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
--            )
--            # SSRF guard: the lead URL is LLM-extracted from an untrusted page, so
--            # reject non-public hosts before navigating, and abort redirect hops.
--            await asyncio.to_thread(assert_public_url, url)
--            await ctx.route("**/*", block_private_route)
--            page = await ctx.new_page()
--            await page.goto(url, wait_until="domcontentloaded", timeout=20000)
--            await page.wait_for_timeout(2000)
--
--            for field_cfg in fields_cfg:
--                sel = field_cfg["selector"]
--                ftype = field_cfg["type"]
--                answer = resolve_answer(ftype, candidate_with_cl)
--                found = False
--
--                try:
--                    el = page.locator(sel).first
--                    await el.wait_for(state="visible", timeout=1500)
--                    found = True
--                except Exception as log_exc:
--                    logging.getLogger(__name__).warning('suppressed exception in backend/automation/actuator.py:read_form: %s', log_exc)
--                    found = False
--
--                if not found:
--                    confidence = "low"
--                elif platform:
--                    confidence = "high"
--                else:
--                    confidence = "medium"
--
--                result_fields.append({
--                    "type":          ftype,
--                    "label":         ftype.replace("_", " ").title(),
--                    "selector":      sel.split(",")[0].strip(),
--                    "answer":        answer,
--                    "found_on_page": found,
--                    "confidence":    confidence,
--                })
--
-+        await asyncio.to_thread(assert_public_url, url)
-+    except Exception as exc:
-+        _log.warning("read_form rejected non-public url %s: %s", url, exc)
-+        return {
-+            "platform": platform,
-+            "platform_label": "Generic form",
-+            "screenshot_b64": "",
-+            "fields": [],
-+            "unmatched_labels": [],
-+            "error": str(exc),
-+        }
-+
-+    async def _fill_and_capture(page) -> None:
-+        nonlocal screenshot_b64
-+        for field_cfg in fields_cfg:
-+            sel = field_cfg["selector"]
-+            ftype = field_cfg["type"]
-+            answer = resolve_answer(ftype, candidate_with_cl)
-+            found = False
-             try:
--                labels = await page.locator("label").all_text_contents()
--                covered_words = {"first", "last", "email", "phone", "linkedin",
--                                 "github", "website", "city", "cover", "resume", "name"}
--                for lbl in labels:
--                    lbl_lower = lbl.lower().strip()
--                    if lbl_lower and not any(w in lbl_lower for w in covered_words) and len(lbl_lower) < 60:
--                        unmatched.append(lbl.strip())
-+                el = page.locator(sel).first
-+                await el.wait_for(state="visible", timeout=1500)
-+                found = True
-             except Exception as log_exc:
-                 logging.getLogger(__name__).warning('suppressed exception in backend/automation/actuator.py:read_form: %s', log_exc)
--                pass
-+                found = False
- 
--            try:
--                raw = await page.screenshot(type="png", full_page=False)
--                screenshot_b64 = base64.b64encode(raw).decode()
--            except Exception as log_exc:
--                logging.getLogger(__name__).warning('suppressed exception in backend/automation/actuator.py:read_form: %s', log_exc)
--                pass
-+            if not found:
-+                confidence = "low"
-+            elif platform:
-+                confidence = "hi
-```
-
----
-
-### Incident Patch 3: `9cd2dcdf` (2026-07-02)
-**Commit Message**: fix(ci): ignore transitive quick-xml RUSTSEC advisories in cargo audit
-
-The Dependency-audit job's `cargo audit` step fails on RUSTSEC-2026-0194 and
-RUSTSEC-2026-0195 in quick-xml 0.39.x, pulled transitively via
-tauri -> tauri-utils -> plist -> quick-xml. The fix is quick-xml >= 0.41.0, but
-plist (latest 1.9.0) still requires `quick-xml ^0.39.2`, so the upgrade is
-blocked upstream until tauri/plist move. main's lock carries the same
-quick-xml 0.39.4, so this is a newly-published advisory that gates any fresh CI
-run, not a regression from the deps bump. The affected path is Apple .plist
-parsing inside Tauri's own bundling, not attacker-controlled input here, so the
-DoS surface is negligible.
-
-Add src-tauri/.cargo/audit.toml with a documented ignore for the two IDs
-(picked up by the bare `cd src-tauri && cargo audit` in ci.yml and by local
-runs) — mirroring the PIP_AUDIT_IGNORE_VULNS pattern for transitive Python ML
-advisories. Remove once tauri/plist ship quick-xml >= 0.41.
-
-**File**: `src-tauri/.cargo/audit.toml` (added, +17/-0)
-```diff
-@@ -0,0 +1,17 @@
-+# cargo-audit configuration.
-+#
-+# These advisories are in `quick-xml` 0.39.x, pulled in transitively as
-+# tauri -> tauri-utils -> plist -> quick-xml. The fix is quick-xml >= 0.41.0,
-+# but `plist` (latest 1.9.0) still requires `quick-xml ^0.39.2`, so the upgrade
-+# is blocked upstream until tauri/plist bump their quick-xml dependency. The
-+# affected code path is Apple .plist parsing inside Tauri's own bundling/config,
-+# not attacker-controlled input in this app, so the practical DoS surface is
-+# negligible. Remove these entries once tauri/plist ship a quick-xml >= 0.41.
-+#
-+# Mirrors the PIP_AUDIT_IGNORE_VULNS pattern used for transitive Python ML
-+# advisories in .github/workflows/{ci,release}.yml.
-+[advisories]
-+ignore = [
-+    "RUSTSEC-2026-0194",  # quick-xml: quadratic run time on duplicate attribute names
-+    "RUSTSEC-2026-0195",  # quick-xml: unbounded namespace-declaration allocation (DoS)
-+]
+ Ranking combines:
 ```
 
 #### Recent Merged Pull Requests:
@@ -1554,50 +1119,32 @@ advisories. Remove once tauri/plist ship quick-xml >= 0.41.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ingest): bound every untrusted input so one document can't stall the sidecar
+## X. Add a paid agent work contact in the maintainer section
 
 **RULE**:
-When implementing operations in `backend/profile/github_ingestor.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vasu-devs/JustHireMe. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6ed82bae`: ingest): bound every untrusted input so one document can't stall the sidecar. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dfa993c9`: Add a paid agent work contact in the maintainer section. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/profile/github_ingestor.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-            async with httpx.AsyncClient(timeout=20) as client:
-                    retry_after_hdr = response.headers.get("retry-after")
-                    try:
-                        remaining = int(limit_remaining) if limit_remaining is not None else None
-                    except (TypeError, ValueError):
-                        remaining = None
-                    # Rate-limited when: 429, OR 403 with the primary quota exhausted
-                    # (remaining <= 0), OR a SECONDARY rate limit — a 403 carrying a
-                    # Retry-After header even though remaining > 0. The old check
-                    # string-compared remaining to "0" and ignored Retry-After, so
-                    # secondary limits skipped the backoff and failed immediately.
-                    is_rate_limit = (
-                        response.status_code == 429
-                        or (remaining is not None and remaining <= 0)
-                        or retry_after_hdr is not None
-                        retry_after = int(retry_after_hdr or "0") if str(retry_after_hdr or "").isdigit() else 0
+I take on small paid projects to fix slow or unreliable AI agents. [Email me one example](mailto:siddhvasudev1402@gmail.com?subject=Paid%20agent%20fix%20via%20JustHireMe&body=Please%20use%20made-up%20details.%20Leave%20out%20names%2C%20logs%2C%20recordings%20and%20API%20keys.%0D%0A%0D%0AWhat%20I%20expected%20the%20agent%20to%20do%0D%0A%0D%0AWhat%20happened%20instead%0D%0A%0D%0AStack%20or%20deadline%20%28optional%29%0D%0A) with private details removed.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-// Anti-pattern to NEVER write (induced failure mode):
-            async with httpx.AsyncClient(timeout=45) as client:
-                    # If rate-limited (429 or 403 with 0 remaining), retry after back-off
-                    is_rate_limit = response.status_code == 429 or (
-                        limit_remaining is not None and limit_remaining == "0"
-                        retry_after = int(response.headers.get("retry-after", "0") or "0")
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6ed82bae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dfa993c9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

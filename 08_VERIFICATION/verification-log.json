@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-BFEK",
-    "timestamp": "2026-12-11T06:41:43.100Z",
-    "repository": "nats-io/nats-server",
-    "learningId": "learn-github-nats-io-nats-server",
-    "contentHash": "fe3a9e7fc867a28f998fc9fe42b6ea44bbda67e3afd7b938ab153ffacc012bdb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-BJT5",
     "timestamp": "2026-12-11T06:41:48.809Z",
     "repository": "matrixorigin/matrixone",
@@ -7490,6 +7475,21 @@
     "repository": "lioensky/VCPToolBox",
     "learningId": "learn-github-lioensky-vcptoolbox",
     "contentHash": "003b2471f622c1f2e88059991996ef327de91adb47a98f8769df8f085bd34df2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-SAWA",
+    "timestamp": "2026-12-12T22:06:18.154Z",
+    "repository": "vasu-devs/JustHireMe",
+    "learningId": "learn-github-vasu-devs-justhireme",
+    "contentHash": "678f662fbac6a035d8523c6d406f06de5622e442a67f91f823a21fa5971cdfa7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
