@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-45H6",
-    "timestamp": "2026-12-10T05:52:23.994Z",
-    "repository": "1Password/typeshare",
-    "learningId": "learn-github-1password-typeshare",
-    "contentHash": "be0c91f25d8484ba731d54c7fac3ecc29aa2600cdd6912771042ead6ebf5ef68",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-4B5H",
-    "timestamp": "2026-12-10T05:52:31.349Z",
-    "repository": "onejs/one",
-    "learningId": "learn-github-onejs-one",
-    "contentHash": "0a724cc29da7599bcc195c97eb809a0c85c253e91f1821a6a0ca00edc5460308",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-4BZH",
-    "timestamp": "2026-12-10T05:52:32.429Z",
-    "repository": "clastix/kamaji",
-    "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "05e8607bcd48f66fe15d3ebe0c7434583ef7036a6e410214aa7d8391b04eeed2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-4G3E",
     "timestamp": "2026-12-10T05:52:37.754Z",
     "repository": "genkit-ai/genkit",
@@ -7490,6 +7445,51 @@
     "repository": "apple/foundationdb",
     "learningId": "learn-github-apple-foundationdb",
     "contentHash": "0a4a523c9bc08fac82752a75d4cff50b44cdf5d38f388186d00e2bfd17daccd9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-RXJO",
+    "timestamp": "2026-12-12T04:50:15.060Z",
+    "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
+    "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
+    "contentHash": "ebc2c9d2efc53c091efc3fdd846833baf2aea2398195ac6e11b7f4f60fc9ad31",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-S4V2",
+    "timestamp": "2026-12-12T04:50:24.542Z",
+    "repository": "diggerhq/digger",
+    "learningId": "learn-github-diggerhq-digger",
+    "contentHash": "7181dc14d65a0becc058e5b38aca7727826292b8574e13f8a794d0ab6d3087a6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-S9OY",
+    "timestamp": "2026-12-12T04:50:30.802Z",
+    "repository": "arangodb/arangodb",
+    "learningId": "learn-github-arangodb-arangodb",
+    "contentHash": "5cf287c37d8ae606a1422591c6436cb580be5e20ee79b1a9a32f78e1027e7b00",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T04:37:47.382Z",
+  "last_updated": "2026-12-12T04:50:42.067Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T03:59:56.429Z",
@@ -743,7 +743,7 @@
       "staged_for_review": 0
     },
     "arangodb-arangodb-learnings.md": {
-      "processed_at": "2026-12-10T02:12:56.936Z",
+      "processed_at": "2026-12-12T04:50:38.134Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2468,7 +2468,7 @@
       "staged_for_review": 0
     },
     "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md": {
-      "processed_at": "2026-12-11T02:49:04.346Z",
+      "processed_at": "2026-12-12T04:50:35.137Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3303,7 +3303,7 @@
       "staged_for_review": 0
     },
     "diggerhq-digger-learnings.md": {
-      "processed_at": "2026-12-05T10:34:27.225Z",
+      "processed_at": "2026-12-12T04:50:36.053Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4758,7 +4758,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9987,
+  "total_dossiers_evaluated": 9990,
   "total_canonical_promoted": 894,
-  "total_staged_for_review": 7406
+  "total_staged_for_review": 7408
 }

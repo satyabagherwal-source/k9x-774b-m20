@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T04:36:53.651Z",
+  "last_updated": "2026-12-12T04:50:30.819Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1415,14 +1415,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-      "content_hash": "8287d75a6d0a2e5148604fb27be5eda040cdd514f7c57c6b8217386b4c876aa8",
-      "verified_at": "2026-12-11T02:48:43.863Z",
+      "content_hash": "ebc2c9d2efc53c091efc3fdd846833baf2aea2398195ac6e11b7f4f60fc9ad31",
+      "verified_at": "2026-12-12T04:50:15.077Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T02:48:43.863Z"
+      "last_updated": "2026-12-12T04:50:15.077Z"
     },
     "NaiveAI/Naive-N0.5-Flash": {
       "repository": "NaiveAI/Naive-N0.5-Flash",
@@ -7641,14 +7641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arangodb-arangodb",
-      "content_hash": "94206ebe7edce5c583eb895952c7c3224f77ad3caafeafe82178d45401cd91a6",
-      "verified_at": "2026-12-10T02:12:51.164Z",
+      "content_hash": "5cf287c37d8ae606a1422591c6436cb580be5e20ee79b1a9a32f78e1027e7b00",
+      "verified_at": "2026-12-12T04:50:30.818Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T02:12:51.164Z"
+      "last_updated": "2026-12-12T04:50:30.818Z"
     },
     "chakra-ui/ark": {
       "repository": "chakra-ui/ark",
@@ -8016,14 +8016,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-diggerhq-digger",
-      "content_hash": "cc3b687bd9589cd339d1613aecfd9827a8129af6389c91915cb62c2b50b05af8",
-      "verified_at": "2026-12-05T10:34:17.871Z",
+      "content_hash": "7181dc14d65a0becc058e5b38aca7727826292b8574e13f8a794d0ab6d3087a6",
+      "verified_at": "2026-12-12T04:50:24.560Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T10:34:17.871Z"
+      "last_updated": "2026-12-12T04:50:24.560Z"
     },
     "pingcap/talent-plan": {
       "repository": "pingcap/talent-plan",

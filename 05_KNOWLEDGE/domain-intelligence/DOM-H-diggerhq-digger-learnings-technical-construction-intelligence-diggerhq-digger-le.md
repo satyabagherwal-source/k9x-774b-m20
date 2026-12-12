@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-17T12:26:14.315Z",
+  "timestamp": "2026-12-12T04:50:36.522Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-diggerhq-digger-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [diggerhq-digger-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-17T12:26:14.315Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T04:50:36.522Z`  
 > **Learning ID**: `LEARN-EVO-diggerhq-digger-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from diggerhq-digger-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/diggerhq-digger-learnings.md`  
 > **Source**: github ([https://github.com/diggerhq/digger](https://github.com/diggerhq/digger))  
-> **Source Version**: `3dc1c51e`  
+> **Source Version**: `46af362b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-17T12:24:55.796Z  
+> **Timestamp**: 2026-12-12T04:50:22.577Z  
 > **Learning ID**: `learn-github-diggerhq-digger`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/diggerhq-digger-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/diggerhq/digger](https://github.com/diggerhq/digger))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-17T12:24:55.789Z  
+> **Harvest Timestamp**: 2026-12-12T04:50:22.570Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Digger is an open source IaC orchestration tool. Digger allows you to run IaC in your existing CI pipeline ⚡️  
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5073 stars
+- **Stars / Engagement**: 5111 stars
 
 ---
 
@@ -92,7 +92,7 @@ func InternalApiAuth() gin.HandlerFunc {
 			return
 		}
 		token := strings.TrimPrefix(authHeader, "Bearer ")
-		if token != webhookSecret {
+		if !secretMatches(webhookSecret, token) {
 			c.String(http.StatusForbidden, "invalid token")
 			c.Abort()
 			return
@@ -1400,137 +1400,784 @@ func SetPRCheckForJobs(ghService *github2.GithubService, prNumber int, jobs []sc
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3dc1c51e` (2026-11-16)
-**Commit Message**: fix: index digger_jobs.digger_job_id and other hot lookups (#2771)
+### Incident Patch 1: `edf50eea` (2026-12-10)
+**Commit Message**: fix(backend): compare configured API secrets in constant time (#2738)
 
-**File**: `backend/migrations/20261116181630.sql` (added, +18/-0)
+HttpBasicApiAuth compared the bearer token with BEARER_AUTH_TOKEN, and
+InternalApiAuth compared it with DIGGER_INTERNAL_SECRET, using == and
+!=. Those comparisons take longer the more leading bytes match, and an
+unset variable compares equal to an empty token.
+
+Add secretMatches, which uses crypto/subtle and never matches when the
+configured secret is empty, and use it in both places.
+
+This is hardening rather than a fix for a known exploit. Remote timing
+attacks against a long random token are impractical, and net/http trims
+header whitespace, so a real request can't present an empty bearer
+token. The tests reach that case through httptest, which doesn't trim.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `backend/middleware/basic.go` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,18 @@
-+-- atlas:txmode none
+@@ -74,7 +74,7 @@ func HttpBasicApiAuth() gin.HandlerFunc {
+ 				slog.Debug("Job token verified", "organisationId", jobToken.OrganisationID, "accessLevel", jobToken.Type)
+ 				c.Next()
+ 			}
+-		} else if token == os.Getenv("BEARER_AUTH_TOKEN") {
++		} else if secretMatches(os.Getenv("BEARER_AUTH_TOKEN"), token) {
+ 			slog.Debug("Using admin bearer token")
+ 			setDefaultOrganisationId(c)
+ 			c.Set(ACCESS_LEVEL_KEY, models.AdminPolicyType)
+```
+
+**File**: `backend/middleware/secrets.go` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++package middleware
 +
-+-- Lookups by digger_job_id were sequential scans: the model's index tag used a
-+-- comma instead of a semicolon, so GORM never declared it, and the index named
-+-- idx_digger_job_id ended up on batch_id. Built CONCURRENTLY so writes are not
-+-- blocked while the 3.7 GB table is indexed.
-+-- Create index "idx_digger_jobs_digger_job_id" to table: "digger_jobs"
-+CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_digger_jobs_digger_job_id" ON "public"."digger_jobs" ("digger_job_id");
-+-- Create index "idx_job_tokens_value" to table: "job_tokens"
-+CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_job_tokens_value" ON "public"."job_tokens" ("value");
-+-- Create index "idx_digger_batches_repo_pr" to table: "digger_batches"
-+CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_digger_batches_repo_pr" ON "public"."digger_batches" ("repo_full_name", "pr_number");
-+-- Create index "idx_github_digger_job_links_digger_job_id" to table: "github_digger_job_links"
-+CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_github_digger_job_links_digger_job_id" ON "public"."github_digger_job_links" ("digger_job_id");
-+-- Create index "idx_digger_job_parent_links_digger_job_id" to table: "digger_job_parent_links"
-+CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_digger_job_parent_links_digger_job_id" ON "public"."digger_job_parent_links" ("digger_job_id");
-+-- Create index "idx_parent_digger_job_id" to table: "digger_job_parent_links"
-+CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_parent_digger_job_id" ON "public"."digger_job_parent_links" ("parent_digger_job_id");
++import "crypto/subtle"
++
++// secretMatches reports whether presented equals the configured secret. It
++// compares in constant time, and an empty configured secret matches nothing,
++// so an unset environment variable can't authenticate an empty token.
++func secretMatches(configured string, presented string) bool {
++	if configured == "" {
++		return false
++	}
++	return subtle.ConstantTimeCompare([]byte(configured), []byte(presented)) == 1
++}
 ```
 
-**File**: `backend/migrations/atlas.sum` (modified, +2/-1)
+**File**: `backend/middleware/secrets_test.go` (added, +54/-0)
 ```diff
-@@ -1,4 +1,4 @@
--h1:Yoa3j5DOMmrwiYi3e7uIy5Y32t7e4jmjUxerP0qXEGA=
-+h1:jDDLSQC1B38xcSFxvenQ9Dov6s333cyRH7Zjhr6OvcY=
- 20231227132525.sql h1:43xn7XC0GoJsCnXIMczGXWis9d504FAWi4F1gViTIcw=
- 20240115170600.sql h1:IW8fF/8vc40+eWqP/xDK+R4K9jHJ9QBSGO6rN9LtfSA=
- 20240116123649.sql h1:R1JlUIgxxF6Cyob9HdtMqiKmx/BfnsctTl5rvOqssQw=
-@@ -73,3 +73,4 @@ h1:Yoa3j5DOMmrwiYi3e7uIy5Y32t7e4jmjUxerP0qXEGA=
- 20251119004103.sql h1:zdyEn54C6mY5iKZ86LQWhOi13sSA2EMriE1lQ9wGi6w=
- 20251120020911.sql h1:JaybKP/PHLE3qt5+jA9k0sGFAMPl62T91SSMOC3W5Ow=
- 20251120060106.sql h1:MK5LjwWUr3nszLIzSJJBAy7d8Y2PvpDRV8qmTTnFfIM=
-+20261116181630.sql h1:tQJJvCs2fOEhclvIK08Nh3ghbbOvS644c/5Z35OC8sw=
+@@ -0,0 +1,54 @@
++package middleware
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/gin-gonic/gin"
++	"github.com/stretchr/testify/assert"
++)
++
++func TestSecretMatches(t *testing.T) {
++	assert.True(t, secretMatches("s3cret", "s3cret"))
++	assert.False(t, secretMatches("s3cret", "s3cre"))
++	assert.False(t, secretMatches("s3cret", ""))
++	assert.False(t, secretMatches("", ""), "an unset secret must not match an empty token")
++}
++
++func requestWithAuthorization(t *testing.T, handler gin.HandlerFunc, authorization string) int {
++	t.Helper()
++	gin.SetMode(gin.TestMode)
++
++	r := gin.New()
++	r.GET("/", handler, func(c *gin.Context) { c.String(http.StatusOK, "ok") })
++
++	req := httptest.NewRequest(http.MethodGet, "/", nil)
++	req.Header.Set("Authorization", authorization)
++	w := httptest.NewRecorder()
++	r.ServeHTTP(w, req)
++	return w.Code
++}
++
++func TestInternalApiAuth(t *testing.T) {
++	t.Setenv("DIGGER_INTERNAL_SECRET", "s3cret")
++	assert.Equal(t, http.StatusOK, requestWithAuthorization(t, InternalApiAuth(), "Bearer s3cret"))
++	assert.Equal(t, http.StatusForbidden, requestWithAuthorization(t, InternalApiAuth(), "Bearer wrong"))
++}
++
++func TestHttpBasicApiAuthRejectsWrongAdminToken(t *testing.T) {
++	t.Setenv("BEARER_AUTH_TOKEN", "admin-token")
++	assert.Equal(t, http.StatusForbidden, requestWithAuthorization(t, HttpBasicApiAuth(), "Bearer not-the-token"))
++}
++
++// net/http trims header whitespace, so a real request can't send an empty
++// bearer token. httptest doesn't, which lets these tests reach that case.
++func TestInternalApiAuthRejectsEmptyTokenWhenSecretIsUnset(t *testing.T) {
++	t.Setenv("DIGGER_INTERNAL_SECRET", "")
++	assert.Equal(t, http.StatusForbidden, requestWithAuthorization(t, InternalApiAuth(), "Bearer "))
++}
++
++func TestHttpBasicApiAuthRejectsEmptyTokenWhenAdminTokenIsUnset(t *testing.T) {
++	t.Setenv("BEARER_AUTH_TOKEN", "")
++	assert.Equal(t, http.StatusForbidden, requestWithAuthorization(t, HttpBasicApiAuth(), "Bearer "))
++}
 ```
 
-**File**: `backend/models/scheduler.go` (modified, +12/-12)
+**File**: `backend/middleware/webhook.go` (modified, +1/-1)
 ```diff
-@@ -25,8 +25,8 @@ type ImpactedProject struct {
- 
- type DiggerJobParentLink struct {
- 	gorm.Model
--	DiggerJobId       string `gorm:"size:50,index:idx_digger_job_id"`
--	ParentDiggerJobId string `gorm:"size:50,index:idx_parent_digger_job_id"`
-+	DiggerJobId       string `gorm:"size:50;index:idx_digger_job_parent_links_digger_job_id"`
-+	ParentDiggerJobId string `gorm:"size:50;index:idx_parent_digger_job_id"`
- }
- 
- type DiggerVCSType string
-@@ -41,7 +41,7 @@ type DiggerBatch struct {
- 	DiggerBatchID            string    `gorm:"size:20,index:idx_digger_batch_id"` // shorter version of the ID to be able to use in check run
- 	Layer                    uint
- 	VCS                      DiggerVCSType
--	PrNumber                 int
-+	PrNumber                 int `gorm:"index:idx_digger_batches_repo_pr,priority:2"`
- 	CommitSha                string
- 	CommentId                *int64
- 	CheckRunId               *string
-@@ -52,7 +52,7 @@ type DiggerBatch struct {
- 	DiggerConfig             string
- 	GithubInstallationId     int64
- 	GitlabProjectId          int
--	RepoFullName             string
-+	RepoFullName             string `gorm:"index:idx_digger_batches_repo_pr,priority:1"`
- 	RepoOwner                string
- 	RepoName                 string
- 	BatchType                orchestrator_scheduler.DiggerCommand
-@@ -66,7 +66,7 @@ type DiggerBatch struct {
- 
- type DiggerJob struct {
- 	gorm.Model
--	DiggerJobID                  string                                 `gorm:"size:50,index:idx_digger_job_id"`
-+	DiggerJobID                  string                                 `gorm:"size:50;index:idx_digger_jobs_digger_job_id"`
- 	Status                       orchestrator_scheduler.DiggerJobStatus `gorm:"index:idx_digger_jobs_status"`
- 	RunName                      string
- 	ProjectName                  string
-@@ -92,7 +92,7 @@ type DiggerJob struct {
- 	WorkflowFile    string
- 	WorkflowRunUrl  *string
- 	StatusUpdatedAt time.Time
--	ReporterType string `gorm:"default:'lazy'"` // temporary, to be replaced by SerializedReporterSpec
-+	ReporterType    string `gorm:"default:'lazy'"` // temporary, to be replaced by SerializedReporterSpec
- }
- 
- type DiggerJobSummary struct {
-@@ -105,7 +105,7 @@ type DiggerJobSummary struct {
- // These tokens will be pre
- type JobToken struct {
- 	gorm.Model
--	Value          string `gorm:"uniqueJobTokenIndex:idx_token"`
-+	Value          string `gorm:"index:idx_job_tokens_value"`
- 	Expiry         time.Time
- 	OrganisationID uint
- 	Organisation   Organisation
-@@ -122,7 +122,7 @@ const (
- // GithubDiggerJobLink links GitHub Workflow Job id to Digger's Job Id
- type GithubDiggerJobLink struct {
- 	gorm.Model
--	DiggerJobId         string `gorm:"size:50,index:idx_digger_job_id"`
-+	DiggerJobId         string `gorm:"size:50;index:idx_github_digger_job_links_digger_job_id"`
- 	RepoFullName        string
- 	GithubJobId         int64 `gorm:"index:idx_github_job_id"`
- 	GithubWorkflowRunId int64
-@@ -259,9 +259,9 @@ func GetCheckRunConclusionForJob(job *DiggerJob) (string, error) {
- 		return "failure", nil
+@@ -17,7 +17,7 @@ func InternalApiAuth() gin.HandlerFunc {
+ 			return
+ 		}
+ 		token := strings.TrimPrefix(authHeader, "Bearer ")
+-		if token != webhookSecret {
++		if !secretMatches(webhookSecret, token) {
+ 			c.String(http.StatusForbidden, "invalid token")
+ 			c.Abort()
+ 			return
+```
+
+---
+
+### Incident Patch 2: `dbca721b` (2026-12-10)
+**Commit Message**: fix: only let a job token update its own job's status (#2737)
+
+* fix(backend): record the job token in context for JWT auth
+
+The basic and noop API middleware store a verified job token under
+JOB_TOKEN_KEY, but JWTBearerTokenAuth only set the organisation and
+access level. Handlers that need to know which job token a request used
+couldn't tell under JWT auth. Set it the same way the other middleware
+does.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(backend): only let a job token update its own job's status
+
+SetJobStatusForProject looked up the job by the ID in the URL and never
+checked it against the caller. Any valid job token could change the
+status of any job, including marking a plan or apply as succeeded.
+
+Each job token is created for one job and embedded in that job's
+serialized spec as backend_job_token. When the caller authenticated
+with a job token, compare it with the one in the job's spec and return
+403 if they differ. Admin and API tokens behave as before.
+
+GetDiggerJob returns an empty job instead of an error for an unknown
+ID, and the handler then dereferenced its nil BatchID. Return 404 for
+that case first.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_
+
+**File**: `backend/controllers/projects.go` (modified, +16/-0)
+```diff
+@@ -658,6 +658,22 @@ func (d DiggerController) SetJobStatusForProject(c *gin.Context) {
+ 		return
  	}
- 	slog.Error("Unknown job status in GetCheckRunConclusionForJob - this will cause GitHub API 422 error",
--	"jobId", job.DiggerJobID,
--	"jobStatus", job.Status,
--	"jobStatusInt", int(job.Status),
--	"validStatuses", []string{"created", "triggered", "started", "queued_for_run", "succeeded", "failed"})
-+		"jobId", job.DiggerJobID,
-+		"jobStatus", job.Status,
-+		"jobStatusInt", int(job.Status),
-+		"validStatuses", []string{"created", "triggered", "started", "queued_for_run", "succeeded", "failed"})
- 	return "", fmt.Errorf("unknown job status: %v", job.Status)
+ 
++	// GetDiggerJob returns an empty job rather than an error when the ID is
++	// unknown.
++	if job.BatchID == nil {
++		c.String(http.StatusNotFound, "Job not found")
++		return
++	}
++
++	// Each job token is created for one job and embedded in that job's spec,
++	// so a caller authenticated with a job token may only update that job.
++	presentedJobToken := c.GetString(middleware.JOB_TOKEN_KEY)
++	if c.GetString(middleware.ACCESS_LEVEL_KEY) == models.CliJobAccessType && !jobTokenMatchesJob(presentedJobToken, job) {
++		slog.Warn("Job token does not belong to the job being updated", "jobId", jobId)
++		c.String(http.StatusForbidden, "Not allowed to access this resource")
++		return
++	}
++
+ 	batchId := *job.BatchID
+ 
+ 	slog.Debug("Fetching organization", "orgId", orgId, "jobId", jobId)
+```
+
+**File**: `backend/controllers/projects_helpers.go` (modified, +15/-0)
+```diff
+@@ -1,6 +1,7 @@
+ package controllers
+ 
+ import (
++	"crypto/subtle"
+ 	"encoding/json"
+ 	"fmt"
+ 	"log/slog"
+@@ -596,3 +597,17 @@ func UpdateCheckRunForJob(gh utils.GithubClientProvider, job *models.DiggerJob,
+ 	}
+ 	return nil
  }
++
++// jobTokenMatchesJob reports whether presented is the job token issued for
++// job. It fails closed when no token was presented or the job spec can't be
++// read.
++func jobTokenMatchesJob(presented string, job *models.DiggerJob) bool {
++	if presented == "" {
++		return false
++	}
++	var spec orchestrator_scheduler.JobJson
++	if err := json.Unmarshal(job.SerializedJobSpec, &spec); err != nil {
++		return false
++	}
++	return subtle.ConstantTimeCompare([]byte(spec.BackendJobToken), []byte(presented)) == 1
++}
+```
+
+**File**: `backend/controllers/set_job_status_auth_test.go` (added, +104/-0)
+```diff
+@@ -0,0 +1,104 @@
++package controllers
++
++import (
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"path/filepath"
++	"strings"
++	"testing"
++
++	"github.com/diggerhq/digger/backend/middleware"
++	"github.com/diggerhq/digger/backend/models"
++	orchestrator_scheduler "github.com/diggerhq/digger/libs/scheduler"
++	"github.com/gin-gonic/gin"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	"gorm.io/driver/sqlite"
++	"gorm.io/gorm"
++)
++
++func serializedJobSpecWithToken(t *testing.T, token string) []byte {
++	t.Helper()
++	spec, err := json.Marshal(orchestrator_scheduler.JobJson{BackendJobToken: token})
++	require.NoError(t, err)
++	return spec
++}
++
++func TestJobTokenMatchesJob(t *testing.T) {
++	job := &models.DiggerJob{SerializedJobSpec: serializedJobSpecWithToken(t, "cli:job-a")}
++
++	assert.True(t, jobTokenMatchesJob("cli:job-a", job))
++	assert.False(t, jobTokenMatchesJob("cli:job-b", job), "token issued for another job")
++	assert.False(t, jobTokenMatchesJob("", job), "no job token on the request")
++	assert.False(t, jobTokenMatchesJob("cli:job-a", &models.DiggerJob{}), "job without a spec")
++	assert.False(t, jobTokenMatchesJob("cli:job-a", &models.DiggerJob{SerializedJobSpec: serializedJobSpecWithToken(t, "")}), "spec without a token")
++	assert.False(t, jobTokenMatchesJob("cli:job-a", &models.DiggerJob{SerializedJobSpec: []byte("not json")}), "unreadable spec")
++}
++
++// setJobStatusTestJob stores a batch and one job whose spec carries jobToken,
++// in a fresh SQLite database.
++func setJobStatusTestJob(t *testing.T, jobToken string) *models.DiggerJob {
++	t.Helper()
++
++	gdb, err := gorm.Open(sqlite.Open(filepath.Join(t.TempDir(), "test.db")), &gorm.Config{})
++	require.NoError(t, err)
++	require.NoError(t, gdb.AutoMigrate(&models.DiggerBatch{}, &models.DiggerJob{}, &models.DiggerJobSummary{}))
++
++	previousDB := models.DB
++	models.DB = &models.Database{GormDB: gdb}
++	t.Cleanup(func() { models.DB = previousDB })
++
++	batch, err := models.DB.CreateDiggerBatch(models.DiggerVCSGithub, 1, "owner", "repo", "owner/repo", 1, "", "main",
++		orchestrator_scheduler.DiggerCommandPlan, nil, 0, "", false, true, nil, "sha", nil, nil)
++	require.NoError(t, err)
++	job, err := models.DB.CreateDiggerJob(batch.ID, serializedJobSpecWithToken(t, jobToken), "digger_workflow.yml", nil, nil, "lazy", "dev")
++	require.NoError(t, err)
++	return job
++}
++
++func setJobStatusWithJobToken(t *testing.T, jobId string, token string) *httptest.ResponseRecorder {
++	t.Helper()
++	gin.SetMode(gin.TestMode)
++
++	w := httptest.NewRecorder()
++	c, _ := gin.CreateTestContext(w)
++	c.Request = httptest.NewRequest(http.MethodPost, "/repos/owner-repo/projects/dev/jobs/"+jobId+"/set-status",
++		strings.NewReader(`{"status":"succeeded"}`))
++	c.Request.Header.Set("Content-Type", "application/json")
++	c.Params = gin.Params{{Key: "jobId", Value: jobId}}
++	c.Set(middleware.ORGANISATION_ID_KEY, uint(1))
++	c.Set(middleware.ACCESS_LEVEL_KEY, models.CliJobAccessType)
++	c.Set(middleware.JOB_TOKEN_KEY, token)
++
++	DiggerController{}.SetJobStatusForProject(c)
++	return w
++}
++
++func TestSetJobStatusRejectsJobTokenForAnotherJob(t *testing.T) {
++	job := setJobStatusTestJob(t, "cli:job-a")
++
++	w := setJobStatusWithJobToken(t, job.DiggerJobID, "cli:job-b")
++	assert.Equal(t, http.StatusForbidden, w.Code)
++
++	stored, err := models.DB.GetDiggerJob(job.DiggerJobID)
++	require.NoError(t, err)
++	assert.Equal(t, job.Status, stored.Status, "job status must not change")
++}
++
++func TestSetJobStatusReturnsNotFoundForUnknownJob(t *testing.T) {
++	setJobStatusTestJob(t, "cli:job-a")
++
++	w := setJobStatusWithJobToken(t, "does-not-exist", "cli:job-a")
++	assert.Equal(t, http.StatusNotFound, w.Code)
++}
++
++func TestSetJobStatusAcceptsJobTokenForItsOwnJob(t *testing.T) {
++	job := setJobStatusTestJob(t, "cli:job-a")
++
++	// The test database has no organisations table, so the handler fails
++	// with 500 when it looks one up, after the token check let the request
++	// through.
++	w := setJobStatusWithJobToken(t, job.DiggerJobID, "cli:job-a")
++	assert.Equal(t, http.StatusInternalServerError, w.Code)
++}
+```
+
+**File**: `backend/middleware/jwt.go` (modified, +1/-0)
+```diff
+@@ -192,6 +192,7 @@ func JWTBearerTokenAuth(auth services.Auth) gin.HandlerFunc {
+ 			} else {
+ 				c.Set(ORGANISATION_ID_KEY, jobToken.OrganisationID)
+ 				c.Set(ACCESS_LEVEL_KEY, jobToken.Type)
++				c.Set(JOB_TOKEN_KEY, jobToken.Value)
+ 				slog.Debug("Job token verified", "organisationId", jobToken.OrganisationID, "accessLevel", jobToken.Type)
+ 			}
+ 		} else if strings.HasPrefix(token, "t:") {
+```
+
+**File**: `backend/middleware/jwt_job_token_test.go` (added, +43/-0)
+```diff
+@@ -0,0 +1,43 @@
++package middleware
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"path/filepath"
++	"testing"
++
++	"github.com/diggerhq/digger/backend/models"
++	"github.com/diggerhq/digger/backend/services"
++	"github.com/gin-gonic/gin"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	"gorm.io/driver/sqlite"
++	"gorm.io/gorm"
++)
++
++func TestJWTBearerTokenAuthSetsJobTokenForJobTokens(t *testing.T) {
++	gin.SetMode(gin.TestMode)
++
++	gdb, err := gorm.Open(sqlite.Open(filepath.Join(t.TempDir(), "test.db")), &gorm.Config{})
++	require.NoError(t, err)
++	require.NoError(t, gdb.AutoMigrate(&models.Organisation{}, &models.JobToken{}))
++	previousDB := models.DB
++	models.DB = &models.Database{GormDB: gdb}
++	t.Cleanup(func() { models.DB = previousDB })
++
++	jobToken, err := models.DB.CreateDiggerJobToken(1)
++	require.NoError(t, err)
++
++	r := gin.New()
++	r.GET("/", JWTBearerTokenAuth(services.Auth{}), func(c *gin.Context) {
++		c.String(http.StatusOK, c.GetString(JOB_TOKEN_KEY))
++	})
++
++	req := httptest.NewRequest(http.MethodGet, "/", nil)
++	req.Header.Set("Authorization", "Bearer "+jobToken.Value)
++	w := httptest.NewRecorder()
++	r.ServeHTTP(w, req)
++
++	assert.Equal(t, http.StatusOK, w.Code)
++	assert.Equal(t, jobToken.Value, w.Body.String())
++}
+```
+
+---
+
+### Incident Patch 3: `46af362b` (2026-12-10)
+**Commit Message**: fix: reject unverified GitHub, GitLab, and Bitbucket webhooks (#2735)
+
+* fix(backend): reject GitHub webhooks when the webhook secret is unavailable
+
+GithubAppWebHook ignored the error from FetchCredentials and passed the
+result to github.ValidatePayload. When the secret is empty,
+ValidatePayload accepts a request with no signature header. That
+happened whenever GITHUB_WEBHOOK_SECRET was unset, and, with the EE
+provider, whenever the connection named by the request's
+X-GitHub-Hook-Installation-Target-ID didn't exist or had no webhook
+secret.
+
+Return 400 when the credential lookup fails or the webhook secret is
+empty, before reading the payload. Deliveries from a GitHub App with no
+webhook secret configured are now rejected; set one on the app and in
+GITHUB_WEBHOOK_SECRET or the VCS connection.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(ee): reject GitLab webhooks when the webhook secret is unset
+
+GitlabWebHookHandler compared DIGGER_GITLAB_WEBHOOK_SECRET with the
+X-Gitlab-Token header using !=. With the variable unset, a request
+without the header compared "" with "" and was accepted.
+
+Refuse every request when the secret is unset, compare the token in
+constant time
+
+**File**: `backend/controllers/github.go` (modified, +12/-0)
+```diff
+@@ -32,6 +32,18 @@ func (d DiggerController) GithubAppWebHook(c *gin.Context) {
+ 	appID := c.GetHeader("X-GitHub-Hook-Installation-Target-ID")
+ 
+ 	_, _, webhookSecret, _, err := d.GithubClientProvider.FetchCredentials(appID)
++	if err != nil {
++		slog.Error("Failed to fetch GitHub app credentials for webhook", "appID", appID, "error", err)
++		c.String(http.StatusBadRequest, "Error validating github app webhook's payload")
++		return
++	}
++	// ValidatePayload skips signature verification when the secret is empty,
++	// so refuse to process the webhook rather than accept an unsigned payload.
++	if webhookSecret == "" {
++		slog.Error("GitHub app webhook secret is not configured; rejecting webhook", "appID", appID)
++		c.String(http.StatusBadRequest, "Error validating github app webhook's payload")
++		return
++	}
+ 
+ 	payload, err := github.ValidatePayload(c.Request, []byte(webhookSecret))
+ 	if err != nil {
+```
+
+**File**: `backend/controllers/github_webhook_auth_test.go` (added, +84/-0)
+```diff
+@@ -0,0 +1,84 @@
++package controllers
++
++import (
++	"crypto/hmac"
++	"crypto/sha256"
++	"encoding/hex"
++	"errors"
++	"net/http"
++	"net/http/httptest"
++	"strings"
++	"testing"
++
++	"github.com/diggerhq/digger/backend/utils"
++	"github.com/gin-gonic/gin"
++	"github.com/stretchr/testify/assert"
++)
++
++// webhookCredentialsProvider returns a fixed webhook secret, or an error, from
++// FetchCredentials. Everything else comes from the mock provider.
++type webhookCredentialsProvider struct {
++	utils.DiggerGithubClientMockProvider
++	webhookSecret string
++	err           error
++}
++
++func (p webhookCredentialsProvider) FetchCredentials(string) (string, string, string, string, error) {
++	return "clientId", "clientSecret", p.webhookSecret, "", p.err
++}
++
++const pingPayload = `{"zen":"Keep it logically awesome.","hook_id":1}`
++
++func sendGithubWebhook(t *testing.T, provider utils.GithubClientProvider, signature string) *httptest.ResponseRecorder {
++	t.Helper()
++	gin.SetMode(gin.TestMode)
++
++	req := httptest.NewRequest(http.MethodPost, "/github/webhook", strings.NewReader(pingPayload))
++	req.Header.Set("Content-Type", "application/json")
++	req.Header.Set("X-GitHub-Event", "ping")
++	req.Header.Set("X-GitHub-Hook-Installation-Target-ID", "123")
++	if signature != "" {
++		req.Header.Set("X-Hub-Signature-256", signature)
++	}
++
++	w := httptest.NewRecorder()
++	c, _ := gin.CreateTestContext(w)
++	c.Request = req
++
++	DiggerController{GithubClientProvider: provider}.GithubAppWebHook(c)
++	return w
++}
++
++func signGithubPayload(secret string, payload string) string {
++	mac := hmac.New(sha256.New, []byte(secret))
++	mac.Write([]byte(payload))
++	return "sha256=" + hex.EncodeToString(mac.Sum(nil))
++}
++
++func TestGithubAppWebHookRejectsWhenWebhookSecretIsEmpty(t *testing.T) {
++	w := sendGithubWebhook(t, webhookCredentialsProvider{webhookSecret: ""}, "")
++	assert.Equal(t, http.StatusBadRequest, w.Code)
++}
++
++func TestGithubAppWebHookRejectsWhenCredentialLookupFails(t *testing.T) {
++	provider := webhookCredentialsProvider{err: errors.New("could not find app")}
++	w := sendGithubWebhook(t, provider, "")
++	assert.Equal(t, http.StatusBadRequest, w.Code)
++}
++
++func TestGithubAppWebHookRejectsUnsignedPayload(t *testing.T) {
++	w := sendGithubWebhook(t, webhookCredentialsProvider{webhookSecret: "s3cret"}, "")
++	assert.Equal(t, http.StatusBadRequest, w.Code)
++}
++
++func TestGithubAppWebHookRejectsWrongSignature(t *testing.T) {
++	provider := webhookCredentialsProvider{webhookSecret: "s3cret"}
++	w := sendGithubWebhook(t, provider, signGithubPayload("not-the-secret", pingPayload))
++	assert.Equal(t, http.StatusBadRequest, w.Code)
++}
++
++func TestGithubAppWebHookAcceptsSignedPayload(t *testing.T) {
++	provider := webhookCredentialsProvider{webhookSecret: "s3cret"}
++	w := sendGithubWebhook(t, provider, signGithubPayload("s3cret", pingPayload))
++	assert.Equal(t, http.StatusAccepted, w.Code)
++}
+```
+
+**File**: `ee/backend/controllers/bitbucket.go` (modified, +5/-1)
+```diff
+@@ -109,7 +109,11 @@ func (ee DiggerEEController) BitbucketWebhookHandler(c *gin.Context) {
+ 		return
+ 	}
+ 
+-	verifySignature(c, bodyBytes, bitbucketWebhookSecret)
++	if !verifySignature(c, bodyBytes, bitbucketWebhookSecret) {
++		log.Printf("Error validating bitbucket webhook payload: invalid signature")
++		c.String(http.StatusBadRequest, "Error validating bitbucket webhook payload: invalid signature")
++		return
++	}
+ 
+ 	switch eventKey {
+ 	case "pullrequest:comment_created":
+```
+
+**File**: `ee/backend/controllers/bitbucket_webhook_auth_test.go` (added, +96/-0)
+```diff
+@@ -0,0 +1,96 @@
++package controllers
++
++import (
++	"bytes"
++	"crypto/hmac"
++	"crypto/sha256"
++	"encoding/hex"
++	"fmt"
++	"net/http"
++	"net/http/httptest"
++	"path/filepath"
++	"testing"
++
++	"github.com/diggerhq/digger/backend/models"
++	"github.com/diggerhq/digger/backend/utils"
++	"github.com/gin-gonic/gin"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	"gorm.io/driver/sqlite"
++	"gorm.io/gorm"
++)
++
++const testBitbucketWebhookSecret = "s3cret"
++
++// setupBitbucketConnection stores a Bitbucket VCS connection whose webhook
++// secret is encrypted the way the handler expects, and returns its ID.
++func setupBitbucketConnection(t *testing.T) string {
++	t.Helper()
++
++	gdb, err := gorm.Open(sqlite.Open(filepath.Join(t.TempDir(), "test.db")), &gorm.Config{})
++	require.NoError(t, err)
++	require.NoError(t, gdb.AutoMigrate(&models.Organisation{}, &models.VCSConnection{}))
++
++	previousDB := models.DB
++	models.DB = &models.Database{GormDB: gdb}
++	t.Cleanup(func() { models.DB = previousDB })
++
++	encryptionKey := "0123456789abcdef0123456789abcdef"
++	t.Setenv("DIGGER_ENCRYPTION_SECRET", encryptionKey)
++
++	encrypt := func(plaintext string) string {
++		ciphertext, err := utils.AESEncrypt([]byte(encryptionKey), plaintext)
++		require.NoError(t, err)
++		return ciphertext
++	}
++
++	connection, err := models.DB.CreateVCSConnection("bitbucket", models.DiggerVCSBitbucket, 0, "", "", "", "", "", "", "",
++		encrypt("access-token"), encrypt(testBitbucketWebhookSecret), "", "", 1)
++	require.NoError(t, err)
++	return fmt.Sprint(connection.ID)
++}
++
++func sendBitbucketWebhook(t *testing.T, connectionID string, body []byte, signature string) *httptest.ResponseRecorder {
++	t.Helper()
++	gin.SetMode(gin.TestMode)
++
++	req := httptest.NewRequest(http.MethodPost, "/bitbucket-webhook", bytes.NewReader(body))
++	req.Header.Set("X-Event-Key", "pullrequest:created")
++	req.Header.Set("DIGGER_CONNECTION_ID", connectionID)
++	if signature != "" {
++		req.Header.Set("X-Hub-Signature", signature)
++	}
++
++	w := httptest.NewRecorder()
++	c, _ := gin.CreateTestContext(w)
++	c.Request = req
++
++	DiggerEEController{}.BitbucketWebhookHandler(c)
++	return w
++}
++
++func signBitbucketPayload(secret string, body []byte) string {
++	mac := hmac.New(sha256.New, []byte(secret))
++	mac.Write(body)
++	return "sha256=" + hex.EncodeToString(mac.Sum(nil))
++}
++
++func TestBitbucketWebhookRejectsUnsignedPayload(t *testing.T) {
++	connectionID := setupBitbucketConnection(t)
++	w := sendBitbucketWebhook(t, connectionID, []byte(`{}`), "")
++	assert.Equal(t, http.StatusBadRequest, w.Code)
++}
++
++func TestBitbucketWebhookRejectsWrongSignature(t *testing.T) {
++	connectionID := setupBitbucketConnection(t)
++	body := []byte(`{}`)
++	w := sendBitbucketWebhook(t, connectionID, body, signBitbucketPayload("not-the-secret", body))
++	assert.Equal(t, http.StatusBadRequest, w.Code)
++}
++
++func TestBitbucketWebhookAcceptsSignedPayload(t *testing.T) {
++	connectionID := setupBitbucketConnection(t)
++	body := []byte(`{}`)
++	w := sendBitbucketWebhook(t, connectionID, body, signBitbucketPayload(testBitbucketWebhookSecret, body))
++	assert.Equal(t, http.StatusAccepted, w.Code)
++}
+```
+
+**File**: `ee/backend/controllers/gitlab.go` (modified, +16/-8)
+```diff
+@@ -1,6 +1,7 @@
+ package controllers
+ 
+ import (
++	"crypto/subtle"
+ 	"encoding/json"
+ 	"fmt"
+ 	"io"
+@@ -38,22 +39,29 @@ func (d DiggerEEController) GitlabWebHookHandler(c *gin.Context) {
+ 	c.Header("Content-Type", "application/json")
+ 	log.Printf("GitlabWebhook")
+ 
+-	//temp  to get orgID TODO: fetch from db
+-	organisation, err := models.DB.GetOrganisation(models.DEFAULT_ORG_NAME)
+-	if err != nil {
+-		c.String(http.StatusInternalServerError, "Failed to get default organisation")
++	// Check the token before anything else. An unset secret must not match a
++	// request that omits the header, and the comparison runs in constant time.
++	gitlabWebhookSecret := os.Getenv("DIGGER_GITLAB_WEBHOOK_SECRET")
++	if gitlabWebhookSecret == "" {
++		log.Printf("Error validating gitlab webhook payload: DIGGER_GITLAB_WEBHOOK_SECRET is not set")
++		c.String(http.StatusBadRequest, "Error validating gitlab webhook payload: invalid signature")
+ 		return
+ 	}
+-	organisationId := organisation.ID
+-
+-	gitlabWebhookSecret := os.Getenv("DIGGER_GITLAB_WEBHOOK_SECRET")
+ 	secret := c.GetHeader("X-Gitlab-Token")
+-	if gitlabWebhookSecret != secret {
++	if subtle.ConstantTimeCompare([]byte(gitlabWebhookSecret), []byte(secret)) != 1 {
+ 		log.Printf("Error validating gitlab webhook payload: invalid signature")
+ 		c.String(http.StatusBadRequest, "Error validating gitlab webhook payload: invalid signature")
+ 		return
+ 	}
+ 
++	//temp  to get orgID TODO: fetch from db
++	organisation, err := models.DB.GetOrganisation(models.DEFAULT_ORG_NAME)
++	if err != nil {
++		c.String(http.StatusInternalServerError, "Failed to get default organisation")
++		return
++	}
++	organisationId := organisation.ID
++
+ 	body, err := io.ReadAll(c.Request.Body)
+ 	if err != nil {
+ 		c.String(http.StatusBadRequest, "Error reading request body", err)
+```
+
+**File**: `ee/backend/controllers/gitlab_webhook_auth_test.go` (added, +76/-0)
+```diff
+@@ -0,0 +1,76 @@
++package controllers
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"path/filepath"
++	"strings"
++	"testing"
++
++	"github.com/diggerhq/digger/backend/models"
++	"github.com/gin-gonic/gin"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	"gorm.io/driver/sqlite"
++	"gorm.io/gorm"
++)
++
++// sendGitlabWebhook sends a push event, which the handler accepts without
++// calling GitLab. Rejected requests never reach the database.
++func sendGitlabWebhook(t *testing.T, token string, setToken bool) *httptest.ResponseRecorder {
++	t.Helper()
++	gin.SetMode(gin.TestMode)
++
++	req := httptest.NewRequest(http.MethodPost, "/gitlab-webhook", strings.NewReader(`{"object_kind":"push"}`))
++	req.Header.Set("Content-Type", "application/json")
++	req.Header.Set("X-Gitlab-Event", "Push Hook")
++	if setToken {
++		req.Header.Set("X-Gitlab-Token", token)
++	}
++
++	w := httptest.NewRecorder()
++	c, _ := gin.CreateTestContext(w)
++	c.Request = req
++
++	DiggerEEController{}.GitlabWebHookHandler(c)
++	return w
++}
++
++func TestGitlabWebHookRejectsWhenSecretIsUnset(t *testing.T) {
++	t.Setenv("DIGGER_GITLAB_WEBHOOK_SECRET", "")
++	w := sendGitlabWebhook(t, "", false)
++	assert.Equal(t, http.StatusBadRequest, w.Code)
++}
++
++func TestGitlabWebHookRejectsWhenSecretIsUnsetAndTokenIsEmpty(t *testing.T) {
++	t.Setenv("DIGGER_GITLAB_WEBHOOK_SECRET", "")
++	w := sendGitlabWebhook(t, "", true)
++	assert.Equal(t, http.StatusBadRequest, w.Code)
++}
++
++func TestGitlabWebHookRejectsMissingToken(t *testing.T) {
++	t.Setenv("DIGGER_GITLAB_WEBHOOK_SECRET", "s3cret")
++	w := sendGitlabWebhook(t, "", false)
++	assert.Equal(t, http.StatusBadRequest, w.Code)
++}
++
++func TestGitlabWebHookRejectsWrongToken(t *testing.T) {
++	t.Setenv("DIGGER_GITLAB_WEBHOOK_SECRET", "s3cret")
++	w := sendGitlabWebhook(t, "not-the-secret", true)
++	assert.Equal(t, http.StatusBadRequest, w.Code)
++}
++
++func TestGitlabWebHookAcceptsCorrectToken(t *testing.T) {
++	gdb, err := gorm.Open(sqlite.Open(filepath.Join(t.TempDir(), "test.db")), &gorm.Config{})
++	require.NoError(t, err)
++	require.NoError(t, gdb.AutoMigrate(&models.Organisation{}))
++	previousDB := models.DB
++	models.DB = &models.Database{GormDB: gdb}
++	t.Cleanup(func() { models.DB = previousDB })
++	_, err = models.DB.CreateOrganisation("digger", "", models.DEFAULT_ORG_NAME, nil)
++	require.NoError(t, err)
++
++	t.Setenv("DIGGER_GITLAB_WEBHOOK_SECRET", "s3cret")
++	w := sendGitlabWebhook(t, "s3cret", true)
++	assert.Equal(t, http.StatusOK, w.Code)
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2776** (2026-12-04): ci: switch Docker builds from Depot to native GitHub runners (@opencomputer-app[bot])
+- **PR #2775** (closed): Fix/backend image cves (@chenhan-sz)
+- **PR #2772** (2026-12-04): fix: add tool-cache-dir so terraform and terragrunt binaries are reused between runs (@s1ntaxe770r)
 - **PR #2771** (2026-11-16): fix: index digger_jobs.digger_job_id and other hot lookups (@s1ntaxe770r)
 - **PR #2750** (closed): feat: add Forgejo and Gitea Actions support in backendless mode (@nicolaj-hartmann)
 - **PR #2749** (closed): fix: match impacted project by name when marking jobs applied (@ovi-fabric)
-- **PR #2745** (2026-10-22): perf: reuse valid GitHub installation tokens (@s1ntaxe770r)
-- **PR #2744** (2026-10-22): perf: avoid repeated management repository clones (@s1ntaxe770r)
-- **PR #2741** (closed): fix(backend): filter GetImpactedProjectSingle by project name (@tanguyantoine)
 
 ---
 
@@ -1550,46 +2197,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. index digger_jobs.digger_job_id and other hot lookups
+## X. backend): compare configured API secrets in constant time
 
 **RULE**:
-When implementing operations in `backend/migrations/20261116181630.sql`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in diggerhq/digger. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `backend/middleware/basic.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in diggerhq/digger. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3dc1c51e`: index digger_jobs.digger_job_id and other hot lookups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `edf50eea`: backend): compare configured API secrets in constant time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/migrations/20261116181630.sql`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/middleware/basic.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
--- atlas:txmode none
-
--- Lookups by digger_job_id were sequential scans: the model's index tag used a
--- comma instead of a semicolon, so GORM never declared it, and the index named
--- idx_digger_job_id ended up on batch_id. Built CONCURRENTLY so writes are not
--- blocked while the 3.7 GB table is indexed.
--- Create index "idx_digger_jobs_digger_job_id" to table: "digger_jobs"
-CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_digger_jobs_digger_job_id" ON "public"."digger_jobs" ("digger_job_id");
--- Create index "idx_job_tokens_value" to table: "job_tokens"
-CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_job_tokens_value" ON "public"."job_tokens" ("value");
--- Create index "idx_digger_batches_repo_pr" to table: "digger_batches"
-CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_digger_batches_repo_pr" ON "public"."digger_batches" ("repo_full_name", "pr_number");
--- Create index "idx_github_digger_job_links_digger_job_id" to table: "github_digger_job_links"
-CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_github_digger_job_links_digger_job_id" ON "public"."github_digger_job_links" ("digger_job_id");
--- Create index "idx_digger_job_parent_links_digger_job_id" to table: "digger_job_parent_links"
-CREATE
+		} else if secretMatches(os.Getenv("BEARER_AUTH_TOKEN"), token) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		} else if token == os.Getenv("BEARER_AUTH_TOKEN") {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3dc1c51e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `edf50eea` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

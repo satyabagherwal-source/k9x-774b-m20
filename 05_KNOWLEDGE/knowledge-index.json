@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T04:37:46.971Z",
+  "last_updated": "2026-12-12T04:50:41.760Z",
   "total_verified_learnings": 9292,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34352,
+  "total_items": 34357,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233001,7 +233001,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
       "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
-      "content_hash": "8287d75a6d0a2e5148604fb27be5eda040cdd514f7c57c6b8217386b4c876aa8",
+      "content_hash": "ebc2c9d2efc53c091efc3fdd846833baf2aea2398195ac6e11b7f4f60fc9ad31",
       "dossier_path": "07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md",
       "promoted_rules": [],
@@ -233010,7 +233010,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T02:48:43.426Z",
+      "verified_at": "2026-12-12T04:50:14.637Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233027,9 +233027,9 @@
       "title": "Research & Knowledge Intelligence: Venastine-Research/Xing4.0-29B-A4B-GGUF Core Invariants",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
       "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
-      "content_hash": "2b23954fbb39ed9dbf359f9658c4aeb513d3dc973d942921d5f25711407992db",
+      "content_hash": "2b81857f8b8f678b4f8da2852865400a712b05fe6fa9af6fcf96c9248d532aa3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T02:48:44.291Z"
+      "persisted_at": "2026-12-12T04:50:15.539Z"
     },
     "learn-github-helixdb-helix-db": {
       "learning_id": "learn-github-helixdb-helix-db",
@@ -233207,9 +233207,9 @@
       "title": "Research & Knowledge Intelligence: hf-venastine-research-xing4.0-29b-a4b-gguf-learnings Core Invariants",
       "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "69fb1807600b8f35a4fda3764380377f72668479862dff8ca224acc4317022ee",
+      "content_hash": "37765f494a8334d105d55a5b971a3d1fb6712ce3a295af1baa6d8d1b3a1f9325",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T02:49:04.815Z"
+      "persisted_at": "2026-12-12T04:50:35.638Z"
     },
     "candidate_directive-docs-fix-audit-findings-across-helixdb-cloud-cli-and-foundry": {
       "item_id": "candidate_directive-docs-fix-audit-findings-across-helixdb-cloud-cli-and-foundry",
@@ -240137,8 +240137,8 @@
       "slug": "arangodb-arangodb",
       "platform": "github",
       "source_url": "https://github.com/arangodb/arangodb",
-      "source_version": "2ba354ed",
-      "content_hash": "94206ebe7edce5c583eb895952c7c3224f77ad3caafeafe82178d45401cd91a6",
+      "source_version": "486e1210",
+      "content_hash": "5cf287c37d8ae606a1422591c6436cb580be5e20ee79b1a9a32f78e1027e7b00",
       "dossier_path": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "promoted_rules": [
@@ -240251,6 +240251,11 @@
           "number": 13255,
           "title": "Empirical Invariant Guard in CommTask.cpp",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13606,
+          "title": "Empirical Invariant Guard in CacheImpl.cpp",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240258,7 +240263,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T02:12:50.865Z",
+      "verified_at": "2026-12-12T04:50:30.388Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240300,10 +240305,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "repository": "arangodb/arangodb",
-      "source_version": "2ba354ed",
-      "content_hash": "72aee8b55b132e8c3478fe05fd0eec8053485c97d43ee42b9677c941f4c41f96",
+      "source_version": "486e1210",
+      "content_hash": "a6e687fdbe39b9a6755019cafcd0c8d24e99ed1f026ae3f3a9514f2109aecf5b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T02:12:51.703Z"
+      "persisted_at": "2026-12-12T04:50:31.682Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb",
@@ -240312,10 +240317,10 @@
       "relative_path": "08_VERIFICATION/arangodb-arangodb-verification-protocol-empirical-defect-shield-for-arangodb-ara.md",
       "title": "Verification Protocol: Empirical Defect Shield for arangodb/arangodb",
       "repository": "arangodb/arangodb",
-      "source_version": "2ba354ed",
-      "content_hash": "66cb094b281aae94cc1c03ca843817a654ce2051b3a29e99c6eeb7cb4473e7ed",
+      "source_version": "486e1210",
+      "content_hash": "1b816700af7ef28d331135e331b6c850e61e0c97d27ebea0f1f51a046295f8e4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T02:12:51.933Z"
+      "persisted_at": "2026-12-12T04:50:32.024Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -240361,9 +240366,9 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "d6f980f71eb00ff0390c0ca2222985df8e7ea779eb8675d93012e3160dca2b0f",
+      "content_hash": "13d47238381ddd599434a77b211816c3dc1d120689a9f4e8667f6d79df808119",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T02:12:57.668Z"
+      "persisted_at": "2026-12-12T04:50:41.411Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings",
@@ -240373,9 +240378,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for arangodb-arangodb-learnings",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "c37af36dcb12cc3800bb4ee6537a606bbd9f4c80e8a37c641900c4014e176759",
+      "content_hash": "e7529c4d17f80fc221c200d59e6e57424ca85c02dd6bc2cdf5ab25a599fdc870",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T02:12:57.900Z"
+      "persisted_at": "2026-12-12T04:50:41.760Z"
     },
     "learn-huggingface-zai-org-glm-5-3": {
       "learning_id": "learn-huggingface-zai-org-glm-5-3",
@@ -289514,8 +289519,8 @@
       "slug": "diggerhq-digger",
       "platform": "github",
       "source_url": "https://github.com/diggerhq/digger",
-      "source_version": "b77c1832",
-      "content_hash": "cc3b687bd9589cd339d1613aecfd9827a8129af6389c91915cb62c2b50b05af8",
+      "source_version": "46af362b",
+      "content_hash": "7181dc14d65a0becc058e5b38aca7727826292b8574e13f8a794d0ab6d3087a6",
       "dossier_path": "07_PROJECT_LEARNING/diggerhq-digger-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/diggerhq-digger-learnings.md",
       "promoted_rules": [
@@ -289528,6 +289533,11 @@
           "number": 12419,
           "title": "cache terraform and terragrunt binaries in a tool cache dir and retry downloads",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13605,
+          "title": "compare configured API secrets in constant time",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -289535,7 +289545,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T10:34:17.473Z",
+      "verified_at": "2026-12-12T04:50:24.115Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289577,10 +289587,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-diggerhq-digger-technical-construction-intelligence-diggerhq-digger-core-invaria.md",
       "title": "Technical Construction Intelligence: diggerhq/digger Core Invariants",
       "repository": "diggerhq/digger",
-      "source_version": "3dc1c51e",
-      "content_hash": "0364fcb021f0e417c534dd0cbbc84574f61b031c49c5921c5d33abcd4cb17be7",
+      "source_version": "46af362b",
+      "content_hash": "b0324051d9dcdff32a0ef6fff66889332a5a762b9f85072d0b1a65978b4729f1",
       "domain_letter": "H",
-      "persisted_at": "2026-11-17T12:24:57.066Z"
+      "persisted_at": "2026-12-12T04:50:25.447Z"
     },
     "agent_contract-agent-contract-diggerhq-digger-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-diggerhq-digger-autonomous-specialist-persona",
@@ -289589,10 +289599,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/diggerhq-digger-agent-contract-diggerhq-digger-autonomous-specialist-persona.md",
       "title": "Agent Contract: diggerhq/digger Autonomous Specialist Persona",
       "repository": "diggerhq/digger",
-      "source_version": "b77c1832",
-      "content_hash": "4db6b364f38f032cdca756fd88d9c074b4c5942c3622cc5cd07d4d2aec2ab888",
-      "domain_letter": "L",
-      "persisted_at": "2026-12-05T10:34:18.833Z"
+      "source_version": "46af362b",
+      "content_hash": "6d6ce20e708f79a8781566bcc9f84773ff12d968a42a7eb6c898f8082531c23f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T04:50:25.802Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-diggerhq-digger": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-diggerhq-digger",
@@ -289601,10 +289611,10 @@
       "relative_path": "08_VERIFICATION/diggerhq-digger-verification-protocol-empirical-defect-shield-for-diggerhq-digge.md",
       "title": "Verification Protocol: Empirical Defect Shield for diggerhq/digger",
       "repository": "diggerhq/digger",
-      "source_version": "b77c1832",
-      "content_hash": "1fc8870f3015451945e72aa5295dc79e1e8c1e2af2ef2be6163409c7852a5e98",
+      "source_version": "46af362b",
+      "content_hash": "22bb080773539c7f47b731ea8f71df4f17cc28256c43610b66a2fa603bff5522",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T10:34:19.098Z"
+      "persisted_at": "2026-12-12T04:50:26.120Z"
     },
     "rule-8964": {
       "learning_id": "rule-8964",
@@ -289664,9 +289674,9 @@
       "title": "Technical Construction Intelligence: diggerhq-digger-learnings Core Invariants",
       "repository": "diggerhq-digger-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ad5b90d9b001d3fe416de5e0fac12a2d6369126d0b2c07076da6db08ae248bd",
+      "content_hash": "923898f6c46c2dc3a38983987949064279a367c8cebcd81f537527410498142e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-17T12:26:14.581Z"
+      "persisted_at": "2026-12-12T04:50:37.084Z"
     },
     "agent_contract-agent-contract-diggerhq-digger-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-diggerhq-digger-learnings-autonomous-specialist-persona",
@@ -289676,9 +289686,9 @@
       "title": "Agent Contract: diggerhq-digger-learnings Autonomous Specialist Persona",
       "repository": "diggerhq-digger-learnings",
       "source_version": "HEAD",
-      "content_hash": "22953ca33abb6b89b5994a34368af79f3d8e62206b871fbbb95bd26edd3ef064",
-      "domain_letter": "L",
-      "persisted_at": "2026-12-05T10:34:28.766Z"
+      "content_hash": "afa5fbb86d3a39f7cdc59dd9a5c530a7648f72346dd395a6795bfd057c9a5932",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T04:50:37.453Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-diggerhq-digger-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-diggerhq-digger-learnings",
@@ -289688,9 +289698,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for diggerhq-digger-learnings",
       "repository": "diggerhq-digger-learnings",
       "source_version": "HEAD",
-      "content_hash": "548c2919033b7e8d533ebdf2421fdd094b245c95ef82c54f3b12e3b9d08f4099",
+      "content_hash": "89877b7f60d57b8029bdf59c2bcf74545ee1f3e5d9a6341c1ca3408b71fc2c41",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T10:34:29.001Z"
+      "persisted_at": "2026-12-12T04:50:37.763Z"
     },
     "learn-github-fastify-fastify": {
       "learning_id": "learn-github-fastify-fastify",
@@ -479446,6 +479456,70 @@
       "content_hash": "da16860b3f979c605b8a431f3f690726918688266adbbac620b299da61da2eac",
       "domain_letter": "G",
       "persisted_at": "2026-12-12T04:37:46.050Z"
+    },
+    "rule-13605": {
+      "learning_id": "rule-13605",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13605,
+      "title": "compare configured API secrets in constant time",
+      "source_url": "https://github.com/diggerhq/digger",
+      "source_version": "46af362b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T04:50:24.115Z"
+    },
+    "candidate_directive-compare-configured-api-secrets-in-constant-time": {
+      "item_id": "candidate_directive-compare-configured-api-secrets-in-constant-time",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S57W-compare-configured-api-secrets-in-constant-time.md",
+      "title": "compare configured API secrets in constant time",
+      "repository": "diggerhq/digger",
+      "source_version": "46af362b",
+      "content_hash": "dd472c84348239b4eb6287387b0e64a8991447301451c897e450c0bc932e1bac",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T04:50:25.012Z"
+    },
+    "rule-13606": {
+      "learning_id": "rule-13606",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13606,
+      "title": "Empirical Invariant Guard in CacheImpl.cpp",
+      "source_url": "https://github.com/arangodb/arangodb",
+      "source_version": "486e1210",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T04:50:30.388Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-cacheimpl-cpp": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-cacheimpl-cpp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SHKP-empirical-invariant-guard-in-cacheimpl-cpp.md",
+      "title": "Empirical Invariant Guard in CacheImpl.cpp",
+      "repository": "arangodb-arangodb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ea3d6a46f53431564bc6755095291e610097ff00fc5860ee2d9104c6ae8c3cc8",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-12T04:50:41.024Z"
+    },
+    "candidate_directive-backend-compare-configured-api-secrets-in-constant-time": {
+      "item_id": "candidate_directive-backend-compare-configured-api-secrets-in-constant-time",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SE94-backend-compare-configured-api-secrets-in-constant-time.md",
+      "title": "backend): compare configured API secrets in constant time",
+      "repository": "diggerhq-digger-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3cf58cef652d4e4311e0b000cc5267ad0a1f90eabaaf6bf497ecd1c79c0dfcd8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T04:50:36.720Z"
     }
   },
   "ai-builder-brain": {

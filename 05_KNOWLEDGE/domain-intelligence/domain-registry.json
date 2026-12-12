@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T04:37:46.526Z",
+  "last_updated": "2026-12-12T04:50:41.411Z",
   "total_records": 3873,
   "domains": {
     "A": {
@@ -16100,8 +16100,8 @@
       "title": "Research & Knowledge Intelligence: Venastine-Research/Xing4.0-29B-A4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-research-knowledge-intelligence-venas.md",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "content_hash": "2b23954fbb39ed9dbf359f9658c4aeb513d3dc973d942921d5f25711407992db",
-      "created_at": "2026-12-11T02:48:44.291Z"
+      "content_hash": "2b81857f8b8f678b4f8da2852865400a712b05fe6fa9af6fcf96c9248d532aa3",
+      "created_at": "2026-12-12T04:50:15.539Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants",
@@ -16160,8 +16160,8 @@
       "title": "Research & Knowledge Intelligence: hf-venastine-research-xing4.0-29b-a4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-learnings-research-knowledge-intellig.md",
       "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
-      "content_hash": "69fb1807600b8f35a4fda3764380377f72668479862dff8ca224acc4317022ee",
-      "created_at": "2026-12-11T02:49:04.815Z"
+      "content_hash": "37765f494a8334d105d55a5b971a3d1fb6712ce3a295af1baa6d8d1b3a1f9325",
+      "created_at": "2026-12-12T04:50:35.638Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants",
@@ -18026,8 +18026,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "72aee8b55b132e8c3478fe05fd0eec8053485c97d43ee42b9677c941f4c41f96",
-      "created_at": "2026-12-10T02:12:51.703Z"
+      "content_hash": "a6e687fdbe39b9a6755019cafcd0c8d24e99ed1f026ae3f3a9514f2109aecf5b",
+      "created_at": "2026-12-12T04:50:31.682Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -18095,8 +18095,8 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-learnings-technical-construction-intelligence-arangodb-arangod.md",
       "repository": "arangodb-arangodb-learnings",
-      "content_hash": "d6f980f71eb00ff0390c0ca2222985df8e7ea779eb8675d93012e3160dca2b0f",
-      "created_at": "2026-12-10T02:12:57.668Z"
+      "content_hash": "13d47238381ddd599434a77b211816c3dc1d120689a9f4e8667f6d79df808119",
+      "created_at": "2026-12-12T04:50:41.411Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants",
@@ -29154,8 +29154,8 @@
       "title": "Technical Construction Intelligence: diggerhq/digger Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-diggerhq-digger-technical-construction-intelligence-diggerhq-digger-core-invaria.md",
       "repository": "diggerhq/digger",
-      "content_hash": "0364fcb021f0e417c534dd0cbbc84574f61b031c49c5921c5d33abcd4cb17be7",
-      "created_at": "2026-11-17T12:24:57.066Z"
+      "content_hash": "b0324051d9dcdff32a0ef6fff66889332a5a762b9f85072d0b1a65978b4729f1",
+      "created_at": "2026-12-12T04:50:25.447Z"
     },
     "DOM-D-46E6B1DB": {
       "record_id": "DOM-D-46E6B1DB",
@@ -29265,8 +29265,8 @@
       "title": "Technical Construction Intelligence: diggerhq-digger-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-diggerhq-digger-learnings-technical-construction-intelligence-diggerhq-digger-le.md",
       "repository": "diggerhq-digger-learnings",
-      "content_hash": "9ad5b90d9b001d3fe416de5e0fac12a2d6369126d0b2c07076da6db08ae248bd",
-      "created_at": "2026-11-17T12:26:14.581Z"
+      "content_hash": "923898f6c46c2dc3a38983987949064279a367c8cebcd81f537527410498142e",
+      "created_at": "2026-12-12T04:50:37.084Z"
     },
     "domain_intelligence-technical-construction-intelligence-fastify-fastify-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fastify-fastify-core-invariants",

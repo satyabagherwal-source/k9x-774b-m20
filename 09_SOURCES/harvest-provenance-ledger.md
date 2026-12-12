@@ -18317,3 +18317,6 @@ Every entry in this ledger must capture:
 | `learn-github-goss-org-goss` | `https://github.com/goss-org/goss` | `bd552484` | Multi-dimensional audit evidence | 2026-12-12T04:36:48.405Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `b054a49b` | Multi-dimensional audit evidence | 2026-12-12T04:36:53.638Z |
 | `learn-dom-d-474be051` | `project://hf-ace-music-ace-music-v1-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ace-music-ace-music-v1-flash-learnings.md` | 2026-12-12T04:37:40.547Z |
+| `learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf` | `https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF` | `hf-venasti` | Multi-dimensional audit evidence | 2026-12-12T04:50:15.066Z |
+| `learn-github-diggerhq-digger` | `https://github.com/diggerhq/digger` | `46af362b` | Multi-dimensional audit evidence | 2026-12-12T04:50:24.547Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `486e1210` | Multi-dimensional audit evidence | 2026-12-12T04:50:30.807Z |

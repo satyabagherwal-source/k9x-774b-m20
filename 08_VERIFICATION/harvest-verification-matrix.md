@@ -18284,3 +18284,6 @@
 | `CYCLE-20261212-AN4E` | `2026-12-12T04:36:48.398Z` | `goss-org/goss` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13603` | Yes (`2a79989d...`) |
 | `CYCLE-20261212-AR5Q` | `2026-12-12T04:36:53.630Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13604` | Yes (`0a4a523c...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T04:37:40.547Z` | `hf-ace-music-ace-music-v1-flash` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-474BE051` [Domain D] | Yes (`cfcd49ca...`) |
+| `CYCLE-20261212-RXJO` | `2026-12-12T04:50:15.060Z` | `Venastine-Research/Xing4.0-29B-A4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md` | Yes (`ebc2c9d2...`) |
+| `CYCLE-20261212-S4V2` | `2026-12-12T04:50:24.542Z` | `diggerhq/digger` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13605` | Yes (`7181dc14...`) |
+| `CYCLE-20261212-S9OY` | `2026-12-12T04:50:30.802Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13606` | Yes (`5cf287c3...`) |
