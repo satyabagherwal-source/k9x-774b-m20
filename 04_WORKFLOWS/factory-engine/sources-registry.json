@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T09:56:17.887Z",
-    "lastVerified": "2026-12-12T09:56:17.887Z",
+    "lastChecked": "2026-12-12T10:15:13.496Z",
+    "lastVerified": "2026-12-12T10:15:13.496Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T09:13:48.027Z",
+    "lastChecked": "2026-12-12T10:10:21.107Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T09:13:48.027Z"
+    "lastVerified": "2026-12-12T10:10:21.107Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1577,9 +1577,9 @@
   "sigstore-cosign": {
     "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
-    "lastChecked": "2026-12-12T04:10:42.721Z",
+    "lastChecked": "2026-12-12T10:10:15.997Z",
     "revisionIdentifier": "0958676c",
-    "lastVerified": "2026-12-12T04:10:42.721Z"
+    "lastVerified": "2026-12-12T10:10:15.997Z"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -6604,5 +6604,80 @@
     "lastChecked": "2026-12-12T09:56:15.380Z",
     "revisionIdentifier": "bb96e508",
     "lastVerified": "2026-12-12T09:56:15.380Z"
+  },
+  "medialab-xan": {
+    "name": "medialab/xan",
+    "officialUrl": "https://github.com/medialab/xan",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T10:10:10.231Z",
+    "lastVerified": "2026-12-12T10:10:10.231Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-medialab-xan",
+    "contentHash": "5c70c4b9b4539840b2c2bd96c15f54d4ed1d3979a9245b87bbea111351b4150e",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-autotrust-gev-26b-decide": {
+    "name": "autotrust/GEV-26B-Decide",
+    "officialUrl": "https://huggingface.co/autotrust/GEV-26B-Decide",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T10:10:08.610Z",
+    "lastVerified": "2026-12-12T10:10:08.610Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide",
+    "contentHash": "1e73ee6c88b00f1ed03c07eb69194e5d69b533d8fdd95366cd51ff9102478a2a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "necolas-react-native-web": {
+    "name": "react/react-native-web",
+    "officialUrl": "https://github.com/necolas/react-native-web",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-12T10:10:16.016Z",
+    "lastVerified": "2026-12-12T10:10:16.016Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-react-react-native-web",
+    "contentHash": "f5c879029033d718f4e580cf80ef66565e883f519c802a5135ac3a8d9a7e26f2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "aquasecurity-trivy-operator": {
+    "name": "trivy-operator",
+    "officialUrl": "https://github.com/aquasecurity/trivy-operator",
+    "lastChecked": "2026-12-12T10:10:13.454Z",
+    "revisionIdentifier": "afd392c9",
+    "lastVerified": "2026-12-12T10:10:13.454Z"
+  },
+  "tursodatabase-limbo": {
+    "name": "tursodatabase/turso",
+    "officialUrl": "https://github.com/tursodatabase/limbo",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T10:10:25.066Z",
+    "lastVerified": "2026-12-12T10:10:25.066Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "c784f9e964a068e6f4b96a7ff63962c7750ac1d45902cf46a7fc2a8c217ad7f2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

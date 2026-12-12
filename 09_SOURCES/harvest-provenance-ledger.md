@@ -18399,3 +18399,8 @@ Every entry in this ledger must capture:
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `678b82ca` | Multi-dimensional audit evidence | 2026-12-12T09:42:49.631Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `234e26b3` | Multi-dimensional audit evidence | 2026-12-12T09:42:51.325Z |
 | `learn-huggingface-autotrust-jev-27b-vl` | `https://huggingface.co/autotrust/JEV-27B-VL` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-12T09:56:06.967Z |
+| `learn-github-react-react-native-web` | `https://github.com/necolas/react-native-web` | `80872567` | Multi-dimensional audit evidence | 2026-12-12T10:10:18.149Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `66a4f01b` | Multi-dimensional audit evidence | 2026-12-12T10:10:26.440Z |
+| `learn-github-medialab-xan` | `https://github.com/medialab/xan` | `807eac77` | Multi-dimensional audit evidence | 2026-12-12T10:11:42.643Z |
+| `learn-huggingface-autotrust-gev-26b-decide` | `https://huggingface.co/autotrust/GEV-26B-Decide` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-12T10:15:10.150Z |
+| `learn-dom-f-3a4956aa` | `project://medialab-xan` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/medialab-xan-learnings.md` | 2026-12-12T10:15:51.729Z |

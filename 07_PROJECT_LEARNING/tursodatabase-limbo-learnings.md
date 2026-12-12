@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
-> **Source Version**: `aa1c52fc`  
+> **Source Version**: `66a4f01b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T07:02:00.674Z  
+> **Timestamp**: 2026-12-12T10:10:25.074Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T07:02:00.668Z  
+> **Harvest Timestamp**: 2026-12-12T10:10:25.066Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25518 stars
+- **Stars / Engagement**: 25536 stars
 
 ---
 
@@ -1432,11 +1432,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13535** (2026-12-10): **postgres: use the allocated type oid as enum identity**
-  *Symptoms*: ## Background  The PostgreSQL frontend stores an engine identity in each enum definition. On main, the virtual pg_type table derives the enum OID from its name. The engine generates the identity independently.  ## Problem  Dropping and recreating an enum with the same name returned its previous pg_type OID. The new type could therefore appear to own the old type's catalog references.  ## Solution  Allocate the type OID during CREATE TYPE. Use it as the identity in the stored definition and as the owner of the pg_enum labels. The generated pg_type row reads the same identity. Reserve the next OID for its array. Keep the existing object counter start. Reserve the top 10,000 OIDs for the virtual catalog’s name-derived domain OIDs so they cannot collide with allocated enum OIDs.  The existing type definition storage and schema loader handle persistence and reopen. This change can land before the catalog storage work in #13534.  ## Results  On main the new rollback and recreation test returned false when it compared the old and new OIDs. With this change it returns true. The embedded PostgreSQL SQL suite passed 8,560 tests with one skipped. 
+- **Issue #13671** (2026-12-12): **postgres: make pg_dump -t work and add pg_get_indexdef with three arguments**
+  *Symptoms*: ## The bugs  `pg_dump -t table` failed with `pg_catalog ANY (array) is not supported`. pg_dump qualifies its operators, as in `relkind OPERATOR(pg_catalog.=) ANY (array[...])`. The name of such an operator has two parts, the schema and the operator. The translation of `ANY` and `ALL` read the first part, so it took the schema for the operator.  `psql \d table` failed with `no such function: pg_get_indexdef`. psql calls `pg_get_indexdef(indexrelid, 0, true)`. The function was registered with one or two arguments. PostgreSQL has the forms with one and with three arguments. The function was also found by its name, and not by a row of `pg_proc`.  ## The changes  Each fix is one commit.  1. The translation of `ANY` and `ALL` reads the name of the operator as the    translation of a plain operator does. It accepts `pg_catalog` as the    schema. Another schema fails as not supported. 2. `pg_get_indexdef` has its two rows of `pg_proc`, and the resolver chooses    the row of each call. A string literal is read as the type of the    argument. A call with arguments of other types fails with 42883. A column    of 0 gives the whole statement. Another column number gives the text of    that key without its order, or an empty text when the index has no such    key. With `pretty`, the name of a table that the search path finds has no    schema.  ## What is not fixed  - PostgreSQL removes parentheses from the expressions and the predicate of an   index when `pretty` is true. tursopg does not.
 
-- **Issue #13534** (2026-12-10): **postgres: store user types and resolve DDL through pg_type**
-  *Symptoms*: Depends on #13535, which allocates the enum type OID at creation.  ## Background  The PostgreSQL frontend exposes built-in and user-defined types through `pg_type`. The engine previously loaded user-defined types from `__turso_internal_types`, and the DDL translator had a separate mapping for column types.  ## Problem  These paths could disagree about which types existed. For example, `CREATE TABLE t (n public.int4)` succeeded on a fresh database even though `int4` belongs to `pg_catalog`. Domain arrays also worked in column declarations without a corresponding array row in `pg_type`.  ## Solution  Use the filtered, generated PostgreSQL rows for built-in types. Store user types in `pg_type`, enum labels in `pg_enum`, and domain checks in `pg_constraint`. Use the enum identity allocated by #13535 as the stored pg_type OID.  Resolve column declarations and domain base types from the generated rows during bootstrap and from the catalog overlay once it exists. Follow the catalog links between scalar and array types.  ## Results  The qualified-name regression now returns SQLSTATE 42704. Tests cover rollback, drop and recreation, and use of enum and domain array columns after reopening a database. The PostgreSQL frontend, parser, and integration suites passed 1,493 tests. The embedded SQL conformance run passed 7,144 tests with one skipped. These runs cover correctness. No performance benchmark was run. 
+- **Issue #13662** (2026-12-11): **postgres/frontend: print the expressions of an index as PostgreSQL does**
+  *Symptoms*: ## Background  The PostgreSQL frontend reads the indexes of the user tables from `catalog_indexes` in `postgres/frontend/catalog.rs`. `pg_get_indexdef`, `pg_indexes`, `pg_index`, `pg_attribute` and `pg_depend` use it. Each index kept the expressions and the predicate as the engine prints them. `pg_get_indexdef` built every index to find one.  ## Problem  `pg_get_indexdef` and `pg_indexes` printed the expressions and the predicate of an index as the engine prints them, not as PostgreSQL does. `pg_index.indexprs` and `pg_index.indpred` held the same text, and `pg_get_expr` returns it:  ```sql CREATE TABLE t (a int, name text); CREATE INDEX t_expr_idx ON t (lower(name), (a + 1)) WHERE a > 0 AND name IS NOT NULL; ```  | | tursopg before | PostgreSQL 18 | |---|---|---| | `pg_get_indexdef` | `... USING btree (lower (name), a + 1) WHERE (a > 0) AND (name NOTNULL)` | `... USING btree (lower(name), ((a + 1))) WHERE ((a > 0) AND (name IS NOT NULL))` | | `pg_get_expr(indexprs, indrelid)` | `lower (name), a + 1` | `lower(name), (a + 1)` |  Also, a caller that needed another text form of an index had to find the engine index of the class row again. The stored `pg_index` change (#13527) has two more such callers (`pg_get_expr` and the `indkey` update of `DROP COLUMN`). Autofixer reported this repeated lookup on #13527.  ## Solution  - `catalog_index` builds the index of one class row, `catalog_indexes_of` builds the indexes of one table, and `catalog_index_by_oid` finds one index. `pg_get_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1453,853 +1453,1131 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aa1c52fc` (2026-12-09)
-**Commit Message**: Merge 'postgres: add extract and date_part, and call the interval operator functions by name' from Glauber Costa
+### Incident Patch 1: `1d00719e` (2026-12-11)
+**Commit Message**: Merge 'testing/sqltest: let a fixed gap test run its setup on every backend' from Pekka Enberg
 
-Before this change, `extract()` and `date_part()` failed with 42883 for
-every argument type. The functions behind the interval operators
-(`interval_pl()`, `timestamp_mi()` and the others) failed with 0A000
-when a statement called them by name.
+## Background
 
-Now both work as in PostgreSQL. The resolver chooses the `pg_proc` row
-of each call, and the frontend runs one function per row.
+When a change fixes a known gap, CI runs a check that the gap test is
+kept. The test must keep its name, SQL, setups and PostgreSQL answer,
+and only lose `@compat-gap` and the `expect @tursopg` block. For setups,
+the check compared the name, the SQL and the `@backend` line of each
+setup.
 
-Twelve commits, each one logical step:
+## Problem
 
-1. `weekday` and `iso_week` become visible to the datetime module (no
-behavior change).
-2. `iso_year`, a port of `date2isoyear`, with a unit test.
-3. One shared reader of a stored integer (no behavior change).
-4. `StoredNumeric`, the type of a native function that returns a
-numeric.
-5. `extract` and `date_part` for dates, timestamps and timestamptz. This
-is the port of `extract_date`, `timestamp_part_common` and
-`timestamptz_part_common`. The time and interval rows are in `PROCS` and
-fail with 0A000.
-6. The fields of an interval become visible to the datetime module (no
-behavior change).
-7. The interval becomes one of the types that the field reader knows,
-with t
+Some gaps are fixed by running a setup on tursopg too. In #11745,
+tursopg loses its built-in `auth.uid()`, `auth.email()` and
+`auth.jwt()`. Those built-ins gave wrong jsonb answers, so 9 tests were
+gaps. Their setup creates Supabase's SQL functions and was marked
+`@backend postgres`, because tursopg had the functions built in. With
+the built-ins removed, the setup must run on tursopg too, so the
+`@backend postgres` line must go. The SQL stays the same. The check then
+reported all 9 tests as removed gap tests ("its setups changed"), though
+PostgreSQL runs the same test as before and tursopg now gives the
+PostgreSQL answer.
 
-**File**: `Cargo.lock` (modified, +1/-0)
+## Solution
+
+A setup is kept when its name and SQL are the same and it ran only on
+PostgreSQL before and now runs on every backend: dropping `@backend
+postg
+
+**File**: `postgres/CONTRIBUTING.md` (modified, +1/-1)
 ```diff
-@@ -7519,6 +7519,7 @@ dependencies = [
-  "phf",
-  "thiserror 2.0.16",
-  "turso_ast",
-+ "turso_pg_catalog",
- ]
- 
- [[package]]
+@@ -48,7 +48,7 @@ A known gap is a case where tursopg gives a different result than PostgreSQL. Ea
+ - A gap test has a `@compat-gap "<kind>:<object>"` label and an `expect @tursopg` block with the current tursopg result. `make -C postgres/conformance run` checks it. The label names the PostgreSQL function, type, operator, cast or syntax form that the fix changes, for example `function:age`, `type:int4`, `operator:jsonb @> jsonb`, `cast:timestamptz -> date` or `syntax:on-conflict`. [`testing/sqltest/docs/dsl-spec.md`](../testing/sqltest/docs/dsl-spec.md) gives the rules.
+ - For errors, give the SQLSTATE with `@sqlstate <code>`. The default `expect error` block may give the PostgreSQL message. The `expect @tursopg` error block of a gap test may give the tursopg message, and the tursopg run compares it. tursopg fixes an error gap when it returns the PostgreSQL SQLSTATE, whatever its message.
+ - When tursopg gives the PostgreSQL result, the tursopg run fails with "gap fixed". Delete `@compat-gap` and the `expect @tursopg` block in the same change. When tursopg returns the PostgreSQL SQLSTATE with another message, keep the `expect @tursopg` error block with that SQLSTATE and the tursopg message.
+-- Keep the test when you fix a gap. CI fails when a gap test is deleted, renamed, or loses its gap with other SQL, setups, PostgreSQL answer, or skip, backend or requires modifiers. A reviewer decides whether a change that must delete a gap test merges with that check failing.
++- Keep the test when you fix a gap. CI fails when a gap test is deleted, renamed, or loses its gap with other SQL, setups, PostgreSQL answer, or skip, backend or requires modifiers. A setup with `@backend postgres` may drop that line, so that tursopg runs it too, if its name and SQL stay the same. A reviewer decides whether a change that must delete a gap test merges with that check failing.
+ - An `expect @tursopg` block without `@compat-gap` may only change the error message of an error with the same SQLSTATE.
+ - `make -C postgres/conformance gaps` prints the gap counts by kind, label and class.
+ - Use `@skip "<gap id>: reason"` when the tursopg result is not stable for another reason.
 ```
 
-**File**: `postgres/COMPAT.md` (modified, +6/-6)
+**File**: `testing/sqltest/docs/dsl-spec.md` (modified, +1/-1)
 ```diff
-@@ -373,12 +373,12 @@ date`, `interval + timestamp`, `interval + timestamptz`, and `timestamp - timest
- which give an interval. An untyped literal next to
- one of these is read as PostgreSQL resolves it: `timestamp + '1 day'` reads an interval and
- `timestamp - '1 day'` fails with 22007. `sum`, `avg`, `justify_days`, `justify_hours`, `justify_interval`, `make_interval` without
--named arguments, `make_timestamp`, `make_timestamptz` and `age` work. A time casts to an interval implicitly, so the operators of interval, `sum` and `avg` take a time too. Gaps: `make_timestamptz` with a time zone argument fails with 0A000, and a bare `NULL` as an argument of `make_timestamp` fails with 42P18; an interval type
-+named arguments, `make_timestamp`, `make_timestamptz`, `age`, and `extract` and `date_part` of a date, timestamp, timestamptz or interval work. A time casts to an interval implicitly, so the operators of interval, `sum` and `avg` take a time too. Gaps: `make_timestamptz` with a time zone argument fails with 0A000, a bare `NULL` as an argument of `make_timestamp`, of an operator function such as `interval_pl`, or as the unit of `date_part` fails with 42P18, `extract` and `date_part` of a time fail with 0A000, and an index on `extract` or `date_part` of a timestamptz is accepted, where PostgreSQL refuses it with 42P17; an interval type
- modifier (`interval(3)`, `interval day to second`) and an interval array fail with 0A000;
--`sum` and `avg` of an interval fail with 0A000 as window functions; `extract`, `date_part` and `to_char` of an
--interval are not supported; `generate_series` with an argument written as an interval or a time fails with 0A000, and a column
-+`sum` and `avg` of an interval fail with 0A000 as window functions; `to_char` of an
-+interval is not supported; `generate_series` with an argument written as an interval or a time fails with 0A000, and a column
- of those types still runs on the stored numbers, where an interval step counts as one microsecond; the functions behind the
--operators (`interval_pl`, `timestamp_mi`) cannot be called by name; the session setting `IntervalStyle` is `postgres` only;
-+operators of times (`time_pl_interval`) cannot be called by name; the session setting `IntervalStyle` is `postgres` only;
- a timestamptz plus an interval is computed in UTC; the binary format is refused.
+@@ -375,7 +375,7 @@ A pretty-format run prints the gap counts after the summary: by kind, by class a
  
- `now()`, `transaction_timestamp()` and `CURRENT_TIMESTAMP` are the time the
-@@ -507,7 +507,7 @@ that pair, so Turso accepts a comparison that PostgreSQL rejects.
- | Row-wise comparison | ❌ Not supported | Row constructors `(a,b) < (c,d)` fail to translate |
- | SELECT ... FOR UPDATE/SHARE | ❌ Not supported | Rejected |
- | SELECT FOR NO KEY UPDATE/SELECT FOR KEY SHARE lock modes | ❌ Not supported | Rejected |
--| interval data type | 🟡 Partial | Registered type, stored as PostgreSQL stores it; input of every `interval_in` form, the postgres output style, the comparisons and the arithmetic operators of `pg_operator`, `age`, `justify_*` and `make_interval`. No type modifier, no array, no `extract`, no `sum` or `avg` over a window; see the date and time paragraph above. |
-+| interval data type | 🟡 Partial | Registered type, stored as PostgreSQL stores it; input of every `interval_in` form, the postgres output style, the comparisons and the arithmetic operators of `pg_operator`, `age`, `justify_*` and `make_interval`. No type modifier, no array, no `sum` or `avg` over a window; see the date and time paragraph above. |
- | SYSTEM_USER | ❌ Not supported | current_user, current_role and session_user are supported |
- | TABLE statement | ✅ Supported | |
- | Underscores (_) for thousands separators | ✅ Supported | |
-@@ -533,7 +533,7 @@ that pair, so Turso accepts a comparison that PostgreSQL rejects.
- | DROP object IF EXISTS | ✅ Supported | TABLE, INDEX, VIEW, MATERIALIZED VIEW, TYPE, DOMAIN, SEQUENCE, SCHEMA |
- | ON COMMIT clause for CREATE TEMPORARY TABLE | ❌ Not supported | Rejected, like TEMP itself |
- | REINDEX CONCURRENTLY | ❌ Not supported | REINDEX not supported at all |
--| Stored generated columns | 🟡 Partial | GENERATED ALWAYS AS (...) STORED, including ADD COLUMN; the type of the expression is not checked against the column type at CREATE, so a mismatch fails at INSERT instead; immutability is checked against a list of known non-immutable functions, and date/time casts and functions are checked using the declared types of the columns they read; `+`, `-`, `||` and casts to text or date/time types need the type of their operands, which is known for a literal, a cast, a column of the table being created, and the result of an operator with a known type rule, so any other operand (a function result, a `CASE` or `COALESCE`, or any column in `ADD COLUMN`) is rejected as not supported (0A000); a generated column of an array type, or one whose expression reads an array column, is rejected with 42601; numeric, varchar(n), smallint, bigint, uuid, enum and other scalar types are allowed and check or convert the
+ When tursopg gets a gap right, the test stays: the change removes only `@compat-gap` and the `expect @tursopg` block, and the test keeps checking the PostgreSQL answer. `sqltest gap-removals --base <dir> --head <dir>` compares the test files of two trees and fails for each gap test of the base tree that the head tree does not keep. The head tree keeps a gap test when a test with the same name, in any file, either is still a gap test, or is the same test without `@compat-gap` and the `expect @tursopg` block:
+ 
+-- its SQL and setups equal the base test's after trimming whitespace, and its default `expect` block equals the base test's as parsed: the parser removes the indentation of each row, except in an `expect raw` block;
++- its SQL and setups equal the base test's after trimming whitespace, and its default `expect` block equals the base test's as parsed: the parser removes the indentation of each row, except in an `expect raw` block. A setup may drop a `@backend postgres` line, so that every backend runs it: PostgreSQL then runs the same setups as before. Dropping another `@backend` line is a change;
+ - its `@skip`, `@skip-if`, `@backend` and `@requires` modifiers, and the file-level skip and requires directives of its file, equal the base test's;
+ - it has no `expect @tursopg` block, or an `expect @tursopg` error block with the default block's SQLSTATE that only changes the message.
+ 
 ```
 
-**File**: `postgres/catalog/src/lib.rs` (modified, +3/-0)
+**File**: `testing/sqltest/src/gap_removals.rs` (modified, +72/-4)
 ```diff
-@@ -66,6 +66,9 @@ pub use float_out::{float4_text, float8_text, float_numeric_text, printf_g};
- pub use generated::*;
- pub use pinned::PinRule;
+@@ -6,6 +6,9 @@
+ //! only changes the error message. The test may move to another file. A change
+ //! that deletes a gap test, renames it, or edits its SQL, setups or PostgreSQL
+ //! answer while it removes the gap loses the record that the gap was fixed.
++//! A setup that ran only on PostgreSQL may run on every backend: PostgreSQL
++//! still runs the same SQL, and the fix can be that tursopg now runs the
++//! setup too.
+ //! This check compares the gap tests of a base tree with a head tree and
+ //! reports each one that the head tree does not keep.
  
-+/// The oid of the schema pg_catalog in `pg_namespace`.
-+pub const PG_CATALOG_NAMESPACE: Oid = 11;
-+
- /// Whether the object with the oid `oid` in the catalog with the oid
- /// `catalog` is pinned: PostgreSQL refuses to drop it, because the system
- /// needs it. This is `IsPinnedObject` of PostgreSQL.
-```
-
-**File**: `postgres/conformance/pg-sqltests/gaps/datetime.sqltest` (modified, +55/-22)
-```diff
-@@ -479,44 +479,32 @@ expect {
- @sqlstate 0A000
- expect @tursopg error {}
- 
--@compat-gap "function:extract"
- test extract-epoch {
-     SELECT extract(epoch FROM timestamptz '2026-08-19 13:45:56.789012+00');
- }
- expect {
-     1787147156.789012
- }
--@sqlstate 42883
--expect @tursopg error {}
- 
--@compat-gap "function:extract"
- test extract-dow {
-     SELECT extract(dow FROM timestamptz '2026-08-19 13:45:56.789012+00');
- }
- expect {
-     3
- }
--@sqlstate 42883
--expect @tursopg error {}
- 
--@compat-gap "function:extract"
- test extract-invalid-field {
-     SELECT extract(fortnight FROM timestamptz '2026-08-19 13:45:56.789012+00');
- }
- @sqlstate 22023
- expect error {}
--@sqlstate 42883
--expect @tursopg error {}
- 
--@compat-gap "function:date_part"
- test date-part-year {
-     SELECT date_part('year', timestamptz '2026-08-19 13:45:56+00');
- }
- expect {
-     2026
- }
--@sqlstate 42883
--expect @tursopg error {}
- 
- @compat-gap "function:timezone"
- test at-time-zone-utc {
-@@ -923,24 +911,69 @@ expect {
- @sqlstate 0A000
- expect @tursopg error {}
- 
--# The functions behind the operators of intervals are not callable by name:
--# only the operator gives their result a type.
--@compat-gap "function:timestamp_mi"
--test timestamp-mi-by-name {
--    SELECT timestamp_mi(timestamp '2024-01-02', timestamp '2024-01-01')::text;
-+@compat-gap "function:extract"
-+test extract-of-a-time {
-+    SELECT extract(hour FROM time '10:20:30');
- }
- expect {
--    1 day
-+    10
- }
- @sqlstate 0A000
- expect @tursopg error {}
- 
--@compat-gap "function:interval_pl"
--test interval-pl-by-name {
--    SELECT interval_pl(interval '1 day', interval '1 day')::text;
-+@compat-gap "function:date_part"
-+test date-part-of-a-time {
-+    SELECT date_part('hour', time '10:20:30');
- }
- expect {
--    2 days
-+    10
- }
- @sqlstate 0A000
- expect @tursopg error {}
-+
-+@compat-gap "function:date_part"
-+test date-part-of-a-timestamptz-in-an-index {
-+    CREATE TABLE t (tz timestamptz);
-+    CREATE INDEX i ON t (date_part('year', tz));
-+}
-+@sqlstate 42P17
-+expect error {}
-+expect @tursopg {}
-+
-+@compat-gap "function:date_part"
-+test date-part-of-a-null-unit {
-+    SELECT date_part(NULL, date '2024-01-01') IS NULL;
-+}
-+expect {
-+    t
-+}
-+@sqlstate 42P18
-+expect @tursopg error {}
-+
-+@compat-gap "function:extract"
-+test extract-of-a-bare-null {
-+    SELECT extract(year FROM NULL);
-+}
-+@sqlstate 42725
-+expect error {}
-+@sqlstate 42P18
-+expect @tursopg error {}
-+
-+@compat-gap "function:date_part"
-+test date-part-of-a-bare-null {
-+    SELECT date_part('year', NULL);
-+}
-+@sqlstate 42725
-+expect error {}
-+@sqlstate 42P18
-+expect @tursopg error {}
-+
-+@compat-gap "function:interval_pl"
-+test interval-pl-by-name-bare-null-argument {
-+    SELECT interval_pl(NULL, interval '1 day') IS NULL;
-+}
-+expect {
-+    t
-+}
-+@sqlstate 42P18
-+expect @tursopg error {}
-```
-
-**File**: `postgres/conformance/pg-sqltests/gaps/operators-functions.sqltest` (modified, +0/-5)
-```diff
-@@ -733,17 +733,12 @@ expect {
+@@ -144,7 +147,13 @@ fn conversion_problem(
+     if base_test.sql.trim() != head_test.sql.trim() {
+         return Err("its SQL changed");
+     }
+-    if setups(base_file, base_test) != setups(head_file, head_test) {
++    let (base_setups, head_setups) = (setups(base_file, base_test), setups(head_file, head_test));
++    if base_setups.len() != head_setups.len()
++        || base_setups
++            .iter()
++            .zip(&head_setups)
++            .any(|(base, head)| !keeps_setup(base, head))
++    {
+         return Err("its setups changed");
+     }
+     // The parser already removes the indentation of each row, except in
+@@ -170,8 +179,12 @@ fn conversion_problem(
+     Ok(())
  }
  
- # B-92: date_trunc / extract
--@compat-gap "function:extract"
- test date-trunc-extract {
-     SELECT date_trunc('day', '2026-10-08 12:34:56+00'::timestamptz), extract(year FROM '2026-10-08'::date), extract(epoch FROM '1970-01-02 00:00:00+00'::timestamptz);
+-/// The setups a test uses, in order, as (name, trimmed SQL, backend).
+-fn setups<'a>(file: &'a TestFile, test: &'a TestCase) -> Vec<(&'a str, Option<&'a str>, String)> {
++/// A setup that a test uses: its name, its trimmed SQL, and the one backend
++/// that runs it, or `None` when every backend runs it.
++type SetupUse<'a> = (&'a str, Option<&'a str>, Option<Backend>);
++
++/// The setups a test uses, in order.
++fn setups<'a>(file: &'a TestFile, test: &'a TestCase) -> Vec<SetupUse<'a>> {
+     test.modifiers
+         .setups
+         .iter()
+@@ -180,12 +193,26 @@ fn setups<'a>(file: &'a TestFile, test: &'a TestCase) -> Vec<(&'a str, Option<&'
+             (
+                 setup_ref.name.as_str(),
+                 setup.map(|s| s.sql.trim()),
+-                format!("{:?}", setup.and_then(|s| s.backend)),
++                setup.and_then(|s| s.backend),
+             )
+         })
+         .collect()
  }
- expect {
-     2026-10-08 00:00:00+00|2026|86400.000000
- }
--@sqlstate 42883
--expect @tursopg error {
--    no such function: extract
--}
  
- # date_trunc(text, timestamp) returns a timestamp.
- test date-trunc-timestamp {
-```
-
-**File**: `postgres/conformance/pg-sqltests/gaps/todo-app.sqltest` (modified, +0/-3)
-```diff
-@@ -63,16 +63,13 @@ expect {
- @sqlstate 0A000
- expect @tursopg error {}
++/// Returns true when `head` is the setup `base` with the same name and SQL,
++/// on the same backend, or on every backend when `base` ran only on
++/// PostgreSQL. PostgreSQL then runs the same setups as before, so the
++/// PostgreSQL answer still checks the same test. A setup that ran only on
++/// another backend must not start to run on PostgreSQL.
++fn keeps_setup(base: &SetupUse<'_>, head: &SetupUse<'_>) -> bool {
++    let (base_name, base_sql, base_backend) = base;
++    let (head_name, head_sql, head_backend) = head;
++    base_name == head_name
++        && base_sql == head_sql
++        && (head_backend == base_backend
++            || (head_backend.is_none() && *base_backend == Some(Backend::Postgres)))
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -301,6 +328,47 @@ expect @tursopg {
+         assert!(errors[0].ends_with("(its setups changed)"), "{errors:?}");
+     }
  
--@compat-gap "operator:timestamptz - timestamptz"
- @setup todo_schema
- test todos-average-completion-hours {
-     SELECT round(avg(extract(epoch FROM completed_at - created_at) / 3600)::numeric, 2) FROM todos WHERE completed_at IS NOT NULL;
- }
- expect {
-     39.25
- }
--@sqlstate 42883
--expect @tursopg error {}
- 
- @compat-gap "function:left"
- @setup todo_schema
-```
-
-**File**: `postgres/conformance/pg-sqltests/types/datetime-functions.sqltest` (modified, +144/-0)
-```diff
-@@ -509,3 +509,147 @@ expect {
-     1|2020-01-01 00:00:01|0|1
-     1|2020-03-01 00:00:01|1|1
- }
++    #[test]
++    fn a_converted_test_whose_setup_now_runs_on_every_backend_passes() {
++        let base = BASE.replace("setup numbers {", "@backend postgres\nsetup numbers {");
++        assert!(removed_gaps(&tree(&base), &tree(&converted())).is_empty());
++    }
 +
-+test interval-functions-by-name {
-+    SELECT interval_pl(interval '1 day', interval '2 hours')::text, interval_mi(interval '1 day', interval '2 hours')::text,
-+           interval_um(interval '1 day')::text, interval_mul(interval '1 day', 2.5)::text,
-+           mul_d_interval(2, interval '1 day')::text, interval_div(interval '1 day', 2)::text;
-+}
-+expect {
-+    1 day 02:00:00|1 day -02:00:00|-1 days|2 days 12:00:00|2 days|12:00:00
-+}
++    #[test]
++    fn a_converted_test_whose_setup_runs_on_other_backends_fails() {
++        for (base_backend, head_backend) in [
++            ("", "@backend postgres\n"),
++            ("@backend postgres\n", "@backend tursopg\n"),
++            // PostgreSQL would run a setup that it did not run before.
++            ("@backend tursopg\n", ""),
++        ] {
++            let base = BASE.replace(
++                "setup numbers {",
++                &format!("{base_backend}setup numbers {{"),
++            );
++            let head = converted().replace(
++                "setup numbers {",
++                &format!("{head_backend}setup numbers {{"),
++            );
++            let errors = removed_gaps(&tree(&base), &tree(&head));
++            assert!(
++                errors[0].ends_with("(its setups changed)"),
++                "{base_backend:?} -> {head_backend:?}: {errors:?}"
++            );
++        }
++    }
 +
-+test timestamp-mi-by-name {
-+    SELECT timestamp_mi(timestamp '2024-01-02', timestamp '2024-01-01')::text;
-+}
-+expect {
-+    1 day
-+}
++    #[test]
++    fn a_converted_test_with_an_added_or_removed_setup_fails() {
++        let extra = "setup more {\n    CREATE TABLE u (y int);\n}\n\n@setup numbers\n@setup more\n";
++        let head = converted().replacen("@setup numbers\n", extra, 1);
++        let errors = check(&head);
++        assert!(errors[0].ends_with("(its setups changed)"), "{errors:?}");
++        let head = converted().replace("@setup numbers\n", "");
++        let errors = check(&head);
++        assert!(errors[0].ends_with("(its setups changed)"), "{errors:?}");
++    }
 +
-+test interval-pl-by-name {
-+    SELECT interval_pl(interval '1 day', interval '1 day')::text;
-+}
-+expect {
-+    2 days
-+}
-+
-+test timestamp-functions-by-name {
-+    SELECT timestamp_pl_interval(timestamp '2026-01-31', interval '1 month')::text,
-+           timestamp_mi_interval(timestamp '2026-03-31', interval '1 month')::text,
-+           interval_pl_timestamp(interval '1 day', timestamp '2026-01-01')::text,
-+           timestamp_mi(timestamp '2026-01-02 12:00', timestamp '2026-01-01')::text;
-+}
-+expect {
-+    2026-02-28 00:00:00|2026-02-28 00:00:00|2026-01-02 00:00:00|1 day 12:00:00
-+}
-+
-+test timestamptz-functions-by-name {
-+    SELECT timestamptz_pl_interval(timestamptz '2026-01-31+00', interval '1 month')::text,
-+           timestamptz_mi_interval(timestamptz '2026-03-31+00', interval '1 month')::text,
-+           interval_pl_timestamptz(interval '1 day', timestamptz '2026-01-01+00')::text,
-+           timestamptz_mi(timestamptz '2026-01-02 12:00+00', timestamptz '2026-01-01+00')::text;
-+}
-+expect {
-+    2026-02-28 00:00:00+00|2026-02-28 00:00:00+00|2026-01-02 00:00:00+00|1 day 12:00:00
-+}
-+
-+test date-functions-by-name {
-+    SELECT date_pl_interval(date '2026-01-31', interval '1 month')::text,
-+           date_mi_interval(date '2026-03-31', interval '1 day')::text,
-+           interval_pl_date(interval '1 day', date '2026-01-01')::text;
-+}
-+expect {
-+    2026-02-28 00:00:00|2026-03-30 00:00:00|2026-01-02 00:00:00
-+}
-+
-+test operator-functions-by-name-read-untyped-literals {
-+    SELECT interval_pl('1 day', '1 day')::text, timestamp_mi('2024-01-02', '2024-01-01')::text,
-+           timestamp_pl_interval('2024-01-31', '1 month')::text;
-+}
-+expect {
-+    2 days|1 day|2024-02-29 00:00:00
-+}
-+
-+test operator-functions-by-name-cast-dates-and-timestamps {
-+    SELECT timestamp_mi(date '2024-01-02', date '2024-01-01')::text,
-+           timestamptz_mi(timestamp '2024-01-02', date '2024-01-01')::text,
-+           timestamp_pl_interval(date '2024-01-02', interval '1 day')::text;
-+}
-+expect {
-+    1 day|1 day|2024-01-03 00:00:00
-+}
-+
-+test operator-function-by-name-result-is-an-interval {
-+    SELECT timestamp_mi(timestamp '2026-01-02', timestamp '2026-01-01') + interval '1 day' = interval '2 days',
-+           interval_pl(interval '1 day', interval '1 day') * 2 = interval '4 days';
-+}
-+expect {
-+    t|t
-+}
-+
-+test operator-function-by-name-result-is-a-timestamp {
-+    SELECT timestamp_pl_interval(timestamp '2026-01-01', interval '1 day') - timestamp '2025-12-31' = interval '2 days';
-+}
-+expect {
-+    t
-+}
-+
-+test operator-function-by-name-null-argument {
-+    SELECT interval_pl(NULL::interval, interval '1 day') IS NULL, timestamp_mi(timestamp '2026-01-01', NULL::timestamp) IS NULL;
-+}
-+expect {
-+    t|t
-+}
-+
-+test operator-function-by-name-wrong-type {
-+    SELECT interval_pl(1, 2);
-+}
-+@sqlstate 42883
-+expect error {}
-+
-+test operator-function-by-name-timestamptz-for-timestamp {
-+    SELECT timestamp_mi(timestamptz '2026-01-02+00', timestamp '2026-01-01');
-+}
-+@sqlstate 42883
-+expect error {}
-+
-+test operator-function-by-name-wrong-count {
-+    SELECT interval_pl(interval '1 day');
-+}
-+@sqlstate 42883
-+expect error {}
-+
-+test operator-function-by-name-columns {
-+    CREATE TABLE t (a timestamp, b timestamp, d interval);
-+    INSERT INTO t VALUES ('2026-01-02', '2026-01-01', '2 days'), (NULL, '2026-01-01', '1 day');
-+    SELECT timestamp_mi(a, b)::text, interval_pl(d, d)::text FROM t ORDER BY d;
-+}
-+expect {
-+    |2 days
-+    1 day|4 days
-+}
-+
-+test timestamptz-operator-functions-in-a-generated-column-are-not-immutable {
-+    CREATE TABLE t (tz timestamptz, y timestamptz GENERATED ALWAYS AS (timestamptz_pl_interval(tz, interval '1 day')) STORED);
-+}
-+@sqlstate 42P17
-+expect error {
-+    generation expression is not immutable
-+}
-+
-+test timestamp_pl_interval-in-a-generated-column {
-+    CREATE TABLE t (ts timestamp, y timestamp GENERATED ALWAYS AS (timestamp_pl_interval(ts, interval '1 day')) STORED);
-+    INSERT INTO t (ts) VALUES ('2026-01-01');
-+    SELECT y::text FROM t;
-+}
-+expect {
-+    2026-01-02 00:00:00
-+}
-+
-+test interval-functions-give-an-interval {
-+    SELECT (justify_days(interval '35 days') + interval '1 day')::text, (justify_hours(interval '25 hours') * 2)::text,
-+           (justify_interval(interval '1 month -1 hour') - interv
-```
-
-**File**: `postgres/conformance/pg-sqltests/types/extract.sqltest` (added, +2779/-0)
-```diff
-@@ -0,0 +1,2779 @@
-+# extract() and date_part() of dates, timestamps, timestamptz and intervals,
-+# for every field PostgreSQL has and for the names it accepts for a unit. The
-+# expected rows are PostgreSQL 18's, with the session time zone at UTC. The
-+# first column of each row is extract(), a numeric, and the second is
-+# date_part(), a float8.
-+
-+@database :memory:
-+
-+test extract-century-of-timestamp {
-+    SELECT extract(century FROM v), date_part('century', v) FROM (VALUES
-+      (1, timestamp '2026-08-19 13:45:56.789012'),
-+      (2, timestamp '0001-01-01 00:00:00'),
-+      (3, timestamp '0044-03-15 12:30:00.5 BC'),
-+      (4, timestamp '2021-01-03 23:59:59.999999'),
-+      (5, timestamp '2024-12-30 01:02:03'),
-+      (6, timestamp '2020-12-31 12:00:00'),
-+      (7, timestamp '1969-07-20 20:17:40'),
-+      (8, timestamp 'infinity'),
-+      (9, timestamp '-infinity')
-+    ) AS t(i, v) ORDER BY i;
-+}
-+expect {
-+    21|21
-+    1|1
-+    -1|-1
-+    21|21
-+    21|21
-+    21|21
-+    20|20
-+    Infinity|Infinity
-+    -Infinity|-Infinity
-+}
-+
-+test extract-day-of-timestamp {
-+    SELECT extract(day FROM v), date_part('day', v) FROM (VALUES
-+      (1, timestamp '2026-08-19 13:45:56.789012'),
-+      (2, timestamp '0001-01-01 00:00:00'),
-+      (3, timestamp '0044-03-15 12:30:00.5 BC'),
-+      (4, timestamp '2021-01-03 23:59:59.999999'),
-+      (5, timestamp '2024-12-30 01:02:03'),
-+      (6, timestamp '2020-12-31 12:00:00'),
-+      (7, timestamp '1969-07-20 20:17:40'),
-+      (8, timestamp 'infinity'),
-+      (9, timestamp '-infinity')
-+    ) AS t(i, v) ORDER BY i;
-+}
-+expect {
-+    19|19
-+    1|1
-+    15|15
-+    3|3
-+    30|30
-+    31|31
-+    20|20
-+    |
-+    |
-+}
-+
-+test extract-decade-of-timestamp {
-+    SELECT extract(decade FROM v), date_part('decade', v) FROM (VALUES
-+      (1, timestamp '2026-08-19 13:45:56.789012'),
-+      (2, timestamp '0001-01-01 00:00:00'),
-+      (3, timestamp '0044-03-15 12:30:00.5 BC'),
-+      (4, timestamp '2021-01-03 23:59:59.999999'),
-+      (5, timestamp '2024-12-30 01:02:03'),
-+      (6, timestamp '2020-12-31 12:00:00'),
-+      (7, timestamp '1969-07-20 20:17:40'),
-+      (8, timestamp 'infinity'),
-+      (9, timestamp '-infinity')
-+    ) AS t(i, v) ORDER BY i;
-+}
-+expect {
-+    202|202
-+    0|0
-+    -5|-5
-+    202|202
-+    202|202
-+    202|202
-+    196|196
-+    Infinity|Infinity
-+    -Infinity|-Infinity
-+}
-+
-+test extract-dow-of-timestamp {
-+    SELECT extract(dow FROM v), date_part('dow', v) FROM (VALUES
-+      (1, timestamp '2026-08-19 13:45:56.789012'),
-+      (2, timestamp '0001-01-01 00:00:00'),
-+      (3, timestamp '0044-03-15 12:30:00.5 BC'),
-+      (4, timestamp '2021-01-03 23:59:59.999999'),
-+      (5, timestamp '2024-12-30 01:02:03'),
-+      (6, timestamp '2020-12-31 12:00:00'),
-+      (7, timestamp '1969-07-20 20:17:40'),
-+      (8, timestamp 'infinity'),
-+      (9, timestamp '-infinity')
-+    ) AS t(i, v) ORDER BY i;
-+}
-+expect {
-+    3|3
-+    1|1
-+    5|5
-+    0|0
-+    1|1
-+    4|4
-+    0|0
-+    |
-+    |
-+}
-+
-+test extract-doy-of-timestamp {
-+    SELECT extract(doy FROM v), date_part('doy', v) FROM (VALUES
-+      (1, timestamp '2026-08-19 13:45:56.789012'),
-+      (2, timestamp '0001-01-01 00:00:00'),
-+      (3, timestamp '0044-03-15 12:30:00.5 BC'),
-+      (4, timestamp '2021-01-03 23:59:59.999999'),
-+      (5, timestamp '2024-12-30 01:02:03'),
-+      (6, timestamp '2020-12-31 12:00:00'),
-+      (7, timestamp '1969-07-20 20:17:40'),
-+      (8, timestamp 'infinity'),
-+      (9, timestamp '-infinity')
-+    ) AS t(i, v) ORDER BY i;
-+}
-+expect {
-+    231|231
-+    1|1
-+    74|74
-+    3|3
-+    365|365
-+    366|366
-+    201|201
-+    |
-+    |
-+}
-+
-+test extract-epoch-of-timestamp {
-+    SELECT extract(epoch FROM v), date_part('epoch', v) FROM (VALUES
-+      (1, timestamp '2026-08-19 13:45:56.789012'),
-+      (2, timestamp '0001-01-01 00:00:00'),
-+      (3, timestamp '0044-03-15 12:30:00.5 BC'),
-+      (4, timestamp '2021-01-03 23:59:59.999999'),
-+      (5, timestamp '2024-12-30 01:02:03'),
-+      (6, timestamp '2020-12-31 12:00:00'),
-+      (7, timestamp '1969-07-20 20:17:40'),
-+      (8, timestamp 'infinity'),
-+      (9, timestamp '-infinity')
-+    ) AS t(i, v) ORDER BY i;
-+}
-+expect {
-+    1787147156.789012|1787147156.789012
-+    -62135596800.000000|-62135596800
-+    -63517778999.500000|-63517778999.5
-+    1609718399.999999|1609718399.999999
-+    1735520523.000000|1735520523
-+    1609416000.000000|1609416000
-+    -14182940.000000|-14182940
-+    Infinity|Infinity
-+    -Infinity|-Infinity
-+}
-+
-+test extract-hour-of-timestamp {
-+    SELECT extract(hour FROM v), date_part('hour', v) FROM (VALUES
-+      (1, timestamp '2026-08-19 13:45:56.789012'),
-+      (2, timestamp '0001-01-01 00:00:00'),
-+      (3, timestamp '0044-03-15 12:30:00.5 BC'),
-+      (4, timestamp '2021-01-03 23:59:59.999999'),
-+      (5, timestamp '2024-12-30 01:02:03'),
-+      (6, timestamp '2020-12-31 12:00:00'),
-+      (7, timestamp '1969-07-20 20:17:40'),
-+      (8, timestamp 'infinity'),
-+      (9, t
+     #[test]
+     fn a_converted_test_with_another_answer_fails() {
+         let head = converted().replace("expect {\n    t\n}", "expect {\n    1\n}");
 ```
 
 ---
 
-### Incident Patch 2: `0e963cc7` (2026-12-09)
-**Commit Message**: Merge 'postgres: cast arrays as PostgreSQL does' from Glauber Costa
+### Incident Patch 2: `8e115534` (2026-12-11)
+**Commit Message**: Merge 'postgres: remove the auth.uid(), auth.email() and auth.jwt() functions' from Pekka Enberg
 
-Casts with an array on either side went to the engine's CAST, which
-knows nothing about array elements. It returned wrong results for most
-of them, such as `ARRAY['a','b']::text` giving `ab`. For others it gave
-a storage error or `Corrupt database` where PostgreSQL gives 42846.
+## Background
 
-PostgreSQL has no pg_cast row for an array. It casts an array to an
-array with the cast between the two element types, an array to a string
-type with the output function of the array, and reads a string as an
-array with the input function. Any other pair has no cast, and fails
-with 42846, or with 42804 in an assignment.
+tursopg has three functions built in: `auth.uid()`, `auth.email()` and
+`auth.jwt()`. They read the JWT claims from the settings
+`request.jwt.claim.*` and `request.jwt.claims`. PostgreSQL does not have
+these functions. Supabase creates them with `CREATE FUNCTION` in its
+migrations. Since #11747, tursopg supports `CREATE FUNCTION` for
+functions written in SQL.
 
-`cast_planning` now does the same for the types of `CASTS`.
+## Problem
 
-Review of the first version found that the root cause was lower down:
-the core read and wrote the text of arrays by rules of its own, and an
-array did not say how many dimensions it has. The series fixes those
-first.
+tursopg is not PostgreSQL when it has these functions:
 
-## Commits
+- On PostgreSQL, `SELECT auth.uid()` fails with `schema "auth" does not
+exist` (3F000) until a user creates the function. On tursopg it works.
+- The built-in functions do not give the same results as Supabase's SQL
+functions. The tests of `auth.sqltest` record 8 such differences as
+known gaps, for example how `auth.jwt()` prints numbers and escapes.
+- To keep the built-in functions, the frontend had special code: a
+function of the `auth` schema did not need the schema to exist, and
+`CREATE FUNCTION` refused an `auth.uid()` that returns another type than
+`uuid`.
 
-Sizes count code lines and leave out tests. No commit patches an earlier
-one of the series.
+## Solution
 
-| # | commit | what it does | code |
-|---|---|---|---|
-| 1 | `core/translate: pass array dimensions to cast_on_assignment` |
-adds a parameter, n
+This PR removes the built-in functions and the special code for them. A
+use
 
-**File**: `ast/lib.rs` (modified, +4/-0)
+**File**: `core/translate/row_security.rs` (modified, +2/-2)
 ```diff
-@@ -2733,6 +2733,10 @@ pub struct TypeField {
- /// dimensions in three bits.
- pub const MAX_ARRAY_DIMENSIONS: u32 = 7;
+@@ -493,8 +493,8 @@ fn bind_policy_expr(
  
-+/// The most dimensions that an array value has, and the most subscripts that
-+/// one subscript expression takes, as in PostgreSQL.
-+pub const MAX_ARRAY_VALUE_DIMENSIONS: u32 = 6;
-+
- /// Column type
- // https://sqlite.org/syntax/type-name.html
- #[derive(Clone, Debug, PartialEq, Eq)]
+ /// Replaces each `(SELECT <expr>)` of a policy condition by the register that
+ /// holds its value, computed once when the statement starts, as PostgreSQL
+-/// computes such a subquery once per query. `auth.uid()` is then called once
+-/// instead of for every row. A `<expr>` that reads a column of the row is
++/// computes such a subquery once per query. A function in `<expr>` is then
++/// called once instead of for every row. A `<expr>` that reads a column of the row is
+ /// computed for every row, as in PostgreSQL.
+ fn compute_scalar_selects_once(
+     expr: &mut ast::Expr,
 ```
 
-**File**: `core/error.rs` (modified, +21/-0)
+**File**: `postgres/COMPAT.md` (modified, +1/-1)
 ```diff
-@@ -250,6 +250,27 @@ pub enum LimboError {
-     NumberOutOfRange(String),
-     #[error("string or blob too big")]
-     TooBig,
-+    /// Arrays whose shapes do not fit: SQLSTATE 2202E in PostgreSQL.
-+    #[error("{0}")]
-+    ArrayShape(String),
-+    /// A NULL array given to array_agg of arrays: SQLSTATE 22004 in PostgreSQL.
-+    #[error("cannot accumulate null arrays")]
-+    ArrayNullInput,
-+    /// A function that takes only an array of one dimension, given another: SQLSTATE 22000.
-+    #[error("{0}")]
-+    ArrayOperand(String),
-+    /// A function that does not search or change an array of more than one dimension: 0A000.
-+    #[error("{0}")]
-+    ArrayDimensionsUnsupported(String),
-+    /// An array would have more dimensions than arrays can have: SQLSTATE 54000 in PostgreSQL.
-+    #[error("number of array dimensions ({dimensions}) exceeds the maximum allowed ({maximum})")]
-+    ArrayTooManyDimensions { dimensions: u32, maximum: u32 },
-+    /// A text that is not the text of an array.
-+    #[error("malformed array literal: \"{0}\"")]
-+    MalformedArrayLiteral(String),
-+    /// A dimension of an array that is longer than an array can be: SQLSTATE 54000.
-+    #[error("array size exceeds the maximum allowed (134217727)")]
-+    ArraySizeTooLarge,
-     /// An array has a bound that does not fit its 32-bit subscripts.
-     #[error("array {which} bound is too large: {bound}")]
-     ArrayBoundTooLarge { which: &'static str, bound: i64 },
+@@ -433,7 +433,7 @@ that pair, so Turso accepts a comparison that PostgreSQL rejects.
+ | Array support | ✅ Supported | `type[]` columns, ARRAY[...] literals, subscripts `a[i]`, slices `a[i:j]`, `@>`, `<@`, `&&`, array_length, array_append, array_agg; backed by native Turso arrays. An array keeps a lower bound other than 1: `'[0:2]={10,20,30}'` is read and printed, and subscripts, slices, array_lower, array_upper, array_position, array_append, array_prepend, array_cat, array_remove and `\|\|` follow it. Two arrays with other lower bounds are different values. The text form of an array of more than one dimension is not supported: `'{{1,2},{3,4}}'` is refused, with or without a lower bound, and printing such an array shows each inner array as bytes. Build it with `ARRAY[ARRAY[1,2],ARRAY[3,4]]` and read it with subscripts. A Turso version that does not know lower bounds cannot read such an array: it reports a corrupt record or reads it as NULL |
+ | int2vector, oidvector | ✅ Supported | Read as numbers separated by spaces and printed the same way, as PostgreSQL does. A value is an array that starts at subscript 0, so `indkey[0]` is the first column and `indkey::int2[]` prints `[0:1]={1,2}`. `pg_index.indkey` and `pg_proc.proargtypes` have these types; `indclass`, `indcollation` and `indoption` of pg_index are still NULL. Vectors compare element by element, and a string literal compared with a vector is read as one. `\|\|` and the array functions take a vector as an array of smallint or oid. The binary format is refused, and so are columns and casts of arrays of the types (`int2vector[]`); `ARRAY['1 2'::int2vector]` prints the stored bytes. A cast of a vector to an array or to json is decided by the engine, as it is for an array, so `'1 2'::int2vector::json` is accepted where PostgreSQL gives 42846. An oidvector compares by length first, as PostgreSQL does, but `min` and `max` of an oidvector column use that order where PostgreSQL compares `oid[]` element by element. `\|\|`, `array_cat` and `@>` take any two arrays, as they do for arrays, so they accept a vector with an array of another element type, and `'x' \|\| v` puts a text in a smallint array, where PostgreSQL refuses them. `format('%s', v)` and `concat` print the stored bytes of a vector |
+ | ENUM data type | ✅ Supported | CREATE TYPE ... AS ENUM; values validated on write and sorted in the order of the labels; ALTER TYPE ADD VALUE and RENAME VALUE (ADD VALUE fails inside a transaction block with 25001, where PostgreSQL 12 and later accept it and refuse to use the new label before the commit, with 55P04); DROP TYPE [IF EXISTS]. An array of an enum compares its elements by their ids, not in the order of the enum, and cannot be an index, primary key or unique key (0A000), and an index on an expression of an enum type is refused with 0A000 as well. An enum is cast to itself and, by its text, to and from the string types: any other explicit cast fails with 42846 and any other assignment with 42804, as in PostgreSQL, and an implicit cast is left to the engine. An enum has the comparisons with the same enum and `||`, and a string literal or a parameter next to it is read as the enum: any other operator with an enum operand, and a comparison with another type, fails with 42883. A string literal or a parameter next to an enum array is refused with 0A000, where PostgreSQL reads it as the enum or the array: in `=`, `<>`, `IN`, `||`, `= ANY`, `<> ALL`, and in `array_cat`, `array_position`, `array_remove`, `array_append` and `array_prepend`. Cast it to the enum type or to the array type. The embedded API returns the id of a label as an integer: cast the column to text to read the label. The wire protocol and `tursopg` write the label. `percentile_disc` and `mode` of an enum column give the id of the label, because an enum has no row in `pg_type` for the resolver to give the result |
+-| GUID/UUID data type | ✅ Supported | uuid is a registered type stored as 16 bytes. Text is read as `uuid_in` reads it (braces, no hyphens, a hyphen after every four digits, upper case; no surrounding space) in a literal, a cast, a column, a parameter and `auth.uid()`, and is written in the canonical form. Values sort by their bytes. `gen_random_uuid()` returns a uuid. A uuid computes as its 16 bytes, and is written as text only where it is shown. The embedded API returns the 16 bytes as a blob: cast the column to text to read the text. The wire protocol and `tursopg` write the text. Gaps: `uuid_column = text_column` is compared, because a uuid that a cast or most functions return is typed text |
++| GUID/UUID data type | ✅ Supported | uuid is a registered type stored as 16 bytes. Text is read as `uuid_in` reads it (braces, no hyphens, a hyphen after every four digits, upper case; no surrounding space) in a literal, a cast, a column and a parameter, and is written in the canonical form. Values sort by their bytes. `gen_random_uuid()` returns a uuid. A uuid computes as its 16 bytes, and is 
 ```
 
-**File**: `core/function.rs` (modified, +13/-1)
+**File**: `postgres/MANUAL.md` (modified, +7/-10)
 ```diff
-@@ -8,6 +8,7 @@ use turso_ext::{
- };
+@@ -132,7 +132,8 @@ role may not read.
+   columns of the table, written alone, with the table's name, or with the
+   schema and table names, role keywords such as `current_user`, and scalar
+   functions.
+-  It can also use a subquery without `FROM`, such as `(SELECT auth.uid())`.
++  It can also use a subquery without `FROM`, such as
++  `(SELECT current_setting('app.user_id'))`.
+ - `check_expression`: Which new rows the policy lets a role write. It can use
+   what `using_expression` can.
  
- use crate::translate::collate::{CollationSeq, TextCollation};
-+use crate::vdbe::array_value::MAX_DIMENSIONS;
- use crate::LimboError;
+@@ -162,10 +163,11 @@ the table keeps its policies, and dropping the table drops them.
+ A policy whose expression is nested too deeply, such as a hundred conditions
+ joined with `OR`, is rejected; write it with `IN` instead.
  
- pub type ContextCollationFunction = unsafe extern "C" fn(
-@@ -1766,7 +1767,7 @@ impl ScalarFunc {
-             | Self::ArrayPosition
-             | Self::ArrayOverlap
-             | Self::ArrayContainsAll => &[2],
--            Self::ArraySlice => &[3],
-+            Self::ArraySlice => &ARRAY_SLICE_ARITIES,
-             Self::StringToArray => &[2, 3],
-             Self::ArrayToString => &[2, 3],
-             // Struct/Union functions
-@@ -2373,3 +2374,14 @@ pub struct FunctionListEntry {
-     pub narg: i32,               // -1 = variable
-     pub deterministic: bool,
+-As in PostgreSQL, a function that a policy calls, such as `auth.uid()`,
+-runs for each row that the policy checks, and a subquery such as
+-`(SELECT auth.uid())` that reads no column of the row runs once per query,
+-so writing the call as a subquery is cheaper on large tables.
++As in PostgreSQL, a function that a policy calls, such as
++`current_setting('app.user_id')`, runs for each row that the policy checks,
++and a subquery such as `(SELECT current_setting('app.user_id'))` that reads
++no column of the row runs once per query, so writing the call as a subquery
++is cheaper on large tables.
+ 
+ `pg_policy` lists the policies, with oids that stay the same for as long as
+ the policy exists. Its `polqual` and `polwithcheck` columns hold the
+@@ -311,11 +313,6 @@ SQLSTATE `0A000`:
+   tursopg or PostgreSQL has built in, such as `hex(x)`, `abs(a, b)` or
+   `left(a, b)`, in any schema. PostgreSQL creates the function, and a call
+   chooses between the two functions by the types of the arguments.
+-- A function with the name of a function that tursopg has built in for a
+-  schema, and another return type than the built-in one. The built-in
+-  `auth.uid()` returns `uuid`, `auth.email()` returns `text` and
+-  `auth.jwt()` returns `jsonb`. A function of yours with one of these names
+-  and the same return type takes the place of the built-in one.
+ - A call of a function in an index expression, in the `WHERE` clause of a
+   partial index, in a generated column, or in the `CHECK` or `DEFAULT` of a
+   domain.
+```
+
+**File**: `postgres/conformance/pg-sqltests/auth.sqltest` (modified, +12/-58)
+```diff
+@@ -1,11 +1,10 @@
+-# The functions auth.uid(), auth.email() and auth.jwt().
++# The Supabase functions auth.uid(), auth.email() and auth.jwt(), created
++# with CREATE FUNCTION.
+ 
+ @database :memory:
+ 
+ # The SQL definitions of the functions, and USAGE on their schema for every
+-# role, as Supabase grants it. tursopg has the functions built in, so this
+-# setup runs only on PostgreSQL.
+-@backend postgres
++# role, as Supabase has them.
+ setup auth_functions {
+     create schema auth;
+     grant usage on schema auth to public;
+@@ -354,7 +353,6 @@ expect {
  }
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-that-are-objects-or-arrays-prints-them-as-jsonb {
+     SELECT set_config('request.jwt.claims', '{"email": {"b": 1, "a": [1, "x", null]}}', false);
+     SELECT auth.email();
+@@ -363,13 +361,8 @@ expect {
+     {"email": {"b": 1, "a": [1, "x", null]}}
+     {"a": [1, "x", null], "b": 1}
+ }
+-expect @tursopg {
+-    {"email": {"b": 1, "a": [1, "x", null]}}
+-    {"a":[1,"x",null],"b":1}
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-that-are-numbers-prints-them-as-jsonb {
+     SELECT set_config('request.jwt.claims', '{"email": 1.50}', false);
+     SELECT auth.email();
+@@ -386,14 +379,6 @@ expect {
+     {"email": 100000000000000000000}
+     100000000000000000000
+ }
+-expect @tursopg {
+-    {"email": 1.50}
+-    1.5
+-    {"email": 1e2}
+-    100.0
+-    {"email": 100000000000000000000}
+-    1e20
+-}
+ 
+ @setup auth_functions
+ test auth-jwt-prints-numbers-as-jsonb {
+@@ -602,7 +587,6 @@ expect error {
+ }
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-with-a-number-outside-the-range-of-a-double {
+     SELECT set_config('request.jwt.claims', '{"n": 1e400, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -611,13 +595,8 @@ expect {
+     {"n": 1e400, "email": "user@example.com"}
+     user@example.com
+ }
+-@sqlstate 22P02
+-expect @tursopg error {
+-    invalid input syntax for type json
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-functions-of-claims-with-numbers-at-the-limits-of-numeric {
+     SELECT set_config('request.jwt.claims', '{"a": 1e131071, "b": 1e-16383, "email": "user@example.com"}', false);
+     SELECT auth.email(), length(auth.jwt()::text);
+@@ -626,13 +605,8 @@ expect {
+     {"a": 1e131071, "b": 1e-16383, "email": "user@example.com"}
+     user@example.com|147500
+ }
+-@sqlstate 22P02
+-expect @tursopg error {
+-    invalid input syntax for type json
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-with-a-number-too-large-for-numeric-errors {
+     SELECT set_config('request.jwt.claims', '{"n": 1e131072, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -641,13 +615,8 @@ test auth-email-of-claims-with-a-number-too-large-for-numeric-errors {
+ expect error {
+     value overflows numeric format
+ }
+-@sqlstate 22P02
+-expect @tursopg error {
+-    invalid input syntax for type json
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-with-a-number-too-small-for-numeric-errors {
+     SELECT set_config('request.jwt.claims', '{"n": 1e-16384, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -656,13 +625,8 @@ test auth-email-of-claims-with-a-number-too-small-for-numeric-errors {
+ expect error {
+     value overflows numeric format
+ }
+-expect @tursopg {
+-    {"n": 1e-16384, "email": "user@example.com"}
+-    user@example.com
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-with-an-exponent-too-large-for-numeric-errors {
+     SELECT set_config('request.jwt.claims', '{"n": 0e1073741824, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -671,10 +635,6 @@ test auth-email-of-claims-with-an-exponent-too-large-for-numeric-errors {
+ expect error {
+     value overflows numeric format
+ }
+-expect @tursopg {
+-    {"n": 0e1073741824, "email": "user@example.com"}
+-    user@example.com
+-}
+ 
+ @setup auth_functions
+ @compat-gap "type:jsonb"
+@@ -692,7 +652,6 @@ expect @tursopg error {
+ }
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-nested-200-levels-deep {
+     SELECT set_config('request.jwt.claims', '{"x": {{repeat:200:[}}{{repeat:200:]}}, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -701,10 +660,6 @@ expect {
+     {"x": {{repeat:200:[}}{{repeat:200:]}}, "email": "user@example.com"}
+     user@example.com
+ }
+-@sqlstate 22P02
+-expect @tursopg error {
+-    invalid input syntax for type json
+-}
+ 
+ @setup auth_functions
+ @compat-gap "type:jsonb"
+@@ -716,9 +671,9 @@ expect {
+     10036
+     user@example.com|10036
+ }
+-@sqlstate 22P02
++@sqlstate 54001
+ expect @tursopg error {
+-    invalid input syntax for type json
++    stack depth limit exceeded
+ }
+ 
+ @setup auth_functions
+@@ -879,9 +834,9 @@ expect {
+     user@example.com
+ }
+ 
+-# tursopg refuses a function that is not deterministic, such as random(), in
+-# CREATE INDEX with the SQLSTA
+```
+
+**File**: `postgres/conformance/pg-sqltests/create-function.sqltest` (modified, +11/-45)
+```diff
+@@ -2579,30 +2579,17 @@ expect error {
+     cannot drop function me\(\) because other objects depend on it
+ }
+ 
+-# CREATE POLICY accepts auth.uid() while it is tursopg's built-in function.
+-# A function created later with that name takes its place in the policy.
+-@skip-if postgres "PostgreSQL has no built-in auth.uid()"
+-test policy-whose-built-in-function-a-sql-function-replaces {
++test policy-that-calls-a-function-of-a-schema-that-does-not-exist-errors {
+     CREATE TABLE p (a uuid);
+-    INSERT INTO p VALUES ('00000000-0000-0000-0000-000000000001'), ('00000000-0000-0000-0000-000000000002');
+     ALTER TABLE p ENABLE ROW LEVEL SECURITY;
+     CREATE POLICY p0 ON p USING (a = auth.uid());
+-    CREATE ROLE r;
+-    GRANT SELECT ON p TO r;
+-    CREATE SCHEMA auth;
+-    CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
+-        AS $$ SELECT '00000000-0000-0000-0000-000000000002'::uuid $$;
+-    SET ROLE r;
+-    SELECT * FROM p;
+ }
+-expect {
+-    00000000-0000-0000-0000-000000000002
++@sqlstate 3F000
++expect error {
++    schema "auth" does not exist
+ }
+ 
+-# tursopg has auth.jwt() built in. A function of that name that a user
+-# defines takes its place, and a default has the type that the function
+-# returns.
+-test default-with-a-function-that-replaces-a-built-in-function {
++test default-with-a-function-of-a-schema-that-returns-jsonb {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql AS $$ SELECT '{"a": 1}'::jsonb $$;
+     CREATE TABLE j (a jsonb DEFAULT auth.jwt(), b text DEFAULT auth.jwt() ->> 'a');
+@@ -2624,10 +2611,6 @@ expect error {
+     column "a" is of type integer but default expression is of type jsonb
+ }
+ 
+-# tursopg binds the CHECK constraints of a table without the functions that
+-# users defined, so it types the call as its built-in auth.uid(), which
+-# returns uuid. It refuses a function of that name with another return type.
+-@compat-gap "syntax:create-function"
+ test function-that-replaces-a-built-in-function-with-another-return-type-errors {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.uid() RETURNS int LANGUAGE sql AS 'SELECT 7';
+@@ -2638,12 +2621,8 @@ test function-that-replaces-a-built-in-function-with-another-return-type-errors
+ expect {
+     1
+ }
+-@sqlstate 0A000
+-expect @tursopg error {
+-    a function with the name of the built-in function auth\.uid and another return type is not supported
+-}
+ 
+-test check-constraint-with-a-function-that-replaces-a-built-in-function-of-the-same-type {
++test check-constraint-with-a-function-of-a-schema-that-returns-uuid {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql
+         AS $$ SELECT '00000000-0000-0000-0000-000000000002'::uuid $$;
+@@ -2656,7 +2635,7 @@ expect error {
+     new row for relation "u" violates check constraint "u_b_check"
+ }
+ 
+-test function-that-replaces-a-built-in-function-with-its-return-type {
++test functions-of-a-schema-that-return-text-and-jsonb {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.email() RETURNS text LANGUAGE sql AS $$ SELECT 'a@example.com' $$;
+     CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql AS $$ SELECT '{"a": 1}'::jsonb $$;
+@@ -4586,18 +4565,12 @@ expect @tursopg error {
+     function public\.many stands for more than 10000 expressions with the bodies of its functions in place of the calls, which is not supported
+ }
+ 
+-# tursopg has auth.uid() built in. A function that a user creates later with
+-# that name takes its place in a default.
+-@skip-if postgres "PostgreSQL has no built-in auth.uid()"
+-test default-whose-built-in-function-a-sql-function-replaces {
++test default-that-calls-a-function-of-a-schema-that-does-not-exist-errors {
+     CREATE TABLE p (id int, a uuid DEFAULT auth.uid());
+-    CREATE SCHEMA auth;
+-    CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT '00000000-0000-0000-0000-000000000002'::uuid $$;
+-    INSERT INTO p (id) VALUES (1);
+-    SELECT a FROM p;
+ }
+-expect {
+-    00000000-0000-0000-0000-000000000002
++@sqlstate 3F000
++expect error {
++    schema "auth" does not exist
+ }
+ 
+ # Bodies with other clauses
+@@ -6599,20 +6572,13 @@ expect @tursopg error {
+     no such function: public\.a\.b
+ }
+ 
+-# tursopg has the functions of the schema auth built in. Thus a call of a
+-# function of that schema is not an error for the missing schema.
+-@compat-gap "syntax:create-function"
+ test call-of-a-function-of-the-schema-auth-that-does-not-exist-errors {
+     SELECT auth.nosuch();
+ }
+ @sqlstate 3F000
+ expect error {
+     schema "auth" does not exist
+ }
+-@sqlstate 42883
+-expect @tursopg error {
+-    no such function: auth\.nosuch
+-}
+ 
+ # PARALLEL in quotes
+ 
+```
+
+**File**: `postgres/conformance/pg-sqltests/gaps/ddl-catalog.sqltest` (modified, +4/-6)
+```diff
+@@ -38,14 +38,12 @@ setup p_a_b_c_x_y_fkey {
+     CREATE TABLE c (x int, y int, CONSTRAINT c_xy_fkey FOREIGN KEY (x, y) REFERENCES p (a, b));
+ }
+ 
+-@backend postgres
+-setup auth_uid_on_postgres {
++setup auth_uid {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+ }
+ 
+-@backend postgres
+-setup auth_uid_from_claims_on_postgres {
++setup auth_uid_from_claims {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claim.sub', true), ''), (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub'))::uuid $$;
+ }
+@@ -933,7 +931,7 @@ expect {
+ }
+ 
+ # E-67: DEFAULT auth.uid() column read back
+-@setup auth_uid_on_postgres
++@setup auth_uid
+ test default-auth-uid-column-read-back {
+     CREATE TABLE t (id int, owner uuid DEFAULT auth.uid());
+     INSERT INTO t (id, owner) VALUES (1, 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11');
+@@ -1036,7 +1034,7 @@ expect {
+ }
+ 
+ # E-87: CHECK calling auth.uid()
+-@setup auth_uid_from_claims_on_postgres
++@setup auth_uid_from_claims
+ test check-calling-auth-uid {
+     CREATE TABLE t (owner uuid CHECK (owner = auth.uid()));
+ }
+```
+
+**File**: `postgres/conformance/pg-sqltests/gaps/operators-functions.sqltest` (modified, +1/-4)
+```diff
+@@ -21,7 +21,7 @@ setup v_x_with_rows {
+     INSERT INTO v VALUES (1), (NULL), (2);
+ }
+ 
+-@backend postgres
++# The name is from the time when this setup ran only on PostgreSQL.
+ setup auth_role_from_claims_on_postgres {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role'))::text $$;
+@@ -1111,7 +1111,6 @@ expect @tursopg error {}
+ 
+ # B-126: auth.role() reads the role claim
+ @setup auth_role_from_claims_on_postgres
+-@compat-gap "syntax:create-function"
+ test auth-role-reads-the-role-claim {
+     SELECT set_config('request.jwt.claims', '{"sub":"a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11","email":"a@b.co","role":"authenticated"}', false);
+     SELECT auth.role();
+@@ -1120,8 +1119,6 @@ expect {
+     {"sub":"a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11","email":"a@b.co","role":"authenticated"}
+     authenticated
+ }
+-@sqlstate 42883
+-expect @tursopg error {}
+ 
+ # B-128: jsonb || concatenates two objects
+ # B-122 also uses ||. tursopg concatenates the text of the two values.
+```
+
+**File**: `postgres/conformance/pg-sqltests/select.sqltest` (modified, +8/-0)
+```diff
+@@ -2168,6 +2168,14 @@ expect error {
+     schema "main" does not exist
+ }
+ 
++test function-in-schema-auth-errors {
++    SELECT auth.uid();
++}
++@sqlstate 3F000
++expect error {
++    schema "auth" does not exist
++}
 +
-+/// The array and a lower and an upper bound for each of up to MAX_DIMENSIONS dimensions.
-+static ARRAY_SLICE_ARITIES: [i32; MAX_DIMENSIONS as usize] = {
-+    let mut arities = [0; MAX_DIMENSIONS as usize];
-+    let mut dimensions = 0;
-+    while dimensions < arities.len() {
-+        arities[dimensions] = 1 + 2 * (dimensions as i32 + 1);
-+        dimensions += 1;
-+    }
-+    arities
-+};
+ test recursive-cte-reference-inside-same-operator-group {
+     WITH RECURSIVE r(n) AS (SELECT 1 UNION (SELECT 2 UNION SELECT n + 1 FROM r WHERE n < 3)) SELECT n FROM r ORDER BY 1;
+ }
 ```
 
-**File**: `core/functions/builtin.rs` (modified, +8/-14)
-```diff
-@@ -1094,10 +1094,7 @@ pub fn call_builtin_scalar(
-         }
-         ScalarFunc::ArrayPosition => {
-             check_arg_count(args, 2)?;
--            Ok(exec_array_position(
--                args[0].get_value(),
--                args[1].get_value(),
--            ))
-+            exec_array_position(args[0].get_value(), args[1].get_value())
-         }
-         ScalarFunc::ArrayLength => {
-             let dim = if args.len() >= 2 {
-@@ -1113,10 +1110,8 @@ pub fn call_builtin_scalar(
-             )
-         }
-         ScalarFunc::Cardinality => {
--            check_arg_count(args, 2)?;
--            let dimensions = args[1].get_value().as_int().unwrap_or(1);
--            Ok(compute_cardinality(args[0].get_value(), dimensions)
--                .map_or(Value::Null, Value::from_i64))
-+            check_arg_count(args, 1)?;
-+            Ok(compute_cardinality(args[0].get_value()).map_or(Value::Null, Value::from_i64))
-         }
-         ScalarFunc::ArrayLower | ScalarFunc::ArrayUpper => {
-             check_arg_count(args, 2)?;
-@@ -1128,12 +1123,11 @@ pub fn call_builtin_scalar(
-             Ok(bound.map_or(Value::Null, Value::from_i64))
-         }
-         ScalarFunc::ArraySlice => {
--            check_arg_count(args, 3)?;
--            exec_array_slice(
--                args[0].get_value(),
--                args[1].get_value(),
--                args[2].get_value(),
--            )
-+            let bounds: Vec<(&Value, &Value)> = args[1..]
-+                .chunks_exact(2)
-+                .map(|bound| (bound[0].get_value(), bound[1].get_value()))
-+                .collect();
-+            exec_array_slice(args[0].get_value(), &bounds)
-         }
-         ScalarFunc::StringToArray => {
-             let null_str = if args.len() >= 3 {
-```
+---
 
-**File**: `core/lib.rs` (modified, +5/-4)
-```diff
-@@ -219,12 +219,13 @@ pub use turso_macros::{
-     turso_assert_sometimes_less_than, turso_assert_sometimes_less_than_or_equal,
-     turso_assert_unreachable, turso_debug_assert, turso_soft_unreachable,
- };
-+pub use types::array_text::{
-+    array_text, parse_text_array_of_texts, parse_text_array_of_texts_value, parse_text_array_value,
-+    read_text_array_of_texts, text_array_literal, ArrayTextError,
-+};
- pub use types::{IOResult, Value, ValueBlob, ValueRef};
- pub use util::{database_path_from_uri, rewrite_select_expressions, IOExt};
--pub use vdbe::array::{
--    array_contains_all, array_text, array_values_from_any, parse_text_array_of_texts,
--    text_array_literal,
--};
-+pub use vdbe::array::{array_contains_all, array_leaves, array_values_from_any};
- pub use vdbe::array_value::ArrayValue;
- pub use vdbe::builder::{CursorType, ProgramBuilder};
- pub use vdbe::insn::{
-```
+### Incident Patch 3: `197b3c99` (2026-11-12)
+**Commit Message**: postgres: remove the auth.uid(), auth.email() and auth.jwt() functions
 
-**File**: `core/translate/aggregation.rs` (modified, +14/-1)
+PostgreSQL has no auth schema and none of these functions. They are
+Supabase functions, which Supabase defines in SQL on top of PostgreSQL,
+so tursopg should not have them built in. A user now creates them with
+CREATE FUNCTION, as on PostgreSQL. Without that, a call fails with
+`schema "auth" does not exist`, as it does on PostgreSQL.
+
+The tests of the functions now create them on tursopg too, with the SQL
+of Supabase. This fixes the known gaps that came from the built-in
+functions. The gap-removal check reports the gap tests whose setups now
+run on tursopg: that change is the fix.
+
+With no built-in functions in a schema, CREATE FUNCTION no longer
+refuses a function with the name of one and another return type, and
+a call of a missing function of the auth schema fails for the missing
+schema. A CHECK constraint that calls a function of a schema still
+checks rows after a reopen; a new test shows this.
+
+The setup keeps the grant of USAGE on the auth schema to every role, as
+Supabase has it. Its SQL is the same as before; only the line that ran
+it on PostgreSQL alone is gone. auth.uid, auth.email and auth.jwt are
+no
+
+**File**: `core/translate/row_security.rs` (modified, +2/-2)
 ```diff
-@@ -1,5 +1,6 @@
- use crate::alloc::TursoVecExt;
- use crate::ast;
-+use crate::translate::expr::expr_type::{type_of, TypeEnv};
- use crate::translate::expr_context::ExprContext;
+@@ -493,8 +493,8 @@ fn bind_policy_expr(
  
- use crate::{
-@@ -759,7 +760,19 @@ pub fn translate_aggregation_step(
-         AggFunc::Total => step(distinct_single_arg(program, "total")?),
-         AggFunc::ArrayAgg => {
-             resolver.require_custom_types("Array features")?;
--            step(distinct_single_arg(program, "array_agg")?)
-+            let elements_are_arrays = type_of(
-+                agg_arg_source.arg_at(0),
-+                &TypeEnv::new(Some(referenced_tables), resolver),
-+            )
-+            .is_array();
-+            let col = distinct_single_arg(program, "array_agg")?;
-+            let flag = ast::Expr::Literal(ast::Literal::Numeric(
-+                u8::from(elements_are_arrays).to_string(),
-+            ));
-+            AggStepData {
-+                delimiter: translate_const_arg(program, referenced_tables, resolver, &flag)?,
-+                ..step(col)
-+            }
-         }
-         AggFunc::Mode => {
-             // Planner rewrites `mode() WITHIN GROUP (ORDER BY x)` to a single arg `[x]`.
+ /// Replaces each `(SELECT <expr>)` of a policy condition by the register that
+ /// holds its value, computed once when the statement starts, as PostgreSQL
+-/// computes such a subquery once per query. `auth.uid()` is then called once
+-/// instead of for every row. A `<expr>` that reads a column of the row is
++/// computes such a subquery once per query. A function in `<expr>` is then
++/// called once instead of for every row. A `<expr>` that reads a column of the row is
+ /// computed for every row, as in PostgreSQL.
+ fn compute_scalar_selects_once(
+     expr: &mut ast::Expr,
 ```
 
-**File**: `core/translate/compound_select.rs` (modified, +9/-0)
+**File**: `postgres/COMPAT.md` (modified, +1/-1)
 ```diff
-@@ -229,6 +229,7 @@ fn finish_compound_select(
-         ..
-     } = *emission;
-     let Plan::CompoundSelect {
-+        left,
-         right_most,
-         limit,
-         offset,
-@@ -245,6 +246,14 @@ fn finish_compound_select(
-     // so `column_count`/column metadata reflect the compound query, and so that the
-     // ORDER BY emitter below sees the correct columns.
-     program.result_columns = leftmost_result_columns;
-+    if matches!(real_query_destination, QueryDestination::ResultRows) {
-+        program.result_column_branches = left
-+            .iter()
-+            .map(|(branch, _)| branch)
-+            .chain(std::iter::once(&**right_most))
-+            .map(|branch| branch.result_columns.clone())
-+            .collect();
-+    }
+@@ -433,7 +433,7 @@ that pair, so Turso accepts a comparison that PostgreSQL rejects.
+ | Array support | ✅ Supported | `type[]` columns, ARRAY[...] literals, subscripts `a[i]`, slices `a[i:j]`, `@>`, `<@`, `&&`, array_length, array_append, array_agg; backed by native Turso arrays. An array keeps a lower bound other than 1: `'[0:2]={10,20,30}'` is read and printed, and subscripts, slices, array_lower, array_upper, array_position, array_append, array_prepend, array_cat, array_remove and `\|\|` follow it. Two arrays with other lower bounds are different values. The text form of an array of more than one dimension is not supported: `'{{1,2},{3,4}}'` is refused, with or without a lower bound, and printing such an array shows each inner array as bytes. Build it with `ARRAY[ARRAY[1,2],ARRAY[3,4]]` and read it with subscripts. A Turso version that does not know lower bounds cannot read such an array: it reports a corrupt record or reads it as NULL |
+ | int2vector, oidvector | ✅ Supported | Read as numbers separated by spaces and printed the same way, as PostgreSQL does. A value is an array that starts at subscript 0, so `indkey[0]` is the first column and `indkey::int2[]` prints `[0:1]={1,2}`. `pg_index.indkey` and `pg_proc.proargtypes` have these types; `indclass`, `indcollation` and `indoption` of pg_index are still NULL. Vectors compare element by element, and a string literal compared with a vector is read as one. `\|\|` and the array functions take a vector as an array of smallint or oid. The binary format is refused, and so are columns and casts of arrays of the types (`int2vector[]`); `ARRAY['1 2'::int2vector]` prints the stored bytes. A cast of a vector to an array or to json is decided by the engine, as it is for an array, so `'1 2'::int2vector::json` is accepted where PostgreSQL gives 42846. An oidvector compares by length first, as PostgreSQL does, but `min` and `max` of an oidvector column use that order where PostgreSQL compares `oid[]` element by element. `\|\|`, `array_cat` and `@>` take any two arrays, as they do for arrays, so they accept a vector with an array of another element type, and `'x' \|\| v` puts a text in a smallint array, where PostgreSQL refuses them. `format('%s', v)` and `concat` print the stored bytes of a vector |
+ | ENUM data type | ✅ Supported | CREATE TYPE ... AS ENUM; values validated on write and sorted in the order of the labels; ALTER TYPE ADD VALUE and RENAME VALUE (ADD VALUE fails inside a transaction block with 25001, where PostgreSQL 12 and later accept it and refuse to use the new label before the commit, with 55P04); DROP TYPE [IF EXISTS]. An array of an enum compares its elements by their ids, not in the order of the enum, and cannot be an index, primary key or unique key (0A000), and an index on an expression of an enum type is refused with 0A000 as well. An enum is cast to itself and, by its text, to and from the string types: any other explicit cast fails with 42846 and any other assignment with 42804, as in PostgreSQL, and an implicit cast is left to the engine. An enum has the comparisons with the same enum and `||`, and a string literal or a parameter next to it is read as the enum: any other operator with an enum operand, and a comparison with another type, fails with 42883. A string literal or a parameter next to an enum array is refused with 0A000, where PostgreSQL reads it as the enum or the array: in `=`, `<>`, `IN`, `||`, `= ANY`, `<> ALL`, and in `array_cat`, `array_position`, `array_remove`, `array_append` and `array_prepend`. Cast it to the enum type or to the array type. The embedded API returns the id of a label as an integer: cast the column to text to read the label. The wire protocol and `tursopg` write the label. `percentile_disc` and `mode` of an enum column give the id of the label, because an enum has no row in `pg_type` for the resolver to give the result |
+-| GUID/UUID data type | ✅ Supported | uuid is a registered type stored as 16 bytes. Text is read as `uuid_in` reads it (braces, no hyphens, a hyphen after every four digits, upper case; no surrounding space) in a literal, a cast, a column, a parameter and `auth.uid()`, and is written in the canonical form. Values sort by their bytes. `gen_random_uuid()` returns a uuid. A uuid computes as its 16 bytes, and is written as text only where it is shown. The embedded API returns the 16 bytes as a blob: cast the column to text to read the text. The wire protocol and `tursopg` write the text. Gaps: `uuid_column = text_column` is compared, because a uuid that a cast or most functions return is typed text |
++| GUID/UUID data type | ✅ Supported | uuid is a registered type stored as 16 bytes. Text is read as `uuid_in` reads it (braces, no hyphens, a hyphen after every four digits, upper case; no surrounding space) in a literal, a cast, a column and a parameter, and is written in the canonical form. Values sort by their bytes. `gen_random_uuid()` returns a uuid. A uuid computes as its 16 bytes, and is 
+```
+
+**File**: `postgres/MANUAL.md` (modified, +7/-10)
+```diff
+@@ -132,7 +132,8 @@ role may not read.
+   columns of the table, written alone, with the table's name, or with the
+   schema and table names, role keywords such as `current_user`, and scalar
+   functions.
+-  It can also use a subquery without `FROM`, such as `(SELECT auth.uid())`.
++  It can also use a subquery without `FROM`, such as
++  `(SELECT current_setting('app.user_id'))`.
+ - `check_expression`: Which new rows the policy lets a role write. It can use
+   what `using_expression` can.
  
-     // When ORDER BY is present, sort the collected results and emit to the real destination.
-     if let (Some(order_by), Some(collection_cursor_id), Some(collection_idx)) =
+@@ -162,10 +163,11 @@ the table keeps its policies, and dropping the table drops them.
+ A policy whose expression is nested too deeply, such as a hundred conditions
+ joined with `OR`, is rejected; write it with `IN` instead.
+ 
+-As in PostgreSQL, a function that a policy calls, such as `auth.uid()`,
+-runs for each row that the policy checks, and a subquery such as
+-`(SELECT auth.uid())` that reads no column of the row runs once per query,
+-so writing the call as a subquery is cheaper on large tables.
++As in PostgreSQL, a function that a policy calls, such as
++`current_setting('app.user_id')`, runs for each row that the policy checks,
++and a subquery such as `(SELECT current_setting('app.user_id'))` that reads
++no column of the row runs once per query, so writing the call as a subquery
++is cheaper on large tables.
+ 
+ `pg_policy` lists the policies, with oids that stay the same for as long as
+ the policy exists. Its `polqual` and `polwithcheck` columns hold the
+@@ -311,11 +313,6 @@ SQLSTATE `0A000`:
+   tursopg or PostgreSQL has built in, such as `hex(x)`, `abs(a, b)` or
+   `left(a, b)`, in any schema. PostgreSQL creates the function, and a call
+   chooses between the two functions by the types of the arguments.
+-- A function with the name of a function that tursopg has built in for a
+-  schema, and another return type than the built-in one. The built-in
+-  `auth.uid()` returns `uuid`, `auth.email()` returns `text` and
+-  `auth.jwt()` returns `jsonb`. A function of yours with one of these names
+-  and the same return type takes the place of the built-in one.
+ - A call of a function in an index expression, in the `WHERE` clause of a
+   partial index, in a generated column, or in the `CHECK` or `DEFAULT` of a
+   domain.
 ```
 
-**File**: `core/translate/delete.rs` (modified, +1/-1)
+**File**: `postgres/conformance/pg-sqltests/auth.sqltest` (modified, +12/-58)
 ```diff
-@@ -541,7 +541,7 @@ fn ensure_delete_uses_rowset(program: &mut ProgramBuilder, plan: &mut DeletePlan
-             implicit_column_name: None,
-             written_name: None,
-             contains_aggregates: false,
--            values_condition_type: None,
-+            values_type: None,
-         }],
-         where_clause: std::mem::take(&mut plan.where_clause),
-         group_by: None,
+@@ -1,11 +1,10 @@
+-# The functions auth.uid(), auth.email() and auth.jwt().
++# The Supabase functions auth.uid(), auth.email() and auth.jwt(), created
++# with CREATE FUNCTION.
+ 
+ @database :memory:
+ 
+ # The SQL definitions of the functions, and USAGE on their schema for every
+-# role, as Supabase grants it. tursopg has the functions built in, so this
+-# setup runs only on PostgreSQL.
+-@backend postgres
++# role, as Supabase has them.
+ setup auth_functions {
+     create schema auth;
+     grant usage on schema auth to public;
+@@ -354,7 +353,6 @@ expect {
+ }
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-that-are-objects-or-arrays-prints-them-as-jsonb {
+     SELECT set_config('request.jwt.claims', '{"email": {"b": 1, "a": [1, "x", null]}}', false);
+     SELECT auth.email();
+@@ -363,13 +361,8 @@ expect {
+     {"email": {"b": 1, "a": [1, "x", null]}}
+     {"a": [1, "x", null], "b": 1}
+ }
+-expect @tursopg {
+-    {"email": {"b": 1, "a": [1, "x", null]}}
+-    {"a":[1,"x",null],"b":1}
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-that-are-numbers-prints-them-as-jsonb {
+     SELECT set_config('request.jwt.claims', '{"email": 1.50}', false);
+     SELECT auth.email();
+@@ -386,14 +379,6 @@ expect {
+     {"email": 100000000000000000000}
+     100000000000000000000
+ }
+-expect @tursopg {
+-    {"email": 1.50}
+-    1.5
+-    {"email": 1e2}
+-    100.0
+-    {"email": 100000000000000000000}
+-    1e20
+-}
+ 
+ @setup auth_functions
+ test auth-jwt-prints-numbers-as-jsonb {
+@@ -602,7 +587,6 @@ expect error {
+ }
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-with-a-number-outside-the-range-of-a-double {
+     SELECT set_config('request.jwt.claims', '{"n": 1e400, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -611,13 +595,8 @@ expect {
+     {"n": 1e400, "email": "user@example.com"}
+     user@example.com
+ }
+-@sqlstate 22P02
+-expect @tursopg error {
+-    invalid input syntax for type json
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-functions-of-claims-with-numbers-at-the-limits-of-numeric {
+     SELECT set_config('request.jwt.claims', '{"a": 1e131071, "b": 1e-16383, "email": "user@example.com"}', false);
+     SELECT auth.email(), length(auth.jwt()::text);
+@@ -626,13 +605,8 @@ expect {
+     {"a": 1e131071, "b": 1e-16383, "email": "user@example.com"}
+     user@example.com|147500
+ }
+-@sqlstate 22P02
+-expect @tursopg error {
+-    invalid input syntax for type json
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-with-a-number-too-large-for-numeric-errors {
+     SELECT set_config('request.jwt.claims', '{"n": 1e131072, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -641,13 +615,8 @@ test auth-email-of-claims-with-a-number-too-large-for-numeric-errors {
+ expect error {
+     value overflows numeric format
+ }
+-@sqlstate 22P02
+-expect @tursopg error {
+-    invalid input syntax for type json
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-with-a-number-too-small-for-numeric-errors {
+     SELECT set_config('request.jwt.claims', '{"n": 1e-16384, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -656,13 +625,8 @@ test auth-email-of-claims-with-a-number-too-small-for-numeric-errors {
+ expect error {
+     value overflows numeric format
+ }
+-expect @tursopg {
+-    {"n": 1e-16384, "email": "user@example.com"}
+-    user@example.com
+-}
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-with-an-exponent-too-large-for-numeric-errors {
+     SELECT set_config('request.jwt.claims', '{"n": 0e1073741824, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -671,10 +635,6 @@ test auth-email-of-claims-with-an-exponent-too-large-for-numeric-errors {
+ expect error {
+     value overflows numeric format
+ }
+-expect @tursopg {
+-    {"n": 0e1073741824, "email": "user@example.com"}
+-    user@example.com
+-}
+ 
+ @setup auth_functions
+ @compat-gap "type:jsonb"
+@@ -692,7 +652,6 @@ expect @tursopg error {
+ }
+ 
+ @setup auth_functions
+-@compat-gap "type:jsonb"
+ test auth-email-of-claims-nested-200-levels-deep {
+     SELECT set_config('request.jwt.claims', '{"x": {{repeat:200:[}}{{repeat:200:]}}, "email": "user@example.com"}', false);
+     SELECT auth.email();
+@@ -701,10 +660,6 @@ expect {
+     {"x": {{repeat:200:[}}{{repeat:200:]}}, "email": "user@example.com"}
+     user@example.com
+ }
+-@sqlstate 22P02
+-expect @tursopg error {
+-    invalid input syntax for type json
+-}
+ 
+ @setup auth_functions
+ @compat-gap "type:jsonb"
+@@ -716,9 +671,9 @@ expect {
+     10036
+     user@example.com|10036
+ }
+-@sqlstate 22P02
++@sqlstate 54001
+ expect @tursopg error {
+-    invalid input syntax for type json
++    stack depth limit exceeded
+ }
+ 
+ @setup auth_functions
+@@ -879,9 +834,9 @@ expect {
+     user@example.com
+ }
+ 
+-# tursopg refuses a function that is not deterministic, such as random(), in
+-# CREATE INDEX with the SQLSTA
+```
+
+**File**: `postgres/conformance/pg-sqltests/create-function.sqltest` (modified, +11/-45)
+```diff
+@@ -2579,30 +2579,17 @@ expect error {
+     cannot drop function me\(\) because other objects depend on it
+ }
+ 
+-# CREATE POLICY accepts auth.uid() while it is tursopg's built-in function.
+-# A function created later with that name takes its place in the policy.
+-@skip-if postgres "PostgreSQL has no built-in auth.uid()"
+-test policy-whose-built-in-function-a-sql-function-replaces {
++test policy-that-calls-a-function-of-a-schema-that-does-not-exist-errors {
+     CREATE TABLE p (a uuid);
+-    INSERT INTO p VALUES ('00000000-0000-0000-0000-000000000001'), ('00000000-0000-0000-0000-000000000002');
+     ALTER TABLE p ENABLE ROW LEVEL SECURITY;
+     CREATE POLICY p0 ON p USING (a = auth.uid());
+-    CREATE ROLE r;
+-    GRANT SELECT ON p TO r;
+-    CREATE SCHEMA auth;
+-    CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
+-        AS $$ SELECT '00000000-0000-0000-0000-000000000002'::uuid $$;
+-    SET ROLE r;
+-    SELECT * FROM p;
+ }
+-expect {
+-    00000000-0000-0000-0000-000000000002
++@sqlstate 3F000
++expect error {
++    schema "auth" does not exist
+ }
+ 
+-# tursopg has auth.jwt() built in. A function of that name that a user
+-# defines takes its place, and a default has the type that the function
+-# returns.
+-test default-with-a-function-that-replaces-a-built-in-function {
++test default-with-a-function-of-a-schema-that-returns-jsonb {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql AS $$ SELECT '{"a": 1}'::jsonb $$;
+     CREATE TABLE j (a jsonb DEFAULT auth.jwt(), b text DEFAULT auth.jwt() ->> 'a');
+@@ -2624,10 +2611,6 @@ expect error {
+     column "a" is of type integer but default expression is of type jsonb
+ }
+ 
+-# tursopg binds the CHECK constraints of a table without the functions that
+-# users defined, so it types the call as its built-in auth.uid(), which
+-# returns uuid. It refuses a function of that name with another return type.
+-@compat-gap "syntax:create-function"
+ test function-that-replaces-a-built-in-function-with-another-return-type-errors {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.uid() RETURNS int LANGUAGE sql AS 'SELECT 7';
+@@ -2638,12 +2621,8 @@ test function-that-replaces-a-built-in-function-with-another-return-type-errors
+ expect {
+     1
+ }
+-@sqlstate 0A000
+-expect @tursopg error {
+-    a function with the name of the built-in function auth\.uid and another return type is not supported
+-}
+ 
+-test check-constraint-with-a-function-that-replaces-a-built-in-function-of-the-same-type {
++test check-constraint-with-a-function-of-a-schema-that-returns-uuid {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql
+         AS $$ SELECT '00000000-0000-0000-0000-000000000002'::uuid $$;
+@@ -2656,7 +2635,7 @@ expect error {
+     new row for relation "u" violates check constraint "u_b_check"
+ }
+ 
+-test function-that-replaces-a-built-in-function-with-its-return-type {
++test functions-of-a-schema-that-return-text-and-jsonb {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.email() RETURNS text LANGUAGE sql AS $$ SELECT 'a@example.com' $$;
+     CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql AS $$ SELECT '{"a": 1}'::jsonb $$;
+@@ -4586,18 +4565,12 @@ expect @tursopg error {
+     function public\.many stands for more than 10000 expressions with the bodies of its functions in place of the calls, which is not supported
+ }
+ 
+-# tursopg has auth.uid() built in. A function that a user creates later with
+-# that name takes its place in a default.
+-@skip-if postgres "PostgreSQL has no built-in auth.uid()"
+-test default-whose-built-in-function-a-sql-function-replaces {
++test default-that-calls-a-function-of-a-schema-that-does-not-exist-errors {
+     CREATE TABLE p (id int, a uuid DEFAULT auth.uid());
+-    CREATE SCHEMA auth;
+-    CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT '00000000-0000-0000-0000-000000000002'::uuid $$;
+-    INSERT INTO p (id) VALUES (1);
+-    SELECT a FROM p;
+ }
+-expect {
+-    00000000-0000-0000-0000-000000000002
++@sqlstate 3F000
++expect error {
++    schema "auth" does not exist
+ }
+ 
+ # Bodies with other clauses
+@@ -6599,20 +6572,13 @@ expect @tursopg error {
+     no such function: public\.a\.b
+ }
+ 
+-# tursopg has the functions of the schema auth built in. Thus a call of a
+-# function of that schema is not an error for the missing schema.
+-@compat-gap "syntax:create-function"
+ test call-of-a-function-of-the-schema-auth-that-does-not-exist-errors {
+     SELECT auth.nosuch();
+ }
+ @sqlstate 3F000
+ expect error {
+     schema "auth" does not exist
+ }
+-@sqlstate 42883
+-expect @tursopg error {
+-    no such function: auth\.nosuch
+-}
+ 
+ # PARALLEL in quotes
+ 
+```
+
+**File**: `postgres/conformance/pg-sqltests/gaps/ddl-catalog.sqltest` (modified, +4/-6)
+```diff
+@@ -38,14 +38,12 @@ setup p_a_b_c_x_y_fkey {
+     CREATE TABLE c (x int, y int, CONSTRAINT c_xy_fkey FOREIGN KEY (x, y) REFERENCES p (a, b));
+ }
+ 
+-@backend postgres
+-setup auth_uid_on_postgres {
++setup auth_uid {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+ }
+ 
+-@backend postgres
+-setup auth_uid_from_claims_on_postgres {
++setup auth_uid_from_claims {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claim.sub', true), ''), (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub'))::uuid $$;
+ }
+@@ -933,7 +931,7 @@ expect {
+ }
+ 
+ # E-67: DEFAULT auth.uid() column read back
+-@setup auth_uid_on_postgres
++@setup auth_uid
+ test default-auth-uid-column-read-back {
+     CREATE TABLE t (id int, owner uuid DEFAULT auth.uid());
+     INSERT INTO t (id, owner) VALUES (1, 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11');
+@@ -1036,7 +1034,7 @@ expect {
+ }
+ 
+ # E-87: CHECK calling auth.uid()
+-@setup auth_uid_from_claims_on_postgres
++@setup auth_uid_from_claims
+ test check-calling-auth-uid {
+     CREATE TABLE t (owner uuid CHECK (owner = auth.uid()));
+ }
+```
+
+**File**: `postgres/conformance/pg-sqltests/gaps/operators-functions.sqltest` (modified, +1/-4)
+```diff
+@@ -21,7 +21,7 @@ setup v_x_with_rows {
+     INSERT INTO v VALUES (1), (NULL), (2);
+ }
+ 
+-@backend postgres
++# The name is from the time when this setup ran only on PostgreSQL.
+ setup auth_role_from_claims_on_postgres {
+     CREATE SCHEMA auth;
+     CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role'))::text $$;
+@@ -1111,7 +1111,6 @@ expect @tursopg error {}
+ 
+ # B-126: auth.role() reads the role claim
+ @setup auth_role_from_claims_on_postgres
+-@compat-gap "syntax:create-function"
+ test auth-role-reads-the-role-claim {
+     SELECT set_config('request.jwt.claims', '{"sub":"a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11","email":"a@b.co","role":"authenticated"}', false);
+     SELECT auth.role();
+@@ -1120,8 +1119,6 @@ expect {
+     {"sub":"a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11","email":"a@b.co","role":"authenticated"}
+     authenticated
+ }
+-@sqlstate 42883
+-expect @tursopg error {}
+ 
+ # B-128: jsonb || concatenates two objects
+ # B-122 also uses ||. tursopg concatenates the text of the two values.
+```
+
+**File**: `postgres/conformance/pg-sqltests/select.sqltest` (modified, +8/-0)
+```diff
+@@ -2168,6 +2168,14 @@ expect error {
+     schema "main" does not exist
+ }
+ 
++test function-in-schema-auth-errors {
++    SELECT auth.uid();
++}
++@sqlstate 3F000
++expect error {
++    schema "auth" does not exist
++}
++
+ test recursive-cte-reference-inside-same-operator-group {
+     WITH RECURSIVE r(n) AS (SELECT 1 UNION (SELECT 2 UNION SELECT n + 1 FROM r WHERE n < 3)) SELECT n FROM r ORDER BY 1;
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13535** (closed): postgres: use the allocated type oid as enum identity (@pedrocarlo)
-- **PR #13534** (closed): postgres: store user types and resolve DDL through pg_type (@pedrocarlo)
-- **PR #13514** (2026-12-09): postgres: add extract and date_part, and call the interval operator functions by name (@glommer)
-- **PR #13507** (2026-12-09): postgres/frontend: serve pg_init_privs from the generated catalog (@pedrocarlo)
-- **PR #13497** (2026-12-09): postgres: add gap tests for NO ACTION before CASCADE (@jmqd)
-- **PR #13492** (closed): core/dialect: group the fixed switches of Dialect into rule structs (@LeMikaelF)
+- **PR #13671** (2026-12-12): postgres: make pg_dump -t work and add pg_get_indexdef with three arguments (@glommer)
+- **PR #13662** (2026-12-11): postgres/frontend: print the expressions of an index as PostgreSQL does (@pedrocarlo)
+- **PR #13658** (2026-12-11): postgres: run no foreign key actions in DROP TABLE and TRUNCATE (@jmqd)
+- **PR #13638** (2026-12-11): testing/sqltest: let a fixed gap test run its setup on every backend (@penberg)
+- **PR #13633** (2026-12-11): postgres: keep the integer type of a sequence in pg_sequence (@glommer)
+- **PR #13627** (2026-12-11): core: skip writes to unread indexes in DROP TABLE (@jmqd)
 
 ---
 
@@ -2319,28 +2597,28 @@ adds a parameter, n
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'postgres: add extract and date_part, and call the interval operator funct
+## X. Merge 'testing/sqltest: let a fixed gap test run its setup on every backend' fro
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `postgres/CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aa1c52fc`: Merge 'postgres: add extract and date_part, and call the interval operator functions by name' from Glauber Costa. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1d00719e`: Merge 'testing/sqltest: let a fixed gap test run its setup on every backend' from Pekka Enberg. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `postgres/CONTRIBUTING.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "turso_pg_catalog",
+- Keep the test when you fix a gap. CI fails when a gap test is deleted, renamed, or loses its gap with other SQL, setups, PostgreSQL answer, or skip, backend or requires modifiers. A setup with `@backend postgres` may drop that line, so that tursopg runs it too, if its name and SQL stay the same. A reviewer decides whether a change that must delete a gap test merges with that check failing.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- Keep the test when you fix a gap. CI fails when a gap test is deleted, renamed, or loses its gap with other SQL, setups, PostgreSQL answer, or skip, backend or requires modifiers. A reviewer decides whether a change that must delete a gap test merges with that check failing.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aa1c52fc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1d00719e` are properly handled with clean fallback behavior.

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T09:56:24.474Z",
+  "last_updated": "2026-12-12T10:15:57.461Z",
   "directives": [
     {
       "id": "CD-001",
@@ -12997,14 +12997,14 @@
     },
     {
       "id": "CD-EOOH",
-      "directive_title": "controller authorization for logical table queries",
-      "source_repo": "apache/pinot",
-      "source_commit": "c31a588a",
-      "staged_file": "11_INBOX/candidate-directives/CD-EOOH-controller-authorization-for-logical-table-queries.md",
-      "status": "STAGED_FOR_REVIEW",
-      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-11-14",
-      "domain_letter": "I"
+      "directive_title": "Tolerance-Bounded Float-to-Integer Downgrading",
+      "source_repo": "medialab-xan-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EOOH-tolerance-bounded-float-to-integer-downgrading.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
     },
     {
       "id": "CD-REV-5C23A5",
@@ -134955,14 +134955,14 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-349H",
+      "id": "CD-7PI2",
       "directive_title": "Merge 'testing/sqltest: let a fixed gap test run its setup on every backend' fro",
       "source_repo": "tursodatabase/turso",
-      "source_commit": "8e115534",
-      "staged_file": "11_INBOX/candidate-directives/CD-349H-merge-testing-sqltest-let-a-fixed-gap-test-run-its-setup-on-every-backend-fro.md",
+      "source_commit": "66a4f01b",
+      "staged_file": "11_INBOX/candidate-directives/CD-7PI2-merge-testing-sqltest-let-a-fixed-gap-test-run-its-setup-on-every-backend-fro.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-12-11",
+      "date_staged": "2026-12-12",
       "domain_letter": "K"
     },
     {
@@ -138341,6 +138341,68 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-77384E-graph-skip-repeated-type-head-parsing-in.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-ESK4",
+      "directive_title": "Stop linting JS files and fix template literal types",
+      "source_repo": "necolas-react-native-web-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ESK4-stop-linting-js-files-and-fix-template-literal-types.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-EONV",
+      "directive_title": "Zero-Allocation Fast-Path Passthrough for Delimited Streams",
+      "source_repo": "medialab-xan-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EONV-zero-allocation-fast-path-passthrough-for-delimited-streams.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-9CAG",
+      "directive_title": "Tolerance-Bounded Float-to-Integer Downgrading",
+      "source_repo": "medialab/xan",
+      "source_commit": "807eac77",
+      "staged_file": "11_INBOX/candidate-directives/CD-9CAG-tolerance-bounded-float-to-integer-downgrading.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-EOPA",
+      "directive_title": "Seekable Binary Search Termination via Lookahead Window Matching",
+      "source_repo": "medialab-xan-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EOPA-seekable-binary-search-termination-via-lookahead-window-matching.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-REV-A43C26",
+      "directive_title": "Unsynchronized Delimiter Mismatch in Fast-Path Projections (BUG-XAN-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "medialab-xan",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A43C26-unsynchronized-delimiter-mismatch-in-fas.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-FF0677",
+      "directive_title": "Stop linting JS files and fix template literal types",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "necolas-react-native-web",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FF0677-stop-linting-js-files-and-fix-template-l.md",
       "staged_date": "2026-12-12"
     }
   ]

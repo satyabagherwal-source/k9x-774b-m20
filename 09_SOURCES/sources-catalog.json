@@ -105,8 +105,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GEV-26B-Decide",
     "sourceVersion": "hf-autotrust-gev-26b-decide",
     "license": "Open-Source",
-    "contentHash": "f0e7c0110c2b0329b61653a52b093083e46203d7958cceff704c98b819aadd34",
-    "lastHarvestedAt": "2026-12-11T08:14:53.426Z",
+    "contentHash": "1e73ee6c88b00f1ed03c07eb69194e5d69b533d8fdd95366cd51ff9102478a2a",
+    "lastHarvestedAt": "2026-12-12T10:15:10.150Z",
     "learningId": "learn-huggingface-autotrust-gev-26b-decide"
   },
   "hf-convaiinnovations-laya": {
@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "aa1c52fc",
+    "sourceVersion": "66a4f01b",
     "license": "MIT",
-    "contentHash": "3c3e16bd691de2434ecde4e597e0fc4160144e1d794dc0e3788a7102bcdc4f55",
-    "lastHarvestedAt": "2026-12-10T07:02:02.492Z",
+    "contentHash": "c784f9e964a068e6f4b96a7ff63962c7750ac1d45902cf46a7fc2a8c217ad7f2",
+    "lastHarvestedAt": "2026-12-12T10:10:26.440Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -6913,10 +6913,10 @@
     "repository": "medialab/xan",
     "platform": "github",
     "sourceUrl": "https://github.com/medialab/xan",
-    "sourceVersion": "bba45dca",
+    "sourceVersion": "807eac77",
     "license": "Unlicense",
-    "contentHash": "6d1df3aa09c0a1f4cf0ec930b9033c3cb4dcfee31a48609eadf2353853c0fc97",
-    "lastHarvestedAt": "2026-12-08T20:01:50.181Z",
+    "contentHash": "5c70c4b9b4539840b2c2bd96c15f54d4ed1d3979a9245b87bbea111351b4150e",
+    "lastHarvestedAt": "2026-12-12T10:11:42.643Z",
     "learningId": "learn-github-medialab-xan"
   },
   "onejs-one": {
@@ -7123,10 +7123,10 @@
     "repository": "react/react-native-web",
     "platform": "github",
     "sourceUrl": "https://github.com/necolas/react-native-web",
-    "sourceVersion": "47df2c69",
+    "sourceVersion": "80872567",
     "license": "MIT",
-    "contentHash": "cd1d129cfd84c080c2a05e67df6ac78124634eccfd1bc342380103c2c233c0e0",
-    "lastHarvestedAt": "2026-12-10T07:01:54.765Z",
+    "contentHash": "f5c879029033d718f4e580cf80ef66565e883f519c802a5135ac3a8d9a7e26f2",
+    "lastHarvestedAt": "2026-12-12T10:10:18.149Z",
     "learningId": "learn-github-react-react-native-web"
   },
   "zvec-ai-zvec-grep": {

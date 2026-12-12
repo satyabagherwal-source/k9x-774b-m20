@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T09:56:24.884Z",
-  "total_records": 3907,
+  "last_updated": "2026-12-12T10:15:57.849Z",
+  "total_records": 3908,
   "domains": {
     "A": {
       "total": 40,
@@ -1462,7 +1462,7 @@
       ]
     },
     "F": {
-      "total": 175,
+      "total": 176,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1638,7 +1638,8 @@
         "domain_intelligence-design-intelligence-kuratlielia-uiarc-core-invariants",
         "domain_intelligence-design-intelligence-kuratlielia-uiarc-learnings-core-invariants",
         "domain_intelligence-design-intelligence-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-",
-        "DOM-F-C7FC4F49"
+        "DOM-F-C7FC4F49",
+        "DOM-F-3A4956AA"
       ]
     },
     "G": {
@@ -18564,8 +18565,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/GEV-26B-Decide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-gev-26b-decide-research-knowledge-intelligence-autotrust-gev-26b-de.md",
       "repository": "autotrust/GEV-26B-Decide",
-      "content_hash": "773ec3535360dddde47b088dd014cd05ff61bc7d772b26639d871e97c3f85d0b",
-      "created_at": "2026-12-06T02:55:01.463Z"
+      "content_hash": "20ad7eeb60da3a0b20802d1146d5f5b8169d9416362bc6866d6825c33f9640e5",
+      "created_at": "2026-12-12T10:15:10.606Z"
     },
     "DOM-D-23D3BE33": {
       "record_id": "DOM-D-23D3BE33",
@@ -18666,8 +18667,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-gev-26b-decide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-gev-26b-decide-learnings-research-knowledge-intelligence-hf-autotru.md",
       "repository": "hf-autotrust-gev-26b-decide-learnings",
-      "content_hash": "c641b79eda983a38a5acd6342cb35eeb16d0580f95027cf863c30eeb515b496a",
-      "created_at": "2026-12-06T02:55:14.373Z"
+      "content_hash": "717428849326a4b1f9c32a020456636fb595b11e5482e75d34c26cc3b44a22f0",
+      "created_at": "2026-12-12T10:15:56.281Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-embeddinggemma-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-embeddinggemma-2-core-invariants",
@@ -20635,8 +20636,8 @@
       "title": "Technical Construction Intelligence: necolas-react-native-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-learnings-technical-construction-intelligence-necolas-r.md",
       "repository": "necolas-react-native-web-learnings",
-      "content_hash": "a2ef17d01c92cd5db3ef4bc2108b70be3e6702278b01710fe5b86c3dce80545e",
-      "created_at": "2026-12-10T07:02:10.230Z"
+      "content_hash": "a8da7a7b85f66c5dcbd148fd2a1a12adf57d903b52ee5641f5ed76da785422b1",
+      "created_at": "2026-12-12T10:15:57.849Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-nvfp4-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-nvfp4-core-i",
@@ -24901,8 +24902,8 @@
       "title": "Technical Construction Intelligence: medialab/xan Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-medialab-xan-technical-construction-intelligence-medialab-xan-core-invariants.md",
       "repository": "medialab/xan",
-      "content_hash": "b0962296ce499368fa23215c859622d741eee984592aef851868148a228d3bb3",
-      "created_at": "2026-11-26T04:47:44.318Z"
+      "content_hash": "4aba5ab2873179eae5bb19c0f381eef0b70bea895a071d9b55a6b575d712a36d",
+      "created_at": "2026-12-12T10:11:44.209Z"
     },
     "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-core-invariants",
@@ -24919,8 +24920,8 @@
       "title": "Technical Construction Intelligence: medialab-xan-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-medialab-xan-learnings-technical-construction-intelligence-medialab-xan-learning.md",
       "repository": "medialab-xan-learnings",
-      "content_hash": "f064396118a8a6a69ba044cc8b29d48a33f1ca0e7f709b284a2e8925bd76cdc6",
-      "created_at": "2026-11-26T04:47:54.003Z"
+      "content_hash": "3ad14b74008b856cf9a4fab2023826b6c07efdf4392b01612a1dfb62743e32a6",
+      "created_at": "2026-12-12T10:15:54.992Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-relayvsr-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-relayvsr-learnings-core-invariants",
@@ -65948,8 +65949,8 @@
       "title": "Technical Construction Intelligence: react/react-native-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-technical-construction-intelligence-react-react-native-.md",
       "repository": "react/react-native-web",
-      "content_hash": "aac49bfac9104a4c42478d29a5d8070eb4ef183560e8aa96ca88d068bfad65f0",
-      "created_at": "2026-12-10T07:01:55.429Z"
+      "content_hash": "5be5ebefa049ae65bdd392802627a57ee9e25629dd88f7f13c60812466536eb6",
+      "created_at": "2026-12-12T10:10:19.070Z"
     },
     "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants",
@@ -67516,10 +67517,10 @@
       "record_id": "domain_intelligence-quality-verification-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "K",
       "title": "Quality & Verification Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tursodatabase-turso-quality-verification-intelligence-tursodatabase-turso-core-i.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tursodatabase-limbo-quality-verification-intelligence-tursodatabase-turso-core-i.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "a79919fd62a514dc5f60bbc5fa2ca6cc9013f888f4e5e5b1b58706cdd18e802f",
-      "created_at": "2026-12-11T15:27:08.481Z"
+      "content_hash": "701036893a66325f3e57a59e4f4ef0b00e137ab07752934606e405dff84bf3a1",
+      "created_at": "2026-12-12T10:10:27.282Z"
     },
     "DOM-H-9CA466AE": {
       "record_id": "DOM-H-9CA466AE",
@@ -68858,6 +68859,40 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-12T09:29:33.436Z"
+    },
+    "DOM-F-3A4956AA": {
+      "record_id": "DOM-F-3A4956AA",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "High-Contrast Terminal Grid Cell Color Clash (BUG-XAN-02)",
+      "content": "Exhaustive pattern matches over external UI styling enums must have fallbacks or comprehensive coverage. Introducing styling tokens in drawing routines without updating downstream rasterizers results in runtime `panic!` aborts.",
+      "content_hash": "53e69d01c72c34a800cf3ebf3de0152eddada56ff67037ebf7e509e486d8ce85",
+      "summary": "Reliance on terminal emulator font-attribute rendering (`dim`) rather than explicitly binding foreground color cells to a high-contrast neut -> Exhaustive pattern matches over external UI styling enums must have fallbacks or comprehensive coverage. Introducing styling tokens in drawi",
+      "provenance": {
+        "source_uri": "project://medialab-xan/medialab-xan-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T10:15:13.731Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (medialab-xan)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `bab427f9`, Issue #1281."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T10:15:51.654Z"
     }
   }
 }

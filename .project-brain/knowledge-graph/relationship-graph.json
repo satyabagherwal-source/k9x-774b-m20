@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T09:29:33.474Z",
+  "updated_at": "2026-12-12T10:15:51.724Z",
   "statistics": {
-    "total_nodes": 914,
+    "total_nodes": 915,
     "total_edges": 335,
     "domain_distribution": {
       "D": 482,
@@ -14,7 +14,7 @@
       "K": 77,
       "L": 21,
       "G": 1,
-      "F": 55,
+      "F": 56,
       "B": 11,
       "E": 3,
       "I": 19,
@@ -20380,6 +20380,28 @@
       ],
       "created_at": "2026-12-12T09:29:33.474Z",
       "updated_at": "2026-12-12T09:29:33.474Z"
+    },
+    "DOM-F-3A4956AA": {
+      "id": "DOM-F-3A4956AA",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "High-Contrast Terminal Grid Cell Color Clash (BUG-XAN-02)",
+      "summary": "Reliance on terminal emulator font-attribute rendering (`dim`) rather than explicitly binding foreground color cells to a high-contrast neut -> Exhaustive pattern matches over external UI styling enums must have fallbacks or comprehensive coverage. Introducing styling tokens in drawi",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://medialab-xan/medialab-xan-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T10:15:13.731Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (medialab-xan)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-12T10:15:51.723Z",
+      "updated_at": "2026-12-12T10:15:51.723Z"
     }
   },
   "edges": [

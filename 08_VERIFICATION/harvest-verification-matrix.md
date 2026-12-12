@@ -18366,3 +18366,8 @@
 | `CYCLE-20261212-86QJ` | `2026-12-12T09:42:49.627Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13661` | Yes (`698bed49...`) |
 | `CYCLE-20261212-881L` | `2026-12-12T09:42:51.321Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13662` | Yes (`a1a59d4f...`) |
 | `CYCLE-20261212-P9YO` | `2026-12-12T09:56:06.960Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md` | Yes (`affa99de...`) |
+| `CYCLE-20261212-7IQN` | `2026-12-12T10:10:18.143Z` | `react/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13663` | Yes (`f5c87902...`) |
+| `CYCLE-20261212-7P4Y` | `2026-12-12T10:10:26.434Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13513` | Yes (`c784f9e9...`) |
+| `CYCLE-20261212-9BXD` | `2026-12-12T10:11:42.625Z` | `medialab/xan` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13664, Rule 13665, Rule 13666` | Yes (`5c70c4b9...`) |
+| `CYCLE-20261212-DS1S` | `2026-12-12T10:15:10.144Z` | `autotrust/GEV-26B-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | Yes (`1e73ee6c...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T10:15:51.729Z` | `medialab-xan` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-3A4956AA` [Domain F] | Yes (`53e69d01...`) |

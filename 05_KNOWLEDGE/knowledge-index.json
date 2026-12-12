@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T09:56:25.522Z",
+  "last_updated": "2026-12-12T10:15:58.232Z",
   "total_verified_learnings": 9297,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34535,
+  "total_items": 34543,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113027,13 +113027,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "8e115534",
-      "content_hash": "2458a39c3af9994063a25839830c97bd2721260a1093286c74dd9957d66dbe8f",
+      "source_version": "66a4f01b",
+      "content_hash": "9628706eb869090b36be0cd3e0a45a133f3213574df504faa85e9e19d647d7c4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T15:27:08.926Z"
+      "persisted_at": "2026-12-12T10:10:27.637Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214291,13 +214291,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "8e115534",
-      "content_hash": "fab66362703d6ecaf9eb855d0a92b6da184f9dea833af31c241805d22a72b6f5",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "66a4f01b",
+      "content_hash": "c784f9e964a068e6f4b96a7ff63962c7750ac1d45902cf46a7fc2a8c217ad7f2",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214482,7 +214482,7 @@
         {
           "number": 13513,
           "title": "Merge 'testing/sqltest: let a fixed gap test run its setup on every backend' fro",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214490,7 +214490,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T15:27:07.356Z",
+      "verified_at": "2026-12-12T10:10:26.014Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242453,7 +242453,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/GEV-26B-Decide",
       "source_version": "hf-autotrust-gev-26b-decide",
-      "content_hash": "f0e7c0110c2b0329b61653a52b093083e46203d7958cceff704c98b819aadd34",
+      "content_hash": "1e73ee6c88b00f1ed03c07eb69194e5d69b533d8fdd95366cd51ff9102478a2a",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md",
       "promoted_rules": [
@@ -242478,7 +242478,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T08:14:53.108Z",
+      "verified_at": "2026-12-12T10:15:09.682Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242495,9 +242495,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/GEV-26B-Decide Core Invariants",
       "repository": "autotrust/GEV-26B-Decide",
       "source_version": "hf-autotrust-gev-26b-decide",
-      "content_hash": "773ec3535360dddde47b088dd014cd05ff61bc7d772b26639d871e97c3f85d0b",
+      "content_hash": "20ad7eeb60da3a0b20802d1146d5f5b8169d9416362bc6866d6825c33f9640e5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T02:55:01.463Z"
+      "persisted_at": "2026-12-12T10:15:10.606Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-learnings-core-invariants",
@@ -242531,9 +242531,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-gev-26b-decide-learnings Core Invariants",
       "repository": "hf-autotrust-gev-26b-decide-learnings",
       "source_version": "HEAD",
-      "content_hash": "c641b79eda983a38a5acd6342cb35eeb16d0580f95027cf863c30eeb515b496a",
+      "content_hash": "717428849326a4b1f9c32a020456636fb595b11e5482e75d34c26cc3b44a22f0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T02:55:14.373Z"
+      "persisted_at": "2026-12-12T10:15:56.281Z"
     },
     "learn-huggingface-google-embeddinggemma-2": {
       "learning_id": "learn-huggingface-google-embeddinggemma-2",
@@ -251693,9 +251693,9 @@
       "title": "Technical Construction Intelligence: necolas-react-native-web-learnings Core Invariants",
       "repository": "necolas-react-native-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2ef17d01c92cd5db3ef4bc2108b70be3e6702278b01710fe5b86c3dce80545e",
+      "content_hash": "a8da7a7b85f66c5dcbd148fd2a1a12adf57d903b52ee5641f5ed76da785422b1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T07:02:10.230Z"
+      "persisted_at": "2026-12-12T10:15:57.849Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web-learn",
@@ -251705,9 +251705,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for necolas-react-native-web-learnings",
       "repository": "necolas-react-native-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b0ff623c6f5dd024a69ee200700f729c14be33a68a3962ef19189ac4fd5d8ea",
+      "content_hash": "abb8cb99da3ff46a64d54a4c72e26bb867abd1a5f16cf22ce4ef83f0f746460e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:02:10.533Z"
+      "persisted_at": "2026-12-12T10:15:58.232Z"
     },
     "learn-huggingface-autotrust-jev-35b-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-jev-35b-nvfp4",
@@ -267113,8 +267113,8 @@
       "slug": "medialab-xan",
       "platform": "github",
       "source_url": "https://github.com/medialab/xan",
-      "source_version": "bba45dca",
-      "content_hash": "6d1df3aa09c0a1f4cf0ec930b9033c3cb4dcfee31a48609eadf2353853c0fc97",
+      "source_version": "807eac77",
+      "content_hash": "5c70c4b9b4539840b2c2bd96c15f54d4ed1d3979a9245b87bbea111351b4150e",
       "dossier_path": "07_PROJECT_LEARNING/medialab-xan-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/medialab-xan-learnings.md",
       "promoted_rules": [
@@ -267182,6 +267182,21 @@
           "number": 11932,
           "title": "Better use of temp resources in xan map --inplace/--replace",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13664,
+          "title": "Zero-Allocation Fast-Path Passthrough for Delimited Streams",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13665,
+          "title": "Tolerance-Bounded Float-to-Integer Downgrading",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13666,
+          "title": "Seekable Binary Search Termination via Lookahead Window Matching",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267189,7 +267204,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T20:01:49.829Z",
+      "verified_at": "2026-12-12T10:11:42.211Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267231,10 +267246,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-medialab-xan-technical-construction-intelligence-medialab-xan-core-invariants.md",
       "title": "Technical Construction Intelligence: medialab/xan Core Invariants",
       "repository": "medialab/xan",
-      "source_version": "93db1c80",
-      "content_hash": "b0962296ce499368fa23215c859622d741eee984592aef851868148a228d3bb3",
+      "source_version": "807eac77",
+      "content_hash": "4aba5ab2873179eae5bb19c0f381eef0b70bea895a071d9b55a6b575d712a36d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T04:47:44.318Z"
+      "persisted_at": "2026-12-12T10:11:44.209Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-medialab-xan": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-medialab-xan",
@@ -267243,10 +267258,10 @@
       "relative_path": "08_VERIFICATION/medialab-xan-verification-protocol-empirical-defect-shield-for-medialab-xan.md",
       "title": "Verification Protocol: Empirical Defect Shield for medialab/xan",
       "repository": "medialab/xan",
-      "source_version": "bba45dca",
-      "content_hash": "9c67d8efb0243277eedb9a5e0e07dddfd366e99bcda7f14633b866ada14efbd6",
+      "source_version": "807eac77",
+      "content_hash": "fd765113b42854e9a2bad4c29dcc4dc7f25d29fcd957012b26755a4de457a84c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T20:01:51.076Z"
+      "persisted_at": "2026-12-12T10:11:44.560Z"
     },
     "learn-github-rickclephas-kmp-nativecoroutines": {
       "learning_id": "learn-github-rickclephas-kmp-nativecoroutines",
@@ -267370,9 +267385,9 @@
       "title": "Technical Construction Intelligence: medialab-xan-learnings Core Invariants",
       "repository": "medialab-xan-learnings",
       "source_version": "HEAD",
-      "content_hash": "f064396118a8a6a69ba044cc8b29d48a33f1ca0e7f709b284a2e8925bd76cdc6",
+      "content_hash": "3ad14b74008b856cf9a4fab2023826b6c07efdf4392b01612a1dfb62743e32a6",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T04:47:54.003Z"
+      "persisted_at": "2026-12-12T10:15:54.992Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-medialab-xan-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-medialab-xan-learnings",
@@ -267382,9 +267397,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for medialab-xan-learnings",
       "repository": "medialab-xan-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5cf3a1e244067eb883a68dc57ef57449fb93cf6e79fd2c9a6967d9c50071b71",
+      "content_hash": "269ca58e7a2fd73b2cbefb528cadea04ba7fd252dd650c5aac77e6a91e370308",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T20:02:05.429Z"
+      "persisted_at": "2026-12-12T10:15:55.378Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-relayvsr-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-relayvsr-learnings-core-invariants",
@@ -467081,8 +467096,8 @@
       "slug": "necolas-react-native-web",
       "platform": "github",
       "source_url": "https://github.com/necolas/react-native-web",
-      "source_version": "47df2c69",
-      "content_hash": "cd1d129cfd84c080c2a05e67df6ac78124634eccfd1bc342380103c2c233c0e0",
+      "source_version": "80872567",
+      "content_hash": "f5c879029033d718f4e580cf80ef66565e883f519c802a5135ac3a8d9a7e26f2",
       "dossier_path": "07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
       "promoted_rules": [
@@ -467095,6 +467110,11 @@
           "number": 13297,
           "title": "fix typo in useResponderEvents README",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13663,
+          "title": "Stop linting JS files and fix template literal types",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -467102,7 +467122,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T07:01:54.380Z",
+      "verified_at": "2026-12-12T10:10:17.711Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -467118,10 +467138,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-technical-construction-intelligence-react-react-native-.md",
       "title": "Technical Construction Intelligence: react/react-native-web Core Invariants",
       "repository": "react/react-native-web",
-      "source_version": "47df2c69",
-      "content_hash": "aac49bfac9104a4c42478d29a5d8070eb4ef183560e8aa96ca88d068bfad65f0",
+      "source_version": "80872567",
+      "content_hash": "5be5ebefa049ae65bdd392802627a57ee9e25629dd88f7f13c60812466536eb6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T07:01:55.429Z"
+      "persisted_at": "2026-12-12T10:10:19.070Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-web",
@@ -467130,10 +467150,10 @@
       "relative_path": "08_VERIFICATION/necolas-react-native-web-verification-protocol-empirical-defect-shield-for-react.md",
       "title": "Verification Protocol: Empirical Defect Shield for react/react-native-web",
       "repository": "react/react-native-web",
-      "source_version": "47df2c69",
-      "content_hash": "0e4209816ba2a0c62c31a5361c9dc87024a5fa50ac3f808e1228a2c68b629890",
+      "source_version": "80872567",
+      "content_hash": "df86b7505ea08d01743e4942d6e3499df9a281871473ca6c64fc584365ffbfb7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:01:55.719Z"
+      "persisted_at": "2026-12-12T10:10:19.428Z"
     },
     "learn-github-insertkoinio-koin": {
       "learning_id": "learn-github-insertkoinio-koin",
@@ -476110,38 +476130,38 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 13513,
       "title": "Merge 'testing/sqltest: let a fixed gap test run its setup on every backend' fro",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "8e115534",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "66a4f01b",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-11T15:27:07.356Z"
+      "verified_at": "2026-12-12T10:10:26.014Z"
     },
     "candidate_directive-merge-testing-sqltest-let-a-fixed-gap-test-run-its-setup-on-every-backend-fro": {
       "item_id": "candidate_directive-merge-testing-sqltest-let-a-fixed-gap-test-run-its-setup-on-every-backend-fro",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-349H-merge-testing-sqltest-let-a-fixed-gap-test-run-its-setup-on-every-backend-fro.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7PI2-merge-testing-sqltest-let-a-fixed-gap-test-run-its-setup-on-every-backend-fro.md",
       "title": "Merge 'testing/sqltest: let a fixed gap test run its setup on every backend' fro",
       "repository": "tursodatabase/turso",
-      "source_version": "8e115534",
-      "content_hash": "6c93497584e69d8e4c1ccc45b4f2daaa2df0b4f85bbd619e1698bb89e073c1bd",
+      "source_version": "66a4f01b",
+      "content_hash": "977445b2b84619fffdda9fbaaa67b49870da090b655c06e7b7172c9c61d60c9d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T15:27:08.124Z"
+      "persisted_at": "2026-12-12T10:10:26.915Z"
     },
     "domain_intelligence-quality-verification-intelligence-tursodatabase-turso-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tursodatabase-turso-quality-verification-intelligence-tursodatabase-turso-core-i.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-tursodatabase-limbo-quality-verification-intelligence-tursodatabase-turso-core-i.md",
       "title": "Quality & Verification Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "8e115534",
-      "content_hash": "a79919fd62a514dc5f60bbc5fa2ca6cc9013f888f4e5e5b1b58706cdd18e802f",
+      "source_version": "66a4f01b",
+      "content_hash": "701036893a66325f3e57a59e4f4ef0b00e137ab07752934606e405dff84bf3a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T15:27:08.481Z"
+      "persisted_at": "2026-12-12T10:10:27.282Z"
     },
     "candidate_directive-engine-retain-worker-evidence-at-budget-limits": {
       "item_id": "candidate_directive-engine-retain-worker-evidence-at-budget-limits",
@@ -482135,6 +482155,110 @@
       "content_hash": "2f1c46d1f8ee3cda3442de2c67ee84c171807235981558d4d0b1c638feff0674",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T09:43:00.589Z"
+    },
+    "rule-13663": {
+      "learning_id": "rule-13663",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13663,
+      "title": "Stop linting JS files and fix template literal types",
+      "source_url": "https://github.com/necolas/react-native-web",
+      "source_version": "80872567",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T10:10:17.711Z"
+    },
+    "candidate_directive-stop-linting-js-files-and-fix-template-literal-types": {
+      "item_id": "candidate_directive-stop-linting-js-files-and-fix-template-literal-types",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ESK4-stop-linting-js-files-and-fix-template-literal-types.md",
+      "title": "Stop linting JS files and fix template literal types",
+      "repository": "necolas-react-native-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8add0382bd5a37bbb4fcabf163355de96f462e64ee91253176182f018f48c9df",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T10:15:57.461Z"
+    },
+    "rule-13664": {
+      "learning_id": "rule-13664",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13664,
+      "title": "Zero-Allocation Fast-Path Passthrough for Delimited Streams",
+      "source_url": "https://github.com/medialab/xan",
+      "source_version": "807eac77",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T10:11:42.211Z"
+    },
+    "rule-13665": {
+      "learning_id": "rule-13665",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13665,
+      "title": "Tolerance-Bounded Float-to-Integer Downgrading",
+      "source_url": "https://github.com/medialab/xan",
+      "source_version": "807eac77",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T10:11:42.211Z"
+    },
+    "rule-13666": {
+      "learning_id": "rule-13666",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13666,
+      "title": "Seekable Binary Search Termination via Lookahead Window Matching",
+      "source_url": "https://github.com/medialab/xan",
+      "source_version": "807eac77",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T10:11:42.211Z"
+    },
+    "candidate_directive-zero-allocation-fast-path-passthrough-for-delimited-streams": {
+      "item_id": "candidate_directive-zero-allocation-fast-path-passthrough-for-delimited-streams",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EONV-zero-allocation-fast-path-passthrough-for-delimited-streams.md",
+      "title": "Zero-Allocation Fast-Path Passthrough for Delimited Streams",
+      "repository": "medialab-xan-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cd406bf73f05d21bc09655d6b6496144d566ff22893f9e86ac34708e62b4fb0a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T10:15:52.474Z"
+    },
+    "candidate_directive-tolerance-bounded-float-to-integer-downgrading": {
+      "item_id": "candidate_directive-tolerance-bounded-float-to-integer-downgrading",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EOOH-tolerance-bounded-float-to-integer-downgrading.md",
+      "title": "Tolerance-Bounded Float-to-Integer Downgrading",
+      "repository": "medialab-xan-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f12ea78979aee7d5998eb95436784646b366b440729e5688f054af80efcd0827",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T10:15:54.174Z"
+    },
+    "candidate_directive-seekable-binary-search-termination-via-lookahead-window-matching": {
+      "item_id": "candidate_directive-seekable-binary-search-termination-via-lookahead-window-matching",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EOPA-seekable-binary-search-termination-via-lookahead-window-matching.md",
+      "title": "Seekable Binary Search Termination via Lookahead Window Matching",
+      "repository": "medialab-xan-learnings",
+      "source_version": "HEAD",
+      "content_hash": "23d5c60e65ace9f3059c9b92b1b323fb482776b0a37910d3741163748240d367",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-12T10:15:54.583Z"
     }
   },
   "ai-builder-brain": {

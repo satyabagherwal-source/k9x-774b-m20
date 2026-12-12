@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T09:56:06.979Z",
+  "last_updated": "2026-12-12T10:15:10.162Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1790,14 +1790,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide",
-      "content_hash": "f0e7c0110c2b0329b61653a52b093083e46203d7958cceff704c98b819aadd34",
-      "verified_at": "2026-12-11T08:14:53.435Z",
+      "content_hash": "1e73ee6c88b00f1ed03c07eb69194e5d69b533d8fdd95366cd51ff9102478a2a",
+      "verified_at": "2026-12-12T10:15:10.161Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T08:14:53.435Z"
+      "last_updated": "2026-12-12T10:15:10.161Z"
     },
     "ConwayResearch/Underdog-Saluki-27B-1.0": {
       "repository": "ConwayResearch/Underdog-Saluki-27B-1.0",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "fab66362703d6ecaf9eb855d0a92b6da184f9dea833af31c241805d22a72b6f5",
-      "verified_at": "2026-12-11T15:27:07.749Z",
+      "content_hash": "c784f9e964a068e6f4b96a7ff63962c7750ac1d45902cf46a7fc2a8c217ad7f2",
+      "verified_at": "2026-12-12T10:10:26.452Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T15:27:07.749Z"
+      "last_updated": "2026-12-12T10:10:26.452Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -10431,14 +10431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-medialab-xan",
-      "content_hash": "6d1df3aa09c0a1f4cf0ec930b9033c3cb4dcfee31a48609eadf2353853c0fc97",
-      "verified_at": "2026-12-08T20:01:50.259Z",
+      "content_hash": "5c70c4b9b4539840b2c2bd96c15f54d4ed1d3979a9245b87bbea111351b4150e",
+      "verified_at": "2026-12-12T10:11:42.655Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T20:01:50.259Z"
+      "last_updated": "2026-12-12T10:11:42.655Z"
     },
     "onejs/one": {
       "repository": "onejs/one",
@@ -22086,14 +22086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-react-native-web",
-      "content_hash": "cd1d129cfd84c080c2a05e67df6ac78124634eccfd1bc342380103c2c233c0e0",
-      "verified_at": "2026-12-10T07:01:54.776Z",
+      "content_hash": "f5c879029033d718f4e580cf80ef66565e883f519c802a5135ac3a8d9a7e26f2",
+      "verified_at": "2026-12-12T10:10:18.163Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T07:01:54.776Z"
+      "last_updated": "2026-12-12T10:10:18.163Z"
     },
     "1Password/typeshare": {
       "repository": "1Password/typeshare",
