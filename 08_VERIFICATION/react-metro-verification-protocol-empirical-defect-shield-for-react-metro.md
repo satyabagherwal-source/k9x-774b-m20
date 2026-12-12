@@ -4,22 +4,22 @@
 {
   "source_repository": "react/metro",
   "source_url": "https://github.com/react/metro",
-  "source_version": "072e5a85",
+  "source_version": "96f30232",
   "license": "MIT",
-  "timestamp": "2026-12-10T00:20:53.601Z",
+  "timestamp": "2026-12-12T02:46:27.209Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-metro",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react/metro](https://github.com/react/metro) (Revision: `072e5a85`).  
-> **License**: MIT | **Timestamp**: `2026-12-10T00:20:53.601Z`  
+> **Provenance**: Harvested from [react/metro](https://github.com/react/metro) (Revision: `96f30232`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T02:46:27.209Z`  
 > **Learning ID**: `learn-github-react-metro`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `react/metro` (Commit: `072e5a85`)
+- **Target Repository**: `react/metro` (Commit: `96f30232`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-metro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/metro](https://github.com/react/metro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T00:20:51.734Z  
+> **Harvest Timestamp**: 2026-12-12T02:46:25.240Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🚇 The JavaScript bundler for React Native
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5667 stars
+- **Stars / Engagement**: 5665 stars
 
 ---
 
@@ -1535,424 +1535,829 @@ export default class Terminal {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ed1284a` (2026-12-09)
-**Commit Message**: metro-file-map: Fix hierarchicalLookup through chained symlinks (#2342)
+### Incident Patch 1: `a3fd08ab` (2026-12-10)
+**Commit Message**: Graph: Fix crash when a collected cycle is needed again in the same build (#2355)
 
-`hierarchicalLookup`, behind `getPackageForModule`, finds the right `package.json` but returns the wrong path relative to it when the start path goes through a symlink whose target passes through another symlink. Bun's isolated linker with a global store does exactly this: `node_modules/expo -> .bun/expo@x/node_modules/expo`, where `.bun/expo@x` is itself a link into the store, so `node_modules/expo/dom/global` comes back as `node_modules/expo/dom/global` relative to the package, not `dom/global`. Expo's resolver uses that path for `exports`, and fails with "Unable to resolve": https://github.com/expo/expo/issues/54420
+An incremental build removes edges, frees whatever became unreachable, then adds edges. A module freed with an unreachable cycle can't be brought back by the additions, so the build throws `Got unexpected undefined`, and so does its rollback.
 
-The ancestors collected during the lookup have to line up with the segments of the start path. A link met inside an earlier link's target isn't one of those segments, but following it restarted collection from its own target, adding spurious ancestors. This continues from where the rest of the start path lands instead, and where joining the target collapses some of that rest (a link to an ancestor of the root, walked back down), it collects the ancestors those segments name, as it already does 
-
-**File**: `packages/metro-file-map/src/lib/TreeFS.js` (modified, +30/-4)
-```diff
-@@ -1064,6 +1064,8 @@ export default class TreeFS implements MutableFileSystem {
-         const remainingTargetPath = isLastSegment
-           ? ''
-           : targetNormalPath.slice(fromIdx);
-+        const uncollectedTailLength =
-+          targetNormalPath.length - unseenPathFromIdx;
- 
-         // Append any subsequent path segments to the symlink target, and reset
-         // with our new target.
-@@ -1074,6 +1076,25 @@ export default class TreeFS implements MutableFileSystem {
- 
-         targetNormalPath = joinedResult.normalPath;
- 
-+        // A symlink passed through on the way to an earlier symlink's target
-+        // is no segment of the input path, and nor are the segments after it
-+        // up to the uncollected tail, so the special cases below skip them.
-+        let skippedSegments = 0;
-+        if (!isUnseen) {
-+          skippedSegments = 1;
-+          if (joinedResult.collapsedSegments > 0) {
-+            const headLength =
-+              remainingTargetPath.length - uncollectedTailLength;
-+            for (
-+              let sepIdx = remainingTargetPath.indexOf(path.sep);
-+              sepIdx !== -1 && sepIdx < headLength;
-+              sepIdx = remainingTargetPath.indexOf(path.sep, sepIdx + 1)
-+            ) {
-+              skippedSegments++;
-+            }
-+          }
-+        }
-+
-         // Two special cases (covered by unit tests):
-         //
-         // If the symlink target is the root, the root should be a counted as
-@@ -1101,7 +1122,8 @@ export default class TreeFS implements MutableFileSystem {
-           const reverseAncestors = [];
-           for (
-             let i = 0;
--            i <= targetDepth && /* for Flow, always true: */ isDirectory(node);
-+            i <= targetDepth - skippedSegments &&
-+            /* for Flow, always true: */ isDirectory(node);
-             i++
-           ) {
-             if (i >= targetDepth - joinedResult.collapsedSegments) {
-@@ -1126,10 +1148,14 @@ export default class TreeFS implements MutableFileSystem {
-         // target itself (i.e. the basename of the normal target path) onwards,
-         // or, if segments collapsed, from the first that didn't. Each
-         // collapsed segment beyond the first removed a '../' before that.
-+        // If this symlink was passed through and no segment of the
-+        // uncollected tail collapsed, continue from where the tail now starts.
-         unseenPathFromIdx =
--          normalSymlinkTarget.lastIndexOf(path.sep) +
--          1 -
--          3 * Math.max(0, joinedResult.collapsedSegments - 1);
-+          joinedResult.collapsedSegments < skippedSegments
-+            ? targetNormalPath.length - uncollectedTailLength
-+            : normalSymlinkTarget.lastIndexOf(path.sep) +
-+              1 -
-+              3 * Math.max(0, joinedResult.collapsedSegments - 1);
- 
-         if (++followedSymlinks > MAX_SYMLINK_FOLLOWS) {
-           return {
-```
-
-**File**: `packages/metro-file-map/src/lib/__tests__/TreeFS-test.js` (modified, +63/-0)
-```diff
-@@ -1128,6 +1128,7 @@ describe.each([['win32'], ['posix']])('TreeFS on %s', platform => {
-               [p('a/b/c/d/link-to-C'), [0, 0, 0, null, '', null]],
-               [p('a/b/c/d/link-to-B'), [0, 0, 0, null, '..', null]],
-               [p('a/b/c/d/link-to-A'), [0, 0, 0, null, '../..', null]],
-+              [p('a/b/c/d/link-to-fs-root'), [0, 0, 0, null, '../../..', null]],
-               [p('link-to-B'), [0, 0, 0, null, '..', null]],
-               [
-                 p('a/b/link-to-missing-n_m'),
-@@ -1141,6 +1142,29 @@ describe.each([['win32'], ['posix']])('TreeFS on %s', platform => {
-                 p('n_m/workspace/link-to-pkg'),
-                 [0, 0, 0, null, '../workspace-pkg', null],
-               ],
-+              // A package linked into a store, through a link to the store
-+              // (as by Bun's isolated linker with a global store)
-+              [
-+                p('n_m/linked-pkg'),
-+                [0, 0, 0, null, 'n_m/.store/linked-pkg@1/n_m/linked-pkg', null],
-+              ],
-+              [
-+                p('n_m/.store/linked-pkg@1'),
-+                [0, 0, 0, null, '../store/linked-pkg@1', null],
-+              ],
-+              // Links through link-to-C, link-to-A and link-to-fs-root
-+              [
-+                p('link-via-link-to-C'),
-+                [0, 0, 0, null, 'a/b/c/d/link-to-C/a/b', null],
-+              ],
-+              [
-+                p('link-via-link-to-A-to-a'),
-+                [0, 0, 0, null, 'a/b/c/d/link-to-A/B/C/a', null],
-+              ],
-+              [
-+                p('link-via-link-to-fs-root'),
-+                [0, 0, 0, null, 'a/b/c/d/link-to-fs-root/A', null],
-+              ],
-             ] as Array<[CanonicalPath, FileMetadata]>
-           ).concat(
-             [
-@@ -1160,6 +1184,8 @@ describe.each([['win32'], ['posix']])('TreeFS on %s', platform => {
-               '../../package.json',
-               '../../../a/b/package.json',
-               '../workspace-pkg/package.json',
-+              '../store/linked-pkg@1/n_m/linked-pkg/package.json',
-+              '../store/linked-pkg@1/n_m/linked-pkg/dom/global.js',
-             ].map(posixPath => [p(posixPath), [0, 0, 0, null, 0, null]]),
-           ),
-         ),
-@@ -1459,6 +1485,43 @@ describe.each([['win32'], ['posix']])('TreeFS on %s', platform => {
-         ['/A/B/workspace-pkg/subpath'],
-         ['/A/B/C/n_m/workspace/link-to-pkg'],
-       ],
-+      // Through a link passed through on the way to another link's target
-+      [
-+        '/A/B/C/n_m/linked-pkg/dom/global',
-+        '/A/B/store/linked-pkg@1/n_m/linked-pkg/package.json',
-+        'dom/global',
-+        [
-+          '/A/B/store/linked-pkg@1/n_m/linked-pkg/dom/global',
-+          '/A/B/store/linked-pkg@1/n_m/linked-pkg/dom/package.json',
-+        ],
-+        ['/A/B/C/n_m/linked-pkg', '/A/B/C/n_m/.store/linked-pkg@1'],
-+      ],
-+      [
-+        '/A/B/C/link-via-link-to-C/bar.js',
-+        '/A/package.json',
-+        'B/C/link-via-link-to-C/bar.js',
-+        [
-+          '/A/B/C/a/b/bar.js',
-+          '/A/B/C/a/b/package.json',
-+          '/A/B/C/package.json',
-+          '/A/B/package.json',
-+        ],
-+        ['/A/B/C/link-via-link-to-C', '/A/B/C/a/b/c/d/link-to-C'],
-+      ],
-+      [
-+        '/A/B/C/link-via-link-to-A-to-a/b/c/d/foo.js',
-+        '/A/B/C/a/b/c/package.json',
-+        'd/foo.js',
-+        ['/A/B/C/a/b/c/d/foo.js', '/A/B/C/a/b/c/d/package.json'],
-+        ['/A/B/C/link-via-link-to-A-to-a', '/A/B/C/a/b/c/d/link-to-A'],
-+      ],
-+      [
-+        '/A/B/C/link-via-link-to-fs-root/B/foo/bar.js',
-+        '/A/package.json',
-+        'B/foo/bar.js',
-+        ['/A/B/foo', '/A/B/package.json'],
-+        ['/A/B/C/link-via-link-to-fs-root', '/A/B/C/a/b/c/d/link-to-fs-root'],
-+      ],
-     ])(
-       '%s => %s (relative %s, existence %s, content %s)',
-       (
-```
-
----
-
-### Incident Patch 2: `93e73c8d` (2026-12-09)
-**Commit Message**: metro-file-map: Fix re-crawling a directory on another drive on Windows (#2344)
-
-On Windows, the root-relative path of a directory on a different drive from the project root looks like `..\..\D:\store\lib`. `Watcher.recrawl` joined that onto the project root with `path.join`, which gives `C:\D:\store\lib`, so the crawl logged `ENOENT` and found nothing.
-
-Since `FileMap.addRoot` (Metro 0.88.0), Metro crawls its own `metro-runtime` and `@babel/runtime` this way when no watch folder holds them, so a project on a different drive from Metro fails to build:
+For example, moving an import from one member of a cycle to the other:
 
 ```
-Unable to resolve module metro:runtime/polyfills/require from T:\xdrive-XNUBpR/.: metro:runtime/polyfills/require could not be found within the project.
+before:  entry ──▶ x ◀──▶ y
+after:   entry ──▶ y ◀──▶ x
 ```
 
-Windows CI hit this in https://github.com/react/metro/pull/2289, which builds from a project in TEMP, on `C:`, with the checkout on `D:`. Re-crawls after a directory rename in a watch folder on another drive were broken the same way.
+Removing `entry -> x` leaves the cycle unreachable, so `x` and `y` are freed. Adding `entry -> y` then needs `y`, and there is nothing to restore it from.
 
-This resolves the path with `RootPathUtils`, which handles other drives.
+With this change, modules freed with a cycle are snapshotted first, as modules freed by reference count already are, so they can be added back.
+
+The rollback of a failed build also restores every snapshotted module, not only the modified ones. Otherwise a build that fails part way through re-adding a cycle leaves one of its members with some dependencies missing.
 
 Changelog:
 ```
- - **[Fix]**: (Windows) Fix crawling directories on a different drive from the project root, which broke `metro:runtime` resolution
+ - **[Fix]**: Fix `Got unexpected undefined` on an incremental build that re-adds a module from an unreachable dependency cycle
 ```
 
 Test plan:
-New uni
+New unit tests. Each fails without the part of the cha
 
-**File**: `packages/metro-file-map/src/Watcher.js` (modified, +7/-4)
+**File**: `packages/metro/src/DeltaBundler/Graph.js` (modified, +42/-25)
 ```diff
-@@ -58,7 +58,7 @@ type InternalCrawlOptions = Readonly<{
-   useWatchman: boolean,
- }>;
- 
--type WatcherOptions = {
-+export type WatcherOptions = {
-   abortSignal: AbortSignal,
-   // Basenames of regular files to include regardless of extension.
-   additionalBasenames: ReadonlyArray<string>,
-@@ -110,6 +110,7 @@ export class Watcher extends EventEmitter {
-   #nextHealthCheckId: number = 0;
-   #onChange: ?(change: WatcherBackendChangeEvent) => void;
-   readonly #options: WatcherOptions;
-+  readonly #pathUtils: RootPathUtils;
-   #prepared: ?Promise<?ReadonlyArray<?CrawlWatcher>>;
-   readonly #pendingHealthChecks: Map<
-     /* basename */ string,
-@@ -122,6 +123,7 @@ export class Watcher extends EventEmitter {
-   constructor(options: WatcherOptions) {
-     super();
-     this.#options = options;
-+    this.#pathUtils = new RootPathUtils(options.rootDir);
-     this.#instanceId = nextInstanceId++;
-     this.#useWatchmanWatcher = options.useWatchman;
+@@ -279,15 +279,18 @@ export class Graph<T = MixedOutput> {
+         touched: new Set(),
+         updatedModuleData: delta.baseModuleData,
+       };
+-      for (const modified of modifiedPathsInBaseGraph) {
+-        const module = this.dependencies.get(modified);
++      // Restore every module we have a base snapshot of: modified modules,
++      // and unmodified modules that were freed, which may since have been
++      // partially readded.
++      for (const path of delta.baseModuleData.keys()) {
++        const module = this.dependencies.get(path);
+         // The module may have already been released from the graph (it may yet
+         // be readded via another dependency).
+         if (module == null) {
+           continue;
+         }
+         // Set the module and descendants back to base state.
+-        this._recursivelyCommitModule(modified, rollbackDelta, internalOptions);
++        this._recursivelyCommitModule(path, rollbackDelta, internalOptions);
+       }
+       // Collect cycles again after rolling back. There's no need if we're
+       // not rolling back, because we have not removed any edges.
+@@ -825,6 +828,20 @@ export class Graph<T = MixedOutput> {
+     };
    }
-@@ -208,7 +210,7 @@ export class Watcher extends EventEmitter {
-         clocks: new Map(),
-         fileSystem: currentFileSystem,
-       },
--      roots: [path.join(this.#options.rootDir, subpath)],
-+      roots: [this.#pathUtils.normalToAbsolute(subpath)],
-       subpath,
-       useWatchman: false,
-     });
-@@ -350,11 +352,12 @@ export class Watcher extends EventEmitter {
-     // hand each the whole map keyed by absolute watch root to look up.
-     let watchmanClocks: ?Map<string, WatchmanClockSpec>;
-     if (useWatchman && clocks != null) {
--      const pathUtils = new RootPathUtils(this.#options.rootDir);
-       watchmanClocks = new Map(
-         [...clocks].map(([root, clockSpec]) => [
-           normalizePathSeparatorsToPosix(
--            pathUtils.normalToAbsolute(normalizePathSeparatorsToSystem(root)),
-+            this.#pathUtils.normalToAbsolute(
-+              normalizePathSeparatorsToSystem(root),
-+            ),
-           ),
-           clockSpec,
-         ]),
+ 
++  // Before freeing a module, take a snapshot of the data we might need to
++  // reintroduce it to the graph later in this commit, or to roll back.
++  _snapshotBeforeFree(module: Module<T>, delta: Delta<T>) {
++    if (
++      !delta.updatedModuleData.has(module.path) &&
++      !delta.baseModuleData.has(module.path)
++    ) {
++      // As it is not already present in updatedModuleData we can infer the
++      // module has not been modified, so the transform output and dependencies
++      // we copy here are current.
++      delta.baseModuleData.set(module.path, this._moduleSnapshot(module));
++    }
++  }
++
+   // Delete an unreachable module (and its outbound edges) from the graph
+   // immediately.
+   // Called when the reference count of a module has reached 0.
+@@ -833,16 +850,7 @@ export class Graph<T = MixedOutput> {
+     delta: Delta<T>,
+     options: InternalOptions<T>,
+   ) {
+-    if (
+-      !delta.updatedModuleData.has(module.path) &&
+-      !delta.baseModuleData.has(module.path)
+-    ) {
+-      // Before releasing a module, take a snapshot of the data we might need
+-      // to reintroduce it to the graph later in this commit. As it is not
+-      // already present in updatedModuleData we can infer it has not been modified,
+-      // so the transform output and dependencies we copy here are current.
+-      delta.baseModuleData.set(module.path, this._moduleSnapshot(module));
+-    }
++    this._snapshotBeforeFree(module, delta);
+ 
+     for (const [key, dependency] of module.dependencies) {
+       if (!isResolvedDependency(dependency)) {
+@@ -897,6 +905,7 @@ export class Graph<T = MixedOutput> {
+           module.inverseDependencies.size === 0 &&
+           !this.entryPoints.has(path)
+         ) {
++          this._snapshotBeforeFree(module, delta);
+           this._freeModule(module, delta);
+         }
+       }
+@@ -907,10 +916,20 @@ export class Graph<T = MixedOutput> {
+       this._scan(module, options);
+     }
+     // Collect recursively from roots (free unreachable cycles)
++    const unreachableModules: Array<Module<T>> = [];
+     for (const path of this.#gc.possibleCycleRoots) {
+       this.#gc.possibleCycleRoots.delete(path);
+       const module = nullthrows(this.dependencies.get(path));
+-      this._collectWhite(module, delta);
++      this._collectWhite(module, unreachableModules, options);
++    }
++    // Snapshot every unreachable module before freeing any of them, because a
++    // snapshot includes the virtual sources of the module's dependencies,
++    // which are freed with them.
++    for (const module of unreachableModules) {
++      this._snapshotBeforeFree(module, delta);
++    }
++    for (const module of unreachableModules) {
++      this._freeModule(module, delta);
+     }
+   }
+ 
+@@ -955,21 +974,19 @@ export class Graph<T = MixedOutput> {
+     }
+   }
+ 
+-  _collectWhite(module: Module<T>, delta: Delta<T>) {
++  // Find the unreachable modules from the given module, for the caller to free.
++  _collectWhite(
++    module: Module<T>,
++    unreachableModules: Array<Module<T>>,
++    options: InternalOptions<T>,
++  ) {
+     const color = nullthrows(this.#gc.color.get(module.path));
+     if (color === 'white' && !this.#gc.possibleCycleRoots.has(module.path)) {
+       this.#gc.color.set(module.path, 'black');
+-      for (const dependency of module.dependencies.values()) {
+-        if (!isResolvedDependency(dependency)) {
+-          continue;
+-        }
+-        const childModule = this.dependencies.get(dependency.absolutePath);
+-        // The child may already have been collected.
+-        if (childModule) {
+-          this._collectWhite(childModule, delta);
+-        }
++      for (const childModule of this._children(module, options)) {
++        this._collectWhite(childModule, unreachableModules, options);
+       }
+-      this._fre
 ```
 
-**File**: `packages/metro-file-map/src/__tests__/Watcher-test.js` (modified, +46/-24)
+**File**: `packages/metro/src/DeltaBundler/__tests__/Graph-test.js` (modified, +259/-1)
 ```diff
-@@ -18,6 +18,7 @@ import type {
-   FileMetadata,
-   WatcherBackendChangeEvent,
- } from '../flow-types';
-+import type {WatcherOptions} from '../Watcher';
- 
- import TreeFS from '../lib/TreeFS';
- import {Watcher} from '../Watcher';
-@@ -140,12 +141,12 @@ const rejectWith =
-     throw new Error(message);
-   };
- 
--function createWatcher(
-+function watcherOptions(
-   useWatchman: boolean,
-   crawl?: ?Crawler,
-   watch: boolean = false,
--): Watcher {
--  return new Watcher({
-+): WatcherOptions {
-+  return {
-     abortSignal: new AbortController().signal,
-     additionalBasenames: [],
-     additionalFiles: [],
-@@ -163,7 +164,15 @@ function createWatcher(
-     useWatchman,
-     watch,
-     watchmanDeferStates: [],
--  });
-+  };
-+}
-+
-+function createWatcher(
-+  useWatchman: boolean,
-+  crawl?: ?Crawler,
-+  watch: boolean = false,
-+): Watcher {
-+  return new Watcher(watcherOptions(useWatchman, crawl, watch));
+@@ -313,13 +313,35 @@ function computeInverseDependencies(
+   return allInverseDependencies;
  }
  
- function emptyState(): CrawlerOptions['previousState'] {
-@@ -538,28 +547,41 @@ describe('Watcher crawl option', () => {
-     expect(options.previousState.fileSystem).toBeDefined();
-   });
- 
--  test('is also used for a scoped recrawl, and receives its subpath', async () => {
--    const crawl = jest.fn<[CrawlerOptions], Promise<CrawlResult>>(
--      stubCrawler([]),
--    );
--    const fileSystem = new TreeFS({
--      processFile: () => {
--        throw new Error('not implemented');
--      },
--      rootDir,
--    });
-+  test.each([
-+    ['posix', '/project', 'src/nested', '/project/src/nested'],
-+    ['posix', '/project', '../store/lib', '/store/lib'],
-+    ['win32', 'C:\\project', 'src\\nested', 'C:\\project\\src\\nested'],
-+    // A directory on another drive
-+    ['win32', 'C:\\project', '..\\..\\D:\\store\\lib', 'D:\\store\\lib'],
-+  ])(
-+    'is also used for a scoped recrawl (%s, root %s), of subpath %s at %s',
-+    async (platform, root, subpath, absolutePath) => {
-+      jest.resetModules();
-+      jest.doMock('node:path', () => {
-+        const actualPath = jest.requireActual<{
-+          posix: unknown,
-+          win32: unknown,
-+        }>('node:path');
-+        return platform === 'win32' ? actualPath.win32 : actualPath.posix;
-+      });
-+      const {Watcher: PlatformWatcher} = require('../Watcher');
-+      const crawl = jest.fn<[CrawlerOptions], Promise<CrawlResult>>(
-+        stubCrawler([]),
-+      );
- 
--    await createWatcher(true, crawl).recrawl(
--      path.join('src', 'nested'),
--      fileSystem,
--    );
-+      await new PlatformWatcher({
-+        ...watcherOptions(true, crawl),
-+        rootDir: root,
-+        roots: [root],
-+      }).recrawl(subpath, emptyState().fileSystem);
- 
--    expect(crawl).toHaveBeenCalledTimes(1);
--    expect(crawl.mock.calls[0][0]).toMatchObject({
--      roots: [path.join(rootDir, 'src', 'nested')],
--      subpath: path.join('src', 'nested'),
--    });
--  });
-+      expect(crawl).toHaveBeenCalledTimes(1);
-+      expect(crawl.mock.calls[0][0]).toMatchObject({
-+        roots: [absolutePath],
-+        subpath,
-+      });
-+    },
++// The edges of the graph, and how many times each inverse dependency is counted.
++function getEdges(graph: ReadOnlyGraph<>) {
++  return new Map(
++    [...graph.dependencies].map(([path, module]) => [
++      path,
++      {
++        dependencies: [...module.dependencies.values()].map(
++          dependency => dependency.absolutePath,
++        ),
++        // A Map, because the order of inverse dependencies is not significant.
++        inverseDependencies: new Map(
++          [...module.inverseDependencies].map(parent => [
++            parent,
++            module.inverseDependencies.count(parent),
++          ]),
++        ),
++      },
++    ]),
 +  );
++}
++
+ class TestGraph extends Graph<> {
+   async traverseDependencies(
+     paths: ReadonlyArray<string>,
+     options: Options<>,
+   ): Promise<Result<MixedOutput>> {
+     // Get a snapshot of the graph before the traversal.
+     const dependenciesBefore = new Set(this.dependencies.keys());
++    const edgesBefore = getEdges(this);
+     const modifiedPaths = new Set(files);
+     // The mocks don't model file contents, but they do model virtual module
+     // contents: a virtual module whose transform output key changes is
+@@ -331,7 +353,14 @@ class TestGraph extends Graph<> {
+     );
  
-   test('failures are fatal, with no fallback to the node crawler', async () => {
-     // Falling back would silently crawl the real filesystem, which is exactly
+     // Mutate the graph and calculate a delta.
+-    const delta = await super.traverseDependencies(paths, options);
++    let delta;
++    try {
++      delta = await super.traverseDependencies(paths, options);
++    } catch (error) {
++      // A failed traversal leaves the graph as it was.
++      expect(getEdges(this)).toEqual(edgesBefore);
++      throw error;
++    }
+ 
+     for (const [path, keyBefore] of virtualKeysBefore) {
+       const module = this.dependencies.get(path);
+@@ -2647,6 +2676,114 @@ describe('edge cases', () => {
+       deleted: new Set([]),
+     });
+   });
++
++  describe('re-adding modules collected as part of an unreachable cycle', () => {
++    beforeEach(async () => {
++      Actions.addDependency('/bar', '/foo');
++      files.clear();
++
++      /*
++                        ┌────────────┐
++                        ▼            │
++      ┌─────────┐     ┌──────┐     ┌──────┐
++      │ /bundle │ ──▶ │ /foo │ ──▶ │ /bar │
++      └─────────┘     └──────┘     └──────┘
++                        │
++                        │
++                        ▼
++                      ┌──────┐
++                      │ /baz │
++                      └──────┘
++      */
++      await graph.initialTraverseDependencies(options);
++    });
++
++    test('a new module depends on a module only the cycle kept alive', async () => {
++      Actions.createFile('/qux');
++      Actions.removeDependency('/bundle', '/foo');
++      Actions.addDependency('/bundle', '/qux');
++      Actions.addDependency('/qux', '/baz');
++
++      /*
++                        ┌────────────┐
++                        ▼            │
++      ┌─────────┐   / ┌──────┐     ┌──────┐
++      │ /bundle │ ┈/▷ │ /foo │ ──▶ │ /bar │
++      └─────────┘ /   └──────┘     └──────┘
++        ┃               │
++        ┃               │
++        ▼               ▼
++      ┏━━━━━━┓        ┌──────┐
++      ┃ /qux ┃ ━━━━━▶ │ /baz │
++      ┗━━━━━━┛        └──────┘
++      */
++      expect(
++        getPaths(await graph.traverseDependencies([...files], options)),
++      ).toEqual({
++        added: new Set(['/qux']),
++        modified: new Set(['/bundle']),
++        deleted: new Set(['/foo', '/bar']),
++      });
++    });
++
++    test('a failed commit that collected the cycle is rolled back', async () => {
++      class BadError extends Error {}
++
++      Actions.removeDependency('/bundle', '/foo');
++      Actions.addDependency('/bundle', '/bad');
++      transformOverrides.set('/bad', () => {
++        throw new BadError();
++      });
++
++      /*
++                        ┌────────────┐
++                        ▼            │
++      ┌─────────┐   / ┌──────┐     ┌──────┐
++      │ /bundle │ ┈/▷ │ /foo │ ──▶ │ /bar │
++      └─────────┘ /   └──────┘     └──────┘
++        ┃               │
++        ┃               │
++        ▼               ▼
++      ┏━━━━━━┓        ┌──────┐
++      ┃ /bad ┃        │ /baz │
++      ┗━━━━━━┛        └──────┘
++      ⚠ BadError
++      */
++      await expect(
++        graph.traverseDependencies([...files], options),
++      ).rejects.toThrow(BadError);
++    });
++
++    test('a failed commit that partially readded the cycle is rolled back', async () => {
++      class BazError extends Error {}
++
++      // Replace the edge to /foo with one under a different name, so that the
++      // cycle is unreachable until the new edge is added.
++      Actions.removeDependency('/bundle', '/foo');
++      Actions.addDependency('/bundle', '/foo', {name: 'foo-renamed'});
++      Actions.modifyFile('/baz');
++      transformOverrides.set('/baz', () => {
++        throw new BazError();
++      });
++
++      /*
++                        ┌────────────┐
++                        ▼         
 ```
 
 ---
 
-### Incident Patch 3: `dc7a3f46` (2026-12-07)
-**Commit Message**: Fix return and event types of the vendored eventemitter3 declaration (#2340)
+### Incident Patch 2: `e0ad8ee9` (2026-12-10)
+**Commit Message**: Graph: Fix crash when a module is released while its dependencies are removed (#2360)
 
-The Flow declaration for `metro-runtime`'s vendored `eventemitter3` typed `emit()` as returning `this`, but the runtime returns a `boolean` (whether the event had listeners). It also used the `Symbol` class where event names are `symbol` primitives, accepted only `string` event names in `emit()`, and declared an optional rest parameter. The generated `eventemitter3.d.ts` inherited all four.
+When a build removes dependencies from a module, removing one can free the module itself, along with the rest of its dependencies. Currently `Graph` carries on and removes those a second time, which throws if one of them is an `import()` in a lazy graph: `Got unexpected undefined`, or `lazy: import bundle inverse references` when another module imports the same file.
 
-Match the runtime and upstream eventemitter3's typings: `emit(event: string | symbol, ...params: any[]): boolean`, and `symbol` throughout. The only in-repo consumer is `HMRClient`, which doesn't use the return value of `emit()`.
+For example, with `lazy: true`, one build that removes all three of these edges:
 
-Changelog: [Types] Fix `emit()` return type and `symbol` event names in `metro-runtime`'s vendored `eventemitter3` definitions
+```
+entry ──▶ a ◀──▶ b
+          ┆
+          ┆ import()
+          ▽
+          c
+```
 
-Signed-off-by: Rob Hogan <[REDACTED_EMAIL]>
+Once `entry -> a` is removed, only `b` imports `a`. Removing `a -> b` frees `b`, and with it `a` and its `import()` of `c`. Removing `a -> import(c)` again then gives back a reference that is already gone.
 
-**File**: `packages/metro-runtime/src/modules/vendor/eventemitter3.js.flow` (modified, +10/-10)
+With this change the removals follow the module's current dependencies, so one that has already been removed isn't removed again.
+
+Changelog:
+```
+ - **[Fix]**: Fix `Got unexpected undefined` on a lazy incremental build that removes a dependency cycle and an `import()` from one of its modules
+```
+
+Test plan:
+New unit test, which fails without the change.
+
+Fuzz (AI-dr
+
+**File**: `packages/metro/src/DeltaBundler/Graph.js` (modified, +4/-1)
 ```diff
-@@ -13,29 +13,29 @@ declare type ListenerFn = (...args: any[]) => unknown;
- declare class EventEmitter {
-   static constructor(): EventEmitter;
-   static prefixed: string | boolean;
--  eventNames(): (string | Symbol)[];
--  listeners(event: string | Symbol): ListenerFn[];
--  listenerCount(event: string | Symbol): number;
--  on(event: string | Symbol, listener: ListenerFn, context?: any): this;
-+  eventNames(): (string | symbol)[];
-+  listeners(event: string | symbol): ListenerFn[];
-+  listenerCount(event: string | symbol): number;
-+  on(event: string | symbol, listener: ListenerFn, context?: any): this;
-   addListener(
--    event: string | Symbol,
-+    event: string | symbol,
-     listener: ListenerFn,
-     context?: any,
-   ): this;
--  once(event: string | Symbol, listener: ListenerFn, context?: any): this;
--  removeAllListeners(event?: string | Symbol): this;
-+  once(event: string | symbol, listener: ListenerFn, context?: any): this;
-+  removeAllListeners(event?: string | symbol): this;
-   removeListener(
--    event: string | Symbol,
-+    event: string | symbol,
-     listener?: ListenerFn,
-     context?: any,
-     once?: boolean,
-   ): this;
-   off(
--    event: string | Symbol,
-+    event: string | symbol,
-     listener?: ListenerFn,
-     context?: any,
-     once?: boolean,
-   ): this;
--  emit(event: string, ...params?: any[]): this;
-+  emit(event: string | symbol, ...params: any[]): boolean;
- }
- declare module.exports: Class<EventEmitter>;
+@@ -465,7 +465,10 @@ export class Graph<T = MixedOutput> {
+ 
+     // Diff dependencies (1/3): remove dependencies that have changed or been removed.
+     let dependenciesRemoved = false;
+-    for (const [key, prevDependency] of previousDependencies) {
++    // Iterate the module's own copy, because removing a dependency may release
++    // this module, through a cycle, and with it the rest of its dependencies.
++    // Entries removed that way are skipped by the iteration.
++    for (const [key, prevDependency] of nextModule.dependencies) {
+       const curDependency = currentDependencies.get(key);
+       if (
+         !curDependency ||
+```
+
+**File**: `packages/metro/src/DeltaBundler/__tests__/Graph-test.js` (modified, +104/-0)
+```diff
+@@ -2162,6 +2162,110 @@ describe('edge cases', () => {
+       });
+     });
+ 
++    test('removing the dependencies of a module that is released as they are removed', async () => {
++      Actions.addDependency('/bar', '/foo');
++      Actions.removeDependency('/foo', '/baz');
++      Actions.addDependency('/foo', '/baz', {
++        data: {
++          asyncType: 'async',
++        },
++      });
++
++      /*
++                        ┌────────────┐
++                        ▼            │
++      ┌─────────┐     ┌──────┐     ┌──────┐
++      │ /bundle │ ──▶ │ /foo │ ──▶ │ /bar │
++      └─────────┘     └──────┘     └──────┘
++                        :
++                        : async
++                        ▼
++                      ┌──────┐
++                      │ /baz │
++                      └──────┘
++      */
++      await graph.initialTraverseDependencies(localOptions);
++      files.clear();
++
++      // Removing /foo's edge to /bar releases /bar, which was all that held
++      // /foo once /bundle no longer depends on it.
++      Actions.removeDependency('/bundle', '/foo');
++      Actions.removeDependency('/foo', '/bar');
++      Actions.removeDependency('/foo', '/baz');
++
++      /*
++                        ┌────────────┐
++                        ▼            │
++      ┌─────────┐   / ┌──────┐   / ┌──────┐
++      │ /bundle │ ┈/▷ │ /foo │ ┈/▷ │ /bar │
++      └─────────┘ /   └──────┘ /   └──────┘
++                        :
++                       ─:─ async
++                        ▽
++                      ┌──────┐
++                      │ /baz │
++                      └──────┘
++      */
++      expect(
++        getPaths(await graph.traverseDependencies([...files], localOptions)),
++      ).toEqual({
++        added: new Set([]),
++        deleted: new Set(['/foo', '/bar']),
++        modified: new Set(['/bundle']),
++      });
++      expect([...graph.getModifiedModulesForDeletedPath('/baz')]).toEqual([]);
++    });
++
++    test('removing the dependencies of a released module leaves another import() of the same file', async () => {
++      Actions.addDependency('/bar', '/foo');
++      Actions.removeDependency('/foo', '/baz');
++      Actions.addDependency('/foo', '/baz', {data: {asyncType: 'async'}});
++      Actions.addDependency('/bundle', '/baz', {data: {asyncType: 'async'}});
++      /*
++                        ┌────────────┐
++                        ▼            │
++      ┌─────────┐     ┌──────┐     ┌──────┐
++      │ /bundle │ ──▶ │ /foo │ ──▶ │ /bar │
++      └─────────┘     └──────┘     └──────┘
++        :               :
++        : async         : async
++        :               ▼
++        :             ┌──────┐
++        └···········▶ │ /baz │
++                      └──────┘
++      */
++      await graph.initialTraverseDependencies(localOptions);
++      files.clear();
++
++      Actions.removeDependency('/bundle', '/foo');
++      Actions.removeDependency('/foo', '/bar');
++      Actions.removeDependency('/foo', '/baz');
++
++      /*
++                        ┌────────────┐
++                        ▼            │
++      ┌─────────┐   / ┌──────┐   / ┌──────┐
++      │ /bundle │ ┈/▷ │ /foo │ ┈/▷ │ /bar │
++      └─────────┘ /   └──────┘ /   └──────┘
++        :               :
++        : async        ─:─ async
++        :               ▽
++        :             ┌──────┐
++        └···········▶ │ /baz │
++                      └──────┘
++      */
++      expect(
++        getPaths(await graph.traverseDependencies([...files], localOptions)),
++      ).toEqual({
++        added: new Set(),
++        deleted: new Set(['/foo', '/bar']),
++        modified: new Set(['/bundle']),
++      });
++      expect([...graph.getModifiedModulesForDeletedPath('/baz')]).toEqual([
++        '/bundle',
++      ]);
++    });
++
+     test('deleting the target of an async dependency retraverses its parent', async () => {
+       Actions.removeDependency('/bundle', '/foo');
+       Actions.addDependency('/bundle', '/foo', {
+```
+
+---
+
+### Incident Patch 3: `8048e207` (2026-12-10)
+**Commit Message**: Report a failed HMR entry point registration instead of crashing the server (#2366)
+
+**File**: `packages/metro/src/HmrServer.js` (modified, +41/-12)
+```diff
+@@ -231,6 +231,14 @@ export default class HmrServer<TClient extends Client> {
+     send([sendFn], {type: 'bundle-registered'});
+   }
+ 
++  _sendRegistrationError(error: Error, sendFn: (data: string) => void): void {
++    // Report first: `formatBundlingError` can throw, and the error must be
++    // logged even then.
++    this._config.reporter.update({type: 'bundling_error', error});
++
++    send([sendFn], {type: 'error', body: formatBundlingError(error)});
++  }
++
+   onClientMessage: (
+     client: TClient,
+     message: string | Buffer | ArrayBuffer | Array<Buffer>,
+@@ -248,12 +256,31 @@ export default class HmrServer<TClient extends Client> {
+     }
+     if (data && data.type) {
+       switch (data.type) {
+-        case 'register-entrypoints':
+-          return Promise.all(
+-            data.entryPoints.map(entryPoint =>
+-              this._registerEntryPoint(client, entryPoint, sendFn),
+-            ),
++        case 'register-entrypoints': {
++          // The message is client input, and may not match its Flow type.
++          const {entryPoints} = data;
++          if (!Array.isArray(entryPoints)) {
++            this._sendRegistrationError(
++              new Error(
++                'Expected `entryPoints` to be an array of bundle URLs.',
++              ),
++              sendFn,
++            );
++            break;
++          }
++          // Handle each failure here: one entry point that fails must not
++          // stop the others from registering.
++          await Promise.all(
++            entryPoints.map(async entryPoint => {
++              try {
++                await this._registerEntryPoint(client, entryPoint, sendFn);
++              } catch (error) {
++                this._sendRegistrationError(error, sendFn);
++              }
++            }),
+           );
++          break;
++        }
+         case 'log':
+           if (this._config.server.forwardClientLogs) {
+             this._config.reporter.update({
+@@ -291,13 +318,15 @@ export default class HmrServer<TClient extends Client> {
+   onClientDisconnect: (client: TClient) => void = client => {
+     client.revisionIds.forEach(revisionId => {
+       const group = this._clientGroups.get(revisionId);
+-      if (group != null) {
+-        if (group.clients.size === 1) {
+-          this._clientGroups.delete(revisionId);
+-          group.unlisten();
+-        } else {
+-          group.clients.delete(client);
+-        }
++      // `onClientError` disconnects a client whose socket may close later, so
++      // a client that has already left the group must not end it for others.
++      if (
++        group != null &&
++        group.clients.delete(client) &&
++        group.clients.size === 0
++      ) {
++        this._clientGroups.delete(revisionId);
++        group.unlisten();
+       }
+     });
+   };
+```
+
+**File**: `packages/metro/src/__tests__/HmrServer-test.js` (modified, +194/-14)
+```diff
+@@ -28,10 +28,24 @@ const {
+ 
+ jest.mock('../lib/transformHelpers', () => ({
+   getResolveDependencyFn:
+-    () => (from: string, to: TransformResultDependency) => ({
+-      type: 'sourceFile',
+-      filePath: `${require('node:path').resolve(from, to.name)}.js`,
+-    }),
++    () => (from: string, to: TransformResultDependency) => {
++      if (to.name.includes('MissingEntryPoint')) {
++        const {
++          UnableToResolveError,
++        } = require('../node-haste/DependencyGraph/ModuleResolution');
++        // Not `from`: the error reads its origin path, and `/root` exists on
++        // Linux.
++        throw new UnableToResolveError(
++          '/origin/module.js',
++          to.name,
++          'test resolution error',
++        );
++      }
++      return {
++        type: 'sourceFile',
++        filePath: `${require('node:path').resolve(from, to.name)}.js`,
++      };
++    },
+ }));
+ 
+ jest.mock('../IncrementalBundler');
+@@ -97,14 +111,15 @@ describe('HmrServer', () => {
+     jest
+       .spyOn(deltaBundlerMock, 'listen')
+       .mockImplementation((graph, callback) => {
+-        changeEventSource.on('change', (...args) => {
++        const listener = (...args: Array<$FlowFixMe>) => {
+           const promise = callback(...args);
+           changeHandlerPromises.add(promise);
+           return promise;
+-        });
++        };
++        changeEventSource.on('change', listener);
+ 
+         return () => {
+-          changeEventSource.removeListener('change', callback);
++          changeEventSource.removeListener('change', listener);
+         };
+       });
+ 
+@@ -292,13 +307,23 @@ describe('HmrServer', () => {
+     );
+   });
+ 
+-  test('should retrieve for relative urls without host and protocol', async () => {
+-    expect(
+-      connect('/hot?bundleEntry=EntryPoint.js&platform=ios', undefined, {
+-        baseUrl: '',
+-      }),
+-    ).rejects.toThrowError(
+-      'Expecting the request url to have a valid protocol, e.g. "http://", "https://", or "//"',
++  test('should send an error message for an entry point without a protocol', async () => {
++    const sendMessage = jest.fn();
++
++    await connect('/hot?bundleEntry=EntryPoint.js&platform=ios', sendMessage, {
++      baseUrl: '',
++    });
++
++    const messages = sendMessage.mock.calls.map(call => JSON.parse(call[0]));
++    expect(messages).toMatchObject([
++      {type: 'error', body: {type: 'InternalError'}},
++    ]);
++    expect(report).toHaveBeenCalledWith({
++      type: 'bundling_error',
++      error: expect.any(Error),
++    });
++    expect(messages[0].body.message).toContain(
++      report.mock.calls[0][0].error.message,
+     );
+   });
+ 
+@@ -421,6 +446,161 @@ describe('HmrServer', () => {
+     });
+   });
+ 
++  test('should send an error message when an entry point cannot be resolved', async () => {
++    const sendMessage = jest.fn();
++
++    await connect(
++      '/hot?bundleEntry=MissingEntryPoint.js&platform=ios',
++      sendMessage,
++    );
++
++    const messages = sendMessage.mock.calls.map(call => JSON.parse(call[0]));
++    expect(messages).toMatchObject([
++      {
++        type: 'error',
++        body: {
++          type: 'UnableToResolveError',
++          errors: [
++            {description: expect.stringContaining('test resolution error')},
++          ],
++        },
++      },
++    ]);
++    expect(report).toHaveBeenCalledWith({
++      type: 'bundling_error',
++      error: expect.objectContaining({type: 'UnableToResolveError'}),
++    });
++  });
++
++  test('should send an error message when the initial build of the graph fails', async () => {
++    const sendMessage = jest.fn();
++    const transformError = new TransformError('test syntax error');
++    getRevisionByGraphIdMock.mockImplementationOnce(() =>
++      Promise.reject(transformError),
++    );
++
++    await connect('/hot?bundleEntry=EntryPoint.js&platform=ios', sendMessage);
++
++    const messages = sendMessage.mock.calls.map(call => JSON.parse(call[0]));
++    expect(messages).toMatchObject([
++      {
++        type: 'error',
++        body: {type: 'TransformError', message: 'test syntax error'},
++      },
++    ]);
++    expect(report).toHaveBeenCalledWith({
++      type: 'bundling_error',
++      error: transformError,
++    });
++  });
++
++  test('should report a registration error that cannot be formatted', async () => {
++    const error = new Error('test error without a stack');
++    error.stack = '';
++    getRevisionByGraphIdMock.mockImplementationOnce(() =>
++      Promise.reject(error),
++    );
++
++    await expect(
++      connect('/hot?bundleEntry=EntryPoint.js&platform=ios'),
++    ).rejects.toThrow();
++
++    expect(report).toHaveBeenCalledWith({type: 'bundling_error', error});
++  });
++
++  test('should send an error message when `entryPoints` is not an array', async () => {
++    const sendMessage = jest.fn();
++    const client = await hmrServer.onClientConnect(
++      'ws://localhost/hot',
++      sendMessage,
++    );
++
++    await hmrServer.onClientMessage(
++      client,
++      JSON.stringify({
++        t
+```
+
+**File**: `packages/metro/src/lib/__tests__/createWebsocketServer-test.js` (added, +80/-0)
+```diff
+@@ -0,0 +1,80 @@
++/**
++ * Copyright (c) Meta Platforms, Inc. and affiliates.
++ *
++ * This source code is licensed under the MIT license found in the
++ * LICENSE file in the root directory of this source tree.
++ *
++ * @flow strict-local
++ * @format
++ * @oncall react_native
++ */
++
++import createWebsocketServer from '../createWebsocketServer';
++import EventEmitter from 'node:events';
++
++jest.useRealTimers();
++
++class MockSocket extends EventEmitter {
++  close: JestMockFn<[number], void> = jest.fn();
++}
++
++const flushPromises = () => new Promise(resolve => setImmediate(resolve));
++
++describe('createWebsocketServer', () => {
++  let socket;
++
++  async function connect(
++    wss: ReturnType<typeof createWebsocketServer>,
++  ): Promise<void> {
++    socket = new MockSocket();
++    wss.emit('connection', socket, {url: '/hot'});
++    // The server listens to the socket once `onClientConnect` has resolved.
++    await flushPromises();
++  }
++
++  afterEach(() => {
++    // Clears the keep-alive interval.
++    socket.emit('close');
++  });
++
++  test('passes a rejection from onClientMessage to onClientError and closes the socket', async () => {
++    const client = {};
++    const error = new Error('test message error');
++    const onClientError = jest.fn();
++    await connect(
++      createWebsocketServer({
++        websocketServer: {
++          onClientConnect: async () => client,
++          onClientMessage: async () => {
++            throw error;
++          },
++          onClientError,
++        },
++      }),
++    );
++
++    socket.emit('message', 'test message');
++    await flushPromises();
++
++    expect(onClientError).toHaveBeenCalledWith(client, error);
++    expect(socket.close).toHaveBeenCalledWith(1011);
++  });
++
++  test('closes the socket when onClientMessage rejects and there is no onClientError', async () => {
++    await connect(
++      createWebsocketServer({
++        websocketServer: {
++          onClientConnect: async () => ({}),
++          onClientMessage: async () => {
++            throw new Error('test message error');
++          },
++        },
++      }),
++    );
++
++    socket.emit('message', 'test message');
++    await flushPromises();
++
++    expect(socket.close).toHaveBeenCalledWith(1011);
++  });
++});
+```
+
+**File**: `packages/metro/src/lib/createWebsocketServer.js` (modified, +10/-3)
+```diff
+@@ -84,9 +84,16 @@ export default function createWebsocketServer<TClient>({
+       connected = false;
+     });
+ 
+-    ws.on('message', message => {
+-      websocketServer.onClientMessage &&
+-        websocketServer.onClientMessage(client, message, sendFn);
++    ws.on('message', async message => {
++      try {
++        await websocketServer.onClientMessage?.(client, message, sendFn);
++      } catch (error) {
++        // Don't let a failed message become an unhandled rejection, which
++        // would exit the process. Close the socket, because the service may
++        // have stopped serving this client.
++        websocketServer.onClientError?.(client, error);
++        ws.close(1011);
++      }
+     });
+   });
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2354** (2026-12-09): Document DCO sign-off for agents (@cortinico)
-- **PR #2353** (2026-12-09): Replace literal-key indexers in Flow library definitions (@SamChou19815)
-- **PR #2349** (2026-12-09): Publish 0.88.2 (@robhogan)
-- **PR #2348** (2026-12-09): Attribute client logs to their app and platform (@vonovak)
-- **PR #2345** (2026-12-09): Let a file map include additional files by basename (#2345) (@motiz88)
-- **PR #2344** (2026-12-09): metro-file-map: Fix re-crawling a directory on another drive on Windows (@robhogan)
+- **PR #2397** (2026-12-11): Name unnamed function type parameters in node-test.js (@SamChou19815)
+- **PR #2396** (2026-12-11): Upgrade Flow parser tooling to 0.346.0 (@SamChou19815)
+- **PR #2386** (closed): Generate scenarios: projects, configurations and edits (#2386) (@motiz88)
+- **PR #2374** (2026-12-10): metro-file-map: Treat unreadable files (EACCES) as missing (@robhogan)
+- **PR #2372** (2026-12-11): Incremental resolution: Add a resolution cache that reports invalidated modules (@robhogan)
+- **PR #2371** (2026-12-11): Incremental resolution: Add an index of resolution observations (@robhogan)
 
 ---
 
@@ -1972,60 +2377,80 @@ Signed-off-by: Rob Hogan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. metro-file-map: Fix hierarchicalLookup through chained symlinks
+## X. Graph: Fix crash when a collected cycle is needed again in the same build
 
 **RULE**:
-When implementing operations in `packages/metro-file-map/src/lib/TreeFS.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/metro/src/DeltaBundler/Graph.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ed1284a`: metro-file-map: Fix hierarchicalLookup through chained symlinks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a3fd08ab`: Graph: Fix crash when a collected cycle is needed again in the same build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/metro-file-map/src/lib/TreeFS.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/metro/src/DeltaBundler/Graph.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-        const uncollectedTailLength =
-          targetNormalPath.length - unseenPathFromIdx;
-        // A symlink passed through on the way to an earlier symlink's target
-        // is no segment of the input path, and nor are the segments after it
-        // up to the uncollected tail, so the special cases below skip them.
-        let skippedSegments = 0;
-        if (!isUnseen) {
-          skippedSegments = 1;
-          if (joinedResult.collapsedSegments > 0) {
-            const headLength =
-              remainingTargetPath.length - uncollectedTailLength;
-            for (
-              let sepIdx = remainingTargetPath.indexOf(path.sep);
-              sepIdx !== -1 && sepIdx < headLength;
-              sepIdx = remainingTargetPath.indexOf(path.sep, sepIdx + 1)
-            ) {
-              skippedSegments++;
-            }
-          }
-        }
+      // Restore every module we have a base snapshot of: modified modules,
+      // and unmodified modules that were freed, which may since have been
+      // partially readded.
+      for (const path of delta.baseModuleData.keys()) {
+        const module = this.dependencies.get(path);
+        this._recursivelyCommitModule(path, rollbackDelta, internalOptions);
+  // Before freeing a module, take a snapshot of the data we might need to
+  // reintroduce it to the graph later in this commit, or to roll back.
+  _snapshotBeforeFree(module: Module<T>, delta: Delta<T>) {
+    if (
+      !delta.updatedModuleData.has(module.path) &&
+      !delta.baseModuleData.has(module.path)
+    ) {
+      // As it is not already present in updatedModuleData we can infer the
+      // module has not been modified, so the transform output and dependencies
+      // we copy here are current.
+      delta.baseModuleData.set(module.path, this._moduleSnapshot(module));
+    }
+  }
 
-            i <= targetDepth - skippedSegments &&
-            /* for Flow, always true: */ isDirectory(node);
-        // If this symlink was passed through and no segment of the
-        // uncollected tail collapsed, continue from where the tail now starts.
-          joinedResult.collapsedSegments < skippedSegments
-            ? targetNorm
+    this._snapshotBeforeFree(module, delta);
+          this._snapshotBeforeFree(module, delta);
+    const unreachableModules: Array<Module<T>> = [];
+      this._collectWhite(module, unreachableModules, options);
+    }
+    // Snapshot every
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-            i <= targetDepth && /* for Flow, always true: */ isDirectory(node);
-          normalSymlinkTarget.lastIndexOf(path.sep) +
-          1 -
-          3 * Math.max(0, joinedResult.collapsedSegments - 1);
+      for (const modified of modifiedPathsInBaseGraph) {
+        const module = this.dependencies.get(modified);
+        this._recursivelyCommitModule(modified, rollbackDelta, internalOptions);
+    if (
+      !delta.updatedModuleData.has(module.path) &&
+      !delta.baseModuleData.has(module.path)
+    ) {
+      // Before releasing a module, take a snapshot of the data we might need
+      // to reintroduce it to the graph later in this commit. As it is not
+      // already present in updatedModuleData we can infer it has not been modified,
+      // so the transform output and dependencies we copy here are current.
+      delta.baseModuleData.set(module.path, this._moduleSnapshot(module));
+    }
+      this._collectWhite(module, delta);
+  _collectWhite(module: Module<T>, delta: Delta<T>) {
+      for (const dependency of module.dependencies.values()) {
+        if (!isResolvedDependency(dependency)) {
+          continue;
+        }
+        const childModule = this.dependencies.get(dependency.absolutePath);
+        // The child may already have been collected.
+        if (childModule) {
+          this._collectWhite(childModule, delta);
+        }
+      this._fre
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ed1284a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a3fd08ab` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

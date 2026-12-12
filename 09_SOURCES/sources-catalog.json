@@ -965,8 +965,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf",
     "sourceVersion": "hf-meta-llama-llama-2-7b-chat-hf",
     "license": "Open-Source",
-    "contentHash": "d4a6316cd0c3dcf5e66a9011f6902edd92bfbaefdddd65301230d2f4d8e956fa",
-    "lastHarvestedAt": "2026-12-10T12:42:11.353Z",
+    "contentHash": "d33038e44c286a57f43c612f71720ea3ebe5c920444bdb4669608765caccd694",
+    "lastHarvestedAt": "2026-12-12T02:46:20.066Z",
     "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf"
   },
   "hf-meta-llama-llama-2-7b": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "9fcc3731",
+    "sourceVersion": "241dc182",
     "license": "NOASSERTION",
-    "contentHash": "4aa399d1eb4e463bb362e7b2bffdeeda3a47cf9e2d9700500dcdee1755730870",
-    "lastHarvestedAt": "2026-12-11T21:02:27.863Z",
+    "contentHash": "0e8c7342fa0e522e021ea77520272599e007e5d5bb02d33689f94c6e9674a341",
+    "lastHarvestedAt": "2026-12-12T02:46:32.522Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "dbf37d43",
+    "sourceVersion": "c10b25c8",
     "license": "Apache-2.0",
-    "contentHash": "e99292341ffe7a772a573058b2af07e040b37e87a8c7c632985119f251f6bc76",
-    "lastHarvestedAt": "2026-12-10T07:23:34.042Z",
+    "contentHash": "8bac7f333cfe41063461cb3ea7a7378d4741a69d3fcc1e1893cf825e1276272b",
+    "lastHarvestedAt": "2026-12-12T02:46:30.907Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -5493,10 +5493,10 @@
     "repository": "react/metro",
     "platform": "github",
     "sourceUrl": "https://github.com/react/metro",
-    "sourceVersion": "072e5a85",
+    "sourceVersion": "96f30232",
     "license": "MIT",
-    "contentHash": "78b915ea69316d09cee9951b0c2b8b182fdf05bf1df1fccce675d2f330b8a02a",
-    "lastHarvestedAt": "2026-12-10T00:20:53.274Z",
+    "contentHash": "38162b2de10cda6f7b59bec7b31b95c8c5f7d9a2d3ef587ad6559bc026a51235",
+    "lastHarvestedAt": "2026-12-12T02:46:26.858Z",
     "learningId": "learn-github-react-metro"
   },
   "checkmarx-kics": {

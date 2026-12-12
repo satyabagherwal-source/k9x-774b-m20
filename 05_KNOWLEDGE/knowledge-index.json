@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T02:35:46.420Z",
+  "last_updated": "2026-12-12T02:46:40.619Z",
   "total_verified_learnings": 9289,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34294,
+  "total_items": 34302,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "9fcc3731",
-      "content_hash": "937026bfb00f305f73608da460db831c17906ac864d22045fe91ddb9d8ce7410",
+      "source_version": "241dc182",
+      "content_hash": "df71d9986df2e3e754f64ad42b49210ac18849445de75731da83b226b4178331",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T21:02:28.607Z"
+      "persisted_at": "2026-12-12T02:46:33.136Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "9fcc3731",
-      "content_hash": "1b234f48c4d933a4c96fd3b4602db0f09bbc8ddbb6b3293d4d252a27e8a7053e",
+      "source_version": "241dc182",
+      "content_hash": "385c3cd4bdac29df7ae5f488504eb3b39a7e88c1503ecd18ba603e7fb3bf8893",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T21:02:29.000Z"
+      "persisted_at": "2026-12-12T02:46:33.407Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -223807,8 +223807,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "9fcc3731",
-      "content_hash": "4aa399d1eb4e463bb362e7b2bffdeeda3a47cf9e2d9700500dcdee1755730870",
+      "source_version": "241dc182",
+      "content_hash": "0e8c7342fa0e522e021ea77520272599e007e5d5bb02d33689f94c6e9674a341",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -224286,6 +224286,11 @@
           "number": 13553,
           "title": "arm the NotFound backoff after 3 misses so app retry ladders pass",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13590,
+          "title": "scale compile_worker data floor with compile thread count",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224293,7 +224298,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T21:02:27.478Z",
+      "verified_at": "2026-12-12T02:46:32.174Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229200,7 +229205,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf",
       "source_version": "hf-meta-llama-llama-2-7b-chat-hf",
-      "content_hash": "d4a6316cd0c3dcf5e66a9011f6902edd92bfbaefdddd65301230d2f4d8e956fa",
+      "content_hash": "d33038e44c286a57f43c612f71720ea3ebe5c920444bdb4669608765caccd694",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md",
       "promoted_rules": [],
@@ -229209,7 +229214,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T12:42:11.027Z",
+      "verified_at": "2026-12-12T02:46:19.728Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229226,9 +229231,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b-chat-hf Core Invariants",
       "repository": "meta-llama/Llama-2-7b-chat-hf",
       "source_version": "hf-meta-llama-llama-2-7b-chat-hf",
-      "content_hash": "736121a8712271da7751f95f71bb1bb2c46f3dfce7c319f5bbd13e3be3eda9e2",
+      "content_hash": "86044f67feef93d83f824c0b0326123777d3a2f06d481155126428fe1fe09988",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T12:42:11.664Z"
+      "persisted_at": "2026-12-12T02:46:20.392Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan",
@@ -229250,9 +229255,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-chat-hf-learnings Core Invariants",
       "repository": "hf-meta-llama-llama-2-7b-chat-hf-learnings",
       "source_version": "HEAD",
-      "content_hash": "b86d980f035c07f234a495585a974687492425a45fbb6865f4c858c386104128",
+      "content_hash": "ed70e86e1b7b65315f18dc4edfcda17699fe61785c40914d1410632e2765e305",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T12:42:25.613Z"
+      "persisted_at": "2026-12-12T02:46:36.723Z"
     },
     "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1": {
       "learning_id": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
@@ -238254,8 +238259,8 @@
       "slug": "react-metro",
       "platform": "github",
       "source_url": "https://github.com/react/metro",
-      "source_version": "072e5a85",
-      "content_hash": "78b915ea69316d09cee9951b0c2b8b182fdf05bf1df1fccce675d2f330b8a02a",
+      "source_version": "96f30232",
+      "content_hash": "38162b2de10cda6f7b59bec7b31b95c8c5f7d9a2d3ef587ad6559bc026a51235",
       "dossier_path": "07_PROJECT_LEARNING/react-metro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-metro-learnings.md",
       "promoted_rules": [
@@ -238318,6 +238323,11 @@
           "number": 13244,
           "title": "Fix hierarchicalLookup through chained symlinks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13588,
+          "title": "Fix crash when a collected cycle is needed again in the same build",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238325,7 +238335,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T00:20:52.936Z",
+      "verified_at": "2026-12-12T02:46:26.495Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238367,10 +238377,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-technical-construction-intelligence-react-metro-core-invariants.md",
       "title": "Technical Construction Intelligence: react/metro Core Invariants",
       "repository": "react/metro",
-      "source_version": "072e5a85",
-      "content_hash": "ee643763ed08224b49d66d71dee3334b4b44bd09020a038faa1468e7099340ea",
+      "source_version": "96f30232",
+      "content_hash": "e5c4db8386ab6cce79977252925694b8a858705e0c08f1e58ace67bdb789d1cf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T00:20:53.874Z"
+      "persisted_at": "2026-12-12T02:46:27.524Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro",
@@ -238379,10 +238389,10 @@
       "relative_path": "08_VERIFICATION/react-metro-verification-protocol-empirical-defect-shield-for-react-metro.md",
       "title": "Verification Protocol: Empirical Defect Shield for react/metro",
       "repository": "react/metro",
-      "source_version": "072e5a85",
-      "content_hash": "3bf9b4120809533f09a371cab59e84990a4d3f32385cddcae86fedaf53773635",
+      "source_version": "96f30232",
+      "content_hash": "eefd45b4788a9deb32c214dbbda637144bdd980bd9eb50886ab841276a1cf4fd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T00:20:54.152Z"
+      "persisted_at": "2026-12-12T02:46:27.799Z"
     },
     "learn-huggingface-google-vit-base-patch16-224": {
       "learning_id": "learn-huggingface-google-vit-base-patch16-224",
@@ -238481,9 +238491,9 @@
       "title": "Technical Construction Intelligence: react-metro-learnings Core Invariants",
       "repository": "react-metro-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0f495a0fecdbec0bd3d5f86fbc7ee1d1086594af35d323e1742465663b2658b",
+      "content_hash": "52068cab95e8c22ce52b02bd485b3279c250286585721a8758629bfaa8ac7b3c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T00:21:05.367Z"
+      "persisted_at": "2026-12-12T02:46:38.287Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro-learnings",
@@ -238493,9 +238503,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-metro-learnings",
       "repository": "react-metro-learnings",
       "source_version": "HEAD",
-      "content_hash": "7468cba9ab58df9955e3d45d9720b7d89b1cf0e6bdfc245beaf59f7d3df615d6",
+      "content_hash": "68995e68773e7dead5a55994710d9671bc8f4ac986b631b1140e0ecee3ef47f0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T00:21:05.631Z"
+      "persisted_at": "2026-12-12T02:46:38.554Z"
     },
     "candidate_directive-clippy-unnecessary-to-owned": {
       "item_id": "candidate_directive-clippy-unnecessary-to-owned",
@@ -246158,8 +246168,8 @@
       "slug": "aws-aws-cdk",
       "platform": "github",
       "source_url": "https://github.com/aws/aws-cdk",
-      "source_version": "dbf37d43",
-      "content_hash": "e99292341ffe7a772a573058b2af07e040b37e87a8c7c632985119f251f6bc76",
+      "source_version": "c10b25c8",
+      "content_hash": "8bac7f333cfe41063461cb3ea7a7378d4741a69d3fcc1e1893cf825e1276272b",
       "dossier_path": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "promoted_rules": [
@@ -246277,6 +246287,11 @@
           "number": 13305,
           "title": "scope credential provider secret grants to the provider",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13589,
+          "title": "wrong reference strength for producer in NestedStack",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246284,7 +246299,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T07:23:33.738Z",
+      "verified_at": "2026-12-12T02:46:30.538Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246326,10 +246341,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "repository": "aws/aws-cdk",
-      "source_version": "dbf37d43",
-      "content_hash": "0560b3691cd79284ba3d4cb1cf6be04b8f0a5d4bad0cb655e739c92474247c13",
+      "source_version": "c10b25c8",
+      "content_hash": "33ab21289a806139acacebb15e627dd4946f4b95b0287fb5814c53efa27c4e64",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T07:23:34.633Z"
+      "persisted_at": "2026-12-12T02:46:31.537Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk",
@@ -246414,9 +246429,9 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "48f187b6b8c93ee012df83aa44a7a6a4f93bc6757c062681c9674f9c49c6f138",
+      "content_hash": "51436a77dd042b90a9c1cf09ba989235dd027d813c63cc6bbc1b8df11eb6662c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T09:37:21.321Z"
+      "persisted_at": "2026-12-12T02:46:40.338Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings",
@@ -246426,9 +246441,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aws-aws-cdk-learnings",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "37fa22e2a5072e5d8fe03ccc1b644f4acfe2526eb834bd0eb88361b0297ba91e",
+      "content_hash": "88b1c71a39c9c95c6aa792f5e75fa7e84b8c4d1cba14733195912319f04c0948",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T09:37:22.584Z"
+      "persisted_at": "2026-12-12T02:46:40.619Z"
     },
     "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0": {
       "learning_id": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
@@ -478586,6 +478601,108 @@
       "content_hash": "1a76f086cf8b926ffbb555026a6a6a1d240c1e76d731bb167c10d39dd0adb2a8",
       "domain_letter": "G",
       "persisted_at": "2026-12-12T02:35:44.447Z"
+    },
+    "rule-13588": {
+      "learning_id": "rule-13588",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13588,
+      "title": "Fix crash when a collected cycle is needed again in the same build",
+      "source_url": "https://github.com/react/metro",
+      "source_version": "96f30232",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T02:46:26.495Z"
+    },
+    "candidate_directive-fix-crash-when-a-collected-cycle-is-needed-again-in-the-same-build": {
+      "item_id": "candidate_directive-fix-crash-when-a-collected-cycle-is-needed-again-in-the-same-build",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CQ6E-fix-crash-when-a-collected-cycle-is-needed-again-in-the-same-build.md",
+      "title": "Fix crash when a collected cycle is needed again in the same build",
+      "repository": "react/metro",
+      "source_version": "96f30232",
+      "content_hash": "28a10eef6be9085c72c873d554fe698a6799b535c6f37c874ad947497610250e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T02:46:27.210Z"
+    },
+    "rule-13589": {
+      "learning_id": "rule-13589",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13589,
+      "title": "wrong reference strength for producer in NestedStack",
+      "source_url": "https://github.com/aws/aws-cdk",
+      "source_version": "c10b25c8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T02:46:30.538Z"
+    },
+    "candidate_directive-wrong-reference-strength-for-producer-in-nestedstack": {
+      "item_id": "candidate_directive-wrong-reference-strength-for-producer-in-nestedstack",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CTAI-wrong-reference-strength-for-producer-in-nestedstack.md",
+      "title": "wrong reference strength for producer in NestedStack",
+      "repository": "aws/aws-cdk",
+      "source_version": "c10b25c8",
+      "content_hash": "a2222fefe6b446c0bcb2920950bebb304a7c913cfbd0fc953b5dde9f8487d496",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T02:46:31.246Z"
+    },
+    "rule-13590": {
+      "learning_id": "rule-13590",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13590,
+      "title": "scale compile_worker data floor with compile thread count",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "241dc182",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T02:46:32.174Z"
+    },
+    "candidate_directive-scale-compile_worker-data-floor-with-compile-thread-count": {
+      "item_id": "candidate_directive-scale-compile_worker-data-floor-with-compile-thread-count",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CUJ9-scale-compile_worker-data-floor-with-compile-thread-count.md",
+      "title": "scale compile_worker data floor with compile thread count",
+      "repository": "freenet/freenet-core",
+      "source_version": "241dc182",
+      "content_hash": "9cf86d4129da3145979323f7d7f053f4cdf277ebd0d82d111ccfba0076225249",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T02:46:32.857Z"
+    },
+    "candidate_directive-graph-fix-crash-when-a-collected-cycle-is-needed-again-in-the-same-build": {
+      "item_id": "candidate_directive-graph-fix-crash-when-a-collected-cycle-is-needed-again-in-the-same-build",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CYHY-graph-fix-crash-when-a-collected-cycle-is-needed-again-in-the-same-build.md",
+      "title": "Graph: Fix crash when a collected cycle is needed again in the same build",
+      "repository": "react-metro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b73dc1daeea8176588562e05dc1a68ae4300b6cc26535a9997bd5a7960cd5abd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T02:46:37.993Z"
+    },
+    "candidate_directive-core-wrong-reference-strength-for-producer-in-nestedstack": {
+      "item_id": "candidate_directive-core-wrong-reference-strength-for-producer-in-nestedstack",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D03C-core-wrong-reference-strength-for-producer-in-nestedstack.md",
+      "title": "core): wrong reference strength for producer in NestedStack",
+      "repository": "aws-aws-cdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "edd44e1d0add0b2e4c9a4fec75676fbff15c93d4258a63f38b7d7f1297b5344e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T02:46:40.060Z"
     }
   },
   "ai-builder-brain": {

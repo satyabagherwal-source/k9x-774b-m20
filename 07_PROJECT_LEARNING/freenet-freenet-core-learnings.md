@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `9fcc3731`  
+> **Source Version**: `241dc182`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T21:02:25.898Z  
+> **Timestamp**: 2026-12-12T02:46:30.697Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T21:02:25.889Z  
+> **Harvest Timestamp**: 2026-12-12T02:46:30.692Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3140 stars
+- **Stars / Engagement**: 3141 stars
 
 ---
 
@@ -1738,11 +1738,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6819** (2026-12-11): **fix: bound local delegate secret storage**
+  *Symptoms*: ## Problem  A delegate's Local-scope secrets had no size limit. The same was true of the secret keys and values passed to `set_secret` and of the parameters passed to `create_delegate`. Delegate code could grow a node's disk usage without bound.  ## Approach  **Per-delegate quota.** Local secrets get a per-delegate quota of 64 MiB by default, set with `local-delegate-secret-quota` (0 disables it). It is charged in 4 KiB file units and covers values, the key registry and snapshot history. - Growth past the limit is refused. Nothing a delegate already stores is evicted, and a write that doesn't grow the footprint is always admitted, so a delegate that is over quota on upgrade keeps working. - Before data is refused, the oldest snapshot history is reclaimed (never the newest snapshot of a key), and then the write's own snapshot is skipped. The reclaim target is chosen before anything is deleted. Nothing is deleted for a write that would be refused anyway or can't benefit. - Dropped and reclaimed snapshots are counted and logged with rate limiting.  **Size limits on what delegates pass in.** - `set_secret` refuses keys over 1 KiB and values over 16 MiB. A key that already holds a larger value may be rewritten at up to its stored size, so existing data stays writable. - `create_delegate` refuses parameters over 64 KiB. - The `.keys` registry is read with a 64 MiB bound. Keys over the key limit drop out of enumeration, and their values stay readable by key.  **Counter accounting.**
+
 - **Issue #6817** (2026-12-11): **fix(subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass**
   *Symptoms*: ## Problem  #6807 (for #6782) starts suppressing a key after ONE conclusive NotFound, for 24-36 s, then doubles. Normal app retry ladders now hit the cached NotFound (app-impact review of #6807):  - River invite accept sends up to 7 GETs in 180 s, waiting 3, 6, 12 and 20 s after each miss. GETs 2-4 were suppressed, so joining a room just created on another node was 20-40 s slower and could give up after 2 real searches. - riverctl's re-key anti-rollback issues an immediate duplicate GET of the same key after a miss. That duplicate was suppressed, so the probe could adopt an older generation and strand messages.  Third-party apps will have the same patterns, so this is fixed in core.  ## Approach  A key is suppressed only once it has armed:  1. **Arming.** 3 conclusive NotFound records for the key, all inside a 120 s span (`ARMING_RECORDS`, `ARMING_SPAN`). The span slides: three records spread over more than 120 s never arm. Records 1 and 2 suppress nothing. A success or clear resets the count. 2. **Windows after arming.** First window `ARMED_BASE_WINDOW` = 10 s (+-20% jitter), doubling on each later conclusive record after the previous window ended, capped at `MAX_WINDOW` = 240 s (unchanged). `BASE_WINDOW` is removed. 3. **The 120 s span applies to arming only.** Once armed, the existing escalation and `FORGET_AFTER` (480 s) rule apply unchanged, so the 120 s rule cannot disarm a key between 240 s windows. 4. Unchanged: the `AbsenceEvidence` conclusive rule, clears on local c
-
-- **Issue #6816** (2026-12-11): **fix: bound contract parameter size and count parameters in disk accounting**
-  *Symptoms*: ## Problem  Contract parameters had no size limit, and no disk or hosting budget counted them. A contract's state is bounded and charged to the hosting `DiskBytes` axis, but its parameters, stored alongside it and fixed for the life of the contract id, were neither.  ## Approach  **Bound.** - `MAX_PARAMETERS_SIZE` is 256 KiB, inclusive. The largest parameters measured on three production nodes were 15,132 bytes, and known apps use under about 600. River's room parameters are one verifying key. - It applies only to contracts new to this node, at every ingress:   - the client API   - peer PUT ingress: full, code-hash, and streaming   - `put_contract`   - executor upsert and verify-and-store, which also cover GET-reply caching   - `StateStore::store` - Parameters already stored are never rejected, so legacy contracts keep loading, updating and being re-PUT. - Ingress exempts a contract this node already stores (hosted, or with its parameters still recorded by the disk tracker) only when the contract key derives from the container's own code and parameters. - A refused PUT is reported to the client or upstream peer with a request error, and does not take a streaming-PUT permit.  **Accounting.** - Parameters are charged in the disk tracker: admission, aggregate, released with the state. - They are also charged in the hosting cache's per-contract size, so the unified hosting decision's hard `DiskBytes` axis sees them. - Both the ReDb and SQLite restores charge them, and so do `ensu
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1759,852 +1759,1118 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9fcc3731` (2026-12-11)
-**Commit Message**: fix(subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass (#6817)
+### Incident Patch 1: `241dc182` (2026-12-12)
+**Commit Message**: fix(wasm): scale compile_worker data floor with compile thread count (#6776)
 
-**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +225/-22)
+**File**: `crates/core/src/bin/commands/service/linux.rs` (modified, +6/-6)
 ```diff
-@@ -26264,7 +26264,7 @@ async fn fetch_remote_code_once_with_deadline(
- mod not_found_backoff_driver_tests {
-     use super::*;
-     use crate::message::MessageStats;
--    use crate::operations::not_found_backoff::BASE_WINDOW;
-+    use crate::operations::not_found_backoff::{ARMED_BASE_WINDOW, ARMING_RECORDS, ARMING_SPAN};
-     use crate::operations::route_attempt::driver_test_support::{
-         Answer, Step, op_manager_with_peers_and_store, serve_attempts,
+@@ -1745,9 +1745,9 @@ SyslogIdentifier=freenet
+ LimitNOFILE=65536
+ # Memory limit (hard): 3/4 of this host's RAM, at least 2G and at most 4G
+ # (unit_memory_max). `compile-isolation` runs a bounded worker beside the node
+-# and needs headroom under it: below about 2.34 GiB its startup check fails and
+-# compiles are not bounded; above that, while headroom is short, `enforce`
+-# refuses new contract code for the moment.
++# and needs headroom under it: below about 2.49 GiB (2.35 to 2.78 GiB by CPU
++# quota) its startup check fails and compiles are not bounded; above that,
++# while headroom is short, `enforce` refuses new contract code for the moment.
+ MemoryMax={memory_max}
+ # CPU quota (200% = 2 cores max)
+ CPUQuota=200%
+@@ -1972,9 +1972,9 @@ SyslogIdentifier=freenet
+ LimitNOFILE=65536
+ # Memory limit (hard): 3/4 of this host's RAM, at least 2G and at most 4G
+ # (unit_memory_max). `compile-isolation` runs a bounded worker beside the node
+-# and needs headroom under it: below about 2.34 GiB its startup check fails and
+-# compiles are not bounded; above that, while headroom is short, `enforce`
+-# refuses new contract code for the moment.
++# and needs headroom under it: below about 2.49 GiB (2.35 to 2.78 GiB by CPU
++# quota) its startup check fails and compiles are not bounded; above that,
++# while headroom is short, `enforce` refuses new contract code for the moment.
+ MemoryMax={memory_max}
+ # CPU quota (200% = 2 cores max)
+ CPUQuota=200%
+```
+
+**File**: `crates/core/src/config.rs` (modified, +9/-5)
+```diff
+@@ -285,10 +285,12 @@ pub struct ConfigArgs {
+     /// (a module is skipped when another dry-run check is running or memory is
+     /// short); no outcome changes. `enforce` refuses what the check refuses.
+     /// Delegate code is covered in `enforce` only on a node run with
+-    /// `--hosted-mode`. `enforce` needs a service memory limit of about 2.34 GiB
+-    /// or more (or none): on a smaller limit the node cannot spare a worker
+-    /// beside its own memory, the startup check marks isolation degraded, and
+-    /// compiles are not checked. Linux only; other platforms ignore it. A value
++    /// `--hosted-mode`. `enforce` needs a service memory limit of at least about
++    /// 2.35 to 2.78 GiB, depending on active compile threads (~2.49 GiB on
++    /// standard 2-core service units), or none: on a smaller limit the node
++    /// cannot spare a worker beside its own memory, the startup check marks
++    /// isolation degraded, and compiles are not checked. Linux only; other
++    /// platforms ignore it. A value
+     /// set here or through the environment is written to config.toml and counts
+     /// as a choice from then on: the node does not follow a later change of the
+     /// default until the key is removed from the file.
+@@ -5838,7 +5840,9 @@ pub enum OtelAuthMode {
+ /// decided, without changing any outcome. `off` compiles without the check.
+ /// Linux only; other platforms behave as `off`.
+ ///
+-/// `enforce` needs a service memory limit of about 2.34 GiB or more, or none.
++/// `enforce` needs a service memory limit of at least about 2.35 to 2.78 GiB,
++/// depending on active compile threads (~2.49 GiB on standard 2-core service
++/// units), or none.
+ /// Under a smaller limit the startup probe marks isolation degraded and the
+ /// node compiles without the check (see `wasm_runtime::engine::compile_worker`).
+ #[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
+```
+
+**File**: `crates/core/src/contract/executor.rs` (modified, +2/-2)
+```diff
+@@ -3061,12 +3061,12 @@ mod tests {
+                  used to read it; not memory held",
+             ),
+             (
+-                "DEFAULT_DATA_FLOOR_BYTES",
++                "MAX_THREADS_DATA_FLOOR_BYTES",
+                 "memory limit given to a separate compile-check process, not node memory; the node-side figure is reserved from the service memory limit, less the node's current resident memory and the other reservations, by compile_worker::budget, which keeps the whole service under 90% of it",
+             ),
+             (
+                 "DEFAULT_DATA_CEILING_BYTES",
+-                "the most memory one compile-check process is given; see DEFAULT_DATA_FLOOR_BYTES",
++                "the most memory one compile-check process is given; see MAX_THREADS_DATA_FLOOR_BYTES",
+             ),
+             (
+                 "usable",
+```
+
+**File**: `crates/core/src/wasm_runtime/engine/compile_worker.rs` (modified, +7/-4)
+```diff
+@@ -49,8 +49,10 @@
+ //! a chosen mode is degraded.
+ //!
+ //! The probe judges the node at the larger of its current memory and 1.5 GiB,
+-//! so `enforce` needs a service memory limit of about 2.34 GiB or more (1.5 GiB
+-//! plus the 624 MiB worker floor within 90% of the limit), or none. At runtime,
++//! so `enforce` needs a service memory limit of at least about 2.35 to 2.78 GiB,
++//! depending on active compile threads (1.5 GiB plus the 624 to 1020 MiB
++//! thread-scaled worker floor within 90% of the limit; ~2.49 GiB on standard
++//! `CPUQuota=200%` service units), or none. At runtime,
+ //! a compile refused for want of headroom raises its own gauge
+ //! (`compile_isolation_refusing_for_memory`) and banner, which say that
+ //! isolation is on and compiles are refused for now (cleared by the next
+@@ -162,13 +164,14 @@ fn production_worker_accepts_with_reservation_for_tests(
+         build_id: worker::build_id(),
+         flags,
      };
-@@ -26389,14 +26389,36 @@ mod not_found_backoff_driver_tests {
-             .remaining(id, tokio::time::Instant::now())
+-    let policy = caps::Policy::default();
++    let threads = crate::wasm_runtime::engine::wasmtime_engine::compile_threads();
++    let policy = caps::Policy::for_threads(threads);
+     let caps = protocol::Caps {
+         cpu_ms: policy.cpu_ms,
+         data_bytes: policy.data_ceiling,
+         wall_ms: policy.wall_ms,
+     };
+-    let launcher = Launcher::production_at(exe.to_path_buf());
++    let launcher = Launcher::production_at(exe.to_path_buf(), threads);
+     let report = run_worker_once(&launcher, &identity, &caps, code).map_err(|e| e.0)?;
+     match classify(&report, &caps) {
+         Verdict::Accepted { .. } => Ok(()),
+```
+
+**File**: `crates/core/src/wasm_runtime/engine/compile_worker/budget.rs` (modified, +46/-3)
+```diff
+@@ -330,9 +330,13 @@ mod tests {
+ 
+     #[test]
+     fn a_waiter_gets_the_memory_when_a_worker_ends() {
+-        let rss = Arc::new(AtomicU64::new(GIB));
++        // Headroom midway between the floor and the ceiling: enough for one
++        // worker, which takes all of it, and too little for a second, which
++        // must wait until it ends. Derived, so a floor change cannot break it.
++        let p = Policy::default();
++        let headroom = (p.data_floor + p.data_ceiling) / 2;
++        let rss = Arc::new(AtomicU64::new(caps::usable(2 * GIB) - headroom));
+         let b = budget(2 * GIB, &rss, 2);
+-        // Headroom 0.8 GiB: one worker fits at the headroom.
+         let first = b.acquire_worker(SHORT).expect("granted");
+         let b2 = b.clone();
+         let waiter = std::thread::spawn(move || b2.acquire_worker(Duration::from_secs(10)));
+@@ -342,7 +346,7 @@ mod tests {
+             .join()
+             .unwrap()
+             .expect("granted after the first ended");
+-        assert!(got.bytes() >= Policy::default().data_floor);
++        assert!(got.bytes() >= p.data_floor);
      }
  
-+    /// Run `ARMING_RECORDS` client GETs one second apart. Each must walk the
-+    /// network (nothing is suppressed before the key arms); the last one
-+    /// arms it.
-+    async fn arm_with_gets(
-+        op_manager: &Arc<OpManager>,
-+        served: &AtomicUsize,
-+        instance_id: ContractInstanceId,
-+    ) {
-+        for i in 0..ARMING_RECORDS {
-+            if i > 0 {
-+                tokio::time::advance(Duration::from_secs(1)).await;
-+            }
-+            let before = served.load(Ordering::SeqCst);
-+            assert!(is_not_found(&client_get(op_manager, instance_id).await));
-+            assert!(
-+                served.load(Ordering::SeqCst) > before,
-+                "GET {} reached the network",
-+                i + 1
-+            );
-+        }
-+        assert!(remaining(op_manager, &instance_id).is_some(), "armed");
-+    }
+     #[test]
+@@ -356,4 +360,43 @@ mod tests {
+         assert!(b.acquire_in_process(GIB, SHORT).is_ok());
+         drop((a, c));
+     }
 +
-     #[tokio::test(flavor = "current_thread", start_paused = true)]
-     async fn repeated_client_gets_for_a_missing_key_are_answered_locally() {
-         let (op_manager, rx, peers, _guards, _store) =
-             op_manager_with_peers_and_store("nf-backoff-get", 4).await;
-         let instance_id = ContractInstanceId::new([0x71u8; 32]);
-         let served = serve(&op_manager, rx, peers, instance_id, |_| Net::NotFound);
--        let first = client_get(&op_manager, instance_id).await;
--        assert!(is_not_found(&first));
-+        arm_with_gets(&op_manager, &served, instance_id).await;
-         let walked = served.load(Ordering::SeqCst);
-         assert!(walked >= 1);
-         let second = client_get(&op_manager, instance_id).await;
-@@ -26466,15 +26488,21 @@ mod not_found_backoff_driver_tests {
-         let instance_id = ContractInstanceId::new([0x72u8; 32]);
-         let served = serve(&op_manager, rx, peers, instance_id, |_| Net::NotFound);
- 
--        let outcome = delegate_get(
--            &op_manager,
--            instance_id,
--            crate::ring::DemandOrigin::DelegateGet,
--        )
--        .await;
--        assert!(matches!(outcome, SubOpGetOutcome::NotFound(_)));
-+        // The first two delegate GETs and the third, which arms the key,
-+        // all walk.
-+        for _ in 0..ARMING_RECORDS {
-+            let before = served.load(Ordering::SeqCst);
-+            let outcome = delegate_get(
-+                &op_manager,
-+                instance_id,
-+                crate::ring::DemandOrigin::DelegateGet,
++    #[test]
++    fn memory_budget_enforces_thread_scaled_floor() {
++        use crate::wasm_runtime::engine::wasmtime_engine::MAX_COMPILE_THREADS;
++
++        let limit = 2 * GIB;
++        let usable = caps::usable(limit);
++        let make = |threads, node_rss| {
++            MemoryBudget::new(
++                Policy::for_threads(threads),
++                2,
++                Arc::new(move || HostLimits {
++                    memory_limit: limit,
++                    node_rss,
++                    cores: None,
++                    limit_unreadable: false,
++                }),
 +            )
-+            .await;
-+            assert!(matches!(outcome, SubOpGetOutcome::NotFound(_)));
-+            assert!(served.load(Ordering::SeqCst) > before, "walked");
-+            tokio::time::advance(Duration::from_secs(1)).await;
-+        }
-         let walked = served.load(Ordering::SeqCst);
--        assert!(walked >= 1);
- 
-         // SUBSCRIBE attempts are never answered by this event loop, so a
-         // subscribe that went to the network would run for minutes.
-@@ -26490,8 +26518,8 @@ mod not_found_backoff_driver_tests {
-         .expect("answered locally, at once");
-         assert!(subscribe.is_err());
- 
--        // The next cycle, still inside the first window (at least 24 s).
--        tokio::time::advance(Duration::from_secs(10)).await;
-+        // The next cycle, still inside the first window (at least 8 s).
-+        tokio::time::advance(Duration::from_secs(2)).await;
-         let outcome = delegate_get(
-             &op_manager,
-             instance_id,
-@@ -26511,10 +26539,12 @@ mod not_found_backoff_driver_tests {
-             op_manager_with_peers_and_store("nf-backoff-sub-then-get", 4).await;
-         let instance_id = ContractInstanceId::new([0x76u8; 32]);
-         let served = serve(&op_manager, rx, peers, instance_id, |_| Net::NotFound);
--        op_manager
--            .ring
--            .not_found_backoff()
--            .record_not_found(instance_id, tokio::time::Instant::now());
-+        for _ in 0..ARMING_RECORDS {
-+            op_manager
-+                .ring
-+                .not_found_backoff()
-+                .record_not_found(instance_id, tokio::time::Instant::now());
-+        }
-         assert!(is_not_found(&client_get(&op_manager, instance_id).await));
-         assert_eq!(served.load(Ordering::SeqCst), 0);
-     }
-@@ -26535,8 +26565,10 @@ mod not_found_backoff_driver_tests {
-             let served = serve(&op_manager, rx, peers, instance_id, |_| Net::Found);
-             let backoff = op_manager.ring.not_found
-```
-
-**File**: `crates/core/src/operations/not_found_backoff.rs` (modified, +402/-104)
-```diff
-@@ -13,32 +13,46 @@
- //! # What this does
- //!
- //! After an originator GET or SUBSCRIBE for key K ends with conclusive
--//! evidence of absence, K is remembered for a window. Conclusive means every
-+//! evidence of absence, K is counted. Conclusive means every
- //! attempt the search sent was answered by a genuine NotFound for K
- //! ([`AbsenceEvidence`]): a search in which any attempt timed out, failed to
- //! send, lost its peer, or got a reply for another key records nothing,
- //! whatever the other attempts said. Only attempts this node actually
- //! forwarded to a remote peer count: a NotFound the node produced itself
- //! because it had no peer to ask (an isolated node) is not evidence. GET and
--//! SUBSCRIBE apply the same rule. A later request for K from THIS node's
-+//! SUBSCRIBE apply the same rule.
-+//!
-+//! A key is suppressed only once it has ARMED: [`ARMING_RECORDS`] (3)
-+//! conclusive records for it, all inside [`ARMING_SPAN`] (120 s), with no
-+//! success or clear between them. The first two records suppress nothing, so
-+//! an app's own retry ladder (River's invite accept waits 3, 6, 12 and 20 s
-+//! between GETs of a room another node may still be publishing; riverctl
-+//! repeats a GET at once to guard against an older generation) reaches the
-+//! network every time. Once armed, a later request for K from THIS node's
- //! clients or delegates within the window is answered NotFound locally,
--//! without sending anything. The window doubles on each NotFound recorded
--//! after the previous window ended, while the key is remembered
--//! ([`BASE_WINDOW`] up to [`MAX_WINDOW`]), with jitter, and the strike count
--//! starts over once the key has gone [`FORGET_AFTER`] without a NotFound. A
--//! NotFound recorded while the window is still running (a search that
--//! started before the window did) leaves the window as it is.
-+//! without sending anything. The first window is [`ARMED_BASE_WINDOW`] (10 s),
-+//! and the window doubles on each NotFound recorded after the previous window
-+//! ended ([`MAX_WINDOW`] at most), with jitter. The 120 s span applies to
-+//! arming only: an armed key stays armed, and the strike count starts over
-+//! only once the key has gone [`FORGET_AFTER`] without a NotFound. A NotFound
-+//! recorded while the window is still running (a search that started before
-+//! the window did) leaves the window as it is.
- //!
- //! Concurrent SUBSCRIBEs for one key from this node are coalesced: one walks
- //! the network, the others wait for it to end (at most [`FOLLOWER_WAIT_MAX`])
- //! and then re-check ([`SubscribeFlights`]). Without that, N requests issued
--//! together all walk before the first NotFound is recorded. A waiter that
--//! finds nothing recorded walks itself, in parallel with the other waiters;
--//! it does not queue behind them. So when the leader's search was
--//! inconclusive, there is no coalescing for that round, by design: the
--//! leader learned nothing that would let the waiters skip their own search,
--//! and the backoff, not the coalescing, is what bounds repeated requests. A
--//! contract held locally is never coalesced.
-+//! together all walk before the first NotFound is recorded. A waiter re-checks
-+//! in two steps: if the key is armed, the window answers it; if the leader
-+//! recorded a conclusive NotFound after the waiter joined (any conclusive
-+//! record for the key made after it joined counts, not only its leader's),
-+//! the waiter shares that answer even though the key has not armed ([`answer_follower_from_leader`]:
-+//! counted as suppressed, no strike), so N concurrent requests cost one walk
-+//! on a fresh key too. A waiter that finds neither walks itself, in parallel
-+//! with the other waiters; it does not queue behind them. So when the
-+//! leader's search was inconclusive, there is no coalescing for that round,
-+//! by design: the leader learned nothing that would let the waiters skip
-+//! their own search, and the backoff, not the coalescing, is what bounds
-+//! repeated requests. A contract held locally is never coalesced.
- //!
- //! # What it does not do
- //!
-@@ -67,9 +81,25 @@
- //!   be a NotFound (up to four for a GET, several for a SUBSCRIBE) makes a
- //!   record from overload alone unlikely, but not impossible.
- //! - A NotFound caused by a PUT still in flight on another node counts as
--//!   absence. The first window is [`BASE_WINDOW`] with jitter, 24 to 36 s, so
--//!   an app that asks for a contract a moment before another node finishes
--//!   PUTting it may wait that long. A PUT from this node clears the entry.
-+//!   absence. Three such misses inside two minutes arm the key, and its first
-+//!   window is [`ARMED_BASE_WINDOW`] with jitter, 8 to 12 s (12 s at worst),
-+//!   so an app that asks for a contract a moment before another node
-+//!   finishes PUTting it waits at most that long after the third miss (and
-+//!   not at all for the first two). A PUT from this node clears the entry.
-+//! - Records count per key, not per 
-```
-
-**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +313/-29)
-```diff
-@@ -1276,8 +1276,8 @@ async fn originator_gate(
-     instance_id: ContractInstanceId,
- ) -> Result<Option<crate::operations::not_found_backoff::FlightLease<'_>>, Duration> {
-     use crate::operations::not_found_backoff::{
--        FOLLOWER_WAIT_MAX, Flight, LocalPresence, local_presence, suppress_if_recently_not_found,
--        wait_for_leader,
-+        FOLLOWER_WAIT_MAX, Flight, LocalPresence, answer_follower_from_leader, local_presence,
-+        suppress_if_recently_not_found, wait_for_leader,
-     };
-     if let Some(remaining) = suppress_if_recently_not_found(op_manager, instance_id).await {
-         return Err(remaining);
-@@ -1295,11 +1295,19 @@ async fn originator_gate(
-             Ok(Some(lease))
-         }
-         Flight::Follower(rx) => {
-+            // Taken before any store query: a record that lands during one
-+            // is still ours to share.
-+            let mark = op_manager.ring.not_found_backoff().mark();
-             if local_presence(op_manager, instance_id).await == LocalPresence::Held {
-                 return Ok(None);
-             }
-             wait_for_leader(rx, FOLLOWER_WAIT_MAX).await;
--            match suppress_if_recently_not_found(op_manager, instance_id).await {
-+            if let Some(remaining) = suppress_if_recently_not_found(op_manager, instance_id).await {
-+                return Err(remaining);
-+            }
-+            // The leader may have recorded without arming the key: share its
-+            // answer rather than walk (see `answer_follower_from_leader`).
-+            match answer_follower_from_leader(op_manager, instance_id, mark).await {
-                 Some(remaining) => Err(remaining),
-                 None => Ok(None),
-             }
-@@ -9502,7 +9510,7 @@ mod not_found_backoff_driver_tests {
-     use super::*;
-     use crate::message::MessageStats;
-     use crate::operations::not_found_backoff::{
--        BASE_WINDOW, FOLLOWER_WAIT_MAX, Flight, MAX_WINDOW, NotFoundBackoff,
-+        ARMED_BASE_WINDOW, ARMING_RECORDS, FOLLOWER_WAIT_MAX, Flight, MAX_WINDOW, NotFoundBackoff,
-     };
-     use crate::operations::route_attempt::driver_test_support::{
-         Answer, Step, op_manager_with_peers_and_store, overload_client_lane, serve_attempts,
-@@ -9622,6 +9630,44 @@ mod not_found_backoff_driver_tests {
-             .remaining(id, tokio::time::Instant::now())
-     }
- 
-+    /// Arm `instance_id` with real searches: `ARMING_RECORDS` client
-+    /// SUBSCRIBEs one second apart, each of which must reach the network
-+    /// (nothing is suppressed before the key arms).
-+    async fn arm_with_searches(
-+        op_manager: &Arc<OpManager>,
-+        requests: &AtomicUsize,
-+        instance_id: ContractInstanceId,
-+    ) {
-+        for i in 0..ARMING_RECORDS {
-+            if i > 0 {
-+                tokio::time::advance(Duration::from_secs(1)).await;
-+            }
++        };
++        for threads in 1..=MAX_COMPILE_THREADS {
++            let floor = caps::data_floor_for_threads(threads);
++            let at_floor = make(threads, usable - floor);
++            assert_eq!(at_floor.peek_worker_cap(), Some(floor));
++            let grant = at_floor
++                .acquire_worker(SHORT)
++                .expect("exact floor headroom must grant a worker");
++            assert_eq!(grant.bytes(), floor);
++            drop(grant);
++
++            let below_floor = make(threads, usable - floor + 1);
++            assert_eq!(below_floor.peek_worker_cap(), None);
 +            assert_eq!(
-+                remaining(op_manager, &instance_id),
-+                None,
-+                "search {} is not suppressed",
-+                i + 1
++                below_floor.acquire_worker(SHORT).err(),
++                Some(Denied::TooSmall {
++                    available: floor - 1,
++                })
 +            );
-+            let (n, _) = requests_of(requests, client_subscribe(op_manager, instance_id)).await;
-+            assert!(n >= 1, "search {} reached the network", i + 1);
-+        }
-+        assert!(
-+            remaining(op_manager, &instance_id).is_some(),
-+            "the {}th record armed the key",
-+            ARMING_RECORDS
-+        );
-+    }
-+
-+    /// Record the NotFounds that arm `instance_id` directly, now.
-+    fn arm_directly(op_manager: &OpManager, instance_id: ContractInstanceId) {
-+        for _ in 0..ARMING_RECORDS {
-+            op_manager
-+                .ring
-+                .not_found_backoff()
-+                .record_not_found_with_jitter(instance_id, tokio::time::Instant::now(), 1.0);
 +        }
 +    }
-+
-     /// The incident shape: a delegate asks for a contract that was never
-     /// PUT, again and again. Only the first request (and the first one after
-     /// each window) walks the network; the rest are answered locally, the
-@@ -9647,9 +9693,22 @@ mod not_found_backoff_driver_tests {
-             first >= 2,
-             "the first request searches the network: {first}"
-         );
-+        assert_eq!(
-+            remaining(&op_manager, &instance_id),
-+            None,
-+            "record 1: not armed"
-+        );
-+        // Records 2 and 3 also walk; the third arms the key.
-+        tokio::time::advance(Duration::from_secs(1)).await;
-+        let (n, _) = requests_of(&requests, client_subscribe(&op_manager, instance_id)).await;
-+        assert_eq!(n, first, "record 2 walks");
-+        tokio::time::advance(Duration::from_secs(1)).await;
-+        let (n, _) = requests_of(&requests, client_subscribe(&op_manager, instance_id)).await;
-+        assert_eq!(n, first, "record 3 walks and arms");
+ }
+```
+
+**File**: `crates/core/src/wasm_runtime/engine/compile_worker/caps.rs` (modified, +187/-33)
+```diff
+@@ -10,6 +10,8 @@
  
--        // Ten more requests, a few seconds apart, all inside the first window.
--        for _ in 0..10 {
-+        // Three more requests, two seconds apart, all inside the first window
-+       
+ use std::path::Path;
+ 
++use crate::wasm_runtime::engine::wasmtime_engine::{MAX_COMPILE_THREADS, compile_threads};
++
+ /// CPU time one module may use in the worker, all threads summed. It is a
+ /// little over 2.5 times the most any contract or delegate artifact in use
+ /// needed, measured in a debug-profile test binary on a loaded host. That
+@@ -22,17 +24,51 @@ pub(crate) const DEFAULT_CPU_MS: u64 = 30_000;
+ /// also the node's operation time limit, so a longer wait could not help a
+ /// request anyway.
+ pub(crate) const DEFAULT_WALL_MS: u64 = 60_000;
+-/// The least `RLIMIT_DATA` a worker is given: 1.5 times the most private
+-/// writable memory any contract or delegate artifact in use needed to compile.
+-/// A start with less headroom than this is not attempted, because an artifact
+-/// that nodes carry could then be refused for want of memory the node could
+-/// have spared. Measured at `OptLevel::None`. At `OptLevel::Speed` (#6688), peak
+-/// VmData with 4 compile threads was about 6-16% lower on deployed artifacts and
+-/// within 1% on synthetic modules shaped against the compile limits (the
+-/// largest, 366 MiB, inside this floor).
+-pub(crate) const DEFAULT_DATA_FLOOR_BYTES: u64 = 624 << 20;
++/// The least `RLIMIT_DATA` a worker is given at full 4-thread compile
++/// parallelism (the maximum over thread counts; hosts with fewer compile
++/// threads get less, see [`data_floor_for_threads`]): 1.5 times the worst private writable memory any deployed
++/// contract or delegate artifact needed to compile.
++///
++/// Measured on shipped release binaries (`x86_64-unknown-linux-musl` and
++/// `aarch64-unknown-linux-musl` under `qemu-aarch64`, `OptLevel::Speed`,
++/// mimalloc v3 with `MIMALLOC_ARENA_EAGER_COMMIT=0`; #6660). Because mimalloc
++/// v3 decommits on Linux via `madvise(MADV_DONTNEED)` without
++/// `mprotect(PROT_NONE)`, committed slices remain charged to `VmData` /
++/// `RLIMIT_DATA` for the life of the worker, and peak `RLIMIT_DATA` scales
++/// linearly with active compile threads (`358 / 477 / 555 / 645 MiB` at
++/// `1 / 2 / 3 / 4` threads on `x86_64-musl`, measured as `VmData` on the
++/// heaviest live deployed artifact in `Bounded` mode). The `aarch64-musl`
++/// figures, ~`373 / 488 / 589 / 657 MiB`, are implied, not measured `VmData`:
++/// mimalloc's peak commit under `qemu-aarch64` plus the x86_64 offset between
++/// peak commit and `VmData`. The 3-thread floor (888 MiB) has only about 0.5%
++/// margin over 1.5 times that implied 589 MiB (883.5 MiB).
++///
++/// [`Policy::default`] scales the active floor to [`compile_threads`] via
++/// [`data_floor_for_threads`] so 1-core and 2-core hosts (including standard
++/// `CPUQuota=200%` systemd units) do not pay the 4-thread floor.
++pub(crate) const MAX_THREADS_DATA_FLOOR_BYTES: u64 = data_floor_for_threads(MAX_COMPILE_THREADS);
++
++/// Minimum `RLIMIT_DATA` for a worker running `threads` compile threads
++/// (clamped to `1..=MAX_COMPILE_THREADS`): 1.5 times the thread-scaled worst
++/// real need `(328 + 88 * t) MiB`, giving 624 / 756 / 888 / 1020 MiB for
++/// 1 / 2 / 3 / 4 threads (each at least 1.5x the worst measured x86_64-musl
++/// and aarch64-musl peak and within [`DEFAULT_DATA_CEILING_BYTES`]).
++pub(crate) const fn data_floor_for_threads(threads: usize) -> u64 {
++    const BASE_NEED_MIB: u64 = 328;
++    const PER_THREAD_NEED_MIB: u64 = 88;
++    const MIB: u64 = 1 << 20;
++    let clamped = if threads < 1 {
++        1
++    } else if threads > MAX_COMPILE_THREADS {
++        MAX_COMPILE_THREADS
++    } else {
++        threads
++    } as u64;
++    (BASE_NEED_MIB + PER_THREAD_NEED_MIB * clamped) * 3 / 2 * MIB
++}
+ /// The most memory one worker is ever given.
+ pub(crate) const DEFAULT_DATA_CEILING_BYTES: u64 = 1 << 30;
++const _: () = assert!(MAX_THREADS_DATA_FLOOR_BYTES <= DEFAULT_DATA_CEILING_BYTES);
+ /// Most workers that run at once.
+ pub(crate) const MAX_GATE: usize = 2;
+ 
+@@ -250,18 +286,26 @@ pub(crate) struct Policy {
+     pub max_gate: usize,
+ }
+ 
+-impl Default for Policy {
+-    fn default() -> Self {
++impl Policy {
++    /// Production policy sized for `threads` active compile threads
++    /// (`1..=MAX_COMPILE_THREADS`).
++    pub(crate) const fn for_threads(threads: usize) -> Self {
+         Self {
+             cpu_ms: DEFAULT_CPU_MS,
+             wall_ms: DEFAULT_WALL_MS,
+-            data_floor: DEFAULT_DATA_FLOOR_BYTES,
++            data_floor: data_floor_for_threads(threads),
+             data_ceiling: DEFAULT_DATA_CEILING_BYTES,
+             max_gate: MAX_GATE,
+         }
+     }
+ }
+ 
++impl Default for Policy {
++    fn default() -> Self {
++        Self::for_threads(compile_threads())
++    }
++}
++
+ /// The memory the node and its workers together may reach: 90% of the limit.
+ pub(crate) fn usable(memory_limit: u64) -> u64 {
+     memory_limit / 10 * 9
+@@ -481,32 +525,142 @@ mod tests {
+ 
+     #[test]
+     fn the_cap_is_the_whole_headroom_up_to_the_ceiling() {
+-        let p = Policy::default();
+-        // 8 GiB unit, 1 GiB n
+```
+
+**File**: `crates/core/src/wasm_runtime/engine/compile_worker/isolation.rs` (modified, +10/-3)
+```diff
+@@ -25,6 +25,7 @@ use crate::wasm_runtime::engine::WasmError;
+ use crate::wasm_runtime::engine::compile_limits::{self, CompileRefusal};
+ use crate::wasm_runtime::engine::compile_verdicts::CompileVerdictCache;
+ use crate::wasm_runtime::engine::wasmtime_engine::compile_concurrency;
++use crate::wasm_runtime::engine::wasmtime_engine::compile_threads;
+ 
+ /// What the node was asked to do.
+ #[derive(Debug, Clone)]
+@@ -371,12 +372,18 @@ impl Isolation {
+         } else {
+             Arc::new(host_limits_now)
+         };
++        // One reading sizes both the floor and the worker's thread cap, so a
++        // CPU quota that changes later cannot give a worker more threads than
++        // its floor covers.
++        let threads = compile_threads();
+         let (launcher, policy) = match (config.mode, test_seam) {
+-            (CompileIsolationMode::Off, _) => (None, Policy::default()),
++            (CompileIsolationMode::Off, _) => (None, Policy::for_threads(threads)),
+             (_, Some((launcher, policy))) => (Some(launcher), policy),
+             // No launcher: the probe fails without starting anything.
+-            (_, None) if plan == WithoutEntryPoint::Degraded => (None, Policy::default()),
+-            (_, None) => (Launcher::production(), Policy::default()),
++            (_, None) if plan == WithoutEntryPoint::Degraded => {
++                (None, Policy::for_threads(threads))
++            }
++            (_, None) => (Launcher::production(threads), Policy::for_threads(threads)),
+         };
+         let this = Self::build(config, engine_id, launcher, policy, limits, metrics);
+         this.probe();
+```
+
+**File**: `crates/core/src/wasm_runtime/engine/compile_worker/supervisor.rs` (modified, +24/-5)
+```diff
+@@ -14,6 +14,8 @@ use std::time::{Duration, Instant};
+ 
+ use super::protocol::{self, Caps, Identity, Response, Status};
+ use crate::wasm_runtime::engine::compile_limits::CompileRefusal;
++#[cfg(target_os = "linux")]
++use crate::wasm_runtime::engine::wasmtime_engine::COMPILE_THREADS_CAP_ENV;
+ 
+ /// Most of the worker's stderr kept for classification and logs.
+ const STDERR_TAIL_BYTES: usize = 4096;
+@@ -42,23 +44,29 @@ impl Launcher {
+     /// which names the binary this process is running even after an update has
+     /// replaced the file on disk, so the worker is always the same build.
+     #[cfg(target_os = "linux")]
+-    pub(crate) fn production() -> Option<Self> {
++    pub(crate) fn production(compile_threads: usize) -> Option<Self> {
+         let exe = if std::path::Path::new("/proc/self/exe").exists() {
+             PathBuf::from("/proc/self/exe")
+         } else {
+             std::env::current_exe().ok()?
+         };
+-        Some(Self::production_at(exe))
++        Some(Self::production_at(exe, compile_threads))
+     }
+ 
+     /// The production argument vector for the node binary at `exe`.
++    /// `compile_threads` is the thread count the worker's data floor was sized
++    /// for; the worker's compile pool never exceeds it.
+     #[cfg(target_os = "linux")]
+-    pub(crate) fn production_at(exe: PathBuf) -> Self {
++    pub(crate) fn production_at(exe: PathBuf, compile_threads: usize) -> Self {
+         let env: Vec<(OsString, OsString)> = vec![
++            (
++                OsString::from(COMPILE_THREADS_CAP_ENV),
++                OsString::from(compile_threads.to_string()),
++            ),
+             // mimalloc v3 eagerly commits its 1 GiB arena with
+             // PROT_READ|PROT_WRITE on Linux overcommit systems, which counts
+             // against `VmData` / `RLIMIT_DATA` before `sys::apply_caps`
+-            // installs the [624 MiB, 1 GiB] data cap. Disabling eager commit
++            // installs the [624..=1020 MiB, 1 GiB] data cap. Disabling eager commit
+             // reserves arenas `PROT_NONE` and commits slices on demand so
+             // `RLIMIT_DATA` tracks real heap usage.
+             #[cfg(target_env = "musl")]
+@@ -90,7 +98,7 @@ impl Launcher {
+     }
+ 
+     #[cfg(not(target_os = "linux"))]
+-    pub(crate) fn production() -> Option<Self> {
++    pub(crate) fn production(_compile_threads: usize) -> Option<Self> {
+         None
+     }
+ 
+@@ -157,6 +165,17 @@ impl Launcher {
+         }
+     }
+ 
++    /// Same launcher with the worker's compile-thread cap set to `threads`
++    /// (tests of the cap).
++    #[cfg(all(test, target_os = "linux"))]
++    pub(crate) fn with_compile_threads(mut self, threads: usize) -> Self {
++        self.env.push((
++            OsString::from(COMPILE_THREADS_CAP_ENV),
++            OsString::from(threads.to_string()),
++        ));
++        self
++    }
++
+     /// Workers that inherit an `RLIMIT_CPU` hard limit of `secs` seconds.
+     #[cfg(all(test, target_os = "linux"))]
+     pub(crate) fn with_inherited_cpu_hard_limit(mut self, secs: u64) -> Self {
 ```
 
 ---
 
-### Incident Patch 2: `cec6af92` (2026-12-11)
-**Commit Message**: fix: bound contract parameter size and count parameters in disk accounting (#6816)
+### Incident Patch 2: `fc5b64c3` (2026-12-12)
+**Commit Message**: fix: give version-discovery tests their own tracker instance (#6809)
 
-**File**: `.claude/rules/contracts.md` (modified, +7/-0)
+**File**: `crates/core/src/transport.rs` (modified, +140/-79)
 ```diff
-@@ -391,6 +391,13 @@ MUST:
-   - Log state changes for debugging
- ```
+@@ -68,9 +68,9 @@ pub fn clear_version_mismatch() {
+ // URGENT_UPDATE_NEEDED is set when a remote's min_compatible > our version
+ // (meaning we MUST update to remain connected).
  
-+Contract parameters are bounded by `MAX_PARAMETERS_SIZE` (256 KiB,
-+`wasm_runtime/state_store.rs`) for contracts NEW to the node only; parameters
-+already stored are always accepted, so legacy contracts keep working. Raising
-+or lowering it is a network-wide acceptance change: older nodes do not enforce
-+it, so treat a change like the compile limits above (a rolling-upgrade event).
-+Parameters are charged to the hosting disk tracker with the state.
+-/// Highest version observed from any peer during handshake, with the number
+-/// of handshakes that reported it.
+-static HIGHEST_SEEN_VERSION: Mutex<Option<HighestSeenVersion>> = Mutex::new(None);
++/// Highest version observed from any peer during handshake. Every handshake
++/// in the process reports into this one instance.
++static HIGHEST_SEEN_VERSION: VersionTracker = VersionTracker::new();
+ 
+ /// Set when a remote peer's min_compatible version exceeds our version,
+ /// meaning we cannot connect to that peer without updating.
+@@ -89,6 +89,61 @@ struct HighestSeenVersion {
+     reporter_count: usize,
+ }
+ 
++/// The highest peer version seen, with how many handshakes reported it.
++///
++/// A type rather than bare static state so tests can check the counting
++/// rules on their own instance: the process-wide instance is written by
++/// every handshake any test in the process makes (#6598).
++struct VersionTracker {
++    highest: Mutex<Option<HighestSeenVersion>>,
++}
 +
- ### WHEN updating contract state
- 
- ```
-```
-
-**File**: `crates/core/src/client_events.rs` (modified, +254/-5)
-```diff
-@@ -1006,15 +1006,20 @@ async fn process_open_request(
-                         // Debug-compiled contracts are rejected below (#2257),
-                         // so they never get a subscription.
-                         let rejected_debug_wasm = contains_debug_sections(contract.data());
-+                        // Oversized parameters for a contract this node does
-+                        // not host are rejected below too, before routing.
-+                        let rejected_params =
-+                            put::reject_new_contract_container(&op_manager, &contract);
- 
-                         // Bound this client's concurrent streaming PUTs
-                         // (#6679). Waits here, off the client event loop
-                         // (this future runs in its `FuturesUnordered`), and
-                         // before any registration, so a refused or abandoned
-                         // PUT leaves nothing behind. A debug build is rejected
--                        // below without touching the network, so it does not
--                        // wait for a permit.
--                        let client_put_permit = if rejected_debug_wasm {
-+                        // below without touching the network, and so is a PUT
-+                        // with oversized parameters: neither waits for a permit.
-+                        let client_put_permit = if rejected_debug_wasm || rejected_params.is_some()
-+                        {
-                             None
-                         } else {
-                             acquire_streaming_put_permit(&op_manager, client_id, &state, &contract)
-@@ -1027,7 +1032,7 @@ async fn process_open_request(
-                         // is never published a result, so the session actor
-                         // would keep it forever (ANT-2026-DN7GTB1F).
-                         let mut subscribe = subscribe;
--                        if subscribe && !rejected_debug_wasm {
-+                        if subscribe && !rejected_debug_wasm && rejected_params.is_none() {
-                             if let Some(sl) = subscription_listener {
-                                 // A client that is already gone gets the PUT
-                                 // but no subscription.
-@@ -1092,6 +1097,23 @@ async fn process_open_request(
-                             return Ok(None);
-                         }
- 
-+                        if let Some(too_large) = rejected_params {
-+                            let err = OpError::ContractError(
-+                                crate::contract::ContractError::ParametersTooLarge(too_large),
-+                            );
-+                            report_op_init_error(
-+                                &op_manager,
-+                                client_tx,
-+                                &contract_key,
-+                                "PUT",
-+                                &err,
-+                                client_id,
-+                                request_id,
-+                            )
-+                            .await;
-+                            return Ok(None);
-+                        }
-+
-                         #[cfg(test)]
-                         STARTED_WITH_SUBSCRIBE
-                             .lock()
-@@ -3336,6 +3358,11 @@ mod disconnect_and_refusal_tests {
-         got_rx: mpsc::UnboundedReceiver<()>,
-         /// A gated handler holds its reply until a permit is added.
-         go: Arc<tokio::sync::Semaphore>,
-+        /// Results published to clients through the result router.
-+        result_rx: mpsc::Receiver<(
-+            crate::message::Transaction,
-+            crate::client_events::HostResult,
-+        )>,
-         _guards: Box<dyn std::any::Any>,
-     }
- 
-@@ -3451,7 +3478,8 @@ mod disconnect_and_refusal_tests {
-             wait_for_event,
-             got_rx,
-             go,
--            _guards: Box::new((notification_rx, result_router_rx, task_monitor)),
-+            result_rx: result_router_rx,
-+            _guards: Box::new((notification_rx, task_monitor)),
-         }
-     }
- 
-@@ -3725,6 +3753,19 @@ mod disconnect_and_refusal_tests {
-         })
-     }
- 
-+    fn put_with_params(params_len: usize, state_len: usize, code: &[u8]) -> ClientRequest<'static> {
-+        ClientRequest::ContractOp(ContractRequest::Put {
-+            contract: ContractContainer::Wasm(ContractWasmAPIVersion::V1(WrappedContract::new(
-+                Arc::new(ContractCode::from(code.to_vec())),
-+                Parameters::from(vec![6u8; params_len]),
-+            ))),
-+            state: WrappedState::new(vec![1u8; state_len]),
-+            related_contracts: RelatedContracts::default(),
-+            subscribe: true,
-+            blocking_subscribe: false,
-+        })
++impl VersionTracker {
++    const fn new() -> Self {
++        Self {
++            highest: Mutex::new(None),
++        }
 +    }
 +
-     /// #6679: a client that already has its maximum of streaming PUTs in
-     /// flight must not start another one. Before the fix nothing counted
-     /// them, so one client could put dozens of streams on the node's uplink
-@@ -4137,6 +
++    fn report(&self, version: (u8, u8, u16)) {
++        // Recover from mutex poisoning — version tracking is best-effort and
++        // must not permanently break if another thread panicked while holding it.
++        let mut guard = self.highest.lock().unwrap_or_else(|e| e.into_inner());
++
++        match *guard {
++            None => {
++                *guard = Some(HighestSeenVersion {
++                    version,
++                    reporter_count: 1,
++                });
++            }
++            Some(ref mut current) => {
++                if version > current.version {
++                    // New highest — reset count since this is a different version.
++                    *current = HighestSeenVersion {
++                        version,
++                        reporter_count: 1,
++                    };
++                } else if version == current.version {
++                    current.reporter_count = current.reporter_count.saturating_add(1);
++                }
++                // version < current: ignore
++            }
++        }
++    }
++
++    fn trusted_highest(&self) -> Option<(u8, u8, u16)> {
++        let guard = self.highest.lock().unwrap_or_else(|e| e.into_inner());
++        guard.and_then(|hsv| {
++            if hsv.reporter_count >= MIN_VERSION_REPORTERS {
++                Some(hsv.version)
++            } else {
++                None
++            }
++        })
++    }
++}
++
+ /// Called on every successful handshake to track the highest version seen.
+ ///
+ /// Lightweight defense: at least `MIN_VERSION_REPORTERS` handshakes must
+@@ -97,32 +152,7 @@ struct HighestSeenVersion {
+ /// bypass this by reconnecting, but the real protection is that the update
+ /// check task always verifies against GitHub before triggering exit-42.
+ pub fn report_peer_version(version: (u8, u8, u16)) {
+-    // Recover from mutex poisoning — version tracking is best-effort and
+-    // must not permanently break if another thread panicked while holding it.
+-    let mut guard = HIGHEST_SEEN_VERSION
+-        .lock()
+-        .unwrap_or_else(|e| e.into_inner());
+-
+-    match *guard {
+-        None => {
+-            *guard = Some(HighestSeenVersion {
+-                version,
+-                reporter_count: 1,
+-            });
+-        }
+-        Some(ref mut current) => {
+-            if version > current.version {
+-                // New highest — reset count since this is a different version.
+-                *current = HighestSeenVersion {
+-                    version,
+-                    reporter_count: 1,
+-                };
+-            } else if version == current.version {
+-                current.reporter_count = current.reporter_count.saturating_add(1);
+-            }
+-            // version < current: ignore
+-        }
+-    }
++    HIGHEST_SEEN_VERSION.report(version);
+ }
+ 
+ /// Get the highest version seen from peers, if enough peers have reported it.
+@@ -131,25 +161,7 @@ pub fn report_peer_version(version: (u8, u8, u16)) {
+ /// the same highest version. This prevents a single malicious peer from
+ /// triggering update checks by advertising a fake high version.
+ pub fn get_highest_seen_version() -> Option<(u8, u8, u16)> {
+-    let guard = HIGHEST_SEEN_VERSION
+-        .lock()
+-        .unwrap_or_else(|e| e.into_inner());
+-    guard.and_then(|hsv| {
+-        if hsv.reporter_count >= MIN_VERSION_REPORTERS {
+-            Some(hsv.version)
+-        } else {
+-            None
+-        }
+-    })
+-}
+-
+-/// Reset version discovery state (test only).
+-#[cfg(test)]
+-fn reset_version_discovery() {
+-    let mut guard = HIGHEST_SEEN_VERSION
+-        .lock()
+-        .unwrap_or_else(|e| e.into_inner());
+-    *guard = None;
++    HIGHEST_SEEN_VERSION.tr
 ```
 
-**File**: `crates/core/src/contract.rs` (modified, +5/-0)
+**File**: `crates/core/src/transport/connection_handler.rs` (modified, +25/-0)
 ```diff
-@@ -8438,6 +8438,11 @@ pub(crate) enum ContractError {
-          limits. Recompile the contract with `--release` before publishing."
+@@ -148,6 +148,31 @@ pub(crate) mod native_version {
+             }
+         }
+ 
++        /// A version read in a handshake reaches the function the auto-update
++        /// check reads (`get_highest_seen_version`, in `bin/freenet.rs`),
++        /// through the one process-wide tracker (#6598). Uses the highest
++        /// encodable version: no concurrent handshake in another test can
++        /// report a higher one, so the read is the same whatever else runs.
++        /// It leaves that version trusted in the tracker for the rest of the
++        /// process; no other lib test reads it.
++        #[test]
++        fn a_version_seen_in_a_handshake_reaches_the_update_check() {
++            const HIGHEST: [u8; 8] = [0xFF, 255, 255, 0xFF, 0xFF, 0, 0, 1];
++            // Two handshakes, as the tracker trusts a version only after two
++            // reports. `check_then` is the handshake's own check; the no-op
++            // stands in for the urgent-update signal so no process-wide
++            // flag is latched.
++            for _ in 0..2 {
++                // No build of this crate is compatible with version 255.255,
++                // so this takes the rejecting arm, which reports it too.
++                assert!(check_then(&HIGHEST, || {}).is_err());
++            }
++            assert_eq!(
++                crate::transport::get_highest_seen_version(),
++                Some((255, 255, 65535))
++            );
++        }
++
+         /// A peer whose floor is above this build is incompatible and asks
+         /// for an urgent update; a peer this build is compatible with does
+         /// not.
+```
+
+---
+
+### Incident Patch 3: `3cef8869` (2026-12-11)
+**Commit Message**: fix: bound local delegate secret storage (#6819)
+
+**File**: `crates/core/src/config.rs` (modified, +40/-0)
+```diff
+@@ -231,6 +231,17 @@ pub struct ConfigArgs {
+     #[arg(long = "per-user-secret-quota", env = "PER_USER_SECRET_QUOTA")]
+     pub per_user_secret_quota_bytes: Option<u64>,
+ 
++    /// Per-delegate secret-storage quota in bytes for this node's own (non-hosted)
++    /// delegate secrets. Limits the on-disk size of one delegate's secrets,
++    /// including their key index and overwrite history. Writes that would grow
++    /// past the quota are rejected; nothing is evicted, and a delegate already
++    /// over it keeps its data. Default: 64 MiB. Use `0` to disable.
++    #[arg(
++        long = "local-delegate-secret-quota",
++        env = "LOCAL_DELEGATE_SECRET_QUOTA"
++    )]
++    pub local_delegate_secret_quota_bytes: Option<u64>,
++
+     /// Seconds of inactivity after which a hosted user's data is reclaimed by a
+     /// background sweep. This keeps a public "try Freenet" node's storage
+     /// bounded: a visitor who walks away has their namespace reclaimed. The
+@@ -420,6 +431,7 @@ impl Default for ConfigArgs {
+             max_hosting_disk: None,
+             hosting_mem_share: None,
+             per_user_secret_quota_bytes: None,
++            local_delegate_secret_quota_bytes: None,
+             per_user_inactive_ttl_secs: None,
+             inactive_user_sweep_interval_secs: None,
+             module_cache_budget_bytes: None,
+@@ -1416,6 +1428,8 @@ impl ConfigArgs {
+             }
+             self.per_user_secret_quota_bytes
+                 .get_or_insert(cfg.per_user_secret_quota_bytes);
++            self.local_delegate_secret_quota_bytes
++                .get_or_insert(cfg.local_delegate_secret_quota_bytes);
+             self.per_user_inactive_ttl_secs
+                 .get_or_insert(cfg.per_user_inactive_ttl_secs);
+             self.inactive_user_sweep_interval_secs
+@@ -2108,6 +2122,9 @@ impl ConfigArgs {
+             per_user_secret_quota_bytes: self
+                 .per_user_secret_quota_bytes
+                 .unwrap_or(crate::wasm_runtime::DEFAULT_PER_USER_SECRET_QUOTA_BYTES as u64),
++            local_delegate_secret_quota_bytes: self
++                .local_delegate_secret_quota_bytes
++                .unwrap_or(crate::wasm_runtime::DEFAULT_LOCAL_DELEGATE_SECRET_QUOTA_BYTES),
+             per_user_inactive_ttl_secs: self
+                 .per_user_inactive_ttl_secs
+                 .unwrap_or(default_per_user_inactive_ttl_secs()),
+@@ -2493,6 +2510,16 @@ pub struct Config {
+         rename = "per-user-secret-quota"
      )]
-     DebugWasmRejected { sections: String },
-+    /// A contract this node does not hold arrived with parameters over
-+    /// [`crate::wasm_runtime::MAX_PARAMETERS_SIZE`]. Rejected before it is
-+    /// stored or forwarded.
-+    #[error("{0}")]
-+    ParametersTooLarge(crate::wasm_runtime::ParametersTooLarge),
+     pub per_user_secret_quota_bytes: u64,
++    /// Per-delegate quota in bytes for [`crate::wasm_runtime::SecretScope::Local`]
++    /// secret storage: every file under the delegate's secrets directory except
++    /// the hosted `users/` tree (value blobs, `.keys`, `.snapshots/`), each
++    /// charged in 4 KiB units. Only growth past it is rejected; nothing is
++    /// evicted. Default 64 MiB; `0` disables.
++    #[serde(
++        default = "default_local_delegate_secret_quota_bytes",
++        rename = "local-delegate-secret-quota"
++    )]
++    pub local_delegate_secret_quota_bytes: u64,
+     /// Inactivity TTL in seconds after which a HOSTED user's entire per-user
+     /// data is reclaimed by a background sweep (#4561, P5 of #4381). Durable,
+     /// real-calendar time (survives restarts). Default 2_592_000 (30 days);
+@@ -3186,6 +3213,12 @@ fn default_per_user_secret_quota_bytes() -> u64 {
+     crate::wasm_runtime::DEFAULT_PER_USER_SECRET_QUOTA_BYTES as u64
  }
  
- #[cfg(test)]
-```
-
-**File**: `crates/core/src/contract/executor/pool_tests.rs` (modified, +1/-0)
-```diff
-@@ -10,6 +10,7 @@ mod identical_input_probe_tests;
- mod merge_rejected_tests;
- mod no_change_validation_tests;
- mod non_idempotent_detector_tests;
-+mod params_bound_tests;
- #[cfg(feature = "wasmtime-backend")]
- mod params_integrity_wasm_tests;
- mod related_contract_tests;
-```
-
-**File**: `crates/core/src/contract/executor/pool_tests/disk_budget_gate_tests.rs` (modified, +11/-7)
-```diff
-@@ -50,7 +50,7 @@ use super::super::mock_runtime::test::create_test_contract as test_contract;
- /// them mid-run would tear down the OpManager's channels). The guard's concrete
- /// types are erased behind `Box<dyn Any>` so this helper needs no fragile type
- /// annotations for the channel halves.
--async fn build_op_manager(id: &str) -> (Arc<OpManager>, Box<dyn std::any::Any>) {
-+pub(super) async fn build_op_manager(id: &str) -> (Arc<OpManager>, Box<dyn std::any::Any>) {
-     let config_args = ConfigArgs {
-         id: Some(id.to_string()),
-         mode: Some(OperationMode::Local),
-@@ -102,7 +102,7 @@ async fn build_op_manager(id: &str) -> (Arc<OpManager>, Box<dyn std::any::Any>)
- /// silently raised to MIN and the gate would never fire. We therefore run at
- /// realistic scale — `state_seed` is a large integer, but it is only a counter
- /// (no real disk is written).
--fn install_tight_budget(
-+pub(super) fn install_tight_budget(
-     op_manager: &OpManager,
-     seed_key: ContractKey,
-     state_seed: u64,
-@@ -342,10 +342,14 @@ async fn v1_put_second_instance_same_code_not_double_charged() {
- 
-     let seed_key = test_contract(b"disk_budget_dedup_seed_key").key();
- 
--    // Budget sized so ONE blob + both states fit exactly; a SECOND blob charge
--    // (the double-count bug) would overshoot and reject the second PUT.
-+    // Each instance's parameters are charged too (3 bytes each).
-+    let params_len = 3 + 3;
++/// Default per-delegate Local secret quota (64 MiB), from
++/// [`crate::wasm_runtime::DEFAULT_LOCAL_DELEGATE_SECRET_QUOTA_BYTES`].
++fn default_local_delegate_secret_quota_bytes() -> u64 {
++    crate::wasm_runtime::DEFAULT_LOCAL_DELEGATE_SECRET_QUOTA_BYTES
++}
 +
-+    // Budget sized so ONE blob + both states + both parameter sets fit
-+    // exactly; a SECOND blob charge (the double-count bug) would overshoot
-+    // and reject the second PUT.
-     let budget = MIN_DEFAULT_HOSTING_BUDGET_BYTES;
--    let state_seed = budget - blob_len - state1_len - state2_len;
-+    let state_seed = budget - blob_len - state1_len - state2_len - params_len;
-     assert!(
-         state_seed + 2 * blob_len + state1_len + state2_len > budget,
-         "test math: a second wasm charge must overshoot the budget"
-@@ -1346,7 +1350,7 @@ async fn v1_put_partial_store_params_and_delete_failure_preserves_code_and_clear
- // Direct `Executor<Runtime>::verify_and_store_contract` rollback tests
- // ============================================================================
+ /// Default inactive-user TTL (30 days). Resolves to
+ /// [`crate::wasm_runtime::DEFAULT_PER_USER_INACTIVE_TTL_SECS`], the single
+ /// source of truth, so the operator-facing default and the sweep's fallback
+@@ -14826,6 +14859,7 @@ shutdown-drain-secs = 42
+             max_hosting_disk: None,
+             hosting_mem_share: None,
+             per_user_secret_quota_bytes: None,
++            local_delegate_secret_quota_bytes: None,
+             per_user_inactive_ttl_secs: None,
+             inactive_user_sweep_interval_secs: None,
+             module_cache_budget_bytes: None,
+@@ -14990,6 +15024,7 @@ shutdown-drain-secs = 42
+             max_hosting_disk: 9_876_543_210,
+             hosting_mem_share: 0.21,
+             per_user_secret_quota_bytes: 7_654_321,
++            local_delegate_secret_quota_bytes: 5_432_109,
+             per_user_inactive_ttl_secs: 1_234_567,
+             inactive_user_sweep_interval_secs: 7_200,
+             module_cache_budget_bytes: 987_654_321,
+@@ -15142,6 +15177,7 @@ shutdown-drain-secs = 42
+             max_hosting_disk,
+             hosting_mem_share,
+             per_user_secret_quota_bytes,
++            local_delegate_secret_quota_bytes,
+             per_user_inactive_ttl_secs,
+             inactive_user_sweep_interval_secs,
  
--async fn build_real_runtime_executor(
-+pub(super) async fn build_real_runtime_executor(
-     op_manager: Arc<OpManager>,
- ) -> (
-     Executor<crate::wasm_runtime::Runtime>,
-@@ -1386,7 +1390,7 @@ async fn build_real_runtime_executor(
-     (executor, contracts_dir, temp_dir)
+```
+
+**File**: `crates/core/src/config/report_redaction.rs` (modified, +1/-0)
+```diff
+@@ -36,6 +36,7 @@ pub const SAFE_CONFIG_KEYS: &[&str] = &[
+     "max-hosting-disk",
+     "hosting-mem-share",
+     "per-user-secret-quota",
++    "local-delegate-secret-quota",
+     "per-user-inactive-ttl",
+     "inactive-user-sweep-interval",
+     "module-cache-budget-bytes",
+```
+
+**File**: `crates/core/src/contract/executor.rs` (modified, +57/-1)
+```diff
+@@ -2389,7 +2389,8 @@ where
+         // tracker inside SecretsStore — so accounting is shared even though each
+         // executor builds its own store.
+         let secret_store = SecretsStore::new(config.secrets_dir(), config.secrets.clone(), db)?
+-            .with_user_quota(config.per_user_secret_quota_bytes);
++            .with_user_quota(config.per_user_secret_quota_bytes)
++            .with_local_delegate_quota(config.local_delegate_secret_quota_bytes);
+ 
+         Ok((contract_store, delegate_store, secret_store))
+     }
+@@ -2451,6 +2452,41 @@ pub(crate) mod test_fixtures {
+ mod tests {
+     use super::*;
+ 
++    /// The operator's `local-delegate-secret-quota` (including `0`, which
++    /// disables it) reaches the secrets store the runtime builds. Fails if the
++    /// builder call is dropped from `get_runtime_stores`.
++    #[tokio::test]
++    async fn configured_local_delegate_secret_quota_reaches_the_runtime_store() {
++        use crate::config::{ConfigArgs, ConfigPathsArgs};
++        for configured in [Some(0u64), Some(12_345_678), None] {
++            let temp = tempfile::tempdir().unwrap();
++            let args = ConfigArgs {
++                mode: Some(crate::local_node::OperationMode::Local),
++                config_paths: ConfigPathsArgs {
++                    config_dir: Some(temp.path().to_path_buf()),
++                    data_dir: Some(temp.path().to_path_buf()),
++                    log_dir: Some(temp.path().to_path_buf()),
++                },
++                local_delegate_secret_quota_bytes: configured,
++                ..Default::default()
++            };
++            let config = args.build().await.unwrap();
++            let db_dir = temp.path().join("test-db");
++            std::fs::create_dir_all(&db_dir).unwrap();
++            let db = crate::contract::storages::Storage::new(&db_dir)
++                .await
++                .unwrap();
++            let (_, _, secrets) =
++                Executor::<Runtime>::get_runtime_stores(&config, db, None).unwrap();
++            assert_eq!(
++                secrets.local_delegate_quota_limit_bytes(),
++                configured
++                    .unwrap_or(crate::wasm_runtime::DEFAULT_LOCAL_DELEGATE_SECRET_QUOTA_BYTES),
++                "configured {configured:?}"
++            );
++        }
++    }
++
+     /// The per-executor byte budgets stay within their documented clamps, and the
+     /// aggregate of EVERY declared cache ceiling stays a safe fraction of the
+     /// node's memory — on a production gateway AND on a peer running under a
+@@ -3113,6 +3149,26 @@ mod tests {
+                 "DEFAULT_PER_USER_SECRET_QUOTA_BYTES",
+                 "per-user on-DISK secret quota, not RAM",
+             ),
++            (
++                "DEFAULT_LOCAL_DELEGATE_SECRET_QUOTA_BYTES",
++                "per-delegate on-DISK secret quota, not RAM",
++            ),
++            (
++                "MAX_KEY_REGISTRY_FILE_BYTES",
++                "upper bound on the `.keys` file this code writes, not a resident budget",
++            ),
++            (
++                "MAX_LEGACY_KEY_REGISTRY_FILE_BYTES",
++                "per-read bound on one `.keys` file, held only while it is read",
++            ),
++            (
++                "MAX_SECRET_KEY_BYTES",
++                "per-call bound on a delegate secret key, not a resident budget",
++            ),
++            (
++                "MAX_SECRET_VALUE_BYTES",
++                "per-call bound on a delegate secret value, not a resident budget",
++            ),
+             (
+                 "PUT_TERMINAL_CAUSE_MAX_BYTES",
+                 "truncation limit for a log field",
+```
+
+**File**: `crates/core/src/wasm_runtime.rs` (modified, +6/-5)
+```diff
+@@ -153,11 +153,12 @@ pub(crate) use runtime::{
+ };
+ pub use runtime::{ContractExecError, Runtime};
+ pub use secrets_store::{
+-    BlobCensus, DEFAULT_LAST_SEEN_DEBOUNCE_SECS, DEFAULT_PER_USER_INACTIVE_TTL_SECS,
+-    DEFAULT_PER_USER_SECRET_QUOTA_BYTES, ExportSecretEntry, KekCheckInspection, KekCheckState,
+-    KekResetError, KekResetReport, MigrationReport, SecretScope, SecretStoreError, SecretsStore,
+-    UserId, UserSecretContext, inspect_kek_check, kek_reset, should_spawn_inactive_user_sweep,
+-    spawn_inactive_user_sweep, stamp_user_last_seen, wall_clock_unix_secs,
++    BlobCensus, DEFAULT_LAST_SEEN_DEBOUNCE_SECS, DEFAULT_LOCAL_DELEGATE_SECRET_QUOTA_BYTES,
++    DEFAULT_PER_USER_INACTIVE_TTL_SECS, DEFAULT_PER_USER_SECRET_QUOTA_BYTES, ExportSecretEntry,
++    KekCheckInspection, KekCheckState, KekResetError, KekResetReport, MigrationReport, SecretScope,
++    SecretStoreError, SecretsStore, UserId, UserSecretContext, inspect_kek_check, kek_reset,
++    should_spawn_inactive_user_sweep, spawn_inactive_user_sweep, stamp_user_last_seen,
++    wall_clock_unix_secs,
+ };
+ // NOTE: InMemoryContractStore and SimulationStores are available but currently unused
+ // They provide infrastructure for more sophisticated simulation scenarios
+```
+
+**File**: `crates/core/src/wasm_runtime/delegate_api.rs` (modified, +28/-0)
+```diff
+@@ -696,6 +696,34 @@ mod tests {
+         );
+     }
+ 
++    /// create_delegate_sync rejects parameters past `MAX_STORED_PARAMS_BYTES`
++    /// (the most the node reads back from the `.reg` record) before storing
++    /// anything.
++    #[tokio::test]
++    async fn test_create_delegate_rejects_oversized_params() {
++        use crate::contract::delegate_capabilities::MAX_STORED_PARAMS_BYTES;
++        let mut env_holder = TestEnv::new().await;
++
++        // SAFETY: env_holder is alive for the duration of this test
++        let env = unsafe { env_holder.make_env() };
++        let wasm = minimal_delegate_wasm();
++        let params = vec![0u8; MAX_STORED_PARAMS_BYTES + 1];
++        let result = env.create_delegate_sync(&wasm, &params, [0u8; 32], [0u8; 24]);
++        assert!(
++            matches!(result, Err(DelegateCreateError::InvalidParams(_))),
++            "should reject oversized params: {:?}",
++            result
++        );
++        assert_eq!(env.creations_this_call.get(), 0, "nothing was created");
++
++        let at_limit = vec![0u8; MAX_STORED_PARAMS_BYTES];
++        let result = env.create_delegate_sync(&wasm, &at_limit, [0u8; 32], [0u8; 24]);
++        assert!(
++            result.is_ok(),
++            "params at the limit are accepted: {result:?}"
++        );
++    }
++
+     /// create_delegate_sync tracks per-call count correctly via Cell.
+     #[tokio::test]
+     async fn test_create_delegate_counter_tracks_correctly() {
+```
+
+**File**: `crates/core/src/wasm_runtime/native_api.rs` (modified, +229/-2)
+```diff
+@@ -1309,6 +1309,13 @@ pub(super) enum DelegateEnvError {
+     StorageError(String),
  }
  
--async fn load_valid_test_contract(params: Parameters<'static>) -> ContractContainer {
-+pub(super) async fn load_valid_test_contract(params: Parameters<'static>) -> ContractContainer {
-     tokio::task::spawn_blocking(move || {
-         crate::test_utils::load_contract("test-contract-mock-aligned", params)
-     })
-```
-
-**File**: `crates/core/src/contract/executor/pool_tests/params_bound_tests.rs` (added, +394/-0)
-```diff
-@@ -0,0 +1,394 @@
-+//! Contract parameter size bound and parameter disk accounting at the executor
-+//! store chokepoint (`bridged_upsert_contract_state`).
-+//!
-+//! Every path that stores a contract this node does not yet hold reaches this
-+//! chokepoint: the PUT store, GET-reply caching (`PutQuery` with
-+//! `PutOrigin::GetCacheWrite`) and the related-contract fetch. So these tests
-+//! cover the GET-reply cache path as well as the PUT path. They run the real
-+//! `executor_impl.rs` code through `Executor<MockWasmRuntime, MockStateStorage>`
-+//! with a real `OpManager`, so the disk tracker is the production one.
-+
-+use either::Either;
-+use freenet_stdlib::prelude::*;
-+use std::sync::Arc;
-+
-+use crate::contract::executor::{ContractExecutor, Executor};
-+use crate::ring::MIN_DEFAULT_HOSTING_BUDGET_BYTES;
-+use crate::wasm_runtime::{MAX_PARAMETERS_SIZE, MockStateStorage, StateStorage};
-+
-+use super::disk_budget_gate_tests::{
-+    build_op_manager, build_real_runtime_executor, install_tight_budget, load_valid_test_contract,
-+};
-+
-+fn contract_with_params(code: &[u8], params_len: usize) -> ContractContainer {
-+    ContractContainer::Wasm(ContractWasmAPIVersion::V1(WrappedContract::new(
-+        Arc::new(ContractCode::from(code.to_vec())),
-+        Parameters::from(vec![5u8; params_len]),
-+    )))
++/// Count one refusal in `counter` and return the new total on the 1st, 2nd, 4th,
++/// 8th, ... refusal, so a guest looping on bad calls cannot flood the log.
++fn count_for_rate_limited_warn(counter: &std::sync::atomic::AtomicU64) -> Option<u64> {
++    let total = counter.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
++    total.is_power_of_two().then_some(total)
 +}
 +
-+fn params_bytes(op_manager: &crate::node::OpManager) -> u64 {
-+    op_manager
-+        .ring
-+        .disk_usage_stats_for_test()
-+        .expect("tracker seeded")
-+        .params_bytes
-+}
+ /// Errors that can occur during delegate creation via `create_delegate_sync`.
+ #[derive(Debug)]
+ pub(super) enum DelegateCreateError {
+@@ -1320,6 +1327,8 @@ pub(super) enum DelegateCreateError {
+     NodeLimitExceeded,
+     /// Invalid WASM bytes (e.g., exceeds size limit).
+     InvalidWasm(String),
++    /// Parameters larger than `MAX_STORED_PARAMS_BYTES`.
++    InvalidParams(String),
+     /// Delegate store or secret store operation failed.
+     StoreFailed(String),
+ }
+@@ -1620,6 +1629,18 @@ impl DelegateCallEnv {
+             )));
+         }
+ 
++        // The parameters are written to the child's `.reg` record, and the node
++        // reads that record back only up to `MAX_STORED_PARAMS_BYTES`
++        // (`registered_params`), so larger parameters would be stored and
++        // never usable.
++        if params.len() > crate::contract::delegate_capabilities::MAX_STORED_PARAMS_BYTES {
++            return Err(DelegateCreateError::InvalidParams(format!(
++                "parameters size {} exceeds maximum {} bytes",
++                params.len(),
++                crate::contract::delegate_capabilities::MAX_STORED_PARAMS_BYTES
++            )));
++        }
 +
-+/// A new contract whose parameters are one byte over the limit is refused
-+/// before its code, state or parameters are stored, and charges nothing.
-+#[tokio::test(flavor = "current_thread")]
-+async fn new_contract_with_oversized_params_is_rejected_before_storing() {
-+    let (op_manager, _guards) = build_op_manager("params-bound-reject").await;
-+    let seed = contract_with_params(b"params-bound-reject-seed", 0).key();
-+    install_tight_budget(&op_manager, seed, 1_000, MIN_DEFAULT_HOSTING_BUDGET_BYTES);
-+    let before = op_manager.ring.disk_usage_stats_for_test().expect("seeded");
+         // Construct DelegateContainer from raw WASM bytes and params.
+         // The caller provides raw WASM; we wrap it into the versioned DelegateContainer.
+         let params_owned = Parameters::from(params.to_vec());
+@@ -2585,8 +2606,12 @@ pub(super) mod delegate_secrets {
+     /// - `ERR_NOT_IN_PROCESS`: called outside process()
+     /// - `ERR_STORAGE_FAILED`: storage operation failed, or an earlier secret
+     ///   read in this call failed (the call is poisoned, #5857)
+-    /// - `ERR_INVALID_PARAM`: invalid parameter (negative length)
++    /// - `ERR_INVALID_PARAM`: invalid parameter (negative length, a key longer
++    ///   than `MAX_SECRET_KEY_BYTES`, or a value longer than
++    ///   `MAX_SECRET_VALUE_BYTES` unless the key already holds a value at
++    ///   least that large)
+     pub(crate) fn set_secret(key_ptr: i64, key_len: i32, val_ptr: i64, val_len: i32) -> i32 {
++        use crate::wasm_runtime::secrets_store::{MAX_SECRET_KEY_BYTES, MAX_SECRET_VALUE_BYTES};
+         let id = current_instance_id();
+         if id == -1 {
+             tracing::warn!("delegate set_secret called outside process()");
+@@ -2598,6 +2623,18 @@ pub(super) mod delegate_secrets {
+             );
+             return error_codes::ERR_INVALID_PARAM;
+         }
++        if key_len as usize > MAX_SECRET_KEY_BYTES {
++            static REFUSED: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
++            if let Some(total) = count_for_rate_limited_warn(&REFUSED) {
++                tracing::warn!(
++                    key_len,
++                    max_key = MAX_SECRET_KEY_BYTES,
++                    refused_total = total,
++                    "delegate set_secret refused: key too long"
++                );
++            }
++            return error_codes::ERR_INVALID_PARAM;
++        }
+         let Some(info) = MEM_ADDR.get(&id) else {
+             tracing::warn!("instance mem space not recorded for {id}");
+             return error_codes::ERR_NOT_IN_PROCESS;
+@@ -2618,6 +2655,29 @@ pub(super) mod delegate_secrets {
+         // `key_len` bytes within the WASM linear memory.
+         let key_bytes = unsafe { std::slice::from_raw_parts(key_src, key_len as usize) };
+         let secret_id = SecretsId::new(key_bytes.to_vec());
++        let scope = env.secret_scope();
 +
-+    let storage = MockStateStorage::new();
-+    let mut executor =
-+        Executor::new_mock_wasm("t", storage.clone(), None, Some(op_manager.clone()))
-+            .await
-+            .expect("build executor");
-+    let contract = contract_with_params(b"params-bound-reject", MAX_PARAMETERS_SIZE + 1);
-+    let key = contract.key();
-+
-+    let result = executor
-+        .upsert_contract_state(
-+            key,
-+            Either::Left(WrappedState::new(vec![1u8; 32])),
-+            RelatedContracts::default(),
-+            Some(contract),
-+        )
-+        .await;
-+    let err = result.expect_err("oversized params for a new contract must be rejected");
-+    // A request error (the client is told why, the node carries on). The
-+    // state store's own check behind this one would also refuse, but as an
-+    // internal storage error after the code was written and rolled back.
-+    assert!(err.is_request(), "must be a request error, got: {err}");
-+    let msg = err.to_string();
-+    assert!(
-+        msg.contains("parameters are") && msg.contains("limit"),
-+        "rejection must name the parameter limit, got: {msg}"
-+    );
-+
-+    assert_eq!(storage.get(&key).await.unwrap(), None, "no state stored");
-+    assert_eq!(
-+        storage.get_params(&key).await.unwrap(),
-+        None,
-+        "no params stored"
-+    );
-+    let after = op_manager.ring.disk_usage_stats_for_test().expect("seeded");
-+    assert_eq!(after.wasm_bytes, before.wasm_bytes, "no wasm charged");
-+    assert_eq!(after.params_bytes, 0, "no params charged");
-+    assert_eq!(after.total_bytes, before.total_bytes);
-+}
-+
-+/// Parameters of exactly the limit are stored, charged to the disk accounting
-+/// on admission, and released when the contract's storage is reclaimed.
-+#[tokio::test(flavor = "current_thread")]
-+async fn params_at_the_limit_are_admitted_charged_and_released_on_removal() {
-+    let (op_manager, _guards) = build_op_manager("params-bound-at-limit").await;
-+    let seed = contract_with_params(b"params-bound-at-limit-seed", 0).key();
-+    install_tight_budget(&op_manager, seed, 1_000, MIN_DEFAULT_HOSTING_BUDGET_BYTES);
-+    let total_before = op_manager
-+        .ring
-+        .disk_usage_stats_for_test()
-+        .expect("seeded")
-+        .total_bytes;
-+
-+    let storage = MockStateStorage::new();
-+    let mut executor =
-+        Executor::new_mock_wasm("t", storage.clone(), None, Some(op_manager.clone()))
-+            .await
-+            .expect("build executor");
-+    let contract = contract_with_params(b"params-bound-at-limit", MAX_PARAMETERS_SIZE);
-+    let key = contract.key();
-+    let blob_len = contract.data().len() as u64;
-+    let state = WrappedState::new(vec![1u8; 32]);
-+
-+    executor
-+        .upsert_contract_state(
-+            key,
-+            Either::Left(state.clone()),
-+            RelatedContracts::default(),
-+            Some(contr
-```
-
-**File**: `crates/core/src/contract/executor/runtime/contract_ops.rs` (modified, +47/-8)
-```diff
-@@ -32,12 +32,21 @@ impl Executor<Runtime> {
-             // through `state_store.update`, which writes state only, so without this
-             // a re-PUT could not repair a params row that `verified_stored_params`
-             // refuses.
--            if let Err(e) = self.state_store.ensure_params(key, params.clone()).await {
--                tracing::warn!(
--                    contract = %key,
--                    error = %e,
--                    "Failed to persist contract parameters to state_store"
--                );
-+            match self.state_store.ensure_params(key, params.clone()).await {
-+                // Charge the parameters just written (a held contract with a
-+                // missing params row) to the disk accounting. Idempotent.
-+                Ok(()) => {
-+                    if let Some(op_manager) = &self.op_manager {
-+                        op_manager.ring.record_params_write(&key, params.size());
-+                    }
-+                }
-+                Err(e) => {
++        // A value over the cap is accepted only as a rewrite of a value that is
++        // already stored at least that large (written before the cap existed),
++        // so such a delegate can still update it, never grow it. The stored size
++        // is estimated from the blob's file length; the quota still applies.
++        if val_len as usize > MAX_SECRET_VALUE_BYTES {
++            let stored =
++                env.secret_store()
++                    .stored_plaintext_len(&env.delegate_key, &secret_id, &scope);
++            if stored.is_none_or(|stored| val_len as u64 > stored) {
++                static REFUSED: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
++                if let Some(total) = count_for_rate_limited_warn(&REFUSED) {
 +                    tracing::warn!(
-+                        contract = %key,
-+                        error = %e,
-+                        "Failed to persist contract parameters to state_store"
-+                    );
-+                }
-             }
- 
-             // Contract already exists — merge states locally and broadcast async.
-@@ -450,10 +459,31 @@ impl Executor<Runtime> {
-         let is_new_contract = match self.state_store.get(&key).await {
-             Ok(_) => false,
-             Err(StateStoreError::MissingContract(_)) => true,
--            Err(err @ (StateStoreError::Any(_) | StateStoreError::StateTooLarge { .. })) => {
-+            Err(
-+                err @ (StateStoreError::Any(_)
-+                | StateStoreError::StateTooLarge { .. }
-+                | StateStoreError::ParametersTooLarge { .. }),
-+            ) => {
-                 return Err(ExecutorError::other(err));
-             }
-         };
-+        // Parameter size bound for a contract new to this node (see
-+        // `bridged_upsert_contract_state_inner`). Rejected before any code,
-+        // state or parameters are stored.
-+        if is_new_contract {
-+            if let Err(too_large) = crate::wasm_runtime::check_new_contract_parameters(&params) {
-+                tracing::warn!(
-+                    contract = %key,
-+                    size_bytes = too_large.size,
-+                    limit_bytes = too_large.limit,
-+                    "Rejecting new contract: parameters too large"
-+                );
-+                return Err(ExecutorError::request(StdContractError::Put {
-+                    key,
-+                    cause: too_large.to_string().into(),
-+                }));
-+            }
-+        }
-         let instance_already_indexed = self
-             .runtime
-             .contract_store
-@@ -532,6 +562,7 @@ impl Executor<Runtime> {
-         };
- 
-         let written_bytes = state.as_ref().len();
-+        let params_size = params.size();
-         let store_result: Result<(), ExecutorError> = async {
-             // Validate with depth=1 related contract resolution.
-             //
-@@ -577,7 +608,11 @@ impl Executor<Runtime> {
-             // wasm charge below for new contracts so a rejected PUT leaves no
-             // partial state on disk.
-             if let Some(op_manager) = &self.op_manager {
--                if let Err(over) = op_manager.ring.admit_state_write(&key, written_bytes) {
-+                if let Err(over) =
-+                    op_manager
-+                        .ring
-+                        .admit_state_write(&key, written_bytes, params_size)
-+                {
-                     tracing::warn!(
-                         contract = %key,
-                         %over,
-@@ -635,6 +670,10 @@ impl Executor<Runtime> {
-         // its rustdoc and `RuntimePool::remove_contract` for the
-         // EvictContract re-host race this closes.
-         if let Some(op_manager) = &self.op_manager {
-+            // Parameters first, so the hosting-cache refresh in
-+            // `commit_state_write` charges them. A re-store records the same
-+            // size again, which moves nothing.
-+            op_manager.ring.record_params_write(&key, params_size);
-             op_manager.ring.commit_state_write(&key, written_bytes);
-         }
- 
-```
-
-**File**: `crates/core/src/contract/executor/runtime/executor_impl.rs` (modified, +53/-9)
-```diff
-@@ -494,7 +494,11 @@ where
-         let is_new_contract = match self.state_store.get(&key).await {
-             Ok(_) => false,
-             Err(StateStoreError::MissingContract(_)) => true,
--            Err(err @ (StateStoreError::Any(_) | StateStoreError::StateTooLarge { .. })) => {
-+            Err(
-+                err @ (StateStoreError::Any(_)
-+                | StateStoreError::StateTooLarge { .. }
-+                | StateStoreError::ParametersTooLarge { .. }),
-+            ) => {
-                 return Err(ExecutorError::other(err));
-             }
-         };
-@@ -514,6 +518,26 @@ where
-             }));
-         }
- 
-+        // Parameter size bound for a contract new to this node, checked before
-+        // its code, state or parameters are stored. This is the chokepoint every
-+        // network path reaches (PUT store, GET-reply caching, auto-fetch); an
-+        // already-stored contract is never checked, so parameters stored before
-+        // the bound existed keep working.
-+        if is_new_contract {
-+            if let Err(too_large) = crate::wasm_runtime::check_new_contract_parameters(&params) {
-+                tracing::warn!(
-+                    contract = %key,
-+                    size_bytes = too_large.size,
-+                    limit_bytes = too_large.limit,
-+                    "Rejecting new contract: parameters too large"
-+                );
-+                return Err(ExecutorError::request(StdContractError::Put {
-+                    key,
-+                    cause: too_large.to_string().into(),
-+                }));
-+            }
-+        }
-+
-         let instance_already_indexed = self.bridged_lookup_key(key.id()).is_some();
- 
-         let mut pending = PendingNewContractRollback::default();
-@@ -644,12 +668,22 @@ where
-             // `state_store.update()` (which writes state only). New contracts
-             // persist params atomically via `state_store.store()` once validated.
-             if !is_new_contract && code.is_some() {
--                if let Err(e) = self.state_store.ensure_params(key, params.clone()).await {
--                    tracing::warn!(
--                        contract = %key,
--                        error = %e,
--                        "Failed to persist contract parameters to state_store"
--                    );
-+                match self.state_store.ensure_params(key, params.clone()).await {
-+                    // Charge the parameters just written (a held contract with
-+                    // a missing params row), so the disk accounting and the
-+                    // hosting cache's next refresh count them. Idempotent.
-+                    Ok(()) => {
-+                        if let Some(op_manager) = &self.op_manager {
-+                            op_manager.ring.record_params_write(&key, params.size());
-+                        }
-+                    }
-+                    Err(e) => {
-+                        tracing::warn!(
-+                            contract = %key,
-+                            error = %e,
-+                            "Failed to persist contract parameters to state_store"
-+                        );
-+                    }
-                 }
-             }
- 
-@@ -799,7 +833,11 @@ where
-                                 // network via the non-fatal `StdContractError::Put`.
-                                 if let Some(op_manager) = &self.op_manager {
-                                     if let Err(over) =
--                                        op_manager.ring.admit_state_write(&key, written_bytes)
-+                                        op_manager.ring.admit_state_write(
-+                                            &key,
-+                                            written_bytes,
-+                                            params.size(),
-+                                        )
-                                     {
-                                         tracing::warn!(
-                                             contract = %key,
-@@ -848,6 +886,9 @@ where
-                                 // See its rustdoc and `RuntimePool::remove_contract`
-                                 // for the EvictContract re-host race this closes.
-                                 if let Some(op_manager) = &self.op_manager {
-+                                    // Parameters first, so the hosting-cache
-+                                    // refresh in `commit_state_write` charges them.
-+                                    op_manager.ring.record_params_write(&key, params.size());
-                                     op_manager.ring.commit_state_write(&key, written_bytes);
-                                 }
- 
-@@ -1005,7 +1046,10 @@ where
-                     }));
-                 }
-                 Err(StateStoreError::Any(err)) => return Err(ExecutorError::other(err)),
--                Err(err @ StateStoreError::StateTooLarge { .. }) => {
-+                Err(
-+                    err @ (StateStoreError::StateTooLarge { .. }
++                        val_len,
++                        max_value = MAX_SECRET_VALUE_BYTES,
++                        refused_total = total,
++                        "delegate set_secret refused: value too long"
 +             
 ```
 
+**File**: `crates/core/src/wasm_runtime/secret_snapshots.rs` (modified, +141/-0)
+```diff
+@@ -749,6 +749,45 @@ pub fn list_snapshots(snap_dir: &Path) -> std::io::Result<Vec<SnapshotMetadata>>
+     Ok(out)
+ }
+ 
++/// Snapshot files of one Local delegate that may be deleted to make room:
++/// every snapshot under `<delegate_dir>/.snapshots/<secret>/` except the newest
++/// one of each secret, oldest first across all secrets. Files whose names are
++/// not snapshot names and non-regular entries are not listed. A missing
++/// `.snapshots` directory yields an empty list.
++///
++/// Read-only: the caller decides how many to delete and does the unlinking.
++pub(crate) fn reclaimable_snapshots(delegate_dir: &Path) -> std::io::Result<Vec<SnapshotMetadata>> {
++    let rd = match fs::read_dir(delegate_dir.join(SNAPSHOTS_DIR)) {
++        Ok(rd) => rd,
++        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
++        Err(e) => return Err(e),
++    };
++    let mut out: Vec<SnapshotMetadata> = Vec::new();
++    for entry in rd {
++        let entry = entry?;
++        if !entry.file_type()?.is_dir() {
++            continue;
++        }
++        // `list_snapshots` is sorted oldest first; the newest stays.
++        let mut snaps = list_snapshots(&entry.path())?;
++        snaps.pop();
++        out.extend(snaps);
++    }
++    out.sort_by(|a, b| {
++        (
++            a.timestamp_ms,
++            a.suffix.map_or((0u8, 0u32), |n| (1, n)),
++            &a.path,
++        )
++            .cmp(&(
++                b.timestamp_ms,
++                b.suffix.map_or((0u8, 0u32), |n| (1, n)),
++                &b.path,
++            ))
++    });
++    Ok(out)
++}
++
+ /// Parse a snapshot file name back into its epoch-millis timestamp and
+ /// optional numeric collision suffix.
+ ///
+@@ -1117,6 +1156,11 @@ pub fn sweep_secret_snapshots(
+         }
+     }
+ 
++    // Every exit from here on may follow deleted history, and the per-delegate
++    // quota counters do not see the sweep delete it; drop them on the way out
++    // so each re-seeds from disk on its next write.
++    let _quota_counters = InvalidateLocalQuotaCounters(base_path);
++
+     // Phase 1: per-secret thinning + empty-directory cleanup.
+     for (_, delegate_dir) in &delegate_dirs {
+         let snapshots_dir = delegate_dir.join(SNAPSHOTS_DIR);
+@@ -1297,6 +1341,17 @@ pub fn sweep_secret_snapshots(
+     outcome
+ }
+ 
++/// Drops the per-delegate Local quota counters under the path on `Drop`, so
++/// every return path of [`sweep_secret_snapshots`] after it deletes anything
++/// invalidates them.
++struct InvalidateLocalQuotaCounters<'a>(&'a Path);
++
++impl Drop for InvalidateLocalQuotaCounters<'_> {
++    fn drop(&mut self) {
++        super::secrets_store::invalidate_local_quota_counters(self.0);
++    }
++}
++
+ /// Pure spawn predicate for [`spawn_secret_snapshot_sweep`], separated from
+ /// process-global environment lookup so it can be unit-tested without env races.
+ pub(crate) fn should_spawn_secret_snapshot_sweep(disable_env: Option<&std::ffi::OsStr>) -> bool {
+@@ -1427,6 +1482,92 @@ pub fn spawn_secret_snapshot_sweep(
+ mod tests {
+     use super::*;
+ 
++    fn touch(dir: &Path, name: &str) {
++        fs::create_dir_all(dir).unwrap();
++        fs::write(dir.join(name), b"x").unwrap();
++    }
++
++    fn names(v: &[SnapshotMetadata]) -> Vec<String> {
++        v.iter()
++            .map(|m| m.path.file_name().unwrap().to_str().unwrap().to_string())
++            .collect()
++    }
++
++    /// `reclaimable_snapshots` of a delegate with no `.snapshots` directory is
++    /// empty, not an error.
++    #[test]
++    fn reclaimable_snapshots_without_a_snapshots_dir_is_empty() {
++        let tmp = tempfile::tempdir().unwrap();
++        assert!(reclaimable_snapshots(tmp.path()).unwrap().is_empty());
++    }
++
++    /// Names that are not snapshots, loose files and directories inside a
++    /// secret's directory are never listed; the newest real snapshot of each
++    /// secret is withheld.
++    #[test]
++    fn reclaimable_snapshots_ignores_non_snapshots_and_keeps_newest() {
++        let tmp = tempfile::tempdir().unwrap();
++        let snaps = tmp.path().join(SNAPSHOTS_DIR);
++        let a = snaps.join("a");
++        touch(&a, "00000000000000000010");
++        touch(&a, "00000000000000000020");
++        touch(&a, "junk");
++        touch(&a, "00000000000000000030.tmp");
++        fs::create_dir_all(a.join("00000000000000000040")).unwrap();
++        // A loose file directly under `.snapshots`.
++        fs::write(snaps.join("loose"), b"x").unwrap();
++        // A secret with a single snapshot: nothing reclaimable.
++        touch(&snaps.join("b"), "00000000000000000005");
++        assert_eq!(
++            names(&reclaimable_snapshots(tmp.path()).unwrap()),
++            vec!["00000000000000000010"]
++        );
++    }
++
++    /// Order is by timestamp, then collision suffix (none first), across
++    /// secrets; the newest of each secret is withheld.
++    #[test]
++    fn reclaimable_snapshots_orders_by_stamp_then_suffix() {
++        let tmp = tempfile::tempdir().unwrap();
++       
+```
+
+**File**: `crates/core/src/wasm_runtime/secrets_store.rs` (modified, +4/-2)
+```diff
+@@ -47,11 +47,13 @@ pub use user::{
+     user_id,
+ };
+ 
++pub(crate) use quota::invalidate_local_quota_counters;
+ #[allow(unused_imports)]
+ pub use quota::{
+-    DEFAULT_PER_USER_INACTIVE_TTL_SECS, DEFAULT_PER_USER_SECRET_QUOTA_BYTES,
+-    MAX_RECLAIMS_PER_SWEEP, SWEEP_MAX_GAP_INTERVAL_MULTIPLE,
++    DEFAULT_LOCAL_DELEGATE_SECRET_QUOTA_BYTES, DEFAULT_PER_USER_INACTIVE_TTL_SECS,
++    DEFAULT_PER_USER_SECRET_QUOTA_BYTES, MAX_RECLAIMS_PER_SWEEP, SWEEP_MAX_GAP_INTERVAL_MULTIPLE,
+ };
++pub(crate) use store::{MAX_SECRET_KEY_BYTES, MAX_SECRET_VALUE_BYTES};
+ 
+ #[allow(unused_imports)]
+ pub use sweep::{
+```
+
 #### Recent Merged Pull Requests:
+- **PR #6819** (2026-12-11): fix: bound local delegate secret storage (@sanity)
 - **PR #6817** (2026-12-11): fix(subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass (@sanity)
 - **PR #6816** (2026-12-11): fix: bound contract parameter size and count parameters in disk accounting (@sanity)
 - **PR #6815** (2026-12-11): feat(telemetry): report join-failure reasons and gateway-transient-only state (@sanity)
 - **PR #6812** (2026-12-11): fix(contract-store): load the contract and delegate index past a corrupted row (@sanity)
-- **PR #6807** (2026-12-11): fix(subscribe): back off client SUBSCRIBE/GET for a key the network just reported NotFound (@sanity)
-- **PR #6806** (2026-12-11): test: make the connection-drop test reach its assertions (@sanity)
+- **PR #6809** (2026-12-12): fix: give version-discovery tests their own tracker instance (@sanity)
 
 ---
 
@@ -2624,73 +2890,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass
+## X. wasm): scale compile_worker data floor with compile thread count
 
 **RULE**:
-When implementing operations in `crates/core/src/operations/get/op_ctx_task.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/bin/commands/service/linux.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9fcc3731`: subscribe): arm the NotFound backoff after 3 misses so app retry ladders pass. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `241dc182`: wasm): scale compile_worker data floor with compile thread count. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/operations/get/op_ctx_task.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/bin/commands/service/linux.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    use crate::operations::not_found_backoff::{ARMED_BASE_WINDOW, ARMING_RECORDS, ARMING_SPAN};
-    /// Run `ARMING_RECORDS` client GETs one second apart. Each must walk the
-    /// network (nothing is suppressed before the key arms); the last one
-    /// arms it.
-    async fn arm_with_gets(
-        op_manager: &Arc<OpManager>,
-        served: &AtomicUsize,
-        instance_id: ContractInstanceId,
-    ) {
-        for i in 0..ARMING_RECORDS {
-            if i > 0 {
-                tokio::time::advance(Duration::from_secs(1)).await;
-            }
-            let before = served.load(Ordering::SeqCst);
-            assert!(is_not_found(&client_get(op_manager, instance_id).await));
-            assert!(
-                served.load(Ordering::SeqCst) > before,
-                "GET {} reached the network",
-                i + 1
-            );
-        }
-        assert!(remaining(op_manager, &instance_id).is_some(), "armed");
-    }
-
-        arm_with_gets(&op_manager, &served, instance_id).await;
-        // The first two delegate GETs and the third, which arms the key,
-        // all walk.
-        for _ in 0..ARMING_RECORDS {
-            let before = served.load(Ordering::SeqCst);
-            
+# and needs headroom under it: below about 2.49 GiB (2.35 to 2.78 GiB by CPU
+# quota) its startup check fails and compiles are not bounded; above that,
+# while headroom is short, `enforce` refuses new contract code for the moment.
+# and needs headroom under it: below about 2.49 GiB (2.35 to 2.78 GiB by CPU
+# quota) its startup check fails and compiles are not bounded; above that,
+# while headroom is short, `enforce` refuses new contract code for the moment.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    use crate::operations::not_found_backoff::BASE_WINDOW;
-        let first = client_get(&op_manager, instance_id).await;
-        assert!(is_not_found(&first));
-        let outcome = delegate_get(
-            &op_manager,
-            instance_id,
-            crate::ring::DemandOrigin::DelegateGet,
-        )
-        .await;
-        assert!(matches!(outcome, SubOpGetOutcome::NotFound(_)));
-        assert!(walked >= 1);
-        // The next cycle, still inside the first window (at least 24 s).
-        tokio::time::advance(Duration::from_secs(10)).await;
-        op_manager
-            .ring
-            .not_found_backoff()
-            .record_not_found(instance_id, tokio::time::Instant::now());
+# and needs headroom under it: below about 2.34 GiB its startup check fails and
+# compiles are not bounded; above that, while headroom is short, `enforce`
+# refuses new contract code for the moment.
+# and needs headroom under it: below about 2.34 GiB its startup check fails and
+# compiles are not bounded; above that, while headroom is short, `enforce`
+# refuses new contract code for the moment.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9fcc3731` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `241dc182` are properly handled with clean fallback behavior.

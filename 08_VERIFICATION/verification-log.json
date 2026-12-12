@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-JT7D",
-    "timestamp": "2026-12-10T03:44:36.505Z",
-    "repository": "zvec-ai/zvec-grep",
-    "learningId": "learn-github-zvec-ai-zvec-grep",
-    "contentHash": "37d08c5b4c8ba48f436cc7b084e0701fdf564507680b37ea51658c275843fa78",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-K4GW",
-    "timestamp": "2026-12-10T03:44:51.104Z",
-    "repository": "ydb-platform/ydb",
-    "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "907927598ab1f7a498d3ecb46b340baf8a0f4280af3c73f30c1e0ec036b67842",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-Y0XE",
-    "timestamp": "2026-12-10T03:55:39.698Z",
-    "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
-    "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
-    "contentHash": "76b6669b326cb38b87fef43dec25b1d270a4faaa178b0de3ce7616e7c17a7e60",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-Y9XD",
-    "timestamp": "2026-12-10T03:55:51.361Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "75e7b89eec28f9baf4052ac06cb16266606c309c7eb967bab6f8774a5496c972",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-BTFS",
     "timestamp": "2026-12-10T04:06:23.176Z",
     "repository": "unsloth/Qwen-Image-2.1-GGUF",
@@ -7490,6 +7430,66 @@
     "repository": "saltstack/salt",
     "learningId": "learn-github-saltstack-salt",
     "contentHash": "2b432e8d4dc2ad6b9312040dc5a648daf6fe5e48269d9b185edc28f9a0192bb1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-CKNX",
+    "timestamp": "2026-12-12T02:46:20.061Z",
+    "repository": "meta-llama/Llama-2-7b-chat-hf",
+    "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
+    "contentHash": "d33038e44c286a57f43c612f71720ea3ebe5c920444bdb4669608765caccd694",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-CPWK",
+    "timestamp": "2026-12-12T02:46:26.852Z",
+    "repository": "react/metro",
+    "learningId": "learn-github-react-metro",
+    "contentHash": "38162b2de10cda6f7b59bec7b31b95c8c5f7d9a2d3ef587ad6559bc026a51235",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-CT10",
+    "timestamp": "2026-12-12T02:46:30.900Z",
+    "repository": "aws/aws-cdk",
+    "learningId": "learn-github-aws-aws-cdk",
+    "contentHash": "8bac7f333cfe41063461cb3ea7a7378d4741a69d3fcc1e1893cf825e1276272b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-CU9X",
+    "timestamp": "2026-12-12T02:46:32.517Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "0e8c7342fa0e522e021ea77520272599e007e5d5bb02d33689f94c6e9674a341",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

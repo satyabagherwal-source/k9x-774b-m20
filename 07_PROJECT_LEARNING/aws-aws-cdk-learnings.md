@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source**: github ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
-> **Source Version**: `dbf37d43`  
+> **Source Version**: `c10b25c8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T07:23:32.626Z  
+> **Timestamp**: 2026-12-12T02:46:29.303Z  
 > **Learning ID**: `learn-github-aws-aws-cdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T07:23:32.621Z  
+> **Harvest Timestamp**: 2026-12-12T02:46:29.297Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1200,364 +1200,203 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `551a8510` (2026-12-09)
-**Commit Message**: fix(bedrockagentcore): scope credential provider secret grants to the provider (#40042)
+### Incident Patch 1: `c3eb4e6f` (2026-12-11)
+**Commit Message**: fix(core): wrong reference strength for producer in NestedStack (#40090)
 
-### Issue # (if applicable)
+Configured reference strengths are now respected correctly, even if the producer is in a Nested Stack.
 
-None.
+This previously had the following bugs:
 
-### Reason for this change
+- The producer strength would be taken from the stack containing the `AWS::CloudFormation::NestedStack` resource, rather then the strength configured on the `NestedStack` itself.
+- `Stack.consumeReference()` would be ignored for producers in `NestedStack`s.
+- The consumer strength would be taken from the consumer's Stack instead of the consumer's resource.
 
-`grantUse`, `grantAdmin` and `grantFullAccess` on an AgentCore credential provider, and the gateway outbound-auth bindings, granted Secrets Manager access on every AgentCore secret in the account and Region:
+These fixes streamline the code and remove edge cases that are actually implementation bugs. They should only affect a tiny fraction of real world deployments, if any at all.
 
-```
-arn:<partition>:secretsmanager:<region>:<account>:secret:bedrock-agentcore-identity!*
-```
+If upgrading to this version blocks deployments for you because of an implicit transition of `STRONG -> WEAK`, set reference strength to `BOTH` first, deploy, and then set it to `WEAK`.
 
-A role granted one provider could therefore read any other provider's API key or OAuth2 client secret in the same account and Region with `GetSecretValue`. With `grantAdmin` or `grantFullAccess` it could also overwrite them with `PutSecretValue`.
 
-The wildcard was used because the provider's secret ARN comes from a CloudFormation attribute that is an object, which can't go in an IAM `Resource`. For a provider created in the stack this attribute is always unresolved, so the grant always fell back to the wildcard and printed a synth warning.
+----
 
-### Description of changes
+*By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license*
 
-The grant is built from the provider name, using the pattern from the [AgentCore documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-se
+---
 
-**File**: `packages/@aws-cdk-testing/framework-integ/package.json` (modified, +2/-0)
+<sub>Stack created with <a href="https://github.com/github/gh-stack">GitHub Stacks CLI</a> • <a href="https://gh.io/stacks-feedba
+
+**File**: `packages/aws-cdk-lib/core/lib/private/construct-reference-handlers.ts` (modified, +6/-4)
 ```diff
-@@ -33,10 +33,12 @@
-     "@aws-cdk/integ-runner": "^2.208.0",
-     "@aws-cdk/pkglint": "0.0.0",
-     "@aws-sdk/client-acm": "3.632.0",
-+    "@aws-sdk/client-bedrock-agentcore": "3.1166.0",
-     "@aws-sdk/client-bedrock-agentcore-control": "3.1166.0",
-     "@aws-sdk/client-ec2": "3.632.0",
-     "@aws-sdk/client-rds": "3.632.0",
-     "@aws-sdk/client-s3": "3.632.0",
-+    "@aws-sdk/client-secrets-manager": "3.632.0",
-     "@aws-sdk/client-cognito-identity-provider": "3.632.0",
-     "axios": "^1.21.1",
-     "delay": "5.0.0"
+@@ -383,27 +383,29 @@ function createNestedStackParameter(nested: NestedStack, value: string, referenc
+ const WEAK_REFS_WARNING_EMITTED = new AssociatedData<boolean>('@aws-cdk/core.WeakRefsWarningEmitted');
+ 
+ /**
+- * Emit a once-per-app warning nudging users toward weak references
++ * Emit a once-per-app warning nudging users toward turning on the weak references feature flag.
++ *
++ * We check the state of the flag on the App root, but warnings on App are never shown to users
++ * so we attach the warning to the first Stack that we see.
+  */
+ function emitRefStrengthHint(consumer: IConstruct) {
+   const appRoot = consumer.node.root;
+   if (!WEAK_REFS_WARNING_EMITTED.get(appRoot)) {
+-    switch (consumerStrength(consumer)) {
++    WEAK_REFS_WARNING_EMITTED.set(appRoot, true);
++    switch (consumerStrength(appRoot)) {
+       case undefined:
+         Annotations.of(consumer).addWarningV2(
+           '@aws-cdk/core:crossStackReferencesDefaultStrong',
+           `No cross-stack-reference strength configured, defaulting to "strong". We recommend you set feature flag "${cxapi.DEFAULT_CROSS_STACK_REFERENCES}" to "both", then deploy everywhere, then set it to "weak". Alternatively, set it to "strong" explicitly to lock in the current producer-protecting behavior. ` +
+           '(See: https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/README.md#reference-strength)',
+         );
+-        WEAK_REFS_WARNING_EMITTED.set(appRoot, true);
+         break;
+       case ReferenceStrength.BOTH:
+         Annotations.of(consumer).addWarningV2(
+           '@aws-cdk/core:crossStackReferencesBothTransitional',
+           `Feature flag "${cxapi.DEFAULT_CROSS_STACK_REFERENCES}" currently set to "both". This is a transitory state. After you have finished deploying this application everywhere, set it to "weak". ` +
+           '(See: https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/README.md#reference-strength)',
+         );
+-        WEAK_REFS_WARNING_EMITTED.set(appRoot, true);
+         break;
+     }
+   }
 ```
 
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-bedrockagentcore/test/agentcore/gateway/integ.gateway-identity-outbound.js.snapshot/aws-cdk-bedrock-agentcore-gateway-identity-outbound-1.assets.json` (modified, +3/-3)
+**File**: `packages/aws-cdk-lib/core/lib/private/refs.ts` (modified, +3/-24)
 ```diff
-@@ -1,16 +1,16 @@
- {
-   "version": "55.0.0",
-   "files": {
--    "9efdcd3ef3edf9b3fc39fb21e10eee91064f15921ebc5cfa8aab33e11f49452c": {
-+    "df231560de502c2d4977657a7e8360452ce9ff3b4427713e12cbc3113fe5e2f4": {
-       "displayName": "aws-cdk-bedrock-agentcore-gateway-identity-outbound-1 Template",
-       "source": {
-         "path": "aws-cdk-bedrock-agentcore-gateway-identity-outbound-1.template.json",
-         "packaging": "file"
-       },
-       "destinations": {
--        "current_account-current_region-2d0457f7": {
-+        "current_account-current_region-aefc6ec1": {
-           "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
--          "objectKey": "9efdcd3ef3edf9b3fc39fb21e10eee91064f15921ebc5cfa8aab33e11f49452c.json",
-+          "objectKey": "df231560de502c2d4977657a7e8360452ce9ff3b4427713e12cbc3113fe5e2f4.json",
-           "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+@@ -27,27 +27,6 @@ function producerStrength(producer: IConstruct) {
+   return CfnResource.isCfnResource(producer) ? producer._crossStackReferenceStrengthOverride : undefined;
+ }
+ 
+-/**
+- * The strength of a reference, resolved the way it always has been
+- *
+- * Changing this changes existing references between strong and weak, which can't be deployed.
+- *
+- * - A producer in a nested stack is represented by its outermost nested stack resource, so
+- *   settings on the producer itself (and per-usage overrides) have no effect.
+- * - The consumer's setting is read from its stack, not from the consuming construct.
+- */
+-function legacyStrength(consumer: IConstruct, producer: IConstruct): ReferenceStrength {
+-  let producerProxy = producer;
+-  while (isInNestedStack(producerProxy)) {
+-    producerProxy = templateStackOf(producerProxy).nestedStackResource!;
+-  }
+-  return producerStrength(producerProxy) ?? consumerStrength(templateStackOf(consumer)) ?? ReferenceStrength.STRONG;
+-}
+-
+-function isInNestedStack(x: IConstruct) {
+-  return templateStackOf(x).nested;
+-}
+-
+ /**
+  * This is called from the App level to resolve all references defined. Each
+  * reference is resolved based on its consumption context.
+@@ -204,10 +183,10 @@ function findAllReferences(elements: Iterable<IConstruct>): ResourceReference[]
+       // were found in the cloudformation representation of this resource.
+       for (const token of tokens) {
+         if (StrengthTaggedReference.isStrengthTaggedReference(token)) {
+-          const strength = isInNestedStack(token.wrapped.target) ? legacyStrength(consumer, token.wrapped.target) : token.strength;
+-          ret.push({ consumer, producer: token.wrapped.target, expression: token.wrapped, reference: token, strength });
++          ret.push({ consumer, producer: token.wrapped.target, expression: token.wrapped, reference: token, strength: token.strength });
+         } else if (CfnReference.isCfnReference(token)) {
+-          ret.push({ consumer, producer: token.target, expression: token, reference: token, strength: legacyStrength(consumer, token.target) });
++          const strength = producerStrength(token.target) ?? consumerStrength(consumer) ?? ReferenceStrength.STRONG;
++          ret.push({ consumer, producer: token.target, expression: token, reference: token, strength });
          }
        }
+     } catch (e: any) {
 ```
 
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-bedrockagentcore/test/agentcore/gateway/integ.gateway-identity-outbound.js.snapshot/aws-cdk-bedrock-agentcore-gateway-identity-outbound-1.metadata.json` (modified, +19/-141)
+**File**: `packages/aws-cdk-lib/core/test/stack.test.ts` (modified, +0/-74)
 ```diff
-@@ -14,53 +14,9 @@
-       "type": "aws:cdk:analytics:method",
-       "data": "*"
-     },
--    {
--      "type": "aws:cdk:warning",
--      "data": "The secret ARN is an unresolved token. Granting access using a wildcard prefix (bedrock-agentcore-identity!*). To scope the grant to a specific secret, supply a literal secret ARN via fromApiKeyIdentityArn. [ack: aws-cdk-lib.aws-bedrockagentcore:wildcardSecretArnGrant]",
--      "trace": [
--        "Annotations.addMessage (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/aws-cdk-lib/core/lib/annotations.js:244:29)",
--        "Annotations.addWarningV2 (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/aws-cdk-lib/core/lib/annotations.js:113:18)",
--        "ApiKeyCredentialProviderConfiguration.grantNeededPermissionsToRole (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/aws-cdk-lib/aws-bedrockagentcore/lib/gateway/outbound-auth/api-key.js:143:46)",
--        "new GatewayTarget (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/aws-cdk-lib/aws-bedrockagentcore/lib/gateway/targets/target.js:432:26)",
--        "new GatewayTarget (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/aws-cdk-lib/core/lib/prop-injectable.js:32:13)",
--        "GatewayTarget.forOpenApi (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/aws-cdk-lib/aws-bedrockagentcore/lib/gateway/targets/target.js:225:20)",
--        "PropertyInjectable.addOpenApiTarget (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/aws-cdk-lib/aws-bedrockagentcore/lib/gateway/gateway.js:493:53)",
--        "PropertyInjectable.<anonymous> (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/aws-cdk-lib/core/lib/metadata-resource.js:67:35)",
--        "Object.<anonymous> (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/@aws-cdk-testing/framework-integ/test/aws-bedrockagentcore/test/agentcore/gateway/integ.gateway-identity-outbound.js:77:9)",
--        "Module._compile (node:internal/modules/cjs/loader:1871:14)",
--        "Object..js (node:internal/modules/cjs/loader:2002:10)",
--        "Module.load (node:internal/modules/cjs/loader:1594:32)",
--        "Module._load (node:internal/modules/cjs/loader:1396:12)",
--        "wrapModuleLoad (node:internal/modules/cjs/loader:255:19)",
--        "Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)",
--        "node:internal/main/run_main_module:33:47"
--      ]
--    },
-     {
-       "type": "aws:cdk:analytics:method",
-       "data": "*"
--    },
--    {
--      "type": "aws:cdk:warning",
--      "data": "The secret ARN is an unresolved token. Granting access using a wildcard prefix (bedrock-agentcore-identity!*). To scope the grant to a specific secret, supply a literal secret ARN via fromOauthIdentityArn. [ack: aws-cdk-lib.aws-bedrockagentcore:wildcardSecretArnGrant]",
--      "trace": [
--        "Annotations.addMessage (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/aws-cdk-lib/core/lib/annotations.js:244:29)",
--        "Annotations.addWarningV2 (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/aws-cdk-lib/core/lib/annotations.js:113:18)",
--        "OAuthCredentialProviderConfiguration.grantNeededPermissionsToRole (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/aws-cdk-lib/aws-bedrockagentcore/lib/gateway/outbound-auth/oauth.js:86:46)",
--        "new GatewayTarget (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/aws-cdk-lib/aws-bedrockagentcore/lib/gateway/targets/target.js:432:26)",
--        "new GatewayTarget (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/aws-cdk-lib/core/lib/prop-injectable.js:32:13)",
--        "GatewayTarget.forOpenApi (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/aws-cdk-lib/aws-bedrockagentcore/lib/gateway/targets/target.js:225:20)",
--        "PropertyInjectable.addOpenApiTarget (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/aws-cdk-lib/aws-bedrockagentcore/lib/gateway/gateway.js:493:53)",
--        "PropertyInjectable.<anonymous> (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/aws-cdk-lib/core/lib/metadata-resource.js:67:35)",
--        "Object.<anonymous> (/workplace/ozelali/worktrees/aws-cdk/gateway-default-role-trust/packages/@aws-cdk-testing/framework-integ/test/aws-bedrockagentcore/test/agentcore/gateway/integ.gateway-identity-outbound.js:83:9)",
--        "Module._compile (node:internal/modules/cjs/loader:1871:14)",
--        "Object..js (node:internal/modules/cjs/loader:2002:10)",
--        "Module.load (node:internal/modules/cjs/loader:1594:32)",
--        "Module._load (node:internal/modules/cjs/loader:1396:12)",
--        "wrapModuleLoad (node:internal/modules/cjs/loader:255:19)",
--        "Module.executeUserEntryPoint [as runM
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-bedrockagentcore/test/agentcore/gateway/integ.gateway-identity-outbound.js.snapshot/aws-cdk-bedrock-agentcore-gateway-identity-outbound-1.template.json` (modified, +95/-19)
-```diff
-@@ -177,26 +177,102 @@
-       {
-        "Action": "secretsmanager:GetSecretValue",
-        "Effect": "Allow",
--       "Resource": {
--        "Fn::Join": [
--         "",
--         [
--          "arn:",
--          {
--           "Ref": "AWS::Partition"
--          },
--          ":secretsmanager:",
--          {
--           "Ref": "AWS::Region"
--          },
--          ":",
--          {
--           "Ref": "AWS::AccountId"
--          },
--          ":secret:bedrock-agentcore-identity!*"
-+       "Resource": [
-+        {
-+         "Fn::Join": [
-+          "",
-+          [
-+           "arn:",
-+           {
-+            "Ref": "AWS::Partition"
-+           },
-+           ":secretsmanager:",
-+           {
-+            "Ref": "AWS::Region"
-+           },
-+           ":",
-+           {
-+            "Ref": "AWS::AccountId"
-+           },
-+           ":secret:bedrock-agentcore-identity!default/apikey/",
-+           {
-+            "Fn::Select": [
-+             3,
-+             {
-+              "Fn::Split": [
-+               "/",
-+               {
-+                "Fn::Select": [
-+                 5,
-+                 {
-+                  "Fn::Split": [
-+                   ":",
-+                   {
-+                    "Fn::GetAtt": [
-+                     "ApiKeyIdentity3BBCFBED",
-+                     "CredentialProviderArn"
-+                    ]
-+                   }
-+                  ]
-+                 }
-+                ]
-+               }
-+              ]
-+             }
-+            ]
-+           },
-+           "-*"
-+          ]
-          ]
--        ]
--       }
-+        },
-+        {
-+         "Fn::Join": [
-+          "",
-+          [
-+           "arn:",
-+           {
-+            "Ref": "AWS::Partition"
-+           },
-+           ":secretsmanager:",
-+           {
-+            "Ref": "AWS::Region"
-+           },
-+           ":",
-+           {
-+            "Ref": "AWS::AccountId"
-+           },
-+           ":secret:bedrock-agentcore-identity!default/oauth2/",
-+           {
-+            "Fn::Select": [
-+             3,
-+             {
-+              "Fn::Split": [
-+               "/",
-+               {
-+                "Fn::Select": [
-+                 5,
-+                 {
-+                  "Fn::Split": [
-+                   ":",
-+                   {
-+                    "Fn::GetAtt": [
-+                     "OAuthIdentityB927DA55",
-+                     "CredentialProviderArn"
-+                    ]
-+                   }
-+                  ]
-+                 }
-+                ]
-+               }
-+              ]
-+             }
-+            ]
-+           },
-+           "-*"
-+          ]
-+         ]
-+        }
-+       ]
+@@ -3449,80 +3449,6 @@ describe('uncovered behavior that regressed during refactoring', () => {
        },
-       {
-        "Action": [
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-bedrockagentcore/test/agentcore/gateway/integ.gateway-identity-outbound.js.snapshot/integ.json` (modified, +1/-1)
-```diff
-@@ -26,5 +26,5 @@
-     }
-   },
-   "enableLookups": true,
--  "minimumCliVersion": "2.1146.1"
-+  "minimumCliVersion": "2.1149.0"
- }
-\ No newline at end of file
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-bedrockagentcore/test/agentcore/gateway/integ.gateway-identity-outbound.js.snapshot/manifest.json` (modified, +11/-2)
-```diff
-@@ -18,7 +18,7 @@
-         "validateOnSynth": false,
-         "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
-         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
--        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/9efdcd3ef3edf9b3fc39fb21e10eee91064f15921ebc5cfa8aab33e11f49452c.json",
-+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/df231560de502c2d4977657a7e8360452ce9ff3b4427713e12cbc3113fe5e2f4.json",
-         "requiresBootstrapStackVersion": 6,
-         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
-         "additionalDependencies": [
-@@ -624,16 +624,25 @@
-             "recommendedValue": true,
-             "explanation": "Render the API Gateway access log destination ARN without the trailing `:*`"
-           },
-+          "@aws-cdk/aws-s3-deployment:modernResource": {
-+            "userValue": true,
-+            "recommendedValue": true,
-+            "explanation": "Use the new BucketDeployment resource"
-+          },
-           "@aws-cdk/aws-stepfunctions-tasks:evaluateExpressionDedicatedFunction": {
-             "recommendedValue": true,
-             "explanation": "When enabled, each EvaluateExpression task gets its own Lambda function",
-             "unconfiguredBehavesLike": {
-               "v2": true
-             }
-+          },
-+          "@aws-cdk/aws-iam:importedUserAndGroupStackSafeDefaultPolicyName": {
-+            "recommendedValue": true,
-+            "explanation": "When enabled, the default policy of an imported user or group gets a name that includes the stack name"
-           }
-         }
-       }
-     }
-   },
--  "minimumCliVersion": "2.1146.1"
-+  "minimumCliVersion": "2.1149.0"
- }
-\ No newline at end of file
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-bedrockagentcore/test/agentcore/gateway/integ.gateway-identity-outbound.js.snapshot/tree.json` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--{"version":"tree-0.1","tree":{"id":"App","path":"","constructInfo":{"fqn":"aws-cdk-lib.App","version":"0.0.0"},"children":{"aws-cdk-bedrock-agentcore-gateway-identity-outbound-1":{"id":"aws-cdk-bedrock-agentcore-gateway-identity-outbound-1","path":"aws-cdk-bedrock-agentcore-gateway-identity-outbound-1","constructInfo":{"fqn":"aws-cdk-lib.Stack","version":"0.0.0"},"children":{"Gateway":{"id":"Gateway","path":"aws-cdk-bedrock-agentcore-gateway-identity-outbound-1/Gateway","constructInfo":{"fqn":"aws-cdk-lib.aws_bedrockagentcore.Gateway","version":"0.0.0"},"children":{"ServiceRole":{"id":"ServiceRole","path":"aws-cdk-bedrock-agentcore-gateway-identity-outbound-1/Gateway/ServiceRole","constructInfo":{"fqn":"aws-cdk-lib.aws_iam.Role","version":"0.0.0"},"children":{"Resource":{"id":"Resource","path":"aws-cdk-bedrock-agentcore-gateway-identity-outbound-1/Gateway/ServiceRole/Resource","constructInfo":{"fqn":"aws-cdk-lib.aws_iam.CfnRole","version":"0.0.0"},"attributes":{"aws:cdk:cloudformation:type":"AWS::IAM::Role","aws:cdk:cloudformation:logicalId":"GatewayServiceRole162DEA77","aws:cdk:cloudformation:props":{"assumeRolePolicyDocument":{"Statement":[{"Action":"sts:AssumeRole","Condition":{"StringEquals":{"aws:SourceAccount":{"Ref":"AWS::AccountId"}},"ArnLike":{"aws:SourceArn":{"Fn::Join":["",["arn:",{"Ref":"AWS::Partition"},":bedrock-agentcore:",{"Ref":"AWS::Region"},":",{"Ref":"AWS::AccountId"},":gateway/integ-gateway-identity-outbound-??????????"]]}}},"Effect":"Allow","Principal":{"Service":"bedrock-agentcore.amazonaws.com"}}],"Version":"2012-10-17"},"description":"Service role for Bedrock AgentCore Gateway integ-gateway-identity-outbound"}}},"DefaultPolicy":{"id":"DefaultPolicy","path":"aws-cdk-bedrock-agentcore-gateway-identity-outbound-1/Gateway/ServiceRole/DefaultPolicy","constructInfo":{"fqn":"aws-cdk-lib.aws_iam.Policy","version":"0.0.0"},"children":{"Resource":{"id":"Resource","path":"aws-cdk-bedrock-agentcore-gateway-identity-outbound-1/Gateway/ServiceRole/DefaultPolicy/Resource","constructInfo":{"fqn":"aws-cdk-lib.aws_iam.CfnPolicy","version":"0.0.0"},"attributes":{"aws:cdk:cloudformation:type":"AWS::IAM::Policy","aws:cdk:cloudformation:logicalId":"GatewayServiceRoleDefaultPolicy5A851A93","aws:cdk:cloudformation:props":{"policyDocument":{"Statement":[{"Action":["bedrock-agentcore:GetWorkloadAccessToken","bedrock-agentcore:GetWorkloadAccessTokenForJWT","bedrock-agentcore:GetWorkloadAccessTokenForUserId"],"Effect":"Allow","Resource":[{"Fn::Join":["",["arn:",{"Ref":"AWS::Partition"},":bedrock-agentcore:",{"Ref":"AWS::Region"},":",{"Ref":"AWS::AccountId"},":workload-identity-directory/default"]]},{"Fn::Join":["",["arn:",{"Ref":"AWS::Partition"},":bedrock-agentcore:",{"Ref":"AWS::Region"},":",{"Ref":"AWS::AccountId"},":workload-identity-directory/default/workload-identity/integ-gateway-identity-outbound-*"]]}]},{"Action":"bedrock-agentcore:GetResourceApiKey","Effect":"Allow","Resource":[{"Fn::GetAtt":["ApiKeyIdentity3BBCFBED","CredentialProviderArn"]},{"Fn::Join":["",["arn:",{"Ref":"AWS::Partition"},":bedrock-agentcore:",{"Ref":"AWS::Region"},":",{"Ref":"AWS::AccountId"},":token-vault/default"]]},{"Fn::Join":["",["arn:",{"Ref":"AWS::Partition"},":bedrock-agentcore:",{"Ref":"AWS::Region"},":",{"Ref":"AWS::AccountId"},":workload-identity-directory/default"]]},{"Fn::Join":["",["arn:",{"Ref":"AWS::Partition"},":bedrock-agentcore:",{"Ref":"AWS::Region"},":",{"Ref":"AWS::AccountId"},":workload-identity-directory/default/workload-identity/integ-gateway-identity-outbound-*"]]}]},{"Action":"secretsmanager:GetSecretValue","Effect":"Allow","Resource":{"Fn::Join":["",["arn:",{"Ref":"AWS::Partition"},":secretsmanager:",{"Ref":"AWS::Region"},":",{"Ref":"AWS::AccountId"},":secret:bedrock-agentcore-identity!*"]]}},{"Action":["bedrock-agentcore:CompleteResourceTokenAuth","bedrock-agentcore:GetResourceOauth2Token"],"Effect":"Allow","Resource":[{"Fn::GetAtt":["OAuthIdentityB927DA55","CredentialProviderArn"]},{"Fn::Join":["",["arn:",{"Ref":"AWS::Partition"},":bedrock-agentcore:",{"Ref":"AWS::Region"},":",{"Ref":"AWS::AccountId"},":token-vault/default"]]},{"Fn::Join":["",["arn:",{"Ref":"AWS::Partition"},":bedrock-agentcore:",{"Ref":"AWS::Region"},":",{"Ref":"AWS::AccountId"},":workload-identity-directory/default"]]},{"Fn::Join":["",["arn:",{"Ref":"AWS::Partition"},":bedrock-agentcore:",{"Ref":"AWS::Region"},":",{"Ref":"AWS::AccountId"},":workload-identity-directory/default/workload-identity/integ-gateway-identity-outbound-*"]]}]}],"Version":"2012-10-17"},"policyName":"GatewayServiceRoleDefaultPolicy5A851A93","roles":[{"Ref":"GatewayServiceRole162DEA77"}]}}}}}}},"Resource":{"id":"Resource","path":"aws-cdk-bedrock-agentcore-gateway-identity-outbound-1/Gateway/Resource","constructInfo":{"fqn":"aws-cdk-lib.aws_bedrockagentcore.CfnGateway","version":"0.0.0"},"attributes":{"aws:cdk:cloudformation:type":"AWS::BedrockAgentCore::Gateway","aws:cdk:cloudformation:logicalId":"Gateway43CB3636","aws:cdk:cloudformation:props":{"aut
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-bedrockagentcore/test/agentcore/gateway/integ.gateway-identity-outbound.js.snapshot/validation-report.json` (modified, +4/-4)
-```diff
-@@ -4,21 +4,21 @@
-   "pluginReports": [
-     {
-       "pluginName": "CloudFormation Validate",
--      "pluginVersion": "1.14.0",
-+      "pluginVersion": "1.17.1",
-       "conclusion": "success",
-       "violations": [
-         {
-           "ruleName": "F0001",
--          "description": "Resources section must exist and be non-empty",
-+          "description": "Resources: Resources section must exist and be non-empty",
-           "severity": "warning",
-           "ruleMetadata": {
-             "category": "Structure"
-           },
-           "violatingConstructs": [
-             {
-               "constructPath": "BedrockAgentCoreGatewayIdentityOutbound/DefaultTest/DeployAssert",
--              "constructFqn": "aws-cdk-lib.Stack",
--              "libraryVersion": "0.0.0"
-+              "constructFqn": "constructs.Construct",
-+              "libraryVersion": "10.8.1"
-             }
-           ]
-         }
+     });
+   });
+-
+-  test('the "defaulting to strong" warning is emitted even if an earlier consuming stack is explicitly configured', () => {
+-    const app = new App();
+-    const producer = new Stack(app, 'Producer');
+-    const resource = new CfnResource(producer, 'Resource', { type: 'Test::Resource' });
+-
+-    const configured = new Stack(app, 'Configured');
+-    CrossStackReferences.of(configured).consume(ReferenceStrength.WEAK);
+-    new CfnResource(configured, 'Consumer', { type: 'Test::Consumer', properties: { Value: resource.ref } });
+-
+-    const unconfigured = new Stack(app, 'Unconfigured');
+-    new CfnResource(unconfigured, 'Consumer', { type: 'Test::Consumer', properties: { Value: resource.ref } });
+-
+-    prepareApp(app);
+-
+-    const warnings = unconfigured.node.metadata.filter(m => m.type === 'aws:cdk:warning').map(m => m.data as string);
+-    expect(warnings).toEqual([expect.stringContaining('@aws-cdk/core:crossStackReferencesDefaultStrong')]);
+-  });
+-
+-  // Strength settings that historically had no effect must stay without effect: switching an existing
+-  // reference from strong to weak removes the producer's Export while the consumer still imports it.
+-  describe('strength settings that used to be ignored', () => {
+-    function setup() {
+-      const app = new App();
+-      const producer = new Stack(app, 'Producer');
+-      const nested = new NestedStack(producer, 'Nested');
+-      const nestedResource = new CfnResource(nested, 'Resource', { type: 'Test::Resource' });
+-      const resource = new CfnResource(producer, 'Resource', { type: 'Test::Resource' });
+-      const consumer = new Stack(app, 'Consumer');
+-      return { app, producer, nestedResource, resource, consumer };
+-    }
+-
+-    function expectStrong(producer: Stack, consumer: Stack) {
+-      expect(Object.values(templateOf(producer).Outputs ?? {}).some((o: any) => o.Export)).toBe(true);
+-      expect(templateOf(consumer).Resources.Consumer.Properties.Value).toHaveProperty('Fn::ImportValue');
+-    }
+-
+-    test('produce(WEAK) on a resource in a nested stack stays strong', () => {
+-      const { app, producer, nestedResource, consumer } = setup();
+-      CrossStackReferences.of(nestedResource).produce(ReferenceStrength.WEAK);
+-      new CfnResource(consumer, 'Consumer', { type: 'Test::Consumer', properties: { Value: nestedResource.ref } });
+-
+-      prepareApp(app);
+-
+-      expectStrong(producer, consumer);
+-    });
+-
+-    test('consumeReference(..., WEAK) of a resource in a nested stack stays strong', () => {
+-      const { app, producer, nestedResource, consumer } = setup();
+-      new CfnResource(consumer, 'Consumer', {
+-        type: 'Test::Consumer',
+-        properties: { Value: Stack.consumeReference(nestedResource.ref, ReferenceStrength.WEAK) },
+-      });
+-
+-      prepareApp(app);
+-
+-      expectStrong(producer, consumer);
+-    });
+-
+-    test('consume(WEAK) on a scope below the consuming stack stays strong', () => {
+-      const { app, producer, resource, consumer } = setup();
+-      const scope = new Construct(consumer, 'Scope');
+-      CrossStackReferences.of(scope).consume(ReferenceStrength.WEAK);
+-      new CfnResource(consumer, 'Consumer', { type: 'Test::Consumer', properties: { Value: resource.ref } });
+-      new CfnResource(scope, 'Consumer', { type: 'Test::Consumer', properties: { Value: resource.ref } });
+-
+-      prepareApp(app);
+-
+-      expectStrong(producer, consumer);
+-      for (const r of Object.values(templateOf(consumer).Resources as Record<string, any>)) {
+-        expect(r.Properties.Value).toHaveProperty('Fn::ImportValue');
+-      }
+-    });
+-  });
+ });
+ 
+ class StackWithPostProcessor extends Stack {
 ```
 
 ---
 
-### Incident Patch 2: `b219dce1` (2026-12-09)
-**Commit Message**: chore: limit jest worker memory usage (#40047)
-
-Restart jest workers that grow past 1GB between test files, since V8 doesn't return the memory otherwise.
-
-This solves the tests continuously freezing up my laptop when doing an indiscriminate `npx jest` across `aws-cdk-lib`, eating up all the memory, macOS ends up freezing all processes, until the machine panics and reboots.
-
-**File**: `tools/@aws-cdk/cdk-build-tools/config/jest.config.js` (modified, +2/-0)
-```diff
-@@ -40,6 +40,8 @@ module.exports = {
-   },
-   // Jest is resource greedy so this shouldn't be more than 50%
-   maxWorkers: '50%',
-+  // Restart workers that grow past this between test files; V8 doesn't return the memory otherwise
-+  workerIdleMemoryLimit: '1GB',
-   testEnvironment: 'node',
-   coverageThreshold: {
-     global: {
-```
-
----
-
-### Incident Patch 3: `687d59a8` (2026-12-09)
-**Commit Message**: fix(events-targets): use a dedicated Lambda function for each AwsApi target (#40043)
+### Incident Patch 2: `2b42a3f0` (2026-12-11)
+**Commit Message**: fix(apigateway): escape request values in Step Functions mapping template (#40099)
 
 ### Issue # (if applicable)
 
@@ -1565,873 +1404,879 @@ N/A
 
 ### Reason for this change
 
-All `AwsApi` event rule targets in a stack are implemented by one shared `SingletonFunction`. Each target adds its IAM statement to that function's single execution role, and each target's rule is granted `lambda:InvokeFunction` on that one shared function.
-
-A target's function should belong to the target, so that each rule can invoke only its own target's function and the function's role holds only that target's permission.
+A request value with a quote, backslash or newline could break the execution input that the Step Functions request mapping template builds. Step Functions then rejected the request or read the value wrong.
 
 ### Description of changes
 
-- Feature flag: `@aws-cdk/aws-events-targets:awsApiDedicatedFunction`
-    - Default-on with an opt-out. The new behavior applies on upgrade, and `false` restores the shared singleton function.
-- Each target creates its own `AwsApiFunction` under the rule's scope, and only that rule can invoke it.
-- Each function has its own execution role, which holds only its target's IAM statement. The function only makes its target's service and action call, unless they are tokens.
-- The shared-function path is kept unchanged for when the flag is disabled, and emits a warning.
-- README: a paragraph un
+- `stepfunctions.vtl` escapes every header, query string, path and authorizer name and value, and every request context value, with `$util.escapeJavaScript`. Each one is wrapped in a real `"` held in `$q`. The `@@` placeholder and its final replace are gone.
+- The body is read with `$input.json('$')`, so `$.body` keeps its object shape.
+- Each loop variable is reset before it is set, so a null value renders as `""` and not as the previous value.
+- `requestContext()` in `stepfunctions.ts` passes the enabled request context fields to the template as one map.
+- The README note on this integration says values are escaped, and what `$.body` holds for an empty or non-JSON body.
 
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-events-targets/test/aws-api/integ.aws-api-shared-function.js.snapshot/aws-cdk-aws-api-shared-function-integ.assets.json` (added, +34/-0)
+No feature flag.
+
+### Describe any new or updated permissions being added
+
+None.
+
+### Description of how you validated changes
+
+- Unit te
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/integ.stepfunctions-api-without-default-method-responses.js.snapshot/SfnRestApiWithoutDefaultMethodResponses.assets.json` (modified, +4/-4)
 ```diff
-@@ -0,0 +1,34 @@
-+{
+@@ -1,16 +1,16 @@
+ {
+-  "version": "54.0.0",
 +  "version": "55.0.0",
-+  "files": {
-+    "70d36777513a3242aac36fd6c11267043d958a96e8a594f80ddc0416b98dae9f": {
-+      "displayName": "AWSb4cf1abd4e4f4bc699441af7ccd9ec37/Code",
-+      "source": {
-+        "path": "asset.70d36777513a3242aac36fd6c11267043d958a96e8a594f80ddc0416b98dae9f",
-+        "packaging": "zip"
-+      },
-+      "destinations": {
-+        "current_account-current_region-3757a4b4": {
-+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
-+          "objectKey": "70d36777513a3242aac36fd6c11267043d958a96e8a594f80ddc0416b98dae9f.zip",
-+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
-+        }
-+      }
-+    },
-+    "f8a3bfd73f3f235a45342a612f72b07f73b8d38ed279bcc7ee0d4ee033487c37": {
-+      "displayName": "aws-cdk-aws-api-shared-function-integ Template",
-+      "source": {
-+        "path": "aws-cdk-aws-api-shared-function-integ.template.json",
-+        "packaging": "file"
-+      },
-+      "destinations": {
-+        "current_account-current_region-d2ebe062": {
-+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
-+          "objectKey": "f8a3bfd73f3f235a45342a612f72b07f73b8d38ed279bcc7ee0d4ee033487c37.json",
-+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
-+        }
-+      }
-+    }
-+  },
-+  "dockerImages": {}
-+}
-\ No newline at end of file
+   "files": {
+-    "98e800d5527f876a21d30e2caae148916d6f457d81291e1a92bf34110c004acb": {
++    "ee4ce21df65ad23b609bc629f95e2aed9dfcda3b7d171d63de5488055ab82912": {
+       "displayName": "SfnRestApiWithoutDefaultMethodResponses Template",
+       "source": {
+         "path": "SfnRestApiWithoutDefaultMethodResponses.template.json",
+         "packaging": "file"
+       },
+       "destinations": {
+-        "current_account-current_region-f0b062a4": {
++        "current_account-current_region-cdd0ed45": {
+           "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+-          "objectKey": "98e800d5527f876a21d30e2caae148916d6f457d81291e1a92bf34110c004acb.json",
++          "objectKey": "ee4ce21df65ad23b609bc629f95e2aed9dfcda3b7d171d63de5488055ab82912.json",
+           "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+         }
+       }
 ```
 
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-events-targets/test/aws-api/integ.aws-api-shared-function.js.snapshot/aws-cdk-aws-api-shared-function-integ.metadata.json` (added, +357/-0)
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/integ.stepfunctions-api-without-default-method-responses.js.snapshot/SfnRestApiWithoutDefaultMethodResponses.metadata.json` (modified, +7/-1)
 ```diff
-@@ -0,0 +1,357 @@
-+{
-+  "/aws-cdk-aws-api-shared-function-integ": [
+@@ -1,4 +1,10 @@
+ {
++  "/SfnRestApiWithoutDefaultMethodResponses": [
 +    {
 +      "type": "aws:cdk:templateFile",
-+      "data": "aws-cdk-aws-api-shared-function-integ.template.json"
++      "data": "SfnRestApiWithoutDefaultMethodResponses.template.json"
 +    }
 +  ],
-+  "/aws-cdk-aws-api-shared-function-integ/ScheduleRule": [
-+    {
-+      "type": "aws:cdk:analytics:construct",
-+      "data": {
-+        "schedule": "*"
-+      }
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": {
-+        "addEventPattern": [
-+          "*"
-+        ]
-+      }
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": {
-+        "addTarget": [
-+          {}
-+        ]
-+      }
-+    }
-+  ],
-+  "/aws-cdk-aws-api-shared-function-integ/AWSb4cf1abd4e4f4bc699441af7ccd9ec37": [
-+    {
-+      "type": "aws:cdk:analytics:construct",
-+      "data": {
-+        "timeout": "*",
-+        "memorySize": "*",
-+        "code": "*",
-+        "handler": "*",
-+        "runtime": "*"
-+      }
-+    },
-+    {
-+      "type": "aws:cdk:is-custom-resource-handler-singleton",
-+      "data": true
-+    },
-+    {
-+      "type": "aws:cdk:is-custom-resource-handler-runtime-family",
-+      "data": 0
-+    },
-+    {
-+      "type": "aws:cdk:is-custom-resource-handler-singleton",
-+      "data": true
-+    },
-+    {
-+      "type": "aws:cdk:is-custom-resource-handler-runtime-family",
-+      "data": 0
-+    }
-+  ],
-+  "/aws-cdk-aws-api-shared-function-integ/TestParameter": [
-+    {
-+      "type": "aws:cdk:analytics:construct",
-+      "data": {
-+        "parameterName": "*",
-+        "stringValue": "*"
-+      }
-+    }
-+  ],
-+  "/aws-cdk-aws-api-shared-function-integ/UpdateSSMRule": [
-+    {
-+      "type": "aws:cdk:analytics:construct",
-+      "data": {
-+        "eventPattern": {
-+          "source": "*",
-+          "detailType": "*",
-+          "detail": "*"
-+        }
-+      }
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": {
-+        "addEventPattern": [
-+          {
-+            "source": "*",
-+            "detailType": "*",
-+            "detail": "*"
-+          }
-+        ]
-+      }
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": {
-+        "addTarget": [
-+          {}
-+        ]
-+      }
-+    }
-+  ],
-+  "/aws-cdk-aws-api-shared-function-integ/BootstrapVersion": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "BootstrapVersion"
-+    }
-+  ],
-+  "/aws-cdk-aws-api-shared-function-integ/CheckBootstrapVersion": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "CheckBootstrapVersion"
-+    }
-+  ],
-+  "/aws-cdk-aws-api-shared-function-integ/ScheduleRule/Resource": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "ScheduleRuleDA5BD877"
-+    }
-+  ],
-+  "/aws-cdk-aws-api-shared-function-integ/ScheduleRule/ScheduleRuleTarget0Handler": [
-+    {
-+      "type": "aws:cdk:analytics:construct",
-+      "data": {
-+        "timeout": "*",
-+        "memorySize": "*",
-+        "uuid": "*",
-+        "lambdaPurpose": "*",
-+        "code": "*",
-+        "handler": "*",
-+        "runtime": "*"
-+      }
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": {
-+        "addMetadata": [
-+          "*",
-+          true
-+        ]
-+      }
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": {
-+        "addMetadata": [
-+          "*",
-+          "*"
-+        ]
-+      }
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": {
-+        "addPermission": [
-+          "*",
-+          {
-+            "scope": "*",
-+            "action": "*",
-+            "principal": {
-+              "principalAccount": "*",
-+              "assumeRoleAction": "*"
-+            },
-+            "sourceArn": "*"
-+          }
-+        ]
-+      }
-+    }
-+  ],
-+  "/aws-cdk-aws-api-shared-function-integ/ScheduleRule/AllowEventRuleawscdkawsapisharedfunctionintegScheduleRuleScheduleRuleTarget0HandlerECF2AA06": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "ScheduleRuleAllowEventRuleawscdkawsapisharedfunctionintegScheduleRuleScheduleRuleTarget0HandlerECF2AA069151B4B8"
-+    }
-+  ],
-+  "/aws-cdk-aws-api-shared-function-integ/AWSb4cf1abd4e4f4bc699441af7ccd9ec37/ServiceRole": [
-+    {
-+      "type": "aws:cdk:analytics:construct",
-+      "data": {
-+        "assumedBy": {
-+          "principalAccount": "*",
-+          "assumeRoleAction": "*"
-+        },
-+        "managedPolicies": [
-+          {
-+            "managedPolicyArn": "*"
-+          }
-+        ]
-+      }
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": {
-+        "addToPrincipalPolicy": [
-+          {}
-+        ]
-+      }
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": {
-+        "attachInlinePolicy": [
-+          "*"
-+        ]
-+      }
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": {
-+        "attachInlinePolicy": [
-+          "*"
-+        ]
-+      }
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": {
-+        "addToPrincipalPolicy": [
-+          {}
-+        ]
-+ 
+   "/SfnRestApiWithoutDefaultMethodResponses/StateMachine": [
+     {
+       "type": "aws:cdk:analytics:construct",
+@@ -88,7 +94,7 @@
+   "/SfnRestApiWithoutDefaultMethodResponses/StepFunctionsRestApi/Deployment/Resource": [
+     {
+       "type": "aws:cdk:logicalId",
+-      "data": "StepFunctionsRestApiDeployment8FF8D52Afb21ad980b99258ceeed145ec1ebe3b5"
++      "data": "StepFunctionsRestApiDeployment8FF8D52A33d14d74bcb50fc0868da2532f609bdf"
+     }
+   ],
+   "/SfnRestApiWithoutDefaultMethodResponses/StepFunctionsRestApi/DeploymentStage.prod/Resource": [
 ```
 
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-events-targets/test/aws-api/integ.aws-api-shared-function.js.snapshot/aws-cdk-aws-api-shared-function-integ.template.json` (added, +238/-0)
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/integ.stepfunctions-api-without-default-method-responses.js.snapshot/SfnRestApiWithoutDefaultMethodResponses.template.json` (modified, +4/-4)
 ```diff
-@@ -0,0 +1,238 @@
-+{
-+ "Resources": {
-+  "ScheduleRuleDA5BD877": {
-+   "Type": "AWS::Events::Rule",
-+   "Properties": {
-+    "ScheduleExpression": "cron(0 0 * * ? *)",
-+    "State": "ENABLED",
-+    "Targets": [
-+     {
-+      "Arn": {
-+       "Fn::GetAtt": [
-+        "AWSb4cf1abd4e4f4bc699441af7ccd9ec371511E620",
-+        "Arn"
-+       ]
-+      },
-+      "Id": "Target0",
-+      "Input": "{\"service\":\"ECS\",\"action\":\"updateService\",\"parameters\":{\"service\":\"cool-service\",\"forceNewDeployment\":true}}"
-+     }
-+    ]
-+   }
-+  },
-+  "ScheduleRuleAllowEventRuleawscdkawsapisharedfunctionintegScheduleRuleScheduleRuleTarget0HandlerECF2AA069151B4B8": {
-+   "Type": "AWS::Lambda::Permission",
-+   "Properties": {
-+    "Action": "lambda:InvokeFunction",
-+    "FunctionName": {
-+     "Fn::GetAtt": [
-+      "AWSb4cf1abd4e4f4bc699441af7ccd9ec371511E620",
-+      "Arn"
-+     ]
-+    },
-+    "Principal": "events.amazonaws.com",
-+    "SourceArn": {
-+     "Fn::GetAtt": [
-+      "ScheduleRuleDA5BD877",
-+      "Arn"
-+     ]
-+    }
-+   }
-+  },
-+  "AWSb4cf1abd4e4f4bc699441af7ccd9ec37ServiceRole9FFE9C50": {
-+   "Type": "AWS::IAM::Role",
-+   "Properties": {
-+    "AssumeRolePolicyDocument": {
-+     "Statement": [
-+      {
-+       "Action": "sts:AssumeRole",
-+       "Effect": "Allow",
-+       "Principal": {
-+        "Service": "lambda.amazonaws.com"
-+       }
-+      }
-+     ],
-+     "Version": "2012-10-17"
-+    },
-+    "ManagedPolicyArns": [
-+     {
-+      "Fn::Join": [
-+       "",
-+       [
-+        "arn:",
-+        {
-+         "Ref": "AWS::Partition"
-+        },
-+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
-+       ]
-+      ]
-+     }
-+    ]
-+   }
-+  },
-+  "AWSb4cf1abd4e4f4bc699441af7ccd9ec37ServiceRoleDefaultPolicy4D43A7C1": {
-+   "Type": "AWS::IAM::Policy",
-+   "Properties": {
-+    "PolicyDocument": {
-+     "Statement": [
-+      {
-+       "Action": [
-+        "ecs:UpdateService",
-+        "ssm:PutParameter"
-+       ],
-+       "Effect": "Allow",
-+       "Resource": "*"
-+      }
-+     ],
-+     "Version": "2012-10-17"
-+    },
-+    "PolicyName": "AWSb4cf1abd4e4f4bc699441af7ccd9ec37ServiceRoleDefaultPolicy4D43A7C1",
-+    "Roles": [
-+     {
-+      "Ref": "AWSb4cf1abd4e4f4bc699441af7ccd9ec37ServiceRole9FFE9C50"
-+     }
-+    ]
-+   }
-+  },
-+  "AWSb4cf1abd4e4f4bc699441af7ccd9ec371511E620": {
-+   "Type": "AWS::Lambda::Function",
-+   "Properties": {
-+    "Code": {
-+     "S3Bucket": {
-+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
-+     },
-+     "S3Key": "70d36777513a3242aac36fd6c11267043d958a96e8a594f80ddc0416b98dae9f.zip"
-+    },
-+    "Handler": "index.handler",
-+    "MemorySize": 256,
-+    "Role": {
-+     "Fn::GetAtt": [
-+      "AWSb4cf1abd4e4f4bc699441af7ccd9ec37ServiceRole9FFE9C50",
-+      "Arn"
-+     ]
-+    },
-+    "Runtime": "nodejs24.x",
-+    "Timeout": 60
-+   },
-+   "DependsOn": [
-+    "AWSb4cf1abd4e4f4bc699441af7ccd9ec37ServiceRoleDefaultPolicy4D43A7C1",
-+    "AWSb4cf1abd4e4f4bc699441af7ccd9ec37ServiceRole9FFE9C50"
-+   ]
-+  },
-+  "TestParameter95DD6E25": {
-+   "Type": "AWS::SSM::Parameter",
-+   "Properties": {
-+    "Name": "/cdk-integ/aws-event-targets/aws-api-shared-function/default-param",
-+    "Type": "String",
-+    "Value": "default-value"
-+   }
-+  },
-+  "UpdateSSMRule6532685F": {
-+   "Type": "AWS::Events::Rule",
-+   "Properties": {
-+    "EventPattern": {
-+     "source": [
-+      "cdk.integ"
-+     ],
-+     "detail-type": [
-+      "SSMUpdateParameter"
-+     ],
-+     "detail": {
-+      "Name": [
-+       {
-+        "Ref": "TestParameter95DD6E25"
-+       }
-+      ]
-+     }
-+    },
-+    "State": "ENABLED",
-+    "Targets": [
-+     {
-+      "Arn": {
-+       "Fn::GetAtt": [
-+        "AWSb4cf1abd4e4f4bc699441af7ccd9ec371511E620",
-+        "Arn"
-+       ]
-+      },
-+      "Id": "Target0",
-+      "InputTransformer": {
-+       "InputPathsMap": {
-+        "detail-Name": "$.detail.Name",
-+        "detail-Value": "$.detail.Value"
-+       },
-+       "InputTemplate": "{\"service\":\"SSM\",\"action\":\"putParameter\",\"parameters\":{\"Name\":<detail-Name>,\"Value\":<detail-Value>,\"Overwrite\":true}}"
-+      }
-+     }
-+    ]
-+   },
-+   "DependsOn": [
-+    "TestParameter95DD6E25"
-+   ]
-+  },
-+  "UpdateSSMRuleAllowEventRuleawscdkawsapisharedfunctionintegUpdateSSMRuleUpdateSSMRuleTarget0Handler2358C568F03F7E71": {
-+   "Type": "AWS::Lambda::Permission",
-+   "Properties": {
-+    "Action": "lambda:InvokeFunction",
-+    "FunctionName": {
-+     "Fn::GetAtt": [
-+      "AWSb4cf1abd4e4f4bc699441af7ccd9ec371511E620",
-+      "Arn"
-+     ]
-+    },
-+    "Principal": "events.amazonaws.com",
-+    "SourceArn": {
-+     "Fn::GetAtt": [
-+      "UpdateSSMRule6532685F",
-+      "Arn"
-+     ]
-+    }
-+   },
-+   "DependsOn": [
-+    "TestParameter95DD6E25"
-+   ]
-+  }
-+ },
-+ "Outputs": {
-+  "ExportsOutputRefTestParameter95DD6E25D868FBA1": {
-+   "Value": {
-+    "Ref": "TestParameter95DD6E25"
-+   },
-+   "Export": {
-+    "Name": "aws-cdk-aws-api-shared-function-integ:ExportsOutputRefTestParameter95DD6E25D868FBA1"
-+   }
-+ 
+@@ -65,7 +65,7 @@
+     "Name": "StepFunctionsRestApi"
+    }
+   },
+-  "StepFunctionsRestApiDeployment8FF8D52Afb21ad980b99258ceeed145ec1ebe3b5": {
++  "StepFunctionsRestApiDeployment8FF8D52A33d14d74bcb50fc0868da2532f609bdf": {
+    "Type": "AWS::ApiGateway::Deployment",
+    "Properties": {
+     "Description": "Automatically created by the RestApi construct",
+@@ -84,7 +84,7 @@
+    "Type": "AWS::ApiGateway::Stage",
+    "Properties": {
+     "DeploymentId": {
+-     "Ref": "StepFunctionsRestApiDeployment8FF8D52Afb21ad980b99258ceeed145ec1ebe3b5"
++     "Ref": "StepFunctionsRestApiDeployment8FF8D52A33d14d74bcb50fc0868da2532f609bdf"
+     },
+     "RestApiId": {
+      "Ref": "StepFunctionsRestApiC6E3E883"
+@@ -173,11 +173,11 @@
+        "Fn::Join": [
+         "",
+         [
+-         "## Velocity Template used for API Gateway request mapping template\n##\n## This template forwards the request body, header, path, and querystring\n## to the execution input of the state machine.\n##\n## \"@@\" is used here as a placeholder for '\"' to avoid using escape characters.\n\n#set($inputString = '')\n#set($includeHeaders = false)\n#set($includeQueryString = true)\n#set($includePath = true)\n#set($includeAuthorizer = false)\n#set($allParams = $input.params())\n{\n    \"stateMachineArn\": \"",
++         "## Velocity Template used for API Gateway request mapping template\n##\n## This template forwards the request body, header, path, and querystring\n## to the execution input of the state machine.\n##\n## Request names and values are inserted as JSON strings built with a real\n## double-quote held in $q and escaped with $util.escapeJavaScript, so a value\n## always renders as JSON string content rather than JSON structure.\n\n#set($inputString = '')\n#set($includeHeaders = false)\n#set($includeQueryString = true)\n#set($includePath = true)\n#set($includeAuthorizer = false)\n#set($includeRequestContext = false)\n#set($allParams = $input.params())\n#set($q = '\"')\n## A map of the enabled request context names to their $context values, filled in at synth time.\n## https://velocity.apache.org/engine/1.7/user-guide.html#set\n#set($rcFields = {})\n{\n    \"stateMachineArn\": \"",
+          {
+           "Ref": "StateMachine2E01A3A5"
+          },
+-         "\",\n\n    #set($inputString = \"$inputString,@@body@@: $input.body\")\n\n    #if ($includeHeaders)\n        #set($inputString = \"$inputString, @@header@@:{\")\n        #foreach($paramName in $allParams.header.keySet())\n            #set($inputString = \"$inputString @@$paramName@@: @@$util.escapeJavaScript($allParams.header.get($paramName))@@\")\n            #if($foreach.hasNext)\n                #set($inputString = \"$inputString,\")\n            #end\n        #end\n        #set($inputString = \"$inputString }\")\n        \n    #end\n\n    #if ($includeQueryString)\n        #set($inputString = \"$inputString, @@querystring@@:{\")\n        #foreach($paramName in $allParams.querystring.keySet())\n            #set($inputString = \"$inputString @@$paramName@@: @@$util.escapeJavaScript($allParams.querystring.get($paramName))@@\")\n            #if($foreach.hasNext)\n                #set($inputString = \"$inputString,\")\n            #end\n        #end\n        #set($inputString = \"$inputString }\")\n    #end\n\n    #if ($includePath)\n        #set($inputString = \"$inputString, @@path@@:{\")\n        #foreach($paramName in $allParams.path.keySet())\n            #set($inputString = \"$inputString @@$paramName@@: @@$util.escapeJavaScript($allParams.path.get($paramName))@@\")\n            #if($foreach.hasNext)\n                #set($inputString = \"$inputString,\")\n            #end\n        #end\n        #set($inputString = \"$inputString }\")\n    #end\n    \n    #if ($includeAuthorizer)\n        #set($inputString = \"$inputString, @@authorizer@@:{\")\n        #foreach($paramName in $context.authorizer.keySet())\n            #set($inputString = \"$inputString @@$paramName@@: @@$util.escapeJavaScript($context.authorizer.get($paramName))@@\")\n            #if($foreach.hasNext)\n                #set($inputString = \"$inputString,\")\n            #end\n        #end\n        #set($inputString = \"$inputString }\")\n    #end\n\n    #set($requestContext = \"\")\n    ## Check if the request context should be included as part of the execution input\n    #if($requestContext && !$requestContext.empty)\n        #set($inputString = \"$inputString,\")\n        #set($inputString = \"$inputString @@requestContext@@: $requestContext\")\n    #end\n\n    #set($inputString = \"$inputString}\")\n    #set($inputString = $inputString.replaceAll(\"@@\",'\"'))\n    #set($len = $inputString.length() - 1)\n    \"input\": \"{$util.escapeJavaScript($inputString.substring(1,$len)).replaceAll(\"\\\\'\",\"'\")}\"\n}\n"
++         "\",\n\n    ## Body is emitted as the parsed JSON value, so $.body keeps its object shape.\n    #set($body = $input.json('$'))\n    #set($inputString = \"$inputString,${q}body${q}: $body\")\n\n    #if 
 ```
 
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-events-targets/test/aws-api/integ.aws-api-shared-function.js.snapshot/awsapisharedfunctionintegDefaultTestDeployAssert12CB1BAB.assets.json` (added, +33/-0)
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/integ.stepfunctions-api-without-default-method-responses.js.snapshot/cdk.out` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,33 @@
-+{
-+  "version": "55.0.0",
-+  "files": {
-+    "a5742ad41b312bdfba678a60943656677755d38d5b7a31745a764a20396781f7": {
-+      "source": {
-+        "path": "asset.a5742ad41b312bdfba678a60943656677755d38d5b7a31745a764a20396781f7.bundle",
-+        "packaging": "zip"
-+      },
-+      "destinations": {
-+        "current_account-current_region-6981e299": {
-+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
-+          "objectKey": "a5742ad41b312bdfba678a60943656677755d38d5b7a31745a764a20396781f7.zip",
-+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
-+        }
-+      }
-+    },
-+    "0b61f9fb3b1b3915ce2ee1f75ca12861946473d28f5a27793b2fd4fa599e599f": {
-+      "displayName": "awsapisharedfunctionintegDefaultTestDeployAssert12CB1BAB Template",
-+      "source": {
-+        "path": "awsapisharedfunctionintegDefaultTestDeployAssert12CB1BAB.template.json",
-+        "packaging": "file"
-+      },
-+      "destinations": {
-+        "current_account-current_region-077f8d33": {
-+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
-+          "objectKey": "0b61f9fb3b1b3915ce2ee1f75ca12861946473d28f5a27793b2fd4fa599e599f.json",
-+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
-+        }
-+      }
-+    }
-+  },
-+  "dockerImages": {}
-+}
+@@ -1 +1 @@
+-{"version":"54.0.0"}
 \ No newline at end of file
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-events-targets/test/aws-api/integ.aws-api-shared-function.js.snapshot/awsapisharedfunctionintegDefaultTestDeployAssert12CB1BAB.metadata.json` (added, +136/-0)
-```diff
-@@ -0,0 +1,136 @@
-+{
-+  "/aws-api-shared-function-integ/DefaultTest/DeployAssert": [
-+    {
-+      "type": "aws:cdk:warning",
-+      "data": "No cross-stack-reference strength configured, defaulting to \"strong\". We recommend you set feature flag \"@aws-cdk/core:defaultCrossStackReferences\" to \"both\", then deploy everywhere, then set it to \"weak\". Alternatively, set it to \"strong\" explicitly to lock in the current producer-protecting behavior. (See: https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/README.md#reference-strength) [ack: @aws-cdk/core:crossStackReferencesDefaultStrong]",
-+      "trace": [
-+        "Annotations.addMessage (/Users/aemada/aws-cdk/packages/aws-cdk-lib/core/lib/annotations.js:244:29)",
-+        "Annotations.addWarningV2 (/Users/aemada/aws-cdk/packages/aws-cdk-lib/core/lib/annotations.js:113:18)",
-+        "resolveValue (/Users/aemada/aws-cdk/packages/aws-cdk-lib/core/lib/private/refs.js:215:54)",
-+        "resolveReferencesInElements (/Users/aemada/aws-cdk/packages/aws-cdk-lib/core/lib/private/refs.js:139:30)",
-+        "resolveReferences (/Users/aemada/aws-cdk/packages/aws-cdk-lib/core/lib/private/refs.js:124:5)",
-+        "prepareApp (/Users/aemada/aws-cdk/packages/aws-cdk-lib/core/lib/private/prepare-app.js:35:36)",
-+        "synthesize (/Users/aemada/aws-cdk/packages/aws-cdk-lib/core/lib/private/synthesis.js:72:36)",
-+        "App.synth (/Users/aemada/aws-cdk/packages/aws-cdk-lib/core/lib/stage.js:230:96)",
-+        "App.synth (/Users/aemada/aws-cdk/packages/aws-cdk-lib/core/lib/app.js:217:27)",
-+        "process.<anonymous> (/Users/aemada/aws-cdk/packages/aws-cdk-lib/core/lib/app.js:164:51)",
-+        "Object.onceWrapper (node:events:631:26)",
-+        "process.emit (node:events:509:28)"
-+      ]
-+    },
-+    {
-+      "type": "aws:cdk:templateFile",
-+      "data": "awsapisharedfunctionintegDefaultTestDeployAssert12CB1BAB.template.json"
-+    }
-+  ],
-+  "/aws-api-shared-function-integ/DefaultTest/DeployAssert/BootstrapVersion": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "BootstrapVersion"
-+    }
-+  ],
-+  "/aws-api-shared-function-integ/DefaultTest/DeployAssert/CheckBootstrapVersion": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "CheckBootstrapVersion"
-+    }
-+  ],
-+  "/aws-api-shared-function-integ/DefaultTest/DeployAssert/AwsApiCallEventBridgeputEvents930f27f5cac3888f90228bdb49e27c64/Default": [
-+    {
-+      "type": "aws:cdk:analytics:construct",
-+      "data": "*"
-+    }
-+  ],
-+  "/aws-api-shared-function-integ/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Role": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73"
-+    }
-+  ],
-+  "/aws-api-shared-function-integ/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Handler": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F"
-+    }
-+  ],
-+  "/aws-api-shared-function-integ/DefaultTest/DeployAssert/AwsApiCallSSMgetParameter968d20b6d08f54c7f2e797d02863bf0e/Default": [
-+    {
-+      "type": "aws:cdk:analytics:construct",
-+      "data": "*"
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": "*"
-+    },
-+    {
-+      "type": "aws:cdk:analytics:method",
-+      "data": "*"
-+    }
-+  ],
-+  "/aws-api-shared-function-integ/DefaultTest/DeployAssert/AwsApiCallSSMgetParameter968d20b6d08f54c7f2e797d02863bf0e/AssertionResults": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "AssertionResultsAwsApiCallSSMgetParameter968d20b6d08f54c7f2e797d02863bf0e"
-+    }
-+  ],
-+  "/aws-api-shared-function-integ/DefaultTest/DeployAssert/SingletonFunction76b3e830a873425f8453eddd85c86925/Role": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "SingletonFunction76b3e830a873425f8453eddd85c86925Role918961BB"
-+    }
-+  ],
-+  "/aws-api-shared-function-integ/DefaultTest/DeployAssert/SingletonFunction76b3e830a873425f8453eddd85c86925/Handler": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "SingletonFunction76b3e830a873425f8453eddd85c86925Handler81461ECE"
-+    }
-+  ],
-+  "/aws-api-shared-function-integ/DefaultTest/DeployAssert/SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41a/Role": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aRoleB84BD8CE"
-+    }
-+  ],
-+  "/aws-api-shared-function-integ/DefaultTest/DeployAssert/SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41a/Handler": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "SingletonFunction5c1898e096fb4e3e95d5f6c67f3ce41aHandlerADF3E6EA"
-+    }
-+  ],
-+  "/aws-api-shared-function-integ/DefaultTest/DeployAssert/AwsApiCallEventBridgeputEvents930f27f5cac3888f90228bdb49e27c64/Default/Default": [
-+    {
-+      "type": "aws:cdk:logicalId",
-+      "data": "AwsApiCallEventBridgeputEvents930f27f5cac3888f90228bdb49e27c64"
-+    }
-+  ],
-+  "/aws-api-shared-f
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-events-targets/test/aws-api/integ.aws-api-shared-function.js.snapshot/awsapisharedfunctionintegDefaultTestDeployAssert12CB1BAB.template.json` (added, +452/-0)
-```diff
-@@ -0,0 +1,452 @@
-+{
-+ "Resources": {
-+  "AwsApiCallEventBridgeputEvents930f27f5cac3888f90228bdb49e27c64": {
-+   "Type": "Custom::DeployAssert@SdkCallEventBridgeputEvents",
-+   "Properties": {
-+    "ServiceToken": {
-+     "Fn::GetAtt": [
-+      "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F",
-+      "Arn"
-+     ]
-+    },
-+    "service": "EventBridge",
-+    "api": "putEvents",
-+    "parameters": {
-+     "Entries": {
-+      "Fn::Join": [
-+       "",
-+       [
-+        "[{\"Source\":\"cdk.integ\",\"DetailType\":\"SSMUpdateParameter\",\"Detail\":\"{\\\"Name\\\":\\\"",
-+        {
-+         "Fn::ImportValue": "aws-cdk-aws-api-shared-function-integ:ExportsOutputRefTestParameter95DD6E25D868FBA1"
-+        },
-+        "\\\",\\\"Value\\\":\\\"new-value\\\"}\"}]"
-+       ]
-+      ]
-+     }
-+    },
-+    "flattenResponse": "false",
-+    "salt": "1795537300209"
-+   },
-+   "UpdateReplacePolicy": "Delete",
-+   "DeletionPolicy": "Delete"
-+  },
-+  "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73": {
-+   "Type": "AWS::IAM::Role",
-+   "Properties": {
-+    "AssumeRolePolicyDocument": {
-+     "Version": "2012-10-17",
-+     "Statement": [
-+      {
-+       "Action": "sts:AssumeRole",
-+       "Effect": "Allow",
-+       "Principal": {
-+        "Service": "lambda.amazonaws.com"
-+       }
-+      }
-+     ]
-+    },
-+    "ManagedPolicyArns": [
-+     {
-+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
-+     }
-+    ],
-+    "Policies": [
-+     {
-+      "PolicyName": "Inline",
-+      "PolicyDocument": {
-+       "Version": "2012-10-17",
-+       "Statement": [
-+        {
-+         "Action": [
-+          "events:PutEvents"
-+         ],
-+         "Effect": "Allow",
-+         "Resource": [
-+          "*"
-+         ]
-+        },
-+        {
-+         "Effect": "Allow",
-+         "Action": [
-+          "events:PutEvents"
-+         ],
-+         "Resource": [
-+          "*"
-+         ]
-+        },
-+        {
-+         "Action": [
-+          "ssm:GetParameter"
-+         ],
-+         "Effect": "Allow",
-+         "Resource": [
-+          "*"
-+         ]
-+        },
-+        {
-+         "Action": [
-+          "states:StartExecution"
-+         ],
-+         "Effect": "Allow",
-+         "Resource": [
-+          "*"
-+         ]
-+        }
-+       ]
-+      }
-+     }
-+    ]
-+   }
-+  },
-+  "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F": {
-+   "Type": "AWS::Lambda::Function",
-+   "Properties": {
-+    "Runtime": "nodejs24.x",
-+    "Code": {
-+     "S3Bucket": {
-+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
-+     },
-+     "S3Key": "a5742ad41b312bdfba678a60943656677755d38d5b7a31745a764a20396781f7.zip"
-+    },
-+    "Timeout": 120,
-+    "Handler": "index.handler",
-+    "Role": {
-+     "Fn::GetAtt": [
-+      "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73",
-+      "Arn"
-+     ]
-+    },
-+    "LoggingConfig": {
-+     "LogFormat": "JSON",
-+     "ApplicationLogLevel": "FATAL"
-+    }
-+   }
-+  },
-+  "AwsApiCallSSMgetParameter968d20b6d08f54c7f2e797d02863bf0e": {
-+   "Type": "Custom::DeployAssert@SdkCallSSMgetParameter",
-+   "Properties": {
-+    "ServiceToken": {
-+     "Fn::GetAtt": [
-+      "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F",
-+      "Arn"
-+     ]
-+    },
-+    "service": "SSM",
-+    "api": "getParameter",
-+    "expected": "{\"$StringLike\":\"new-value\"}",
-+    "actualPath": "Parameter.Value",
-+    "stateMachineArn": {
-+     "Ref": "AwsApiCallSSMgetParameter968d20b6d08f54c7f2e797d02863bf0eWaitFor805E1109"
-+    },
-+    "parameters": {
-+     "Name": {
-+      "Fn::Join": [
-+       "",
-+       [
-+        "\"",
-+        {
-+         "Fn::ImportValue": "aws-cdk-aws-api-shared-function-integ:ExportsOutputRefTestParameter95DD6E25D868FBA1"
-+        },
-+        "\""
-+       ]
-+      ]
-+     }
-+    },
-+    "flattenResponse": "true",
-+    "outputPaths": [
-+     "Parameter.Value",
-+     "Parameter.Value"
-+    ],
-+    "salt": "1795537300211"
-+   },
-+   "DependsOn": [
-+    "AwsApiCallEventBridgeputEvents930f27f5cac3888f90228bdb49e27c64"
-+   ],
-+   "UpdateReplacePolicy": "Delete",
-+   "DeletionPolicy": "Delete"
-+  },
-+  "AwsApiCallSSMgetParameter968d20b6d08f54c7f2e797d02863bf0eWaitForIsCompleteProviderInvokeEF12BFB8": {
-+   "Type": "AWS::Lambda::Permission",
-+   "Properties": {
-+    "Action": "lambda:InvokeFunction",
-+    "FunctionName": {
-+     "Fn::GetAtt": [
-+      "SingletonFunction76b3e830a873425f8453eddd85c86925Handler81461ECE",
-+      "Arn"
-+     ]
-+    },
-+    "Principal": {
-+     "Fn::GetAtt": [
-+      "AwsApiCallSSMgetParameter968d20b6d08f54c7f2e797d02863bf0eWaitForRoleDDFDE1D4",
-+      "Arn"
-+     ]
-+    }
-+   },
-+   "DependsOn": [
-+    "AwsApiCallEventBridgeputEvents930f27f5cac3888f90228bdb49e27c64"
-+   ]
-+  },
-+  "AwsApiCallSSMgetParameter968d20b6d08f54c7f2e797d02863bf0eWaitForTimeoutProviderInvokeDEB6745D": {
-+   "Type": "AWS::Lambda::Permission",
-+   "Properties": {
-+    "Action": "lambda:InvokeFunction",
-+
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-events-targets/test/aws-api/integ.aws-api-shared-function.js.snapshot/cdk.out` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
 +{"version":"55.0.0"}
 \ No newline at end of file
 ```
 
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-events-targets/test/aws-api/integ.aws-api-shared-function.js.snapshot/integ.json` (added, +14/-0)
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/integ.stepfunctions-api-without-default-method-responses.js.snapshot/integ.json` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,14 @@
-+{
+@@ -1,5 +1,5 @@
+ {
+-  "version": "54.0.0",
 +  "version": "55.0.0",
-+  "testCases": {
-+    "aws-api-shared-function-integ/DefaultTest": {
-+      "stacks": [
-+        "aws-cdk-aws-api-shared-function-integ"
-+      ],
-+      "assertionStack": "aws-api-shared-function-integ/DefaultTest/DeployAssert",
-+      "assertionStackName": "awsapisharedfunctionintegDefaultTestDeployAssert12CB1BAB"
-+    }
-+  },
-+  "enableLookups": true,
-+  "minimumCliVersion": "2.1145.0"
-+}
+   "testCases": {
+     "sfn-restapi-without-default-method-responses/DefaultTest": {
+       "stacks": [
+@@ -10,5 +10,5 @@
+     }
+   },
+   "enableLookups": true,
+-  "minimumCliVersion": "2.1131.0"
++  "minimumCliVersion": "2.1149.0"
+ }
 \ No newline at end of file
 ```
 
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/integ.stepfunctions-api-without-default-method-responses.js.snapshot/manifest.json` (modified, +34/-3)
+```diff
+@@ -1,5 +1,5 @@
+ {
+-  "version": "54.0.0",
++  "version": "55.0.0",
+   "artifacts": {
+     "SfnRestApiWithoutDefaultMethodResponses.assets": {
+       "type": "cdk:asset-manifest",
+@@ -18,7 +18,7 @@
+         "validateOnSynth": false,
+         "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
+         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}",
+-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/98e800d5527f876a21d30e2caae148916d6f457d81291e1a92bf34110c004acb.json",
++        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/ee4ce21df65ad23b609bc629f95e2aed9dfcda3b7d171d63de5488055ab82912.json",
+         "requiresBootstrapStackVersion": 6,
+         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+         "additionalDependencies": [
+@@ -615,10 +615,41 @@
+           "@aws-cdk/aws-ecs:removeEmptyLoadBalancers": {
+             "recommendedValue": true,
+             "explanation": "Render an empty `LoadBalancers` array on an ECS service that has no target groups"
++          },
++          "@aws-cdk/aws-cloudfront:defaultViewerProtocolPolicyRedirectToHttps": {
++            "recommendedValue": true,
++            "explanation": "Default Distribution cache behaviors to redirect HTTP viewer requests to HTTPS"
++          },
++          "@aws-cdk/aws-apigateway:logGroupDestinationArnWithoutWildcard": {
++            "recommendedValue": true,
++            "explanation": "Render the API Gateway access log destination ARN without the trailing `:*`"
++          },
++          "@aws-cdk/aws-s3-deployment:modernResource": {
++            "userValue": true,
++            "recommendedValue": true,
++            "explanation": "Use the new BucketDeployment resource"
++          },
++          "@aws-cdk/aws-stepfunctions-tasks:evaluateExpressionDedicatedFunction": {
++            "recommendedValue": true,
++            "explanation": "When enabled, each EvaluateExpression task gets its own Lambda function",
++            "unconfiguredBehavesLike": {
++              "v2": true
++            }
++          },
++          "@aws-cdk/aws-iam:importedUserAndGroupStackSafeDefaultPolicyName": {
++            "recommendedValue": true,
++            "explanation": "When enabled, the default policy of an imported user or group gets a name that includes the stack name"
++          },
++          "@aws-cdk/aws-stepfunctions-tasks:callAwsServiceCrossRegionDedicatedFunction": {
++            "recommendedValue": true,
++            "explanation": "When enabled, each CallAwsServiceCrossRegion task gets its own Lambda function and execution role",
++            "unconfiguredBehavesLike": {
++              "v2": true
++            }
+           }
+         }
+       }
+     }
+   },
+-  "minimumCliVersion": "2.1131.0"
++  "minimumCliVersion": "2.1149.0"
+ }
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/integ.stepfunctions-api-without-default-method-responses.js.snapshot/sfnrestapiwithoutdefaultmethodresponsesDefaultTestDeployAssert7E2275C8.assets.json` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ {
+-  "version": "54.0.0",
++  "version": "55.0.0",
+   "files": {
+     "21fbb51d7b23f6a6c262b46a9caee79d744a3ac019fd45422d988b96d44b2a22": {
+       "displayName": "sfnrestapiwithoutdefaultmethodresponsesDefaultTestDeployAssert7E2275C8 Template",
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/integ.stepfunctions-api-without-default-method-responses.js.snapshot/sfnrestapiwithoutdefaultmethodresponsesDefaultTestDeployAssert7E2275C8.metadata.json` (modified, +6/-0)
+```diff
+@@ -1,4 +1,10 @@
+ {
++  "/sfn-restapi-without-default-method-responses/DefaultTest/DeployAssert": [
++    {
++      "type": "aws:cdk:templateFile",
++      "data": "sfnrestapiwithoutdefaultmethodresponsesDefaultTestDeployAssert7E2275C8.template.json"
++    }
++  ],
+   "/sfn-restapi-without-default-method-responses/DefaultTest/DeployAssert/BootstrapVersion": [
+     {
+       "type": "aws:cdk:logicalId",
+```
+
+---
+
+### Incident Patch 3: `0da2078e` (2026-12-10)
+**Commit Message**: fix(redshift-alpha): validate query values and grant added actions (#40095)
+
+### Issue # (if applicable)
+
+None.
+
+### Reason for this change
+
+A `Table` column has no property for a default value; a default can only be written as part of `Column.dataType`. An invalid column definition, table action, style or encoding is caught only by Redshift, after other statements of the same update may already have run. Privilege updates also skip actions added to an existing table.
+
+### Description of changes
+
+- Add `Column.defaultValue`: `ColumnDefault.literal(...)` for a constant, written as a quoted literal, or `ColumnDefault.unquoted(...)` for a keyword, function or plain number such as `getdate()`.
+- Restrict `Column.dataType` to a type and keyword attributes, such as `varchar(20) NOT NULL`, with optional double-quoted names and no `DEFAULT` clause. The `Table` checks it when defined and at synthesis, and the provider checks it again at deployment, along with table actions, distribution and sort styles, and encodings.
+- Check a whole update before running any SQL, so a refused update changes nothing. Its rollback can then fail on a change that never ran; skip the resource to continue the ro
+
+**File**: `packages/@aws-cdk/aws-redshift-alpha/README.md` (modified, +24/-0)
+```diff
+@@ -272,6 +272,30 @@ new Table(this, 'Table', {
+ 
+ `tableName` may be schema-qualified, such as `analytics.orders`.
+ 
++Each `dataType` is a Redshift type with optional keyword attributes, such as `varchar(20) NOT NULL`, written with
++ASCII letters, digits, `_`, spaces, dots, parentheses and commas; a name may be double-quoted, as in
++`int REFERENCES "order-details"(id)`. A default goes in `defaultValue`: `ColumnDefault.literal(...)` for a constant,
++such as a string or a negative number, written to SQL as a quoted literal of the column's type, and
++`ColumnDefault.unquoted(...)` for a keyword, function or plain number written as it is:
++
++```ts fixture=cluster
++import { ColumnDefault } from '@aws-cdk/aws-redshift-alpha';
++
++new Table(this, 'Table', {
++  tableColumns: [
++    { name: 'status', dataType: 'varchar(20)', defaultValue: ColumnDefault.literal("it's new") },
++    { name: 'created', dataType: 'timestamp', defaultValue: ColumnDefault.unquoted('getdate()') },
++  ],
++  cluster: cluster,
++  databaseName: 'databaseName',
++});
++```
++
++A default expression that needs operators or quotes is not supported.
++
++Changing `dataType` or `defaultValue` of an existing column runs no SQL, so a column that an earlier release
++deployed with a `dataType` that is no longer accepted is corrected by declaring an accepted one.
++
+ Tables greater than v2.114.1 can have their table name changed, for versions <= v2.114.1, this would not be possible.
+ Therefore, changing of table names for <= v2.114.1 have been disabled.
+ 
+```
+
+**File**: `packages/@aws-cdk/aws-redshift-alpha/lib/private/database-query-provider/privileges.ts` (modified, +15/-7)
+```diff
+@@ -5,11 +5,11 @@ import { quoteIdentifier, quoteQualifiedIdentifier } from './escape';
+ import { executeStatement } from './redshift-data';
+ import type { ClusterProps } from './types';
+ import { makePhysicalId } from './util';
+-import { validateUsername } from './validate';
++import { canonicalTableActions, validateTablePrivileges, validateUsername } from './validate';
+ 
+ export async function handler(props: UserTablePrivilegesHandlerProps & ClusterProps, event: AWSLambda.CloudFormationCustomResourceEvent) {
+   const username = props.username;
+-  const tablePrivileges = props.tablePrivileges;
++  const tablePrivileges = canonicalTableActions(props.tablePrivileges);
+   const clusterProps = props;
+ 
+   if (event.RequestType === 'Create') {
+@@ -19,11 +19,12 @@ export async function handler(props: UserTablePrivilegesHandlerProps & ClusterPr
+     await revokePrivileges(username, tablePrivileges, clusterProps, event.StackId);
+     return;
+   } else if (event.RequestType === 'Update') {
++    const oldResourceProperties = event.OldResourceProperties as unknown as UserTablePrivilegesHandlerProps & ClusterProps;
+     const { replace } = await updatePrivileges(
+       username,
+       tablePrivileges,
+       clusterProps,
+-      event.OldResourceProperties as unknown as UserTablePrivilegesHandlerProps & ClusterProps,
++      { ...oldResourceProperties, tablePrivileges: canonicalTableActions(oldResourceProperties.tablePrivileges) },
+       event.StackId,
+     );
+     const physicalId = replace ? makePhysicalId(username, clusterProps, event.RequestId) : event.PhysicalResourceId;
+@@ -40,6 +41,8 @@ async function revokePrivileges(
+   clusterProps: ClusterProps,
+   stackId: string,
+ ) {
++  validateTablePrivileges(tablePrivileges);
++
+   // Limited by human input
+   // eslint-disable-next-line @cdklabs/promiseall-no-unbounded-parallelism
+   await Promise.all(tablePrivileges.map(({ tableName, actions }) => {
+@@ -56,8 +59,9 @@ async function grantPrivileges(
+   clusterProps: ClusterProps,
+   stackId: string,
+ ) {
+-  // Existing PUBLIC grants must remain revocable during teardown.
++  // Only grants check the user name, so existing PUBLIC grants stay revocable during teardown.
+   validateUsername(username);
++  validateTablePrivileges(tablePrivileges);
+ 
+   // Limited by human input
+   // eslint-disable-next-line @cdklabs/promiseall-no-unbounded-parallelism
+@@ -98,14 +102,18 @@ async function updatePrivileges(
+     const tableAdded = !oldTablePrivileges.find(({ tableId: otherTableId, tableName: otherTableName }) => (
+       tableId === otherTableId && tableName === otherTableName
+     ));
+-    const actionsAdded = oldTablePrivileges.find(({ tableId: otherTableId, actions: otherActions }) => (
+-      tableId === otherTableId && otherActions.some(action => !actions.includes(action))
++    const actionsChanged = oldTablePrivileges.some(({ tableId: otherTableId, actions: otherActions }) => (
++      tableId === otherTableId && (
++        otherActions.some(action => !actions.includes(action)) ||
++        actions.some(action => !otherActions.includes(action))
++      )
+     ));
+-    return tableAdded || actionsAdded;
++    return tableAdded || actionsChanged;
+   });
+   // Validate before the revoke below so a rejected PUBLIC narrowing runs no statements.
+   if (tablesToGrant.length > 0) {
+     validateUsername(username);
++    validateTablePrivileges(tablesToGrant);
+   }
+   if (tablesToRevoke.length > 0) {
+     await revokePrivileges(username, tablesToRevoke, clusterProps, stackId);
+```
+
+**File**: `packages/@aws-cdk/aws-redshift-alpha/lib/private/database-query-provider/table.ts` (modified, +127/-43)
+```diff
+@@ -5,14 +5,14 @@ import { executeStatement } from './redshift-data';
+ import type { ClusterProps, TableAndClusterProps } from './types';
+ import { TableSortStyle } from './types';
+ import { areColumnsEqual, getDistKeyColumn, getSortKeyColumns, makePhysicalId } from './util';
+-import type { Column } from '../../table';
++import { canonicalEnumValues, RefusedValueError, validateColumn, validateColumnEncoding, validateColumns, validateDistStyle, validateSortStyle, validateString } from './validate';
++import type { HandlerColumn as Column } from '../handler-props';
+ 
+ export async function handler(props: TableAndClusterProps, event: AWSLambda.CloudFormationCustomResourceEvent) {
+   const tableNamePrefix = props.tableName.prefix;
+   const getTableNameSuffix = (generateSuffix: string) => generateSuffix === 'true' ? `${event.StackId.substring(event.StackId.length - 12)}` : '';
+-  const tableColumns = props.tableColumns;
+-  const tableAndClusterProps = props;
+-  const useColumnIds = props.useColumnIds;
++  const tableAndClusterProps = canonicalEnumValues(props);
++  const tableColumns = tableAndClusterProps.tableColumns;
+   let tableName = tableNamePrefix + getTableNameSuffix(props.tableName.generateSuffix);
+ 
+   if ((event.RequestType === 'Create' || event.RequestType === 'Update') && tableName.split('.').includes('')) {
+@@ -43,9 +43,8 @@ export async function handler(props: TableAndClusterProps, event: AWSLambda.Clou
+       tableNamePrefix,
+       getTableNameSuffix(props.tableName.generateSuffix),
+       tableColumns,
+-      useColumnIds,
+       tableAndClusterProps,
+-      event.OldResourceProperties as unknown as TableAndClusterProps,
++      canonicalEnumValues(event.OldResourceProperties as unknown as TableAndClusterProps),
+       isTableV2,
+       caseSensitive,
+     );
+@@ -62,8 +61,12 @@ async function createTable(
+   tableColumns: Column[],
+   tableAndClusterProps: TableAndClusterProps,
+ ): Promise<string> {
++  // Check the columns, styles and comment before creating the table; `dropTable` checks none of them, so an
++  // already-deployed table stays removable.
++  validateCreateTable(tableColumns, tableAndClusterProps);
++
+   const tableName = tableNamePrefix + tableNameSuffix;
+-  const tableColumnsString = tableColumns.map(column => `${quoteIdentifier(column.name)} ${column.dataType}${getEncodingColumnString(column)}`).join();
++  const tableColumnsString = tableColumns.map(column => `${columnDefinition(column)}${getEncodingColumnString(column)}`).join();
+ 
+   let statement = `CREATE TABLE ${quoteQualifiedIdentifier(tableName)} (${tableColumnsString})`;
+ 
+@@ -96,6 +99,15 @@ async function createTable(
+   return tableName;
+ }
+ 
++function validateCreateTable(tableColumns: Column[], tableAndClusterProps: TableAndClusterProps): void {
++  validateColumns(tableColumns);
++  validateDistStyle(tableAndClusterProps.distStyle);
++  validateSortStyle(tableAndClusterProps.sortStyle);
++  if (tableAndClusterProps.tableComment) {
++    validateString(tableAndClusterProps.tableComment, 'table comment');
++  }
++}
++
+ async function dropTable(tableName: string, clusterProps: ClusterProps) {
+   await executeStatement(`DROP TABLE ${quoteQualifiedIdentifier(tableName)}`, clusterProps);
+ }
+@@ -105,13 +117,11 @@ async function updateTable(
+   tableNamePrefix: string,
+   tableNameSuffix: string,
+   tableColumns: Column[],
+-  useColumnIds: boolean,
+   tableAndClusterProps: TableAndClusterProps,
+   oldResourceProperties: TableAndClusterProps,
+   isTableV2: boolean,
+   caseSensitive: boolean,
+ ): Promise<string> {
+-  const alterationStatements: string[] = [];
+   const newTableName = tableNamePrefix + tableNameSuffix;
+   const comparableTableName = comparableName(tableName, caseSensitive);
+   const comparableNewTableName = comparableName(newTableName, caseSensitive);
+@@ -122,46 +132,121 @@ async function updateTable(
+     throw new Error(`changing the table qualifier is not supported: ${JSON.stringify(tableName)} to ${JSON.stringify(newTableName)}; keep the same qualifier when renaming`);
+   }
+ 
++  // Plan first: a refused update fails here, before any statement runs.
++  const plan = planUpdate(tableName, { from: oldResourceProperties, to: tableAndClusterProps });
++  const renameStatement = isTableV2 && tableNamePrefix !== oldResourceProperties.tableName.prefix && comparableTableName !== comparableNewTableName
++    ? `ALTER TABLE ${quoteQualifiedIdentifier(tableName)} RENAME TO ${quoteIdentifier(newTableName.split('.').pop()!)}`
++    : undefined;
++  // A refused reverse plan can mean the rollback of a refused update, which ran nothing. Undoing that update by
++  // dropping a column whose name it keeps would drop the column that holds the data, so that update is refused.
++  const reverseRefusal = refusalOf(() => planUpdate(tableName, { from: tableAndClusterProps, to: oldResourceProperties }));
++  if (reverseRefusal && plan !== 'create-table') {
++    // Folded whatever the case setting, which the update itself may change.
++    const keptNames 
+```
+
+**File**: `packages/@aws-cdk/aws-redshift-alpha/lib/private/database-query-provider/util.ts` (modified, +8/-4)
+```diff
+@@ -1,11 +1,14 @@
+ import type { ClusterProps } from './types';
+ import type { Column } from '../../table';
+ 
++/** The fields of a column these helpers read, so the construct's and the handler's columns both fit. */
++type KeyColumn = Pick<Column, 'name' | 'distKey' | 'sortKey'>;
++
+ export function makePhysicalId(resourceName: string, clusterProps: ClusterProps, requestId: string): string {
+   return `${clusterProps.clusterName}:${clusterProps.databaseName}:${resourceName}:${requestId}`;
+ }
+ 
+-export function getDistKeyColumn(columns: Column[]): Column | undefined {
++export function getDistKeyColumn<T extends KeyColumn>(columns: T[]): T | undefined {
+   // string comparison is required for custom resource since everything is passed as string
+   const distKeyColumns = columns.filter(column => column.distKey === true || (column.distKey as unknown as string) === 'true');
+ 
+@@ -18,16 +21,17 @@ export function getDistKeyColumn(columns: Column[]): Column | undefined {
+   return distKeyColumns[0];
+ }
+ 
+-export function getSortKeyColumns(columns: Column[]): Column[] {
++export function getSortKeyColumns<T extends KeyColumn>(columns: T[]): T[] {
+   // string comparison is required for custom resource since everything is passed as string
+   return columns.filter(column => column.sortKey === true || (column.sortKey as unknown as string) === 'true');
+ }
+ 
+-export function areColumnsEqual(columnsA: Column[], columnsB: Column[]): boolean {
++/** Compares sort-key columns by name: an in-place definition change runs no statement, so it keeps the key. */
++export function areColumnsEqual(columnsA: KeyColumn[], columnsB: KeyColumn[]): boolean {
+   if (columnsA.length !== columnsB.length) {
+     return false;
+   }
+   return columnsA.every(columnA => {
+-    return columnsB.find(column => column.name === columnA.name && column.dataType === columnA.dataType);
++    return columnsB.find(column => column.name === columnA.name);
+   });
+ }
+```
+
+**File**: `packages/@aws-cdk/aws-redshift-alpha/lib/private/database-query-provider/validate.ts` (modified, +214/-0)
+```diff
+@@ -1,3 +1,20 @@
++/**
++ * Only this directory is bundled into the Lambda asset, so the enums declared in `table.ts` cannot be
++ * imported for their values; the accepted values are spelled out here instead.
++ */
++
++import type { TableAndClusterProps } from './types';
++import type { HandlerColumn as Column, TablePrivilege } from '../handler-props';
++import { TableSortStyle } from './types';
++
++/**
++ * A property value the handler will not put into a statement. Thrown before any statement runs, so
++ * `updateTable` can tell a refused reverse plan from other errors.
++ */
++export class RefusedValueError extends Error {
++  public readonly name = 'RefusedValueError';
++}
++
+ /**
+  * Redshift folds only ASCII letters in identifiers to lower case, and `public` is a pseudo-role rather than a user.
+  *
+@@ -12,3 +29,200 @@ export function validateUsername(username: string): void {
+     throw new Error(`user name ${JSON.stringify(username)} is not allowed: PUBLIC names a pseudo-role rather than a user; name an individual user instead`);
+   }
+ }
++
++/**
++ * The `TableAction` member names the construct writes, plus the table privileges an escape hatch can set.
++ *
++ * @see https://docs.aws.amazon.com/redshift/latest/dg/r_GRANT.html
++ */
++export const TABLE_ACTIONS: readonly string[] = ['SELECT', 'INSERT', 'UPDATE', 'DELETE', 'DROP', 'REFERENCES', 'ALL', 'ALTER', 'TRUNCATE', 'ALL PRIVILEGES'];
++
++/**
++ * Table actions are SQL keywords too: returns the privileges with each action in its member's spelling, as
++ * `canonicalEnumValues` does. Other shapes are kept, so the handler refuses them only where it reads them.
++ */
++export function canonicalTableActions(tablePrivileges: TablePrivilege[]): TablePrivilege[] {
++  return Array.isArray(tablePrivileges)
++    ? tablePrivileges.map(privilege => (
++      Array.isArray(privilege?.actions)
++        ? { ...privilege, actions: privilege.actions.map(action => canonicalMember(action, TABLE_ACTIONS)) }
++        : privilege
++    ))
++    : tablePrivileges;
++}
++
++/** GRANT and REVOKE carry at least one privilege, so an empty list is refused too. */
++export function validateTableActions(actions: unknown): asserts actions is string[] {
++  if (!Array.isArray(actions) || actions.length === 0) {
++    throw new RefusedValueError(`table privilege actions ${JSON.stringify(actions)} is not supported; expected a non-empty list of table actions`);
++  }
++  for (const action of actions) {
++    validateOneOf(action, TABLE_ACTIONS, 'table action');
++  }
++}
++
++export function validateTablePrivileges(tablePrivileges: unknown): asserts tablePrivileges is Array<Pick<TablePrivilege, 'actions'>> {
++  if (!Array.isArray(tablePrivileges)) {
++    throw new RefusedValueError(`table privileges ${JSON.stringify(tablePrivileges)} is not supported; expected a list of table privileges`);
++  }
++  for (const privilege of tablePrivileges) {
++    if (typeof privilege !== 'object' || privilege === null) {
++      throw new RefusedValueError(`table privilege ${JSON.stringify(privilege)} is not supported; expected an object with a list of actions`);
++    }
++    validateTableActions((privilege as { actions?: unknown }).actions);
++  }
++}
++
++export const DIST_STYLES: readonly string[] = ['AUTO', 'EVEN', 'KEY', 'ALL'];
++
++export const COLUMN_ENCODINGS: readonly string[] = [
++  'AUTO', 'RAW', 'AZ64', 'BYTEDICT', 'DELTA', 'DELTA32K', 'LZO',
++  'MOSTLY8', 'MOSTLY16', 'MOSTLY32', 'RUNLENGTH', 'TEXT255', 'TEXT32K', 'ZSTD',
++];
++
++const SORT_STYLES: readonly string[] = Object.values(TableSortStyle);
++
++/**
++ * Returns the properties with each enum value in its member's spelling, since SQL keywords ignore ASCII letter
++ * case. Any other value is kept for validation to refuse.
++ */
++export function canonicalEnumValues(props: TableAndClusterProps): TableAndClusterProps {
++  return {
++    ...props,
++    distStyle: canonicalMember(props.distStyle, DIST_STYLES),
++    sortStyle: canonicalMember(props.sortStyle, SORT_STYLES),
++    tableColumns: Array.isArray(props.tableColumns)
++      ? props.tableColumns.map(column => (
++        isUnsetEncoding(column.encoding) ? column : { ...column, encoding: canonicalMember(column.encoding, COLUMN_ENCODINGS) }
++      ))
++      : props.tableColumns,
++  };
++}
++
++/** An empty or null encoding is unset, as on update: the column gets no ENCODE clause. */
++function isUnsetEncoding(encoding: unknown): boolean {
++  return encoding === undefined || encoding === null || encoding === '';
++}
++
++function canonicalMember<T>(value: T, members: readonly string[]): T {
++  if (typeof value !== 'string') {
++    return value;
++  }
++  const spelling = value.replace(/[a-z]/g, letter => letter.toUpperCase());
++  return (members.includes(spelling) ? spelling : value) as T;
++}
++
++/**
++ * A type name and keyword attributes, with double-quoted names that hold no `"`, backslash or control character.
++ * Outside a name no single quote, operator, comment marker, semicolon or line break can appear.
++ */
++const COLUMN_DEFINITION = /^[A-Z
+```
+
+**File**: `packages/@aws-cdk/aws-redshift-alpha/lib/private/handler-props.ts` (modified, +7/-1)
+```diff
+@@ -1,5 +1,11 @@
+ import type { Column, TableDistStyle, TableSortStyle } from '../table';
+ 
++/** A column as the query provider receives it: a literal default in `defaultValue`, an unquoted one in `defaultUnquoted`. */
++export interface HandlerColumn extends Omit<Column, 'defaultValue'> {
++  readonly defaultValue?: string;
++  readonly defaultUnquoted?: string;
++}
++
+ export interface DatabaseQueryHandlerProps {
+   readonly handler: string;
+   readonly clusterName: string;
+@@ -17,7 +23,7 @@ export interface TableHandlerProps {
+     readonly prefix: string;
+     readonly generateSuffix: string;
+   };
+-  readonly tableColumns: Column[];
++  readonly tableColumns: HandlerColumn[];
+   readonly distStyle?: TableDistStyle;
+   readonly sortStyle: TableSortStyle;
+   readonly tableComment?: string;
+```
+
+**File**: `packages/@aws-cdk/aws-redshift-alpha/lib/table.ts` (modified, +121/-4)
+```diff
+@@ -1,6 +1,7 @@
+ 
+ import * as cdk from 'aws-cdk-lib/core';
+-import { lit } from 'aws-cdk-lib/core/lib/helpers-internal';
++import type { LiteralString } from 'aws-cdk-lib/core/lib/helpers-internal';
++import { Box, lit, noBoxStackTraces } from 'aws-cdk-lib/core/lib/helpers-internal';
+ import { REDSHIFT_COLUMN_ID } from 'aws-cdk-lib/cx-api';
+ import type { IConstruct } from 'constructs';
+ import { Construct } from 'constructs';
+@@ -10,7 +11,8 @@ import type { DatabaseOptions } from './database-options';
+ import { DatabaseQuery } from './private/database-query';
+ import { HandlerName } from './private/database-query-provider/handler-name';
+ import { getDistKeyColumn, getSortKeyColumns } from './private/database-query-provider/util';
+-import type { TableHandlerProps } from './private/handler-props';
++import { COLUMN_DEFINITION_FORM, UNQUOTED_DEFAULT_FORM, isColumnDefinition, isUnquotedDefault } from './private/database-query-provider/validate';
++import type { HandlerColumn, TableHandlerProps } from './private/handler-props';
+ import type { IUser } from './user';
+ 
+ /**
+@@ -55,6 +57,46 @@ export enum TableAction {
+   ALL,
+ }
+ 
++const COLUMN_DEFAULT_SYMBOL = Symbol.for('@aws-cdk/aws-redshift-alpha.ColumnDefault');
++
++/**
++ * A default for a column in a Redshift table.
++ */
++export class ColumnDefault {
++  /**
++   * Whether `x` is a ColumnDefault, also one made by another copy of this package.
++   */
++  public static isColumnDefault(x: any): x is ColumnDefault {
++    return x !== null && typeof x === 'object' && COLUMN_DEFAULT_SYMBOL in x;
++  }
++
++  /**
++   * A constant default, written to SQL as a quoted literal that Redshift converts to the column's type.
++   */
++  public static literal(value: string): ColumnDefault {
++    return new ColumnDefault(value, undefined);
++  }
++
++  /**
++   * A keyword, function or plain-number default, written to SQL as it is, such as `5`, `current_date` or `getdate()`.
++   */
++  public static unquoted(value: string): ColumnDefault {
++    return new ColumnDefault(undefined, value);
++  }
++
++  /** @internal */
++  public readonly _literal?: string;
++
++  /** @internal */
++  public readonly _unquoted?: string;
++
++  private constructor(literal: string | undefined, unquoted: string | undefined) {
++    this._literal = literal;
++    this._unquoted = unquoted;
++    Object.defineProperty(this, COLUMN_DEFAULT_SYMBOL, { value: true });
++  }
++}
++
+ /**
+  * A column in a Redshift table.
+  */
+@@ -76,10 +118,17 @@ export interface Column {
+   readonly name: string;
+ 
+   /**
+-   * The data type of the column.
++   * The data type of the column, with optional keyword attributes, such as `varchar(20) NOT NULL`.
+    */
+   readonly dataType: string;
+ 
++  /**
++   * The default for the column.
++   *
++   * @default - no default
++   */
++  readonly defaultValue?: ColumnDefault;
++
+   /**
+    * Boolean value that indicates whether the column is to be configured as DISTKEY.
+    *
+@@ -235,6 +284,7 @@ abstract class TableBase extends Construct implements ITable {
+ /**
+  * A table in a Redshift cluster.
+  */
++@noBoxStackTraces
+ export class Table extends TableBase {
+   /**
+    * Specify a Redshift table using a table name and schema that already exists.
+@@ -262,6 +312,12 @@ export class Table extends TableBase {
+       throw new cdk.ValidationError(lit`EmptyTableNameComponent`, `table name ${JSON.stringify(props.tableName)} must not contain empty components`, this);
+     }
+ 
++    const [columnError] = this.columnDefinitionErrors(props.tableColumns);
++    if (columnError) {
++      throw new cdk.ValidationError(columnError[0], columnError[1], this);
++    }
++    // Checks again at synthesis, for a column pushed onto tableColumns after construction.
++    this.node.addValidation({ validate: () => this.columnDefinitionErrors(this.tableColumns).map(([, message]) => message) });
+     this.validateDistKeyColumns(props.tableColumns);
+     if (props.distStyle) {
+       this.validateDistStyle(props.distStyle, props.tableColumns);
+@@ -285,7 +341,8 @@ export class Table extends TableBase {
+           prefix: props.tableName ?? cdk.Names.uniqueId(this),
+           generateSuffix: (props.tableName == null).toString(),
+         },
+-        tableColumns: this.tableColumns,
++        // A Box over the same array as tableColumns, so a column pushed after construction is rendered.
++        tableColumns: cdk.Token.asAny(Box.fromArray(this.tableColumns, { omitEmpty: false }).map(handlerColumn)) as unknown as HandlerColumn[],
+         distStyle: props.distStyle,
+         sortStyle: props.sortStyle ?? this.getDefaultSortStyle(props.tableColumns),
+         tableComment: props.tableComment,
+@@ -317,6 +374,55 @@ export class Table extends TableBase {
+     this.resource.applyRemovalPolicy(policy);
+   }
+ 
++  /** Errors, as code and message, in each column's default and, by the query provider's rule, its data type; a token is checked at deployment. */
++  private columnDefinitionErrors(columns: Column[]): Array<[LiteralString, string]> {
++    const er
+```
+
+**File**: `packages/@aws-cdk/aws-redshift-alpha/test/database-query-provider/privileges.test.ts` (modified, +306/-0)
+```diff
+@@ -432,6 +432,287 @@ describe('PUBLIC grantee', () => {
+   });
+ });
+ 
++describe('table actions', () => {
++  const createEvent: AWSLambda.CloudFormationCustomResourceCreateEvent = {
++    RequestType: 'Create',
++    ...genericEvent,
++  };
++
++  // An action must be a single Redshift table privilege keyword; none of these is.
++  const rejectedActions = [
++    'SELECTS',
++    'SELECT, INSERT',
++    'USAGE',
++    'ALL  PRIVILEGES',
++    'CREATE',
++    'ſelect',
++    'ınsert',
++    '',
++  ];
++
++  // A valid entry goes first so `not.toHaveBeenCalled()` can fail: with one entry the throw precedes that
++  // entry's own statement regardless.
++  test.each(rejectedActions)('fails for %j as an action, before any statement runs', async (action) => {
++    const properties = {
++      ...resourceProperties,
++      tablePrivileges: [
++        { tableId, tableName, actions: ['SELECT'] },
++        { tableId: 'otherTableId', tableName: 'otherTableName', actions: [action] },
++      ],
++    };
++
++    await expect(managePrivileges(properties, createEvent)).rejects.toThrow(/table action/);
++    expect(mockExecuteStatement).not.toHaveBeenCalled();
++  });
++
++  // SQL keywords ignore letter case, so the spelling names the privilege. validate.test.ts pins the allowlist,
++  // so one spelling of a `TableAction` member and of each privilege outside the enum covers the rest.
++  test.each([
++    ['select', 'SELECT'],
++    ['alter', 'ALTER'],
++    ['Truncate', 'TRUNCATE'],
++    ['all privileges', 'ALL PRIVILEGES'],
++  ])('accepts %j as %s', async (spelling, action) => {
++    const properties = {
++      ...resourceProperties,
++      tablePrivileges: [{ tableId, tableName, actions: [spelling] }],
++    };
++
++    await managePrivileges(properties, createEvent);
++
++    expect(mockExecuteStatement).toHaveBeenCalledWith(expect.objectContaining({
++      Sql: `GRANT ${action} ON ${tableName} TO ${username}`,
++    }));
++  });
++
++  test.each<[string, string[], string[], string[]]>([
++    ['a letter-case change', ['SELECT', 'INSERT'], ['select', 'Insert'], []],
++    ['a letter-case correction of legacy spellings', ['select', 'insert'], ['SELECT', 'INSERT'], []],
++    ['an action added in another letter case', ['SELECT'], ['SELECT', 'insert'], [`GRANT SELECT, INSERT ON ${tableName} TO ${username}`]],
++    ['an action removed from legacy spellings', ['select', 'insert'], ['SELECT'], [
++      `REVOKE SELECT, INSERT ON ${tableName} FROM ${username}`,
++      `GRANT SELECT ON ${tableName} TO ${username}`,
++    ]],
++    ['a widened set', ['SELECT'], ['SELECT', 'INSERT'], [`GRANT SELECT, INSERT ON ${tableName} TO ${username}`]],
++    ['a reordered set', ['SELECT', 'INSERT'], ['INSERT', 'SELECT'], []],
++    ['the removal of a privilege outside the enum', ['SELECT', 'TRUNCATE'], ['SELECT'], [
++      `REVOKE SELECT, TRUNCATE ON ${tableName} FROM ${username}`,
++      `GRANT SELECT ON ${tableName} TO ${username}`,
++    ]],
++    ['the rollback of that removal', ['SELECT'], ['SELECT', 'truncate'], [`GRANT SELECT, TRUNCATE ON ${tableName} TO ${username}`]],
++  ])('updates %s with canonical actions only', async (_label, oldActions, newActions, expectedSql) => {
++    const event: AWSLambda.CloudFormationCustomResourceUpdateEvent = {
++      RequestType: 'Update',
++      OldResourceProperties: { ...resourceProperties, tablePrivileges: [{ tableId, tableName, actions: oldActions }] },
++      PhysicalResourceId: physicalResourceId,
++      ...genericEvent,
++    };
++
++    await managePrivileges({ ...resourceProperties, tablePrivileges: [{ tableId, tableName, actions: newActions }] }, event);
++
++    expect(mockExecuteStatement.mock.calls).toEqual(expectedSql.map(Sql => [expect.objectContaining({ Sql })]));
++  });
++
++  test('revokes legacy spellings in their canonical form on delete', async () => {
++    const event: AWSLambda.CloudFormationCustomResourceDeleteEvent = {
++      RequestType: 'Delete',
++      PhysicalResourceId: physicalResourceId,
++      ...genericEvent,
++    };
++
++    await managePrivileges({ ...resourceProperties, tablePrivileges: [{ tableId, tableName, actions: ['select', 'Insert'] }] }, event);
++
++    expect(mockExecuteStatement).toHaveBeenCalledWith(expect.objectContaining({
++      Sql: `REVOKE SELECT, INSERT ON ${tableName} FROM ${username}`,
++    }));
++  });
++
++  // An escape hatch can set Redshift table privileges that `TableAction` lacks, so teardown must revoke them.
++  test('revokes privileges outside the enum in their canonical form on delete', async () => {
++    const event: AWSLambda.CloudFormationCustomResourceDeleteEvent = {
++      RequestType: 'Delete',
++      PhysicalResourceId: physicalResourceId,
++      ...genericEvent,
++    };
++
++    await managePrivileges({ ...resourceProperties, tablePrivileges: [{ tableId, tableName, actions: ['SELECT', 'alter', 'Truncate', 'all privileges'] }] }, event);
++
++    expect(mockExecuteStatement.mock.calls).toEqual([[expect.objectContaining({
++      Sql: `REVOKE SELECT, ALTER, TRUNCATE, ALL PRIVILEGES ON ${tableN
+```
+
 #### Recent Merged Pull Requests:
-- **PR #40047** (2026-12-09): chore: limit jest worker memory usage (@rix0rrr)
-- **PR #40044** (2026-12-09): chore: npm-check-updates && yarn upgrade (@aws-cdk-automation)
-- **PR #40043** (2026-12-09): fix(events-targets): use a dedicated Lambda function for each AwsApi target (@aemada-aws)
-- **PR #40042** (2026-12-09): fix(bedrockagentcore): scope credential provider secret grants to the provider (@aemada-aws)
-- **PR #40023** (2026-12-09): refactor(core): move createGetStackOutput() into its own file (@rix0rrr)
-- **PR #40022** (2026-12-09): refactor(core): move dependency traversal code out (@rix0rrr)
+- **PR #40108** (2026-12-11): chore(merge-back): 2.279.0 (@aws-cdk-automation)
+- **PR #40107** (2026-12-11): chore(release): 2.279.0 (@aws-cdk-automation)
+- **PR #40104** (2026-12-11): fix(core): cross-account dependencies are missing a stack dependency (@rix0rrr)
+- **PR #40102** (2026-12-10): chore(release): 2.279.0 (@aws-cdk-automation)
+- **PR #40099** (2026-12-11): fix(apigateway): escape request values in Step Functions mapping template (@kumvprat)
+- **PR #40095** (2026-12-10): fix(redshift-alpha): validate query values and grant added actions (@ozelalisen)
 
 ---
 
@@ -2451,29 +2296,36 @@ A target's function should belong to the target, so that each rule can invoke on
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bedrockagentcore): scope credential provider secret grants to the provider
+## X. core): wrong reference strength for producer in NestedStack
 
 **RULE**:
-When implementing operations in `packages/@aws-cdk-testing/framework-integ/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/aws-cdk-lib/core/lib/private/construct-reference-handlers.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `551a8510`: bedrockagentcore): scope credential provider secret grants to the provider. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c3eb4e6f`: core): wrong reference strength for producer in NestedStack. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/@aws-cdk-testing/framework-integ/package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/aws-cdk-lib/core/lib/private/construct-reference-handlers.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "@aws-sdk/client-bedrock-agentcore": "3.1166.0",
-    "@aws-sdk/client-secrets-manager": "3.632.0",
+ * Emit a once-per-app warning nudging users toward turning on the weak references feature flag.
+ *
+ * We check the state of the flag on the App root, but warnings on App are never shown to users
+ * so we attach the warning to the first Stack that we see.
+    WEAK_REFS_WARNING_EMITTED.set(appRoot, true);
+    switch (consumerStrength(appRoot)) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ * Emit a once-per-app warning nudging users toward weak references
+    switch (consumerStrength(consumer)) {
+        WEAK_REFS_WARNING_EMITTED.set(appRoot, true);
+        WEAK_REFS_WARNING_EMITTED.set(appRoot, true);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `551a8510` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c3eb4e6f` are properly handled with clean fallback behavior.

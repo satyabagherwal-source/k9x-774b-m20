@@ -18287,3 +18287,7 @@ Every entry in this ledger must capture:
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `f2bebfad` | Multi-dimensional audit evidence | 2026-12-12T02:24:27.251Z |
 | `learn-huggingface-stabilityai-stable-diffusion-3-medium` | `https://huggingface.co/stabilityai/stable-diffusion-3-medium` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-12T02:35:29.451Z |
 | `learn-github-saltstack-salt` | `https://github.com/saltstack/salt` | `e25996f4` | Multi-dimensional audit evidence | 2026-12-12T02:35:39.606Z |
+| `learn-huggingface-meta-llama-llama-2-7b-chat-hf` | `https://huggingface.co/meta-llama/Llama-2-7b-chat-hf` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-12T02:46:20.066Z |
+| `learn-github-react-metro` | `https://github.com/react/metro` | `96f30232` | Multi-dimensional audit evidence | 2026-12-12T02:46:26.858Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `c10b25c8` | Multi-dimensional audit evidence | 2026-12-12T02:46:30.907Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `241dc182` | Multi-dimensional audit evidence | 2026-12-12T02:46:32.522Z |
