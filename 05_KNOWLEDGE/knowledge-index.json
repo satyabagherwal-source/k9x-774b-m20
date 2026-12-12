@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T15:57:48.989Z",
+  "last_updated": "2026-12-12T16:15:22.909Z",
   "total_verified_learnings": 9298,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34693,
+  "total_items": 34700,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113018,22 +113018,22 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "4d5b22be",
-      "content_hash": "eac3194a3710b0b7f606b71548711cba09543570edbc06250b394b8869c923ed",
+      "source_version": "e8d1c14a",
+      "content_hash": "fe494677bef305dd4b2552f8cd5ed9c3168e48bfa9c54f51cd1594e9a2adb1ec",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T12:31:40.583Z"
+      "persisted_at": "2026-12-12T16:15:13.216Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "66a4f01b",
-      "content_hash": "9628706eb869090b36be0cd3e0a45a133f3213574df504faa85e9e19d647d7c4",
+      "source_version": "e8d1c14a",
+      "content_hash": "ab3a37a547e644fd1574aaa0fa16fe5f2f8efb345829e9b0d54a7cf8be134700",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T10:10:27.637Z"
+      "persisted_at": "2026-12-12T16:15:13.570Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214296,13 +214296,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-limbo",
+      "slug": "tursodatabase-turso",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/limbo",
-      "source_version": "66a4f01b",
-      "content_hash": "c784f9e964a068e6f4b96a7ff63962c7750ac1d45902cf46a7fc2a8c217ad7f2",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "e8d1c14a",
+      "content_hash": "c8e16b9074b521afc4698796edd10e0a096c2c040ab1f851387e2f0d33cc5a4b",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214488,6 +214488,11 @@
           "number": 13513,
           "title": "Merge 'testing/sqltest: let a fixed gap test run its setup on every backend' fro",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 13722,
+          "title": "Merge 'ast: let the PostgreSQL translator declare the type of a parameter' from",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214495,7 +214500,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T10:10:26.014Z",
+      "verified_at": "2026-12-12T16:15:11.919Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242688,8 +242693,8 @@
       "slug": "astral-sh-uv",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/uv",
-      "source_version": "2fd8d0ef",
-      "content_hash": "481605ba58ee61042311bf9330a9c4cd41b6a149d52f8c833e002b8dd943afb7",
+      "source_version": "4beab086",
+      "content_hash": "797bc40035af6d40ad7e683058c2073a894de9270779c5ad052cbad6876b4622",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "promoted_rules": [
@@ -242767,6 +242772,11 @@
           "number": 13310,
           "title": "Use the usual plural suffix in `uv publish --dry-run`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13720,
+          "title": "Use the newest PBS build in `download-metadata.json` for sysconfig",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242774,7 +242784,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T07:55:17.309Z",
+      "verified_at": "2026-12-12T16:14:59.008Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242816,10 +242826,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "repository": "astral-sh/uv",
-      "source_version": "bb710c9b",
-      "content_hash": "c00a0ce54b36cf2baff528d8c8296478d009f491dd083e033d50ccfb97dfcbce",
+      "source_version": "4beab086",
+      "content_hash": "d06538423c0c363a193e91926083e00b31389053c160d20d2d87138e220bdb2a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T01:07:49.779Z"
+      "persisted_at": "2026-12-12T16:15:00.338Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv",
@@ -242828,10 +242838,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-uv-verification-protocol-empirical-defect-shield-for-astral-sh-uv.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/uv",
       "repository": "astral-sh/uv",
-      "source_version": "2fd8d0ef",
-      "content_hash": "76370a559b18dea8fc0ac9d0ee2064b2c9ac45fe9fd4be2ef53ec4dd855ace11",
+      "source_version": "4beab086",
+      "content_hash": "f4133a1ae26f5e13925604436457359f6ae6b6c57105559e5503c03254307dfe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:55:18.878Z"
+      "persisted_at": "2026-12-12T16:15:00.713Z"
     },
     "learn-github-callstack-agent-device": {
       "learning_id": "learn-github-callstack-agent-device",
@@ -243179,9 +243189,9 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "ca3c882e474bc47bb4ed95e2287a4a985df429ec4905c874abb336ed5a4efeca",
+      "content_hash": "676bfef6f059e9cac677c0a2380a95ebe294032d8528b9e0ad0aaabb2a77dc6e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T01:08:04.655Z"
+      "persisted_at": "2026-12-12T16:15:19.170Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings",
@@ -243191,9 +243201,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-uv-learnings",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a86b9d5afb5861f46a6e86a1bf3f9bb1f967d13121f67f182e04701085cb706",
+      "content_hash": "9e5c0f7e9652e0eef2b732ceeb6f187afc75297fd0e1ca793232c10e5589a667",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T07:55:35.863Z"
+      "persisted_at": "2026-12-12T16:15:19.520Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari",
@@ -252190,7 +252200,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b",
-      "content_hash": "3ce361cec5b61a8271ecc6dd33331d24df257e9c2c6c4c5043deb06031eff62f",
+      "content_hash": "f4812a4108be17d00dc94a46889582ef89c3438755b1361208378bc6e02c8614",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md",
       "promoted_rules": [],
@@ -252199,7 +252209,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T07:28:21.433Z",
+      "verified_at": "2026-12-12T16:14:56.517Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252216,9 +252226,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B Core Invariants",
       "repository": "LiquidAI/LFM2.5-24B-A2B",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b",
-      "content_hash": "52b9d2e7cf1970876f16dbfa9a1d5503e6604a2aef590251a65feaa444c6f4c0",
+      "content_hash": "5ad035239c7f32e4e12558711eba4a5df207bc169eb4d5a2af67c1cb4fd9adfa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T07:28:22.063Z"
+      "persisted_at": "2026-12-12T16:14:57.383Z"
     },
     "learn-github-falkordb-falkordb": {
       "learning_id": "learn-github-falkordb-falkordb",
@@ -252531,9 +252541,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "b3013db6d6c47fa52e5b8759f0cc5ad5a35ec891524c2ded369c134ad15480e7",
+      "content_hash": "734c90e4662eaac4ea65c13da3f3a53e3eaae81398084ad7326984666ed5d17f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T07:28:35.946Z"
+      "persisted_at": "2026-12-12T16:15:20.360Z"
     },
     "candidate_directive-docs-add-compose-dsl-coroutine-and-thread-switching-guide": {
       "item_id": "candidate_directive-docs-add-compose-dsl-coroutine-and-thread-switching-guide",
@@ -258813,8 +258823,8 @@
       "slug": "thaw-app-thaw",
       "platform": "github",
       "source_url": "https://github.com/thaw-app/Thaw",
-      "source_version": "c8304e97",
-      "content_hash": "b2847e6bcbd01895b229d76bcb3bdf9eb9efb7e23bf2975ed9bfde949b4b91fb",
+      "source_version": "2be654f2",
+      "content_hash": "3d8e1ff946d4655e5b9c89f83b50ee20b76476e12dac08d5976d460bba8e6c09",
       "dossier_path": "07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
       "promoted_rules": [
@@ -258867,6 +258877,11 @@
           "number": 13356,
           "title": "keep CI from failing on cold builds and queued tests, and cut lint exception",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13721,
+          "title": "let the clock open Notification Center under Full hiding",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258874,7 +258889,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T12:42:18.943Z",
+      "verified_at": "2026-12-12T16:15:04.804Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258928,10 +258943,10 @@
       "relative_path": "08_VERIFICATION/thaw-app-thaw-verification-protocol-empirical-defect-shield-for-thaw-app-thaw.md",
       "title": "Verification Protocol: Empirical Defect Shield for thaw-app/Thaw",
       "repository": "thaw-app/Thaw",
-      "source_version": "c8304e97",
-      "content_hash": "4060cc85137fc1a7d6e613b86965a2c223db3f8fcf13c88e09fdfc9a807ca34e",
+      "source_version": "2be654f2",
+      "content_hash": "51f93c70ac75dd8f772fd5db9f1fa1e2a3cda2477c5042771525e12944e0bb36",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T12:42:20.165Z"
+      "persisted_at": "2026-12-12T16:15:06.537Z"
     },
     "learn-github-open-policy-agent-gatekeeper": {
       "learning_id": "learn-github-open-policy-agent-gatekeeper",
@@ -259154,9 +259169,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for thaw-app-thaw-learnings",
       "repository": "thaw-app-thaw-learnings",
       "source_version": "HEAD",
-      "content_hash": "af5db16761568517d9fb9041328c0af48cf47847ef86b2e2b461d19b2f3a640f",
+      "content_hash": "c873e05dc0add8dee0f1d53be1be314e1b5fb30d0012589c97e0d86f51939da2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T12:42:26.984Z"
+      "persisted_at": "2026-12-12T16:15:22.909Z"
     },
     "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in": {
       "item_id": "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in",
@@ -314811,10 +314826,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-architecture-intelligence-thaw-app-thaw-core-invariants.md",
       "title": "Architecture Intelligence: thaw-app/Thaw Core Invariants",
       "repository": "thaw-app/Thaw",
-      "source_version": "c8304e97",
-      "content_hash": "86c472591dfc7c2fbac1bb41b3ac0a66fcb75f65cc922c9ab5517ceb5838f9e8",
+      "source_version": "2be654f2",
+      "content_hash": "84fac68b8895dd3b0858f382346089dbf7179295086e3c2fe453d5b7f959639f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T12:42:19.898Z"
+      "persisted_at": "2026-12-12T16:15:06.174Z"
     },
     "rule-9402": {
       "learning_id": "rule-9402",
@@ -314900,9 +314915,9 @@
       "title": "Architecture Intelligence: thaw-app-thaw-learnings Core Invariants",
       "repository": "thaw-app-thaw-learnings",
       "source_version": "HEAD",
-      "content_hash": "a34e7c82632710b400f60fb034eec8d221da15696cc26a1de8653874a97c474d",
+      "content_hash": "dcd8841000d30c08f0f32235bf6466649150821ae810866ded03638456d16dc5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T12:42:26.732Z"
+      "persisted_at": "2026-12-12T16:15:22.533Z"
     },
     "candidate_directive-pyflakes-fix-false-negative-when-a-name-is-assigned-more-than-once-f823": {
       "item_id": "candidate_directive-pyflakes-fix-false-negative-when-a-name-is-assigned-more-than-once-f823",
@@ -484440,6 +484455,96 @@
       "content_hash": "2b48062a25cdb9ff2b39c2c0aa53947e520222e6b848eb9ab7a3ec5f8b8df7ec",
       "domain_letter": "K",
       "persisted_at": "2026-12-12T15:57:48.453Z"
+    },
+    "rule-13720": {
+      "learning_id": "rule-13720",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13720,
+      "title": "Use the newest PBS build in `download-metadata.json` for sysconfig",
+      "source_url": "https://github.com/astral-sh/uv",
+      "source_version": "4beab086",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T16:14:59.008Z"
+    },
+    "candidate_directive-use-the-newest-pbs-build-in-download-metadata-json-for-sysconfig": {
+      "item_id": "candidate_directive-use-the-newest-pbs-build-in-download-metadata-json-for-sysconfig",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8XDJ-use-the-newest-pbs-build-in-download-metadata-json-for-sysconfig.md",
+      "title": "Use the newest PBS build in `download-metadata.json` for sysconfig",
+      "repository": "astral-sh-uv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "83c4aea119c9c757deb0e75753a6a5d0bccb3f8ace1be7e8dec64d57e2875039",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T16:15:18.776Z"
+    },
+    "rule-13721": {
+      "learning_id": "rule-13721",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13721,
+      "title": "let the clock open Notification Center under Full hiding",
+      "source_url": "https://github.com/thaw-app/Thaw",
+      "source_version": "2be654f2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T16:15:04.804Z"
+    },
+    "candidate_directive-let-the-clock-open-notification-center-under-full-hiding": {
+      "item_id": "candidate_directive-let-the-clock-open-notification-center-under-full-hiding",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8NAT-let-the-clock-open-notification-center-under-full-hiding.md",
+      "title": "let the clock open Notification Center under Full hiding",
+      "repository": "thaw-app/Thaw",
+      "source_version": "2be654f2",
+      "content_hash": "85661f57af1fb2ee49d667871ef0e1cb5cd38fc9e8a0700b880416b97bbe2734",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T16:15:05.725Z"
+    },
+    "rule-13722": {
+      "learning_id": "rule-13722",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13722,
+      "title": "Merge 'ast: let the PostgreSQL translator declare the type of a parameter' from",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "e8d1c14a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T16:15:11.919Z"
+    },
+    "candidate_directive-merge-ast-let-the-postgresql-translator-declare-the-type-of-a-parameter-from": {
+      "item_id": "candidate_directive-merge-ast-let-the-postgresql-translator-declare-the-type-of-a-parameter-from",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8SR7-merge-ast-let-the-postgresql-translator-declare-the-type-of-a-parameter-from.md",
+      "title": "Merge 'ast: let the PostgreSQL translator declare the type of a parameter' from",
+      "repository": "tursodatabase/turso",
+      "source_version": "e8d1c14a",
+      "content_hash": "80b0a705ad4c7e4ebc7f8517e70c9ddafbd620df11b36734bee26aa2816faf5b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T16:15:12.795Z"
+    },
+    "candidate_directive-punkto-let-the-clock-open-notification-center-under-full-hiding": {
+      "item_id": "candidate_directive-punkto-let-the-clock-open-notification-center-under-full-hiding",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8ZZJ-punkto-let-the-clock-open-notification-center-under-full-hiding.md",
+      "title": "punkto): let the clock open Notification Center under Full hiding",
+      "repository": "thaw-app-thaw-learnings",
+      "source_version": "HEAD",
+      "content_hash": "60fa586eb2869e35baa775b98c3fa9d9c8868fef4fd0791e510c3f679f80a462",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T16:15:22.168Z"
     }
   },
   "ai-builder-brain": {

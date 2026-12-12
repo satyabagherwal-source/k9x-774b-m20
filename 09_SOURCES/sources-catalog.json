@@ -1445,8 +1445,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
     "sourceVersion": "hf-liquidai-lfm2.5-24b-a2b",
     "license": "Open-Source",
-    "contentHash": "3ce361cec5b61a8271ecc6dd33331d24df257e9c2c6c4c5043deb06031eff62f",
-    "lastHarvestedAt": "2026-12-06T07:28:21.777Z",
+    "contentHash": "f4812a4108be17d00dc94a46889582ef89c3438755b1361208378bc6e02c8614",
+    "lastHarvestedAt": "2026-12-12T16:14:56.936Z",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b"
   },
   "hf-fishaudio-drama-3": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "8e115534",
+    "sourceVersion": "e8d1c14a",
     "license": "MIT",
-    "contentHash": "fab66362703d6ecaf9eb855d0a92b6da184f9dea833af31c241805d22a72b6f5",
-    "lastHarvestedAt": "2026-12-11T15:27:07.739Z",
+    "contentHash": "c8e16b9074b521afc4698796edd10e0a096c2c040ab1f851387e2f0d33cc5a4b",
+    "lastHarvestedAt": "2026-12-12T16:15:12.340Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -7823,20 +7823,20 @@
     "repository": "astral-sh/uv",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/uv",
-    "sourceVersion": "2fd8d0ef",
+    "sourceVersion": "4beab086",
     "license": "Apache-2.0",
-    "contentHash": "481605ba58ee61042311bf9330a9c4cd41b6a149d52f8c833e002b8dd943afb7",
-    "lastHarvestedAt": "2026-12-10T07:55:17.721Z",
+    "contentHash": "797bc40035af6d40ad7e683058c2073a894de9270779c5ad052cbad6876b4622",
+    "lastHarvestedAt": "2026-12-12T16:14:59.505Z",
     "learningId": "learn-github-astral-sh-uv"
   },
   "thaw-app-thaw": {
     "repository": "thaw-app/Thaw",
     "platform": "github",
     "sourceUrl": "https://github.com/thaw-app/Thaw",
-    "sourceVersion": "c8304e97",
+    "sourceVersion": "2be654f2",
     "license": "GPL-3.0",
-    "contentHash": "b2847e6bcbd01895b229d76bcb3bdf9eb9efb7e23bf2975ed9bfde949b4b91fb",
-    "lastHarvestedAt": "2026-12-10T12:42:19.279Z",
+    "contentHash": "3d8e1ff946d4655e5b9c89f83b50ee20b76476e12dac08d5976d460bba8e6c09",
+    "lastHarvestedAt": "2026-12-12T16:15:05.232Z",
     "learningId": "learn-github-thaw-app-thaw"
   },
   "rtk-ai-rtk": {

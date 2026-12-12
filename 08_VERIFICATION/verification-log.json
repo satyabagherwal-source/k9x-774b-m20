@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-01J2",
-    "timestamp": "2026-12-11T02:48:54.974Z",
-    "repository": "rustls/rustls",
-    "learningId": "learn-github-rustls-rustls",
-    "contentHash": "d77bb604c4b36b260eae123a6021e4230e57fa89d1d2a19a10806ac6370a6a65",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-044M",
-    "timestamp": "2026-12-11T02:48:58.342Z",
-    "repository": "databendlabs/databend",
-    "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "2eb703d3ba4a2d6f600f34ad840186f1f73648abfbf59a6da488c85c8565b28a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-EPLG",
-    "timestamp": "2026-12-11T03:00:19.348Z",
-    "repository": "Ekam/Libra-TTS",
-    "learningId": "learn-huggingface-ekam-libra-tts",
-    "contentHash": "b61e1ce14e5eb8ea486048240a7cd7bc63f1cb3240c95ca0aec65390e73fb556",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-ER0N",
-    "timestamp": "2026-12-11T03:00:21.191Z",
-    "repository": "sharkdp/fd",
-    "learningId": "learn-github-sharkdp-fd",
-    "contentHash": "ea0bcf8c48377cd45fc4404a96a20e793260a542715b05fbf49fc21f03766986",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-EXEE",
     "timestamp": "2026-12-11T03:00:29.462Z",
     "repository": "dosco/deeporg",
@@ -7490,6 +7430,66 @@
     "repository": "clockworklabs/SpacetimeDB",
     "learningId": "learn-github-clockworklabs-spacetimedb",
     "contentHash": "546b6f3192f0360610f24bf9534439b0adc5c52121fccc5d5bd6b3831fb759ca",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-8GIQ",
+    "timestamp": "2026-12-12T16:14:56.930Z",
+    "repository": "LiquidAI/LFM2.5-24B-A2B",
+    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
+    "contentHash": "f4812a4108be17d00dc94a46889582ef89c3438755b1361208378bc6e02c8614",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-8II3",
+    "timestamp": "2026-12-12T16:14:59.499Z",
+    "repository": "astral-sh/uv",
+    "learningId": "learn-github-astral-sh-uv",
+    "contentHash": "797bc40035af6d40ad7e683058c2073a894de9270779c5ad052cbad6876b4622",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-8MX5",
+    "timestamp": "2026-12-12T16:15:05.225Z",
+    "repository": "thaw-app/Thaw",
+    "learningId": "learn-github-thaw-app-thaw",
+    "contentHash": "3d8e1ff946d4655e5b9c89f83b50ee20b76476e12dac08d5976d460bba8e6c09",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-8SEN",
+    "timestamp": "2026-12-12T16:15:12.335Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "c8e16b9074b521afc4698796edd10e0a096c2c040ab1f851387e2f0d33cc5a4b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

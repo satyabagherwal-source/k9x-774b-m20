@@ -18447,3 +18447,7 @@
 | `CYCLE-20261212-M0LY` | `2026-12-12T15:57:29.878Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13717` | Yes (`af60a11e...`) |
 | `CYCLE-20261212-M46I` | `2026-12-12T15:57:34.506Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13718` | Yes (`77c10a74...`) |
 | `CYCLE-20261212-M9OJ` | `2026-12-12T15:57:41.635Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13719` | Yes (`546b6f31...`) |
+| `CYCLE-20261212-8GIQ` | `2026-12-12T16:14:56.930Z` | `LiquidAI/LFM2.5-24B-A2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md` | Yes (`f4812a41...`) |
+| `CYCLE-20261212-8II3` | `2026-12-12T16:14:59.499Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13720` | Yes (`797bc400...`) |
+| `CYCLE-20261212-8MX5` | `2026-12-12T16:15:05.225Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13721` | Yes (`3d8e1ff9...`) |
+| `CYCLE-20261212-8SEN` | `2026-12-12T16:15:12.335Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13722` | Yes (`c8e16b90...`) |

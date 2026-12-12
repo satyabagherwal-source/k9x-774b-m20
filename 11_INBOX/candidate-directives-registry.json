@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T15:57:48.453Z",
+  "last_updated": "2026-12-12T16:15:22.168Z",
   "directives": [
     {
       "id": "CD-001",
@@ -139520,6 +139520,59 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-12",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-8XDJ",
+      "directive_title": "Use the newest PBS build in `download-metadata.json` for sysconfig",
+      "source_repo": "astral-sh-uv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8XDJ-use-the-newest-pbs-build-in-download-metadata-json-for-sysconfig.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8NAT",
+      "directive_title": "let the clock open Notification Center under Full hiding",
+      "source_repo": "thaw-app/Thaw",
+      "source_commit": "2be654f2",
+      "staged_file": "11_INBOX/candidate-directives/CD-8NAT-let-the-clock-open-notification-center-under-full-hiding.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8SR7",
+      "directive_title": "Merge 'ast: let the PostgreSQL translator declare the type of a parameter' from",
+      "source_repo": "tursodatabase/turso",
+      "source_commit": "e8d1c14a",
+      "staged_file": "11_INBOX/candidate-directives/CD-8SR7-merge-ast-let-the-postgresql-translator-declare-the-type-of-a-parameter-from.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-A6A8AC",
+      "directive_title": "Use the newest PBS build in `download-metadata.json` for sysconfig",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "astral-sh-uv",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A6A8AC-use-the-newest-pbs-build-in-download-met.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-8ZZJ",
+      "directive_title": "punkto): let the clock open Notification Center under Full hiding",
+      "source_repo": "thaw-app-thaw-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8ZZJ-punkto-let-the-clock-open-notification-center-under-full-hiding.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
     }
   ]
 }

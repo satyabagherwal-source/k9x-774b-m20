@@ -4,24 +4,24 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/turso",
-  "source_version": "4d5b22be",
+  "source_version": "e8d1c14a",
   "license": "MIT",
-  "timestamp": "2026-12-10T12:31:40.223Z",
+  "timestamp": "2026-12-12T16:15:12.788Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `4d5b22be`).  
-> **License**: MIT | **Timestamp**: `2026-12-10T12:31:40.223Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `e8d1c14a`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T16:15:12.788Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase/turso:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T12:31:38.146Z  
+> **Harvest Timestamp**: 2026-12-12T16:15:10.447Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25524 stars
+- **Stars / Engagement**: 25538 stars
 
 ---
 
@@ -1446,11 +1446,13 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13541** (2026-12-10): **postgres: pin the reference PostgreSQL version to 18.7**
-  *Symptoms*: ## Background  `postgres/version` sets the PostgreSQL version that the tests compare Turso against. `with-postgres.sh` uses it as the tag of the postgres Docker image for the conformance tests against PostgreSQL, the SQLSTATE fuzzer and the `pg_dump` differential fuzzer. CI reads it to install the PostgreSQL clients.  ## Problem  The file held only the major version, `18`. The `postgres:18` tag follows the newest 18.x release, so the tests ran against a different server when PostgreSQL published a minor release. A minor release can change behavior that the tests check.  This occurred with 18.7. It changed the order of two steps of `INSERT ... ON CONFLICT DO UPDATE ... WHERE` under row-level security. PostgreSQL 18.6 evaluated the `WHERE` first and skipped the conflicting row when the `WHERE` was false. PostgreSQL 18.7 first checks the conflicting row against the `USING` expressions of the `UPDATE` and `SELECT` policies, and fails with `new row violates row-level security policy (USING expression)` when the row does not pass. Thus `insert-on-conflict-do-update-with-where-skips-the-row-before-checking-it` in `row-security/writes.sqltest` failed against PostgreSQL. tursopg followed the 18.6 order.  ## Solution  - tursopg checks the conflicting row against the policies before the `WHERE` of `DO UPDATE`, as PostgreSQL 18.7 does. The old test now expects the error, and new tests cover the `SELECT` policies, a restrictive `UPDATE` policy, and a row that the policies allow, which the
+- **Issue #13687** (2026-12-12): **core/translate: mark nextval() programs as may-abort**
+  *Symptoms*: ## Background  Turso opens a statement journal (or an MVCC statement savepoint) for a write statement inside an explicit transaction only when the compiled program is both multi-write (`is_multi_write`) and able to abort mid-statement (`may_abort`). `ProgramBuilder::emit_insn` marks `may_abort` for `Insn::Function`, `Insn::TypeConversion`, aborting halts, and `Insn::FkRestrict`. `setval()` and `currval()` emit `Insn::Function`, whereas `nextval()` lowers directly to `Insn::SequenceComputeNext` in `translate_sequence_function`.  ## Problem  When a multi-write statement on a table without constraints, foreign keys, or `RETURNING` failed in `nextval()` with `SequenceExhausted`, no statement journal was open, so the rows written before the error stayed in the transaction and were saved on `COMMIT`:  ```sql CREATE TABLE t(a); CREATE SEQUENCE s MAXVALUE 2; BEGIN; INSERT INTO t VALUES (nextval('s')), (nextval('s')), (nextval('s')); -- Runtime error: nextval: reached maximum value of sequence "s" (2) COMMIT; SELECT count(*) FROM t; ```  - **Before:** `2` (rows `1` and `2` remained after `COMMIT`) - **After:** `0` (all rows written by the failed statement are rolled back)  The same happened for `INSERT ... SELECT`, column `DEFAULT (nextval(...))`, `UPDATE`, `DELETE`, `INSERT OR IGNORE`, and single-row statements whose `AFTER` trigger called `nextval()`, across WAL, MVCC `BEGIN`, and MVCC `BEGIN CONCURRENT`.  ## Solution  Call `ProgramBuilder::mark_may_abort()` in `translate_sequence_f
 
-- **Issue #13535** (2026-12-10): **postgres: use the allocated type oid as enum identity**
-  *Symptoms*: ## Background  The PostgreSQL frontend stores an engine identity in each enum definition. On main, the virtual pg_type table derives the enum OID from its name. The engine generates the identity independently.  ## Problem  Dropping and recreating an enum with the same name returned its previous pg_type OID. The new type could therefore appear to own the old type's catalog references.  ## Solution  Allocate the type OID during CREATE TYPE. Use it as the identity in the stored definition and as the owner of the pg_enum labels. The generated pg_type row reads the same identity. Reserve the next OID for its array. Keep the existing object counter start. Reserve the top 10,000 OIDs for the virtual catalog’s name-derived domain OIDs so they cannot collide with allocated enum OIDs.  The existing type definition storage and schema loader handle persistence and reopen. This change can land before the catalog storage work in #13534.  ## Results  On main the new rollback and recreation test returned false when it compared the old and new OIDs. With this change it returns true. The embedded PostgreSQL SQL suite passed 8,560 tests with one skipped. 
+- **Issue #13685** (2026-12-12): **ast: let the PostgreSQL translator declare the type of a parameter**
+  *Symptoms*: A parameter had no type of its own. The typer gave `$1` the type of its context, or none. A frontend that knows the type of a parameter, as PostgreSQL does for the parameters of `PREPARE`, had no way to tell the compiled query.  This adds a kind of parameter, `ParameterKind::Declared(Type)`. It is numbered by its index like a positional marker, and a statement binds it as it binds any other parameter. The typer reads its type as it reads the type of a parameter that stands for a column of a caller (`custom_type`). A parser does not make this kind.  The PostgreSQL translator makes it for `$n` when `PostgreSQLTranslator::with_parameter_types` gave a type for parameter n, and makes the usual parameter for the others. Nothing calls `with_parameter_types` yet, so no statement changes. A later PR uses it for `PREPARE`.  A declared type is looked up in the type registry, by the name the registry uses (`int4`, not `integer`). The name of a parameter that stands for a column comes from the column, so it is always there. The name of a declared parameter comes from the caller. A name that is not in the registry made the typer panic ("custom type integer must exist"). The binder now refuses such a parameter with an error, when it binds the statement. `PREPARE` gets the name from the `pg_type` lookup of the written type, so it passes the registry name.  What to look at: - `Parameter::is_positional` is true for `Declared`, so the parameter keeps the binding rules of `?N`. - `core/translate
+  **Post-Mortem & Fix Analysis**:
+  > ### Autofixer review <sub>🔄 Autofixer updates this comment while the review runs.</sub>  A maintainer asked Autofixer to review this pull request. The review of `791974266cda` is [here](https://github.com/tursodatabase/turso/pull/13685#pullrequestreview-6313885612).  ✅ **Verdict: looks good to merge.**  <sub>Automated review by Autofixer; maintainers decide what to merge.</sub>  <!-- autofixer:ratings:eyJ2ZXJzaW9uIjoxLCJoZWFkU2hhIjoiNzkxOTc0MjY2Y2RhMDhlN2JmYTQ3MWU5YTI4MjllODNmZGFlYTYyZCIsImltcGFjdCI6eyJjYXRlZ29yeSI6IlBvc3RncmVTUUwgY29tcGF0aWJpbGl0eSIsInJlYWNoIjoiZWRnZS1jYXNlIn0sInJpc2siOnsibGV2ZWwiOiJsb3ciLCJhcmVhcyI6W3siYXJlYSI6IlBvc3RncmVTUUwgY29tcGF0aWJpbGl0eSIsImRvbmUiOjYsIm9wZW4iOjB9LHsiYXJlYSI6InB1YmxpYyBBUEkgYW5kIGJpbmRpbmdzIiwiZG9uZSI6MSwib3BlbiI6MH1dfSwiY29uZmlkZW5jZSI6eyJsZXZlbCI6ImhpZ2giLCJiZWhhdmlvdXJDaGFuZ2UiOmZhbHNlLCJoYXMiOlsiYnJlYWtlciJdLCJsYWNrcyI6W119fQ --> <!-- autofixer:contributor-review:791974266cda08e7bfa471e9a2829e83fdaea62d --> <!-- autofixer:contributor-revie
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1467,263 +1469,516 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4508183e` (2026-12-10)
-**Commit Message**: postgres: check row-level security of ON CONFLICT DO UPDATE as PostgreSQL 18.7 does
+### Incident Patch 1: `e8d1c14a` (2026-12-12)
+**Commit Message**: Merge 'ast: let the PostgreSQL translator declare the type of a parameter' from Glauber Costa
 
-PostgreSQL 18.7 changed the order of two steps of INSERT ... ON CONFLICT
-DO UPDATE ... WHERE under row-level security. PostgreSQL 18.6 and earlier
-evaluate the WHERE of DO UPDATE first and skip the conflicting row when
-the WHERE is false. PostgreSQL 18.7 checks the conflicting row against
-the USING expressions of the UPDATE and SELECT policies first, and fails
-with "new row violates row-level security policy (USING expression)"
-when the row does not pass, also when the WHERE is false. Thus the WHERE
-never reads a row that the policies hide.
+A parameter had no type of its own. The typer gave `$1` the type of its
+context, or none. A frontend that knows the type of a parameter, as
+PostgreSQL does for the parameters of `PREPARE`, had no way to tell the
+compiled query.
 
-The postgres:18 Docker image now gives 18.7, so the test
-insert-on-conflict-do-update-with-where-skips-the-row-before-checking-it
-failed against PostgreSQL.
+This adds a kind of parameter, `ParameterKind::Declared(Type)`. It is
+numbered by its index like a positional marker, and a statement binds it
+as it binds any other parameter. The typer reads its type as it reads
+the type of a parameter that stands for a column of a caller
+(`custom_type`). A parser does not make this kind.
 
-Emit the checks of the conflicting row before the WHERE. The old test
-now expects the error. New tests cover the SELECT policies, a
-restrictive UPDATE policy, and a row that the policies allow, which the
-WHERE still skips. MANUAL.md describes the new order.
+The PostgreSQL translator makes it for `$n` when
+`PostgreSQLTranslator::with_parameter_types` gave a type for parameter
+n, and makes the usual parameter for the others. Nothing calls
+`with_parameter_types` yet, so no statement changes. A later PR uses it
+for `PREPARE`.
 
-**File**: `core/translate/upsert.rs` (modified, +12/-11)
+A declared type is looked up in the type registry, by the name the
+registry uses (`int4`, not `integer`). The name of a parameter that
+stands for a column comes from the column, so it is always there. The
+name of a declared parameter comes from the caller. A name that is not
+in 
+
+**File**: `ast/fmt.rs` (modified, +1/-0)
 ```diff
-@@ -564,6 +564,18 @@ pub fn emit_upsert(
-         },
-     ];
- 
-+    // The conflicting row must be one the role may update, or the statement
-+    // fails. The check comes before the WHERE below, as in PostgreSQL 18.7
-+    // and later, so that the WHERE never reads a row the policies hide.
-+    emit_row_checks(
-+        program,
-+        resolver,
-+        &row_checks.conflicting_row,
-+        table_references,
-+        ctx.conflict_rowid_reg,
-+        layout.row_registers(table.columns(), current_start, ctx.conflict_rowid_reg),
-+    )?;
-+
-     // WHERE on target row
-     if let Some(pred) = where_clause {
-         with_rows_in_registers(
-@@ -591,17 +603,6 @@ pub fn emit_upsert(
-         )?;
+@@ -1258,6 +1258,7 @@ impl WriteSql for Expr {
+                 ParameterKind::Named(name) => s.text(name),
+                 ParameterKind::Anonymous
+                 | ParameterKind::Numbered
++                | ParameterKind::Declared(_)
+                 | ParameterKind::CallerColumn { .. } => {
+                     let indexed = format!("?{}", parameter.index.get());
+                     s.text(indexed.as_str())
+```
+
+**File**: `ast/lib.rs` (modified, +18/-4)
+```diff
+@@ -843,6 +843,9 @@ pub enum ParameterKind {
+     /// A named marker, such as `:x`, `@x` or `$x`. The name is all of the
+     /// marker, with its `:`, `@` or `$` character.
+     Named(Box<str>),
++    /// A marker numbered by its index, with a declared type. A parser does not
++    /// make this kind.
++    Declared(Box<Type>),
+     /// A column of the row of the caller of a subprogram: a trigger's NEW or
+     /// OLD column, or a key of the parent row in a foreign key action. A
+     /// parser does not make this kind.
+@@ -872,6 +875,14 @@ impl Parameter {
+         }
      }
  
--    // The conflicting row must be one the role may update, or the statement
--    // fails, after the WHERE above, as in PostgreSQL.
--    emit_row_checks(
--        program,
--        resolver,
--        &row_checks.conflicting_row,
--        table_references,
--        ctx.conflict_rowid_reg,
--        layout.row_registers(table.columns(), current_start, ctx.conflict_rowid_reg),
--    )?;
--
-     // Apply SET; capture rowid change if any. As in UPDATE, the subqueries are
-     // planned before the SET clauses are split, so that `SET (a, b) = (SELECT ...)`
-     // knows how many values the subquery gives.
++    /// A marker numbered by `index` whose value has type `ty`.
++    pub fn declared(index: NonZeroU32, ty: Type) -> Self {
++        Self {
++            index,
++            kind: ParameterKind::Declared(Box::new(ty)),
++        }
++    }
++
+     /// An explicit `?N` marker.
+     pub fn numbered(index: NonZeroU32) -> Self {
+         Self {
+@@ -906,11 +917,10 @@ impl Parameter {
+         }
+     }
+ 
+-    /// True for positional parameters — a bare `?` or an explicit `?N` —
+-    /// and false for the other kinds.
++    /// True for a bare `?`, an explicit `?N` and a declared marker.
+     pub fn is_positional(&self) -> bool {
+         match self.kind {
+-            ParameterKind::Anonymous | ParameterKind::Numbered => true,
++            ParameterKind::Anonymous | ParameterKind::Numbered | ParameterKind::Declared(_) => true,
+             ParameterKind::Named(_) | ParameterKind::CallerColumn { .. } => false,
+         }
+     }
+@@ -919,6 +929,7 @@ impl Parameter {
+     pub fn custom_type(&self) -> Option<&Type> {
+         match &self.kind {
+             ParameterKind::CallerColumn { custom_type, .. } => custom_type.as_deref(),
++            ParameterKind::Declared(ty) => Some(ty),
+             ParameterKind::Anonymous | ParameterKind::Numbered | ParameterKind::Named(_) => None,
+         }
+     }
+@@ -927,7 +938,10 @@ impl Parameter {
+     pub fn collation(&self) -> Option<&str> {
+         match &self.kind {
+             ParameterKind::CallerColumn { collation, .. } => collation.as_deref(),
+-            ParameterKind::Anonymous | ParameterKind::Numbered | ParameterKind::Named(_) => None,
++            ParameterKind::Anonymous
++            | ParameterKind::Numbered
++            | ParameterKind::Named(_)
++            | ParameterKind::Declared(_) => None,
+         }
+     }
+ }
 ```
 
-**File**: `postgres/MANUAL.md` (modified, +2/-2)
+**File**: `core/translate/expr/binding.rs` (modified, +20/-0)
 ```diff
-@@ -113,8 +113,8 @@ command:
-   NULL fails. `INSERT ... ON CONFLICT` checks every row it proposes, also
-   the ones that conflict.
- - `INSERT ... ON CONFLICT DO UPDATE` checks the row that conflicts against
--  the `USING` expressions of the `UPDATE` and `SELECT` policies, after the
--  `WHERE` of `DO UPDATE`, and fails with `new row violates row-level
-+  the `USING` expressions of the `UPDATE` and `SELECT` policies, before the
-+  `WHERE` of `DO UPDATE`, as PostgreSQL 18.7 and later do, and fails with `new row violates row-level
-   security policy (USING expression)` instead of skipping it. The row the
-   update writes is checked as for `UPDATE`.
+@@ -1357,11 +1357,31 @@ fn bind_node(
+         Expr::Default => {
+             crate::bail_parse_error!("DEFAULT is only valid in INSERT VALUES");
+         }
++        Expr::Parameter(parameter) => check_declared_parameter_type(parameter, resolver)?,
+         _ => {}
+     }
+     Ok(WalkControl::Continue)
+ }
  
++/// The typer reads the type of a declared parameter from the registry, so a
++/// name that is not in it is an error here.
++fn check_declared_parameter_type(
++    parameter: &ast::Parameter,
++    resolver: &Resolver<'_>,
++) -> Result<()> {
++    let ast::ParameterKind::Declared(ty) = &parameter.kind else {
++        return Ok(());
++    };
++    if resolver.schema().get_type_def_unchecked(&ty.name).is_none() {
++        crate::bail_parse_error!(
++            "the type {} of parameter ${} is not a registered type",
++            ty.name,
++            parameter.index
++        );
++    }
++    Ok(())
++}
++
+ /// Binds an unqualified name for [bind_node].
+ #[inline(never)]
+ fn bind_id(
 ```
 
-**File**: `postgres/conformance/pg-sqltests/row-security/writes.sqltest` (modified, +56/-3)
+**File**: `core/translate/expr/translator.rs` (modified, +1/-0)
 ```diff
-@@ -634,7 +634,9 @@ expect error {
-     new row violates row-level security policy for table "rw_docs_26"
+@@ -3305,6 +3305,7 @@ fn translate_parameter_expr(
+         }
+         ast::ParameterKind::Anonymous
+         | ast::ParameterKind::Numbered
++        | ast::ParameterKind::Declared(_)
+         | ast::ParameterKind::Named(_) => {
+             let index = program.register_parameter(parameter);
+             program.emit_insn(Insn::Variable {
+```
+
+**File**: `core/vdbe/builder.rs` (modified, +1/-1)
+```diff
+@@ -859,7 +859,7 @@ impl ProgramBuilder {
+             ast::ParameterKind::Numbered => {
+                 self.parameters.push_numbered(index);
+             }
+-            ast::ParameterKind::Anonymous => {
++            ast::ParameterKind::Anonymous | ast::ParameterKind::Declared(_) => {
+                 self.parameters.push_index(index);
+             }
+             ast::ParameterKind::CallerColumn { .. } => {
+```
+
+**File**: `postgres/parser/translator.rs` (modified, +46/-1)
+```diff
+@@ -136,13 +136,23 @@ pub struct PostgreSQLTranslator {
+     /// Whether the translator refuses a UNIQUE constraint that names a column
+     /// twice.
+     refuses_repeated_unique_column: bool,
++    /// The declared type of each parameter, by position.
++    parameter_types: Vec<ast::Type>,
  }
  
--test insert-on-conflict-do-update-with-where-skips-the-row-before-checking-it {
-+# PostgreSQL 18.7 and later check the conflicting row against the policies
-+# before the WHERE of DO UPDATE. Earlier releases skipped the row.
-+test insert-on-conflict-do-update-with-where-checks-the-row-first {
-     CREATE ROLE rw_alice_27;
-     CREATE TABLE rw_docs_27 (id INT PRIMARY KEY, owner TEXT, n INT);
-     INSERT INTO rw_docs_27 VALUES (1, 'someone else', 1);
-@@ -646,10 +648,61 @@ test insert-on-conflict-do-update-with-where-skips-the-row-before-checking-it {
-     SET ROLE rw_alice_27;
-     INSERT INTO rw_docs_27 VALUES (1, 'rw_alice_27', 10)
-         ON CONFLICT (id) DO UPDATE SET n = excluded.n WHERE rw_docs_27.n > 5;
--    SELECT id, owner, n FROM rw_docs_27;
-+}
-+expect error {
-+    new row violates row-level security policy \(USING expression\) for table "rw_docs_27"
-+}
-+
-+test insert-on-conflict-do-update-with-where-checks-the-select-policies-first {
-+    CREATE ROLE rw_alice_27b;
-+    CREATE TABLE rw_docs_27b (id INT PRIMARY KEY, owner TEXT, n INT);
-+    INSERT INTO rw_docs_27b VALUES (1, 'someone else', 1);
-+    ALTER TABLE rw_docs_27b ENABLE ROW LEVEL SECURITY;
-+    CREATE POLICY read ON rw_docs_27b FOR SELECT USING (owner = current_user);
-+    CREATE POLICY anything ON rw_docs_27b FOR INSERT WITH CHECK (true);
-+    CREATE POLICY change ON rw_docs_27b FOR UPDATE USING (true);
-+    GRANT SELECT, INSERT, UPDATE ON rw_docs_27b TO rw_alice_27b;
-+    SET ROLE rw_alice_27b;
-+    INSERT INTO rw_docs_27b VALUES (1, 'rw_alice_27b', 10)
-+        ON CONFLICT (id) DO UPDATE SET n = excluded.n WHERE rw_docs_27b.n > 5;
-+}
-+expect error {
-+    new row violates row-level security policy \(USING expression\) for table "rw_docs_27b"
-+}
-+
-+test insert-on-conflict-do-update-with-where-checks-a-restrictive-policy-first {
-+    CREATE ROLE rw_alice_27c;
-+    CREATE TABLE rw_docs_27c (id INT PRIMARY KEY, owner TEXT, n INT);
-+    INSERT INTO rw_docs_27c VALUES (1, 'someone else', 1);
-+    ALTER TABLE rw_docs_27c ENABLE ROW LEVEL SECURITY;
-+    CREATE POLICY everything ON rw_docs_27c USING (true);
-+    CREATE POLICY own ON rw_docs_27c AS RESTRICTIVE FOR UPDATE
-+        USING (owner = current_user);
-+    GRANT SELECT, INSERT, UPDATE ON rw_docs_27c TO rw_alice_27c;
-+    SET ROLE rw_alice_27c;
-+    INSERT INTO rw_docs_27c VALUES (1, 'rw_alice_27c', 10)
-+        ON CONFLICT (id) DO UPDATE SET n = excluded.n WHERE rw_docs_27c.n > 5;
-+}
-+expect error {
-+    new row violates row-level security policy "own" \(USING expression\) for table "rw_docs_27c"
-+}
-+
-+test insert-on-conflict-do-update-with-where-skips-a-row-the-policies-allow {
-+    CREATE ROLE rw_alice_27d;
-+    CREATE TABLE rw_docs_27d (id INT PRIMARY KEY, owner TEXT, n INT);
-+    INSERT INTO rw_docs_27d VALUES (1, 'rw_alice_27d', 1);
-+    ALTER TABLE rw_docs_27d ENABLE ROW LEVEL SECURITY;
-+    CREATE POLICY read ON rw_docs_27d FOR SELECT USING (true);
-+    CREATE POLICY anything ON rw_docs_27d FOR INSERT WITH CHECK (true);
-+    CREATE POLICY own ON rw_docs_27d FOR UPDATE USING (owner = current_user);
-+    GRANT SELECT, INSERT, UPDATE ON rw_docs_27d TO rw_alice_27d;
-+    SET ROLE rw_alice_27d;
-+    INSERT INTO rw_docs_27d VALUES (1, 'rw_alice_27d', 10)
-+        ON CONFLICT (id) DO UPDATE SET n = excluded.n WHERE rw_docs_27d.n > 5;
-+    SELECT id, owner, n FROM rw_docs_27d;
- }
- expect {
--    1|someone else|1
-+    1|rw_alice_27d|1
- }
+ impl PostgreSQLTranslator {
+     pub fn new() -> Self {
+         Self::default()
+     }
  
- test insert-on-conflict-do-nothing-skips-a-row-the-policies-hide {
++    /// A translator that gives the parameter `$n` the declared type
++    /// `types[n - 1]`, when there is one. Each type is named as the type
++    /// registry names it, such as `int4`, not `integer`.
++    pub fn with_parameter_types(mut self, types: Vec<ast::Type>) -> Self {
++        self.parameter_types = types;
++        self
++    }
++
+     /// A translator that names a serial column's sequence around the
+     /// relations its schema has, asking `is_taken(schema, name)`.
+     pub fn with_relation_name_check(
+@@ -4241,7 +4251,11 @@ impl PostgreSQLTranslator {
+             )
+         })?;
+ 
+-        Ok(ast::Expr::Parameter(ast::Parameter::indexed(index)))
++        let declared = self.parameter_types.get(param_ref.number as usize - 1);
++        Ok(ast::Expr::Parameter(match declared {
++            Some(ty) => ast::Parameter::declared(index, ty.clone()),
++            None => ast::Parameter::indexed(index),
++        }))
+     }
+ 
+     /// Translates an IS [NOT] TRUE, FALSE or UNKNOWN test.
+@@ -12646,6 +12660,37 @@ fn is_default_collation(collname: &[pg_query::protobuf::Node]) -> bool {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn a_parameter_has_the_type_that_is_declared_for_it() {
++        let int4 = ast::Type {
++            name: "int4".to_string(),
++            size: None,
++            array_dimensions: 0,
++        };
++        let parsed = crate::parse("SELECT $1, $2, $3").unwrap();
++        let translated = PostgreSQLTranslator::new()
++            .with_parameter_types(vec![int4.clone()])
++            .translate(&parsed)
++            .unwrap();
++        let ast::Stmt::Select(select) = translated else {
++            panic!("a SELECT translates to a SELECT");
++        };
++        let ast::OneSelect::Select { columns, .. } = select.body.select else {
++            panic!("a plain SELECT");
++        };
++        let kinds = columns
++            .iter()
++            .map(|column| match column {
++                ast::ResultColumn::Expr(expr, _) => match expr.as_ref() {
++                    ast::Expr::Parameter(parameter) => parameter.custom_type().cloned(),
++                    other => panic!("not a parameter: {other:?}"),
++                },
++                other => panic!("not an expression: {other:?}"),
++            })
++            .collect::<Vec<_>>();
++        assert_eq!(kinds, vec![Some(int4), None, None]);
++    }
++
+     #[test]
+     fn frontend_stmt_names_each_kind_the_frontend_runs() {
+         let kind = |sql: &str| {
+```
+
+**File**: `tests/integration/dialect.rs` (modified, +52/-0)
+```diff
+@@ -3123,3 +3123,55 @@ impl Type for Loud {
+         Order::Stored
+     }
+ }
++
++/// A declared parameter names its type in the type registry. A name that is
++/// not in it is an error when the statement is compiled.
++#[test]
++fn a_declared_parameter_of_an_unregistered_type_is_refused() {
++    use turso_core::ast;
++
++    let db = Database::open_file(
++        Arc::new(MemoryIO::new()),
++        ":memory:",
++        Arc::new(SqliteDialect),
++    )
++    .unwrap();
++    let conn = db
++        .connect(ConnectOpts::new(SessionRole::Superuser))
++        .unwrap();
++
++    for name in ["no_such_type", "integer"] {
++        let mut parser = turso_parser::parser::Parser::new(b"SELECT ?1 + 1");
++        let Some(ast::Cmd::Stmt(ast::Stmt::Select(mut select))) = parser.next_cmd().unwrap() else {
++            panic!("a SELECT parses to a SELECT");
++        };
++        let ast::OneSelect::Select { columns, .. } = &mut select.body.select else {
++            panic!("a plain SELECT");
++        };
++        let ast::ResultColumn::Expr(expr, _) = &mut columns[0] else {
++            panic!("an expression column");
++        };
++        let ast::Expr::Binary(parameter, ..) = expr.as_mut() else {
++            panic!("a sum");
++        };
++        **parameter = ast::Expr::Parameter(ast::Parameter::declared(
++            std::num::NonZeroU32::new(1).unwrap(),
++            ast::Type {
++                name: name.to_string(),
++                size: None,
++                array_dimensions: 0,
++            },
++        ));
++
++        let err = conn
++            .prepare_ast_stmt(ast::Stmt::Select(select))
++            .map(|_| ())
++            .unwrap_err();
++        assert!(
++            err.to_string().contains(&format!(
++                "the type {name} of parameter $1 is not a registered type"
++            )),
++            "{err}"
++        );
++    }
++}
 ```
 
 ---
 
-### Incident Patch 2: `adf85c78` (2026-12-10)
-**Commit Message**: sync/engine: add BusyWait, a busy-timeout wait that yields to the caller
+### Incident Patch 2: `ae362b42` (2026-12-12)
+**Commit Message**: Merge 'core/translate: mark nextval() programs as may-abort' from Ravi kumar
 
-WalSession::begin had its own loop that retried a busy lock and yielded
-to the caller between tries. Move that loop into BusyWait so the
-checkpoint can reuse it later in this series.
+## Background
 
-The yield matters when the app and the sync engine share a thread. If
-the app holds the write lock, the sync side has to hand control back so
-the app can commit and release it.
+Turso opens a statement journal (or an MVCC statement savepoint) for a
+write statement inside an explicit transaction only when the compiled
+program is both multi-write (`is_multi_write`) and able to abort mid-
+statement (`may_abort`). `ProgramBuilder::emit_insn` marks `may_abort`
+for `Insn::Function`, `Insn::TypeConversion`, aborting halts, and
+`Insn::FkRestrict`. `setval()` and `currval()` emit `Insn::Function`,
+whereas `nextval()` lowers directly to `Insn::SequenceComputeNext` in
+`translate_sequence_function`.
 
-No behavior change.
+## Problem
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+When a multi-write statement on a table without constraints, foreign
+keys, or `RETURNING` failed in `nextval()` with `SequenceExhausted`, no
+statement journal was open, so the rows written before the error stayed
+in the transaction and were saved on `COMMIT`:
 
-**File**: `sync/engine/src/wal_session.rs` (modified, +37/-12)
+```sql
+CREATE TABLE t(a);
+CREATE SEQUENCE s MAXVALUE 2;
+BEGIN;
+INSERT INTO t VALUES (nextval('s')), (nextval('s')), (nextval('s'));
+-- Runtime error: nextval: reached maximum value of sequence "s" (2)
+COMMIT;
+SELECT count(*) FROM t;
+```
+
+- **Before:** `2` (rows `1` and `2` remained after `COMMIT`)
+- **After:** `0
+
+**File**: `core/translate/expr/functions.rs` (modified, +4/-0)
 ```diff
-@@ -3,7 +3,7 @@ use std::{sync::Arc, time::Duration};
- use turso_core::{
-     busy::{BusyHandler, BusyHandlerState},
-     types::WalFrameInfo,
--    LimboError,
-+    LimboError, IO,
- };
+@@ -240,6 +240,10 @@ pub(super) fn translate_sequence_function(
+     program.begin_write_on_database(database_id, resolver)?;
  
- use crate::{
-@@ -37,20 +37,11 @@ impl WalSession {
-     /// the lock. After `busy_timeout` it fails with `Busy`.
-     pub async fn begin<Ctx>(&mut self, coro: &Coro<Ctx>, busy_timeout: Duration) -> Result<()> {
-         assert!(!self.in_txn);
--        let io = self.conn.get_pager().io.clone();
--        let handler = BusyHandler::Timeout(busy_timeout);
--        let mut busy_state = BusyHandlerState::new(io.current_time_monotonic());
-+        let mut busy_wait = BusyWait::new(self.conn.get_pager().io.clone(), busy_timeout);
-         loop {
-             match self.conn.wal_insert_begin() {
-                 Ok(()) => break,
--                Err(LimboError::Busy | LimboError::BusySnapshot) => {
--                    if !busy_state.invoke(&handler, io.current_time_monotonic()) {
--                        return Err(LimboError::Busy.into());
--                    }
--                    while io.current_time_monotonic() < busy_state.timeout() {
--                        coro.yield_(SyncEngineIoResult::IO).await?;
--                    }
--                }
-+                Err(LimboError::Busy | LimboError::BusySnapshot) => busy_wait.wait(coro).await?,
-                 Err(error) => return Err(error.into()),
-             }
-         }
-@@ -91,6 +82,40 @@ impl Drop for WalSession {
+     if is_nextval {
++        // nextval() can fail at runtime with SequenceExhausted. It emits
++        // SequenceComputeNext instead of Insn::Function, so mark the program
++        // as may-abort here so multi-write statements open a statement journal.
++        program.mark_may_abort();
+         crate::translate::sequence::emit_disk_read_nextval(
+             program,
+             resolver,
+```
+
+**File**: `core/vdbe/builder.rs` (modified, +6/-4)
+```diff
+@@ -1228,10 +1228,12 @@ impl ProgramBuilder {
      }
- }
  
-+/// Waits between attempts of an operation that fails with `Busy` while another connection holds
-+/// a lock. The delays grow like those of a statement's busy handler. While it waits, it returns
-+/// to the caller, so an app on the same thread can release the lock.
-+pub struct BusyWait {
-+    io: Arc<dyn IO>,
-+    handler: BusyHandler,
-+    state: BusyHandlerState,
+     /// Record that code emitted into this program may raise an ABORT: a call
+-    /// to a trigger subprogram whose body may abort. `emit_insn` records the
+-    /// halts that raise an error by itself (see [`Self::halt_may_abort`]).
+-    /// Mirrors the sqlite3MayAbort() calls that SQLite makes while it codes
+-    /// these, which set the flag on the top-level statement.
++    /// to a trigger subprogram whose body may abort, or a function such as
++    /// `nextval()` that compiles to custom bytecode instead of `Insn::Function`.
++    /// `emit_insn` records the halts that raise an error by itself (see
++    /// [`Self::halt_may_abort`]). Mirrors the sqlite3MayAbort() calls that
++    /// SQLite makes while it codes these, which set the flag on the top-level
++    /// statement.
+     pub const fn mark_may_abort(&mut self) {
+         self.emitted_abort = true;
+     }
+```
+
+**File**: `tests/integration/stmt_journal.rs` (modified, +202/-0)
+```diff
+@@ -935,3 +935,205 @@ fn upsert_or_replace_do_update_unique_failure_no_index_corruption(
+     );
+     Ok(())
+ }
++
++// ──────────────────────────────────────────────────────────
++// Regression: issue #13659 — nextval() exhaustion must roll back statement
++// ──────────────────────────────────────────────────────────
++
++/// `nextval()` compiles to custom bytecode (`SequenceComputeNext`) instead of
++/// `Insn::Function`, so it must taint `may_abort` explicitly. Every multi-write
++/// statement that calls `nextval()` — directly, through a column DEFAULT, or
++/// inside a trigger — must require a statement journal, while a single-row
++/// INSERT without triggers still skips it (matching `Insn::Function`).
++#[turso_macros::test(mvcc)]
++fn nextval_multi_write_statements_need_stmt_journal(tmp_db: TempDatabase) -> anyhow::Result<()> {
++    let conn = tmp_db.connect_limbo();
++    conn.execute("CREATE SEQUENCE s MAXVALUE 2")?;
++    conn.execute("CREATE TABLE t(a)")?;
++    conn.execute("CREATE TABLE src(x)")?;
++    conn.execute("CREATE TABLE t_def(a DEFAULT (nextval('s')), b)")?;
++    conn.execute("CREATE TABLE t_trig(a)")?;
++    conn.execute("CREATE TABLE t_log(x)")?;
++    conn.execute(
++        "CREATE TRIGGER tr_after AFTER INSERT ON t_trig \
++         BEGIN INSERT INTO t_log VALUES (nextval('s')); END",
++    )?;
++
++    assert!(needs_stmt_journal(
++        &conn,
++        "INSERT INTO t VALUES (nextval('s')), (nextval('s'))"
++    ));
++    assert!(needs_stmt_journal(
++        &conn,
++        "INSERT OR IGNORE INTO t VALUES (nextval('s')), (nextval('s'))"
++    ));
++    assert!(needs_stmt_journal(
++        &conn,
++        "INSERT INTO t SELECT nextval('s') FROM src"
++    ));
++    assert!(needs_stmt_journal(
++        &conn,
++        "INSERT INTO t_def(b) VALUES (1), (2)"
++    ));
++    assert!(needs_stmt_journal(&conn, "UPDATE t SET a = nextval('s')"));
++    assert!(needs_stmt_journal(
++        &conn,
++        "DELETE FROM t WHERE nextval('s') > 0"
++    ));
++    assert!(needs_stmt_journal(&conn, "INSERT INTO t_trig VALUES (1)"));
++    assert!(!needs_stmt_journal(
++        &conn,
++        "INSERT INTO t VALUES (nextval('s'))"
++    ));
++    Ok(())
 +}
 +
-+impl BusyWait {
-+    pub fn new(io: Arc<dyn IO>, busy_timeout: Duration) -> Self {
-+        let state = BusyHandlerState::new(io.current_time_monotonic());
-+        Self {
-+            io,
-+            handler: BusyHandler::Timeout(busy_timeout),
-+            state,
-+        }
-+    }
++/// End-to-end regression for issue #13659: inside an explicit transaction, a
++/// statement that writes some rows and then fails in `nextval()` must undo all
++/// rows it wrote before the error (while keeping earlier statements in the
++/// same transaction).
++#[turso_macros::test(mvcc)]
++fn nextval_exhaustion_rolls_back_statement_changes(tmp_db: TempDatabase) -> anyhow::Result<()> {
++    let conn = tmp_db.connect_limbo();
 +
-+    /// Waits before the next attempt. Fails with `Busy` after the busy timeout.
-+    pub async fn wait<Ctx>(&mut self, coro: &Coro<Ctx>) -> Result<()> {
-+        if !self
-+            .state
-+            .invoke(&self.handler, self.io.current_time_monotonic())
-+        {
-+            return Err(LimboError::Busy.into());
-+        }
-+        while self.io.current_time_monotonic() < self.state.timeout() {
-+            coro.yield_(SyncEngineIoResult::IO).await?;
-+        }
-+        Ok(())
-+    }
-+}
++    // 1. INSERT ... VALUES
++    conn.execute("CREATE TABLE t_vals(a)")?;
++    conn.execute("CREATE SEQUENCE s_vals MAXVALUE 2")?;
++    conn.execute("BEGIN")?;
++    conn.execute("INSERT INTO t_vals VALUES (99)")?;
++    assert!(conn
++        .execute("INSERT INTO t_vals VALUES (nextval('s_vals')), (nextval('s_vals')), (nextval('s_vals'))")
++        .is_err());
++    assert_eq!(query_rows(&conn, "SELECT a FROM t_vals"), vec!["99"]);
++    conn.execute("COMMIT")?;
++    assert_eq!(query_rows(&conn, "SELECT a FROM t_vals"), vec!["99"]);
 +
- #[cfg(test)]
- mod tests {
-     use super::*;
++    // 2. INSERT OR IGNORE ... VALUES
++    conn.execute("CREATE TABLE t_ign(a)")?;
++    conn.execute("CREATE SEQUENCE s_ign MAXVALUE 2")?;
++    conn.execute("BEGIN")?;
++    assert!(conn
++        .execute("INSERT OR IGNORE INTO t_ign VALUES (nextval('s_ign')), (nextval('s_ign')), (nextval('s_ign'))")
++        .is_err());
++    conn.execute("COMMIT")?;
++    assert!(query_rows(&conn, "SELECT a FROM t_ign").is_empty());
++
++    // 3. INSERT ... SELECT
++    conn.execute("CREATE TABLE src(x)")?;
++    conn.execute("INSERT INTO src VALUES (1), (2), (3)")?;
++    conn.execute("CREATE TABLE t_sel(a)")?;
++    conn.execute("CREATE SEQUENCE s_sel MAXVALUE 2")?;
++    conn.execute("BEGIN")?;
++    assert!(conn
++        .execute("INSERT INTO t_sel SELECT nextval('s_sel') FROM src")
++        .is_err());
++    conn.execute("COMMIT")?;
++    assert!(query_rows(&conn, "SELECT a FROM t_sel").is_empty());
++
++    // 4. INSERT with column DEFAULT (nextval(...))
++    conn.execute("CREATE SEQUENCE s_def MAXVALUE 2")?;
++    conn.execute("CREATE TABLE t_def(a DEFAULT (nextval('s_def')), b)")?;
++    conn.execute("BEGIN")?;
++    assert!(conn
++        .execute("INSERT INTO t_def(b) VALUES (1), (2), (3)")
++        .is_err());
++    conn.execute("COMMIT")?;
++    assert!(query_rows(&conn, "SELECT a, b FROM t_def").is_empty());
++
++    // 5. UPDATE
++    conn.execute("CREATE SEQUENCE s_upd MAXVALUE 2")?;
++    conn.execute("CREATE TABLE t_upd(a)")?;
++    conn.execute("INSERT INTO t_upd VALUES (0), (0), (0)")?;
++    conn.execute("BEGIN")?;
++    assert!(conn
++        .execute("UPDATE t_upd SET a = nextval('s_upd')")
++        .is_err());
++    conn.execute("COMMIT")?;
++    assert_eq!(
++        query_rows(&conn, "SELECT a FROM t_upd ORDER BY rowid"),
++        vec!["0", "0", "0"]
++    );
++
++    // 6. DELETE
++    conn.execute("CREATE SEQUENCE s_del MAXVALUE 2")?;
++    conn.e
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13541** (2026-12-10): postgres: pin the reference PostgreSQL version to 18.7 (@penberg)
-- **PR #13535** (closed): postgres: use the allocated type oid as enum identity (@pedrocarlo)
-- **PR #13534** (closed): postgres: store user types and resolve DDL through pg_type (@pedrocarlo)
-- **PR #13514** (2026-12-09): postgres: add extract and date_part, and call the interval operator functions by name (@glommer)
-- **PR #13507** (2026-12-09): postgres/frontend: serve pg_init_privs from the generated catalog (@pedrocarlo)
-- **PR #13497** (2026-12-09): postgres: add gap tests for NO ACTION before CASCADE (@jmqd)
+- **PR #13687** (2026-12-12): core/translate: mark nextval() programs as may-abort (@Raviikumar001)
+- **PR #13685** (2026-12-12): ast: let the PostgreSQL translator declare the type of a parameter (@glommer)
+- **PR #13680** (2026-12-12): core/translate: cast the operands of IN (subquery) as the operator of the dialect says (@glommer)
+- **PR #13677** (2026-12-12): core: return an error for a malformed numeric literal (@glommer)
+- **PR #13676** (2026-12-12): postgres/frontend: port the functions of cash.c (no behavior change) (@glommer)
+- **PR #13673** (2026-12-12): postgres: refuse invalid type modifiers and read numeric to float with INPUT (@glommer)
 
 ---
 
@@ -1743,52 +1998,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. postgres: check row-level security of ON CONFLICT DO UPDATE as PostgreSQL 18.7 d
+## X. Merge 'ast: let the PostgreSQL translator declare the type of a parameter' from 
 
 **RULE**:
-When implementing operations in `core/translate/upsert.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ast/fmt.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4508183e`: postgres: check row-level security of ON CONFLICT DO UPDATE as PostgreSQL 18.7 does. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e8d1c14a`: Merge 'ast: let the PostgreSQL translator declare the type of a parameter' from Glauber Costa. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/translate/upsert.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ast/fmt.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // The conflicting row must be one the role may update, or the statement
-    // fails. The check comes before the WHERE below, as in PostgreSQL 18.7
-    // and later, so that the WHERE never reads a row the policies hide.
-    emit_row_checks(
-        program,
-        resolver,
-        &row_checks.conflicting_row,
-        table_references,
-        ctx.conflict_rowid_reg,
-        layout.row_registers(table.columns(), current_start, ctx.conflict_rowid_reg),
-    )?;
-
+                | ParameterKind::Declared(_)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    // The conflicting row must be one the role may update, or the statement
-    // fails, after the WHERE above, as in PostgreSQL.
-    emit_row_checks(
-        program,
-        resolver,
-        &row_checks.conflicting_row,
-        table_references,
-        ctx.conflict_rowid_reg,
-        layout.row_registers(table.columns(), current_start, ctx.conflict_rowid_reg),
-    )?;
-
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4508183e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e8d1c14a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

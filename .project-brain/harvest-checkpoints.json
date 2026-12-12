@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T15:57:41.648Z",
+  "last_updated": "2026-12-12T16:15:12.352Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2242,14 +2242,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
-      "content_hash": "3ce361cec5b61a8271ecc6dd33331d24df257e9c2c6c4c5043deb06031eff62f",
-      "verified_at": "2026-12-06T07:28:21.786Z",
+      "content_hash": "f4812a4108be17d00dc94a46889582ef89c3438755b1361208378bc6e02c8614",
+      "verified_at": "2026-12-12T16:14:56.947Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T07:28:21.786Z"
+      "last_updated": "2026-12-12T16:14:56.947Z"
     },
     "fishaudio/drama-3": {
       "repository": "fishaudio/drama-3",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "c784f9e964a068e6f4b96a7ff63962c7750ac1d45902cf46a7fc2a8c217ad7f2",
-      "verified_at": "2026-12-12T10:10:26.452Z",
+      "content_hash": "c8e16b9074b521afc4698796edd10e0a096c2c040ab1f851387e2f0d33cc5a4b",
+      "verified_at": "2026-12-12T16:15:12.351Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T10:10:26.452Z"
+      "last_updated": "2026-12-12T16:15:12.351Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -11766,14 +11766,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-uv",
-      "content_hash": "481605ba58ee61042311bf9330a9c4cd41b6a149d52f8c833e002b8dd943afb7",
-      "verified_at": "2026-12-10T07:55:17.732Z",
+      "content_hash": "797bc40035af6d40ad7e683058c2073a894de9270779c5ad052cbad6876b4622",
+      "verified_at": "2026-12-12T16:14:59.516Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T07:55:17.732Z"
+      "last_updated": "2026-12-12T16:14:59.516Z"
     },
     "thaw-app/Thaw": {
       "repository": "thaw-app/Thaw",
@@ -11781,14 +11781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-thaw-app-thaw",
-      "content_hash": "b2847e6bcbd01895b229d76bcb3bdf9eb9efb7e23bf2975ed9bfde949b4b91fb",
-      "verified_at": "2026-12-10T12:42:19.287Z",
+      "content_hash": "3d8e1ff946d4655e5b9c89f83b50ee20b76476e12dac08d5976d460bba8e6c09",
+      "verified_at": "2026-12-12T16:15:05.243Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T12:42:19.287Z"
+      "last_updated": "2026-12-12T16:15:05.243Z"
     },
     "rtk-ai/rtk": {
       "repository": "rtk-ai/rtk",

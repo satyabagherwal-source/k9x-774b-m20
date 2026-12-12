@@ -18480,3 +18480,7 @@ Every entry in this ledger must capture:
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `3786cb60` | Multi-dimensional audit evidence | 2026-12-12T15:57:29.882Z |
 | `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `b3edc6d5` | Multi-dimensional audit evidence | 2026-12-12T15:57:34.510Z |
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `afd2c006` | Multi-dimensional audit evidence | 2026-12-12T15:57:41.639Z |
+| `learn-huggingface-liquidai-lfm2-5-24b-a2b` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-12T16:14:56.936Z |
+| `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `4beab086` | Multi-dimensional audit evidence | 2026-12-12T16:14:59.505Z |
+| `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `2be654f2` | Multi-dimensional audit evidence | 2026-12-12T16:15:05.232Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `e8d1c14a` | Multi-dimensional audit evidence | 2026-12-12T16:15:12.340Z |

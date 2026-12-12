@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T01:08:04.200Z",
+  "timestamp": "2026-12-12T16:15:18.580Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-astral-sh-uv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [astral-sh-uv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T01:08:04.200Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T16:15:18.580Z`  
 > **Learning ID**: `LEARN-EVO-astral-sh-uv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from astral-sh-uv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source**: github ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
-> **Source Version**: `bb710c9b`  
+> **Source Version**: `4beab086`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T01:07:47.484Z  
+> **Timestamp**: 2026-12-12T16:14:57.377Z  
 > **Learning ID**: `learn-github-astral-sh-uv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T01:07:47.477Z  
+> **Harvest Timestamp**: 2026-12-12T16:14:57.371Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An extremely fast Python package and project manager, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 93206 stars
+- **Stars / Engagement**: 93216 stars
 
 ---
 
@@ -1523,11 +1523,11 @@ mod types;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23627** (2026-12-08): **Align planned and applied actions in `uv sync` reports**
-  *Symptoms*: `uv sync` reports `check` for an existing environment even when packages change, and `update` after replacing an environment that a dry run marked `replace`. Derive the action from the environment and its package changes so consumers can distinguish an in-place update from a replacement. For `--dry-run --locked`, report `update` when the new resolution would change the lockfile.
+- **Issue #23699** (2026-12-11): **Include advertised `.metadata` hashes in the cache key**
+  *Symptoms*: An index can [start publishing a hash for a wheel’s `.metadata` file](https://packaging.python.org/en/latest/specifications/simple-repository-api/#project-detail) where it previously advertised `data-core-metadata="true"`. If the file server returns `304 Not Modified`, uv can reuse metadata it cached without a hash and skip verification against the newly advertised hash.  The index is adding a hash for the same bytes. It **cannot change** the SHA-256 digest for a given wheel because [PEP 658](https://peps.python.org/pep-0658/#rationale) requires the `.metadata` file to match the wheel’s `METADATA` byte for byte.  Include the URL and advertised metadata hashes in the cache key so uv fetches and verifies the file when the index adds a hash. The regression test caches a `.metadata` file with an extra dependency, then checks that uv rejects it once the index publishes the hash of the wheel’s `METADATA`.
 
-- **Issue #23625** (2026-12-08): **Use classified errors for `uv python install`**
-  *Symptoms*: An HTTP `503` from a Python mirror yields exit code `1` in `uv python install` and `2` in `uv venv`. The installer gives every fatal error the same status, and a bytecode compilation failure can hide other errors. Return independent failures together through `UvError::batch` from astral-sh/uv#23621. The CLI reports them even under `-q` and exits with code `2` for unexpected failures unless a user error takes precedence.  Failures to link executables or register Python on Windows remain warnings unless the user explicitly requests that step. With `--bin`, an unmanaged executable conflict yields code `1` and a filesystem error yields code `2`.  Related to astral-sh/uv#23622 and astral-sh/uv#23623. 
+- **Issue #23698** (2026-12-11): **Avoid reusing cached links when an index redirect changes**
+  *Symptoms*: uv resolves relative links against the final URL of an index page. When a redirect changes from `/old/` to `/new/`, uv can send the ETag from `/old/` to `/new/`. If both pages use the same ETag, a `304 Not Modified` makes uv reuse wheel links resolved against `/old/`.  The cache policy records only the original request URL, so we can't tell whether the target changed. For stale entries that followed a redirect, fetch the full response without `If-None-Match` or `If-Modified-Since`, even when the target stays the same.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1544,225 +1544,74 @@ mod types;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9ff6f1ed` (2026-12-08)
-**Commit Message**: Build wheel entry point fixtures directly with `WheelBuilder` (#23617)
+### Incident Patch 1: `bc20c3ce` (2026-12-11)
+**Commit Message**: Use the newest PBS build in `download-metadata.json` for sysconfig (#23697)
 
-<details>
-<summary>Automated notes</summary>
+The
+[sync](https://github.com/astral-sh/uv/actions/runs/48621356296/job/149420214667)
+for #23535 ran after python-build-standalone `20261210` appeared on
+GitHub and before astral-sh/versions#287 added it to the download index.
+We generated the sysconfig mappings from `20261210` while the newest
+build in `download-metadata.json` was still `20261208`.
 
-## Summary
+We now use the newest python-build-standalone build in
+`download-metadata.json` to fetch `targets.yml`. In this case both steps
+would have used `20261208` until a later sync picked up `20261210`.
 
-Extract the test fixture cleanup from #23558. Pass `entry_points.txt` to
-`WheelBuilder::files` so the builder includes it in `RECORD` and the
-tests can skip unpacking and repacking the wheel.
-
-The script names, expected output, and installer behavior are unchanged.
-
-## Test plan
-
-All 13 affected tests passed with `cargo nextest run --locked -p uv
---test pip_install -E "test(wheel_entrypoint)"`. All 15 snapshots are
-unchanged.
-
-</details>
-
-**File**: `crates/uv/tests/pip_install/pip_install.rs` (modified, +41/-81)
+**File**: `crates/uv-dev/sync_sysconfig_targets.sh` (modified, +11/-5)
 ```diff
-@@ -16743,69 +16743,37 @@ fn reject_reserved_wheel_data_script_name() -> Result<()> {
-     Ok(())
- }
+@@ -1,12 +1,18 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
  
--fn repacked_wheel_with_entrypoint(
-+/// Supply raw entry points so the installer can see names rejected by build backends.
-+fn wheel_with_entrypoint(
-     context: &TestContext,
-     section: &str,
-     entrypoint_name: &str,
- ) -> Result<PathBuf> {
--    let built_wheel = context.temp_dir.join("foo/dist/foo-0.1.0-py3-none-any.whl");
--    let (_, wheel) = WheelBuilder::new(&"foo".parse()?, &"0.1.0".parse()?)
-+    let entry_points = formatdoc! {"
-+        [{section}]
-+        {entrypoint_name} = foo:main
-+    "};
-+    let (filename, wheel) = WheelBuilder::new(&"foo".parse()?, &"0.1.0".parse()?)
-         .requires_python(Some(&">=3.12".parse()?))
-+        .files(&[("foo-0.1.0.dist-info/entry_points.txt", &entry_points)])
-         .build();
--    fs::create_dir_all(context.temp_dir.join("foo/dist"))?;
--    fs::write(&built_wheel, wheel)?;
--
--    let unpacked = context.temp_dir.join("foo-unpacked");
--    uv_extract::unzip(File::open(&built_wheel)?, &unpacked)?;
--
--    fs::write(
--        unpacked.join("foo-0.1.0.dist-info/entry_points.txt"),
--        formatdoc! {"
--            [{section}]
--            {entrypoint_name} = foo:main
--            ",
--        },
--    )?;
--
--    let repacked_wheel = context.temp_dir.join("foo-0.1.0-py3-none-any.whl");
--    let mut writer = ZipFileWriter::new(Vec::new());
--    for entry in WalkDir::new(&unpacked) {
--        let entry = entry?;
--        let path = entry.path();
--        let name = path.strip_prefix(&unpacked)?;
--        if name.as_os_str().is_empty() {
--            continue;
--        }
--        // Zip entries must use forward slashes, even on Windows.
--        let mut name = PortablePath::from(name).to_string();
--        if path.is_dir() {
--            name.push('/');
--            let entry = ZipEntryBuilder::new(name.into(), Compression::Stored);
--            block_on(writer.write_entry_whole(entry, &[]))?;
--        } else {
--            let entry = ZipEntryBuilder::new(name.into(), Compression::Stored);
--            block_on(writer.write_entry_whole(entry, &context.read_bytes(path)))?;
--        }
--    }
--    fs_err::write(&repacked_wheel, block_on(writer.close())?)?;
--
--    Ok(repacked_wheel)
-+    let path = context.temp_dir.join(filename);
-+    fs::write(&path, wheel)?;
-+    Ok(path)
- }
+-# Fetch latest python-build-standalone tag
+-latest_tag=$(curl -fsSL -H "Accept: application/json" https://github.com/astral-sh/python-build-standalone/releases/latest | jaq -r .tag_name)
++# GitHub can publish a release before it appears in the download index. Use the
++# newest python-build-standalone build selected by fetch-download-metadata.py.
++latest_tag=$(jaq -r '
++  [
++    .[]
++    | select(.url | startswith("https://github.com/astral-sh/python-build-standalone/releases/download/"))
++    | .build
++  ] | max
++' ../uv-python-managed/download-metadata.json)
  
- #[test]
- fn reject_wheel_entrypoint_paths() -> Result<()> {
-     let context = uv_test::test_context!("3.12");
+-# Validate we got a tag name back
+-if [[ -z "${latest_tag}" ]]; then
+-  echo "Error: Failed to fetch the latest tag from astral-sh/python-build-standalone." >&2
++if [[ ! ${latest_tag} =~ ^[0-9]{8}$ ]]; then
++  echo "Error: Expected a python-build-standalone build date in download-metadata.json." >&2
+   exit 1
+ fi
  
--    // Build a normal wheel, then rewrite its entry-point metadata to exercise the installer
--    // directly, rather than relying on backend-side validation.
-     let escaped_entrypoint = context.temp_dir.child("escaped-entrypoint");
--    let repacked_wheel = repacked_wheel_with_entrypoint(
-+    let wheel = wheel_with_entrypoint(
-         &context,
-         "console_scripts",
-         &escaped_entrypoint.path().portable_display().to_string(),
-     )?;
- 
--    uv_snapshot!(context.filters(), context.pip_install().arg(&repacked_wheel), @"
-+    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
-     exit_code: 2 (failure)
-     ----- stderr -----
-     Resolved 1 package in [TIME]
-@@ -16823,10 +16791,9 @@ fn reject_wheel_entrypoint_paths() -> Result<()> {
- #[test]
- fn reject_normalized_reserved_wheel_entrypoint_name() -> Result<()> {
-     let context = uv_test::test_context!("3.12");
--    let repacked_wheel =
--        repacked_wheel_with_entrypoint(&context, "console_scripts", "nested/../python")?;
-+    let wheel = wheel_with_entrypoint(&context, "console_scripts", "nested/../python")?;
- 
--    uv_snapshot!(context.filters(), context.pip_install().arg(&repacked_wheel), @"
-+    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
-     exit_code: 2 (failure)
-     ----- stderr -----
-     Resolved 1 package in [TIME]
-@@ -16842,9 +16809,9 @@ fn reject_normalized_reserved_wheel_entrypoint_name() -> Result<()> {
- #[test]
- fn reject_case_variant_reserved_wheel_entrypoint_name() -> Result<()> {
-     let context = uv_test::test_context!("3.12");
--    let repacked_wheel = repacked_wheel_with_entrypoint(&context, "console_scripts", "Python")?;
-+    let wheel = wheel_with_entrypoint(&context, "console_scripts", "Python")?;
- 
--    uv_snapshot!(context.filters(), context.pip_install().arg(&repacked_wheel), @"
-+    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
-     exit_code: 2 (failure)
-     ----- stderr -----
-     Resolved 1 package in [TIME]
-@@ -16854,9 +16821,9 @@ fn reject_case_variant_reserved_wheel_entrypoint_name() -> Result<()> {
-     ");
- 
-     let context = uv_test::test_context!("3.12");
--    let repacked_wheel = repacked_wheel_with_entrypoint(&context, "console_scripts", "Python.PY")?;
-+    let wheel = wheel_with_entrypoint(&context, "console_scripts", "Python.PY")?;
- 
--    uv_snapshot!(context.filters(), context.pip_install().arg(&repacked_wheel), @"
-+    uv_snapshot!(context.filters(), context.pip_install().arg(&whee
 ```
 
 ---
 
-### Incident Patch 2: `39b7c206` (2026-12-08)
-**Commit Message**: Fix the Packse fixture in the Python fork regression test (#23616)
+### Incident Patch 2: `7ee8c460` (2026-12-11)
+**Commit Message**: Update CPython downloads to python-build-standalone 20261210 (#23696)
 
-The regression test in #23541 calls `PackseServer::from_toml`, which no
-longer exists. This prevents the `lock` test target from compiling on
-`main`.
+#23535 picked up the `sysconfig` targets from python-build-standalone
+20261210, but `uv python install` still downloads the 20261208 builds.
+We get the targets directly from GitHub, and the [sync
+ran](https://github.com/astral-sh/uv/actions/runs/48621356296/job/149420214667)
+a few minutes before
+[astral-sh/versions#287](https://github.com/astral-sh/versions/pull/287)
+added the new builds to the download index.
 
-Use `PackseServer::from_inline_toml` and drop the scenario metadata that
-the inline index ignores. `lock_disjoint_dependency_after_python_fork`
-now compiles and passes.
+This updates the download URLs, hashes, and build IDs to
+[20261210](https://github.com/astral-sh/python-build-standalone/releases/tag/20261210).
+The generated file is identical to the one in #23691.
 
-Co-authored-by: konstin <[REDACTED_EMAIL]>
 
-**File**: `crates/uv/tests/lock/lock.rs` (modified, +1/-8)
-```diff
-@@ -9501,14 +9501,7 @@ fn lock_requires_python_fork() -> Result<()> {
- #[cfg(feature = "test-universal")]
- #[test]
- fn lock_disjoint_dependency_after_python_fork() -> Result<()> {
--    let server = PackseServer::from_toml(indoc! {r#"
--        name = "disjoint-dependency-after-python-fork"
--
--        [root]
--
--        [expected]
--        satisfiable = true
--
-+    let server = PackseServer::from_inline_toml(indoc! {r#"
-         [packages.shared.versions."1.0"]
-         requires_python = ">=3.10"
-         sdist = false
-```
-
----
-
-### Incident Patch 3: `4bb473f9` (2026-12-07)
-**Commit Message**: Update in-repo SECURITY.md (#23598)
-
-Just a small thing now that PVR is enabled.
-
-Signed-off-by: William Woodruff <[REDACTED_EMAIL]>
-
-Signed-off-by: William Woodruff <[REDACTED_EMAIL]>
-
-**File**: `SECURITY.md` (modified, +6/-3)
-```diff
-@@ -1,5 +1,9 @@
- # Security policy
- 
-+Please make sure to review our [org-wide Security Policy] as well.
-+
-+[org-wide Security Policy]: https://github.com/astral-sh/.github/blob/main/SECURITY.md
-+
- uv is a Python package manager. Due to the design of the Python packaging ecosystem and the dynamic
- nature of Python itself, there are many cases where uv can execute arbitrary code. For example:
- 
-@@ -10,6 +14,5 @@ nature of Python itself, there are many cases where uv can execute arbitrary cod
- These are not considered vulnerabilities in uv. If you think uv's stance in these areas can be
- hardened, please file an issue for a new feature.
- 
--If you believe you have found a vulnerability that is in scope for the project, please contact us as
--described in the organization
--[Security Policy](https://github.com/astral-sh/.github/blob/main/SECURITY.md).
-+If you believe you have found a vulnerability that is in scope for the project, please contact us
-+through GitHub's Private Vulnerability Reporting feature.
-```
 
 #### Recent Merged Pull Requests:
-- **PR #23630** (closed): Add `Summary` and other metadata fields to `uv pip show` (@subhopam-das-personal)
-- **PR #23627** (2026-12-08): Align planned and applied actions in `uv sync` reports (@astral-automations-bot[bot])
-- **PR #23626** (2026-12-08): Make `write_error_chain` private to the diagnostics module (@astral-automations-bot[bot])
-- **PR #23625** (2026-12-08): Use classified errors for `uv python install` (@astral-automations-bot[bot])
-- **PR #23624** (2026-12-08): Report lockfile replacements as updates in `uv sync` (@astral-automations-bot[bot])
-- **PR #23623** (2026-12-08): Use classified errors for `uv tool upgrade` (@astral-automations-bot[bot])
+- **PR #23725** (2026-12-11): Update the `demudhra` action to 2026.12.11.1 (@woodruffw)
+- **PR #23717** (2026-12-11): Pass the PR number to the reusable labeler workflow as a number (@ewdurbin)
+- **PR #23707** (2026-12-11): Sync latest Python releases (@astral-automations-bot[bot])
+- **PR #23704** (2026-12-11): Authenticate the PR labeler with OpenAI OIDC (@ewdurbin)
+- **PR #23700** (closed): Check code quality review findings against `main` (@konsti-openai)
+- **PR #23699** (closed): Include advertised `.metadata` hashes in the cache key (@konsti-openai)
 
 ---
 
@@ -1782,80 +1631,45 @@ Signed-off-by: William Woodruff <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Build wheel entry point fixtures directly with `WheelBuilder`
+## X. Use the newest PBS build in `download-metadata.json` for sysconfig
 
 **RULE**:
-When implementing operations in `crates/uv/tests/pip_install/pip_install.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/uv-dev/sync_sysconfig_targets.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9ff6f1ed`: Build wheel entry point fixtures directly with `WheelBuilder`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bc20c3ce`: Use the newest PBS build in `download-metadata.json` for sysconfig. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv/tests/pip_install/pip_install.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv-dev/sync_sysconfig_targets.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Supply raw entry points so the installer can see names rejected by build backends.
-fn wheel_with_entrypoint(
-    let entry_points = formatdoc! {"
-        [{section}]
-        {entrypoint_name} = foo:main
-    "};
-    let (filename, wheel) = WheelBuilder::new(&"foo".parse()?, &"0.1.0".parse()?)
-        .files(&[("foo-0.1.0.dist-info/entry_points.txt", &entry_points)])
-    let path = context.temp_dir.join(filename);
-    fs::write(&path, wheel)?;
-    Ok(path)
-    let wheel = wheel_with_entrypoint(
-    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
-    let wheel = wheel_with_entrypoint(&context, "console_scripts", "nested/../python")?;
-    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
-    let wheel = wheel_with_entrypoint(&context, "console_scripts", "Python")?;
-    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
-    let wheel = wheel_with_entrypoint(&context, "console_scripts", "Python.PY")?;
-    uv_snapshot!(context.filters(), context.pip_install().arg(&whee
+# GitHub can publish a release before it appears in the download index. Use the
+# newest python-build-standalone build selected by fetch-download-metadata.py.
+latest_tag=$(jaq -r '
+  [
+    .[]
+    | select(.url | startswith("https://github.com/astral-sh/python-build-standalone/releases/download/"))
+    | .build
+  ] | max
+' ../uv-python-managed/download-metadata.json)
+if [[ ! ${latest_tag} =~ ^[0-9]{8}$ ]]; then
+  echo "Error: Expected a python-build-standalone build date in download-metadata.json." >&2
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-fn repacked_wheel_with_entrypoint(
-    let built_wheel = context.temp_dir.join("foo/dist/foo-0.1.0-py3-none-any.whl");
-    let (_, wheel) = WheelBuilder::new(&"foo".parse()?, &"0.1.0".parse()?)
-    fs::create_dir_all(context.temp_dir.join("foo/dist"))?;
-    fs::write(&built_wheel, wheel)?;
-
-    let unpacked = context.temp_dir.join("foo-unpacked");
-    uv_extract::unzip(File::open(&built_wheel)?, &unpacked)?;
-
-    fs::write(
-        unpacked.join("foo-0.1.0.dist-info/entry_points.txt"),
-        formatdoc! {"
-            [{section}]
-            {entrypoint_name} = foo:main
-            ",
-        },
-    )?;
-
-    let repacked_wheel = context.temp_dir.join("foo-0.1.0-py3-none-any.whl");
-    let mut writer = ZipFileWriter::new(Vec::new());
-    for entry in WalkDir::new(&unpacked) {
-        let entry = entry?;
-        let path = entry.path();
-        let name = path.strip_prefix(&unpacked)?;
-        if name.as_os_str().is_empty() {
-            continue;
-        }
-        // Zip entries must use forward slashes, even on Windows.
-        let mut name = PortablePath::from(name).to_string();
-        if path.is_dir() {
-            name.push('/');
-            let entry = ZipEntryBuilder::new(na
+# Fetch latest python-build-standalone tag
+latest_tag=$(curl -fsSL -H "Accept: application/json" https://github.com/astral-sh/python-build-standalone/releases/latest | jaq -r .tag_name)
+# Validate we got a tag name back
+if [[ -z "${latest_tag}" ]]; then
+  echo "Error: Failed to fetch the latest tag from astral-sh/python-build-standalone." >&2
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9ff6f1ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bc20c3ce` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
