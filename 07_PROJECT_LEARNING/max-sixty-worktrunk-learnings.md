@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
-> **Source Version**: `412acbff`  
+> **Source Version**: `c1df78fd`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T14:24:04.859Z  
+> **Timestamp**: 2026-12-12T22:43:00.265Z  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T14:24:04.848Z  
+> **Harvest Timestamp**: 2026-12-12T22:43:00.044Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 13013 stars
+- **Stars / Engagement**: 13022 stars
 
 ---
 
@@ -1239,11 +1239,13 @@ use crate::output::print_json;
 
 use super::command_approval::approve_hooks_filtered;
 use super::command_executor::{
-    CommandContext, FailureStrategy, PreparedStep, prepare_steps, render_template_preview,
+    CommandContext, PreparedStep, prepare_steps, render_template_preview,
 };
 use super::context::CommandEnv;
 use super::hook_filter::{ParsedFilter, selected_hook_configs};
-use super::hooks::{HookAnnouncer, prepare_selected, run_hooks_foreground};
+use super::hooks::{
+    HookAnnouncer, prepare_selected, run_hooks_foreground, run_post_hooks_foreground,
+};
 use super::project_config::command_label;
 use super::template_vars::TemplateVars;
 use worktrunk::config::HookSource;
@@ -1451,8 +1453,7 @@ pub fn run_hook(
         shorthand_vars,
         forwarded_args,
     } = cli;
-    // `config` isn't in hand here, so let the repository supply its cached load.
-    l
+    // `config` isn't in hand here, so let the repository supply its c
 ```
 
 ### Core Architecture Module: `src/commands/hook_filter.rs`
@@ -1595,9 +1596,7 @@ use worktrunk::config::{
 use worktrunk::git::add_hook_skip_hint;
 
 use super::command_approval::approve_command_batch;
-use super::command_executor::{
-    CommandContext, FailureStrategy, PipelineKind, execute_pipeline_foreground,
-};
+use super::command_executor::{CommandContext, PipelineKind, execute_pipeline_foreground};
 use super::hooks::{HookAnnouncer, prepare_selected, sourced_steps_to_foreground};
 use super::project_config::{ApprovableCommand, Phase};
 use worktrunk::config::HookSource;
@@ -1771,7 +1770,7 @@ impl HookPlan {
     /// commands are already approved survive, the rest are dropped (user
     /// pipelines always survive). Strictly the AGENTS.md "consult the
     /// approval state read-only and run only the already-approved commands,
-    ///
+    /// skipping the rest" rule
 ```
 
 ### Core Architecture Module: `src/commands/hooks.rs`
@@ -1854,7 +1853,7 @@ use anyhow::Context;
 use color_print::cformat;
 use worktrunk::HookType;
 use worktrunk::config::{CommandConfig, format_hook_variables};
-use worktrunk::git::{Repository, add_hook_skip_hint};
+use worktrunk::git::{ErrorExt, Repository, WorktrunkError, add_hook_skip_hint};
 use worktrunk::path::format_path_for_display;
 use worktrunk::styling::{
     eprintln, format_with_gutter, hint_message, info_message, progress_message, verbosity,
@@ -1862,12 +1861,13 @@ use worktrunk::styling::{
 };
 
 use super::command_executor::{
-    CommandContext, FailureStrategy, ForegroundStep, PipelineKind, alias_error_wrapper,
-    execute_pipeline_foreground, hook_error_wrapper, prepare_steps,
+    CommandContext, ForegroundStep, PipelineKind, alias_error_wrapper, execute_pipeline_foreground,
+    hook_error_wrapper, prepare_steps,
 };
 use super::hook_announcement::{SourcedStep, format_pipeline_summary};
 use crate::commands::process::{HookLog, LogTarget, spawn_detached_exec};
 use crate::output::DirectivePassthrough;
+use crate::output::concurrent::render_prefixes;
 
 use super::hook_filter::selected_hook_configs;
 use worktrunk::config::HookSource;
@@ -1985,8 +1985,7 @@ impl<'a> HookAnnouncer<'a> {
     }
 
     /// Record that this command removed the worktree at `path`, so a pipeline
-    /// anchored there is dropped at [`flush`](Self::flush) rather than spawned
-    /// into it — see [`report_drop
+    /// anchored there is dropped at [`flush`](Self::flush
 ```
 
 
@@ -2018,532 +2017,720 @@ impl<'a> HookAnnouncer<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9a0f5cf8` (2026-12-11)
-**Commit Message**: fix(styling): highlight shell variables in bash gutters (#5074)
+### Incident Patch 1: `4b4a7daa` (2026-12-12)
+**Commit Message**: fix: refuse on a killed HEAD read, and two smaller release-review fixes (#5102)
 
-Shell variables in bash gutters (hook and alias commands in approval
-prompts and `wt hook show`, `--execute` previews, `wt config shell
-install --dry-run`) were never colored. The highlighter asked
-tree-sitter for a `variable` capture, but tree-sitter-bash 0.25 tags
-variable names `@property`
-([`highlights.scm`](https://github.com/tree-sitter/tree-sitter-bash/blob/v0.25.1/queries/highlights.scm):
-`(variable_name) @property`). tree-sitter-highlight drops a capture
-whose name matches nothing in the configured list. So the dim-yellow
-`"property"` arm in `bash_token_style` never fired, even though its
-comment already notes the 0.25 rename. The tree-sitter migration
-(d1ab0e8c5 and 2b1ae78a9) updated the style arm but not the name list in
-`format_bash_with_gutter_impl`; this changes `"variable"` to
-`"property"` there.
+- `WorkingTree::head_sha` read any `rev-parse` failure as an unborn
+branch. When a signal killed that read during `wt remove --force -D`,
+the backup was recorded without the branch tip, and the unmerged branch
+was then deleted. It now passes `--quiet`, whose status 1 alone means
+HEAD names no commit, and returns any other failure as an error, so the
+removal refuses.
+- `wt step prune` skipped its `--min-age` check for a linked worktree
+whose creation time it couldn't read. Such a worktree now counts as new.
+No filesystem this was checked on lacks both readings, so this one has
+no regression test.
+- The signal module spec and AGENTS.md said a captured child's failure
+never coincides with a cancellation. That is false when a parallel
+command such as `wt step prune` runs a foreground hook on one thread
+while another captures Git output. They now say to call
+`check_cancelled()` before falling back on such a failure.
 
-**Visible effect:** `$VAR` and `${VAR}` names, and the name in
-`VAR=value` assignments, now render dim yellow. Five snapshots change
-only in color. Their insta metadata headers also refresh to the test
-env-var names #5068 introduced, which insta doesn't assert.
+The first two only add refusals: a removal or prune that used to go
+ahead on a failed read now stops. The HEAD-read case was reproduced on
+main with a `git` shim that kills `rev-parse --verify 
 
-**Verification:** the new unit test
-`test_forma
-
-**File**: `src/styling/format.rs` (modified, +12/-2)
+**File**: `AGENTS.md` (modified, +1/-1)
 ```diff
-@@ -324,7 +324,7 @@ fn format_bash_with_gutter_impl(
-         "operator", // Operators like &&, ||, |, $, -
-         "comment",  // Comments
-         "number",   // Numbers
--        "variable", // Variables
-+        "property", // Variables ($VAR): tree-sitter-bash captures them as @property
-         "constant", // Constants/flags
-     ];
+@@ -88,7 +88,7 @@ Worktrunk touches the network only when the user asks for it. The first Reposito
  
-@@ -667,6 +667,16 @@ mod tests {
-         );
+ Foreground commands share the caller's native job group, so a terminal Ctrl-C reaches wt as well as its children. A command is cancelled when wt itself receives SIGINT or SIGTERM. A child that a signal ended while wt received none has failed, like a child that exited nonzero, because that signal was addressed to the child.
+ 
+-- While no foreground child runs, the signal ends wt natively at once. That covers captured children, such as a Git command whose output wt reads, so code that handles a captured child's failure has no cancellation to check for.
++- While no foreground child runs anywhere in wt, the signal ends wt natively at once, captured children included. A parallel command such as wt step prune can run a hook on one thread while another captures Git output; a Ctrl-C then kills the captured Git while wt keeps running. Code that falls back on a captured child's failure, rather than propagating it, calls check_cancelled() from src/signal_forwarder.rs first.
+ - While a foreground child runs, such as a hook, an alias step or a for-each visit, wt waits for the child, which handles the key its own way. Then wt starts nothing more and exits interrupted, whatever status the child chose. wt forwards a SIGTERM addressed to it. A loop that continues past a failed foreground child calls err.interrupt_signal() from ErrorExt first and propagates WorktrunkError::Interrupted.
+ - A final interactive child (a pager, an --execute program, a custom subcommand, an alias's last serial step) owns the key as input instead. wt takes on its exit, including the signal that ended it.
+ 
+```
+
+**File**: `CHANGELOG.md` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@
+ 
+ - **Local branches named like another ref**: `wt remove` and `wt step prune` judged an unmerged local branch named `origin/feat` by the remote branch of that name, and one named `refs/heads/feat` by the branch `feat`, and could delete it. Each is now judged by its own commits. ([#5063](https://github.com/max-sixty/worktrunk/pull/5063), [#5086](https://github.com/max-sixty/worktrunk/pull/5086))
+ 
+-- **Commands ended by a signal `wt` didn't receive**: a hook or Git command that something like `pkill` ends with SIGINT or SIGTERM fails rather than cancelling `wt`, so `for-each` and multi-target `remove` carry on. When a signal such as SIGKILL ends `wt remove --force`'s `git status`, it now refuses rather than discarding changes without a backup. ([#5085](https://github.com/max-sixty/worktrunk/pull/5085))
++- **Commands ended by a signal `wt` didn't receive**: a hook or Git command that something like `pkill` ends with SIGINT or SIGTERM fails rather than cancelling `wt`, so `for-each` and multi-target `remove` carry on. When any signal ends `wt remove --force`'s `git status` or `git rev-parse HEAD`, it refuses rather than remove the worktree without a complete backup. ([#5085](https://github.com/max-sixty/worktrunk/pull/5085), [#5102](https://github.com/max-sixty/worktrunk/pull/5102))
+ 
+ - **Messages in unusual setups**: without shell integration, `wt remove` and `wt merge` warn that the shell can't follow, even with the primary worktree's HEAD detached; switch hints give detached worktrees' paths; `wt config update` keeps `hostname` in a misplaced `[forge]` section; `wt config shell uninstall` counts fish when only its completion file remains. ([#5055](https://github.com/max-sixty/worktrunk/pull/5055), [#5071](https://github.com/max-sixty/worktrunk/pull/5071), [#5038](https://github.com/max-sixty/worktrunk/pull/5038), [#5043](https://github.com/max-sixty/worktrunk/pull/5043), [#5075](https://github.com/max-sixty/worktrunk/pull/5075))
+ 
+```
+
+**File**: `src/commands/step/prune.rs` (modified, +12/-16)
+```diff
+@@ -504,7 +504,9 @@ fn check_one(
+     let deletes_branch = plan.as_ref().is_some_and(RemovalPlan::deletes_branch);
+     let age = if min_age_duration > Duration::ZERO {
+         match &item.source {
+-            CheckSource::Linked { wt_idx } => worktree_age(repo, &worktrees[*wt_idx], now_secs)?,
++            CheckSource::Linked { wt_idx } => {
++                Some(worktree_age(repo, &worktrees[*wt_idx], now_secs)?)
++            }
+             CheckSource::Orphan => Some(orphan_branch_age(
+                 repo,
+                 &item.integration_ref,
+@@ -686,28 +688,22 @@ fn gather_check_items(
+ ///
+ /// Tries `git_dir.created()` first; on filesystems that don't track creation
+ /// time (e.g. older ext4) falls back to the `commondir` mtime, which git
+-/// touches when the worktree is first created.
+-fn worktree_age(
+-    repo: &Repository,
+-    wt: &WorktreeInfo,
+-    now_secs: u64,
+-) -> anyhow::Result<Option<Duration>> {
++/// touches when the worktree is first created. A worktree with neither counts
++/// as new, so the guard skips it rather than prune one it can't age.
++fn worktree_age(repo: &Repository, wt: &WorktreeInfo, now_secs: u64) -> anyhow::Result<Duration> {
+     let wt_tree = repo.worktree_at(&wt.path);
+     let git_dir = wt_tree.git_dir().context("resolving worktree git dir")?;
+     let metadata = fs::metadata(&git_dir).context("Failed to read worktree git dir")?;
+     let created = metadata
+         .created()
+         .or_else(|_| fs::metadata(git_dir.join("commondir")).and_then(|m| m.modified()));
+ 
+-    let Ok(created) = created else {
+-        return Ok(None);
+-    };
+-    let Ok(created_epoch) = created.duration_since(std::time::UNIX_EPOCH) else {
+-        return Ok(None);
+-    };
+-    Ok(Some(Duration::from_secs(
+-        now_secs.saturating_sub(created_epoch.as_secs()),
+-    )))
++    let created_epoch = created
++        .ok()
++        .and_then(|created| created.duration_since(std::time::UNIX_EPOCH).ok());
++    Ok(created_epoch.map_or(Duration::ZERO, |created| {
++        Duration::from_secs(now_secs.saturating_sub(created.as_secs()))
++    }))
+ }
+ 
+ /// Resolve the age of an orphan branch from when its oldest reflog entry was
+```
+
+**File**: `src/git/repository/working_tree.rs` (modified, +19/-7)
+```diff
+@@ -626,14 +626,26 @@ impl<'a> WorkingTree<'a> {
+     /// surface stale in template variables (`{{ commit }}`) for hooks that
+     /// fire after the move. The fork is cheap (~5 ms) and only fires on the
+     /// few paths that need a HEAD SHA. A detached HEAD resolves to its
+-    /// SHA; any `rev-parse` failure, an unborn branch included, maps to `None`,
+-    /// so this never returns `Err`.
++    /// SHA. `--quiet` exits 1 only when HEAD names no commit; any other
++    /// failure, such as a killed `git`, is an error rather than evidence of
++    /// an unborn branch, since a caller like [`Self::create_removal_backup`]
++    /// would otherwise drop the branch tip.
+     pub fn head_sha(&self) -> anyhow::Result<Option<String>> {
+-        Ok(self
+-            .run_command(&["rev-parse", "--verify", "--end-of-options", "HEAD"])
+-            .ok()
+-            .map(|s| s.trim().to_owned())
+-            .filter(|s| !s.is_empty()))
++        const ARGS: [&str; 5] = [
++            "rev-parse",
++            "--verify",
++            "--quiet",
++            "--end-of-options",
++            "HEAD",
++        ];
++        let output = self.run_command_output(&ARGS)?;
++        match output.status.code() {
++            Some(0) => Ok(Some(
++                String::from_utf8_lossy(&output.stdout).trim().to_owned(),
++            )),
++            Some(1) => Ok(None),
++            _ => Err(CommandError::from_failed_output("git", &ARGS, &output).into()),
++        }
      }
  
-+    /// A `$VAR` reference renders in the variable style (dim yellow).
-+    /// tree-sitter-bash captures it as `@property`, so the highlight names must
-+    /// request `property` for the capture to reach `bash_token_style`.
-+    #[test]
-+    #[cfg(feature = "syntax-highlighting")]
-+    fn test_format_bash_with_gutter_highlights_variables() {
-+        let out = format_bash_with_gutter_at_width("echo $HOME", 80, LineFit::Wrap);
-+        assert!(out.contains("\u{1b}[33mHOME"), "{out:?}");
-+    }
+     /// The tree-ish the index is compared against for staged changes: HEAD,
+```
+
+**File**: `src/signal_forwarder.rs` (modified, +9/-4)
+```diff
+@@ -17,10 +17,15 @@
+ //! received none has failed, like a child that exited nonzero, because that
+ //! signal was addressed to the child.
+ //!
+-//! With no foreground child running, both signals keep their native default
+-//! and end wt at once. That covers captured children, such as every Git
+-//! command whose output wt reads, and the gaps between pipeline steps, so code
+-//! that handles a captured child's failure has no cancellation to check for.
++//! While no foreground child runs anywhere in wt, both signals keep their
++//! native default and end wt at once. In a command that runs one step at a
++//! time, that covers captured children, such as the Git commands whose output
++//! wt reads, and the gaps between pipeline steps. A command that runs steps in
++//! parallel, as `wt step prune` does, can have a foreground hook on one thread
++//! while another thread captures Git output. A Ctrl-C then reaches the
++//! captured Git, which dies of it, while wt records the key and keeps running.
++//! So code that falls back on a captured child's failure, rather than
++//! propagating it, calls [`check_cancelled`] first.
+ //! The error of a foreground child carries the signal wt received while it ran
+ //! ([`interrupt_signal`](crate::git::ErrorExt::interrupt_signal)), and a loop
+ //! that continues past failures checks it before its next step.
+```
+
+**File**: `tests/integration_tests/remove.rs` (modified, +57/-0)
+```diff
+@@ -1818,6 +1818,63 @@ exec {real_git} "$@"
+     assert_eq!(fs::read_dir(&temp_dir).unwrap().count(), 0);
+ }
+ 
++/// A killed read of the worktree's `HEAD` is a failure, not an unborn branch:
++/// read as one, `--force -D` backed up the changes without the branch tip and
++/// then deleted the unmerged branch.
++#[cfg(unix)]
++#[rstest]
++fn test_remove_force_keeps_branch_when_head_read_is_killed(mut repo: TestRepo) {
++    use std::os::unix::fs::PermissionsExt;
 +
-     /// `LineFit::Chop` truncates an over-wide line to a single gutter line ending in
-     /// a dimmed ellipsis (one trailing reset, no full-brightness `…`); `LineFit::Wrap`
-     /// of the same content spills onto continuation lines instead. A line that fits
-@@ -707,7 +717,7 @@ mod tests {
-         let cmd = "echo 'line1' &&\necho 'line2' &&\necho 'line3'";
- 
-         let highlight_names = vec![
--            "function", "keyword", "string", "operator", "comment", "number", "variable",
-+            "function", "keyword", "string", "operator", "comment", "number", "property",
-             "constant",
-         ];
- 
-```
-
-**File**: `tests/snapshots/integration__integration_tests__config_show__config_show_unmatched_candidate_exe_emits_extra_hint.snap` (modified, +4/-3)
-```diff
-@@ -36,23 +36,24 @@ info:
-     WORKTRUNK_APPROVALS_PATH: "[TEST_APPROVALS]"
-     WORKTRUNK_CONFIG_PATH: "[TEST_CONFIG]"
-     WORKTRUNK_SYSTEM_CONFIG_PATH: "[TEST_SYSTEM_CONFIG]"
-+    WORKTRUNK_TEST_AGY_INSTALLED: "0"
-     WORKTRUNK_TEST_BASH_INSTALLED: "0"
-     WORKTRUNK_TEST_CLAUDE_INSTALLED: "0"
-     WORKTRUNK_TEST_CODEX_INSTALLED: "0"
-     WORKTRUNK_TEST_COMPINIT_CONFIGURED: "1"
-     WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
-     WORKTRUNK_TEST_EPOCH: "1735776000"
-     WORKTRUNK_TEST_FISH_INSTALLED: "0"
--    WORKTRUNK_TEST_GEMINI_INSTALLED: "0"
-     WORKTRUNK_TEST_MOCK_CONFIG_DIR: "[TEST_MOCK_CONFIG]"
--    WORKTRUNK_TEST_NUSHELL_ENV: "0"
-+    WORKTRUNK_TEST_NU_INSTALLED: "0"
-     WORKTRUNK_TEST_OMP_INSTALLED: "0"
-     WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
-     WORKTRUNK_TEST_PARENT_SHELL: ""
-     WORKTRUNK_TEST_PI_INSTALLED: "0"
-     WORKTRUNK_TEST_POWERSHELL_ENV: "0"
-     WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
-     WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
-+    WORKTRUNK_TEST_PWSH_INSTALLED: "0"
-     WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
-     WORKTRUNK_TEST_ZSH_INSTALLED: "0"
-     XDG_CONFIG_HOME: "[TEST_CONFIG_HOME]"
-@@ -74,7 +75,7 @@ exit_code: 0
- 
- [2m○[22m [1mbash[22m: Not configured shell extension & completions
- [33m▲[39m [33mFound [1mwt[22m outside a recognized initialization line @ [1m~/.bashrc:2[22m:[39m
--[107m [0m [2m[0m[2m[35mexport[0m[2m WT_BIN=[0m[2m[32m"/c/Program Files/wt"[0m
-+[107m [0m [2m[0m[2m[35mexport[0m[2m [0m[2m[33mWT_BIN[0m[2m=[0m[2m[32m"/c/Program Files/wt"[0m
- [2m↳[22m [2mNote: [1mwt[22m creates shell function [1mwt[22m. Aliases should use [4mwt[24m, not [4mwt[24m[22m
- [2m↳[22m [2mTo see recognized initialization lines, run [4mwt config shell init --help[24m[22m
- 
-```
-
-**File**: `tests/snapshots/integration__integration_tests__configure_shell__configure_shell_fish_dry_run.snap` (modified, +9/-8)
-```diff
-@@ -40,22 +40,23 @@ info:
-     WORKTRUNK_APPROVALS_PATH: "[TEST_APPROVALS]"
-     WORKTRUNK_CONFIG_PATH: "[TEST_CONFIG]"
-     WORKTRUNK_SYSTEM_CONFIG_PATH: "[TEST_SYSTEM_CONFIG]"
-+    WORKTRUNK_TEST_AGY_INSTALLED: "0"
-     WORKTRUNK_TEST_BASH_INSTALLED: "0"
-     WORKTRUNK_TEST_CLAUDE_INSTALLED: "0"
-     WORKTRUNK_TEST_CODEX_INSTALLED: "0"
-     WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
-     WORKTRUNK_TEST_EPOCH: "1735776000"
-     WORKTRUNK_TEST_FISH_INSTALLED: "0"
--    WORKTRUNK_TEST_GEMINI_INSTALLED: "0"
-     WORKTRUNK_TEST_MOCK_CONFIG_DIR: "[TEST_MOCK_CONFIG]"
--    WORKTRUNK_TEST_NUSHELL_ENV: "0"
-+    WORKTRUNK_TEST_NU_INSTALLED: "0"
-     WORKTRUNK_TEST_OMP_INSTALLED: "0"
-     WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
-     WORKTRUNK_TEST_PARENT_SHELL: ""
-     WORKTRUNK_TEST_PI_INSTALLED: "0"
-     WORKTRUNK_TEST_POWERSHELL_ENV: "0"
-     WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
-     WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
-+    WORKTRUNK_TEST_PWSH_INSTALLED: "0"
-     WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
-     WORKTRUNK_TEST_ZSH_INSTALLED: "0"
-     XDG_CONFIG_HOME: "[TEST_CONFIG_HOME]"
-@@ -75,17 +76,17 @@ exit_code: 0
- [107m [0m [2m    # may invoke the bare `wt` command with COMPLETE set; without this guard[0m
- [107m [0m [2m    # that lands back on this stub and recurses. Mirrors the bash/zsh guard.[0m
- [107m [0m [2m    [0m[2m[35mif[0m[2m [0m[2m[34mset[0m[2m [0m[2m[36m-q[0m[2m COMPLETE[0m
--[107m [0m [2m        [0m[2m[34mcommand[0m[2m wt [0m[2m[36m$[0m[2margv[0m
-+[107m [0m [2m        [0m[2m[34mcommand[0m[2m wt [0m[2m[36m$[0m[2m[0m[2m[33margv[0m
- [107m [0m [2m        [0m[2m[34mreturn[0m
- [107m [0m [2m    [0m[2m[34mend[0m
- [107m [0m [2m    [0m[2m[34mcommand[0m[2m wt config shell init fish [0m[2m[36m|[0m[2m [0m[2m[34msource[0m
- [107m [0m [2m    # Check both command exit code ($pipestatus[1]) and source exit code ($pipestatus[2])[0m
- [107m [0m [2m    # If source fails, the function isn't replaced and we'd infinite-loop calling ourselves[0m
--[107m [0m [2m    [0m[2m[34mset[0m[2m [0m[2m[36m-l[0m[2m wt_status [0m[2m[36m$[0m[2mpipestatus[1][0m
--[107m [0m [2m    [0m[2m[34mset[0m[2m [0m[2m[36m-l[0m[2m source_status [0m[2m[36m$[0m[2mpipestatus[2][0m
--[107m [0m [2m    [0m[2m[34mtest[0m[2m [0m[2m[36m$[0m[2mwt_status [0m[2m[36m-eq[0m[2m 0; [0m[2m[34mor[0m[2m return [0m[2m[36m$[0m[2mwt_status[0m
--[107m [0m [2m    [0m[2m[34mtest[0m[2m [0m[2m[36m$[0m[2msource_status [0m[2m[36m-eq[0m[2m 0; [0m[2m[34mor[0m[2m return [0m[2m[36m$[0m[2msource_status[0m
--[107m [0m [2m    [0m[2m[34mwt[0m[2m [0m[2m[36m$[0m[2margv[0m
-+[107m [0m [2m    [0m[2m[34mset[0m[2m [0m[2m[36m-l[0m[2m wt_status [0m[2m[36m$[0m[2m[0m[2m[33mpipestatus[0m[2m[1][0m
-+[107m [0m [2m    [0m[2m[34mset[0m[2m [0m[2m[36m-l[0m[2m source_status [0m[2m[36m$[0m[2m[0m[2m[33mpipestatus[0m[2m[2][0m
-+[107m [0m [2m    [0m[2m[34mtest[0m[2m [0m[2m[36m$[0m[2m[0m[2m[33mwt_status[0m[2m [0m[2m[36m-eq[0m[2m 0; [0m[2m[34mor[0m[2m return [0m[2m[36m$[0m[2m[0m[2m[33mwt_status[0m
-+[107m [0m [2m    [0m[2m[34mtest[0m[2m [0m[2m[36m$[0m[2m[0m[2m[33msource_status[0m[2m [0m[2m[36m-eq[0m[2m 0; [0m[2m[34mor[0m[2m return [0m[2m[36m$[0m[2m[0m[2m[33msource_status[0m
-+[107m [0m [2m    [0m[2m[34mwt[0m[2m [0m[2m[36m$[0m[2m[0m[2m[33margv[0m
- [107m [0m [2mend[0m
- 
- [2m○[22m Will create completions for [1mfish[0m @ [1m~/.config/fish/completions/wt.fish[0m
-```
-
-**File**: `tests/snapshots/integration__integration_tests__help__help_config_long.snap` (modified, +3/-2)
-```diff
-@@ -30,14 +30,15 @@ info:
-     WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
-     WORKTRUNK_TEST_EPOCH: "1735776000"
-     WORKTRUNK_TEST_FISH_INSTALLED: "0"
--    WORKTRUNK_TEST_NUSHELL_ENV: "0"
-+    WORKTRUNK_TEST_NU_INSTALLED: "0"
-     WORKTRUNK_TEST_OMP_INSTALLED: "0"
-     WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
-     WORKTRUNK_TEST_PARENT_SHELL: ""
-     WORKTRUNK_TEST_PI_INSTALLED: "0"
-     WORKTRUNK_TEST_POWERSHELL_ENV: "0"
-     WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
-     WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
-+    WORKTRUNK_TEST_PWSH_INSTALLED: "0"
-     WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
-     WORKTRUNK_TEST_ZSH_INSTALLED: "0"
- ---
-@@ -626,7 +627,7 @@ For nested config sections, use double underscores to separate levels:
- 
- Override the LLM command in CI to use a mock:
- 
--[107m [0m [2mWORKTRUNK_COMMIT__GENERATION__COMMAND=[0m[2m[32m"echo 'test: automated commit'"[0m[2m [0m[2m[34mwt[0m[2m merge[0m
-+[107m [0m [2m[0m[2m[33mWORKTRUNK_COMMIT__GENERATION__COMMAND[0m[2m=[0m[2m[32m"echo 'test: automated commit'"[0m[2m [0m[2m[34mwt[0m[2m merge[0m
- 
- [32mOther environment variables[0m
- 
-```
-
-**File**: `tests/snapshots/integration__integration_tests__switch__switch_execute_verbose_multiline_template.snap` (modified, +6/-5)
-```diff
-@@ -42,22 +42,23 @@ info:
-     WORKTRUNK_APPROVALS_PATH: "[TEST_APPROVALS]"
-     WORKTRUNK_CONFIG_PATH: "[TEST_CONFIG]"
-     WORKTRUNK_SYSTEM_CONFIG_PATH: "[TEST_SYSTEM_CONFIG]"
-+    WORKTRUNK_TEST_AGY_INSTALLED: "0"
-     WORKTRUNK_TEST_BASH_INSTALLED: "0"
-     WORKTRUNK_TEST_CLAUDE_INSTALLED: "0"
-     WORKTRUNK_TEST_CODEX_INSTALLED: "0"
-     WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
-     WORKTRUNK_TEST_EPOCH: "1735776000"
-     WORKTRUNK_TEST_FISH_INSTALLED: "0"
--    WORKTRUNK_TEST_GEMINI_INSTALLED: "0"
-     WORKTRUNK_TEST_MOCK_CONFIG_DIR: "[TEST_MOCK_CONFIG]"
--    WORKTRUNK_TEST_NUSHELL_ENV: "0"
-+    WORKTRUNK_TEST_NU_INSTALLED: "0"
-     WORKTRUNK_TEST_OMP_INSTALLED: "0"
-     WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
-     WORKTRUNK_TEST_PARENT_SHELL: ""
-     WORKTRUNK_TEST_PI_INSTALLED: "0"
-     WORKTRUNK_TEST_POWERSHELL_ENV: "0"
-     WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
-     WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
-+    WORKTRUNK_TEST_PWSH_INSTALLED: "0"
-     WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
-     WORKTRUNK_TEST_ZSH_INSTALLED: "0"
-     XDG_CONFIG_HOME: "[TEST_CONFIG_HOME]"
-@@ -82,10 +83,10 @@ executed
- [107m [0m [2m[0m[2m[34mmultiline-target[0m
- [2m○[22m [1m--execute argument[22m source
- [107m [0m [2m{[0m[2m[34m%[0m[2m if branch %}branch=[0m[2m[32m{{[0m[2m branch [0m[2m[32m}}[0m
--[107m [0m [2mrepo=[0m[2m[32m{{[0m[2m [0m[2m[34mrepo[0m[2m [0m[2m[32m}}[0m[2m{% endif %}[0m
-+[107m [0m [2m[0m[2m[33mrepo[0m[2m=[0m[2m[32m{{[0m[2m [0m[2m[34mrepo[0m[2m [0m[2m[32m}}[0m[2m{% endif %}[0m
- [2m○[22m [1m--execute argument[22m result
--[107m [0m [2mbranch=multiline-test[0m
--[107m [0m [2mrepo=repo[0m
-+[107m [0m [2m[0m[2m[33mbranch[0m[2m=multiline-test[0m
-+[107m [0m [2m[0m[2m[33mrepo[0m[2m=repo[0m
- [36m◎[39m [36mExecuting (--execute) @ [1m_REPO_.multiline-test[22m:[39m
- [107m [0m [2m[0m[2m[34mmultiline-target[0m[2m [0m[2m[32m'branch=multiline-test[0m
- [107m [0m [2m[0m[2m[32mrepo=repo'[0m
-```
-
-**File**: `tests/snapshots/integration__integration_tests__user_hooks__background_hook_env_var_visible.snap` (modified, +4/-3)
-```diff
-@@ -37,22 +37,23 @@ info:
-     WORKTRUNK_APPROVALS_PATH: "[TEST_APPROVALS]"
-     WORKTRUNK_CONFIG_PATH: "[TEST_CONFIG]"
-     WORKTRUNK_SYSTEM_CONFIG_PATH: "[TEST_SYSTEM_CONFIG]"
-+    WORKTRUNK_TEST_AGY_INSTALLED: "0"
-     WORKTRUNK_TEST_BASH_INSTALLED: "0"
-     WORKTRUNK_TEST_CLAUDE_INSTALLED: "0"
-     WORKTRUNK_TEST_CODEX_INSTALLED: "0"
-     WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
-     WORKTRUNK_TEST_EPOCH: "1735776000"
-     WORKTRUNK_TEST_FISH_INSTALLED: "0"
--    WORKTRUNK_TEST_GEMINI_INSTALLED: "0"
-     WORKTRUNK_TEST_MOCK_CONFIG_DIR: "[TEST_MOCK_CONFIG]"
--    WORKTRUNK_TEST_NUSHELL_ENV: "0"
-+    WORKTRUNK_TEST_NU_INSTALLED: "0"
-     WORKTRUNK_TEST_OMP_INSTALLED: "0"
-     WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
-     WORKTRUNK_TEST_PARENT_SHELL: ""
-     WORKTRUNK_TEST_PI_INSTALLED: "0"
-     WORKTRUNK_TEST_POWERSHELL_ENV: "0"
-     WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
-     WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
-+    WORKTRUNK_TEST_PWSH_INSTALLED: "0"
-     WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
-     WORKTRUNK_TEST_ZSH_INSTALLED: "0"
-     XDG_CONFIG_HOME: "[TEST_CONFIG_HOME]"
-@@ -63,7 +64,7 @@ exit_code: 0
- 
- ----- stderr -----
- [36m◎[39m [36mRunning pre-start [1muser:capture-fg[22m @ [1m_REPO_.feature[22m[39m
--[107m [0m [2m[0m[2m[34mecho[0m[2m [0m[2m[32m"fg=[0m[2m[36m$[0m[2mWORKTRUNK_FOREGROUND"[0m[2m [0m[2m[36m>[0m[2m pre_start_env.txt[0m
-+[107m [0m [2m[0m[2m[34mecho[0m[2m [0m[2m[32m"fg=[0m[2m[36m$[0m[2m[0m[2m[33mWORKTRUNK_FOREGROUND[0m[2m"[0m[2m [0m[2m[36m>[0m[2m pre_start_env.txt[0m
- [0m[32m✓[39m [32mCreated branch [1mfeature[22m from [1mmain[22m and worktree @ [1m_REPO_.feature[22m[39m
- [2m↳[22m [2mTo customize worktree locations, run [4mwt config create[24m[22m
- [33m▲[39m [33mCannot change directory — shell integration not installed[39m
++    let worktree = repo.add_feature();
++    fs::write(worktree.join("untracked.txt"), "recover this content\n").unwrap();
++    let tip = repo.git_output(&["rev-parse", "refs/heads/feature"]);
++    let scratch = worktrunk::testing::test_tempdir();
++    let bin_dir = scratch.path().join("bin");
++    fs::create_dir(&bin_dir).unwrap();
++    let real_git = which::which("git").unwrap();
++    let real_git = shell_escape::unix::escape(real_git.to_string_lossy());
++    let shim = bin_dir.join("git");
++    fs::write(
++        &shim,
++        format!(
++            r#"#!/bin/sh
++if [ "$1" = rev-parse ] && [ "$2" = --verify ] && [ "$(pwd -P)" = "$WORKTRUNK_TEST_KILL_IN" ]; then
++  for last; do :; done
++  [ "$last" = HEAD ] && kill -KILL $$
++fi
++exec {real_git} "$@"
++"#
++        ),
++    )
++    .unwrap();
++    fs::set_permissions(&shim, fs::Permissions::from_mode(0o755)).unwrap();
++    let mut paths: Vec<_> = std::env::split_paths(&std::env::var_os("PATH").unwrap()).collect();
++    paths.insert(0, bin_dir);
++    let output = repo
++        .wt_command()
++        .args([
++            "remove",
++            "feature",
++            "--force",
++            "-D",
++            "--foreground",
++            "--no-hooks",
++            "--yes",
++        ])
++        .env("PATH", std::env::join_paths(paths).unwrap())
++        .env(
++            "WORKTRUNK_TEST_KILL_IN",
++            dunce::canonicalize(&worktree).unwrap(),
++        )
++        .output()
++        .unwrap();
++    let stderr = String::from_utf8_lossy(&output.stderr);
++    assert_eq!(output.status.code(), Some(5), "stderr:\n{stderr}");
++    assert!(worktree.join("untracked.txt").exists(), "stderr:\n{stderr}");
++    assert_eq!(repo.git_output(&["rev-parse", "refs/heads/feature"]), tip);
++}
++
+ /// A `--force` backup that git can't take refuses the removal, before the
+ /// discard is announced. An untracked nested repo with no commits can't be
+ /// added to the snapshot.
 ```
 
 ---
 
-### Incident Patch 2: `412acbff` (2026-12-11)
-**Commit Message**: ci: skip Homebrew fish on Intel macOS, where it builds from source past the job cap (#5080)
+### Incident Patch 2: `82ff1ad7` (2026-12-12)
+**Commit Message**: fix(remove): let a trash drain whose repository is gone exit quietly (#5084)
 
-`nightly`'s `release-target (x86_64-apple-darwin)` job now hits GitHub's
-360-minute cap every run, in `test-setup`'s `brew install fish`.
-Homebrew no longer builds bottles for Intel macOS (the job log carries
-its warning: "Homebrew no longer builds bottles for this
-configuration"). Since fish 4.9.3 landed, `brew install fish` on
-`macos-26-intel` builds fish and 16 dependencies from source, and llvm
-alone takes about 4.5 hours. This PR installs fish only on Apple Silicon
-macOS. The Intel job runs `cargo nextest run` with default features, and
-every test that spawns a real shell is gated on
-`shell-integration-tests`, so that job has no use for fish.
+`wt remove` starts a detached `wt _drain-trash` to delete the removed
+files. If the whole repository is deleted before that process starts, it
+failed to find the repository, and the error path for a deleted current
+directory then searched every sibling directory for a repository to
+recover into, at two `git` calls each. Nobody reads that hint from a
+detached process.
 
-Affected runs:
+The drain now exits successfully when its repository is gone, since the
+trash went with it. With 100 sibling repositories, the orphaned drain
+goes from 203 `git` calls to 1.
 
-- Scheduled `nightly`
-[48481536218](https://github.com/max-sixty/worktrunk/actions/runs/48481536218)
-(12-10): cancelled at the cap. Its log shows `17 homebrew/core formulae
-that would build from source`, then `llvm ... built in 4 hours 24
-minutes`.
-- Dependabot #5050's `nightly` run
-[48465312769](https://github.com/max-sixty/worktrunk/actions/runs/48465312769):
-attempt 1 was cancelled the same way. Its tend review polled that chec
+In practice this is the test suite's cost: each removal test deletes its
+repository while a drain may still be starting, and all the test
+repositories are siblings. During a full run I counted 262 of these
+processes alive at once, while unrelated tests were hitting their
+60-second waits (other work was loading the machine too).
 
-**File**: `.github/actions/test-setup/action.yaml` (modified, +7/-1)
+Extends the existing `_drain-trash` test with a deleted repository.
+
+> _This was written by Claude Code on behalf of max-sixty_
+
+**File**: `src/main.rs` (modified, +8/-3)
 ```diff
-@@ -66,7 +66,13 @@ runs:
-         sudo timeout -k 30 300 apt-get install -y zsh fish
+@@ -984,9 +984,14 @@ fn dispatch_command(
+             expected_tip.as_deref(),
+             force_delete,
+         ),
+-        Commands::InternalDrainTrash => {
+-            worktrunk::git::drain_trash(&Repository::current()?.wt_trash_dir())
+-        }
++        Commands::InternalDrainTrash => match Repository::current() {
++            Ok(repo) => worktrunk::git::drain_trash(&repo.wt_trash_dir()),
++            // The repository was deleted after the removal that started this
++            // drain, along with its trash. Reporting that as a failure would
++            // search every sibling directory for one to recover into.
++            Err(_) if !worktrunk::git::base_path().exists() => Ok(()),
++            Err(error) => Err(error),
++        },
+         // `working_dir` is the top-level `-C <path>` flag, applied as the
+         // child's current directory so global `-C` works for custom
+         // subcommands the same way it does for built-ins.
+```
+
+**File**: `tests/integration_tests/remove.rs` (modified, +11/-0)
+```diff
+@@ -4963,6 +4963,17 @@ fn test_drain_trash_derives_the_trash_from_the_repository(repo: TestRepo) {
+         String::from_utf8_lossy(&output.stderr)
+     );
+     assert!(!staged.exists());
++
++    // A repository deleted before its drain starts took the trash with it.
++    let output = repo
++        .wt_command()
++        .arg("-C")
++        .arg(outside.path().join("deleted/.git"))
++        .arg("_drain-trash")
++        .output()
++        .unwrap();
++    assert!(output.status.success());
++    assert_eq!(String::from_utf8_lossy(&output.stderr), "");
+ }
  
-     - name: Install shells (fish) - macOS
--      if: runner.os == 'macOS'
-+      # Apple Silicon only. Homebrew stopped building bottles for Intel macOS,
-+      # so on `macos-26-intel` an updated fish formula builds itself and ~16
-+      # dependencies (llvm among them) from source and holds the job to
-+      # GitHub's 360-minute cap. The only Intel job, nightly's
-+      # `release-target (x86_64-apple-darwin)`, runs without the
-+      # `shell-integration-tests` feature, so it never spawns fish.
-+      if: runner.os == 'macOS' && runner.arch == 'ARM64'
-       shell: bash
-       run: |
-         brew install fish
+ /// Run as a `!wt` alias, `wt remove` inherits a `GIT_DIR` naming the invoking
 ```
 
 ---
 
-### Incident Patch 3: `e9c3efec` (2026-12-11)
-**Commit Message**: fix(approval): accept `yes` at the approval prompt, like every other [y/N] prompt (#5076)
+### Incident Patch 3: `d4effa50` (2026-12-12)
+**Commit Message**: fix(hook): a failing foreground post-hook step stops its pipeline and fails the command (#5101)
 
-Typing `yes` at the project-command approval prompt ("Allow and
-remember? [y/N]") declined the commands: that reader accepted only `y`.
-`wt config shell uninstall`'s "Proceed? [y/N]" and every `[y/N/?]`
-prompt (`prompt_yes_no_preview`) accept `y` or `yes`. Declining is the
-safe direction, but a user who answers `yes` gets their hooks skipped
-with no hint why.
+`wt hook post-* --foreground` now runs the same steps as the default
+background run, and fails when a step fails. Before, it ran every step
+after a failing one and exited 0, so a CI job that runs a post hook in
+the foreground passed even when a step failed. The hook docs already
+said "A failing step aborts the rest of the pipeline".
 
-The two plain `[y/N]` prompts each had their own reader: one in
-`command_approval.rs` and a private `prompt_yes_no` in
-`configure_shell.rs`. Both now call a single
-`output::prompt::prompt_yes_no(text)`, which shares an `is_yes` check
-with `prompt_yes_no_preview`. The rendered prompts are unchanged (same
-`prompt_message` styling, one write including the trailing space).
+In the background, each source (the user's config and the project's) is
+its own pipeline: a failing step skips the rest of that source's steps,
+and the other source's steps still run. The foreground run now does the
+same, prints each failure as it happens, and exits with the failure's
+status (4 for a failed step, 2 for a template error) once both sources
+have finished. `pre-*` hooks still stop everything at the first failure,
+because the operation is cancelled anyway.
 
-**Verification:** the new PTY test `test_approval_prompt_accepts_yes`
-answers `yes` and asserts the approved `pre-start` hook ran. It failed
-before the change and passes after. Locally, the `approval`,
-`configure_shell`, `uninstall` and `prompt` filters pass with
-`shell-integration-tests` enabled, except tests this sandbox can't run
-cleanly: `config_show` path snapshots 
+Max asked for this change and chose this behavior. It matches GitHub
+Actions, where a failed step skips the rest of its job and the other
+jobs still run.
 
-**File**: `src/commands/command_approval.rs` (modified, +2/-15)
+**Where to look:** `run_post_hooks_foreground` in
+`src/commands/hooks.rs`. `FailureStrategy` existed only for the old
+keep-going behavior,
+
+**File**: `.claude/skills/writing-user-outputs/SKILL.md` (modified, +1/-1)
 ```diff
-@@ -31,8 +31,7 @@ use color_print::cformat;
- use worktrunk::config::{Approvals, ProjectId, require_approvals_location};
- use worktrunk::git::{GitError, HookType};
- use worktrunk::styling::{
--    INFO_SYMBOL, WARNING_SYMBOL, eprint, eprintln, format_heading, hint_message, prompt_message,
--    stderr, warning_message,
-+    INFO_SYMBOL, WARNING_SYMBOL, eprintln, format_heading, hint_message, stderr, warning_message,
- };
+@@ -277,7 +277,7 @@ Use the appropriate helper function:
+ ```rust
+ // Pre-hooks: user is at cwd, no cd happens
+ execute_planned_hook(&plan, anchor, &ctx, HookType::PreMerge, &extra_vars,
+-    FailureStrategy::FailFast, crate::output::pre_hook_display_path(ctx.worktree_path))?;
++    crate::output::pre_hook_display_path(ctx.worktree_path))?;
  
- use super::hook_filter::ParsedFilter;
-@@ -186,19 +185,7 @@ fn prompt_for_batch_approval_with_header(
-     worktrunk::styling::eprintln!();
-     stderr().flush()?;
- 
--    // One write for the whole prompt, trailing space included: a split write
--    // lets typed input echo between the pieces.
--    let prompt = format!(
--        "{} ",
--        prompt_message(cformat!("Allow and remember? <bold>[y/N]</>"))
--    );
--    eprint!("{prompt}");
--    stderr().flush()?;
--
--    let mut response = String::new();
--    io::stdin().read_line(&mut response)?;
--
--    Ok(response.trim().eq_ignore_ascii_case("y"))
-+    Ok(crate::output::prompt::prompt_yes_no("Allow and remember?")?)
- }
- 
- /// Approve a project-config alias before execution.
+ // Post-hooks: user will cd to destination if shell integration active
+ register_planned(&mut announcer, &plan, anchor, &ctx, HookType::PostSwitch, &extra_vars,
 ```
 
-**File**: `src/commands/configure_shell.rs` (modified, +2/-21)
+**File**: `src/commands/alias.rs` (modified, +3/-3)
 ```diff
-@@ -8,7 +8,7 @@ use fs2::FileExt;
- use worktrunk::path::format_path_for_display;
- use worktrunk::shell::{self, Shell};
- use worktrunk::styling::{
--    INFO_SYMBOL, SUCCESS_SYMBOL, eprint, eprintln, format_bash_with_gutter, format_toml,
-+    INFO_SYMBOL, SUCCESS_SYMBOL, eprintln, format_bash_with_gutter, format_toml,
-     format_with_gutter, hint_message, println, prompt_message, warning_message,
+@@ -59,8 +59,8 @@ use worktrunk::trace::Span;
+ 
+ use crate::commands::command_approval::approve_alias_commands;
+ use crate::commands::command_executor::{
+-    CommandContext, FailureStrategy, PipelineKind, PreparedCommand, build_hook_context,
+-    execute_pipeline_foreground, map_config_steps,
++    CommandContext, PipelineKind, PreparedCommand, build_hook_context, execute_pipeline_foreground,
++    map_config_steps,
  };
- use worktrunk::utils::{write_atomically, write_new_atomically};
-@@ -1183,25 +1183,6 @@ pub fn prompt_for_install(
-     Ok(response == PromptResponse::Accepted)
+ use crate::commands::hook_announcement::{
+     SourcedStep, format_pipeline_summary_from_names, step_names_from_config,
+@@ -749,7 +749,7 @@ fn run_alias(
+         )
+     };
+ 
+-    execute_pipeline_foreground(&foreground_steps, repo, &wt_path, FailureStrategy::FailFast)
++    execute_pipeline_foreground(&foreground_steps, repo, &wt_path)
  }
  
--/// Prompt user for yes/no confirmation (simple [y/N] prompt)
--fn prompt_yes_no() -> Result<bool, String> {
--    // One write for the whole prompt, trailing space included.
--    let prompt = format!(
--        "{} ",
--        prompt_message(color_print::cformat!("Proceed? <bold>[y/N]</>"))
--    );
--    eprint!("{prompt}");
--    io::stderr().flush().map_err(|e| e.to_string())?;
--
--    let mut input = String::new();
--    io::stdin()
--        .read_line(&mut input)
--        .map_err(|e| e.to_string())?;
--
--    let response = input.trim().to_lowercase();
--    Ok(response == "y" || response == "yes")
+ /// Which help page is being augmented. Controls the "shadowed by built-in"
+```
+
+**File**: `src/commands/command_executor.rs` (modified, +61/-131)
+```diff
+@@ -20,8 +20,8 @@ use worktrunk::git::{ErrorExt, Repository, WorktrunkError};
+ use worktrunk::path::{format_path_for_display, to_posix_path};
+ use worktrunk::shell_exec::ShellEscapeMode;
+ use worktrunk::styling::{
+-    eprintln, error_message, format_bash_with_gutter, format_with_gutter, info_message,
+-    progress_message, verbosity,
++    eprintln, format_bash_with_gutter, format_with_gutter, info_message, progress_message,
++    verbosity,
+ };
+ use worktrunk::trace::Span;
+ 
+@@ -76,12 +76,12 @@ impl PreparedStep {
+     }
+ }
+ 
+-/// Wraps a command failure (FailFast path) into the final error.
++/// Wraps a command failure into the final error.
+ ///
+ /// Receives the failing command and its original error, retaining typed status
+ /// and the source of spawn failures. Signal-derived errors bypass this
+ /// wrapper and short-circuit to `Interrupted` — see
+-/// [`handle_command_error`] for the rationale.
++/// [`command_error`] for the rationale.
+ ///
+ /// The wrapper is invoked on the calling thread after concurrent children
+ /// have joined (`run_concurrent_group` folds outcomes serially), so no
+@@ -167,19 +167,6 @@ pub struct ForegroundStep {
+     pub directives: DirectivePassthrough,
+ }
+ 
+-/// Controls how foreground execution responds to command failures.
+-///
+-/// Only [`execute_pipeline_foreground`] reads this. `post-*` hooks default to
+-/// the background pipeline in [`mod@super::run_pipeline`], which takes no
+-/// failure strategy. A step that exits non-zero there stops the steps after it.
+-#[derive(Clone, Copy)]
+-pub enum FailureStrategy {
+-    /// Stop on first failure and surface the error to the caller.
+-    FailFast,
+-    /// Log warnings and continue executing remaining commands.
+-    Warn,
 -}
 -
- /// Fish completion content - finds command in PATH, with WORKTRUNK_BIN as optional override
- pub(crate) fn fish_completion_content(cmd: &str) -> String {
-     format!(
-@@ -1641,7 +1622,7 @@ fn prompt_for_uninstall_confirmation(
-     // Separate the prompt from the preview above; the prompt emits no leading
-     // blank of its own.
-     eprintln!();
--    prompt_yes_no()
-+    crate::output::prompt::prompt_yes_no("Proceed?").map_err(|e| e.to_string())
+ #[derive(Clone, Copy, Debug)]
+ pub struct CommandContext<'a> {
+     /// The repository, rooted at the worktree this operation acts on.
+@@ -466,9 +453,16 @@ pub fn expand_shell_template(
+ /// Resolve the shell string to execute for a prepared command.
+ ///
+ /// Templates render at execution time against the frozen `context`, so they
+-/// see fresh git-config state (`vars.*` set by earlier steps).
+-fn resolve_command_str(cmd: &PreparedCommand, repo: &Repository) -> Result<String> {
++/// see fresh git-config state (`vars.*` set by earlier steps). A template that
++/// fails to render fails the command, through `error_wrapper`.
++fn resolve_command_str(
++    cmd: &PreparedCommand,
++    repo: &Repository,
++    error_wrapper: &ErrorWrapper,
++) -> Result<String> {
++    let _span = Span::new(format!("template_render:{}", cmd.label));
+     expand_shell_template(&cmd.template, &cmd.context, repo, &cmd.template_name)
++        .map_err(|err| command_error(err, cmd, error_wrapper))
  }
  
- /// Show samples of all output message types
-```
-
-**File**: `src/output/prompt.rs` (modified, +27/-13)
-```diff
-@@ -3,7 +3,7 @@
- use std::io::{self, Write};
- 
- use color_print::cformat;
--use worktrunk::styling::{PROMPT_SYMBOL, eprint};
-+use worktrunk::styling::{PROMPT_SYMBOL, eprint, prompt_message};
- 
- /// Response from a `[y/N/?]` prompt.
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-@@ -59,18 +59,32 @@ pub fn prompt_yes_no_preview(
-         let mut input = String::new();
-         io::stdin().read_line(&mut input)?;
- 
--        let response = input.trim().to_lowercase();
--        match response.as_str() {
--            "y" | "yes" => {
--                return Ok(PromptResponse::Accepted);
--            }
--            "?" => {
--                show_preview();
--                // Loop back to prompt again
--            }
--            _ => {
--                return Ok(PromptResponse::Declined);
--            }
-+        match input.trim() {
-+            "?" => show_preview(), // Loop back to prompt again
-+            answer if is_yes(answer) => return Ok(PromptResponse::Accepted),
-+            _ => return Ok(PromptResponse::Declined),
+ /// Render a template for dry-run / preview display.
+@@ -497,7 +491,8 @@ pub fn render_template_preview(
+ ///
+ /// This is the canonical foreground execution path for both hooks and aliases.
+ /// Handles serial/concurrent step execution, per-command announcement,
+-/// execution-time template rendering, and policy-driven error handling.
++/// execution-time template rendering, and error wrapping. The first failure
++/// stops the pipeline.
+ ///
+ /// `Single` steps run one at a time; `Concurrent` steps run all their
+ /// commands in parallel via the prefixed-line executor.
+@@ -509,7 +504,6 @@ pub fn execute_pipeline_foreground(
+     steps: &[ForegroundStep],
+     repo: &Repository,
+     wt_path: &Path,
+-    failure_strategy: FailureStrategy,
+ ) -> anyhow::Result<()> {
+     for (index, fg_step) in steps.iter().enumerate() {
+         match &fg_step.step {
+@@ -522,10 +516,10 @@ pub fn execute_pipeline_foreground(
+                     }
+                     stdin => stdin,
+                 };
+-                run_one_command(cmd, fg_step, stdin, repo, wt_path, failure_strategy)?;
++                run_one_command(cmd, fg_step, stdin, repo, wt_path)?;
+             }
+             PreparedStep::Concurrent(cmds) => {
+-                run_concurrent_group(cmds, fg_step, repo, wt_path, failure_strategy)?;
++                run_concurrent_group(cmds, fg_step, repo, wt_path)?;
+             }
          }
      }
- }
-+
-+/// Prompt with `[y/N]` options; true when the user enters `y` or `yes`.
-+///
-+/// Like `prompt_yes_no_preview`, emits no leading blank line. The prompt is
-+/// one write, trailing space included: a split write lets typed input echo
-+/// between the pieces.
-+pub fn prompt_yes_no(prompt_text: &str) -> io::Result<bool> {
-+    eprint!(
-+        "{} ",
-+        prompt_message(cformat!("{prompt_text} <bold>[y/N]</>"))
-+    );
-+    io::stderr().flush()?;
-+
-+    let mut input = String::new();
-+    io::stdin().read_line(&mut input)?;
-+    Ok(is_yes(input.trim()))
-+}
-+
-+/// The answers every `[y/N]` prompt accepts.
-+fn is_yes(answer: &str) -> bool {
-+    answer.eq_ignore_ascii_case("y") || answer.eq_ignore_ascii_case("yes")
-+}
+@@ -538,31 +532,20 @@ pub fn execute_pipeline_foreground(
+ /// expansion reads git config; racing on reads would produce inconsistent
+ /// state), announces each command (per the step's `PipelineKind` — hooks
+ /// render per-command announcements, aliases only announce the outer group),
+-/// skips failed expansions under `Warn` (or aborts before spawning under
+-/// `FailFast`), then dispatches to `run_concurrent_commands` which streams each
+-/// child's output prefixed by its label and waits for all to complete before
+-/// folding outcomes.
++/// aborts before spawning if one fails to expand, then dispatches to
++/// `run_concurrent_commands` which streams each child's output prefixed by its
++/// label and waits for all to complete before folding outcomes.
+ fn run_concurrent_group(
+     cmds: &[PreparedCommand],
+     fg_step: &ForegroundStep,
+     repo:
 ```
 
-**File**: `tests/integration_tests/approval_pty.rs` (modified, +24/-0)
+**File**: `src/commands/commit.rs` (modified, +0/-2)
 ```diff
-@@ -102,6 +102,30 @@ fn test_approval_prompt_accept(repo: TestRepo) {
-     });
+@@ -8,7 +8,6 @@ use worktrunk::styling::{
+ };
+ 
+ use super::command_executor::CommandContext;
+-use super::command_executor::FailureStrategy;
+ use super::hooks::{HookAnnouncer, execute_hook};
+ use super::repository_ext::auto_stage;
+ use super::template_vars::TemplateVars;
+@@ -283,7 +282,6 @@ impl CommitOptions<'_> {
+                 self.ctx,
+                 HookType::PreCommit,
+                 &template_vars.as_extra_vars(),
+-                FailureStrategy::FailFast,
+             )?
+         {
+             auto_stage(&wt, self.stage_mode)?;
+```
+
+**File**: `src/commands/hook_commands.rs` (modified, +8/-6)
+```diff
+@@ -25,11 +25,13 @@ use crate::output::print_json;
+ 
+ use super::command_approval::approve_hooks_filtered;
+ use super::command_executor::{
+-    CommandContext, FailureStrategy, PreparedStep, prepare_steps, render_template_preview,
++    CommandContext, PreparedStep, prepare_steps, render_template_preview,
+ };
+ use super::context::CommandEnv;
+ use super::hook_filter::{ParsedFilter, selected_hook_configs};
+-use super::hooks::{HookAnnouncer, prepare_selected, run_hooks_foreground};
++use super::hooks::{
++    HookAnnouncer, prepare_selected, run_hooks_foreground, run_post_hooks_foreground,
++};
+ use super::project_config::command_label;
+ use super::template_vars::TemplateVars;
+ use worktrunk::config::HookSource;
+@@ -342,12 +344,12 @@ pub fn run_hook(
+         return Ok(());
+     }
+ 
+-    // pre-* hooks block (fail-fast); post-* hooks default to background
+-    // (`--foreground` runs them inline with warn-on-failure for debugging).
++    // pre-* hooks block, stopping at the first failure; post-* hooks default
++    // to background, and `--foreground` runs the same steps inline.
+     if hook_type.is_pre() {
+-        run_hooks_foreground(&ctx, steps, hook_type, FailureStrategy::FailFast).map(drop)
++        run_hooks_foreground(&ctx, steps, hook_type).map(drop)
+     } else if foreground.unwrap_or(false) {
+-        run_hooks_foreground(&ctx, steps, hook_type, FailureStrategy::Warn).map(drop)
++        run_post_hooks_foreground(&ctx, steps, hook_type)
+     } else {
+         // Each source runs independently, including when names are filtered.
+         let mut announcer = HookAnnouncer::new(ctx.repo, false);
+```
+
+**File**: `src/commands/hook_plan.rs` (modified, +3/-7)
+```diff
+@@ -55,9 +55,7 @@ use worktrunk::config::{
+ use worktrunk::git::add_hook_skip_hint;
+ 
+ use super::command_approval::approve_command_batch;
+-use super::command_executor::{
+-    CommandContext, FailureStrategy, PipelineKind, execute_pipeline_foreground,
+-};
++use super::command_executor::{CommandContext, PipelineKind, execute_pipeline_foreground};
+ use super::hooks::{HookAnnouncer, prepare_selected, sourced_steps_to_foreground};
+ use super::project_config::{ApprovableCommand, Phase};
+ use worktrunk::config::HookSource;
+@@ -359,8 +357,7 @@ impl ApprovedHookPlan {
+ /// Foreground execution of a covered hook from the approved plan.
+ ///
+ /// Replaces `execute_hook` for `pre-merge` / `pre-remove` / `pre-start`. The
+-/// signature carries no config — only the plan, the render context, and the
+-/// failure strategy.
++/// signature carries no config — only the plan and the render context.
+ ///
+ /// `anchor` is the worktree the hook runs in (usually `ctx.worktree_path`).
+ /// It is *not* a config handle — just the lookup key into the frozen plan. The
+@@ -372,7 +369,6 @@ pub fn execute_planned_hook(
+     ctx: &CommandContext<'_>,
+     hook_type: HookType,
+     extra_vars: &[(&str, &str)],
+-    failure_strategy: FailureStrategy,
+     display_path: Option<&Path>,
+ ) -> anyhow::Result<()> {
+     let sourced = prepare_selected(plan.lookup(hook_type, anchor), ctx, extra_vars, hook_type)?;
+@@ -384,7 +380,7 @@ pub fn execute_planned_hook(
+         display_path: display_path.map(Path::to_path_buf),
+     };
+     let foreground = sourced_steps_to_foreground(sourced, &kind, ctx.stdin);
+-    execute_pipeline_foreground(&foreground, ctx.repo, ctx.worktree_path, failure_strategy)
++    execute_pipeline_foreground(&foreground, ctx.repo, ctx.worktree_path)
+         .map_err(add_hook_skip_hint)
  }
  
-+/// `yes` accepts the approval prompt, as it does every other `[y/N]` prompt.
-+#[rstest]
-+fn test_approval_prompt_accepts_yes(repo: TestRepo) {
-+    repo.run_git(&["remote", "remove", "origin"]);
-+    let marker = repo.root_path().parent().unwrap().join("approved-marker");
-+    repo.write_project_config(&format!(
-+        r#"pre-start = "echo ran > '{}'""#,
-+        marker.display()
-+    ));
-+    repo.commit("Add config");
-+
-+    repo.configure_shell_integration();
-+    let env_vars = test_env_vars_with_shell(&repo);
-+    let (output, exit_code) = exec_wt_in_pty(
-+        &repo,
-+        &["switch", "--create", "test-approve-yes"],
-+        &env_vars,
-+        "yes\n",
-+    );
-+
-+    assert_eq!(exit_code, 0, "{output}");
-+    assert!(marker.exists(), "approved hook should run: {output}");
+```
+
+**File**: `src/commands/hooks.rs` (modified, +36/-15)
+```diff
+@@ -76,16 +76,16 @@ use anyhow::Context;
+ use color_print::cformat;
+ use worktrunk::HookType;
+ use worktrunk::config::{CommandConfig, format_hook_variables};
+-use worktrunk::git::{Repository, add_hook_skip_hint};
++use worktrunk::git::{ErrorExt, Repository, WorktrunkError, add_hook_skip_hint};
+ use worktrunk::path::format_path_for_display;
+ use worktrunk::styling::{
+     eprintln, format_with_gutter, hint_message, info_message, progress_message, verbosity,
+     warning_message,
+ };
+ 
+ use super::command_executor::{
+-    CommandContext, FailureStrategy, ForegroundStep, PipelineKind, alias_error_wrapper,
+-    execute_pipeline_foreground, hook_error_wrapper, prepare_steps,
++    CommandContext, ForegroundStep, PipelineKind, alias_error_wrapper, execute_pipeline_foreground,
++    hook_error_wrapper, prepare_steps,
+ };
+ use super::hook_announcement::{SourcedStep, format_pipeline_summary};
+ use crate::commands::process::{HookLog, LogTarget, spawn_detached_exec};
+@@ -406,9 +406,9 @@ fn report_dropped_pipelines(dropped: &[PendingPipeline]) {
+ 
+ /// Group sourced steps into one Vec per source, preserving insertion order.
+ ///
+-/// Background sources execute independently: a user hook failure must not abort
+-/// project hooks. The flat input already lists user steps before project steps,
+-/// so contiguous chunks suffice.
++/// Each source runs as its own pipeline, in the background and in the
++/// foreground: a user hook failure must not abort project hooks. The flat input
++/// already lists user steps before project steps, so contiguous chunks suffice.
+ fn into_source_groups(flat: Vec<SourcedStep>) -> Vec<Vec<SourcedStep>> {
+     let mut groups: Vec<Vec<SourcedStep>> = Vec::new();
+     for step in flat {
+@@ -562,7 +562,6 @@ pub(crate) fn run_hooks_foreground(
+     ctx: &CommandContext,
+     sourced_steps: Vec<SourcedStep>,
+     hook_type: HookType,
+-    failure_strategy: FailureStrategy,
+ ) -> anyhow::Result<bool> {
+     if sourced_steps.is_empty() {
+         return Ok(false);
+@@ -575,15 +574,38 @@ pub(crate) fn run_hooks_foreground(
+     };
+     let foreground_steps = sourced_steps_to_foreground(sourced_steps, &kind, ctx.stdin);
+ 
+-    execute_pipeline_foreground(
+-        &foreground_steps,
+-        ctx.repo,
+-        ctx.worktree_path,
+-        failure_strategy,
+-    )?;
++    execute_pipeline_foreground(&foreground_steps, ctx.repo, ctx.worktree_path)?;
+     Ok(true)
+ }
+ 
++/// Run `post-*` hooks inline, for `wt hook post-* --foreground`.
++///
++/// The same steps run as in the background run, where each source is its own
++/// pipeline: a failing step stops the rest of its source's pipeline, and the
++/// other source's steps still run. Each failure prints as it happens, and the
++/// command fails once every source has finished.
++pub(crate) fn run_post_hooks_foreground(
++    ctx: &CommandContext,
++    sourced_steps: Vec<SourcedStep>,
++    hook_type: HookType,
++) -> anyhow::Result<()> {
++    let mut failures = Vec::new();
++    for steps in into_source_groups(sourced_steps) {
++        if let Err(error) = run_hooks_foreground(ctx, steps, hook_type) {
++            if error.interrupt_signal().is_some() {
++                return Err(error);
++            }
++            crate::print_command_error(&error);
++            failures.push(error);
++        }
++    }
++    if failures.is_empty() {
++        Ok(())
++    } else {
++        Err(WorktrunkError::already_displayed(failures))
++    }
 +}
 +
- #[rstest]
- fn test_approval_prompt_decline(repo: TestRepo) {
-     // Remove origin so worktrunk uses directory name as project identifier
+ /// Run a single hook type in the foreground for an operation (merge, switch,
+ /// commit, remove, …).
+ ///
+@@ -602,7 +624,6 @@ pub(crate) fn execute_hook(
+     ctx: &CommandContext,
+     hook_type: HookType,
+     extra_vars: &[(&str, &str)],
+-    failure_strategy: FailureStrategy,
+ ) -> anyhow::Result<bool> {
+     let project_config = ctx.repo.load_project_config()?;
+     let user_hooks = ctx.config.hooks(ctx.project_id().as_ref());
+@@ -612,7 +633,7 @@ pub(crate) fn execute_hook(
+         &[],
+     );
+     prepare_selected(&selected, ctx, extra_vars, hook_type)
+-        .and_then(|steps| run_hooks_foreground(ctx, steps, hook_type, failure_strategy))
++        .and_then(|steps| run_hooks_foreground(ctx, steps, hook_type))
+         .map_err(add_hook_skip_hint)
+ }
+ 
+```
+
+**File**: `src/commands/merge.rs` (modified, +0/-2)
+```diff
+@@ -15,7 +15,6 @@ use worktrunk::styling::{eprintln, info_message};
+ use crate::output::print_json;
+ 
+ use super::command_approval::approve_commit_template_append;
+-use super::command_executor::FailureStrategy;
+ use super::commit::{CommitOptions, HookGate, PreApprovedGuidance};
+ use super::context::CommandEnv;
+ use super::flag_pair;
+@@ -488,7 +487,6 @@ fn merge_in(
+                 &ctx,
+                 HookType::PreMerge,
+                 &vars.as_extra_vars(),
+-                FailureStrategy::FailFast,
+                 crate::output::pre_hook_display_path(ctx.worktree_path),
+             )?;
+         }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5081** (2026-12-11): ci(release): sign Windows releases with SignPath Foundation's certificate (@max-sixty)
-- **PR #5080** (2026-12-11): ci: skip Homebrew fish on Intel macOS, where it builds from source past the job cap (@worktrunk-bot)
-- **PR #5078** (2026-12-11): docs(shell_exec): say that Ctrl-C during a timed command ends wt and orphans the tree (@worktrunk-bot)
-- **PR #5076** (2026-12-11): fix(approval): accept `yes` at the approval prompt, like every other [y/N] prompt (@worktrunk-bot)
-- **PR #5075** (2026-12-11): fix(shell): count a completion-only fish removal in the uninstall summary (@worktrunk-bot)
-- **PR #5074** (2026-12-11): fix(styling): highlight shell variables in bash gutters (@worktrunk-bot)
+- **PR #5104** (2026-12-12): feat(hook): run user and project post-* hooks side by side under --foreground (@max-sixty)
+- **PR #5102** (2026-12-12): fix: refuse on a killed HEAD read, and two smaller release-review fixes (@max-sixty)
+- **PR #5101** (2026-12-12): fix(hook): a failing foreground post-hook step stops its pipeline and fails the command (@max-sixty)
+- **PR #5100** (2026-12-12): docs(changelog): cover #5085's signal handling in 0.85.0 (@max-sixty)
+- **PR #5099** (2026-12-12): fix(exit): leave repository discovery failures unclassified (exit 1) (@worktrunk-bot)
+- **PR #5098** (2026-12-12): ci: drop the runner image's non-Ubuntu apt sources before apt-get update (@worktrunk-bot)
 
 ---
 
@@ -2563,40 +2750,28 @@ cleanly: `config_show` path snapshots
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. styling): highlight shell variables in bash gutters
+## X. refuse on a killed HEAD read, and two smaller release-review fixes
 
 **RULE**:
-When implementing operations in `src/styling/format.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9a0f5cf8`: styling): highlight shell variables in bash gutters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b4a7daa`: refuse on a killed HEAD read, and two smaller release-review fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/styling/format.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "property", // Variables ($VAR): tree-sitter-bash captures them as @property
-    /// A `$VAR` reference renders in the variable style (dim yellow).
-    /// tree-sitter-bash captures it as `@property`, so the highlight names must
-    /// request `property` for the capture to reach `bash_token_style`.
-    #[test]
-    #[cfg(feature = "syntax-highlighting")]
-    fn test_format_bash_with_gutter_highlights_variables() {
-        let out = format_bash_with_gutter_at_width("echo $HOME", 80, LineFit::Wrap);
-        assert!(out.contains("\u{1b}[33mHOME"), "{out:?}");
-    }
-
-            "function", "keyword", "string", "operator", "comment", "number", "property",
+- While no foreground child runs anywhere in wt, the signal ends wt natively at once, captured children included. A parallel command such as wt step prune can run a hook on one thread while another captures Git output; a Ctrl-C then kills the captured Git while wt keeps running. Code that falls back on a captured child's failure, rather than propagating it, calls check_cancelled() from src/signal_forwarder.rs first.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "variable", // Variables
-            "function", "keyword", "string", "operator", "comment", "number", "variable",
+- While no foreground child runs, the signal ends wt natively at once. That covers captured children, such as a Git command whose output wt reads, so code that handles a captured child's failure has no cancellation to check for.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9a0f5cf8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b4a7daa` are properly handled with clean fallback behavior.

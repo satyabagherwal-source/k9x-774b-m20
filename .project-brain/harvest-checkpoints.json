@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T22:19:43.519Z",
+  "last_updated": "2026-12-12T22:43:13.838Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "00714eba7333975ff2e976d0365455475942a977bf7ecdcf95138dcc09fd2bf5",
-      "verified_at": "2026-12-11T14:24:07.025Z",
+      "content_hash": "13397a9ec9964262bd602d8e3e90a15a4f6606f55290e79e1aed23a340e60a08",
+      "verified_at": "2026-12-12T22:43:01.882Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T14:24:07.025Z"
+      "last_updated": "2026-12-12T22:43:01.882Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "f77df6015def92d358bdf541c328c2f05cdb3541aad889ead5127fdb635875ff",
-      "verified_at": "2026-12-11T21:44:41.304Z",
+      "content_hash": "367def2026e8eb5e1782e8b4ca070a14b98c00a632df57e60af965d3752be620",
+      "verified_at": "2026-12-12T22:43:13.837Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T21:44:41.304Z"
+      "last_updated": "2026-12-12T22:43:13.837Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",

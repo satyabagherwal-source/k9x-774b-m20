@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T22:32:43.776Z",
+  "last_updated": "2026-12-12T22:43:23.976Z",
   "total_verified_learnings": 9304,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34843,
+  "total_items": 34848,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "476bb31dac311b24f88c5a5c29f240e3833abcc58cc9d23f2ff764f69eb4f162",
+      "content_hash": "71a0c051dcfd8d1cb8efb41a7438d091f3991dad7f1f3cdd655686c08946d9e5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T22:32:38.432Z"
+      "persisted_at": "2026-12-12T22:43:23.681Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e7c6c75e81eaee0c8746eb48b35a641aa8f34ddcbfa39fe620547015d280cda",
+      "content_hash": "8b185dbdeff1d9cae3b4cc903f34c47eed8cd9c18e2ec5789a53eba5171a098b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T22:32:38.809Z"
+      "persisted_at": "2026-12-12T22:43:23.976Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -227485,8 +227485,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "19c31296",
-      "content_hash": "f77df6015def92d358bdf541c328c2f05cdb3541aad889ead5127fdb635875ff",
+      "source_version": "b9713d56",
+      "content_hash": "367def2026e8eb5e1782e8b4ca070a14b98c00a632df57e60af965d3752be620",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -227619,6 +227619,11 @@
           "number": 13560,
           "title": "wait for source export cleanup on migration fallback",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13765,
+          "title": "preserve HEX/BIT values in explicit DECIMAL casts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227626,7 +227631,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T21:44:40.856Z",
+      "verified_at": "2026-12-12T22:43:13.413Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227680,10 +227685,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "19c31296",
-      "content_hash": "d08c363882e857ee90ca91775b61e642983ae2a162522120e13516a8741a9f98",
+      "source_version": "b9713d56",
+      "content_hash": "4933698dd76d6277ca0d0df3142a89266afd90d6a2ab643078cd4b5f817990eb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T21:44:42.484Z"
+      "persisted_at": "2026-12-12T22:43:14.865Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -248742,8 +248747,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "412acbff",
-      "content_hash": "00714eba7333975ff2e976d0365455475942a977bf7ecdcf95138dcc09fd2bf5",
+      "source_version": "c1df78fd",
+      "content_hash": "13397a9ec9964262bd602d8e3e90a15a4f6606f55290e79e1aed23a340e60a08",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -248861,6 +248866,11 @@
           "number": 13502,
           "title": "highlight shell variables in bash gutters",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13764,
+          "title": "refuse on a killed HEAD read, and two smaller release-review fixes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248868,7 +248878,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T14:24:06.548Z",
+      "verified_at": "2026-12-12T22:43:01.496Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248910,10 +248920,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "412acbff",
-      "content_hash": "638042455232d36cc022bee9b9dc1da4c02c5369df06abc4ba307c5eca0465ea",
+      "source_version": "c1df78fd",
+      "content_hash": "1d2affce0256d5cde00ed2290c52f7755563cd4feace5d137c7171f35dcee0d3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T14:24:08.156Z"
+      "persisted_at": "2026-12-12T22:43:02.685Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk",
@@ -248922,10 +248932,10 @@
       "relative_path": "08_VERIFICATION/max-sixty-worktrunk-verification-protocol-empirical-defect-shield-for-max-sixty-.md",
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty/worktrunk",
       "repository": "max-sixty/worktrunk",
-      "source_version": "412acbff",
-      "content_hash": "ed6699aae8ce5e81caad482f32bb53d874eec70ad254dd823c05a9d9f7313451",
+      "source_version": "c1df78fd",
+      "content_hash": "ae3f0d55be3ab462932dc9edd41fa07ea5406c9df0973754e27ad0eb579cb7ca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T14:24:08.574Z"
+      "persisted_at": "2026-12-12T22:43:03.034Z"
     },
     "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars": {
       "item_id": "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars",
@@ -248947,9 +248957,9 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "27a2b65310abd7949521b08a6cdf3d6017e8900dfbecc6b24eae2c26d6d6aa27",
+      "content_hash": "bca57309ca9726f6f39ef4cb20102dc2d01199918b764253f8501699fbbd4c5c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T14:25:02.446Z"
+      "persisted_at": "2026-12-12T22:43:20.342Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings",
@@ -248959,9 +248969,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty-worktrunk-learnings",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "86766db2c18ff7da1c7583e66beb4b4e46840bc97452a32775bc0ffd3ff5f5a8",
+      "content_hash": "8a6c07a54996219b3d552a8493d6fbd555a54ebd0d7ec0f970012da26e1ea0ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T14:25:02.861Z"
+      "persisted_at": "2026-12-12T22:43:20.659Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv",
@@ -262103,10 +262113,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "19c31296",
-      "content_hash": "1dc33b58e8cbec20e393aa0e134093cdb9c48bf2fa50cab9e09bddf658b87663",
+      "source_version": "b9713d56",
+      "content_hash": "cee4b5c61864d323c0666555cb13d16442480fd006d989afea54a6bf5df31124",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T21:44:42.131Z"
+      "persisted_at": "2026-12-12T22:43:14.547Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone",
@@ -262152,9 +262162,9 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f67160404bc9b719d78f3339cbffbb51854e6a7cc686bc03f4f496e842bf0d6",
+      "content_hash": "17c312e5349fa4fc91729c0ea6adc9218bf11b3c89222ac4dce7042a34762b11",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:03:39.314Z"
+      "persisted_at": "2026-12-12T22:43:22.038Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings",
@@ -262176,9 +262186,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin-matrixone-learnings",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3f01dd318bef81cc90b06bd1995236fac1875a09a18af616b7a1c9095cc4145",
+      "content_hash": "67e9b466452785a628d090a6bcea12fab0f16647bb096a05d6245d36f8ea5d2e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:03:39.872Z"
+      "persisted_at": "2026-12-12T22:43:22.344Z"
     },
     "learn-huggingface-mistralai-mistral-large-4-1t-a52b": {
       "learning_id": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
@@ -479127,13 +479137,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q5YH-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3ZUG-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "51be06a6d5f91599804fa76a77f956aa4ad3c69c6ad401130cd513e97474f5fc",
+      "content_hash": "73e688ade3b23842ef83293b2058893dcff9c9434edb0b7842e4970ce129b971",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T22:32:38.066Z"
+      "persisted_at": "2026-12-12T22:43:23.327Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -486640,6 +486650,70 @@
       "content_hash": "7b911cd6be6de83bb8764df90e565e7624d27cacd48ea1de10e4141cfe9aa251",
       "domain_letter": "G",
       "persisted_at": "2026-12-12T22:19:53.982Z"
+    },
+    "rule-13764": {
+      "learning_id": "rule-13764",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13764,
+      "title": "refuse on a killed HEAD read, and two smaller release-review fixes",
+      "source_url": "https://github.com/max-sixty/worktrunk",
+      "source_version": "c1df78fd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T22:43:01.496Z"
+    },
+    "candidate_directive-refuse-on-a-killed-head-read-and-two-smaller-release-review-fixes": {
+      "item_id": "candidate_directive-refuse-on-a-killed-head-read-and-two-smaller-release-review-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3X8V-refuse-on-a-killed-head-read-and-two-smaller-release-review-fixes.md",
+      "title": "refuse on a killed HEAD read, and two smaller release-review fixes",
+      "repository": "max-sixty-worktrunk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "11441d69773202ed7dd3df0a441755b97e87614d1d25e7d178316fa1b506d80b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-12T22:43:19.960Z"
+    },
+    "rule-13765": {
+      "learning_id": "rule-13765",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13765,
+      "title": "preserve HEX/BIT values in explicit DECIMAL casts",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "b9713d56",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T22:43:13.413Z"
+    },
+    "candidate_directive-preserve-hex-bit-values-in-explicit-decimal-casts": {
+      "item_id": "candidate_directive-preserve-hex-bit-values-in-explicit-decimal-casts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3ST4-preserve-hex-bit-values-in-explicit-decimal-casts.md",
+      "title": "preserve HEX/BIT values in explicit DECIMAL casts",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "b9713d56",
+      "content_hash": "c32e4ed05b5685d0f13087e0f69be4b081f2ff3192c897ba1d0c6560d1bed1c4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T22:43:14.209Z"
+    },
+    "candidate_directive-plan-preserve-hex-bit-values-in-explicit-decimal-casts": {
+      "item_id": "candidate_directive-plan-preserve-hex-bit-values-in-explicit-decimal-casts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3YLK-plan-preserve-hex-bit-values-in-explicit-decimal-casts.md",
+      "title": "plan): preserve HEX/BIT values in explicit DECIMAL casts",
+      "repository": "matrixorigin-matrixone-learnings",
+      "source_version": "HEAD",
+      "content_hash": "536efa88a144ee8590ee5e42c89bb81ca55063b4aea219030f7d8b5892c407e5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T22:43:21.712Z"
     }
   },
   "ai-builder-brain": {

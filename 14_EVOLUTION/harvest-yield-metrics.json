@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T22:19:43.513Z",
-  "total_cycles_completed": 17472,
-  "total_learnings_persisted": 17472,
-  "total_rules_promoted": 14898,
+  "last_updated": "2026-12-12T22:43:13.834Z",
+  "total_cycles_completed": 17474,
+  "total_learnings_persisted": 17474,
+  "total_rules_promoted": 14900,
   "history": [
-    {
-      "timestamp": "2026-12-12T05:26:05.051Z",
-      "repository": "citusdata/citus",
-      "learningId": "learn-github-citusdata-citus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T05:36:51.225Z",
-      "repository": "BAAI/bge-reranker-v2-m3",
-      "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T05:36:52.453Z",
       "repository": "kubearmor/KubeArmor",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-12T22:19:43.513Z",
       "repository": "iii-hq/iii",
       "learningId": "learn-github-iii-hq-iii",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T22:43:01.879Z",
+      "repository": "max-sixty/worktrunk",
+      "learningId": "learn-github-max-sixty-worktrunk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T22:43:13.834Z",
+      "repository": "matrixorigin/matrixone",
+      "learningId": "learn-github-matrixorigin-matrixone",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

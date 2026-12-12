@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source**: github ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
-> **Source Version**: `19c31296`  
+> **Source Version**: `b9713d56`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T21:44:39.365Z  
+> **Timestamp**: 2026-12-12T22:43:12.168Z  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T21:44:39.357Z  
+> **Harvest Timestamp**: 2026-12-12T22:43:12.161Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2374,14 +2374,11 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #34383** (2026-12-11): **perf(test): reduce redundant UT Racing work**
-  *Symptoms*: ## Summary  - Parallelize independent UT scenarios with process-local resources. - Batch clone mutation verification while retaining ordinary and forced-index checks. - Remove unused simulations and repeated full-scan calculations in test helpers. - Initialize the default runtime before parallel test cases create processes.  ## Measured impact  Local same-environment A/B runs on Darwin/arm64 with Go 1.27.1 and `-race`:  | Test scope | Before | After | | --- | ---: | ---: | | Four `pkg/embed` clone roots | 175.049s | 168.278s | | `pkg/fileservice/s3fifo` | 14.260s | 6.371s | | `pkg/fileservice/lrucache` | 3.522s | 2.504s | | `pkg/common/collation` | 6.292s | 5.698s | | Metric retry scenarios, 3 runs | 3.788s | 2.448s | | `pkg/sql/colexec/aggexec` | 74.568s | 35.684s | | `pkg/sql/colexec/group` | 24.500s | 19.909s |  The per-run cumulative saving is about 60.2s (counting the metric improvement once). This is a sum of local package/target measurements, not a full-lane wall-time claim.  ## Full non-short validation  Tested revision: `398ea83b317e954582801038a57a3bbb5db94ddb`.  For each package below, the race command was:  ```bash .agents/skills/mo-dev/scripts/mo-cgo-test -race -count=1 -timeout=20m -json ./<package> ```  `go vet -mod=readonly ./<package>` then ran separately. Both commands exited 0 for every package:  | Package | Race exit | Vet exit | Race elapsed | | --- | ---: | ---: | ---: | | `pkg/common/collation` | 0 | 0 | 7s | | `pkg/embed` | 0 | 0 | 1223s | | `pkg/files
-  **Post-Mortem & Fix Analysis**:
-  > ### Qodo reviews are paused for this user.  Troubleshooting steps vary by plan [Learn more →](https://docs.qodo.ai/subscription-plans#what-you%E2%80%99ll-see-when-reviews-are-paused)   **On a Teams plan?** Reviews resume once this user has a paid seat *and* their Git account is linked in Qodo. [Link Git account →](https://docs.qodo.ai/subscription-plans#linking-a-git-account)  **Using GitHub Enterprise Server, GitLab Self-Managed, or Bitbucket Data Center?** These require an Enterprise plan - Contact us [Contact us →](https://docs.qodo.ai/qodo-support#support) 
-  > This pull request is merged. <!-- mergify:queue-control-withdrawn:queue -->
+- **Issue #34509** (2026-12-12): **fileservice: wait for queued whole-object prefetch workers to exit**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [x] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [ ] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #33543.  ## What this PR does / why we need it:  [UT Racing on #34482](https://github.com/matrixorigin/matrixone/actions/runs/49012382284/job/150754618837) observed 134 ended prefetches when it expected 135. The download can finish its fill and decrement the cache wait group before the worker records the cancellation. That lets a drain or `Close` return while the worker is still running.  Use the existing wait group's `Go` method to track queued whole-object workers through return. Readers still see the fill finish as soon as its download ends, including the original storage error. Range fills and direct downloads retain their existing accounting.  Verified locally with Go 1.27.1 on macOS arm64 at `998af6ed814e`. The subsequent merge of `main` left `pkg/fileservice` unchanged.  - The new `synctest` holds a real worker after download and verifies that `Close` waits for release. It failed 3/3 times on the base. It and both delete regressions each passed 100 times under `-race`. - With a local barrier immediately before the cancellation counter update, the base drained early 5/5 times. The fix waited for exactly one increment 5/5 times. A separate one-shot failure reached the joined reader with zero retry reads in 10/10 trials. These probes used temporary Go overlays. - Five affected tes
 
-- **Issue #34382** (2026-12-11): **fix(ci): roll out coverage native cache header fix**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [x] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #34224  ## What this PR does / why we need it:  After #34269 removed CRoaring, the CS Coverage node cache still required `roaring.h`, so both Coverage groups fail during native preparation before tests run.  Update the Coverage selector, worker, merge and identity-contract pins together to the CI workflow revision from matrixorigin/CI#535. That workflow uses a reviewed helper snapshot that drops the obsolete header check while retaining native build and cache-integrity checks. The CI check now runs the regression from the exact pinned helper snapshot and verifies that the three helper refs agree. The MatrixOne workflows pin the merged CI revision `f24c24d`; the merged workflow in turn pins the reviewed helper snapshot `881c7b5`.  Validation: - The helper's node-cache and CGo-preparation tests passed: 14 passed, 1 Linux-only test skipped on macOS. - The new focused regression test passed in a Linux arm64 container and failed against the old helper; it covers native-cache hit/miss, required headers and old/new header sets. - All three changed MatrixOne workflows and all three changed CI workflows parsed as YAML; the full pin chain was checked. - The new CI gate passed actionlint, a real remote sparse-checkout and unittest, and consistent, mismatched, invalid, and duplicate pin cases. - 
+- **Issue #34505** (2026-12-12): **[4.2-dev] test: isolate the checkpoint timeout in the ENUM/SET restore test**
+  *Symptoms*: ## What type of PR is this?  - [x] Test and CI  ## Which issue(s) this PR fixes:  Related to #32744 and #32814. Observed in [the Ubuntu UT job for #34492](https://github.com/matrixorigin/matrixone/actions/runs/49016205145/job/150766918363).  ## What this PR does / why we need it:  The first failure in `TestBinaryEnumAssignment32814` was a read timeout in `restore_SET_CSV_bitmaps` while waiting for `mo_ctl('dn','checkpoint','')`. The TN completed the checkpoint successfully in 25.309 seconds, including 24.510 seconds of flushing. The MySQL driver had already timed out after 25 seconds. Subsequent subtests reused the invalid connection, and missing setup tables caused a further failure after restart.  Run the single TN-wide checkpoint through a separate SQL connection governed by the fixture's existing four-minute SQL context. The TN still enforces its own checkpoint timeout. All regular statements keep the original read and write timeouts. The test still flushes the target table, reads the checkpoint, restores the CSV and verifies all four rows and their stored values. Production code is unchanged.  ## Validation  Linux amd64, Go 1.26.4, head `1745810bbbb8` on base `81e1157078e0`.  - A local Go overlay delayed the TN checkpoint handler by 26 seconds. The original `restore_SET_CSV_bitmaps` subtest failed at the same checkpoint call with a MySQL read timeout and `invalid connection` after 25.58 seconds. With the same overlay, the modified subtest completed the checkpoint, dump, 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2398,482 +2395,8 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2bb2b16e` (2026-12-11)
-**Commit Message**: fix(frontend): wait for source export cleanup on migration fallback (#34325)
-
-## What type of PR is this?
-
-- [x] BUG
-- [ ] API-change
-- [ ] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-Fixes #34317
-
-## What this PR does / why we need it:
-
-A Proxy migration RPC can time out while the source CN is still
-unwinding `MigrateConnFrom`. Proxy then resumes the original backend.
-Previously, an ordinary request arriving during this interval failed the
-lifecycle busy guard and closed an otherwise recoverable MySQL
-connection with client error 2013.
-
-This change:
-
-- Marks **source export** separately from other lifecycle operations,
-under the same admission lock.
-- Makes an ordinary request wait for source export's `endOperation`,
-**not just cancellation of its RPC context**, before accessing the
-session.
-- Bounds the exceptional wait to 10 seconds using the routine context;
-cancellation and routine close wake it promptly. The normal request path
-does not allocate a timeout or wakeup callback.
-- Keeps reset/import/other lifecycle conflicts and concurrent-request
-admission fail-fast. It does not remove the session owne
-
-**File**: `pkg/frontend/migrate.go` (modified, +87/-2)
-```diff
-@@ -18,8 +18,14 @@ import (
- 	"context"
- 	"sync"
- 	"sync/atomic"
-+	"time"
- )
- 
-+// A timed-out export may still be unwinding on the source CN when the Proxy
-+// resumes the original connection. Bound the request's wait for that unwind;
-+// an unresponsive lifecycle operation must not retain a connection forever.
-+const migrationRequestWaitTimeout = 10 * time.Second
-+
- // migrateController is created in Routine and used to serialize lifecycle
- // operations with routine cleanup.
- type migrateController struct {
-@@ -33,8 +39,17 @@ type migrateController struct {
- 	closed bool
- 	// inProgress indicates if a lifecycle operation is in progress.
- 	inProgress bool
-+	// exportInProgress distinguishes source export from reset, import and other
-+	// lifecycle operations. Only export permits an ordinary request to wait.
-+	exportInProgress bool
- 	// requestInProgress indicates if a SQL request owns the routine session.
- 	requestInProgress bool
-+	// exportRequestPending reserves one request waiting for source export
-+	// cleanup. It does not grant session ownership. The timestamp is published
-+	// separately so the disconnect monitor can see the waiter without taking
-+	// the lifecycle lock.
-+	exportRequestPending   bool
-+	exportRequestStartedAt atomic.Int64
- 	// resetWaiterPending reserves the single reset caller allowed to wait for
- 	// the current request to finish.
- 	resetWaiterPending bool
-@@ -50,6 +65,9 @@ type migrateController struct {
- 	// operationWaitHook is test-only. It marks the admission wait while an
- 	// in-flight request still owns the session being exported.
- 	operationWaitHook func()
-+	// exportRequestWaitHook is test-only; it observes a request waiting for the
-+	// source export without allowing it to access the session concurrently.
-+	exportRequestWaitHook func(context.Context)
- 	// tryBeginOperationHook is test-only. Production leaves it nil; tests use
- 	// it to pause a failed optimistic admission attempt.
- 	tryBeginOperationHook func()
-@@ -100,6 +118,14 @@ func (mc *migrateController) beginOperation() bool {
- // caller is released by operation completion, routine close, or its own
- // context cancellation.
- func (mc *migrateController) beginOperationWithContext(ctx context.Context) (context.Context, bool) {
-+	return mc.beginOperationWithKind(ctx, false)
-+}
-+
-+func (mc *migrateController) beginExportWithContext(ctx context.Context) (context.Context, bool) {
-+	return mc.beginOperationWithKind(ctx, true)
-+}
-+
-+func (mc *migrateController) beginOperationWithKind(ctx context.Context, export bool) (context.Context, bool) {
- 	if ctx == nil {
- 		ctx = context.Background()
- 	}
-@@ -120,7 +146,11 @@ func (mc *migrateController) beginOperationWithContext(ctx context.Context) (con
- 		}
- 		mc.cond.Wait()
- 	}
--	return mc.startOperationLocked(ctx)
-+	operationCtx, ok := mc.startOperationLocked(ctx)
-+	if ok {
-+		mc.exportInProgress = export
-+	}
-+	return operationCtx, ok
- }
- 
- // beginOperationAfterRequestWithContext starts a lifecycle operation after an
-@@ -214,7 +244,61 @@ func (mc *migrateController) startOperationLocked(ctx context.Context) (context.
- func (mc *migrateController) tryBeginRequest() bool {
- 	mc.Lock()
- 	defer mc.Unlock()
--	if mc.closed || mc.inProgress || mc.requestInProgress {
-+	return mc.tryBeginRequestLocked()
-+}
-+
-+// beginRequestWithContext preserves fail-fast admission for reset/import and
-+// concurrent requests. A source export is different: after the Proxy abandons
-+// migration it can resume the old backend before the export has finished
-+// handling cancellation. Wait for endOperation, not merely operationCtx.Done,
-+// so that the request never overlaps the export's session access.
-+func (mc *migrateController) beginRequestWithContext(ctx context.Context) bool {
-+	if ctx == nil {
-+		ctx = context.Background()
-+	}
-+	mc.Lock()
-+	defer mc.Unlock()
-+	if ctx.Err() != nil {
-+		return false
-+	}
-+	if mc.exportRequestPending {
-+		return false
-+	}
-+	if !mc.inProgress || !mc.exportInProgress || mc.closed || mc.requestInProgress {
-+		return mc.tryBeginRequestLocked()
-+	}
-+	mc.exportRequestPending = true
-+	mc.exportRequestStartedAt.Store(clientRequestClockValue(time.Now()))
-+	defer func() {
-+		mc.exportRequestPending = false
-+		mc.exportRequestStartedAt.Store(0)
-+	}()
-+	// Keep the ordinary request fast path free of timers and wakeup callbacks.
-+	waitCtx, cancel := context.WithTimeoutCause(ctx, migrationRequestWaitTimeout, context.DeadlineExceeded)
-+	defer cancel()
-+	stopWakeup := context.AfterFunc(waitCtx, func() {
-+		mc.Lock()
-+		mc.cond.Broadcast()
-+		mc.Unlock()
-+	})
-+	defer stopWakeup()
-+	if mc.exportRequestWaitHook != nil {
-+		mc.exportRequestWaitHook(waitCtx)
-+	}
-+	for mc.inProgress && mc.exportInProgress && !mc.closed && waitCtx.Err() == nil {
-+		mc.cond.Wait()
-+	}
-+	if waitCtx.Err() != nil {
-+		return false
-+	}
-+	// Release the reservation under the same lock before acquiring the
-+	// request, so no other caller can take the session between the two.
-+	mc.exportRequestPending = false
-+	ret
-```
-
-**File**: `pkg/frontend/migration_fallback_test.go` (added, +268/-0)
-```diff
-@@ -0,0 +1,268 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package frontend
-+
-+import (
-+	"context"
-+	"sync"
-+	"testing"
-+	"time"
-+
-+	"github.com/golang/mock/gomock"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestMigrationFallbackRequestWaitsForExportCleanup(t *testing.T) {
-+	mc := newMigrateController()
-+	ctx, cancel := context.WithCancel(context.Background())
-+	defer cancel()
-+	_, ok := mc.beginExportWithContext(ctx)
-+	require.True(t, ok)
-+	var finish sync.Once
-+	t.Cleanup(func() { finish.Do(mc.endOperation) })
-+	waiting := make(chan context.Context, 1)
-+	mc.exportRequestWaitHook = func(ctx context.Context) { waiting <- ctx }
-+	result := make(chan bool, 1)
-+	go func() { result <- mc.beginRequestWithContext(context.Background()) }()
-+	var waitCtx context.Context
-+	select {
-+	case waitCtx = <-waiting:
-+	case <-time.After(time.Second):
-+		t.Fatal("request did not wait for source export")
-+	}
-+	require.NotZero(t, mc.exportRequestStartedAt.Load())
-+	deadline, bounded := waitCtx.Deadline()
-+	require.True(t, bounded)
-+	require.LessOrEqual(t, time.Until(deadline), migrationRequestWaitTimeout)
-+	require.Positive(t, time.Until(deadline))
-+
-+	// A canceled RPC is not proof that its source handler has released session
-+	// ownership. Requests must remain excluded until endOperation, even then.
-+	cancel()
-+	require.False(t, mc.tryBeginRequest())
-+	select {
-+	case <-result:
-+		t.Fatal("request admitted before source export cleanup")
-+	default:
-+	}
-+	finish.Do(mc.endOperation)
-+	select {
-+	case admitted := <-result:
-+		require.True(t, admitted)
-+	case <-time.After(time.Second):
-+		t.Fatal("request did not resume after export cleanup")
-+	}
-+	require.Zero(t, mc.exportRequestStartedAt.Load())
-+	require.False(t, mc.tryBeginOperation())
-+	mc.endRequest()
-+	require.True(t, mc.tryBeginRequest())
-+	mc.endRequest()
-+	// The source-export exception must not leak into the next lifecycle kind.
-+	require.True(t, mc.tryBeginOperation())
-+	require.False(t, mc.beginRequestWithContext(context.Background()))
-+	mc.endOperation()
-+}
-+
-+func TestMigrationFallbackRequestWaitCanBeInterrupted(t *testing.T) {
-+	for _, closeRoutine := range []bool{false, true} {
-+		name := "caller canceled"
-+		if closeRoutine {
-+			name = "routine closed"
-+		}
-+		t.Run(name, func(t *testing.T) {
-+			mc := newMigrateController()
-+			_, ok := mc.beginExportWithContext(context.Background())
-+			require.True(t, ok)
-+			defer mc.endOperation()
-+			waiting := make(chan struct{})
-+			mc.exportRequestWaitHook = func(context.Context) { close(waiting) }
-+			ctx, cancel := context.WithCancel(context.Background())
-+			defer cancel()
-+			result := make(chan bool, 1)
-+			go func() { result <- mc.beginRequestWithContext(ctx) }()
-+			select {
-+			case <-waiting:
-+			case <-time.After(time.Second):
-+				t.Fatal("request did not reach export admission wait")
-+			}
-+			if closeRoutine {
-+				mc.startClose()
-+			} else {
-+				cancel()
-+			}
-+			select {
-+			case admitted := <-result:
-+				require.False(t, admitted)
-+			case <-time.After(time.Second):
-+				t.Fatal("request admission ignored cancellation/close")
-+			}
-+			require.Zero(t, mc.exportRequestStartedAt.Load())
-+			mc.Lock()
-+			inProgress, requestInProgress := mc.inProgress, mc.requestInProgress
-+			mc.Unlock()
-+			require.True(t, inProgress, "waiter must not release export ownership")
-+			require.False(t, requestInProgress)
-+		})
-+	}
-+}
-+
-+func TestMigrationFallbackRejectsSecondPendingRequest(t *testing.T) {
-+	mc := newMigrateController()
-+	_, ok := mc.beginExportWithContext(context.Background())
-+	require.True(t, ok)
-+	var finish sync.Once
-+	t.Cleanup(func() { finish.Do(mc.endOperation) })
-+	waiting := make(chan struct{})
-+	var observed sync.Once
-+	mc.exportRequestWaitHook = func(context.Context) { observed.Do(func() { close(waiting) }) }
-+	first := make(chan bool, 1)
-+	go func() { first <- mc.beginRequestWithContext(context.Background()) }()
-+	select {
-+	case <-waiting:
-+	case <-time.After(3 * time.Second):
-+		t.Fatal("first request did not wait for export")
-+	}
-+	startedAt := mc.exportRequestStartedAt.Load()
-+	require.NotZero(t, startedAt)
-+	second := make(chan bool, 1)
-+	go func() { second <- mc.beginRequestWithContext(context.Background()) }()
-+	select {
-+	case admitted := <-second:
-+		require.False(t, admitted)
-+		require.Equal(t, startedAt, mc.exportRequestStartedAt.Load(), "rejected request must not clear the waiter's marker")
-+	case <-time.After(time.Seco
-```
-
-**File**: `pkg/frontend/routine.go` (modified, +13/-1)
-```diff
-@@ -175,6 +175,12 @@ func (rt *Routine) requestRunningLongerThan(nowValue int64, minimum time.Duratio
- 		return false
- 	}
- 	startedAt := rt.requestStartedAt.Load()
-+	if rt.mc != nil {
-+		pendingAt := rt.mc.exportRequestStartedAt.Load()
-+		if pendingAt != 0 && (startedAt == 0 || pendingAt < startedAt) {
-+			startedAt = pendingAt
-+		}
-+	}
- 	if startedAt == 0 {
- 		return false
- 	}
-@@ -804,7 +810,13 @@ func (rt *Routine) migrateConnectionFromActionWithCapabilities(
- 	resp *query.MigrateConnFromResponse,
- 	preparedStatementProtocolSupported ...bool,
- ) error {
--	operationCtx, ok := rt.mc.beginOperationWithContext(ctx)
-+	var operationCtx context.Context
-+	var ok bool
-+	if action == query.MigrateConnFromAction_MigrateConnFromExport {
-+		operationCtx, ok = rt.mc.beginExportWithContext(ctx)
-+	} else {
-+		operationCtx, ok = rt.mc.beginOperationWithContext(ctx)
-+	}
- 	if !ok {
- 		if ctx != nil {
- 			if cause := context.Cause(ctx); cause != nil {
-```
-
-**File**: `pkg/frontend/routine_manager.go` (modified, +1/-1)
-```diff
-@@ -427,7 +427,7 @@ func (rm *RoutineManager) Handler(rs *Conn, msg []byte) (err error) {
- 	if req.GetCmd() == COM_RESET_CONNECTION || req.GetCmd() == COM_CHANGE_USER {
- 		return routine.handleSessionCommand(ctx, req)
- 	}
--	if !routine.mc.tryBeginRequest() {
-+	if !routine.mc.beginRequestWithContext(routine.getCancelRoutineCtx()) {
- 		return moerr.NewInternalError(ctx, "cannot process request as routine is closed or busy")
- 	}
- 	defer routine.mc.endRequest()
-```
-
-**File**: `pkg/frontend/socket_liveness_unix_test.go` (modified, +86/-0)
-```diff
-@@ -18,17 +18,103 @@ package frontend
- 
- import (
- 	"bytes"
-+	"context"
- 	"crypto/tls"
- 	"fmt"
- 	"net"
-+	"sync"
- 	"testing"
- 	"time"
- 
-+	"github.com/golang/mock/gomock"
- 	"github.com/stretchr/testify/require"
- 
- 	"github.com/matrixorigin/matrixone/pkg/config"
- )
- 
-+func TestMigrationFallbackPeerDisconnectMonitor(t *testing.T) {
-+	for _, disconnected := range []bool{false, true} {
-+		name := "connected peer resumes after cleanup"
-+		if disconnected {
-+			name = "disconnected peer cancels pending request"
-+		}
-+		t.Run(name, func(t *testing.T) {
-+			server, client := tcpConnectionPair(t)
-+			t.Cleanup(func() { _ = server.Close(); _ = client.Close() })
-+			ses := newTestSession(t, gomock.NewController(t))
-+			routine := NewRoutine(context.Background(), ses.GetResponser().MysqlRrWr(), getPu("").SV)
-+			routine.setSession(ses)
-+			conn := &Conn{id: 34317, conn: server, remoteAddr: "loopback", livenessProbe: newSocketLivenessProbe(server)}
-+			rm := &RoutineManager{ctx: context.Background(), clients: map[*Conn]*Routine{conn: routine},
-+				routinesByConnID: map[uint32]*Routine{34317: routine}}
-+			ses.setRoutineManager(rm)
-+			ses.setRoutine(routine)
-+			_, ok := routine.mc.beginExportWithContext(context.Background())
-+			require.True(t, ok)
-+			var finish sync.Once
-+			done := make(chan error, 1)
-+			t.Cleanup(func() {
-+				finish.Do(routine.mc.endOperation)
-+				select {
-+				case <-done:
-+				case <-time.After(5 * time.Second):
-+					t.Error("handler did not finish")
-+				}
-+				ses.Close()
-+				routine.cancelRoutineFunc()
-+			})
-+			waiting := make(chan struct{})
-+			routine.mc.exportRequestWaitHook = func(context.Context) { close(waiting) }
-+			go func() { done <- rm.Handler(conn, []byte{byte(COM_PING)}) }()
-+			select {
-+			case <-waiting:
-+			case <-time.After(5 * time.Second):
-+				t.Fatal("handler did not reach export admission wait")
-+			}
-+			require.Zero(t, routine.requestStartedAt.Load(), "waiting must not claim an executing request")
-+			require.NotZero(t, routine.mc.exportRequestStartedAt.Load())
-+			if disconnected {
-+				require.NoError(t, client.(*net.TCPConn).SetLinger(0))
-+				require.NoError(t, client.Close())
-+				require.Eventually(t, func() bool {
-+					closed, err := connectionPeerClosed(conn)
-+					return err == nil && closed
-+				}, 3*time.Second, time.Millisecond)
-+			}
-+			rm.cancelDisconnectedRequests(time.Now(), 0, connectionPeerClosed)
-+			if disconnected {
-+				select {
-+				case err := <-done:
-+					require.Error(t, err)
-+					require.Zero(t, routine.mc.exportRequestStartedAt.Load())
-+					done <- err // leave the completion for cleanup
-+				case <-time.After(3 * time.Second):
-+					t.Fatal("disconnect monitor did not wake the pending handler")
-+				}
-+				routine.mc.Lock()
-+				inProgress, requestInProgress := routine.mc.inProgress, routine.mc.requestInProgress
-+				routine.mc.Unlock()
-+				require.True(t, inProgress, "disconnect must not release export ownership")
-+				require.False(t, requestInProgress, "disconnected request must not own the session")
-+			} else {
-+				select {
-+				case err := <-done:
-+					t.Fatalf("live request returned before export cleanup: %v", err)
-+				default:
-+				}
-+				finish.Do(routine.mc.endOperation)
-+				select {
-+				case err := <-done:
-+					require.NoError(t, err)
-+					done <- err
-+				case <-time.After(3 * time.Second):
-+					t.Fatal("live request did not resume after export cleanup")
-+				}
-+			}
-+		})
-+	}
-+}
-+
- func tcpConnectionPair(t testing.TB) (net.Conn, net.Conn) {
- 	t.Helper()
- 	listener, err := net.Listen("tcp", "127.0.0.1:0")
-```
-
----
-
-### Incident Patch 2: `3c9e0179` (2026-12-11)
-**Commit Message**: fix(wal): drain replay entries and guard write admission on cancellation (#34324)
+### Incident Patch 1: `d371acfd` (2026-12-12)
+**Commit Message**: fix(plan): preserve HEX/BIT values in explicit DECIMAL casts (#32942)
 
 ## What type of PR is this?
 
@@ -2887,1430 +2410,1119 @@ admission fail-fast. It does not remove the session owne
 
 ## Which issue(s) this PR fixes:
 
-Fixes #34293
+Fixes #31816.
 
 ## What this PR does / why we need it:
 
-`LogServiceDriver.Replay(ctx)` could hang when its context was canceled
-while scheduling a multi-entry WAL record:
+The binder treated HEX and BIT literals passed directly to `CAST(... AS
+DECIMAL(p,s))` as unscaled decimal coefficients. For example, `X'41'`
+represents 65. With scale 1, the old cast returned 6.5. The binder now
+converts the unsigned integer value to the declared precision and scale.
 
-1. `streamApplying` exited immediately on `ctx.Done()` without draining
-`applyC`, stranding the producer either on the unguarded `applyC <- e`
-send (capacity 20) or on `lastScheduled.WaitDone()` at EOF / missing-DSN
-barriers, and abandoning queued entries without completion or pool
-return.
-2. Unsuccessful write-mode replay (canceled, failed, or panicked) still
-published a writable state after skipping DSN initialization, allowing
-subsequent `Append` / `Truncate` calls to proceed and reuse DSN 1.
-3. Producer/apply panics could unwind without draining queued entries or
-joining `applyReplayTxnLoop` before `WalReplayer.Schedule` ran
-`ctl.Done(nil)`.
+| Expression | Before | After |
+| --- | --- | --- |
+| `CAST(X'41' AS DECIMAL(5,1))` | `6.5` | `65.0` |
+| `CAST(B'1000001' AS DECIMAL(6,2))` | `0.65` | `65.00` |
+| `CAST(0x0100 AS DECIMAL(10,3))` | `0.256` | `256.000` |
 
-This PR fixes the replay cancellation and failure lifecycle:
+The cast keeps its own bounds and result metadata even when the
+destination column is wider. Strict writes reject overflow atomically.
+Loose and `IGNORE` writes clip at the cast's bound and emit warning
+1264. Binary columns, parameters and direct `INSERT ... VALUES`
+assignments keep their existing conversion rules.
 
-- **Cancelable entry walk & single-owner trans
+### Stored SQL and upgrades
 
-**File**: `pkg/vm/engine/tae/db/replay.go` (modified, +46/-34)
+- New views, SQL routines and table 
+
+**File**: `pkg/frontend/authenticate.go` (modified, +8/-4)
 ```diff
-@@ -291,13 +291,6 @@ func (replayer *WalReplayer) Schedule(
- 	ctl *replayCtl,
- 	err error,
- ) {
--	var (
--		wg       sync.WaitGroup
--		cmdQueue = make(chan *txnbase.TxnCmd, 100)
--	)
--	wg.Add(1)
--	go replayer.applyReplayTxnLoop(cmdQueue, &wg)
--
- 	ctl = newReplayCtl(
- 		replayer,
- 		mode,
-@@ -310,39 +303,58 @@ func (replayer *WalReplayer) Schedule(
- 		},
+@@ -13011,13 +13011,13 @@ func InitFunction(ses *Session, execCtx *ExecCtx, tenant *TenantInfo, cf *tree.C
  	)
- 	ctx, ctl.causeCancel = context.WithCancelCause(ctx)
-+	go replayer.runReplay(ctx, ctl, make(chan *txnbase.TxnCmd, 100))
-+	return
-+}
- 
--	go func() {
--		var err2 error
--		defer func() {
--			logger := logutil.Info
--			if err2 != nil {
--				logger = logutil.Error
--			}
--			logger(
--				"Wal-Replay-Trace-End",
--				zap.Duration("apply-cost", replayer.applyDuration),
--				zap.Int("read-count", replayer.readCount),
--				zap.Int("apply-count", replayer.applyCount),
--				zap.Uint64("max-lsn", replayer.maxLSN.Load()),
--				zap.Error(err2),
--			)
--			ctl.Done(err2)
--		}()
--		err2 = replayer.db.Wal.Replay(
--			ctx,
--			replayer.MakeReplayHandle(cmdQueue),
--			ctl.GetMode,
--			nil,
--		)
-+func (replayer *WalReplayer) runReplay(ctx context.Context, ctl *replayCtl, cmdQueue chan *txnbase.TxnCmd) {
-+	var wg sync.WaitGroup
-+	wg.Add(1)
-+	go replayer.applyReplayTxnLoop(cmdQueue, &wg)
-+
-+	queueClosed := false
-+	closeQueueAndWait := func() {
-+		if queueClosed {
-+			return
-+		}
- 		cmdQueue <- txnbase.NewEndCmd()
- 		close(cmdQueue)
-+		queueClosed = true
- 		wg.Wait()
--		if err2 != nil {
--			return
-+	}
-+
-+	var err error
-+	normalExit := false
-+	defer func() {
-+		if !normalExit {
-+			if err == nil {
-+				err = moerr.NewInternalErrorNoCtx("WAL replay panicked")
-+			}
-+			// Ordinary returns still use the completion hook to release checkpoint pins.
-+			ctl.onSuccess = nil
- 		}
--		err2 = replayer.postReplayWal()
-+		closeQueueAndWait()
-+		logger := logutil.Info
-+		if err != nil {
-+			logger = logutil.Error
-+		}
-+		logger(
-+			"Wal-Replay-Trace-End",
-+			zap.Duration("apply-cost", replayer.applyDuration),
-+			zap.Int("read-count", replayer.readCount),
-+			zap.Int("apply-count", replayer.applyCount),
-+			zap.Uint64("max-lsn", replayer.maxLSN.Load()),
-+			zap.Error(err),
-+		)
-+		ctl.Done(err)
- 	}()
--	return
-+
-+	err = replayer.db.Wal.Replay(ctx, replayer.MakeReplayHandle(cmdQueue), ctl.GetMode, nil)
-+	closeQueueAndWait()
-+	if err == nil {
-+		err = replayer.postReplayWal()
-+	}
-+	normalExit = true
  }
  
- func (replayer *WalReplayer) MaxLSN() uint64 {
-```
-
-**File**: `pkg/vm/engine/tae/db/replay_test.go` (modified, +100/-0)
-```diff
-@@ -18,6 +18,7 @@ import (
- 	"context"
- 	"errors"
- 	"testing"
-+	"testing/synctest"
- 
- 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
- 	"github.com/matrixorigin/matrixone/pkg/container/types"
-@@ -26,12 +27,111 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/catalog"
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/db/checkpoint"
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/iface/data"
-+	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/iface/txnif"
-+	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/driver"
-+	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/wal"
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logtail"
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/tables"
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/txn/txnbase"
- 	"github.com/stretchr/testify/require"
- )
- 
-+type replayPanicWAL struct {
-+	wal.Store
-+	replay func()
-+}
-+
-+func (w replayPanicWAL) Replay(context.Context, wal.ApplyHandle, func() driver.ReplayMode, *driver.ReplayOption) error {
-+	w.replay()
-+	return nil
-+}
-+
-+type replayCloseCommand struct {
-+	txnif.TxnCmd
-+	closeTxn func()
-+}
-+
-+func (cmd replayCloseCommand) Close() { cmd.closeTxn() }
-+
-+func TestWalReplayerPanicDrainsQueue(t *testing.T) {
-+	for _, tc := range []struct {
-+		name       string
-+		panicValue any
-+	}{
-+		{name: "non-nil", panicValue: errors.New("WAL replay failed")},
-+		{name: "legacy nil"},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			if tc.panicValue == nil {
-+				t.Setenv("GODEBUG", "panicnil=1")
-+			}
-+			synctest.Test(t, func(t *testing.T) {
-+				closing, release := make(chan struct{}), make(chan struct{})
-+				panicking := make(chan struct{})
-+				backend := replayPanicWAL{replay: func() {
-+					<-closing
-+					close(panicking)
-+					panic(tc.panicValue)
-+				}}
-+				// These pre-checkpoint commands need only be drained and closed.
-+				replayer := newWalReplayer(&DB{Wal: backend}, types.BuildTS(1, 0), 0)
-+				calledOnDone := false
-+				ctl := newReplayCtl(replayer, driver.ReplayMode_ReplayForWrite, func() { calledOnDone = true })
-+				cmdQueue := make(chan *txnbase.TxnCmd, 2)
-+				active := txnbase.NewTxnCmd()
-+				active.Lsn = 1
-+				active.AddCmd(replayCloseCommand{closeTxn: func() {
-+					close(closing)
-+					<-release
-+				}})
-+				cmdQueue <- active
-+				queued := txnbase.NewTxnCmd()
-+				queued.Lsn = 2
-+				queuedClosed := make(chan struct{})
-+				queued.AddCmd(replayCloseCommand{closeTxn: func() { close(queuedClosed) }})
-+				cmdQueue <- queued
-+
-+				recovered := make(chan any, 1)
-+				go func() {
-+					returned := false
-+					defer func() {
-+						if !returned {
-+							recovered <- recover()
-+						}
-+						close(recovered)
-+					}()
-+					replayer.runReplay(t.Context(), ctl, cmdQueue)
-+					returned = true
-+				}()
-+				<-panicking
-+				synctest.Wait()
-+				select {
-+				case <-ctl.doneCh:
-+					t.Error("replay finished while a transaction was still in flight")
-+				default:
-+				}
-+				close(release)
-+
-+				require.ErrorContains(t, ctl.Wait(), "WAL replay panicked")
-+				require.False(t, calledOnDone)
-+				select {
-+				case <-queuedClosed:
-+				default:
-+					t.Fatal("replay finished before closing the queued transaction")
-+				}
-+				require.EqualValues(t, 2, replayer.MaxLSN())
-+				value, panicked := <-recovered
-+				require.True(t, panicked, "WAL replay returned without panicking")
-+				if tc.panicValue == nil {
-+					require.Nil(t, value)
-+				} else {
-+					require.Same(t, tc.panicValue, value)
-+				}
-+			})
-+		})
-+	}
-+}
-+
- func TestReplayRejectsLegacyMultiTNTransaction(t *testing.T) {
- 	replayer := &WalReplayer{}
- 	cmd := txnbase.NewTxnCmd()
-```
-
-**File**: `pkg/vm/engine/tae/logstore/driver/logservicedriver/driver.go` (modified, +14/-9)
-```diff
-@@ -56,15 +56,11 @@ func newReplayState(
- 	return &replayState{
- 		mode:   mode,
- 		done:   done,
-+		err:    err,
- 		waitCh: waitCh,
+-// Store definition metadata only when the body binds POW itself. Calls to
+-// other SQL functions are bound with the callee's own persisted policy.
++// Calls to other SQL functions bind with the callee's own persisted policy.
+ func encodeSQLUdfDefinitionBody(body, sqlMode string) string {
++	radix := plan2.SQLBodyReferencesRadix(body, sqlMode)
+ 	if plan2.SQLUdfBodyReferencesPower(body, sqlMode) {
+-		return function.EncodeSQLUdfBody(body)
++		body = function.EncodeSQLUdfBody(body)
  	}
+-	return body
++	return function.EncodeSQLRadixBody(body, radix)
  }
  
--func (s *replayState) Done(err error) {
--	s.err = err
--	close(s.waitCh)
--}
--
- func (s *replayState) WaitC() <-chan struct{} {
- 	return s.waitCh
- }
-@@ -267,19 +263,26 @@ func (d *LogServiceDriver) Replay(
- 	mode := modeGetter()
- 
- 	oldState := d.replayState.Load()
--	if oldState != nil && oldState.done {
--		return moerr.NewInternalErrorNoCtx("replay already done")
-+	if oldState != nil {
-+		if oldState.done {
-+			return moerr.NewInternalErrorNoCtx("replay already done")
-+		}
-+		return moerr.NewInternalErrorNoCtx("concurrent replay")
+ func escapeSQLStringForDoubleQuotes(s string) string {
+@@ -13752,6 +13752,9 @@ func newStoredProcedureDefinition(ctx context.Context, ses *Session, cp *tree.Cr
+ 		return storedProcedureDefinition{}, err
  	}
- 
- 	replayState := newReplayState(false, nil, mode, nil)
- 	if !d.replayState.CompareAndSwap(oldState, replayState) {
- 		return moerr.NewInternalErrorNoCtx("concurrent replay")
- 	}
- 
-+	returned := false
- 	defer func() {
-+		if !returned {
-+			err = errReplayPanicked
-+		}
- 		doneState := newReplayState(true, err, mode, replayState.waitCh)
- 		d.replayState.Store(doneState)
--		doneState.Done(err)
-+		close(doneState.waitCh)
- 	}()
- 
- 	onLogRecord := func(r logservice.LogRecord) {
-@@ -337,6 +340,7 @@ func (d *LogServiceDriver) Replay(
- 	)
- 
- 	err = replayer.Replay(ctx)
-+	returned = true
- 	return
+ 	definition.args = string(argsJSON)
++	if definition.lang == string(tree.SQL) {
++		definition.body = function.EncodeSQLRadixBody(definition.body, plan2.SQLProcedureBodyReferencesRadix(definition.body, definition.sqlMode))
++	}
+ 	return definition, nil
  }
  
-@@ -440,5 +444,6 @@ func (d *LogServiceDriver) GetCfg() *Config {
+@@ -14265,6 +14268,7 @@ func doInterpretCall(
  
- func (d *LogServiceDriver) canWrite() bool {
- 	replayState := d.replayState.Load()
--	return replayState != nil && replayState.done && replayState.mode == driver.ReplayMode_ReplayForWrite
-+	return replayState != nil && replayState.done && replayState.err == nil &&
-+		replayState.mode == driver.ReplayMode_ReplayForWrite
- }
-```
-
-**File**: `pkg/vm/engine/tae/logstore/driver/logservicedriver/logentry.go` (modified, +52/-6)
-```diff
-@@ -16,10 +16,12 @@ package logservicedriver
- 
- import (
- 	"bytes"
-+	"context"
- 	"fmt"
- 	"sort"
- 	"sync"
- 
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
- 	"github.com/matrixorigin/matrixone/pkg/common/mpool"
- 	"github.com/matrixorigin/matrixone/pkg/container/intervals"
- 	"github.com/matrixorigin/matrixone/pkg/container/types"
-@@ -421,16 +423,60 @@ func (e *LogEntry) AppendEntry(buf []byte) (offset, length uint32) {
- // PXU TODO: codec?
- func (e LogEntry) ForEachEntry(
- 	fn func(entry *entry.Entry),
--) (err error) {
-+) error {
-+	return e.forEachEntry(context.Background(), entry.NewEmptyEntry, func(en *entry.Entry) error {
-+		fn(en)
-+		return nil
-+	})
-+}
-+
-+// forEachEntry transfers each decoded entry to visit, which owns it even if
-+// the visit fails. A failed visit stops the walk.
-+func (e LogEntry) forEachEntry(
-+	ctx context.Context,
-+	newEntry func() *entry.Entry,
-+	visit func(*entry.Entry) error,
-+) error {
- 	for i, end := 0, int(e.GetEntryCount()); i < end; i++ {
-+		if ctx.Err() != nil {
-+			return context.Cause(ctx)
-+		}
- 		buf := e.GetEntry(i)
--		entry := entry.NewEmptyEntry()
--		if _, err = entry.UnmarshalBinary(buf[:]); err != nil {
--			return
-+		en := newEntry()
-+		if err := decodeLogEntry(en, buf); err != nil {
-+			return err
-+		}
-+		if err := visit(en); err != nil {
-+			return err
- 		}
--		fn(entry)
- 	}
--	return
-+	return nil
-+}
-+
-+func decodeLogEntry(en *entry.Entry, buf []byte) (err error) {
-+	decoded := false
-+	defer finishUntransferredEntry(en, &decoded, &err)
-+	_, err = en.UnmarshalBinary(buf)
-+	decoded = err == nil
-+	return err
-+}
-+
-+var errReplayEntryUnwound = moerr.NewInternalErrorNoCtx("WAL replay unwound before transferring entry ownership")
-+
-+func finishUntransferredEntry(en *entry.Entry, transferred *bool, err *error) {
-+	if *transferred {
-+		return
-+	}
-+	cause := *err
-+	if cause == nil {
-+		cause = errReplayEntryUnwound
-+	}
-+	finishReplayEntry(en, cause)
-+}
-+
-+func finishReplayEntry(en *entry.Entry, err error) {
-+	en.DoneWithErr(err)
-+	en.Entry.Free()
- }
- 
- type SkipCmd []byte
-```
-
-**File**: `pkg/vm/engine/tae/logstore/driver/logservicedriver/replay_cancel_test.go` (added, +625/-0)
-```diff
-@@ -0,0 +1,625 @@
-+// Copyright 2024 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package logservicedriver
-+
-+import (
-+	"context"
-+	"errors"
-+	"fmt"
-+	"testing"
-+	"testing/synctest"
-+
-+	"github.com/matrixorigin/matrixone/pkg/logservice"
-+	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/driver"
-+	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/driver/entry"
-+	walentry "github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/entry"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+type observedReplayEntry struct {
-+	walentry.Entry
-+	wrapper *entry.Entry
-+	frees   int
-+	err     error
-+	freed   chan struct{}
-+	onFree  func()
-+}
-+
-+func (e *observedReplayEntry) Free() {
-+	e.frees++
-+	if e.frees == 1 {
-+		// The production wrapper's WaitGroup detects a missing or duplicate
-+		// completion. Waiting here also checks completion happens before Free.
-+		e.err = e.wrapper.WaitDone()
-+		if e.onFree != nil {
-+			e.onFree()
-+		}
-+		e.Entry.Free()
-+		if e.freed != nil {
-+			close(e.freed)
-+		}
-+	}
-+}
-+
-+type replayCancelFixture struct {
-+	backend *mockDriver
-+	records map[uint64]LogEntry
-+	entries []observedReplayEntry
-+	decoded int
-+}
-+
-+func newReplayCancelFixture(t *testing.T, ranges ...[2]uint64) *replayCancelFixture {
-+	t.Helper()
-+	f := &replayCancelFixture{
-+		backend: newMockDriver(0, nil, 1),
-+		records: make(map[uint64]LogEntry),
-+	}
-+	var total uint64
-+	for i, dsns := range ranges {
-+		psn := uint64(i + 1)
-+		const safeDSN = 1
-+		f.backend.recordSpecs = append(f.backend.recordSpecs, [5]uint64{
-+			uint64(Cmd_Normal), psn, dsns[0], dsns[1], safeDSN,
-+		})
-+		f.records[psn] = encodeReplayCancelRecord(t, dsns, safeDSN)
-+		total += dsns[1] - dsns[0] + 1
-+	}
-+
-+	// Acquire the pooled Bases outside synctest. Replay completes the driver
-+	// wrapper and resets the Base, whose own WaitGroup stays outside the bubble.
-+	f.entries = make([]observedReplayEntry, total)
-+	for i := range f.entries {
-+		e := &f.entries[i]
-+		e.Entry = walentry.GetBase()
-+		t.Cleanup(func() {
-+			if e.frees == 0 {
-+				e.Entry.Free()
-+			}
-+		})
-+	}
-+	return f
-+}
-+
-+func encodeReplayCancelRecord(t *testing.T, dsns [2]uint64, safeDSN uint64) LogEntry {
-+	t.Helper()
-+	w := NewLogEntryWriter()
-+	w.SetSafeDSN(safeDSN)
-+	for dsn := dsns[0]; dsn <= dsns[1]; dsn++ {
-+		e := entry.MockEntryWithPayload(nil)
-+		defer e.Entry.Free()
-+		e.DSN = dsn
-+		e.Entry.GetInfo().(*walentry.Info).GroupLSN = dsn + 100
-+		require.NoError(t, w.AppendEntry(e))
-+	}
-+	record, err := w.Finish()
-+	require.NoError(t, err)
-+	return record
-+}
-+
-+func (f *replayCancelFixture) newEntry() *entry.Entry {
-+	e := &f.entries[f.decoded]
-+	f.decoded++
-+	e.wrapper = entry.NewEntry(e)
-+	return e.wrapper
-+}
-+
-+func (f *replayCancelFixture) replayer(handle driver.ApplyHandle) *replayer {
-+	r := newReplayer(handle, f.backend, 1, WithReplayerUnmarshalLogRecord(
-+		func(record logservice.LogRecord) LogEntry { return f.records[record.Lsn] },
-+	))
-+	r.newEntry = f.newEntry
-+	return r
-+}
-+
-+func (f *replayCancelFixture) requireCompletions(t *testing.T, expected ...error) {
-+	t.Helper()
-+	require.Equal(t, len(expected), f.decoded, "decoded entries")
-+	for i, want := range expected {
-+		require.Equal(t, 1, f.entries[i].frees, "entry %d", i)
-+		require.ErrorIs(t, f.entries[i].err, want, "entry %d", i)
-+	}
-+}
-+
-+func replayAsync(ctx context.Context, r *replayer) <-chan error {
-+	done := make(chan error, 1)
-+	go func() { done <- r.Replay(ctx) }()
-+	return done
-+}
-+
-+type replayReadErrorDriver struct {
-+	*mockDriver
-+	fail func() error
-+}
-+
-+func (d replayReadErrorDriver) readFromBackend(
-+	ctx context.Context, firstPSN uint64, maxSize int,
-+) (uint64, []logservice.LogRecord, error) {
-+	if firstPSN == 2 {
-+		return firstPSN, nil, d.fail()
-+	}
-+	return d.mockDriver.readFromBackend(ctx, firstPSN, maxSize)
-+}
-+
-+func TestReplayCancellation(t *testing.T) {
-+	cause := errors.New("stop WAL replay")
-+
-+	for _, size := range []uint64{2, 22, 50} {
-+		name := fmt.Sprintf("full queue record-%d", size)
-+		if size == 2 {
-+			name = "in-flight accounting at EOF"
-+		}
-+		t.Run(name, func(t *testing.T) {
-+			f := newReplayCancelFixture(t, [2]uint64{1, size})
-+			synctest.Test(t, func(t *testing.T) {
-+				ctx, cancel := context.WithCancelCause(t.Context())
-+				defer cancel(nil)
-+				started, release := make(chan struct{}), make(chan struct{})
-+				var handled, applied []uint64
-+				r := f.replayer(func(e *entry.Entry) driver.ReplayEntryState {
-+					handle
-```
-
-**File**: `pkg/vm/engine/tae/logstore/driver/logservicedriver/replayer.go` (modified, +121/-64)
-```diff
-@@ -29,6 +29,7 @@ import (
- 	pb "github.com/matrixorigin/matrixone/pkg/pb/logservice"
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/driver"
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logstore/driver/entry"
-+	"github.com/samber/lo"
- 	"go.uber.org/zap"
- )
- 
-@@ -44,6 +45,8 @@ const (
- 	DefaultPollTruncateInterval = time.Second * 5
- )
- 
-+var errReplayPanicked = moerr.NewInternalErrorNoCtx("WAL replay panicked")
-+
- type pendingDSNRange struct {
- 	start uint64
- 	end   uint64
-@@ -186,6 +189,7 @@ type replayerDriver interface {
- type replayer struct {
- 	readBatchSize        int
- 	pollTruncateInterval time.Duration
-+	newEntry             func() *entry.Entry
- 
- 	driver replayerDriver
- 	handle driver.ApplyHandle
-@@ -266,6 +270,7 @@ func newReplayer(
- 		handle:        handle,
- 		driver:        driver,
- 		readBatchSize: readBatchSize,
-+		newEntry:      entry.NewEmptyEntry,
- 	}
- 	r.replayedState.readCache = newReadCache()
- 	r.replayedState.pendingRecords = btree.NewG(32, func(a, b pendingDSNRange) bool {
-@@ -402,21 +407,20 @@ func (r *replayer) initReadWatermarks(ctx context.Context) (err error) {
- func (r *replayer) Replay(
- 	ctx context.Context,
- ) (err error) {
--	var (
--		readDone      bool
--		resultC       = make(chan error, 1)
--		applyC        = make(chan *entry.Entry, 20)
--		applyCClosed  bool
--		lastScheduled *entry.Entry
--		errMsg        string
--	)
--	closeApplyC := func() {
--		if !applyCClosed {
--			close(applyC)
--			applyCClosed = true
--		}
--	}
-+	replayCtx, cancelReplay := context.WithCancelCause(ctx)
-+	defer cancelReplay(nil)
-+
-+	var errMsg string
-+	panicking := true
- 	defer func() {
-+		if panicking {
-+			return
-+		}
-+		// Workers have finished. Catch cancellation after the last entry
-+		// completed while preserving an error already returned by replay.
-+		if err == nil {
-+			err = context.Cause(replayCtx)
-+		}
- 		fields := r.exportFields(0)
- 		logger := logutil.Info
+ 	switch spLang {
+ 	case "sql":
++		spBody, interpreter.radixMagnitude = function.DecodeSQLRadixBody(spBody)
+ 		stmt, err := parseStoredProcedureBody(ctx, ses, spBody, spSQLMode)
  		if err != nil {
-@@ -435,35 +439,56 @@ func (r *replayer) Replay(
- 
- 	// init the read watermarks to use the next sequnce number of the
- 	// truncated PSN as the start PSN to read
--	if err = r.initReadWatermarks(ctx); err != nil {
-+	if err = r.initReadWatermarks(replayCtx); err != nil {
-+		panicking = false
- 		return
- 	}
- 
- 	var (
--		wg       sync.WaitGroup
--		waitTime = time.Millisecond
-+		wg              sync.WaitGroup
-+		applyC          = make(chan *entry.Entry, 20)
-+		applierPanicked bool
-+		applierPanicVal any
- 	)
- 
- 	wg.Add(2)
--	ctx2, cancel := context.WithCancel(ctx)
--	// a dedicated goroutine to replay entries from the applyC
--	go r.streamApplying(ctx, applyC, resultC, &wg)
--	go r.pollTruncateLoop(ctx2, &wg)
-+	pollCtx, cancelPoll := context.WithCancel(replayCtx)
-+	go func() {
-+		defer wg.Done()
-+		applierPanicked, applierPanicVal = r.streamApplying(replayCtx, applyC, cancelReplay)
-+	}()
-+	go r.pollTruncateLoop(pollCtx, &wg)
- 
- 	defer func() {
- 		// Replay is the only owner that closes applyC. Closing it here also
- 		// releases streamApplying when the read path unwinds through a panic.
--		closeApplyC()
--		cancel()
-+		close(applyC)
-+		cancelPoll()
- 		wg.Wait()
-+		// Preserve a producer panic if Replay is already unwinding.
-+		if !panicking && applierPanicked {
-+			panicking = true
-+			panic(applierPanicVal)
-+		}
- 	}()
- 
-+	errMsg, err = r.scheduleReplay(replayCtx, applyC)
-+	panicking = false
-+	return
-+}
-+
-+func (r *replayer) scheduleReplay(ctx context.Context, applyC chan<- *entry.Entry) (errMsg string, err error) {
-+	var (
-+		readDone      bool
-+		lastScheduled *entry.Entry
-+		waitTime      = time.Millisecond
-+	)
-+
- 	// read log records batch by batch and schedule the records for apply
- 	for {
- 		select {
- 		case <-ctx.Done():
- 			err = context.Cause(ctx)
--			closeApplyC()
- 			logutil.Error(
- 				"Wal-Replay-Context-Done",
- 				zap.Error(err),
-@@ -487,7 +512,6 @@ func (r *replayer) Replay(
- 			}
- 			if err != nil {
- 				errMsg = fmt.Sprintf("read loop schedule apply error: %v", err)
--				closeApplyC()
- 				return
- 			}
- 			time.Sleep(waitTime)
-@@ -516,7 +540,6 @@ func (r *replayer) Replay(
- 
- 	if err != nil {
- 		errMsg = fmt.Sprintf("read and schedule error in loop: %v", err)
--		closeApplyC()
- 		return
- 	}
- 
-@@ -532,22 +555,15 @@ func (r *replayer) Replay(
- 
- 	if err != nil {
- 		errMsg = fmt.Sprintf("schedule apply error: %v", err)
--		closeApplyC()
- 		return
- 	}
- 
- 	r.replayedState.readCache.clear()
- 
- 	if lastScheduled != nil {
--		lastScheduled.WaitDone()
--	}
--
--	closeApplyC()
--
--	// wait for the replay to finish
--	if applyErr := <-resultC; applyErr != nil {
--		err = applyErr
--		errMsg = fmt.Sprintf("apply error: %v", applyErr)
-+		if err = lastScheduled.WaitDone(); err != nil {
-+			errMsg = fmt.Sprintf("apply error: %v", err)
-+		}
- 	}
- 
- 	return
-@@ -560,6 +576,9 @@ func (r *replayer) tryScheduleApply(
- 	readState ReadState,
- ) (scheduled *entry.Entry, err error) {
- 	scheduled = lastScheduled
-+	if ctx.Err() != nil {
-+		return scheduled, context.Cause(ctx)
-+	}
- 
- 	// readCache isEmpty means all readed records h
+ 			return nil, err
 ```
 
-**File**: `pkg/vm/engine/tae/logstore/driver/logservicedriver/truncate.go` (modified, +4/-1)
+**File**: `pkg/frontend/authenticate_test.go` (modified, +62/-0)
 ```diff
-@@ -29,6 +29,10 @@ import (
- // PXU TODO: Truncate(ctx context.Context, dsn uint64, sync bool) error
- // driver lsn -> entry lsn
- func (d *LogServiceDriver) Truncate(dsn uint64) error {
-+	if !d.canWrite() {
-+		return ErrNeedReplayForWrite
-+	}
-+
- 	for {
- 		old := d.truncateDSNIntent.Load()
- 		if dsn <= old {
-@@ -60,7 +64,6 @@ func (d *LogServiceDriver) onTruncateRequests(items ...any) {
- 		logutil.Warn(
- 			"Wal-Readonly-Skip-Truncate",
- 			zap.Uint64("dsn-intent", d.truncateDSNIntent.Load()),
--			zap.Uint64("truncated-psn", d.truncatedPSN),
- 		)
- 		return
+@@ -19930,3 +19930,65 @@ func TestUnusedTableChangesWindowDiagnosticsAndCatalogValidation(t *testing.T) {
+ 		}
  	}
+ }
++
++func TestStoredSQLRadixDefinitionPolicy(t *testing.T) {
++	for _, tc := range []struct {
++		body, mode   string
++		radix, power bool
++	}{
++		{"cast(X'41' as decimal(6,4))", "", true, false},
++		{"select power(cast(b'1000001' as decimal(6,4)), 1)", "", true, true},
++		{"select cast(0x0041 as decimal(6,4))", "", true, false},
++		{"select CAST(0b1000001 AS DECIMAL(6,4))", "", true, false},
++		{"select \"cast(X'41' as decimal(6,4))\"", "", false, false},
++		{"select `a`.`x` from t as a", "", false, false},
++		{"/* X'41' */ select $1", "", false, false},
++		{"select 1; select cast(X'41' as decimal(6,4))", "", true, false},
++	} {
++		t.Run(tc.body, func(t *testing.T) {
++			raw := encodeSQLUdfDefinitionBody(tc.body, tc.mode)
++			sql, power, radix := function.DecodeSQLUdfBodyWithRadix(raw)
++			require.Equal(t, tc.body, sql)
++			require.Equal(t, tc.power, power)
++			require.Equal(t, tc.radix, radix)
++			if !tc.power && !tc.radix {
++				require.Equal(t, tc.body, raw)
++			}
++			sql, legacyPower, magnitude := function.DecodeUdfCatalogBodyWithRadix("sql", raw)
++			require.Equal(t, tc.body, sql)
++			require.Equal(t, !tc.power, legacyPower)
++			require.Equal(t, tc.radix, magnitude)
++			sql, legacyPower, magnitude = function.DecodeUdfCatalogBodyWithRadix("sql", tc.body)
++			require.Equal(t, tc.body, sql)
++			require.True(t, legacyPower)
++			require.False(t, magnitude)
++		})
++	}
++}
++
++func TestStoredProcedureRadixDefinitionPolicy(t *testing.T) {
++	for _, tc := range []struct {
++		body, mode string
++		magnitude  bool
++	}{
++		{"begin prepare s from 'select cast(0x41 as decimal(6,4))'; execute s; end", "", true},
++		{"begin prepare s from @runtime_sql; execute s; end", "", true},
++		{"begin select cast(x'41' as decimal(6,4)); end", "", true},
++		{"begin select 'prepare s from @sql'; end", "", false},
++		{"/* prepare */ begin select 1; end", "", false},
++		// BEGIN followed by a comment yields a scanner error; keep the
++		// existing conservative marker instead of risking a false negative.
++		{"begin /* prepare */ select 1; end", "", true},
++		{"begin execute retained; end", "", false},
++	} {
++		t.Run(tc.body, func(t *testing.T) {
++			encoded := function.EncodeSQLRadixBody(tc.body, plan2.SQLProcedureBodyReferencesRadix(tc.body, tc.mode))
++			body, magnitude := function.DecodeSQLRadixBody(encoded)
++			require.Equal(t, tc.body, body)
++			require.Equal(t, tc.magnitude, magnitude)
++			// Released catalog text remains marker-free.
++			_, historicalMagnitude := function.DecodeSQLRadixBody(tc.body)
++			require.False(t, historicalMagnitude)
++		})
++	}
++}
+```
+
+**File**: `pkg/frontend/clone_database_source.go` (modified, +7/-4)
+```diff
+@@ -482,6 +482,8 @@ func collectCloneRoutineReferences(
+ 
+ 	if isFunction {
+ 		body, _ = function.DecodeSQLUdfBody(body)
++	} else {
++		body, _ = function.DecodeSQLRadixBody(body)
+ 	}
+ 	statements, parseAsExpression, err := parseCloneRoutineBody(ctx, body, sqlMode, lowerCaseTableNames, isFunction)
+ 	if err != nil {
+@@ -993,9 +995,10 @@ func rewriteCloneStoredProcedureBodies(
+ 		if !strings.EqualFold(rewritten[i].lang, string(tree.SQL)) {
+ 			continue
+ 		}
++		sql, magnitude := function.DecodeSQLRadixBody(rewritten[i].body)
+ 		body, err := rewriteCloneSQLRoutineBody(
+ 			ctx,
+-			rewritten[i].body,
++			sql,
+ 			rewritten[i].sqlMode,
+ 			srcDBName,
+ 			dstDBName,
+@@ -1005,7 +1008,7 @@ func rewriteCloneStoredProcedureBodies(
+ 		if err != nil {
+ 			return nil, err
+ 		}
+-		rewritten[i].body = body
++		rewritten[i].body = function.EncodeSQLRadixBody(body, magnitude)
+ 	}
+ 	return rewritten, nil
+ }
+@@ -1046,7 +1049,7 @@ func rewriteCloneSQLFunctionBody(
+ 	dstDBName string,
+ 	lowerCaseTableNames int64,
+ ) (string, error) {
+-	sql, nullOnNonFinite := function.DecodeSQLUdfBody(body)
++	sql, nullOnNonFinite, magnitude := function.DecodeSQLUdfBodyWithRadix(body)
+ 	rewritten, err := plan2.RewriteSQLUdfBodyPreservingArguments(sql, sqlMode, dstDBName, func(protected string) (string, error) {
+ 		return rewriteCloneSQLRoutineBody(ctx, protected, sqlMode, srcDBName, dstDBName, lowerCaseTableNames, true)
+ 	})
+@@ -1056,7 +1059,7 @@ func rewriteCloneSQLFunctionBody(
+ 	if nullOnNonFinite {
+ 		rewritten = function.EncodeSQLUdfBody(rewritten)
+ 	}
+-	return rewritten, nil
++	return function.EncodeSQLRadixBody(rewritten, magnitude), nil
+ }
+ 
+ func rewriteCloneSQLRoutineBody(
+```
+
+**File**: `pkg/frontend/clone_database_source_test.go` (modified, +33/-0)
+```diff
+@@ -1617,3 +1617,36 @@ func TestCloneSQLUdfArgumentMarkerDoesNotCaptureTargetDatabase(t *testing.T) {
+ 	require.NoError(t, err)
+ 	require.Equal(t, "select $1, $2 from `"+target+"`.`nation`", rewritten)
+ }
++
++func TestCloneSQLRoutineRetainsRadixAuthoringPolicy(t *testing.T) {
++	ctx := t.Context()
++	const expression = "select cast(X'41' as decimal(6,4)) from src.t"
++	for _, magnitude := range []bool{false, true} {
++		for _, power := range []bool{false, true} {
++			body := expression
++			if power {
++				body = function.EncodeSQLUdfBody(body)
++			}
++			body = function.EncodeSQLRadixBody(body, magnitude)
++			got, err := rewriteCloneSQLFunctionBody(ctx, body, "", "src", "dst", 1)
++			require.NoError(t, err)
++			text, actualPower, actualMagnitude := function.DecodeSQLUdfBodyWithRadix(got)
++			require.Contains(t, text, "dst")
++			require.NotContains(t, text, "src")
++			require.Equal(t, power, actualPower)
++			require.Equal(t, magnitude, actualMagnitude)
++		}
++		body := function.EncodeSQLRadixBody(expression, magnitude)
++		got, err := rewriteCloneStoredProcedureBodies(ctx, []storedProcedureDefinition{{lang: "sql", body: body}}, "src", "dst", 1)
++		require.NoError(t, err)
++		require.Len(t, got, 1)
++		text, actualMagnitude := function.DecodeSQLRadixBody(got[0].body)
++		require.Contains(t, text, "dst")
++		require.NotContains(t, text, "src")
++		require.Equal(t, magnitude, actualMagnitude)
++		refs, state, err := collectCloneRoutineReferences(ctx, got[0].body, "sql", "", "dst", 1, false)
++		require.NoError(t, err)
++		require.Equal(t, cloneRoutineDependenciesInspected, state)
++		require.Contains(t, refs.tables, cloneDatabaseObjectKey("dst", "t", 1))
++	}
++}
+```
+
+**File**: `pkg/frontend/compiler_context.go` (modified, +1/-1)
+```diff
+@@ -1254,7 +1254,7 @@ func (tcc *TxnCompilerContext) resolveUdfInDatabase(name string, args []*plan.Ex
+ 			}
+ 			// Keep revision validation on the catalog bytes. Decode only the
+ 			// authoritative executable body after selecting the active revision.
+-			udf.Body, udf.LegacyPower = function.DecodeUdfCatalogBody(udf.Language, udf.Body)
++			udf.Body, udf.LegacyPower, udf.RadixMagnitude = function.DecodeUdfCatalogBodyWithRadix(udf.Language, udf.Body)
+ 			// Known legacy rows contribute their logical signature to overload
+ 			// ranking. Their body is never eligible for execution.
+ 			legacyPython := udf.Language == string(tree.PYTHON) && udf.Revision == 0
+```
+
+**File**: `pkg/frontend/compiler_context_test.go` (modified, +6/-3)
+```diff
+@@ -298,10 +298,12 @@ func TestResolveUdfDecodesActiveSQLPowerRevision(t *testing.T) {
+ 
+ 	for _, tc := range []struct {
+ 		name, baseBody, revisionBody string
+-		legacy                       bool
++		legacy, radix                bool
+ 	}{
+-		{"released revision", function.EncodeSQLUdfBody(sql), sql, true},
+-		{"current revision", sql, function.EncodeSQLUdfBody(sql), false},
++		{"released revision", function.EncodeSQLUdfBody(sql), sql, true, false},
++		{"current revision", sql, function.EncodeSQLUdfBody(sql), false, false},
++		{"current radix and power revision", sql, function.EncodeSQLRadixBody(function.EncodeSQLUdfBody(sql), true), false, true},
++		{"radix only revision", function.EncodeSQLUdfBody(sql), function.EncodeSQLRadixBody(sql, true), true, true},
+ 	} {
+ 		t.Run(tc.name, func(t *testing.T) {
+ 			background.sql2result[candidateSQL] = resolveUdfCatalogResult(
+@@ -321,6 +323,7 @@ func TestResolveUdfDecodesActiveSQLPowerRevision(t *testing.T) {
+ 			require.Equal(t, uint64(1), resolved.Revision)
+ 			require.Equal(t, sql, resolved.Body)
+ 			require.Equal(t, tc.legacy, resolved.LegacyPower)
++			require.Equal(t, tc.radix, resolved.RadixMagnitude)
+ 			require.Equal(t, fingerprint, resolved.DefinitionFingerprint)
+ 			require.NotNil(t, resolved.SQLMode)
+ 			require.Equal(t, "ANSI_QUOTES", *resolved.SQLMode)
+```
+
+**File**: `pkg/frontend/computation_wrapper.go` (modified, +34/-6)
+```diff
+@@ -614,6 +614,7 @@ func (cwft *TxnComputationWrapper) Compile(any any, fill func(*batch.Batch, *per
+ 				preparedRetry,
+ 				cwft.preparedStmt.groupConcatMaxLenFloor,
+ 				nil,
++				&cwft.preparedStmt.legacyRadixBinding,
+ 			)
+ 
+ 			if err != nil {
+@@ -639,6 +640,7 @@ func (cwft *TxnComputationWrapper) Compile(any any, fill func(*batch.Batch, *per
+ 				cwft.preparedStmt.defaultDatabase,
+ 				true,
+ 				nil,
++				&cwft.preparedStmt.legacyRadixBinding,
+ 			))
+ 			retComp.SetPlanGenerationReused(cwft.planGenerationReused)
+ 			// originSQL is the prepared statement text here; the wrapper carries
+@@ -690,7 +692,9 @@ func (cwft *TxnComputationWrapper) Compile(any any, fill func(*batch.Batch, *per
+ 			}
+ 		}
+ 		var planSnapshotTS *timestamp.Timestamp
++		var preparedRadixBinding *bool
+ 		if cwft.preparedStmt != nil {
++			preparedRadixBinding = &cwft.preparedStmt.legacyRadixBinding
+ 			// Executable EXPLAIN uses the already bound prepared plan. Carry the
+ 			// binding's diagnostic proof and snapshot into Compile as EXECUTE does.
+ 			preparedExprRetry = cwft.preparedExecutionRetry()
+@@ -722,6 +726,7 @@ func (cwft *TxnComputationWrapper) Compile(any any, fill func(*batch.Batch, *per
+ 				preparedExprRetry,
+ 				0,
+ 				cwft.validatedExecutionIntent(),
++				preparedRadixBinding,
+ 			)
+ 		}
+ 		cwft.compile, err = compileCurrentPlan()
+@@ -1052,12 +1057,14 @@ func rebuildPreparePlan(
+ 		if warningContext == nil {
+ 			warningContext = execCtx.reqCtx
+ 		}
++		warningContext = function.WithPersistedRadixBinding(warningContext, prepareStmt.legacyRadixBinding)
+ 		compilerCtx.SetContext(plan2.WithJSONMergeWarningOrigin(
+ 			warningContext, plan2.JSONMergeWarningInternalReprepare))
+ 		defer compilerCtx.SetContext(currentContext)
+ 		compilerCtx.SetDatabase(prepareStmt.defaultDatabase)
+ 		defer compilerCtx.SetDatabase(currentDatabase)
+-		newPlan, err = buildFn(execCtx.reqCtx, executionSes, compilerCtx, originPrepareStmt)
++		bindingContext := function.WithPersistedRadixBinding(execCtx.reqCtx, prepareStmt.legacyRadixBinding)
++		newPlan, err = buildFn(bindingContext, executionSes, compilerCtx, originPrepareStmt)
+ 		return err
+ 	})
+ 	return newPlan, err
+@@ -1769,6 +1776,7 @@ func initExecuteStmtParamWithResolverInSession(
+ 					nil,
+ 					groupConcatMaxLenFloor,
+ 					nil,
++					&prepareStmt.legacyRadixBinding,
+ 				)
+ 				if err != nil {
+ 					if !moerr.IsMoErrCode(err, moerr.ErrCantCompileForPrepare) {
+@@ -1942,9 +1950,9 @@ func initExecuteStmtParamWithResolverInSession(
+ 				compiler.SetDatabase(prepareStmt.defaultDatabase)
+ 				defer compiler.SetDatabase(database)
+ 				var buildErr error
+-				planningCtx := reqCtx
++				planningCtx := function.WithPersistedRadixBinding(reqCtx, prepareStmt.legacyRadixBinding)
+ 				if strings.IndexByte(originSQL, '@') >= 0 {
+-					planningCtx = plan2.WithPreparedUserVariableBindings(reqCtx, preparePlan.Plan)
++					planningCtx = plan2.WithPreparedUserVariableBindings(planningCtx, preparePlan.Plan)
+ 				}
+ 				build := func(history *plan2.PreparedFieldTypes) (*plan2.PreparedExecutionPlan, error) {
+ 					ctx := plan2.WithPreparedFieldTypes(planningCtx, history, preparePlan.Plan)
+@@ -1977,7 +1985,11 @@ func initExecuteStmtParamWithResolverInSession(
+ 			key = preparedTemporalBindingKey(preparedFieldBindingKey(bindingKey, fieldTypes), temporalTypes)
+ 			runtimePlanApplied = true
+ 			cwft.preparedJoinDiagnosticFree = bound.DiagnosticFree
+-			cacheable := bound.DiagnosticFree && !bound.ValueDependent && planReuse(false, bound.Plan, ordinaryPlanGeneration).reusable &&
++			// The retained handle can outlive a procedure's background session.
++			// A physical specialization built there retains its process and
++			// compiler callbacks; never publish that topology on the caller's
++			// handle. The caller can cache a fresh specialization itself.
++			cacheable := !executionSes.IsBackgroundSession() && bound.DiagnosticFree && !bound.ValueDependent && planReuse(false, bound.Plan, ordinaryPlanGeneration).reusable &&
+ 				!prepareStmt.hasPaginationParams && !prepareStmt.hasPercentileParams && !prepareStmt.hasEwmParams
+ 			switch prepareStmt.PrepareStmt.(type) {
+ 			case *tree.ExplainStmt, *tree.ExplainAnalyze, *tree.ExplainPhyPlan:
+@@ -3114,6 +3126,7 @@ func createCompile(
+ 	preparedRetry *preparedExecutionRetry,
+ 	groupConcatMaxLenFloor uint64,
+ 	executionIntent *plan2.ExecutionIntent,
++	preparedRadixBinding *bool,
+ ) (retCompile *compile.Compile, err error) {
+ 
+ 	if executionIntent != nil {
+@@ -3228,9 +3241,9 @@ func createCompile(
+ 	}
+ 	forcePrepare := execCtx.input.isPreparedExpr()
+ 	retCompile.SetBuildPlanFunc(preparedExecutionBuildPlanFunc(
+-		ses, stmt, forcePrepare, preparedRetry, databaseName, usePreparedDatabase, executionIntent))
++		ses, stmt, forcePrepare, preparedRetry, databaseName, usePreparedDatabase, executionIntent, preparedRadixBinding))
+ 	if executionIntent != nil {
+-		buildSafe := preparedExecutionBuildPlanFunc(ses, stmt, forcePrepare, preparedRetry, databaseName, usePreparedDatabase, nil)
++		b
+```
+
+**File**: `pkg/frontend/computation_wrapper_test.go` (modified, +59/-0)
+```diff
+@@ -7707,3 +7707,62 @@ func TestDatabaseDefaultDependencyDispatchIsMarkerBased(t *testing.T) {
+ 	require.True(t, plan2.IsDatabaseDefaultDependency(
+ 		&plan.ObjectRef{ObjName: "mo_database_defaults", Obj: plan2.DatabaseDefaultDependencyObjID}))
+ }
++
++func TestRebuildPreparePlanRetainsRadixBinding(t *testing.T) {
++	for _, legacy := range []bool{false, true} {
++		t.Run(fmt.Sprint(legacy), func(t *testing.T) {
++			ses, prepared, _, execCtx := newPreparedExecuteEnv(t, 121)
++			defer prepared.Close()
++			prepared.legacyRadixBinding = legacy
++			caller := function.WithPersistedRadixBinding(execCtx.reqCtx, !legacy)
++			ses.GetTxnCompileCtx().SetContext(caller)
++			for _, reject := range []bool{false, true} {
++				_, err := rebuildPreparePlan(execCtx, ses, prepared, func(ctx context.Context, _ FeSession, compiler plan2.CompilerContext, _ tree.Statement) (*plan2.Plan, error) {
++					require.Equal(t, legacy, function.LegacyPersistedRadixBinding(ctx))
++					require.Equal(t, legacy, function.LegacyPersistedRadixBinding(compiler.GetContext()))
++					if reject {
++						return nil, moerr.NewInternalErrorNoCtx("rebuild rejected")
++					}
++					return &plan2.Plan{}, nil
++				})
++				if reject {
++					require.Error(t, err)
++				} else {
++					require.NoError(t, err)
++				}
++				require.Same(t, caller, execCtx.reqCtx)
++				require.Same(t, caller, ses.GetTxnCompileCtx().GetContext())
++			}
++		})
++	}
++}
++
++func TestPreparedCompileRetryRetainsRadixBinding(t *testing.T) {
++	for _, legacy := range []bool{false, true} {
++		t.Run(fmt.Sprint(legacy), func(t *testing.T) {
++			ses, prepared, _, execCtx := newPreparedExecuteEnvForSQL(t, 122, "select cast(0x41 as decimal(6,4))")
++			defer prepared.Close()
++			caller := function.WithPersistedRadixBinding(execCtx.reqCtx, !legacy)
++			ses.GetTxnCompileCtx().SetContext(caller)
++			owner := legacy
++			retry := preparedExecutionBuildPlanFunc(ses, prepared.PrepareStmt, false, nil, "", false, nil, &owner)
++			owner = !owner // the callback captured a value, not a retained handle
++			p, err := retry(caller)
++			require.NoError(t, err)
++			var coeffs []int64
++			for _, n := range p.GetQuery().GetNodes() {
++				for _, e := range n.ProjectList {
++					if d := e.GetLit().GetDecimal64Val(); d != nil {
++						coeffs = append(coeffs, d.A)
++					}
++				}
++			}
++			expected := int64(650000)
++			if legacy {
++				expected = 65
++			}
++			require.Contains(t, coeffs, expected)
++			require.Same(t, caller, execCtx.reqCtx)
++		})
++	}
++}
 ```
 
 ---
 
-### Incident Patch 3: `968d10ad` (2026-12-11)
-**Commit Message**: perf(runtimefilter): let a join-build domain's sources add keys at the same time (#34380)
+### Incident Patch 2: `44451ded` (2026-12-12)
+**Commit Message**: Fix SQL temporal locales and UNIX_TIMESTAMP bounds (#30794)
 
-Related to #30838.
+## What type of PR is this?
 
-## What
+- [x] BUG
 
-A join-build local domain is a Bloom filter of a hash join's build keys,
-applied at the probe-side scan. Its sources are the copies of the join's
-build: on TPC-H SF100, 10 or 11 shuffled builds of 1.2–1.5M keys each,
-all adding to one shared 16–32 MiB filter. Each source held the domain's
-mutex while adding an 8192-row batch, so the builds added one at a time,
-and each spent most of its domain time waiting. Q21's lineitem build
-spent 233.4 ms per instance on the domain; Q3's orders build spent 102
-ms.
+## Which issue(s) this PR fixes:
 
-This PR lets a domain's sources add at the same time:
-- **One source:** plain `AddVector`, as before. There's nothing to
-contend with.
-- **More than one source:**
-- Sources add under the domain's read lock, sharing a
-`BlockedFilterLocks`: 64 stripe locks over contiguous ranges of the
-filter's blocks, each lock in its own cache line.
-- `AddVectorStriped` hashes the batch, counting-sorts the hashes by
-stripe, and adds each stripe's run with the same vector loop `AddVector`
-uses (NEON or AVX2), under that stripe's lock.
-- It passes over stripes another source holds and
+Addresses #28597
+Fixes #28143
 
-**File**: `pkg/common/bloomfilter/blockedfilter.go` (modified, +142/-0)
+## What this PR does / why we need it:
+
+Use the shared `lc_time_names` registry for zh_CN, ru_RU, tr_TR and
+ar_EG. Match MySQL's leading space in Japanese abbreviated months while
+recognizing saved defaults with the earlier spelling.
+
+New `UNIX_TIMESTAMP(argument)` calls return zero outside the supported
+range, including the fractional epoch and pre-epoch inputs from #28143.
+Existing stored calls retain their overload IDs and NULL behavior.
+
+## Restoring historical defaults
+
+The v1 archive stores SQL without the bound expression. When LOAD TABLE
+has verified the release, manifest checksum and schema, the producer
+determines the UNIX_TIMESTAMP registry for the whole expression. The
+current binding can still establish that the destination matches. It
+cannot be a second possible author of the archive. In v4.2.9 the
+TIMESTAMP overload returned integer seconds even on TIMESTAMP(6).
+Preserve that distinction on restore and subsequent dumps.
+
+Unqualified v1 input still needs independent evidence. Bound payloads
+still require 
+
+**File**: `pkg/frontend/variables.go` (modified, +2/-1)
 ```diff
-@@ -16,6 +16,7 @@ package bloomfilter
+@@ -35,6 +35,7 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/fulltext2"
+ 	planpb "github.com/matrixorigin/matrixone/pkg/pb/plan"
+ 	plan2 "github.com/matrixorigin/matrixone/pkg/sql/plan"
++	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
+ 	"github.com/matrixorigin/matrixone/pkg/util/gpumode"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/process"
+ )
+@@ -1011,7 +1012,7 @@ func (SystemVariableLocaleType) ConvertFromString(value string) (interface{}, er
  
- import (
- 	"math/bits"
-+	"sync"
+ func normalizeTimeLocale(value string) (string, error) {
+ 	value = strings.TrimSpace(value)
+-	for _, locale := range []string{"en_US", "fr_FR", "de_DE", "ja_JP"} {
++	for _, locale := range function.TemporalLocaleNames() {
+ 		if strings.EqualFold(value, locale) {
+ 			return locale, nil
+ 		}
+```
+
+**File**: `pkg/frontend/variables_test.go` (modified, +6/-0)
+```diff
+@@ -25,6 +25,7 @@ import (
+ 	"github.com/stretchr/testify/assert"
  
- 	"github.com/matrixorigin/matrixone/pkg/common/malloc"
- 	"github.com/matrixorigin/matrixone/pkg/common/util"
-@@ -190,6 +191,147 @@ func (f *BlockedFilter) AddVector(v *vector.Vector) bool {
+ 	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
+ 	"github.com/smartystreets/goconvey/convey"
+ )
+ 
+@@ -444,6 +445,11 @@ func TestSystemVariableLocaleType(t *testing.T) {
+ 	got, err = typ.ConvertFromString(" fr_fr ")
+ 	assert.NoError(t, err)
+ 	assert.Equal(t, "fr_FR", got)
++	for _, locale := range function.TemporalLocaleNames() {
++		got, err = typ.ConvertFromString(locale)
++		assert.NoError(t, err, locale)
++		assert.Equal(t, locale, got)
++	}
+ 	_, err = typ.Convert(1)
+ 	assert.Error(t, err)
+ 	_, err = typ.ConvertFromString("xx_XX")
+```
+
+**File**: `pkg/sql/plan/bound_expression_compare.go` (modified, +25/-0)
+```diff
+@@ -29,6 +29,8 @@ const (
+ 	boundExpressionLegacyOrigin
+ 	boundExpressionCatalogColumnScope
+ 	boundExpressionPreviousMainRegistry
++	boundExpressionStableUnixTimestamp
++	boundExpressionSavedUnixTimestamp
+ )
+ 
+ // sameProjectedBoundExpression compares read-only views instead of cloning whole
+@@ -80,6 +82,10 @@ func sameProjectedBoundExpression(a, b *planpb.Expr, projection boundExpressionP
+ 					rf.Func = &ref
+ 				}
+ 			}
++			if projection == boundExpressionStableUnixTimestamp || projection == boundExpressionSavedUnixTimestamp {
++				projectUnixTimestampCall(&lf, projection)
++				projectUnixTimestampCall(&rf, projection)
++			}
+ 			lf.Args, rf.Args = nil, nil
+ 			if projection == boundExpressionLegacyOrigin {
+ 				// The old marker recovery did not descend through a missing Func.
+@@ -124,6 +130,25 @@ func sameProjectedBoundExpression(a, b *planpb.Expr, projection boundExpressionP
  	return true
  }
  
-+// blockedFilterAddChunk is how many keys a striped add sorts by stripe at a
-+// time: a whole 8192-row batch. Each stripe lock then covers about 128 keys;
-+// with 1024-key chunks, 16 keys per lock, 10 writers filling a 16 MiB filter
-+// took as long as with one mutex, as the locks' cache lines moved between
-+// cores.
-+const blockedFilterAddChunk = 8192
-+
-+// blockedFilterStripes is how many stripes BlockedFilterLocks splits a filter
-+// into: contiguous ranges of blocks, each with its own lock.
-+const blockedFilterStripes = 64
-+
-+// BlockedFilterLocks lets several goroutines add to one filter at the same
-+// time (AddVectorStriped). Each lock guards one stripe of the blocks, and sits
-+// in a cache line of its own, so writers on different stripes share nothing.
-+type BlockedFilterLocks struct {
-+	stripes [blockedFilterStripes]struct {
-+		sync.Mutex
-+		_ [56]byte
-+	}
-+}
-+
-+// BlockedFilterLocksBytes is the size of a BlockedFilterLocks: a 64-byte
-+// cache line per stripe.
-+const BlockedFilterLocksBytes = blockedFilterStripes * 64
-+
-+// BlockedFilterScratch is one writer's working memory for AddVectorStriped:
-+// a chunk of hashed keys, and the same hashes sorted by stripe. It is too
-+// large for the writer's stack (a goroutine stack that grows to hold it is
-+// copied, and again after each time the runtime shrinks it), so each writer
-+// keeps one for all its adds and the caller accounts for it.
-+type BlockedFilterScratch struct {
-+	hashes, sorted [blockedFilterAddChunk]uint64
-+}
-+
-+// BlockedFilterScratchBytes is the size of a BlockedFilterScratch.
-+const BlockedFilterScratchBytes = 2 * blockedFilterAddChunk * 8
-+
-+// AddVectorStriped is AddVector for a filter that other goroutines fill at the
-+// same time, each with AddVectorStriped, the same locks and a scratch of its
-+// own. It sets the same bits as AddVector. Tests of the filter must happen
-+// after every add, ordered by the caller's synchronization, as for AddVector.
-+func (f *BlockedFilter) AddVectorStriped(v *vector.Vector, locks *BlockedFilterLocks, scratch *BlockedFilterScratch) bool {
-+	keys, nulls, n, ok := blockedFilterInput(v)
-+	if !ok {
-+		return false
-+	}
-+	if n > 0 {
-+		switch v.GetType().TypeSize() {
-+		case 1:
-+			blockedFilterAddStriped(f.blocks, blockedFilterKeys[int8](keys, n), nulls, locks, scratch)
-+		case 2:
-+			blockedFilterAddStriped(f.blocks, blockedFilterKeys[int16](keys, n), nulls, locks, scratch)
-+		case 4:
-+			blockedFilterAddStriped(f.blocks, blockedFilterKeys[int32](keys, n), nulls, locks, scratch)
-+		case 8:
-+			blockedFilterAddStriped(f.blocks, blockedFilterKeys[int64](keys, n), nulls, locks, scratch)
-+		default:
-+			return false
-+		}
-+	}
-+	return true
-+}
-+
-+// blockedFilterAddStriped hashes a chunk of keys, sorts the hashes by stripe
-+// (a counting sort) and adds each stripe's hashes under its lock, with the
-+// same vector loop AddVector uses. A writer holds one lock at a time and
-+// passes over the stripes others hold, so writers seldom wait. Atomic ORs
-+// would need no lock, but cost about 6x the vector add per key even with one
-+// writer (eight ordered atomics per key on arm64): more than a shared mutex
-+// loses to waiting.
-+func blockedFilterAddStriped[T blockedFilterInt](blocks [][8]uint32, keys []T, nulls []uint64, locks *BlockedFilterLocks, scratch *BlockedFilterScratch) {
-+	hashes, sorted := &scratch.hashes, &scratch.sorted
-+	mask := uint64(len(blocks) - 1)
-+	// A stripe is a run of len(blocks)/64 blocks, or one block in a smaller
-+	// filter.
-+	shift := max(bits.TrailingZeros64(uint64(len(blocks)))-bits.TrailingZeros64(blockedFilterStripes), 0)
-+	for base := 0; base < len(keys); base += blockedFilterAddChunk {
-+		chunk := keys[base:min(base+blockedFilterAddChunk, len(keys))]
-+		n := 0
-+		var start [blockedFilterStripes + 1]int
-+		for i, k := range chunk {
-+			if blockedFilterNull(nulls, base+i) {
-+				continue
-+			}
-+			h := blockedFilterHash(uint64(int64(k)))
-+			hashes[n] = h
-+			n++
-+			start[((h>>32)&mask)>>shift+1]++
-+		}
-+		for s := 1; s <= blockedFilterStripes; s++ {
-+			start[s] += start[s-1]
-+		}
-+		next := start
-+		for _, h := range hashes[:n] {
-+			s := ((h >> 32) & mask) >> shift
-+			sorted[next[s]] = h
-+			next[s]++
-+		}
-+		var pending uint64
-+		for s := range blockedFilterStripes {
-+			if start[s] != start[s+1] {
-+				pending |= 1 << s
-+			}
-+		}
-+		// Writers see the stripes in the same order: skip a stripe another
-+		// writer holds and come back to it, rather than queue behind it.
-+		// Wait only when every stripe left is held.
-+		for pending != 0 {
-+			waited := pending
-+			for m := pending; m != 0; m &= m - 1 {
-+				s := bits.TrailingZeros64(m)
-+				if locks.stripes[s].TryLock() {
-+					blockedFilterA
-```
-
-**File**: `pkg/common/bloomfilter/blockedfilter_probe_nosimd.go` (modified, +4/-0)
-```diff
-@@ -20,6 +20,10 @@ func blockedFilterAdd[T blockedFilterInt](blocks [][8]uint32, keys []T, nulls []
- 	blockedFilterAddScalar(blocks, keys, nulls)
- }
- 
-+func blockedFilterAddHashes(blocks [][8]uint32, hashes []uint64) {
-+	blockedFilterAddHashesScalar(blocks, hashes)
-+}
-+
- func blockedFilterTestHashes(blocks [][8]uint32, hashes []uint64, found []uint8) {
- 	blockedFilterTestHashesScalar(blocks, hashes, found)
- }
-```
-
-**File**: `pkg/common/bloomfilter/blockedfilter_probe_simd_amd64.go` (modified, +16/-0)
-```diff
-@@ -45,6 +45,22 @@ func blockedFilterAddAVX2[T blockedFilterInt](blocks [][8]uint32, keys []T, null
- 	}
- }
- 
-+// blockedFilterAddHashes is blockedFilterAdd for keys already hashed.
-+func blockedFilterAddHashes(blocks [][8]uint32, hashes []uint64) {
-+	if !blockedFilterAVX2 {
-+		blockedFilterAddHashesScalar(blocks, hashes)
++// The caller passes a shallow function copy. Project only the two new
++// string IDs onto their released counterparts, keeping the operands intact.
++func projectUnixTimestampCall(fn *planpb.Function, projection boundExpressionProjection) {
++	if fn.Func == nil || len(fn.Args) == 0 || fn.Args[0].GetLit() == nil || fn.RoutineCall != nil {
 +		return
 +	}
-+	mask := uint64(len(blocks) - 1)
-+	salt := archsimd.LoadUint32x8Array(&blockedFilterSalt)
-+	one := archsimd.BroadcastUint32x8(1)
-+	for _, h := range hashes {
-+		b := &blocks[(h>>32)&mask]
-+		bit := one.ShiftLeft(archsimd.BroadcastUint32x8(uint32(h)).Mul(salt).ShiftAllRight(27))
-+		archsimd.LoadUint32x8Array(b).Or(bit).StoreArray(b)
++	id, overload := function.DecodeOverloadID(fn.Func.Obj)
++	if id != function.UNIX_TIMESTAMP || (overload != 6 && overload != 7) {
++		return
 +	}
++	if projection == boundExpressionStableUnixTimestamp &&
++		!function.UnixTimestampLiteralStableAcrossTimeZones(fn.Args[0].GetLit().GetSval()) {
++		return
++	}
++	ref := *fn.Func
++	ref.Obj = function.EncodeOverloadID(id, overload-4)
++	fn.Func = &ref
 +}
 +
- // blockedFilterTestHashes checks a key's eight words as one AVX2 vector,
- // when the CPU has AVX2, and falls back to the scalar loop otherwise.
- func blockedFilterTestHashes(blocks [][8]uint32, hashes []uint64, found []uint8) {
+ func normalizeBoundExpressionType(typ *planpb.Type) {
+ 	// Table is catalog lineage; TIME Scale remains the execution precision.
+ 	typ.Table = ""
 ```
 
-**File**: `pkg/common/bloomfilter/blockedfilter_probe_simd_arm64.go` (modified, +17/-0)
+**File**: `pkg/sql/plan/function/func_binary_test.go` (modified, +35/-0)
 ```diff
-@@ -42,6 +42,23 @@ func blockedFilterAdd[T blockedFilterInt](blocks [][8]uint32, keys []T, nulls []
- 	}
+@@ -455,6 +455,41 @@ func TestDateFormatUsesTemporalLocaleForGenericPatterns(t *testing.T) {
+ 	require.True(t, succeeded, info)
  }
  
-+// blockedFilterAddHashes is blockedFilterAdd for keys already hashed.
-+func blockedFilterAddHashes(blocks [][8]uint32, hashes []uint64) {
-+	mask := uint64(len(blocks) - 1)
-+	saltLo := archsimd.LoadUint32x4(blockedFilterSalt[0:4])
-+	saltHi := archsimd.LoadUint32x4(blockedFilterSalt[4:8])
-+	one := archsimd.BroadcastUint32x4(1)
-+	down := blockedFilterDown()
-+	for _, h := range hashes {
-+		b := &blocks[(h>>32)&mask]
-+		hv := archsimd.BroadcastUint32x4(uint32(h))
-+		bitLo := one.Shift(hv.Mul(saltLo).Shift(down).BitsToInt32())
-+		bitHi := one.Shift(hv.Mul(saltHi).Shift(down).BitsToInt32())
-+		archsimd.LoadUint32x4(b[0:4]).Or(bitLo).Store(b[0:4])
-+		archsimd.LoadUint32x4(b[4:8]).Or(bitHi).Store(b[4:8])
-+	}
-+}
-+
- // blockedFilterTestHashes checks a key's eight words as two NEON vectors: one
- // multiply and one per-lane shift make four bit masks at once.
- func blockedFilterTestHashes(blocks [][8]uint32, hashes []uint64, found []uint8) {
-```
-
-**File**: `pkg/common/bloomfilter/blockedfilter_test.go` (modified, +132/-0)
-```diff
-@@ -19,6 +19,7 @@ import (
- 	"math/rand/v2"
- 	"runtime"
- 	"slices"
-+	"sync"
- 	"sync/atomic"
- 	"testing"
- 
-@@ -417,3 +418,134 @@ func TestBlockedFilterEstimatesItsFalsePositiveRate(t *testing.T) {
- 		})
- 	}
- }
-+
-+// Striped adds from several writers set exactly the bits serial adds do,
-+// whatever the order: in a filter of many blocks per stripe and in one of
-+// fewer blocks than stripes, over several chunks of rows with NULLs.
-+func TestBlockedFilterAddStripedMatchesSerial(t *testing.T) {
-+	mp := mpool.MustNewZero()
-+	// One type of each key width, and an unsigned one.
-+	for _, oid := range []types.T{types.T_int8, types.T_int16, types.T_int32, types.T_int64, types.T_uint64} {
-+		for _, size := range []int64{8 * 5000, 40} {
-+			const writers, perWriter = 8, 5000
-+			serial, shared := newTestBlockedFilter(t, size), newTestBlockedFilter(t, size)
-+			vecs := make([]*vector.Vector, writers)
-+			for w := range vecs {
-+				vecs[w] = vector.NewVec(oid.ToType(), mp)
-+				for i := 0; i < perWriter; i++ {
-+					// Writers overlap on a third of their keys, and some rows are NULL.
-+					key := int64(w*perWriter*2/3 + i)
-+					require.NoError(t, vector.AppendAny(vecs[w], castTestKey(oid, key), i%97 == 0, mp))
-+				}
-+				require.True(t, serial.AddVector(vecs[w]))
-+			}
-+			var locks BlockedFilterLocks
-+			var wg sync.WaitGroup
-+			added := make([]bool, writers)
-+			for w, vec := range vecs {
-+				wg.Go(func() {
-+					added[w] = shared.AddVectorStriped(vec, &locks, new(BlockedFilterScratch))
-+				})
-+			}
-+			wg.Wait()
-+			require.NotContains(t, added, false)
-+			require.Equal(t, serial.blocks, shared.blocks, "%s, %d blocks", oid.String(), len(shared.blocks))
-+			for _, vec := range vecs {
-+				vec.Free(mp)
-+			}
++func TestDateFormatReportedLocales(t *testing.T) {
++	proc := testutil.NewProcess(t)
++	locale := "en_US"
++	proc.SetResolveVariableFunc(func(name string, _, _ bool) (interface{}, error) {
++		if name == "lc_time_names" {
++			return locale, nil
 +		}
-+	}
-+	unsupported := vector.NewVec(types.T_varchar.ToType(), mp)
-+	defer unsupported.Free(mp)
-+	require.False(t, newTestBlockedFilter(t, 40).AddVectorStriped(unsupported, &BlockedFilterLocks{}, new(BlockedFilterScratch)))
-+	var scratch BlockedFilterScratch
-+	require.Equal(t, BlockedFilterScratchBytes, 8*(len(scratch.hashes)+len(scratch.sorted)))
-+}
-+
-+// BenchmarkBlockedFilterAddWriters fills a filter of TPC-H Q7's size (10
-+// sources of 1.2M orders keys) from 8192-row batches: by one writer, and by 10
-+// writers sharing a mutex (AddVector) or the stripe locks (AddVectorStriped).
-+func BenchmarkBlockedFilterAddWriters(b *testing.B) {
-+	const perWriter, batch = 1_200_000, 8192
-+	mp := mpool.MustNewZero()
-+	rng := rand.New(rand.NewPCG(1, 1))
-+	vecs := make([][]*vector.Vector, 10)
-+	for w := range vecs {
-+		for left := perWriter; left > 0; left -= batch {
-+			vec := vector.NewVec(types.T_int64.ToType(), mp)
-+			for range min(left, batch) {
-+				if err := vector.AppendFixed(vec, rng.Int64(), false, mp); err != nil {
-+					b.Fatal(err)
-+				}
-+			}
-+			vecs[w] = append(vecs[w], vec)
-+		}
-+	}
-+	for _, c := range []struct {
-+		name    string
-+		writers int
-+		striped bool
-+	}{{"writers=1/plain", 1, false}, {"writers=1/striped", 1, true}, {"writers=10/mutex", 10, false}, {"writers=10/striped", 10, true}} {
-+		b.Run(c.name, func(b *testing.B) {
-+			f, ok := NewBlockedFilter(int64(perWriter * len(vecs)))
-+			if !ok {
-+				b.Fatal("alloc")
-+			}
-+			defer f.Free()
-+			var mu sync.Mutex
-+			var locks BlockedFilterLocks
-+			scratch := make([]BlockedFilterScratch, c.writers)
-+			for b.Loop() {
-+				clear(f.blocks)
-+				var wg sync.WaitGroup
-+				for w := range c.writers {
-+					wg.Go(func() {
-+						for _, vec := range vecs[w] {
-+							if c.striped {
-+								f.AddVectorStriped(vec, &locks, &scratch[w])
-+								continue
-+							}
-+							mu.Lock()
-+							f.AddVector(vec)
-+							mu.Unlock()
-+						}
-+					})
-+				}
-+				wg.Wait()
-+			}
-+			b.ReportMetric(float64(b.Elapsed().Nanoseconds())/float64(b.N*c.writers*perWriter), "ns/key")
++		return "", nil
++	})
++	date := types.DatetimeFromClock(2024, 3, 1, 0, 0, 0, 0)
++	for _, tc := range []struct {
++		locale string
++		want   string
++	}{
++		{"zh_CN", "星期五|三月|五| 3月"},
++		{"ru_RU", "Пятница|Марта|Птн|Мар"},
++		{"tr_TR", "Cuma|Mart|Cum|Mar"},
++		{"ar_EG", "الجمعة|مارس|ج|مار"},
++		{"ja_JP", "金曜日|3月|金| 3月"},
++	} {
++		t.Run(tc.locale, func(t *testing.T) {
++			locale = tc.locale
++			caseTest := NewFunctionTestCase(proc,
++				[]FunctionTestInput{
++					NewFunctionTestInput(types.T_datetime.ToType(), []types.Datetime{date}, nil),
++					NewFunctionTestInput(types.T_varchar.ToType(), []string{"%W|%M|%a|%b"}, nil),
++				},
++				NewFunctionTestResult(types.T_varchar.ToType(), false, []string{tc.want}, nil),
++				DateFormat)
++			ok, info := caseTest.RunAndFree()
++			require.True(t, ok, info)
 +		})
 +	}
-+	for _, w := range vecs {
-+		for _, vec := range w {
-+			vec.Free(mp)
-+		}
-+	}
 +}
 +
-+// The vector add of hashed keys sets the bits the portable loop does.
-+func TestBlockedFilterAddHashesMatchesScalar(t *testing.T) {
-+	rng := rand.New(rand.NewPCG(3, 3))
-+	hashes := make([]uint64, 20_000)
-+	for i := range hashes {
-+		hashes[i] = blockedFilterHash(rng.Uint64())
-+	}
-+	vec, scalar := newTestBlockedFilter(t, 5000), newTestBlockedFilter(t, 5000)
-+	blockedFilterAddHashes(vec.blocks, hashes)
-+	blockedFilterAddHashesScalar(scalar.blocks, hashes)
-+	require.Equal(t, scalar.blocks, vec.blocks)
-+}
-+
-+func castTestKey(oid types.T, v int64) any {
-+	switch oid {
-+	case types.T_int8:
-+		return int8(v)
-+	case types.T_int16:
-+		return int16(v)
-+	case types.T_int32:
-+		return int32(v)
-+	case types.T_uint64:
-+		return uint64(v)
-+	}
-+	return v
-+}
+ func TestTimestampWindowBoundaryLordHoweFold(t *testing.T) {
+ 	zone, err := time.LoadLocation("Australia/Lord_Howe")
+ 	require.NoError(t, err)
 ```
 
-**File**: `pkg/sql/colexec/runtimefilter/local_domain.go` (modified, +79/-29)
+**File**: `pkg/sql/plan/function/func_builtin.go` (modified, +152/-174)
 ```diff
-@@ -18,6 +18,7 @@ import (
- 	"context"
- 	"math"
- 	"sync"
-+	"sync/atomic"
- 	"time"
- 
- 	"github.com/matrixorigin/matrixone/pkg/common/bloomfilter"
-@@ -58,7 +59,13 @@ type LocalDomainSnapshot struct {
- // LocalDomain owns one complete integer domain for one execution generation.
- // Compile closes it only after every source and probe scope has stopped.
- type LocalDomain struct {
--	mu            sync.Mutex
-+	// mu guards the domain's state. Sources add keys to the filter under its
-+	// read lock, all at once (see LocalDomainSource.AddVector); every state
-+	// change takes the write lock, so none overlaps an add.
-+	mu sync.RWMutex
-+	// locks, set when the domain has more than one source, lets the sources
-+	// add to the filter at the same time.
-+	locks         *bloomfilter.BlockedFilterLocks
- 	typ           types.T
- 	peak          uint64
- 	estimatedRows int64
-@@ -85,10 +92,14 @@ type LocalDomain struct {
- 	sealed     bool
- 	closed     bool
- 	err        error
--	nonempty   bool
--	buildRows  int64
--	buildTime  time.Duration
--	done       chan struct{}
-+	// nonempty, buildRows and buildTime are updated by sources under the read
-+	// lock. buildTime is the sum over sources of the time each spent adding,
-+	// waits for stripe locks included, plus the seal: with sources that add
-+	// at the same time it exceeds the elapsed time.
-+	nonempty  atomic.Bool
-+	buildRows atomic.Int64
-+	buildTime atomic.Int64 // nanoseconds
-+	done      chan struct{}
+@@ -3137,7 +3137,71 @@ func unswapUUIDTimeParts(u types.Uuid) types.Uuid {
+ 	}
  }
  
- // LocalDomainBinding is immutable compile-owned routing metadata. It contains no
-@@ -107,6 +118,10 @@ type LocalDomainBinding struct {
- type LocalDomainSource struct {
- 	owner    *LocalDomain
- 	complete bool
-+	// scratch is this source's working memory for striped adds, from its
-+	// first add until it completes. The domain's peak accounts for one per
-+	// source.
-+	scratch *bloomfilter.BlockedFilterScratch
- }
- 
- func NewLocalDomain(typ types.T, rows int64, sources, probes int, maxProbeNDV float64) (*LocalDomain, uint64) {
-@@ -130,6 +145,11 @@ func NewSizedLocalDomain(typ types.T, rows, filterKeys int64, sources, probes in
- 		return nil, 0
- 	}
- 	peak := bytes + uint64(probes)*(LocalDomainBatchRows*9+256) + uint64(sources)*128
-+	if sources > 1 {
-+		// Sources that add at the same time share the stripe locks, and each
-+		// holds a scratch of its own while it adds.
-+		peak += bloomfilter.BlockedFilterLocksBytes + uint64(sources)*bloomfilter.BlockedFilterScratchBytes
++// Persisted defaults retain their bound overload ID across upgrades. Earlier
++// UNIX_TIMESTAMP overloads accepted every post-epoch value; new bindings use
++// the corrected MySQL range without changing those saved expressions.
++type unixTimestampBounds struct{ lower, upper int64 }
++
++// Check the signed value before converting to seconds or unsigned decimal storage.
++func (bounds unixTimestampBounds) microsecondsOrZero(value types.Timestamp) int64 {
++	micros := int64(value) - int64(types.UnixToTimestamp(0))
++	if micros < bounds.lower || micros > bounds.upper {
++		return 0
 +	}
- 	if peak > LocalDomainQueryCap {
- 		return nil, 0
- 	}
-@@ -390,6 +410,9 @@ func (d *LocalDomain) Begin(proc *process.Process, id, count int) (*LocalDomainS
- 	if d.expected == 0 {
- 		d.expected = count
- 		d.sources = make([]*LocalDomainSource, count)
-+		if count > 1 {
-+			d.locks = new(bloomfilter.BlockedFilterLocks)
-+		}
- 	} else if d.expected != count {
- 		return nil, moerr.NewInvalidStateNoCtx("inconsistent local domain source count")
- 	}
-@@ -423,44 +446,67 @@ func (p *LocalDomainSource) AddVector(ctx context.Context, vec *vector.Vector, r
- 		return context.Cause(ctx)
- 	}
- 	d := p.owner
--	d.mu.Lock()
--	defer d.mu.Unlock()
-+	// The sources of a domain (the copies of a join's hash build) add their
-+	// keys at the same time: under the read lock, each stripe of the filter
-+	// under its own lock, so one source's adds seldom wait for another's
-+	// (TPC-H Q7's 10 builds of 1.2M keys each into one 16 MiB filter).
-+	d.mu.RLock()
-+	reason, err := p.addVectorShared(vec, rows)
-+	d.mu.RUnlock()
-+	if reason != LocalDomainActive {
-+		d.mu.Lock()
-+		if !d.closed {
-+			d.disableLocked(reason)
-+		}
-+		d.mu.Unlock()
-+	}
-+	return err
++	return micros
 +}
 +
-+// addVectorShared adds vec's keys under the domain's read lock. It returns the
-+// reason to disable the domain for, or LocalDomainActive.
-+func (p *LocalDomainSource) addVectorShared(vec *vector.Vector, rows int) (LocalDomainPassReason, error) {
-+	d := p.owner
- 	if p.complete || d.closed {
--		return moerr.NewInvalidStateNoCtx("local domain source is complete")
-+		return LocalDomainActive, moerr.NewInvalidStateNoCtx("local domain source is complete")
++func currentUnixTimestampBounds() unixTimestampBounds {
++	return unixTimestampBounds{
++		lower: types.MicroSecsPerSec,
++		upper: maxUnixTimestampInt*types.MicroSecsPerSec + types.MicroSecsPerSec - 1,
++	}
++}
++
++// UnixTimestampLiteralStableAcrossTimeZones reports whether the old and new
++// string overloads agree for this constant under every supported session
++// timezone. A two-day margin covers fixed offsets and named-zone transitions;
++// values near either changed range boundary remain version-sensitive.
++func UnixTimestampLiteralStableAcrossTimeZones(value string) bool {
++	timestamp, invalid := parseTimestampForUnix(time.UTC, value)
++	if invalid {
++		return false
++	}
++	if timestamp == types.ZeroTimestamp {
++		return false
++	}
++	bounds := currentUnixTimestampBounds()
++	micro := bounds.microsecondsOrZero(timestamp)
++	const margin = 48 * 60 * 60 * types.MicroSecsPerSec
++	return micro >= bounds.lower+margin && micro <= bounds.upper-margin
++}
++
++func legacyUnixTimestampBounds() unixTimestampBounds {
++	return unixTimestampBounds{lower: 0, upper: math.MaxInt64}
++}
++
+ func builtInUnixTimestamp(parameters []*vector.Vector, result vector.FunctionResultWrapper, proc *process.Process, length int) error {
++	return executeUnixTimestamp(parameters, result, proc, length, currentUnixTimestampBounds())
++}
++
++func builtInUnixTimestampLegacy(parameters []*vector.Vector, result vector.FunctionResultWrapper, proc *process.Process, length int) error {
++	if len(parameters) != 0 && result.GetResultVector().GetType().Oid == types.T_int64 {
++		return executeUnixTimestampReleasedInt64(parameters, result, length)
++	}
++	return executeUnixTimestamp(parameters, result, proc, length, legacyUnixTimestampBounds())
++}
++
++// Saved integer TIMESTAMP overloads use the v4.2.9 NULL and second rounding
++// behavior. In particular, Timestamp.Unix truncates a fractional negative
++// second toward zero, while a whole negative second returns NULL.
++func executeUnixTimestampReleasedInt64(parameters []*vector.Vector, result vector.FunctionResultWrapper, length int) error {
++	return opUnaryFixedToFixedWithNullCheck(parameters, result, length, func(value types.Timestamp) (int64, bool) {
++		seconds := value.Unix()
++		return seconds, seconds < 0
++	})
++}
++
++func executeUnixTimestamp(parameters []*vector.Vector, result vector.FunctionResultWrapper, proc *process.Process, length int, bounds unixTimestampBounds) error {
+ 	if len(parameters) == 0 {
+ 		rs := vector.MustFunctionResult[int64](result)
+ 		// The executor stores the query timestamp here, including the session
+@@ -3153,105 +3217,39 @@ func builtInUnixTimestamp(parameters []*vector.Vector, result vector.FunctionRes
+ 		return nil
  	}
- 	if d.pass {
+ 
+-	p1 := vector.GenerateFunctionFixedTypeParameter[types.Timestamp](parameters[0])
+ 	if result.GetResultVector().GetType().Oid == types.T_decimal128 {
+-		rs := vector.MustFunctionResult[types.Decimal128](result)
+-		var zero types.Decimal128
+-		for i := uint64(0); i < uint64(length); i++ {
+-			v1, null1 := p1.GetValue(i)
+-			unixMicro := int64(v1) - int64(types.UnixToTimestamp(0))
+-			if null1 {
+-				if err := rs.Append(zero, true); err != nil {
+-					return err
+-				}
+-			} else if v1 == types.ZeroTimestamp {
+-				if err := rs.Append(zero, true); err != nil {
+-					return err
+-				}
+-			} else if unixMicro < 0 {
+-				if err := rs.Append(zero, false); err != nil {
+-					return err
+-				}
+-			} else {
+-				val := types.Decimal128{B0_63: uint64(unixMicro), B64_127: 0}
+-				if err := rs.Append(val, false); err != nil {
+-					return err
+-				}
+-			}
+-		}
 -		return nil
-+		return LocalDomainActive, nil
- 	}
- 	if vec == nil || vec.GetType().Oid != d.typ || rows < 0 || rows > LocalDomainBatchRows ||
- 		(!vec.IsConst() && vec.Length() != rows) || (vec.IsConst() && rows > 0 && vec.Length() == 0) {
--		d.disableLocked(LocalDomainUnsupported)
--		return nil
-+		return LocalDomainUnsupported, nil
- 	}
- 	if rows == 0 || vec.IsConstNull() {
--		return nil
-+		return LocalDomainActive, nil
- 	}
- 	keys := rows
- 	if !vec.IsConst() {
- 		keys -= vec.GetNulls().CountRange(0, uint64(rows))
- 	}
--	d.buildRows += int64(keys)
--	if float64(d.buildRows)/d.maxProbeNDV >= d.maxPass {
-+	if float64(d.buildRows.Add(int64(keys)))/d.maxProbeNDV >= d.maxPass {
- 		// PASS needs no complete-domain proof. Stop optional work as soon
- 		// as every target is already unprofitable; normal query work continues.
--		d.disableLocked(LocalDomainUnprofitable)
--		return nil
-+		return LocalDomainUnprofitable, nil
- 	}
- 	start := ti
+-	}
+-
+-	rs := vector.MustFunctionResult[int64](result)
+-	for i := uint64(0); i < uint64(length); i++ {
+-		v1, null1 := p1.GetValue(i)
+-		val := v1.Unix()
+-		if null1 {
+-			if err := rs.Append(0, true); err != nil {
+-				return err
+-			}
+-		} else if v1 == types.ZeroTimestamp {
+-			if err := rs.Append(0, true); err != nil {
+-				return err
+-			}
+-		} else if val < 0 {
+-			if err := rs.Append(0, false); err != nil {
+-				return err
+-			}
+-		} else {
+-			if err := rs.Append(val, false); err != nil {
+-				return err
+-			}
+-		}
++		return opUnaryFixedToFixedWithNullCheck(parameters, result, length, func(value types.Timestamp) (types.Decimal128, bool) {
++			micros := bounds.microsecondsOrZero(value)
++			return types.Decimal128{B0_63: uint6
 ```
 
-**File**: `pkg/sql/colexec/runtimefilter/local_domain_test.go` (modified, +101/-0)
+**File**: `pkg/sql/plan/function/func_cast_zero_temporal_test.go` (modified, +191/-63)
 ```diff
-@@ -176,6 +176,107 @@ func TestLocalDomainConcurrentSources(t *testing.T) {
- 	require.Zero(t, g.Snapshot().Used)
+@@ -619,62 +619,6 @@ func runStringTemporalCast(
+ 	return out
  }
  
-+// Sources add their keys at the same time, under the read lock: no key is
-+// lost, and the observed count is exact. A Close racing the adds frees the
-+// filter only once no add is running.
-+func TestLocalDomainConcurrentSourcesDistinctKeys(t *testing.T) {
-+	proc, g := localDomainTestProcess(t, 16<<20)
-+	const sources, batches, perBatch = 8, 4, 500
-+	d, peak := NewLocalDomain(types.T_int64, sources*batches*perBatch, sources, 1, 100_000_000)
-+	t.Cleanup(d.Close)
-+	vecs := make([][]*vector.Vector, sources)
-+	for id := range vecs {
-+		for b := range batches {
-+			keys := make([]int64, perBatch)
-+			for i := range keys {
-+				keys[i] = int64(((id*batches+b)*perBatch + i) * 7)
-+			}
-+			vec := testutil.MakeInt64Vector(keys, nil, proc.Mp())
-+			t.Cleanup(func() { vec.Free(proc.Mp()) })
-+			vecs[id] = append(vecs[id], vec)
-+		}
+-func TestUnixTimestampZeroValueReturnsNull(t *testing.T) {
+-	proc := testutil.NewProcess(t)
+-	proc.GetSessionInfo().TimeZone = time.UTC
+-	varcharInput := []FunctionTestInput{
+-		NewFunctionTestInput(types.T_varchar.ToType(), []string{"0000-00-00 00:00:00"}, nil),
+-	}
+-
+-	for _, tc := range []struct {
+-		name   string
+-		inputs []FunctionTestInput
+-		expect FunctionTestResult
+-		fn     executeLogicOfOverload
+-	}{
+-		{
+-			name: "typed timestamp",
+-			inputs: []FunctionTestInput{
+-				NewFunctionTestInput(types.T_timestamp.ToType(), []types.Timestamp{types.ZeroTimestamp}, nil),
+-			},
+-			expect: NewFunctionTestResult(types.T_int64.ToType(), false, []int64{0}, []bool{true}),
+-			fn:     builtInUnixTimestamp,
+-		},
+-		{
+-			name: "typed timestamp decimal",
+-			inputs: []FunctionTestInput{
+-				NewFunctionTestInput(types.T_timestamp.ToTypeWithScale(6), []types.Timestamp{types.ZeroTimestamp}, nil),
+-			},
+-			expect: NewFunctionTestResult(types.New(types.T_decimal128, 38, 6), false, []types.Decimal128{{}}, []bool{true}),
+-			fn:     builtInUnixTimestamp,
+-		},
+-		{
+-			name:   "varchar int64",
+-			inputs: varcharInput,
+-			expect: NewFunctionTestResult(types.T_int64.ToType(), false, []int64{0}, []bool{true}),
+-			fn:     builtInUnixTimestampVarcharToInt64,
+-		},
+-		{
+-			name:   "varchar float64",
+-			inputs: varcharInput,
+-			expect: NewFunctionTestResult(types.T_float64.ToType(), false, []float64{0}, []bool{true}),
+-			fn:     builtInUnixTimestampVarcharToFloat64,
+-		},
+-		{
+-			name:   "varchar decimal128",
+-			inputs: varcharInput,
+-			expect: NewFunctionTestResult(types.New(types.T_decimal128, 38, 6), false, []types.Decimal128{{}}, []bool{true}),
+-			fn:     builtInUnixTimestampVarcharToDecimal128,
+-		},
+-	} {
+-		t.Run(tc.name, func(t *testing.T) {
+-			fcTC := NewFunctionTestCase(proc, tc.inputs, tc.expect, tc.fn)
+-			succeed, info := fcTC.RunAndFree()
+-			require.True(t, succeed, info)
+-		})
+-	}
+-}
+-
+ func TestUnixTimestampInvalidPreEpochAndNull(t *testing.T) {
+ 	proc := testutil.NewProcess(t)
+ 	proc.GetSessionInfo().TimeZone = time.UTC
+@@ -702,6 +646,21 @@ func TestUnixTimestampInvalidPreEpochAndNull(t *testing.T) {
+ 		expect FunctionTestResult
+ 		fn     executeLogicOfOverload
+ 	}{
++		{
++			name: "constant zero date",
++			inputs: []FunctionTestInput{NewFunctionTestConstInput(types.T_timestamp.ToType(),
++				[]types.Timestamp{types.ZeroTimestamp, types.ZeroTimestamp}, nil)},
++			expect: NewFunctionTestResult(types.T_int64.ToType(), false, []int64{0, 0}, []bool{true, true}),
++			fn:     builtInUnixTimestamp,
++		},
++		{
++			name: "constant fractional timestamp",
++			inputs: []FunctionTestInput{NewFunctionTestConstInput(types.T_timestamp.ToTypeWithScale(6),
++				[]types.Timestamp{postEpoch, postEpoch}, nil)},
++			expect: NewFunctionTestResult(types.New(types.T_decimal128, 38, 6), false,
++				[]types.Decimal128{mustDecimal128(t, "1.500000", 38, 6), mustDecimal128(t, "1.500000", 38, 6)}, nil),
++			fn: builtInUnixTimestamp,
++		},
+ 		{
+ 			name: "typed integer",
+ 			inputs: []FunctionTestInput{NewFunctionTestInput(types.T_timestamp.ToType(),
+@@ -728,13 +687,6 @@ func TestUnixTimestampInvalidPreEpochAndNull(t *testing.T) {
+ 				[]int64{0, 0, 0, 0, 0, 1, 0}, []bool{false, false, true, false, false, false, true}),
+ 			fn: builtInUnixTimestampVarcharToInt64,
+ 		},
+-		{
+-			name:   "string float",
+-			inputs: []FunctionTestInput{NewFunctionTestInput(types.T_varchar.ToType(), stringValues, stringNulls)},
+-			expect: NewFunctionTestResult(types.T_float64.ToType(), false,
+-				[]float64{0, 0, 0, 0, 0, 1.5, 0}, []bool{false, false, true, false, false, false, true}),
+-			fn: builtInUnixTimestampVarcharToFloat64,
+-		},
+ 		{
+ 			name:   "string decimal",
+ 			inputs: []FunctionTestInput{NewFunctionTestInput(types.T_varchar.ToType(), stringValues, stringNulls)},
+@@ -765,6 +717,182 @@ func TestUnixTimestampPreEpochWholeSecondIsNonNullZero(t *testing.T) {
+ 	require.True(t, ok, info)
+ }
+ 
++func TestUnixTimestampArgumentBounds(t *testing.T) {
++	proc := testutil.NewProcess(t)
++	proc.GetSessionInfo().TimeZone = time.UTC
++	values := []string{
++		"1970-01-01 00:00:00.000000",
++		"1970-01-01 00:00:00.000001",
++		"1970-01-01 00:00:00.999999",
++		"1970-01-01 00:00:01.000000",
++		"3001-01-18 23:59:59.999998",
++		"3001-01-18 23:59:59.999999",
++		"3001-01-19 00:00:00.000000",
++		"9999-12-31 23:59:59.000000",
 +	}
-+	// The reservation covers a scratch for each source that adds at the same
-+	// time, beside the filter and the stripe locks; one source needs neither.
-+	filter, ok := bloomfilter.BlockedFilterBytes(sources * batches * perBatch)
-+	require.True(t, ok)
-+	const probe = LocalDomainBatchRows*9 + 256
-+	require.Equal(t, filter+probe+sources*(128+bloomfilter.BlockedFilterScratchBytes)+bloomfilter.BlockedFilterLocksBytes, peak)
-+	_, single := NewLocalDomain(types.T_int64, sources*batches*perBatch, 1, 1, 100_000_000)
-+	require.Equal(t, filter+probe+128, single)
-+	var wg sync.WaitGroup
-+	failed := make([]error, sources)
-+	for id := range sources {
-+		wg.Go(func() {
-+			p, err := d.Begin(proc, id, sources)
-+			for _, vec := range vecs[id] {
-+				if err == nil {
-+					err = p.AddVector(proc.Ctx, vec, perBatch)
-+				}
-+			}
-+			if err == nil {
-+				p.Complete(false)
-+			}
-+			failed[id] = err
-+		})
-+	}
-+	wg.Wait()
-+	for _, err := range failed {
++	stamps := make([]types.Timestamp, len(values))
++	datetimes := make([]types.Datetime, len(values))
++	for i, value := range values {
++		var err error
++		stamps[i], err = types.ParseTimestamp(time.UTC, value, 6)
++		require.NoError(t, err)
++		datetimes[i], err = types.ParseDatetime(value, 6)
 +		require.NoError(t, err)
 +	}
-+	require.Equal(t, peak, g.Snapshot().Used, "the sources' scratch is reserved while they add")
-+	bloom, empty, err := d.Wait(proc.Ctx)
-+	require.NoError(t, err)
-+	require.False(t, empty)
-+	for id := range vecs {
-+		for _, vec := range vecs[id] {
-+			mask := make([]uint8, perBatch)
-+			require.True(t, bloom.TestFixedVectorInto(vec, mask))
-+			for _, found := range mask {
-+				require.Equal(t, uint8(1), found, "no key is lost")
-+			}
++	intValues := []int64{0, 0, 0, 1, 32536771199, 32536771199, 0, 0}
++	decimalValues := []types.Decimal128{
++		{}, {}, {}, mustDecimal128(t, "1.000000", 38, 6),
++		mustDecimal128(t, "32536771199.999998", 38, 6),
++		mustDecimal128(t, "32536771199.999999
+```
+
+**File**: `pkg/sql/plan/function/function.go` (modified, +14/-2)
+```diff
+@@ -716,8 +716,15 @@ func getFunctionByName(
+ 	} else if LegacyDecimalIntermediatePrecision(ctx) {
+ 		check = legacyDecimalPrecisionCheck(r.fid, args, check)
+ 	}
+-	if r.fid == UNIX_TIMESTAMP && LegacyUnixTimestampDatetime(ctx) {
+-		check = fixedTypeMatch(f.Overloads[:4], args)
++	var unixBinding UnixTimestampBinding
++	if r.fid == UNIX_TIMESTAMP {
++		unixBinding = UnixTimestampBindingFromContext(ctx)
++		switch unixBinding {
++		case UnixTimestampV42, UnixTimestampBeforeDatetime:
++			check = fixedTypeMatch(f.Overloads[:4], args)
++		case UnixTimestampBeforeBounds:
++			check = legacyUnixTimestampTypeMatch(f.Overloads, args)
 +		}
-+	}
-+	rows, _, _ := d.Stats()
-+	require.Equal(t, int64(sources*batches*perBatch), rows)
-+	d.Close()
-+	require.Zero(t, g.Snapshot().Used)
-+
-+	// A budget one byte short of the peak, scratch included, refuses the
-+	// domain; the peak itself admits it.
-+	for _, short := range []uint64{1, 0} {
-+		tightProc, tight := localDomainTestProcess(t, peak-short)
-+		bounded, _ := NewLocalDomain(types.T_int64, sources*batches*perBatch, sources, 1, 100_000_000)
-+		t.Cleanup(bounded.Close)
-+		_, err := bounded.Begin(tightProc, 0, sources)
-+		require.NoError(t, err)
-+		require.Equal(t, short != 0, bounded.AdmissionRefused())
-+		require.Equal(t, short == 0, bounded.Enabled())
-+		if short == 0 {
-+			require.Equal(t, peak, tight.Snapshot().Used)
+ 	}
+ 	if r.fid == POW {
+ 		if LegacyPowerForTableDump(ctx) {
+@@ -800,6 +807,11 @@ func getFunctionByName(
+ 		if releasedRandomBytes {
+ 			r.retType.Charset = types.CharsetLegacy
+ 		}
++		// v4.2 returned whole seconds even for TIMESTAMP(6). A later
++		// registry reused overload 1 with a scale-dependent result.
++		if unixBinding == UnixTimestampV42 && r.overloadId == 1 {
++			r.retType = types.T_int64.ToType()
 +		}
+ 		if LegacyDecimalIntermediatePrecision(ctx) {
+ 			r.applyLegacyDecimalArithmeticReturnType(args)
+ 		}
+```
+
+**File**: `pkg/sql/plan/function/function_test.go` (modified, +3/-3)
+```diff
+@@ -840,18 +840,18 @@ func TestUnixTimestampDatetimeOverloadDoesNotAdmitTime(t *testing.T) {
+ 
+ 	current, err := GetFunctionByName(ctx, "unix_timestamp", []types.Type{types.T_datetime.ToTypeWithScale(6)})
+ 	require.NoError(t, err)
+-	require.Equal(t, int32(4), current.overloadId)
++	require.Equal(t, int32(8), current.overloadId)
+ 	require.False(t, current.needCast)
+ 
+-	legacy, err := GetFunctionByName(WithLegacyUnixTimestampDatetime(ctx), "unix_timestamp", []types.Type{types.T_datetime.ToTypeWithScale(6)})
++	legacy, err := GetFunctionByName(WithUnixTimestampBinding(ctx, UnixTimestampBeforeDatetime), "unix_timestamp", []types.Type{types.T_datetime.ToTypeWithScale(6)})
+ 	require.NoError(t, err)
+ 	require.Equal(t, int32(1), legacy.overloadId)
+ 	require.True(t, legacy.needCast)
+ 	require.Equal(t, types.T_timestamp, legacy.targetTypes[0].Oid)
+ 
+ 	// The verifier's legacy context must not alter ordinary overload families.
+ 	for _, input := range []types.T{types.T_timestamp, types.T_varchar} {
+-		_, err := GetFunctionByName(WithLegacyUnixTimestampDatetime(ctx), "unix_timestamp", []types.Type{input.ToType()})
++		_, err := GetFunctionByName(WithUnixTimestampBinding(ctx, UnixTimestampBeforeDatetime), "unix_timestamp", []types.Type{input.ToType()})
+ 		require.NoError(t, err)
+ 	}
+ }
+```
+
+---
+
+### Incident Patch 3: `70b78cb3` (2026-12-12)
+**Commit Message**: fix(sql): preserve DATE integer casts in temporal CASE and IF (#34461)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+issue #34403
+
+## What this PR does / why we need it:
+
+Apply the selected branch's temporal-to-integer conversion when casting
+mixed DATE/DATETIME CASE and IF expressions to SIGNED or UNSIGNED. A
+DATE branch now produces `20240229` where the implicit DATETIME
+alignment previously produced `20240229000000`. A DATETIME branch keeps
+its existing fractional-second carry behavior.
+
+Explicit DATETIME casts, ordinary selector output and its DATETIME
+metadata, and casts of derived-column values retain their existing
+semantics.
+
+QA required: yes. This changes user-visible SQL results. Verify the
+reported two-row CASE query and the related IF, explicit-widening, and
+projected-value cases on the target QA build.
+
+Validation at `ecbbc9d71784e32c855ad034f7c17ff23d1da10c` on linux/amd64:
+
+- Counterfactual on base `8f79f6b214adfc718f3ba3c5cfe806fa64ff300c`:
+reversing only the planner fix with the final regression fixture
+produced two expected fai
+
+**File**: `pkg/sql/plan/temporal_integer_cast.go` (modified, +28/-10)
+```diff
+@@ -69,6 +69,31 @@ func isTemporalIntegerPolicyCast(expr *Expr) bool {
+ 	return id == function.CAST && overload == function.TemporalCastIntegerOverload
+ }
+ 
++func unwrapTemporalIntegerWidening(expr *Expr, selectorArm bool) *Expr {
++	for temporalIntegerSource(expr) {
++		cast := expr.GetF()
++		if cast == nil || cast.Func == nil || cast.Func.ObjName != "cast" ||
++			len(cast.Args) != 2 || cast.GetSyntaxExplicitCast() {
++			break
++		}
++		if _, overload := function.DecodeOverloadID(cast.Func.Obj); overload != 0 {
++			break
++		}
++		source := cast.Args[0]
++		// CASE/IF temporarily align DATE arms to the common DATETIME type.
++		// The integer consumer of the selector still uses that arm's DATE policy.
++		if selectorArm && types.T(source.Typ.Id) == types.T_date && types.T(expr.Typ.Id) == types.T_datetime {
++			return source
++		}
++		// Same-type precision widening preserves the underlying policy.
++		if source.Typ.Id != expr.Typ.Id || source.Typ.Scale > expr.Typ.Scale {
++			break
++		}
++		expr = source
 +	}
-+
-+	racing, _ := NewLocalDomain(types.T_int64, sources*batches*perBatch, sources, 1, 100_000_000)
-+	t.Cleanup(racing.Close)
-+	for id := range sources {
-+		wg.Go(func() {
-+			p, err := racing.Begin(proc, id, sources)
-+			if err != nil {
-+				return
-+			}
-+			for _, vec := range vecs[id] {
-+				if p.AddVector(proc.Ctx, vec, perBatch) != nil {
-+					return
-+				}
-+			}
-+		})
-+	}
-+	racing.Close()
-+	wg.Wait()
-+	require.Zero(t, g.Snapshot().Used)
++	return expr
 +}
 +
- func TestLocalDomainCompletedCardinalityAdmission(t *testing.T) {
- 	proc, _ := localDomainTestProcess(t, 16<<20)
- 	// The estimate fails the 10% ratio. Actual completed keys may still qualify.
+ // Lower integer evaluation at its value owner, before selection and subquery
+ // materialization erase the distinction between storage values and expressions.
+ // A selector forwards one branch's policy; a common-value producer owns its own
+@@ -77,6 +102,7 @@ func appendTemporalIntegerCast(ctx context.Context, expr *Expr, target Type, bin
+ 	if (types.T(target.Id) != types.T_int64 && types.T(target.Id) != types.T_uint64) || !temporalIntegerSource(expr) {
+ 		return appendCastBeforeExprWithOverload(ctx, expr, target, 1)
+ 	}
++	expr = unwrapTemporalIntegerWidening(expr, false)
+ 	if node, subCtx, program := temporalIntegerScalarOutput(expr, binder); node != nil {
+ 		if len(node.ProjectList) > 0 && subCtx != nil && len(subCtx.results) > 0 {
+ 			// A final result projection above DISTINCT/SORT is a different owner
+@@ -115,22 +141,14 @@ func appendTemporalIntegerCast(ctx context.Context, expr *Expr, target Type, bin
+ 	fn := expr.GetF()
+ 	if fn != nil && fn.Func != nil {
+ 		name := fn.Func.ObjName
+-		if name == "cast" && len(fn.Args) == 2 && !isExplicitPreparedCast(expr) {
+-			_, id := function.DecodeOverloadID(fn.Func.Obj)
+-			source := fn.Args[0]
+-			// Representation-only widening inserted by the conditional resolver does
+-			// not own a new integer policy. Do not strip narrowing or zone conversions.
+-			if id == 0 && source.Typ.Id == expr.Typ.Id && source.Typ.Scale <= expr.Typ.Scale {
+-				return appendTemporalIntegerCast(ctx, source, target, binder)
+-			}
+-		}
+ 		if isExplicitPreparedCast(expr) || name == "coalesce" || name == "least" || name == "greatest" || expr.GetPreparedNumeric().GetIfnullCommonValue() {
+ 			return appendCastBeforeExprWithOverload(ctx, expr, target, function.TemporalCastIntegerOverload)
+ 		}
+ 		if name == "case" || name == "if" || name == "iff" {
+ 			args := append([]*Expr(nil), fn.Args...)
+ 			for _, i := range controlFlowValueIndexes(name, len(args)) {
+-				converted, err := appendTemporalIntegerCast(ctx, args[i], target, binder)
++				source := unwrapTemporalIntegerWidening(args[i], true)
++				converted, err := appendTemporalIntegerCast(ctx, source, target, binder)
+ 				if err != nil {
+ 					return nil, err
+ 				}
+```
+
+**File**: `test/distributed/cases/dtype/temporal_integer_cast.result` (modified, +20/-0)
+```diff
+@@ -294,6 +294,26 @@ execute temporal_alias_order;
+ 2  ¦  2024-02-29 23:59:59.500000000
+ deallocate prepare temporal_alias_order;
+ drop table temporal_text_values;
++create table mixed_temporal_values(id int primary key, d date, dt6 datetime(6));
++insert into mixed_temporal_values values (1,'2024-02-29','2024-02-29 23:59:59.500000'), (2,'2024-01-31','2024-01-31 23:59:59.500000');
++select id, cast(case when id=1 then d else dt6 end as signed) as outer_cast, case when id=1 then cast(d as signed) else cast(dt6 as signed) end as branch_cast from mixed_temporal_values order by id;
++➤ id[4,32,0]  ¦  outer_cast[-5,64,0]  ¦  branch_cast[-5,64,0]  𝄀
++1  ¦  20240229  ¦  20240229  𝄀
++2  ¦  20240201000000  ¦  20240201000000
++select cast(case when id=1 then cast(d as datetime(6)) else dt6 end as signed) as widened, case when id=1 then d else dt6 end as raw_case from mixed_temporal_values where id=1;
++➤ widened[-5,64,0]  ¦  raw_case[93,26,0]  𝄀
++20240229000000  ¦  2024-02-29 00:00:00
++select id, cast(if(id=2,dt6,d) as unsigned) as mixed_if, cast(case when id=1 then d when id=0 then cast(cast(9223372036854775807 + cast(id as signed) as char) as datetime(6)) end as unsigned) as guarded_case from mixed_temporal_values order by id;
++➤ id[4,32,0]  ¦  mixed_if[-5,64,0]  ¦  guarded_case[-5,64,0]  𝄀
++1  ¦  20240229  ¦  20240229  𝄀
++2  ¦  20240201000000  ¦  null
++select cast(raw_case as char) as raw_case, cast(raw_case as signed) as projected_cast from (select case when id=1 then d else dt6 end as raw_case from mixed_temporal_values where id=1) as q;
++➤ raw_case[12,65535,0]  ¦  projected_cast[-5,64,0]  𝄀
++2024-02-29 00:00:00.000000  ¦  20240229000000
++create table mixed_temporal_output as select case when id=1 then d else dt6 end as raw_case from mixed_temporal_values;
++select column_type, datetime_precision from information_schema.columns where table_schema=database() and table_name='mixed_temporal_output';
++➤ column_type[12,65535,0]  ¦  datetime_precision[-5,64,0]  𝄀
++datetime(6)  ¦  6
+ drop database temporal_integer_cast;
+ set time_zone = @temporal_integer_saved_zone;
+ set session sql_mode = @temporal_integer_saved_mode;
+```
+
+**File**: `test/distributed/cases/dtype/temporal_integer_cast.sql` (modified, +9/-0)
+```diff
+@@ -192,6 +192,15 @@ execute temporal_alias_order;
+ deallocate prepare temporal_alias_order;
+ drop table temporal_text_values;
+ 
++-- An integer consumer of mixed DATE/DATETIME selectors keeps the selected branch's policy.
++create table mixed_temporal_values(id int primary key, d date, dt6 datetime(6));
++insert into mixed_temporal_values values (1,'2024-02-29','2024-02-29 23:59:59.500000'), (2,'2024-01-31','2024-01-31 23:59:59.500000');
++select id, cast(case when id=1 then d else dt6 end as signed) as outer_cast, case when id=1 then cast(d as signed) else cast(dt6 as signed) end as branch_cast from mixed_temporal_values order by id;
++select cast(case when id=1 then cast(d as datetime(6)) else dt6 end as signed) as widened, case when id=1 then d else dt6 end as raw_case from mixed_temporal_values where id=1;
++select id, cast(if(id=2,dt6,d) as unsigned) as mixed_if, cast(case when id=1 then d when id=0 then cast(cast(9223372036854775807 + cast(id as signed) as char) as datetime(6)) end as unsigned) as guarded_case from mixed_temporal_values order by id;
++select cast(raw_case as char) as raw_case, cast(raw_case as signed) as projected_cast from (select case when id=1 then d else dt6 end as raw_case from mixed_temporal_values where id=1) as q;
++create table mixed_temporal_output as select case when id=1 then d else dt6 end as raw_case from mixed_temporal_values;
++select column_type, datetime_precision from information_schema.columns where table_schema=database() and table_name='mixed_temporal_output';
+ drop database temporal_integer_cast;
+ set time_zone = @temporal_integer_saved_zone;
+ set session sql_mode = @temporal_integer_saved_mode;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #34383** (2026-12-11): perf(test): reduce redundant UT Racing work (@XuPeng-SH)
-- **PR #34382** (2026-12-11): fix(ci): roll out coverage native cache header fix (@XuPeng-SH)
-- **PR #34381** (closed): perf(test): skip unused OPT simulation (@XuPeng-SH)
-- **PR #34380** (2026-12-11): perf(runtimefilter): let a join-build domain's sources add keys at the same time (@zuyu)
-- **PR #34378** (2026-12-11): [4.2-dev] test: isolate canceled delete cache deadlines (@XuPeng-SH)
-- **PR #34377** (2026-12-11): perf(test): shorten single-runner UT racing critical paths (@XuPeng-SH)
+- **PR #34509** (2026-12-12): fileservice: wait for queued whole-object prefetch workers to exit (@XuPeng-SH)
+- **PR #34505** (2026-12-12): [4.2-dev] test: isolate the checkpoint timeout in the ENUM/SET restore test (@XuPeng-SH)
+- **PR #34503** (2026-12-12): [4.2-dev] test: synchronize role-rule migration and cross-CN write checks (@XuPeng-SH)
+- **PR #34502** (2026-12-12): fix(ci): roll out coverage support for MatrixOne without libmo (@fengttt)
+- **PR #34501** (2026-12-12): refactor(skills): share MatrixOne development and review checks (@XuPeng-SH)
+- **PR #34500** (2026-12-12): test(fileservice): wait for column fills before checking request release (@XuPeng-SH)
 
 ---
 
@@ -4330,54 +3542,38 @@ uses (NEON or AVX2), under that stripe's lock.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. frontend): wait for source export cleanup on migration fallback
+## X. plan): preserve HEX/BIT values in explicit DECIMAL casts
 
 **RULE**:
-When implementing operations in `pkg/frontend/migrate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/frontend/authenticate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2bb2b16e`: frontend): wait for source export cleanup on migration fallback. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d371acfd`: plan): preserve HEX/BIT values in explicit DECIMAL casts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/frontend/migrate.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/frontend/authenticate.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"time"
-// A timed-out export may still be unwinding on the source CN when the Proxy
-// resumes the original connection. Bound the request's wait for that unwind;
-// an unresponsive lifecycle operation must not retain a connection forever.
-const migrationRequestWaitTimeout = 10 * time.Second
-
-	// exportInProgress distinguishes source export from reset, import and other
-	// lifecycle operations. Only export permits an ordinary request to wait.
-	exportInProgress bool
-	// exportRequestPending reserves one request waiting for source export
-	// cleanup. It does not grant session ownership. The timestamp is published
-	// separately so the disconnect monitor can see the waiter without taking
-	// the lifecycle lock.
-	exportRequestPending   bool
-	exportRequestStartedAt atomic.Int64
-	// exportRequestWaitHook is test-only; it observes a request waiting for the
-	// source export without allowing it to access the session concurrently.
-	exportRequestWaitHook func(context.Context)
-	return mc.beginOperationWithKind(ctx, false)
-}
-
-func (mc *migrateController) beginExportWithContext(ctx context.Context) (context.Context, bool) {
-	return mc.beginOperationWithKind(ctx, true)
-}
-
-func (mc *migrateContro
+// Calls to other SQL functions bind with the callee's own persisted policy.
+	radix := plan2.SQLBodyReferencesRadix(body, sqlMode)
+		body = function.EncodeSQLUdfBody(body)
+	return function.EncodeSQLRadixBody(body, radix)
+	if definition.lang == string(tree.SQL) {
+		definition.body = function.EncodeSQLRadixBody(definition.body, plan2.SQLProcedureBodyReferencesRadix(definition.body, definition.sqlMode))
+	}
+		spBody, interpreter.radixMagnitude = function.DecodeSQLRadixBody(spBody)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	return mc.startOperationLocked(ctx)
-	if mc.closed || mc.inProgress || mc.requestInProgress {
+// Store definition metadata only when the body binds POW itself. Calls to
+// other SQL functions are bound with the callee's own persisted policy.
+		return function.EncodeSQLUdfBody(body)
+	return body
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2bb2b16e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d371acfd` are properly handled with clean fallback behavior.
