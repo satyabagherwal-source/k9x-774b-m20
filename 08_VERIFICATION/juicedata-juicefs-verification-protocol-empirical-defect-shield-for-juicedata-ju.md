@@ -4,22 +4,22 @@
 {
   "source_repository": "juicedata/juicefs",
   "source_url": "https://github.com/juicedata/juicefs",
-  "source_version": "f249f157",
+  "source_version": "85df3c18",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T12:31:35.189Z",
+  "timestamp": "2026-12-12T07:18:22.879Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-juicedata-juicefs",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [juicedata/juicefs](https://github.com/juicedata/juicefs) (Revision: `f249f157`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T12:31:35.189Z`  
+> **Provenance**: Harvested from [juicedata/juicefs](https://github.com/juicedata/juicefs) (Revision: `85df3c18`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T07:18:22.879Z`  
 > **Learning ID**: `learn-github-juicedata-juicefs`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `juicedata/juicefs` (Commit: `f249f157`)
+- **Target Repository**: `juicedata/juicefs` (Commit: `85df3c18`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T12:31:32.926Z  
+> **Harvest Timestamp**: 2026-12-12T07:18:20.992Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14819 stars
+- **Stars / Engagement**: 14833 stars
 
 ---
 
@@ -1170,11 +1170,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7996** (2026-12-09): **object/storj: remove storjBackoff retry wrapper**
-  *Symptoms*: ## Problem  `storjClient` wraps every request in `storjBackoff` to retry `uplink.ErrTooManyRequests` up to 4 times (7.5s total sleep without jitter). However, JuiceFS already has upper-layer retry mechanisms across its callers — including FUSE / SDK / S3 gateway (`cachedStore.upload` and `vfs.sliceReader` via `--io-retries`), `juicefs sync` (`try` / `ListAll`), and `juicefs format`.  Keeping a separate retry loop inside `pkg/object/storj.go` compounds with upper-layer retries, distorts request latency/error metrics and per-request timeouts, and is inconsistent with other object storage backends (S3, OSS, OBS, BOS, Qiniu), where SDK-level retries are explicitly disabled (e.g., #6113).  ## Change  - Remove `storjBackoff` and its wrapping in `pkg/object/storj.go`. - Simplify `Put` by removing the `io.ReadSeeker` rewind logic and `putOnce` helper that were only needed for internal retries.  ## Validation  - `go vet ./pkg/object/...` — passed - `go build ./pkg/object/...` and `go build -tags nostorj ./pkg/object/...` — passed - `go test ./pkg/object/...` — passed (`TestStorj` skipped locally without `STORJ_ACCESS_GRANT`/`STORJ_BUCKET`)
+- **Issue #8011** (2026-12-11): **sync: rewrite parallelDownloader as an ordered queue of futures**
+  *Symptoms*: Alternative to #7989.  ## Problem  Each prefetched block holds a slot of the shared `concurrent` limit until `Read` consumes it. The same limit is used by `doCopySingle0`, `doCopyRange` and checksum comparisons, so unread blocks also stall those tasks. `Close()` returned unread buffers to the pool without releasing their slots, and the scheduler blocked unconditionally on `concurrent <- 1`. A failed copy could exhaust the limit and block retries and other copies forever.  The root cause is that slot ownership is spread across the worker, the `buffers` map and `Read` (copying outside the lock), coordinated by a `sync.Cond`. Patching `Close()` on top of that leaves Read/Close races (double release, recycling a buffer being copied, `Wait` never woken).  ## Change  Replace the map + `Cond` with an ordered queue of one-shot result channels (`chan chan block`), and split the two limits:  - `concurrent` is held only while a block is being downloaded. - Prefetched memory is bounded by a separate `downloadBufs` limit (`Threads` blocks, same total as before), held until the block is consumed. - The scheduler acquires both in file order, enqueues a result channel, then starts the download. - Whoever receives a block from the queue owns its buffer slot: `Read` releases it after consuming the block; after the downloader is closed or fails, the scheduler discards the blocks `Read` did not take, so each slot is released exactly once. - The first download error cancels the downloader with th
 
-- **Issue #7993** (2026-12-09): **sdk/java: pass explicit terminate flag to jfs_term**
-  *Symptoms*: ## Problem  #6939 added a third `terminate` argument to the native `jfs_term`, but the Java binding still declares and calls it with two arguments. The flag is therefore read from an undefined register, so closing the last Java handle of a filesystem may randomly keep it cached or fully close it (close session, stop background tasks). Long-running services that repeatedly open and close handles (e.g. HiveServer2 with doAs) can then re-initialize the filesystem unpredictably.  ## Change  Declare `terminate` in the Java binding and pass `0`, so `close()` deterministically keeps the filesystem cached for reuse, matching the Java behavior before #6939. The native library is bundled in the jar, so there is no Java/native version skew.  ## Validation  - Not compiled locally (no Maven/Hadoop toolchain available); relying on CI. - The Go-side `terminate=0` path is covered by libjfs tests in #7975.  ## Risks and open questions  - Java `close()` never fully closes the shared filesystem; the session is released by stale-session cleanup after JVM exit. Fully closing on JVM shutdown (e.g. pass `1` when a shutdown is in progress) can be a follow-up. - Related: #7975 (per-filesystem metrics pushers). 
+- **Issue #8010** (2026-12-11): **ci: run govulncheck only on schedule**
+  *Symptoms*: `govulncheck` can report newly disclosed vulnerabilities in the existing Go toolchain or dependencies independently of PR changes, causing unrelated PR checks to fail.  Run it only in the daily scheduled security workflow. Keep the scan, report upload, and failure notification unchanged. Other security jobs retain their existing triggers.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1191,513 +1191,267 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f249f157` (2026-12-10)
-**Commit Message**: sync: propagate context and shut down gracefully on signal (#7926)
+### Incident Patch 1: `299e2e43` (2026-12-11)
+**Commit Message**: gateway: block reserved system prefixes in single-bucket mode (#7982)
 
-**File**: `cmd/sync.go` (modified, +44/-1)
+**File**: `pkg/gateway/gateway.go` (modified, +48/-11)
 ```diff
-@@ -17,18 +17,22 @@
- package cmd
- 
- import (
-+	"context"
- 	"errors"
- 	"fmt"
- 	"io"
- 	"net"
- 	_ "net/http/pprof"
- 	"net/url"
- 	"os"
-+	"os/signal"
- 	"path/filepath"
- 	"regexp"
- 	"runtime"
- 	"strconv"
- 	"strings"
-+	"syscall"
-+	"time"
- 
- 	"github.com/juicedata/juicefs/pkg/fs"
- 	"github.com/juicedata/juicefs/pkg/metric"
-@@ -650,5 +654,44 @@ func doSync(c *cli.Context) error {
- 			metric.RegisterToConsul(c.String("consul"), metricsAddr, metadata)
- 		}
- 	}
--	return sync.Sync(src, dst, config)
-+	signal.Ignore(syscall.SIGPIPE)
-+	if config.Manager != "" {
-+		return sync.Sync(c.Context, src, dst, config)
-+	}
-+	ctx, cancel := context.WithCancel(c.Context)
-+	defer cancel()
-+
-+	sigCh := make(chan os.Signal, 2)
-+	signal.Notify(sigCh, syscall.SIGINT, syscall.SIGTERM)
-+	done := make(chan struct{})
-+	defer func() {
-+		signal.Stop(sigCh)
-+		close(done)
-+	}()
-+	go func() {
-+		var firstSig os.Signal
-+		select {
-+		case firstSig = <-sigCh:
-+			logger.Infof("Received signal %s, cancelling sync...", firstSig)
-+			cancel()
-+		case <-done:
-+			return
-+		}
-+		first := time.Now()
-+		for {
-+			select {
-+			case sig := <-sigCh:
-+				// the same signal may be delivered twice, e.g. by timeout(1) to the process group and relayed by sudo
-+				if sig == firstSig && time.Since(first) < time.Second {
-+					continue
-+				}
-+				logger.Warnf("Received signal %s again, exiting immediately", sig)
-+				os.Exit(1)
-+			case <-done:
-+				return
-+			}
-+		}
-+	}()
-+
-+	return sync.Sync(ctx, src, dst, config)
- }
-```
-
-**File**: `pkg/sync/checkpoint.go` (modified, +0/-22)
-```diff
-@@ -25,12 +25,10 @@ import (
- 	"io"
- 	"maps"
- 	"os"
--	"os/signal"
- 	"path"
- 	"slices"
- 	"strings"
- 	"sync"
--	"syscall"
- 	"time"
- 
- 	"github.com/juicedata/juicefs/pkg/object"
-@@ -818,26 +816,6 @@ func (m *CheckpointManager) StartPeriodicSave(interval time.Duration) {
- 	}()
+@@ -259,6 +259,30 @@ func (n *jfsObjects) path(p ...string) string {
+ 	return sep + minio.PathJoin(p...)
  }
  
--func (m *CheckpointManager) SaveOnSignal() {
--	sigChan := make(chan os.Signal, 1)
--	signal.Notify(sigChan, syscall.SIGINT, syscall.SIGTERM)
--
--	go func() {
--		<-sigChan
--		logger.Infof("Received signal, saving checkpoint...")
--		m.Stop()
--
--		if err := m.Save(m.checkpoint); err != nil {
--			logger.Errorf("Failed to save checkpoint on signal: %v", err)
--		} else {
--			logger.Infof("Checkpoint saved successfully")
--		}
--
--		// TODO: use context cancel.
--		os.Exit(0)
--	}()
--}
--
- func trackCheckpointCompletion(key string, err error, mgr *CheckpointManager, config *Config) {
- 	if !config.EnableCheckpoint {
- 		return
-```
-
-**File**: `pkg/sync/checkpoint_test.go` (modified, +6/-6)
-```diff
-@@ -447,7 +447,7 @@ func TestRestoreFromCheckpointChildPrefixKeys(t *testing.T) {
- 	config := newTestConfig()
- 	seedCheckpoint(t, src, dst, config)
- 
--	if err := Sync(src, dst, config); err != nil {
-+	if err := Sync(ctx, src, dst, config); err != nil {
- 		t.Fatalf("Sync: %v", err)
- 	}
- 
-@@ -479,7 +479,7 @@ func TestProduceFromListChildPrefixKeys(t *testing.T) {
- 	config.FilesFrom = tmpFile.Name()
- 	seedCheckpoint(t, src, dst, config)
- 
--	if err := Sync(src, dst, config); err != nil {
-+	if err := Sync(ctx, src, dst, config); err != nil {
- 		t.Fatalf("Sync: %v", err)
- 	}
- 
-@@ -518,7 +518,7 @@ func TestRestorePrefixDedup(t *testing.T) {
- 		wg.Add(1)
- 		go func() {
- 			defer wg.Done()
--			restorePrefixFromCheckpoint(tasks, src, dst, "p/", config, mgr)
-+			restorePrefixFromCheckpoint(ctx, tasks, src, dst, "p/", config, mgr)
- 		}()
- 	}
- 	wg.Wait()
-@@ -563,7 +563,7 @@ func TestRestoreListDonePrefix(t *testing.T) {
- 		t.Fatalf("save checkpoint: %v", err)
- 	}
- 
--	Sync(src, dst, config)
-+	Sync(ctx, src, dst, config)
- 
- 	// Only the pending key should be synced
- 	assertDstHasKeys(t, dst, "dir/sub/pending")
-@@ -611,7 +611,7 @@ func TestSyncCheckpointForceResetStartsFresh(t *testing.T) {
- 
- 	config := newTestConfig()
- 	config.CheckpointForceReset = true
--	if err := Sync(src, dst, config); err != nil {
-+	if err := Sync(ctx, src, dst, config); err != nil {
- 		t.Fatalf("Sync with checkpoint force reset: %v", err)
- 	}
- 
-@@ -643,7 +643,7 @@ func TestProduceFromListOverlappingPrefixes(t *testing.T) {
- 	config.FilesFrom = tmpFile.Name()
- 	seedCheckpoint(t, src, dst, config)
- 
--	if err := Sync(src, dst, config); err != nil {
-+	if err := Sync(ctx, src, dst, config); err != nil {
- 		t.Fatalf("Sync: %v", err)
- 	}
- 
-```
-
-**File**: `pkg/sync/cluster.go` (modified, +26/-8)
-```diff
-@@ -239,15 +239,28 @@ func sendStats(addr string, multipartUploads *workerMultipartUploads) {
- 	}
- }
- 
--func startManager(config *Config, tasks <-chan object.Object, checkpointMgr *CheckpointManager) (string, func(), error) {
-+func startManager(ctx context.Context, config *Config, tasks <-chan object.Object, checkpointMgr *CheckpointManager) (string, func(), error) {
- 	mux := http.NewServeMux()
- 	mux.HandleFunc("/fetch", func(w http.ResponseWriter, req *http.Request) {
-+		if ctx.Err() != nil {
-+			_, _ = w.Write([]byte("[]"))
-+			return
++func (n *jfsObjects) isReservedObject(bucket, object string) bool {
++	if n.gConf.MultiBucket || bucket != n.gConf.Bucket {
++		return false
++	}
++	clean := path.Clean(sep + object)
++	for _, reserved := range []string{metaBucket, minio.MinioMetaBucket} {
++		prefix := sep + reserved
++		if clean == prefix || strings.HasPrefix(clean, prefix+sep) {
++			return true
 +		}
- 		var objs []object.Object
- 		var total int64
--		obj, ok := <-tasks
--		if !ok {
-+		var obj object.Object
-+		var ok bool
-+		select {
-+		case obj, ok = <-tasks:
-+			if !ok {
-+				_, _ = w.Write([]byte("[]"))
-+				return
-+			}
-+		case <-ctx.Done():
- 			_, _ = w.Write([]byte("[]"))
- 			return
-+		case <-req.Context().Done():
-+			return
- 		}
- 		objs = append(objs, obj)
- 		total += obj.Size()
-@@ -365,7 +378,7 @@ func startManager(config *Config, tasks <-chan object.Object, checkpointMgr *Che
- // were dispatched but never acknowledged (e.g. the worker was lost), so retry them together
- // with the failed keys once, unless they exceed 20% of the objects in this run.
- // resumed is the number of objects handled by previous runs.
--func retryUnfinished(src, dst object.ObjectStorage, config *Config, checkpointMgr *CheckpointManager, resumed int64) {
-+func retryUnfinished(ctx context.Context, src, dst object.ObjectStorage, config *Config, checkpointMgr *CheckpointManager, resumed int64) {
- 	objs, nFailed := checkpointMgr.unfinishedObjects()
- 	if len(objs) == 0 {
- 		return
-@@ -390,15 +403,19 @@ func retryUnfinished(src, dst object.ObjectStorage, config *Config, checkpointMg
- 
- 	tasks := make(chan object.Object, config.Threads)
- 	go func() {
-+		defer close(tasks)
- 		for _, o := range objs {
--			tasks <- o
-+			select {
-+			case tasks <- o:
-+			case <-ctx.Done():
-+				return
-+			}
- 		}
--		close(tasks)
- 	}()
- 	var wg sync.WaitGroup
- 	for range config.Threads {
- 		wg.Go(func() {
--			worker(tasks, src, dst, config, checkpointMgr, checkpointMgr)
-+			worker(ctx, tasks, src, dst, config, checkpointMgr, checkpointMgr)
- 		})
- 	}
- 	wg.Wait()
-@@ -450,7 +467,7 @@ func prepareWorkerCommand(host, address, path string, config *Config) ([]string,
- 		return nil, nil, fmt.Errorf("marshal worker config: %s", err)
- 	}
- 
--	args := []string{"-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=4", host, path}
-+	args := []string{"-o", "BatchMode=yes", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=4", host, path}
- 	args = append(args, workerArgs...)
- 	args = append(args, "--manager", address)
- 	if !config.Verbose && !config.Quiet {
-@@ -513,6 +530,7 @@ func launchWorker(address string, config *Config, wg *sync.WaitGroup) {
- 			defer clear(payload)
- 			logger.Debugf("launch worker command args: [ssh, %q]", strings.Join(args, ", "))
- 			cmd = exec.Command("ssh", args...)
-+			isolateWorkerProcess(cmd)
- 			cmd.Stdin = bytes.NewReader(payload)
- 			stderr, err := cmd.StderrPipe()
- 			if err != nil {
-```
-
-**File**: `pkg/sync/cluster_test.go` (modified, +76/-9)
-```diff
-@@ -19,12 +19,14 @@ import (
- 	"bytes"
- 	"context"
- 	"errors"
-+	"fmt"
- 	"io"
- 	"net/http"
- 	_ "net/http/pprof"
- 	"os"
- 	"os/user"
- 	"strings"
-+	"sync/atomic"
- 	"syscall"
- 	"testing"
- 	"time"
-@@ -70,7 +72,7 @@ func TestCluster(t *testing.T) {
- 	todo := make(chan object.Object, 100)
- 	var conf Config
- 	conf.Workers = []string{workerAddr}
--	addr, stop, err := startManager(&conf, todo, nil)
-+	addr, stop, err := startManager(ctx, &conf, todo, nil)
- 	if err != nil {
- 		t.Fatal(err)
- 	}
-@@ -135,8 +137,8 @@ func TestPrepareWorkerCommandRedactsSecretsInArgs(t *testing.T) {
- 		t.Fatal(err)
- 	}
- 	command := strings.Join(args, " ")
--	if !strings.HasPrefix(command, "-o ServerAliveInterval=15 -o ServerAliveCountMax=4 worker.example.com ") {
--		t.Fatalf("worker command should enable ssh keepalive: %s", command)
-+	if !strings.HasPrefix(command, "-o BatchMode=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=4 worker.example.com ") {
-+		t.Fatalf("worker command should enable batch mode and ssh keepalive: %s", command)
- 	}
- 	for _, secret := range []string{"test-secret-key", "env-secret-key", "env-session-token"} {
- 		if strings.Contains(command, secret) {
-@@ -311,7 +313,7 @@ func TestRetryUnfinished(t *testing.T) {
- 		handled.IncrInt64(9) // all but lost were handled
- 		failed.Increment()
- 
--		retryUnfinished(src, dst, config, mgr, 0)
-+		retryUnfinished(ctx, src, dst, config, mgr, 0)
- 
- 		assertDstHasKeys(t, dst, "lost", "fail")
- 		if objs, n := mgr.unfinishedObjects(); len(objs) != 0 || n != 0 {
-@@ -333,7 +335,7 @@ func TestRetryUnfinished(t *testing.T) {
- 		mgr.MarkCompleted("done")
- 		mgr.MarkFailed("fail")
- 
--		retryUnfinished(src, dst, config, mgr, 0)
-+		retryUnfinished(ctx, src, dst, config, mgr, 0)
- 
- 		for _, key := range []string{"lost", "fail"} {
- 			if _, err := dst.Head(ctx, key); err == nil {
-@@ -354,7 +356,7 @@ func TestRetryUnfinished(t *testing.T) {
- 		handled.IncrInt64(9)
- 		failed.Increment()
- 
--		retryUnfinished(src, failPutStore{dst}, config, mgr, 0)
-+		retryUnfinished(ctx, src, failPutStore{dst}, config, mgr, 0)
- 
- 		if n := failed.Current(); n != 2 {
- 			t.Fatalf("expect 2 failed, got %d", n)
-@@ -378,7 +380,7 @@ func TestRetryUnfinished(t *testing.T) {
- 		handled.IncrInt64(4)
- 		failed.Increment()
- 
--		retryUnfinished(src, dst, config, mgr, 6)
-+		retryUnfinished(ctx, src, dst, config, mgr, 6)
- 
- 		if _, err := dst.Head(ctx, "lost"); err == nil {
- 			t.Fatalf("lost should not be retried")
-@@ -396,7 +398,7 @@ func TestRetryUnfinished(t *testing.T) {
- 			mgr.MarkCompleted("done")
- 			handled.IncrInt64(4)
- 
--			retryUnfinished(src, dst, config, mgr, 0)
-+			retryUnfinished(ctx, src, dst, config, mgr, 0)
- 
- 			if _, err := dst.Head(ctx, "lost"); err == nil {
- 				t.Fatalf("lost should not be retried with %s", name)
-@@ -411,11 +413,76 @@ func TestRetryUnfinished(t *testing.T) {
- 		mgr.MarkCompleted("done")
- 		handled.IncrInt64(4)
- 
--		retryUnfinished(src, dst, config, mgr, 0)
-+		retryUnfinished(ctx, src, dst, config, mgr, 0)
- 
- 		assertDstHasKeys(t, dst, "lost")
- 		if _, err := src.Head(ctx, "lost"); err == nil {
- 			t.Fatalf("lost should be deleted from src")
- 		}
- 	})
- }
-+
-+func TestClusterCancelFinishesFetchedBatch(t *testing.T) {
-+	src, _ := object.CreateStorage("mem", "", "", "", "")
-+	dstBase, _ := object.CreateStorage("mem", "", "", "", "")
-+	mgrCfg := newTestConfig()
-+	mgrCfg.Threads, mgrCfg.Workers, mgrCfg.ManagerAddr = 1, []string{"127.0.0.1"}, "127.0.0.1:0"
-+	ckptMgr := NewCheckpointManager(src, dstBase, mgrCfg)
-+
-+	todo := make(chan object.Object, 20)
-+	addJob := func(i int) string {
-+		key := fmt.Sprintf("k-%02d", i)
-+		putObjects(t, src, key)
-+		o, err := src.Head(ctx, key)
-+		if err != nil {
-+			t.Fatalf("head %s: %v", key, err)
-+		}
-+		ckptMgr.AddPendingKey("", o)
-+		todo <- o
-+		return key
 +	}
-+	// Seed 3 jobs so the first batch blocks fetchJobs on tasks (buffer 1) while k-00 is in flight.
-+	fetched := []string{addJob(0), addJob(1), addJob(2)}
-+
-+	mgrCtx, mgrCancel := context.WithCancel(context.Background())
-+	addr, stop, err := startManager(mgrCtx, mgrCfg, todo, ckptMgr)
-+	if err != nil {
-+		t.Fatalf("startManager: %v", err)
-+	}
-+	defer stop()
-+
-+	putStarted, putRelease := make(chan struct{}, 1), make(chan struct{})
-+	var puts atomic.Int32
-+	dst := &hookPutStore{
-+		ObjectStorage: dstBase,
-+		onPut: func(string) {
-+			if puts.Add(1) == 1 {
-+				putStarted <- struct{}{}
-+				<-putRelease
-+			}
-+		},
-+	}
-+
-+	workerCfg := newTestConfig()
-+	workerCfg.Threads, workerCfg.Manager = 1, addr
-+	errCh := make(chan error, 1)
-+	go func() { errCh <- Sync(context.Background(), src, dst, workerCfg) }()
-+
-+	<-putStarted
-+	for i := 3; i < 10; i++ {
-+		addJob(i)
-+	}
-+	mgrCancel()
-+	close(putRelease)
-+
-+	if err := <-errCh; err != nil {
-+		t.Fatalf("worker Sync: %v", err)
-+	}
-+	if n := puts.Load(); n != 3 {
-+		t.Fatalf("expected 3 Puts, got %d", n)
-+	}
-+	assertDstHasKeys(t, dstBase, fetched...)
-+	if unfinished, nFailed := ckptMgr.unfinishedObjects(); nFailed != 0 || len(unfinished) != 7 {
-+		t.Fatalf("expecte
-```
-
-**File**: `pkg/sync/cluster_unix.go` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+//go:build !windows
-+// +build !windows
-+
-+/*
-+ * JuiceFS, Copyright 2026 Juicedata, Inc.
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+package sync
-+
-+import (
-+	"os/exec"
-+	"syscall"
-+)
-+
-+func isolateWorkerProcess(cmd *exec.Cmd) {
-+	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
++	return false
 +}
-```
-
-**File**: `pkg/sync/cluster_windows.go` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+/*
-+ * JuiceFS, Copyright 2026 Juicedata, Inc.
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
 +
-+package sync
++func (n *jfsObjects) checkObject(ctx context.Context, bucket, object string) error {
++	if err := n.checkBucket(ctx, bucket); err != nil {
++		return err
++	}
++	if n.isReservedObject(bucket, object) {
++		return minio.PrefixAccessDenied{Bucket: bucket, Object: object}
++	}
++	return nil
++}
 +
-+import "os/exec"
-+
-+func isolateWorkerProcess(cmd *exec.Cmd) {}
-```
-
-**File**: `pkg/sync/sorted_list.go` (modified, +5/-1)
-```diff
-@@ -109,7 +109,11 @@ func listCommonPrefixWithExternalSort(ctx context.Context, store object.ObjectSt
- 				if onChildPrefix != nil {
- 					onChildPrefix(d.Key())
- 				}
--				cp <- d
-+				select {
-+				case cp <- d:
-+				case <-ctx.Done():
-+					return
-+				}
- 			}
+ func (n *jfsObjects) tpath(p ...string) string {
+ 	return sep + metaBucket + n.path(p...)
+ }
+@@ -415,6 +439,9 @@ func (n *jfsObjects) isLeaf(bucket, leafPath string) bool {
+ 
+ func (n *jfsObjects) listDirFactory() minio.ListDirFunc {
+ 	return func(bucket, prefixDir, prefixEntry string) (emptyDir bool, entries []*minio.Entry, delayIsLeaf bool) {
++		if n.isReservedObject(bucket, prefixDir) {
++			return true, nil, false
++		}
+ 		f, eno := n.fs.Open(mctx, n.path(bucket, prefixDir), 0)
+ 		if eno != 0 {
+ 			return fs.IsNotExist(eno), nil, false
+@@ -430,7 +457,7 @@ func (n *jfsObjects) listDirFactory() minio.ListDirFunc {
+ 		if eno != 0 {
+ 			return
  		}
- 		for o := range sorted {
+-		root := n.path(bucket, prefixDir) == "/"
++		root := path.Clean(n.path(bucket, prefixDir)) == sep
+ 		for _, fi := range fis {
+ 			if root && (fi.Name() == metaBucket || fi.Name() == minio.MinioMetaBucket) {
+ 				continue
+@@ -579,7 +606,7 @@ func (n *jfsObjects) setFileAtime(p string, atime int64) {
+ }
+ 
+ func (n *jfsObjects) DeleteObject(ctx context.Context, bucket, object string, options minio.ObjectOptions) (info minio.ObjectInfo, err error) {
+-	if err = n.checkBucket(ctx, bucket); err != nil {
++	if err = n.checkObject(ctx, bucket, object); err != nil {
+ 		return
+ 	}
+ 	err = n.delObj(bucket, object)
+@@ -669,6 +696,10 @@ func (n *jfsObjects) DeleteObjects(ctx context.Context, bucket string, objects [
+ 	}
+ 	delMap := make(map[string][]int)
+ 	for idx, o := range objects {
++		if n.isReservedObject(bucket, o.ObjectName) {
++			errs[idx] = minio.PrefixAccessDenied{Bucket: bucket, Object: o.ObjectName}
++			continue
++		}
+ 		if strings.HasSuffix(o.ObjectName, sep) {
+ 			continue
+ 		}
+@@ -705,7 +736,7 @@ func (n *jfsObjects) DeleteObjects(ctx context.Context, bucket string, objects [
+ 	_ = g.Wait()
+ 	// A directory emptied by the file batch needs no marker update.
+ 	for idx, o := range objects {
+-		if strings.HasSuffix(o.ObjectName, sep) {
++		if errs[idx] == nil && strings.HasSuffix(o.ObjectName, sep) {
+ 			errs[idx] = jfsToObjectErr(ctx, n.delObj(bucket, o.ObjectName), bucket, o.ObjectName)
+ 		}
+ 	}
+@@ -745,10 +776,10 @@ func (n *jfsObjects) CopyObject(ctx context.Context, srcBucket, srcObject, dstBu
+ 	unlock := n.writeLocks.lock(dstBucket, dstObject)
+ 	defer unlock()
+ 
+-	if err = n.checkBucket(ctx, srcBucket); err != nil {
++	if err = n.checkObject(ctx, srcBucket, srcObject); err != nil {
+ 		return
+ 	}
+-	if err = n.checkBucket(ctx, dstBucket); err != nil {
++	if err = n.checkObject(ctx, dstBucket, dstObject); err != nil {
+ 		return
+ 	}
+ 	dst := n.path(dstBucket, dstObject)
+@@ -857,7 +888,7 @@ var buffPool = sync.Pool{
+ }
+ 
+ func (n *jfsObjects) GetObjectInfo(ctx context.Context, bucket, object string, opts minio.ObjectOptions) (objInfo minio.ObjectInfo, err error) {
+-	if err = n.checkBucket(ctx, bucket); err != nil {
++	if err = n.checkObject(ctx, bucket, object); err != nil {
+ 		return
+ 	}
+ 	fi, eno := n.fs.Stat(mctx, n.path(bucket, object))
+@@ -1047,7 +1078,7 @@ func (n *jfsObjects) PutObject(ctx context.Context, bucket string, object string
+ 	unlock := n.writeLocks.lock(bucket, object)
+ 	defer unlock()
+ 
+-	if err = n.checkBucket(ctx, bucket); err != nil {
++	if err = n.checkObject(ctx, bucket, object); err != nil {
+ 		return
+ 	}
+ 	var tagStr string
+@@ -1114,7 +1145,7 @@ func (n *jfsObjects) PutObject(ctx context.Context, bucket string, object string
+ }
+ 
+ func (n *jfsObjects) NewMultipartUpload(ctx context.Context, bucket string, object string, opts minio.ObjectOptions) (uploadID string, err error) {
+-	if err = n.checkBucket(ctx, bucket); err != nil {
++	if err = n.checkObject(ctx, bucket, object); err != nil {
+ 		return
+ 	}
+ 	uploadID = minio.MustGetUUID()
+@@ -1256,7 +1287,7 @@ func (n *jfsObjects) ListMultipartUploads(ctx context.Context, bucket string, pr
+ 				continue
+ 			}
+ 			object := string(object_)
+-			if !strings.HasPrefix(object, prefix) {
++			if n.isReservedObject(bucket, object) || !strings.HasPrefix(object, prefix) {
+ 				continue
+ 			}
+ 			if keyMarker != "" && (object < keyMarker || (object == keyMarker && (uploadIDMarker == "" || uploadID <= uploadIDMarker))) {
+@@ -1336,7 +1367,7 @@ func (n *jfsObjects) checkUploadIDExists(ctx context.Context, bucket, object, up
+ 	if id, parseErr :
+```
+
+**File**: `pkg/gateway/gateway_test.go` (modified, +220/-0)
+```diff
+@@ -1391,3 +1391,223 @@ func TestMultipartListing(t *testing.T) {
+ 		}
+ 	}
+ }
++
++func TestSingleBucketReservedPrefixes(t *testing.T) {
++	ctx := context.Background()
++	opts := minio.ObjectOptions{}
++	jfsObj, jfs, bucket := newTestGateway(t, Config{ObjTag: true})
++
++	if err := jfsObj.MakeBucketWithLocation(ctx, minio.MinioMetaBucket, minio.BucketOptions{}); err != nil {
++		t.Fatalf("create meta bucket: %v", err)
++	}
++	iamKey := "config/iam/users/alice/identity.json"
++	iamData := []byte(`{"secretKey":"top-secret"}`)
++	if _, err := jfsObj.PutObject(ctx, minio.MinioMetaBucket, iamKey, newTestPutObjReader(t, bytes.NewReader(iamData), iamData), opts); err != nil {
++		t.Fatalf("put internal iam config: %v", err)
++	}
++
++	uploadID, err := jfsObj.NewMultipartUpload(ctx, bucket, "in-progress.bin", opts)
++	if err != nil {
++		t.Fatalf("start multipart upload: %v", err)
++	}
++	partData := []byte("secret-part")
++	if _, err := jfsObj.PutObjectPart(ctx, bucket, "in-progress.bin", uploadID, 1, newTestPutObjReader(t, bytes.NewReader(partData), partData), opts); err != nil {
++		t.Fatalf("put part: %v", err)
++	}
++	partKey := path.Join(metaBucket, "uploads", uploadID[:subDirPrefix], uploadID, "1")
++
++	allowedKeys := []string{"normal.txt", ".system/ok", ".minio.sys2/ok", "sub/.sys/ok"}
++	for _, key := range allowedKeys {
++		data := []byte("ok-" + key)
++		if _, err := jfsObj.PutObject(ctx, bucket, key, newTestPutObjReader(t, bytes.NewReader(data), data), opts); err != nil {
++			t.Fatalf("put allowed key %q: %v", key, err)
++		}
++	}
++
++	assertDenied := func(t *testing.T, op, key string, err error) {
++		t.Helper()
++		var denied minio.PrefixAccessDenied
++		if !errors.As(err, &denied) {
++			t.Fatalf("%s(%q): got err %v, want PrefixAccessDenied", op, key, err)
++		}
++	}
++
++	reservedKeys := []string{
++		minio.MinioMetaBucket,
++		minio.MinioMetaBucket + "/",
++		minio.MinioMetaBucket + "/" + iamKey,
++		"/" + minio.MinioMetaBucket + "/" + iamKey,
++		"//" + minio.MinioMetaBucket + "/" + iamKey,
++		"./" + minio.MinioMetaBucket + "/" + iamKey,
++		"a/../" + minio.MinioMetaBucket + "/" + iamKey,
++		metaBucket,
++		metaBucket + "/",
++		partKey,
++		"/" + partKey,
++		"//" + partKey,
++		"a/../" + partKey,
++	}
++
++	srcInfo, err := jfsObj.GetObjectInfo(ctx, bucket, "normal.txt", opts)
++	if err != nil {
++		t.Fatalf("stat normal.txt: %v", err)
++	}
++
++	for _, key := range reservedKeys {
++		payload := []byte("evil")
++		_, err = jfsObj.GetObjectInfo(ctx, bucket, key, opts)
++		assertDenied(t, "GetObjectInfo", key, err)
++		_, err = jfsObj.GetObjectNInfo(ctx, bucket, key, nil, nil, 0, opts)
++		assertDenied(t, "GetObjectNInfo", key, err)
++		_, err = jfsObj.PutObject(ctx, bucket, key, newTestPutObjReader(t, bytes.NewReader(payload), payload), opts)
++		assertDenied(t, "PutObject", key, err)
++		_, err = jfsObj.CopyObject(ctx, bucket, key, bucket, "leak.txt", srcInfo, opts, opts)
++		assertDenied(t, "CopyObject(src)", key, err)
++		_, err = jfsObj.CopyObject(ctx, bucket, "normal.txt", bucket, key, srcInfo, opts, opts)
++		assertDenied(t, "CopyObject(dst)", key, err)
++		_, err = jfsObj.DeleteObject(ctx, bucket, key, opts)
++		assertDenied(t, "DeleteObject", key, err)
++		_, err = jfsObj.NewMultipartUpload(ctx, bucket, key, opts)
++		assertDenied(t, "NewMultipartUpload", key, err)
++		_, err = jfsObj.PutObjectPart(ctx, bucket, key, uploadID, 2, newTestPutObjReader(t, bytes.NewReader(payload), payload), opts)
++		assertDenied(t, "PutObjectPart", key, err)
++		_, err = jfsObj.CopyObjectPart(ctx, bucket, key, bucket, "in-progress.bin", uploadID, 2, 0, int64(len(payload)), srcInfo, opts, opts)
++		assertDenied(t, "CopyObjectPart(src)", key, err)
++		_, err = jfsObj.CopyObjectPart(ctx, bucket, "normal.txt", bucket, key, uploadID, 2, 0, int64(len(payload)), srcInfo, opts, opts)
++		assertDenied(t, "CopyObjectPart(dst)", key, err)
++		_, err = jfsObj.CompleteMultipartUpload(ctx, bucket, key, uploadID, nil, opts)
++		assertDenied(t, "CompleteMultipartUpload", key, err)
++		_, err = jfsObj.GetMultipartInfo(ctx, bucket, key, uploadID, opts)
++		assertDenied(t, "GetMultipartInfo", key, err)
++		_, err = jfsObj.ListObjectParts(ctx, bucket, key, uploadID, 0, 10, opts)
++		assertDenied(t, "ListObjectParts", key, err)
++		err = jfsObj.AbortMultipartUpload(ctx, bucket, key, uploadID, opts)
++		assertDenied(t, "AbortMultipartUpload", key, err)
++		_, err = jfsObj.PutObjectTags(ctx, bucket, key, "k=v", opts)
++		assertDenied(t, "PutObjectTags", key, err)
++		_, err = jfsObj.GetObjectTags(ctx, bucket, key, opts)
++		assertDenied(t, "GetObjectTags", key, err)
++		_, err = jfsObj.DeleteObjectTags(ctx, bucket, key, opts)
++		assertDenied(t, "DeleteObjectTags", key, err)
++	}
++
++	// Batch DeleteObjects rejects reserved files and directories while deleting normal keys.
++	deleteBatch := []minio.ObjectToDelete{
++		{ObjectName: "normal.txt"},
++		{ObjectName: minio.MinioMetaBucket + "/" + iamKey},
++		{ObjectName: minio.MinioMetaBucket + "/"},
++		{ObjectName: partKey},
++		{ObjectName: metaBucket + "/"},
++	}
++	_, errs := jfsOb
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8011** (closed): sync: rewrite parallelDownloader as an ordered queue of futures (@jiefenghuang)
+- **PR #8010** (2026-12-11): ci: run govulncheck only on schedule (@jiefenghuang)
+- **PR #8009** (2026-12-11): chunk: hand off a shared fetch when its owner is canceled (@jiefenghuang)
+- **PR #8003** (2026-12-11): deps: update minio for CRC32, CRC32C, SHA1 and SHA256 trailers (@myangitzh)
+- **PR #8000** (closed): chunk: retry a shared block fetch cancelled by another reader (@imssurya)
 - **PR #7996** (2026-12-09): object/storj: remove storjBackoff retry wrapper (@zxh326)
-- **PR #7993** (2026-12-09): sdk/java: pass explicit terminate flag to jfs_term (@jiefenghuang)
-- **PR #7990** (closed): sync: return an error instead of panicking on a malformed checkpoint (@driftwright)
-- **PR #7987** (2026-12-08): ci: track the latest pyxattr release in xattr tests (@zxh326)
-- **PR #7984** (2026-12-08): meta: count cloned directory stats from the cloned entries (@jiefenghuang)
-- **PR #7981** (2026-12-09): sdk: make cache-mode configurable (@myangitzh)
 
 ---
 
@@ -1717,74 +1471,75 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sync: propagate context and shut down gracefully on signal
+## X. gateway: block reserved system prefixes in single-bucket mode
 
 **RULE**:
-When implementing operations in `cmd/sync.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/gateway/gateway.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f249f157`: sync: propagate context and shut down gracefully on signal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `299e2e43`: gateway: block reserved system prefixes in single-bucket mode. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/sync.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/gateway/gateway.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"context"
-	"os/signal"
-	"syscall"
-	"time"
-	signal.Ignore(syscall.SIGPIPE)
-	if config.Manager != "" {
-		return sync.Sync(c.Context, src, dst, config)
+func (n *jfsObjects) isReservedObject(bucket, object string) bool {
+	if n.gConf.MultiBucket || bucket != n.gConf.Bucket {
+		return false
 	}
-	ctx, cancel := context.WithCancel(c.Context)
-	defer cancel()
-
-	sigCh := make(chan os.Signal, 2)
-	signal.Notify(sigCh, syscall.SIGINT, syscall.SIGTERM)
-	done := make(chan struct{})
-	defer func() {
-		signal.Stop(sigCh)
-		close(done)
-	}()
-	go func() {
-		var firstSig os.Signal
-		select {
-		case firstSig = <-sigCh:
-			logger.Infof("Received signal %s, cancelling sync...", firstSig)
-			cancel()
-		case <-done:
-			return
+	clean := path.Clean(sep + object)
+	for _, reserved := range []string{metaBucket, minio.MinioMetaBucket} {
+		prefix := sep + reserved
+		if clean == prefix || strings.HasPrefix(clean, prefix+sep) {
+			return true
 		}
-		first := time.Now()
-		for {
-			select {
-			case sig := <-sigCh:
-				// the same signal may be delivered twice, e.g. by timeout(1) to the process group and relayed by sudo
-				if sig == firstSig && time.Since(first) < time.Second {
-					continue
-				}
-				logger.Warnf("Received signal %s again, exiting immediately", sig)
-				os.Exit(1)
-			case <-done:
-				return
-			}
-		}
-	}()
+	}
+	return false
+}
 
-	return sync.Sync(ctx, src, dst, config)
+func (n *jfsObjects) checkObject(ctx context.Context, bucket, object string) error {
+	if err := n.checkBucket(ctx, bucket); err != nil {
+		return err
+	}
+	if n.isReservedObject(bucket, object) {
+		return minio.PrefixAccessDenied{Bucket: bucket, Object: object}
+	}
+	return nil
+}
+
+		if n.isReservedObject(bucket, prefixDir) {
+			return true, nil, false
+		}
+		root := path.Clean(n.path(bucket, prefixDir)) == sep
+	if err = n.checkObject(ctx, bucket, object); err != nil {
+		if n.isReservedObject(bucket, o.ObjectName) {
+			errs[idx] = minio.PrefixAccessDenied{Bucket: bucket, Object: o.ObjectName}
+			continue
+		}
+		if errs[idx] == nil && strings.HasSuffix(o.ObjectName, sep) {
+	if err = n.checkObject(ctx, srcBucket, srcObject); err != nil {
+	if err = n.checkObject(ctx, dstBucket, dstObject); err != nil {
+	if err = n.checkObj
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	return sync.Sync(src, dst, config)
+		root := n.path(bucket, prefixDir) == "/"
+	if err = n.checkBucket(ctx, bucket); err != nil {
+		if strings.HasSuffix(o.ObjectName, sep) {
+	if err = n.checkBucket(ctx, srcBucket); err != nil {
+	if err = n.checkBucket(ctx, dstBucket); err != nil {
+	if err = n.checkBucket(ctx, bucket); err != nil {
+	if err = n.checkBucket(ctx, bucket); err != nil {
+	if err = n.checkBucket(ctx, bucket); err != nil {
+			if !strings.HasPrefix(object, prefix) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f249f157` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `299e2e43` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

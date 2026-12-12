@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T07:07:01.076Z",
+  "last_updated": "2026-12-12T07:18:22.573Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1610,14 +1610,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
-      "content_hash": "2338ad07728075ed21b59a95941cb0a82a54f3bbdc5d0ecf24aa05c2ce8a171c",
-      "verified_at": "2026-12-11T05:56:08.810Z",
+      "content_hash": "df0cdb75a1d233fc23d19bb75f6777dc7b7c955953e18e023fe380f5ab85f97e",
+      "verified_at": "2026-12-12T07:18:12.735Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T05:56:08.810Z"
+      "last_updated": "2026-12-12T07:18:12.735Z"
     },
     "google/vit-base-patch16-224": {
       "repository": "google/vit-base-patch16-224",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "ba366343cbfbb7bbbfb76228d1f8b7a688aaee923a0f3e08ee2c2a50d45a4910",
-      "verified_at": "2026-12-10T12:31:34.816Z",
+      "content_hash": "2834c0659e5108bacde6b39d84a983adf9800b4213a8e93655721e7feb088454",
+      "verified_at": "2026-12-12T07:18:22.573Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T12:31:34.816Z"
+      "last_updated": "2026-12-12T07:18:22.573Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",

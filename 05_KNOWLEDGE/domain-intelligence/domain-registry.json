@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T07:07:11.024Z",
+  "last_updated": "2026-12-12T07:18:30.540Z",
   "total_records": 3886,
   "domains": {
     "A": {
@@ -11654,8 +11654,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "bbb0155da7a0ad6d2333adfbb288e76f289b3bd670b0c348246fa7e2072bb101",
-      "created_at": "2026-12-10T12:31:35.538Z"
+      "content_hash": "4ef891e2d186f54850a283d507437595117bb6d1c33ce27b2f1ebb809528e451",
+      "created_at": "2026-12-12T07:18:23.154Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -17424,8 +17424,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8b-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants.md",
       "repository": "Qwen/Qwen3-8B",
-      "content_hash": "0056c8819ac692e3a48fdd4bee4844242121d6210e3ebbf121d84657a5adfe8c",
-      "created_at": "2026-12-11T05:56:09.110Z"
+      "content_hash": "e192890780d5d01eb4fe91b9626c70509dd216a7bdad5925d8baf65e9c2f4baa",
+      "created_at": "2026-12-12T07:18:13.054Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-core-invariants",
@@ -17484,8 +17484,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-8b-lear.md",
       "repository": "hf-qwen-qwen3-8b-learnings",
-      "content_hash": "d6925fac89334805f514a58444a3ac3fda0aaadeff8f04e126dedf54482159f2",
-      "created_at": "2026-12-11T05:56:30.619Z"
+      "content_hash": "fc1dfac4defc8e1a9625a88e8e1d6d8f274635a6e4998f4eabd5806e3a288eaa",
+      "created_at": "2026-12-12T07:18:26.723Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-learnings-core-invariants",
@@ -25621,8 +25621,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "46c092ecfa94797659a793dd23080d8879bded3a57b5228d85710354de8013c7",
-      "created_at": "2026-12-09T14:58:09.543Z"
+      "content_hash": "1806f61a71e897bf5fcab4394f81007290e04f32e3c223fa3e8fc4edb3fe6fec",
+      "created_at": "2026-12-12T07:18:27.747Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",
@@ -32982,8 +32982,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "a1c3e482e8c21135f7ced2dcd1909118cc1a77ddd9af9e9a7fe58947f33390ae",
-      "created_at": "2026-12-12T03:59:59.490Z"
+      "content_hash": "40496185fe60e855c217f51da8f7b01e268142dfc5b1446db84d3aea54659ceb",
+      "created_at": "2026-12-12T07:18:30.540Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T14:58:09.058Z",
+  "timestamp": "2026-12-12T07:18:27.290Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-juicedata-juicefs-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [juicedata-juicefs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T14:58:09.058Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T07:18:27.290Z`  
 > **Learning ID**: `LEARN-EVO-juicedata-juicefs-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from juicedata-juicefs-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source**: github ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
-> **Source Version**: `7e052c97`  
+> **Source Version**: `85df3c18`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T14:57:29.319Z  
+> **Timestamp**: 2026-12-12T07:18:20.996Z  
 > **Learning ID**: `learn-github-juicedata-juicefs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T14:57:29.314Z  
+> **Harvest Timestamp**: 2026-12-12T07:18:20.992Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14814 stars
+- **Stars / Engagement**: 14833 stars
 
 ---
 
@@ -1187,11 +1187,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7996** (2026-12-09): **object/storj: remove storjBackoff retry wrapper**
-  *Symptoms*: ## Problem  `storjClient` wraps every request in `storjBackoff` to retry `uplink.ErrTooManyRequests` up to 4 times (7.5s total sleep without jitter). However, JuiceFS already has upper-layer retry mechanisms across its callers — including FUSE / SDK / S3 gateway (`cachedStore.upload` and `vfs.sliceReader` via `--io-retries`), `juicefs sync` (`try` / `ListAll`), and `juicefs format`.  Keeping a separate retry loop inside `pkg/object/storj.go` compounds with upper-layer retries, distorts request latency/error metrics and per-request timeouts, and is inconsistent with other object storage backends (S3, OSS, OBS, BOS, Qiniu), where SDK-level retries are explicitly disabled (e.g., #6113).  ## Change  - Remove `storjBackoff` and its wrapping in `pkg/object/storj.go`. - Simplify `Put` by removing the `io.ReadSeeker` rewind logic and `putOnce` helper that were only needed for internal retries.  ## Validation  - `go vet ./pkg/object/...` — passed - `go build ./pkg/object/...` and `go build -tags nostorj ./pkg/object/...` — passed - `go test ./pkg/object/...` — passed (`TestStorj` skipped locally without `STORJ_ACCESS_GRANT`/`STORJ_BUCKET`)
+- **Issue #8011** (2026-12-11): **sync: rewrite parallelDownloader as an ordered queue of futures**
+  *Symptoms*: Alternative to #7989.  ## Problem  Each prefetched block holds a slot of the shared `concurrent` limit until `Read` consumes it. The same limit is used by `doCopySingle0`, `doCopyRange` and checksum comparisons, so unread blocks also stall those tasks. `Close()` returned unread buffers to the pool without releasing their slots, and the scheduler blocked unconditionally on `concurrent <- 1`. A failed copy could exhaust the limit and block retries and other copies forever.  The root cause is that slot ownership is spread across the worker, the `buffers` map and `Read` (copying outside the lock), coordinated by a `sync.Cond`. Patching `Close()` on top of that leaves Read/Close races (double release, recycling a buffer being copied, `Wait` never woken).  ## Change  Replace the map + `Cond` with an ordered queue of one-shot result channels (`chan chan block`), and split the two limits:  - `concurrent` is held only while a block is being downloaded. - Prefetched memory is bounded by a separate `downloadBufs` limit (`Threads` blocks, same total as before), held until the block is consumed. - The scheduler acquires both in file order, enqueues a result channel, then starts the download. - Whoever receives a block from the queue owns its buffer slot: `Read` releases it after consuming the block; after the downloader is closed or fails, the scheduler discards the blocks `Read` did not take, so each slot is released exactly once. - The first download error cancels the downloader with th
 
-- **Issue #7993** (2026-12-09): **sdk/java: pass explicit terminate flag to jfs_term**
-  *Symptoms*: ## Problem  #6939 added a third `terminate` argument to the native `jfs_term`, but the Java binding still declares and calls it with two arguments. The flag is therefore read from an undefined register, so closing the last Java handle of a filesystem may randomly keep it cached or fully close it (close session, stop background tasks). Long-running services that repeatedly open and close handles (e.g. HiveServer2 with doAs) can then re-initialize the filesystem unpredictably.  ## Change  Declare `terminate` in the Java binding and pass `0`, so `close()` deterministically keeps the filesystem cached for reuse, matching the Java behavior before #6939. The native library is bundled in the jar, so there is no Java/native version skew.  ## Validation  - Not compiled locally (no Maven/Hadoop toolchain available); relying on CI. - The Go-side `terminate=0` path is covered by libjfs tests in #7975.  ## Risks and open questions  - Java `close()` never fully closes the shared filesystem; the session is released by stale-session cleanup after JVM exit. Fully closing on JVM shutdown (e.g. pass `1` when a shutdown is in progress) can be a follow-up. - Related: #7975 (per-filesystem metrics pushers). 
+- **Issue #8010** (2026-12-11): **ci: run govulncheck only on schedule**
+  *Symptoms*: `govulncheck` can report newly disclosed vulnerabilities in the existing Go toolchain or dependencies independently of PR changes, causing unrelated PR checks to fail.  Run it only in the daily scheduled security workflow. Keep the scan, report upload, and failure notification unchanged. Other security jobs retain their existing triggers.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1208,876 +1208,267 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb420e84` (2026-12-09)
-**Commit Message**: ci: add security workflow, fuzz/regression tests, and upgrade CodeQL (#7963)
+### Incident Patch 1: `299e2e43` (2026-12-11)
+**Commit Message**: gateway: block reserved system prefixes in single-bucket mode (#7982)
 
-Signed-off-by: YunhuiChen <[REDACTED_EMAIL]>
-
-**File**: `.github/scripts/security/README.md` (added, +62/-0)
+**File**: `pkg/gateway/gateway.go` (modified, +48/-11)
 ```diff
-@@ -0,0 +1,62 @@
-+# Security checks
-+
-+`.github/workflows/security.yml` runs deterministic baseline scans (`govulncheck`,
-+`gosec`) and `-race` security regression / seed-corpus tests on PRs and pushes
-+touching Go code, dependencies, security checks, or fuzz corpora. Short random
-+fuzzing (3m per affected target) also runs on PRs that modify fuzz test files,
-+fuzz corpora, or shared fuzz infrastructure (`pkg/securitytest/`, `security.yml`);
-+extended random fuzzing (15m per target by default) runs nightly on `main` via
-+`schedule` and on demand via `workflow_dispatch`. Static semantic taint analysis
-+across Go, Java (`sdk/java`), and Python (`sdk/python`) also runs in
-+`.github/workflows/codeql-analysis.yml` using the `security-extended` query
-+suite.
-+
-+| Job | What it does | Fails on |
-+|-----|--------------|----------|
-+| govulncheck | Known CVEs reachable from our code | Findings missing from `govulncheck-baseline.txt`, or an empty/truncated report |
-+| gosec | High-signal rules only (see `GOSEC_RULES`) | Findings exceeding per-`(rule, file)` counts in `gosec-baseline.txt`, or a report with package load errors / no scanned files |
-+| regression | `TestSecurity*` tests and checked-in fuzz corpora (with `-race`) | Any failure or data race |
-+| fuzz | Affected `Fuzz*` targets on fuzz-related PRs (3m), or every `Fuzz*` target nightly / via `workflow_dispatch` (15m), corpus cached across runs | Any invariant violation or panic |
-+
-+Regenerate a baseline after fixing or accepting findings:
-+
-+```bash
-+python3 .github/scripts/security/check_baseline.py gosec gosec.json .github/scripts/security/gosec-baseline.txt --update
-+python3 .github/scripts/security/check_baseline.py govulncheck govulncheck.json .github/scripts/security/govulncheck-baseline.txt --update
-+```
-+
-+Baseline maintenance: entries are keyed by OSV ID (govulncheck) and by
-+`(rule, file)` count (gosec), so unrelated edits do not churn them. Entries that
-+are no longer reported do not fail the build, but are listed in the job summary
-+and annotated as a warning; remove them with `--update` in the same PR that
-+fixes the finding, so the baseline only ever shrinks. `check_baseline.py` has
-+unit tests (`check_baseline_test.py`) that run in the gosec job.
-+
-+## Where the tests live
-+
-+Fuzz targets and security regression tests stay next to the code they test
-+(`**/*_fuzz_test.go`, `**/*_security_test.go`) because they exercise
-+unexported package internals. They carry `//go:build security`, so regular unit
-+test workflows do not build or run them; only `security.yml` does. Shared
-+helpers live in `pkg/securitytest`.
-+
-+Run them locally without external services:
-+
-+```bash
-+go test ./cmd/... ./pkg/... ./sdk/... -race -tags security -run '^(TestSecurity|Fuzz)'
-+go test ./pkg/gateway -tags security -run '^$' -fuzz '^FuzzGatewayObjectPathConfined$' -fuzztime 1m
-+```
-+
-+## Writing a target
-+
-+- Put `//go:build security` as the first line of new security/fuzz test files.
-+- Fuzz code that parses or maps untrusted input: S3/WebDAV request paths,
-+  `sync` / `file://` object keys, `.jfs.control` messages, disk cache files,
-+  handle/restart state files, metadata `dump`/`load` streams, and binary
-+  changelog/slice decoders.
-+- Assert a concrete security invariant, not just "no panic" (for example,
-+  "accepted object keys stay confined under the configured prefix",
-+  "unauthenticated/non-owner callers are rejected", or "malformed headers do not
-+  trigger unbounded allocations").
-+- Wrap assertions in `securitytest.Run` so panics and `securitytest.Violatef`
-+  reports fail the test cleanly.
-```
-
-**File**: `.github/scripts/security/check_baseline.py` (added, +240/-0)
-```diff
-@@ -0,0 +1,240 @@
-+#!/usr/bin/env python3
-+"""Compare security scanner output with a checked-in baseline.
-+
-+Only findings missing from the baseline fail the check, so the nightly job
-+reports regressions instead of the whole historical backlog.
-+
-+    check_baseline.py govulncheck govulncheck.json govulncheck-baseline.txt [--update]
-+    check_baseline.py gosec gosec.json gosec-baseline.txt [--update]
-+"""
-+import argparse
-+import json
-+import os
-+import sys
-+
-+
-+def iter_json_stream(text):
-+    dec = json.JSONDecoder()
-+    i = 0
-+    while True:
-+        while i < len(text) and text[i].isspace():
-+            i += 1
-+        if i >= len(text):
-+            return
-+        obj, i = dec.raw_decode(text, i)
-+        yield obj
-+
-+
-+class ReportError(Exception):
-+    """The scanner report is missing, truncated, or the scan did not cover the code."""
-+
-+
-+def govulncheck_findings(path):
-+    """Vulnerabilities whose vulnerable symbol is reachable from our code."""
-+    found = {}
-+    with open(path) as f:
-+        text = f.read()
-+    try:
-+        objs = list(iter_json_stream(text))
-+    except ValueError as e:
-+        raise ReportError("govulncheck report is not a valid JSON stream: %s" % e)
-+    # A complete run always starts with a config message; an empty or truncated
-+    # report would otherwise look like "no findings".
-+    if not any("config" in obj for obj in objs if isinstance(obj, dict)):
-+        raise ReportError("govulncheck report has no config message (empty or truncated report)")
-+    for obj in objs:
-+        finding = obj.get("finding") if isinstance(obj, dict) else None
-+        if not finding or not finding.get("trace"):
-+            continue
-+        frame = finding["trace"][0]
-+        if not frame.get("function"):
-+            continue  # module/package-level only, not called
-+        osv = finding["osv"]
-+        desc = "%s@%s (fixed in %s)" % (
-+            frame.get("module", "?"), frame.get("version", "?"),
-+            finding.get("fixed_version") or "none")
-+        found.setdefault(osv, desc)
-+    return found
-+
-+
-+def load_gosec_report(path):
-+    """Load a gosec JSON report and reject reports that did not scan the code.
-+
-+    gosec runs with -no-fail and still writes a report when packages fail to
-+    load or type-check; those packages are silently skipped. Treat such a
-+    report as a failure instead of "no new findings".
-+    """
-+    try:
-+        with open(path) as f:
-+            data = json.load(f)
-+    except ValueError as e:
-+        raise ReportError("gosec report is not valid JSON: %s" % e)
-+    if not isinstance(data, dict) or "Issues" not in data or "Stats" not in data:
-+        raise ReportError("gosec report is missing Issues/Stats (truncated or wrong format)")
-+    errors = data.get("Golang errors") or {}
-+    if errors:
-+        details = []
-+        for fpath, errs in sorted(errors.items()):
-+            for e in errs or []:
-+                details.append("%s:%s: %s" % (fpath, e.get("line", "?"), e.get("error", e)))
-+        raise ReportError("gosec could not load %d file(s), they were not scanned:\n  %s" % (
-+            len(errors), "\n  ".join(details[:20])))
-+    stats = data.get("Stats") or {}
-+    if not stats.get("files"):
-+        raise ReportError("gosec scanned 0 files")
-+    return data
-+
-+
-+def gosec_findings(path, root):
-+    """Group findings by (rule_id, file) so refactoring a baselined line does not break CI."""
-+    data = load_gosec_report(path)
-+    found = {}
-+    for issue in data.get("Issues") or []:
-+        fpath = os.path.realpath(issue["file"])
-+        if not fpath.startswith(root + os.sep):
-+            continue  # cgo-generated files in the build cache
-+        rel = os.path.relpath(fpath, root).replace(os.sep, "/")
-+        key = "%s %s" % (issue["rule_id"], rel)
-+        line_str = str(issue.get("line", ""))
-+        try:
-+            line_num = int(line_str.split("-")[0])
-+        except ValueError:
-+            line_num = 0
-+        found.setdefault(key, []).append((line_num, line_str, issue.get("details", "")))
-+    for k in found:
-+        found[k].sort(key=lambda item: (item[0], item[1], item[2]))
-+    return found
-+
-+
-+def load_baseline(path):
-+    if not os.path.exists(path):
-+        return set()
-+    with open(path) as f:
-+        # "  # ..." is a trailing note; keys never contain two spaces (whitespace is collapsed).
-+        return {l.rstrip("\n").split("  #")[0] for l in f if l.strip() and not l.startswith("#")}
-+
-+
-+def load_gosec_baseline(path):
-+    counts = {}
-+    if not os.path.exists(path):
-+        return counts
-+    with open(path) as f:
-+        for raw in f:
-+            line = raw.rstrip("\n").split("  #")[0].strip()
-+            if not line or line.startswith("#"):
-+                continue
-+            parts = line.split()
-+            if len(parts) < 2:
-+                continue
-+            key = "%s %s" % (parts[0], parts[1])
-+            if len(parts) == 3 and parts[2].isdigit():
-+             
-```
-
-**File**: `.github/scripts/security/check_baseline_test.py` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+#!/usr/bin/env python3
-+"""Unit tests for check_baseline.py.
-+
-+Run: python3 -m unittest discover -s .github/scripts/security -p '*_test.py'
-+"""
-+import json
-+import os
-+import sys
-+import tempfile
-+import unittest
-+
-+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-+import check_baseline  # noqa: E402
-+
-+
-+class CheckBaselineTest(unittest.TestCase):
-+    def setUp(self):
-+        self.tmp = tempfile.TemporaryDirectory()
-+        self.root = os.path.realpath(self.tmp.name)
-+        os.environ.pop("GITHUB_STEP_SUMMARY", None)
-+
-+    def tearDown(self):
-+        self.tmp.cleanup()
-+
-+    def write(self, name, content):
-+        path = os.path.join(self.root, name)
-+        with open(path, "w") as f:
-+            f.write(content if isinstance(content, str) else json.dumps(content))
-+        return path
-+
-+    def gosec(self, report, baseline=""):
-+        return check_baseline.main([
-+            "gosec", self.write("gosec.json", report), self.write("baseline.txt", baseline), "--root", self.root])
-+
-+    def issue(self, rule="G304", fname="a.go", line="10"):
-+        return {"rule_id": rule, "file": os.path.join(self.root, fname), "line": line, "details": "d"}
-+
-+    def test_gosec_clean_report(self):
-+        report = {"Golang errors": {}, "Issues": [], "Stats": {"files": 3}}
-+        self.assertEqual(self.gosec(report), 0)
-+
-+    def test_gosec_new_finding_fails(self):
-+        report = {"Golang errors": {}, "Issues": [self.issue()], "Stats": {"files": 3}}
-+        self.assertEqual(self.gosec(report), 1)
-+        self.assertEqual(self.gosec(report, "G304 a.go 1\n"), 0)
-+
-+    def test_gosec_count_increase_fails(self):
-+        report = {"Golang errors": {}, "Issues": [self.issue(line="1"), self.issue(line="2")], "Stats": {"files": 1}}
-+        self.assertEqual(self.gosec(report, "G304 a.go 1\n"), 1)
-+
-+    def test_gosec_load_errors_fail(self):
-+        report = {"Golang errors": {"/x/b.go": [{"line": 1, "error": "undefined: foo"}]},
-+                  "Issues": [], "Stats": {"files": 3}}
-+        self.assertEqual(self.gosec(report), 2)
-+
-+    def test_gosec_truncated_report_fails(self):
-+        self.assertEqual(self.gosec('{"Issues": ['), 2)
-+        self.assertEqual(self.gosec({"Issues": []}), 2)
-+        self.assertEqual(self.gosec({"Issues": [], "Stats": {"files": 0}}), 2)
-+
-+    def govulncheck(self, objs, baseline=""):
-+        text = "\n".join(json.dumps(o) for o in objs) if isinstance(objs, list) else objs
-+        return check_baseline.main([
-+            "govulncheck", self.write("vuln.json", text), self.write("baseline.txt", baseline)])
-+
-+    def finding(self, osv="GO-2024-0001"):
-+        return {"finding": {"osv": osv, "trace": [{"module": "m", "version": "v1", "function": "F"}]}}
-+
-+    def test_govulncheck(self):
-+        cfg = {"config": {"protocol_version": "v1.0.0"}}
-+        self.assertEqual(self.govulncheck([cfg]), 0)
-+        self.assertEqual(self.govulncheck([cfg, self.finding()]), 1)
-+        self.assertEqual(self.govulncheck([cfg, self.finding()], "GO-2024-0001  # note\n"), 0)
-+
-+    def test_govulncheck_invalid_report_fails(self):
-+        self.assertEqual(self.govulncheck(""), 2)
-+        self.assertEqual(self.govulncheck([self.finding()]), 2)
-+        self.assertEqual(self.govulncheck('{"config": {}}\n{"finding": '), 2)
-+
-+
-+if __name__ == "__main__":
-+    unittest.main()
-```
-
-**File**: `.github/scripts/security/gosec-baseline.txt` (added, +23/-0)
-```diff
-@@ -0,0 +1,23 @@
-+# Known gosec findings (rule, file, count); regenerate with check_baseline.py --update.
-+# Update or remove entries once fixed; new or increased findings fail the security workflow.
-+G108 cmd/format.go 1
-+G108 cmd/gateway.go 1
-+G108 cmd/main.go 1
-+G108 cmd/mdtest.go 1
-+G108 cmd/mount.go 1
-+G108 cmd/sync.go 1
-+G112 pkg/sync/cluster.go 1
-+G112 sdk/go/examples/http/main.go 1
-+G114 cmd/main.go 1
-+G114 cmd/mount.go 1
-+G114 pkg/fs/http.go 2
-+G402 pkg/meta/redis.go 1
-+G402 pkg/object/object_storage.go 1
-+G702 cmd/mount_unix.go 1
-+G703 pkg/meta/interface.go 1
-+G703 pkg/object/sftp.go 3
-+G703 pkg/sync/cluster.go 1
-+G703 pkg/vfs/handle.go 1
-+G703 pkg/vfs/vfs.go 1
-+G704 pkg/object/qiniu.go 2
-+G704 pkg/object/sftp.go 1
-```
-
-**File**: `.github/scripts/security/govulncheck-baseline.txt` (added, +44/-0)
-```diff
-@@ -0,0 +1,44 @@
-+# Known govulncheck findings; regenerate with check_baseline.py --update.
-+# Remove entries once fixed; new findings fail the security workflow.
-+GO-2022-0368  # github.com/coredns/coredns@v1.4.0 (fixed in v1.6.6)
-+GO-2024-2528  # go.etcd.io/etcd@v3.3.27+incompatible (fixed in none)
-+GO-2024-2529  # go.etcd.io/etcd@v3.3.27+incompatible (fixed in none)
-+GO-2024-2530  # go.etcd.io/etcd@v3.3.27+incompatible (fixed in none)
-+GO-2024-3130  # github.com/coredns/coredns@v1.4.0 (fixed in v1.11.0)
-+GO-2025-3743  # github.com/coredns/coredns@v1.4.0 (fixed in v1.12.2)
-+GO-2025-3942  # github.com/coredns/coredns@v1.4.0 (fixed in v1.12.4)
-+GO-2026-4289  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.0)
-+GO-2026-4630  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.2)
-+GO-2026-4635  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.2)
-+GO-2026-4806  # go.etcd.io/etcd@v3.3.27+incompatible (fixed in none)
-+GO-2026-4808  # go.etcd.io/etcd@v3.3.27+incompatible (fixed in none)
-+GO-2026-4969  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.3)
-+GO-2026-5026  # golang.org/x/net@v0.56.0 (fixed in v0.57.0)
-+GO-2026-5164  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.3)
-+GO-2026-5417  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.3)
-+GO-2026-5583  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.3)
-+GO-2026-5667  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.3)
-+GO-2026-6061  # google.golang.org/grpc@v1.80.0 (fixed in v1.82.1)
-+GO-2026-6348  # google.golang.org/grpc@v1.80.0 (fixed in v1.83.1)
-+GO-2026-6354  # golang.org/x/crypto@v0.54.0 (fixed in v0.56.0)
-+GO-2026-6355  # golang.org/x/crypto@v0.54.0 (fixed in v0.56.0)
-+GO-2026-6505  # go.opentelemetry.io/otel/sdk@v1.43.0 (fixed in v1.45.0)
-+GO-2026-6506  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.7)
-+GO-2026-6507  # github.com/coredns/coredns@v1.4.0 (fixed in v1.14.7)
-+GO-2026-6599  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6600  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6603  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6605  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6607  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6608  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6609  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6610  # golang.org/x/net@v0.56.0 (fixed in v0.60.0)
-+GO-2026-6611  # golang.org/x/net@v0.56.0 (fixed in v0.60.0)
-+GO-2026-6612  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6613  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6617  # stdlib@v1.25.14 (fixed in v1.26.9)
-+GO-2026-6629  # golang.org/x/text@v0.40.0 (fixed in v0.41.0)
-+GO-2026-6809  # stdlib@v1.25.14 (fixed in v1.26.10)
-+GO-2026-6859  # stdlib@v1.25.14 (fixed in v1.26.11)
-+GO-2026-6865  # github.com/klauspost/compress@v1.18.0 (fixed in v1.20.2)
-+GO-2026-6974  # go.opentelemetry.io/otel/trace@v1.43.0 (fixed in v1.47.0)
-```
-
-**File**: `.github/workflows/codeql-analysis.yml` (modified, +72/-66)
-```diff
-@@ -1,27 +1,24 @@
--# For most projects, this workflow file will not need changing; you simply need
--# to commit it to your repository.
--#
--# You may wish to alter this file to override the set of languages analyzed,
--# or to provide custom queries or build logic.
--#
--# ******** NOTE ********
--# We have attempted to detect the languages in your repository. Please check
--# the `language` matrix defined below to confirm you have the correct set of
--# supported CodeQL languages.
--#
- name: "CodeQL"
+@@ -259,6 +259,30 @@ func (n *jfsObjects) path(p ...string) string {
+ 	return sep + minio.PathJoin(p...)
+ }
  
- on:
-   push:
--    branches: [ main ]
-+    branches:
-+      - main
-+      - 'ci/**'
-     paths-ignore:
-       - 'docs/**'
--#  pull_request:
--#    The branches below must be a subset of the branches above
--#    branches: [ main ]
-+      - '**.md'
-+      - '.github/scripts/**'
-+  pull_request:
-+    branches:
-+      - main
-+      - 'release-**'
-+    paths-ignore:
-+      - 'docs/**'
-+      - '**.md'
-+      - '.github/scripts/**'
-   schedule:
-     - cron: '28 20 * * 0'
--    
-   workflow_dispatch:
- 
- concurrency:
-@@ -30,9 +27,9 @@ concurrency:
- 
- jobs:
-   analyze:
--    name: Analyze
-+    name: Analyze (${{ matrix.language }})
-     timeout-minutes: 30
--    runs-on: ubuntu-22.04
-+    runs-on: ubuntu-24.04
-     permissions:
-       actions: read
-       contents: read
-@@ -41,61 +38,70 @@ jobs:
-     strategy:
-       fail-fast: false
-       matrix:
--        language: ['java','go']
--        # CodeQL supports [ 'cpp', 'csharp', 'go', 'java', 'javascript', 'python' ]
--        # Learn more:
--        # https://docs.github.com/en/free-pro-team@latest/github/finding-security-vulnerabilities-and-errors-in-your-code/configuring-code-scanning#changing-the-languages-that-are-analyzed
-+        language: ['go', 'java', 'python']
- 
-     steps:
--    - name: Checkout repository
--      uses: actions/checkout@v3
-+      - name: Checkout repository
-+        uses: actions/checkout@v4
-+
-+      - if: matrix.language == 'go'
-+        name: Set up Go
-+        uses: actions/setup-go@v5
-+        with:
-+          go-version: '1.25'
-+          cache: true
- 
--    - name: Set up Java
--      uses: actions/setup-java@v3
--      with:
--        distribution: 'temurin'
--        java-version: '8'
-+      - if: matrix.language == 'java'
-+        name: Set up Java
-+        uses: actions/setup-java@v4
-+        with:
-+          distribution: 'temurin'
-+          java-version: '8'
-+          cache: 'maven'
- 
--    # Initializes the CodeQL tools for scanning.
--    - name: Initialize CodeQL
--      uses: github/codeql-action/init@v2
--      with:
--        languages: ${{ matrix.language }}
--        # If you wish to specify custom queries, you can do so here or in a config file.
--        # By default, queries listed here will override any specified in a config file.
--        # Prefix the list here with "+" to use these queries and those in the config file.
--        # queries: ./path/to/local/query, your-org/your-repo/queries@main
-+      - name: Initialize CodeQL
-+        uses: github/codeql-action/init@v3
-+        with:
-+          languages: ${{ matrix.language }}
-+          queries: security-extended
-+          config: |
-+            paths-ignore:
-+              - '.github/scripts/**'
-+              - 'sdk/java/**/bench/**'
- 
--    # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).
--    # If this step fails, then you should remove it and run the build manually (see below)
--    #- name: Autobuild
--    #  uses: github/codeql-action/autobuild@v2
-+      - if: matrix.language == 'go'
-+        name: Autobuild Go
-+        uses: github/codeql-action/autobuild@v3
- 
--    # ℹ️ Command-line programs to run using the OS shell.
--    # 📚 https://git.io/JvXDl
-+      - if: matrix.language == 'java'
-+        name: Build Java SDK
-+        run: mvn -B clean package -Dmaven.test.skip=true
-+        working-directory: sdk/java/
- 
--    # ✏️ If the Autobuild fails above, remove it and uncomment the following three lines
--    #    and modify them (or add more) to build your code if your project
--    #    uses a compiled language
--    - if: matrix.language == 'go'
--      name: Autobuild
--      uses: github/codeql-action/autobuild@v2
-+      - name: Perform CodeQL Analysis
-+        uses: github/codeql-action/analyze@v3
-+        with:
-+          category: ".github/workflows/codeql-analysis.yml:analyze/language:${{ matrix.language }}"
-+          output: ../results
-+          upload: failure-only
- 
--    - if: matrix.language == 'java'
--      name: build-java
--      run: mvn clean package -Dmaven.test.skip=true
--      working-directory: sdk/java/
--    #- run: |
--    #   make bootstrap
--    #   make release
-+      - name: Filter excluded paths from SARIF
-+        run: |
-+          for f in ../results/*.sarif; do
-+            jq '(.runs[].results) |= map(select(all(.locations[]?.physicalLocation?.artifactLocation?.uri // ""; (startswith(".github/scripts/") or test("^sdk/java/.*/bench/")) | not)))' "$f" > "$f.tmp"
-+            mv "$f.tmp" "$f"
-+          done
- 
--    - name: Perform CodeQL
-```
-
-**File**: `.github/workflows/security.yml` (added, +230/-0)
-```diff
-@@ -0,0 +1,230 @@
-+name: security
-+
-+# Runs deterministic security scans and regression tests on PRs and pushes touching Go code,
-+# dependencies, or security checks; runs short fuzzing on PRs that touch fuzz tests/corpora/infra,
-+# and extended random fuzzing nightly and via workflow_dispatch.
-+on:
-+  push:
-+    branches:
-+      - 'main'
-+      - 'release-**'
-+      - 'ci/**'
-+    paths:
-+      - '**.go'
-+      - 'go.mod'
-+      - 'go.sum'
-+      - '**/testdata/fuzz/**'
-+      - '.github/workflows/security.yml'
-+      - '.github/scripts/security/**'
-+  pull_request:
-+    types: [opened, synchronize, reopened, ready_for_review]
-+    branches:
-+      - 'main'
-+      - 'release-**'
-+    paths:
-+      - '**.go'
-+      - 'go.mod'
-+      - 'go.sum'
-+      - '**/testdata/fuzz/**'
-+      - '.github/workflows/security.yml'
-+      - '.github/scripts/security/**'
-+  schedule:
-+    - cron: '0 18 * * *'
-+  workflow_dispatch:
-+    inputs:
-+      fuzztime:
-+        description: "Fuzzing time per target"
-+        required: false
-+        default: "15m"
-+
-+concurrency:
-+  group: ${{ github.workflow }}-pr-${{ github.event.pull_request.number || github.run_id }}
-+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-+
-+permissions:
-+  contents: read
-+
-+env:
-+  GOVULNCHECK_VERSION: v1.9.0
-+  GOSEC_VERSION: v2.30.0
-+  # High-signal gosec rules only: taint-based command injection / path traversal / SSRF,
-+  # disabled TLS verification, exposed pprof, unbounded decompression, HTTP servers without timeouts.
-+  GOSEC_RULES: G108,G110,G112,G114,G402,G407,G702,G703,G704
-+  # security enables the *_security_test.go / *_fuzz_test.go files (excluded from unittests.yml).
-+  TEST_TAGS: security
-+  # Tests may patch small (inlinable) functions; disable inlining for consistency.
-+  TEST_GCFLAGS: all=-l
-+
-+jobs:
-+  govulncheck:
-+    if: "!github.event.pull_request.draft"
-+    timeout-minutes: 30
-+    # Whole-program call-graph analysis across all backends peaks above standard runner memory.
-+    runs-on: ubuntu-24.04-4-cores
-+    steps:
-+      - uses: actions/checkout@v4
-+      - uses: actions/setup-go@v5
-+        with:
-+          go-version: '1.25'
-+          cache: true
-+      - name: govulncheck
-+        run: |
-+          GOTOOLCHAIN=auto go install golang.org/x/vuln/cmd/govulncheck@${GOVULNCHECK_VERSION}
-+          $(go env GOPATH)/bin/govulncheck -format json . ./cmd/... ./pkg/... ./sdk/go/... > govulncheck.json
-+          python3 .github/scripts/security/check_baseline.py govulncheck govulncheck.json .github/scripts/security/govulncheck-baseline.txt
-+      - uses: actions/upload-artifact@v4
-+        if: always()
-+        with:
-+          name: govulncheck-report
-+          path: govulncheck.json
-+      - name: Send Slack Notification
-+        if: failure() && (github.event_name == 'schedule' || (github.event_name == 'push' && !startsWith(github.ref_name, 'ci/')))
-+        uses: juicedata/slack-notify-action@main
-+        with:
-+          channel-id: "${{ secrets.SLACK_CHANNEL_ID_FOR_JUICEFS_CE_CI_NOTIFY }}"
-+          slack_bot_token: "${{ secrets.SLACK_BOT_TOKEN }}"
-+          workflow_name: ${{ github.workflow }}
-+
-+  gosec:
-+    if: "!github.event.pull_request.draft"
-+    timeout-minutes: 30
-+    runs-on: ubuntu-24.04
-+    steps:
-+      - uses: actions/checkout@v4
-+      - uses: actions/setup-go@v5
-+        with:
-+          go-version: '1.25'
-+          cache: true
-+      - name: Test baseline checker
-+        run: python3 -m unittest discover -s .github/scripts/security -p '*_test.py' -v
-+      - name: gosec
-+        run: |
-+          GOTOOLCHAIN=auto go install github.com/securego/gosec/v2/cmd/gosec@${GOSEC_VERSION}
-+          $(go env GOPATH)/bin/gosec -quiet -include=${GOSEC_RULES} -no-fail -fmt json -out gosec.json . ./cmd/... ./pkg/... ./sdk/go/...
-+          python3 .github/scripts/security/check_baseline.py gosec gosec.json .github/scripts/security/gosec-baseline.txt
-+      - uses: actions/upload-artifact@v4
-+        if: always()
-+        with:
-+          name: gosec-report
-+          path: gosec.json
-+      - name: Send Slack Notification
-+        if: failure() && (github.event_name == 'schedule' || (github.event_name == 'push' && !startsWith(github.ref_name, 'ci/')))
-+        uses: juicedata/slack-notify-action@main
-+        with:
-+          channel-id: "${{ secrets.SLACK_CHANNEL_ID_FOR_JUICEFS_CE_CI_NOTIFY }}"
-+          slack_bot_token: "${{ secrets.SLACK_BOT_TOKEN }}"
-+          workflow_name: ${{ github.workflow }}
-+
-+  # Security regression tests (TestSecurity*) and the checked-in fuzz corpora.
-+  regression:
-+    if: "!github.event.pull_request.draft"
-+    timeout-minutes: 30
-+    runs-on: ubuntu-24.04
-+    outputs:
-+      targets: ${{ steps.list.outputs.targets }}
-+    steps:
-+      - uses: actions/checkout@v4
-+        with:
-+          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}
-+      - uses: actions/setup-go@v5
-+        with:
-+          go-version: '1.25'
-+          cache: true
-+ 
-```
-
-**File**: `cmd/passfd_fuzz_test.go` (added, +222/-0)
-```diff
-@@ -0,0 +1,222 @@
-+//go:build security && !windows
-+
-+package cmd
-+
-+import (
-+	"fmt"
-+	"net"
-+	"os"
-+	"path/filepath"
-+	"runtime"
-+	"syscall"
-+	"testing"
-+
-+	"github.com/juicedata/juicefs/pkg/securitytest"
-+)
-+
-+var passfdKnownIssues []securitytest.KnownIssue
-+
-+func saveAndResetPassFDGlobals(tb testing.TB) {
-+	tb.Helper()
-+	fuseMu.Lock()
-+	oldFD := fuseFd
-+	oldSetting := append([]byte(nil), fuseSetting...)
-+	oldCSI := csiCommPath
-+	fuseFd = 0
-+	fuseSetting = []byte("FUSE")
-+	csiCommPath = ""
-+	fuseMu.Unlock()
-+
-+	tb.Cleanup(func() {
-+		fuseMu.Lock()
-+		if fuseFd > 0 && fuseFd != oldFD {
-+			_ = syscall.Close(fuseFd)
++func (n *jfsObjects) isReservedObject(bucket, object string) bool {
++	if n.gConf.MultiBucket || bucket != n.gConf.Bucket {
++		return false
++	}
++	clean := path.Clean(sep + object)
++	for _, reserved := range []string{metaBucket, minio.MinioMetaBucket} {
++		prefix := sep + reserved
++		if clean == prefix || strings.HasPrefix(clean, prefix+sep) {
++			return true
 +		}
-+		fuseFd = oldFD
-+		fuseSetting = oldSetting
-+		csiCommPath = oldCSI
-+		fuseMu.Unlock()
-+	})
++	}
++	return false
 +}
 +
-+func recordLinuxFDTarget(tracked map[string]struct{}, fd int) {
-+	if runtime.GOOS != "linux" || fd < 0 {
-+		return
++func (n *jfsObjects) checkObject(ctx context.Context, bucket, object string) error {
++	if err := n.checkBucket(ctx, bucket); err != nil {
++		return err
 +	}
-+	if link, err := os.Readlink(fmt.Sprintf("/proc/self/fd/%d", fd)); err == nil && link != "" {
-+		tracked[link] = struct{}{}
++	if n.isReservedObject(bucket, object) {
++		return minio.PrefixAccessDenied{Bucket: bucket, Object: object}
 +	}
++	return nil
 +}
 +
-+func leakedLinuxFDTargets(tb testing.TB, tracked map[string]struct{}) []string {
-+	tb.Helper()
-+	if runtime.GOOS != "linux" || len(tracked) == 0 {
-+		return nil
-+	}
-+	entries, err := os.ReadDir("/proc/self/fd")
-+	if err != nil {
-+		tb.Fatalf("read /proc/self/fd: %v", err)
-+	}
-+	var leaked []string
-+	for _, e := range entries {
-+		link, err := os.Readlink(filepath.Join("/proc/self/fd", e.Name()))
-+		if err != nil {
+ func (n *jfsObjects) tpath(p ...string) string {
+ 	return sep + metaBucket + n.path(p...)
+ }
+@@ -415,6 +439,9 @@ func (n *jfsObjects) isLeaf(bucket, leafPath string) bool {
+ 
+ func (n *jfsObjects) listDirFactory() minio.ListDirFunc {
+ 	return func(bucket, prefixDir, prefixEntry string) (emptyDir bool, entries []*minio.Entry, delayIsLeaf bool) {
++		if n.isReservedObject(bucket, prefixDir) {
++			return true, nil, false
++		}
+ 		f, eno := n.fs.Open(mctx, n.path(bucket, prefixDir), 0)
+ 		if eno != 0 {
+ 			return fs.IsNotExist(eno), nil, false
+@@ -430,7 +457,7 @@ func (n *jfsObjects) listDirFactory() minio.ListDirFunc {
+ 		if eno != 0 {
+ 			return
+ 		}
+-		root := n.path(bucket, prefixDir) == "/"
++		root := path.Clean(n.path(bucket, prefixDir)) == sep
+ 		for _, fi := range fis {
+ 			if root && (fi.Name() == metaBucket || fi.Name() == minio.MinioMetaBucket) {
+ 				continue
+@@ -579,7 +606,7 @@ func (n *jfsObjects) setFileAtime(p string, atime int64) {
+ }
+ 
+ func (n *jfsObjects) DeleteObject(ctx context.Context, bucket, object string, options minio.ObjectOptions) (info minio.ObjectInfo, err error) {
+-	if err = n.checkBucket(ctx, bucket); err != nil {
++	if err = n.checkObject(ctx, bucket, object); err != nil {
+ 		return
+ 	}
+ 	err = n.delObj(bucket, object)
+@@ -669,6 +696,10 @@ func (n *jfsObjects) DeleteObjects(ctx context.Context, bucket string, objects [
+ 	}
+ 	delMap := make(map[string][]int)
+ 	for idx, o := range objects {
++		if n.isReservedObject(bucket, o.ObjectName) {
++			errs[idx] = minio.PrefixAccessDenied{Bucket: bucket, Object: o.ObjectName}
 +			continue
 +		}
-+		if _, ok := tracked[link]; ok {
-+			leaked = append(leaked, e.Name()+"->"+link)
+ 		if strings.HasSuffix(o.ObjectName, sep) {
+ 			continue
+ 		}
+@@ -705,7 +736,7 @@ func (n *jfsObjects) DeleteObjects(ctx context.Context, bucket string, objects [
+ 	_ = g.Wait()
+ 	// A directory emptied by the file batch needs no marker update.
+ 	for idx, o := range objects {
+-		if strings.HasSuffix(o.ObjectName, sep) {
++		if errs[idx] == nil && strings.HasSuffix(o.ObjectName, sep) {
+ 			errs[idx] = jfsToObjectErr(ctx, n.delObj(bucket, o.ObjectName), bucket, o.ObjectName)
+ 		}
+ 	}
+@@ -745,10 +776,10 @@ func (n *jfsObjects) CopyObject(ctx context.Context, srcBucket, srcObject, dstBu
+ 	unlock := n.writeLocks.lock(dstBucket, dstObject)
+ 	defer unlock()
+ 
+-	if err = n.checkBucket(ctx, srcBucket); err != nil {
++	if err = n.checkObject(ctx, srcBucket, srcObject); err != nil {
+ 		return
+ 	}
+-	if err = n.checkBucket(ctx, dstBucket); err != nil {
++	if err = n.checkObject(ctx, dstBucket, dstObject); err != nil {
+ 		return
+ 	}
+ 	dst := n.path(dstBucket, dstObject)
+@@ -857,7 +888,7 @@ var buffPool = sync.Pool{
+ }
+ 
+ func (n *jfsObjects) GetObjectInfo(ctx context.Context, bucket, object string, opts minio.ObjectOptions) (objInfo minio.ObjectInfo, err error) {
+-	if err = n.checkBucket(ctx, bucket); err != nil {
++	if err = n.checkObject(ctx, bucket, object); err != nil {
+ 		return
+ 	}
+ 	fi, eno := n.fs.Stat(mctx, n.path(bucket, object))
+@@ -1047,7 +1078,7 @@ func (n *jfsObjects) PutObject(ctx context.Context, bucket string, object string
+ 	unlock := n.writeLocks.lock(bucket, object)
+ 	defer unlock()
+ 
+-	if err = n.checkBucket(ctx, bucket); err != nil {
++	if err = n.checkObject(ctx, bucket, object); err != nil {
+ 		return
+ 	}
+ 	var tagStr string
+@@ -1114,7 +1145,7 @@ func (n *jfsObjects) PutObject(ctx context.Context, bucket string, object string
+ }
+ 
+ func (n *jfsObjects) NewMultipartUpload(ctx context.Context, bucket string, object string, opts minio.ObjectOptions) (uploadID string, err error) {
+-	if err = n.checkBucket(ctx, bucket); err != nil {
++	if err = n.checkObject(ctx, bucket, object); err != nil {
+ 		return
+ 	}
+ 	uploadID = minio.MustGetUUID()
+@@ -1256,7 +1287,7 @@ func (n *jfsObjects) ListMultipartUploads(ctx context.Context, bucket string, pr
+ 				continue
+ 			}
+ 			object := string(object_)
+-			if !strings.HasPrefix(object, prefix) {
++			if n.isReservedObject(bucket, object) || !strings.HasPrefix(object, prefix) {
+ 				continue
+ 			}
+ 			if keyMarker != "" && (object < keyMarker || (object == keyMarker && (uploadIDMarker == "" || uploadID <= uploadIDMarker))) {
+@@ -1336,7 +1367,7 @@ func (n *jfsObjects) checkUploadIDExists(ctx context.Context, bucket, object, up
+ 	if id, parseErr :
+```
+
+**File**: `pkg/gateway/gateway_test.go` (modified, +220/-0)
+```diff
+@@ -1391,3 +1391,223 @@ func TestMultipartListing(t *testing.T) {
+ 		}
+ 	}
+ }
++
++func TestSingleBucketReservedPrefixes(t *testing.T) {
++	ctx := context.Background()
++	opts := minio.ObjectOptions{}
++	jfsObj, jfs, bucket := newTestGateway(t, Config{ObjTag: true})
++
++	if err := jfsObj.MakeBucketWithLocation(ctx, minio.MinioMetaBucket, minio.BucketOptions{}); err != nil {
++		t.Fatalf("create meta bucket: %v", err)
++	}
++	iamKey := "config/iam/users/alice/identity.json"
++	iamData := []byte(`{"secretKey":"top-secret"}`)
++	if _, err := jfsObj.PutObject(ctx, minio.MinioMetaBucket, iamKey, newTestPutObjReader(t, bytes.NewReader(iamData), iamData), opts); err != nil {
++		t.Fatalf("put internal iam config: %v", err)
++	}
++
++	uploadID, err := jfsObj.NewMultipartUpload(ctx, bucket, "in-progress.bin", opts)
++	if err != nil {
++		t.Fatalf("start multipart upload: %v", err)
++	}
++	partData := []byte("secret-part")
++	if _, err := jfsObj.PutObjectPart(ctx, bucket, "in-progress.bin", uploadID, 1, newTestPutObjReader(t, bytes.NewReader(partData), partData), opts); err != nil {
++		t.Fatalf("put part: %v", err)
++	}
++	partKey := path.Join(metaBucket, "uploads", uploadID[:subDirPrefix], uploadID, "1")
++
++	allowedKeys := []string{"normal.txt", ".system/ok", ".minio.sys2/ok", "sub/.sys/ok"}
++	for _, key := range allowedKeys {
++		data := []byte("ok-" + key)
++		if _, err := jfsObj.PutObject(ctx, bucket, key, newTestPutObjReader(t, bytes.NewReader(data), data), opts); err != nil {
++			t.Fatalf("put allowed key %q: %v", key, err)
 +		}
 +	}
-+	return leaked
-+}
 +
-+func makeUnixConnPair(tb testing.TB, tracked map[string]struct{}) (*net.UnixConn, int) {
-+	tb.Helper()
-+	sp, err := syscall.Socketpair(syscall.AF_UNIX, syscall.SOCK_STREAM, 0)
-+	if err != nil {
-+		tb.Fatalf("socketpair: %v", err)
-+	}
-+	if tracked != nil {
-+		recordLinuxFDTarget(tracked, sp[0])
-+		recordLinuxFDTarget(tracked, sp[1])
-+	}
-+	f := os.NewFile(uintptr(sp[0]), "passfd-srv")
-+	c, err := net.FileConn(f)
-+	_ = f.Close()
-+	if err != nil {
-+		_ = syscall.Close(sp[1])
-+		tb.Fatalf("fileconn: %v", err)
-+	}
-+	uc, ok := c.(*net.UnixConn)
-+	if !ok {
-+		_ = c.Close()
-+		_ = syscall.Close(sp[1])
-+		tb.Fatalf("expected *net.UnixConn, got %T", c)
-+	}
-+	return uc, sp[1]
-+}
-+
-+// FuzzPassFDHandleRequest fuzzes the supervisor passfd exchange over AF_UNIX
-+// stream sockets with arbitrary payloads, SCM_RIGHTS descriptor counts, and
-+// abrupt disconnects, asserting no panics, valid CLOEXEC state on retained
-+// descriptors, and zero FD leaks.
-+func FuzzPassFDHandleRequest(f *testing.F) {
-+	f.Add(false, []byte("FUSE"), uint8(1), true)
-+	f.Add(true, []byte("CLOSE"), uint8(1), true)
-+	f.Add(true, []byte(""), uint8(0), false)
-+	f.Add(false, []byte("FUSE"), uint8(2), true)
-+	f.Add(false, []byte("FUSE"), uint8(5), true)
-+	f.Add(false, make([]byte, 256), uint8(1), true)
-+
-+	warmSrv, warmCli := makeUnixConnPair(f, nil)
-+	_ = warmSrv.Close()
-+	_ = syscall.Close(warmCli)
-+
-+	f.Fuzz(func(t *testing.T, hasInitialFD bool, msg []byte, numFDs uint8, sendReply bool) {
-+		if len(msg) > 4096 {
-+			return
++	assertDenied := func(t *testing.T, op, key string, err error) {
++		t.Helper()
++		var denied minio.PrefixAccessDenied
++		if !errors.As(err, &denied) {
++			t.Fatalf("%s(%q): got err %v, want PrefixAccessDenied", op, key, err)
 +		}
-+		nFDs := int(numFDs % 7)
++	}
 +
-+		saveAndResetPassFDGlobals(t)
-+		trackedFDs := make(map[string]struct{})
++	reservedKeys := []string{
++		minio.MinioMetaBucket,
++		minio.MinioMetaBucket + "/",
++		minio.MinioMetaBucket + "/" + iamKey,
++		"/" + minio.MinioMetaBucket + "/" + iamKey,
++		"//" + minio.MinioMetaBucket + "/" + iamKey,
++		"./" + minio.MinioMetaBucket + "/" + iamKey,
++		"a/../" + minio.MinioMetaBucket + "/" + iamKey,
++		metaBucket,
++		metaBucket + "/",
++		partKey,
++		"/" + partKey,
++		"//" + partKey,
++		"a/../" + partKey,
++	}
 +
-+		securitytest.Run(t, passfdKnownIssues, func() {
-+			if hasInitialFD {
-+				rInitial, wInitial, err := os.Pipe()
-+				if err != nil {
-+					t.Fatalf("initial pipe: %v", err)
-+				}
-+				_ = wInitial.Close()
-+				dupFD, err := syscall.Dup(int(rInitial.Fd()))
-+				_ = rInitial.Close()
-+				if err != nil {
-+					t.Fatalf("dup initial fd: %v", err)
-+				}
-+				syscall.CloseOnExec(dupFD)
-+				recordLinuxFDTarget(trackedFDs, dupFD)
-+				fuseMu.Lock()
-+				fuseFd = dupFD
-+				fuseSetting = []byte("FUSE_OLD")
-+				fuseMu.Unlock()
-+			}
++	srcInfo, err := jfsObj.GetObjectInfo(ctx, bucket, "normal.txt", opts)
++	if err != nil {
++		t.Fatalf("stat normal.txt: %v", err)
++	}
 +
-+			srvConn, cliFD := makeUnixConnPair(t, trackedFDs)
-+			done := make(chan struct{})
-+			go func() {
-+				handleFDRequest(srvConn)
-+				close(done)
-+			}()
++	for _, key := range reservedKeys {
++		payload := []byte("evil")
++		_, err = jfsObj.GetObjectInfo(ctx, bucket, key, opts)
++		assertDenied(t, "GetObjectInfo", key, err)
++		_, err = jfsObj.GetObjectNInfo(ctx, bucket, key, nil, nil, 0, opts)
++		assertDenied(t, "GetObjectNInfo", key, err)
++		_, err = jfsObj.PutObject(ctx, bucket, key, newTestPutObjReader(t, bytes.NewReader(payload), payload), opts)
++		assertDenied(t, "PutObject", key, err)
++		_, err = jfsObj.CopyObject(ctx, bucket, key, bucket, "leak.txt", srcInfo, opts, opts)
++		assertDenied(t, "CopyObject(src)", key, err)
++		_, err = jfsObj.CopyObject(ctx, bucket, "normal.txt", bucket, key, srcInfo, opts, opts)
++		assertDenied(t, "CopyObject(dst)", key, err)
++		_, err = jfsObj.DeleteObject(ctx, bucket, key, opts)
++		assertDenied(t, "DeleteObject", key, err)
++		_, err = jfsObj.NewMultipartUpload(ctx, bucket, key, opts)
++		assertDenied(t, "NewMultipartUpload", key, err)
++		_, err = jfsObj.PutObjectPart(ctx, bucket, key, uploadID, 2, newTestPutObjReader(t, bytes.NewReader(payload), payload), opts)
++		assertDenied(t, "PutObjectPart", key, err)
++		_, err = jfsObj.CopyObjectPart(ctx, bucket, key, bucket, "in-progress.bin", uploadID, 2, 0, int64(len(payload)), srcInfo, opts, opts)
++		assertDenied(t, "CopyObjectPart(src)", key, err)
++		_, err = jfsObj.CopyObjectPart(ctx, bucket, "normal.txt", bucket, key, uploadID, 2, 0, int64(len(payload)), srcInfo, opts, opts)
++		assertDenied(t, "CopyObjectPart(dst)", key, err)
++		_, err = jfsObj.CompleteMultipartUpload(ctx, bucket, key, uploadID, nil, opts)
++		assertDenied(t, "CompleteMultipartUpload", key, err)
++		_, err = jfsObj.GetMultipartInfo(ctx, bucket, key, uploadID, opts)
++		assertDenied(t, "GetMultipartInfo", key, err)
++		_, err = jfsObj.ListObjectParts(ctx, bucket, key, uploadID, 0, 10, opts)
++		assertDenied(t, "ListObjectParts", key, err)
++		err = jfsObj.AbortMultipartUpload(ctx, bucket, key, uploadID, opts)
++		assertDenied(t, "AbortMultipartUpload", key, err)
++		_, err = jfsObj.PutObjectTags(ctx, bucket, key, "k=v", opts)
++		assertDenied(t, "PutObjectTags", key, err)
++		_, err = jfsObj.GetObjectTags(ctx, bucket, key, opts)
++		assertDenied(t, "GetObjectTags", key, err)
++		_, err = jfsObj.DeleteObjectTags(ctx, bucket, key, opts)
++		assertDenied(t, "DeleteObjectTags", key, err)
++	}
 +
-+			recvBuf := make([]byte, 256)
-+			recvOOB := make([]byte, syscall.CmsgSpace(4*4))
-+			_, oobn, _, _, recvErr := syscall.Recvmsg(cliFD, recvBuf, recvOOB, MSG_CMSG_CLOEXEC)
-+			if recvErr == nil && oobn > 0 {
-+				if cmsgs, err := syscall.ParseSocketControlMessage(recvOOB[:oobn]); err == nil {
-+					for i := range cmsgs {
-+						if rights, err := syscall.ParseUnixRights(&cmsgs[i]); err == nil {
-+							for _, rfd := range rights {
-+								if rfd > 0 {
-+									_ = syscall.Close(rfd)
-+								}
-+							}
-+						}
-+					}
-+				}
-+			}
-+
-+			if sendReply {
-+				var rights []byte
-+				var tempPipes []*os.File
-+				if nFDs > 0 {
-+					fds := make([]int, 0, nFDs)
-+					for i := 0; i < nFDs; i++ {
-+						pr, pw, err := os.Pipe()
-+						if err != nil {
-+							break
-+						}
-+						_ = pw.Close()
-+						tempPipes = append(tempPipes, pr)
-+						fd := int(pr.Fd())
-+						recordLinuxFDTarget(trackedFDs, fd)
-+						fds = append(fds, fd)
-+					}
-+					if len(fds) > 0 {
-+						rights = syscall.UnixRights(fds...)
-+					}
-+				}
-+				_ = syscall.Sendmsg(cliFD, msg, rights, nil, 0)
-+				for _, p := range tempPipes {
-+					_ = p.Close()
-+				}
-+			}
-+
++	// Batch DeleteObjects rejects reserved files and directories while deleting normal keys.
++	deleteBatch := []minio.ObjectToDelete{
++		{ObjectName: "normal.txt"},
++		{ObjectName: minio.MinioMetaBucket + "/" + iamKey},
++		{ObjectName: minio.MinioMetaBucket + "/"},
++		{ObjectName: partKey},
++		{ObjectName: metaBucket + "/"},
++	}
++	_, errs := jfsOb
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8011** (closed): sync: rewrite parallelDownloader as an ordered queue of futures (@jiefenghuang)
+- **PR #8010** (2026-12-11): ci: run govulncheck only on schedule (@jiefenghuang)
+- **PR #8009** (2026-12-11): chunk: hand off a shared fetch when its owner is canceled (@jiefenghuang)
+- **PR #8003** (2026-12-11): deps: update minio for CRC32, CRC32C, SHA1 and SHA256 trailers (@myangitzh)
+- **PR #8000** (closed): chunk: retry a shared block fetch cancelled by another reader (@imssurya)
 - **PR #7996** (2026-12-09): object/storj: remove storjBackoff retry wrapper (@zxh326)
-- **PR #7993** (2026-12-09): sdk/java: pass explicit terminate flag to jfs_term (@jiefenghuang)
-- **PR #7990** (closed): sync: return an error instead of panicking on a malformed checkpoint (@driftwright)
-- **PR #7987** (2026-12-08): ci: track the latest pyxattr release in xattr tests (@zxh326)
-- **PR #7984** (2026-12-08): meta: count cloned directory stats from the cloned entries (@jiefenghuang)
-- **PR #7981** (2026-12-09): sdk: make cache-mode configurable (@myangitzh)
 
 ---
 
@@ -2097,48 +1488,75 @@ Signed-off-by: YunhuiChen <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: add security workflow, fuzz/regression tests, and upgrade CodeQL
+## X. gateway: block reserved system prefixes in single-bucket mode
 
 **RULE**:
-When implementing operations in `.github/scripts/security/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/gateway/gateway.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cb420e84`: ci: add security workflow, fuzz/regression tests, and upgrade CodeQL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `299e2e43`: gateway: block reserved system prefixes in single-bucket mode. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/security/README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/gateway/gateway.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# Security checks
+func (n *jfsObjects) isReservedObject(bucket, object string) bool {
+	if n.gConf.MultiBucket || bucket != n.gConf.Bucket {
+		return false
+	}
+	clean := path.Clean(sep + object)
+	for _, reserved := range []string{metaBucket, minio.MinioMetaBucket} {
+		prefix := sep + reserved
+		if clean == prefix || strings.HasPrefix(clean, prefix+sep) {
+			return true
+		}
+	}
+	return false
+}
 
-`.github/workflows/security.yml` runs deterministic baseline scans (`govulncheck`,
-`gosec`) and `-race` security regression / seed-corpus tests on PRs and pushes
-touching Go code, dependencies, security checks, or fuzz corpora. Short random
-fuzzing (3m per affected target) also runs on PRs that modify fuzz test files,
-fuzz corpora, or shared fuzz infrastructure (`pkg/securitytest/`, `security.yml`);
-extended random fuzzing (15m per target by default) runs nightly on `main` via
-`schedule` and on demand via `workflow_dispatch`. Static semantic taint analysis
-across Go, Java (`sdk/java`), and Python (`sdk/python`) also runs in
-`.github/workflows/codeql-analysis.yml` using the `security-extended` query
-suite.
+func (n *jfsObjects) checkObject(ctx context.Context, bucket, object string) error {
+	if err := n.checkBucket(ctx, bucket); err != nil {
+		return err
+	}
+	if n.isReservedObject(bucket, object) {
+		return minio.PrefixAccessDenied{Bucket: bucket, Object: object}
+	}
+	return nil
+}
 
-| Job | What it does | Fails on |
-|-----|--------------|----------|
-| govulncheck | Known CVEs reachable from our code | Findings missing from `govulncheck-baseline.txt`, or an empty/truncated report |
-| gosec | High-signal rules only (see `GOSEC_RULES`) | Findings exceeding per-`(rule, file)` counts in `gosec-baseline.txt`, or a report with package load errors / no scanned files |
-| regression | `TestSecurity*` tests and checked-in fuzz corpora (with `-race`) 
+		if n.isReservedObject(bucket, prefixDir) {
+			return true, nil, false
+		}
+		root := path.Clean(n.path(bucket, prefixDir)) == sep
+	if err = n.checkObject(ctx, bucket, object); err != nil {
+		if n.isReservedObject(bucket, o.ObjectName) {
+			errs[idx] = minio.PrefixAccessDenied{Bucket: bucket, Object: o.ObjectName}
+			continue
+		}
+		if errs[idx] == nil && strings.HasSuffix(o.ObjectName, sep) {
+	if err = n.checkObject(ctx, srcBucket, srcObject); err != nil {
+	if err = n.checkObject(ctx, dstBucket, dstObject); err != nil {
+	if err = n.checkObj
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		root := n.path(bucket, prefixDir) == "/"
+	if err = n.checkBucket(ctx, bucket); err != nil {
+		if strings.HasSuffix(o.ObjectName, sep) {
+	if err = n.checkBucket(ctx, srcBucket); err != nil {
+	if err = n.checkBucket(ctx, dstBucket); err != nil {
+	if err = n.checkBucket(ctx, bucket); err != nil {
+	if err = n.checkBucket(ctx, bucket); err != nil {
+	if err = n.checkBucket(ctx, bucket); err != nil {
+			if !strings.HasPrefix(object, prefix) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cb420e84` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `299e2e43` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

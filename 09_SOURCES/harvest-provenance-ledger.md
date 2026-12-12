@@ -18356,3 +18356,5 @@ Every entry in this ledger must capture:
 | `learn-github-insertkoinio-koin` | `https://github.com/InsertKoinIO/koin` | `3f7ae497` | Multi-dimensional audit evidence | 2026-12-12T07:06:50.296Z |
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `ecb5fb96` | Multi-dimensional audit evidence | 2026-12-12T07:06:54.139Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `12cced22` | Multi-dimensional audit evidence | 2026-12-12T07:07:01.066Z |
+| `learn-huggingface-qwen-qwen3-8b` | `https://huggingface.co/Qwen/Qwen3-8B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-12T07:18:12.727Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `85df3c18` | Multi-dimensional audit evidence | 2026-12-12T07:18:22.564Z |

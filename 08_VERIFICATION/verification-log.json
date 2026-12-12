@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-2D4X",
-    "timestamp": "2026-12-10T07:42:59.073Z",
-    "repository": "BAAI/bge-m3",
-    "learningId": "learn-huggingface-baai-bge-m3",
-    "contentHash": "5cf8c07913926948aa09ea42bd6ea68a6e7c9e48b3f67db75f1afa0299aad5a0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-2FR6",
-    "timestamp": "2026-12-10T07:43:02.466Z",
-    "repository": "oven-sh/bun",
-    "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "3267b9d6b2b11843b9403188ed907cafa7d73afd9bfc2fba50d6b90abc5131ac",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-2KY1",
     "timestamp": "2026-12-10T07:43:09.193Z",
     "repository": "encoredev/encore",
@@ -7490,6 +7460,36 @@
     "repository": "ytsaurus/ytsaurus",
     "learningId": "learn-github-ytsaurus-ytsaurus",
     "contentHash": "85a615dd28612a84ad1ae5e01988faaf26c2f0c614e13717969f5a9044004be3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-27LD",
+    "timestamp": "2026-12-12T07:18:12.721Z",
+    "repository": "Qwen/Qwen3-8B",
+    "learningId": "learn-huggingface-qwen-qwen3-8b",
+    "contentHash": "df0cdb75a1d233fc23d19bb75f6777dc7b7c955953e18e023fe380f5ab85f97e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-2F6N",
+    "timestamp": "2026-12-12T07:18:22.559Z",
+    "repository": "juicedata/juicefs",
+    "learningId": "learn-github-juicedata-juicefs",
+    "contentHash": "2834c0659e5108bacde6b39d84a983adf9800b4213a8e93655721e7feb088454",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

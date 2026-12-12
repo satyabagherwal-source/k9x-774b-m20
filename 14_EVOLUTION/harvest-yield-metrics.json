@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T07:07:01.072Z",
-  "total_cycles_completed": 17296,
-  "total_learnings_persisted": 17296,
-  "total_rules_promoted": 14750,
+  "last_updated": "2026-12-12T07:18:22.570Z",
+  "total_cycles_completed": 17298,
+  "total_learnings_persisted": 17298,
+  "total_rules_promoted": 14751,
   "history": [
-    {
-      "timestamp": "2026-12-11T16:11:44.338Z",
-      "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
-      "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T16:11:50.832Z",
-      "repository": "react-navigation/react-navigation",
-      "learningId": "learn-github-react-navigation-react-navigation",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T16:11:54.224Z",
       "repository": "nats-io/nats-server",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-12T07:07:01.072Z",
       "repository": "ytsaurus/ytsaurus",
       "learningId": "learn-github-ytsaurus-ytsaurus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T07:18:12.733Z",
+      "repository": "Qwen/Qwen3-8B",
+      "learningId": "learn-huggingface-qwen-qwen3-8b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T07:18:22.570Z",
+      "repository": "juicedata/juicefs",
+      "learningId": "learn-github-juicedata-juicefs",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
