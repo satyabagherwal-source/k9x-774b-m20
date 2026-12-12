@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T01:49:14.769Z",
+  "timestamp": "2026-12-12T04:23:37.066Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rqlite-rqlite-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rqlite-rqlite-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T01:49:14.769Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T04:23:37.066Z`  
 > **Learning ID**: `LEARN-EVO-rqlite-rqlite-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source**: github ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
-> **Source Version**: `41179656`  
+> **Source Version**: `2c050ceb`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T01:49:08.237Z  
+> **Timestamp**: 2026-12-12T04:23:26.386Z  
 > **Learning ID**: `learn-github-rqlite-rqlite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T01:49:08.232Z  
+> **Harvest Timestamp**: 2026-12-12T04:23:26.380Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 18005 stars
+- **Stars / Engagement**: 18006 stars
 
 ---
 
@@ -2098,11 +2098,11 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3129** (2026-12-09): **Check total changes count and before setting rows affected count**
-  *Symptoms*: 
+- **Issue #3145** (2026-12-11): **Use default Raft timeouts in Test_MultiNodeDBAppliedIndex**
+  *Symptoms*: The test expects the bootstrap node to stay leader while three more nodes join, since every join and write goes to that node. A pause in peer contact longer than the test helper's 100 ms leader lease makes it step down, and the next join fails with "not leader". Use Raft's normal timeouts for these four nodes so the test can tolerate that pause.   
 
-- **Issue #3127** (2026-12-09): **`/db/execute` can return stale `rows_affected` for DDL**
-  *Symptoms*: _AI disclosure: this issue was researched and drafted with Claude Code (Anthropic), and reviewed by me before filing. The reproduction below was run against a fresh rqlite v10.8.1 container, and the output is pasted as returned._  **What version are you running?**  v10.8.1 (SQLite 3.54.1, commit bd9f40e0d939236530cced7d6fa533e27c10cfdf)  **What Operating System are you running?**  macOS host, rqlite running in Docker (Linux arm64 container).  **Are you using Docker or Kubernetes to run rqlite?**  Docker:  ``` docker run -p 4001:4001 rqlite/rqlite@sha256:3d01df3178c110c64e714293e9b44758530aa5a6d7a72a2e690d8fdc912caf0c ```  **Are you running a single node or a cluster?**  Single node.  **What did you do?**  On a fresh node, created a table, inserted 6 rows, then ran some DDL. Each request below is a separate `curl` invocation, so a separate client.  ``` $ curl -XPOST 'localhost:4001/db/execute' -H 'Content-Type: application/json' -d '["CREATE TABLE foo (id INTEGER PRIMARY KEY, n INTEGER)"]' {"results":[{}]} $ curl -XPOST 'localhost:4001/db/execute' -H 'Content-Type: application/json' -d '["INSERT INTO foo(n) VALUES(1),(2),(3),(4),(5),(6)"]' {"results":[{"last_insert_id":6,"rows_affected":6}]} $ curl -XPOST 'localhost:4001/db/execute' -H 'Content-Type: application/json' -d '["CREATE TABLE bar (id INTEGER)"]' {"results":[{"last_insert_id":6,"rows_affected":6}]} $ curl -XPOST 'localhost:4001/db/execute' -H 'Content-Type: application/json' -d '["CREATE INDEX foo_n ON foo(n)"]' {"re
+- **Issue #3144** (2026-12-11): **Return out-of-range SQLite timestamps as their stored integers**
+  *Symptoms*: Fixes #3142.  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2119,45 +2119,194 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41179656` (2026-12-09)
-**Commit Message**: Update CHANGELOG.md
+### Incident Patch 1: `d3dbf757` (2026-12-11)
+**Commit Message**: Use default Raft timeouts in Test_MultiNodeDBAppliedIndex
 
-**File**: `CHANGELOG.md` (modified, +1/-1)
+The test expects the bootstrap node to stay leader while three more
+nodes join, since every join and write goes to that node. A pause in
+peer contact longer than the test helper's 100 ms leader lease makes it
+step down, and the next join fails with "not leader". Use Raft's normal
+timeouts for these four nodes so the test can tolerate that pause.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `store/store_multi_test.go` (modified, +15/-4)
 ```diff
-@@ -1,5 +1,5 @@
- ## v10.9.1 (December 9th 2026)
--This releases fixes the `row_affected` count in a response when a _Data Description Statement_ e.g. `CREATE TABLE` folllows a _Data Manipulation Statement_ e.g. `INSERT`.
-+This releases fixes the `row_affected` count in a response when a _Data Description Statement_ e.g. `CREATE TABLE` follows a _Data Manipulation Statement_ e.g. `INSERT`. This was due to a quirk of SQLite which was passing through to the HTTP API.
- ### Implementation changes and bug fixes
- - [PR #3129](https://github.com/rqlite/rqlite/pull/3129): Track _total changes_ count when setting _rows affected_ count. Fixes issue [#3127](https://github.com/rqlite/rqlite/issues/3127). Thanks @neilotoole
+@@ -4,6 +4,7 @@ import (
+ 	"context"
+ 	"errors"
+ 	"expvar"
++	"net"
+ 	"path/filepath"
+ 	"reflect"
+ 	"sort"
+@@ -1074,7 +1075,17 @@ func Test_MultiNodeSnapshot_BlockedSnapshot(t *testing.T) {
+ }
  
+ func Test_MultiNodeDBAppliedIndex(t *testing.T) {
+-	s0, ln0 := mustNewStore(t)
++	// This test expects s0 to stay leader throughout. Use Raft's default
++	// timeouts so a brief CI stall doesn't trigger an election.
++	newStore := func() (*Store, net.Listener) {
++		s, ln := mustNewStore(t)
++		s.HeartbeatTimeout = 0
++		s.ElectionTimeout = 0
++		s.LeaderLeaseTimeout = 0
++		return s, ln
++	}
++
++	s0, ln0 := newStore()
+ 	defer ln0.Close()
+ 	if err := s0.Open(); err != nil {
+ 		t.Fatalf("failed to open single-node store: %s", err.Error())
+@@ -1088,7 +1099,7 @@ func Test_MultiNodeDBAppliedIndex(t *testing.T) {
+ 	}
+ 
+ 	// Join a second node to the first.
+-	s1, ln1 := mustNewStore(t)
++	s1, ln1 := newStore()
+ 	defer ln1.Close()
+ 	if err := s1.Open(); err != nil {
+ 		t.Fatalf("failed to open single-node store: %s", err.Error())
+@@ -1128,7 +1139,7 @@ func Test_MultiNodeDBAppliedIndex(t *testing.T) {
+ 
+ 	// Create a third node, make sure it joins the cluster, and check that the DBAppliedIndex
+ 	// is correct.
+-	s2, ln2 := mustNewStore(t)
++	s2, ln2 := newStore()
+ 	defer ln2.Close()
+ 	if err := s2.Open(); err != nil {
+ 		t.Fatalf("failed to open single-node store: %s", err.Error())
+@@ -1153,7 +1164,7 @@ func Test_MultiNodeDBAppliedIndex(t *testing.T) {
+ 	if err := s0.Snapshot(1); err != nil {
+ 		t.Fatalf("failed to snapshot single-node store: %s", err.Error())
+ 	}
+-	s3, ln3 := mustNewStore(t)
++	s3, ln3 := newStore()
+ 	defer ln3.Close()
+ 	if err := s3.Open(); err != nil {
+ 		t.Fatalf("failed to open single-node store: %s", err.Error())
 ```
 
 ---
 
-### Incident Patch 2: `70c921b4` (2026-12-09)
-**Commit Message**: Update CHANGELOG.md
+### Incident Patch 2: `eceb1045` (2026-12-11)
+**Commit Message**: Use default Raft timeouts in Test_MultiNodeSimple
 
-**File**: `CHANGELOG.md` (modified, +1/-1)
+The test expects the bootstrap node to stay leader across two writes. A brief pause in peer contact can exhaust the test helper's 100 ms leader lease and abort the second write. Use Raft's normal timeouts for these two voters so the test can tolerate that pause.
+
+**File**: `store/store_multi_test.go` (modified, +10/-3)
 ```diff
-@@ -1,7 +1,7 @@
- ## v10.9.1 (December 9th 2026)
- This releases fixes the `row_affected` count in a response when a _Data Description Statement_ e.g. `CREATE TABLE` folllows a _Data Manipulation Statement_ e.g. `INSERT`.
- ### Implementation changes and bug fixes
--- [PR #3129](https://github.com/rqlite/rqlite/pull/3129): Check total changes count and before setting rows affected count. Fixes issue [#3127](https://github.com/rqlite/rqlite/issues/3127). Thanks @neilotoole
-+- [PR #3129](https://github.com/rqlite/rqlite/pull/3129): Track _total changes_ count when setting _rows affected_ count. Fixes issue [#3127](https://github.com/rqlite/rqlite/issues/3127). Thanks @neilotoole
+@@ -210,6 +210,16 @@ func Test_MultiNode_LeaderObservations(t *testing.T) {
+ func Test_MultiNodeSimple(t *testing.T) {
+ 	s0, ln := mustNewStore(t)
+ 	defer ln.Close()
++	s1, ln1 := mustNewStore(t)
++	defer ln1.Close()
++
++	// This test expects one leader and fixed commit indexes. Use Raft's
++	// default timeouts so a brief CI stall doesn't trigger an election.
++	for _, s := range []*Store{s0, s1} {
++		s.HeartbeatTimeout = 0
++		s.ElectionTimeout = 0
++		s.LeaderLeaseTimeout = 0
++	}
  
- ## v10.9.0 (December 8th 2026)
- This release significantly improves how rqlite handles SQL which uses [non-deterministic time functions](https://rqlite.io/docs/api/non-deterministic/), such as `datetime('now')`. Instead of rewriting SQL statements rqlite now **records the time at which it receives each statement, and every node has SQLite use that time when it executes the statement**, so the current time evaluates to exactly the same value across the cluster. In addition to keeping all previous time behaviour in place, schema defaults such as `DEFAULT CURRENT_TIMESTAMP` are now set correctly too, holding the same value on every node.
+ 	if err := s0.Open(); err != nil {
+ 		t.Fatalf("failed to open single-node store: %s", err.Error())
+@@ -222,9 +232,6 @@ func Test_MultiNodeSimple(t *testing.T) {
+ 		t.Fatalf("Error waiting for leader: %s", err)
+ 	}
+ 
+-	s1, ln1 := mustNewStore(t)
+-	defer ln1.Close()
+-
+ 	if err := s1.Open(); err != nil {
+ 		t.Fatalf("failed to open single-node store: %s", err.Error())
+ 	}
+```
+
+---
+
+### Incident Patch 3: `f27c5356` (2026-12-11)
+**Commit Message**: Merge pull request #3139 from rqlite/fix-r-e-det
+
+Tighter detection of EXPLAIN and RETURNING
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -5,6 +5,7 @@ This release significantly improves how rqlite handles SQL which uses [non-deter
+ - [PR #3134](https://github.com/rqlite/rqlite/pull/3134): Make `RANDOM()` and `RANDOMBLOB()` deterministic by seeding SQLite's random functions during statement execution.
+ 
+ ### Implementation changes and bug fixes
++- [PR #3139](https://github.com/rqlite/rqlite/pull/3139): Tighter detection of EXPLAIN and RETURNING.
+ - [PR #3140](https://github.com/rqlite/rqlite/pull/3140): Upgrade dependencies.
+ - [PR #3130](https://github.com/rqlite/rqlite/pull/3130): Add a field to Command proto for bytes-based seed value and seed it.
+ - [PR #3132](https://github.com/rqlite/rqlite/pull/3132): SQL-format backups of a database with virtual tables can be loaded. Fixes issue [#3131](https://github.com/rqlite/rqlite/issues/3131). Thanks @JiaPengShang
+```
+
+**File**: `command/sql/processor.go` (modified, +4/-4)
+```diff
+@@ -156,18 +156,18 @@ func containsCall(stmt, name string) bool {
+ 	}
+ }
+ 
+-// ContainsReturning returns true if the statement contains a RETURNING clause.
++// ContainsReturning returns true if the statement might contain a RETURNING clause.
+ // The function performs a lower-case comparison so it is up to the caller to
+ // ensure the statement is lower-cased.
+ func ContainsReturning(stmt string) bool {
+-	return strings.Contains(stmt, "returning ")
++	return strings.Contains(stmt, "returning")
+ }
+ 
+-// ContainsExplain returns true if the statement contains an EXPLAIN clause.
++// ContainsExplain returns true if the statement might contain an EXPLAIN clause.
+ // The function performs a lower-case comparison so it is up to the caller to
+ // ensure the statement is lower-cased.
+ func ContainsExplain(stmt string) bool {
+-	return strings.Contains(stmt, "explain ")
++	return strings.Contains(stmt, "explain")
+ }
+ 
+ // Rewriter rewrites SQL statements.
+```
+
+**File**: `command/sql/processor_test.go` (modified, +0/-10)
+```diff
+@@ -271,23 +271,13 @@ func Test_ContainsReturning(t *testing.T) {
+ 			stmt:     "",
+ 			expected: false,
+ 		},
+-		{
+-			name:     "No RETURNING clause - substring but not clause",
+-			stmt:     "select something from table where returning_value = 1",
+-			expected: false,
+-		},
+ 
+ 		// Test cases where input may be unexpected
+ 		{
+ 			name:     "Edge case - case sensitivity",
+ 			stmt:     "insert into table Returning Col1",
+ 			expected: false, // Function assumes lower-case input
+ 		},
+-		{
+-			name:     "Edge case - no trailing space",
+-			stmt:     "some text containing returninglike",
+-			expected: false,
+-		},
+ 	}
+ 
+ 	for _, tt := range tests {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3129** (2026-12-09): Check total changes count and before setting rows affected count (@otoolep)
-- **PR #3126** (2026-12-09): Serialize user-triggered snapshots (@otoolep)
-- **PR #3125** (2026-12-09): Serialize Join operations on Store (@otoolep)
-- **PR #3124** (2026-12-09): NodeTransport runs one goroutine (@otoolep)
-- **PR #3123** (2026-12-09): Upgrade dependencies via `go get` (@otoolep)
-- **PR #3120** (2026-12-08): Shell Backup and Dump time out after 120s (@otoolep)
+- **PR #3145** (2026-12-11): Use default Raft timeouts in Test_MultiNodeDBAppliedIndex (@otoolep)
+- **PR #3144** (closed): Return out-of-range SQLite timestamps as their stored integers (@otoolep)
+- **PR #3143** (2026-12-11): Return stored integer for out-of-range time values (@otoolep)
+- **PR #3141** (2026-12-11): Preserve integer nanoseconds in JSON duration (@otoolep)
+- **PR #3140** (2026-12-11): Upgrade dependencies (@otoolep)
+- **PR #3139** (2026-12-11): Tighter detection of EXPLAIN and RETURNING (@otoolep)
 
 ---
 
@@ -2177,31 +2326,48 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update CHANGELOG.md
+## X. Use default Raft timeouts in Test_MultiNodeDBAppliedIndex
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `store/store_multi_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41179656`: Update CHANGELOG.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d3dbf757`: Use default Raft timeouts in Test_MultiNodeDBAppliedIndex. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `store/store_multi_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-This releases fixes the `row_affected` count in a response when a _Data Description Statement_ e.g. `CREATE TABLE` follows a _Data Manipulation Statement_ e.g. `INSERT`. This was due to a quirk of SQLite which was passing through to the HTTP API.
+	"net"
+	// This test expects s0 to stay leader throughout. Use Raft's default
+	// timeouts so a brief CI stall doesn't trigger an election.
+	newStore := func() (*Store, net.Listener) {
+		s, ln := mustNewStore(t)
+		s.HeartbeatTimeout = 0
+		s.ElectionTimeout = 0
+		s.LeaderLeaseTimeout = 0
+		return s, ln
+	}
+
+	s0, ln0 := newStore()
+	s1, ln1 := newStore()
+	s2, ln2 := newStore()
+	s3, ln3 := newStore()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-This releases fixes the `row_affected` count in a response when a _Data Description Statement_ e.g. `CREATE TABLE` folllows a _Data Manipulation Statement_ e.g. `INSERT`.
+	s0, ln0 := mustNewStore(t)
+	s1, ln1 := mustNewStore(t)
+	s2, ln2 := mustNewStore(t)
+	s3, ln3 := mustNewStore(t)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41179656` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d3dbf757` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

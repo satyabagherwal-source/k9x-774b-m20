@@ -18309,3 +18309,6 @@ Every entry in this ledger must capture:
 | `learn-github-cloudwego-volo` | `https://github.com/cloudwego/volo` | `aaa298e5` | Multi-dimensional audit evidence | 2026-12-12T04:10:38.152Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `d478c602` | Multi-dimensional audit evidence | 2026-12-12T04:10:45.133Z |
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `960b5c32` | Multi-dimensional audit evidence | 2026-12-12T04:10:51.135Z |
+| `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-12-12T04:23:13.632Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `51e70ec1` | Multi-dimensional audit evidence | 2026-12-12T04:23:26.825Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `2c050ceb` | Multi-dimensional audit evidence | 2026-12-12T04:23:28.367Z |

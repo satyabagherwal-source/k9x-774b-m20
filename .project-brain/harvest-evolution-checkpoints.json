@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T04:11:00.303Z",
+  "last_updated": "2026-12-12T04:23:38.272Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T03:59:56.429Z",
@@ -398,7 +398,7 @@
       "staged_for_review": 1
     },
     "cilium-cilium-learnings.md": {
-      "processed_at": "2026-12-11T22:49:00.697Z",
+      "processed_at": "2026-12-12T04:23:33.598Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2463,7 +2463,7 @@
       "staged_for_review": 1
     },
     "hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md": {
-      "processed_at": "2026-12-11T02:34:42.957Z",
+      "processed_at": "2026-12-12T04:23:32.677Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3108,7 +3108,7 @@
       "staged_for_review": 1
     },
     "rqlite-rqlite-learnings.md": {
-      "processed_at": "2026-12-10T01:49:13.886Z",
+      "processed_at": "2026-12-12T04:23:35.197Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4748,7 +4748,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9981,
+  "total_dossiers_evaluated": 9984,
   "total_canonical_promoted": 893,
-  "total_staged_for_review": 7402
+  "total_staged_for_review": 7404
 }

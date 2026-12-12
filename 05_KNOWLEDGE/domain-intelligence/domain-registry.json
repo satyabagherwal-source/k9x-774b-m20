@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T04:10:59.801Z",
+  "last_updated": "2026-12-12T04:23:37.624Z",
   "total_records": 3868,
   "domains": {
     "A": {
@@ -9611,8 +9611,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "334d0de2519899e71d921fc5acc9541824343d7c5a71fde5679596b93803810a",
-      "created_at": "2026-12-11T22:48:52.612Z"
+      "content_hash": "5e6d4f10bfa796893b94b3a944e41dc728af8e0aa5206574e97f72cb1c9e4998",
+      "created_at": "2026-12-12T04:23:27.657Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9629,8 +9629,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "8a28c0657d8abb9793fa0c8eb37e48561e85e4df65990287b9296eec78f6f664",
-      "created_at": "2026-12-11T22:49:02.830Z"
+      "content_hash": "1915a1211bbe52cfbcfe33273cb411aa36505f46ce3e8d93a29bc2474df203d8",
+      "created_at": "2026-12-12T04:23:34.480Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -15906,8 +15906,8 @@
       "title": "Research & Knowledge Intelligence: pablodawson/MiniMax-H3-360-Orbit-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pablodawson-minimax-h3-360-orbit-lora-research-knowledge-intelligence-pabloda.md",
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
-      "content_hash": "a2c0d970a74fec906e20231418f08bf520e934c1712c539138f1cbd340d76c4c",
-      "created_at": "2026-12-11T02:34:31.813Z"
+      "content_hash": "dd20045e22577174ae8037ba4467e109d781f57ba927b73017873fd85fc2708f",
+      "created_at": "2026-12-12T04:23:14.092Z"
     },
     "domain_intelligence-architecture-intelligence-matthart1983-netwatch-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-matthart1983-netwatch-core-invariants",
@@ -16035,8 +16035,8 @@
       "title": "Research & Knowledge Intelligence: hf-pablodawson-minimax-h3-360-orbit-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-research-knowledge-intelligen.md",
       "repository": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
-      "content_hash": "bcae2020bc763997503af93e5e1645e267953b1e1d0c281ebeecba87eb472408",
-      "created_at": "2026-12-11T02:34:43.330Z"
+      "content_hash": "e62f6510b4f34ef5986930152feb9529fbbd71895be1cd603fd7b09806976e29",
+      "created_at": "2026-12-12T04:23:33.183Z"
     },
     "DOM-K-2852CE47": {
       "record_id": "DOM-K-2852CE47",
@@ -17745,8 +17745,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "df99d5194850e1c495cb03b4b6baef2ec865ab597937c8cd26095aff038bf49c",
-      "created_at": "2026-12-10T01:49:09.964Z"
+      "content_hash": "ac9de000c43afebe57a26ccf2d1ddbeacce19e2d6b8c35783b6314732cf0b70f",
+      "created_at": "2026-12-12T04:23:29.186Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -24745,8 +24745,8 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-learnings-architecture-intelligence-rqlite-rqlite-learnings-core-i.md",
       "repository": "rqlite-rqlite-learnings",
-      "content_hash": "1b24c037da7de2d5108a0ff325efb807a39dedca1232087f1d310dbf03e3bd19",
-      "created_at": "2026-12-10T01:49:15.219Z"
+      "content_hash": "cfca1d1bd6972d4556c7417a2c4534cf1babb08e783ecca265ffeecff4af65a7",
+      "created_at": "2026-12-12T04:23:37.624Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T04:11:00.069Z",
+  "last_updated": "2026-12-12T04:23:37.967Z",
   "total_verified_learnings": 9290,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34331,
+  "total_items": 34335,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "6fc8b7b3",
-      "content_hash": "334d0de2519899e71d921fc5acc9541824343d7c5a71fde5679596b93803810a",
+      "source_version": "51e70ec1",
+      "content_hash": "5e6d4f10bfa796893b94b3a944e41dc728af8e0aa5206574e97f72cb1c9e4998",
       "domain_letter": "B",
-      "persisted_at": "2026-12-11T22:48:52.612Z"
+      "persisted_at": "2026-12-12T04:23:27.657Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "6fc8b7b3",
-      "content_hash": "f67d64075178f0600f08590604e2c440a4a7f9981d2061f215cb871253cddc13",
+      "source_version": "51e70ec1",
+      "content_hash": "0887bc547a71b818e575c73ddad05f1e8cad00475092bff691c6e701a269a263",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T22:48:53.034Z"
+      "persisted_at": "2026-12-12T04:23:28.006Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a28c0657d8abb9793fa0c8eb37e48561e85e4df65990287b9296eec78f6f664",
+      "content_hash": "1915a1211bbe52cfbcfe33273cb411aa36505f46ce3e8d93a29bc2474df203d8",
       "domain_letter": "B",
-      "persisted_at": "2026-12-11T22:49:02.830Z"
+      "persisted_at": "2026-12-12T04:23:34.480Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "87a12aad001ae623f2a31871a50f2b90e4e7cab820589121f579e62524b754bc",
+      "content_hash": "c0062fe36452a34c775bf23f7ff1ad4305fee70ab2f56dc0cc85acffc7d7184f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T22:49:03.231Z"
+      "persisted_at": "2026-12-12T04:23:34.828Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -215118,8 +215118,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "6fc8b7b3",
-      "content_hash": "8924da79d7e7b76e6bedbc2f596c2a84712f761916929aa52b213d22ade44729",
+      "source_version": "51e70ec1",
+      "content_hash": "c87160f9f2b170bc90b30cbc006492a457176455cd8e53ccdceb166ed2b8a6ba",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215442,6 +215442,11 @@
           "number": 13566,
           "title": "Add moderation guidelines",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13600,
+          "title": "add a local testing quick start",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215449,7 +215454,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T22:48:51.220Z",
+      "verified_at": "2026-12-12T04:23:26.386Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232375,7 +232380,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
       "source_version": "hf-pablodawson-minimax-h3-360-orbit-lora",
-      "content_hash": "36a7f632f1e08d548252b0bc690af538d58083610ed3bb001508570f4d3dd742",
+      "content_hash": "608f837af6f14923333f90f8de7263932a77f2f978f755eeace17f3b2747a36d",
       "dossier_path": "07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md",
       "promoted_rules": [],
@@ -232384,7 +232389,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T02:34:31.148Z",
+      "verified_at": "2026-12-12T04:23:13.221Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232401,9 +232406,9 @@
       "title": "Research & Knowledge Intelligence: pablodawson/MiniMax-H3-360-Orbit-LoRA Core Invariants",
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
       "source_version": "hf-pablodawson-minimax-h3-360-orbit-lora",
-      "content_hash": "a2c0d970a74fec906e20231418f08bf520e934c1712c539138f1cbd340d76c4c",
+      "content_hash": "dd20045e22577174ae8037ba4467e109d781f57ba927b73017873fd85fc2708f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T02:34:31.813Z"
+      "persisted_at": "2026-12-12T04:23:14.092Z"
     },
     "learn-github-matthart1983-netwatch": {
       "learning_id": "learn-github-matthart1983-netwatch",
@@ -232959,9 +232964,9 @@
       "title": "Research & Knowledge Intelligence: hf-pablodawson-minimax-h3-360-orbit-lora-learnings Core Invariants",
       "repository": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
       "source_version": "HEAD",
-      "content_hash": "bcae2020bc763997503af93e5e1645e267953b1e1d0c281ebeecba87eb472408",
+      "content_hash": "e62f6510b4f34ef5986930152feb9529fbbd71895be1cd603fd7b09806976e29",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T02:34:43.330Z"
+      "persisted_at": "2026-12-12T04:23:33.183Z"
     },
     "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-learnings-core-invariant": {
       "item_id": "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-learnings-core-invariant",
@@ -239312,10 +239317,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "repository": "rqlite/rqlite",
-      "source_version": "41179656",
-      "content_hash": "df99d5194850e1c495cb03b4b6baef2ec865ab597937c8cd26095aff038bf49c",
+      "source_version": "2c050ceb",
+      "content_hash": "ac9de000c43afebe57a26ccf2d1ddbeacce19e2d6b8c35783b6314732cf0b70f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T01:49:09.964Z"
+      "persisted_at": "2026-12-12T04:23:29.186Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite",
@@ -239324,10 +239329,10 @@
       "relative_path": "08_VERIFICATION/rqlite-rqlite-verification-protocol-empirical-defect-shield-for-rqlite-rqlite.md",
       "title": "Verification Protocol: Empirical Defect Shield for rqlite/rqlite",
       "repository": "rqlite/rqlite",
-      "source_version": "41179656",
-      "content_hash": "6ee4dd440b5ada36fd92c058d6491899525ea8927b1162478543bac5ff9f2762",
+      "source_version": "2c050ceb",
+      "content_hash": "a943bcee2d7c764755cbb4edfe363f44717fdd29eda24de4672248e1f3d0674e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T01:49:10.226Z"
+      "persisted_at": "2026-12-12T04:23:29.530Z"
     },
     "rule-8495": {
       "learning_id": "rule-8495",
@@ -266036,9 +266041,9 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b24c037da7de2d5108a0ff325efb807a39dedca1232087f1d310dbf03e3bd19",
+      "content_hash": "cfca1d1bd6972d4556c7417a2c4534cf1babb08e783ecca265ffeecff4af65a7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T01:49:15.219Z"
+      "persisted_at": "2026-12-12T04:23:37.624Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings",
@@ -266048,9 +266053,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rqlite-rqlite-learnings",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "8758b80ac71c99c602cf3bf76ad769fdd152592a64c27a29bb8b1574d5d83b2a",
+      "content_hash": "ed160af4fe110250825a8e2f044a9575c4c6a8241ae61ce923d44f68befbc561",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T01:49:15.507Z"
+      "persisted_at": "2026-12-12T04:23:37.967Z"
     },
     "learn-huggingface-unsloth-qwen3-8-flash-next-gguf": {
       "learning_id": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
@@ -479135,6 +479140,56 @@
       "content_hash": "42c432a4585a689e110183701c2fbdac52938bce57968bf45300d459228b7d39",
       "domain_letter": "D",
       "persisted_at": "2026-12-12T04:10:51.461Z"
+    },
+    "rule-13600": {
+      "learning_id": "rule-13600",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13600,
+      "title": "add a local testing quick start",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "51e70ec1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T04:23:26.386Z"
+    },
+    "candidate_directive-add-a-local-testing-quick-start": {
+      "item_id": "candidate_directive-add-a-local-testing-quick-start",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TGZ7-add-a-local-testing-quick-start.md",
+      "title": "add a local testing quick start",
+      "repository": "cilium/cilium",
+      "source_version": "51e70ec1",
+      "content_hash": "f3c7d438b5034e7cb1ecc0388c78711a6bb1357164284b59029d3c4b12eaae0f",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-12T04:23:27.285Z"
+    },
+    "candidate_directive-use-default-raft-timeouts-in-test_multinodedbappliedindex": {
+      "item_id": "candidate_directive-use-default-raft-timeouts-in-test_multinodedbappliedindex",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TOOG-use-default-raft-timeouts-in-test_multinodedbappliedindex.md",
+      "title": "Use default Raft timeouts in Test_MultiNodeDBAppliedIndex",
+      "repository": "rqlite-rqlite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fcf90497ebbdd3b6eb6b71e03110f6790524d64a523664461ea42491033be99b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T04:23:37.265Z"
+    },
+    "candidate_directive-docs-add-a-local-testing-quick-start": {
+      "item_id": "candidate_directive-docs-add-a-local-testing-quick-start",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TM7Y-docs-add-a-local-testing-quick-start.md",
+      "title": "docs: add a local testing quick start",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1c12017d82c3aee881e9b9dfb64ac2a3cdeddceaac0f5ff157f3c3786f9176a6",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-12T04:23:34.078Z"
     }
   },
   "ai-builder-brain": {

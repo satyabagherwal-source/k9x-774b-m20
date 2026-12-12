@@ -1065,8 +1065,8 @@
     "sourceUrl": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
     "sourceVersion": "hf-pablodawson-minimax-h3-360-orbit-lora",
     "license": "Open-Source",
-    "contentHash": "36a7f632f1e08d548252b0bc690af538d58083610ed3bb001508570f4d3dd742",
-    "lastHarvestedAt": "2026-12-11T02:34:31.493Z",
+    "contentHash": "608f837af6f14923333f90f8de7263932a77f2f978f755eeace17f3b2747a36d",
+    "lastHarvestedAt": "2026-12-12T04:23:13.632Z",
     "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora"
   },
   "hf-venastine-research-xing4.0-29b-a4b-gguf": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "6fc8b7b3",
+    "sourceVersion": "51e70ec1",
     "license": "Apache-2.0",
-    "contentHash": "8924da79d7e7b76e6bedbc2f596c2a84712f761916929aa52b213d22ade44729",
-    "lastHarvestedAt": "2026-12-11T22:48:51.769Z",
+    "contentHash": "c87160f9f2b170bc90b30cbc006492a457176455cd8e53ccdceb166ed2b8a6ba",
+    "lastHarvestedAt": "2026-12-12T04:23:26.825Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "41179656",
+    "sourceVersion": "2c050ceb",
     "license": "MIT",
-    "contentHash": "879e3051ac339d34a8b05ebacf39e80a73441ec6d29abbe7b35184f515d3d639",
-    "lastHarvestedAt": "2026-12-10T01:49:09.359Z",
+    "contentHash": "18d04226420a1494345fb69e5d1b06b60e390982090b5cc2d99ebbb614ed9a5d",
+    "lastHarvestedAt": "2026-12-12T04:23:28.367Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {

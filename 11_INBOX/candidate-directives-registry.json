@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T04:10:59.492Z",
+  "last_updated": "2026-12-12T04:23:37.265Z",
   "directives": [
     {
       "id": "CD-001",
@@ -137172,6 +137172,48 @@
       "source_repo": "gocd-gocd",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D2188A-build-deps-ui-dev-bump-sass-embedded.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-TGZ7",
+      "directive_title": "add a local testing quick start",
+      "source_repo": "cilium/cilium",
+      "source_commit": "51e70ec1",
+      "staged_file": "11_INBOX/candidate-directives/CD-TGZ7-add-a-local-testing-quick-start.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-TOOG",
+      "directive_title": "Use default Raft timeouts in Test_MultiNodeDBAppliedIndex",
+      "source_repo": "rqlite-rqlite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TOOG-use-default-raft-timeouts-in-test_multinodedbappliedindex.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-TM7Y",
+      "directive_title": "docs: add a local testing quick start",
+      "source_repo": "cilium-cilium-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TM7Y-docs-add-a-local-testing-quick-start.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-C8E112",
+      "directive_title": "Use default Raft timeouts in Test_MultiNodeDBAppliedIndex",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rqlite-rqlite",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C8E112-use-default-raft-timeouts-in-test-multin.md",
       "staged_date": "2026-12-12"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T04:10:51.144Z",
+  "last_updated": "2026-12-12T04:23:28.379Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1400,14 +1400,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
-      "content_hash": "36a7f632f1e08d548252b0bc690af538d58083610ed3bb001508570f4d3dd742",
-      "verified_at": "2026-12-11T02:34:31.502Z",
+      "content_hash": "608f837af6f14923333f90f8de7263932a77f2f978f755eeace17f3b2747a36d",
+      "verified_at": "2026-12-12T04:23:13.643Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T02:34:31.502Z"
+      "last_updated": "2026-12-12T04:23:13.643Z"
     },
     "Venastine-Research/Xing4.0-29B-A4B-GGUF": {
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "8924da79d7e7b76e6bedbc2f596c2a84712f761916929aa52b213d22ade44729",
-      "verified_at": "2026-12-11T22:48:51.782Z",
+      "content_hash": "c87160f9f2b170bc90b30cbc006492a457176455cd8e53ccdceb166ed2b8a6ba",
+      "verified_at": "2026-12-12T04:23:26.838Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T22:48:51.782Z"
+      "last_updated": "2026-12-12T04:23:26.838Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "879e3051ac339d34a8b05ebacf39e80a73441ec6d29abbe7b35184f515d3d639",
-      "verified_at": "2026-12-10T01:49:09.368Z",
+      "content_hash": "18d04226420a1494345fb69e5d1b06b60e390982090b5cc2d99ebbb614ed9a5d",
+      "verified_at": "2026-12-12T04:23:28.379Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T01:49:09.368Z"
+      "last_updated": "2026-12-12T04:23:28.379Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",

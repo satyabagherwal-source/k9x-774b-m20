@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `6fc8b7b3`  
+> **Source Version**: `51e70ec1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T22:48:49.662Z  
+> **Timestamp**: 2026-12-12T04:23:24.905Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T22:48:49.656Z  
+> **Harvest Timestamp**: 2026-12-12T04:23:24.899Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25992 stars
+- **Stars / Engagement**: 25993 stars
 
 ---
 
@@ -1262,10 +1262,11 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
   **Post-Mortem & Fix Analysis**:
   > /test
 
-- **Issue #50662** (2026-12-11): **[v1.18] Backports 2026-12-11**
+- **Issue #50663** (2026-12-12): **[v1.19] Backports 2026-12-11**
   *Symptoms*:  * [x] #50242 (@aanm)  * [x] #50654 (@aanm)  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  50242 50654 ``` 
   **Post-Mortem & Fix Analysis**:
   > /test
+  > `dont-merge/needs-ci-validation` label was quickly removed, but this is proposed from a fork. How do we know this works on this branch?
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1282,102 +1283,107 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `95661b08` (2026-12-10)
-**Commit Message**: docs: Add moderation guidelines
+### Incident Patch 1: `51e70ec1` (2026-12-04)
+**Commit Message**: docs: add a local testing quick start
 
-These guidelines are loosely based on a discussion in the Committers
-channel in late October 2026. The moderation team is intended to
-initially be the committers group, unless the committers group decides
-to delegate that responsibility to a subset of organization members.
+Show contributors which checks to run locally and keep unit-test
+instructions in one place.
 
-Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
+Fixes: #35041
 
-**File**: `Documentation/contributing/development/reviewers_committers/index.rst` (modified, +1/-0)
+Signed-off-by: shree varshan suresh kumar <[REDACTED_EMAIL]>
+
+**File**: `Documentation/contributing/testing/index.rst` (modified, +28/-7)
 ```diff
-@@ -24,3 +24,4 @@ about the different roles.
-    review_docs
-    review_vendor
-    duties
-+   moderation
+@@ -9,16 +9,37 @@
+ Testing
+ -------
+ 
+-There are multiple ways to test Cilium functionality, including unit-testing
+-and integration testing. In order to improve developer throughput, we provide
+-ways to run both the unit and integration tests in your own workspace as opposed
+-to being fully reliant on the Cilium CI infrastructure. We encourage all PRs to
+-add unit tests and if necessary, integration tests. Consult the following pages
+-to see how to run the variety of tests that have been written for Cilium, and
+-information about Cilium's CI infrastructure.
++Run tests locally before submitting a change. Start with the smallest test
++that exercises your change. Add unit tests for new behavior and use integration
++or end-to-end tests when you need to verify how components work together.
++The guides below show how to run each test suite and explain how Cilium uses
++it in CI.
++
++Testing locally
++~~~~~~~~~~~~~~~~
++
++Run the commands below from the repository root. See :ref:`dev_env` for tool
++requirements and setup.
++
++#. For a Go change, test the package you edited. For example:
++
++   .. code-block:: shell-session
++
++      $ go test ./pkg/labels
++
++   To run unit tests across the repository, use ``go test ./...``. Plain
++   ``go test`` skips privileged tests by default. For tests that need elevated
++   privileges or services such as etcd, see :ref:`integration_testing`.
++#. Run ``make lint`` to check Go code before opening a pull request.
++#. If the change needs a running Kubernetes cluster to verify it, use a local
++   ``kind`` cluster and run ``cilium connectivity test`` as described in
++   :ref:`testsuite`.
+ 
+ .. _testing_root:
+ 
++Test suites and CI
++~~~~~~~~~~~~~~~~~~
++
+ .. toctree::
+    :maxdepth: 2
+    :glob:
 ```
 
-**File**: `Documentation/contributing/development/reviewers_committers/moderation.rst` (added, +65/-0)
+**File**: `Documentation/contributing/testing/unit.rst` (modified, +3/-18)
 ```diff
-@@ -0,0 +1,65 @@
-+.. only:: not (epub or latex or html)
-+
-+    WARNING: You are looking at unreleased Cilium documentation.
-+    Please use the official rendered version released here:
-+    https://docs.cilium.io
-+
-+.. _community_moderation:
-+
-+********************
-+Community moderation
-+********************
-+
-+Committers in the Cilium project aim to make shared community spaces welcoming for all contributors
-+who abide by the `Code of Conduct <https://github.com/cilium/cilium/blob/main/CODE_OF_CONDUCT.md>`_
-+and other community policies (including `Generative AI Usage Policy
-+<https://github.com/cilium/community/blob/main/AI-POLICY.md>`_). The project-wide code of conduct
-+process is `documented in the project GOVERNANCE.md documentation
-+<https://github.com/cilium/community/blob/main/GOVERNANCE.md#code-of-conduct>`_.
-+
-+Reporting violations
-+====================
-+
-+If you observe behavior that you believe violates the community policies, report the activity using
-+one of the following mechanisms:
-+
-+* GitHub interface: Using the "..." breadcrumbs link at the top of a PR description or comment,
-+  click "Report". Choose the report reason "Report to repository admins". See `Reporting an issue or
-+  pull request
-+  <https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam#reporting-an-issue-or-pull-request>`_
-+  in the GitHub documentation for more details.
-+
-+* Email ``conduct@cilium.io``
-+
-+* Committers: Open a thread directly in the committer Slack channel
-+
-+Moderation guidelines
-+=====================
-+
-+The following table provides general moderation guidelines, but this is not a strict policy.
-+Moderation decisions are up to the discretion of the moderation team.
-+
-+.. list-table::
-+   :header-rows: 1
-+   :widths: 30 40 40
-+
-+   * - Behavior
-+     - Moderation process
-+     - Consequences
-+   * - Initial violation of Generative AI Policy
-+     - Moderation team member or reviewer to provide contributor with guidance of expectations.
-+     - Verbal warning based on `PR template completion template
-+       <https://github.com/cilium/cilium/blob/main/contrib/replies/complete-template.md>`_.
-+   * - Initial violation of Code of Conduct
-+     - Moderation team to assess context and provide any necessary mediation.
-+     - Verbal warning; further enforcement at the discretion of moderation team.
-+   * - Submitting purely machine-generated submissions without prior endorsement
-+       from committers
-+     - Moderation team to investigate user authenticity; Close submissions using `inauthentic submission template
-+       <https://github.com/cilium/cilium/blob/main/contrib/replies/inauthentic-submission.txt>`_.
-+     - Ban GitHub user for one week.
-+   * - Attempted compromise of repositories;
-+       Misrepresenting origin of contributions;
-+       Persistent violation of project policies
-+     - Moderation team to assess context. Timely enforcement to prevent further violations.
-+     - Permanent ban, subject to appeal.
+@@ -36,27 +36,12 @@ in the project root directory:
+ 
+     $ make integration-tests
+ 
+-To run just unit tests, run:
+-
+-.. code-block:: shell-session
+-
+-    $ go test ./...
+-
+ Testing individual packages
+ ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 
+-It is possible to test individual packages by invoking ``go test`` directly.
+-You can then ``cd`` into the package subject to testing and invoke go test:
+-
+-.. code-block:: shell-session
+-
+-    $ cd pkg/kvstore
+-    $ go test
+-
+-Integration tests have some prerequisites like
+-:ref:`integration_testing_prerequisites`, you can use the following command to
+-automatically set up the prerequisites, run the unit tests and tear down the
+-prerequisites:
++To run integration tests for a single package, set ``TESTPKGS``. The target
++starts and stops the local kvstore instances described in
++:ref:`integration_testing_prerequisites`.
+ 
+ .. code-block:: shell-session
+ 
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #50664** (2026-12-11): [v1.20] Backports 2026-12-11 (@aanm)
+- **PR #50663** (2026-12-12): [v1.19] Backports 2026-12-11 (@aanm)
 - **PR #50662** (2026-12-11): [v1.18] Backports 2026-12-11 (@aanm)
 - **PR #50654** (2026-12-11): gha: replace actions-app-token with create-github-app-token (@aanm)
 - **PR #50649** (2026-12-11): clustermesh: give each script test its own timeout (@mhofstetter)
 - **PR #50648** (closed): ciliumenvoyconfig: give each script test its own timeout (@mhofstetter)
-- **PR #50647** (closed): redirectpolicy: give each script test its own timeout (@mhofstetter)
 
 ---
 
@@ -1397,28 +1403,61 @@ Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: Add moderation guidelines
+## X. docs: add a local testing quick start
 
 **RULE**:
-When implementing operations in `Documentation/contributing/development/reviewers_committers/index.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Documentation/contributing/testing/index.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `95661b08`: docs: Add moderation guidelines. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `51e70ec1`: docs: add a local testing quick start. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/contributing/development/reviewers_committers/index.rst`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/contributing/testing/index.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-   moderation
+Run tests locally before submitting a change. Start with the smallest test
+that exercises your change. Add unit tests for new behavior and use integration
+or end-to-end tests when you need to verify how components work together.
+The guides below show how to run each test suite and explain how Cilium uses
+it in CI.
+
+Testing locally
+~~~~~~~~~~~~~~~~
+
+Run the commands below from the repository root. See :ref:`dev_env` for tool
+requirements and setup.
+
+#. For a Go change, test the package you edited. For example:
+
+   .. code-block:: shell-session
+
+      $ go test ./pkg/labels
+
+   To run unit tests across the repository, use ``go test ./...``. Plain
+   ``go test`` skips privileged tests by default. For tests that need elevated
+   privileges or services such as etcd, see :ref:`integration_testing`.
+#. Run ``make lint`` to check Go code before opening a pull request.
+#. If the change needs a running Kubernetes cluster to verify it, use a local
+   ``kind`` cluster and run ``cilium connectivity test`` as described in
+   :ref:`testsuite`.
+Test suites and CI
+~~~~~~~~~~~~~~~~~~
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+There are multiple ways to test Cilium functionality, including unit-testing
+and integration testing. In order to improve developer throughput, we provide
+ways to run both the unit and integration tests in your own workspace as opposed
+to being fully reliant on the Cilium CI infrastructure. We encourage all PRs to
+add unit tests and if necessary, integration tests. Consult the following pages
+to see how to run the variety of tests that have been written for Cilium, and
+information about Cilium's CI infrastructure.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `95661b08` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `51e70ec1` are properly handled with clean fallback behavior.

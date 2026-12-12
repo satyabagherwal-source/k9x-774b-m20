@@ -18276,3 +18276,6 @@
 | `CYCLE-20261212-CZIA` | `2026-12-12T04:10:38.146Z` | `cloudwego/volo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13598` | Yes (`d50d2cdb...`) |
 | `CYCLE-20261212-D4W7` | `2026-12-12T04:10:45.127Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 6219` | Yes (`cc0b931c...`) |
 | `CYCLE-20261212-D9IX` | `2026-12-12T04:10:51.129Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13599` | Yes (`d412187e...`) |
+| `CYCLE-20261212-T6FU` | `2026-12-12T04:23:13.626Z` | `pablodawson/MiniMax-H3-360-Orbit-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md` | Yes (`608f837a...`) |
+| `CYCLE-20261212-TGMB` | `2026-12-12T04:23:26.819Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13600` | Yes (`c87160f9...`) |
+| `CYCLE-20261212-THT6` | `2026-12-12T04:23:28.362Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13601` | Yes (`18d04226...`) |
