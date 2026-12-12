@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T13:57:59.862Z",
+  "last_updated": "2026-12-12T14:11:44.212Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121750,11 +121750,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-VNVW",
+      "id": "CD-U09F",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-VNVW-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-U09F-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-12",
@@ -139173,6 +139173,35 @@
       "source_repo": "milvus-io-milvus",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2D54F6-only-return-listed-collections-from-in-m.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-TZ51",
+      "directive_title": "Refine saved search UI and migrate search highlighting to OutputTransformation",
+      "source_repo": "msasikanth-twine-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TZ51-refine-saved-search-ui-and-migrate-search-highlighting-to-outputtransformation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-REV-EF792B",
+      "directive_title": "Forensic Learning Record (Deep Inspection): nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EF792B-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-AE6680",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AE6680-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-12"
     }
   ]

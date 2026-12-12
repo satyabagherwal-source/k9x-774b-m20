@@ -18456,3 +18456,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-francisring-prism` | `https://huggingface.co/FrancisRing/Prism` | `hf-francis` | Multi-dimensional audit evidence | 2026-12-12T13:56:54.362Z |
 | `learn-dom-h-14621b50` | `project://hf-francisring-prism` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-francisring-prism-learnings.md` | 2026-12-12T13:57:24.144Z |
 | `learn-dom-h-c8464b95` | `project://hf-francisring-prism` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-francisring-prism-learnings.md` | 2026-12-12T13:57:55.595Z |
+| `learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2` | `https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | `hf-nerkyor` | Multi-dimensional audit evidence | 2026-12-12T14:11:29.989Z |
+| `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `3579ee17` | Multi-dimensional audit evidence | 2026-12-12T14:11:37.695Z |

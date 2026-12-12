@@ -18423,3 +18423,5 @@
 | `CYCLE-20261212-AXNA` | `2026-12-12T13:56:54.358Z` | `FrancisRing/Prism` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13702, Rule 13703, Rule 13704` | Yes (`8785c616...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T13:57:24.144Z` | `hf-francisring-prism` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-14621B50` [Domain H] | Yes (`25034faf...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T13:57:55.595Z` | `hf-francisring-prism` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C8464B95` [Domain H] | Yes (`fdc725d0...`) |
+| `CYCLE-20261212-TPA8` | `2026-12-12T14:11:29.984Z` | `nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md` | Yes (`92bc419d...`) |
+| `CYCLE-20261212-TV8B` | `2026-12-12T14:11:37.691Z` | `msasikanth/twine` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13705` | Yes (`baee38ac...`) |

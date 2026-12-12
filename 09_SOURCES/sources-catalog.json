@@ -585,8 +585,8 @@
     "sourceUrl": "https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
     "sourceVersion": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
     "license": "Open-Source",
-    "contentHash": "12c506152463e869c392f2c3b5e5c133e802fccd2b56eb31a836c3c40b644c88",
-    "lastHarvestedAt": "2026-12-11T11:45:25.604Z",
+    "contentHash": "92bc419de927c4ae1a7467c5720649cb6aebb18bb436ad302351618e42e816eb",
+    "lastHarvestedAt": "2026-12-12T14:11:29.989Z",
     "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2"
   },
   "hf-psrben-visionhope": {
@@ -7653,10 +7653,10 @@
     "repository": "msasikanth/twine",
     "platform": "github",
     "sourceUrl": "https://github.com/msasikanth/twine",
-    "sourceVersion": "91d55366",
+    "sourceVersion": "3579ee17",
     "license": "GPL-3.0",
-    "contentHash": "7771a10a57bc4f835c037923400ccafc71e8dcc6d6ee60e96bfc4409dc58f151",
-    "lastHarvestedAt": "2026-12-10T10:35:26.061Z",
+    "contentHash": "baee38acd998dc6111069ae5da5bb69ef2a71fc03d3a506265725dd0860617a7",
+    "lastHarvestedAt": "2026-12-12T14:11:37.695Z",
     "learningId": "learn-github-msasikanth-twine"
   },
   "facebook-folly": {

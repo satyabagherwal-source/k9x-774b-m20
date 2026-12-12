@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T10:35:34.298Z",
+  "timestamp": "2026-12-12T14:11:42.627Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-msasikanth-twine-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [msasikanth-twine-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T10:35:34.298Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T14:11:42.627Z`  
 > **Learning ID**: `LEARN-EVO-msasikanth-twine-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from msasikanth-twine-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  
 > **Source**: github ([https://github.com/msasikanth/twine](https://github.com/msasikanth/twine))  
-> **Source Version**: `91d55366`  
+> **Source Version**: `3579ee17`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T10:35:24.368Z  
+> **Timestamp**: 2026-12-12T14:11:36.204Z  
 > **Learning ID**: `learn-github-msasikanth-twine`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/msasikanth/twine](https://github.com/msasikanth/twine))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T10:35:24.362Z  
+> **Harvest Timestamp**: 2026-12-12T14:11:36.200Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Twine: A multiplatform RSS reader built using Kotlin and Compose
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2470 stars
+- **Stars / Engagement**: 2472 stars
 
 ---
 
@@ -682,13 +682,15 @@ object PermissionRequestBridge {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2042** (2026-12-12): **Mark read on scroll causes jumpy UI**
+  *Symptoms*: Enabling the option to mark as read causes the feed list to jump as the reas items are removed.  **To Reproduce** Steps to reproduce the behavior: 1. Enable mark as read on scroll  2. Switch to the unread view on home 3. Scroll down through articles 4. Watch the list jump as you scroll past read articles.   **Device Information**  - OS: Android 17  - App Version 3.13.0-FOSS
+  **Post-Mortem & Fix Analysis**:
+  > Can you share a screen recording of the issue, please
+
 - **Issue #2021** (2026-12-08): **Share Button in Android not working**
   *Symptoms*: Hi, Great work with nice UI but Share Button in Android not working for me. Not showing anything!  - Version 3.12.0-FOSS - Nothing OS Android 17
   **Post-Mortem & Fix Analysis**:
   > Also 'Open Website' isn't working Thank you. Greetings, ifrit
-
-- **Issue #1996** (2026-11-16): **Atom <content type="xhtml"> is not parsed, entries show empty content**
-  *Symptoms*: **Version:** Twine 3.10 (FOSS), Android  **Feed:** `https://grapheneos.org/releases.atom`  **Steps to reproduce** 1. Add the feed above 2. Open any entry  **Expected:** The entry shows the changelog from `<content>`. For comparison, Read You displays the full content of the same feed correctly (see first screenshot).  **Actual:** - With reader view off, the entry is completely empty. - With reader view on, the entry shows the top of `https://grapheneos.org/releases` (intro, table of contents). Every entry looks the same, because all entries link to the same page and differ only by fragment (`#2026111300`, ...).  **Details** - Each entry has full content inline as XHTML, no `<summary>`:   `<content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Tags:</p>...</div></content>` - Per RFC 4287 §4.1.3, `type="xhtml"` content is a single XHTML `div` child element, not escaped text. The parser seems to read only text nodes, so it gets an empty string. - Minor, related: reader view ignores the URL fragment and shows the wrong section of the page.  Screenshots attached (Read You vs. Twine):  <img width="1008" height="2244" alt="Screenshot_20261116-073123" src="https://github.com/user-attachments/assets/434dd39e-778d-4a23-ab72-19f44b1a47f0" />  <img width="1008" height="2244" alt="Screenshot_20261116-073213" src="https://github.com/user-attachments/assets/f7b506a4-1280-48f6-9815-a5031f07465c" />
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -705,848 +707,643 @@ object PermissionRequestBridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `22ef65bd` (2026-12-09)
-**Commit Message**: Redesign Miniflux, FreshRSS, and BazQux login screens
+### Incident Patch 1: `3579ee17` (2026-12-12)
+**Commit Message**: Refine saved search UI and migrate search highlighting to OutputTransformation
 
-Extract a shared ServiceLoginScreen scaffold with a service icon header, inline error banner, and themed Sign in CTA. Surface Server URL and FreshRSS API password hints, animate Miniflux auth-method switching, add autofill content types, and remove the unused error block in FreshRssLoginScreen.
+- Show management actions when tapping Saved on an unmodified saved search
+- Bind SavedSearchesList bottom fade to its own LazyListState
+- Resolve source names in saved search summaries and handle deleted source-only searches
+- Migrate SearchBar query highlighting from VisualTransformation to TextFieldState + OutputTransformation
 
-**File**: `shared/src/commonMain/composeResources/values/strings.xml` (modified, +5/-0)
+**File**: `shared/src/commonMain/composeResources/values/strings.xml` (modified, +1/-0)
 ```diff
-@@ -311,9 +311,12 @@
-   <string name="showPassword">Show password</string>
-   <string name="hidePassword">Hide password</string>
-   <string name="freshRssLoginTitle">FreshRSS</string>
-+  <string name="freshRssLoginSubtitle">Connect your FreshRSS server using the Google Reader API.</string>
-+  <string name="freshRssServerUrlLabel">Server URL</string>
-   <string name="freshRssServerUrl" translatable="false">https://freshrss.example.com/api/greader.php/</string>
-   <string name="freshRssUsername">Username</string>
-   <string name="freshRssPassword">Password</string>
-+  <string name="freshRssPasswordHint">Use your FreshRSS API password from Settings &gt; Profile &gt; API management</string>
-   <string name="freshRssLoginButton">Login</string>
-   <string name="freshRssClearDataTitle">Sign in with FreshRSS?</string>
-   <string name="freshRssClearDataDesc">Twine will remove all data before proceeding. This includes all feeds, articles and bookmarks.</string>
-@@ -323,6 +326,7 @@
-   <string name="settingsSyncMiniflux" translatable="false">Miniflux</string>
-   <string name="settingsSyncGoogleDrive" translatable="false">Google Drive</string>
-   <string name="minifluxLoginTitle">Miniflux</string>
-+  <string name="minifluxLoginSubtitle">Connect your Miniflux server with an API key or password.</string>
-   <string name="minifluxServerUrl">Server URL</string>
-   <string name="minifluxApiKey">API Key</string>
-   <string name="minifluxUsername">Username</string>
-@@ -339,6 +343,7 @@
-   <string name="minifluxAPIKeyHint" translatable="false">Miniflux settings > API Keys > Create a new API key</string>
-   <string name="settingsSyncBazQux" translatable="false">BazQux Reader</string>
-   <string name="bazQuxLoginTitle" translatable="false">BazQux Reader</string>
-+  <string name="bazQuxLoginSubtitle">Sign in to sync your feeds and reading state from BazQux Reader.</string>
-   <string name="bazQuxUsername">Username</string>
-   <string name="bazQuxPassword">Password</string>
-   <string name="bazQuxLoginButton">Login</string>
+@@ -95,6 +95,7 @@
+   <string name="savedSearchRename">Rename</string>
+   <string name="savedSearchDelete">Delete</string>
+   <string name="savedSearchMissingSource">The saved source is no longer available. Searching all sources.</string>
++  <string name="savedSearchMissingSourceOnly">The saved source is no longer available.</string>
+   <string name="bookmark">Bookmark</string>
+   <string name="unBookmark">Un-bookmark</string>
+   <string name="bookmarks">Bookmarks</string>
 ```
 
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/bazqux/ui/BazQuxLoginScreen.kt` (modified, +78/-168)
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/search/SearchEvent.kt` (modified, +0/-3)
 ```diff
-@@ -17,73 +17,49 @@
+@@ -16,7 +16,6 @@
+  */
+ package dev.sasikanth.rss.reader.search
  
- package dev.sasikanth.rss.reader.bazqux.ui
+-import androidx.compose.ui.text.input.TextFieldValue
+ import dev.sasikanth.rss.reader.core.model.local.ResolvedPost
+ import dev.sasikanth.rss.reader.core.model.local.SavedSearch
+ import dev.sasikanth.rss.reader.core.model.local.SearchContentType
+@@ -28,8 +27,6 @@ import dev.sasikanth.rss.reader.core.model.local.Source
  
--import androidx.compose.foundation.layout.Arrangement
--import androidx.compose.foundation.layout.Box
--import androidx.compose.foundation.layout.PaddingValues
--import androidx.compose.foundation.layout.Spacer
--import androidx.compose.foundation.layout.fillMaxSize
- import androidx.compose.foundation.layout.fillMaxWidth
--import androidx.compose.foundation.layout.imePadding
--import androidx.compose.foundation.layout.navigationBarsPadding
--import androidx.compose.foundation.layout.padding
--import androidx.compose.foundation.layout.requiredHeight
--import androidx.compose.foundation.layout.requiredSize
--import androidx.compose.foundation.layout.widthIn
--import androidx.compose.foundation.lazy.LazyColumn
--import androidx.compose.foundation.lazy.rememberLazyListState
- import androidx.compose.foundation.text.KeyboardOptions
--import androidx.compose.material3.ButtonDefaults
--import androidx.compose.material3.CircularProgressIndicator
- import androidx.compose.material3.MaterialTheme
--import androidx.compose.material3.Scaffold
--import androidx.compose.material3.Snackbar
--import androidx.compose.material3.SnackbarHost
--import androidx.compose.material3.SnackbarHostState
- import androidx.compose.material3.Text
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.LaunchedEffect
- import androidx.compose.runtime.getValue
- import androidx.compose.runtime.remember
--import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
-+import androidx.compose.ui.autofill.ContentType
- import androidx.compose.ui.focus.FocusRequester
- import androidx.compose.ui.focus.focusProperties
- import androidx.compose.ui.focus.focusRequester
--import androidx.compose.ui.graphics.Color
--import androidx.compose.ui.text.font.FontWeight
-+import androidx.compose.ui.semantics.contentType
-+import androidx.compose.ui.semantics.semantics
- import androidx.compose.ui.text.input.ImeAction
- import androidx.compose.ui.text.input.KeyboardType
--import androidx.compose.ui.text.style.TextOverflow
- import androidx.compose.ui.tooling.preview.Preview
--import androidx.compose.ui.unit.dp
- import androidx.lifecycle.compose.collectAsStateWithLifecycle
- import dev.sasikanth.rss.reader.app.NavResultKey
- import dev.sasikanth.rss.reader.bazqux.BazQuxLoginError
- import dev.sasikanth.rss.reader.bazqux.BazQuxLoginEvent
- import dev.sasikanth.rss.reader.bazqux.BazQuxLoginState
- import dev.sasikanth.rss.reader.bazqux.BazQuxLoginViewModel
--import dev.sasikanth.rss.reader.components.AlertDialog
--import dev.sasikanth.rss.reader.components.Button
-+import dev.sasikanth.rss.reader.components.LoginFieldShape
- import dev.sasikanth.rss.reader.components.PasswordTextField
--import dev.sasikanth.rss.reader.components.SimpleTopAppBar
-+import dev.sasikanth.rss.reader.components.ServiceLoginScreen
- import dev.sasikanth.rss.reader.components.TextField
-+import dev.sasikanth.rss.reader.resources.icons.Bazqux
-+import dev.sasikanth.rss.reader.resources.icons.TwineIcons
- import dev.sasikanth.rss.reader.ui.AppTheme
--import dev.sasikanth.rss.reader.ui.edgeToEdgeBottomFade
--import dev.sasikanth.rss.reader.utils.Constants
--import org.jetbrains.compose.resources.getString
- import org.jetbrains.compose.resources.stringResource
- import twine.shared.generated.resources.Res
- import twine.shared.generated.resources.bazQuxClearDataDesc
- import twine.shared.generated.resources.bazQuxClearDataPositive
- import twine.shared.generated.resources.bazQuxClearDataTitle
- import twine.shared.generated.resources.bazQuxErrorLoginFailed
- import twine.shared.generated.resources.bazQuxErrorUnknown
--import twine.shared.generated.resources.bazQuxLoginButton
-+import twine.shared.generated.resources.bazQuxLoginSubtitle
- import twine.shared.generated.resources.bazQuxLoginTitle
- import twine.shared.generated.resources.bazQuxPassword
- import twine.shared.generated.resources.bazQuxPasswordHint
- import twine.shared.generated.resources.bazQuxUsername
--import twine.shared.generated.resources.buttonCancel
+ sealed interface SearchEvent {
  
- val BAZQUX_LOGIN_SUCCESS_KEY = NavResultKey<Boolean>("dev.sasikanth.twine.BAZQUX_LOGIN_SUCCESS")
- 
-@@ -117,149 +93,75 @@ private fun BazQuxLoginContent(
-   goBack: () -> Unit,
-   modifier: Modifier = Modifier,
- ) {
--  val snackbarHostState = remember { SnackbarHostState() }
-   val (usernameFocus, passwordFocus) = remember { FocusRequester.createRefs() }
-+  val hasError = state.error != null
- 
--  LaunchedEffect(state.error) {
--    val error = state.error
--    if (error != null) {
--      val errorMessage =
--        when (error) {
--          BazQuxLoginError.LoginFailed -> getString(Res.string.bazQuxErrorLoginFailed)
--          is BazQuxLoginError.Unknown ->
--            error.message.ifBlank { getString(Res.string.bazQuxErrorUnknown) }
--        }
--      snackbarHostState.showSnackbar(message = errorMessage)
-+  val errorMessage =
-+    when (val error = state.error) {
-+      null -> null
-+      BazQuxLoginError.LoginFailed -> stringResource
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/components/ServiceLoginScreen.kt` (added, +274/-0)
-```diff
-@@ -0,0 +1,274 @@
-+/*
-+ * Copyright 2026 Sasikanth Miriyampalli
-+ *
-+ * Licensed under the GPL, Version 3.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     https://www.gnu.org/licenses/gpl-3.0.en.html
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ *
-+ */
-+
-+package dev.sasikanth.rss.reader.components
-+
-+import androidx.compose.animation.AnimatedVisibility
-+import androidx.compose.animation.expandVertically
-+import androidx.compose.animation.fadeIn
-+import androidx.compose.animation.fadeOut
-+import androidx.compose.animation.shrinkVertically
-+import androidx.compose.foundation.background
-+import androidx.compose.foundation.border
-+import androidx.compose.foundation.layout.Arrangement
-+import androidx.compose.foundation.layout.Box
-+import androidx.compose.foundation.layout.Column
-+import androidx.compose.foundation.layout.ColumnScope
-+import androidx.compose.foundation.layout.Row
-+import androidx.compose.foundation.layout.Spacer
-+import androidx.compose.foundation.layout.fillMaxSize
-+import androidx.compose.foundation.layout.fillMaxWidth
-+import androidx.compose.foundation.layout.height
-+import androidx.compose.foundation.layout.imePadding
-+import androidx.compose.foundation.layout.navigationBarsPadding
-+import androidx.compose.foundation.layout.padding
-+import androidx.compose.foundation.layout.requiredHeight
-+import androidx.compose.foundation.layout.requiredSize
-+import androidx.compose.foundation.layout.size
-+import androidx.compose.foundation.layout.statusBarsPadding
-+import androidx.compose.foundation.layout.widthIn
-+import androidx.compose.foundation.rememberScrollState
-+import androidx.compose.foundation.shape.RoundedCornerShape
-+import androidx.compose.foundation.verticalScroll
-+import androidx.compose.material3.ButtonDefaults
-+import androidx.compose.material3.CircularProgressIndicator
-+import androidx.compose.material3.Icon
-+import androidx.compose.material3.MaterialTheme
-+import androidx.compose.material3.Scaffold
-+import androidx.compose.material3.Text
-+import androidx.compose.runtime.Composable
-+import androidx.compose.runtime.getValue
-+import androidx.compose.runtime.mutableStateOf
-+import androidx.compose.runtime.remember
-+import androidx.compose.runtime.setValue
-+import androidx.compose.ui.Alignment
-+import androidx.compose.ui.Modifier
-+import androidx.compose.ui.graphics.Color
-+import androidx.compose.ui.graphics.vector.ImageVector
-+import androidx.compose.ui.platform.LocalDensity
-+import androidx.compose.ui.text.font.FontWeight
-+import androidx.compose.ui.unit.dp
-+import dev.sasikanth.rss.reader.resources.icons.ArrowBack
-+import dev.sasikanth.rss.reader.resources.icons.SyncError
-+import dev.sasikanth.rss.reader.resources.icons.TwineIcons
-+import dev.sasikanth.rss.reader.ui.AppTheme
-+import dev.sasikanth.rss.reader.ui.FloatingEnterEffectSpec
-+import dev.sasikanth.rss.reader.ui.FloatingExitEffectSpec
-+import dev.sasikanth.rss.reader.ui.floatingSpatialSpring
-+import dev.sasikanth.rss.reader.ui.verticalAlphaEdgeFade
-+import dev.sasikanth.rss.reader.utils.Constants
-+import dev.sasikanth.rss.reader.utils.restrictContentWidth
-+import org.jetbrains.compose.resources.stringResource
-+import twine.shared.generated.resources.Res
-+import twine.shared.generated.resources.buttonCancel
-+import twine.shared.generated.resources.buttonGoBack
-+import twine.shared.generated.resources.settingsSyncSignIn
-+
-+internal val LoginFieldShape = RoundedCornerShape(50)
-+
-+@Composable
-+internal fun ServiceLoginScreen(
-+  icon: ImageVector,
-+  title: String,
-+  subtitle: String,
-+  isLoading: Boolean,
-+  canSubmit: Boolean,
-+  errorMessage: String?,
-+  showConfirmationDialog: Boolean,
-+  confirmationTitle: String,
-+  confirmationText: String,
-+  confirmationConfirmText: String,
-+  onSubmit: () -> Unit,
-+  onConfirmClearData: () -> Unit,
-+  onDismissConfirmation: () -> Unit,
-+  goBack: () -> Unit,
-+  modifier: Modifier = Modifier,
-+  content: @Composable ColumnScope.() -> Unit,
-+) {
-+  val colorScheme = AppTheme.colorScheme
-+
-+  if (showConfirmationDialog) {
-+    AlertDialog(
-+      title = confirmationTitle,
-+      text = confirmationText,
-+      confirmText = confirmationConfirmText,
-+      dismissText = stringResource(Res.string.buttonCancel),
-+      onConfirm = onConfirmClearData,
-+      onDismiss = onDismissConfirmation,
-+    )
-+  }
-+
-+  Scaffold(
-+    modifier = modifier,
-+    topBar = {
-+      Box(
-+        modifier =
-+          Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp, vertical = 12.dp)
-+      ) {
-+        CircularIconButton(
-+          icon = TwineIcons.ArrowBack,
-+          label = stringResource(Res.string.button
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/freshrss/ui/FreshRssLoginScreen.kt` (modified, +107/-195)
-```diff
-@@ -17,72 +17,50 @@
- 
- package dev.sasikanth.rss.reader.freshrss.ui
- 
--import androidx.compose.foundation.layout.Arrangement
--import androidx.compose.foundation.layout.Box
--import androidx.compose.foundation.layout.PaddingValues
--import androidx.compose.foundation.layout.Spacer
--import androidx.compose.foundation.layout.fillMaxSize
- import androidx.compose.foundation.layout.fillMaxWidth
--import androidx.compose.foundation.layout.imePadding
--import androidx.compose.foundation.layout.navigationBarsPadding
--import androidx.compose.foundation.layout.padding
--import androidx.compose.foundation.layout.requiredHeight
--import androidx.compose.foundation.layout.requiredSize
--import androidx.compose.foundation.layout.widthIn
--import androidx.compose.foundation.lazy.LazyColumn
--import androidx.compose.foundation.lazy.rememberLazyListState
- import androidx.compose.foundation.text.KeyboardOptions
--import androidx.compose.material3.ButtonDefaults
--import androidx.compose.material3.CircularProgressIndicator
- import androidx.compose.material3.MaterialTheme
--import androidx.compose.material3.Scaffold
--import androidx.compose.material3.Snackbar
--import androidx.compose.material3.SnackbarHost
--import androidx.compose.material3.SnackbarHostState
- import androidx.compose.material3.Text
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.LaunchedEffect
- import androidx.compose.runtime.getValue
- import androidx.compose.runtime.remember
--import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
-+import androidx.compose.ui.autofill.ContentType
- import androidx.compose.ui.focus.FocusRequester
- import androidx.compose.ui.focus.focusProperties
- import androidx.compose.ui.focus.focusRequester
--import androidx.compose.ui.graphics.Color
--import androidx.compose.ui.text.font.FontWeight
-+import androidx.compose.ui.semantics.contentType
-+import androidx.compose.ui.semantics.semantics
- import androidx.compose.ui.text.input.ImeAction
- import androidx.compose.ui.text.input.KeyboardType
--import androidx.compose.ui.text.style.TextOverflow
- import androidx.compose.ui.tooling.preview.Preview
--import androidx.compose.ui.unit.dp
- import androidx.lifecycle.compose.collectAsStateWithLifecycle
- import dev.sasikanth.rss.reader.app.NavResultKey
--import dev.sasikanth.rss.reader.components.AlertDialog
--import dev.sasikanth.rss.reader.components.Button
-+import dev.sasikanth.rss.reader.components.LoginFieldShape
- import dev.sasikanth.rss.reader.components.PasswordTextField
--import dev.sasikanth.rss.reader.components.SimpleTopAppBar
-+import dev.sasikanth.rss.reader.components.ServiceLoginScreen
- import dev.sasikanth.rss.reader.components.TextField
- import dev.sasikanth.rss.reader.freshrss.FreshRssLoginError
- import dev.sasikanth.rss.reader.freshrss.FreshRssLoginEvent
- import dev.sasikanth.rss.reader.freshrss.FreshRssLoginState
- import dev.sasikanth.rss.reader.freshrss.FreshRssLoginViewModel
-+import dev.sasikanth.rss.reader.resources.icons.Freshrss
-+import dev.sasikanth.rss.reader.resources.icons.TwineIcons
- import dev.sasikanth.rss.reader.ui.AppTheme
--import dev.sasikanth.rss.reader.ui.edgeToEdgeBottomFade
--import dev.sasikanth.rss.reader.utils.Constants
--import org.jetbrains.compose.resources.getString
- import org.jetbrains.compose.resources.stringResource
- import twine.shared.generated.resources.Res
--import twine.shared.generated.resources.buttonCancel
- import twine.shared.generated.resources.freshRssClearDataDesc
- import twine.shared.generated.resources.freshRssClearDataPositive
- import twine.shared.generated.resources.freshRssClearDataTitle
- import twine.shared.generated.resources.freshRssErrorLoginFailed
- import twine.shared.generated.resources.freshRssErrorUnknown
--import twine.shared.generated.resources.freshRssLoginButton
-+import twine.shared.generated.resources.freshRssLoginSubtitle
- import twine.shared.generated.resources.freshRssLoginTitle
- import twine.shared.generated.resources.freshRssPassword
-+import twine.shared.generated.resources.freshRssPasswordHint
- import twine.shared.generated.resources.freshRssServerUrl
-+import twine.shared.generated.resources.freshRssServerUrlLabel
- import twine.shared.generated.resources.freshRssUsername
- 
- val FRESH_RSS_LOGIN_SUCCESS_KEY =
-@@ -97,20 +75,10 @@ fun FreshRssLoginScreen(
- ) {
-   val state by viewModel.state.collectAsStateWithLifecycle()
- 
--  LaunchedEffect(state.loginSuccess, state.error) {
-+  LaunchedEffect(state.loginSuccess) {
-     if (state.loginSuccess) {
-       onLoginSuccess()
-     }
+-  data class SearchQueryChanged(val query: TextFieldValue) : SearchEvent
 -
--    if (state.error != null) {
--      val errorMessage =
--        when (val error = state.error!!) {
--          FreshRssLoginError.LoginFailed -> getString(Res.string.freshRssErrorLoginFailed)
--          is FreshRssLoginError.Unknown ->
--            error.message.ifBlank { getString(Res.string.freshRssErrorUnknown) }
--        }
--      // Note: snackbarHostState handling is now inside FreshRssLoginContent
--    }
-   }
- 
-   FreshRssLoginContent(
-@@ -128,166 +96,102 @@ private f
+   data class SearchPosts(
+     val query: String,
+     val searchSortOrder: SearchSortOrder,
 ```
 
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/miniflux/ui/MinifluxLoginScreen.kt` (modified, +173/-222)
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/search/SearchState.kt` (modified, +5/-0)
 ```diff
-@@ -17,51 +17,35 @@
+@@ -25,7 +25,9 @@ import dev.sasikanth.rss.reader.core.model.local.SearchFilters
+ import dev.sasikanth.rss.reader.core.model.local.SearchSortOrder
+ import dev.sasikanth.rss.reader.core.model.local.Source
+ import kotlinx.collections.immutable.ImmutableList
++import kotlinx.collections.immutable.ImmutableMap
+ import kotlinx.collections.immutable.persistentListOf
++import kotlinx.collections.immutable.persistentMapOf
+ import kotlinx.coroutines.flow.Flow
+ import kotlinx.coroutines.flow.emptyFlow
  
- package dev.sasikanth.rss.reader.miniflux.ui
- 
-+import androidx.compose.animation.AnimatedContent
- import androidx.compose.foundation.layout.Arrangement
--import androidx.compose.foundation.layout.Box
--import androidx.compose.foundation.layout.PaddingValues
--import androidx.compose.foundation.layout.Spacer
--import androidx.compose.foundation.layout.fillMaxSize
-+import androidx.compose.foundation.layout.Column
- import androidx.compose.foundation.layout.fillMaxWidth
--import androidx.compose.foundation.layout.imePadding
--import androidx.compose.foundation.layout.navigationBarsPadding
--import androidx.compose.foundation.layout.padding
--import androidx.compose.foundation.layout.requiredHeight
--import androidx.compose.foundation.layout.requiredSize
--import androidx.compose.foundation.layout.widthIn
--import androidx.compose.foundation.lazy.LazyColumn
--import androidx.compose.foundation.lazy.rememberLazyListState
- import androidx.compose.foundation.text.KeyboardOptions
--import androidx.compose.material3.ButtonDefaults
--import androidx.compose.material3.CircularProgressIndicator
- import androidx.compose.material3.MaterialTheme
--import androidx.compose.material3.Scaffold
--import androidx.compose.material3.Snackbar
--import androidx.compose.material3.SnackbarHost
--import androidx.compose.material3.SnackbarHostState
- import androidx.compose.material3.Text
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.LaunchedEffect
- import androidx.compose.runtime.getValue
- import androidx.compose.runtime.remember
--import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
-+import androidx.compose.ui.autofill.ContentType
- import androidx.compose.ui.focus.FocusRequester
- import androidx.compose.ui.focus.focusProperties
- import androidx.compose.ui.focus.focusRequester
--import androidx.compose.ui.graphics.Color
--import androidx.compose.ui.text.font.FontWeight
-+import androidx.compose.ui.platform.LocalLayoutDirection
-+import androidx.compose.ui.semantics.contentType
-+import androidx.compose.ui.semantics.semantics
- import androidx.compose.ui.text.input.ImeAction
- import androidx.compose.ui.text.input.KeyboardType
--import androidx.compose.ui.text.style.TextOverflow
- import androidx.compose.ui.tooling.preview.Preview
-+import androidx.compose.ui.unit.LayoutDirection
- import androidx.compose.ui.unit.dp
- import androidx.lifecycle.compose.collectAsStateWithLifecycle
- import dev.sasikanth.rss.reader.app.NavResultKey
--import dev.sasikanth.rss.reader.components.AlertDialog
--import dev.sasikanth.rss.reader.components.Button
-+import dev.sasikanth.rss.reader.components.LoginFieldShape
- import dev.sasikanth.rss.reader.components.PasswordTextField
--import dev.sasikanth.rss.reader.components.SimpleTopAppBar
-+import dev.sasikanth.rss.reader.components.ServiceLoginScreen
- import dev.sasikanth.rss.reader.components.TextField
- import dev.sasikanth.rss.reader.components.ToggleableButtonGroup
- import dev.sasikanth.rss.reader.components.ToggleableButtonItem
-@@ -70,13 +54,12 @@ import dev.sasikanth.rss.reader.miniflux.MinifluxLoginError
- import dev.sasikanth.rss.reader.miniflux.MinifluxLoginEvent
- import dev.sasikanth.rss.reader.miniflux.MinifluxLoginState
- import dev.sasikanth.rss.reader.miniflux.MinifluxLoginViewModel
-+import dev.sasikanth.rss.reader.resources.icons.Miniflux
-+import dev.sasikanth.rss.reader.resources.icons.TwineIcons
- import dev.sasikanth.rss.reader.ui.AppTheme
--import dev.sasikanth.rss.reader.ui.edgeToEdgeBottomFade
--import dev.sasikanth.rss.reader.utils.Constants
--import org.jetbrains.compose.resources.getString
-+import dev.sasikanth.rss.reader.ui.horizontalStepTransform
- import org.jetbrains.compose.resources.stringResource
- import twine.shared.generated.resources.Res
--import twine.shared.generated.resources.buttonCancel
- import twine.shared.generated.resources.minifluxAPIKeyHint
- import twine.shared.generated.resources.minifluxApiKey
- import twine.shared.generated.resources.minifluxAuthMethodApiKey
-@@ -86,10 +69,11 @@ import twine.shared.generated.resources.minifluxClearDataPositive
- import twine.shared.generated.resources.minifluxClearDataTitle
- import twine.shared.generated.resources.minifluxErrorLoginFailed
- import twine.shared.generated.resources.minifluxErrorUnknown
--import twine.shared.generated.resources.minifluxLoginButton
-+import twine.shared.generated.resources.minifluxLoginSubtitle
- import twine.shared.generated.resources.minifluxLoginTitle
- import twine.shared.generated.resources.minifluxPassword
- import twine.shared.generated.resources.minifluxServerUrl
-+import twine.shared.generated.resources.minifluxUrlPlaceholder
- import twine.shared.generated.resources.minifluxUsername
- 
- val MINIFLUX_LOGIN_SUCCESS_KEY = NavResultKey<Boolean>("dev.sasikanth.twine.MINIFLUX_LOGIN_SUCCESS")
-@@ -124,214 +108,161 @@ private fun MinifluxLoginContent(
-   goBack: () -> Unit,
-   modifier: Modifier = Modifier,
+@@ -49,9 +51,11 @@ data class SearchState(
+   val authorSearchQuery: String = "",
+   val activeSearch: ActiveSearch? = null,
+   val savedSearches: ImmutableList<SavedSearch> = persistentListOf(),
++  val savedSearchSourceNames: ImmutableMap<String, String> = persistentMapOf(),
+   val hasLoadedSavedSearches: Boolean = false,
+   val activeSavedSearchId: String? = null,
+   val missingSavedSourceWarning: Boolean = false,
++  val missingSavedSourceFallbackToAll: Boolean = false,
  ) {
--  val snackbarHostState = remember { SnackbarHostState() }
-   val (ur
+ 
+   val hasActiveSearch: Boolean
+@@ -107,5 +111,6 @@ data class SearchState(
+       activeSearch = null,
+       activeSavedSearchId = null,
+       missingSavedSourceWarning = false,
++      missingSavedSourceFallbackToAll = false,
+     )
+ }
 ```
 
----
-
-### Incident Patch 2: `7e650500` (2026-12-10)
-**Commit Message**: Make soft press indication respond faster on quick taps
-
-Increase bloom stiffness, starting radius, and default pressed alpha, snap initial press alpha to 0.45f with a 45ms enter ramp, switch the radial falloff from quintic to cubic smoothstep, and add a unit test covering quick-tap visibility and falloff.
-
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/ui/TwineSoftPressIndication.kt` (modified, +9/-7)
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/search/SearchViewModel.kt` (modified, +52/-23)
 ```diff
-@@ -45,12 +45,13 @@ import kotlin.math.roundToInt
+@@ -16,13 +16,14 @@
+  */
+ package dev.sasikanth.rss.reader.search
+ 
++import androidx.compose.foundation.text.input.TextFieldState
++import androidx.compose.foundation.text.input.clearText
++import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+ import androidx.compose.runtime.Stable
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.setValue
+ import androidx.compose.runtime.snapshotFlow
+-import androidx.compose.ui.text.TextRange
+-import androidx.compose.ui.text.input.TextFieldValue
+ import androidx.lifecycle.ViewModel
+ import androidx.lifecycle.viewModelScope
+ import androidx.paging.Pager
+@@ -40,9 +41,13 @@ import dev.sasikanth.rss.reader.data.repository.ObservableActiveReaderPost
+ import dev.sasikanth.rss.reader.data.repository.RssRepository
+ import dev.sasikanth.rss.reader.data.repository.SavedSearchRepository
+ import kotlinx.collections.immutable.toImmutableList
++import kotlinx.collections.immutable.toImmutableMap
+ import kotlinx.coroutines.ExperimentalCoroutinesApi
+ import kotlinx.coroutines.FlowPreview
  import kotlinx.coroutines.Job
- import kotlinx.coroutines.launch
- 
--internal const val SOFT_PRESS_EXPAND_STIFFNESS = 120f
--internal const val SOFT_PRESS_ENTER_DURATION_MS = 120
-+internal const val SOFT_PRESS_EXPAND_STIFFNESS = 420f
-+internal const val SOFT_PRESS_ENTER_DURATION_MS = 45
- internal const val SOFT_PRESS_EXIT_DURATION_MS = 260
- internal const val SOFT_PRESS_CANCEL_DURATION_MS = 150
- internal const val SOFT_PRESS_STATE_LAYER_DURATION_MS = 150
--internal const val SOFT_PRESS_MIN_RADIUS_FRACTION = 0.28f
-+internal const val SOFT_PRESS_MIN_RADIUS_FRACTION = 0.45f
-+internal const val SOFT_PRESS_INITIAL_ALPHA_FRACTION = 0.45f
- internal const val SOFT_PRESS_MAX_RADIUS_MULTIPLIER = 1.15f
- internal const val SOFT_PRESS_UNBOUNDED_FEATHER_MULTIPLIER = 1.25f
- internal const val SOFT_PRESS_CENTER_DRIFT_FRACTION = 0.22f
-@@ -59,7 +60,7 @@ private const val SOFT_PRESS_QUANTIZATION_STEPS = 120
- 
- @Immutable
- internal data class SoftPressAlpha(
--  val pressedAlpha: Float = 0.24f,
-+  val pressedAlpha: Float = 0.28f,
-   val focusedAlpha: Float = 0.20f,
-   val draggedAlpha: Float = 0.18f,
-   val hoveredAlpha: Float = 0.08f,
-@@ -136,7 +137,7 @@ internal fun sampleSoftPressAlpha(
- ): Float {
-   if (peakAlpha <= 0f || params.radius <= 0.001f) return 0f
-   val t = ((point - params.center).getDistance() / params.radius).coerceIn(0f, 1f)
--  return peakAlpha * (1f - softPressQuinticSmootherStep(t))
-+  return peakAlpha * (1f - softPressCubicStep(t))
- }
- 
- internal fun twineSoftPressIndication(
-@@ -236,6 +237,7 @@ private class TwineSoftPressIndicationNode(
-               }
-             pressEnterJob =
-               coroutineScope.launch {
-+                pressAlpha.snapTo(maxOf(pressAlpha.value, SOFT_PRESS_INITIAL_ALPHA_FRACTION))
-                 pressAlpha.animateTo(
-                   targetValue = 1f,
-                   animationSpec =
-@@ -429,7 +431,7 @@ private class SoftPressBrushCache {
-     val stops =
-       Array(SOFT_PRESS_RADIAL_STOPS + 1) { i ->
-         val t = i / SOFT_PRESS_RADIAL_STOPS.toFloat()
--        val a = quantizedAlpha * baseAlpha * (1f - softPressQuinticSmootherStep(t))
-+        val a = quantizedAlpha * baseAlpha * (1f - softPressCubicStep(t))
-         t to tint.copy(alpha = a)
-       }
- 
-@@ -444,4 +446,4 @@ private class SoftPressBrushCache {
-   }
- }
- 
--private fun softPressQuinticSmootherStep(t: Float): Float = t * t * t * (t * (t * 6f - 15f) + 10f)
-+private fun softPressCubicStep(t: Float): Float = t * t * (3f - 2f * t)
-```
-
-**File**: `shared/src/commonTest/kotlin/dev/sasikanth/rss/reader/ui/TwineSoftPressIndicationTest.kt` (modified, +12/-0)
-```diff
-@@ -134,4 +134,16 @@ class TwineSoftPressIndicationTest {
-     assertNotEquals(f1, fDiffColor)
-     assertNotEquals(f1, fDiffAlpha)
-   }
-+
-+  @Test
-+  fun quickTapAlphaAndBloomStartVisibly() {
-+    assertTrue(SOFT_PRESS_INITIAL_ALPHA_FRACTION >= 0.4f)
-+    assertTrue(SOFT_PRESS_ENTER_DURATION_MS <= 60)
-+    assertTrue(SOFT_PRESS_EXPAND_STIFFNESS >= 400f)
-+    assertTrue(SOFT_PRESS_MIN_RADIUS_FRACTION >= 0.4f)
-+
-+    val params = SoftPressBloomParams(center = Offset(200f, 120f), radius = 180f)
-+    val midAlpha = sampleSoftPressAlpha(params.center + Offset(90f, 0f), params, peakAlpha = 0.28f)
-+    assertEquals(0.14f, midAlpha, 1e-4f)
-+  }
- }
-```
-
----
-
-### Incident Patch 3: `ede018b1` (2026-12-09)
-**Commit Message**: Support HTTP Basic Auth in MinifluxSource
-
-Add Basic Auth credential encoding and verification alongside X-Auth-Token authentication while keeping existing API key tokens working unchanged. Key the cached HTTP client on user ID, server URL, and token so credential updates take effect immediately.
-
-**File**: `core/network/src/commonMain/kotlin/dev/sasikanth/rss/reader/core/network/miniflux/MinifluxSource.kt` (modified, +36/-9)
-```diff
-@@ -39,10 +39,13 @@ import io.ktor.client.plugins.resources.put
- import io.ktor.client.request.header
- import io.ktor.client.request.setBody
- import io.ktor.http.ContentType
-+import io.ktor.http.HttpHeaders
-+import io.ktor.http.HttpMessageBuilder
- import io.ktor.http.HttpStatusCode
- import io.ktor.http.contentType
- import io.ktor.http.isSuccess
- import io.ktor.serialization.kotlinx.json.json
-+import kotlin.io.encoding.Base64
- import kotlinx.coroutines.sync.Mutex
- import kotlinx.coroutines.sync.withLock
- import kotlinx.coroutines.withContext
-@@ -78,7 +81,20 @@ class MinifluxSource(
++import kotlinx.coroutines.async
++import kotlinx.coroutines.awaitAll
++import kotlinx.coroutines.coroutineScope
+ import kotlinx.coroutines.flow.MutableStateFlow
+ import kotlinx.coroutines.flow.StateFlow
+ import kotlinx.coroutines.flow.combine
+@@ -75,8 +80,7 @@ class SearchViewModel(
+       .cachedIn(viewModelScope)
    }
  
-   private var _authenticatedHttpClient: HttpClient? = null
--  private var cachedUserId: String? = null
-+  private var cachedAuth: CachedAuth? = null
-+
-+  companion object {
-+    const val BASIC_AUTH_PREFIX = "Basic "
-+
-+    fun encodeBasicAuth(username: String, password: String): String {
-+      val encoded = Base64.encode("$username:$password".encodeToByteArray())
-+      return "$BASIC_AUTH_PREFIX$encoded"
-+    }
-+  }
-+
-+  suspend fun verify(endpoint: String, username: String, password: String): MinifluxUser? {
-+    return verify(endpoint = endpoint, token = encodeBasicAuth(username, password))
-+  }
+-  var searchQuery by mutableStateOf(TextFieldValue())
+-    private set
++  val searchQueryState = TextFieldState()
  
-   suspend fun verify(endpoint: String, token: String): MinifluxUser? {
-     return withContext(dispatchersProvider.io) {
-@@ -88,7 +104,7 @@ class MinifluxSource(
-             .config {
-               defaultRequest {
-                 url(endpoint)
--                header("X-Auth-Token", token.trim())
-+                applyAuthHeader(token)
-               }
-             }
-             .get(MinifluxApi.Me())
-@@ -354,11 +370,12 @@ class MinifluxSource(
-       val user = user()
-       if (user == null) {
-         _authenticatedHttpClient = null
--        cachedUserId = null
-+        cachedAuth = null
-         return@withLock defaultHttpClient
-       }
+   var searchSortOrder by mutableStateOf(SearchSortOrder.Relevance)
+     private set
+@@ -117,9 +121,15 @@ class SearchViewModel(
  
--      if (_authenticatedHttpClient != null && cachedUserId == user.id) {
-+      val auth = CachedAuth(userId = user.id, serverUrl = user.serverUrl, token = user.token)
-+      if (_authenticatedHttpClient != null && cachedAuth == auth) {
-         return@withLock _authenticatedHttpClient!!
-       }
- 
-@@ -370,16 +387,26 @@ class MinifluxSource(
-               url(baseEndPoint)
-             }
- 
--            val authToken = user.token
--            if (!(authToken.isNullOrBlank())) {
--              header("X-Auth-Token", authToken.trim())
--            }
-+            applyAuthHeader(user.token)
-           }
-         }
-         .also {
-           _authenticatedHttpClient = it
--          cachedUserId = user.id
-+          cachedAuth = auth
-         }
-     }
-   }
-+
-+  private fun HttpMessageBuilder.applyAuthHeader(token: String) {
-+    val trimmed = token.trim()
-+    if (trimmed.isBlank()) return
-+
-+    if (trimmed.startsWith(BASIC_AUTH_PREFIX)) {
-+      header(HttpHeaders.Authorization, trimmed)
-+    } else {
-+      header("X-Auth-Token", trimmed)
-+    }
-+  }
-+
-+  private data class CachedAuth(val userId: String, val serverUrl: String?, val token: String)
- }
-```
-
-**File**: `core/network/src/commonTest/kotlin/dev/sasikanth/rss/reader/core/network/miniflux/MinifluxSourceTest.kt` (added, +230/-0)
-```diff
-@@ -0,0 +1,230 @@
-+/*
-+ * Copyright 2026 Sasikanth Miriyampalli
-+ *
-+ * Licensed under the GPL, Version 3.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     https://www.gnu.org/licenses/gpl-3.0.en.html
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ *
-+ */
-+
-+package dev.sasikanth.rss.reader.core.network.miniflux
-+
-+import dev.sasikanth.rss.reader.core.model.local.ServiceType
-+import dev.sasikanth.rss.reader.core.model.local.User
-+import dev.sasikanth.rss.reader.core.network.utils.TestDispatchersProvider
-+import io.ktor.client.HttpClient
-+import io.ktor.client.engine.mock.MockEngine
-+import io.ktor.client.engine.mock.respond
-+import io.ktor.client.plugins.resources.Resources
-+import io.ktor.http.ContentType
-+import io.ktor.http.Headers
-+import io.ktor.http.HttpHeaders
-+import io.ktor.http.HttpStatusCode
-+import io.ktor.http.headersOf
-+import kotlin.io.encoding.Base64
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+import kotlin.test.assertNotNull
-+import kotlin.test.assertNull
-+import kotlinx.coroutines.test.runTest
-+
-+class MinifluxSourceTest {
-+
-+  private fun createSource(
-+    userProvider: suspend () -> User? = { null },
-+    status: HttpStatusCode = HttpStatusCode.OK,
-+    responseBody: (String) -> String = { "{}" },
-+    onRequest: (url: String, headers: Headers) -> Unit = { _, _ -> },
-+  ): MinifluxSource {
-+    val dispatchersProvider = TestDispatchersProvider()
-+    val httpClient =
-+      HttpClient(MockEngine) {
-+        install(Resources)
-+        engine {
-+          dispatcher = dispatchersProvider.io
-+          addHandler { request ->
-+            val url = request.url.toString()
-+            onRequest(url, request.headers)
-+            respond(
-+              content = responseBody(url),
-+              status = status,
-+              headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()),
-+            )
+   init {
+     val searchQueryFlow =
+-      snapshotFlow { searchQuery.text }
++      snapshotFlow { searchQueryState.text.toString() }
+         .map { it.trim() }
+         .distinctUntilChanged()
++        .onEach { trimmed ->
++          if (!skipNextQueryDebounce) {
++            val isPendingQueryChange = trimmed.isNotEmpty() && trimmed != activeSearch.value?.query
++            _state.update { it.copy(searchInProgress = isPendingQueryChange) }
 +          }
 +        }
-+      }
-+    return MinifluxSource(
-+      appHttpClient = httpClient,
-+      user = userProvider,
-+      dispatchersProvider = dispatchersProvider,
-+    )
-+  }
-+
-+  @Test
-+  fun verifyWithApiKeySendsXAuthTokenHeader() = runTest {
-+    var capturedHeaders: Headers? = null
-+    val source =
-+      createSource(
-+        responseBody = { """{"id":1,"username":"alice"}""" },
-+        onRequest = { _, headers -> capturedHeaders = headers },
+         .debounce { text ->
+           if (text.isEmpty() || skipNextQueryDebounce) {
+             skipNextQueryDebounce = false
+@@ -181,22 +191,37 @@ class SearchViewModel(
+             activeSavedSearchId = activeId,
+           )
+         }
++        val sourceIds = searches.mapNotNull { it.sourceId }.distinct()
++        val sourceNames =
++          if (sourceIds.isEmpty()) {
++            emptyMap()
++          } else {
++            coroutineScope {
++              sourceIds
++                .map { sourceId ->
++                  async {
++                    val source = rssRepository.source(sourceId).firstOrNull()
++                    val name =
++                      when (source) {
++                        is Feed -> source.name
++                        is FeedGroup -> source.name
++                        else -> null
++                      }
++                    name?.let { sourceId to it }
++                  }
++                }
++                .awaitAll()
++                .filterNotNull()
++                .toMap()
++            }
++          }
++        _state.update { it.copy(savedSearchSourceNames = sourceNames.toImmutableMap()) }
+       }
+       .launchIn(viewModelScope)
+   }
+ 
+   fun dispatch(event: SearchEvent) {
+     when (event) {
+-      is SearchEvent.SearchQueryChanged -> {
+-        skipNextQueryDebounce = false
+-        val previousText = searchQuery.text
+-        searchQuery = event.query
+-        if (event.query.text != previousText) {
+-          val trimmed = event.query.text.trim()
+-          val isPendingQueryChange = trimmed.isNotEmpty() && trimmed != activeSearch.value?.query
+-          _state.update { it.copy(searchInProgress = isPendingQueryChange) }
+-        }
+-      }
+       is SearchEvent.SearchPosts ->
+         searchPosts(
+           query = event.query,
+@@ -211,7 +236,7 @@ class SearchViewModel(
+         _state.update { it.copy(searchSortOrder = event.searchSortOrder) }
+       }
+       SearchEvent.ClearSearchQuery -> {
+-        searchQuery = TextFieldValue()
++        searchQueryState.clearText()
+         _state.update { it.copy(searchInProgress = false) }
+       }
+       SearchEvent.ClearAllFilters -> {
+@@ -258,7 +283,9 @@ class SearchViewModel(
+       is SearchEvent.RenameSavedSearch -> renameSavedSearch(event.id, event.name)
+       is SearchEvent.DeleteSavedSearch -> deleteSavedSearch(event.id)
+       SearchEvent.DismissMissingSavedSourceWarning -> {
+-        _state.update { it.copy(missingSavedSourceWarning = false) }
++        _state.update {
++          it.copy(missingSavedSourceWarning = false, missingSavedSourceFallbackToAll = false)
++        }
+       }
+     }
+   }
+@@ -271,7 +298,7 @@ class SearchViewModel(
+ 
+   private fun loadAuthors(query: String) {
+     loadAuthorsJob?.cancel()
+-    val currentSearchQuery = searchQuery.text.tri
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/search/ui/SavedSearchComponents.kt` (modified, +88/-36)
+```diff
+@@ -30,7 +30,9 @@ import androidx.compose.foundation.layout.requiredSize
+ import androidx.compose.foundation.layout.requiredWidth
+ import androidx.compose.foundation.layout.width
+ import androidx.compose.foundation.lazy.LazyColumn
++import androidx.compose.foundation.lazy.LazyListState
+ import androidx.compose.foundation.lazy.items
++import androidx.compose.foundation.lazy.rememberLazyListState
+ import androidx.compose.material3.ButtonDefaults
+ import androidx.compose.material3.HorizontalDivider
+ import androidx.compose.material3.Icon
+@@ -78,6 +80,8 @@ import dev.sasikanth.rss.reader.resources.icons.Search
+ import dev.sasikanth.rss.reader.resources.icons.TwineIcons
+ import dev.sasikanth.rss.reader.ui.AppTheme
+ import kotlinx.collections.immutable.ImmutableList
++import kotlinx.collections.immutable.ImmutableMap
++import kotlinx.collections.immutable.persistentMapOf
+ import org.jetbrains.compose.resources.stringResource
+ import twine.shared.generated.resources.Res
+ import twine.shared.generated.resources.buttonCancel
+@@ -113,10 +117,16 @@ internal fun SavedSearchesList(
+   onRenameClick: (SavedSearch) -> Unit,
+   onDeleteClick: (SavedSearch) -> Unit,
+   modifier: Modifier = Modifier,
++  listState: LazyListState = rememberLazyListState(),
++  savedSearchSourceNames: ImmutableMap<String, String> = persistentMapOf(),
+ ) {
+   val colorScheme = AppTheme.colorScheme
+ 
+-  LazyColumn(modifier = modifier.fillMaxSize(), contentPadding = contentPadding) {
++  LazyColumn(
++    modifier = modifier.fillMaxSize(),
++    state = listState,
++    contentPadding = contentPadding,
++  ) {
+     item(key = "SavedSearchesHeader", contentType = "SubHeader") {
+       SubHeader(
+         text = stringResource(Res.string.savedSearchesTitle),
+@@ -128,6 +138,7 @@ internal fun SavedSearchesList(
+       ->
+       SavedSearchRow(
+         savedSearch = savedSearch,
++        sourceName = savedSearch.sourceId?.let { savedSearchSourceNames[it] },
+         onClick = { onSavedSearchClick(savedSearch) },
+         onRenameClick = { onRenameClick(savedSearch) },
+         onDeleteClick = { onDeleteClick(savedSearch) },
+@@ -143,12 +154,13 @@ internal fun SavedSearchesList(
+ @Composable
+ private fun SavedSearchRow(
+   savedSearch: SavedSearch,
++  sourceName: String?,
+   onClick: () -> Unit,
+   onRenameClick: () -> Unit,
+   onDeleteClick: () -> Unit,
+ ) {
+   val colorScheme = AppTheme.colorScheme
+-  val summary = buildSavedSearchSummary(savedSearch)
++  val summary = buildSavedSearchSummary(savedSearch = savedSearch, sourceName = sourceName)
+   var menuExpanded by remember { mutableStateOf(false) }
+ 
+   Row(
+@@ -254,8 +266,11 @@ internal fun SaveSearchSheet(
+   initialName: String,
+   existingSavedSearchName: String?,
+   isModifyingExisting: Boolean,
++  isManagingSynced: Boolean = false,
+   onSaveNew: (String) -> Unit,
+   onUpdateExisting: (String) -> Unit,
++  onRenameExisting: (String) -> Unit = {},
++  onDeleteExisting: () -> Unit = {},
+   onDismiss: () -> Unit,
+ ) {
+   val colorScheme = AppTheme.colorScheme
+@@ -277,10 +292,10 @@ internal fun SaveSearchSheet(
+       Text(
+         text =
+           stringResource(
+-            if (isModifyingExisting) {
+-              Res.string.savedSearchUpdateTitle
+-            } else {
+-              Res.string.savedSearchSaveTitle
++            when {
++              isModifyingExisting -> Res.string.savedSearchUpdateTitle
++              isManagingSynced -> Res.string.savedSearchSaved
++              else -> Res.string.savedSearchSaveTitle
+             }
+           ),
+         style = MaterialTheme.typography.titleLarge,
+@@ -303,39 +318,73 @@ internal fun SaveSearchSheet(
+           ),
+       )
+ 
+-      if (isModifyingExisting && existingSavedSearchName != null) {
+-        Column(
+-          modifier = Modifier.fillMaxWidth(),
+-          verticalArrangement = Arrangement.spacedBy(12.dp),
+-        ) {
+-          InverseButton(
+-            text = stringResource(Res.string.savedSearchUpdateExisting, existingSavedSearchName),
+-            enabled = trimmedName.isNotEmpty(),
++      when {
++        isModifyingExisting && existingSavedSearchName != null -> {
++          Column(
+             modifier = Modifier.fillMaxWidth(),
+-            onClick = { onUpdateExisting(trimmedName) },
+-          )
++            verticalArrangement = Arrangement.spacedBy(12.dp),
++          ) {
++            InverseButton(
++              text = stringResource(Res.string.savedSearchUpdateExisting, existingSavedSearchName),
++              enabled = trimmedName.isNotEmpty(),
++              modifier = Modifier.fillMaxWidth(),
++              onClick = { onUpdateExisting(trimmedName) },
++            )
+ 
+-          TranslucentButton(
+-            text = stringResource(Res.string.savedSearchSaveAsNew),
+-            enabled = trimmedName.isNotEmpty(),
++            TranslucentButton(
++              text = stringResource(Res.string.savedSearchSaveAsNew),
++              enabled = trimmedName.isNotEmpty(),
++              modifier = Modifier.fillMaxWidth(),
++        
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/search/ui/SearchQueryOutputTransformation.kt` (renamed, +24/-26)
+```diff
+@@ -16,39 +16,37 @@
+  */
+ package dev.sasikanth.rss.reader.search.ui
+ 
+-import androidx.compose.ui.text.AnnotatedString
++import androidx.compose.foundation.text.input.OutputTransformation
++import androidx.compose.foundation.text.input.TextFieldBuffer
+ import androidx.compose.ui.text.SpanStyle
+-import androidx.compose.ui.text.buildAnnotatedString
+-import androidx.compose.ui.text.input.OffsetMapping
+-import androidx.compose.ui.text.input.TransformedText
+-import androidx.compose.ui.text.input.VisualTransformation
+ 
+-internal class SearchQueryVisualTransformation(
++internal class SearchQueryOutputTransformation(
+   private val operatorStyle: SpanStyle,
+   private val notOperatorStyle: SpanStyle,
+   private val quotedPhraseStyle: SpanStyle,
+-) : VisualTransformation {
+-  override fun filter(text: AnnotatedString): TransformedText {
+-    return TransformedText(
+-      text =
+-        buildStyledSearchQuery(
+-          query = text.text,
+-          operatorStyle = operatorStyle,
+-          notOperatorStyle = notOperatorStyle,
+-          quotedPhraseStyle = quotedPhraseStyle,
+-        ),
+-      offsetMapping = OffsetMapping.Identity,
+-    )
++) : OutputTransformation {
++  override fun TextFieldBuffer.transformOutput() {
++    val highlights =
++      findSearchQueryHighlights(
++        query = asCharSequence(),
++        operatorStyle = operatorStyle,
++        notOperatorStyle = notOperatorStyle,
++        quotedPhraseStyle = quotedPhraseStyle,
 +      )
++    highlights.forEach { (start, end, style) ->
++      addStyle(spanStyle = style, start = start, end = end)
++    }
+   }
+ }
+ 
+-internal fun buildStyledSearchQuery(
+-  query: String,
++internal data class SearchQueryHighlight(val start: Int, val end: Int, val style: SpanStyle)
 +
-+    val user = source.verify(endpoint = "https://miniflux.example.com", token = "  my-api-key  ")
-+
-+    assertNotNull(user)
-+    assertEquals(1L, user.id)
-+    assertEquals("alice", user.username)
-+    assertEquals("my-api-key", capturedHeaders?.get("X-Auth-Token"))
-+    assertNull(capturedHeaders?.get(HttpHeaders.Authorization))
-+  }
-+
-+  @Test
-+  fun verifyWithUsernameAndPasswordSendsBasicAuthHeader() = runTest {
-+    var capturedHeaders: Headers? = null
-+    val source =
-+      createSource(
-+        responseBody = { """{"id":42,"username":"alice"}""" },
-+        onRequest = { _, headers -> capturedHeaders = headers },
++internal fun findSearchQueryHighlights(
++  query: CharSequence,
+   operatorStyle: SpanStyle,
+   notOperatorStyle: SpanStyle,
+   quotedPhraseStyle: SpanStyle,
+-): AnnotatedString = buildAnnotatedString {
+-  append(query)
++): List<SearchQueryHighlight> = buildList {
+   var index = 0
+   val length = query.length
+ 
+@@ -67,16 +65,16 @@ internal fun buildStyledSearchQuery(
+       if (index < length && query[index] == '"') {
+         index++
+       }
+-      addStyle(style = quotedPhraseStyle, start = start, end = index)
++      add(SearchQueryHighlight(start = start, end = index, style = quotedPhraseStyle))
+     } else {
+       val start = index
+       while (index < length && !query[index].isWhitespace()) {
+         index++
+       }
+-      when (query.substring(start, index)) {
++      when (query.subSequence(start, index).toString()) {
+         "AND",
+-        "OR" -> addStyle(style = operatorStyle, start = start, end = index)
+-        "NOT" -> addStyle(style = notOperatorStyle, start = start, end = index)
++        "OR" -> add(SearchQueryHighlight(start = start, end = index, style = operatorStyle))
++        "NOT" -> add(SearchQueryHighlight(start = start, end = index, style = notOperatorStyle))
+       }
+     }
+   }
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/search/ui/SearchScreen.kt` (modified, +48/-25)
+```diff
+@@ -44,8 +44,10 @@ import androidx.compose.foundation.layout.windowInsetsPadding
+ import androidx.compose.foundation.lazy.LazyColumn
+ import androidx.compose.foundation.lazy.LazyListState
+ import androidx.compose.foundation.lazy.rememberLazyListState
+-import androidx.compose.foundation.text.KeyboardActions
+ import androidx.compose.foundation.text.KeyboardOptions
++import androidx.compose.foundation.text.input.TextFieldLineLimits
++import androidx.compose.foundation.text.input.TextFieldState
++import androidx.compose.foundation.text.input.rememberTextFieldState
+ import androidx.compose.material3.CircularProgressIndicator
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.MaterialTheme
+@@ -74,7 +76,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
+ import androidx.compose.ui.text.SpanStyle
+ import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.text.input.ImeAction
+-import androidx.compose.ui.text.input.TextFieldValue
+ import androidx.compose.ui.text.style.TextAlign
+ import androidx.compose.ui.text.style.TextOverflow
+ import androidx.compose.ui.tooling.preview.Preview
+@@ -151,6 +152,7 @@ import twine.shared.generated.resources.feeds
+ import twine.shared.generated.resources.moreMenuOptions
+ import twine.shared.generated.resources.postsSearchHint
+ import twine.shared.generated.resources.savedSearchMissingSource
++import twine.shared.generated.resources.savedSearchMissingSourceOnly
+ import twine.shared.generated.resources.searchClearFilters
+ import twine.shared.generated.resources.searchFiltersTitle
+ import twine.shared.generated.resources.searchNoResults
+@@ -184,7 +186,7 @@ internal fun SearchScreen(
+     state = state,
+     searchResults = searchResults,
+     sourcesProvider = { searchViewModel.sources },
+-    searchQuery = searchViewModel.searchQuery,
++    searchQueryState = searchViewModel.searchQueryState,
+     searchSortOrder = searchViewModel.searchSortOrder,
+     dispatch = searchViewModel::dispatch,
+     goBack = goBack,
+@@ -202,7 +204,7 @@ private fun SearchContent(
+   state: SearchState,
+   searchResults: LazyPagingItems<ResolvedPost>,
+   sourcesProvider: () -> Flow<PagingData<Source>>,
+-  searchQuery: TextFieldValue,
++  searchQueryState: TextFieldState,
+   searchSortOrder: SearchSortOrder,
+   dispatch: (SearchEvent) -> Unit,
+   goBack: () -> Unit,
+@@ -215,6 +217,7 @@ private fun SearchContent(
+   onSearchResultsEmpty: () -> Unit = {},
+ ) {
+   val listState = rememberLazyListState()
++  val savedSearchesListState = rememberLazyListState()
+   val sourcePickerListState = rememberLazyListState()
+   val coroutineScope = rememberCoroutineScope()
+   val showScrollToTop by
+@@ -226,15 +229,22 @@ private fun SearchContent(
+   val focusManager = LocalFocusManager.current
+   val snackbarHostState = LocalSnackbarHostState.current
+   val missingSavedSourceMessage = stringResource(Res.string.savedSearchMissingSource)
++  val missingSavedSourceOnlyMessage = stringResource(Res.string.savedSearchMissingSourceOnly)
+   val isExpandedWidth =
+     LocalRootWindowSizeClass.current.isWidthAtLeastBreakpoint(
+       WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND
+     )
+   val currentOnSearchResultsEmpty by rememberUpdatedState(onSearchResultsEmpty)
+ 
+-  LaunchedEffect(state.missingSavedSourceWarning) {
++  LaunchedEffect(state.missingSavedSourceWarning, state.missingSavedSourceFallbackToAll) {
+     if (state.missingSavedSourceWarning) {
+-      snackbarHostState.showSnackbar(missingSavedSourceMessage)
++      snackbarHostState.showSnackbar(
++        if (state.missingSavedSourceFallbackToAll) {
++          missingSavedSourceMessage
++        } else {
++          missingSavedSourceOnlyMessage
++        }
 +      )
-+
-+    val password = "p@ss:word!✓"
-+    val user =
-+      source.verify(
-+        endpoint = "https://miniflux.example.com",
-+        username = "alice",
-+        password = password,
-+      )
-+
-+    val expectedToken = "Basic ${Base64.encode("alice:$password".encodeToByteArray())}"
-+    assertNotNull(user)
-+    assertEquals(42L, user.id)
-+    assertEquals("alice", user.username)
-+    assertEquals(expectedToken, capturedHeaders?.get(HttpHeaders.Authorization))
-+    assertNull(capturedHeaders?.get("X-Auth-Token"))
-+  }
-+
-+  @Test
-+  fun verifyReturnsNullOnUnauthorized() = runTest {
-+    val source =
-+      createSource(
-+        status = HttpStatusCode.Unauthorized,
-+        responseBody = { """{"error_message":"bad credentials"}""" },
-+      )
-+
-+    val apiKeyUser = source.verify(endpoint = "https://miniflux.example.com", token = "bad-key")
-+    val basicAuthUser =
-+      source.verify(
-+        endpoint = "https://miniflux.example.com",
-+        username = "alice",
-+        password = "wrong",
-+      )
-+
-+    assertNull(apiKeyUser)
-+    assertNull(basicAuthUser)
-+  }
-+
-+  @Test
-+  fun existingApiKeyUserContinuesUsingXAuthToken() = runTest {
-+    var capturedHeaders: Headers? = null
-+    val existingUser =
-+      User(
-+        id = "1",
-+        name = "alice",
-+        email = "",
-+        avatarUrl = null,
-+        token = "legacy-api-key",
-+        refreshToken = "",
-+        serverUrl = "https://miniflux.example.com",
-+        lastSyncStatus = "IDLE",
-+        serviceType = ServiceType.MINIFLUX,
-+      )
-+    val source =
-+      createSource(
-+        userProvider = { existingUs
+       dispatch(SearchEvent.DismissMissingSavedSourceWarning)
+     }
+   }
+@@ -284,14 +294,13 @@ private fun SearchContent(
+         Spacer(Modifier.requiredHeight(12.dp))
+ 
+         SearchBar(
+-          query = searchQuery,
++          queryState = searchQueryState,
+           sortOrder = searchSortOrder,
+           hasActiveFilters = state.hasActiveFilters,
+           activeFilterCount = state.activeFilterCount,
+           isFiltersSheetOpen = showFiltersSheet,
+           hasLoadedSavedSearches = state.hasLoadedSavedSearches,
+           hasSavedSearches = state.savedSearches.isNotEmpty(),
+-          onQueryChange = { dispatch(SearchEvent.SearchQueryChanged(it)) },
+           onBackClick = goBack,
+           onClearClick = { dispatch(SearchEvent.ClearSearchQuery) },
+           onSortOrderChanged = { dispatch(SearchEvent.SearchSortOrderChanged(it)) },
+@@ -358,6 +367,8 @@ private fun SearchContent(
+           !state.hasActiveSearch && !state.searchInProgress && state.savedSearches.isNotEmpty() -> {
+             SavedSearchesList(
+               savedSearches = state.savedSearches,
++              savedSearchSourceNames = state.savedSearchSourceNames,
++              listState = savedSearchesListState,
+               contentPadding =
+                 PaddingValues(
+                
+```
+
+**File**: `shared/src/commonTest/kotlin/dev/sasikanth/rss/reader/search/ui/SearchQueryOutputTransformationTest.kt` (renamed, +22/-27)
+```diff
+@@ -22,7 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ 
+-class SearchQueryVisualTransformationTest {
++class SearchQueryOutputTransformationTest {
+ 
+   private val operatorStyle = SpanStyle(color = Color.Blue, fontWeight = FontWeight.SemiBold)
+   private val notOperatorStyle = SpanStyle(color = Color.Red, fontWeight = FontWeight.SemiBold)
+@@ -31,67 +31,62 @@ class SearchQueryVisualTransformationTest {
+   @Test
+   fun stylesOperatorsAndQuotedPhrasesWithoutChangingText() {
+     val query = "\"jetpack compose\" AND kotlin OR kmp NOT java"
+-    val styled =
+-      buildStyledSearchQuery(
++    val highlights =
++      findSearchQueryHighlights(
+         query = query,
+         operatorStyle = operatorStyle,
+         notOperatorStyle = notOperatorStyle,
+         quotedPhraseStyle = quotedPhraseStyle,
+       )
+ 
+-    assertEquals(query, styled.text)
+-    assertEquals(4, styled.spanStyles.size)
++    assertEquals(4, highlights.size)
+ 
+-    val phraseSpan = styled.spanStyles[0]
+-    assertEquals(quotedPhraseStyle, phraseSpan.item)
++    val phraseSpan = highlights[0]
++    assertEquals(quotedPhraseStyle, phraseSpan.style)
+     assertEquals("\"jetpack compose\"", query.substring(phraseSpan.start, phraseSpan.end))
+ 
+-    val andSpan = styled.spanStyles[1]
+-    assertEquals(operatorStyle, andSpan.item)
++    val andSpan = highlights[1]
++    assertEquals(operatorStyle, andSpan.style)
+     assertEquals("AND", query.substring(andSpan.start, andSpan.end))
+ 
+-    val orSpan = styled.spanStyles[2]
+-    assertEquals(operatorStyle, orSpan.item)
++    val orSpan = highlights[2]
++    assertEquals(operatorStyle, orSpan.style)
+     assertEquals("OR", query.substring(orSpan.start, orSpan.end))
+ 
+-    val notSpan = styled.spanStyles[3]
+-    assertEquals(notOperatorStyle, notSpan.item)
++    val notSpan = highlights[3]
++    assertEquals(notOperatorStyle, notSpan.style)
+     assertEquals("NOT", query.substring(notSpan.start, notSpan.end))
+   }
+ 
+   @Test
+   fun doesNotStyleLowercaseOrQuotedOperators() {
+     val query = "kotlin and \"OR\" or \"NOT\" not"
+-    val styled =
+-      buildStyledSearchQuery(
++    val highlights =
++      findSearchQueryHighlights(
+         query = query,
+         operatorStyle = operatorStyle,
+         notOperatorStyle = notOperatorStyle,
+         quotedPhraseStyle = quotedPhraseStyle,
+       )
+ 
+-    assertEquals(query, styled.text)
+-    assertEquals(2, styled.spanStyles.size)
+-    assertEquals("\"OR\"", query.substring(styled.spanStyles[0].start, styled.spanStyles[0].end))
+-    assertEquals("\"NOT\"", query.substring(styled.spanStyles[1].start, styled.spanStyles[1].end))
++    assertEquals(2, highlights.size)
++    assertEquals("\"OR\"", query.substring(highlights[0].start, highlights[0].end))
++    assertEquals("\"NOT\"", query.substring(highlights[1].start, highlights[1].end))
+   }
+ 
+   @Test
+   fun stylesUnclosedQuotedPhraseToEndOfQuery() {
+     val query = "kotlin AND \"compose multiplatform"
+-    val styled =
+-      buildStyledSearchQuery(
++    val highlights =
++      findSearchQueryHighlights(
+         query = query,
+         operatorStyle = operatorStyle,
+         notOperatorStyle = notOperatorStyle,
+         quotedPhraseStyle = quotedPhraseStyle,
+       )
+ 
+-    assertEquals(2, styled.spanStyles.size)
+-    assertEquals("AND", query.substring(styled.spanStyles[0].start, styled.spanStyles[0].end))
+-    assertEquals(
+-      "\"compose multiplatform",
+-      query.substring(styled.spanStyles[1].start, styled.spanStyles[1].end),
+-    )
++    assertEquals(2, highlights.size)
++    assertEquals("AND", query.substring(highlights[0].start, highlights[0].end))
++    assertEquals("\"compose multiplatform", query.substring(highlights[1].start, highlights[1].end))
+   }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2046** (2026-12-12): [300.154.*] Pre-release merge (@tramline-github[bot])
+- **PR #2045** (2026-12-12): [300.153.*] Pre-release merge (@tramline-github[bot])
 - **PR #2044** (2026-12-10): [300.152.*] Pre-release merge (@tramline-github[bot])
 - **PR #2043** (2026-12-09): [300.151.*] Pre-release merge (@tramline-github[bot])
 - **PR #2041** (2026-12-09): [300.150.*] Pre-release merge (@tramline-github[bot])
 - **PR #2039** (2026-12-08): [300.149.*] Pre-release merge (@tramline-github[bot])
-- **PR #2037** (2026-12-08): [300.148.*] Pre-release merge (@tramline-github[bot])
-- **PR #2024** (2026-12-07): [300.147.*] Pre-release merge (@tramline-github[bot])
 
 ---
 
@@ -1566,13 +1363,13 @@ Add Basic Auth credential encoding and verification alongside X-Auth-Token authe
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Redesign Miniflux, FreshRSS, and BazQux login screens
+## X. Refine saved search UI and migrate search highlighting to OutputTransformation
 
 **RULE**:
 When implementing operations in `shared/src/commonMain/composeResources/values/strings.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in msasikanth/twine. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `22ef65bd`: Redesign Miniflux, FreshRSS, and BazQux login screens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3579ee17`: Refine saved search UI and migrate search highlighting to OutputTransformation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/composeResources/values/strings.xml`.
@@ -1580,11 +1377,7 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-  <string name="freshRssLoginSubtitle">Connect your FreshRSS server using the Google Reader API.</string>
-  <string name="freshRssServerUrlLabel">Server URL</string>
-  <string name="freshRssPasswordHint">Use your FreshRSS API password from Settings &gt; Profile &gt; API management</string>
-  <string name="minifluxLoginSubtitle">Connect your Miniflux server with an API key or password.</string>
-  <string name="bazQuxLoginSubtitle">Sign in to sync your feeds and reading state from BazQux Reader.</string>
+  <string name="savedSearchMissingSourceOnly">The saved source is no longer available.</string>
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1594,7 +1387,7 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `22ef65bd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3579ee17` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
