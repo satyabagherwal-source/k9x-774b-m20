@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T00:58:23.873Z",
+  "last_updated": "2026-12-12T01:11:04.206Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1145,14 +1145,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
-      "content_hash": "5a68c73abd51fb110bf7b44578f823ce9bc02fc36c39756a72ef1e433b21b4d4",
-      "verified_at": "2026-12-10T10:35:17.027Z",
+      "content_hash": "7a304c4cb5a8c2b32bcce09bea997968fae3cfbd7b086157542aac84a58be837",
+      "verified_at": "2026-12-12T01:10:53.976Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T10:35:17.027Z"
+      "last_updated": "2026-12-12T01:10:53.976Z"
     },
     "Tongyi-MAI/Z-Image-Turbo": {
       "repository": "Tongyi-MAI/Z-Image-Turbo",
@@ -6291,14 +6291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clastix-kamaji",
-      "content_hash": "05e8607bcd48f66fe15d3ebe0c7434583ef7036a6e410214aa7d8391b04eeed2",
-      "verified_at": "2026-12-10T05:52:32.533Z",
+      "content_hash": "378b50f74a80f86b1ec38a41ab4b597846ee047b983f38e4baf8f042bd55cf79",
+      "verified_at": "2026-12-12T01:11:04.205Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T05:52:32.533Z"
+      "last_updated": "2026-12-12T01:11:04.205Z"
     },
     "gluesql/gluesql": {
       "repository": "gluesql/gluesql",

@@ -18235,3 +18235,5 @@
 | `CYCLE-20261212-3AMG` | `2026-12-12T00:47:08.680Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13575` | Yes (`6c546341...`) |
 | `CYCLE-20261212-HOZY` | `2026-12-12T00:58:20.494Z` | `Qwen/Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md` | Yes (`d93149c1...`) |
 | `CYCLE-20261212-HRL9` | `2026-12-12T00:58:23.853Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13576` | Yes (`b3de0b4c...`) |
+| `CYCLE-20261212-XUDJ` | `2026-12-12T01:10:53.959Z` | `deepseek-ai/DeepSeek-V4-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md` | Yes (`7a304c4c...`) |
+| `CYCLE-20261212-Y29N` | `2026-12-12T01:11:04.187Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13577` | Yes (`378b50f7...`) |

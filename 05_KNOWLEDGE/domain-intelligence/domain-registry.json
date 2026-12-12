@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T00:58:36.432Z",
+  "last_updated": "2026-12-12T01:11:12.526Z",
   "total_records": 3862,
   "domains": {
     "A": {
@@ -14093,8 +14093,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4-Pro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-pro-research-knowledge-intelligence-deepseek-ai-deeps.md",
       "repository": "deepseek-ai/DeepSeek-V4-Pro",
-      "content_hash": "ee33e8df6da70c43e6c640c471581c4ddd37e8d02b6b2a36ae4c48dd29694d34",
-      "created_at": "2026-12-10T10:35:17.387Z"
+      "content_hash": "c98fea769928cbc13b1811d1111ba2a4b2dcda122084a5374c5f2244920ebacc",
+      "created_at": "2026-12-12T01:10:54.414Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-core-invariants",
@@ -14180,8 +14180,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4-pro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-pro-learnings-research-knowledge-intelligence-hf-deep.md",
       "repository": "hf-deepseek-ai-deepseek-v4-pro-learnings",
-      "content_hash": "3c2f83d22f0585408eda04de0305a9cf6d6acf6cf9bcd6be44b965b382df5c34",
-      "created_at": "2026-12-10T10:35:32.897Z"
+      "content_hash": "fddeb3eb2684b993efb544984e2438da2b249af19b81686db4a3a987537217ea",
+      "created_at": "2026-12-12T01:11:09.029Z"
     },
     "domain_intelligence-architecture-intelligence-goharbor-harbor-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-goharbor-harbor-learnings-core-invariants",
@@ -24784,8 +24784,8 @@
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "repository": "clastix/kamaji",
-      "content_hash": "a56fd65320e829ecf0605e60e514fdb5aa9bbac75d077a8ed75ba4913cbfa15c",
-      "created_at": "2026-12-10T05:52:33.165Z"
+      "content_hash": "2d1e08f4ad11916adba932cd888631a7c34bda3d64cb2c4e9ed9fc616fd05f53",
+      "created_at": "2026-12-12T01:11:05.038Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants",
@@ -24793,8 +24793,8 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-learnings-architecture-intelligence-clastix-kamaji-learnings-core.md",
       "repository": "clastix-kamaji-learnings",
-      "content_hash": "a061fe9cea212664e4c28607858d1b2e660ff21a88cc1152b234f65d470e95e7",
-      "created_at": "2026-12-09T07:11:32.071Z"
+      "content_hash": "ee6b5d432db7ea1c474f2661438a05e813536188f31965cd86d991a659bbb6b2",
+      "created_at": "2026-12-12T01:11:10.338Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -25033,8 +25033,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "32f316485acbf0661f910a414ec4120c370092b2fab6432729627d2cd231be0c",
-      "created_at": "2026-12-11T18:51:58.190Z"
+      "content_hash": "a9b406e186f5d2f35c5125b8cfb773ba0bdce9410e37fde9b86354398e888a9e",
+      "created_at": "2026-12-12T01:11:12.526Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

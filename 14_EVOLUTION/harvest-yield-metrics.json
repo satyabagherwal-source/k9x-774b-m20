@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T00:58:23.868Z",
-  "total_cycles_completed": 17212,
-  "total_learnings_persisted": 17212,
-  "total_rules_promoted": 14699,
+  "last_updated": "2026-12-12T01:11:04.201Z",
+  "total_cycles_completed": 17214,
+  "total_learnings_persisted": 17214,
+  "total_rules_promoted": 14700,
   "history": [
-    {
-      "timestamp": "2026-12-11T10:01:48.044Z",
-      "repository": "karmada-io/karmada",
-      "learningId": "learn-github-karmada-io-karmada",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T10:02:59.324Z",
-      "repository": "Kuberwastaken/claurst",
-      "learningId": "learn-github-kuberwastaken-claurst",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T10:14:49.674Z",
       "repository": "autotrust/GEV-26B-Decide-NVFP4",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-12T00:58:23.868Z",
       "repository": "actix/actix-web",
       "learningId": "learn-github-actix-actix-web",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T01:10:53.972Z",
+      "repository": "deepseek-ai/DeepSeek-V4-Pro",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T01:11:04.201Z",
+      "repository": "clastix/kamaji",
+      "learningId": "learn-github-clastix-kamaji",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

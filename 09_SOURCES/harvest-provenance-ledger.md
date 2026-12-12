@@ -18268,3 +18268,5 @@ Every entry in this ledger must capture:
 | `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `65dafcf6` | Multi-dimensional audit evidence | 2026-12-12T00:47:08.685Z |
 | `learn-huggingface-qwen-qwen3-8-flash-next` | `https://huggingface.co/Qwen/Qwen3.8-Flash-Next` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-12T00:58:20.499Z |
 | `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `fe1c7888` | Multi-dimensional audit evidence | 2026-12-12T00:58:23.859Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-pro` | `https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-12T01:10:53.965Z |
+| `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `e3935ec4` | Multi-dimensional audit evidence | 2026-12-12T01:11:04.193Z |
