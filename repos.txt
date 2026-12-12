@@ -5916,3 +5916,7 @@ https://github.com/massCodeIO/massCode
 # --- Automatically Discovered by AI Scout Engine [2026-12-12T08:59:27.468Z] ---
 # [HUGGINGFACE-AI-MODELS] ukisai/Swift-Qwen4-35B-A3B (1990 score) - Verified Hugging Face Model: ukisai/Swift-Qwen4-35B-A3B (199 likes, 0 downloads)
 https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-12T18:11:03.436Z] ---
+# [HUGGINGFACE-AI-MODELS] thinkingmachines/Inkling-2-Mini-Base (2708 score) - Verified Hugging Face Model: thinkingmachines/Inkling-2-Mini-Base (188 likes, 82
+https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base

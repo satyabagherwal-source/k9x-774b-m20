@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T13:57:55.592Z",
+  "updated_at": "2026-12-12T18:12:09.589Z",
   "statistics": {
-    "total_nodes": 924,
+    "total_nodes": 925,
     "total_edges": 336,
     "domain_distribution": {
-      "D": 482,
+      "D": 483,
       "M": 1,
       "H": 222,
       "J": 27,
@@ -20601,6 +20601,28 @@
       ],
       "created_at": "2026-12-12T13:57:55.592Z",
       "updated_at": "2026-12-12T13:57:55.592Z"
+    },
+    "DOM-D-0D18A0FB": {
+      "id": "DOM-D-0D18A0FB",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): thinkingmachines/Inkling-2-Mini-Base",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-base-learnings.md`  \n> **Source**: huggingface ([ -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-base-learnings.md`  \n> **Source**: huggingface ([",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-thinkingmachines-inkling-2-mini-base/hf-thinkingmachines-inkling-2-mini-base-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T18:11:32.039Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-thinkingmachines-inkling-2-mini-base)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-12T18:12:09.589Z",
+      "updated_at": "2026-12-12T18:12:09.589Z"
     }
   },
   "edges": [

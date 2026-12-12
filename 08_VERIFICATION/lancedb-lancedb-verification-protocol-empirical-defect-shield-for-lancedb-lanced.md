@@ -4,22 +4,22 @@
 {
   "source_repository": "lancedb/lancedb",
   "source_url": "https://github.com/lancedb/lancedb",
-  "source_version": "bc92217b",
+  "source_version": "be93e566",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T17:14:37.112Z",
+  "timestamp": "2026-12-12T18:11:28.190Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lancedb-lancedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `bc92217b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T17:14:37.112Z`  
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `be93e566`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T18:11:28.190Z`  
 > **Learning ID**: `learn-github-lancedb-lancedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `lancedb/lancedb` (Commit: `bc92217b`)
+- **Target Repository**: `lancedb/lancedb` (Commit: `be93e566`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T17:14:35.414Z  
+> **Harvest Timestamp**: 2026-12-12T18:11:25.785Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12071 stars
+- **Stars / Engagement**: 12076 stars
 
 ---
 
@@ -213,7 +213,19 @@ export class TTLCache {
 use arrow_ipc::writer::FileWriter;
 use arrow_schema::Schema;
 use lancedb::DistanceType;
+use lancedb::ipc::ipc_file_to_schema;
+use lancedb::table::datafusion::cast::validate_schema_cast_extensions;
 use napi::bindgen_prelude::Buffer;
+use napi_derive::napi;
+
+use crate::error::NapiErrorExt;
+
+#[napi]
+pub fn validate_arrow_extension_schemas(source: Buffer, target: Buffer) -> napi::Result<()> {
+    let source = ipc_file_to_schema(source.to_vec()).default_error()?;
+    let target = ipc_file_to_schema(target.to_vec()).default_error()?;
+    validate_schema_cast_extensions(&source, &target).default_error()
+}
 
 pub fn parse_distance_type(distance_type: impl AsRef<str>) -> napi::Result<DistanceType> {
     match distance_type.as_ref().to_lowercase().as_str() {
@@ -809,6 +821,7 @@ from urllib.parse import urlparse
 import numpy as np
 import pyarrow as pa
 import pyarrow.fs as pa_fs
+import pydantic
 
 from ._lancedb import validate_table_name as native_validate_table_name
 from .dependencies import _check_for_pandas, pandas as pd
@@ -1108,8 +1121,7 @@ def _validate_query_vector(query: Any) -> None:
         if (
             query.dtype == object
             and query.ndim == 1
-            and len(query) > 0
-            
+            and len(query) 
 ```
 
 ### Core Architecture Module: `python/src/util.rs`
@@ -1357,11 +1369,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5626** (2026-12-11): **fix(node): also reject unknown fields in struct map keys and Map values**
-  *Symptoms*: Follow-up to #5622, which was merged before I pushed the fixes for the two gaps found in its review. Unknown fields are still dropped without an error in two cases:  - a struct used as a map key: `new Map([[{ id: 2, title: "b" }, 1]])` - a JavaScript `Map` or class instance given for a struct inside a list or map. Arrow's struct builder reads both like an object.  Map keys are now checked as well as values, and the struct check reads the entries of a `Map` and the own properties of a class instance. An object key has no readable form, so the error names its position, for example `Found field not in schema: keyed[0].title at row 1`.  **Behavior change:** as in #5622, these writes now fail instead of losing the value. The ingestion guide now says how to adapt such data.  ## Testing  - The test from #5622 has new cases for struct keys and for a `Map` given for a struct. They fail on main and pass with this change. I checked class instances with a script. - Full Jest run: 2479 passed, 76 failed. The same 76 fail on main here, because I ran this on Windows with the published 0.43.0-beta.9 native module, which is older than main, not a fresh native build. - Biome is clean.  AI disclosure: the fix, tests and this description were written with Claude Code (Claude Opus 5.5).  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #5675** (2026-12-12): **fix(python): preserve embeddings on staged overwrite**
+  *Symptoms*: ## Summary  Python staged overwrites on Embedded discarded the table's embedding configuration. A text-only write could commit successfully and remove the vector column. This is the staged counterpart to the ordinary overwrite fix in #5568.  Reuse ordinary overwrite preprocessing for Embedded staged writes, including reopened worker handles. Enterprise staged overwrites still skip embedding inheritance because their upload requires empty top-level schema metadata.  ## Validation  - Both regression cases failed on main with a freshly built native extension. - Embedding and staged-write suites plus two local Enterprise mock checks passed with the fix (212 passed, 12 skipped). - Ruff format and lint passed for the changed files. Repository-wide Ruff and Python type check reported the same diagnostics as main. 
 
-- **Issue #5625** (2026-12-11): **fix(python): pool only ColPali page embeddings and drop padding rows**
-  *Symptoms*: Thank you for the ColPali integration (#2170) and its pooling strategies (#2719). This PR fixes two things in how `ColPaliEmbeddings` builds its vectors.  **Queries are pooled.** `_process_embeddings` pools whenever `pooling_strategy` is set, and it also runs on queries, so with the defaults (`"hierarchical"`, `pool_factor=2`) each query keeps about half of its vectors. Token pooling is meant for the stored pages: colpali-engine's README pools image embeddings, and the [multivector tutorial](https://github.com/lancedb/lancedb/blob/main/docs/web/tutorials/search/multivector-needle-in-a-haystack.mdx) pools the pages and searches with the full query.  **Padding rows are stored.** The ColPali models return an all-zero row for each padding position, and `_process_embeddings` stores the padded batch (re-padded after pooling). So a page batched with a longer one (the default `batch_size=2`) gets extra zero vectors, and what a page stores depends on its batch partner. Cosine search ignores them. With no metric set, as in the ColPali example in the docs, a zero row caps a query vector's distance, so it can lift pages that match the query poorly.  The fix keeps each input's own rows (by the attention mask) and pools only images, passing the pooler a list so nothing is re-padded. `ndims()` no longer pools its probe query. The docstring and the integration page say queries are not pooled. Settings are unchanged, and existing tables are not rewritten.  `vidore/colSmol-256M` on the first 1
+- **Issue #5674** (2026-12-12): **fix(python): skip null texts in OpenAI reranking**
+  *Symptoms*: Filter null text before numbering documents so scores stay with the right rows. If every text is null, skip the request.  Built from source. Reranker and query tests passed locally, with 783 passed and 27 skipped. One slow test was excluded.  Fixes #5672 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1378,702 +1390,474 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `91b6a763` (2026-12-11)
-**Commit Message**: fix(python): checkout pinned branch snapshot for StreamingDataset checkpoint provenance (#5592)
+### Incident Patch 1: `4f0cb355` (2026-12-12)
+**Commit Message**: fix(python): validate limit and offset in async queries (#5661)
 
 ## Summary
 
-Fixes `StreamingDataset` cross-branch snapshot checkout and checkpoint
-provenance so `table_generation` and `_output_schema_fingerprint` are
-always resolved from the pinned target branch rather than the caller's
-original branch handle.
+`AsyncStandardQuery.limit()` and `offset()` now validate their argument
+in Python before it reaches the native `u32` methods, following the
+contract `max_results()` already uses on the same builder. `True` is no
+longer accepted as `1`, and floats, negative values and values above
+`4294967295` get an error that names the option.
 
-### Root Cause
-1. In `python/python/lancedb/streaming.py`,
-`_checkout_private_snapshot(table, version, branch)` called
-`table._conn.open_table(table.name, namespace=..., branch=branch)`
-whenever `branch != table.current_branch()`. `open_table` takes
-`namespace_path`, not `namespace`, so cross-branch checkouts always
-raised `TypeError`, which the outer `try/except Exception:` silently
-swallowed and returned the caller's wrong-branch `table` handle.
-2. `StreamingDataset.__init__()` passed `table` (the caller's branch) to
-`_compute_table_identity(table, self._table_version)` instead of the
-pinned `provenance_table`, causing `self._table_generation` to look up
-`self._table_version` in the wrong branch's version history (returning
-`None` or the wrong branch's timestamp).
-3. `_ensure_output_schema_fingerprint()` hashed
-`_resolve_output_schema(self.
+Fixes #5660
 
-**File**: `python/python/lancedb/streaming.py` (modified, +45/-17)
+## What changed
+
+- New `_validate_u32_query_option(value, name)` next to
+`_validate_max_results` in `python/python/lancedb/query.py`:
+`ValueError("<name> must be a non-negative integer")` for bools,
+non-integers and negatives; `OverflowError("<name> exceeds maximum
+supported value (4294967295)")` above `u32`. Integer-like values
+(`operator.index`, e.g. `numpy.int64`) are still accepted.
+- `AsyncStandardQuery.limit` and `offset` call it before changing
+builder state, so a rejected call leaves the query usable.
+- Tests in `python/python/tests/test_query.py`: each rejected value for
+both methods with the exact message (and a later valid `limit(1)` still
+runs), plus accepted values `0`, `2**32 - 1` and `numpy.int64(3)`.
+
+## Testing
+
+- New tests on main without the fix: 8 f
+
+**File**: `python/python/lancedb/query.py` (modified, +17/-0)
 ```diff
-@@ -238,7 +238,7 @@ def _generation_for_version(table, version: int) -> Optional[str]:
+@@ -1166,6 +1166,7 @@ def _inner_query_projection(inner: Any) -> QueryProjection:
  
  
- def _compute_table_identity(
--    table, pinned_version: int
-+    table, pinned_version: int, *, generation_table=None
- ) -> tuple[Optional[str], Optional[str]]:
-     """Compute a credential-free backend URI fingerprint and snapshot generation.
- 
-@@ -314,7 +314,10 @@ def _compute_table_identity(
-             json.dumps([backend_coord, table_id], separators=(",", ":")).encode("utf-8")
-         ).hexdigest()
- 
--    generation = _generation_for_version(table, pinned_version)
-+    generation = _generation_for_version(
-+        generation_table if generation_table is not None else table,
-+        pinned_version,
-+    )
-     return uri_fp, generation
+ _U64_MAX = (1 << 64) - 1
++_U32_MAX = (1 << 32) - 1
+ _USIZE_MAX = min(_U64_MAX, sys.maxsize * 2 + 1)
+ _REMOTE_SCAN_MEMORY_ERROR = (
+     "local scan memory bounds (io_buffer_size, batch_readahead, "
+@@ -1221,6 +1222,20 @@ def _validate_max_results(max_results: int) -> int:
+     return max_results
  
  
-@@ -352,18 +355,35 @@ def _checkout_private_snapshot(table, version: Optional[int], branch: Optional[s
-     conn_uri = getattr(getattr(table, "_conn", None), "uri", "")
-     if str(conn_uri).startswith("memory://"):
-         return table
-+    if isinstance(table, LanceTable):
-+        if branch != table.current_branch():
-+            # Do not fall back to the caller's handle across branches: reading
-+            # generation or schema from the wrong branch would poison saved
-+            # checkpoints.
-+            return type(table)._open_from_pickle_state(
-+                table._conn,
-+                {
-+                    **table._reopen_state(),
-+                    "branch": branch,
-+                    "tracking_branch": branch,
-+                    "tracking_branch_identifier": None,
-+                    "checkout_version": version,
-+                    "namespace_client": table._table_namespace_client(),
-+                },
-+            )
-+        try:
-+            handle = table._private_copy()
-+            handle.checkout(version)
-+            return handle
-+        except Exception:
-+            return table
-+
-+    current_branch_fn = getattr(table, "current_branch", None)
-+    current_branch = current_branch_fn() if callable(current_branch_fn) else None
-+    if branch != current_branch:
-+        return table.branches.checkout(branch or "main", version)
-     try:
--        if isinstance(table, LanceTable):
--            if branch != table.current_branch():
--                handle = table._conn.open_table(
--                    table.name,
--                    namespace=getattr(table, "namespace", None) or None,
--                    branch=branch,
--                )
--            else:
--                handle = table._private_copy()
--        else:
--            handle = deepcopy(table)
-+        handle = deepcopy(table)
-         handle.checkout(version)
-         return handle
-     except Exception:
-@@ -2166,10 +2186,15 @@ def __init__(
- 
-         # Derive backend/source identity from the caller's original table (so
-         # private memory:// snapshot copies don't mint fresh connection IDs or
--        # timestamps), while reading version, branch, and output schema from
--        # the pinned snapshot handle.
-+        # timestamps), while reading version, branch, generation, and output
-+        # schema from the pinned snapshot handle on non-memory backends.
-+        is_memory_table = str(
-+            getattr(getattr(table, "_conn", None), "uri", "")
-+        ).startswith("memory://")
-         self._table_uri_fingerprint, self._table_generation = _compute_table_identity(
--            table, self._table_version
-+            table,
-+            self._table_version,
-+            generation_table=table if is_memory_table else provenance_table,
-         )
-         try:
-             self._output_schema_fingerprint: Optional[str] = _schema_fingerprint(
-@@ -3700,8 +3725,11 @@ def _check_plan_checkpoint_identity(self, state: dict, source: str) -> None:
- 
-     def _ensure_output_schema_fingerprint(self) -> str:
-         if self._output_schema_fingerprint is None:
-+            provenance_table = _checkout_private_snapshot(
-+                self._table, self._table_version, self._table_branch
-+            )
-             self._output_schema_fingerprint = _schema_fingerprint(
--                _resolve_output_schema(self._table, self._columns)
-+                _resolve_output_schema(provenance_table, self._columns)
-             )
-         return self._output_schema_fingerprint
- 
-```
-
-**File**: `python/python/tests/test_elastic_dataloader.py` (modified, +241/-0)
-```diff
-@@ -6647,3 +6647,244 @@ def test_latency_summary_warmup_after_history_rollover(tmp_path):
-     assert summary.count == 4
-     assert summary.warmup_skipped == 0
-     assert summary.overall.consumer_wait_ms.count == 4
++def _validate_u32_query_option(value: int, name: str) -> int:
++    if isinstance(value, bool):
++        raise ValueError(f"{name} must be a non-negative integer")
++    try:
++        value = _as_index(value)
++    except TypeError:
++        raise ValueError(f"{name} must be a non-negative integer") from None
++    if value < 0:
++        raise ValueError(f"{name} must be a non-negative integer")
++    if value > _U32_MAX:
++        raise OverflowError(f"{name} exceeds maximum supported value ({_U32_MAX})")
++    return value
 +
 +
-+def test_checkpoint_provenance_cross_branch_external_plan(tmp_path):
-+    """Cross-branch plans resolve schema and generation on the plan's branch."""
-+    from lancedb.permutation import permutation_builder
-+
-+    db = lancedb.connect(tmp_path)
-+    main_tbl = db.create_table("items", pa.table({"id": list(range(8))}))
-+    exp_tbl = main_tbl.branches.create("exp")
-+    exp_tbl.add_columns({"doubled": "id * 2"})
-+    # Advance main to v2 with a different schema so both branches have v2.
-+    main_tbl.add_columns({"tripled": "id * 3"})
-+    assert main_tbl.version == 2
-+    assert exp_tbl.version == 2
-+
-+    permutation_builder(exp_tbl).split_sequential(fixed=2).persist(
-+        db, "plan_exp"
-+    ).execute()
-+    permutation_builder(main_tbl).split_sequential(fixed=2).persist(
-+        db, "plan_main"
-+    ).execute()
-+
-+    # 1. Direct snapshot checkout works in both directions without mutating caller.
-+    snap_exp = streaming._checkout_private_snapshot(main_tbl, exp_tbl.version, "exp")
-+    assert snap_exp is not main_tbl
-+    assert snap_exp.current_branch() == "exp"
-+    assert snap_exp.version == 2
-+    assert snap_exp.schema.names == ["id", "doubled"]
-+    assert main_tbl.current_branch() is None
-+    assert main_tbl.version == 2
-+    assert main_tbl.schema.names == ["id", "tripled"]
-+
-+    snap_main = streaming._checkout_private_snapshot(exp_tbl, main_tbl.version, None)
-+    assert snap_main is not exp_tbl
-+    assert snap_main.current_branch() is None
-+    assert snap_main.version == 2
-+    assert snap_main.schema.names == ["id", "tripled"]
-+    assert exp_tbl.current_branch() == "exp"
-+    assert exp_tbl.version == 2
-+
-+    # 2. main_tbl + plan_exp matches exp_tbl + plan_exp (distinct v2 generation).
-+    ds_main_on_exp = StreamingDataset(
-+        main_tbl, permutation_table=db.open_table("plan_exp")
-+    )
-+    ds_exp_on_exp = StreamingDataset(
-+        exp_tbl, permutation_table=db.open_table("plan_exp")
-+    )
-+    state_main = ds_main_on_exp.state_dict()
-+    state_exp = ds_exp_on_exp.state_dict()
-+
-+    assert state_main["table_branch"] == "exp"
-+    assert state_main["table_version"] == 2
-+    assert state_main["table_generation"] is not None
-+    assert state_main["table_generation"] == state_exp["table_generation"]
-+    assert (
-+        state_main["output_schema_fingerprint"]
-+        == state_exp["output_schema_fingerprint"]
-+    )
-+    ds_exp_on_exp.load_state_dict(state_main)
-+    ds_main_on_exp.load_state_dict(state_exp)
-+
-+    # 3. Branch-only column works for state_dict() and lazy fingerprint fallback.
-+    ds_cols = StreamingDataset(
-+        main_tbl,
-+        permutation_table=db.open_table("plan_exp"),
-+        columns=["id", "doubled"],
-+    )
-+    cols_state = ds_cols.state_dict()
-+    ds_cols._output_schema_fingerprint = None
-+    assert (
-+        ds_cols._ensure_output_schema_fingerprint()
-+        == cols_state["output_schema_fingerprint"]
-+    )
-+
-+    # 4. Reverse direction: exp_tbl + plan_main matches main_tbl + plan_main provenance.
-+    ds_exp_on_main = StreamingDataset(
-+        exp_tbl, permutation_table=db.open_table("plan_main")
-+    )
-+    ds_main_on_main = StreamingDataset(
-+        main_tbl, permutation_table=db.open_table("plan_main")
-+    )
-+    s_e2m = ds_exp_on_main.state_dict()
-+    s_m2m = ds_main_on_main.state_dict()
-+    assert s_e2m["table_branch"] is None
-+    assert s_e2m["table_generation"] == s_m2m["table_generation"]
-+    assert s_e2m["table_generation"] != state_exp["table_generation"]
-+    assert s_e2m["output_schema_fingerprint"] == s_m2m["output_schema_fingerprint"]
-+    ds_main_on_main.load_state_dict(s_e2m)
-+
-+
-+def test_checkpoint_provenance_enterprise_cross_branch_external_plan(tmp_path):
-+    """Enterprise handles pin plan branch and version to exchange checkpoints."""
-+    import http.server
-+    from urllib.parse import parse_qs, urlsplit
-+
-+    from lancedb.permutation import permutation_builder
-+    from utils import _make_handler, start_server_thread
-+
-+    class _BranchVersionServer(MockPermutationServer):
-+        def __init__(self, **kwargs):
-+            super().__init__(**kwargs)
-+            self.branch_ts = {None: 1770000000000, "exp": 1770000123000}
-+
-+        def __call__(self, request):
-+            parsed = urlsplit(request.path)
-+            branch = parse_qs(parsed.query).get("branch", [None])[0]
-+            if parsed.path == f"/v1/table/{self.name}/branches/list/":
-+                self._read_body(request)
-+                return self._json(
-+                    request,
-+                    {
-+                        "branches": {
-+                            "exp": {
-+                                "parentBranch": "main",
-+                                "parentVersion": 1,
-+                    
-```
-
----
-
-### Incident Patch 2: `bc92217b` (2026-12-11)
-**Commit Message**: fix(python): pool only ColPali page embeddings and drop padding rows (#5625)
-
-Thank you for the ColPali integration (#2170) and its pooling strategies
-(#2719). This PR fixes two things in how `ColPaliEmbeddings` builds its
-vectors.
-
-**Queries are pooled.** `_process_embeddings` pools whenever
-`pooling_strategy` is set, and it also runs on queries, so with the
-defaults (`"hierarchical"`, `pool_factor=2`) each query keeps about half
-of its vectors. Token pooling is meant for the stored pages:
-colpali-engine's README pools image embeddings, and the [multivector
-tutorial](https://github.com/lancedb/lancedb/blob/main/docs/web/tutorials/search/multivector-needle-in-a-haystack.mdx)
-pools the pages and searches with the full query.
-
-**Padding rows are stored.** The ColPali models return an all-zero row
-for each padding position, and `_process_embeddings` stores the padded
-batch (re-padded after pooling). So a page batched with a longer one
-(the default `batch_size=2`) gets extra zero vectors, and what a page
-stores depends on its batch partner. Cosine search ignores them. With no
-metric set, as in the ColPali example in the docs, a zero row caps a
-query vector's distance, so it can lift pa
-
-**File**: `docs/web/integrations/embedding/colpali.mdx` (modified, +1/-1)
-```diff
-@@ -30,7 +30,7 @@ Supported parameters (to be passed in `create` method) are:
- | `model_name` | `str` | `"Metric-AI/ColQwen2.5-3b-multilingual-v1.0"` | The name of the model to use. |
- | `device` | `str` | `"auto"` | The device for inference. Can be `"auto"`, `"cpu"`, `"cuda"`, or `"mps"`. |
- | `dtype` | `str` | `"bfloat16"` | Data type for model weights (bfloat16, float16, float32, float64). |
--| `pooling_strategy` | `str` | `"hierarchical"` | Token pooling strategy: `"hierarchical"`, `"lambda"`, or `None`. |
-+| `pooling_strategy` | `str` | `"hierarchical"` | Token pooling strategy for image embeddings: `"hierarchical"`, `"lambda"`, or `None`. Query embeddings are not pooled. |
- | `pool_factor` | `int` | `2` | Factor to reduce sequence length when pooling is enabled. |
- | `batch_size` | `int` | `2` | Batch size for processing inputs. |
- | `quantization_config` | `Optional[BitsAndBytesConfig]` | `None` | Quantization configuration for the model (requires bitsandbytes). |
-```
-
-**File**: `python/python/lancedb/embeddings/colpali.py` (modified, +29/-34)
-```diff
-@@ -43,7 +43,8 @@ class ColPaliEmbeddings(ImageEmbeddingFunction):
-     use_token_pooling : bool
-         DEPRECATED. Whether to use token pooling. Use `pooling_strategy` instead.
-     pooling_strategy : str, optional
--        The token pooling strategy to use, by default "hierarchical".
-+        The token pooling strategy for image embeddings, by default
-+        "hierarchical". Query embeddings are not pooled.
-         - "hierarchical": Progressively pools tokens to reduce sequence length.
-         - "lambda": A simpler pooling that uses a custom `pooling_func`.
-     pooling_func : typing.Callable, optional
-@@ -212,48 +213,34 @@ def ndims(self):
-             with torch.no_grad():
-                 query_embeddings = self._model(**batch_queries)
- 
--            if self.pooling_strategy and self._token_pooler is not None:
--                query_embeddings = self._token_pooler.pool_embeddings(
--                    query_embeddings,
--                    pool_factor=self.pool_factor,
--                    padding=True,
--                    padding_side=self._processor.tokenizer.padding_side,
--                )
--
-             self._vector_dim = query_embeddings[0].shape[-1]
-         return self._vector_dim
- 
--    def _process_embeddings(self, embeddings):
-+    def _process_embeddings(self, embeddings, attention_mask, pool=False):
+ def _has_scan_memory_bounds(
+     io_buffer_size: Optional[int],
+     batch_readahead: Optional[int],
+@@ -7177,6 +7192,7 @@ def limit(self, limit: int) -> Self:
+         By default, a plain search has no limit.  If this method is not
+         called then every valid row from the table will be returned.
          """
--        Format model embeddings into List[List[float]].
--        Use token pooling if enabled.
-+        Format model embeddings into List[List[float]], keeping only the rows
-+        of each input's own tokens, not the batch padding. Use token pooling
-+        if `pool` is set and pooling is enabled.
++        limit = _validate_u32_query_option(limit, "limit")
+         self._explicit_limit = True
+         self._inner.limit(limit)
+         return self
+@@ -7190,6 +7206,7 @@ def offset(self, offset: int) -> Self:
+         offset: int
+             The offset to start fetching results from.
          """
-         torch = attempt_import_or_raise("torch", "torch")
--        if self.pooling_strategy and self._token_pooler is not None:
-+        mask = attention_mask.bool()
-+        embeddings = [item[item_mask] for item, item_mask in zip(embeddings, mask)]
-+        if pool and self.pooling_strategy and self._token_pooler is not None:
-             if self.pooling_strategy == "hierarchical":
-                 embeddings = self._token_pooler.pool_embeddings(
--                    embeddings,
--                    pool_factor=self.pool_factor,
--                    padding=True,
--                    padding_side=self._processor.tokenizer.padding_side,
-+                    embeddings, pool_factor=self.pool_factor
-                 )
-             elif self.pooling_strategy == "lambda":
--                embeddings = self._token_pooler.pool_embeddings(
--                    embeddings,
--                    padding=True,
--                    padding_side=self._processor.tokenizer.padding_side,
--                )
-+                embeddings = self._token_pooler.pool_embeddings(embeddings)
- 
--        if isinstance(embeddings, torch.Tensor):
--            tensors = embeddings.detach().cpu()
--            if tensors.dtype == torch.bfloat16:
--                tensors = tensors.to(torch.float32)
--            return (
--                tensors.numpy()
--                .astype(np.float64 if self.dtype == "float64" else np.float32)
--                .tolist()
--            )
--        return []
-+        dtype = np.float64 if self.dtype == "float64" else np.float32
-+        result = []
-+        for item in embeddings:
-+            item = item.detach().cpu()
-+            if item.dtype == torch.bfloat16:
-+                item = item.to(torch.float32)
-+            result.append(item.numpy().astype(dtype).tolist())
-+        return result
- 
-     def generate_text_embeddings(self, text: TEXT) -> List[List[List[float]]]:
-         """
-@@ -271,7 +258,11 @@ def generate_text_embeddings(self, text: TEXT) -> List[List[List[float]]]:
-             with torch.no_grad():
-                 query_embeddings = self._model(**batch_queries)
-             query_embeddings = torch.nan_to_num(query_embeddings)
--            all_embeddings.extend(self._process_embeddings(query_embeddings))
-+            all_embeddings.extend(
-+                self._process_embeddings(
-+                    query_embeddings, batch_queries["attention_mask"]
-+                )
-+            )
-         return all_embeddings
- 
-     def _prepare_images(self, images: IMAGES) -> List:
-@@ -319,7 +310,11 @@ def generate_image_embeddings(self, images: IMAGES) -> List[List[List[float]]]:
-             with torch.no_grad():
-                 image_embeddings = self._model(**batch_images)
-             image_embeddings = torch.nan_to_num(image_embeddings)
--            all_embeddings.extend(self._process_embeddings(image_embeddings))
-+            all_embeddings.extend(
-+                self._process_embeddings(
-+                    image_embeddings, batch_images["attention_mask"], pool=True
-+                )
-+            )
-         return all_embeddings
- 
-     def compute_query_embeddings(
++        offset = _validate_u32_query_option(offset, "offset")
+         self._explicit_offset = True
+         self._inner.offset(offset)
+         return self
 ```
 
-**File**: `python/python/tests/test_embeddings.py` (modified, +82/-0)
+**File**: `python/python/tests/test_query.py` (modified, +58/-0)
 ```diff
-@@ -2224,6 +2224,88 @@ def generate_image_embeddings(self, images):
-     ]
+@@ -2132,6 +2132,64 @@ async def check_query(
+         assert num_rows == expected_num_rows
  
  
-+class _FakeColPaliBatch(dict):
-+    def to(self, device):
-+        return self
-+
-+
-+def _fake_colpali_batch(lengths):
-+    import torch
-+
-+    # ColPali processors pad on the left.
-+    width = max(lengths)
-+    mask = [[0] * (width - n) + [1] * n for n in lengths]
-+    return _FakeColPaliBatch(attention_mask=torch.tensor(mask))
-+
-+
-+class _FakeColPaliModel:
-+    device = "cpu"
-+
-+    def __call__(self, attention_mask):
-+        import torch
-+
-+        # Token k of an input of n tokens embeds as [n, k + 1]. Like the
-+        # ColPali models, padding positions come out as zero rows.
-+        lengths = attention_mask.sum(dim=1, keepdim=True)
-+        positions = attention_mask.cumsum(dim=1)
-+        rows = torch.stack([lengths.expand_as(positions), positions], dim=-1)
-+        return (rows * attention_mask.unsqueeze(-1)).float()
-+
-+
-+@pytest.fixture
-+def fake_colpali(monkeypatch):
-+    pytest.importorskip("torch")
-+    from lancedb.embeddings import colpali
-+
-+    # Fake images are token counts; fake queries have one token per word.
-+    processor = SimpleNamespace(
-+        tokenizer=SimpleNamespace(padding_side="left"),
-+        process_images=_fake_colpali_batch,
-+        process_queries=lambda texts: _fake_colpali_batch(
-+            [len(text.split()) for text in texts]
-+        ),
-+    )
-+    pooler = MagicMock()
-+    pooler.pool_embeddings.side_effect = lambda embeddings, **_: [
-+        item[::2] for item in embeddings
-+    ]
-+
-+    monkeypatch.setattr(
-+        colpali.ColPaliEmbeddings,
-+        "_load_model",
-+        lambda *_: (_FakeColPaliModel(), processor, pooler),
-+    )
-+    return pooler
-+
-+
-+def test_colpali_does_not_pool_queries(fake_colpali):
-+    func = get_registry().get("colpali").create(device="cpu", max_retries=0)
-+
-+    embeddings = func.compute_query_embeddings("three word query")
-+    fake_colpali.pool_embeddings.assert_not_called()
-+    assert embeddings == [[[3.0, 1.0], [3.0, 2.0], [3.0, 3.0]]]
-+
-+
++@pytest.mark.asyncio
 +@pytest.mark.parametrize(
-+    "pooling_strategy, short_rows, long_rows",
-+    [(None, [1, 2, 3], [1, 2, 3, 4, 5]), ("hierarchical", [1, 3], [1, 3, 5])],
++    ("method", "value", "error", "message"),
++    [
++        ("limit", True, ValueError, "limit must be a non-negative integer"),
++        ("limit", 1.5, ValueError, "limit must be a non-negative integer"),
++        ("limit", -1, ValueError, "limit must be a non-negative integer"),
++        (
++            "limit",
++            2**32,
++            OverflowError,
++            "limit exceeds maximum supported value (4294967295)",
++        ),
++        ("offset", True, ValueError, "offset must be a non-negative integer"),
++        ("offset", 1.5, ValueError, "offset must be a non-negative integer"),
++        ("offset", -1, ValueError, "offset must be a non-negative integer"),
++        (
++            "offset",
++            2**32,
++            OverflowError,
++            "offset exceeds maximum supported value (4294967295)",
++        ),
++    ],
 +)
-+def test_colpali_pages_store_only_their_own_rows(
-+    fake_colpali, pooling_strategy, short_rows, long_rows
++async def test_async_query_limit_offset_validation(
++    table_async: AsyncTable, method, value, error, message
 +):
-+    func = (
-+        get_registry()
-+        .get("colpali")
-+        .create(device="cpu", pooling_strategy=pooling_strategy, max_retries=0)
-+    )
++    query = table_async.query()
++    with pytest.raises(error) as exc_info:
++        getattr(query, method)(value)
++    assert str(exc_info.value) == message
 +
-+    # The pages share one batch, so the shorter one is padded by two rows.
-+    short_page, long_page = func.generate_image_embeddings([3, 5])
-+    assert short_page == [[3.0, k] for k in short_rows]
-+    assert long_page == [[5.0, k] for k in long_rows]
-+    assert func.generate_image_embeddings([3]) == [short_page]
++    result = await query.limit(1).to_arrow()
++    assert result.num_rows == 1
 +
 +
- def test_open_clip_model_in_eval_mode():
-     """
-     open_clip.create_model_and_transforms returns the model in training mode,
-```
-
-**File**: `python/python/tests/test_embeddings_slow.py` (modified, +11/-7)
-```diff
-@@ -937,27 +937,31 @@ class MediaItems(LanceModel):
-     reason="colpali_engine not installed",
- )
- def test_colpali_pooling(tmp_path):
-+    from PIL import Image
++@pytest.mark.asyncio
++@pytest.mark.parametrize(
++    ("method", "value"),
++    [
++        ("limit", 0),
++        ("limit", 2**32 - 1),
++        ("limit", np.int64(3)),
++        ("offset", 0),
++        ("offset", 2**32 - 1),
++        ("offset", np.int64(3)),
++    ],
++)
++async def test_async_query_limit_offset_accepts_u32_values(table_async, method, value):
++    query = table_async.query()
++    assert getattr(query, method)(value) is query
 +
-     registry = get_registry()
-     model_name = "vidore/colSmol-256M"
-+    image = Image.linear_gradient("L").convert("RGB")
-     test_sentence = "a test sentence for pooling"
- 
-     # 1. Get embeddings with no pooling
-     func_no_pool = registry.get("colpali").create(
-         model_name=model_name, pooling_strategy=None
-     )
--    unpooled_embeddings = func_no_pool.generate_text_embeddings([test_sentence])[0]
-+    unpooled_embeddings = func_no_pool.generate_image_embeddings([image])[0]
-     original_length = len(unpooled_embeddings)
-     assert original_length > 1
-+    query_length = len(func_no_pool.generate_text_embeddings([test_sentence])[0])
- 
-     # 2. Test hierarchical pooling
-     func_hierarchical = registry.get("colpali").create(
-         model_name=model_name, pooling_strategy="hierarchical", pool_factor=2
-     )
--    hierarchical_embeddings = func_hierarchical.generate_text_embeddings(
--        [test_sentence]
--    )[0]
--    expected_hierarchical_length = (original_length + 1) // 2
--    assert len(hierarchical_embeddings) == expected_hierarchical_length
-+    hierarchical_embeddings = func_hierarchical.generate_image_embeddings([image])[0]
-+    assert len(hierarchical_embeddings) == original_length // 2
-+    # Queries are not pooled.
-+    query_embeddings = func_hierarchical.generate_text_embeddings([test_sentence])
-+    assert len(query_embeddings[0]) == query_length
- 
-     # 3. Test lambda pooling
-     def simple_pool_func(tensor):
-@@ -968,7 +972,7 @@ def simple_pool_func(tensor):
-         pooling_strategy="lambda",
-         pooling_func=simple_pool_func,
-     )
--    lambda_embeddings = func_lambda.generate_text_embeddings([test_sentence])[0]
-+    lambda_embeddings = func_lambda.generate_image_embeddings([image])[0]
-     expected_lambda_length = (original_length + 1) // 2
-     assert len(lambda_embeddings) == expected_lambda_length
- 
++    if value == np.int64(3):
++        result = await query.to_arrow()
++        expected_num_rows = 2 if method == "limit" else 0
++        assert result.num_rows == expected_num_rows
++
++
+ @pytest.mark.asyncio
+ async def test_query_async(table_async: AsyncTable):
+     await check_query(
 ```
 
 ---
 
-### Incident Patch 3: `1683ea87` (2026-12-11)
-**Commit Message**: fix(remote): invalidate schema cache on empty-body schema mutation responses (#5624)
+### Incident Patch 2: `733cbc26` (2026-12-12)
+**Commit Message**: fix(rust): reject SQL computed columns reading Function assignment columns during planning (#5645)
 
 ## Summary
-Five schema-mutating methods on `RemoteTable` (`add_columns`,
-`add_computed_columns`, `submit_function_declarations` for
-`add_function_columns`/`add_function_bindings`, `alter_columns`, and
-`drop_columns`) support older LanceDB Enterprise servers that return an
-empty HTTP 200 body by returning `version: 0`.
+Internal Function assignment columns (`__function_assignment_*`,
+identified by `binding.assignment()` or
+`FUNCTION_ASSIGNMENT_OUTPUT_ORDINAL`) are server/framework bookkeeping
+columns that user-declared computed columns must not read. While
+`ensure_declarations_are_planned` and `plan_function_application` both
+reject reading assignment columns, `plan_declarations` (and therefore
+`validate_declarations` and `Table::add_columns().computed(...)`) did
+not.
 
-Previously, all five returned early inside `if body.trim().is_empty()`
-before calling `self.invalidate_schema_cache()`. As a result, subsequent
-`table.schema()` (and writes/index calls relying on the cached schema)
-continued serving the stale pre-mutation `Arc<Schema>` until cache TTL
-expiry.
+As a result, declaring a SQL computed column that reads an assignment
+column succeeded during planning and commit, producing a schema that
+`ensure_declarations_are_planned` later rejects and blocking
+`drop_columns` when retiring the Function binding.
 
 ## Changes
-- Remove the early returns in `submit_function_declarations`,
-`add_columns`, `add_computed_columns`, `alter_columns`, and
-`drop_columns` in `rust/lancedb/src/remote/table.rs`, letting empty-body
-200 responses fall through to `self.invalidate_schema_cache()` and
-`self.track_write_version(freshness_request, result.version)` (which
-already ignores `version == 0`).
-- Add parameterized regression test
-`test_schema_cache_invalidation_after_empty_body_operation` covering all
-five operation
+- Extract shared helper `assignment_column_names(schema)` in
+`rust/lancedb/src/table/computed_columns.rs` covering both
+`function_bindings(schema)` (`binding.assignment().output_name`) and
+field-level `FUNCTION_ASSIGNMENT_OUTPUT_ORDINAL`.
+- Use `assignment_column_names` in both
+`ensure_declarations_are_planned` and `plan_declarations` so
+`validate_declarations`, `pl
 
-**File**: `rust/lancedb/src/remote/table.rs` (modified, +142/-45)
+**File**: `rust/lancedb/src/table/computed_columns.rs` (modified, +106/-20)
 ```diff
-@@ -1255,15 +1255,15 @@ impl<S: HttpSend> RemoteTable<S> {
-             .inspect_err(|error| self.handle_error_invalidation(error))?;
-         let body = response.text().await.err_to_http(request_id.clone())?;
+@@ -2176,6 +2176,28 @@ pub(crate) fn ensure_batch_writes_no_computed_values(
+     Ok(())
+ }
  
--        if body.trim().is_empty() {
--            return Ok(AddColumnsResult { version: 0 });
--        }
--
--        let result: AddColumnsResult = serde_json::from_str(&body).map_err(|e| Error::Http {
--            source: format!("Failed to parse add Function columns response: {e}").into(),
--            request_id,
--            status_code: None,
--        })?;
-+        let result: AddColumnsResult = if body.trim().is_empty() {
-+            AddColumnsResult { version: 0 }
-+        } else {
-+            serde_json::from_str(&body).map_err(|e| Error::Http {
-+                source: format!("Failed to parse add Function columns response: {e}").into(),
-+                request_id,
-+                status_code: None,
-+            })?
-+        };
++fn assignment_column_names(schema: &ArrowSchema) -> HashSet<String> {
++    let mut names: HashSet<String> = function_bindings(schema)
++        .unwrap_or_default()
++        .into_iter()
++        .filter_map(|binding| {
++            binding
++                .assignment()
++                .map(|assignment| assignment.output_name.clone())
++        })
++        .collect();
++    for column in computed_columns(schema) {
++        if matches!(
++            column.kind,
++            ComputedColumnKind::Function { output_ordinal, .. }
++                if output_ordinal == FUNCTION_ASSIGNMENT_OUTPUT_ORDINAL
++        ) {
++            names.insert(column.name);
++        }
++    }
++    names
++}
++
+ /// Validate every computed-column declaration `schema` carries against the
+ /// schema itself: every field with declaration metadata is a complete
+ /// declaration, a SQL declaration re-plans to the field it declares, a
+@@ -2205,15 +2227,7 @@ pub(crate) fn ensure_declarations_are_planned(
+         .iter()
+         .map(|column| (column.name.as_str(), column))
+         .collect();
+-    let assignment_columns: HashSet<String> = function_bindings(schema)
+-        .unwrap_or_default()
+-        .into_iter()
+-        .filter_map(|binding| {
+-            binding
+-                .assignment()
+-                .map(|assignment| assignment.output_name.clone())
+-        })
+-        .collect();
++    let assignment_columns = assignment_column_names(schema);
+     for column in &columns {
+         let field = schema.field_with_name(&column.name)?;
+         if !field.is_nullable() {
+@@ -2237,17 +2251,7 @@ pub(crate) fn ensure_declarations_are_planned(
+                     session,
+                 )?;
+                 for input in &bound.roots {
+-                    let is_assignment = assignment_columns.contains(input)
+-                        || declared_by_name
+-                            .get(input.as_str())
+-                            .is_some_and(|upstream| {
+-                                matches!(
+-                                    upstream.kind,
+-                                    ComputedColumnKind::Function { output_ordinal, .. }
+-                                        if output_ordinal == FUNCTION_ASSIGNMENT_OUTPUT_ORDINAL
+-                                )
+-                            });
+-                    if is_assignment {
++                    if assignment_columns.contains(input) {
+                         return Err(invalid(format!(
+                             "computed column '{}' reads internal Function assignment column \
+                              '{input}'",
+@@ -2714,6 +2718,7 @@ fn plan_declarations(
+         });
+     }
  
-         self.invalidate_schema_cache();
-         self.track_write_version(freshness_request, result.version);
-@@ -5127,16 +5127,16 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
-         let response = self.check_table_response(&request_id, response).await?;
-         let body = response.text().await.err_to_http(request_id.clone())?;
++    let assignment_columns = assignment_column_names(schema.as_ref());
+     let mut schema = schema;
+     let mut fields = Vec::with_capacity(columns.len());
  
--        if body.trim().is_empty() {
-+        let result: AddColumnsResult = if body.trim().is_empty() {
-             // Backward compatible with old servers
--            return Ok(AddColumnsResult { version: 0 });
--        }
--
--        let result: AddColumnsResult = serde_json::from_str(&body).map_err(|e| Error::Http {
--            source: format!("Failed to parse add_columns response: {}", e).into(),
--            request_id,
--            status_code: None,
--        })?;
-+            AddColumnsResult { version: 0 }
-+        } else {
-+            serde_json::from_str(&body).map_err(|e| Error::Http {
-+                source: format!("Failed to parse add_columns response: {}", e).into(),
-+                request_id,
-+                status_code: None,
-+            })?
-+        };
+@@ -2723,6 +2728,16 @@ fn plan_declarations(
+         }
  
-         self.invalidate_schema_cache();
-         self.track_write_version(freshness_request, result.version);
-@@ -5195,16 +5195,16 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
-         let response = self.check_table_response(&request_id, response).await?;
-         let body = response.text().await.err_to_http(request_id.clone())?;
+         let bound = bind(schema.clone(), name, expression, session)?;
++        for input in &bound.roots {
++            if assignment_columns.contains(input) {
++                return Err(Error::InvalidInput {
++                    message: format!(
++                        "computed column '{name}' reads internal Function assignment column \
++                         '{input}'"
++                    ),
++                });
++            }
++        }
  
--        if body.trim().is_empty() {
-+        let result: AddColumnsResult = if body.trim().is_empty() {
-             // Backward compatible with old servers
--            return Ok(AddColumnsResult { version: 0 });
--        }
--
--        let result: AddColumnsResult = serde_json::from_str(&body).map_err(|e| Error::Http {
--            source: format!("Failed to parse add_columns response: {}", e).into(),
--            request_id,
--            status_code: None,
--        })?;
-+            AddColumnsResult { version: 0 }
-+        } else {
-+            serde_json::from_str(&body).map_err(|e| Error::Http {
-+                source: format!("Failed to parse add_columns response: {}", e).into(),
-+                request_id,
-+                status_code: None,
-+            })?
-+        };
+         // Declared columns start entirely null, so nullability is a property
+         // of the declaration rather than of what the expression yields.
+@@ -6574,4 +6589,75 @@ mod tests {
+             "{err:?}"
+         );
+     }
++
++    #[tokio::test]
++    #[cfg_attr(
++        not(feature = "experimental-functions"),
++        ignore = "requires experimental-functions"
++    )]
++    async fn test_validate_and_declare_reject_reading_assignment_column() {
++        let mut raw = serde_json::from_str::<Value>(include_str!(
++            "../../tests/fixtures/first_class_functions/v1/remote_function_binding.json"
++        ))
++        .unwrap();
++        let assignment_name = "__function_assignment_fb_01K3TEXT";
++        raw["assignment"] = serde_json::json!({
++            "output_name": assignment_name,
++            "output_field_id": -1,
++        });
++        raw["outputs"][0]["nullable"] = Value::Bool(true);
++        raw["outputs"][1]["nullable"] = Value::Bool(true);
++        raw["output_schema"]["fields"]
++            .as_array_mut()
++            .unwrap()
++            .push(serde_json::json!({
++                "name": assignment_name,
++                "nullable": true,
++                "type": {"type": "bool"},
++            }));
++        let binding: FunctionBinding = serde_json::from_value(raw).unwrap();
++        let schema = Arc::new(ArrowSchema::new_with_metadata(
++            valid_function_binding_schema(true, true, &binding)
++                .fields()
++                .to_vec(),
++            HashMap::from([(
++                FUNCTIO
+```
+
+---
+
+### Incident Patch 3: `7aee5103` (2026-12-12)
+**Commit Message**: fix(query): honor projection options with namespace pushdown (#5642)
+
+## Summary
+
+With namespace pushdown enabled, dynamic projections fail, and full-text
+queries can return `_score` even when automatic scoring columns are
+disabled.
+
+## Changes
+
+Fall back to Embedded execution for these queries. Add a regression test
+for each case.
+
+## Verification
+
+- `cargo +stable fmt --all -- --check`
+- `cargo +stable test --locked --offline -p lancedb --lib namespace` (86
+passed)
+- `cargo +stable clippy --locked --offline -p lancedb --features remote
+--lib --tests` (existing warnings only)
+
+**File**: `rust/lancedb/src/connection.rs` (modified, +4/-3)
+```diff
+@@ -2606,9 +2606,10 @@ impl ConnectNamespaceBuilder {
+     /// the result. For example, `when_not_matched_by_source_delete` can delete
+     /// a row whose match appears in another call.
+     ///
+-    /// Some query options cannot be represented in the namespace request. A query
+-    /// with a nonempty `order_by` executes locally and requires client access to
+-    /// the table storage.
++    /// Queries with a nonempty `order_by` or a dynamic projection
++    /// (`Select::dynamic`) run in Embedded. This also applies to vector and
++    /// full-text searches with `disable_scoring_autoprojection` set.
++    /// These queries require the client to have read access to the table storage.
+     ///
+     /// By default, no operations are pushed down (all executed locally).
+     pub fn pushdown_operation(mut self, operation: NamespaceClientPushdownOperation) -> Self {
+```
+
+**File**: `rust/lancedb/src/table/query.rs` (modified, +92/-0)
+```diff
+@@ -191,6 +191,15 @@ async fn can_execute_namespace_query(table: &NativeTable, query: &AnyQuery) -> R
+ }
  
-         self.invalidate_schema_cache();
-         self.track_write_version(freshness_request, result.version);
-@@ -5489,16 +5489,16 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
-         let response = self.check_table_response(&request_id, response).await?;
-         let body = response.text().await.err_to_http(request_id.clone())?;
+ fn requires_local_namespace_execution(query: &AnyQuery) -> bool {
++    let base = query.base();
++    // QueryTable rejects dynamic projections and always auto-projects search scores.
++    if matches!(&base.select, Select::Dynamic(_))
++        || (base.disable_scoring_autoprojection
++            && (base.full_text_search.is_some() || matches!(query, AnyQuery::VectorQuery(_))))
++    {
++        return true;
++    }
++
+     // The namespace QueryTable request cannot represent approx_mode, search_effort,
+     // query_parallelism, use_rte, order_by, scan_in_order or row addresses.
+     // RTE read routing lives only in `create_plan`, so a pushed-down query would
+@@ -2649,6 +2658,89 @@ mod tests {
+         }
+     }
  
--        if body.trim().is_empty() {
-+        let result: AlterColumnsResult = if body.trim().is_empty() {
-             // Backward compatible with old servers
--            return Ok(AlterColumnsResult { version: 0 });
--        }
--
--        let result: AlterColumnsResult = serde_json::from_str(&body).map_err(|e| Error::Http {
--            source: format!("Failed to parse alter_columns response: {}", e).into(),
--            request_id,
--            status_code: None,
--        })?;
-+            AlterColumnsResult { version: 0 }
-+        } else {
-+            serde_json::from_str(&body).map_err(|e| Error::Http {
-+                source: format!("Failed to parse alter_columns response: {}", e).into(),
-+                request_id,
-+                status_code: None,
-+            })?
-+        };
- 
-         self.invalidate_schema_cache();
-         self.track_write_version(freshness_request, result.version);
-@@ -5554,16 +5554,16 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
-         let response = self.check_table_response(&request_id, response).await?;
-         let body = response.text().await.err_to_http(request_id.clone())?;
- 
--        if body.trim().is_empty() {
-+        let result: DropColumnsResult = if body.trim().is_empty() {
-             // Backward compatible with old servers
--            return Ok(DropColumnsResult { version: 0 });
--        }
--
--        let result: DropColumnsResult = serde_js
++    #[tokio::test]
++    async fn test_dynamic_projection_with_namespace_pushdown_runs_locally() {
++        let db = crate::connect("memory://").execute().await.unwrap();
++        let batch = RecordBatch::try_from_iter([(
++            "id",
++            Arc::new(Int32Array::from(vec![1, 2])) as ArrayRef,
++        )])
++        .unwrap();
++        let table = db
++            .create_table("dynamic_projection", batch)
++            .execute()
++            .await
++            .unwrap();
++        let namespace = Arc::new(CountingNamespaceClient::default());
++        let mut native = table.as_native().unwrap().clone();
++        native.namespace_client = Some(namespace.clone());
++        native
++            .pushdown_operations
++            .insert(NamespaceClientPushdownOperation::QueryTable);
++        let table = crate::Table::new(Arc::new(native), table.database().clone());
++
++        let batches = table
++            .query()
++            .select(Select::dynamic(&[("doubled", "CAST(id * 2 AS INT)")]))
++            .execute()
++            .await
++            .unwrap()
++            .try_collect::<Vec<_>>()
++            .await
++            .unwrap();
++        assert_eq!(batches[0].schema().field(0).name(), "doubled");
++        assert_eq!(collect_i32(&batches), [2, 4]);
++        assert_eq!(namespace.query_table_calls.load(Ordering::SeqCst), 0);
++    }
++
++    #[tokio::test]
++    async fn test_fts_without_score_with_namespace_pushdown_runs_locally() {
++        use crate::query::HasQuery;
++
++        let db = crate::connect("memory://").execute().await.unwrap();
++        let batch = RecordBatch::try_from_iter([
++            ("id", Arc::new(Int32Array::from(vec![1, 2])) as ArrayRef),
++            (
++                "text",
++                Arc::new(StringArray::from(vec!["dog", "cat"])) as ArrayRef,
++            ),
++        ])
++        .unwrap();
++        let table = db
++            .create_table("fts_without_score", batch)
++            .execute()
++            .await
++            .unwrap();
++        table
++            .create_index(&["text"], crate::index::Index::FTS(Default::default()))
++            .execute()
++            .await
++            .unwrap();
++        let namespace = Arc::new(CountingNamespaceClient::default());
++        let mut native = table.as_native().unwrap().clone();
++        native.namespace_client = Some(namespace.clone());
++        native
++            .pushdown_operations
++            .insert(NamespaceClientPushdownOperation::QueryTable);
++        let table = crate::Table::new(Arc::new(native), table.database().clone());
++
++        let mut query = table
++            .query()
++            .full_text_search(FullTextSearchQuery::new("dog".into()))
++            .select(Select::columns(&["id"]));
++        query.mut_query().disable_scoring_autoprojection = true;
++        let batches = query
++            .execute()
++            .await
++            .unwrap()
++            .try_collect::<Vec<_>>()
++            .await
++            .unwrap();
++        assert_eq!(collect_i32(&batches), [1]);
++        assert_eq!(batches[0].num_columns(), 1);
++        assert_eq!(namespace.query_table_calls.load(Ordering::SeqCst), 0);
++    }
++
+     #[tokio::test]
+     async fn test_fts_reranks_namespace_query_table_candidates_once() {
+         use crate::rerankers::{Reranker, rrf::RRFReranker};
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5626** (2026-12-11): fix(node): also reject unknown fields in struct map keys and Map values (@AsadullahMaliyawala)
-- **PR #5625** (2026-12-11): fix(python): pool only ColPali page embeddings and drop padding rows (@XiaoyuanWang111)
-- **PR #5624** (2026-12-11): fix(remote): invalidate schema cache on empty-body schema mutation responses (@LeoLin990405)
-- **PR #5622** (2026-12-11): fix(node): reject unknown fields of structs inside lists and maps (@AsadullahMaliyawala)
-- **PR #5620** (2026-12-11): fix(rust): validate projected Blob v2 computed columns in ensure_declarations_are_planned (@LeoLin990405)
-- **PR #5619** (2026-12-11): fix(rust): filter rows to evaluate in refresh_column instead of null-masking (@LeoLin990405)
+- **PR #5675** (2026-12-12): fix(python): preserve embeddings on staged overwrite (@yashwanth1208)
+- **PR #5674** (2026-12-12): fix(python): skip null texts in OpenAI reranking (@biru-codeastromer)
+- **PR #5673** (2026-12-12): fix(python): reject null row IDs in hybrid rank fusion (@biru-codeastromer)
+- **PR #5670** (2026-12-12): fix(python): reject NaN weight and K in linear-combination and RRF rerankers (@leninworld)
+- **PR #5667** (2026-12-12): fix(python): accept pydantic models as update() values (@Nafay-0)
+- **PR #5666** (2026-12-12): fix(python): validate select column lists in sync queries (@leninworld)
 
 ---
 
@@ -2093,76 +1877,47 @@ five operation
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): checkout pinned branch snapshot for StreamingDataset checkpoint provena
+## X. python): validate limit and offset in async queries
 
 **RULE**:
-When implementing operations in `python/python/lancedb/streaming.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/python/lancedb/query.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `91b6a763`: python): checkout pinned branch snapshot for StreamingDataset checkpoint provenance. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f0cb355`: python): validate limit and offset in async queries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/streaming.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/query.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    table, pinned_version: int, *, generation_table=None
-    generation = _generation_for_version(
-        generation_table if generation_table is not None else table,
-        pinned_version,
-    )
-    if isinstance(table, LanceTable):
-        if branch != table.current_branch():
-            # Do not fall back to the caller's handle across branches: reading
-            # generation or schema from the wrong branch would poison saved
-            # checkpoints.
-            return type(table)._open_from_pickle_state(
-                table._conn,
-                {
-                    **table._reopen_state(),
-                    "branch": branch,
-                    "tracking_branch": branch,
-                    "tracking_branch_identifier": None,
-                    "checkout_version": version,
-                    "namespace_client": table._table_namespace_client(),
-                },
-            )
-        try:
-            handle = table._private_copy()
-            handle.checkout(version)
-            return handle
-        except Exception:
-            return table
+_U32_MAX = (1 << 32) - 1
+def _validate_u32_query_option(value: int, name: str) -> int:
+    if isinstance(value, bool):
+        raise ValueError(f"{name} must be a non-negative integer")
+    try:
+        value = _as_index(value)
+    except TypeError:
+        raise ValueError(f"{name} must be a non-negative integer") from None
+    if value < 0:
+        raise ValueError(f"{name} must be a non-negative integer")
+    if value > _U32_MAX:
+        raise OverflowError(f"{name} exceeds maximum supported value ({_U32_MAX})")
+    return value
 
-    current_branch_fn = getattr(table, "current_branch", None)
-    current_branch = current_branch_fn() if callable(curren
+
+        limit = _validate_u32_query_option(limit, "limit")
+        offset = _validate_u32_query_option(offset, "offset")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    table, pinned_version: int
-    generation = _generation_for_version(table, pinned_version)
-        if isinstance(table, LanceTable):
-            if branch != table.current_branch():
-                handle = table._conn.open_table(
-                    table.name,
-                    namespace=getattr(table, "namespace", None) or None,
-                    branch=branch,
-                )
-            else:
-                handle = table._private_copy()
-        else:
-            handle = deepcopy(table)
-        # timestamps), while reading version, branch, and output schema from
-        # the pinned snapshot handle.
-            table, self._table_version
-                _resolve_output_schema(self._table, self._columns)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `91b6a763` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f0cb355` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

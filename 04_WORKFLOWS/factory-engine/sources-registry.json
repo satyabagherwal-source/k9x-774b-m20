@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T17:57:42.786Z",
-    "lastVerified": "2026-12-12T17:57:42.786Z",
+    "lastChecked": "2026-12-12T18:11:31.808Z",
+    "lastVerified": "2026-12-12T18:11:31.808Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -272,12 +272,12 @@
     "lastVerified": "2026-12-12T13:32:35.144Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T17:20:30.088Z",
-    "lastVerified": "2026-12-12T17:20:30.088Z",
+    "lastChecked": "2026-12-12T18:11:24.128Z",
+    "lastVerified": "2026-12-12T18:11:24.128Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -286,7 +286,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "558316cd"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -1789,14 +1790,14 @@
     "officialUrl": "https://github.com/lancedb/lancedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-11T17:14:35.414Z",
-    "lastVerified": "2026-12-11T17:14:35.414Z",
+    "lastChecked": "2026-12-12T18:11:25.785Z",
+    "lastVerified": "2026-12-12T18:11:25.785Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "818927d7b654aa95fe2d96c9a3a9635e02328211f1f72b86b164f3cce9368e26",
+    "contentHash": "210aafd0194857ba9b5947d828cd0ba59c2ba9048ab3c4b75846f8e7c7f5d35f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 26,
+    "recentFixesCount": 27,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2062,8 +2063,8 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T11:46:18.324Z",
-    "lastVerified": "2026-12-12T11:46:18.324Z",
+    "lastChecked": "2026-12-12T18:11:19.157Z",
+    "lastVerified": "2026-12-12T18:11:19.157Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -2428,9 +2429,9 @@
   "karmada-io-karmada": {
     "name": "karmada",
     "officialUrl": "https://github.com/karmada-io/karmada",
-    "lastChecked": "2026-12-11T19:18:51.407Z",
+    "lastChecked": "2026-12-12T18:11:16.667Z",
     "revisionIdentifier": "b01806a8",
-    "lastVerified": "2026-12-11T19:18:51.407Z"
+    "lastVerified": "2026-12-12T18:11:16.667Z"
   },
   "giancarloerra-socraticode": {
     "name": "SocratiCode",
@@ -8198,5 +8199,46 @@
     "lastChecked": "2026-12-12T17:57:32.941Z",
     "revisionIdentifier": "c0ff6c65",
     "lastVerified": "2026-12-12T17:57:32.941Z"
+  },
+  "hf-thinkingmachines-inkling-2-mini-base": {
+    "name": "thinkingmachines/Inkling-2-Mini-Base",
+    "officialUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T18:11:09.203Z",
+    "lastVerified": "2026-12-12T18:11:09.203Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini-base",
+    "contentHash": "43addc20155afd64473d0382cd409d20949e5c6a076568b018897adfbad40ccc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf": {
+    "name": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+    "officialUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T18:11:11.876Z",
+    "lastVerified": "2026-12-12T18:11:11.876Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
+    "contentHash": "cad2c2a8f85b842d3acf51655a9b15b8f72ce90274f51f5ab60c7028a15dbddb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "parthjadhav-app-store-screenshots": {
+    "name": "app-store-screenshots",
+    "officialUrl": "https://github.com/ParthJadhav/app-store-screenshots",
+    "lastChecked": "2026-12-12T18:11:14.299Z",
+    "revisionIdentifier": "e889033b",
+    "lastVerified": "2026-12-12T18:11:14.299Z"
   }
 }

@@ -1655,8 +1655,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
     "license": "Open-Source",
-    "contentHash": "34b9cc4da0f15ef7c4b9b935da6958c5c72791c84e3f9a975a65ed8ed1406387",
-    "lastHarvestedAt": "2026-12-06T09:58:10.786Z",
+    "contentHash": "cad2c2a8f85b842d3acf51655a9b15b8f72ce90274f51f5ab60c7028a15dbddb",
+    "lastHarvestedAt": "2026-12-12T18:11:12.876Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf"
   },
   "hf-nvidia-qwen3.8-flash-next-fp4-local": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "bc92217b",
+    "sourceVersion": "be93e566",
     "license": "Apache-2.0",
-    "contentHash": "818927d7b654aa95fe2d96c9a3a9635e02328211f1f72b86b164f3cce9368e26",
-    "lastHarvestedAt": "2026-12-11T17:14:36.809Z",
+    "contentHash": "210aafd0194857ba9b5947d828cd0ba59c2ba9048ab3c4b75846f8e7c7f5d35f",
+    "lastHarvestedAt": "2026-12-12T18:11:27.733Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {
@@ -14758,5 +14758,15 @@
     "contentHash": "c690bb5340b42f865739d63f3150e980cc70a0c58a9a48df1fc14bda1c1eee23",
     "lastHarvestedAt": "2026-12-12T08:59:34.643Z",
     "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b"
+  },
+  "hf-thinkingmachines-inkling-2-mini-base": {
+    "repository": "thinkingmachines/Inkling-2-Mini-Base",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+    "sourceVersion": "hf-thinkingmachines-inkling-2-mini-base",
+    "license": "Open-Source",
+    "contentHash": "43addc20155afd64473d0382cd409d20949e5c6a076568b018897adfbad40ccc",
+    "lastHarvestedAt": "2026-12-12T18:11:10.295Z",
+    "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini-base"
   }
 }

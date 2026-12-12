@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-QEZR",
-    "timestamp": "2026-12-11T04:05:24.711Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "a026a0ff3587877d9d7ac434dd485e8670130cb0552aaf6ff69f0b6be636b611",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-484U",
-    "timestamp": "2026-12-11T04:16:09.006Z",
-    "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
-    "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-    "contentHash": "b1e4ba172904244dc2a8ef0b41a283436ec986e0aae1c308f4a731d0eb04eec7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-49F6",
-    "timestamp": "2026-12-11T04:16:10.674Z",
-    "repository": "FalkorDB/FalkorDB",
-    "learningId": "learn-github-falkordb-falkordb",
-    "contentHash": "f76f529b061d9075f34fabeaacfde61c4f80922ff06eb7af818caf5535ace02b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-LG2J",
     "timestamp": "2026-12-11T04:29:32.443Z",
     "repository": "FacebookAI/xlm-roberta-base",
@@ -7490,6 +7445,51 @@
     "repository": "vercel-labs/agent-desktop",
     "learningId": "learn-github-vercel-labs-agent-desktop",
     "contentHash": "f9df5ad15324a27a46a3025624d870d62cf60548887e7db70e58e3176cb6d28a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-DX76",
+    "timestamp": "2026-12-12T18:11:10.290Z",
+    "repository": "thinkingmachines/Inkling-2-Mini-Base",
+    "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini-base",
+    "contentHash": "43addc20155afd64473d0382cd409d20949e5c6a076568b018897adfbad40ccc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-DZ6U",
+    "timestamp": "2026-12-12T18:11:12.870Z",
+    "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
+    "contentHash": "cad2c2a8f85b842d3acf51655a9b15b8f72ce90274f51f5ab60c7028a15dbddb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-EANK",
+    "timestamp": "2026-12-12T18:11:27.728Z",
+    "repository": "lancedb/lancedb",
+    "learningId": "learn-github-lancedb-lancedb",
+    "contentHash": "210aafd0194857ba9b5947d828cd0ba59c2ba9048ab3c4b75846f8e7c7f5d35f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

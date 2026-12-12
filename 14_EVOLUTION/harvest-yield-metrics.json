@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T17:57:35.478Z",
-  "total_cycles_completed": 17430,
-  "total_learnings_persisted": 17430,
-  "total_rules_promoted": 14868,
+  "last_updated": "2026-12-12T18:11:27.745Z",
+  "total_cycles_completed": 17433,
+  "total_learnings_persisted": 17433,
+  "total_rules_promoted": 14869,
   "history": [
-    {
-      "timestamp": "2026-12-12T02:35:39.611Z",
-      "repository": "saltstack/salt",
-      "learningId": "learn-github-saltstack-salt",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T02:46:20.073Z",
-      "repository": "meta-llama/Llama-2-7b-chat-hf",
-      "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T02:46:26.864Z",
-      "repository": "react/metro",
-      "learningId": "learn-github-react-metro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T02:46:30.913Z",
       "repository": "aws/aws-cdk",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-12T17:57:35.478Z",
       "repository": "vercel-labs/agent-desktop",
       "learningId": "learn-github-vercel-labs-agent-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T18:11:10.303Z",
+      "repository": "thinkingmachines/Inkling-2-Mini-Base",
+      "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T18:11:12.884Z",
+      "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T18:11:27.745Z",
+      "repository": "lancedb/lancedb",
+      "learningId": "learn-github-lancedb-lancedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

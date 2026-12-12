@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T17:57:45.641Z",
-  "total_verified_learnings": 9298,
+  "last_updated": "2026-12-12T18:12:14.476Z",
+  "total_verified_learnings": 9299,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34741,
+  "total_items": 34747,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219067,8 +219067,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "bc92217b",
-      "content_hash": "818927d7b654aa95fe2d96c9a3a9635e02328211f1f72b86b164f3cce9368e26",
+      "source_version": "be93e566",
+      "content_hash": "210aafd0194857ba9b5947d828cd0ba59c2ba9048ab3c4b75846f8e7c7f5d35f",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -219216,6 +219216,11 @@
           "number": 13529,
           "title": "checkout pinned branch snapshot for StreamingDataset checkpoint provena",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13737,
+          "title": "validate limit and offset in async queries",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219223,7 +219228,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T17:14:36.482Z",
+      "verified_at": "2026-12-12T18:11:27.309Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219277,10 +219282,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "bc92217b",
-      "content_hash": "9b7f9bd341fe8f5088d23e09515164595941f0cf7a28855917e1d0f7f8119c7a",
+      "source_version": "be93e566",
+      "content_hash": "f30f420730edf5eb48780cfe326ad61f1bea04c79db61fc597cc1d546053b165",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T17:14:37.802Z"
+      "persisted_at": "2026-12-12T18:11:28.961Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -255257,7 +255262,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
-      "content_hash": "34b9cc4da0f15ef7c4b9b935da6958c5c72791c84e3f9a975a65ed8ed1406387",
+      "content_hash": "cad2c2a8f85b842d3acf51655a9b15b8f72ce90274f51f5ab60c7028a15dbddb",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md",
       "promoted_rules": [
@@ -255297,7 +255302,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T09:58:10.489Z",
+      "verified_at": "2026-12-12T18:11:12.452Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258593,10 +258598,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "af02556a",
-      "content_hash": "ca93865623295c71b667ee9c3615b77e44908806a5c77b8a052894fce6447fbb",
+      "source_version": "be93e566",
+      "content_hash": "27ca32253236bf503aa6e9b8a80eead119958f40871d4ef78e1665a772dd66ac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T02:12:06.320Z"
+      "persisted_at": "2026-12-12T18:11:28.611Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb",
@@ -258842,9 +258847,9 @@
       "title": "Technical Construction Intelligence: lancedb-lancedb-learnings Core Invariants",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "16eace98356cdb7fab8e22aa71a861b349e42e898731d66abadf5150594f0a1f",
+      "content_hash": "0ad28e5588e769284e5e90fd4b7d1d8a7d3085fa74d2a4ad1302270b107c09e6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T14:23:24.065Z"
+      "persisted_at": "2026-12-12T18:12:14.091Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb-learnings",
@@ -258866,9 +258871,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lancedb-lancedb-learnings",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "77c4e460e040a2d8d0dc06fb3be2c35421bda635be62a36f57d834faf9f0d5af",
+      "content_hash": "7458b49d3211a1a1ccbe701edf9b6ea1ee3986e8d50f3eb7a86ad6fee3ba9d47",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T14:23:24.324Z"
+      "persisted_at": "2026-12-12T18:12:14.476Z"
     },
     "learn-github-thaw-app-thaw": {
       "learning_id": "learn-github-thaw-app-thaw",
@@ -315609,9 +315614,9 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-35B-A3B-gguf Core Invariants",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
-      "content_hash": "7bc0ed896334f42dac0600c56cafa8038c96346f3dcafe0c279516547945c967",
+      "content_hash": "631afc2a5261980daa4e21fc4562793bb41139bbdcccea103ef76760100c5171",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T01:23:13.295Z"
+      "persisted_at": "2026-12-12T18:11:13.340Z"
     },
     "domain_intelligence-technical-construction-intelligence-facebook-folly-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-facebook-folly-learnings-core-invariants",
@@ -315633,9 +315638,9 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "78805fd9dde032c76d1effb617b3cee8a93f070eb2b3f51314e971951dfb06f1",
+      "content_hash": "608fe7e25e475fa2c31e0ee88efea2f2f49935e2be6fe9bc935e83570fd08c35",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T01:23:24.908Z"
+      "persisted_at": "2026-12-12T18:12:12.595Z"
     },
     "domain_intelligence-technical-construction-intelligence-paradedb-paradedb-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-paradedb-paradedb-learnings-core-invariants",
@@ -485135,6 +485140,95 @@
       "content_hash": "695aa3c006cace10ebeb1e13f03e0772a26fb29e5d55f825f498d864b85535dd",
       "domain_letter": "K",
       "persisted_at": "2026-12-12T17:57:43.309Z"
+    },
+    "learn-huggingface-thinkingmachines-inkling-2-mini-base": {
+      "learning_id": "learn-huggingface-thinkingmachines-inkling-2-mini-base",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "thinkingmachines/Inkling-2-Mini-Base",
+      "repository": "thinkingmachines/Inkling-2-Mini-Base",
+      "slug": "hf-thinkingmachines-inkling-2-mini-base",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+      "source_version": "hf-thinkingmachines-inkling-2-mini-base",
+      "content_hash": "43addc20155afd64473d0382cd409d20949e5c6a076568b018897adfbad40ccc",
+      "dossier_path": "07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-base-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-base-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-12T18:11:09.867Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-base-core-invari": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-base-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-mini-base-research-knowledge-intelligence-thinking.md",
+      "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Mini-Base Core Invariants",
+      "repository": "thinkingmachines/Inkling-2-Mini-Base",
+      "source_version": "hf-thinkingmachines-inkling-2-mini-base",
+      "content_hash": "72f90f2a53383b0b9e48eb31298c7ede53d752dc93f0edf90f40b6c8f5aabd47",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-12T18:11:10.772Z"
+    },
+    "rule-13737": {
+      "learning_id": "rule-13737",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13737,
+      "title": "validate limit and offset in async queries",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "be93e566",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T18:11:27.309Z"
+    },
+    "candidate_directive-validate-limit-and-offset-in-async-queries": {
+      "item_id": "candidate_directive-validate-limit-and-offset-in-async-queries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EB07-validate-limit-and-offset-in-async-queries.md",
+      "title": "validate limit and offset in async queries",
+      "repository": "lancedb/lancedb",
+      "source_version": "be93e566",
+      "content_hash": "6c303a4a5476d51d2104af552bd1eb342aee7c4828fdc50c88453b436bcdefb6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T18:11:28.191Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-thinkingmachines-inkling-2-mini-base-learning": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-thinkingmachines-inkling-2-mini-base-learning",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-mini-base-learnings-research-knowledge-intelligenc.md",
+      "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-mini-base-learnings Core Invariants",
+      "repository": "hf-thinkingmachines-inkling-2-mini-base-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50f2a4404208eef61e619e9a628f1f4df16c77e196498a7f94855689f5328aae",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-12T18:12:11.629Z"
+    },
+    "candidate_directive-python-validate-limit-and-offset-in-async-queries": {
+      "item_id": "candidate_directive-python-validate-limit-and-offset-in-async-queries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FA48-python-validate-limit-and-offset-in-async-queries.md",
+      "title": "python): validate limit and offset in async queries",
+      "repository": "lancedb-lancedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "243db155ea2976f6e5c6a5c44a73c19f08f97952376b987cfa503d86cefd16af",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T18:12:13.702Z"
     }
   },
   "ai-builder-brain": {

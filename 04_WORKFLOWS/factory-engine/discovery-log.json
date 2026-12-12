@@ -24037,5 +24037,17 @@
     "downloads": 0,
     "qualityScore": 1990,
     "discoveredAt": "2026-12-12T08:57:19.295Z"
+  },
+  {
+    "name": "thinkingmachines/Inkling-2-Mini-Base",
+    "fullName": "thinkingmachines/Inkling-2-Mini-Base",
+    "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: thinkingmachines/Inkling-2-Mini-Base (188 likes, 828 downloads)",
+    "likes": 188,
+    "downloads": 828,
+    "qualityScore": 2708,
+    "discoveredAt": "2026-12-12T18:08:55.545Z"
   }
 ]

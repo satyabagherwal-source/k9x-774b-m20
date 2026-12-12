@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T14:23:23.610Z",
+  "timestamp": "2026-12-12T18:12:13.493Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lancedb-lancedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lancedb-lancedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T14:23:23.610Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T18:12:13.493Z`  
 > **Learning ID**: `LEARN-EVO-lancedb-lancedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lancedb-lancedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
-> **Source Version**: `6a19ad65`  
+> **Source Version**: `be93e566`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T14:23:16.720Z  
+> **Timestamp**: 2026-12-12T18:11:25.791Z  
 > **Learning ID**: `learn-github-lancedb-lancedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T14:23:16.714Z  
+> **Harvest Timestamp**: 2026-12-12T18:11:25.785Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12059 stars
+- **Stars / Engagement**: 12076 stars
 
 ---
 
@@ -154,8 +154,15 @@ function toSqlLiteral(value: IntoSql): string {
   } else if (value instanceof Date) {
     return `'${value.toISOString()}'`;
   } else if (Array.isArray(value)) {
-    // Ordinary arrays still accept the existing SQL literal element types.
-    return `[${value.map(toSqlLiteral).join(", ")}]`;
+    const elements = value.map(toSqlLiteral).join(", ");
+    // Lance only accepts literals inside brackets. Nested arrays and casts
+    // for non-finite numbers are expressions.
+    const hasExpression = value.some(
+      (item) =>
+        Array.isArray(item) ||
+        (typeof item === "number" && !Number.isFinite(item)),
+    );
+    return hasExpression ? `make_array(${elements})` : `[${elements}]`;
   } else if (Buffer.isBuffer(value)) {
     return `X'${value.toString("hex")}'`;
   } else if (isAnyArrayBuffer(value)) {
@@ -223,7 +230,19 @@ export class TTLCache {
 use arrow_ipc::writer::FileWriter;
 use arrow_schema::Schema;
 use lancedb::DistanceType;
+use lancedb::ipc::ipc_file_to_schema;
+use lancedb::table::datafusion::cast::validate_schema_cast_extensions;
 use napi::bindgen_prelude::Buffer;
+use napi_derive::napi;
+
+use crate::error::NapiErrorExt;
+
+#[napi]
+pub fn validate_arrow_extension_schemas(source: Buffer, target: Buffer) -> napi::Result<()> {
+    let source = ipc_file_to_schema(source.to_vec()).default_error()?;
+    let target = ipc_file_to_schema(target.to_vec()).default_error()?;
+    validate_schema_cast_extensions(&source, &target).default_error()
+}
 
 pub fn parse_distance_type(distance_type: impl AsRef<str>) -> napi::Result<DistanceType> {
     match distance_type.as_ref().to_lowercase().as_str() {
@@ -387,12 +406,15 @@ if hasattr(os, "register_at_fork"):
 
 import functools
 import math
+import os
 import random
 import socket
+import ssl
 import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import weakref
 import logging
@@ -708,9 +730,7 @@ _RETRYABLE_CLIENT_STATUSES = (408, 409, 429)
 _RETRYABLE_AWS_ERROR_CODES = (
     "Throttl",
     "TooManyRequests",
-    "RequestLimitExceeded",
-    "ProvisionedThroughputExceeded",
-
+    "RequestLimitExceede
 ```
 
 ### Core Architecture Module: `python/python/lancedb/namespace_utils.py`
@@ -805,6 +825,7 @@ import json
 import math
 import os
 import pathlib
+import re
 import sys
 import warnings
 from datetime import date, datetime, time, timedelta
@@ -817,6 +838,7 @@ from urllib.parse import urlparse
 import numpy as np
 import pyarrow as pa
 import pyarrow.fs as pa_fs
+import pydantic
 
 from ._lancedb import validate_table_name as native_validate_table_name
 from .dependencies import _check_for_pandas, pandas as pd
@@ -1116,8 +1138,7 @@ def _validate_query_vector(query: Any) -> None:
         if (
             query.dtype == object
             and query.ndim == 1
-            and len(query) > 0
-            and isinst
+            and len(query) 
 ```
 
 ### Core Architecture Module: `python/src/util.rs`
@@ -1365,11 +1386,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5493** (2026-12-08): **fix(python): isolate merge insert timeout per execution**
-  *Symptoms*: This PR fixes [issue #5492](https://github.com/lancedb/lancedb/issues/5492).  `LanceMergeInsertBuilder.execute()` stored its timeout on the reusable builder. An omitted timeout could therefore reuse an earlier value, while concurrent executions of the same builder could overwrite each other's values.  Each execution now passes a shallow per-call builder copy with its own timeout to the table. The original builder remains unchanged. The `_do_merge` implementations only read builder attributes, so immutable execution configuration such as the shared `_on` list is safe to share.  The regression tests use real Embedded sync and async tables. They record the timeout sent to the native layer while delegating all other behavior to the native implementation, verify sequential builder reuse, and run two executions of the same async builder concurrently with `asyncio.gather`. All tests verify the written rows through `to_arrow()`.  Validation used the Python files from `main` with the installed 0.43.0b5 wheel's compiled extension in scratch overlays. The three tests fail on pristine code. Simply assigning `self._timeout = timeout` on every call would pass the sequential tests but fails the concurrent one (both calls see `None`). All three pass with the per-call copy. The complete `test_table.py` run has the same four pre-existing sliced-vector failures as pristine and adds no failures. Ruff 0.9.9 format and lint checks pass for both touched files.  Possible SDK parity gap: the Node wra
+- **Issue #5675** (2026-12-12): **fix(python): preserve embeddings on staged overwrite**
+  *Symptoms*: ## Summary  Python staged overwrites on Embedded discarded the table's embedding configuration. A text-only write could commit successfully and remove the vector column. This is the staged counterpart to the ordinary overwrite fix in #5568.  Reuse ordinary overwrite preprocessing for Embedded staged writes, including reopened worker handles. Enterprise staged overwrites still skip embedding inheritance because their upload requires empty top-level schema metadata.  ## Validation  - Both regression cases failed on main with a freshly built native extension. - Embedding and staged-write suites plus two local Enterprise mock checks passed with the fix (212 passed, 12 skipped). - Ruff format and lint passed for the changed files. Repository-wide Ruff and Python type check reported the same diagnostics as main. 
 
-- **Issue #5491** (2026-12-08): **fix(python): validate token dimensions for generated multivector columns**
-  *Symptoms*: ## Summary  Fixes `_append_vector_columns` silently wiping auto-generated multivector (`list<fixed_size_list<T, dim>>` / `large_list<fixed_size_list<T, dim>>`) rows to `NULL` whenever a row's token count differs from the per-token embedding dimension.  ## Root Cause  In `python/python/lancedb/table.py`, `_append_vector_columns` validated every generated embedding with:  ```python len(v) == expected_ndims ```  For single-vector columns (`fixed_size_list<T, dim>`), `len(v)` is the embedding dimension. For multivector columns (`MultiVector(dim)` -> `list<fixed_size_list<T, dim>>` / `large_list<fixed_size_list<T, dim>>`), `len(v)` is the **number of token vectors in the row**, while `expected_ndims` fell back to `func.ndims()` (the per-token vector width). As a result, any generated multivector row whose token count did not happen to equal `dim` was silently replaced with `None` — even with `on_bad_vectors="error"`.  In addition, PyArrow rejects raw 2D `np.ndarray` items (including empty `(0, dim)` arrays) when constructing `list<fixed_size_list<T, dim>>` arrays directly.  ## Changes  - **`python/python/lancedb/table.py`**:   - Detect multivector column types (`pa.list_` / `pa.large_list` of `fixed_size_list`) in `_append_vector_columns` and validate each row with `_sanitize_multivector(v, dim)` against the Arrow schema's inner fixed-size list width (`vector_type.value_type.list_size`) rather than comparing row token count to `func.ndims()`.   - Preserve valid multivector rows wi
+- **Issue #5674** (2026-12-12): **fix(python): skip null texts in OpenAI reranking**
+  *Symptoms*: Filter null text before numbering documents so scores stay with the right rows. If every text is null, skip the request.  Built from source. Reranker and query tests passed locally, with 783 passed and 27 skipped. One slow test was excluded.  Fixes #5672 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1386,883 +1407,474 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f027d11a` (2026-12-08)
-**Commit Message**: fix(python): renew assumed-role credentials in bedrock-text (#5490)
+### Incident Patch 1: `4f0cb355` (2026-12-12)
+**Commit Message**: fix(python): validate limit and offset in async queries (#5661)
 
-Fixes #5489
+## Summary
 
-With `assumed_role`, `bedrock-text` called AssumeRole once and cached a
-client holding the returned keys. When they expired, after an hour by
-default, a running `add()` failed and so did every text search on an
-open table.
+`AsyncStandardQuery.limit()` and `offset()` now validate their argument
+in Python before it reaches the native `u32` methods, following the
+contract `max_results()` already uses on the same builder. `True` is no
+longer accepted as `1`, and floats, negative values and values above
+`4294967295` get an error that names the option.
 
-The client now gets botocore's `DeferredRefreshableCredentials`, which
-calls AssumeRole again before the keys expire. The session that holds
-them uses the same `profile_name`, so the profile's other settings still
-apply to the Bedrock client.
+Fixes #5660
 
-### Verification
+## What changed
 
-Local STS and Bedrock stub servers, with credentials valid for 3
-seconds:
+- New `_validate_u32_query_option(value, name)` next to
+`_validate_max_results` in `python/python/lancedb/query.py`:
+`ValueError("<name> must be a non-negative integer")` for bools,
+non-integers and negatives; `OverflowError("<name> exceeds maximum
+supported value (4294967295)")` above `u32`. Integer-like values
+(`operator.index`, e.g. `numpy.int64`) are still accepted.
+- `AsyncStandardQuery.limit` and `offset` call it before changing
+builder state, so a rejected call leaves the query usable.
+- Tests in `python/python/tests/test_query.py`: each rejected value for
+both methods with the exact message (and a later valid `limit(1)` still
+runs), plus accepted values `0`, `2**32 - 1` and `numpy.int64(3)`.
 
-| After the credentials expire | main | This branch |
-|---|---|---|
-| `search("hello")` on the open table | `ExpiredTokenException` | 1 row
-|
-| `add()` still reading its second batch | `ExpiredTokenException`, 0
-rows written | 2 rows written |
+## Testing
 
-- `test_bedrock_text_restores_credential_settings` now sends two signed
-requests and checks that the second uses renewed credentials. It fails
-without the change to `bedrock.py`.
-- `pytest -m "not slow"` on `test_embeddings_bedrock.py`,
-`test_embeddings.py`, `test_embeddings_trust.py` and
-`test_embedding_batchi
+- New tests on main without the fix: 8 f
 
-**File**: `python/python/lancedb/embeddings/bedrock.py` (modified, +21/-11)
+**File**: `python/python/lancedb/query.py` (modified, +17/-0)
 ```diff
-@@ -50,7 +50,7 @@ def client(self):
-         boto3 = attempt_import_or_raise("boto3")
-         return self._runtime_client(boto3.Session())
- 
--    def _runtime_client(self, session, **credentials):
-+    def _runtime_client(self, session):
-         botocore = attempt_import_or_raise("botocore")
-         retry_config = botocore.config.Config(
-             region_name=self.region,
-@@ -61,7 +61,6 @@ def _runtime_client(self, session, **credentials):
-             service_name="bedrock-runtime",
-             config=retry_config,
-             region_name=self.region,
--            **credentials,
-         )
+@@ -1166,6 +1166,7 @@ def _inner_query_projection(inner: Any) -> QueryProjection:
  
  
-@@ -127,17 +126,28 @@ def client(self):
-         if not self.assumed_role:
-             return self._runtime_client(session)
+ _U64_MAX = (1 << 64) - 1
++_U32_MAX = (1 << 32) - 1
+ _USIZE_MAX = min(_U64_MAX, sys.maxsize * 2 + 1)
+ _REMOTE_SCAN_MEMORY_ERROR = (
+     "local scan memory bounds (io_buffer_size, batch_readahead, "
+@@ -1221,6 +1222,20 @@ def _validate_max_results(max_results: int) -> int:
+     return max_results
  
-+        botocore = attempt_import_or_raise("botocore")
-         sts = session.client("sts")
--        credentials = sts.assume_role(
--            RoleArn=self.assumed_role,
--            RoleSessionName=self.role_session_name,
--        )["Credentials"]
--        return self._runtime_client(
--            session,
--            aws_access_key_id=credentials["AccessKeyId"],
--            aws_secret_access_key=credentials["SecretAccessKey"],
--            aws_session_token=credentials["SessionToken"],
+ 
++def _validate_u32_query_option(value: int, name: str) -> int:
++    if isinstance(value, bool):
++        raise ValueError(f"{name} must be a non-negative integer")
++    try:
++        value = _as_index(value)
++    except TypeError:
++        raise ValueError(f"{name} must be a non-negative integer") from None
++    if value < 0:
++        raise ValueError(f"{name} must be a non-negative integer")
++    if value > _U32_MAX:
++        raise OverflowError(f"{name} exceeds maximum supported value ({_U32_MAX})")
++    return value
 +
-+        def assume_role():
-+            credentials = sts.assume_role(
-+                RoleArn=self.assumed_role,
-+                RoleSessionName=self.role_session_name,
-+            )["Credentials"]
-+            return {
-+                "access_key": credentials["AccessKeyId"],
-+                "secret_key": credentials["SecretAccessKey"],
-+                "token": credentials["SessionToken"],
-+                "expiry_time": credentials["Expiration"].isoformat(),
-+            }
 +
-+        # The role's credentials expire, after an hour by default. botocore calls
-+        # assume_role again before that, so the cached client keeps working.
-+        role_session = botocore.session.Session(profile=self.profile_name)
-+        role_session._credentials = botocore.credentials.DeferredRefreshableCredentials(
-+            refresh_using=assume_role, method="sts-assume-role"
-         )
-+        return self._runtime_client(boto3.Session(botocore_session=role_session))
- 
-     def ndims(self):
-         # return len(self._generate_embedding("test"))
+ def _has_scan_memory_bounds(
+     io_buffer_size: Optional[int],
+     batch_readahead: Optional[int],
+@@ -7177,6 +7192,7 @@ def limit(self, limit: int) -> Self:
+         By default, a plain search has no limit.  If this method is not
+         called then every valid row from the table will be returned.
+         """
++        limit = _validate_u32_query_option(limit, "limit")
+         self._explicit_limit = True
+         self._inner.limit(limit)
+         return self
+@@ -7190,6 +7206,7 @@ def offset(self, offset: int) -> Self:
+         offset: int
+             The offset to start fetching results from.
+         """
++        offset = _validate_u32_query_option(offset, "offset")
+         self._explicit_offset = True
+         self._inner.offset(offset)
+         return self
 ```
 
-**File**: `python/python/tests/test_embeddings_bedrock.py` (modified, +39/-17)
+**File**: `python/python/tests/test_query.py` (modified, +58/-0)
 ```diff
-@@ -4,8 +4,10 @@
- import base64
- import io
- import json
-+from datetime import datetime, timedelta, timezone
- 
- import boto3
-+from botocore.awsrequest import AWSResponse
- from botocore.response import StreamingBody
- from botocore.stub import ANY, Stubber
- from PIL import Image, UnidentifiedImageError
-@@ -272,7 +274,7 @@ class Photo(LanceModel):
-     session.assert_not_called()
+@@ -2132,6 +2132,64 @@ async def check_query(
+         assert num_rows == expected_num_rows
  
  
--def test_bedrock_text_restores_credential_settings(tmp_path, mocker):
-+def test_bedrock_text_restores_credential_settings(tmp_path, mocker, monkeypatch):
-     registry = get_registry()
-     model = registry.get("bedrock-text").create(
-         profile_name="text-profile",
-@@ -289,28 +291,48 @@ class TextRow(LanceModel):
-     restored = registry.parse_functions(db.open_table("texts").schema.metadata)[
-         "vector"
-     ].function
--    session = mocker.patch.object(boto3, "Session")
--    client = session.return_value.client
-+    config = tmp_path / "aws_config"
-+    config.write_text("[profile text-profile]\n")
-+    monkeypatch.setenv("AWS_CONFIG_FILE", str(config))
++@pytest.mark.asyncio
++@pytest.mark.parametrize(
++    ("method", "value", "error", "message"),
++    [
++        ("limit", True, ValueError, "limit must be a non-negative integer"),
++        ("limit", 1.5, ValueError, "limit must be a non-negative integer"),
++        ("limit", -1, ValueError, "limit must be a non-negative integer"),
++        (
++            "limit",
++            2**32,
++            OverflowError,
++            "limit exceeds maximum supported value (4294967295)",
++        ),
++        ("offset", True, ValueError, "offset must be a non-negative integer"),
++        ("offset", 1.5, ValueError, "offset must be a non-negative integer"),
++        ("offset", -1, ValueError, "offset must be a non-negative integer"),
++        (
++            "offset",
++            2**32,
++            OverflowError,
++            "offset exceeds maximum supported value (4294967295)",
++        ),
++    ],
++)
++async def test_async_query_limit_offset_validation(
++    table_async: AsyncTable, method, value, error, message
++):
++    query = table_async.query()
++    with pytest.raises(error) as exc_info:
++        getattr(query, method)(value)
++    assert str(exc_info.value) == message
 +
-+    # Credentials this close to expiring are renewed before the next request.
-+    expiration = datetime.now(timezone.utc) + timedelta(minutes=1)
-     sts = mocker.Mock()
--    runtime = mocker.Mock()
--    client.side_effect = [sts, runtime]
--    sts.assume_role.return_value = {
--        "Credentials": {
--            "AccessKeyId": "stub-key",
--            "SecretAccessKey": "stub-secret",
--            "SessionToken": "stub-token",
-+    sts.assume_role.side_effect = [
-+        {
-+            "Credentials": {
-+                "AccessKeyId": "stub-key",
-+                "SecretAccessKey": "stub-secret",
-+                "SessionToken": token,
-+                "Expiration": expiration,
-+            }
++    result = await query.limit(1).to_arrow()
++    assert result.num_rows == 1
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize(
++    ("method", "value"),
++    [
++        ("limit", 0),
++        ("limit", 2**32 - 1),
++        ("limit", np.int64(3)),
++        ("offset", 0),
++        ("offset", 2**32 - 1),
++        ("offset", np.int64(3)),
++    ],
++)
++async def test_async_query_limit_offset_accepts_u32_values(table_async, method, value):
++    query = table_async.query()
++    assert getattr(query, method)(value) is query
++
++    if value == np.int64(3):
++        result = await query.to_arrow()
++        expected_num_rows = 2 if method == "limit" else 0
++        assert result.num_rows == expected_num_rows
++
++
+ @pytest.mark.asyncio
+ async def test_query_async(table_async: AsyncTable):
+     await check_query(
+```
+
+---
+
+### Incident Patch 2: `733cbc26` (2026-12-12)
+**Commit Message**: fix(rust): reject SQL computed columns reading Function assignment columns during planning (#5645)
+
+## Summary
+Internal Function assignment columns (`__function_assignment_*`,
+identified by `binding.assignment()` or
+`FUNCTION_ASSIGNMENT_OUTPUT_ORDINAL`) are server/framework bookkeeping
+columns that user-declared computed columns must not read. While
+`ensure_declarations_are_planned` and `plan_function_application` both
+reject reading assignment columns, `plan_declarations` (and therefore
+`validate_declarations` and `Table::add_columns().computed(...)`) did
+not.
+
+As a result, declaring a SQL computed column that reads an assignment
+column succeeded during planning and commit, producing a schema that
+`ensure_declarations_are_planned` later rejects and blocking
+`drop_columns` when retiring the Function binding.
+
+## Changes
+- Extract shared helper `assignment_column_names(schema)` in
+`rust/lancedb/src/table/computed_columns.rs` covering both
+`function_bindings(schema)` (`binding.assignment().output_name`) and
+field-level `FUNCTION_ASSIGNMENT_OUTPUT_ORDINAL`.
+- Use `assignment_column_names` in both
+`ensure_declarations_are_planned` and `plan_declarations` so
+`validate_declarations`, `pl
+
+**File**: `rust/lancedb/src/table/computed_columns.rs` (modified, +106/-20)
+```diff
+@@ -2176,6 +2176,28 @@ pub(crate) fn ensure_batch_writes_no_computed_values(
+     Ok(())
+ }
+ 
++fn assignment_column_names(schema: &ArrowSchema) -> HashSet<String> {
++    let mut names: HashSet<String> = function_bindings(schema)
++        .unwrap_or_default()
++        .into_iter()
++        .filter_map(|binding| {
++            binding
++                .assignment()
++                .map(|assignment| assignment.output_name.clone())
++        })
++        .collect();
++    for column in computed_columns(schema) {
++        if matches!(
++            column.kind,
++            ComputedColumnKind::Function { output_ordinal, .. }
++                if output_ordinal == FUNCTION_ASSIGNMENT_OUTPUT_ORDINAL
++        ) {
++            names.insert(column.name);
++        }
++    }
++    names
++}
++
+ /// Validate every computed-column declaration `schema` carries against the
+ /// schema itself: every field with declaration metadata is a complete
+ /// declaration, a SQL declaration re-plans to the field it declares, a
+@@ -2205,15 +2227,7 @@ pub(crate) fn ensure_declarations_are_planned(
+         .iter()
+         .map(|column| (column.name.as_str(), column))
+         .collect();
+-    let assignment_columns: HashSet<String> = function_bindings(schema)
+-        .unwrap_or_default()
+-        .into_iter()
+-        .filter_map(|binding| {
+-            binding
+-                .assignment()
+-                .map(|assignment| assignment.output_name.clone())
+-        })
+-        .collect();
++    let assignment_columns = assignment_column_names(schema);
+     for column in &columns {
+         let field = schema.field_with_name(&column.name)?;
+         if !field.is_nullable() {
+@@ -2237,17 +2251,7 @@ pub(crate) fn ensure_declarations_are_planned(
+                     session,
+                 )?;
+                 for input in &bound.roots {
+-                    let is_assignment = assignment_columns.contains(input)
+-                        || declared_by_name
+-                            .get(input.as_str())
+-                            .is_some_and(|upstream| {
+-                                matches!(
+-                                    upstream.kind,
+-                                    ComputedColumnKind::Function { output_ordinal, .. }
+-                                        if output_ordinal == FUNCTION_ASSIGNMENT_OUTPUT_ORDINAL
+-                                )
+-                            });
+-                    if is_assignment {
++                    if assignment_columns.contains(input) {
+                         return Err(invalid(format!(
+                             "computed column '{}' reads internal Function assignment column \
+                              '{input}'",
+@@ -2714,6 +2718,7 @@ fn plan_declarations(
+         });
+     }
+ 
++    let assignment_columns = assignment_column_names(schema.as_ref());
+     let mut schema = schema;
+     let mut fields = Vec::with_capacity(columns.len());
+ 
+@@ -2723,6 +2728,16 @@ fn plan_declarations(
          }
--    }
-+        for token in ("token-1", "token-2")
-+    ]
-+    tokens = []
  
--    assert restored.client is runtime
--    session.assert_called_once_with(
--        region_name=model.region, profile_name="text-profile"
--    )
--    sts.assume_role.assert_called_once_with(
-+    def respond(request, **kwargs):
-+        tokens.append(request.headers["X-Amz-Security-Token"])
-+        return AWSResponse(request.url, 200, {}, io.BytesIO(b'{"embedding": [1.0]}'))
-+
-+    create_client = boto3.Session.client
-+
-+    def client(session, service_name, **kwargs):
-+        assert session.profile_name == "text-profile"
-+        if service_name == "sts":
-+            return sts
-+        runtime = create_client(session, service_name, **kwargs)
-+        runtime.meta.events.register("before-send.bedrock-runtime", respond)
-+        return runtime
-+
-+    monkeypatch.setattr(boto3.Session, "client", client)
-+
-+    assert restored.compute_source_embeddings(["a", "b"]) == [[1.0], [1.0]]
-+    assert tokens == [b"token-1", b"token-2"]
-+    sts.assume_role.assert_called_with(
-         RoleArn="arn:aws:iam::123456789012:role/TextRole",
-         RoleSessionName="text-session",
-     )
--    assert client.call_args.kwargs["aws_session_token"] == "stub-token"
- 
- 
- def test_bedrock_text_cohere_v3(bedrock_runtime, mocker):
-```
-
----
-
-### Incident Patch 2: `9b4f0245` (2026-12-08)
-**Commit Message**: fix(java): retry throttled namespace requests (#5164)
-
-LanceDB's Java namespace client did not retry throttling. The client
-returned by `LanceDbNamespaceClientBuilder.build()` retries typed
-namespace throttling (error code 21) on reads and writes. Reads also
-retry typed service unavailable (error code 17, including HTTP 503,
-connection failures, and timeouts) and internal errors whose messages
-report an unparsed HTTP 429. All other errors return on the first
-attempt.
-
-The Java retry budget is four attempts, with base waits of 250 ms, 500
-ms, and 1000 ms plus up to 250 ms of jitter per wait. JNI passes the
-exception message without `Retry-After`. The RTE HTTP client disables
-automatic retries so its checkpoint loop keeps a single 429/503 budget.
-
-A structured internal error can carry the same message as an unparsed
-HTTP 429 after a write has been applied. Retrying writes on that message
-could duplicate an append. A reliable pre-execution throttling signal
-through the transport is tracked in
-[#3049](https://github.com/lancedb/lancedb/issues/3049).
-
-`build()` returns a package-private `RestNamespace` subclass that
-delegates to the connected client and retries there. `getNativeHandle()
-
-**File**: `docs/src/java/java.md` (modified, +13/-0)
-```diff
-@@ -55,6 +55,19 @@ LanceNamespace namespaceClient = LanceDbNamespaceClientBuilder.newBuilder()
- | `region(String)` | LanceDB Cloud (legacy) region (default: "us-east-1") | No |
- | `config(String, String)` | Additional configuration parameters | No |
- 
-+The namespace client returned by `build()` retries typed namespace throttling
-+(error code 21) on reads and writes. Reads also retry typed service unavailable
-+(error code 17, including HTTP 503, connection failures, and timeouts) and
-+internal errors whose messages report an unparsed HTTP 429. All other errors
-+return after the first attempt. In particular, the message alone cannot establish
-+whether the server applied a write.
-+
-+A call can make up to four attempts, with base waits of 250 ms, 500 ms, and
-+1000 ms plus up to 250 ms of jitter per wait. JNI passes the exception message
-+without `Retry-After`, so namespace calls use these delays. Credential refresh
-+and namespace commits through the native `Dataset.open` handle bypass this
-+policy. The separate RTE client keeps its own 429/503 retry budget.
-+
- ### Opening a Table with Vended Credentials
- 
- When the catalog vends temporary object store credentials, open the table through the
-```
-
-**File**: `java/README.md` (modified, +13/-0)
-```diff
-@@ -63,6 +63,19 @@ LanceNamespace namespaceClient = LanceDbNamespaceClientBuilder.newBuilder()
-     .build();
- ```
- 
-+The namespace client returned by `build()` retries typed namespace throttling
-+(error code 21) on reads and writes. Reads also retry typed service unavailable
-+(error code 17, including HTTP 503, connection failures, and timeouts) and
-+internal errors whose messages report an unparsed HTTP 429. All other errors
-+return after the first attempt. In particular, the message alone cannot establish
-+whether the server applied a write.
-+
-+A call can make up to four attempts, with base waits of 250 ms, 500 ms, and
-+1000 ms plus up to 250 ms of jitter per wait. JNI passes the exception message
-+without `Retry-After`, so namespace calls use these delays. Credential refresh
-+and namespace commits through the native `Dataset.open` handle bypass this
-+policy. The separate RTE client keeps its own 429/503 retry budget.
-+
- ## RTE write path
- 
- Most table operations reach LanceDB through the `LanceNamespace` above, which is
-```
-
-**File**: `java/lancedb-core/src/main/java/com/lancedb/LanceDbNamespaceClientBuilder.java` (modified, +18/-1)
-```diff
-@@ -14,6 +14,7 @@
- package com.lancedb;
- 
- import org.lance.namespace.LanceNamespace;
-+import org.lance.namespace.RestNamespace;
- 
- import java.util.HashMap;
- import java.util.Map;
-@@ -132,6 +133,18 @@ public LanceDbNamespaceClientBuilder config(String key, String value) {
-   /**
-    * Build the LanceNamespace instance.
-    *
-+   * <p>The returned client retries typed namespace throttling (error code 21) on reads and writes.
-+   * Reads also retry typed service unavailable (error code 17, including HTTP 503, connection
-+   * failures, and timeouts) and internal errors whose messages report an unparsed HTTP 429. All
-+   * other errors return after the first attempt. This includes an unparsed HTTP 429 on a write,
-+   * since the exception message alone cannot establish whether a write was applied.
-+   *
-+   * <p>A call can make up to four attempts, with base waits of 250 ms, 500 ms, and 1000 ms plus up
-+   * to 250 ms of jitter per wait. JNI passes the exception message without {@code Retry-After}, so
-+   * namespace calls use these delays. Credential refresh and namespace commits through the native
-+   * {@code Dataset.open} handle bypass this policy. The RTE client has its own 429/503 retry
-+   * budget.
-+   *
-    * @return A configured LanceNamespace
-    * @throws IllegalStateException if required parameters are missing
-    */
-@@ -144,7 +157,11 @@ public LanceNamespace build() {
-     config.put("header.x-api-key", apiKey);
-     config.put("uri", resolveUri());
- 
--    return LanceNamespace.connect("rest", config, null);
-+    LanceNamespace namespace = LanceNamespace.connect("rest", config, null);
-+    if (namespace instanceof RestNamespace) {
-+      return new RetryingRestNamespace((RestNamespace) namespace);
-+    }
-+    return namespace;
-   }
- 
-   /**
-```
-
-**File**: `java/lancedb-core/src/main/java/com/lancedb/LanceDbRestClient.java` (modified, +1/-0)
-```diff
-@@ -54,6 +54,7 @@ public class LanceDbRestClient implements Closeable {
-     // silently double its explicit retry budget and would also retry compact_rte in
-     // place, where the loop is designed to fall through to a fresh stats poll instead.
-     // The checkpoint loop owns the 421/429/503 transitions; the transport must not.
-+    // Namespace throttling is retried by RetryingRestNamespace instead.
-     //
-     // Redirects off too: HttpClient copies custom headers such as x-api-key onto the
-     // redirected request, even when it goes to a different host.
-```
-
-**File**: `java/lancedb-core/src/main/java/com/lancedb/RetryingRestNamespace.java` (added, +417/-0)
-```diff
-@@ -0,0 +1,417 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.lancedb;
-+
-+import org.apache.arrow.memory.BufferAllocator;
-+import org.lance.namespace.DynamicContextProvider;
-+import org.lance.namespace.RestNamespace;
-+import org.lance.namespace.model.AlterTableAddColumnsRequest;
-+import org.lance.namespace.model.AlterTableAddColumnsResponse;
-+import org.lance.namespace.model.AlterTableAlterColumnsRequest;
-+import org.lance.namespace.model.AlterTableAlterColumnsResponse;
-+import org.lance.namespace.model.AlterTableDropColumnsRequest;
-+import org.lance.namespace.model.AlterTableDropColumnsResponse;
-+import org.lance.namespace.model.AlterTransactionRequest;
-+import org.lance.namespace.model.AlterTransactionResponse;
-+import org.lance.namespace.model.AnalyzeTableQueryPlanRequest;
-+import org.lance.namespace.model.BatchDeleteTableVersionsRequest;
-+import org.lance.namespace.model.BatchDeleteTableVersionsResponse;
-+import org.lance.namespace.model.CountTableRowsRequest;
-+import org.lance.namespace.model.CountTableRowsResponse;
-+import org.lance.namespace.model.CreateMaterializedViewRequest;
-+import org.lance.namespace.model.CreateMaterializedViewResponse;
-+import org.lance.namespace.model.CreateNamespaceRequest;
-+import org.lance.namespace.model.CreateNamespaceResponse;
-+import org.lance.namespace.model.CreateTableIndexRequest;
-+import org.lance.namespace.model.CreateTableIndexResponse;
-+import org.lance.namespace.model.CreateTableRequest;
-+import org.lance.namespace.model.CreateTableResponse;
-+import org.lance.namespace.model.CreateTableScalarIndexResponse;
-+import org.lance.namespace.model.CreateTableTagRequest;
-+import org.lance.namespace.model.CreateTableTagResponse;
-+import org.lance.namespace.model.CreateTableVersionRequest;
-+import org.lance.namespace.model.CreateTableVersionResponse;
-+import org.lance.namespace.model.DeclareTableRequest;
-+import org.lance.namespace.model.DeclareTableResponse;
-+import org.lance.namespace.model.DeleteFromTableRequest;
-+import org.lance.namespace.model.DeleteFromTableResponse;
-+import org.lance.namespace.model.DeleteTableTagRequest;
-+import org.lance.namespace.model.DeleteTableTagResponse;
-+import org.lance.namespace.model.DeregisterTableRequest;
-+import org.lance.namespace.model.DeregisterTableResponse;
-+import org.lance.namespace.model.DescribeNamespaceRequest;
-+import org.lance.namespace.model.DescribeNamespaceResponse;
-+import org.lance.namespace.model.DescribeTableIndexStatsRequest;
-+import org.lance.namespace.model.DescribeTableIndexStatsResponse;
-+import org.lance.namespace.model.DescribeTableRequest;
-+import org.lance.namespace.model.DescribeTableResponse;
-+import org.lance.namespace.model.DescribeTableVersionRequest;
-+import org.lance.namespace.model.DescribeTableVersionResponse;
-+import org.lance.namespace.model.DescribeTransactionRequest;
-+import org.lance.namespace.model.DescribeTransactionResponse;
-+import org.lance.namespace.model.DropNamespaceRequest;
-+import org.lance.namespace.model.DropNamespaceResponse;
-+import org.lance.namespace.model.DropTableIndexRequest;
-+import org.lance.namespace.model.DropTableIndexResponse;
-+import org.lance.namespace.model.DropTableRequest;
-+import org.lance.namespace.model.DropTableResponse;
-+import org.lance.namespace.model.ExplainTableQueryPlanRequest;
-+import org.lance.namespace.model.GetTableStatsRequest;
-+import org.lance.namespace.model.GetTableStatsResponse;
-+import org.lance.namespace.model.GetTableTagVersionRequest;
-+import org.lance.namespace.model.GetTableTagVersionResponse;
-+import org.lance.namespace.model.InsertIntoTableRequest;
-+import org.lance.namespace.model.InsertIntoTableResponse;
-+import org.lance.namespace.model.ListNamespacesRequest;
-+import org.lance.namespace.model.ListNamespacesResponse;
-+import org.lance.namespace.model.ListTableIndicesRequest;
-+import org.lance.namespace.model.ListTableIndicesResponse;
-+import org.lance.namespace.model.ListTableTagsRequest;
-+import org.lance.namespace.model.ListTableTagsResponse;
-+import org.lance.namespace.model.ListTableVersionsRequest;
-+import org.lance.namespace.model.ListTableVersionsResponse;
-+import org.lance.namespace.model.ListTablesRequest;
-+import org.lance.namespace.model.ListTablesResponse;
-+import org.lance.namespace.model.MergeInsertIntoTableRequest;
-+import org.lance.namespace.model.MergeInsertIntoTableResponse;
-+import org.lance.namespace.model.NamespaceExistsRequest;
-+import org.lance.namespace.model.NamespaceExistsR
-```
-
-**File**: `java/lancedb-core/src/main/java/com/lancedb/ThrottleRetry.java` (added, +169/-0)
-```diff
-@@ -0,0 +1,169 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.lancedb;
-+
-+import org.lance.namespace.errors.InternalException;
-+import org.lance.namespace.errors.ServiceUnavailableException;
-+import org.lance.namespace.errors.ThrottlingException;
-+
-+import java.util.concurrent.Callable;
-+import java.util.concurrent.ThreadLocalRandom;
-+
-+/**
-+ * Bounded retry for namespace throttling.
-+ *
-+ * <p>The budget is four attempts in total: the first try plus three retries. The base waits are 250
-+ * ms, 500 ms, and 1000 ms, plus up to 250 ms of jitter on each wait. {@link LanceDbTableRTE} keeps
-+ * a separate budget. This helper is not used on that transport, so the two loops cannot stack.
-+ *
-+ * <p>Typed namespace throttling ({@link ThrottlingException}, error code 21) is retried on reads
-+ * and writes. Reads also retry {@link ServiceUnavailableException} (error code 17) and {@link
-+ * InternalException} messages that report an unparsed HTTP 429. A structured internal error can
-+ * carry the same message after a write has been applied, so writes retry only typed throttling. All
-+ * other errors are returned on the first attempt.
-+ *
-+ * <p>{@code Retry-After} is not available through JNI: the bridge throws {@link
-+ * ThrottlingException} with the message only, so namespace calls pass no delay and use the
-+ * exponential backoff above. {@link #delayMillis} still honors a delay-seconds value when a caller
-+ * can supply one, and caps it so one header cannot pin the thread.
-+ */
-+final class ThrottleRetry {
-+  static final int MAX_RETRIES = 3;
-+
-+  /** Base wait before the first retry. The later base waits are 500 ms and 1000 ms. */
-+  static final long BACKOFF_BASE_MS = 250L;
-+
-+  /** Maximum random jitter added to each base wait. */
-+  static final long JITTER_MS = 250L;
-+
-+  /** Upper bound for a single sleep, including a {@code Retry-After} value. */
-+  static final long MAX_DELAY_MS = 60_000L;
-+
-+  /**
-+   * Prefix of the message the pinned Lance transport uses when an HTTP error body is not a
-+   * namespace error. The status that follows is part of the exception text passed through JNI.
-+   */
-+  private static final String UNPARSED_STATUS_PREFIX = "Failed to parse error response: status=";
-+
-+  interface Sleeper {
-+    void sleep(long millis) throws InterruptedException;
-+  }
-+
-+  /** Replaced by tests so a bounded retry does not wait on the clock. */
-+  static volatile Sleeper sleeper =
-+      millis -> {
-+        if (millis > 0) {
-+          Thread.sleep(millis);
+         let bound = bind(schema.clone(), name, expression, session)?;
++        for input in &bound.roots {
++            if assignment_columns.contains(input) {
++                return Err(Error::InvalidInput {
++                    message: format!(
++                        "computed column '{name}' reads internal Function assignment column \
++                         '{input}'"
++                    ),
++                });
++            }
 +        }
-+      };
+ 
+         // Declared columns start entirely null, so nullability is a property
+         // of the declaration rather than of what the expression yields.
+@@ -6574,4 +6589,75 @@ mod tests {
+             "{err:?}"
+         );
+     }
 +
-+  private ThrottleRetry() {}
-+
-+  static <T> T call(Callable<T> action, boolean readOnly) {
-+    int attempt = 0;
-+    while (true) {
-+      try {
-+        return action.call();
-+      } catch (Exception error) {
-+        if (!shouldRetry(error, readOnly) || attempt >= MAX_RETRIES) {
-+          throw propagate(error);
-+        }
-+        sleep(delayMillis(attempt, null, randomJitter()));
-+        attempt++;
-+      }
-+    }
-+  }
-+
-+  static boolean shouldRetry(Throwable error, boolean readOnly) {
-+    if (error instanceof ThrottlingException) {
-+      return true;
-+    }
-+    return readOnly && (error instanceof ServiceUnavailableException || isPlainTextThrottle(error));
-+  }
-+
-+  /**
-+   * Recognizes the message that Lance uses for an unparsed HTTP 429. Reading the first status
-+   * prevents a copy of the 429 message quoted in a later response body from triggering a retry.
-+   */
-+  private static boolean isPlainTextThrottle(Throwable error) {
-+    if (!(error instanceof InternalException)) {
-+      return false;
-+    }
-+    String message = error.getMessage();
-+    if (message == null) {
-+      return false;
-+    }
-+    int index = message.indexOf(UNPARSED_STATUS_PREFIX);
-+    if (index < 0) {
-+      return false;
-+    }
-+    int start = index + UNPARSED_STATUS_PREFIX.length();
-+    int end = start;
-+    while (end < message.length() && isAsciiDigit(message.charAt(end))) {
-+      end++;
-+    }
-+    if (end == start || end - start > 9) {
-+      return false;
-+    }
-+    return Integer.parseInt(message.substring(start, end)) == 429;
-+  }
-+
-+  private static boolean isAsciiDigit(char c) {
-+    return c >= '0' && c <= '9';
-+  }
-+
-+  /**
-+   * Sleep before retry number {@code previousRetries} (zero for the first retry).
-+   *
-+   * <p>When {@code retryAfterMillis} is non-null it replaces the computed delay. Zero means retry
-+   * immediately. Values are clamped into {@code [0, MAX_DELAY_MS]}.
-```
-
-**File**: `java/lancedb-core/src/test/java/com/lancedb/RetryingRestNamespaceTest.java` (added, +367/-0)
-```diff
-@@ -0,0 +1,367 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.lancedb;
-+
-+import com.sun.net.httpserver.HttpServer;
-+import org.junit.jupiter.api.AfterEach;
-+import org.junit.jupiter.api.BeforeEach;
-+import org.junit.jupiter.api.Test;
-+import org.lance.namespace.LanceNamespace;
-+import org.lance.namespace.RestNamespace;
-+import org.lance.namespace.errors.InternalException;
-+import org.lance.namespace.errors.InvalidInputException;
-+import org.lance.namespace.errors.ServiceUnavailableException;
-+import org.lance.namespace.errors.ThrottlingException;
-+import org.lance.namespace.model.CreateNamespaceRequest;
-+import org.lance.namespace.model.InsertIntoTableRequest;
-+import org.lance.namespace.model.ListTablesRequest;
-+import org.lance.namespace.model.ListTablesResponse;
-+
-+import java.io.IOException;
-+import java.io.InputStream;
-+import java.io.OutputStream;
-+import java.lang.reflect.Method;
-+import java.lang.reflect.Modifier;
-+import java.net.InetSocketAddress;
-+import java.nio.charset.StandardCharsets;
-+import java.util.ArrayDeque;
-+import java.util.ArrayList;
-+import java.util.Collections;
-+import java.util.Deque;
-+import java.util.HashMap;
-+import java.util.LinkedHashMap;
-+import java.util.List;
-+import java.util.Map;
-+import java.util.concurrent.atomic.AtomicInteger;
-+
-+import static org.junit.jupiter.api.Assertions.*;
-+
-+/**
-+ * Mock HTTP coverage for namespace throttle retries.
-+ *
-+ * <p>The server speaks the namespace error body Lance's REST client classifies: code 21 is
-+ * throttling (HTTP 429) and code 17 is service unavailable (HTTP 503). A 429 with a plain-text body
-+ * is not a namespace error. The transport reports it as an internal error that still names status
-+ * 429, so reads can retry it. A bare 503 surfaces on the first attempt.
-+ */
-+public class RetryingRestNamespaceTest {
-+  private HttpServer server;
-+  private final AtomicInteger calls = new AtomicInteger();
-+  private final Deque<Reply> replies = new ArrayDeque<Reply>();
-+  private ThrottleRetry.Sleeper originalSleeper;
-+
-+  @BeforeEach
-+  public void setUp() throws IOException {
-+    originalSleeper = ThrottleRetry.sleeper;
-+    ThrottleRetry.sleeper = millis -> {};
-+    server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-+    server.createContext(
-+        "/",
-+        exchange -> {
-+          calls.incrementAndGet();
-+          drain(exchange.getRequestBody());
-+          Reply reply = replies.removeFirst();
-+          byte[] body = reply.body.getBytes(StandardCharsets.UTF_8);
-+          if (reply.retryAfter != null) {
-+            exchange.getResponseHeaders().set("Retry-After", reply.retryAfter);
-+          }
-+          exchange.sendResponseHeaders(reply.status, body.length);
-+          try (OutputStream out = exchange.getResponseBody()) {
-+            out.write(body);
-+          }
++    #[tokio::test]
++    #[cfg_attr(
++        not(feature = "experimental-functions"),
++        ignore = "requires experimental-functions"
++    )]
++    async fn test_validate_and_declare_reject_reading_assignment_column() {
++        let mut raw = serde_json::from_str::<Value>(include_str!(
++            "../../tests/fixtures/first_class_functions/v1/remote_function_binding.json"
++        ))
++        .unwrap();
++        let assignment_name = "__function_assignment_fb_01K3TEXT";
++        raw["assignment"] = serde_json::json!({
++            "output_name": assignment_name,
++            "output_field_id": -1,
 +        });
-+    server.start();
-+  }
-+
-+  @AfterEach
-+  public void tearDown() {
-+    ThrottleRetry.sleeper = originalSleeper;
-+    if (server != null) {
-+      server.stop(0);
-+    }
-+  }
-+
-+  @Test
-+  public void retries429Then200() throws Exception {
-+    enqueue(429, 21, "Too many requests");
-+    enqueue(200, "{\"tables\":[\"events\"]}");
-+
-+    ListTablesResponse response = namespace().listTables(listTables());
-+
-+    assertTrue(response.getTables().contains("events"));
-+    assertEquals(2, calls.get());
-+  }
-+
-+  @Test
-+  public void doesNotRetry400() {
-+    enqueue(400, 13, "bad request");
-+
-+    LanceNamespace namespace = namespace();
-+    assertThrows(InvalidInputException.class, () -> namespace.listTables(listTables()));
-+    assertEquals(1, calls.get());
-+  }
-+
-+  @Test
-+  public void retriesAreBounded() {
-+    for (int i = 0; i < 8; i++) {
-+      enqueue(429, 21, "Too many requests");
-+    }
-+
-+    LanceNamespace namespace = namespace();
-+    assertThrows(ThrottlingException.class, () -> namespace.listTables(listTables()));
-+    assertEquals(ThrottleRetry.MAX_RETRIES + 1, calls.get());
-+  }
-+
-+  @Test
-+  public void retries503OnARead() throws Exception {
-+    enqueue(503, 17, "unavailable");
-+    enqueue(200, "{\"tables\":[\"events\"]}");
-+
-+    namespace().listTables(listTables());
-+
-+    assertEquals(2, calls.get());
-+  }
-+
-+  @Test
-+  public void doesNotRetry503OnAWrite() {
-+    enqueue(503, 17, "unavailable");
-+    enqueue(200, "{}");
-+
-+    LanceNamespace namespace = namespace();
-+    assertThrows(
-+        ServiceUnavailableException.class,
-+        () ->
-+            namespace.
-```
-
-**File**: `java/lancedb-core/src/test/java/com/lancedb/ThrottleRetryTest.java` (added, +233/-0)
-```diff
-@@ -0,0 +1,233 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.lancedb;
-+
-+import org.junit.jupiter.api.Test;
-+import org.lance.namespace.errors.InternalException;
-+import org.lance.namespace.errors.InvalidInputException;
-+import org.lance.namespace.errors.ServiceUnavailableException;
-+import org.lance.namespace.errors.ThrottlingException;
-+
-+import static org.junit.jupiter.api.Assertions.*;
-+
-+/** Unit tests for the throttle backoff decision, with no HTTP and no native library. */
-+public class ThrottleRetryTest {
-+
-+  @Test
-+  public void throttlingIsRetriedForWritesAndReads() {
-+    assertTrue(ThrottleRetry.shouldRetry(new ThrottlingException("limited"), false));
-+    assertTrue(ThrottleRetry.shouldRetry(new ThrottlingException("limited"), true));
-+  }
-+
-+  @Test
-+  public void serviceUnavailableIsRetriedOnlyForReads() {
-+    ServiceUnavailableException unavailable = new ServiceUnavailableException("down");
-+    assertTrue(ThrottleRetry.shouldRetry(unavailable, true));
-+    assertFalse(ThrottleRetry.shouldRetry(unavailable, false));
-+  }
-+
-+  @Test
-+  public void otherClientErrorsAreNotRetried() {
-+    assertFalse(ThrottleRetry.shouldRetry(new InvalidInputException("bad"), true));
-+    assertFalse(ThrottleRetry.shouldRetry(new IllegalStateException("nope"), true));
-+  }
-+
-+  @Test
-+  public void plainText429IsRetriedOnlyForReads() {
-+    InternalException throttled = plainTextThrottle(429, "too many requests");
-+    assertFalse(ThrottleRetry.shouldRetry(throttled, false));
-+    assertTrue(ThrottleRetry.shouldRetry(throttled, true));
-+  }
-+
-+  @Test
-+  public void unparsed503AndOtherInternalErrorsAreNotRetried() {
-+    assertFalse(ThrottleRetry.shouldRetry(plainTextThrottle(503, "unavailable"), true));
-+    assertFalse(ThrottleRetry.shouldRetry(plainTextThrottle(503, "unavailable"), false));
-+    assertFalse(
-+        ThrottleRetry.shouldRetry(plainTextThrottle(500, "see status=429 in the body"), true));
-+    assertFalse(ThrottleRetry.shouldRetry(new InternalException("internal oops"), true));
-+    assertFalse(ThrottleRetry.shouldRetry(new InternalException((String) null), true));
-+  }
-+
-+  @Test
-+  public void readDoesNotRetryWhenTheBodyEchoesA429ParseFailure() {
-+    String echoed = "Failed to parse error response: status=429 Too Many Requests";
-+    InternalException status500 =
-+        plainTextStatus(
-+            "500 Internal Server Error",
-+            echoed + ", error=Error(\"expected ident\", line: 1, column: 2)");
-+    InternalException status503 =
-+        plainTextStatus(
-+            "503 Service Unavailable",
-+            echoed + ", error=Error(\"expected ident\", line: 1, column: 2)");
-+    ThrottleRetry.Sleeper original = ThrottleRetry.sleeper;
-+    ThrottleRetry.sleeper = millis -> {};
-+    try {
-+      assertEquals(1, attemptsBeforeInternalError(status500, true));
-+      assertEquals(1, attemptsBeforeInternalError(status503, true));
-+    } finally {
-+      ThrottleRetry.sleeper = original;
-+    }
-+  }
-+
-+  @Test
-+  public void writeDoesNotRetryStructuredInternalErrorQuoting429() {
-+    // A structured internal error can carry the same JNI message as an unparsed HTTP 429.
-+    InternalException error = plainTextThrottle(429, "too many requests");
-+    ThrottleRetry.Sleeper original = ThrottleRetry.sleeper;
-+    ThrottleRetry.sleeper = millis -> {};
-+    try {
-+      assertEquals(1, attemptsBeforeInternalError(error, false));
-+    } finally {
-+      ThrottleRetry.sleeper = original;
-+    }
-+  }
-+
-+  @Test
-+  public void readRetriesTheLivePlainText429Message() {
-+    InternalException live = plainTextThrottle(429, "too many requests");
-+
-+    ThrottleRetry.Sleeper original = ThrottleRetry.sleeper;
-+    ThrottleRetry.sleeper = millis -> {};
-+    try {
-+      int[] calls = {0};
-+      String value =
-+          ThrottleRetry.call(
-+              () -> {
-+                calls[0]++;
-+                if (calls[0] == 1) {
-+                  throw live;
-+                }
-+                return "ok";
-+              },
-+              true);
-+      assertEquals("ok", value);
-+      assertEquals(2, calls[0]);
-+    } finally {
-+      ThrottleRetry.sleeper = original;
-+    }
-+  }
-+
-+  @Test
-+  public void backoffDoublesFrom250MillisecondsAndHonorsRetryAfter() {
-+    assertEquals(250L, ThrottleRetry.delayMillis(0, null, 0));
-+    assertEquals(500L, ThrottleRetry.delayMillis(1, null, 0));
-+    assertEquals(1_000L, ThrottleRetry.delayMillis(2, null, 0));
-+    assertEq
++        raw["outputs"][0]["nullable"] = Value::Bool(true);
++        raw["outputs"][1]["nullable"] = Value::Bool(true);
++        raw["output_schema"]["fields"]
++            .as_array_mut()
++            .unwrap()
++            .push(serde_json::json!({
++                "name": assignment_name,
++                "nullable": true,
++                "type": {"type": "bool"},
++            }));
++        let binding: FunctionBinding = serde_json::from_value(raw).unwrap();
++        let schema = Arc::new(ArrowSchema::new_with_metadata(
++            valid_function_binding_schema(true, true, &binding)
++                .fields()
++                .to_vec(),
++            HashMap::from([(
++                FUNCTIO
 ```
 
 ---
 
-### Incident Patch 3: `00daf940` (2026-12-07)
-**Commit Message**: fix(deps): update serde_json to 1.0.157 (#5474)
+### Incident Patch 3: `7aee5103` (2026-12-12)
+**Commit Message**: fix(query): honor projection options with namespace pushdown (#5642)
 
-The Rust `deny` job on `main` rejects the locked `serde_json` release.
-Update the workspace and standalone Rust documentation lockfiles to
-`1.0.157`, which resolves both RustSec advisories. [Failing
-job](https://github.com/lancedb/lancedb/actions/runs/47793763133/job/146542543659)
-·
-[RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html)
-·
-[RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html)
+## Summary
 
-**File**: `Cargo.lock` (modified, +2/-2)
+With namespace pushdown enabled, dynamic projections fail, and full-text
+queries can return `_score` even when automatic scoring columns are
+disabled.
+
+## Changes
+
+Fall back to Embedded execution for these queries. Add a regression test
+for each case.
+
+## Verification
+
+- `cargo +stable fmt --all -- --check`
+- `cargo +stable test --locked --offline -p lancedb --lib namespace` (86
+passed)
+- `cargo +stable clippy --locked --offline -p lancedb --features remote
+--lib --tests` (existing warnings only)
+
+**File**: `rust/lancedb/src/connection.rs` (modified, +4/-3)
 ```diff
-@@ -10444,9 +10444,9 @@ dependencies = [
- 
- [[package]]
- name = "serde_json"
--version = "1.0.154"
-+version = "1.0.157"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
-+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
- dependencies = [
-  "foldhash 0.2.0",
-  "indexmap 2.14.0",
+@@ -2606,9 +2606,10 @@ impl ConnectNamespaceBuilder {
+     /// the result. For example, `when_not_matched_by_source_delete` can delete
+     /// a row whose match appears in another call.
+     ///
+-    /// Some query options cannot be represented in the namespace request. A query
+-    /// with a nonempty `order_by` executes locally and requires client access to
+-    /// the table storage.
++    /// Queries with a nonempty `order_by` or a dynamic projection
++    /// (`Select::dynamic`) run in Embedded. This also applies to vector and
++    /// full-text searches with `disable_scoring_autoprojection` set.
++    /// These queries require the client to have read access to the table storage.
+     ///
+     /// By default, no operations are pushed down (all executed locally).
+     pub fn pushdown_operation(mut self, operation: NamespaceClientPushdownOperation) -> Self {
 ```
 
-**File**: `docs/web-tests/rs/Cargo.lock` (modified, +2/-2)
+**File**: `rust/lancedb/src/table/query.rs` (modified, +92/-0)
 ```diff
-@@ -5687,9 +5687,9 @@ dependencies = [
+@@ -191,6 +191,15 @@ async fn can_execute_namespace_query(table: &NativeTable, query: &AnyQuery) -> R
+ }
  
- [[package]]
- name = "serde_json"
--version = "1.0.150"
-+version = "1.0.157"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e8014e44b4736ed0538adeecded0fce2a272f22dc9578a7eb6b2d9993c74cfb9"
-+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
- dependencies = [
-  "itoa",
-  "memchr",
+ fn requires_local_namespace_execution(query: &AnyQuery) -> bool {
++    let base = query.base();
++    // QueryTable rejects dynamic projections and always auto-projects search scores.
++    if matches!(&base.select, Select::Dynamic(_))
++        || (base.disable_scoring_autoprojection
++            && (base.full_text_search.is_some() || matches!(query, AnyQuery::VectorQuery(_))))
++    {
++        return true;
++    }
++
+     // The namespace QueryTable request cannot represent approx_mode, search_effort,
+     // query_parallelism, use_rte, order_by, scan_in_order or row addresses.
+     // RTE read routing lives only in `create_plan`, so a pushed-down query would
+@@ -2649,6 +2658,89 @@ mod tests {
+         }
+     }
+ 
++    #[tokio::test]
++    async fn test_dynamic_projection_with_namespace_pushdown_runs_locally() {
++        let db = crate::connect("memory://").execute().await.unwrap();
++        let batch = RecordBatch::try_from_iter([(
++            "id",
++            Arc::new(Int32Array::from(vec![1, 2])) as ArrayRef,
++        )])
++        .unwrap();
++        let table = db
++            .create_table("dynamic_projection", batch)
++            .execute()
++            .await
++            .unwrap();
++        let namespace = Arc::new(CountingNamespaceClient::default());
++        let mut native = table.as_native().unwrap().clone();
++        native.namespace_client = Some(namespace.clone());
++        native
++            .pushdown_operations
++            .insert(NamespaceClientPushdownOperation::QueryTable);
++        let table = crate::Table::new(Arc::new(native), table.database().clone());
++
++        let batches = table
++            .query()
++            .select(Select::dynamic(&[("doubled", "CAST(id * 2 AS INT)")]))
++            .execute()
++            .await
++            .unwrap()
++            .try_collect::<Vec<_>>()
++            .await
++            .unwrap();
++        assert_eq!(batches[0].schema().field(0).name(), "doubled");
++        assert_eq!(collect_i32(&batches), [2, 4]);
++        assert_eq!(namespace.query_table_calls.load(Ordering::SeqCst), 0);
++    }
++
++    #[tokio::test]
++    async fn test_fts_without_score_with_namespace_pushdown_runs_locally() {
++        use crate::query::HasQuery;
++
++        let db = crate::connect("memory://").execute().await.unwrap();
++        let batch = RecordBatch::try_from_iter([
++            ("id", Arc::new(Int32Array::from(vec![1, 2])) as ArrayRef),
++            (
++                "text",
++                Arc::new(StringArray::from(vec!["dog", "cat"])) as ArrayRef,
++            ),
++        ])
++        .unwrap();
++        let table = db
++            .create_table("fts_without_score", batch)
++            .execute()
++            .await
++            .unwrap();
++        table
++            .create_index(&["text"], crate::index::Index::FTS(Default::default()))
++            .execute()
++            .await
++            .unwrap();
++        let namespace = Arc::new(CountingNamespaceClient::default());
++        let mut native = table.as_native().unwrap().clone();
++        native.namespace_client = Some(namespace.clone());
++        native
++            .pushdown_operations
++            .insert(NamespaceClientPushdownOperation::QueryTable);
++        let table = crate::Table::new(Arc::new(native), table.database().clone());
++
++        let mut query = table
++            .query()
++            .full_text_search(FullTextSearchQuery::new("dog".into()))
++            .select(Select::columns(&["id"]));
++        query.mut_query().disable_scoring_autoprojection = true;
++        let batches = query
++            .execute()
++            .await
++            .unwrap()
++            .try_collect::<Vec<_>>()
++            .await
++            .unwrap();
++        assert_eq!(collect_i32(&batches), [1]);
++        assert_eq!(batches[0].num_columns(), 1);
++        assert_eq!(namespace.query_table_calls.load(Ordering::SeqCst), 0);
++    }
++
+     #[tokio::test]
+     async fn test_fts_reranks_namespace_query_table_candidates_once() {
+         use crate::rerankers::{Reranker, rrf::RRFReranker};
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5493** (2026-12-08): fix(python): isolate merge insert timeout per execution (@leninworld)
-- **PR #5491** (2026-12-08): fix(python): validate token dimensions for generated multivector columns (@ApacheWang)
-- **PR #5490** (2026-12-08): fix(python): renew assumed-role credentials in bedrock-text (@SanyamWadhwa07)
-- **PR #5488** (2026-12-08): fix(python): skip null rows in Jina source embeddings (@AsadullahMaliyawala)
-- **PR #5487** (2026-12-08): fix(python): embed each row on its own with voyage-context models (@SanyamWadhwa07)
-- **PR #5485** (2026-12-08): fix(python): serialize dict and list values in DataFrame JSON columns (@AsadullahMaliyawala)
+- **PR #5675** (2026-12-12): fix(python): preserve embeddings on staged overwrite (@yashwanth1208)
+- **PR #5674** (2026-12-12): fix(python): skip null texts in OpenAI reranking (@biru-codeastromer)
+- **PR #5673** (2026-12-12): fix(python): reject null row IDs in hybrid rank fusion (@biru-codeastromer)
+- **PR #5670** (2026-12-12): fix(python): reject NaN weight and K in linear-combination and RRF rerankers (@leninworld)
+- **PR #5667** (2026-12-12): fix(python): accept pydantic models as update() values (@Nafay-0)
+- **PR #5666** (2026-12-12): fix(python): validate select column lists in sync queries (@leninworld)
 
 ---
 
@@ -2282,61 +1894,47 @@ job](https://github.com/lancedb/lancedb/actions/runs/47793763133/job/14654254365
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): renew assumed-role credentials in bedrock-text
+## X. python): validate limit and offset in async queries
 
 **RULE**:
-When implementing operations in `python/python/lancedb/embeddings/bedrock.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/python/lancedb/query.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f027d11a`: python): renew assumed-role credentials in bedrock-text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f0cb355`: python): validate limit and offset in async queries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/embeddings/bedrock.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/query.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    def _runtime_client(self, session):
-        botocore = attempt_import_or_raise("botocore")
+_U32_MAX = (1 << 32) - 1
+def _validate_u32_query_option(value: int, name: str) -> int:
+    if isinstance(value, bool):
+        raise ValueError(f"{name} must be a non-negative integer")
+    try:
+        value = _as_index(value)
+    except TypeError:
+        raise ValueError(f"{name} must be a non-negative integer") from None
+    if value < 0:
+        raise ValueError(f"{name} must be a non-negative integer")
+    if value > _U32_MAX:
+        raise OverflowError(f"{name} exceeds maximum supported value ({_U32_MAX})")
+    return value
 
-        def assume_role():
-            credentials = sts.assume_role(
-                RoleArn=self.assumed_role,
-                RoleSessionName=self.role_session_name,
-            )["Credentials"]
-            return {
-                "access_key": credentials["AccessKeyId"],
-                "secret_key": credentials["SecretAccessKey"],
-                "token": credentials["SessionToken"],
-                "expiry_time": credentials["Expiration"].isoformat(),
-            }
 
-        # The role's credentials expire, after an hour by default. botocore calls
-        # assume_role again before that, so the cached client keeps working.
-        role_session = botocore.session.Session(profile=self.profile_name)
-        role_session._credentials = botocore.credentials.DeferredRefreshableCredentials(
-            refresh_using=assume_role, method="sts-assume-role"
-        return self._runtime_client(boto3.Session(botocore_session=role_session))
+        limit = _validate_u32_query_option(limit, "limit")
+        offset = _validate_u32_query_option(offset, "offset")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    def _runtime_client(self, session, **credentials):
-            **credentials,
-        credentials = sts.assume_role(
-            RoleArn=self.assumed_role,
-            RoleSessionName=self.role_session_name,
-        )["Credentials"]
-        return self._runtime_client(
-            session,
-            aws_access_key_id=credentials["AccessKeyId"],
-            aws_secret_access_key=credentials["SecretAccessKey"],
-            aws_session_token=credentials["SessionToken"],
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f027d11a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f0cb355` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

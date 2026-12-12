@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T17:57:45.410Z",
-  "total_records": 3932,
+  "last_updated": "2026-12-12T18:12:14.091Z",
+  "total_records": 3935,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1334,
+      "total": 1337,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1449,7 +1449,10 @@
         "DOM-D-DA30AD9E",
         "domain_intelligence-research-knowledge-intelligence-ukisai-swift-qwen4-35b-a3b-core-invariants",
         "DOM-D-C41FEF69",
-        "domain_intelligence-research-knowledge-intelligence-hf-ukisai-swift-qwen4-35b-a3b-learnings-core-inv"
+        "domain_intelligence-research-knowledge-intelligence-hf-ukisai-swift-qwen4-35b-a3b-learnings-core-inv",
+        "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-base-core-invari",
+        "DOM-D-0D18A0FB",
+        "domain_intelligence-research-knowledge-intelligence-hf-thinkingmachines-inkling-2-mini-base-learning"
       ]
     },
     "E": {
@@ -22426,8 +22429,8 @@
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "ca93865623295c71b667ee9c3615b77e44908806a5c77b8a052894fce6447fbb",
-      "created_at": "2026-12-11T02:12:06.320Z"
+      "content_hash": "27ca32253236bf503aa6e9b8a80eead119958f40871d4ef78e1665a772dd66ac",
+      "created_at": "2026-12-12T18:11:28.611Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant",
@@ -22487,8 +22490,8 @@
       "title": "Technical Construction Intelligence: lancedb-lancedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-learnings-technical-construction-intelligence-lancedb-lancedb-le.md",
       "repository": "lancedb-lancedb-learnings",
-      "content_hash": "16eace98356cdb7fab8e22aa71a861b349e42e898731d66abadf5150594f0a1f",
-      "created_at": "2026-12-08T14:23:24.065Z"
+      "content_hash": "0ad28e5588e769284e5e90fd4b7d1d8a7d3085fa74d2a4ad1302270b107c09e6",
+      "created_at": "2026-12-12T18:12:14.091Z"
     },
     "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-core-invariants",
@@ -35575,8 +35578,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-35B-A3B-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-35b-a3b-gguf-research-knowledge-intelligence-openbmb-mi.md",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
-      "content_hash": "7bc0ed896334f42dac0600c56cafa8038c96346f3dcafe0c279516547945c967",
-      "created_at": "2026-12-01T01:23:13.295Z"
+      "content_hash": "631afc2a5261980daa4e21fc4562793bb41139bbdcccea103ef76760100c5171",
+      "created_at": "2026-12-12T18:11:13.340Z"
     },
     "domain_intelligence-technical-construction-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-facebook-folly-learnings-core-invariants",
@@ -35635,8 +35638,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-35b-a3b-gguf-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
-      "content_hash": "78805fd9dde032c76d1effb617b3cee8a93f070eb2b3f51314e971951dfb06f1",
-      "created_at": "2026-12-01T01:23:24.908Z"
+      "content_hash": "608fe7e25e475fa2c31e0ee88efea2f2f49935e2be6fe9bc935e83570fd08c35",
+      "created_at": "2026-12-12T18:12:12.595Z"
     },
     "domain_intelligence-technical-construction-intelligence-paradedb-paradedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-paradedb-paradedb-learnings-core-invariants",
@@ -69366,6 +69369,66 @@
       "repository": "apache-arrow-learnings",
       "content_hash": "b8a530cad0763f548a3441bdbb3732376dca2283ef4a6e466dc3fbd1a07964a7",
       "created_at": "2026-12-12T16:42:46.750Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-base-core-invari": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-base-core-invari",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Mini-Base Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-mini-base-research-knowledge-intelligence-thinking.md",
+      "repository": "thinkingmachines/Inkling-2-Mini-Base",
+      "content_hash": "72f90f2a53383b0b9e48eb31298c7ede53d752dc93f0edf90f40b6c8f5aabd47",
+      "created_at": "2026-12-12T18:11:10.772Z"
+    },
+    "DOM-D-0D18A0FB": {
+      "record_id": "DOM-D-0D18A0FB",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): thinkingmachines/Inkling-2-Mini-Base",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-base-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base](https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base))  \n> **Source Version**: `hf-thinkingm",
+      "content_hash": "1390dd51b3c5070c423214b2fead5429b49f027a6b910f80ec1038f10a5be3df",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-base-learnings.md`  \n> **Source**: huggingface ([ -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-base-learnings.md`  \n> **Source**: huggingface ([",
+      "provenance": {
+        "source_uri": "project://hf-thinkingmachines-inkling-2-mini-base/hf-thinkingmachines-inkling-2-mini-base-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T18:11:32.039Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-thinkingmachines-inkling-2-mini-base)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-thinkingmachines-inkling-2-mini-base"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T18:12:09.529Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-thinkingmachines-inkling-2-mini-base-learning": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-thinkingmachines-inkling-2-mini-base-learning",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-mini-base-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-mini-base-learnings-research-knowledge-intelligenc.md",
+      "repository": "hf-thinkingmachines-inkling-2-mini-base-learnings",
+      "content_hash": "50f2a4404208eef61e619e9a628f1f4df16c77e196498a7f94855689f5328aae",
+      "created_at": "2026-12-12T18:12:11.629Z"
     }
   }
 }

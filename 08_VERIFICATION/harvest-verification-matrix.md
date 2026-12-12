@@ -18475,3 +18475,7 @@
 | `CYCLE-20261212-K02N` | `2026-12-12T17:47:54.335Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13735` | Yes (`153eca1d...`) |
 | `CYCLE-20261212-WD80` | `2026-12-12T17:57:31.248Z` | `black-forest-labs/flux-3-image-klein-comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md` | Yes (`098326fc...`) |
 | `CYCLE-20261212-WGH9` | `2026-12-12T17:57:35.469Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13736` | Yes (`f9df5ad1...`) |
+| `CYCLE-20261212-DX76` | `2026-12-12T18:11:10.290Z` | `thinkingmachines/Inkling-2-Mini-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-base-learnings.md` | Yes (`43addc20...`) |
+| `CYCLE-20261212-DZ6U` | `2026-12-12T18:11:12.870Z` | `openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md` | Yes (`cad2c2a8...`) |
+| `CYCLE-20261212-EANK` | `2026-12-12T18:11:27.728Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13737` | Yes (`210aafd0...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T18:12:09.595Z` | `hf-thinkingmachines-inkling-2-mini-base` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0D18A0FB` [Domain D] | Yes (`1390dd51...`) |
