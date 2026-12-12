@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T12:36:23.659Z",
+  "last_updated": "2026-12-12T12:50:52.893Z",
   "total_records": 3926,
   "domains": {
     "A": {
@@ -13515,8 +13515,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "6d8cd99424dd252a0fd3a1fa31954c6969a3c4eec8f675081d7badd53b5f9f09",
-      "created_at": "2026-12-11T14:24:14.919Z"
+      "content_hash": "a9217a0e861fd480fa0344bdba2868418c41685734ec05461a4e54b6e9756b8d",
+      "created_at": "2026-12-12T12:50:39.636Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -13610,8 +13610,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "b7ce07c1676199216309465b518e2f5445a05123da1b51864b6844111e534793",
-      "created_at": "2026-12-08T21:03:49.288Z"
+      "content_hash": "fe83046377ea580609e6337433c5a2467869d82a4b42e7fded46baf583ccffa5",
+      "created_at": "2026-12-12T12:50:52.893Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -16978,8 +16978,8 @@
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "repository": "zenbu-labs/terminal-browser",
-      "content_hash": "5285a5f4ba02700866290602ce8b4203458578044de70af95e874194035965ec",
-      "created_at": "2026-12-10T04:51:28.110Z"
+      "content_hash": "56aa4b056750f22458dd4d79fcd814bf7c6cb6df7f488f42e3ad3c9de3c50638",
+      "created_at": "2026-12-12T12:50:29.821Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants",
@@ -17014,8 +17014,8 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-learnings-architecture-intelligence-zenbu-labs-termi.md",
       "repository": "zenbu-labs-terminal-browser-learnings",
-      "content_hash": "e5d90a3994572c9530d114347e904351e66a0d20bf56904640bafd8cf38205ee",
-      "created_at": "2026-12-10T04:51:45.334Z"
+      "content_hash": "e3d94379ac54d8f302c6d0ac31d3074d7b0203755a74ceddfbaf4f3359226fc0",
+      "created_at": "2026-12-12T12:50:49.112Z"
     },
     "DOM-D-2F30EB65": {
       "record_id": "DOM-D-2F30EB65",
@@ -19447,8 +19447,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants.md",
       "repository": "Qwen/Qwen3-4B",
-      "content_hash": "cf2fedd6995342ae60da2d7c3f8c631b0e1422a1d5ed6e6b31eae37633537523",
-      "created_at": "2026-12-11T10:35:49.609Z"
+      "content_hash": "06ff4c319d59f0d07421f4fcbe75ea94f312e54c83a6d4bec6e7003f1dd5c428",
+      "created_at": "2026-12-12T12:50:28.360Z"
     },
     "DOM-D-B7601B75": {
       "record_id": "DOM-D-B7601B75",
@@ -19498,8 +19498,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-4b-lear.md",
       "repository": "hf-qwen-qwen3-4b-learnings",
-      "content_hash": "0ab82e326a8184153510fa78318c38052524f1b7d2e070f30a41ee9aee0a3fb9",
-      "created_at": "2026-12-11T10:36:01.338Z"
+      "content_hash": "5e6cf6448dc0950645c9c2da1959c453e4224893863218f90995aefb37511146",
+      "created_at": "2026-12-12T12:50:50.305Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-learnings-core-invariants",
@@ -65804,8 +65804,8 @@
       "title": "Research & Knowledge Intelligence: rerun-io/rerun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-research-knowledge-intelligence-rerun-io-rerun-core-invariants.md",
       "repository": "rerun-io/rerun",
-      "content_hash": "bbddd47bebbb74b7eb954625caa342a2e7eb9bfe278172ce265456374ac38145",
-      "created_at": "2026-12-09T21:12:48.243Z"
+      "content_hash": "80c08cc11d01cfdbe9bd6d0c468d2589e0d3289e3458394fa301371e93b8505b",
+      "created_at": "2026-12-12T12:50:44.292Z"
     },
     "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants",

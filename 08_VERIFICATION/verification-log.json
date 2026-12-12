@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-DBF6",
-    "timestamp": "2026-12-10T12:31:26.226Z",
-    "repository": "sxyazi/yazi",
-    "learningId": "learn-github-sxyazi-yazi",
-    "contentHash": "3cd75c51ddf90faf273435553288d6b2acf4863d4d9b807b1947d29737d5e814",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-DGKD",
-    "timestamp": "2026-12-10T12:31:32.893Z",
-    "repository": "meshtastic/Meshtastic-Android",
-    "learningId": "learn-github-meshtastic-meshtastic-android",
-    "contentHash": "c9ab40aedfd8919f7cad831019760122cd9e027af2715bcc527c18a67793a505",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-DI1D",
-    "timestamp": "2026-12-10T12:31:34.801Z",
-    "repository": "juicedata/juicefs",
-    "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "ba366343cbfbb7bbbfb76228d1f8b7a688aaee923a0f3e08ee2c2a50d45a4910",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-DLXK",
-    "timestamp": "2026-12-10T12:31:39.848Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "9163cdac7456adb23da90b6c0027a5e39af54c3510715951ade9c4aba0dbd1ec",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-R577",
     "timestamp": "2026-12-10T12:42:11.347Z",
     "repository": "meta-llama/Llama-2-7b-chat-hf",
@@ -7492,6 +7432,66 @@
     "contentHash": "db3fdbd7a93a8655e3eb0046283699f48721bbecd5c9b91919cf4b463698f841",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-XHMJ",
+    "timestamp": "2026-12-12T12:50:27.835Z",
+    "repository": "Qwen/Qwen3-4B",
+    "learningId": "learn-huggingface-qwen-qwen3-4b",
+    "contentHash": "4d655db46125cb0e55b5d2df9f1629aa931bd3a60b720e9af13dcaaa2bdf1e6e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-XIF5",
+    "timestamp": "2026-12-12T12:50:28.865Z",
+    "repository": "zenbu-labs/terminal-browser",
+    "learningId": "learn-github-zenbu-labs-terminal-browser",
+    "contentHash": "c7a8d0ee974c36a1f5b977ada4b14dd204f297e4f72fdb4763b01e2d416b7a1c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-XQ2F",
+    "timestamp": "2026-12-12T12:50:38.775Z",
+    "repository": "gardener/gardener",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "aeb6d17257ffbfd51883b70d28dc168db9e206b7dd7b1337f8e7723a81497854",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-XTNR",
+    "timestamp": "2026-12-12T12:50:43.431Z",
+    "repository": "rerun-io/rerun",
+    "learningId": "learn-github-rerun-io-rerun",
+    "contentHash": "825e51a0afde071c7754ffc277304f665c4071ae48106ac04230c2d16f5da2a2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

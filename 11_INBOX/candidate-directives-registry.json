@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T12:36:23.196Z",
+  "last_updated": "2026-12-12T12:50:52.505Z",
   "directives": [
     {
       "id": "CD-001",
@@ -138927,6 +138927,57 @@
       "source_repo": "datalevin-datalevin",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E5B802-add-timeout-to-tpch-harness.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-XXQI",
+      "directive_title": "flaky tests",
+      "source_repo": "zenbu-labs-terminal-browser-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XXQI-flaky-tests.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-Y0NS",
+      "directive_title": "Update dependency credativ/plutono to v7.5.54",
+      "source_repo": "gardener-gardener-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y0NS-update-dependency-credativ-plutono-to-v7-5-54.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-XU16",
+      "directive_title": "Add relint rule forbidding non-additive Cargo features",
+      "source_repo": "rerun-io/rerun",
+      "source_commit": "e1c90c94",
+      "staged_file": "11_INBOX/candidate-directives/CD-XU16-add-relint-rule-forbidding-non-additive-cargo-features.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-B21C2E",
+      "directive_title": "flaky tests",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zenbu-labs-terminal-browser",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B21C2E-flaky-tests.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-F63CB5",
+      "directive_title": "Update dependency credativ/plutono to v7.5.54",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gardener-gardener",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F63CB5-update-dependency-credativ-plutono-to-v7.md",
       "staged_date": "2026-12-12"
     }
   ]

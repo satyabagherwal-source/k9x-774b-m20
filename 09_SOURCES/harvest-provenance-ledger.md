@@ -18438,3 +18438,7 @@ Every entry in this ledger must capture:
 | `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `cfc2b60e` | Multi-dimensional audit evidence | 2026-12-12T12:34:26.053Z |
 | `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `2cb50b45` | Multi-dimensional audit evidence | 2026-12-12T12:34:33.401Z |
 | `learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf` | `https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-12T12:36:13.020Z |
+| `learn-huggingface-qwen-qwen3-4b` | `https://huggingface.co/Qwen/Qwen3-4B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-12T12:50:27.841Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `098231d1` | Multi-dimensional audit evidence | 2026-12-12T12:50:28.871Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `7e2d8880` | Multi-dimensional audit evidence | 2026-12-12T12:50:38.783Z |
+| `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `e1c90c94` | Multi-dimensional audit evidence | 2026-12-12T12:50:43.437Z |

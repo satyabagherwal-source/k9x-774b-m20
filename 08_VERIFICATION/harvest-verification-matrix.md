@@ -18405,3 +18405,7 @@
 | `CYCLE-20261212-CVI6` | `2026-12-12T12:34:26.046Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13689` | Yes (`52ba2edc...`) |
 | `CYCLE-20261212-D16B` | `2026-12-12T12:34:33.395Z` | `datalevin/datalevin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13690` | Yes (`1fe9879e...`) |
 | `CYCLE-20261212-F61H` | `2026-12-12T12:36:13.013Z` | `SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13691, Rule 13692` | Yes (`db3fdbd7...`) |
+| `CYCLE-20261212-XHMJ` | `2026-12-12T12:50:27.835Z` | `Qwen/Qwen3-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md` | Yes (`4d655db4...`) |
+| `CYCLE-20261212-XIF5` | `2026-12-12T12:50:28.865Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`c7a8d0ee...`) |
+| `CYCLE-20261212-XQ2F` | `2026-12-12T12:50:38.775Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13693` | Yes (`aeb6d172...`) |
+| `CYCLE-20261212-XTNR` | `2026-12-12T12:50:43.431Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13694` | Yes (`825e51a0...`) |
