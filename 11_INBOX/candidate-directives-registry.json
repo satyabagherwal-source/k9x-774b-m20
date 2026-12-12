@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T06:20:26.813Z",
+  "last_updated": "2026-12-12T06:31:40.999Z",
   "directives": [
     {
       "id": "CD-001",
@@ -129943,11 +129943,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-Y8EZ",
+      "id": "CD-ECML",
       "directive_title": "graph): skip repeated type head parsing in member resolution",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-Y8EZ-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ECML-graph-skip-repeated-type-head-parsing-in-member-resolution.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-12",
@@ -137610,6 +137610,24 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F3D372-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-15A243",
+      "directive_title": "graph): skip repeated type head parsing in member resolution",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-15A243-graph-skip-repeated-type-head-parsing-in.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-84B78B",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-84B78B-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-12"
     }
   ]

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-ZAYX",
-    "timestamp": "2026-12-10T07:12:36.681Z",
-    "repository": "Amazon-FMR/Ergo",
-    "learningId": "learn-huggingface-amazon-fmr-ergo",
-    "contentHash": "12e4033a3de29fa80a5f4da34cebdaa1b6ae954ee14b09b96af69ca7e657abf3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-ZCHE",
     "timestamp": "2026-12-10T07:12:38.642Z",
     "repository": "zed-industries/zed",
@@ -7492,6 +7477,21 @@
     "contentHash": "e350a5ad16959cf9091524fd36757190d2e345e3f5e2f7f80b4ae35a7e65c0ba",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-E2MC",
+    "timestamp": "2026-12-12T06:31:26.916Z",
+    "repository": "nomic-ai/nomic-embed-text-v1.5",
+    "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+    "contentHash": "e518c3db685001709d6e8025ac2ded8edb3e501082f6fa2739a8030e6ec88daa",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

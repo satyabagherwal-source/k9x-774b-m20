@@ -18312,3 +18312,4 @@
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T06:08:39.160Z` | `microsoft-agent-governance-toolkit` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-74E62D08` [Domain D] | Yes (`d2eef7d8...`) |
 | `CYCLE-20261212-ZE5T` | `2026-12-12T06:20:02.033Z` | `Qwen/Qwen3-VL-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md` | Yes (`700786cf...`) |
 | `CYCLE-20261212-ZRMW` | `2026-12-12T06:20:19.496Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13621` | Yes (`e350a5ad...`) |
+| `CYCLE-20261212-E2MC` | `2026-12-12T06:31:26.916Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | Yes (`e518c3db...`) |

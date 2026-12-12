@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T06:20:19.508Z",
-  "total_cycles_completed": 17286,
-  "total_learnings_persisted": 17286,
+  "last_updated": "2026-12-12T06:31:26.929Z",
+  "total_cycles_completed": 17287,
+  "total_learnings_persisted": 17287,
   "total_rules_promoted": 14746,
   "history": [
-    {
-      "timestamp": "2026-12-11T15:27:05.352Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T15:27:07.746Z",
       "repository": "tursodatabase/turso",
@@ -1403,6 +1396,13 @@
       "repository": "ydb-platform/ydb",
       "learningId": "learn-github-ydb-platform-ydb",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T06:31:26.929Z",
+      "repository": "nomic-ai/nomic-embed-text-v1.5",
+      "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

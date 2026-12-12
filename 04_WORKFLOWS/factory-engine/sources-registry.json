@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T06:20:23.421Z",
-    "lastVerified": "2026-12-12T06:20:23.421Z",
+    "lastChecked": "2026-12-12T06:31:38.068Z",
+    "lastVerified": "2026-12-12T06:31:38.068Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T05:48:06.042Z",
+    "lastChecked": "2026-12-12T06:31:38.061Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T05:48:06.042Z"
+    "lastVerified": "2026-12-12T06:31:38.061Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -401,9 +401,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-12T00:58:26.919Z",
+    "lastChecked": "2026-12-12T06:31:33.053Z",
     "revisionIdentifier": "8574a8a0",
-    "lastVerified": "2026-12-12T00:58:26.919Z"
+    "lastVerified": "2026-12-12T06:31:33.053Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -5615,5 +5615,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ataraxy-labs-sem": {
+    "name": "sem",
+    "officialUrl": "https://github.com/Ataraxy-Labs/sem",
+    "lastChecked": "2026-12-12T06:31:23.041Z",
+    "revisionIdentifier": "099315b0",
+    "lastVerified": "2026-12-12T06:31:23.041Z"
+  },
+  "hf-nomic-ai-nomic-embed-text-v1.5": {
+    "name": "nomic-ai/nomic-embed-text-v1.5",
+    "officialUrl": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T06:31:25.934Z",
+    "lastVerified": "2026-12-12T06:31:25.934Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
+    "contentHash": "e518c3db685001709d6e8025ac2ded8edb3e501082f6fa2739a8030e6ec88daa",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hungps-flutter_pokedex": {
+    "name": "flutter_pokedex",
+    "officialUrl": "https://github.com/hungps/flutter_pokedex",
+    "lastChecked": "2026-12-12T06:31:28.169Z",
+    "revisionIdentifier": "7e2b6d49",
+    "lastVerified": "2026-12-12T06:31:28.169Z"
+  },
+  "cycloidio-terracognita": {
+    "name": "terracognita",
+    "officialUrl": "https://github.com/cycloidio/terracognita",
+    "lastChecked": "2026-12-12T06:31:30.535Z",
+    "revisionIdentifier": "802bd4b5",
+    "lastVerified": "2026-12-12T06:31:30.535Z"
+  },
+  "netflix-dynomite": {
+    "name": "dynomite",
+    "officialUrl": "https://github.com/Netflix/dynomite",
+    "lastChecked": "2026-12-12T06:31:35.541Z",
+    "revisionIdentifier": "2046b05e",
+    "lastVerified": "2026-12-12T06:31:35.541Z"
   }
 }
