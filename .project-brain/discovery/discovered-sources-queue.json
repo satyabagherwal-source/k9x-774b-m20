@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T18:12:10.351Z",
+  "updated_at": "2026-12-12T18:26:13.730Z",
   "stats": {
-    "total_discovered": 17573,
-    "approved_pending_harvest": 16709,
+    "total_discovered": 17586,
+    "approved_pending_harvest": 16722,
     "harvested_count": 0,
     "rejected_count": 864,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16664,
+      "COMMUNITY_AND_EXPERT": 16677,
       "OFFICIAL_DOCUMENTATION": 522,
       "STANDARDS_AND_SPECIFICATIONS": 217,
       "ENGINEERING_BLOGS": 9,
@@ -380588,6 +380588,292 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-base-learnings.md",
         "fileName": "hf-thinkingmachines-inkling-2-mini-base-learnings.md"
+      }
+    },
+    "SRC-89C5CCCFC991": {
+      "id": "SRC-89C5CCCFC991",
+      "url": "https://github.com/matthart1983/netwatch/actions/workflows/ci.yml?query=branch%3Amain",
+      "title": "https://github.com/matthart1983/netwatch/actions/workflows/ci.yml?query=branch%3Amain",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T18:26:08.159Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-7E3607632A3E": {
+      "id": "SRC-7E3607632A3E",
+      "url": "https://github.com/matthart1983/netwatch/actions/workflows/ci.yml/badge.svg?branch=main",
+      "title": "https://github.com/matthart1983/netwatch/actions/workflows/ci.yml/badge.svg?branch=main",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T18:26:08.345Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-7B3042748AFA": {
+      "id": "SRC-7B3042748AFA",
+      "url": "https://github.com/matthart1983/netwatch/releases/latest",
+      "title": "https://github.com/matthart1983/netwatch/releases/latest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T18:26:08.573Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-FC48093FF238": {
+      "id": "SRC-FC48093FF238",
+      "url": "https://img.shields.io/github/v/release/matthart1983/netwatch",
+      "title": "https://img.shields.io/github/v/release/matthart1983/netwatch",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T18:26:08.765Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-332078A21980": {
+      "id": "SRC-332078A21980",
+      "url": "https://terminaltrove.com/netwatch",
+      "title": "https://terminaltrove.com/netwatch",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T18:26:08.967Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-A302078357C4": {
+      "id": "SRC-A302078357C4",
+      "url": "https://www.youtube.com/watch?v=TBOtZ3mBktM&amp%3Bt=112s",
+      "title": "https://www.youtube.com/watch?v=TBOtZ3mBktM&amp%3Bt=112s",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T18:26:09.160Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-682C4FAC1183": {
+      "id": "SRC-682C4FAC1183",
+      "url": "https://matthart1983.github.io/netwatch",
+      "title": "https://matthart1983.github.io/netwatch",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T18:26:09.349Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-A2E7BC928D66": {
+      "id": "SRC-A2E7BC928D66",
+      "url": "https://matthart1983.github.io/netwatch/apt/netwatch.gpg",
+      "title": "https://matthart1983.github.io/netwatch/apt/netwatch.gpg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T18:26:09.552Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-F841B8BE1ED3": {
+      "id": "SRC-F841B8BE1ED3",
+      "url": "https://matthart1983.github.io/netwatch/apt",
+      "title": "https://matthart1983.github.io/netwatch/apt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T18:26:09.748Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
+        "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-45A329044AA5": {
+      "id": "SRC-45A329044AA5",
+      "url": "https://go.dev/blog/cover",
+      "title": "https://go.dev/blog/cover",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T18:26:13.148Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-E2D32C59D850": {
+      "id": "SRC-E2D32C59D850",
+      "url": "https://onsi.github.io/ginkgo",
+      "title": "https://onsi.github.io/ginkgo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T18:26:13.330Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-1BAF5F7DCBC3": {
+      "id": "SRC-1BAF5F7DCBC3",
+      "url": "https://onsi.github.io/gomega",
+      "title": "https://onsi.github.io/gomega",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T18:26:13.529Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-F4E08F563B14": {
+      "id": "SRC-F4E08F563B14",
+      "url": "https://github.com/gotestyourself/gotestsum",
+      "title": "https://github.com/gotestyourself/gotestsum",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T18:26:13.730Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
       }
     }
   }

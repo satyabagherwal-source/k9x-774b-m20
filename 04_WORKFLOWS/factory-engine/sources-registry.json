@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T18:11:31.808Z",
-    "lastVerified": "2026-12-12T18:11:31.808Z",
+    "lastChecked": "2026-12-12T18:26:07.404Z",
+    "lastVerified": "2026-12-12T18:26:07.404Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T17:34:46.382Z",
+    "lastChecked": "2026-12-12T18:26:04.301Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T17:34:46.382Z"
+    "lastVerified": "2026-12-12T18:26:04.301Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1871,9 +1871,9 @@
   "oramasearch-orama": {
     "name": "orama",
     "officialUrl": "https://github.com/oramasearch/orama",
-    "lastChecked": "2026-12-11T17:25:34.058Z",
+    "lastChecked": "2026-12-12T18:26:01.679Z",
     "revisionIdentifier": "b030e1bd",
-    "lastVerified": "2026-12-11T17:25:34.058Z"
+    "lastVerified": "2026-12-12T18:26:01.679Z"
   },
   "flox-flox": {
     "name": "flox",
@@ -2154,9 +2154,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-12T12:03:38.399Z",
+    "lastChecked": "2026-12-12T18:25:59.281Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-12T12:03:38.399Z"
+    "lastVerified": "2026-12-12T18:25:59.281Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -2476,12 +2476,12 @@
     "officialUrl": "https://github.com/kgateway-dev/kgateway",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-11T19:29:55.840Z",
-    "lastVerified": "2026-12-11T19:29:55.840Z",
+    "lastChecked": "2026-12-12T18:26:01.199Z",
+    "lastVerified": "2026-12-12T18:26:01.199Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kgateway-dev-kgateway",
-    "contentHash": "a965ef72feba4c3d01ee8c91a28540baeeef532f93ca57445aec0c498dd87dcb",
+    "contentHash": "d76989ae946c1865eacffcbdb1554f44340e237e56e8dc05c183d7460f23dab4",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -8240,5 +8240,46 @@
     "lastChecked": "2026-12-12T18:11:14.299Z",
     "revisionIdentifier": "e889033b",
     "lastVerified": "2026-12-12T18:11:14.299Z"
+  },
+  "matthart1983-netwatch": {
+    "name": "matthart1983/netwatch",
+    "officialUrl": "https://github.com/matthart1983/netwatch",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T18:25:52.973Z",
+    "lastVerified": "2026-12-12T18:25:52.973Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-matthart1983-netwatch",
+    "contentHash": "ebee75536ce660aec044580e2e2319c18d765f270d6c4354c6971723c325eb18",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nvidia-qwen3.8-flash-next-fp4-local": {
+    "name": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+    "officialUrl": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T18:25:51.731Z",
+    "lastVerified": "2026-12-12T18:25:51.731Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
+    "contentHash": "577a3b5c6d0ba8f197dc6f6d8f909787e052cbe0e21726cb58d42c42d40f3325",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "juanpe-about-swiftui": {
+    "name": "About-SwiftUI",
+    "officialUrl": "https://github.com/Juanpe/About-SwiftUI",
+    "lastChecked": "2026-12-12T18:25:54.664Z",
+    "revisionIdentifier": "59a740fc",
+    "lastVerified": "2026-12-12T18:25:54.664Z"
   }
 }

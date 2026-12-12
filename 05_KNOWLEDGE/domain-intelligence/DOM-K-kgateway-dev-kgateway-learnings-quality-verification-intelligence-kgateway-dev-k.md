@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T00:31:53.440Z",
+  "timestamp": "2026-12-12T18:26:14.106Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kgateway-dev-kgateway-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kgateway-dev-kgateway-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T00:31:53.440Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T18:26:14.106Z`  
 > **Learning ID**: `LEARN-EVO-kgateway-dev-kgateway-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Confidence Rating**: 91%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kgateway-dev-kgateway-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source**: github ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
-> **Source Version**: `9a27e2ed`  
+> **Source Version**: `150b9ef4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T00:31:44.423Z  
+> **Timestamp**: 2026-12-12T18:26:01.205Z  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T00:31:44.419Z  
+> **Harvest Timestamp**: 2026-12-12T18:26:01.199Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5769 stars
+- **Stars / Engagement**: 5771 stars
 
 ---
 
@@ -1184,11 +1184,11 @@ func checkPRBody(raw string) []string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15204** (2026-12-09): **[2.5](chore) bump Go to 1.27.5**
-  *Symptoms*: # Description  Moves Go from 1.27.4 to 1.27.5, the latest patch release, in:  - `go.mod` - `tools/go.mod` - `.oss-scanner/Dockerfile`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```
+- **Issue #15225** (2026-12-11): **test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo**
+  *Symptoms*: # Description  **Motivation:** AGENTS.md already says not to use Ginkgo for new unit tests, but 15 suites still did, and `make test` still ran everything through the Ginkgo CLI. This converts the rest and removes Ginkgo from the repo.  **What changed** - **Tests converted to plain `testing` tests** with `t.Run` subtests. Gomega stays for assertions (`g := NewWithT(t)`).   - Packages: `pkg/deployer`, `pkg/kgateway/query`, `pkg/reports`, `pkg/kgateway/translator/{httproute,routeutils}`, `pkg/sds/server`, `pkg/kgateway/admin`, `pkg/utils/{cmdutils,fsutils,namespaces,requestutils/curl,stringutils}`, `test/{controllerutils,envoyutils}/admincli`, `test/gomega/{assertions,matchers,transforms}`.   - Each `It`/`Entry` is now a subtest with the same description. Per-package spec counts are unchanged: deployer 47, reports 66, query 42, routeutils 17, matchers 57, and so on.   - `BeforeEach`/`AfterEach` became setup helpers or `t.Cleanup`, so each subtest still starts from fresh state (outer setup before inner).   - All `*_suite_test.go` files are deleted. - **`pkg/utils/fsutils` tests now run.** The package had 5 Ginkgo specs but no `RunSpecs` entry point, so `go test` never ran them. - **e2e status assertions** (`test/e2e/testutils/assertions/status.go`): `ginkgo.GinkgoHelper()` is now `p.t.Helper()`. This was the last non-test import of Ginkgo. - **`make test` is now an alias for `go-test`**, the gotestsum target CI already uses through `make unit`. `test-with-coverage` now wraps `go-
 
-- **Issue #15203** (2026-12-09): **(chore) Bump Go 1.27.5**
-  *Symptoms*: # Description  Moves Go from 1.27.4 to 1.27.5, the latest patch release, in:  - `go.mod` - `tools/go.mod` - `.oss-scanner/Dockerfile`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```   🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #15205** (2026-12-10): **[2.4](chore) bump go to 1.26.12**
+  *Symptoms*: # Description  Moves Go from 1.26.11 to 1.26.12, the latest 1.26 patch release, in:  - `go.mod` - `tools/go.mod` - `test/e2e/defaults/extproc/go.mod`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1205,573 +1205,367 @@ func checkPRBody(raw string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `395d39fe` (2026-12-09)
-**Commit Message**: fix(listener): give each hostname of a shared port to the listener that owns it (#15158)
+### Incident Patch 1: `150b9ef4` (2026-12-11)
+**Commit Message**: test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo (#15225)
 
 Signed-off-by: omar <[REDACTED_EMAIL]>
-Signed-off-by: David L. Chandler <[REDACTED_EMAIL]>
-Co-authored-by: David L. Chandler <[REDACTED_EMAIL]>
-Co-authored-by: David L. Chandler <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/e2e.yaml` (modified, +1/-1)
+**File**: `AGENTS.md` (modified, +1/-1)
 ```diff
-@@ -106,7 +106,7 @@ jobs:
-           # Oct 28, 2026: ~6 minutes
-           - cluster-name: 'cluster-eight'
-             go-test-args: '-timeout=25m'
--            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerPolicy$$'
-+            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerIsolation$$|^TestKgateway$$/^ListenerPolicy$$'
-             localstack: 'false'
-           # Oct 28, 2026: ~5 minutes
-           # An IPv6-only cluster over the basic routing suites. This has to be
-```
-
-**File**: `pkg/deployer/gatewayclass.go` (modified, +3/-2)
-```diff
-@@ -33,8 +33,9 @@ func GetSupportedFeaturesForStandardGateway(enableExperimentalGatewayAPIFeatures
- 	exemptFeatures := GetCommonExemptFeatures()
- 	// backfill individual features that we don't support yet.
- 	exemptFeatures.Insert(
--		// We do not yet implement the 421 misdirected-request behavior across HTTPS listeners
--		// sharing the same port.
-+		// HTTPS listeners sharing a port answer 421 Misdirected Request only for the hostnames of
-+		// more specific listeners. A listener does not yet answer 421 for authorities outside its
-+		// own hostname that a sibling listener serves; it answers 404.
- 		features.GatewayHTTPSListenerDetectMisdirectedRequestsFeature,
- 		// Gateway API v1.7 experimental features that are not implemented yet.
- 		features.GatewayAddressRoutabilityFeature,
-```
-
-**File**: `pkg/kgateway/translator/gateway/gateway_translator_test.go` (modified, +77/-0)
-```diff
-@@ -1577,6 +1577,72 @@ func TestBasic(t *testing.T) {
- 		})
- 	})
+@@ -36,7 +36,7 @@ High-risk area: an incomplete `Equals` silently breaks KRT change detection.
+ After API changes: run `make go-generate-apis` then `make fmt-changed`. Dependency tracking lives in `_output/stamps/`; run `make clean-stamps` if regeneration seems stuck. If not sure, just run `make generate-all`.
  
-+	t.Run("tlsroute narrower than its listener under a wildcard https listener on the same port", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/tlsroute-narrower-than-listener-under-https-wildcard.yaml"},
-+			outputFile: "tls-routing/tlsroute-narrower-than-listener-under-https-wildcard.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
-+	t.Run("tls listeners of a port sharing an SNI domain give it to the more specific listener", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/sni-shared-across-listeners.yaml"},
-+			outputFile: "tls-routing/sni-shared-across-listeners.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
-+	t.Run("tlsroute does not take the SNI domain of a more specific https listener on the port", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/sni-shared-with-https-listener.yaml"},
-+			outputFile: "tls-routing/sni-shared-with-https-listener.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
-+	t.Run("tls listeners whose filter chains all lose their SNI domains report the port as not programmed", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/sni-lost-leaves-port-empty.yaml"},
-+			outputFile: "tls-routing/sni-lost-leaves-port-empty.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
-+	t.Run("tlsroute that repeats a hostname matches it once", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/tlsroute-repeated-hostname.yaml"},
-+			outputFile: "tls-routing/tlsroute-repeated-hostname.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
-+	t.Run("tls listener whose filter chains all lose their SNI domains still reports an invalid certificate", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"tls-routing/sni-lost-listener-invalid-cert.yaml"},
-+			outputFile: "tls-routing/sni-lost-listener-invalid-cert.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
-+
- 	t.Run("tlsroute with missing backend reports correctly", func(t *testing.T) {
- 		test(t, translatorTestCase{
- 			inputFiles: []string{"tls-routing/missing-backend.yaml"},
-@@ -3591,6 +3657,17 @@ func TestBasic(t *testing.T) {
- 		})
- 	})
+ ### Testing Conventions
+-- **Unit tests**: For new code, avoid Ginkgo. You may use Gomega matchers if appropriate.
++- **Unit tests**: Standard Go tests (`t.Run` subtests, table-driven). Do not use Ginkgo. You may use Gomega matchers (`gomega.NewWithT(t)`) if appropriate.
+ - **E2E tests**: Use framework in `/test/e2e/` - DO NOT directly kubectl apply in tests
+ - **Custom matchers**: `/test/gomega/matchers/` (e.g., `HaveHttpResponse`)
+ - **Transforms**: Compose matchers with `WithTransform()` (see `/devel/testing/writing-tests.md`)
+```
+
+**File**: `Makefile` (modified, +4/-21)
+```diff
+@@ -381,28 +381,13 @@ osv-scan-local-images: ## Build images from the current branch and run OSV-Scann
+ 		OSV_SCAN_IMAGES="$(IMAGE_REGISTRY)/$(CONTROLLER_IMAGE_REPO):$(VERSION) $(IMAGE_REGISTRY)/$(SDS_IMAGE_REPO):$(VERSION) $(IMAGE_REGISTRY)/$(ENVOYINIT_IMAGE_REPO):$(VERSION)"
  
-+	t.Run("HTTPS listener with invalid secret ref under a wildcard listener on the same port", func(t *testing.T) {
-+		test(t, translatorTestCase{
-+			inputFiles: []string{"invalid-filter-chains/https-invalid-secret-ref-under-wildcard.yaml"},
-+			outputFile: "invalid-filter-chains/https-invalid-secret-ref-under-wildcard.yaml",
-+			gwNN: types.NamespacedName{
-+				Namespace: "default",
-+				Name:      "example-gateway",
-+			},
-+		})
-+	})
+ #----------------------------------------------------------------------------------
+-# Ginkgo Tests
++# Tests
+ #----------------------------------------------------------------------------------
+ 
+-FLAKE_ATTEMPTS ?= 3
+-GINKGO_VERSION ?= $(shell echo $(shell go list -m github.com/onsi/ginkgo/v2) | cut -d' ' -f2)
+-GINKGO_ENV ?= ACK_GINKGO_RC=true ACK_GINKGO_DEPRECATIONS=$(GINKGO_VERSION)
+-
+-GINKGO_FLAGS ?= -tags=purego --trace -progress -race --fail-fast -fail-on-pending --randomize-all --compilers=5 --flake-attempts=$(FLAKE_ATTEMPTS)
+-GINKGO_REPORT_FLAGS ?= --json-report=test-report.json --junit-report=junit.xml -output-dir=$(OUTPUT_DIR)
+-GINKGO_COVERAGE_FLAGS ?= --cover --covermode=atomic --coverprofile=coverage.cov
+ TEST_PKG ?= ./... # Default to run all tests except e2e tests
+ 
+-# This is a way for a user executing `make test` to be able to provide flags which we do not include by default
+-# For example, you may want to run tests multiple times, or with various timeouts
+-GINKGO_USER_FLAGS ?=
+-GINKGO ?= go tool ginkgo
+-
+ .PHONY: test
+-test: ## Run all tests with ginkgo, or only run the test package at {TEST_PKG} if it is specified
+-	$(GO_TEST_ENV) $(GINKGO_ENV) $(GINKGO) -ldflags='$(LDFLAGS)' \
+-		$(GINKGO_FLAGS) $(GINKGO_REPORT_FLAGS) $(GINKGO_USER_FLAGS) \
+-		$(TEST_PKG)
++test: go-test ## Run all tests, or only run the test package at {TEST_PKG} if it is specified (alias for go-test)
+ 
+ # To run only e2e tests, we restrict to ./test/e2e/tests. We say
+ # '-tags=e2e' because untagged files contain unit tests cases, not e2e test
+@@ -486,9 +471,8 @@ endif
+ 
+ # https://go.dev/blog/cover#heat-maps
+ .PHONY: test-with-coverage
+-test-with-coverage: GINKGO_FLAGS += $(GINKGO_COVERAGE_FLAGS)
+-test-with-coverage: test
+-	go tool cover -html $(OUTPUT_DIR)/coverage.cov
++test-with-coverage: go-test-with-coverage
++	go tool cover -html $(OUTPUT_DIR)/cover.out
+ 
+ .PHONY: golden-deployer
+ golden-deployer:  ## Refreshes golden files for ./test/deployer snapshot testing
+@@ -507,7 +491,6 @@ golden-helm:  ## Refreshes golden files for ./test/helm snapshot testing
+ ## Refreshes golden files for translation testing
+ golden-translator-%:
+ 	REFRESH_GOLDEN=true \
+-	GINKGO_USER_FLAGS="--fail-on-pending=false" \
+ 	TEST_PKG=./pkg/kgateway/translator/$* \
+ 	$(MAKE) test
+ 
+```
+
+**File**: `devel/testing/flaky-tests.md` (modified, +2/-2)
+```diff
+@@ -8,9 +8,9 @@ Tests must account for the eventually consistent nature of kgateway. Writing det
+ ### 1. Identify that it is a flake
+ The best way to identify that a flake occurred is to run the test locally.
+ 
+-First, we recommend [focusing the test](https://onsi.github.io/ginkgo/#focused-specs) to ensure that no other tests are causing an impact, and following the Ginkgo recommendations for [managing flaky tests](https://onsi.github.io/ginkgo/#repeating-spec-runs-and-managing-flaky-specs).
++First, we recommend running only that test (`go test -run '^TestName$/^subtest_name$'`) to ensure that no other tests are causing an impact, and running it repeatedly to reproduce the flake (`-count=N`, optionally with `-failfast`).
+ 
+-If running the test alone does not reproduce the error, it is likely the failure is caused by test pollution. Repeat the above process, but this time move the focus one level up, so that other tests which may be creating or deleting resources are also run, repeating as necessary until the whole suite is focused.
++If running the test alone does not reproduce the error, it is likely the failure is caused by test pollution. Repeat the above process, but this time widen the `-run` pattern one level up, so that other tests which may be creating or deleting resources are also run, repeating as necessary until the whole suite runs.
+ 
+ An additional suggestion is to add highly verbose, even excessive, debug logging, and then run the test repeatedly until the flake occurs, use the logging to trace back the buggy behavior
+ 
+```
+
+**File**: `devel/testing/gateway-translator-tests.md` (modified, +11/-9)
+```diff
+@@ -63,14 +63,14 @@ Run your specific test to generate the golden file:
+ 
+ ```bash
+ # Run specific test with make
+-REFRESH_GOLDEN=true GINKGO_USER_FLAGS="--focus='TLS and SAN' --fail-on-pending=false" make test TEST_PKG=./pkg/kgateway/translator/gateway
++REFRESH_GOLDEN=true GO_TEST_USER_ARGS="-run 'TestBasic/.*TLS_and_SAN'" make test TEST_PKG=./pkg/kgateway/translator/gateway
+ ```
+ 
+ #### Using Go Test Directly
+ 
+ ```bash
+ # Run specific test with go test directly
+-REFRESH_GOLDEN=true go test ./pkg/kgateway/translator/gateway -v -ginkgo.focus="TLS and SAN"
++REFRESH_GOLDEN=true go test ./pkg/kgateway/translator/gateway -v -run 'TestBasic/.*TLS_and_SAN'
+ ```
+ 
+ **Note**: The `REFRESH_GOLDEN=true` environment variable is required to generate golden files. Without it, the test will fail if no expected output file exists.
+@@ -104,18 +104,20 @@ REFRESH_GOLDEN=true make test TEST_PKG=./pkg/kgateway/translator/gateway
+ REFRESH_GOLDEN=true go test ./pkg/kgateway/translator/gateway -v
+ 
+ # Regenerate specific test using make
+-REFRESH_GOLDEN=true GINKGO_USER_FLAGS="--focus='TLS and SAN' --fail-on-pending=false" make test TEST_PKG=./pkg/kgateway/translator/gateway
++REFRESH_GOLDEN=true GO_TEST_USER_ARGS="-run 'TestBasic/.*TLS_and_SAN'" make test TEST_PKG=./pkg/kgateway/translator/gateway
+ 
+ # Regenerate specific test using go test
+-REFRESH_GOLDEN=true go test ./pkg/kgateway/translator/gateway -v -ginkgo.focus="TLS and SAN"
++REFRESH_GOLDEN=true go test ./pkg/kgateway/translator/gateway -v -run 'TestBasic/.*TLS_and_SAN'
+ ```
+ 
+-### Common Ginkgo Focus Patterns
++### Common Test Selection Patterns
+ 
+-- Focus on specific test: `--focus="exact test name"`
+-- Focus on test category: `--focus="Backend Config Policy"`
+-- Focus with regex: `--focus="TLS.*SAN"`
+-- Skip tests: `--skip="azure"`
++`-run` takes a regex per subtest level, separated by `/`. Spaces in `t.Run` names become `_`.
 +
- 	t.Run("Gateway empty with ListenerSet TCP listener no routes", func(t *testing.T) {
- 		test(t, translatorTestCase{
- 			inputFiles: []string{"invalid-filter-chains/gateway-empty-listenerset-tcp-no-routes.yaml"},
++- Run a specific subtest: `-run 'TestBasic/^exact_test_name$'`
++- Run a test category: `-run 'TestBasic/Backend_Config_Policy'`
++- Match with regex: `-run 'TestBasic/TLS.*SAN'`
++- Skip tests: `-skip 'TestBasic/.*azure'`
+ 
+ ## Examples
+ 
 ```
 
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/invalid-filter-chains/https-invalid-secret-ref-under-wildcard.yaml` (added, +79/-0)
+**File**: `devel/testing/run-tests.md` (modified, +12/-24)
 ```diff
-@@ -0,0 +1,79 @@
-+# Two HTTPS listeners share port 443: "wildcard" serves *.example.com, and "admin" claims
-+# admin.example.com but references a Secret that does not exist, so it gets no filter chain of
-+# its own. Its hostname must not fall through to the wildcard listener's certificate and routes:
-+# the listener gets a filter chain for admin.example.com that closes the connection, and the
-+# wildcard listener answers 421 for admin.example.com on connections that a client reuses for it.
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: Gateway
-+metadata:
-+  name: example-gateway
-+spec:
-+  gatewayClassName: kgateway
-+  listeners:
-+  - name: wildcard
-+    protocol: HTTPS
-+    port: 443
-+    hostname: "*.example.com"
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+      - group: ""
-+        kind: Secret
-+        name: valid-https-secret
-+  - name: admin
-+    protocol: HTTPS
-+    port: 443
-+    hostname: "admin.example.com"
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+      - group: ""
-+        kind: Secret
-+        name: missing-https-secret
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: HTTPRoute
-+metadata:
-+  name: wildcard-route
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: wildcard
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: HTTPRoute
-+metadata:
-+  name: admin-route
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: admin
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: example-svc
-+spec:
-+  selector:
-+    app: example
-+  ports:
-+    - protocol: TCP
-+      port: 80
-+      targetPort: 8080
-+---
-+kind: Secret
-+apiVersion: v1
-+metadata:
-+  name: valid-https-secret
-+type: kubernetes.io/tls
-+data:
-+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-+  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhEZXJYT1Z5MVVmU2ZsZ1JMV2lDWVgxNzF0UDU1SVIrTldtSkhBUUV0aXg3a3NzV0lNRXd5eHR1ZlMxCkxrUkRyaFNGNW1CU0lYbm51czFzRU5jdUVmZVZ1SVUyclB5RlRxVzVKcHZ0dHhWQWsreE8vKzk3UTE4QWxvc3gKdTBidG9HYjR2NXZoVUZBUVgyamk1Yk0wLzA3S2VkTUczbkI2bktFNW16R0FZbC9lUXoxekpJSUlmZDA3NTZWYQpDbVdsV2w5emJjaFEyelg2dHYrbVRvR2VHREhsOTZCQzBXMVdJbkRKRXNtQTYxWnFITWJ3TllEd0N0Y0hIVXpECmEvWUhBTHFCQWdNQkFBRUNnZjhQVjFhUUwxaEVteTl0amc1WkR0SFFxRGFJZGZ0UUhwVmdCY0ZtMVVyZzBnSzAKWjZHa204V0REZ2ZqYlNlTlZ1RXhlRnFqV2RwWDkyeFhHbGNJdUV4SFgvZStsTXNRdnBWUllMcGhQblRuQU1YVgp0MG9rN1NYTFBVRll4OC8vcUcvWkZHTzA0UHJYNmFMRFNuZ0NBYXhxOFpNbFpFUkMyaUJKaTAwVXhGNHNKR25WCklJeHFLeVRnbWpBcFV6c1BDWXF5ci9aNmJTRkVnbVNxNzJobmt2Rm1PV3NYcldzRlZLY05iUUplWTRMMEJuWUsKWk5xODNmemt6ekpxbVh3OEVncWFPNlhWMmJtVmYrM1hSL3ViMDRGeXRya0Y5bE1JU0pWOUhkQmtRaGV2VzZhVApoSG5pblV6VkgyUlh4M1piYWw3ck1ZL0lOMWNmaFVlWm9BZDQ0ZGtDZ1lFQTh1bHorbXpPWXg0QVNnWUo0eVNICkdmc1VQeXpJUU
+@@ -1,61 +1,49 @@
+ # Run Tests
+ - [Background](#background)
+ - [Common Make Targets](#common-make-targets)
+-  - [test](#test)
+-  - [test-with-coverage](#test-with-coverage)
+   - [go-test](#go-test)
+   - [go-test-with-coverage](#go-test-with-coverage)
++  - [unit](#unit)
+ - [Environment Variables](#environment-variables)
+-  - [GINKGO_USER_FLAGS](#ginkgo_user_flags)
+   - [TEST_PKG](#test_pkg)
+   - [GO_TEST_USER_ARGS](#go_test_user_args)
+ 
+ ## Background
+-Kgateway testing leverages the [Ginkgo](https://onsi.github.io/ginkgo/) test framework. As outlined in the linked documentation, Ginkgo pairs with the [Gomega](https://onsi.github.io/gomega/) matcher library to provide a BDD-style testing framework. For more details about how to write tests, check out our [writing tests docs](writing-tests.md).
++Kgateway tests are standard Go tests (`func TestXxx(t *testing.T)`, with `t.Run` subtests), run with `go test`. Many tests use the [Gomega](https://onsi.github.io/gomega/) matcher library for assertions (`g := gomega.NewWithT(t)`). For more details about how to write tests, check out our [writing tests docs](writing-tests.md).
+ 
+ ## Common Make Targets
+ There are a few common make targets that can be used to run tests
+ 
+-### test
+-The `test` target provides a wrapper around invoking `ginkgo` with a set of useful flags. This is the base target that is used by all other test targets.
+-
+-### test-with-coverage
+-Run tests with coverage reporting using Ginkgo.
+-
+ ### go-test
+-Run tests using `go test` directly. This is the primary target used by CI for running tests. Use the `TEST_PKG` environment variable to specify which packages to test, and `GO_TEST_USER_ARGS` to pass additional arguments like `-run` regex patterns for test selection.
++Run tests using `go test` (through [gotestsum](https://github.com/gotestyourself/gotestsum)). This is the base target used by the other test targets, and by CI. `make test` is an alias for it. Use the `TEST_PKG` environment variable to specify which packages to test, and `GO_TEST_USER_ARGS` to pass additional arguments like `-run` regex patterns for test selection.
+ 
+ ### go-test-with-coverage
+-Run tests with coverage reporting using `go test`. This is used by CI for unit tests
++Run tests with coverage reporting using `go test`. `make test-with-coverage` does the same and then opens the HTML coverage report.
++
++### unit
++Run all unit tests (everything except e2e tests). CI runs this with coverage, as `make unit-with-coverage`.
+ 
+ ## Environment Variables
+ Shared environment variables that can be used to control the behavior of the tests are defined in [env.go](/test/testutils/env.go). Below are a few that are commonly used:
+ 
+-#### GINKGO_USER_FLAGS
+-The `GINKGO_USER_FLAGS` environment variable can be used to pass flags to Ginkgo. For example, to run the tests with very verbose output, you can run:
+-```bash
+-GINKGO_USER_FLAGS="-vv" make test
+-```
+-*For the full set of available Ginkgo flags, check out the [documentation](https://onsi.github.io/ginkgo/#ginkgo-cli-overview)*
+-
+ #### TEST_PKG
+ The `TEST_PKG` environment variable can be used to run a specific test suite. For example, to run the `test` test suite, you can run:
+ ```bash
+-TEST_PKG=test make test
++TEST_PKG=./test make test
+ ```
+ 
+-If you would like to run multiple test suites, you can separate them with a comma:
++If you would like to run multiple test suites, you can separate them with a space:
+ ```bash
+-TEST_PKG=package1,package2 make test
++TEST_PKG="./package1 ./package2" make test
+ ```
+ 
+ If you would like to recursively run tests in a directory, you can use the `...` syntax:
+ ```bash
+-TEST_PKG=test/... make test
++TEST_PKG=./test/... make test
+ ```
+ 
+ #### GO_TEST_USER_ARGS
+-The `GO_TEST_USER_ARGS` environment variable can be used to pass additional arguments to `go test` when using the `go-test` target. For example, to run specific tests matching a regex pattern:
++The `GO_TEST_USER_ARGS` environment variable can be used to pass additional arguments to `go test` when using the `go-test` (or `test`) target. For example, to run specific tests matching a regex pattern:
+ ```bash
+ TEST_PKG=./test/e2e/tests GO_TEST_USER_ARGS="-run ^TestKgateway$" make go-test
+ ```
+\ No newline at end of file
 ```
 
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-lost-leaves-port-empty.yaml` (added, +50/-0)
+**File**: `go.mod` (modified, +0/-5)
 ```diff
-@@ -0,0 +1,50 @@
-+# The TLSRoute on the *.example.com listener resolves to a.example.com, which
-+# the more specific a.example.com listener owns. That listener has no routes,
-+# so no filter chain is left on the port and there is no Envoy listener. Both
-+# Gateway listeners report Programmed=False.
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: Gateway
-+metadata:
-+  name: example-gateway
-+spec:
-+  gatewayClassName: example-gateway-class
-+  listeners:
-+  - name: tls-a
-+    protocol: TLS
-+    port: 8443
-+    hostname: a.example.com
-+    tls:
-+      mode: Passthrough
-+  - name: tls-wildcard
-+    protocol: TLS
-+    port: 8443
-+    hostname: "*.example.com"
-+    tls:
-+      mode: Passthrough
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: wildcard-route
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-wildcard
-+  hostnames:
-+  - a.example.com
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: example-svc
-+spec:
-+  selector:
-+    test: test
-+  ports:
-+    - protocol: TCP
-+      port: 80
-+      targetPort: test
+@@ -35,7 +35,6 @@ require (
+ 	github.com/hashicorp/golang-lru/v2 v2.0.7
+ 	github.com/kelseyhightower/envconfig v1.4.0
+ 	github.com/mitchellh/hashstructure v1.1.0
+-	github.com/onsi/ginkgo/v2 v2.32.1
+ 	github.com/onsi/gomega v1.44.0
+ 	github.com/prometheus/client_golang v1.25.0
+ 	github.com/prometheus/client_model v0.6.3
+@@ -134,14 +133,12 @@ require (
+ 	github.com/go-openapi/swag/typeutils v0.29.2 // indirect
+ 	github.com/go-openapi/swag/yamlutils v0.29.2 // indirect
+ 	github.com/go-sql-driver/mysql v1.9.3 // indirect
+-	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
+ 	github.com/gobuffalo/flect v1.0.3 // indirect
+ 	github.com/gobwas/glob v0.2.3 // indirect
+ 	github.com/gofrs/flock v0.13.0 // indirect
+ 	github.com/gogo/protobuf v1.3.2 // indirect
+ 	github.com/google/btree v1.1.3 // indirect
+ 	github.com/google/gnostic-models v0.7.1 // indirect
+-	github.com/google/pprof v0.0.0-20260402051712-545e8a4df936 // indirect
+ 	github.com/google/shlex v0.0.0-20191202100458-e7afc7fbc510 // indirect
+ 	github.com/google/uuid v1.6.0 // indirect
+ 	github.com/gosuri/uitable v0.0.4 // indirect
+@@ -196,7 +193,6 @@ require (
+ 	github.com/solo-io/go-utils v0.20.2 // indirect
+ 	github.com/spf13/cast v1.10.0 // indirect
+ 	github.com/spf13/pflag v1.0.10 // indirect
+-	github.com/tidwall/match v1.2.0 // indirect
+ 	github.com/x448/float16 v0.8.4 // indirect
+ 	github.com/xlab/treeprint v1.2.0 // indirect
+ 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
+@@ -250,7 +246,6 @@ require (
+ )
+ 
+ tool (
+-	github.com/onsi/ginkgo/v2/ginkgo
+ 	github.com/rhysd/actionlint/cmd/actionlint
+ 	go.uber.org/mock/mockgen
+ 	gotest.tools/gotestsum
 ```
 
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-lost-listener-invalid-cert.yaml` (added, +80/-0)
+**File**: `go.sum` (modified, +0/-22)
 ```diff
-@@ -0,0 +1,80 @@
-+# The TLSRoute on the *.example.com listener resolves to a.example.com, which
-+# the more specific a.example.com listener owns, so the wildcard listener has no
-+# filter chain left. Its missing certificate Secret is still reported.
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: Gateway
-+metadata:
-+  name: example-gateway
-+spec:
-+  gatewayClassName: example-gateway-class
-+  listeners:
-+  - name: tls-a
-+    protocol: TLS
-+    port: 8443
-+    hostname: a.example.com
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: https
-+          kind: Secret
-+  - name: tls-wildcard
-+    protocol: TLS
-+    port: 8443
-+    hostname: "*.example.com"
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: missing-cert
-+          kind: Secret
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: exact-route
-+  creationTimestamp: "2026-02-01T00:00:00Z"
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-a
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: wildcard-route
-+  creationTimestamp: "2026-01-01T00:00:00Z"
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-wildcard
-+  hostnames:
-+  - a.example.com
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: example-svc
-+spec:
-+  selector:
-+    test: test
-+  ports:
-+    - protocol: TCP
-+      port: 80
-+      targetPort: test
-+---
-+kind: Secret
-+apiVersion: v1
-+metadata:
-+  creationTimestamp: null
-+  name: https
-+type: kubernetes.io/tls
-+data:
-+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-+  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhEZXJYT1Z5MVVmU2ZsZ1JMV2lDWVgxNzF0UDU1SVIrTldtSkhBUUV0aXg3a3NzV0lNRXd5eHR1ZlMxCkxrUkRyaFNGNW1CU0lYbm51czFzRU5jdUVmZVZ1SVUyclB5RlRxVzVKcHZ0dHhWQWsreE8vKzk3UTE4QWxvc3gKdTBidG9HYjR2NXZoVUZBUVgyamk1Yk0wLzA3S2VkTUczbkI2bktFNW16R0FZbC9lUXoxekpJSUlmZDA3NTZWYQpDbVdsV2w5emJjaFEyelg2dHYrbVRvR2VHREhsOTZCQzBXMVdJbkRKRXNtQTYxWnFITWJ3TllEd0N0Y0hIVXpECmEvWUhBTHFCQWdNQkFBRUNnZjhQVjFhUUwxaEVteTl0amc1WkR0SFFxRGFJZGZ0UUhwVmdCY0ZtMVVyZzBnSzAKWjZHa204V0REZ2ZqYlNlTlZ1RXhlRnFqV2RwWDkyeFhHbGNJdUV4SFgvZStsTXNRdnBWUllMcGhQblRuQU1YVgp0MG9rN1NYTFBVRll4OC8vcUcvWkZHTzA0UHJYNmFMRFNuZ0NBYXhxOFpNbFpFUkMyaUJKaTAwVXhGNHNKR25WCklJeHFLeVRnbWpBcFV6c1BDWXF5ci9aNmJTRkVnbVNxNzJobmt2Rm1PV3NYcldzRlZLY05iUUplWTRMMEJuWUsKWk5xODNmemt6ekpxbVh3OEVncWFPNlhWMmJtVmYrM1hSL3ViMDRGeXRya0Y5bE1JU0pWOUhkQmtRaGV2VzZhVApoSG5pblV6VkgyUlh4M1piYWw3ck1ZL0lOMWNmaFVlWm9BZDQ0ZGtDZ1lFQTh1bHorbXpPWXg0QVNnWUo0eVNICkdmc1VQeXpJUU9vaEVJQmtxMWNrUHJlbVhsdEdoWTcrRmtYYmh5cnVuOTRIREJJZWR0RWt0YjlZSDkvT0xNME8KK056TlhTYnlaQ3ZTa1U1ZlNNeUpDc3E3L01JTlVpNUxGN1FLQVF1ZXk3WDgvUGU3NHhFQ29hN1Av
+@@ -238,12 +238,6 @@ github.com/fxamacker/cbor/v2 v2.9.1/go.mod h1:vM4b+DJCtHn+zz7h3FFp/hDAI9WNWCsZj2
+ github.com/ghodss/yaml v1.0.0/go.mod h1:4dBDuWmgqj2HViK6kFavaiC9ZROes6MMH2rRYeMEF04=
+ github.com/ghodss/yaml v1.0.1-0.20190212211648-25d852aebe32 h1:Mn26/9ZMNWSw9C9ERFA1PUxfmGpolnw2v0bKOREu5ew=
+ github.com/ghodss/yaml v1.0.1-0.20190212211648-25d852aebe32/go.mod h1:GIjDIg/heH5DOkXY3YJ/wNhfHsQHoXGjl8G8amsYQ1I=
+-github.com/gkampitakis/ciinfo v0.3.2 h1:JcuOPk8ZU7nZQjdUhctuhQofk7BGHuIy0c9Ez8BNhXs=
+-github.com/gkampitakis/ciinfo v0.3.2/go.mod h1:1NIwaOcFChN4fa/B0hEBdAb6npDlFL8Bwx4dfRLRqAo=
+-github.com/gkampitakis/go-diff v1.3.2 h1:Qyn0J9XJSDTgnsgHRdz9Zp24RaJeKMUHg2+PDZZdC4M=
+-github.com/gkampitakis/go-diff v1.3.2/go.mod h1:LLgOrpqleQe26cte8s36HTWcTmMEur6OPYerdAAS9tk=
+-github.com/gkampitakis/go-snaps v0.5.15 h1:amyJrvM1D33cPHwVrjo9jQxX8g/7E2wYdZ+01KS3zGE=
+-github.com/gkampitakis/go-snaps v0.5.15/go.mod h1:HNpx/9GoKisdhw9AFOBT1N7DBs9DiHo/hGheFGBZ+mc=
+ github.com/gliderlabs/ssh v0.1.1/go.mod h1:U7qILu1NlMHj9FlMhZLlkCdDnU1DBEAqr0aevW3Awn0=
+ github.com/go-errors/errors v1.5.1 h1:ZwEMSLRCapFLflTpT7NKaAc7ukJ8ZPEjzlxt8rPN8bk=
+ github.com/go-errors/errors v1.5.1/go.mod h1:sIVyrIiJhuEF+Pj9Ebtd6P/rEYROXFi3BopGUQ5a5Og=
+@@ -311,8 +305,6 @@ github.com/gobuffalo/flect v1.0.3 h1:xeWBM2nui+qnVvNM4S3foBhCAL2XgPU+a7FdpelbTq4
+ github.com/gobuffalo/flect v1.0.3/go.mod h1:A5msMlrHtLqh9umBSnvabjsMrCcCpAyzglnDvkbYKHs=
+ github.com/gobwas/glob v0.2.3 h1:A4xDbljILXROh+kObIiy5kIaPYD8e96x1tgBhUI5J+Y=
+ github.com/gobwas/glob v0.2.3/go.mod h1:d3Ez4x06l9bZtSvzIay5+Yzi0fmZzPgnTbPcKjJAkT8=
+-github.com/goccy/go-yaml v1.19.2 h1:PmFC1S6h8ljIz6gMRBopkjP1TVT7xuwrButHID66PoM=
+-github.com/goccy/go-yaml v1.19.2/go.mod h1:XBurs7gK8ATbW4ZPGKgcbrY1Br56PdM69F7LkFRi1kA=
+ github.com/gofrs/flock v0.13.0 h1:95JolYOvGMqeH31+FC7D2+uULf6mG61mEZ/A8dRYMzw=
+ github.com/gofrs/flock v0.13.0/go.mod h1:jxeyy9R1auM5S6JYDBhDt+E2TCo7DkratH4Pgi8P+Z0=
+ github.com/gogo/protobuf v1.1.1/go.mod h1:r8qH/GZQm5c6nD/R0oafs1akxWv10x8SbQlK7atdtwQ=
+@@ -450,8 +442,6 @@ github.com/jessevdk/go-flags v1.4.0/go.mod h1:4FA24M0QyGHXBuZZK/XkWh8h0e1EYbRYJS
+ github.com/jmoiron/sqlx v1.4.0 h1:1PLqN7S1UYp5t4SrVVnt4nUVNemrDAtxlulVe+Qgm3o=
+ github.com/jmoiron/sqlx v1.4.0/go.mod h1:ZrZ7UsYB/weZdl2Bxg6jCRO9c3YHl8r3ahlKmRT4JLY=
+ github.com/jonboulle/clockwork v0.1.0/go.mod h1:Ii8DK3G1RaLaWxj9trq07+26W01tbo22gdxWY5EU2bo=
+-github.com/joshdk/go-junit v1.0.0 h1:S86cUKIdwBHWwA6xCmFlf3RTLfVXYQfvanM5Uh+K6GE=
+-github.com/joshdk/go-junit v1.0.0/go.mod h1:TiiV0PqkaNfFXjEiyjWM3XXrhVyCa1K4Zfga6W52ung=
+ github.com/json-iterator/go v1.1.6/go.mod h1:+SdeFBvtyEkXs7REEP0seUULqWtbJapLOCVDaaPEHmU=
+ github.com/json-iterator/go v1.1.7/go.mod h1:KdQUCv79m/52Kvf8AW2vK1V8akMuk1QjK/uOdHXbAo4=
+ github.com/json-iterator/go v1.1.12 h1:PV8peI4a0ysnczrg+LtxykD8LfKY9ML6u2jnxaEnrnM=
+@@ -496,8 +486,6 @@ github.com/liggitt/tabwriter v0.0.0-20181228230101-89fcab3d43de h1:9TO3cAIGXtEhn
+ github.com/liggitt/tabwriter v0.0.0-20181228230101-89fcab3d43de/go.mod h1:zAbeS9B/r2mtpb6U+EI2rYA5OAXxsYw6wTamcNW+zcE=
+ github.com/magiconair/properties v1.8.0/go.mod h1:PppfXfuXeibc/6YijjN8zIbojt8czPbwD3XqdrwzmxQ=
+ github.com/magiconair/properties v1.8.1/go.mod h1:PppfXfuXeibc/6YijjN8zIbojt8czPbwD3XqdrwzmxQ=
+-github.com/maruel/natural v1.1.1 h1:Hja7XhhmvEFhcByqDoHz9QZbkWey+COd9xWfCfn1ioo=
+-github.com/maruel/natural v1.1.1/go.mod h1:v+Rfd79xlw1AgVBjbO0BEQmptqb5HvL/k9GRHB7ZKEg=
+ github.com/mattn/go-colorable v0.0.9/go.mod h1:9vuHe8Xs5qXnSaW/c/ABM9alt+Vo+STaOChaDxuIBZU=
+ github.com/mattn/go-colorable v0.1.15 h1:+u9SLTRGnXv73cEsnsmoZBom+dMU88B2M0aDcWy0/jY=
+ github.com/mattn/go-colorable v0.1.15/go.mod h1:6LmQG8QLFO4G5z1gPvYEzlUgJ2wF+stgPZH1UqBm1s8=
+@@ -513,8 +501,6 @@ github.com/mattn/go-sqlite3 v1.14.22/go.mod h1:Uh1q+B4BYcTPb+yiD3kU8Ct7aC0hY9fxU
+ github.com/mattn/go-sqlite3 v1.14.28 h1:ThEiQrnbtumT+QMknw63Befp/ce/nUPgBPMlRFEum7A=
+ github.com/mattn/go-sqlite3 v1.14.28/go.mod h1:Uh1q+B4BYcTPb+yiD3kU8Ct7aC0hY9fxUwlHK0RXw+Y=
+ github.com/matttproud/golang_protobuf_extensions v1.0.1/go.mod h1:D8He9yQNgCq6Z5Ld7szi9bcBfOoFv/3dc6xSMkL2PC0=
+-github.com/mfridman/tparse v0.18.0 h1:wh6dzOKaIwkUGyKgOntDW4liXSo37qg5AXbIhkMV3vE=
+-github.com/mfridman/tparse v0.18.0/go.mod h1:gEvqZTuCgEhPbYk/2lS3Kcxg1GmTxxU7kTC8DvP0i/A=
+ github.com/mgutz/ansi v0.0.0-20170206155736-9520e82c474b/go.mod h1:01TrycV0kFyexm33Z7vhZRXopbI8J3TDReVlkTgMUxE=
+ github.com/miekg/dns v1.0.14/go.mod h1:W1PPwlIAgtquWBMBEV9nkV9Cazfe8ScdGz/Lj7v3Nrg=
+ github.com/miekg/dns v1.1.73 h1:uhT8nJxmTrPJYClxVxTCX+CVn6qnzSiybRk72Z6DgrE=
+@@ -721,14 +707,6 @@ github.com/stretchr/testify v1.8.1/go.mod h1:w2LPCIKwWwSfY2zedu0+kehJoqGctiVI29o
+ github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
+ github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
+ github.com/subosito/gotenv v1.2.0/go.mod h1:N0PQaV/YGNqwC0u51sEeR/aUtSLEXKX9iv69rRypqCw=
+-github.com/tidwall/gjson v1.18.0 h1:FIDeeyB800efLX89e5a8Y0BNH+LOngJyGrIWxG2FKQY=
+-github.com/tidwall/gjson v1.18.0/go.mod h
 ```
 
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-shared-across-listeners.yaml` (added, +115/-0)
+**File**: `hack/run-test.sh` (modified, +0/-17)
 ```diff
-@@ -0,0 +1,115 @@
-+# The TLS listeners of a port share one Envoy listener, so their filter chains
-+# must not share an SNI domain. The TCPRoute on the a.example.com listener and
-+# the TLSRoute for a.example.com and b.example.com on the *.example.com listener
-+# both resolve to a.example.com. The more specific listener owns it, so the
-+# TLSRoute keeps only b.example.com and is reported as conflicted.
-+#
-+# The shared-route TLSRoute is attached to both the *.example.com and the
-+# d.example.com listeners and resolves to d.example.com on both. It gets one
-+# filter chain, from the more specific listener, and is not conflicted. Its
-+# backend is missing, which is reported on both of its parentRefs.
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: Gateway
-+metadata:
-+  name: example-gateway
-+spec:
-+  gatewayClassName: example-gateway-class
-+  listeners:
-+  - name: tls-a
-+    protocol: TLS
-+    port: 8443
-+    hostname: a.example.com
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: https
-+          kind: Secret
-+  - name: tls-d
-+    protocol: TLS
-+    port: 8443
-+    hostname: d.example.com
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: https
-+          kind: Secret
-+  - name: tls-wildcard
-+    protocol: TLS
-+    port: 8443
-+    hostname: "*.example.com"
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: https
-+          kind: Secret
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TCPRoute
-+metadata:
-+  name: tcp-route
-+  creationTimestamp: "2026-02-01T00:00:00Z"
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-a
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: tls-route
-+  creationTimestamp: "2026-01-01T00:00:00Z"
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-wildcard
-+  hostnames:
-+  - a.example.com
-+  - b.example.com
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: shared-route
-+  creationTimestamp: "2026-01-01T00:00:00Z"
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-wildcard
-+  - name: example-gateway
-+    sectionName: tls-d
-+  hostnames:
-+  - d.example.com
-+  rules:
-+  - backendRefs:
-+    - name: missing-svc
-+      port: 80
-+---
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: example-svc
-+spec:
-+  selector:
-+    test: test
-+  ports:
-+    - protocol: TCP
-+      port: 80
-+      targetPort: test
-+---
-+kind: Secret
-+apiVersion: v1
-+metadata:
-+  creationTimestamp: null
-+  name: https
-+type: kubernetes.io/tls
-+data:
-+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-+  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhE
-```
-
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/tls-routing/sni-shared-with-https-listener.yaml` (added, +78/-0)
-```diff
-@@ -0,0 +1,78 @@
-+# An HTTPS listener and a TLS passthrough listener with a wider hostname share
-+# port 443. The TLSRoute resolves to a.example.com, which the HTTPS listener
-+# owns, and b.example.com. Its filter chain keeps only b.example.com: two filter
-+# chains matching a.example.com would make Envoy reject the listener of the
-+# whole port.
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: Gateway
-+metadata:
-+  name: example-gateway
-+spec:
-+  gatewayClassName: example-gateway-class
-+  listeners:
-+  - name: https-a
-+    protocol: HTTPS
-+    port: 443
-+    hostname: a.example.com
-+    tls:
-+      mode: Terminate
-+      certificateRefs:
-+        - name: https
-+          kind: Secret
-+  - name: tls-wildcard
-+    protocol: TLS
-+    port: 443
-+    hostname: "*.example.com"
-+    tls:
-+      mode: Passthrough
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: HTTPRoute
-+metadata:
-+  name: http-route
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: https-a
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: TLSRoute
-+metadata:
-+  name: tls-route
-+spec:
-+  parentRefs:
-+  - name: example-gateway
-+    sectionName: tls-wildcard
-+  hostnames:
-+  - a.example.com
-+  - b.example.com
-+  rules:
-+  - backendRefs:
-+    - name: example-svc
-+      port: 80
-+---
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: example-svc
-+spec:
-+  selector:
-+    test: test
-+  ports:
-+    - protocol: TCP
-+      port: 80
-+      targetPort: test
-+---
-+kind: Secret
-+apiVersion: v1
-+metadata:
-+  creationTimestamp: null
-+  name: https
-+type: kubernetes.io/tls
-+data:
-+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVQVENDQWlXZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFiTVFvd0NBWURWUVFEREFFcU1RMHcKQ3dZRFZRUUtEQVJ5YjI5ME1CNFhEVEl6TVRFd09ERTJORFExTjFvWERUTXpNVEV3TlRFMk5EUTFOMW93SGpFSwpNQWdHQTFVRUF3d0JLakVRTUE0R0ExVUVDZ3dIWjJGMFpYZGhlVENDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTit0V2hoa3QvNVFQTUw4UGorZ1JScUM1blp5TG9Sem5iK3hPazdQTVozRndtYUcKNThvbVhPRm16ZmJlK0VaaGE0UlBhK1BpdFhFbitjZkM5allYRU42dGM1WExWUjlKK1dCRXRhSUpoZlh2VzAvbgpraEg0MWFZa2NCQVMyTEh1U3l4WWd3VERMRzI1OUxVdVJFT3VGSVhtWUZJaGVlZTZ6V3dRMXk0Ujk1VzRoVGFzCi9JVk9wYmttbSsyM0ZVQ1Q3RTcvNzN0RFh3Q1dpekc3UnUyZ1p2aS9tK0ZRVUJCZmFPTGxzelQvVHNwNTB3YmUKY0hxY29UbWJNWUJpWDk1RFBYTWtnZ2g5M1R2bnBWb0taYVZhWDNOdHlGRGJOZnEyLzZaT2daNFlNZVgzb0VMUgpiVllpY01rU3lZRHJWbW9jeHZBMWdQQUsxd2NkVE1OcjlnY0F1b0VDQXdFQUFhT0JpRENCaFRBSkJnTlZIUk1FCkFqQUFNQXNHQTFVZER3UUVBd0lGNERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXcKREFZRFZSMFJCQVV3QTRJQktqQWRCZ05WSFE0RUZnUVVxaW40SEhXN08wR3NLbGgwUEJ2SFFZSzRQT013SHdZRApWUjBqQkJnd0ZvQVVZb3l3TXpJN1BpWGtJd3FMSTdkNzA5SmJnVmN3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCCkFCQ3p2NUUrb3hYT3RBUi9UWWE2YWJMVm94WENPWFZVeVFRell5VFJoekJOY0Vjbk1NeDBHc2V1NHRXeUlmem8KNmQ5LzRkOWdmdDlRNnVTS1RZUkhYU0VIQUFsMmlEWGdQTTZoSk0vNmpxQlE2N1ErVkVrUTJWVUMySDZEYjF1Qwo2VGdldk9MdlA1eDhrS2FjZVNnYTdmSHZJcW95OHVmbm1BSzlhd2ZobE9hajBjUWcxQXV6aW14blhzTVQvdkNVCm9Xa2xPZSt0TDA2OEd3LytIMFJQMTJ6N2t6VGJDbXZuRWU4bk1QSXNrU21NZTcvUnZLcUFuYTd0NHFDOVdyRXgKWlFZK0NlOVhrTnI3RGJaZnprTmpqUFV2OEozdHN2dzY5Zm1HcVBEWVpHMm1HQjRzeGFyNy9mZG4rbGd3MDVsRwpBbEhhaWpXTlVGTWtmcXgvUzZnampEL0NPZVpRcVltM1hLY3RCWkFSUjNJRUR0RWNEUkRzNllvczhCUTBzbS9ECkhnNG1XWWR4Y283WlpnUzF6ZWlhdkNwRWxDaXEzWnB5c0EvS1NLS056Y1RIRk5acXBxYWFNdVQvaTBuaUI1MmEKZmpFSDUzdk1wYXhUK1IvcFIxQ1NMREZ6VDI3OTFMaEprZkJWVWwzQkdnOVY2VCt6bkl1Nkk1aVU1RlZZbVl3UApubS9EYitncE9JalEyU0w5Wm1nVkNvdjFvNTBTU3ZLN1RYSFVIaXFoZXlucDAyR1ZYYXpFT295ODBWcG04dW9JCklvS2NFOS9IUldOT0F5Uk41cWtYRDBnalpJOWM1aUtjV25kQ1B1cnBFZENNZUdiems1cWRUNGhZSFFsM2RKeW8KNHJoZm9MN051R1VUa0o1ZCtGdFBwaXRISkNEVGdUb05LTVNGcTcxbzRoMXkKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-+  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV1d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktVd2dnU2hBZ0VBQW9JQkFRRGZyVm9ZWkxmK1VEekMKL0Q0L29FVWFndVoyY2k2RWM1Mi9zVHBPenpHZHhjSm1odWZLSmx6aFpzMzIzdmhHWVd1RVQydmo0clZ4Si9uSAp3dlkyRnhEZXJYT1Z5MVVmU2ZsZ1JMV2lDWVgxNzF0UDU1SVIrTldtSkhBUUV0aXg3a3NzV0lNRXd5eHR1ZlMxCkxrUkRyaFNGNW1CU0lYbm51czFzRU5jdUVmZVZ1SVUyclB5RlRxVzVKcHZ0dHhWQWsreE8vKzk3UTE4QWxvc3gKdTBidG9HYjR2NXZoVUZBUVgyamk1Yk0wLzA3S2VkTUczbkI2bktFNW16R0FZbC9lUXoxekpJSUlmZDA3NTZWYQpDbVdsV2w5emJjaFEyelg2dHYrbVRvR2VHREhsOTZCQzBXMVdJbkRKRXNtQTYxWnFITWJ3TllEd0N0Y0hIVXpECmEvWUhBTHFCQWdNQkFBRUNnZjhQVjFhUUwxaEVteTl0amc1WkR0SFFxRGFJZGZ0UUhwVmdCY0ZtMVVyZzBnSzAKWjZHa204V0REZ2ZqYlNlTlZ1RXhlRnFqV2RwWDkyeFhHbGNJdUV4SFgvZStsTXNRdnBWUllMcGhQblRuQU1YVgp0MG9rN1NYTFBVRll4OC8vcUcvWkZHTzA0UHJYNmFMRFNuZ0NBYXhxOFpNbFpFUkMyaUJKaTAwVXhGNHNKR25WCklJeHFLeVRnbWpBcFV6c1BDWXF5ci9aNmJTRkVnbVNxNzJobmt2Rm1PV3NYcldzRlZLY05iUUplWTRMMEJuWUsKWk5xODNmemt6ekpxbVh3OEVncWFPNlhWMmJtVmYrM1hSL3ViMDRGeXRya0Y5bE1JU0pWOUhkQmtRaGV2VzZhVApoSG5pblV6VkgyUlh4M1piYWw3ck1ZL0lOMWNmaFVlWm9BZDQ0ZGtDZ1lFQTh1bHorbXpPWXg0QVNnWUo0eVNICkdmc1VQeXpJUU9vaEVJQmtxMWNrUHJlbVhsdEdoWTcrRmtYYmh5cnVuOTRIREJJZWR0RWt0YjlZSDkvT0xNME8KK056TlhTYnlaQ3ZTa1U1ZlNNeUpDc3E3L01JTlVpNUxGN1FLQVF1ZXk3WDgvUGU3NHhFQ29hN1AvSlJkTnYrdgpjUnkyUEZOSlNGbTJGdkxGeDA4TDFWa0NnWUVBN
+@@ -197,14 +197,6 @@ list_all_tests() {
+         grep -v 'test/e2e/' | \
+         sed -n 's/func \(Test[^(]*\).*/  - \1/p' | sort -u | head -30
+     echo "  ... (showing first 30, use git grep to find more)"
+-    echo ""
+-
+-    log_info "Ginkgo Describe blocks:"
+-    git grep -h 'Describe("' -- '**/*_test.go' | \
+-        grep -v 'test/e2e/tests/' | \
+-        grep -v 'vendor/' | \
+-        sed -n 's/.*Describe("\([^"]*\)".*/  - \1/p' | sort -u | head -30
+-    echo "  ... (showing first 30)"
+ }
+ 
+ # Check if a pattern is an e2e test by finding where it's defined
+@@ -273,15 +265,6 @@ find_unit_test() {
+         grep -v 'vendor/' | \
+         head -1)
+ 
+-    if [[ -z "$test_file" ]]; then
+-        # Try Ginkgo Describe blocks
+-        test_file=$(git grep -l "Describe(\".*${pattern}.*\"" 2>/dev/null | \
+-            grep '_test\.go$' | \
+-            grep -v 'test/e2e/tests/' | \
+-            grep -v 'vendor/' | \
+-            head -1)
+-    fi
+-
+     if [[ -z "$test_file" ]]; then
+         # Try partial match on function name (with or without Test prefix)
+         if [[ "$pattern" == Test* ]]; then
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15225** (2026-12-11): test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo (@puertomontt)
+- **PR #15205** (2026-12-10): [2.4](chore) bump go to 1.26.12 (@sheidkamp)
 - **PR #15204** (2026-12-09): [2.5](chore) bump Go to 1.27.5 (@sheidkamp)
 - **PR #15203** (2026-12-09): (chore) Bump Go 1.27.5 (@sheidkamp)
-- **PR #15196** (2026-12-09): [2.4] CVE bumps with sandwich plugin change (@sheidkamp)
-- **PR #15195** (2026-12-09): [2.5] CVE bumps (@sheidkamp)
-- **PR #15194** (2026-12-08): CVE: Remove unused serde_with from Cargo (@sheidkamp)
-- **PR #15193** (2026-12-09): CVE bumps (@sheidkamp)
+- **PR #15200** (2026-12-10): [2.4] fix(listener): give each hostname of a shared port to the listener that owns it (#15158) (@puertomontt)
+- **PR #15199** (2026-12-10): [2.5] fix(listener): give each hostname of a shared port to the listener that owns it (#15158) (@puertomontt)
 
 ---
 
@@ -1791,31 +1585,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. listener): give each hostname of a shared port to the listener that owns it
+## X. test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo
 
 **RULE**:
-When implementing operations in `.github/workflows/e2e.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `395d39fe`: listener): give each hostname of a shared port to the listener that owns it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `150b9ef4`: test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/e2e.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerIsolation$$|^TestKgateway$$/^ListenerPolicy$$'
+- **Unit tests**: Standard Go tests (`t.Run` subtests, table-driven). Do not use Ginkgo. You may use Gomega matchers (`gomega.NewWithT(t)`) if appropriate.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-            go-test-run-regex: '^TestKgatewayMetrics$$|^TestControlPlaneTLS$$|^TestKgateway$$/^FrontendTLS$$|^TestKgateway$$/^ListenerPolicy$$'
+- **Unit tests**: For new code, avoid Ginkgo. You may use Gomega matchers if appropriate.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `395d39fe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `150b9ef4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

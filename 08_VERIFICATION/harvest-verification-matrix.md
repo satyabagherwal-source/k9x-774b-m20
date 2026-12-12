@@ -18479,3 +18479,6 @@
 | `CYCLE-20261212-DZ6U` | `2026-12-12T18:11:12.870Z` | `openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md` | Yes (`cad2c2a8...`) |
 | `CYCLE-20261212-EANK` | `2026-12-12T18:11:27.728Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13737` | Yes (`210aafd0...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T18:12:09.595Z` | `hf-thinkingmachines-inkling-2-mini-base` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0D18A0FB` [Domain D] | Yes (`1390dd51...`) |
+| `CYCLE-20261212-WU83` | `2026-12-12T18:25:52.900Z` | `nvidia/Qwen3.8-Flash-Next-FP4-Local` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md` | Yes (`577a3b5c...`) |
+| `CYCLE-20261212-WVMV` | `2026-12-12T18:25:54.727Z` | `matthart1983/netwatch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`ebee7553...`) |
+| `CYCLE-20261212-X26U` | `2026-12-12T18:26:03.222Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13738` | Yes (`d76989ae...`) |

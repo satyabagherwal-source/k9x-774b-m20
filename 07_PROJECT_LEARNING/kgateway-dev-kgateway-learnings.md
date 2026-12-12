@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source**: github ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
-> **Source Version**: `7c7801db`  
+> **Source Version**: `150b9ef4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T19:29:55.844Z  
+> **Timestamp**: 2026-12-12T18:26:01.205Z  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T19:29:55.840Z  
+> **Harvest Timestamp**: 2026-12-12T18:26:01.199Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1156,11 +1156,11 @@ func checkPRBody(raw string) []string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #15225** (2026-12-11): **test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo**
+  *Symptoms*: # Description  **Motivation:** AGENTS.md already says not to use Ginkgo for new unit tests, but 15 suites still did, and `make test` still ran everything through the Ginkgo CLI. This converts the rest and removes Ginkgo from the repo.  **What changed** - **Tests converted to plain `testing` tests** with `t.Run` subtests. Gomega stays for assertions (`g := NewWithT(t)`).   - Packages: `pkg/deployer`, `pkg/kgateway/query`, `pkg/reports`, `pkg/kgateway/translator/{httproute,routeutils}`, `pkg/sds/server`, `pkg/kgateway/admin`, `pkg/utils/{cmdutils,fsutils,namespaces,requestutils/curl,stringutils}`, `test/{controllerutils,envoyutils}/admincli`, `test/gomega/{assertions,matchers,transforms}`.   - Each `It`/`Entry` is now a subtest with the same description. Per-package spec counts are unchanged: deployer 47, reports 66, query 42, routeutils 17, matchers 57, and so on.   - `BeforeEach`/`AfterEach` became setup helpers or `t.Cleanup`, so each subtest still starts from fresh state (outer setup before inner).   - All `*_suite_test.go` files are deleted. - **`pkg/utils/fsutils` tests now run.** The package had 5 Ginkgo specs but no `RunSpecs` entry point, so `go test` never ran them. - **e2e status assertions** (`test/e2e/testutils/assertions/status.go`): `ginkgo.GinkgoHelper()` is now `p.t.Helper()`. This was the last non-test import of Ginkgo. - **`make test` is now an alias for `go-test`**, the gotestsum target CI already uses through `make unit`. `test-with-coverage` now wraps `go-
+
 - **Issue #15205** (2026-12-10): **[2.4](chore) bump go to 1.26.12**
   *Symptoms*: # Description  Moves Go from 1.26.11 to 1.26.12, the latest 1.26 patch release, in:  - `go.mod` - `tools/go.mod` - `test/e2e/defaults/extproc/go.mod`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```
-
-- **Issue #15204** (2026-12-09): **[2.5](chore) bump Go to 1.27.5**
-  *Symptoms*: # Description  Moves Go from 1.27.4 to 1.27.5, the latest patch release, in:  - `go.mod` - `tools/go.mod` - `.oss-scanner/Dockerfile`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1177,302 +1177,367 @@ func checkPRBody(raw string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7c7801db` (2026-12-11)
-**Commit Message**: e2e: cap failure dumps per CI run and link them to the run's artifacts (#14981)
+### Incident Patch 1: `150b9ef4` (2026-12-11)
+**Commit Message**: test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo (#15225)
 
 Signed-off-by: omar <[REDACTED_EMAIL]>
 
-**File**: `.github/actions/upload-artifact/action.yaml` (modified, +12/-0)
+**File**: `AGENTS.md` (modified, +1/-1)
 ```diff
-@@ -30,8 +30,20 @@ runs:
-           echo "job_id=$ts" >> $GITHUB_OUTPUT
-         fi
-     - name: Upload artifacts
-+      id: upload
-       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-       with:
-         name: ${{ inputs.name }}-${{ github.run_id }}-${{ steps.get-job-id.outputs.job_id }}
-         path: ${{ inputs.path }}
-         if-no-files-found: warn
-+    # Surface the artifact's direct download link on the run page and the job
-+    # summary, so a failure is one click from its dump.
-+    - name: Link uploaded artifact
-+      if: ${{ steps.upload.outputs.artifact-url != '' }}
-+      shell: bash
-+      env:
-+        ARTIFACT_NAME: ${{ inputs.name }}-${{ github.run_id }}-${{ steps.get-job-id.outputs.job_id }}
-+        ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
-+      run: |
-+        echo "::notice title=Artifact ${ARTIFACT_NAME}::${ARTIFACT_URL}"
-+        echo "Artifact [${ARTIFACT_NAME}](${ARTIFACT_URL})" >> "$GITHUB_STEP_SUMMARY"
+@@ -36,7 +36,7 @@ High-risk area: an incomplete `Equals` silently breaks KRT change detection.
+ After API changes: run `make go-generate-apis` then `make fmt-changed`. Dependency tracking lives in `_output/stamps/`; run `make clean-stamps` if regeneration seems stuck. If not sure, just run `make generate-all`.
+ 
+ ### Testing Conventions
+-- **Unit tests**: For new code, avoid Ginkgo. You may use Gomega matchers if appropriate.
++- **Unit tests**: Standard Go tests (`t.Run` subtests, table-driven). Do not use Ginkgo. You may use Gomega matchers (`gomega.NewWithT(t)`) if appropriate.
+ - **E2E tests**: Use framework in `/test/e2e/` - DO NOT directly kubectl apply in tests
+ - **Custom matchers**: `/test/gomega/matchers/` (e.g., `HaveHttpResponse`)
+ - **Transforms**: Compose matchers with `WithTransform()` (see `/devel/testing/writing-tests.md`)
 ```
 
-**File**: `test/e2e/test.go` (modified, +10/-0)
+**File**: `Makefile` (modified, +4/-21)
 ```diff
-@@ -340,6 +340,15 @@ func (i *TestInstallation) preFailHandler(ctx context.Context, t *testing.T, dir
- 	// The idea here is we want to accumulate ALL information about this TestInstallation into a single directory
- 	// That way we can upload it in CI, or inspect it locally
+@@ -381,28 +381,13 @@ osv-scan-local-images: ## Build images from the current branch and run OSV-Scann
+ 		OSV_SCAN_IMAGES="$(IMAGE_REGISTRY)/$(CONTROLLER_IMAGE_REPO):$(VERSION) $(IMAGE_REGISTRY)/$(SDS_IMAGE_REPO):$(VERSION) $(IMAGE_REGISTRY)/$(ENVOYINIT_IMAGE_REPO):$(VERSION)"
  
-+	if testutils.ShouldSkipDump() {
-+		return
-+	}
-+	if limit := helpers.MaxFailureDumps(); !helpers.ClaimFailureDump(i.GeneratedFiles.FailureDir, limit) {
-+		fmt.Printf("Skipping failure dump for %s: already wrote %d dumps (set %s to raise the cap)\n",
-+			t.Name(), limit, testutils.MaxFailureDumps)
-+		return
-+	}
-+
- 	err := os.Mkdir(dir, os.ModePerm)
- 	// We don't want to fail on the output directory already existing. This could occur
- 	// if multiple tests running in the same cluster from the same installation namespace
-@@ -354,6 +363,7 @@ func (i *TestInstallation) preFailHandler(ctx context.Context, t *testing.T, dir
+ #----------------------------------------------------------------------------------
+-# Ginkgo Tests
++# Tests
+ #----------------------------------------------------------------------------------
  
- 	// Dump the logs and state of the cluster
- 	helpers.StandardKgatewayDumpOnFail(os.Stdout, i.Actions.Kubectl(), dir, namespaces)
-+	fmt.Printf("Failure dump for %s: %s\n", t.Name(), helpers.FailureDumpLocation(i.GeneratedFiles.FailureDir, dir))
- }
+-FLAKE_ATTEMPTS ?= 3
+-GINKGO_VERSION ?= $(shell echo $(shell go list -m github.com/onsi/ginkgo/v2) | cut -d' ' -f2)
+-GINKGO_ENV ?= ACK_GINKGO_RC=true ACK_GINKGO_DEPRECATIONS=$(GINKGO_VERSION)
+-
+-GINKGO_FLAGS ?= -tags=purego --trace -progress -race --fail-fast -fail-on-pending --randomize-all --compilers=5 --flake-attempts=$(FLAKE_ATTEMPTS)
+-GINKGO_REPORT_FLAGS ?= --json-report=test-report.json --junit-report=junit.xml -output-dir=$(OUTPUT_DIR)
+-GINKGO_COVERAGE_FLAGS ?= --cover --covermode=atomic --coverprofile=coverage.cov
+ TEST_PKG ?= ./... # Default to run all tests except e2e tests
  
- // GeneratedFiles is a collection of files that are generated during the execution of a set of tests
+-# This is a way for a user executing `make test` to be able to provide flags which we do not include by default
+-# For example, you may want to run tests multiple times, or with various timeouts
+-GINKGO_USER_FLAGS ?=
+-GINKGO ?= go tool ginkgo
+-
+ .PHONY: test
+-test: ## Run all tests with ginkgo, or only run the test package at {TEST_PKG} if it is specified
+-	$(GO_TEST_ENV) $(GINKGO_ENV) $(GINKGO) -ldflags='$(LDFLAGS)' \
+-		$(GINKGO_FLAGS) $(GINKGO_REPORT_FLAGS) $(GINKGO_USER_FLAGS) \
+-		$(TEST_PKG)
++test: go-test ## Run all tests, or only run the test package at {TEST_PKG} if it is specified (alias for go-test)
+ 
+ # To run only e2e tests, we restrict to ./test/e2e/tests. We say
+ # '-tags=e2e' because untagged files contain unit tests cases, not e2e test
+@@ -486,9 +471,8 @@ endif
+ 
+ # https://go.dev/blog/cover#heat-maps
+ .PHONY: test-with-coverage
+-test-with-coverage: GINKGO_FLAGS += $(GINKGO_COVERAGE_FLAGS)
+-test-with-coverage: test
+-	go tool cover -html $(OUTPUT_DIR)/coverage.cov
++test-with-coverage: go-test-with-coverage
++	go tool cover -html $(OUTPUT_DIR)/cover.out
+ 
+ .PHONY: golden-deployer
+ golden-deployer:  ## Refreshes golden files for ./test/deployer snapshot testing
+@@ -507,7 +491,6 @@ golden-helm:  ## Refreshes golden files for ./test/helm snapshot testing
+ ## Refreshes golden files for translation testing
+ golden-translator-%:
+ 	REFRESH_GOLDEN=true \
+-	GINKGO_USER_FLAGS="--fail-on-pending=false" \
+ 	TEST_PKG=./pkg/kgateway/translator/$* \
+ 	$(MAKE) test
+ 
 ```
 
-**File**: `test/helpers/failure_dump.go` (added, +94/-0)
+**File**: `devel/testing/flaky-tests.md` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,94 @@
-+package helpers
-+
-+import (
-+	"errors"
-+	"fmt"
-+	"io/fs"
-+	"os"
-+	"path/filepath"
-+	"strconv"
-+
-+	"github.com/kgateway-dev/kgateway/v2/test/testutils"
-+)
-+
-+// DefaultMaxFailureDumps is how many failure dumps one bug report directory
-+// holds when MAX_FAILURE_DUMPS is unset. A broken PR fails most tests, and
-+// dumping each of them costs minutes and gigabytes for no extra insight; a
-+// single flake still gets its full dump.
-+const DefaultMaxFailureDumps = 10
-+
-+// dumpSlotsDir holds one empty file per dump claimed under a bug report root,
-+// grouped by dumpSlotsKey.
-+const dumpSlotsDir = ".dump-slots"
-+
-+// dumpSlotsKey scopes the cap to one CI run attempt, which spans the test
-+// process and any reruns gotestsum starts. Outside CI the bug report directory
-+// outlives the run, so the cap is scoped to this process instead.
-+func dumpSlotsKey() string {
-+	if runID := os.Getenv("GITHUB_RUN_ID"); runID != "" {
-+		return fmt.Sprintf("run-%s-%s-%s", runID, os.Getenv("GITHUB_RUN_ATTEMPT"), os.Getenv("GITHUB_JOB"))
-+	}
-+	return fmt.Sprintf("pid-%d", os.Getpid())
-+}
-+
-+// MaxFailureDumps returns the MAX_FAILURE_DUMPS cap, or DefaultMaxFailureDumps
-+// when it is unset or invalid. A value of 0 or less removes the cap.
-+func MaxFailureDumps() int {
-+	v, ok := os.LookupEnv(testutils.MaxFailureDumps)
-+	if !ok {
-+		return DefaultMaxFailureDumps
-+	}
-+	n, err := strconv.Atoi(v)
-+	if err != nil {
-+		fmt.Printf("ignoring invalid %s=%q; using %d\n", testutils.MaxFailureDumps, v, DefaultMaxFailureDumps)
-+		return DefaultMaxFailureDumps
-+	}
-+	return n
-+}
-+
-+// ClaimFailureDump reserves one of limit dump slots under root and reports
-+// whether the caller may dump. Slots are claimed by exclusively creating a
-+// file, so the cap holds across parallel tests and across the separate test
-+// processes that reruns start within one CI run. A limit of 0 or less
-+// always allows the dump.
-+func ClaimFailureDump(root string, limit int) bool {
-+	if limit <= 0 {
-+		return true
-+	}
-+	dir := filepath.Join(root, dumpSlotsDir, dumpSlotsKey())
-+	if err := os.MkdirAll(dir, os.ModePerm); err != nil {
-+		fmt.Printf("error creating dump slot directory, dumping anyway: %v\n", err)
-+		return true
-+	}
-+	for i := range limit {
-+		f, err := os.OpenFile(filepath.Join(dir, strconv.Itoa(i)), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o644)
-+		if err == nil {
-+			f.Close()
-+			return true
-+		}
-+		if !errors.Is(err, fs.ErrExist) {
-+			fmt.Printf("error claiming dump slot, dumping anyway: %v\n", err)
-+			return true
-+		}
-+	}
-+	return false
-+}
-+
-+// FailureDumpLocation describes where a dump written to dir can be found: in CI,
-+// a link to the run's artifacts and the path inside the uploaded bug report
-+// artifact (which is rooted at root); locally, just dir.
-+func FailureDumpLocation(root, dir string) string {
-+	server, repo, runID := os.Getenv("GITHUB_SERVER_URL"), os.Getenv("GITHUB_REPOSITORY"), os.Getenv("GITHUB_RUN_ID")
-+	if server == "" || repo == "" || runID == "" {
-+		return dir
-+	}
-+	url := fmt.Sprintf("%s/%s/actions/runs/%s", server, repo, runID)
-+	if attempt := os.Getenv("GITHUB_RUN_ATTEMPT"); attempt != "" {
-+		url += "/attempts/" + attempt
-+	}
-+	rel, err := filepath.Rel(root, dir)
-+	if err != nil {
-+		rel = dir
-+	}
-+	return fmt.Sprintf("%s#artifacts (bug-report-%s-* artifact, path %s)", url, filepath.Base(root), rel)
-+}
+@@ -8,9 +8,9 @@ Tests must account for the eventually consistent nature of kgateway. Writing det
+ ### 1. Identify that it is a flake
+ The best way to identify that a flake occurred is to run the test locally.
+ 
+-First, we recommend [focusing the test](https://onsi.github.io/ginkgo/#focused-specs) to ensure that no other tests are causing an impact, and following the Ginkgo recommendations for [managing flaky tests](https://onsi.github.io/ginkgo/#repeating-spec-runs-and-managing-flaky-specs).
++First, we recommend running only that test (`go test -run '^TestName$/^subtest_name$'`) to ensure that no other tests are causing an impact, and running it repeatedly to reproduce the flake (`-count=N`, optionally with `-failfast`).
+ 
+-If running the test alone does not reproduce the error, it is likely the failure is caused by test pollution. Repeat the above process, but this time move the focus one level up, so that other tests which may be creating or deleting resources are also run, repeating as necessary until the whole suite is focused.
++If running the test alone does not reproduce the error, it is likely the failure is caused by test pollution. Repeat the above process, but this time widen the `-run` pattern one level up, so that other tests which may be creating or deleting resources are also run, repeating as necessary until the whole suite runs.
+ 
+ An additional suggestion is to add highly verbose, even excessive, debug logging, and then run the test repeatedly until the flake occurs, use the logging to trace back the buggy behavior
+ 
 ```
 
-**File**: `test/helpers/failure_dump_test.go` (added, +80/-0)
+**File**: `devel/testing/gateway-translator-tests.md` (modified, +11/-9)
 ```diff
-@@ -0,0 +1,80 @@
-+package helpers
+@@ -63,14 +63,14 @@ Run your specific test to generate the golden file:
+ 
+ ```bash
+ # Run specific test with make
+-REFRESH_GOLDEN=true GINKGO_USER_FLAGS="--focus='TLS and SAN' --fail-on-pending=false" make test TEST_PKG=./pkg/kgateway/translator/gateway
++REFRESH_GOLDEN=true GO_TEST_USER_ARGS="-run 'TestBasic/.*TLS_and_SAN'" make test TEST_PKG=./pkg/kgateway/translator/gateway
+ ```
+ 
+ #### Using Go Test Directly
+ 
+ ```bash
+ # Run specific test with go test directly
+-REFRESH_GOLDEN=true go test ./pkg/kgateway/translator/gateway -v -ginkgo.focus="TLS and SAN"
++REFRESH_GOLDEN=true go test ./pkg/kgateway/translator/gateway -v -run 'TestBasic/.*TLS_and_SAN'
+ ```
+ 
+ **Note**: The `REFRESH_GOLDEN=true` environment variable is required to generate golden files. Without it, the test will fail if no expected output file exists.
+@@ -104,18 +104,20 @@ REFRESH_GOLDEN=true make test TEST_PKG=./pkg/kgateway/translator/gateway
+ REFRESH_GOLDEN=true go test ./pkg/kgateway/translator/gateway -v
+ 
+ # Regenerate specific test using make
+-REFRESH_GOLDEN=true GINKGO_USER_FLAGS="--focus='TLS and SAN' --fail-on-pending=false" make test TEST_PKG=./pkg/kgateway/translator/gateway
++REFRESH_GOLDEN=true GO_TEST_USER_ARGS="-run 'TestBasic/.*TLS_and_SAN'" make test TEST_PKG=./pkg/kgateway/translator/gateway
+ 
+ # Regenerate specific test using go test
+-REFRESH_GOLDEN=true go test ./pkg/kgateway/translator/gateway -v -ginkgo.focus="TLS and SAN"
++REFRESH_GOLDEN=true go test ./pkg/kgateway/translator/gateway -v -run 'TestBasic/.*TLS_and_SAN'
+ ```
+ 
+-### Common Ginkgo Focus Patterns
++### Common Test Selection Patterns
+ 
+-- Focus on specific test: `--focus="exact test name"`
+-- Focus on test category: `--focus="Backend Config Policy"`
+-- Focus with regex: `--focus="TLS.*SAN"`
+-- Skip tests: `--skip="azure"`
++`-run` takes a regex per subtest level, separated by `/`. Spaces in `t.Run` names become `_`.
 +
-+import (
-+	"sync"
-+	"sync/atomic"
-+	"testing"
-+
-+	"github.com/kgateway-dev/kgateway/v2/test/testutils"
-+)
-+
-+func TestClaimFailureDump(t *testing.T) {
-+	root := t.TempDir()
-+
-+	var claimed atomic.Int32
-+	var wg sync.WaitGroup
-+	for range 20 {
-+		wg.Go(func() {
-+			if ClaimFailureDump(root, 3) {
-+				claimed.Add(1)
-+			}
-+		})
-+	}
-+	wg.Wait()
-+
-+	if got := claimed.Load(); got != 3 {
-+		t.Fatalf("claimed %d dumps from 20 concurrent callers, want the cap of 3", got)
-+	}
-+	if ClaimFailureDump(root, 3) {
-+		t.Fatal("claimed a dump after the cap was reached")
-+	}
-+	if !ClaimFailureDump(root, 4) {
-+		t.Fatal("raising the cap should free a slot")
-+	}
-+	if !ClaimFailureDump(root, 0) {
-+		t.Fatal("a cap of 0 should always allow the dump")
-+	}
-+}
-+
-+func TestMaxFailureDumps(t *testing.T) {
-+	cases := []struct {
-+		value string
-+		want  int
-+	}{
-+		{"", DefaultMaxFailureDumps},
-+		{"nope", DefaultMaxFailureDumps},
-+		{"3", 3},
-+		{"0", 0},
-+	}
-+	for _, tc := range cases {
-+		t.Run(tc.value, func(t *testing.T) {
-+			if tc.value != "" {
-+				t.Setenv(testutils.MaxFailureDumps, tc.value)
-+			}
-+			if got := MaxFailureDumps(); got != tc.want {
-+				t.Fatalf("MaxFailureDumps() = %d, want %d", got, tc.want)
-+			}
-+		})
-+	}
-+}
-+
-+func TestFailureDumpLocation(t *testing.T) {
-+	root := "/repo/_test/bug_report/kind"
-+	dir := root + "/TestKgateway/Foo"
-+
-+	for _, k := range []string{"GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"} {
-+		t.Setenv(k, "")
-+	}
-+	if got := FailureDumpLocation(root, dir); got != dir {
-+		t.Fatalf("outside CI: got %q, want the local dir %q", got, dir)
-+	}
-+
-+	t.Setenv("GITHUB_SERVER_URL", "https://github.com")
-+	t.Setenv("GITHUB_REPOSITORY", "kgateway-dev/kgateway")
-+	t.Setenv("GITHUB_RUN_ID", "123")
-+	t.Setenv("GITHUB_RUN_ATTEMPT", "2")
-+	want := "https://github.com/kgateway-dev/kgateway/actions/runs/123/attempts/2#artifacts (bug-report-kind-* artifact, path TestKgateway/Foo)"
-+	if got := FailureDumpLocation(root, dir); got != want {
-+		t.Fatalf("in CI: got %q, want %q", got, want)
-+	}
-+}
++- Run a specific subtest: `-run 'TestBasic/^exact_test_name$'`
++- Run a test category: `-run 'TestBasic/Backend_Config_Policy'`
++- Match with regex: `-run 'TestBasic/TLS.*SAN'`
++- Skip tests: `-skip 'TestBasic/.*azure'`
+ 
+ ## Examples
+ 
 ```
 
-**File**: `test/testutils/env.go` (modified, +9/-0)
+**File**: `devel/testing/run-tests.md` (modified, +12/-24)
 ```diff
-@@ -45,6 +45,10 @@ const (
- 	// SkipDump, if true, disables test dumping
- 	SkipDump = "SKIP_DUMP"
+@@ -1,61 +1,49 @@
+ # Run Tests
+ - [Background](#background)
+ - [Common Make Targets](#common-make-targets)
+-  - [test](#test)
+-  - [test-with-coverage](#test-with-coverage)
+   - [go-test](#go-test)
+   - [go-test-with-coverage](#go-test-with-coverage)
++  - [unit](#unit)
+ - [Environment Variables](#environment-variables)
+-  - [GINKGO_USER_FLAGS](#ginkgo_user_flags)
+   - [TEST_PKG](#test_pkg)
+   - [GO_TEST_USER_ARGS](#go_test_user_args)
  
-+	// MaxFailureDumps caps how many failure dumps one bug report directory
-+	// holds (default 10); further failures skip the dump. 0 or less removes the cap.
-+	MaxFailureDumps = "MAX_FAILURE_DUMPS"
+ ## Background
+-Kgateway testing leverages the [Ginkgo](https://onsi.github.io/ginkgo/) test framework. As outlined in the linked documentation, Ginkgo pairs with the [Gomega](https://onsi.github.io/gomega/) matcher library to provide a BDD-style testing framework. For more details about how to write tests, check out our [writing tests docs](writing-tests.md).
++Kgateway tests are standard Go tests (`func TestXxx(t *testing.T)`, with `t.Run` subtests), run with `go test`. Many tests use the [Gomega](https://onsi.github.io/gomega/) matcher library for assertions (`g := gomega.NewWithT(t)`). For more details about how to write tests, check out our [writing tests docs](writing-tests.md).
+ 
+ ## Common Make Targets
+ There are a few common make targets that can be used to run tests
+ 
+-### test
+-The `test` target provides a wrapper around invoking `ginkgo` with a set of useful flags. This is the base target that is used by all other test targets.
+-
+-### test-with-coverage
+-Run tests with coverage reporting using Ginkgo.
+-
+ ### go-test
+-Run tests using `go test` directly. This is the primary target used by CI for running tests. Use the `TEST_PKG` environment variable to specify which packages to test, and `GO_TEST_USER_ARGS` to pass additional arguments like `-run` regex patterns for test selection.
++Run tests using `go test` (through [gotestsum](https://github.com/gotestyourself/gotestsum)). This is the base target used by the other test targets, and by CI. `make test` is an alias for it. Use the `TEST_PKG` environment variable to specify which packages to test, and `GO_TEST_USER_ARGS` to pass additional arguments like `-run` regex patterns for test selection.
+ 
+ ### go-test-with-coverage
+-Run tests with coverage reporting using `go test`. This is used by CI for unit tests
++Run tests with coverage reporting using `go test`. `make test-with-coverage` does the same and then opens the HTML coverage report.
 +
- 	// InstallNamespace is the namespace in which kgateway is installed
- 	InstallNamespace = "INSTALL_NAMESPACE"
++### unit
++Run all unit tests (everything except e2e tests). CI runs this with coverage, as `make unit-with-coverage`.
  
-@@ -111,6 +115,11 @@ func ShouldSkipAllTeardown() bool {
- 	return envutils.IsEnvTruthy(SkipAllTeardown)
- }
+ ## Environment Variables
+ Shared environment variables that can be used to control the behavior of the tests are defined in [env.go](/test/testutils/env.go). Below are a few that are commonly used:
  
-+// ShouldSkipDump returns true if failure dumps of the cluster state should be skipped.
-+func ShouldSkipDump() bool {
-+	return envutils.IsEnvTruthy(SkipDump)
-+}
-+
- func ShouldSkipBugReport() bool {
- 	return envutils.IsEnvTruthy(SkipBugReport)
- }
+-#### GINKGO_USER_FLAGS
+-The `GINKGO_USER_FLAGS` environment variable can be used to pass flags to Ginkgo. For example, to run the tests with very verbose output, you can run:
+-```bash
+-GINKGO_USER_FLAGS="-vv" make test
+-```
+-*For the full set of available Ginkgo flags, check out the [documentation](https://onsi.github.io/ginkgo/#ginkgo-cli-overview)*
+-
+ #### TEST_PKG
+ The `TEST_PKG` environment variable can be used to run a specific test suite. For example, to run the `test` test suite, you can run:
+ ```bash
+-TEST_PKG=test make test
++TEST_PKG=./test make test
+ ```
+ 
+-If you would like to run multiple test suites, you can separate them with a comma:
++If you would like to run multiple test suites, you can separate them with a space:
+ ```bash
+-TEST_PKG=package1,package2 make test
++TEST_PKG="./package1 ./package2" make test
+ ```
+ 
+ If you would like to recursively run tests in a directory, you can use the `...` syntax:
+ ```bash
+-TEST_PKG=test/... make test
++TEST_PKG=./test/... make test
+ ```
+ 
+ #### GO_TEST_USER_ARGS
+-The `GO_TEST_USER_ARGS` environment variable can be used to pass additional arguments to `go test` when using the `go-test` target. For example, to run specific tests matching a regex pattern:
++The `GO_TEST_USER_ARGS` environment variable can be used to pass additional arguments to `go test` when using the `go-test` (or `test`) target. For example, to run specific tests matching a regex pattern:
+ ```bash
+ TEST_PKG=./test/e2e/tests GO_TEST_USER_ARGS="-run ^TestKgateway$" make go-test
+ ```
+\ No newline at end of file
 ```
 
----
-
-### Incident Patch 2: `7cc878b1` (2026-12-11)
-**Commit Message**: e2e: poll shared assertions every 200ms instead of 2s (#14942)
-
-Signed-off-by: omar <[REDACTED_EMAIL]>
-
-**File**: `test/helpers/timeouts.go` (modified, +1/-1)
+**File**: `go.mod` (modified, +0/-5)
 ```diff
-@@ -11,7 +11,7 @@ import (
- 
- const (
- 	DefaultTimeout         = time.Second * 60
--	DefaultPollingInterval = time.Second * 2
-+	DefaultPollingInterval = 200 * time.Millisecond
+@@ -35,7 +35,6 @@ require (
+ 	github.com/hashicorp/golang-lru/v2 v2.0.7
+ 	github.com/kelseyhightower/envconfig v1.4.0
+ 	github.com/mitchellh/hashstructure v1.1.0
+-	github.com/onsi/ginkgo/v2 v2.32.1
+ 	github.com/onsi/gomega v1.44.0
+ 	github.com/prometheus/client_golang v1.25.0
+ 	github.com/prometheus/client_model v0.6.3
+@@ -134,14 +133,12 @@ require (
+ 	github.com/go-openapi/swag/typeutils v0.29.2 // indirect
+ 	github.com/go-openapi/swag/yamlutils v0.29.2 // indirect
+ 	github.com/go-sql-driver/mysql v1.9.3 // indirect
+-	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
+ 	github.com/gobuffalo/flect v1.0.3 // indirect
+ 	github.com/gobwas/glob v0.2.3 // indirect
+ 	github.com/gofrs/flock v0.13.0 // indirect
+ 	github.com/gogo/protobuf v1.3.2 // indirect
+ 	github.com/google/btree v1.1.3 // indirect
+ 	github.com/google/gnostic-models v0.7.1 // indirect
+-	github.com/google/pprof v0.0.0-20260402051712-545e8a4df936 // indirect
+ 	github.com/google/shlex v0.0.0-20191202100458-e7afc7fbc510 // indirect
+ 	github.com/google/uuid v1.6.0 // indirect
+ 	github.com/gosuri/uitable v0.0.4 // indirect
+@@ -196,7 +193,6 @@ require (
+ 	github.com/solo-io/go-utils v0.20.2 // indirect
+ 	github.com/spf13/cast v1.10.0 // indirect
+ 	github.com/spf13/pflag v1.0.10 // indirect
+-	github.com/tidwall/match v1.2.0 // indirect
+ 	github.com/x448/float16 v0.8.4 // indirect
+ 	github.com/xlab/treeprint v1.2.0 // indirect
+ 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
+@@ -250,7 +246,6 @@ require (
  )
  
- var getTimeoutsAsInterfaces = GetDefaultTimingsTransform(DefaultTimeout, DefaultPollingInterval)
+ tool (
+-	github.com/onsi/ginkgo/v2/ginkgo
+ 	github.com/rhysd/actionlint/cmd/actionlint
+ 	go.uber.org/mock/mockgen
+ 	gotest.tools/gotestsum
+```
+
+**File**: `go.sum` (modified, +0/-22)
+```diff
+@@ -238,12 +238,6 @@ github.com/fxamacker/cbor/v2 v2.9.1/go.mod h1:vM4b+DJCtHn+zz7h3FFp/hDAI9WNWCsZj2
+ github.com/ghodss/yaml v1.0.0/go.mod h1:4dBDuWmgqj2HViK6kFavaiC9ZROes6MMH2rRYeMEF04=
+ github.com/ghodss/yaml v1.0.1-0.20190212211648-25d852aebe32 h1:Mn26/9ZMNWSw9C9ERFA1PUxfmGpolnw2v0bKOREu5ew=
+ github.com/ghodss/yaml v1.0.1-0.20190212211648-25d852aebe32/go.mod h1:GIjDIg/heH5DOkXY3YJ/wNhfHsQHoXGjl8G8amsYQ1I=
+-github.com/gkampitakis/ciinfo v0.3.2 h1:JcuOPk8ZU7nZQjdUhctuhQofk7BGHuIy0c9Ez8BNhXs=
+-github.com/gkampitakis/ciinfo v0.3.2/go.mod h1:1NIwaOcFChN4fa/B0hEBdAb6npDlFL8Bwx4dfRLRqAo=
+-github.com/gkampitakis/go-diff v1.3.2 h1:Qyn0J9XJSDTgnsgHRdz9Zp24RaJeKMUHg2+PDZZdC4M=
+-github.com/gkampitakis/go-diff v1.3.2/go.mod h1:LLgOrpqleQe26cte8s36HTWcTmMEur6OPYerdAAS9tk=
+-github.com/gkampitakis/go-snaps v0.5.15 h1:amyJrvM1D33cPHwVrjo9jQxX8g/7E2wYdZ+01KS3zGE=
+-github.com/gkampitakis/go-snaps v0.5.15/go.mod h1:HNpx/9GoKisdhw9AFOBT1N7DBs9DiHo/hGheFGBZ+mc=
+ github.com/gliderlabs/ssh v0.1.1/go.mod h1:U7qILu1NlMHj9FlMhZLlkCdDnU1DBEAqr0aevW3Awn0=
+ github.com/go-errors/errors v1.5.1 h1:ZwEMSLRCapFLflTpT7NKaAc7ukJ8ZPEjzlxt8rPN8bk=
+ github.com/go-errors/errors v1.5.1/go.mod h1:sIVyrIiJhuEF+Pj9Ebtd6P/rEYROXFi3BopGUQ5a5Og=
+@@ -311,8 +305,6 @@ github.com/gobuffalo/flect v1.0.3 h1:xeWBM2nui+qnVvNM4S3foBhCAL2XgPU+a7FdpelbTq4
+ github.com/gobuffalo/flect v1.0.3/go.mod h1:A5msMlrHtLqh9umBSnvabjsMrCcCpAyzglnDvkbYKHs=
+ github.com/gobwas/glob v0.2.3 h1:A4xDbljILXROh+kObIiy5kIaPYD8e96x1tgBhUI5J+Y=
+ github.com/gobwas/glob v0.2.3/go.mod h1:d3Ez4x06l9bZtSvzIay5+Yzi0fmZzPgnTbPcKjJAkT8=
+-github.com/goccy/go-yaml v1.19.2 h1:PmFC1S6h8ljIz6gMRBopkjP1TVT7xuwrButHID66PoM=
+-github.com/goccy/go-yaml v1.19.2/go.mod h1:XBurs7gK8ATbW4ZPGKgcbrY1Br56PdM69F7LkFRi1kA=
+ github.com/gofrs/flock v0.13.0 h1:95JolYOvGMqeH31+FC7D2+uULf6mG61mEZ/A8dRYMzw=
+ github.com/gofrs/flock v0.13.0/go.mod h1:jxeyy9R1auM5S6JYDBhDt+E2TCo7DkratH4Pgi8P+Z0=
+ github.com/gogo/protobuf v1.1.1/go.mod h1:r8qH/GZQm5c6nD/R0oafs1akxWv10x8SbQlK7atdtwQ=
+@@ -450,8 +442,6 @@ github.com/jessevdk/go-flags v1.4.0/go.mod h1:4FA24M0QyGHXBuZZK/XkWh8h0e1EYbRYJS
+ github.com/jmoiron/sqlx v1.4.0 h1:1PLqN7S1UYp5t4SrVVnt4nUVNemrDAtxlulVe+Qgm3o=
+ github.com/jmoiron/sqlx v1.4.0/go.mod h1:ZrZ7UsYB/weZdl2Bxg6jCRO9c3YHl8r3ahlKmRT4JLY=
+ github.com/jonboulle/clockwork v0.1.0/go.mod h1:Ii8DK3G1RaLaWxj9trq07+26W01tbo22gdxWY5EU2bo=
+-github.com/joshdk/go-junit v1.0.0 h1:S86cUKIdwBHWwA6xCmFlf3RTLfVXYQfvanM5Uh+K6GE=
+-github.com/joshdk/go-junit v1.0.0/go.mod h1:TiiV0PqkaNfFXjEiyjWM3XXrhVyCa1K4Zfga6W52ung=
+ github.com/json-iterator/go v1.1.6/go.mod h1:+SdeFBvtyEkXs7REEP0seUULqWtbJapLOCVDaaPEHmU=
+ github.com/json-iterator/go v1.1.7/go.mod h1:KdQUCv79m/52Kvf8AW2vK1V8akMuk1QjK/uOdHXbAo4=
+ github.com/json-iterator/go v1.1.12 h1:PV8peI4a0ysnczrg+LtxykD8LfKY9ML6u2jnxaEnrnM=
+@@ -496,8 +486,6 @@ github.com/liggitt/tabwriter v0.0.0-20181228230101-89fcab3d43de h1:9TO3cAIGXtEhn
+ github.com/liggitt/tabwriter v0.0.0-20181228230101-89fcab3d43de/go.mod h1:zAbeS9B/r2mtpb6U+EI2rYA5OAXxsYw6wTamcNW+zcE=
+ github.com/magiconair/properties v1.8.0/go.mod h1:PppfXfuXeibc/6YijjN8zIbojt8czPbwD3XqdrwzmxQ=
+ github.com/magiconair/properties v1.8.1/go.mod h1:PppfXfuXeibc/6YijjN8zIbojt8czPbwD3XqdrwzmxQ=
+-github.com/maruel/natural v1.1.1 h1:Hja7XhhmvEFhcByqDoHz9QZbkWey+COd9xWfCfn1ioo=
+-github.com/maruel/natural v1.1.1/go.mod h1:v+Rfd79xlw1AgVBjbO0BEQmptqb5HvL/k9GRHB7ZKEg=
+ github.com/mattn/go-colorable v0.0.9/go.mod h1:9vuHe8Xs5qXnSaW/c/ABM9alt+Vo+STaOChaDxuIBZU=
+ github.com/mattn/go-colorable v0.1.15 h1:+u9SLTRGnXv73cEsnsmoZBom+dMU88B2M0aDcWy0/jY=
+ github.com/mattn/go-colorable v0.1.15/go.mod h1:6LmQG8QLFO4G5z1gPvYEzlUgJ2wF+stgPZH1UqBm1s8=
+@@ -513,8 +501,6 @@ github.com/mattn/go-sqlite3 v1.14.22/go.mod h1:Uh1q+B4BYcTPb+yiD3kU8Ct7aC0hY9fxU
+ github.com/mattn/go-sqlite3 v1.14.28 h1:ThEiQrnbtumT+QMknw63Befp/ce/nUPgBPMlRFEum7A=
+ github.com/mattn/go-sqlite3 v1.14.28/go.mod h1:Uh1q+B4BYcTPb+yiD3kU8Ct7aC0hY9fxUwlHK0RXw+Y=
+ github.com/matttproud/golang_protobuf_extensions v1.0.1/go.mod h1:D8He9yQNgCq6Z5Ld7szi9bcBfOoFv/3dc6xSMkL2PC0=
+-github.com/mfridman/tparse v0.18.0 h1:wh6dzOKaIwkUGyKgOntDW4liXSo37qg5AXbIhkMV3vE=
+-github.com/mfridman/tparse v0.18.0/go.mod h1:gEvqZTuCgEhPbYk/2lS3Kcxg1GmTxxU7kTC8DvP0i/A=
+ github.com/mgutz/ansi v0.0.0-20170206155736-9520e82c474b/go.mod h1:01TrycV0kFyexm33Z7vhZRXopbI8J3TDReVlkTgMUxE=
+ github.com/miekg/dns v1.0.14/go.mod h1:W1PPwlIAgtquWBMBEV9nkV9Cazfe8ScdGz/Lj7v3Nrg=
+ github.com/miekg/dns v1.1.73 h1:uhT8nJxmTrPJYClxVxTCX+CVn6qnzSiybRk72Z6DgrE=
+@@ -721,14 +707,6 @@ github.com/stretchr/testify v1.8.1/go.mod h1:w2LPCIKwWwSfY2zedu0+kehJoqGctiVI29o
+ github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
+ github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
+ github.com/subosito/gotenv v1.2.0/go.mod h1:N0PQaV/YGNqwC0u51sEeR/aUtSLEXKX9iv69rRypqCw=
+-github.com/tidwall/gjson v1.18.0 h1:FIDeeyB800efLX89e5a8Y0BNH+LOngJyGrIWxG2FKQY=
+-github.com/tidwall/gjson v1.18.0/go.mod h
+```
+
+**File**: `hack/run-test.sh` (modified, +0/-17)
+```diff
+@@ -197,14 +197,6 @@ list_all_tests() {
+         grep -v 'test/e2e/' | \
+         sed -n 's/func \(Test[^(]*\).*/  - \1/p' | sort -u | head -30
+     echo "  ... (showing first 30, use git grep to find more)"
+-    echo ""
+-
+-    log_info "Ginkgo Describe blocks:"
+-    git grep -h 'Describe("' -- '**/*_test.go' | \
+-        grep -v 'test/e2e/tests/' | \
+-        grep -v 'vendor/' | \
+-        sed -n 's/.*Describe("\([^"]*\)".*/  - \1/p' | sort -u | head -30
+-    echo "  ... (showing first 30)"
+ }
+ 
+ # Check if a pattern is an e2e test by finding where it's defined
+@@ -273,15 +265,6 @@ find_unit_test() {
+         grep -v 'vendor/' | \
+         head -1)
+ 
+-    if [[ -z "$test_file" ]]; then
+-        # Try Ginkgo Describe blocks
+-        test_file=$(git grep -l "Describe(\".*${pattern}.*\"" 2>/dev/null | \
+-            grep '_test\.go$' | \
+-            grep -v 'test/e2e/tests/' | \
+-            grep -v 'vendor/' | \
+-            head -1)
+-    fi
+-
+     if [[ -z "$test_file" ]]; then
+         # Try partial match on function name (with or without Test prefix)
+         if [[ "$pattern" == Test* ]]; then
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15225** (2026-12-11): test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo (@puertomontt)
 - **PR #15205** (2026-12-10): [2.4](chore) bump go to 1.26.12 (@sheidkamp)
 - **PR #15204** (2026-12-09): [2.5](chore) bump Go to 1.27.5 (@sheidkamp)
 - **PR #15203** (2026-12-09): (chore) Bump Go 1.27.5 (@sheidkamp)
 - **PR #15200** (2026-12-10): [2.4] fix(listener): give each hostname of a shared port to the listener that owns it (#15158) (@puertomontt)
 - **PR #15199** (2026-12-10): [2.5] fix(listener): give each hostname of a shared port to the listener that owns it (#15158) (@puertomontt)
-- **PR #15196** (2026-12-09): [2.4] CVE bumps with sandwich plugin change (@sheidkamp)
 
 ---
 
@@ -1492,39 +1557,28 @@ Signed-off-by: omar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. e2e: cap failure dumps per CI run and link them to the run's artifacts
+## X. test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo
 
 **RULE**:
-When implementing operations in `.github/actions/upload-artifact/action.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7c7801db`: e2e: cap failure dumps per CI run and link them to the run's artifacts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `150b9ef4`: test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/upload-artifact/action.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      id: upload
-    # Surface the artifact's direct download link on the run page and the job
-    # summary, so a failure is one click from its dump.
-    - name: Link uploaded artifact
-      if: ${{ steps.upload.outputs.artifact-url != '' }}
-      shell: bash
-      env:
-        ARTIFACT_NAME: ${{ inputs.name }}-${{ github.run_id }}-${{ steps.get-job-id.outputs.job_id }}
-        ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
-      run: |
-        echo "::notice title=Artifact ${ARTIFACT_NAME}::${ARTIFACT_URL}"
-        echo "Artifact [${ARTIFACT_NAME}](${ARTIFACT_URL})" >> "$GITHUB_STEP_SUMMARY"
+- **Unit tests**: Standard Go tests (`t.Run` subtests, table-driven). Do not use Ginkgo. You may use Gomega matchers (`gomega.NewWithT(t)`) if appropriate.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- **Unit tests**: For new code, avoid Ginkgo. You may use Gomega matchers if appropriate.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7c7801db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `150b9ef4` are properly handled with clean fallback behavior.

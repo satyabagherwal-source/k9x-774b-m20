@@ -18512,3 +18512,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-12T18:11:12.876Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `be93e566` | Multi-dimensional audit evidence | 2026-12-12T18:11:27.733Z |
 | `learn-dom-d-0d18a0fb` | `project://hf-thinkingmachines-inkling-2-mini-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-base-learnings.md` | 2026-12-12T18:12:09.595Z |
+| `learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local` | `https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-12T18:25:52.906Z |
+| `learn-github-matthart1983-netwatch` | `https://github.com/matthart1983/netwatch` | `98319b96` | Multi-dimensional audit evidence | 2026-12-12T18:25:54.734Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `150b9ef4` | Multi-dimensional audit evidence | 2026-12-12T18:26:03.229Z |

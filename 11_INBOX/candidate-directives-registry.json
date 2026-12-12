@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T18:12:13.702Z",
+  "last_updated": "2026-12-12T18:26:14.348Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1687,14 +1687,14 @@
       "learning_id": "learn-github-svenstaro-miniserve"
     },
     {
-      "id": "CD-GFD9",
+      "id": "CD-X7PJ",
       "directive_title": "Empirical Invariant Guard in Cargo.lock",
-      "source_repo": "unhappychoice-gitlogue-learnings",
+      "source_repo": "matthart1983-netwatch-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-GFD9-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-X7PJ-empirical-invariant-guard-in-cargo-lock.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-11",
+      "date_staged": "2026-12-12",
       "domain_letter": "D"
     },
     {
@@ -139905,6 +139905,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-12",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-X2IS",
+      "directive_title": "convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo",
+      "source_repo": "kgateway-dev/kgateway",
+      "source_commit": "150b9ef4",
+      "staged_file": "11_INBOX/candidate-directives/CD-X2IS-convert-the-remaining-ginkgo-tests-to-plain-go-tests-and-drop-ginkgo.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-449180",
+      "directive_title": "Empirical Invariant Guard in Cargo.lock",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "matthart1983-netwatch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-449180-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-XARV",
+      "directive_title": "test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo",
+      "source_repo": "kgateway-dev-kgateway-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XARV-test-convert-the-remaining-ginkgo-tests-to-plain-go-tests-and-drop-ginkgo.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "K"
     }
   ]
 }

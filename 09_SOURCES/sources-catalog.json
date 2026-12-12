@@ -1665,8 +1665,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
     "sourceVersion": "hf-nvidia-qwen3.8-flash-next-fp4-local",
     "license": "Open-Source",
-    "contentHash": "52430e508ac615b55db0bc96a3f92508d8fde995498cf7e5093aa0b50ac0174f",
-    "lastHarvestedAt": "2026-12-06T10:26:46.272Z",
+    "contentHash": "577a3b5c6d0ba8f197dc6f6d8f909787e052cbe0e21726cb58d42c42d40f3325",
+    "lastHarvestedAt": "2026-12-12T18:25:52.906Z",
     "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local"
   },
   "hf-openmoss-team-moss-image-base": {
@@ -2843,10 +2843,10 @@
     "repository": "kgateway-dev/kgateway",
     "platform": "github",
     "sourceUrl": "https://github.com/kgateway-dev/kgateway",
-    "sourceVersion": "7c7801db",
+    "sourceVersion": "150b9ef4",
     "license": "Apache-2.0",
-    "contentHash": "a965ef72feba4c3d01ee8c91a28540baeeef532f93ca57445aec0c498dd87dcb",
-    "lastHarvestedAt": "2026-12-11T19:29:57.406Z",
+    "contentHash": "d76989ae946c1865eacffcbdb1554f44340e237e56e8dc05c183d7460f23dab4",
+    "lastHarvestedAt": "2026-12-12T18:26:03.229Z",
     "learningId": "learn-github-kgateway-dev-kgateway"
   },
   "freenet-freenet-core": {
@@ -11913,10 +11913,10 @@
     "repository": "matthart1983/netwatch",
     "platform": "github",
     "sourceUrl": "https://github.com/matthart1983/netwatch",
-    "sourceVersion": "54ce0f19",
+    "sourceVersion": "98319b96",
     "license": "MIT",
-    "contentHash": "4fc3c417f1de8dd4a8c315e57d55aa531b7c30e80c13d72bb9f92589f1719739",
-    "lastHarvestedAt": "2026-12-06T02:44:49.814Z",
+    "contentHash": "ebee75536ce660aec044580e2e2319c18d765f270d6c4354c6971723c325eb18",
+    "lastHarvestedAt": "2026-12-12T18:25:54.734Z",
     "learningId": "learn-github-matthart1983-netwatch"
   },
   "hf-prunaai-p-h3-image-comfy": {

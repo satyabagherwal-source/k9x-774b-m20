@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T18:12:14.091Z",
+  "last_updated": "2026-12-12T18:26:14.797Z",
   "total_records": 3935,
   "domains": {
     "A": {
@@ -15982,8 +15982,8 @@
       "title": "Architecture Intelligence: matthart1983/netwatch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-architecture-intelligence-matthart1983-netwatch-core-invar.md",
       "repository": "matthart1983/netwatch",
-      "content_hash": "ace9a2673766f8c7f502dc941d6829c1be7d0897709f30b55d2c3fe044d898dd",
-      "created_at": "2026-12-06T02:44:50.392Z"
+      "content_hash": "22a767276d544ac264636333b75eee26573065ba80cbd6a76db71ddcd5e6c963",
+      "created_at": "2026-12-12T18:25:55.596Z"
     },
     "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-core-invariants",
@@ -15991,8 +15991,8 @@
       "title": "Quality & Verification Intelligence: kgateway-dev/kgateway Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kgateway-dev-kgateway-quality-verification-intelligence-kgateway-dev-kgateway-co.md",
       "repository": "kgateway-dev/kgateway",
-      "content_hash": "59f3a93ca48a59c9c1bae1d69a09d94416cd8e037357832a9990788cb519bd92",
-      "created_at": "2026-12-10T00:31:46.538Z"
+      "content_hash": "eb94d1eafe7c7b1147f3d0307da24121962aff6385ab6a4a8ba45a36bb8794fb",
+      "created_at": "2026-12-12T18:26:04.083Z"
     },
     "domain_intelligence-architecture-intelligence-materializeinc-materialize-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-materializeinc-materialize-core-invariants",
@@ -16051,8 +16051,8 @@
       "title": "Architecture Intelligence: matthart1983-netwatch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matthart1983-netwatch-learnings-architecture-intelligence-matthart1983-netwatch-.md",
       "repository": "matthart1983-netwatch-learnings",
-      "content_hash": "2a308ecc44e0b0d7908a946af9a1079bea23f638ad6c04ac7310193288d7388b",
-      "created_at": "2026-12-06T02:45:07.956Z"
+      "content_hash": "4903ff993394f4381649b3486a74cfddc3019e88036bff6dbb2ad32f302dbbed",
+      "created_at": "2026-12-12T18:26:10.792Z"
     },
     "DOM-D-4E8F92EB": {
       "record_id": "DOM-D-4E8F92EB",
@@ -16153,8 +16153,8 @@
       "title": "Quality & Verification Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kgateway-dev-kgateway-learnings-quality-verification-intelligence-kgateway-dev-k.md",
       "repository": "kgateway-dev-kgateway-learnings",
-      "content_hash": "ddfab64a2dcb7bcfdb27cd972405919201cc4b9406b72c693f8129d4132cea93",
-      "created_at": "2026-12-10T00:31:53.884Z"
+      "content_hash": "d1b8f5d34a51e010ea510813775dc4a8f100472eded9e1607ef4558aee15e9e1",
+      "created_at": "2026-12-12T18:26:14.797Z"
     },
     "domain_intelligence-research-knowledge-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-inv",
@@ -21479,8 +21479,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/Qwen3.8-Flash-Next-FP4-Local Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-qwen3-8-flash-next-fp4-local-research-knowledge-intelligence-nvidia-qw.md",
       "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
-      "content_hash": "78a50a5518ea8b8fde8f0d03c9c1c2bff81bac07c11e82577304094892654230",
-      "created_at": "2026-12-02T11:19:03.459Z"
+      "content_hash": "5e2057a5b4381f1cc65b048a0a7593bcc90be0360c17bf33bd383fa7c0920ae2",
+      "created_at": "2026-12-12T18:25:53.355Z"
     },
     "domain_intelligence-technical-construction-intelligence-microsoft-react-native-windows-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-microsoft-react-native-windows-core-invarian",
@@ -21539,8 +21539,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-qwen3.8-flash-next-fp4-local-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings-research-knowledge-intelligence.md",
       "repository": "hf-nvidia-qwen3.8-flash-next-fp4-local-learnings",
-      "content_hash": "291833ffb63f73e3e5f5804d35fbd8c2cf0eb1c94c5e0070e2b7e24911c19858",
-      "created_at": "2026-12-02T11:19:23.222Z"
+      "content_hash": "48a6b5b0c6b8cb12c9f981d916fab05644663a017473d6659b1bd34b0ff1e9a0",
+      "created_at": "2026-12-12T18:26:12.429Z"
     },
     "DOM-H-E5AA5217": {
       "record_id": "DOM-H-E5AA5217",

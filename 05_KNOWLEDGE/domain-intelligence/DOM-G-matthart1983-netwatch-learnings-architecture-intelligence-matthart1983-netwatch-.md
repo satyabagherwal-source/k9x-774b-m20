@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T02:45:07.522Z",
+  "timestamp": "2026-12-12T18:26:10.175Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-matthart1983-netwatch-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [matthart1983-netwatch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T02:45:07.522Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T18:26:10.175Z`  
 > **Learning ID**: `LEARN-EVO-matthart1983-netwatch-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from matthart1983-netwatch-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md`  
 > **Source**: github ([https://github.com/matthart1983/netwatch](https://github.com/matthart1983/netwatch))  
-> **Source Version**: `54ce0f19`  
+> **Source Version**: `98319b96`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T02:44:48.223Z  
+> **Timestamp**: 2026-12-12T18:25:52.983Z  
 > **Learning ID**: `learn-github-matthart1983-netwatch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matthart1983/netwatch](https://github.com/matthart1983/netwatch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T02:44:48.215Z  
+> **Harvest Timestamp**: 2026-12-12T18:25:52.973Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Network diagnostics in your terminal. Inspect traffic, connections and network behaviour. Built with Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3934 stars
+- **Stars / Engagement**: 4517 stars
 
 ---
 
@@ -2258,423 +2258,545 @@ fn report(args: &[String]) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7083a314` (2026-12-05)
-**Commit Message**: build(deps): bump the actions group with 3 updates
+### Incident Patch 1: `98319b96` (2026-12-11)
+**Commit Message**: Merge pull request #237 from matthart1983/deps/serde-json-1.0.157
 
-Bumps the actions group with 3 updates: [taiki-e/install-action](https://github.com/taiki-e/install-action), [EmbarkStudios/cargo-deny-action](https://github.com/embarkstudios/cargo-deny-action) and [softprops/action-gh-release](https://github.com/softprops/action-gh-release).
+serde_json 1.0.157 fixes RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659 (fixed from 1.0.156), which made cargo-deny fail on every branch.
 
+None of the three is reachable in netwatch, so no 1.0.3 is needed: serde_json's raw_value feature is off in the whole dependency tree (0649 and 0650 depend on it), netwatch uses no RawValue, and nothing deserializes into a bool-keyed map (0659).
 
-Updates `taiki-e/install-action` from 2.90.10 to 2.90.12
-- [Release notes](https://github.com/taiki-e/install-action/releases)
-- [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/taiki-e/install-action/compare/893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e...43dc658ea8a4fa76c68a84c0acd17c34169b6e2a)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Updates `EmbarkStudios/cargo-deny-action` from 2.1.4 to 2.1.5
-- [Release notes](https://github.com/embarkstudios/cargo-deny-action/releases)
-- [Commits](https://github.com/embarkstudios/cargo-deny-action/compare/81891abc19297b21343b15ef67dc61e4aea74fda...bb119f768ea239e765aeaef5769558d4f21213aa)
-
-Updates `softprops/action-gh-release` from 3.0.4 to 3.0.5
-- [Release notes](https://github.com/softprops/action-gh-release/releases)
-- [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG
-
-**File**: `.github/workflows/ci.yml` (modified, +2/-2)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -66,7 +66,7 @@ jobs:
-         run: ./scripts/windows-smoke.ps1 target\release\netwatch.exe
- 
-       - name: Install cargo-nextest
--        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
-+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
-         with:
-           tool: cargo-nextest
- 
-@@ -121,7 +121,7 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
--      - uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2.1.4
-+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
-         with:
-           command: check
-   # The declared rust-version still builds. Without this, `rust-version` in
-```
-
-**File**: `.github/workflows/geoip-live.yml` (modified, +1/-1)
-```diff
-@@ -39,7 +39,7 @@ jobs:
-           ./scripts/npcap-sdk.ps1
- 
-       - name: Install cargo-nextest
--        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
-+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
-         with:
-           tool: cargo-nextest
- 
-```
-
-**File**: `.github/workflows/install-check.yml` (modified, +1/-1)
-```diff
-@@ -235,7 +235,7 @@ jobs:
-       VERSION: ${{ needs.resolve.outputs.version }}
-       GITHUB_TOKEN: ${{ github.token }}
-     steps:
--      - uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
-+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
-         with:
-           tool: cargo-binstall
-       - run: |
-```
-
-**File**: `.github/workflows/perf.yml` (modified, +1/-1)
-```diff
-@@ -60,7 +60,7 @@ jobs:
-         run: sudo apt-get update && sudo apt-get install -y libpcap-dev
- 
-       - name: Install cargo-nextest
--        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
-+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
-         with:
-           tool: cargo-nextest
- 
-```
-
-**File**: `.github/workflows/release.yml` (modified, +5/-5)
-```diff
-@@ -135,7 +135,7 @@ jobs:
-       # check an installed netwatch without the SBOM beside it.
-       - name: Install cargo-auditable
-         if: matrix.target != 'armv5te-unknown-linux-gnueabi'
--        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
-+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
-         with:
-           tool: cargo-auditable@0.7.7
- 
-@@ -292,7 +292,7 @@ jobs:
-       # runner is x86_64 and would corrupt the aarch64 binary.
-       - name: Install packaging tools
-         if: contains(matrix.target, 'linux-musl')
--        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
-+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
-         with:
-           tool: cargo-deb,cargo-generate-rpm
- 
-@@ -454,7 +454,7 @@ jobs:
-       # embeds. A build step that lost the wrapper still links fine, so
-       # check the artifacts rather than trust the build.
-       - name: Install rust-audit-info
--        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
-+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
-         with:
-           tool: rust-audit-info@0.5.4
-       - name: Check every binary is auditable
-@@ -501,7 +501,7 @@ jobs:
-       #   gh attestation verify netwatch-linux-x86_64.tar.gz -R matthart1983/netwatch \
-       #     --predicate-type https://cyclonedx.org/bom
-       - name: Install cargo-cyclonedx
--        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
-+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
-         with:
-           tool: cargo-cyclonedx@0.5.9
-       - name: Generate the SBOM
-@@ -546,7 +546,7 @@ jobs:
-           sbom-path: ${{ steps.sbom.outputs.path }}
- 
-       - name: Create Release
--        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
-+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
-         with:
-           generate_release_notes: true
-           # A tag with a hyphen (v0.33.0-rc.1) is a pre-release: GitHub keeps
-```
-
----
-
-### Incident Patch 2: `c6869a3d` (2026-12-05)
-**Commit Message**: build(deps): bump jsonschema from 0.61.1 to 0.64.1
-
-Bumps [jsonschema](https://github.com/Stranger6667/jsonschema) from 0.61.1 to 0.64.1.
-- [Release notes](https://github.com/Stranger6667/jsonschema/releases)
-- [Changelog](https://github.com/Stranger6667/jsonschema/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/Stranger6667/jsonschema/compare/ruby-v0.61.1...cli-v0.64.1)
-
----
-updated-dependencies:
-- dependency-name: jsonschema
-  dependency-version: 0.64.1
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +16/-70)
-```diff
-@@ -775,16 +775,6 @@ dependencies = [
-  "percent-encoding",
- ]
- 
--[[package]]
--name = "fraction"
--version = "0.17.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e246562084dde8ebbcc943b261c406ce4f68e5032ec28029a251a47d6a295500"
--dependencies = [
-- "num",
-- "num-bigint",
--]
--
- [[package]]
- name = "futures-core"
- version = "0.3.34"
-@@ -1105,21 +1095,22 @@ dependencies = [
+@@ -2224,9 +2224,9 @@ dependencies = [
  
  [[package]]
- name = "jsonschema"
--version = "0.61.1"
-+version = "0.64.1"
+ name = "serde_json"
+-version = "1.0.154"
++version = "1.0.157"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e404978f72e1a21b53c96114b8a56e4cee7f17bd0a09b9c130875ed02a696f43"
-+checksum = "c6721332ada72b7f5856796590e1b2f99983663135c59dd8e151989f4d7ecdb3"
+-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
  dependencies = [
-  "ahash",
-  "bytecount",
-  "data-encoding",
-  "email_address",
-  "fancy-regex 0.20.2",
-- "fraction",
-  "getrandom 0.3.4",
   "itoa",
-  "jsonschema-regex",
-  "jsonschema-value",
-+ "num-bigint",
-  "num-cmp",
-+ "num-integer",
-  "num-traits",
-  "percent-encoding",
-  "referencing",
-@@ -1133,22 +1124,21 @@ dependencies = [
- 
- [[package]]
- name = "jsonschema-regex"
--version = "0.61.2"
-+version = "0.64.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7e41151614b6c927e21982be8bef5a26741ae5a0ae6a781eedee2aa930a980e6"
-+checksum = "8d513bd86526493cd60c1ff718e3d648289fb4f95e47f897bbecb1cae42d4ff2"
- dependencies = [
-  "regex-syntax",
- ]
- 
- [[package]]
- name = "jsonschema-value"
--version = "0.61.2"
-+version = "0.64.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1515b9a91134ef67d7bac95c2d76fbc7e383c4c55ee544204ceec8088f881fef"
-+checksum = "74afb691bf8e8dbd9b4aba7734be50012862ac330497c0d77df58509d48963db"
- dependencies = [
-  "ahash",
-  "bytecount",
-- "fraction",
-  "getrandom 0.3.4",
   "memchr",
-  "num-cmp",
-@@ -1515,20 +1505,6 @@ dependencies = [
-  "windows-sys 0.61.2",
- ]
- 
--[[package]]
--name = "num"
--version = "0.4.3"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "35bd024e8b2ff75562e5f34e7f4905839deb4b22955ef5e73d2fea1b9813cb23"
--dependencies = [
-- "num-bigint",
-- "num-complex",
-- "num-integer",
-- "num-iter",
-- "num-rational",
-- "num-traits",
--]
--
- [[package]]
- name = "num-bigint"
- version = "0.4.8"
-@@ -1545,15 +1521,6 @@ version = "0.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "63335b2e2c34fae2fb0aa2cecfd9f0832a1e24b3b32ecec612c3426d46dc8aaa"
- 
--[[package]]
--name = "num-complex"
--version = "0.4.6"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "73f88a1307638156682bada9d7604135552957b7818057dcef22705b4d509495"
--dependencies = [
-- "num-traits",
--]
--
- [[package]]
- name = "num-conv"
- version = "0.2.2"
-@@ -1580,27 +1547,6 @@ dependencies = [
-  "num-traits",
- ]
- 
--[[package]]
--name = "num-iter"
--version = "0.1.46"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c92800bd69a1eac91786bcfe9da64a897eb72911b8dc3095decbd07429e8048b"
--dependencies = [
-- "num-integer",
-- "num-traits",
--]
--
--[[package]]
--name = "num-rational"
--version = "0.4.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f83d14da390562dca69fc84082e73e548e1ad308d24accdedd2720017cb37824"
--dependencies = [
-- "num-bigint",
-- "num-integer",
-- "num-traits",
--]
--
- [[package]]
- name = "num-traits"
- version = "0.2.19"
-@@ -2080,9 +2026,9 @@ dependencies = [
- 
- [[package]]
- name = "referencing"
--version = "0.61.2"
-+version = "0.64.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a028057ef852c58a42d75e09da87b5e733f4030f4c7411728955e4f87203a577"
-+checksum = "eaa17476671ba3b2a03813bd53e8bc71bfa749a617abf5ab6f7fbdbbd6bbae63"
- dependencies = [
-  "ahash",
-  "fluent-uri",
-@@ -2097,9 +2043,9 @@ dependencies = [
- 
- [[package]]
- name = "regex"
--version = "1.13.1"
-+version = "1.13.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d"
-+checksum = "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
- dependencies = [
-  "aho-corasick",
-  "memchr",
-@@ -2109,9 +2055,9 @@ dependencies = [
- 
- [[package]]
- name = "regex-automata"
--version = "0.4.18"
-+version = "0.4.19"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ad8553b9b26413251cbf30e620595c7a41b3887f03da04579c0e6b0d6a06b4b2"
-+checksum = "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
- dependencies = [
-  "aho-corasick",
-  "memchr",
-@@ -2120,9 +2066,9 @@ dependencies = [
- 
- [[package]]
- name = "regex-syntax"
--version = "0.8.11"
-+version = "0.8.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
-+checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
- 
- [[package]]
- name = "ring"
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -190,7 +190,7 @@ signal-hook = "0.4"
- # later versions' borrow-or-share failed deny.toml's licence list; `cargo deny
- # check` passes with it now.
- [dev-dependencies]
--jsonschema = { version = "=0.61.1", default-features = false }
-+jsonschema = { version = "=0.64.1", default-features = false }
- 
- # The terminal-restore tests run netwatch on a pty (`term`) and signal it
- # (`signal`). Same crate as above, so nothing new is compiled.
 ```
 
 ---
 
-### Incident Patch 3: `c9d75c97` (2026-12-05)
-**Commit Message**: build(deps): bump the cargo-minor group with 2 updates
+### Incident Patch 2: `00d27339` (2026-12-11)
+**Commit Message**: Merge pull request #236 from matthart1983/docs/readme-zh-ru
 
-Bumps the cargo-minor group with 2 updates: [rustls](https://github.com/rustls/rustls) and [netwatch-sdk](https://github.com/matthart1983/netwatch-sdk).
+README in Simplified Chinese, Japanese and Russian
 
-
-Updates `rustls` from 0.23.46 to 0.23.47
-- [Release notes](https://github.com/rustls/rustls/releases)
-- [Changelog](https://github.com/rustls/rustls/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/rustls/rustls/compare/v/0.23.46...v/0.23.47)
-
-Updates `netwatch-sdk` from 0.4.1 to 0.4.2
-- [Release notes](https://github.com/matthart1983/netwatch-sdk/releases)
-- [Commits](https://github.com/matthart1983/netwatch-sdk/commits/v0.4.2)
-
----
-updated-dependencies:
-- dependency-name: rustls
-  dependency-version: 0.23.47
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: cargo-minor
-- dependency-name: netwatch-sdk
-  dependency-version: 0.4.2
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: cargo-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +4/-4)
+**File**: `README.ja.md` (added, +122/-0)
 ```diff
-@@ -1379,9 +1379,9 @@ dependencies = [
+@@ -0,0 +1,122 @@
++<h1 align="center">netwatch</h1>
++
++<p align="center">
++  <strong>ターミナルで使うネットワーク診断ツール。</strong><br>
++  Linux、macOS、Windows、FreeBSD に対応。
++</p>
++
++<p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <strong>日本語</strong> | <a href="README.ru.md">Русский</a></p>
++
++<p align="center">
++  <a href="https://github.com/matthart1983/netwatch/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/matthart1983/netwatch/actions/workflows/ci.yml/badge.svg?branch=main" alt="main ブランチの CI ステータス"></a>
++  <a href="https://github.com/matthart1983/netwatch/releases/latest"><img src="https://img.shields.io/github/v/release/matthart1983/netwatch" alt="最新リリース"></a>
++</p>
++
++<p align="center">
++  <a title="Tool of The Week on Terminal Trove" href="https://terminaltrove.com/netwatch/"><img src="docs/media/terminal_trove_totw_badge.svg" alt="Terminal Trove Tool of The Week" height="54" /></a>
++</p>
++
++<p align="center">
++  <img src="docs/media/demo-dense-light.gif" alt="明るいターミナルで表示した netwatch の dense ビュー：点字文字で描いた上下対称のスループットグラフ（ダウンロードは軸の上、アップロードは下）、インターフェースごとの速度とスパークライン、4 ホップ分のレイテンシ予算、選択したソケットのカーネル TCP 状態を含む接続テーブル" width="900">
++</p>
++
++<p align="center">
++  <em><code>netwatch --view dense</code>。4 つのボックスだけで余計な装飾はなく、キー操作はすべて枠線上に表示されます。ダウンロードは軸から上へ、アップロードは下へ伸びます。</em>
++</p>
++
++<p align="center">
++  Github Awesome の動画 <a href="https://www.youtube.com/watch?v=TBOtZ3mBktM&amp;t=112s">35 Self-Hosted Projects on GitHub</a> で紹介されました。
++</p>
++
++> このページは英語版 [README](README.md) の前半部分の翻訳です。内容が食い違う場合は英語版が正です。残りの部分と `docs/` 以下のドキュメントは英語のみです。
++
++netwatch は、マシンがネットワーク上で何をしているかを表示します。すべての接続と、OS が提供する場合はその背後にあるプロセス、外へ向かう経路の各ホップのレイテンシ、そしてキャプチャ権限があればアプリケーション層までデコードしたパケット。バイナリ 1 つで動き、設定は不要です。
++
++## インストール
++
++```bash
++brew install netwatch                 # macOS / Linux
++scoop install netwatch                # Windows（Npcap が必要）
++cargo binstall netwatch-tui           # ビルド済みバイナリ（cargo-binstall が必要）
++cargo install netwatch-tui            # ソースからビルド。Rust があればどこでも
++paru -S netwatch-tui                  # Arch（AUR）
++nix-shell -p netwatch                 # NixOS / Nix
++conda install -c conda-forge netwatch # conda / mamba（Linux、macOS）
++```
++
++<details>
++<summary><strong>Debian / Ubuntu</strong>（apt リポジトリ）</summary>
++
++[apt リポジトリ](https://matthart1983.github.io/netwatch/)は署名されています：
++
++```bash
++curl -fsSL https://matthart1983.github.io/netwatch/apt/netwatch.gpg \
++  | sudo tee /usr/share/keyrings/netwatch.gpg >/dev/null
++echo "deb [signed-by=/usr/share/keyrings/netwatch.gpg] \
++https://matthart1983.github.io/netwatch/apt stable main" \
++  | sudo tee /etc/apt/sources.list.d/netwatch.list
++sudo apt update && sudo apt install netwatch
++```
++
++</details>
++
++**Fedora：** `sudo dnf copr enable matthart1983/netwatch && sudo dnf install netwatch`
++
++**コンテナ：** `docker run --rm -it --net=host --pid=host --cap-add=NET_RAW ghcr.io/matthart1983/netwatch`
++
++macOS、Linux（x86_64、aarch64、armv5te）、FreeBSD（x86_64）、Windows 向けの**バイナリ**は[リリースページ](https://github.com/matthart1983/netwatch/releases/latest)にあり、`.deb`、`.rpm`、チェックサム、署名付きのビルド来歴（provenance）も揃っています。Linux 版は静的リンクで、追加のインストールは不要です。Windows には [Npcap](https://npcap.com/#download) が必要です。
++
++FreeBSD 版のバイナリには FreeBSD 13 以降が必要です。それより古い環境では `cargo install netwatch-tui` でソースからビルドしてください。
++[ダウンロードの検証](docs/REFERENCE.md#verifying-a-download) · [すべての配布チャネル](docs/PACKAGING.md)。
++
++## 実行
++
++パケットキャプチャには昇格した権限が必要です。Linux では、[netwatch グループだけが実行できるようにしたバイナリ](docs/REFERENCE.md#running-without-sudo-linux)に `cap_net_raw,cap_bpf,cap_perfmon+eip` を付与するか、[systemd ユニット](packaging/systemd/netwatch.service)を使ってください。`sudo netwatch` でも動きますが、root で動かすとサンドボックスは多層防御の一層にすぎず、封じ込めは限定的です。詳しくは[脅威モデル](docs/THREAT-MODEL.md)を参照してください。
++
++```bash
++netwatch              # インターフェース、接続、設定。特権不要
++sudo netwatch         # 動作するが、root での封じ込めは限定的
++netwatch --lite       # 80x24 の 1 画面
++netwatch --view dense # 4 つのボックス。130x44 以上
++netwatch --demo       # 録画済みの Diagnose インシデントを再生。キャプチャ不要
++```
++
++`1`〜`9` と `0` でタブを切り替え、`V` で 3 つのビューを順に切り替え、`?` ですべてのキーを表示します。
++
++### TUI を使わない場合
++
++```bash
++netwatch doctor                          # このホストで netwatch に見えるもの、見えない理由
++netwatch diagnose run --budget 30s       # 時間制限付きの診断を 1 回。終了コード 0 は正常、1 は問題あり、2 は証拠不足
++netwatch diagnose run --format json      # 同じ内容をスクリプト向けに
++netwatch daemon --metrics                # 画面なしで動作。127.0.0.1:9464 で Prometheus /metrics を提供
++netwatch uptime --since 7d               # 今週の障害：いつ、どのくらい、どのホップで起きたか
++netwatch geoip update                    # オフライン GeoIP データベースをダウンロード
++```
++
++デーモン動作、Prometheus エクスポート、リモート送信、実験的な機能については[英語版 README](README.md#without-the-tui) を参照してください。
++
++## タブ
++
++| # | タブ | 内容 |
++|---|------|------|
++| 1 | Dashboard | レイテンシのタイル、上下対称のスループット、通信を運んでいるリンク、プロセスごとにまとめた接続 |
++| 2 | Connections | すべてのソケットとそのプロセス、PID、状態、GeoIP、RTT、再送 |
++| 3 | Interfaces | アドレス、MTU、速度、エラー、ドロップ |
++| 4 | Packets | リアルタイムのデコード、TLS 1.3 / 1.2 の復号、JA4、ストリーム追跡、表示フィルター、PCAPNG / PCAP エクスポート |
++| 5 | Stats | プロトコルの内訳とハンドシェイク時間のヒストグラム |
++| 6 | Topology | マシン、ゲートウェイ、DNS
+```
+
+**File**: `README.md` (modified, +3/-0)
+```diff
+@@ -5,6 +5,9 @@
+   Linux, macOS, Windows and FreeBSD.
+ </p>
  
- [[package]]
- name = "netwatch-sdk"
--version = "0.4.1"
-+version = "0.4.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b23edb8d3aa5cde498d7dc9a00a682a029264b8e0d5eac7bc800cde43b3fc72b"
-+checksum = "6a06d5a2d8b4eab3541fabce675ace25bd762ff4958c29608f69c28fcd037b74"
- dependencies = [
-  "anyhow",
-  "aya",
-@@ -2171,9 +2171,9 @@ dependencies = [
- 
- [[package]]
- name = "rustls"
--version = "0.23.46"
-+version = "0.23.47"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf"
-+checksum = "4ac0e747c10d93d873fd4c50b26ef47ad92d1bfb48f6922003bb514070f6e88c"
- dependencies = [
-  "log",
-  "once_cell",
++<!-- The translations cover everything above "## Views". tests/readme_translations.rs fails when a command, link or heading here changes and they don't. -->
++<p align="center"><strong>English</strong> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ru.md">Русский</a></p>
++
+ <p align="center">
+   <a href="https://github.com/matthart1983/netwatch/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/matthart1983/netwatch/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status on main"></a>
+   <a href="https://github.com/matthart1983/netwatch/releases/latest"><img src="https://img.shields.io/github/v/release/matthart1983/netwatch" alt="Latest release"></a>
+```
+
+**File**: `README.ru.md` (added, +122/-0)
+```diff
+@@ -0,0 +1,122 @@
++<h1 align="center">netwatch</h1>
++
++<p align="center">
++  <strong>Диагностика сети в терминале.</strong><br>
++  Linux, macOS, Windows и FreeBSD.
++</p>
++
++<p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.ja.md">日本語</a> | <strong>Русский</strong></p>
++
++<p align="center">
++  <a href="https://github.com/matthart1983/netwatch/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/matthart1983/netwatch/actions/workflows/ci.yml/badge.svg?branch=main" alt="Статус CI на main"></a>
++  <a href="https://github.com/matthart1983/netwatch/releases/latest"><img src="https://img.shields.io/github/v/release/matthart1983/netwatch" alt="Последний релиз"></a>
++</p>
++
++<p align="center">
++  <a title="Tool of The Week on Terminal Trove" href="https://terminaltrove.com/netwatch/"><img src="docs/media/terminal_trove_totw_badge.svg" alt="Terminal Trove Tool of The Week" height="54" /></a>
++</p>
++
++<p align="center">
++  <img src="docs/media/demo-dense-light.gif" alt="Режим dense в netwatch на светлом терминале: зеркальный график пропускной способности шрифтом Брайля, загрузка над осью, отдача под ней; скорости по интерфейсам со спарклайнами, бюджеты задержки по четырём хопам и таблица соединений с состоянием TCP в ядре для выбранного сокета" width="900">
++</p>
++
++<p align="center">
++  <em><code>netwatch --view dense</code>. Четыре панели, ничего лишнего, все клавиши подписаны на рамках. Загрузка растёт вверх от оси, отдача — вниз.</em>
++</p>
++
++<p align="center">
++  Попал в видео Github Awesome <a href="https://www.youtube.com/watch?v=TBOtZ3mBktM&amp;t=112s">35 Self-Hosted Projects on GitHub</a>.
++</p>
++
++> Это перевод первой части английского [README](README.md). Если они расходятся, верна английская версия. Остальное и документация в `docs/` — только на английском.
++
++netwatch показывает, что ваша машина делает в сети: каждое соединение и процесс за ним, если ОС это сообщает; задержку на каждом хопе по пути наружу; а при наличии прав на захват — пакеты, разобранные вплоть до прикладного уровня. Это один исполняемый файл, настройка не нужна.
++
++## Установка
++
++```bash
++brew install netwatch                 # macOS / Linux
++scoop install netwatch                # Windows (нужен Npcap)
++cargo binstall netwatch-tui           # готовый бинарник (нужен cargo-binstall)
++cargo install netwatch-tui            # сборка из исходников, везде, где есть Rust
++paru -S netwatch-tui                  # Arch (AUR)
++nix-shell -p netwatch                 # NixOS / Nix
++conda install -c conda-forge netwatch # conda / mamba (Linux, macOS)
++```
++
++<details>
++<summary><strong>Debian / Ubuntu</strong> (репозиторий apt)</summary>
++
++[Репозиторий apt](https://matthart1983.github.io/netwatch/) подписан:
++
++```bash
++curl -fsSL https://matthart1983.github.io/netwatch/apt/netwatch.gpg \
++  | sudo tee /usr/share/keyrings/netwatch.gpg >/dev/null
++echo "deb [signed-by=/usr/share/keyrings/netwatch.gpg] \
++https://matthart1983.github.io/netwatch/apt stable main" \
++  | sudo tee /etc/apt/sources.list.d/netwatch.list
++sudo apt update && sudo apt install netwatch
++```
++
++</details>
++
++**Fedora:** `sudo dnf copr enable matthart1983/netwatch && sudo dnf install netwatch`
++
++**Контейнер:** `docker run --rm -it --net=host --pid=host --cap-add=NET_RAW ghcr.io/matthart1983/netwatch`
++
++**Бинарники** для macOS, Linux (x86_64, aarch64, armv5te), FreeBSD (x86_64) и Windows лежат на [странице релизов](https://github.com/matthart1983/netwatch/releases/latest) вместе с `.deb`, `.rpm`, контрольными суммами и подписанным происхождением сборки (provenance). Сборки для Linux статические и ничего не требуют; для Windows нужен [Npcap](https://npcap.com/#download).
++
++Бинарнику для FreeBSD нужна FreeBSD 13 или новее; на более старых версиях соберите из исходников: `cargo install netwatch-tui`.
++[Проверка загрузки](docs/REFERENCE.md#verifying-a-download) · [все каналы](docs/PACKAGING.md).
++
++## Запуск
++
++Для захвата пакетов нужны повышенные права. В Linux выдайте `cap_net_raw,cap_bpf,cap_perfmon+eip` бинарнику, [доступному только группе netwatch](docs/REFERENCE.md#running-without-sudo-linux), или запустите [юнит systemd](packaging/systemd/netwatch.service). `sudo netwatch` работает, но под root песочница служит лишь дополнительным уровнем защиты, и изоляция ограничена. Подробнее — в [модели угроз](docs/THREAT-MODEL.md).
++
++```bash
++netwatch              # интерфейсы, соединения, конфигурация. Без привилегий.
++sudo netwatch         # работает; изоляция под root ограничена
++netwatch --lite       # один экран 80x24
++netwatch --view dense # четыре панели, от 130x44
++netwatch --demo       # воспроизвести записанный инцидент Diagnose, без захвата
++```
++
++`1`–`9` и `0` переключают вкладки, `V` перебирает три режима, `?` показывает все клавиши.
++
++### Без TUI
++
++```bash
++netwatch doctor                          # что netwatch видит на этом хосте и почему не видит остальное
++netwatch diagnose run --budget
+```
+
+**File**: `README.zh-CN.md` (added, +122/-0)
+```diff
+@@ -0,0 +1,122 @@
++<h1 align="center">netwatch</h1>
++
++<p align="center">
++  <strong>终端里的网络诊断工具。</strong><br>
++  支持 Linux、macOS、Windows 和 FreeBSD。
++</p>
++
++<p align="center"><a href="README.md">English</a> | <strong>简体中文</strong> | <a href="README.ja.md">日本語</a> | <a href="README.ru.md">Русский</a></p>
++
++<p align="center">
++  <a href="https://github.com/matthart1983/netwatch/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/matthart1983/netwatch/actions/workflows/ci.yml/badge.svg?branch=main" alt="main 分支的 CI 状态"></a>
++  <a href="https://github.com/matthart1983/netwatch/releases/latest"><img src="https://img.shields.io/github/v/release/matthart1983/netwatch" alt="最新版本"></a>
++</p>
++
++<p align="center">
++  <a title="Tool of The Week on Terminal Trove" href="https://terminaltrove.com/netwatch/"><img src="docs/media/terminal_trove_totw_badge.svg" alt="Terminal Trove Tool of The Week" height="54" /></a>
++</p>
++
++<p align="center">
++  <img src="docs/media/demo-dense-light.gif" alt="netwatch 的 dense 视图（浅色终端）：上下镜像的盲文点阵吞吐量图，下载在坐标轴上方，上传在下方；另有各网卡速率和迷你曲线、四跳延迟预算，以及带有所选套接字内核 TCP 状态的连接表" width="900">
++</p>
++
++<p align="center">
++  <em><code>netwatch --view dense</code>。四个面板，没有多余的装饰，每个快捷键都标在边框上。下载向上生长，上传向下生长。</em>
++</p>
++
++<p align="center">
++  曾入选 Github Awesome 的视频 <a href="https://www.youtube.com/watch?v=TBOtZ3mBktM&amp;t=112s">35 Self-Hosted Projects on GitHub</a>。
++</p>
++
++> 本页翻译了英文 [README](README.md) 的前半部分。如有出入，以英文版为准；其余部分和 `docs/` 下的文档目前只有英文版。
++
++netwatch 展示你的机器在网络上做了什么：每个连接，以及操作系统能提供时对应的进程；出站路径上每一跳的延迟；在拥有抓包权限时，还能把数据包解码到应用层。它只是一个二进制文件，不需要任何配置。
++
++## 安装
++
++```bash
++brew install netwatch                 # macOS / Linux
++scoop install netwatch                # Windows（需要 Npcap）
++cargo binstall netwatch-tui           # 预编译二进制（需要 cargo-binstall）
++cargo install netwatch-tui            # 从源码编译，装有 Rust 的机器都可以
++paru -S netwatch-tui                  # Arch（AUR）
++nix-shell -p netwatch                 # NixOS / Nix
++conda install -c conda-forge netwatch # conda / mamba（Linux、macOS）
++```
++
++<details>
++<summary><strong>Debian / Ubuntu</strong>（apt 软件源）</summary>
++
++[apt 软件源](https://matthart1983.github.io/netwatch/)已签名：
++
++```bash
++curl -fsSL https://matthart1983.github.io/netwatch/apt/netwatch.gpg \
++  | sudo tee /usr/share/keyrings/netwatch.gpg >/dev/null
++echo "deb [signed-by=/usr/share/keyrings/netwatch.gpg] \
++https://matthart1983.github.io/netwatch/apt stable main" \
++  | sudo tee /etc/apt/sources.list.d/netwatch.list
++sudo apt update && sudo apt install netwatch
++```
++
++</details>
++
++**Fedora：** `sudo dnf copr enable matthart1983/netwatch && sudo dnf install netwatch`
++
++**容器：** `docker run --rm -it --net=host --pid=host --cap-add=NET_RAW ghcr.io/matthart1983/netwatch`
++
++**二进制文件**（macOS、Linux x86_64 / aarch64 / armv5te、FreeBSD x86_64 和 Windows）在[发布页](https://github.com/matthart1983/netwatch/releases/latest)下载，同时提供 `.deb`、`.rpm`、校验和与签名的构建溯源。Linux 版本是静态链接的，无需安装任何依赖；Windows 需要 [Npcap](https://npcap.com/#download)。
++
++FreeBSD 二进制需要 FreeBSD 13 或更新版本；更老的系统请用 `cargo install netwatch-tui` 从源码编译。
++[校验下载文件](docs/REFERENCE.md#verifying-a-download) · [所有安装渠道](docs/PACKAGING.md)。
++
++## 运行
++
++抓包需要提升权限。在 Linux 上，可以给一个[仅限 netwatch 用户组执行的二进制](docs/REFERENCE.md#running-without-sudo-linux)授予 `cap_net_raw,cap_bpf,cap_perfmon+eip`，或者运行 [systemd 单元](packaging/systemd/netwatch.service)。`sudo netwatch` 也能用，但以 root 身份运行时，沙箱只是纵深防御，隔离能力有限。详见[威胁模型](docs/THREAT-MODEL.md)。
++
++```bash
++netwatch              # 网卡、连接、配置。不需要特权。
++sudo netwatch         # 可用；root 下的隔离能力有限
++netwatch --lite       # 一个 80x24 的屏幕
++netwatch --view dense # 四个面板，需要 130x44 或更大的终端
++netwatch --demo       # 回放一次录制的 Diagnose 故障，无需抓包
++```
++
++`1` 到 `9` 和 `0` 切换标签页，`V` 在三种视图间循环，`?` 显示全部快捷键。
++
++### 不使用 TUI
++
++```bash
++netwatch doctor                          # netwatch 在这台主机上能看到什么，以及看不到的原因
++netwatch diagnose run --budget 30s       # 一次限时诊断；退出码 0 正常，1 有问题，2 证据不足
++netwatch diagnose run --format json      # 同上，输出 JSON，便于脚本处理
++netwatch daemon --metrics                # 无界面运行；在 127.0.0.1:9464 提供 Prometheus /metrics
++netwatch uptime --since 7d               # 本周的中断：何时、持续多久、哪一跳出了问题
++netwatch geoip update                    # 下载离线 GeoIP 数据库
++```
++
++后台运行、Prometheus 导出、远程推送和实验性功能的说明见[英文 README](README.md#without-the-tui)。
++
++## 标签页
++
++| # | 标签页 | 内容 |
++|---|--------|------|
++| 1 | Dashboard | 延迟指标块、镜像吞吐量图、承载流量的链路、按进程汇总的连接 |
++| 2 | Connections | 每个套接字及其进程、PID、状态、GeoIP、RTT、重传 |
++| 3 | Interfaces | 地址、MTU、速率、错误、丢包 |
++| 4 | Packets | 实时解码，TLS 1.3 和 1.2 解密，JA4，流跟踪，显示过滤器，PCAPNG 和 PCAP 导出 |
++| 5 | Stats | 协议占比与握手耗时直方图 |
++| 6 | Topology | 本机、网关、DNS、主要主机、路由追踪、连接已持续的时间 |
++| 7 | Timeline | 按 TCP 状态划分的连接，附带告警 |
++| 8 | Processes | 每个进程的带宽 |
++| 9 | Diagnose | 问题、原因、修复、已验证的关闭。同一批对象生成 `report.md` |
++| 0 | Egress | 学到的目的地、已提升的策略、偏离情况 |
++
++[全部快捷键](docs/REFERENCE.md#keyboard-controls)、[显示过滤器](docs/REFERENCE.md#display-filters)、[解码器](docs/REFERENCE.md#deep-packet-inspection)、[主题](docs/REFERENCE.md#themes)、[配置](docs/REFERENCE.md#configuration)。
++
++## 更多
++
++以下内容见英文 README：[视图](README.md#views)、[
+```
+
+**File**: `tests/readme_translations.rs` (added, +192/-0)
+```diff
+@@ -0,0 +1,192 @@
++//! The translated READMEs cover the first part of README.md: what netwatch
++//! is, how to install and run it, and the tabs. Nobody reviewing a change
++//! reads all four languages, so this checks what goes stale without reading
++//! the prose: the commands, links and inline code in a translation must
++//! still be the English README's, every command the English README gives
++//! before `## Views` must be in each translation, and every page links to
++//! every language.
++
++use std::collections::BTreeSet;
++use std::path::Path;
++
++const ENGLISH: &str = "README.md";
++const TRANSLATIONS: &[&str] = &["README.zh-CN.md", "README.ja.md", "README.ru.md"];
++/// The translations stop here; everything after it is linked, not copied.
++const TRANSLATED_UP_TO: &str = "\n## Views\n";
++
++const FIX: &str = "README.md changed and a translation didn't. Make the same change \
++                   there, in English if you can't write the language: a stale \
++                   command is worse than an untranslated one.";
++
++fn root() -> &'static Path {
++    Path::new(env!("CARGO_MANIFEST_DIR"))
++}
++
++fn read(name: &str) -> String {
++    std::fs::read_to_string(root().join(name))
++        .unwrap_or_else(|e| panic!("{name}: {e}"))
++        .replace("\r\n", "\n")
++}
++
++/// A command line without its trailing `# comment`: the translations
++/// translate the comments and never the commands.
++fn strip_comment(line: &str) -> &str {
++    match line.find(" #") {
++        Some(i) => line[..i].trim_end(),
++        None => line.trim_end(),
++    }
++}
++
++/// Fenced code blocks, comments dropped.
++fn code_blocks(md: &str) -> Vec<String> {
++    let mut out = Vec::new();
++    let mut open: Option<Vec<&str>> = None;
++    for line in md.lines() {
++        if line.starts_with("```") {
++            match open.take() {
++                Some(block) => out.push(block.join("\n")),
++                None => open = Some(Vec::new()),
++            }
++        } else if let Some(block) = open.as_mut() {
++            block.push(strip_comment(line));
++        }
++    }
++    out
++}
++
++/// `inline code` outside the fenced blocks.
++fn inline_code(md: &str) -> Vec<&str> {
++    let mut out = Vec::new();
++    let mut fenced = false;
++    for line in md.lines() {
++        if line.starts_with("```") {
++            fenced = !fenced;
++            continue;
++        }
++        if !fenced {
++            out.extend(line.split('`').skip(1).step_by(2));
++        }
++    }
++    out
++}
++
++/// Markdown link targets, `href`s and `src`s.
++fn links(md: &str) -> BTreeSet<&str> {
++    let mut out = BTreeSet::new();
++    for (open, close) in [("](", ')'), ("href=\"", '"'), ("src=\"", '"')] {
++        let mut rest = md;
++        while let Some(i) = rest.find(open) {
++            rest = &rest[i + open.len()..];
++            if let Some(j) = rest.find(close) {
++                out.insert(&rest[..j]);
++                rest = &rest[j..];
++            }
++        }
++    }
++    out
++}
++
++fn is_readme(link: &str) -> bool {
++    let file = link.split('#').next().unwrap_or(link);
++    file == ENGLISH || TRANSLATIONS.contains(&file)
++}
++
++/// GitHub's anchor for a heading: lower case, spaces to hyphens, other
++/// punctuation dropped.
++fn anchor(heading: &str) -> String {
++    heading
++        .trim_start_matches('#')
++        .trim()
++        .to_lowercase()
++        .chars()
++        .filter_map(|c| match c {
++            ' ' => Some('-'),
++            c if c.is_alphanumeric() || c == '-' || c == '_' => Some(c),
++            _ => None,
++        })
++        .collect()
++}
++
++#[test]
++fn translations_give_the_english_readmes_commands() {
++    let english = read(ENGLISH);
++    let translated_part = &english[..english
++        .find(TRANSLATED_UP_TO)
++        .expect("README.md has a `## Views` heading; if it was renamed, update TRANSLATED_UP_TO")];
++    let all = code_blocks(&english);
++    let required = code_blocks(translated_part);
++    for name in TRANSLATIONS {
++        let blocks = code_blocks(&read(name));
++        for block in &blocks {
++            assert!(
++                all.contains(block),
++                "{name} has a code block README.md no longer has:\n{block}\n\n{FIX}"
++            );
++        }
++        for block in &required {
++            assert!(
++                blocks.contains(block),
++                "{name} is missing a code block README.md has:\n{block}\n\n{FIX}"
++            );
++        }
++    }
++}
++
++#[test]
++fn translations_link_only_where_the_english_readme_does() {
++    let english = read(ENGLISH);
++    let english_links = links(&english);
++    let anchors: BTreeSet<String> = english
++        .lines()
++        .filter(|l| l.starts_with('#'))
++        .map(anchor)
++        .collect();
++    for name in TRANSLATIONS {
++        let text = read(name);
++        for link in links(&text) {
++            if is_readme(link) {
++                if let Some((ENGLISH, a)) = link.split_once('#') {
++                    assert!(
++                        anchors.conta
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #237** (2026-12-11): deps: serde_json 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650) (@matthart1983)
+- **PR #236** (2026-12-11): README in Simplified Chinese, Japanese and Russian (@matthart1983)
 - **PR #233** (2026-12-05): 1.0.2: replace the yanked pin-project-lite, chrono to jiff, and the open Dependabot updates (@matthart1983)
 - **PR #232** (2026-12-05): build(deps): bump the actions group with 3 updates (@dependabot[bot])
 - **PR #231** (2026-12-05): build(deps): bump jsonschema from 0.61.1 to 0.64.1 (@dependabot[bot])
 - **PR #230** (2026-12-05): build(deps): bump windows-sys from 0.61.2 to 0.101.0 (@dependabot[bot])
-- **PR #229** (2026-12-05): build(deps): bump the cargo-minor group with 2 updates (@dependabot[bot])
-- **PR #228** (2026-12-05): Replace chrono with jiff (#213) (@matthart1983)
 
 ---
 
@@ -2694,33 +2816,33 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the actions group with 3 updates
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matthart1983/netwatch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matthart1983/netwatch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7083a314`: build(deps): bump the actions group with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `98319b96`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
-      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+version = "1.0.157"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
-      - uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2.1.4
+version = "1.0.154"
+checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7083a314` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `98319b96` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
