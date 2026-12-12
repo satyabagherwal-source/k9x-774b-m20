@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T02:00:30.424Z",
+  "timestamp": "2026-12-12T09:13:56.418Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-envoyproxy-envoy-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [envoyproxy-envoy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T02:00:30.424Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T09:13:56.418Z`  
 > **Learning ID**: `LEARN-EVO-envoyproxy-envoy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from envoyproxy-envoy-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `16fd71f4`  
+> **Source Version**: `07137ac6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T01:59:00.658Z  
+> **Timestamp**: 2026-12-12T09:13:45.550Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T01:59:00.653Z  
+> **Harvest Timestamp**: 2026-12-12T09:13:45.545Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29367 stars
+- **Stars / Engagement**: 29371 stars
 
 ---
 
@@ -1073,195 +1073,188 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ab7dc2c2` (2026-12-10)
-**Commit Message**: deps: Update QUICHE to f1726ae (#50009)
+### Incident Patch 1: `3233bacb` (2026-12-11)
+**Commit Message**: watchdog: fix a crash in profile_action from a dangling factory context (#49512)
 
-Update QUICHE from a79cf0a to f1726ae
-https://github.com/google/quiche/compare/a79cf0a..f1726ae
+Commit Message: watchdog: fix a crash in profile_action from a dangling
+factory context
 
-Depends on envoyproxy/bazel-registry#413
+Additional Description:
+`GuardDogImpl` builds its actions from a `GuardDogActionFactoryContext`
+that is a local in its constructor. `ProfileAction` kept a reference to
+it and read `context_.api_` in `run()`, so the first watchdog event that
+ran the action crashed the guard dog thread. With the action on
+`MEGAMISS`, any main-thread stall over 1s crashes Envoy. This keeps
+`Api::Api&` instead, and documents on `createGuardDogActionFromProto`
+that the context is only valid during the call. Affects every release
+since 1.16.
 
-Registry:
-https://github.com/envoyproxy/bazel-registry/commit/d2a4f42879046fb1a0c67b4c3f29b7526be9f7ec
+Originally opened through security disclosure process but was determined
+to be a bug, not a CVE.
 
-```
-$ git log a79cf0a..f1726ae --date=short --no-merges --format="%ad %an %s"
+AI Disclaimer: code change created with AI assistance, fully reviewed by
+me prior to opening.
 
-2026-11-24 QUICHE team Bind wildcard ephemeral port directly for QUIC preferred-address tests
-2026-11-24 QUICHE team No public description
-2026-11-24 QUICHE team Vectorize HeaderValidator::IsValidHeaderValue with branch-free loops.
-2026-11-24 haoyuewang No public description
-2026-11-24 ianswett Defer ACK-only packets while delivering queued packets to a new session when the client sends SDAO.
-2026-11-25 QUICHE team Avoid hardcoding 64-bit slab capacity in AbidingObjectPoolTest
-2026-11-25 QUICHE team Fix 32 bit shift overflow in QuicPacketCreator.
-2026-11-25 QUICHE team Fix BandwidthSampler tests for OSS QUICHE and Chromium exports.
-2026-11-25 vasilvv Retain kernel timestamps in QuicReceivedPacket
-2026-11-30 QUICHE team Split HeaderValidator::IsValidHeaderValueChar into obs-text-specific helpers.
-2026-12-01 apaseltiner Update 
+Risk Level: Low
+Testing: New unit test `DoesNotUseFactoryContextAfterConstruction` fails
+without the fix and passes with it. Reproduced on released images from
+1.16.0 to main.
+Docs Changes: N/A
+Release Notes: Added.
+Platform Specific Features: N/A
 
-**File**: `.bazelrc` (modified, +1/-1)
+---------
+
+Signed-off-by: Derek Argueta <[REDACTED_EMAIL]>
+
+**File**: `changelogs/current/bug_fixes/watchdog__profile-action-dangling-context.rst` (added, +2/-0)
 ```diff
-@@ -26,7 +26,7 @@ common --noincompatible_disallow_ctx_resolve_tools
- common --legacy_external_runfiles
+@@ -0,0 +1,2 @@
++Fixed a crash in ``envoy.watchdog.profile_action``: the first time its watchdog event fired, the
++action read a factory context that had been destroyed when the guard dog finished construction.
+```
+
+**File**: `envoy/server/guarddog_config.h` (modified, +2/-1)
+```diff
+@@ -54,7 +54,8 @@ class GuardDogActionFactory : public Config::TypedFactory {
+    * Creates a particular GuardDog Action factory implementation.
+    *
+    * @param config supplies the configuration for the action.
+-   * @param context supplies the GuardDog Action's context.
++   * @param context supplies the GuardDog Action's context. It is only valid during this call:
++   *        keep the references it holds (api_, dispatcher_, stats_), not the context itself.
+    * @return GuardDogActionPtr the GuardDogAction object.
+    */
+   virtual GuardDogActionPtr createGuardDogActionFromProto(
+```
+
+**File**: `source/extensions/watchdog/profile_action/profile_action.cc` (modified, +4/-4)
+```diff
+@@ -43,7 +43,7 @@ ProfileAction::ProfileAction(
+               absl::StrCat(context.guarddog_name_, ".profile_action.successfully_captured"),
+               context.stats_.symbolTable())
+               .statName())),
+-      context_(context), timer_cb_(context_.dispatcher_.createTimer([this] {
++      api_(context.api_), timer_cb_(context.dispatcher_.createTimer([this] {
+         if (Profiler::Cpu::profilerEnabled()) {
+           Profiler::Cpu::stopProfiler();
+           running_profile_ = false;
+@@ -53,7 +53,7 @@ ProfileAction::ProfileAction(
+           return;
+         }
  
- common --registry=https://bcr.bazel.build/
--common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52
-+common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/dd50bf3bfb61842f973440451e9a631659ca98db
- # common --registry=file:///bazel-registry
- # this can be useful for dev
- # common --lockfile_mode=off
-```
-
-**File**: `MODULE.bazel` (modified, +1/-1)
-```diff
-@@ -78,7 +78,7 @@ bazel_dep(name = "proxy-wasm-rust-sdk", version = "0.2.5")
- bazel_dep(name = "qat-zstd", version = "1.0.0.envoy")
- bazel_dep(name = "qatlib", version = "26.02.0.envoy")
- bazel_dep(name = "qatzip", version = "2.0.0.envoy")
--bazel_dep(name = "quiche", version = "0.0.0-261124-a79cf0a.envoy")
-+bazel_dep(name = "quiche", version = "0.0.0-261208-f1726ae.envoy")
- bazel_dep(name = "ragel", version = "7.0.4-211228-d4577c9.envoy")
- bazel_dep(name = "re2", version = "2025-11-05.bcr.1")
- bazel_dep(name = "rules_apple", version = "5.4.0")
-```
-
-**File**: `MODULE.bazel.lock` (modified, +138/-138)
-```diff
-@@ -456,7 +456,7 @@
-     "https://bcr.bazel.build/modules/qat-zstd/1.0.0.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/qatlib/26.02.0.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/qatzip/2.0.0.envoy/MODULE.bazel": "not found",
--    "https://bcr.bazel.build/modules/quiche/0.0.0-261124-a79cf0a.envoy/MODULE.bazel": "not found",
-+    "https://bcr.bazel.build/modules/quiche/0.0.0-261208-f1726ae.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/ragel/7.0.4-211228-d4577c9.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/MODULE.bazel": "82fbcb2e42f9e0040e76ccc74c06c3e46dfd33c64ca359293f8b84df0e6dff4c",
-     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/source.json": "5c42389ad0e21fc06b95ad7c0b730008271624a2fa3292e0eab5f30e15adeee3",
-@@ -774,143 +774,143 @@
-     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/MODULE.bazel": "031c2f61e3f30853704948e722b6c3c7f7989780ee37bc431747cf3dc6cbe0b3",
-     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/source.json": "92e3cd6613957216e9954b59e7c944766cdd7e55e5684862a1434bd5132663de",
-     "https://bcr.bazel.build/modules/zstd/1.5.7/MODULE.bazel": "f5780cdbd6f4c5bb985a20f839844316fe48fb5e463056f372dbc37cfabdf450",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/aws-c-auth-testdata/0.10.4.envoy/MODULE.bazel": "ed40f4181373fb0e277d5511db521f5a77f5558141b5697499a9b22fa1dc96c4",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/aws-c-auth-testdata/0.10.4.envoy/source.json": "20b0d19dc5c1e83f57c1cbc7e54ab0131291cc2220b374b0d222e44a6a0d914e",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/MODULE.bazel": "0e1c910a92138c676bb6d800afe89bfc1d0ee52e28ab7269132079c6a0b2c9b1",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/source.json": "bce05c68d40741e7d3ef41318b27720bf43dafcf02e0491e3d1c9ed570637f78",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boost.headers/1.89.0.envoy.1/MODULE.bazel": "7e88398e1054b6d98f8a1c3388537a5dc150290d3f4eb2c0078730dbeda3c791",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boost.headers/1.89.0.envoy.1/source.json": "0d0c44b9f99dd15d4607e9346ed4e3804daf7eafbc423f75061bc334752aa55c",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boost.headers/1.89.0.envoy/MODULE.bazel": "c7205963786fdbe14f5a384ff5a3a04da66ed0cecfee3d3cedecf5be173dcb66",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boringssl-fips/0.20260929.0.envoy.1/MODULE.bazel": "5e634802b6ae4b25fb21ee82636c288b4ac5973fb5c981456751ec72a40ac463",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boringssl-fips/0.20260929.0.envoy.1/source.json": "054bd9dff1076a6caf66c47a44aeafad70ffa0e0f9e701daa43f157da6a8f3e3",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boringssl-source/0.20260929.0.envoy/MODULE.bazel": "d80ba9dddc69a8d1900428c2f0b128cd1a41f63f058b4b0bce668357f7ec66a0",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boringssl-source/0.20260929.0.envoy/source.json": "9c57158c4b3a2b2ac0188c472249d1faacbfcf3fd3fa822a4785836b391fe8b4",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/brotli/1.2.0-260930-42a2ed4.envoy/MODULE.bazel": "dce5f9c0643e0551aaeb0341ed90b994337ae3fbf232b584f2aaeae79ae47800",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/brotli/1.2.0-260930-42a2ed4.envoy/source.json": "c699301760293b6ffa07f1117aa1c1763683aeef33f1e10a061e1db342873860",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/cel-cpp/0.16.1.envoy/MODULE.bazel": "f835ee95427829db17d60fe1349839a759478fe89bb03c3869f39b5d6e56491d",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/cel-cpp/0.16.1.envoy/source.json": "decb295094395a4ef83e0562a82c58487d580e1a89e86cfa575c5705471dbac7",
--    "https://raw.githubusercontent.com
-```
-
-**File**: `api/.bazelrc` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
+-        if (!context_.api_.fileSystem().fileExists(profile_filename_)) {
++        if (!api_.fileSystem().fileExists(profile_filename_)) {
+           ENVOY_LOG_MISC(error, "Profile file {} wasn't created!", profile_filename_);
+         } else {
+           profiles_successfully_captured_.inc();
+@@ -82,14 +82,14 @@ void ProfileAction::run(
+     return;
+   }
  
- common --registry=https://bcr.bazel.build/
--common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52
-+common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/dd50bf3bfb61842f973440451e9a631659ca98db
+-  auto& fs = context_.api_.fileSystem();
++  auto& fs = api_.fileSystem();
+   if (!fs.directoryExists(path_)) {
+     ENVOY_LOG_MISC(error, "Profile Action: Directory path {} doesn't exist.", path_);
+     return;
+   }
  
- # Build settings
- build --incompatible_strict_action_env
-```
-
-**File**: `api/MODULE.bazel.lock` (modified, +19/-19)
-```diff
-@@ -526,25 +526,25 @@
-     "https://bcr.bazel.build/modules/zlib/1.3/MODULE.bazel": "6a9c02f19a24dcedb05572b2381446e27c272cd383aed11d41d99da9e3167a72",
-     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/MODULE.bazel": "031c2f61e3f30853704948e722b6c3c7f7989780ee37bc431747cf3dc6cbe0b3",
-     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/source.json": "92e3cd6613957216e9954b59e7c944766cdd7e55e5684862a1434bd5132663de",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/envoy_toolshed/0.5.31.envoy/MODULE.bazel": "7d27d78f8027c91d321e5c8ea700fa4d207630902845a906564fe5e185c93774",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/envoy_toolshed/0.5.31.envoy/source.json": "ca131ff29cbe0061f7e949d045356aaf0ac01cc7522ebad925580306d60e0dc2",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/envoy_toolshed_jq/0.5.31.envoy/MODULE.bazel": "18dc24a686ebceb8d98a27f262140e97f335f1cb81c8d9433b692701613bafac",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/envoy_toolshed_jq/0.5.31.envoy/source.json": "682247b74da7c4007ae81519a2af860d8120a7359723b3c5e0d281d38e867b7b",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/grpc/1.83.0.envoy/MODULE.bazel": "71ff92df79911a0975a09c1482791fd3983696383d4652277684e67884ac9d40",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/grpc/1.83.0.envoy/source.json": "39d70fd55602db781fc793f0417b7ecce8f2427e9fdaf6c18938e33acdc4d549",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/prometheus-metrics-model/0.6.2.envoy/MODULE.bazel": "40e1b9b9db52c3238fcc3e85c08ef35eb9157783e620009ed01eeed7631a9f67",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/prometheus-metrics-model/0.6.2.envoy/source.json": "0943a090f19491879321638e307bf6bea1459659fb8de4d85ff7e1eb153f12c9",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/protobuf/35.1.bcr.envoy/MODULE.bazel": "97206075bc75d7aa4c3d580f488ad19de0f374f192c9e93da9e071b4780d1f23",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/protobuf/37.0-rc3.bcr.envoy/MODULE.bazel": "818c400bcf240667187595bc0e9d96a210e7caad3fbf65e9642538af6f5944ba",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/protobuf/37.0-rc3.bcr.envoy/source.json": "5e6e30a9c9ac63888b4af3b5c8429b96a7e9c1d9e8d03933717eddc80e8754a5",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/protoc-gen-jsonschema/0.0.0-20230530-7680e49.envoy/MODULE.bazel": "bfa220406788d867e7358476be714494f0e7a9a2389fd67e826a04eff6dba4e5",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/protoc-gen-jsonschema/0.0.0-20230530-7680e49.envoy/source.json": "45bf54e4859f6031318404956ac2933654cc8494899fc84f1d4f5414c0e977ca",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/protoc-gen-validate/1.3.3.envoy.1/MODULE.bazel": "63b697734e7cb831eff5970d184518fd614e31b3cb46470ab1555690a2005dc0",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/protoc-gen-validate/1.3.3.envoy.1/source.json": "53ddbc94e66efe3b64ffbfd53c493cc757d1c03a3077bd1239e454657cfd1416",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/protoc-gen-validate/1.3.3.envoy/MODULE.bazel": "48db25694ec054d0bf9039ce2d51d292daf67b8ff8fc3c4071b43a807f313b41",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/rules_jq/0.0.1.envoy/MODULE.bazel": "8090e1bc10a859fe9283c2568db6e6fab1c484173f97d4307de91817576854c9",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/rules_jq/0.0.1.envoy/source.json": "ee505052c3c42793598b884a2a01f129d9b4f92067a628dbfeafd9aa73cbec5b"
-+    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/dd50bf3bfb61842f973440451e9a631659ca98db/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
-+    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/dd50bf
-```
-
-**File**: `bazel/deps.yaml` (modified, +1/-1)
-```diff
-@@ -999,7 +999,7 @@ quiche:
-   project_name: "QUICHE"
-   project_desc: "QUICHE (QUIC, HTTP/2, Etc) is Google‘s implementation of QUIC and related protocols"
-   project_url: "https://github.com/google/quiche"
--  release_date: "2026-11-24"
-+  release_date: "2026-12-08"
-   use_category:
-   - controlplane
-   - dataplane_core
-```
-
-**File**: `bazel/tests/codeql/.bazelrc` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- common --registry=https://bcr.bazel.build/
--common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52
-+common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/dd50bf3bfb61842f973440451e9a631659ca98db
+   // Generate file path for output and try to profile
+-  profile_filename_ = generateProfileFilePath(path_, context_.api_.timeSource());
++  profile_filename_ = generateProfileFilePath(path_, api_.timeSource());
  
- common --noincompatible_disallow_empty_glob
- common --noincompatible_disallow_ctx_resolve_tools
+   if (!Profiler::Cpu::profilerEnabled()) {
+     if (Profiler::Cpu::startProfiler(profile_filename_)) {
 ```
 
-**File**: `bazel/tests/codeql/MODULE.bazel.lock` (modified, +140/-140)
+**File**: `source/extensions/watchdog/profile_action/profile_action.h` (modified, +2/-1)
 ```diff
-@@ -470,7 +470,7 @@
-     "https://bcr.bazel.build/modules/qat-zstd/1.0.0.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/qatlib/26.02.0.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/qatzip/2.0.0.envoy/MODULE.bazel": "not found",
--    "https://bcr.bazel.build/modules/quiche/0.0.0-261124-a79cf0a.envoy/MODULE.bazel": "not found",
-+    "https://bcr.bazel.build/modules/quiche/0.0.0-261208-f1726ae.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/ragel/7.0.4-211228-d4577c9.envoy/MODULE.bazel": "not found",
-     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/MODULE.bazel": "82fbcb2e42f9e0040e76ccc74c06c3e46dfd33c64ca359293f8b84df0e6dff4c",
-     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/source.json": "5c42389ad0e21fc06b95ad7c0b730008271624a2fa3292e0eab5f30e15adeee3",
-@@ -786,145 +786,145 @@
-     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/MODULE.bazel": "031c2f61e3f30853704948e722b6c3c7f7989780ee37bc431747cf3dc6cbe0b3",
-     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/source.json": "92e3cd6613957216e9954b59e7c944766cdd7e55e5684862a1434bd5132663de",
-     "https://bcr.bazel.build/modules/zstd/1.5.7/MODULE.bazel": "f5780cdbd6f4c5bb985a20f839844316fe48fb5e463056f372dbc37cfabdf450",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/aws-c-auth-testdata/0.10.4.envoy/MODULE.bazel": "ed40f4181373fb0e277d5511db521f5a77f5558141b5697499a9b22fa1dc96c4",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/aws-c-auth-testdata/0.10.4.envoy/source.json": "20b0d19dc5c1e83f57c1cbc7e54ab0131291cc2220b374b0d222e44a6a0d914e",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/MODULE.bazel": "0e1c910a92138c676bb6d800afe89bfc1d0ee52e28ab7269132079c6a0b2c9b1",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/source.json": "bce05c68d40741e7d3ef41318b27720bf43dafcf02e0491e3d1c9ed570637f78",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boost.headers/1.89.0.envoy.1/MODULE.bazel": "7e88398e1054b6d98f8a1c3388537a5dc150290d3f4eb2c0078730dbeda3c791",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boost.headers/1.89.0.envoy.1/source.json": "0d0c44b9f99dd15d4607e9346ed4e3804daf7eafbc423f75061bc334752aa55c",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boost.headers/1.89.0.envoy/MODULE.bazel": "c7205963786fdbe14f5a384ff5a3a04da66ed0cecfee3d3cedecf5be173dcb66",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boringssl-fips/0.20260929.0.envoy.1/MODULE.bazel": "5e634802b6ae4b25fb21ee82636c288b4ac5973fb5c981456751ec72a40ac463",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boringssl-fips/0.20260929.0.envoy.1/source.json": "054bd9dff1076a6caf66c47a44aeafad70ffa0e0f9e701daa43f157da6a8f3e3",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boringssl-source/0.20260929.0.envoy/MODULE.bazel": "d80ba9dddc69a8d1900428c2f0b128cd1a41f63f058b4b0bce668357f7ec66a0",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/boringssl-source/0.20260929.0.envoy/source.json": "9c57158c4b3a2b2ac0188c472249d1faacbfcf3fd3fa822a4785836b391fe8b4",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/brotli/1.2.0-260930-42a2ed4.envoy/MODULE.bazel": "dce5f9c0643e0551aaeb0341ed90b994337ae3fbf232b584f2aaeae79ae47800",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/brotli/1.2.0-260930-42a2ed4.envoy/source.json": "c699301760293b6ffa07f1117aa1c1763683aeef33f1e10a061e1db342873860",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/cel-cpp/0.16.1.envoy/MODULE.bazel": "f835ee95427829db17d60fe1349839a759478fe89bb03c3869f39b5d6e56491d",
--    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52/modules/cel-cpp/0.16.1.envoy/source.json": "decb295094395a4ef83e0562a82c58487d580e1a89e86cfa575c5705471dbac7",
--    "https://raw.githubusercontent.com
+@@ -3,6 +3,7 @@
+ #include <chrono>
+ #include <optional>
+ 
++#include "envoy/api/api.h"
+ #include "envoy/extensions/watchdog/profile_action/v3/profile_action.pb.h"
+ #include "envoy/server/guarddog_config.h"
+ #include "envoy/thread/thread.h"
+@@ -33,7 +34,7 @@ class ProfileAction : public Server::Configuration::GuardDogAction {
+   Stats::Counter& profiles_attempted_;
+   Stats::Counter& profiles_successfully_captured_;
+   uint64_t profiles_started_ = 0;
+-  Server::Configuration::GuardDogActionFactoryContext& context_;
++  Api::Api& api_;
+   Event::TimerPtr timer_cb_;
+ };
+ 
+```
+
+**File**: `test/extensions/watchdog/profile_action/BUILD` (modified, +1/-0)
+```diff
+@@ -24,6 +24,7 @@ envoy_extension_cc_test(
+         "//source/extensions/watchdog/profile_action:config",
+         "//source/extensions/watchdog/profile_action:profile_action_lib",
+         "//test/common/stats:stat_test_utility_lib",
++        "//test/mocks/api:api_mocks",
+         "//test/mocks/event:event_mocks",
+         "//test/test_common:environment_lib",
+         "//test/test_common:simulated_time_system_lib",
+```
+
+**File**: `test/extensions/watchdog/profile_action/profile_action_test.cc` (modified, +28/-0)
+```diff
+@@ -1,4 +1,5 @@
+ #include <memory>
++#include <optional>
+ 
+ #include "envoy/common/time.h"
+ #include "envoy/config/bootstrap/v3/bootstrap.pb.h"
+@@ -15,6 +16,7 @@
+ #include "source/extensions/watchdog/profile_action/profile_action.h"
+ 
+ #include "test/common/stats/stat_test_utility.h"
++#include "test/mocks/api/mocks.h"
+ #include "test/test_common/environment.h"
+ #include "test/test_common/simulated_time_system.h"
+ #include "test/test_common/test_time.h"
+@@ -262,6 +264,32 @@ TEST_F(ProfileActionTest, ShouldNotProfileIfDirectoryDoesNotExist) {
+   EXPECT_FALSE(api_->fileSystem().directoryExists(nonexistant_path));
+ }
+ 
++// GuardDogImpl builds its actions from a factory context that is destroyed when its constructor
++// returns, so the action must not keep a reference to the context.
++TEST_F(ProfileActionTest, DoesNotUseFactoryContextAfterConstruction) {
++  envoy::extensions::watchdog::profile_action::v3::ProfileActionConfig config;
++  const std::string nonexistent_path = test_path_ + "/nonexistent_dir/";
++  config.set_profile_path(nonexistent_path);
++
++  std::optional<Server::Configuration::GuardDogActionFactoryContext> context;
++  context.emplace(Server::Configuration::GuardDogActionFactoryContext{*api_, *dispatcher_,
++                                                                      *stats_.rootScope(), "test"});
++  action_ = std::make_unique<ProfileAction>(config, *context);
++
++  // Put a context with a different Api in the same storage, as a later stack frame would.
++  testing::StrictMock<Api::MockApi> other_api;
++  EXPECT_CALL(other_api, fileSystem()).Times(0);
++  context.reset();
++  context.emplace(Server::Configuration::GuardDogActionFactoryContext{other_api, *dispatcher_,
++                                                                      *stats_.rootScope(), "test"});
++
++  const auto now = api_->timeSource().monotonicTime();
++  action_->run(envoy::config::bootstrap::v3::Watchdog::WatchdogAction::MEGAMISS,
++               {{Thread::ThreadId(10), now}}, now);
++
++  EXPECT_EQ(TestUtility::findCounter(stats_, "test.profile_action.attempted")->value(), 1);
++}
++
+ TEST_F(ProfileActionTest, ShouldNotProfileIfNoTids) {
+   // Create configuration.
+   envoy::extensions::watchdog::profile_action::v3::ProfileActionConfig config;
 ```
 
 ---
 
-### Incident Patch 2: `e214a7ed` (2026-12-10)
-**Commit Message**: [contrib/istio] check for null host metadata (#50046)
+### Incident Patch 2: `2cab0bda` (2026-12-11)
+**Commit Message**: mcp: Fix Content-Length mismatch when rewriting trace context before end_stream (#50077)
 
 <!--
 !!!ATTENTION!!!
@@ -1295,266 +1288,396 @@ need to disclose
 this usage in the PR description to ensure transparency.
 -->
 
-Commit Message: Add check for nullptr found in istio/proxy ASAN testing,
-in practice istiod **should** never configure in this fashion but this
-provides pointer safety against istiod bugs.
-Additional Description: This issue was found while troubleshooting an
-ASAN test for connect wait adapter, but isn't introduced by
+Commit Message:
+Additional Description: This PR was created with help from generative AI
+(Gemini). I fully understand the code.
+Risk Level: Low, bug fix for behavior gated by experimental option
+(`REWRITE_AND_REPARENT_SPAN`)
+Testing: Added unit tests
+Docs Changes:
+Release Notes:
+Pla
 
-**File**: `contrib/istio/filters/network/peer_metadata/source/peer_metadata.cc` (modified, +4/-1)
+**File**: `source/extensions/filters/http/mcp/mcp_filter.cc` (modified, +35/-9)
 ```diff
-@@ -344,7 +344,10 @@ bool UpstreamFilter::disableDiscovery() const {
-     return true;
+@@ -4,6 +4,7 @@
+ #include <array>
+ #include <cstddef>
+ #include <cstdint>
++#include <limits>
+ #include <memory>
+ #include <optional>
+ #include <string>
+@@ -37,6 +38,7 @@
+ #include "absl/status/status.h"
+ #include "absl/status/statusor.h"
+ #include "absl/strings/match.h"
++#include "absl/strings/numbers.h"
+ #include "absl/strings/str_cat.h"
+ #include "absl/strings/str_join.h"
+ #include "absl/strings/str_split.h"
+@@ -623,7 +625,7 @@ Http::FilterDataStatus McpFilter::decodeData(Buffer::Instance& data, bool end_st
+           return Http::FilterDataStatus::StopIterationNoBuffer;
+         } else {
+           passthrough_reason_ = Filters::Common::Mcp::Status::NotJsonRpc;
+-          return completeParsing(data);
++          return completeParsing(data, end_stream);
+         }
+       }
+ 
+@@ -636,7 +638,7 @@ Http::FilterDataStatus McpFilter::decodeData(Buffer::Instance& data, bool end_st
+         // partial-parse error is expected and intentionally ignored.
+         const absl::Status finalize_status = parser_->finishParse();
+         ENVOY_LOG(trace, "mcp early termination finalize status: {}", finalize_status.message());
+-        return completeParsing(data);
++        return completeParsing(data, end_stream);
+       }
+     }
+ 
+@@ -666,7 +668,7 @@ Http::FilterDataStatus McpFilter::decodeData(Buffer::Instance& data, bool end_st
+         return Http::FilterDataStatus::StopIterationNoBuffer;
+       }
+       passthrough_reason_ = Filters::Common::Mcp::Status::NotJsonRpc;
+-      return completeParsing(data);
++      return completeParsing(data, end_stream);
+     }
+     if (!final_status.ok() || truncated_by_limit) {
+       if (!shouldRejectRequest()) {
+@@ -677,7 +679,7 @@ Http::FilterDataStatus McpFilter::decodeData(Buffer::Instance& data, bool end_st
+           ENVOY_LOG(debug, "parse error in PASS_THROUGH mode; proceeding");
+           passthrough_reason_ = Filters::Common::Mcp::Status::ParseError;
+         }
+-        return completeParsing(data);
++        return completeParsing(data, end_stream);
+       }
+       Filters::Common::Mcp::Status status = Filters::Common::Mcp::Status::ParseError;
+       if (truncated_by_limit) {
+@@ -687,7 +689,7 @@ Http::FilterDataStatus McpFilter::decodeData(Buffer::Instance& data, bool end_st
+       sendErrorReply("reached end_stream or configured body size, don't get enough data.", status);
+       return Http::FilterDataStatus::StopIterationNoBuffer;
+     }
+-    return completeParsing(data);
++    return completeParsing(data, end_stream);
    }
  
--  if (discoveryDisabled(*host->metadata()) || discoveryDisabled(host->cluster().metadata())) {
-+  // Hosts built from endpoints without metadata have no metadata object.
-+  const auto& host_metadata = host->metadata();
-+  if ((host_metadata != nullptr && discoveryDisabled(*host_metadata)) ||
-+      discoveryDisabled(host->cluster().metadata())) {
-     ENVOY_LOG(trace, "Peer metadata discovery explicitly disabled via metadata");
-     return true;
-   }
-```
-
-**File**: `contrib/istio/filters/network/peer_metadata/test/peer_metadata_test.cc` (modified, +23/-0)
-```diff
-@@ -531,6 +531,29 @@ TEST_P(PeerMetadataUpstreamFilterTest, TestPeerMetadataConsumedAndPropagated) {
-   EXPECT_EQ(peer_info->baggage(), defaultBaggage);
+   return Http::FilterDataStatus::StopIterationAndWatermark;
+@@ -893,7 +895,7 @@ McpFilter::ProtocolVersionValidationResult McpFilter::validateProtocolVersion()
+   return ProtocolVersionValidationResult::Ok;
  }
  
-+// Hosts built from endpoints without metadata have a null metadata pointer. That must not
-+// disable discovery (or be dereferenced).
-+TEST_P(PeerMetadataUpstreamFilterTest, TestPeerMetadataConsumedWhenHostHasNoMetadata) {
-+  initialize();
-+  host_metadata_ = nullptr;
-+  setUpstreamHost(makeInternalListenerHost(std::get<1>(GetParam())));
+-Http::FilterDataStatus McpFilter::completeParsing(Buffer::Instance& data) {
++Http::FilterDataStatus McpFilter::completeParsing(Buffer::Instance& data, bool end_stream) {
+   parsing_complete_ = true;
+   is_mcp_request_ = parser_->isValidMcpRequest();
+ 
+@@ -999,7 +1001,7 @@ Http::FilterDataStatus McpFilter::completeParsing(Buffer::Instance& data) {
+       const auto& meta_fields = meta_value->struct_value().fields();
+       if (config_->propagateTraceContext().has_value()) {
+         injectTraceContextIntoHeaders(meta_fields, *headers);
+-        maybeReparentActiveSpan(meta_fields, *headers, data);
++        maybeReparentActiveSpan(meta_fields, *headers, data, end_stream);
+       }
+ 
+       if (config_->propagateBaggage().has_value()) {
+@@ -1111,7 +1113,7 @@ void McpFilter::setDynamicMetadataStatus(Protobuf::Struct metadata) {
+ // traceparent. We must rewrite the body so any upstream spans are descendants of the active span.
+ void McpFilter::maybeReparentActiveSpan(
+     const Protobuf::Map<std::string, Protobuf::Value>& meta_fields, Http::RequestHeaderMap& headers,
+-    Buffer::Instance& data) {
++    Buffer::Instance& data, bool end_stream) {
+   bool update_parent = false;
+   bool rewrite_body_and_headers = false;
+ 
+@@ -1159,12 +1161,36 @@ void McpFilter::maybeReparentActiveSpan(
+       [&decoding_buffer](Buffer::Instance& b) { decoding_buffer = &b; });
+   ASSERT(decoding_buffer != nullptr);
+ 
++  const uint64_t original_length = decoding_buffer->length();
+   if (absl::Status status = JsonPathParser::rewriteTraceContext(*decoding_buffer, new_parent_id,
+                                                                 active_span.getTracestate());
+       !status.ok()) {
+     ENVOY_LOG_EVERY_POW_2(warn, "MCP filter failed to rewrite traceparent: {}", status.ToString());
+-  } else {
++    return;
++  } else if (end_stream) {
+     headers.setContentLength(decoding_buffer->length());
++  } else if (headers.ContentLength() != nullptr) {
++    const uint64_t rewritten_length{decoding_buffer->length()};
++    if (rewritten_length != original_length) {
++      uint64_t content_length = 0;
++      if (!absl::SimpleAtoi(headers.getContentLengthValue(), &content_length)) {
++        headers.removeContentLength();
++      } else if (rewritten_length > original_leng
+```
+
+**File**: `source/extensions/filters/http/mcp/mcp_filter.h` (modified, +3/-2)
+```diff
+@@ -225,12 +225,13 @@ class McpFilter : public Http::PassThroughFilter, public Logger::Loggable<Logger
+     Mismatch,
+   };
+   ProtocolVersionValidationResult validateProtocolVersion() const;
+-  Http::FilterDataStatus completeParsing(Buffer::Instance& data);
++  Http::FilterDataStatus completeParsing(Buffer::Instance& data, bool end_stream);
+   void setDynamicMetadataStatus(Protobuf::Struct metadata);
+   void populateMetadataFromHeaders();
+   bool shouldUseNewSpecSemantics() const;
+   void maybeReparentActiveSpan(const Protobuf::Map<std::string, Protobuf::Value>& meta_fields,
+-                               Http::RequestHeaderMap& headers, Buffer::Instance& data);
++                               Http::RequestHeaderMap& headers, Buffer::Instance& data,
++                               bool end_stream);
+ 
+   McpFilterConfigSharedPtr config_;
+   Http::StreamDecoderFilterCallbacks* decoder_callbacks_{};
+```
+
+**File**: `test/extensions/filters/http/mcp/mcp_filter_test.cc` (modified, +128/-0)
+```diff
+@@ -4355,6 +4355,134 @@ TEST_F(McpFilterTest, TraceContextReparentActiveSpan) {
+   }
+ }
+ 
++TEST_F(McpFilterTest, TraceContextRewriteContentLengthBeforeEndStream) {
++  using ::envoy::extensions::filters::http::mcp::v3::Mcp;
 +
-+  Buffer::OwnedImpl data;
-+  data.add("application data");
-+  deliverPeerMetadata(data, defaultBaggage, defaultIdentity);
++  // SPELLCHECKER(off)
++  static constexpr absl::string_view kChunk1WithTracestate =
++      R"({"jsonrpc":"2.0","method":"tools/call","id":1,"params":{"name":"test","_meta":{"traceparent":"00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01","tracestate":"rojo=00f067aa0ba902b7"},"payload":")";
++  static constexpr absl::string_view kChunk1WithoutTracestate =
++      R"({"jsonrpc":"2.0","method":"tools/call","id":1,"params":{"name":"test","_meta":{"traceparent":"00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"},"payload":")";
++  static constexpr absl::string_view kChunk2 = R"(remaining-body-bytes"}})";
++  // SPELLCHECKER(on)
 +
-+  EXPECT_EQ(filter_->onNewConnection(), Network::FilterStatus::Continue);
-+  EXPECT_EQ(filter_->onData(data, /*end_stream*/ false), Network::FilterStatus::Continue);
++  struct TestCase {
++    absl::string_view label;
++    absl::string_view chunk1;
++    absl::string_view active_span_tracestate;
++    std::optional<std::string> incoming_content_length;
++    std::optional<std::string> expected_content_length;
++  };
 +
-+  EXPECT_EQ(data.toString(), "application data");
-+  EXPECT_FALSE(registry_->getValue(registry_key_).has_value());
++  // SPELLCHECKER(off)
++  // kChunk1WithTracestate has tracestate "rojo=00f067aa0ba902b7" (21 bytes).
++  // kChunk1WithoutTracestate inserts `,"tracestate":"<ts>"` (16 + ts.size() bytes).
++  // SPELLCHECKER(on)
++  const uint64_t total_with_ts = kChunk1WithTracestate.size() + kChunk2.size();
++  const uint64_t total_without_ts = kChunk1WithoutTracestate.size() + kChunk2.size();
++  // "a=1" is 3 bytes vs 21 bytes => delta = -18.
++  // "foobar=123" inserted => `,"tracestate":"foobar=123"` => delta = +26.
++  const TestCase kTestCases[] = {
++      {
++          .label = "chunked request (no Content-Length) does not add Content-Length",
++          .chunk1 = kChunk1WithoutTracestate,
++          .active_span_tracestate = "foobar=123",
++          .incoming_content_length = std::nullopt,
++          .expected_content_length = std::nullopt,
++      },
++      {
++          .label = "Content-Length unchanged when rewrite delta is zero",
++          .chunk1 = kChunk1WithTracestate,
++          .active_span_tracestate = "",
++          .incoming_content_length = absl::StrCat(total_with_ts),
++          .expected_content_length = absl::StrCat(total_with_ts),
++      },
++      {
++          .label = "Content-Length increased by positive rewrite delta",
++          .chunk1 = kChunk1WithoutTracestate,
++          .active_span_tracestate = "foobar=123",
++          .incoming_content_length = absl::StrCat(total_without_ts),
++          .expected_content_length = absl::StrCat(total_without_ts + 26),
++      },
++      {
++          .label = "Content-Length decreased by negative rewrite delta",
++          .chunk1 = kChunk1WithTracestate,
++          .active_span_tracestate = "a=1",
++          .incoming_content_length = absl::StrCat(total_with_ts),
++          .expected_content_length = absl::StrCat(total_with_ts - 18),
++      },
++      {
++          .label = "invalid Content-Length removed when rewrite delta is nonzero",
++          .chunk1 = kChunk1WithoutTracestate,
++          .active_span_tracestate = "foobar=123",
++          .incoming_content_length = "not-a-number",
++          .expected_content_length = std::nullopt,
++      },
++      {
++          .label = "Content-Length overflow removes header",
++          .chunk1 = kChunk1WithoutTracestate,
++          .active_span_tracestate = "foobar=123",
++          .incoming_content_length = absl::StrCat(std::numeric_limits<uint64_t>::max()),
++          .expected_content_length = std::nullopt,
++      },
++      {
++          .label = "Content-Length underflow removes header",
++          .chunk1 = kChunk1WithTracestate,
++          .active_span_tracestate = "a=1",
++          .incoming_content_length = "5",
++          .expected_content_length = std::nullopt,
++      },
++  };
 +
-+  const auto peer_info = peerInfoFromFilterState();
-+  ASSERT_TRUE(peer_info.has_value());
-+  EXPECT_EQ(peer_info->identity(), defaultIdentity);
-+  EXPECT_EQ(peer_info->baggage(), defaultBaggage);
-+}
++  for (const TestCase& tc : kTestCases) {
++    SCOPED_TRACE(tc.label);
 +
- TEST_P(PeerMetadataUpstreamFilterTest, TestPeerMetadataNotConsumedForUnknownInternalListeners) {
-   initialize();
-   setUpstreamHost(makeInternalListenerHost("not_connect_originate"));
++    Mcp proto_config;
++    proto_config.set_traffic_mode(Mcp::PASS_THROUGH);
++    proto_config.mutable_max_request_body_size()->set_value(tc.chunk1.size());
++    proto_config.mutable_propagate_trace_context()->set_mode(
++        Mcp::TraceContextPropagationConfig::REWRITE_AND_REPARENT_SPAN);
++    config_ = std::make_shared<McpFilterConfig>(proto_config, "test.", factory_context_.scope());
++    filter_ = std::make_unique<McpFilter>(config_);
++    filter_->setDecoderFilterCallbacks(decoder_callbacks_);
++
++    Http::TestRequestHeaderMapImpl headers{
++        {":method", "POST"},
++        {"content-type", "application/json"},
++        {"accept", "application/json, text/event-stream"},
++    };
++    if (tc.incoming_content_length.has_value()) {
++      headers.setCopy(Http::Headers::get().ContentLength, *tc.incoming_content_length);
++    }
++    ON_CALL(decoder_callbacks_, requestHeaders())
++        .WillByDefault(Return(Http::RequestHeaderMapOptRef(headers)));
++    EXPECT_EQ(Http::FilterHeadersStatus::StopIteration, filter_->decodeHeaders(headers, false));
++
++    Buffer::Own
 ```
 
 ---
 
-### Incident Patch 3: `9ba9f84f` (2026-12-10)
-**Commit Message**: test: fix Windows portability and exit races in core tests (#49624)
+### Incident Patch 3: `aa68caa1` (2026-12-11)
+**Commit Message**: load_balancing_policies: allow temporary weight sum > UINT32_MAX with PENDING_DYNAMIC_REMOVAL (#48979)
 
-Commit Message: test: fix Windows portability and exit races in core
-tests
+Commit Message:
+When active health checking retains removed hosts marked
+`PENDING_DYNAMIC_REMOVAL` alongside newly validated endpoints in the
+same priority, the combined `HostVector` weight sum can temporarily
+exceed `UINT32_MAX` even though each individual EDS update satisfied
+`validateEndpoints()`. In
+`ThreadAwareLoadBalancerBase::normalizeHostWeights()`, this previously
+triggered a false `IS_ENVOY_BUG` and skipped host weight normalization.
 
-Fixes Windows build and runtime test failures in core network and
-test-environment code (narrowed from the original combined PR per
-review):
-
-- Use portable `in6addr_loopback` instead of `IN6ADDR_LOOPBACK_INIT` in
-`ip_address_parsing_test.cc`.
-- Fix `listener_impl_test.cc` dispatcher exit races so all expected
-accepts and client `Connected` events complete before exiting.
-- Register a Windows `SIGABRT` handler calling `TerminateProcess(...,
-3)` in `test/test_common/environment.cc` to avoid `ExitProcess()`
-deadlocks during multi-threaded death tests.
+Allow the `uint64_t` host weight sum in `normalizeHostWeights()` to
+exceed `UINT32_MAX` when at least one host in the vector carries
+`PENDING_DYNAMIC_REMOVAL`, while still enforcing the `IS_ENVOY_BUG`
+invariant when no `PENDING_DYNAMIC_REMOVAL` hosts are present.
 
 Additional Description:
-Partially addresses https://github.com/envoyproxy/envoy/issues/46812.
+Standalone prerequisite bug fix for `graceful_host_removal` (#48961),
+also applicable whenever active health checking retains
+`PENDING_DYNAMIC_REMOVAL` hosts under `ignore_health_on_host_removal:
+false`. Generative AI tooling was used to assist with porting,
+splitting, and formatting this pull request; all code and tests were
+reviewed and verified by the a
 
-AI disclosure: Created with assistance from Gemini; I have reviewed and
-fully understand all changes.
-
-Risk Level: Low (Test-only changes in test/common/network and
-test/test_common)
-Testing: Passed Windows and Linux CI suites on #49624 prior to splitting
-out QUIC and integration tests. Verified formatting and spell check
-locally after narrowing.
-Docs Changes: N/A
-Release Notes: N/A
-Platform Specific
-
-**File**: `test/common/network/ip_address_parsing_test.cc` (modified, +1/-1)
+**File**: `changelogs/current/bug_fixes/load_balancing__pending-dynamic-removal-weight-sum.rst` (added, +3/-0)
 ```diff
-@@ -84,7 +84,7 @@ TEST(IpAddressParsingTest, ParseIPv6Valid) {
-   const sockaddr_in6 sa6 = sa6_or.value();
-   EXPECT_EQ(AF_INET6, sa6.sin6_family);
-   EXPECT_EQ(htons(443), sa6.sin6_port);
--  in6_addr loopback = IN6ADDR_LOOPBACK_INIT;
-+  in6_addr loopback = in6addr_loopback;
-   EXPECT_EQ(0, memcmp(&loopback, &sa6.sin6_addr, sizeof(in6_addr)));
- 
-   // Test other valid IPv6 addresses.
+@@ -0,0 +1,3 @@
++Fixed ``ThreadAwareLoadBalancerBase`` triggering a false ``ENVOY_BUG`` and skipping weight
++normalization when hosts retained with ``PENDING_DYNAMIC_REMOVAL`` temporarily push a
++priority's combined host weight sum above ``UINT32_MAX``.
 ```
 
-**File**: `test/common/network/listener_impl_test.cc` (modified, +81/-25)
+**File**: `source/extensions/load_balancing_policies/common/thread_aware_lb_impl.cc` (modified, +16/-8)
 ```diff
-@@ -168,7 +168,6 @@ TEST_P(TcpListenerImplTest, GlobalConnectionLimitEnforcement) {
-       .WillRepeatedly([&](Network::ConnectionSocketPtr& accepted_socket) -> void {
-         server_connections.emplace_back(dispatcher_->createServerConnection(
-             std::move(accepted_socket), Network::Test::createRawBufferSocket(), stream_info));
--        dispatcher_->exit();
-       });
+@@ -1,5 +1,6 @@
+ #include "source/extensions/load_balancing_policies/common/thread_aware_lb_impl.h"
  
-   auto initiate_connections = [&](const int count) {
-@@ -181,11 +180,27 @@ TEST_P(TcpListenerImplTest, GlobalConnectionLimitEnforcement) {
++#include <limits>
+ #include <memory>
+ #include <random>
+ 
+@@ -18,19 +19,26 @@ namespace {
+ void normalizeHostWeights(const HostVector& hosts, double normalized_locality_weight,
+                           NormalizedHostWeightVector& normalized_host_weights,
+                           double& min_normalized_weight, double& max_normalized_weight) {
+-  // sum should be at most uint32_t max value, so we can validate it by accumulating into unit64_t
+-  // and making sure there was no overflow
+-  uint64_t sum = 0;
++  // Regular (non-PENDING_DYNAMIC_REMOVAL) host weights must sum to at most uint32_t max value for
++  // validated endpoints. Hosts temporarily retained with PENDING_DYNAMIC_REMOVAL are excluded from
++  // this validation sum so their retained weights do not trigger a false ENVOY_BUG alongside newly
++  // added endpoints, while all hosts contribute to total_sum for weight normalization.
++  uint64_t total_sum = 0;
++  uint64_t regular_sum = 0;
+   for (const auto& host : hosts) {
+-    sum += host->weight();
+-    if (sum > std::numeric_limits<uint32_t>::max()) {
+-      IS_ENVOY_BUG("weights should have been previously validated in validateEndpoints()");
+-      return;
++    const uint32_t weight = host->weight();
++    total_sum += weight;
++    if (!host->healthFlagGet(Host::HealthFlag::PENDING_DYNAMIC_REMOVAL)) {
++      regular_sum += weight;
++      if (regular_sum > std::numeric_limits<uint32_t>::max()) {
++        IS_ENVOY_BUG("weights should have been previously validated in validateEndpoints()");
++        return;
++      }
      }
-   };
- 
-+  uint32_t accepted_in_batch = 0;
-+  uint32_t expected_in_batch = 0;
-+  EXPECT_CALL(listener_callbacks, recordConnectionsAcceptedOnSocketEvent(_))
-+      .WillRepeatedly([&](const uint32_t count) {
-+        accepted_in_batch += count;
-+        if (accepted_in_batch >= expected_in_batch) {
-+          dispatcher_->exit();
-+        }
-+      });
-+
-+  auto run_until_accepted = [&](const uint32_t expected_total) {
-+    accepted_in_batch = 0;
-+    expected_in_batch = expected_total;
-+    dispatcher_->run(Event::Dispatcher::RunType::Block);
-+    EXPECT_EQ(expected_total, accepted_in_batch);
-+  };
-+
-   initiate_connections(5);
-   EXPECT_CALL(listener_callbacks, onReject(TcpListenerCallbacks::RejectCause::GlobalCxLimit))
-       .Times(3);
--  EXPECT_CALL(listener_callbacks, recordConnectionsAcceptedOnSocketEvent(5));
--  dispatcher_->run(Event::Dispatcher::RunType::Block);
-+  run_until_accepted(5);
- 
-   // We expect any server-side connections that get created to populate 'server_connections'.
-   EXPECT_EQ(2, server_connections.size());
-@@ -195,16 +210,14 @@ TEST_P(TcpListenerImplTest, GlobalConnectionLimitEnforcement) {
-   initiate_connections(5);
-   EXPECT_CALL(listener_callbacks, onReject(TcpListenerCallbacks::RejectCause::GlobalCxLimit))
-       .Times(4);
--  EXPECT_CALL(listener_callbacks, recordConnectionsAcceptedOnSocketEvent(5));
--  dispatcher_->run(Event::Dispatcher::RunType::Block);
-+  run_until_accepted(5);
- 
-   EXPECT_EQ(3, server_connections.size());
- 
-   // Clear the limit and verify there's no longer a limit.
-   scoped_runtime.mergeValues({{"overload.global_downstream_max_connections", ""}});
-   initiate_connections(10);
--  EXPECT_CALL(listener_callbacks, recordConnectionsAcceptedOnSocketEvent(10));
--  dispatcher_->run(Event::Dispatcher::RunType::Block);
-+  run_until_accepted(10);
- 
-   EXPECT_EQ(13, server_connections.size());
- 
-@@ -243,7 +256,9 @@ TEST_P(TcpListenerImplTest, GlobalConnectionLimitListenerOptOut) {
-       .WillRepeatedly([&](Network::ConnectionSocketPtr& accepted_socket) -> void {
-         server_connections.emplace_back(dispatcher_->createServerConnection(
-             std::move(accepted_socket), Network::Test::createRawBufferSocket(), stream_info));
--        dispatcher_->exit();
-+        if (server_connections.size() == 2) {
-+          dispatcher_->exit();
-+        }
-       });
- 
-   auto initiate_connections = [&](const int count) {
-@@ -259,7 +274,8 @@ TEST_P(TcpListenerImplTest, GlobalConnectionLimitListenerOptOut) {
-   initiate_connections(2);
-   EXPECT_CALL(listener_callbacks, onReject(TcpListenerCallbacks::RejectCause::GlobalCxLimit))
-       .Times(0);
--  EXPECT_CALL(listener_callbacks, recordConnectionsAcceptedOnSocketEvent(_));
-+  EXPECT_CALL(listener_callbacks, recordConnectionsAcceptedOnSocketEvent(_))
-+      .Times(testing::AtLeast(1));
-   dispatcher_->run(Event::Dispatcher::RunType::Block);
- 
-   for (const auto& conn : client_connections) {
-@@ -465,12 +481,23 @@ TEST_P(TcpListenerImplTest, SetListenerRejectFractionZero) {
-   listener.setRejectFraction(UnitFloat(0));
- 
-   // This connection will be accepted and not rejected.
-+  int events_remaining = 2;
-+  auto maybe_exit = [&] {
-+    if (--events_remaining == 0) {
-+      dispatcher_->exit();
-+    }
-+  };
-   {
-     testing::InSequence s1;
--    EXPECT_CALL(connection_callbacks, onEvent(ConnectionEvent::Connected));
-+    EXPECT_CALL(connection_callbacks, onEvent(ConnectionEvent::Connected)).WillOnce(maybe_exit);
-     EXPECT_CALL(connection_callbacks, onEvent(ConnectionEvent::LocalClose));
-   }
--  EXPECT_CALL(listener_callbacks, onAccept_(_)).WillOnce([&] { dispatcher_->exit(); });
-+  Network::ConnectionSocketPtr server_socket;
-+  EXPECT_CALL(listener_callbacks, onAccept_(_))
-+      .WillOnce([&server_socket, &maybe_exit](Network::ConnectionSocketPtr& accepted_socket) {
-+        server_socket = std::move(accepted_socket);
-+        maybe_exit();
-+      });
- 
-   ClientConnectionPtr client_connection = dispatcher_->createClientConnection(
-       socket->connectionInfoProvider().localAddress(), Address::InstanceConstSharedPtr(),
-@@ -524,16 +551,26 @@ TEST_P(TcpListenerImplTest, SetListenerRejectFractionIntermediate) {
    }
  
-   // The second connection rolls better on initiative and is accepted.
-+  int events_remaining = 2;
-+  auto maybe_exit = [&] {
-+    if (--events_remaining == 0) {
-+      dispatcher_->exit();
-+    }
-+  };
-+  Network::ConnectionSocketPtr server_socket;
-   {
-     testing::InSequence s1;
+   for (const auto& host : hosts) {
+-    const double weight = host->weight() * normalized_locality_weight / sum;
++    const double weight = host->weight() * normalized_locality_weight / total_sum;
+     normalized_host_weights.push_back({host, weight});
+     min_normalized_weight = std::min(min_normalized_weight, weight);
+     max_normalized_weight = std::max(max_normalized_weight, weight);
 ```
 
-**File**: `test/test_common/environment.cc` (modified, +10/-0)
+**File**: `test/extensions/load_balancing_policies/ring_hash/ring_hash_lb_test.cc` (modified, +37/-0)
 ```diff
-@@ -24,6 +24,10 @@
- #include "source/common/signal/signal_action.h"
- #endif
+@@ -1500,6 +1500,43 @@ TEST_P(RingHashLoadBalancerTest, HostnameFallbackToAddress) {
+   }
+ }
  
-+#ifdef WIN32
-+#include <csignal>
-+#endif
++TEST_P(RingHashLoadBalancerTest, HostWeightsExceedingUint32MaxWithPendingDynamicRemoval) {
++  HostSharedPtr retained_host = makeTestHost(info_, "tcp://127.0.0.1:80", 3000000000U);
++  retained_host->healthFlagSet(Host::HealthFlag::PENDING_DYNAMIC_REMOVAL);
++  HostSharedPtr new_host = makeTestHost(info_, "tcp://127.0.0.1:81", 3000000000U);
++  hostSet().hosts_ = {retained_host, new_host};
++  hostSet().healthy_hosts_ = hostSet().hosts_;
++  hostSet().runCallbacks({}, {});
 +
- #ifdef ENVOY_DISABLE_EXCEPTIONS
- #include "source/server/options_impl_base.h"
- #else
-@@ -210,6 +214,12 @@ void TestEnvironment::initializeTestMain(char* program_name) {
- #ifdef WIN32
-   _set_abort_behavior(0, _WRITE_ABORT_MSG | _CALL_REPORTFAULT);
- 
-+  // On Windows, `UCRT` abort() with `_CALL_REPORTFAULT` cleared falls back to ExitProcess(3), which
-+  // runs DllMain(DLL_PROCESS_DETACH) and CRT/TLS teardown after killing background threads and can
-+  // deadlock multi-threaded death tests (e.g., server_test after InstanceImpl::initialize()).
-+  // Terminate immediately with exit code 3 to match POSIX SIGABRT semantics.
-+  std::signal(SIGABRT, [](int) { ::TerminateProcess(::GetCurrentProcess(), 3); });
++  init();
++  // Both hosts are normalized proportionally onto the ring even though their weights sum above
++  // UINT32_MAX.
++  EXPECT_EQ(1024, lb_->stats().size_.value());
++  EXPECT_EQ(512, lb_->stats().min_hashes_per_host_.value());
++  EXPECT_EQ(512, lb_->stats().max_hashes_per_host_.value());
++  LoadBalancerPtr lb = lb_->factory()->create(lb_params_);
++  TestLoadBalancerContext context(0);
++  EXPECT_NE(nullptr, lb->chooseHost(&context).host);
 +
-   _set_invalid_parameter_handler([](const wchar_t* expression, const wchar_t* function,
-                                     const wchar_t* file, unsigned int line,
-                                     uintptr_t pReserved) {});
++  retained_host->healthFlagClear(Host::HealthFlag::PENDING_DYNAMIC_REMOVAL);
++  EXPECT_ENVOY_BUG(hostSet().runCallbacks({}, {}),
++                   "weights should have been previously validated in validateEndpoints()");
++}
++
++TEST_P(RingHashLoadBalancerTest, RegularHostWeightsExceedingUint32MaxWithPendingDynamicRemoval) {
++  init();
++
++  HostSharedPtr retained_host = makeTestHost(info_, "tcp://127.0.0.1:80", 100U);
++  retained_host->healthFlagSet(Host::HealthFlag::PENDING_DYNAMIC_REMOVAL);
++  HostSharedPtr regular_host_1 = makeTestHost(info_, "tcp://127.0.0.1:81", 3000000000U);
++  HostSharedPtr regular_host_2 = makeTestHost(info_, "tcp://127.0.0.1:82", 3000000000U);
++  hostSet().hosts_ = {retained_host, regular_host_1, regular_host_2};
++  hostSet().healthy_hosts_ = hostSet().hosts_;
++
++  EXPECT_ENVOY_BUG(hostSet().runCallbacks({}, {}),
++                   "weights should have been previously validated in validateEndpoints()");
++}
++
+ } // namespace
+ } // namespace Upstream
+ } // namespace Envoy
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50051** (2026-12-10): test/golang: keep the fake upstream from reading in the bridge's stalled request tests (@phlax)
-- **PR #50050** (2026-12-10): deps: Bump `bazel-registry` -> 33217d7 (+envoy-examples) (@dependency-envoy[bot])
-- **PR #50049** (2026-12-10): security: add sanepal to security team (@phlax)
-- **PR #50047** (2026-12-10): deps: Bump toolshed actions -> actions-v0.4.44 (@dependency-envoy[bot])
-- **PR #50046** (2026-12-10): [contrib/istio] check for null host metadata (@ilrudie)
-- **PR #50045** (2026-12-10): repo: Keep reviewers.yaml and the on-call rotation as OWNERS.md has them (@phlax)
+- **PR #50077** (2026-12-11): mcp: Fix Content-Length mismatch when rewriting trace context before end_stream (@dmcardle)
+- **PR #50073** (2026-12-11): ci/report: Fix the JUnit upload when there is only one artifact (@phlax)
+- **PR #50066** (2026-12-11): ci/report: Upload the CI site's data in two jobs, and fetch less to make it (@phlax)
+- **PR #50065** (2026-12-11): test: keep the days until a cert expires from failing across midnight (@phlax)
+- **PR #50058** (closed): http: let a filter name a load shed point that skips it under overload (@codefromthecrypt)
+- **PR #50054** (closed): dynamic_modules: give filters load shed points on listeners that bypass the overload manager (@codefromthecrypt)
 
 ---
 
@@ -1574,31 +1697,32 @@ Platform Specific
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: Update QUICHE to f1726ae
+## X. watchdog: fix a crash in profile_action from a dangling factory context
 
 **RULE**:
-When implementing operations in `.bazelrc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelogs/current/bug_fixes/watchdog__profile-action-dangling-context.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ab7dc2c2`: deps: Update QUICHE to f1726ae. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3233bacb`: watchdog: fix a crash in profile_action from a dangling factory context. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.bazelrc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/bug_fixes/watchdog__profile-action-dangling-context.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/dd50bf3bfb61842f973440451e9a631659ca98db
+Fixed a crash in ``envoy.watchdog.profile_action``: the first time its watchdog event fired, the
+action read a factory context that had been destroyed when the guard dog finished construction.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/c30a91a064da754f65bd7290371f08ab7198fc52
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ab7dc2c2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3233bacb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

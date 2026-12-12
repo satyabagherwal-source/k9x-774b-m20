@@ -18353,3 +18353,6 @@
 | `CYCLE-20261212-OTMK` | `2026-12-12T08:59:46.556Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13651` | Yes (`db15c133...`) |
 | `CYCLE-20261212-OXJG` | `2026-12-12T08:59:51.628Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13652` | Yes (`173142c6...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T09:00:22.562Z` | `hf-ukisai-swift-qwen4-35b-a3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C41FEF69` [Domain D] | Yes (`cb616e8f...`) |
+| `CYCLE-20261212-6M4M` | `2026-12-12T09:13:36.646Z` | `zai-org/GLM-5.3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md` | Yes (`3a8a6aad...`) |
+| `CYCLE-20261212-6U7H` | `2026-12-12T09:13:47.117Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13653` | Yes (`66f5d499...`) |
+| `CYCLE-20261212-6XJM` | `2026-12-12T09:13:51.442Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13654` | Yes (`50ff4dcb...`) |

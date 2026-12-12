@@ -65,8 +65,8 @@
     "sourceUrl": "https://huggingface.co/zai-org/GLM-5.3",
     "sourceVersion": "hf-zai-org-glm-5.3",
     "license": "Open-Source",
-    "contentHash": "c3a67587d9ee1bfe096fd67b7d5044ac06a4cf00717e76e8625bca9e9800cc23",
-    "lastHarvestedAt": "2026-12-11T07:28:54.269Z",
+    "contentHash": "3a8a6aad85a989fce2252ce9021fc4af6fae32219064cb7039d3ec94699d999e",
+    "lastHarvestedAt": "2026-12-12T09:13:36.652Z",
     "learningId": "learn-huggingface-zai-org-glm-5-3"
   },
   "hf-mudler-locate-anything.cpp-gguf": {
@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "0195533d",
+    "sourceVersion": "a87e27ab",
     "license": "NOASSERTION",
-    "contentHash": "ee7aee282dbb7259d6803b902ee11e63c70af0208d7d832784c3bd51ad101d0a",
-    "lastHarvestedAt": "2026-12-10T06:14:34.639Z",
+    "contentHash": "50ff4dcb36ff9a044caace11271ee13fe18ecb56911e7e867cd5a24b07dd2f12",
+    "lastHarvestedAt": "2026-12-12T09:13:51.448Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "16fd71f4",
+    "sourceVersion": "07137ac6",
     "license": "Apache-2.0",
-    "contentHash": "5e9378fbfe60e4b696a2be7ccc664787389036b18b5172f7171d1665d60b6866",
-    "lastHarvestedAt": "2026-12-11T01:59:02.259Z",
+    "contentHash": "66f5d4990cc5aaf147fc8743a9c027e6b00755eb87d140a2e900fb8d9b594a4b",
+    "lastHarvestedAt": "2026-12-12T09:13:47.123Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {

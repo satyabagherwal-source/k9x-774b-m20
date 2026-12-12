@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T09:00:27.150Z",
+  "last_updated": "2026-12-12T09:13:58.676Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T07:42:42.837Z",
@@ -228,7 +228,7 @@
       "staged_for_review": 0
     },
     "envoyproxy-envoy-learnings.md": {
-      "processed_at": "2026-12-11T02:00:19.272Z",
+      "processed_at": "2026-12-12T09:13:55.952Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1903,7 +1903,7 @@
       "staged_for_review": 1
     },
     "dragonflydb-dragonfly-learnings.md": {
-      "processed_at": "2026-12-08T04:08:02.078Z",
+      "processed_at": "2026-12-12T09:13:57.376Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2638,7 +2638,7 @@
       "staged_for_review": 0
     },
     "hf-zai-org-glm-5.3-learnings.md": {
-      "processed_at": "2026-12-11T07:29:11.745Z",
+      "processed_at": "2026-12-12T09:13:55.260Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4783,7 +4783,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10050,
+  "total_dossiers_evaluated": 10053,
   "total_canonical_promoted": 903,
-  "total_staged_for_review": 7445
+  "total_staged_for_review": 7447
 }

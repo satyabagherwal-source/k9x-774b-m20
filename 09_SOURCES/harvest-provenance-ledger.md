@@ -18386,3 +18386,6 @@ Every entry in this ledger must capture:
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `33f8ae8b` | Multi-dimensional audit evidence | 2026-12-12T08:59:46.560Z |
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `4d643e7f` | Multi-dimensional audit evidence | 2026-12-12T08:59:51.632Z |
 | `learn-dom-d-c41fef69` | `project://hf-ukisai-swift-qwen4-35b-a3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-learnings.md` | 2026-12-12T09:00:22.562Z |
+| `learn-huggingface-zai-org-glm-5-3` | `https://huggingface.co/zai-org/GLM-5.3` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-12T09:13:36.652Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `07137ac6` | Multi-dimensional audit evidence | 2026-12-12T09:13:47.123Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `a87e27ab` | Multi-dimensional audit evidence | 2026-12-12T09:13:51.448Z |

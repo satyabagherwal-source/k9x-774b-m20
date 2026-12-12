@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source**: github ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
-> **Source Version**: `0195533d`  
+> **Source Version**: `a87e27ab`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T06:14:33.048Z  
+> **Timestamp**: 2026-12-12T09:13:49.851Z  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T06:14:33.042Z  
+> **Harvest Timestamp**: 2026-12-12T09:13:49.845Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32079 stars
+- **Stars / Engagement**: 32087 stars
 
 ---
 
@@ -2321,119 +2321,197 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5fe102d7` (2026-12-09)
-**Commit Message**: fix(aof): link and unlink AOF files through io_uring (#8962)
+### Incident Patch 1: `d530ffb7` (2026-12-10)
+**Commit Message**: fix: crc16 for old arm cpu (#8974)
+
+**File**: `src/server/cluster_support.cc` (modified, +6/-0)
+```diff
+@@ -8,6 +8,8 @@
+ #include "core/sse_port.h"
+ #ifdef __x86_64__
+ #include <wmmintrin.h>
++#elif defined(__linux__)
++#include <sys/auxv.h>
+ #endif
+ #endif
+ 
+@@ -193,6 +195,10 @@ uint16_t Crc16Scalar(std::string_view data) {
+ }
+ 
+ #ifdef DFLY_CRC16_HAS_CLMUL
++#if defined(__aarch64__) && defined(__linux__)
++const bool kCpuHasPmull = getauxval(AT_HWCAP) & HWCAP_PMULL;
++#endif
++
+ DFLY_CRC16_CLMUL_TARGET uint16_t Crc16Clmul(std::string_view data) {
+   const uint8_t* p = reinterpret_cast<const uint8_t*>(data.data());
+   size_t len = data.size();
+```
+
+**File**: `src/server/cluster_support.h` (modified, +7/-0)
+```diff
+@@ -71,6 +71,13 @@ static constexpr bool kHasClmul = false;
+ inline constexpr auto kSupportsClmul = [] {
+   return __builtin_cpu_supports("pclmul") && __builtin_cpu_supports("ssse3");
+ };
++#elif defined(DFLY_CRC16_HAS_CLMUL) && defined(__aarch64__) && defined(__linux__)
++#define DFLY_CRC16_CLMUL_TARGET
++
++// The build targets +crypto, but some CPUs (e.g. Rockchip RK3588) lack PMULL, see #8970.
++extern const bool kCpuHasPmull;
++
++inline constexpr auto kSupportsClmul = [] { return kCpuHasPmull; };
+ #else
+ #define DFLY_CRC16_CLMUL_TARGET
+ 
+```
+
+---
+
+### Incident Patch 2: `b04b80f2` (2026-12-10)
+**Commit Message**: fix(aof): reject writes on a master whose AOF is rebasing (#8910)
 
 Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
 
-**File**: `src/server/journal/aof_manifest.cc` (modified, +2/-3)
+**File**: `docs/aof.md` (modified, +6/-1)
 ```diff
-@@ -158,8 +158,7 @@ bool IsCurrentBaseFile(string_view name, const AofManifest& manifest) {
- error_code RemoveFiles(string_view dir, const vector<string>& paths) {
-   for (const string& path : paths) {
-     LOG(INFO) << "Removing AOF file " << path;
--    if (unlink(path.c_str()) != 0)
--      return LastErrno();
-+    RETURN_ON_ERR(util::fb2::Unlink(path.c_str()));
-   }
-   return paths.empty() ? error_code{} : AofSyncDir(string(dir));
- }
-@@ -248,7 +247,7 @@ error_code WriteAofManifest(string_view dir, const AofManifest& manifest) {
-     return file.error();
+@@ -934,7 +934,12 @@ A replica can crash between the start of its full sync and the commit of the bas
+ it. Its manifest is then `rebasing`. A restart loads nothing: the node starts empty, keeps every
+ AOF file and keeps appending paused, so `aof_state` stays `rebasing`. Only `REPLICAOF` (a full
+ sync, then the re-base) or `REPLICAOF NO ONE` (the promotion takes the re-base checkpoint) ends
+-that state. Until then, writes the node accepts are not logged and do not survive a restart.
++that state. Until then, the node rejects writes with `-MISCONF`, since none would be logged; it
++still serves reads.
++
++A replica rejects `REPLTAKEOVER` until its re-base commits: the master hands over its data, and a
++crash before the commit would restart the replica empty. `REPLICAOF NO ONE` is allowed, since it
++ends replication on purpose.
  
-   // On failure, drop the tmp file: the old manifest stays in place until the rename.
--  absl::Cleanup remove_tmp = [&] { unlink(tmp_path.c_str()); };
-+  absl::Cleanup remove_tmp = [&] { std::ignore = util::fb2::Unlink(tmp_path.c_str()); };
-   RETURN_ON_ERR((*file)->Write(io::Buffer(text), 0, 0));
-   RETURN_ON_ERR((*file)->FSync(IORING_FSYNC_DATASYNC));
-   RETURN_ON_ERR((*file)->Close());
+ #### Future recovery design (proposal)
+ 
 ```
 
-**File**: `src/server/journal/aof_segment_writer.cc` (modified, +11/-14)
+**File**: `src/server/debugcmd.cc` (modified, +4/-0)
 ```diff
-@@ -13,7 +13,6 @@
- #include <fcntl.h>
- // For IORING_FSYNC_DATASYNC.
- #include <linux/io_uring.h>
--#include <unistd.h>
+@@ -915,6 +915,10 @@ void DebugCmd::Populate(facade::CmdArgParser parser, CommandContext* cmd_cntx) {
+   if (absl::GetFlag(FLAGS_aof) && ServerState::tlocal()->gstate() == GlobalState::LOADING)
+     return cmd_cntx->SendError(kLoadingErr);
  
- #include "base/cycle_clock.h"
- #include "base/logging.h"
-@@ -23,7 +22,9 @@
- namespace dfly {
- 
- using namespace std;
-+using util::fb2::Link;
- using util::fb2::OpenLinux;
-+using util::fb2::Unlink;
- 
- namespace {
- 
-@@ -33,10 +34,6 @@ error_code IoError(int res) {
-   return res < 0 ? error_code{-res, system_category()} : make_error_code(errc::io_error);
- }
- 
--error_code LastErrno() {
--  return {errno, system_category()};
--}
--
- }  // namespace
- 
- error_code AofSyncDir(const string& dir) {
-@@ -91,13 +88,13 @@ error_code AofSegmentWriter::Open(uint64_t seq) {
-   bool linked = false;
-   absl::Cleanup cleanup = [&] {
-     file_.reset();
--    unlink(tmp_path.c_str());
-+    std::ignore = Unlink(tmp_path.c_str());
-     if (linked)
--      unlink(path.c_str());
-+      std::ignore = Unlink(path.c_str());
-   };
- 
-   // A stale tmp may be a second name of an existing segment: drop the name, never truncate it.
--  unlink(tmp_path.c_str());
-+  std::ignore = Unlink(tmp_path.c_str());
-   auto res = OpenLinux(tmp_path, O_CREAT | O_EXCL | O_WRONLY, 0644 /* rw-r--r-- */);
-   if (!res)
-     return res.error();
-@@ -109,12 +106,13 @@ error_code AofSegmentWriter::Open(uint64_t seq) {
-   // Header is durable now
- 
-   // link() fails with EEXIST instead of replacing an existing segment.
--  if (link(tmp_path.c_str(), path.c_str()) != 0)
--    return LastErrno();
-+  RETURN_ON_ERR(Link(tmp_path.c_str(), path.c_str()));
-   linked = true;
++  // Nor while the AOF is rebasing: nothing logs them until a new base commits.
++  if (ServerState::tlocal()->aof_rebasing)
++    return cmd_cntx->SendError("AOF is rebasing and does not log writes");
 +
-   // Fails only if the disk dies; the segment is valid, so a stray tmp is just clutter.
--  if (unlink(tmp_path.c_str()) != 0)
--    LOG(WARNING) << "Failed to remove " << tmp_path << ": " << LastErrno().message();
-+  if (error_code ec = Unlink(tmp_path.c_str()); ec)
-+    LOG(WARNING) << "Failed to remove " << tmp_path << ": " << ec.message();
-+
-   // Only the final name remains.
-   RETURN_ON_ERR(AofSyncDir(dir_));
-   std::move(cleanup).Cancel();
-@@ -175,8 +173,7 @@ error_code AofSegmentWriter::Discard() {
-   DCHECK_EQ(tick_id_, 0u);
-   RETURN_ON_ERR(file_->Close());
-   string path = absl::StrCat(dir_, "/", SegmentName(shard_id_, seq_));
--  if (unlink(path.c_str()) != 0)
--    return LastErrno();
-+  RETURN_ON_ERR(Unlink(path.c_str()));
-   return AofSyncDir(dir_);
- }
+   optional<PopulateOptions> options = ParsePopulateArgs(parser, cmd_cntx);
+   if (!options.has_value()) {
+     return;
+```
+
+**File**: `src/server/main_service.cc` (modified, +7/-0)
+```diff
+@@ -1424,6 +1424,13 @@ std::optional<ErrorReply> Service::VerifyCommandState(const CommandId& cid,
+   if (!etl.is_master && is_write_cmd && !dfly_cntx.is_replicating)
+     return ErrorReply{"-READONLY You can't write against a read only replica."};
  
++  // A master restarted after a crash during a full sync: its AOF logs nothing until a new base
++  // commits, so a write would be lost on the next restart.
++  if (etl.aof_rebasing && is_write_cmd && !dfly_cntx.is_replicating)
++    return ErrorReply{
++        "-MISCONF AOF is rebasing and does not log writes: send REPLICAOF to resync, or REPLICAOF "
++        "NO ONE to take a new base"};
++
+   if (multi_active) {
+     if (cmd_name == "WATCH" || cmd_name == "FLUSHALL" || cmd_name == "FLUSHDB" ||
+         cid.IsSubscribeFamily())
+```
+
+**File**: `src/server/replica_manager.cc` (modified, +4/-0)
+```diff
+@@ -141,6 +141,10 @@ GenericError ReplicaManager::TakeOver(int timeout_sec, bool save_flag) {
+     return GenericError("Full sync not done");
+   }
+ 
++  // The master hands over its data: a crash before the new base commits would restart us empty.
++  if (service_->server_family().GetLastSaveInfo().aof_rebase != AofRebase::kNone)
++    return GenericError("AOF is rebasing: retry once the new base commits (aof_state)");
++
+   std::error_code res = replica_->TakeOver(timeout_sec, save_flag);
+   if (res) {
+     LOG(WARNING) << "Takeover failed with error: " << res << " - " << res.message();
+```
+
+**File**: `src/server/server_family.cc` (modified, +8/-0)
+```diff
+@@ -1898,6 +1898,10 @@ void ServerFamily::Init(util::AcceptServer* acceptor, std::vector<facade::Listen
+             }
+             AllowExpiryOnAllShards(true);
+           }
++          if (base.rebasing) {
++            shard_set->pool()->AwaitBrief(
++                [](unsigned, auto*) { ServerState::tlocal()->aof_rebasing = true; });
++          }
+           aof_checkpoint_fb_ = service_.proactor_pool().GetNextProactor()->LaunchFiber(
+               "aof_checkpoint", [this] { AofCheckpointScheduling(); });
+           service_.RemoveLoadingState();
+@@ -2250,6 +2254,10 @@ void ServerFamily::AofCheckpointScheduling() {
+         if (data->aof_rebase_epoch == epoch)
+           data->aof_rebase = AofRebase::kNone;
+       });
++
++      // Writes are accepted again once a base covers them.
++      shard_set->pool()->AwaitBrief(
++          [](unsigned, auto*) { ServerState::tlocal()->aof_rebasing = false; });
+       continue;
+     }
+ 
+```
+
+**File**: `src/server/server_state.h` (modified, +3/-0)
+```diff
+@@ -255,6 +255,9 @@ class ServerState {  // public struct - to allow initialization.
+   Stats stats;
+ 
+   bool is_master = true;
++
++  // The AOF is rebasing: appending is paused until a new base commits.
++  bool aof_rebasing = false;
+   uint32_t log_slower_than_usec = UINT32_MAX;
+   uint32_t max_squash_cmd_num = 32;
+ 
+```
+
+**File**: `tests/dragonfly/aof_test.py` (modified, +8/-0)
+```diff
+@@ -686,6 +686,10 @@ async def test_restart_while_rebasing_starts_empty(df_factory: DflyInstanceFacto
+     assert (await client.info("persistence"))["aof_state"] == "rebasing"
+     assert all((tmp_path / name).exists() for name in old_files)
+ 
++    # Appending is paused, so a write would be lost on the next restart: it is rejected.
++    with pytest.raises(redis.exceptions.ResponseError, match="AOF is rebasing"):
++        await client.set("lost", 1)
++
+     # A full sync gives the node its base; only then do the old files go.
+     master = df_factory.create(proactor_threads=2)
+     await start_and_wait_available_async(master)
+@@ -696,6 +700,10 @@ async def test_restart_while_rebasing_starts_empty(df_factory: DflyInstanceFacto
+     assert not any((tmp_path / name).exists() for name in old_files)
+     assert await client.get("new") == "1"
+ 
++    # The base committed, so a promoted node logs writes again.
++    await client.execute_command("REPLICAOF NO ONE")
++    assert await client.set("after", 1)
++
+ 
+ # Release builds replay too fast to observe -LOADING.
+ @pytest.mark.debug_only
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8975** (2026-12-11): feat(aof): export AOF write and checkpoint failures as metrics (@kostasrim)
+- **PR #8974** (2026-12-10): fix: crc16 for old arm cpu (@BorysTheDev)
 - **PR #8969** (2026-12-09): chore(helm-chart): update to v2.2.0 (@github-actions[bot])
 - **PR #8967** (closed): feat(server): delete expired set members and hash fields only on the heartbeat (@kostasrim)
 - **PR #8964** (closed): feat(server): expire hash fields and set members on the heartbeat (@kostasrim)
 - **PR #8963** (closed): feat(core): sweep expired members of sets and hashes (@kostasrim)
-- **PR #8962** (2026-12-09): fix(aof): link and unlink AOF files through io_uring (@kostasrim)
-- **PR #8960** (2026-12-08): feat: add tracking_table_max_keys (@BorysTheDev)
 
 ---
 
@@ -2453,31 +2531,33 @@ Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. aof): link and unlink AOF files through io_uring
+## X. crc16 for old arm cpu
 
 **RULE**:
-When implementing operations in `src/server/journal/aof_manifest.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server/cluster_support.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5fe102d7`: aof): link and unlink AOF files through io_uring. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d530ffb7`: crc16 for old arm cpu. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/journal/aof_manifest.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/cluster_support.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    RETURN_ON_ERR(util::fb2::Unlink(path.c_str()));
-  absl::Cleanup remove_tmp = [&] { std::ignore = util::fb2::Unlink(tmp_path.c_str()); };
+#elif defined(__linux__)
+#include <sys/auxv.h>
+#if defined(__aarch64__) && defined(__linux__)
+const bool kCpuHasPmull = getauxval(AT_HWCAP) & HWCAP_PMULL;
+#endif
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    if (unlink(path.c_str()) != 0)
-      return LastErrno();
-  absl::Cleanup remove_tmp = [&] { unlink(tmp_path.c_str()); };
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5fe102d7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d530ffb7` are properly handled with clean fallback behavior.

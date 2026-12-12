@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T04:08:02.560Z",
+  "timestamp": "2026-12-12T09:13:57.729Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dragonflydb-dragonfly-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dragonflydb-dragonfly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T04:08:02.560Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T09:13:57.729Z`  
 > **Learning ID**: `LEARN-EVO-dragonflydb-dragonfly-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source**: github ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
-> **Source Version**: `b63a082b`  
+> **Source Version**: `a87e27ab`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T04:07:55.754Z  
+> **Timestamp**: 2026-12-12T09:13:49.851Z  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T04:07:55.748Z  
+> **Harvest Timestamp**: 2026-12-12T09:13:49.845Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32059 stars
+- **Stars / Engagement**: 32087 stars
 
 ---
 
@@ -2331,8 +2331,8 @@ class Segment {
 - **Issue #8951** (2026-12-07): **Memory freed inside transparent huge pages isn't returned to the OS: host memory stays high while RSS drops; MEMORY DEFRAGMENT/DECOMMIT make the gap bigger**
   *Symptoms*: **Describe the bug** On Linux with transparent huge pages (THP) available (`madvise` or `always`), memory freed by Dragonfly is mostly **not returned to the OS**, even though `used_memory` and `used_memory_rss` both go down. After deleting ~60% of the keys, Dragonfly reports `used_memory_rss` = 1378 MiB while the host still has ~2063 MiB allocated to the process, so **~685 MiB is invisible to RSS**. `MEMORY DEFRAGMENT` and `MEMORY DECOMMIT` lower RSS further but return nothing, which grows the invisible part to ~880 MiB.  With `MIMALLOC_ALLOW_THP=0` the same workload returns the memory as expected (invisible part stays ~20–30 MiB, close to measurement noise).  Cause, as far as we can tell: - mimalloc marks all of Dragonfly's arenas `MADV_HUGEPAGE`; in our test ~1.8 GiB of a 2 GiB heap was in huge pages (`AnonHugePages`). - Dragonfly sets `mi_option_purge_delay = 0` (`src/server/dfly_main.cc`), so mimalloc purges each freed range immediately with `MADV_DONTNEED`, at 64 KiB granularity, i.e. **parts of 2 MiB huge pages**. - Partly unmapped huge pages are split lazily (`thp_deferred_split_page`): the freed sub-pages stay allocated and charged to the cgroup but no longer count in RSS. - With the default `khugepaged/max_ptes_none = 511`, khugepaged later **re-collapses** those blocks into full huge pages around the remaining live data, so the memory comes back into RSS and becomes permanent (it can no longer be reclaimed).  Consequences: - Container memory keeps growing with each 
 
-- **Issue #8889** (2026-11-28): **bugs found while fixing the HTTP API close crash**
-  *Symptoms*: will be fixed by https://github.com/dragonflydb/dragonfly/pull/8886 None of these are fixed by the HTTP API close fix (`BUG_HTTP_API_CONNECTION_CLOSE.md`). Line numbers are at `d05b8842a`. HTTP entries need `--expose_http_api`. Entry 1 is likely security-relevant: report it privately, not in a public issue.  ## 1. HTTP: interrupting a connection's first request aborts the server  - **Impact:** process abort (SIGABRT), in Release builds too. On SIGTERM or SHUTDOWN the   save-on-shutdown snapshot is lost. Any `/api` caller allowed a blocking read can arm it. - **Repro:** send `["BLPOP","q","0"]` (or `["XREAD","BLOCK","0","STREAMS","s","$"]`) as the first   request of a new HTTP connection. While it blocks, run CLIENT KILL or SHUTDOWN, or send SIGTERM:   `http_handler.cc:297] Check failed: socket_->IsOpen()`. As the second request on a keep-alive   connection, it survived CLIENT KILL. - **Cause:** the HTTP branch passes the protocol-detection bytes to helio's   `HttpConnection::ParseFromBuffer()`, which runs complete requests inline and ignores their   errors. `HandleRequests()` then CHECKs the socket that was shut down meanwhile. On shutdown, the   abort comes before `ServerFamily::Shutdown()` saves. - **Fix:** call `http_conn.HandleRequests()` only if the socket is open and the connection isn't   closing. In helio, return on a closed socket instead of CHECK-failing.  ## 2. HTTP: blocking commands outlive a client disconnect and later consume data  - **Impact:** silent data los
+- **Issue #8944** (2026-12-08): **Client tracking table (client_tracking_map_) grows without bound on reads of missing keys; eviction removes all data but cannot free it**
+  *Symptoms*: **Describe the bug** With `CLIENT TRACKING` enabled (default or OPTIN mode, e.g. rueidis client-side caching), every tracked read of a key that **does not exist** adds an entry to `DbSlice::client_tracking_map_` via `TrackKey()`. If that key is never written afterwards, the entry is never removed: entries are only erased in `QueueInvalidationTrackingMessageAtomic()` (key modified/expired/evicted) or by `FlushDb()`. Closing the connection, `CLIENT TRACKING OFF` and `DEL` of the missing key don't free it. There's no size limit in `TrackKey()`.  The map is allocated from the shard's memory resource, so it counts toward `used_memory`, but eviction only removes data keys. Under `cache_mode`, once tracking memory pushes `used_memory` past `maxmemory`, Dragonfly evicts **every** key, `used_memory` stays above the limit, and all writes fail with OOM. Since writes are the only thing that clears entries for missing keys, the instance stays stuck until restart or `FLUSHALL`.  Redis/Valkey bound this with `tracking-table-max-keys` (default 1,000,000, present since tracking shipped in Redis 6.0): when exceeded, entries are invalidated and dropped. Dragonfly has no equivalent.  In production (v1.39.0, `maxmemory` 6.4 GiB, rueidis with client-side caching) we saw `used_memory` stuck at ~5.8 GiB with only ~20–70K keys for ~24h, rejecting all writes until we restarted.  Related: #8563 fixed the same removal path (`QueueInvalidationTrackingMessageAtomic`) for expiry/eviction, where the lookup 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2349,265 +2349,197 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b63a082b` (2026-12-07)
-**Commit Message**: fix(server): disable transparent huge pages by default (#8953)
+### Incident Patch 1: `d530ffb7` (2026-12-10)
+**Commit Message**: fix: crc16 for old arm cpu (#8974)
 
-Fixes #8951.
-
-mimalloc marks Dragonfly's arenas for THP. With purge_delay=0, freed memory is purged in small
-ranges inside 2 MiB huge pages: it stays allocated but leaves RSS, and khugepaged can re-collapse
-it. Default allow_thp to 0 and call prctl(PR_SET_THP_DISABLE) explicitly (mimalloc only applies
-it during its own init, before main). MIMALLOC_ALLOW_THP=1 keeps the old behaviour. Log a
-warning if disabling THP fails.
-
-Signed-off-by: junsred <[REDACTED_EMAIL]>
-
-**File**: `src/server/dfly_main.cc` (modified, +17/-0)
+**File**: `src/server/cluster_support.cc` (modified, +6/-0)
 ```diff
-@@ -28,6 +28,7 @@
- #ifdef __linux__
- #include <grp.h>
- #include <pwd.h>
-+#include <sys/prctl.h>
+@@ -8,6 +8,8 @@
+ #include "core/sse_port.h"
+ #ifdef __x86_64__
+ #include <wmmintrin.h>
++#elif defined(__linux__)
++#include <sys/auxv.h>
+ #endif
+ #endif
  
- #include <cerrno>
- #include <cstring>
-@@ -1335,6 +1336,22 @@ Usage: dragonfly [FLAGS]
-   mi_option_set_enabled_default(mi_option_show_errors, true);
-   mi_option_set_default(mi_option_purge_delay, 0);
+@@ -193,6 +195,10 @@ uint16_t Crc16Scalar(std::string_view data) {
+ }
  
-+  // Disable transparent huge pages for this process by default (see #8951).
-+  // With purge_delay=0, mimalloc frees parts of 2MiB huge pages; that memory stays
-+  // allocated to the process but leaves RSS, and khugepaged can re-collapse it.
-+  // mimalloc applies allow_thp via prctl only during its own init, which runs
-+  // before main(), so the default alone is not enough; call prctl explicitly.
-+  // Set MIMALLOC_ALLOW_THP=1 to keep THP.
-+  mi_option_set_default(mi_option_allow_thp, 0);
-+#ifdef __linux__
-+  if (!mi_option_is_enabled(mi_option_allow_thp)) {
-+    if (prctl(PR_SET_THP_DISABLE, 1, 0, 0, 0) != 0) {
-+      LOG(WARNING) << "Failed to disable transparent huge pages: " << strerror(errno)
-+                   << ". Freed memory may stay hidden from RSS and not be reclaimed.";
-+    }
-+  }
+ #ifdef DFLY_CRC16_HAS_CLMUL
++#if defined(__aarch64__) && defined(__linux__)
++const bool kCpuHasPmull = getauxval(AT_HWCAP) & HWCAP_PMULL;
 +#endif
 +
-   // To see the options after the override, use:
-   // mi_options_print();
+ DFLY_CRC16_CLMUL_TARGET uint16_t Crc16Clmul(std::string_view data) {
+   const uint8_t* p = reinterpret_cast<const uint8_t*>(data.data());
+   size_t len = data.size();
+```
+
+**File**: `src/server/cluster_support.h` (modified, +7/-0)
+```diff
+@@ -71,6 +71,13 @@ static constexpr bool kHasClmul = false;
+ inline constexpr auto kSupportsClmul = [] {
+   return __builtin_cpu_supports("pclmul") && __builtin_cpu_supports("ssse3");
+ };
++#elif defined(DFLY_CRC16_HAS_CLMUL) && defined(__aarch64__) && defined(__linux__)
++#define DFLY_CRC16_CLMUL_TARGET
++
++// The build targets +crypto, but some CPUs (e.g. Rockchip RK3588) lack PMULL, see #8970.
++extern const bool kCpuHasPmull;
++
++inline constexpr auto kSupportsClmul = [] { return kCpuHasPmull; };
+ #else
+ #define DFLY_CRC16_CLMUL_TARGET
  
 ```
 
 ---
 
-### Incident Patch 2: `e8425717` (2026-12-07)
-**Commit Message**: fix(rdb): skip empty sets on load instead of failing the load (#8954)
+### Incident Patch 2: `b04b80f2` (2026-12-10)
+**Commit Message**: fix(aof): reject writes on a master whose AOF is rebasing (#8910)
 
-**File**: `src/server/rdb_load.cc` (modified, +3/-1)
+Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
+
+**File**: `docs/aof.md` (modified, +6/-1)
 ```diff
-@@ -631,6 +631,8 @@ void RdbLoaderBase::OpaqueObjLoader::CreateSet(const LoadTrace* ltrace) {
-       }
-       if (set->Empty() && values_expired) {
-         ec_ = RdbError(errc::value_expired);
-+      } else if (set->Empty() && !config_.chunked && !config_.append) {
-+        ec_ = RdbError(errc::empty_key);
-       }
-     };
-     if (g_use_oah_set)
-@@ -3530,7 +3532,6 @@ void RdbLoader::CreateObjectOnShard(const DbContext& db_cntx, const Item* item,
-       // so we don't set ec_ in this case
-       return;
-     }
--    ec_ = ec;
-     if (ec.value() == errc::empty_key) {
-       auto error = error_msg(item, db_ind);
-       if (RdbTypeAllowedEmpty(item->val.rdb_type)) {
-@@ -3540,6 +3541,7 @@ void RdbLoader::CreateObjectOnShard(const DbContext& db_cntx, const Item* item,
-       }
-       return;
-     }
-+    ec_ = ec;
-     LOG(ERROR) << "Could not load value for key '" << absl::CHexEscape(item->key) << "' in DB "
-                << db_ind << " " << item->load_config.chunked << " " << item->load_config.append
-                << " " << item->val.rdb_type;
+@@ -934,7 +934,12 @@ A replica can crash between the start of its full sync and the commit of the bas
+ it. Its manifest is then `rebasing`. A restart loads nothing: the node starts empty, keeps every
+ AOF file and keeps appending paused, so `aof_state` stays `rebasing`. Only `REPLICAOF` (a full
+ sync, then the re-base) or `REPLICAOF NO ONE` (the promotion takes the re-base checkpoint) ends
+-that state. Until then, writes the node accepts are not logged and do not survive a restart.
++that state. Until then, the node rejects writes with `-MISCONF`, since none would be logged; it
++still serves reads.
++
++A replica rejects `REPLTAKEOVER` until its re-base commits: the master hands over its data, and a
++crash before the commit would restart the replica empty. `REPLICAOF NO ONE` is allowed, since it
++ends replication on purpose.
+ 
+ #### Future recovery design (proposal)
+ 
 ```
 
-**File**: `src/server/rdb_test.cc` (modified, +12/-0)
+**File**: `src/server/debugcmd.cc` (modified, +4/-0)
 ```diff
-@@ -1590,6 +1590,18 @@ TEST_F(RdbTest, LoadSkipsEmptyKey) {
-   EXPECT_THAT(Run({"exists", "e"}), IntArg(0));
- }
+@@ -915,6 +915,10 @@ void DebugCmd::Populate(facade::CmdArgParser parser, CommandContext* cmd_cntx) {
+   if (absl::GetFlag(FLAGS_aof) && ServerState::tlocal()->gstate() == GlobalState::LOADING)
+     return cmd_cntx->SendError(kLoadingErr);
  
-+// Header-only intset 'i' (int16 encoding, 0 members), as saved by older versions, followed by
-+// string 'f'. The empty intset must be skipped without aborting the load.
-+TEST_F(RdbTest, LoadSkipsEmptyIntset) {
-+  uint8_t rdb[] = {0x52, 0x45, 0x44, 0x49, 0x53, 0x30, 0x30, 0x31, 0x31, 0xfe, 0x00, 0x0b, 0x01,
-+                   0x69, 0x08, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x66,
-+                   0x01, 0x76, 0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-+  auto ec = LoadRdbBytes(rdb, sizeof(rdb));
-+  ASSERT_FALSE(ec) << ec.message();
-+  EXPECT_EQ(Run("get f"), "v");
-+  EXPECT_THAT(Run("exists i"), IntArg(0));
-+}
++  // Nor while the AOF is rebasing: nothing logs them until a new base commits.
++  if (ServerState::tlocal()->aof_rebasing)
++    return cmd_cntx->SendError("AOF is rebasing and does not log writes");
 +
- // Odd hash listpack (f1, v1, f2) on the file-load path must fail the load, else HGETALL
- // NULL-derefs the unpaired value.
- TEST_F(RdbTest, LoadRejectsOddHashListpack) {
+   optional<PopulateOptions> options = ParsePopulateArgs(parser, cmd_cntx);
+   if (!options.has_value()) {
+     return;
 ```
 
-**File**: `src/server/set_family.cc` (modified, +10/-0)
+**File**: `src/server/main_service.cc` (modified, +7/-0)
 ```diff
-@@ -1622,6 +1622,16 @@ void CmdSAddEx(CmdArgParser parser, CommandContext* cmd_cntx) {
+@@ -1424,6 +1424,13 @@ std::optional<ErrorReply> Service::VerifyCommandState(const CommandId& cid,
+   if (!etl.is_master && is_write_cmd && !dfly_cntx.is_replicating)
+     return ErrorReply{"-READONLY You can't write against a read only replica."};
  
- auto SetFamily::LoadIntSetBlob(std::string_view blob, bool /*deep*/, PrimeValue* pv)
-     -> LoadBlobResult {
-+  // Older versions could save an empty intset (header only); skip it instead of failing the load.
-+  if (blob.size() == sizeof(intset)) {
-+    const intset* hdr = (const intset*)blob.data();
-+    const uint32_t enc = hdr->encoding;
-+    const bool valid_enc =
-+        enc == sizeof(int16_t) || enc == sizeof(int32_t) || enc == sizeof(int64_t);
-+    if (valid_enc && intsetLen(hdr) == 0)
-+      return LoadBlobResult::kEmpty;
-+  }
++  // A master restarted after a crash during a full sync: its AOF logs nothing until a new base
++  // commits, so a write would be lost on the next restart.
++  if (etl.aof_rebasing && is_write_cmd && !dfly_cntx.is_replicating)
++    return ErrorReply{
++        "-MISCONF AOF is rebasing and does not log writes: send REPLICAOF to resync, or REPLICAOF "
++        "NO ONE to take a new base"};
 +
-   // Validate deeply on every load path, not only RESTORE: file and replication loads are
-   // untrusted too, and a duplicate or out-of-order record would otherwise corrupt the set.
-   if (!intsetValidateIntegrity((const uint8_t*)blob.data(), blob.size(), /*deep=*/1)) {
+   if (multi_active) {
+     if (cmd_name == "WATCH" || cmd_name == "FLUSHALL" || cmd_name == "FLUSHDB" ||
+         cid.IsSubscribeFamily())
 ```
 
----
-
-### Incident Patch 3: `174740fa` (2026-12-07)
-**Commit Message**: fix(search): index repeated numeric values once, reject non-finite ones (#8949)
-
-A NUMERIC field that selects several numbers, such as $.r[*] over [5,5], passed a repeated
-value to the range tree twice. The tree builder needs unique (doc, value) pairs, so FT.CREATE
-over such a document aborted debug builds in RangeTree::Builder::Add. In release, updating such
-a document during the index build could silently drop it from numeric results.
-
-NumericIndex now sorts a document's values and passes each one once. Like HASH documents, JSON
-documents with NaN or infinite values are no longer indexed: JSON.NUMMULTBY of 0.0 by inf stores
-NaN and 1e400 is stored as inf, and both broke the range tree.
-
-Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
-
-**File**: `src/core/search/indices.cc` (modified, +12/-3)
+**File**: `src/server/replica_manager.cc` (modified, +4/-0)
 ```diff
-@@ -23,6 +23,7 @@
- 
- #include <algorithm>
- #include <cctype>
-+#include <cmath>
- #include <ranges>
- 
- #include "base/flags.h"
-@@ -374,6 +375,12 @@ std::optional<GeoIndex::point> GetGeoPoint(const string_view& geo_string) {
-   return GeoIndex::point{lon, lat};
- }
- 
-+// The range tree keeps one entry per (doc, value) pair.
-+absl::Span<double> SortedUnique(absl::Span<double> values) {
-+  rng::sort(values);
-+  return values.first(values.size() - rng::unique(values).size());
-+}
-+
- };  // namespace
- 
- class RangeTreeAdapter : public NumericIndex::RangeTreeBase {
-@@ -503,17 +510,19 @@ NumericIndex::NumericIndex(size_t max_range_block_size, PMR_NS::memory_resource*
- 
- bool NumericIndex::Add(DocId id, const DocumentAccessor& doc, string_view field) {
-   auto numbers = doc.GetNumbers(field);
--  if (!numbers) {
-+
-+  // The range tree takes finite values only.
-+  if (!numbers || !rng::all_of(*numbers, [](double v) { return std::isfinite(v); })) {
-     return false;
+@@ -141,6 +141,10 @@ GenericError ReplicaManager::TakeOver(int timeout_sec, bool save_flag) {
+     return GenericError("Full sync not done");
    }
  
--  range_tree_->Add(id, absl::MakeSpan(numbers.value()));
-+  range_tree_->Add(id, SortedUnique(absl::MakeSpan(numbers.value())));
-   return true;
- }
- 
- void NumericIndex::Remove(DocId id, const DocumentAccessor& doc, string_view field) {
-   auto numbers = doc.GetNumbers(field).value();
--  range_tree_->Remove(id, absl::MakeSpan(numbers));
-+  range_tree_->Remove(id, SortedUnique(absl::MakeSpan(numbers)));
- }
- 
- void NumericIndex::FinalizeInitialization(size_t* done) {
++  // The master hands over its data: a crash before the new base commits would restart us empty.
++  if (service_->server_family().GetLastSaveInfo().aof_rebase != AofRebase::kNone)
++    return GenericError("AOF is rebasing: retry once the new base commits (aof_state)");
++
+   std::error_code res = replica_->TakeOver(timeout_sec, save_flag);
+   if (res) {
+     LOG(WARNING) << "Takeover failed with error: " << res << " - " << res.message();
 ```
 
-**File**: `src/core/search/search_test.cc` (modified, +25/-0)
+**File**: `src/server/server_family.cc` (modified, +8/-0)
 ```diff
-@@ -577,6 +577,31 @@ TEST_F(SearchTest, MatchDoubleRange) {
-   }
- }
+@@ -1898,6 +1898,10 @@ void ServerFamily::Init(util::AcceptServer* acceptor, std::vector<facade::Listen
+             }
+             AllowExpiryOnAllShards(true);
+           }
++          if (base.rebasing) {
++            shard_set->pool()->AwaitBrief(
++                [](unsigned, auto*) { ServerState::tlocal()->aof_rebasing = true; });
++          }
+           aof_checkpoint_fb_ = service_.proactor_pool().GetNextProactor()->LaunchFiber(
+               "aof_checkpoint", [this] { AofCheckpointScheduling(); });
+           service_.RemoveLoadingState();
+@@ -2250,6 +2254,10 @@ void ServerFamily::AofCheckpointScheduling() {
+         if (data->aof_rebase_epoch == epoch)
+           data->aof_rebase = AofRebase::kNone;
+       });
++
++      // Writes are accepted again once a base covers them.
++      shard_set->pool()->AwaitBrief(
++          [](unsigned, auto*) { ServerState::tlocal()->aof_rebasing = false; });
+       continue;
+     }
  
-+// A repeated value is indexed once, also when its document is updated during the initial build.
-+TEST(NumericIndexTest, RepeatedValue) {
-+  struct NumbersDoc : public MockedDocument {
-+    explicit NumbersDoc(NumsList v) : values{std::move(v)} {
-+    }
-+
-+    std::optional<NumsList> GetNumbers(string_view) const override {
-+      return values;
-+    }
-+
-+    NumsList values;
-+  };
-+
-+  NumericIndex index{RangeTree::kDefaultMaxRangeBlockSize, PMR_NS::get_default_resource()};
-+  index.Add(0, NumbersDoc{{5, 7, 5}}, "n");
-+  index.Remove(0, NumbersDoc{{5, 7, 5}}, "n");
-+  index.Add(0, NumbersDoc{{5}}, "n");
-+
-+  // A non-finite value rejects the document; NaN would also keep the two 5s apart in sorting.
-+  EXPECT_FALSE(index.Add(1, NumbersDoc{{5, NAN, 5}}, "n"));
-+  index.FinalizeInitialization(nullptr);
-+
-+  EXPECT_THAT(index.Range(5, 5).Take(), testing::ElementsAre(0));
-+}
-+
- TEST_F(SearchTest, MatchStar) {
-   PrepareQuery("*");
-   ExpectAll("one", "two", "three", "and", "all", "documents");
 ```
 
-**File**: `src/server/search/search_family_test.cc` (modified, +8/-0)
+**File**: `src/server/server_state.h` (modified, +3/-0)
 ```diff
-@@ -1600,6 +1600,7 @@ TEST_F(SearchFamilyTest, JsonArrayValues) {
- {
-   "name": "Caren",
-   "plays" : [
-+    {"game": "Doom", "score": 20},
-     {"game": "Mario", "score": 9},
-     {"game": "Doom", "score": 20}
-   ],
-@@ -8481,6 +8482,13 @@ TEST_F(SearchFamilyTest, NumericIndexRejectsNonFiniteValues) {
-   // Non-finite docs are not in the numeric index; only doc:5 should match the range query.
-   auto resp = Run({"FT.SEARCH", "idx", "@val:[-inf +inf]"});
-   EXPECT_THAT(resp, RespArray(ElementsAre(IntArg(1), "doc:5", _)));
-+
-+  // JSON follows the same rule; 1e400 does not fit a double and is stored as inf.
-+  Run({"FT.CREATE", "jidx", "ON", "JSON", "PREFIX", "1", "j:", "SCHEMA", "$.val[*]", "AS", "val",
-+       "NUMERIC"});
-+  Run({"JSON.SET", "j:1", "$", R"({"val": [7, 1e400]})"});
-+  Run({"JSON.SET", "j:2", "$", R"({"val": [42]})"});
-+  EXPECT_THAT(Run({"FT.SEARCH", "jidx", "@val:[-inf +inf]"}), AreDocIds("j:2"));
- }
+@@ -255,6 +255,9 @@ class ServerState {  // public struct - to allow initialization.
+   Stats stats;
  
- class HnswRaceTest : public BaseFamilyTest {
+   bool is_master = true;
++
++  // The AOF is rebasing: appending is paused until a new base commits.
++  bool aof_rebasing = false;
+   uint32_t log_slower_than_usec = UINT32_MAX;
+   uint32_t max_squash_cmd_num = 32;
+ 
+```
+
+**File**: `tests/dragonfly/aof_test.py` (modified, +8/-0)
+```diff
+@@ -686,6 +686,10 @@ async def test_restart_while_rebasing_starts_empty(df_factory: DflyInstanceFacto
+     assert (await client.info("persistence"))["aof_state"] == "rebasing"
+     assert all((tmp_path / name).exists() for name in old_files)
+ 
++    # Appending is paused, so a write would be lost on the next restart: it is rejected.
++    with pytest.raises(redis.exceptions.ResponseError, match="AOF is rebasing"):
++        await client.set("lost", 1)
++
+     # A full sync gives the node its base; only then do the old files go.
+     master = df_factory.create(proactor_threads=2)
+     await start_and_wait_available_async(master)
+@@ -696,6 +700,10 @@ async def test_restart_while_rebasing_starts_empty(df_factory: DflyInstanceFacto
+     assert not any((tmp_path / name).exists() for name in old_files)
+     assert await client.get("new") == "1"
+ 
++    # The base committed, so a promoted node logs writes again.
++    await client.execute_command("REPLICAOF NO ONE")
++    assert await client.set("after", 1)
++
+ 
+ # Release builds replay too fast to observe -LOADING.
+ @pytest.mark.debug_only
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8954** (2026-12-07): fix(rdb): skip empty sets on load instead of failing the load (@kostasrim)
-- **PR #8953** (2026-12-07): fix(server): disable transparent huge pages by default (@junsred)
-- **PR #8952** (2026-12-07): fix(server): improve expiry and server diagnostics (@romange)
-- **PR #8950** (2026-12-07): fix(rdb): deep-validate set and list listpacks on every load path (@vyavdoshenko)
-- **PR #8949** (2026-12-07): fix(search): index repeated numeric values once, reject non-finite ones (@vyavdoshenko)
-- **PR #8946** (2026-12-05): fix: bump helio to fix a lost proactor wakeup (@vyavdoshenko)
+- **PR #8975** (2026-12-11): feat(aof): export AOF write and checkpoint failures as metrics (@kostasrim)
+- **PR #8974** (2026-12-10): fix: crc16 for old arm cpu (@BorysTheDev)
+- **PR #8969** (2026-12-09): chore(helm-chart): update to v2.2.0 (@github-actions[bot])
+- **PR #8967** (closed): feat(server): delete expired set members and hash fields only on the heartbeat (@kostasrim)
+- **PR #8964** (closed): feat(server): expire hash fields and set members on the heartbeat (@kostasrim)
+- **PR #8963** (closed): feat(core): sweep expired members of sets and hashes (@kostasrim)
 
 ---
 
@@ -2627,35 +2559,24 @@ Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): disable transparent huge pages by default
+## X. crc16 for old arm cpu
 
 **RULE**:
-When implementing operations in `src/server/dfly_main.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server/cluster_support.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b63a082b`: server): disable transparent huge pages by default. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d530ffb7`: crc16 for old arm cpu. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/dfly_main.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/cluster_support.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <sys/prctl.h>
-  // Disable transparent huge pages for this process by default (see #8951).
-  // With purge_delay=0, mimalloc frees parts of 2MiB huge pages; that memory stays
-  // allocated to the process but leaves RSS, and khugepaged can re-collapse it.
-  // mimalloc applies allow_thp via prctl only during its own init, which runs
-  // before main(), so the default alone is not enough; call prctl explicitly.
-  // Set MIMALLOC_ALLOW_THP=1 to keep THP.
-  mi_option_set_default(mi_option_allow_thp, 0);
-#ifdef __linux__
-  if (!mi_option_is_enabled(mi_option_allow_thp)) {
-    if (prctl(PR_SET_THP_DISABLE, 1, 0, 0, 0) != 0) {
-      LOG(WARNING) << "Failed to disable transparent huge pages: " << strerror(errno)
-                   << ". Freed memory may stay hidden from RSS and not be reclaimed.";
-    }
-  }
+#elif defined(__linux__)
+#include <sys/auxv.h>
+#if defined(__aarch64__) && defined(__linux__)
+const bool kCpuHasPmull = getauxval(AT_HWCAP) & HWCAP_PMULL;
 #endif
 
 ```
@@ -2667,7 +2588,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b63a082b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d530ffb7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
