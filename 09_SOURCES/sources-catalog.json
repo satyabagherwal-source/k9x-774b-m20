@@ -1145,8 +1145,8 @@
     "sourceUrl": "https://huggingface.co/openai-community/gpt2",
     "sourceVersion": "hf-openai-community-gpt2",
     "license": "Open-Source",
-    "contentHash": "00f4bddbf44df0e965a0cc9ad0ceff6ddec56a22fd2c1bc9860976583368c28a",
-    "lastHarvestedAt": "2026-12-11T04:42:54.604Z",
+    "contentHash": "72104504981c1f351ef9ce5982dcfccdeaa09ab6dc0c5b9c7f65d0db5c84440d",
+    "lastHarvestedAt": "2026-12-12T06:07:50.144Z",
     "learningId": "learn-huggingface-openai-community-gpt2"
   },
   "hf-qwen-qwen3-vl-8b-instruct": {
@@ -2123,10 +2123,10 @@
     "repository": "microsoft/agent-governance-toolkit",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "sourceVersion": "1656992c",
+    "sourceVersion": "4545eb14",
     "license": "MIT",
-    "contentHash": "e5ac5a4ed538e0ff0d94e934f79d3591ec1f4bd866ae2881822a07e3dd293879",
-    "lastHarvestedAt": "2026-12-11T06:52:49.814Z",
+    "contentHash": "0786e75846557d53211ced75915edfeed21e74ca0f11ba921085848e13f38bbb",
+    "lastHarvestedAt": "2026-12-12T06:08:00.900Z",
     "learningId": "learn-github-microsoft-agent-governance-toolkit"
   },
   "synalinks-synalinks-skills": {
@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "87e90a46",
+    "sourceVersion": "5c3238d6",
     "license": "Apache-2.0",
-    "contentHash": "86a5fee161330dc2cd214cb1cb094059bccd8b7412a5f92595f2ee19221de84d",
-    "lastHarvestedAt": "2026-12-10T03:33:51.675Z",
+    "contentHash": "09e8d6881e12e73b92c99e994e4a94dcd6491145de688601ae3155de945716fd",
+    "lastHarvestedAt": "2026-12-12T06:08:05.669Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T05:57:47.984Z",
-  "total_records": 3880,
+  "last_updated": "2026-12-12T06:08:43.432Z",
+  "total_records": 3881,
   "domains": {
     "A": {
       "total": 40,
@@ -113,7 +113,7 @@
       ]
     },
     "D": {
-      "total": 1329,
+      "total": 1330,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1443,7 +1443,8 @@
         "domain_intelligence-research-knowledge-intelligence-ace-music-ace-music-v1-flash-core-invariants",
         "DOM-D-474BE051",
         "domain_intelligence-research-knowledge-intelligence-hf-ace-music-ace-music-v1-flash-learnings-core-i",
-        "DOM-D-46D20388"
+        "DOM-D-46D20388",
+        "DOM-D-74E62D08"
       ]
     },
     "E": {
@@ -10370,8 +10371,8 @@
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "repository": "microsoft/agent-governance-toolkit",
-      "content_hash": "dc0a5c9c86cbb3bf7b07ebace2d13b67cb971df9a550d033b26079af7f22abd2",
-      "created_at": "2026-12-11T06:52:50.421Z"
+      "content_hash": "e6fe396c438be49b37c49042778a39bfc2539e366e855cefcc86ab495f7e910b",
+      "created_at": "2026-12-12T06:08:01.254Z"
     },
     "DOM-D-21095CB7": {
       "record_id": "DOM-D-21095CB7",
@@ -10430,8 +10431,8 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-learnings-architecture-intelligence-microsoft.md",
       "repository": "microsoft-agent-governance-toolkit-learnings",
-      "content_hash": "3f30e84e4538d49cb897d713438d7da494c76fdc3f4deef2572cef0dbc7c350d",
-      "created_at": "2026-12-11T06:52:55.259Z"
+      "content_hash": "060a1d276b0a3070a508b32fe3d48b41d5c0c254f81e1763711fea9643d665ab",
+      "created_at": "2026-12-12T06:08:41.852Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -16794,8 +16795,8 @@
       "title": "Research & Knowledge Intelligence: openai-community/gpt2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-community-gpt2-research-knowledge-intelligence-openai-community-gpt2-c.md",
       "repository": "openai-community/gpt2",
-      "content_hash": "a99ac3e7ab3daf7b81867b3c35c6e3cfe22f3c3bdd8d1c257f529d389ce61a3a",
-      "created_at": "2026-12-11T04:42:55.032Z"
+      "content_hash": "5b2b0dd93fabee3d49a5fb1bdb6396726173bce84d3f1df12356982506653cbb",
+      "created_at": "2026-12-12T06:07:50.477Z"
     },
     "domain_intelligence-architecture-intelligence-skyhook-io-radar-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-skyhook-io-radar-core-invariants",
@@ -16905,8 +16906,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-community-gpt2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-community-gpt2-learnings-research-knowledge-intelligence-hf-openai-com.md",
       "repository": "hf-openai-community-gpt2-learnings",
-      "content_hash": "1c8b2c576a580a6d631516a065f08882d56d1c3dc5f43be15d92790a27f61c05",
-      "created_at": "2026-12-11T04:43:09.137Z"
+      "content_hash": "56a75c75307d33898090fcce23621840c23029e20b6927a7e0517eabbcfbcfec",
+      "created_at": "2026-12-12T06:08:10.114Z"
     },
     "domain_intelligence-architecture-intelligence-skyhook-io-radar-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-skyhook-io-radar-learnings-core-invariants",
@@ -18867,8 +18868,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "3adbea25e271e8aa39bd0dd52fa6e04634cbff5cb270cb63e3b1090f3fdbcff5",
-      "created_at": "2026-12-09T02:55:56.054Z"
+      "content_hash": "3b83596e16c2074b0bfc805349d62b59da114ed220f4738c73b99bfcc9a33966",
+      "created_at": "2026-12-12T06:08:06.425Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -18936,8 +18937,8 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-learnings-architecture-intelligence-greptimeteam-greptim.md",
       "repository": "greptimeteam-greptimedb-learnings",
-      "content_hash": "836bf9a36fd7edbfac61695bc7263a156cf357e196fe4ab8a007785b82cd1cd7",
-      "created_at": "2026-12-09T02:56:05.102Z"
+      "content_hash": "e171221875808402d00a3f4b2a8dd6dc84ae5bbed58699a405133898add5fb64",
+      "created_at": "2026-12-12T06:08:43.432Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar",
@@ -68298,6 +68299,48 @@
       "repository": "open-ani-animeko-learnings",
       "content_hash": "388ff12cee1d93790a118aec46c07fbc7a09793011fc511d1ffc7ad8bc9cd2fd",
       "created_at": "2026-12-12T05:57:46.025Z"
+    },
+    "DOM-D-74E62D08": {
+      "record_id": "DOM-D-74E62D08",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): microsoft/agent-governance-toolkit",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  \n> **Source**: github ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  \n> **Source Version**: `4545eb14`  \n> **License**: MIT  \n>",
+      "content_hash": "d2eef7d8227782976103b142d98a1e1f1ee0310c5293f0bacaba8c09efcf0a10",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  \n> **Source**: github ([https://gi -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  \n> **Source**: github ([https://gi",
+      "provenance": {
+        "source_uri": "project://microsoft-agent-governance-toolkit/microsoft-agent-governance-toolkit-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T06:08:10.448Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (microsoft-agent-governance-toolkit)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of microsoft-agent-governance-toolkit"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T06:08:39.081Z"
     }
   }
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T03:33:57.020Z",
+  "timestamp": "2026-12-12T06:08:42.926Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-greptimeteam-greptimedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [greptimeteam-greptimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T03:33:57.020Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T06:08:42.926Z`  
 > **Learning ID**: `LEARN-EVO-greptimeteam-greptimedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `87e90a46`  
+> **Source Version**: `5c3238d6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T03:33:49.970Z  
+> **Timestamp**: 2026-12-12T06:08:04.122Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T03:33:49.963Z  
+> **Harvest Timestamp**: 2026-12-12T06:08:04.117Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6883 stars
+- **Stars / Engagement**: 6895 stars
 
 ---
 
@@ -1785,11 +1785,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11074** (2026-12-09): **test(mito2): run the stale manifest commit test against a second leader**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue. Follows #10234.  ## What's changed and what's your intention?  ### Problem  A conditional manifest delta can be created again after checkpoint cleanup deletes it, so a late write can land on a version that another writer already committed. A commit that can be late lists the checkpoints after it writes and treats one at or above its version as a conflict. `test_stale_commit_on_deleted_delta_name_conflicts` covers this with two engines. But its second engine only committed no-op actions through the manifest manager: it never took the region over and acknowledged no rows. The commit that ends staging also runs this check, and no test exercised it on a deleted name.  ### Change  In the mito2 engine tests:  - **New holder:** in `test_stale_commit_on_deleted_delta_name_conflicts`, the new holder commits the held version with the empty edit of a catchup, and a Leader lease then promotes it. It writes rows, acknowledged in the default durable mode, that stay in the WAL. Two no-op manifest commits follow. The catchup starts no checkpoint, so the second commit's checkpoint is the one that deletes the held version's name. The test asserts that the name exists before these commits and is gone after them. - **Before release:** the test checks the new holder's rows against a table of the expected rows, in any scan order. The rows a
+- **Issue #11137** (2026-12-11): **fix(gc): fail route discovery instead of silently skipping a table**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue. Found while auditing GC behaviour on main.  ## What's changed and what's your intention?  ### Problem  `BatchGcProcedure::discover_route_for_regions` swallowed a table-route read error (`warn!` + `continue`) and still returned `Ok`. The acquisition could therefore **succeed while omitting live destination regions**: those destinations were never asked for their file references, so `file_refs[source]` lacked files a live region still imports. GC of a **dropped** source region deletes any listed file that no reference protects, with **no age threshold** (`should_delete_file` returns `true` before consulting the object's last-modified time), so it could delete a file another live region still reads.  Reachability: metasrv reads routes through a cached KV backend. `find_related_regions`' batch read can be served warm, any route transaction invalidates that key, and a transient error on the following exact-key read inside discovery is precisely the error that was swallowed. A leaderless destination entry is a second, currently unproven, variant.  ### Change  `discover_route_for_regions` now propagates the route error instead of skipping the table. The caller already uses `?`, so the acquisition fails, `self.data.region_routes` is never assigned, `State::Gcing` is never reached, and no `PackedGcRegions` instruction is ever b
 
-- **Issue #11070** (2026-12-09): **test(sqlness): cover sketch DDL rejection in the default build**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion    ## What's changed and what's your intention?  ### Problem  The default build has no SQLness case for the sketch declarations in #11031.  ### Change  Exercise `CREATE TABLE` separately for HLL, KLL, MG and `index.sketch.time_window`. Record the parser error for each index and the unknown-option error for the window.  ### Verification  The standalone `create_sketch` SQLness case passed on the default build.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.    - [ ] I have written the necessary rustdoc comments. - [x] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [ ] API changes are backward compatible. - [ ] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels (e.g. `backport-v1.3` targets `release/v1.3`).  ## Merge timing  - [ ] Skip nightly merge 
+- **Issue #11133** (2026-12-11): **fix: skip GC tables whose route can't be read and unstick one-window flow retries**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue. Found by an internal code survey (bug 43) and in review.  ## What's changed and what's your intention?  ### Problem  - GC: `GcScheduler::aggregate_candidates_by_datanode` returned on the first table whose `get_table_route` failed, so one such table aborted the whole GC tick. A table dropped after its regions last reported stats hits this with `TableRouteNotFound`. - Flow: after a failed query the batching task retries with a budget of one window. When the first dirty range spans several windows, `DirtyTimeWindows::gen_filter_exprs` sees a surplus equal to `window_size`, takes nothing and returns no filter. The task treats that as no new data and keeps the budget at one, so the range is never queried again until new data or a restart changes it.  ### Change  - GC: a table whose route lookup fails is logged and skipped; the other tables in the tick are still collected. `aggregate_candidates_by_datanode` is now infallible. `dropped.rs` already handles route errors this way. - Flow: `gen_filter_exprs` compares the remaining budget with `window_size` and computes the split point as durations instead of whole seconds. A one-window budget takes the first window and leaves the rest queued, and a window that is not a whole number of seconds no longer splits past the budget.  ### Behavior changes  | Case | Before | After | | ---
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1806,1716 +1806,1109 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cc28e3a2` (2026-12-09)
-**Commit Message**: fix: compare stored names exactly when altering or selecting objects (#10995)
+### Incident Patch 1: `9aef3c17` (2026-12-11)
+**Commit Message**: fix(meta-srv): check procedure manager readiness before admitting region migrations (#11080)
 
-* fix: compare stored names exactly when altering or selecting objects
+* fix(meta-srv): wait for procedure recovery before admitting region migrations
 
-MODIFY COLUMN ... SET/DROP DEFAULT sent the identifier's rendered form
-(including its delimiters) as the column name, so a request for "X" was
-compared against a stored name that also carried the delimiters; with both
-columns present the wrong one was altered, and otherwise the request was
-rejected as not found. Send the identifier's value instead, as the adjacent
-index operations already do.
+RegionMigrationManager::submit_procedure and submit_region_migration_task
+inserted tracker guards without checking whether the procedure manager had
+finished recovery. A failover or manual migration admitted during recovery
+could take a region's tracker slot before the persisted migration's loader
+ran; the loader then silently dropped the conflicting guard and the
+recovered procedure ran untracked.
 
-The CLI selected a database case-insensitively and deduplicated/resumed by
-lowercased name, so "Prod" and "prod" could select or overwrite each other.
-Compare exactly and report near-miss candidates in the error.
+Reject both entry points with RetryLater until the procedure manager is
+ready, matching DrainDatanodeManager. Internal callers (drain cursor and
+dispatch) run inside procedures that only execute after every loader has
+restored its guards, so they are unchanged.
 
-DDL canonicalisation folded unquoted identifiers with to_lowercase() while the
-query normaliser used to_ascii_lowercase(); for an unquoted non-ASCII spelling
-the two disagreed. Route both through the same function so a name is stored the
-way it will be looked up.
+Move the recovery-gating state store from the drain manager tests into the
+shared region migration test utilities and reuse it for the new regression
+test.
 
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-* fix(cli): keep legacy import checkpoints and schema selection working
+* test(meta-srv): pin region migration admission before tracker reservation
 
-Deriving the resume path from the exact-cased schema nam
+Submit an invalid task while recovery is held so the test fails if the
+readiness 
 
-**File**: `src/cli/src/data.rs` (modified, +151/-1)
+**File**: `src/meta-srv/AGENTS.md` (modified, +3/-1)
 ```diff
-@@ -28,12 +28,14 @@ use client::DEFAULT_CATALOG_NAME;
- use common_error::ext::BoxedError;
- use common_telemetry::error;
+@@ -66,7 +66,9 @@ abstraction, election, key encoding, and the DDL manager live in `common-meta`;
+   A source that keeps refusing the downgrade (`write_fence_unconfirmed`) past its lease deadline
+   is rolled back, never taken over; a source that is unreachable from the start keeps the
+   slow path. `DowngradeLeaderRegion::downgrade_region_with_retry` documents which failed
+-  attempts count as a refusal.
++  attempts count as a refusal. New submissions return `RetryLater` until
++  procedure recovery finishes, so recovered migrations reclaim their tracker
++  slots first.
+ - **HTTP drain administration**: `service/admin/datanode.rs` checks the same leader
+   predicate as gRPC procedure submission. Drain submissions and restoring scheduling
+   wait for procedure recovery and share admission control in `procedure/drain_datanode/manager.rs`; retain both
+```
+
+**File**: `src/meta-srv/src/procedure.rs` (modified, +16/-1)
+```diff
+@@ -16,7 +16,7 @@ use async_trait::async_trait;
+ use common_meta::error::{self, Result};
+ use common_meta::leadership_notifier::LeadershipChangeListener;
+ use common_procedure::ProcedureManagerRef;
+-use snafu::ResultExt;
++use snafu::{ResultExt, ensure};
  
-+use common_telemetry::warn;
-+
- use crate::Tool;
- use crate::data::export::ExportCommand;
- use crate::data::export_v2::ExportV2Command;
- use crate::data::import::ImportCommand;
- use crate::data::import_v2::ImportV2Command;
--use crate::error::Result;
-+use crate::error::{Result, SchemaNotFoundSnafu};
+ pub mod drain_datanode;
+ pub mod region_migration;
+@@ -28,6 +28,21 @@ mod tests;
+ pub mod utils;
+ pub mod wal_prune;
  
- pub(crate) const COPY_PATH_PLACEHOLDER: &str = "<PATH/TO/FILES>";
- 
-@@ -82,3 +84,151 @@ fn collect_schema_job_results(
-     }
-     Ok(())
- }
-+
-+/// Resolves a user-requested schema name against the names the target stores.
-+///
-+/// An exact stored name wins silently. Otherwise a *unique* case-insensitive
-+/// match is accepted for compatibility with the pre-exact CLI and returned with
-+/// the warning to log, which names both spellings. Several such matches are
-+/// ambiguous: they are returned as candidates for the caller's "not found"
-+/// error, so no work starts on a guess. `legacy_equal` is the comparator the
-+/// calling surface used before schema names became exact.
-+pub(crate) fn resolve_requested_schema<'a, F>(
-+    schema: &str,
-+    available: &'a [String],
-+    legacy_equal: F,
-+) -> std::result::Result<(&'a String, Option<String>), Vec<String>>
-+where
-+    F: Fn(&str, &str) -> bool,
-+{
-+    if let Some(name) = available.iter().find(|name| name.as_str() == schema) {
-+        return Ok((name, None));
-+    }
-+
-+    let mut legacy_matches = available
-+        .iter()
-+        .filter(|name| legacy_equal(name.as_str(), schema));
-+    let Some(name) = legacy_matches.next() else {
-+        return Err(Vec::new());
-+    };
-+    let mut candidates = vec![name.clone()];
-+    candidates.extend(legacy_matches.cloned());
-+    if candidates.len() > 1 {
-+        return Err(candidates);
-+    }
-+
-+    Ok((
-+        name,
-+        Some(format!(
-+            "Schema '{schema}' not found; using the stored schema '{name}' (legacy case-insensitive match)",
-+        )),
-+    ))
++/// Rejects new work with [`RetryLater`](crate::error::Error::RetryLater) until the procedure
++/// manager is ready. [`is_ready`](common_procedure::ProcedureManager::is_ready) is false while
++/// recovery is in progress and also while the manager is stopped.
++pub(crate) fn ensure_procedure_manager_ready(
++    procedure_manager: &ProcedureManagerRef,
++) -> crate::error::Result<()> {
++    ensure!(
++        procedure_manager.is_ready(),
++        crate::error::RetryLaterSnafu {
++            reason: "procedure manager has not completed recovery",
++        }
++    );
++    Ok(())
 +}
 +
-+/// Returns the schema in `available` that `schema` refers to, warning when the
-+/// reference came from the legacy case-insensitive match. Nothing is folded for
-+/// identity: the returned name is always the stored spelling.
-+pub(crate) fn select_schema<'a>(
-+    catalog: &str,
-+    schema: &str,
-+    available: &'a [String],
-+) -> Result<&'a String> {
-+    match resolve_requested_schema(schema, available, |stored, requested| {
-+        stored.to_lowercase() == requested.to_lowercase()
-+    }) {
-+        Ok((name, legacy_warning)) => {
-+            if let Some(warning) = legacy_warning {
-+                warn!("{warning}");
+ #[derive(Clone)]
+ pub struct ProcedureManagerListenerAdapter(pub ProcedureManagerRef);
+ 
+```
+
+**File**: `src/meta-srv/src/procedure/drain_datanode/manager.rs` (modified, +12/-92)
+```diff
+@@ -33,6 +33,7 @@ use crate::procedure::drain_datanode::{
+     Context as DrainDatanodeContext, DEFAULT_DRAIN_TIMEOUT, DrainDatanodeProcedure,
+     DrainDatanodeProcedureTask, MAX_PARALLELISM, PersistentContext,
+ };
++use crate::procedure::ensure_procedure_manager_ready;
+ use crate::procedure::region_migration::manager::RegionMigrationManagerRef;
+ 
+ pub type DrainDatanodeManagerRef = Arc<DrainDatanodeManager>;
+@@ -178,7 +179,7 @@ impl DrainDatanodeManager {
+                 err_msg: "the timeout exceeds the supported deadline range",
+             })?;
+ 
+-        self.ensure_ready()?;
++        ensure_procedure_manager_ready(&self.procedure_manager)?;
+         let Some(guard) = self.tracker.insert_running_procedure(&task) else {
+             return error::DrainDatanodeRunningSnafu {
+                 node_id: task.node_id,
+@@ -214,7 +215,7 @@ impl DrainDatanodeManager {
+     /// Restores scheduling only when no drain owns the node.
+     pub async fn mark_schedulable(&self, node_id: DatanodeId) -> Result<()> {
+         let _admission = self.admission.lock().await;
+-        self.ensure_ready()?;
++        ensure_procedure_manager_ready(&self.procedure_manager)?;
+         ensure!(
+             !self.tracker.contains(node_id),
+             error::DrainDatanodeRunningSnafu { node_id }
+@@ -225,16 +226,6 @@ impl DrainDatanodeManager {
+         Ok(())
+     }
+ 
+-    fn ensure_ready(&self) -> Result<()> {
+-        ensure!(
+-            self.procedure_manager.is_ready(),
+-            error::RetryLaterSnafu {
+-                reason: "procedure manager has not completed recovery",
+-            }
+-        );
+-        Ok(())
+-    }
+-
+     /// Registers the loader of [`DrainDatanodeProcedure`].
+     pub(crate) fn try_start(&self) -> Result<()> {
+         let table_metadata_manager = self.table_metadata_manager.clone();
+@@ -283,7 +274,7 @@ mod tests {
+     use common_error::ext::ErrorExt;
+     use common_error::status_code::StatusCode;
+     use common_procedure::store::state_store::StateStore;
+-    use common_procedure::{Procedure, ProcedureId, ProcedureManagerRef, Status};
++    use common_procedure::{Procedure, ProcedureId, ProcedureManagerRef};
+     use tokio::sync::Notify;
+ 
+     use crate::error;
+@@ -296,32 +287,7 @@ mod tests {
+         DEFAULT_PARALLELISM, DrainDatanodeProcedure, DrainDatanodeProcedureTask,
+         DrainDatanodeStrategy,
+     };
+-
+-    struct HoldDrainLock {
+-        entered: Arc<Notify>,
+-        release: Arc<Notify>,
+-    }
+-
+-    #[async_trait::async_trait]
+-    impl Procedure for HoldDrainLock {
+-        fn type_name(&self) -> &str {
+-            "test-hold-drain-lock"
+-        }
+-        async fn execute(
+-            &mut self,
+-            _: &common_procedure::Context,
+-        ) -> common_procedure::Result<Status> {
+-            self.entered.notify_one();
+-            self.release.notified().await;
+-            Ok(Status::done())
+-        }
+-        fn dump(&self) -> common_procedure::Result<String> {
+-            Ok(String::new())
+-        }
+-        fn lock_key(&self) -> common_procedure::LockKey {
+-            common_procedure::LockKey::single_exclusive("__drain_datanode/1")
+-        }
+-    }
++    use crate::procedure::test_util::hold_lock;
+ 
+     fn task() -> DrainDatanodeProcedureTask {
+         DrainDatanodeProcedureTask {
+@@ -334,21 +300,11 @@ mod tests {
+     }
+ 
+     async fn hold_drain_lock(procedure_manager: &ProcedureManagerRef) -> Arc<Notify> {
+-        let entered = Arc::new(Notify::new());
+-        let release = Arc::new(Notify::new());
+-        procedure_manager
+-            .submit(common_procedure::ProcedureWithId::with_random_id(Box::new(
+-                HoldDrainLock {
+-                    entered: entered.clone(),
+-                    release: release.clone(),
+-                },
+-            )))
+-            .await
+-            .unwrap();
+-        tokio::time::timeout(Duration::from_secs(5), entered.notified())
+-            .await
+-            .unwrap();
+-        release
++        hold_lock(
++            procedure_manager,
++            common_procedure::LockKey::single_exclusive("__drain_datanode/1"),
++        )
++        .await
+     }
+ 
+     #[tokio::test]
+@@ -408,42 +364,10 @@ mod tests {
+         env.procedure_manager().stop().await.unwrap();
+     }
+ 
+-    struct RecoveryGate {
+-        store: common_meta::state_store::KvStateStore,
+-        entered: tokio::sync::Notify,
+-        release: tokio::sync::Notify,
+-    }
+-
+-    #[async_trait::async_trait]
+-    impl common_procedure::store::state_store::StateStore for RecoveryGate {
+-        async fn put(&self, key: &str, value: Vec<u8>) -> common_procedure::Result<()> {
+-            self.store.put(key, value).await
+-        }
+-
+-        async fn walk_top_down(
+-            &self,
+-            path: &str,
+-        ) -> common_procedure::Result<common_procedure::store::state_store::KeyValueStream>
+-        {
+-            if path == "procedure/" {
+-                self.entered.notify_one();
+-                self.release.notified(
+```
+
+**File**: `src/meta-srv/src/procedure/region_migration/manager.rs` (modified, +146/-25)
+```diff
+@@ -35,6 +35,7 @@ use table::table_name::TableName;
+ 
+ use crate::error::{self, Result};
+ use crate::metrics::{METRIC_META_REGION_MIGRATION_DATANODES, METRIC_META_REGION_MIGRATION_FAIL};
++use crate::procedure::ensure_procedure_manager_ready;
+ use crate::procedure::region_migration::utils::{
+     self, RegionMigrationAnalysis, RegionMigrationTaskBatch, analyze_region_migration_task,
+ };
+@@ -441,6 +442,7 @@ impl RegionMigrationManager {
+         &self,
+         task: RegionMigrationTaskBatch,
+     ) -> Result<SubmitRegionMigrationTaskResult> {
++        ensure_procedure_manager_ready(&self.procedure_manager)?;
+         let procedure_context = ProcedureContext {
+             actor: None,
+             event_context: Some(PersistentEventContext::new(
+@@ -757,6 +759,7 @@ impl RegionMigrationManager {
+         procedure_context: ProcedureContext,
+         mut task: RegionMigrationProcedureTask,
+     ) -> Result<Option<ProcedureId>> {
++        ensure_procedure_manager_ready(&self.procedure_manager)?;
+         if let Some(event_context) = procedure_context.event_context.as_ref() {
+             task.trigger_reason =
+                 RegionMigrationTriggerReason::from_trigger_reason(event_context.reason);
+@@ -802,17 +805,21 @@ mod test {
+ 
+     use common_meta::key::table_route::LogicalTableRouteValue;
+     use common_meta::key::test_utils::new_test_table_info;
++    use common_meta::lock_key::RegionLock;
+     use common_meta::rpc::router::Region;
+     use common_meta::state_store::KvStateStore;
+-    use common_procedure::ProcedureManager;
+     use common_procedure::local::{LocalManager, ManagerConfig, PauseAware};
++    use common_procedure::store::ProcedureMessage;
++    use common_procedure::store::state_store::StateStore;
+     use common_procedure::test_util::InMemoryPoisonStore;
++    use common_procedure::{LockKey, Procedure, ProcedureManager};
+     use tokio::sync::Notify;
+ 
+     use super::*;
+     use crate::procedure::region_migration::test_util::{
+         TestRegionFollowerMigrationProcedureFactory, TestingEnv, new_persistent_context,
+     };
++    use crate::procedure::test_util::{RecoveryGate, hold_lock};
+ 
+     #[tokio::test]
+     async fn test_build_mixed_role_batches() {
+@@ -989,14 +996,12 @@ mod test {
+                 Duration::from_secs(30),
+                 RegionMigrationTriggerReason::Manual,
+             );
+-            let result = manager
+-                .submit_procedure(ProcedureContext::default(), task.clone())
+-                .await;
+-            if installed {
+-                assert_matches!(result, Err(error::Error::SubmitProcedure { .. }));
+-            } else {
+-                assert!(result.unwrap().is_none());
+-            }
++            assert_matches!(
++                manager
++                    .submit_procedure(ProcedureContext::default(), task.clone())
++                    .await,
++                Err(error::Error::RetryLater { .. })
++            );
+             assert!(!manager.tracker().contains(region_id));
+             env.procedure_manager().start().await.unwrap();
+             let id = manager
+@@ -1106,12 +1111,10 @@ mod test {
+         env.create_physical_table_metadata(new_test_table_info(1024), region_routes)
+             .await;
+ 
+-        // A stopped manager must reject submission and release all migration guards.
+-        // Starting it then allows the same regions to be submitted successfully.
+-        for started in [false, true] {
+-            if started {
+-                procedure_manager.start().await.unwrap();
+-            }
++        // A manager stopped during submission must reject it and release all migration guards.
++        // Restarting it then allows the same regions to be submitted successfully.
++        procedure_manager.start().await.unwrap();
++        for stopped in [true, false] {
+             let submission = async {
+                 if batch {
+                     let result = manager
+@@ -1157,21 +1160,15 @@ mod test {
+             for region_id in &region_ids {
+                 assert!(manager.tracker.contains(*region_id));
+             }
++            if stopped {
++                procedure_manager.stop().await.unwrap();
 +            }
-+            Ok(name)
+ 
+             gate.release.notify_one();
+             let result = tokio::time::timeout(Duration::from_secs(5), &mut submission)
+                 .await
+                 .expect("Submission should return after registration");
+-            if started {
+-                let procedure_id = result.unwrap().unwrap();
+-                assert!(
+-                    procedure_manager
+-                        .procedure_state(procedure_id)
+-                        .await
+-                        .unwrap()
+-                        .is_some()
+-                );
+-            } else {
++            if stopped {
+                 assert_matches!(
+                     result.unwrap_err(),
+                     error::Error::SubmitProcedure {
+@@ -1182,11 +1179,124 @@ mod test {
+                 for region_id in &region_ids {
+    
+```
+
+**File**: `src/meta-srv/src/procedure/test_util.rs` (modified, +108/-1)
+```diff
+@@ -15,9 +15,14 @@
+ use std::collections::HashMap;
+ #[cfg(test)]
+ use std::sync::Arc;
++#[cfg(test)]
++use std::time::Duration;
+ 
+ #[cfg(test)]
+-use common_procedure::{Context, ContextProvider, ProcedureId, ProcedureState};
++use common_procedure::{
++    Context, ContextProvider, LockKey, Procedure, ProcedureId, ProcedureManagerRef, ProcedureState,
++    ProcedureWithId, Status,
++};
+ #[cfg(test)]
+ use common_procedure_test::MockContextProvider;
+ 
+@@ -32,13 +37,16 @@ use common_meta::key::TableMetadataManagerRef;
+ use common_meta::key::table_route::TableRouteValue;
+ use common_meta::key::test_utils::new_test_table_info;
+ use common_meta::key::topic_name::TopicNameKey;
++use common_meta::kv_backend::KvBackendRef;
+ use common_meta::peer::Peer;
+ use common_meta::region_registry::{
+     LeaderRegion, LeaderRegionManifestInfo, LeaderRegionRegistryRef,
+ };
+ use common_meta::rpc::router::{Region, RegionRoute};
+ use common_meta::sequence::Sequence;
++use common_meta::state_store::KvStateStore;
+ use common_meta::wal_provider::RegionWalOptions;
++use common_procedure::store::state_store::{KeyValueStream, StateStore};
+ use common_time::util::current_time_millis;
+ use common_wal::options::{KafkaWalOptions, WalOptions};
+ use store_api::logstore::EntryId;
+@@ -506,3 +514,102 @@ impl ContextProvider for ProcedureStateReceiverProvider {
+         self.inner.acquire_lock(key).await
+     }
+ }
++
++/// A [`StateStore`] that holds procedure recovery until `release` is notified.
++pub struct RecoveryGate {
++    store: KvStateStore,
++    /// Notified when recovery starts loading procedures.
++    pub entered: tokio::sync::Notify,
++    /// Lets the held recovery continue.
++    pub release: tokio::sync::Notify,
++}
++
++impl RecoveryGate {
++    /// Wraps `kv_backend` and holds recovery until `release` is notified.
++    pub fn new(kv_backend: KvBackendRef) -> Self {
++        Self {
++            store: KvStateStore::new(kv_backend),
++            entered: tokio::sync::Notify::new(),
++            release: tokio::sync::Notify::new(),
 +        }
-+        Err(candidates) => SchemaNotFoundSnafu {
-+            catalog,
-+            schema,
-+            candidates,
-+        }
-+        .fail(),
 +    }
++}
++
++#[async_trait::async_trait]
++impl StateStore for RecoveryGate {
++    async fn put(&self, key: &str, value: Vec<u8>) -> common_procedure::Result<()> {
++        self.store.put(key, value).await
++    }
++
++    async fn walk_top_down(&self, path: &str) -> common_procedure::Result<KeyValueStream> {
++        if path == "procedure/" {
++            self.entered.notify_one();
++            self.release.notified().await;
++        }
++        self.store.walk_top_down(path).await
++    }
++
++    async fn batch_delete(&self, keys: &[String]) -> common_procedure::Result<()> {
++        self.store.batch_delete(keys).await
++    }
++
++    async fn delete(&self, key: &str) -> common_procedure::Result<()> {
++        self.store.delete(key).await
++    }
++}
++
++/// A procedure that holds `lock_key` until `release` is notified.
++#[cfg(test)]
++struct HoldLock {
++    lock_key: LockKey,
++    entered: Arc<tokio::sync::Notify>,
++    release: Arc<tokio::sync::Notify>,
 +}
 +
 +#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    /// The comparator the v1 CLI used while it folded schema names.
-+    fn legacy_case_comparator(stored: &str, requested: &str) -> bool {
-+        stored.to_lowercase() == requested.to_lowercase()
++#[async_trait::async_trait]
++impl Procedure for HoldLock {
++    fn type_name(&self) -> &str {
++        "test-hold-lock"
 +    }
 +
-+    #[test]
-+    fn test_select_schema_matches_exactly() {
-+        let available = vec!["Prod".to_string(), "prod".to_string()];
-+
-+        assert_eq!(
-+            "Prod",
-+            select_schema("greptime", "Prod", &available).unwrap()
-+        );
-+        assert_eq!(
-+            "prod",
-+            select_schema("greptime", "prod", &available).unwrap()
-+        );
++    async fn execute(&mut self, _: &Context) -> common_procedure::Result<Status> {
++        self.entered.notify_one();
++        self.release.notified().await;
++        Ok(Status::done())
 +    }
 +
-+    #[test]
-+    fn test_resolve_requested_schema_prefers_the_exact_name_without_warning() {
-+        let available = vec!["Prod".to_string(), "prod".to_string()];
-+
-+        let (name, warning) =
-+            resolve_requested_schema("Prod", &available, legacy_case_comparator).unwrap();
-+
-+        assert_eq!("Prod", name);
-+        assert_eq!(None, warning);
++    fn dump(&self) -> common_procedure::Result<String> {
++        Ok(String::new())
 +    }
 +
-+    #[test]
-+    fn test_resolve_requested_schema_accepts_a_unique_legacy_match_with_warning() {
-+        let available = vec!["prod".to_string()];
-+
-+        let (name, warning) =
-+            resolve_requested_schema("PROD", &available, legacy_case_comparator).unwrap();
-+
-+        assert_eq!("prod", name);
-+        let warning = warning.expect("a legacy match must be reported");
-+        assert!(warning.contains("PROD"), "{warning}");
-+        assert!(warning.contains("'prod'"), "{warning}");
++    fn lock_key(&self) -> LockKey {
++        self.lock_key.clone()
 +    }
-+
-+    #[test]
-+    fn test_resolve_requested_schema_rejects_an_ambiguous_legacy_match() {
-+        let available = vec!["Prod".to_string(), "prod".to_string()];
-+
-+        let candidates =
-+            resolve_requested_schema("PROD", &available, legacy_case_comparator).unwrap_err();
-+
-+        assert_eq!(vec!["Prod".to_string(), "prod".to_string()], candidates);
-+    }
-+
-+    #[test]
-+    fn test_select_schema_errors_on_an_ambiguous_legacy_match() {
-+        let available = vec!["Prod".to_string(), "prod".to_string()];
-+
-+        let error = select_schema("greptime", "PROD", &available)
-+            .
-```
-
-**File**: `src/cli/src/data/export.rs` (modified, +6/-12)
-```diff
-@@ -31,11 +31,11 @@ use crate::data::schema_export::append_schema_ddl;
- use crate::data::storage_export::{
-     AzblobBackend, FsBackend, GcsBackend, OssBackend, S3Backend, StorageExport, StorageType,
- };
--use crate::data::{COPY_PATH_PLACEHOLDER, collect_schema_job_results, default_database};
--use crate::database::{DatabaseClient, parse_proxy_opts};
--use crate::error::{
--    EmptyResultSnafu, Error, OpenDalSnafu, OutputDirNotSetSnafu, Result, SchemaNotFoundSnafu,
-+use crate::data::{
-+    COPY_PATH_PLACEHOLDER, collect_schema_job_results, default_database, select_schema,
- };
-+use crate::database::{DatabaseClient, parse_proxy_opts};
-+use crate::error::{EmptyResultSnafu, Error, OpenDalSnafu, OutputDirNotSetSnafu, Result};
- use crate::{Tool, database};
- 
- type TableReference = (String, String, String);
-@@ -219,14 +219,8 @@ impl Export {
-         };
- 
-         // Check if the schema exists
--        db_names
--            .into_iter()
--            .find(|db_name| db_name.to_lowercase() == schema.to_lowercase())
--            .map(|name| vec![name])
--            .context(SchemaNotFoundSnafu {
--                catalog: &self.catalog,
--                schema,
--            })
-+        let name = select_schema(&self.catalog, schema, &db_names)?;
-+        Ok(vec![name.clone()])
-     }
- 
-     /// Iterate over all db names.
-```
-
-**File**: `src/cli/src/data/export_v2/command.rs` (modified, +492/-65)
-```diff
-@@ -21,7 +21,7 @@ use std::time::Duration;
- use async_trait::async_trait;
- use clap::{Parser, Subcommand};
- use common_error::ext::BoxedError;
--use common_telemetry::info;
-+use common_telemetry::{info, warn};
- use serde_json::Value;
- use snafu::ResultExt;
- 
-@@ -31,16 +31,17 @@ use crate::data::export_v2::coordinator::{ExportDataOptions, export_data};
- use crate::data::export_v2::error::{
-     ChunkTimeWindowRequiresBoundsSnafu, DatabaseSnafu, IoSnafu, ManifestVersionMismatchSnafu,
-     MetricExportRequiresParquetSnafu, Result, ResumeConfigMismatchSnafu,
--    SchemaOnlyArgsNotAllowedSnafu, SchemaOnlyModeMismatchSnafu, SnapshotVerifyFailedSnafu,
--    UnexpectedValueTypeSnafu,
-+    SchemaOnlyArgsNotAllowedSnafu, SchemaOnlyModeMismatchSnafu, SchemaPathCollisionSnafu,
-+    SnapshotVerifyFailedSnafu, UnexpectedValueTypeSnafu,
- };
- use crate::data::export_v2::extractor::SchemaExtractor;
- use crate::data::export_v2::manifest::{
-     ChunkMeta, ChunkStatus, DataFormat, MANIFEST_FILE, MANIFEST_VERSION, Manifest, TimeRange,
- };
--use crate::data::export_v2::schema::{DDL_DIR, SCHEMA_DIR, SCHEMAS_FILE};
--use crate::data::path::{data_dir_for_schema_chunk, ddl_path_for_schema};
-+use crate::data::export_v2::schema::{DDL_DIR, SCHEMA_DIR, SCHEMAS_FILE, SchemaSnapshot};
-+use crate::data::path::{data_dir_for_schema_chunk, ddl_path_for_schema, encode_path_segment};
- use crate::data::progress::{ProgressMode, build_progress_reporter};
-+use crate::data::resolve_requested_schema;
- use crate::data::schema_export::append_schema_ddl;
- use crate::data::snapshot_storage::{
-     OpenDalStorage, SnapshotStorage, validate_snapshot_uri, validate_uri,
-@@ -486,76 +487,96 @@ impl ExportCreate {
-         // 1. Check if snapshot exists
-         let exists = self.storage.exists().await?;
- 
--        if exists {
--            if self.config.force {
--                info!("Deleting existing snapshot (--force)");
--                self.storage.delete_snapshot().await?;
--            } else {
--                // Resume mode - read existing manifest
--                let mut manifest = self.storage.read_manifest().await?;
--
--                // Check version compatibility
--                if manifest.validate_layout().is_err() {
--                    return ManifestVersionMismatchSnafu {
--                        expected: MANIFEST_VERSION,
--                        found: manifest.version,
--                    }
--                    .fail();
--                }
-+        if exists && !self.config.force {
-+            // Resume mode - read existing manifest
-+            let mut manifest = self.storage.read_manifest().await?;
- 
--                validate_resume_config(&manifest, &self.config)?;
--                if manifest.is_packed() {
--                    require_metric_export_format(manifest.format)?;
--                    self.database_client
--                        .require_packed_export()
--                        .await
--                        .context(DatabaseSnafu)?;
-+            // Check version compatibility
-+            if manifest.validate_layout().is_err() {
-+                return ManifestVersionMismatchSnafu {
-+                    expected: MANIFEST_VERSION,
-+                    found: manifest.version,
-                 }
-+                .fail();
-+            }
- 
--                info!(
--                    "Resuming existing snapshot: {} (completed: {}/{} chunks)",
--                    manifest.snapshot_id,
--                    manifest.completed_count(),
--                    manifest.chunks.len()
--                );
-+            validate_resume_config(&manifest, &self.config)?;
-+            if manifest.is_packed() {
-+                require_metric_export_format(manifest.format)?;
-+                self.database_client
-+                    .require_packed_export()
-+                    .await
-+                    .context(DatabaseSnafu)?;
-+            }
- 
--                if manifest.is_complete() {
--                    info!("Snapshot is already complete");
--                    return Ok(());
--                }
-+            info!(
-+                "Resuming existing snapshot: {} (completed: {}/{} chunks)",
-+                manifest.snapshot_id,
-+                manifest.completed_count(),
-+                manifest.chunks.len()
-+            );
- 
--                if manifest.schema_only {
--                    return Ok(());
--                }
-+            if manifest.is_complete() {
-+                info!("Snapshot is already complete");
-+                return Ok(());
-+            }
- 
--                let progress = build_progress_reporter(self.config.progress);
--                export_data(
--                    self.storage.as_ref(),
--                    &self.database_client,
--                    &mut manifest,
--                    ExportDataOptions {
--                        snapshot_uri: &self.config.snapshot_uri,
--                        storage_config: &self.config.storage_config,
--                        parallelism: self.config.parallelism,
-
-```
-
-**File**: `src/cli/src/data/export_v2/error.rs` (modified, +15/-1)
-```diff
-@@ -20,6 +20,8 @@ use common_macro::stack_trace_debug;
- use object_store::error::retry_hint_from_opendal_error;
- use snafu::{Location, Snafu};
- 
-+use crate::error::schema_candidates_hint;
-+
- #[derive(Snafu)]
- #[snafu(visibility(pub))]
- #[stack_trace_debug]
-@@ -38,6 +40,13 @@ pub enum Error {
-         location: Location,
-     },
- 
-+    #[snafu(display("Schema paths collide: {}", details))]
-+    SchemaPathCollision {
-+        details: String,
-+        #[snafu(implicit)]
-+        location: Location,
-+    },
-+
-     #[snafu(display("Unsupported storage scheme: {}", scheme))]
-     UnsupportedScheme {
-         scheme: String,
-@@ -167,10 +176,14 @@ pub enum Error {
-         location: Location,
-     },
- 
--    #[snafu(display("Schema '{}' not found in catalog '{}'", schema, catalog))]
-+    #[snafu(display(
-+        "Schema '{schema}' not found in catalog '{catalog}'{}",
-+        schema_candidates_hint(candidates)
-+    ))]
-     SchemaNotFound {
-         catalog: String,
-         schema: String,
-+        candidates: Vec<String>,
-         #[snafu(implicit)]
-         location: Location,
-     },
-@@ -219,6 +232,7 @@ impl ErrorExt for Error {
-         match self {
-             Error::MetricExportRequiresParquet { .. }
-             | Error::InvalidUri { .. }
-+            | Error::SchemaPathCollision { .. }
-             | Error::UnsupportedScheme { .. }
-             | Error::SchemaOnlyModeMismatch { .. }
-             | Error::ResumeConfigMismatch { .. }
-```
-
-**File**: `src/cli/src/data/export_v2/extractor.rs` (modified, +63/-19)
-```diff
-@@ -18,13 +18,15 @@
- 
- use std::collections::{HashMap, HashSet};
- 
-+use common_telemetry::warn;
- use serde_json::Value;
- use snafu::ResultExt;
- 
- use crate::data::export_v2::error::{
-     DatabaseSnafu, EmptyResultSnafu, Result, SchemaNotFoundSnafu, UnexpectedValueTypeSnafu,
- };
- use crate::data::export_v2::schema::{SchemaDefinition, SchemaSnapshot};
-+use crate::data::resolve_requested_schema;
- use crate::data::sql::escape_sql_literal;
- use crate::database::DatabaseClient;
- 
-@@ -86,7 +88,7 @@ impl<'a> SchemaExtractor<'a> {
-     /// Validates that all specified schemas exist.
-     async fn validate_schemas(&self, schemas: &[String]) -> Result<Vec<String>> {
-         let all_schemas = self.get_all_schemas().await?;
--        dedupe_canonicalized_schemas(schemas, &all_schemas, self.catalog)
-+        select_schemas(schemas, &all_schemas, self.catalog)
-     }
- 
-     /// Extracts schema (database) definition.
-@@ -103,6 +105,7 @@ impl<'a> SchemaExtractor<'a> {
-             return SchemaNotFoundSnafu {
-                 catalog: self.catalog,
-                 schema,
-+                candidates: Vec::new(),
-             }
-             .fail();
-         }
-@@ -180,25 +183,38 @@ fn parse_quoted_option_line(line: &str) -> Option<(String, String)> {
-     Some((key.to_string(), value.to_string()))
- }
- 
--fn dedupe_canonicalized_schemas(
-+fn select_schemas(
-     requested: &[String],
-     available: &[String],
-     catalog: &str,
- ) -> Result<Vec<String>> {
--    let mut canonicalized = Vec::new();
-+    let mut selected = Vec::new();
-     let mut seen = HashSet::new();
- 
-     for schema in requested {
--        let Some(canonical) = available.iter().find(|s| s.eq_ignore_ascii_case(schema)) else {
--            return SchemaNotFoundSnafu { catalog, schema }.fail();
--        };
--
--        if seen.insert(canonical.to_ascii_lowercase()) {
--            canonicalized.push(canonical.clone());
-+        match resolve_requested_schema(schema, available, |stored, requested| {
-+            stored.eq_ignore_ascii_case(requested)
-+        }) {
-+            Ok((name, legacy_warning)) => {
-+                if let Some(warning) = legacy_warning {
-+                    warn!("{warning}");
-+                }
-+                if seen.insert(name.clone()) {
-+                    selected.push(name.clone());
-+                }
-+            }
-+            Err(candidates) => {
-+                return SchemaNotFoundSnafu {
-+                    catalog,
-+                    schema,
-+                    candidates,
-+                }
-+                .fail();
-+            }
-         }
-     }
- 
--    Ok(canonicalized)
-+    Ok(selected)
- }
- 
- #[cfg(test)]
-@@ -238,17 +254,45 @@ mod tests {
-     }
- 
-     #[test]
--    fn test_dedupe_canonicalized_schemas() {
--        let available = vec!["public".to_string(), "test_db".to_string()];
--        let requested = vec![
--            "PUBLIC".to_string(),
--            "public".to_string(),
--            "Test_Db".to_string(),
-+    fn test_select_schemas_matches_exactly() {
-+        let available = vec![
-+            "Prod".to_string(),
-+            "prod".to_string(),
-+            "test_db".to_string(),
-         ];
-+        let requested = vec!["prod".to_string(), "Prod".to_string(), "prod".to_string()];
-+
-+        let selected =
-+            select_schemas(&requested, &available, "greptime").expect("schemas should be selected");
-+
-+        assert_eq!(selected, vec!["prod", "Prod"]);
-+    }
-+
-+    #[test]
-+    fn test_select_schemas_accepts_a_unique_legacy_match() {
-+        let available = vec![
-+            "Prod".to_string(),
-+            "prod".to_string(),
-+            "test_db".to_string(),
-+        ];
-+        let requested = vec!["Test_DB".to_string()];
-+
-+        let selected = select_schemas(&requested, &available, "greptime")
-+            .expect("a unique legacy match is accepted");
-+
-+        assert_eq!(selected, vec!["test_db"]);
-+    }
-+
-+    #[test]
-+    fn test_select_schemas_rejects_an_ambiguous_legacy_match() {
-+        let available = vec!["Prod".to_string(), "prod".to_string()];
-+        let requested = vec!["PROD".to_string()];
- 
--        let canonicalized = dedupe_canonicalized_schemas(&requested, &available, "greptime")
--            .expect("schemas should be canonicalized");
-+        let error = select_schemas(&requested, &available, "greptime")
-+            .expect_err("an ambiguous match must not be guessed")
-+            .to_string();
- 
--        assert_eq!(canonicalized, vec!["public", "test_db"]);
-+        assert!(error.contains("PROD"), "{error}");
-+        assert!(error.contains("Prod, prod"), "{error}");
-     }
- }
-```
-
-**File**: `src/cli/src/data/import.rs` (modified, +7/-11)
-```diff
-@@ -21,13 +21,15 @@ use clap::{Parser, ValueEnum};
- use common_catalog::consts::DEFAULT_SCHEMA_NAME;
- use common_error::ext::BoxedError;
- use common_telemetry::{info, warn};
--use snafu::{OptionExt, ResultExt, ensure};
-+use snafu::{ResultExt, ensure};
- use tokio::sync::Semaphore;
- use tokio::time::Instant;
- 
--use crate::data::{COPY_PATH_PLACEHOLDER, collect_schema_job_results, default_database};
-+use crate::data::{
-+    COPY_PATH_PLACEHOLDER, collect_schema_job_results, default_database, select_schema,
-+};
- use crate::database::{DatabaseClient, parse_proxy_opts};
--use crate::error::{Error, FileIoSnafu, InvalidArgumentsSnafu, Result, SchemaNotFoundSnafu};
-+use crate::error::{Error, FileIoSnafu, InvalidArgumentsSnafu, Result};
- use crate::{Tool, database};
- 
- #[derive(Debug, Default, Clone, ValueEnum)]
-@@ -196,14 +198,8 @@ impl Import {
-         };
- 
-         // Check if the schema exists
--        db_names
--            .into_iter()
--            .find(|db_name| db_name.to_lowercase() == schema.to_lowercase())
--            .map(|name| vec![name])
--            .context(SchemaNotFoundSnafu {
--                catalog: &self.catalog,
--                schema,
--            })
-+        let name = select_schema(&self.catalog, schema, &db_names)?;
-+        Ok(vec![name.clone()])
-     }
- 
-     // Get all database names in the input directory.
-```
-
-**File**: `src/cli/src/data/import_v2/command.rs` (modified, +392/-44)
-```diff
-@@ -21,7 +21,7 @@ use std::time::Duration;
- use async_trait::async_trait;
- use clap::Parser;
- use common_error::ext::BoxedError;
--use common_telemetry::info;
-+use common_telemetry::{info, warn};
- use snafu::{OptionExt, ResultExt};
- 
- use crate::Tool;
-@@ -38,9 +38,10 @@ use crate::data::import_v2::error::{
-     SnapshotStorageSnafu,
- };
- use crate::data::import_v2::executor::{DdlExecutor, DdlStatement};
--use crate::data::import_v2::state::{ImportTaskKey, default_state_path};
-+use crate::data::import_v2::state::{ImportTaskKey, default_state_path, legacy_default_state_path};
- use crate::data::path::{data_dir_for_schema_chunk, ddl_path_for_schema};
- use crate::data::progress::{ProgressMode, build_progress_reporter};
-+use crate::data::resolve_requested_schema;
- use crate::data::snapshot_storage::{OpenDalStorage, SnapshotStorage, validate_uri};
- use crate::database::{DatabaseClient, parse_proxy_opts};
- 
-@@ -153,24 +154,42 @@ impl ImportV2Command {
-     }
- }
- 
--/// Resolves the import resume state file path. When `override_path` is set it is
--/// used verbatim; otherwise the stable default under `~/.greptime/import_state`
--/// is derived from the import identity.
--fn resolve_state_path(
-+/// Checkpoint paths an import may find.
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+struct StatePaths {
-+    /// The checkpoint this run reads or creates.
-+    path: PathBuf,
-+    /// The default path the folding CLI derived, when it differs. Only set for
-+    /// default-path imports: `--state-path` selects a file.
-+    legacy_path: Option<PathBuf>,
 +}
 +
-+/// Resolves the import resume state file paths. When `override_path` is set it
-+/// selects the file verbatim and no legacy candidate is considered; otherwise
-+/// the stable default under `~/.greptime/import_state` is derived from the
-+/// import identity, and so is the legacy default so that a checkpoint written
-+/// by the folding CLI can be refused instead of missed.
-+fn resolve_state_paths(
-     override_path: Option<&Path>,
-     snapshot_id: &str,
-     target_addr: &str,
-     catalog: &str,
-     schemas: &[String],
--) -> Result<PathBuf> {
-+) -> Result<StatePaths> {
-     if let Some(path) = override_path {
--        return Ok(path.to_path_buf());
-+        return Ok(StatePaths {
-+            path: path.to_path_buf(),
-+            legacy_path: None,
-+        });
-     }
--    default_state_path(snapshot_id, target_addr, catalog, schemas).context(
-+    let path = default_state_path(snapshot_id, target_addr, catalog, schemas).context(
-         ImportStatePathUnavailableSnafu {
-             snapshot_id: snapshot_id.to_string(),
-         },
--    )
-+    )?;
-+    let legacy_path = legacy_default_state_path(snapshot_id, target_addr, catalog, schemas)
-+        .filter(|legacy| *legacy != path);
-+    Ok(StatePaths { path, legacy_path })
- }
- 
- fn parse_task_parallelism(value: &str) -> std::result::Result<usize, String> {
-@@ -296,7 +315,7 @@ impl Import {
-         };
- 
-         let mut resume_session = if !data_tasks.is_empty() {
--            let state_path = resolve_state_path(
-+            let state_paths = resolve_state_paths(
-                 self.state_path.as_deref(),
-                 &manifest.snapshot_id.to_string(),
-                 self.database_client.addr(),
-@@ -309,7 +328,8 @@ impl Import {
-                     target_addr: self.database_client.addr().to_string(),
-                     catalog: self.catalog.clone(),
-                     schemas: schemas_to_import.clone(),
--                    state_path,
-+                    state_path: state_paths.path,
-+                    legacy_state_path: state_paths.legacy_path,
-                     tasks: data_tasks,
-                     task_parallelism: self.task_parallelism,
-                 })
-@@ -564,27 +584,32 @@ fn canonicalize_schema_filter(
-     filter: &[String],
-     manifest_schemas: &[String],
- ) -> Result<Vec<String>> {
--    let mut canonicalized = Vec::new();
-+    let mut selected = Vec::new();
-     let mut seen = HashSet::new();
- 
-     for schema in filter {
--        let canonical = manifest_schemas
--            .iter()
--            .find(|candidate| candidate.eq_ignore_ascii_case(schema))
--            .cloned()
--            .ok_or_else(|| {
--                SchemaNotInSnapshotSnafu {
-+        match resolve_requested_schema(schema, manifest_schemas, |stored, requested| {
-+            stored.eq_ignore_ascii_case(requested)
-+        }) {
-+            Ok((name, legacy_warning)) => {
-+                if let Some(warning) = legacy_warning {
-+                    warn!("{warning}");
-+                }
-+                if seen.insert(name.clone()) {
-+                    selected.push(name.clone());
-+                }
-+            }
-+            Err(candidates) => {
-+                return SchemaNotInSnapshotSnafu {
-                     schema: schema.clone(),
-+                    candidates,
-                 }
--                .build()
--            })?;
--
--        if seen.insert(canonical.to_ascii_lowercase()) {
--            canon
-```
-
-**File**: `src/cli/src/data/import_v2/coordinator.rs` (modified, +39/-1)
-```diff
-@@ -20,10 +20,12 @@ use async_trait::async_trait;
- use common_telemetry::{info, warn};
- use futures::StreamExt;
- use futures::stream::FuturesUnordered;
-+use snafu::ResultExt;
- 
- use crate::data::export_v2::manifest::{ChunkMeta, ChunkStatus};
- use crate::data::import_v2::error::{
--    Error, ImportStateDdlIncompleteSnafu, ImportStateMismatchSnafu, Result,
-+    Error, ImportStateDdlIncompleteSnafu, ImportStateIoSnafu, ImportStateMismatchSnafu,
-+    LegacyCheckpointSnafu, Result,
- };
- use crate::data::import_v2::state::{
-     ImportState, ImportStateLockGuard, ImportTaskKey, ImportTaskStatus, canonical_schema_selection,
-@@ -45,6 +47,9 @@ pub(crate) struct ImportResumeConfig {
-     pub(crate) catalog: String,
-     pub(crate) schemas: Vec<String>,
-     pub(crate) state_path: PathBuf,
-+    /// Default checkpoint path the folding CLI derived, set only for
-+    /// default-path imports and only when it differs from `state_path`.
-+    pub(crate) legacy_state_path: Option<PathBuf>,
-     pub(crate) tasks: Vec<ImportTaskKey>,
-     /// Number of data tasks to run concurrently. `1` preserves serial behavior.
-     pub(crate) task_parallelism: usize,
-@@ -54,6 +59,9 @@ pub(crate) struct ImportResumeSession {
-     config: ImportResumeConfig,
-     state: ImportState,
-     lock: ImportStateLockGuard,
-+    /// Held so a concurrent old CLI cannot start on the legacy default path
-+    /// while this restore runs. The legacy checkpoint itself is never adopted.
-+    _legacy_lock: Option<ImportStateLockGuard>,
- }
- 
- impl ImportResumeSession {
-@@ -102,6 +110,17 @@ pub(crate) async fn prepare_import_resume(
-     // status lookups use linear `find()` and only ever see the first match.
-     validate_config_tasks(&config)?;
- 
-+    // Refuse a legacy checkpoint before creating fresh state or executing any
-+    // DDL/COPY. Its identity folds the schema selection, so a restore that is
-+    // interrupted under the old CLI is not found under the exact path and would
-+    // otherwise restart and re-copy already-committed chunks. This format
-+    // carries no table identity, so a folded match can never be adopted - the
-+    // checkpoint must be finished by the CLI that wrote it.
-+    let legacy_lock = match &config.legacy_state_path {
-+        Some(path) => Some(acquire_legacy_checkpoint(path)?),
-+        None => None,
++/// Submits a procedure that holds `lock_key` and returns once it runs; notifying the
++/// returned handle releases the lock.
++#[cfg(test)]
++pub async fn hold_lock(
++    procedure_manager: &ProcedureManagerRef,
++    lock_key: LockKey,
++) -> Arc<tokio::sync::Notify> {
++    let entered = Arc::new(tokio::sync::Notify::new());
++    let release = Arc::new(tokio::sync::Notify::new());
++    let procedure = HoldLock {
++        lock_key,
++        entered: entered.clone(),
++        release: release.clone(),
 +    };
-+
-     let lock = try_acquire_import_state_lock(&config.state_path)?;
-     let state = match load_import_state(&config.state_path).await? {
-         Some(loaded) => {
-@@ -130,9 +149,26 @@ pub(crate) async fn prepare_import_resume(
-         config,
-         state,
-         lock,
-+        _legacy_lock: legacy_lock,
-     })
- }
- 
-+/// Takes the legacy checkpoint's lock and refuses to continue if anything is
-+/// there, including when both the exact and the legacy file exist: one is not
-+/// picked over the other. The lock is taken first so a concurrent old-CLI
-+/// restore surfaces as lock contention instead of a missing file, and any I/O
-+/// error except not-found is surfaced rather than read as "fresh".
-+fn acquire_legacy_checkpoint(path: &Path) -> Result<ImportStateLockGuard> {
-+    let lock = try_acquire_import_state_lock(path)?;
-+    match std::fs::symlink_metadata(path) {
-+        Ok(_) => LegacyCheckpointSnafu.fail(),
-+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(lock),
-+        Err(source) => Err(source).context(ImportStateIoSnafu {
-+            path: path.display().to_string(),
-+        }),
-+    }
++    tokio::time::timeout(Duration::from_secs(5), async {
++        procedure_manager
++            .submit(ProcedureWithId::with_random_id(Box::new(procedure)))
++            .await
++            .unwrap();
++        entered.notified().await;
++    })
++    .await
++    .expect("the lock holder should be submitted and start running");
++    release
 +}
-+
- #[cfg(test)]
- pub(crate) async fn import_with_resume_session<E>(
-     session: ImportResumeSession,
-@@ -157,6 +193,7 @@ where
-         config,
-         mut state,
-         lock,
-+        ..
-     } = session;
- 
-     // The state machine requires DDL to be explicitly marked completed before
-@@ -624,6 +661,7 @@ mod tests {
-             catalog: "greptime".to_string(),
-             schemas: vec!["public".to_string(), "analytics".to_string()],
-             state_path: path,
-+            legacy_state_path: None,
-             tasks,
-             task_parallelism,
-         }
 ```
 
 ---
 
-### Incident Patch 2: `fe38f5f4` (2026-12-09)
-**Commit Message**: fix(meta): use byte ranges for RDS key prefixes (#11068)
+### Incident Patch 2: `30c2a43e` (2026-12-11)
+**Commit Message**: fix(operator): reject out-of-range PostgreSQL statement_timeout values (#11079)
 
-* fix(meta): use byte ranges for RDS key prefixes
+* fix: reject out-of-range PostgreSQL statement_timeout values
 
-Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
+A PostgreSQL `SET statement_timeout` value with a unit suffix panicked
+when its numeric part did not fit in u64, and the unit conversion
+multiplied without checking, so large values panicked in debug builds
+and wrapped in release builds. Return the existing "Unsupported timeout
+expr" error for both cases instead.
 
-* test(meta): cover unbounded KV prefixes
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-Verify that an empty prefix returns the full key range and that an all-0xff prefix returns only its matching binary keys.
+* test: cover hour timeout and assert the overflow error category
 
-Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-* refactor(meta): share RDS range templates
+* fix: report out-of-range statement_timeout as an invalid value
 
-Move the identical range classification, parameter binding, and template selection into the common RDS module. Keep the backend-specific SQL and metric labels unchanged.
+An out-of-range PostgreSQL `SET statement_timeout` value is a valid
+expression with a value that does not fit, so return
+`InvalidConfigValue` (InvalidArguments) instead of `NotSupported`.
+Input that does not match the supported syntax keeps `NotSupported`.
+An unknown unit now falls through to that error instead of panicking.
 
-Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-* docs(meta): clarify election prefix bounds
+* fix: match only ASCII digits in unit-suffixed statement_timeout
 
-Document the non-empty UTF-8 prefix contract and the fixed slash-terminated suffix on production candidate roots.
+`\d` matches any Unicode digit, so a value such as '１ms' reached the
+u64 parser
 
-Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
-
-* docs(meta): align MySQL election parameter comments
-
-Use the same positional notation as the neighboring lease queries. Keep the MySQL placeholders and bind order unchanged.
-
-Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
-
-* test(meta): pin RDS range classifications
-
-Cover the five metric labels without a database, including a shortened prefix end and reversed b
-
-**File**: `src/common/meta/src/election/rds/mysql.rs` (modified, +20/-4)
+**File**: `src/operator/src/statement/set.rs` (modified, +66/-24)
 ```diff
-@@ -37,6 +37,7 @@ use crate::error::{
-     MySqlExecutionSnafu, Result, SerializeToJsonSnafu, SqlExecutionTimeoutSnafu, UnexpectedSnafu,
- };
- use crate::key::{CANDIDATES_ROOT, ELECTION_KEY};
-+use crate::util;
+@@ -32,11 +32,11 @@ use crate::error::{InvalidConfigValueSnafu, InvalidSqlSnafu, NotSupportedSnafu,
  
- /// Builds a [`Query`] from a dynamic SQL template.
- ///
-@@ -81,7 +82,8 @@ struct ElectionSqlSet {
-     // SQL to get all values with expire time with the given key prefix.
-     //
-     // Parameters:
--    // `$1`: key prefix like 'prefix%'
-+    // `$1`: key prefix (inclusive)
-+    // `$2`: prefix end key (exclusive)
-     //
-     // Returns:
-     // column 0: value,
-@@ -154,7 +156,7 @@ impl<'a> ElectionSqlFactory<'a> {
- 
-     fn get_value_with_lease_by_prefix_sql(&self) -> String {
-         format!(
--            r#"SELECT v, DATE_FORMAT(NOW(4), '%Y-%m-%d %T.%f') FROM `{}` WHERE k LIKE ?"#,
-+            r#"SELECT v, DATE_FORMAT(NOW(4), '%Y-%m-%d %T.%f') FROM `{}` WHERE k >= ? AND k < ?"#,
-             self.table_name
-         )
-     }
-@@ -733,13 +735,20 @@ impl MySqlElection {
-     }
- 
-     /// Returns all values and expire time with the given key prefix. Also returns the current time.
-+    ///
-+    /// The prefix must be non-empty. Since UTF-8 contains no `0xff` bytes,
-+    /// the end key is finite. Candidate roots include the `/`-terminated
-+    /// [`CANDIDATES_ROOT`].
-     async fn get_value_with_lease_by_prefix(
-         &self,
-         key_prefix: &str,
-         executor: &mut Executor<'_>,
-     ) -> Result<(Vec<(String, Timestamp)>, Timestamp)> {
--        let key_prefix = format!("{}%", key_prefix).as_bytes().to_vec();
--        let query = template_query(&self.sql_set.get_value_with_lease_by_prefix).bind(key_prefix);
-+        let key_prefix = key_prefix.as_bytes();
-+        let range_end = util::get_prefix_end_key(key_prefix);
-+        let query = template_query(&self.sql_set.get_value_with_lease_by_prefix)
-+            .bind(key_prefix)
-+            .bind(range_end);
-         let res = executor
-             .query(query, &self.sql_set.get_value_with_lease_by_prefix)
-             .await?;
-@@ -1120,6 +1129,13 @@ mod tests {
-                 .unwrap();
-         }
- 
-+        // The old `LIKE 'test_key%'` predicate also matched this key.
-+        let res = mysql_election
-+            .put_value_with_lease("test-key_0", &value, 10, &mut executor)
-+            .await
-+            .unwrap();
-+        assert!(res);
-+
-         let key_prefix = "test_key".to_string();
-         let (res, _) = mysql_election
-             .get_value_with_lease_by_prefix(&key_prefix, &mut executor)
-```
-
-**File**: `src/common/meta/src/election/rds/postgres.rs` (modified, +21/-4)
-```diff
-@@ -36,6 +36,7 @@ use crate::error::{
-     UnexpectedSnafu,
- };
- use crate::key::{CANDIDATES_ROOT, ELECTION_KEY};
-+use crate::util;
- 
- struct ElectionSqlFactory<'a> {
-     lock_id: u64,
-@@ -72,7 +73,8 @@ struct ElectionSqlSet {
-     // SQL to get all values with expire time with the given key prefix.
-     //
-     // Parameters:
--    // `$1`: key prefix like 'prefix%'
-+    // `$1`: key prefix (inclusive)
-+    // `$2`: prefix end key (exclusive)
-     //
-     // Returns:
-     // column 0: value,
-@@ -166,7 +168,7 @@ impl<'a> ElectionSqlFactory<'a> {
-     fn get_value_with_lease_by_prefix_sql(&self) -> String {
-         let table = self.table_ident();
-         format!(
--            r#"SELECT v, TO_CHAR(CURRENT_TIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.MS') FROM {table} WHERE k LIKE $1"#,
-+            r#"SELECT v, TO_CHAR(CURRENT_TIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.MS') FROM {table} WHERE k >= $1 AND k < $2"#,
-             table = table
-         )
-     }
-@@ -562,17 +564,25 @@ impl PgElection {
-     }
- 
-     /// Returns all values and expire time with the given key prefix. Also returns the current time.
-+    ///
-+    /// The prefix must be non-empty. Since UTF-8 contains no `0xff` bytes,
-+    /// the end key is finite. Candidate roots include the `/`-terminated
-+    /// [`CANDIDATES_ROOT`].
-     async fn get_value_with_lease_by_prefix(
-         &self,
-         key_prefix: &str,
-     ) -> Result<(Vec<(String, Timestamp)>, Timestamp)> {
--        let key_prefix = format!("{}%", key_prefix).as_bytes().to_vec();
-+        let key_prefix = key_prefix.as_bytes();
-+        let range_end = util::get_prefix_end_key(key_prefix);
-         self.maybe_init_client().await?;
-         let res = self
-             .pg_client
-             .read()
-             .await
--            .query(&self.sql_set.get_value_with_lease_by_prefix, &[&key_prefix])
-+            .query(
-+                &self.sql_set.get_value_with_lease_by_prefix,
-+                &[&key_prefix, &range_end],
-+            )
-             .await?;
- 
-         let mut values_with_leases = vec![];
-@@ -955,6 +965,13 @@ mod tests {
-                 .unwrap();
-         }
- 
-+        // The old `LIKE 'test_key%'` predicate also matched this key.
-+        let res = pg_election
-+            .put_value_with_lease("test-key_0", &value, candidate_lease_ttl)
-+            .await
-+            .unwrap();
-+        assert!(res);
-+
-         let key_prefix = "test_key".to_string();
-         let (res, _) = pg_election
-             .get_value_with_lease_by_prefix(&key_prefix)
-```
-
-**File**: `src/common/meta/src/kv_backend/rds.rs` (modified, +103/-0)
-```diff
-@@ -21,6 +21,7 @@ use std::time::Duration;
- 
- use backon::{BackoffBuilder, ExponentialBuilder};
- use common_telemetry::{debug, info};
-+use strum::AsRefStr;
- 
- use crate::error::{Error, RdsTransactionRetryFailedSnafu, Result, UnexpectedSnafu};
- use crate::kv_backend::txn::{
-@@ -55,6 +56,84 @@ pub use mysql::MySqlStore;
- 
- const RDS_STORE_TXN_RETRY_COUNT: usize = 3;
- 
-+const EMPTY: &[u8] = &[0];
-+
-+/// Type of range template.
-+#[derive(Debug, Clone, Copy, AsRefStr)]
-+enum RangeTemplateType {
-+    Point,
-+    Range,
-+    Full,
-+    LeftBounded,
-+    // Kept distinct for metrics; the SQL uses the same byte bounds as Range.
-+    Prefix,
-+}
-+
-+impl RangeTemplateType {
-+    /// Builds the parameters using the bounds defined by [RangeRequest].
-+    fn build_params(&self, key: Vec<u8>, range_end: Vec<u8>) -> Vec<Vec<u8>> {
-+        match self {
-+            RangeTemplateType::Point | RangeTemplateType::LeftBounded => vec![key],
-+            RangeTemplateType::Range | RangeTemplateType::Prefix => vec![key, range_end],
-+            RangeTemplateType::Full => vec![],
-+        }
-+    }
-+}
-+
-+/// Templates for range request.
-+#[derive(Debug, Clone)]
-+struct RangeTemplate {
-+    point: String,
-+    range: String,
-+    full: String,
-+    left_bounded: String,
-+}
-+
-+impl RangeTemplate {
-+    /// Gets the template for the given type.
-+    fn get(&self, typ: RangeTemplateType) -> &str {
-+        match typ {
-+            RangeTemplateType::Point => &self.point,
-+            RangeTemplateType::Range | RangeTemplateType::Prefix => &self.range,
-+            RangeTemplateType::Full => &self.full,
-+            RangeTemplateType::LeftBounded => &self.left_bounded,
-+        }
-+    }
-+
-+    /// Adds limit to the template.
-+    fn with_limit(template: &str, limit: i64) -> String {
-+        if limit == 0 {
-+            return format!("{};", template);
-+        }
-+        format!("{} LIMIT {};", template, limit)
-+    }
-+}
-+
-+fn is_prefix_range(start: &[u8], end: &[u8]) -> bool {
-+    match (start.split_last(), end.split_last()) {
-+        (Some((start_last, start_prefix)), Some((end_last, end_prefix))) => {
-+            start_last.checked_add(1) == Some(*end_last) && start_prefix == end_prefix
-+        }
-+        _ => false,
-+    }
-+}
-+
-+/// Determine the template type for range request.
-+fn range_template(key: &[u8], range_end: &[u8]) -> RangeTemplateType {
-+    match (key, range_end) {
-+        (_, &[]) => RangeTemplateType::Point,
-+        (EMPTY, EMPTY) => RangeTemplateType::Full,
-+        (_, EMPTY) => RangeTemplateType::LeftBounded,
-+        (start, end) => {
-+            if is_prefix_range(start, end) {
-+                RangeTemplateType::Prefix
-+            } else {
-+                RangeTemplateType::Range
-+            }
-+        }
-+    }
-+}
-+
- /// Maximum keys or key-value pairs per statement, read once on first use.
- /// `GREPTIME_RDS_BATCH_SIZE` accepts 1..=65_535; other values use 65_535.
- /// Each backend additionally caps writes by its bind-parameter limit.
-@@ -692,4 +771,28 @@ mod tests {
-             assert_eq!(parse_batch_size(value), expected, "{value:?}");
-         }
-     }
-+
-+    #[test]
-+    fn test_range_bounds_preserve_metric_labels() {
-+        let cases: &[(&[u8], &[u8], &str)] = &[
-+            (b"key", b"", "Point"),
-+            (b"\0", b"\0", "Full"),
-+            (b"key", b"\0", "LeftBounded"),
-+            (b"", b"\0", "LeftBounded"),
-+            (b"\xff\xff", b"\0", "LeftBounded"),
-+            (b"prefix/", b"prefix0", "Prefix"),
-+            (b"a", b"z", "Range"),
-+            (b"a\xff", b"b", "Range"),
-+            // A last byte of 0xff must not wrap to zero for reversed bounds.
-+            (b"a\xff", b"a\0", "Range"),
-+        ];
-+
-+        for &(key, range_end, expected) in cases {
-+            assert_eq!(
-+                range_template(key, range_end).as_ref(),
-+                expected,
-+                "key={key:?}, range_end={range_end:?}"
-+            );
-+        }
-+    }
- }
-```
-
-**File**: `src/common/meta/src/kv_backend/rds/mysql.rs` (modified, +14/-98)
-```diff
-@@ -22,7 +22,6 @@ use snafu::{OptionExt, ResultExt};
- use sqlx::mysql::MySqlRow;
- use sqlx::pool::Pool;
- use sqlx::{AssertSqlSafe, MySql, MySqlPool, Row, Transaction as MySqlTransaction};
--use strum::AsRefStr;
- 
- use crate::error::{
-     CreateMySqlPoolSnafu, MySqlExecutionSnafu, MySqlTransactionSnafu, Result, UnexpectedSnafu,
-@@ -31,8 +30,8 @@ use crate::kv_backend::ClosableKvBackendRef;
- use crate::kv_backend::rds::{
-     Executor, ExecutorFactory, ExecutorImpl, KvQueryExecutor, RDS_BATCH_SIZE,
-     RDS_STORE_OP_BATCH_DELETE, RDS_STORE_OP_BATCH_GET, RDS_STORE_OP_BATCH_PUT,
--    RDS_STORE_OP_RANGE_DELETE, RDS_STORE_OP_RANGE_QUERY, RDS_STORE_TXN_RETRY_COUNT, RdsStore,
--    Transaction, ensure_rustls_crypto_provider_installed,
-+    RDS_STORE_OP_RANGE_DELETE, RDS_STORE_OP_RANGE_QUERY, RDS_STORE_TXN_RETRY_COUNT, RangeTemplate,
-+    RdsStore, Transaction, ensure_rustls_crypto_provider_installed, range_template,
- };
- use crate::rpc::KeyValue;
- use crate::rpc::store::{
-@@ -69,95 +68,6 @@ fn key_value_from_row(row: MySqlRow) -> KeyValue {
-     }
+ lazy_static! {
+     // Regex rules:
+-    // The string must start with a number (one or more digits).
++    // The string must start with a number (one or more ASCII digits).
+     // The number must be followed by one of the valid time units (ms, s, min, h, d).
+     // The string must end immediately after the unit, meaning there can be no extra
+     // characters or spaces after the valid time specification.
+-    static ref PG_TIME_INPUT_REGEX: Regex = Regex::new(r"^(\d+)(ms|s|min|h|d)$").unwrap();
++    static ref PG_TIME_INPUT_REGEX: Regex = Regex::new(r"^([0-9]+)(ms|s|min|h|d)$").unwrap();
  }
  
--const EMPTY: &[u8] = &[0];
+ /// Sets the session WAL policy for ordinary inserts without changing table options.
+@@ -434,27 +434,33 @@ fn parse_pg_query_timeout_input(input: &str) -> Result<u64> {
+     match input.parse::<u64>() {
+         Ok(timeout) => Ok(timeout),
+         Err(_) => {
+-            if let Some(captures) = PG_TIME_INPUT_REGEX.captures(input) {
+-                let value = captures[1].parse::<u64>().expect("regex failed");
+-                let unit = &captures[2];
 -
--/// Type of range template.
--#[derive(Debug, Clone, Copy, AsRefStr)]
--enum RangeTemplateType {
--    Point,
--    Range,
--    Full,
--    LeftBounded,
--    Prefix,
--}
--
--/// Builds params for the given range template type.
--impl RangeTemplateType {
--    /// Builds the parameters for the given range template type.
--    /// You can check out the conventions at [RangeRequest]
--    fn build_params(&self, mut key: Vec<u8>, range_end: Vec<u8>) -> Vec<Vec<u8>> {
--        match self {
--            RangeTemplateType::Point => vec![key],
--            RangeTemplateType::Range => vec![key, range_end],
--            RangeTemplateType::Full => vec![],
--            RangeTemplateType::LeftBounded => vec![key],
--            RangeTemplateType::Prefix => {
--                key.push(b'%');
--                vec![key]
--            }
--        }
--    }
--}
--
--/// Templates for range request.
--#[derive(Debug, Clone)]
--struct RangeTemplate {
--    point: String,
--    range: String,
--    full: String,
--    left_bounded: String,
--    prefix: String,
--}
--
--impl RangeTemplate {
--    /// Gets the template for the given type.
--    fn get(&self, typ: RangeTemplateType) -> &str {
--        match typ {
--            RangeTemplateType::Point => &self.point,
--            RangeTemplateType::Range => &self.range,
--            RangeTemplateType::Full => &self.full,
--            RangeTemplateType::LeftBounded => &self.left_bounded,
--            RangeTemplateType::Prefix => &self.prefix,
--        }
--    }
--
--    /// Adds limit to the template.
--    fn with_limit(template: &str, limit: i64) -> String {
--        if limit == 0 {
--            return format!("{};", template);
--        }
--        format!("{} LIMIT {};", template, limit)
--    }
--}
--
--fn is_prefix_range(start: &[u8], end: &[u8]) -> bool {
--    if start.len() != end.len() {
--        return false;
--    }
--    let l = start.len();
--    let same_prefix = start[0..l - 1] == end[0..l - 1];
--    if let (Some(rhs), Some(lhs)) = (start.last(), end.last()) {
--        return same_prefix && (*rhs + 1) == *lhs;
--    }
--    false
--}
--
--/// Determine the template type for range request.
--fn range_template(key: &[u8], range_end: &[u8]) -> RangeTemplateType {
--    match (key, range_end) {
--        (_, &[]) => RangeTemplateType::Point,
--        (EMPTY, EMPTY) => RangeTemplateType::Full,
--        (_, EMPTY) => RangeTemplateType::LeftBounded,
--        (start, end) => {
--            if is_prefix_range(start, end) {
--                RangeTemplateType::Prefix
+-                match unit {
+-                    "ms" => Ok(value),
+-                    "s" => Ok(value * 1000),
+-                    "min" => Ok(value * 60 * 1000),
+-                    "h" => Ok(value * 60 * 60 * 1000),
+-                    "d" => Ok(value * 24 * 60 * 60 * 1000),
+-                    _ => unreachable!("regex failed"),
+-                }
 -            } else {
--                RangeTemplateType::Range
+-                NotSupportedSnafu {
+-                    feat: format!(
+-                        "Unsupported timeout expr {} in set variable statement",
+-                        input
+-                    ),
+-                }
+-                .fail()
 -            }
--        }
--    }
--}
--
- /// Generate in placeholders for MySQL.
- fn mysql_generate_in_placeholders(from: usize, to: usize) -> Vec<String> {
-     (from..=to).map(|_| "?".to_string()).collect()
-@@ -193,14 +103,12 @@ impl<'a> MySqlTemplateFactory<'a> {
-                 range: format!("SELECT k, v FROM `{table_name}` WHERE k >= ? AND k < ? ORDER BY k"),
-                 full: format!("SELECT k, v FROM `{table_name}` ORDER BY k"),
-                 left_bounded: format!("SELECT k, v FROM `{table_name}` WHERE k >= ? ORDER BY k"),
--                prefix: format!("SELECT k, v FROM `{table_name}` WHERE k LIKE ? ORDER BY k"),
-             },
-             delete_template: RangeTemplate {
-                 point: format!("DELETE FROM `{table_name}` WHERE k = ?;"),
-                 range: format!("DELETE FROM `{table_name}` WHERE k >= ? AND k < ?;"),
-                 full: format!("DELETE FROM `{table_name}`"),
-                 left_bounded: format!("DELETE FROM `{table_name}` WHERE k >= ?;"),
--                prefix: format!("DELETE FROM `{table_name}` WHERE k LIKE ?;"),
-             },
++            let unsupported = || NotSupportedSnafu {
++                feat: format!(
++                    "Unsupported timeout expr {} in set variable statement",
++                    input
++                ),
++            };
++            let captures = PG_TIME_INPUT_REGEX
++                .captures(input)
++                .with_context(unsupported)?;
++            let unit_millis: u64 = match &captures[2] {
++                "ms" => 1,
++                "s" => 1000,
++                "min" => 60 * 1000,
++                "h" => 60 * 60 * 1000,
++                "d" => 24 * 60 * 60 * 1000,
++                _ => return unsupported().fail(),
++            };
++            captures[1]
++                .parse::<u64>()
++                .ok()
++                .and_then(|value| value.checked_mul(unit_millis))
++                .with_context(|| session::session_config::InvalidConfigValueSnafu {
++                    name: "statement_timeout",
++                    value: input,
++                    hint: format!("Timeout must not exceed {} milliseconds", u64::MAX),
++                })
++                .context(InvalidConfigValueSnafu)
          }
      }
-@@ -796,10 +704,11 @@ mod tests {
-         prepare_kv_with_prefix, test_kv_batch_delete_with_prefix,
-         test_kv_batch_get_concurrent_updates, test_kv_batch_get_with_prefix,
-         test_kv_compare_and_put_with_prefix, test_
-```
-
-**File**: `src/common/meta/src/kv_backend/rds/postgres.rs` (modified, +14/-98)
-```diff
-@@ -27,7 +27,6 @@ use rustls::server::ParsedCertificate;
- use rustls::{DigitallySignedStruct, Error as TlsError, SignatureScheme};
- use rustls_pemfile::{certs, private_key};
- use snafu::ResultExt;
--use strum::AsRefStr;
- use tokio_postgres::types::ToSql;
- use tokio_postgres::{IsolationLevel, NoTls, Row};
- use tokio_postgres_rustls::MakeRustlsConnect;
-@@ -40,8 +39,8 @@ use crate::kv_backend::ClosableKvBackendRef;
- use crate::kv_backend::rds::{
-     Executor, ExecutorFactory, ExecutorImpl, KvQueryExecutor, RDS_BATCH_SIZE,
-     RDS_STORE_OP_BATCH_DELETE, RDS_STORE_OP_BATCH_GET, RDS_STORE_OP_BATCH_PUT,
--    RDS_STORE_OP_RANGE_DELETE, RDS_STORE_OP_RANGE_QUERY, RDS_STORE_TXN_RETRY_COUNT, RdsStore,
--    Transaction, ensure_rustls_crypto_provider_installed,
-+    RDS_STORE_OP_RANGE_DELETE, RDS_STORE_OP_RANGE_QUERY, RDS_STORE_TXN_RETRY_COUNT, RangeTemplate,
-+    RdsStore, Transaction, ensure_rustls_crypto_provider_installed, range_template,
- };
- use crate::rpc::KeyValue;
- use crate::rpc::store::{
-@@ -99,95 +98,6 @@ fn key_value_from_row(r: Row) -> KeyValue {
-     }
  }
+@@ -466,6 +472,7 @@ mod test {
+     use sql::ast::{Expr, Value};
  
--const EMPTY: &[u8] = &[0];
--
--/// Type of range template.
--#[derive(Debug, Clone, Copy, AsRefStr)]
--enum RangeTemplateType {
--    Point,
--    Range,
--    Full,
--    LeftBounded,
--    Prefix,
--}
--
--/// Builds params for the given range template type.
--impl RangeTemplateType {
--    /// Builds the parameters for the given range template type.
--    /// You can check out the conventions at [RangeRequest]
--    fn build_params(&self, mut key: Vec<u8>, range_end: Vec<u8>) -> Vec<Vec<u8>> {
--        match self {
--            RangeTemplateType::Point => vec![key],
--            RangeTemplateType::Range => vec![key, range_end],
--            RangeTemplateType::Full => vec![],
--            RangeTemplateType::LeftBounded => vec![key],
--            RangeTemplateType::Prefix => {
--                key.push(b'%');
--                vec![key]
--            }
--        }
--    }
--}
--
--/// Templates for range request.
--#[derive(Debug, Clone)]
--struct RangeTemplate {
--    point: String,
--    range: String,
--    full: String,
--    left_bounded: String,
--    prefix: String,
--}
--
--impl RangeTemplate {
--    /// Gets the template for the given type.
--    fn get(&self, typ: RangeTemplateType) -> &str {
--        match typ {
--            RangeTemplateType::Point => &self.point,
--            RangeTemplateType::Range => &self.range,
--            RangeTemplateType::Full => &self.full,
--            RangeTemplateType::LeftBounded => &self.left_bounded,
--            RangeTemplateType::Prefix => &self.prefix,
--        }
--    }
--
--    /// Adds limit to the template.
--    fn with_limit(template: &str, limit: i64) -> String {
--        if limit == 0 {
--            return format!("{};", template);
--        }
--        format!("{} LIMIT {};", template, limit)
--    }
--}
--
--fn is_prefix_range(start: &[u8], end: &[u8]) -> bool {
--    if start.len() != end.len() {
--        return false;
--    }
--    let l = start.len();
--    let same_prefix = start[0..l - 1] == end[0..l - 1];
--    if let (Some(rhs), Some(lhs)) = (start.last(), end.last()) {
--        return same_prefix && (*rhs + 1) == *lhs;
--    }
--    false
--}
--
--/// Determine the template type for range request.
--fn range_template(key: &[u8], range_end: &[u8]) -> RangeTemplateType {
--    match (key, range_end) {
--        (_, &[]) => RangeTemplateType::Point,
--        (EMPTY, EMPTY) => RangeTemplateType::Full,
--        (_, EMPTY) => RangeTemplateType::LeftBounded,
--        (start, end) => {
--            if is_prefix_range(start, end) {
--                RangeTemplateType::Prefix
--            } else {
--                RangeTemplateType::Range
--            }
--        }
--    }
--}
--
- /// Generate in placeholders for PostgreSQL.
- fn pg_generate_in_placeholders(from: usize, to: usize) -> Vec<String> {
-     (from..=to).map(|i| format!("${}", i)).collect()
-@@ -225,14 +135,12 @@ impl<'a> PgSqlTemplateFactory<'a> {
-                 ),
-                 full: format!("SELECT k, v FROM {table_ident} ORDER BY k"),
-                 left_bounded: format!("SELECT k, v FROM {table_ident} WHERE k >= $1 ORDER BY k"),
--                prefix: format!("SELECT k, v FROM {table_ident} WHERE k LIKE $1 ORDER BY k"),
-             },
-             delete_template: RangeTemplate {
-                 point: format!("DELETE FROM {table_ident} WHERE k = $1 RETURNING k,v;"),
-                 range: format!("DELETE FROM {table_ident} WHERE k >= $1 AND k < $2 RETURNING k,v;"),
-                 full: format!("DELETE FROM {table_ident} RETURNING k,v"),
-                 left_bounded: format!("DELETE FROM {table_ident} WHERE k >= $1 RETURNING k,v;"),
--                prefix: format!("DELETE FROM {table_ident} WHERE k LIKE $1 RETURNING k,v;"),
-             },
-         }
-     }
-@@ -1030,10 +938,11 @@ mod tests {
-         prepare_kv_with_prefix, test_kv_batch_delete_with_prefix,
-         test_kv_batch_get_concurrent_updates, test_kv_batch_get_with_prefix,
-         test_kv_compare_and_put_with_prefi
-```
-
-**File**: `src/common/meta/src/kv_backend/test.rs` (modified, +60/-0)
-```diff
-@@ -180,6 +180,26 @@ pub async fn test_simple_kv_range(kvbackend: &impl KvBackend) {
-         let full_query = RangeRequest::new().with_range(vec![0], vec![0]);
-         let response = kvbackend.range(full_query).await.unwrap();
-         assert_eq!(response.kvs.len(), 4);
-+
-+        let empty_prefix = RangeRequest::new().with_prefix(b"".as_slice());
-+        assert_eq!(kvbackend.range(empty_prefix).await.unwrap(), response);
-+    }
-+    {
-+        // A prefix made entirely of 0xff bytes has no finite upper bound.
-+        let prefixed_key = b"\xff\xffsuffix";
-+        kvbackend
-+            .put(
-+                PutRequest::new()
-+                    .with_key(prefixed_key.as_slice())
-+                    .with_value("value"),
-+            )
-+            .await
-+            .unwrap();
-+        let prefix_query = RangeRequest::new().with_prefix(b"\xff\xff".as_slice());
-+        let response = kvbackend.range(prefix_query).await.unwrap();
-+        assert_eq!(response.kvs.len(), 1);
-+        assert_eq!(response.kvs[0].key(), prefixed_key);
-+        kvbackend.delete(prefixed_key, false).await.unwrap();
-     }
-     {
-         let point_query = RangeRequest::new().with_range(b"key11".to_vec(), vec![]);
-@@ -279,6 +299,46 @@ pub async fn test_kv_range_with_prefix(kv_backend: &impl KvBackend, prefix: Vec<
-     assert_eq!(b"val1", resp.kvs[0].value());
- }
- 
-+#[cfg(all(test, any(feature = "pg_kvbackend", feature = "mysql_kvbackend")))]
-+pub(crate) async fn test_kv_prefix_treats_wildcard_bytes_literally(kv_backend: &impl KvBackend) {
-+    let prefix = b"source_%\\/";
-+    let matching_key = b"source_%\\/value";
-+    // Interpreting the prefix as LIKE syntax would also match this key.
-+    let other_key = b"sourceX/value";
-+    let upper_bound_key = b"source_%\\0";
-+    for key in [matching_key.as_slice(), other_key, upper_bound_key] {
-+        kv_backend
-+            .put(PutRequest::new().with_key(key).with_value("value"))
-+            .await
-+            .unwrap();
-+    }
-+
-+    let read = kv_backend
-+        .range(RangeRequest::new().with_prefix(prefix.as_slice()))
-+        .await
-+        .unwrap();
-+    assert_eq!(read.kvs.len(), 1);
-+    assert_eq!(read.kvs[0].key(), matching_key);
-+
-+    let deleted = kv_backend
-+        .delete_range(
-+            DeleteRangeRequest::new()
-+                .with_prefix(prefix.as_slice())
-+                .with_prev_kv(),
-+        )
-+        .await
-+        .unwrap();
-+    assert_eq!(deleted.deleted, 1);
-+    assert_eq!(deleted.prev_kvs, read.kvs);
-+    assert!(kv_backend.get(matching_key).await.unwrap().is_none());
-+    for key in [other_key.as_slice(), upper_bound_key] {
-+        assert!(
-+            kv_backend.delete(key, true).await.unwrap().is_some(),
-+            "prefix delete removed {key:?}"
-+        );
-+    }
-+}
-+
- pub async fn test_kv_range_2(kv_backend: &impl KvBackend) {
-     test_kv_range_2_with_prefix(kv_backend, vec![]).await;
- }
-```
-
----
-
-### Incident Patch 3: `deab0f15` (2026-12-09)
-**Commit Message**: test: build expected expressions with the stored column name (#11005)
-
-* test: build expected expressions with the stored column name
-
-Three tests built their expected expressions with col(<schema name>), which
-re-parses the name as an unquoted SQL identifier. Every fixture used lowercase
-columns, where the two constructors agree, so the tests could not discriminate
-correct name handling from the second normalisation the production code was
-just fixed for. Use ident() instead, and add a mixed-case dotted column (Tag.X)
-to each so the assertion fails if the name is folded or split.
-
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
-
-* test(flow): cover a dotted time index in the filter generator
-
-The Tag.X case in time_window.rs built its own predicate, so a generator that
-folded the name would still pass it. Drive the production generator in state.rs
-instead and assert the reference is exactly Tag.X with no relation qualifier;
-with col() it degrades to a qualified reference whose name is only x.
-
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
-
-* test: drop unreachable cases and move the dotted time index to its unit
-
-- ssts.rs: inspect_request only sees the fixed, all-lowercase inspection sch
-
-**File**: `src/catalog/src/system_schema/information_schema/ssts.rs` (modified, +2/-2)
-```diff
-@@ -289,7 +289,7 @@ mod tests {
-     fn test_inspect_request_keeps_unsafe_filters_on_frontend() {
-         use datafusion::arrow::datatypes::{DataType, TimeUnit};
-         use datafusion::logical_expr::expr::Cast;
--        use datafusion::logical_expr::{Expr, col, lit};
-+        use datafusion::logical_expr::{Expr, col, ident, lit};
- 
-         for (kind, schema) in [
-             (
-@@ -303,7 +303,7 @@ mod tests {
-                 PuffinIndexMetaEntry::schema(),
-             ),
-         ] {
--            let safe = col(&schema.column_schemas()[0].name).is_not_null();
-+            let safe = ident(&schema.column_schemas()[0].name).is_not_null();
-             let scan = ScanRequest {
-                 projection: Some(vec![0]),
-                 filters: vec![safe.clone()],
-```
-
-**File**: `src/flow/src/batching_mode/state.rs` (modified, +29/-0)
-```diff
-@@ -1176,6 +1176,35 @@ mod test {
-                 .map(|e| unparser.expr_to_sql(e).unwrap().to_string());
-             assert_eq!(expected_filter_expr, to_sql.as_deref());
-         }
-+
-+        // `col()` would parse `Tag.X` into the qualified column `tag."x"`.
-+        let mut dirty = DirtyTimeWindows::default();
-+        dirty.add_window(Timestamp::new_second(0), Some(Timestamp::new_second(300)));
-+        let filter_expr = dirty
-+            .gen_filter_exprs(
-+                "Tag.X",
-+                None,
-+                chrono::Duration::seconds(5 * 60),
-+                dirty.max_filter_num_per_query,
-+                0,
-+                None,
-+            )
-+            .unwrap()
-+            .unwrap()
-+            .expr;
-+
-+        let mut columns = std::collections::HashSet::new();
-+        datafusion_expr::utils::expr_to_columns(&filter_expr, &mut columns).unwrap();
-+        let columns = columns.into_iter().collect::<Vec<_>>();
-+        assert_eq!(1, columns.len(), "{columns:?}");
-+        assert_eq!("Tag.X", columns[0].name);
-+        assert_eq!(None, columns[0].relation);
-+
-+        let unparser = datafusion::sql::unparser::Unparser::default();
-+        assert_eq!(
-+            r#"(("Tag.X" >= CAST('1970-01-01 00:00:00' AS TIMESTAMP)) AND ("Tag.X" < CAST('1970-01-01 00:05:00' AS TIMESTAMP)))"#,
-+            unparser.expr_to_sql(&filter_expr).unwrap().to_string()
-+        );
-     }
+     use super::set_skip_wal;
++    use crate::error::Error;
+     use crate::statement::set::{parse_pg_query_timeout_input, set_experimental_dist_join};
  
      #[test]
+@@ -543,7 +550,14 @@ mod test {
+         assert!(parse_pg_query_timeout_input("").is_err());
+         assert!(parse_pg_query_timeout_input(" 50 ms").is_err());
+         assert!(parse_pg_query_timeout_input("5s 1ms").is_err());
+-        assert!(parse_pg_query_timeout_input("3a").is_err());
++        assert!(matches!(
++            parse_pg_query_timeout_input("3a"),
++            Err(Error::NotSupported { .. })
++        ));
++        assert!(matches!(
++            parse_pg_query_timeout_input("１ms"),
++            Err(Error::NotSupported { .. })
++        ));
+         assert!(parse_pg_query_timeout_input("1.5min").is_err());
+         assert!(parse_pg_query_timeout_input("ms").is_err());
+         assert!(parse_pg_query_timeout_input("a").is_err());
+@@ -553,5 +567,33 @@ mod test {
+         assert_eq!(12, parse_pg_query_timeout_input("12ms").unwrap());
+         assert_eq!(2000, parse_pg_query_timeout_input("2s").unwrap());
+         assert_eq!(60000, parse_pg_query_timeout_input("1min").unwrap());
++        assert_eq!(3_600_000, parse_pg_query_timeout_input("1h").unwrap());
++    }
++
++    #[test]
++    fn test_parse_pg_query_timeout_input_overflow() {
++        assert!(matches!(
++            parse_pg_query_timeout_input("99999999999999999999999ms"),
++            Err(Error::InvalidConfigValue { .. })
++        ));
++        assert!(matches!(
++            parse_pg_query_timeout_input(&format!("{}s", u64::MAX)),
++            Err(Error::InvalidConfigValue { .. })
++        ));
++        assert_eq!(
++            u64::MAX,
++            parse_pg_query_timeout_input(&format!("{}ms", u64::MAX)).unwrap()
++        );
++
++        let day_millis = 24 * 60 * 60 * 1000;
++        let max_days = u64::MAX / day_millis;
++        assert_eq!(
++            max_days * day_millis,
++            parse_pg_
 ```
 
-**File**: `src/flow/src/batching_mode/time_window.rs` (modified, +62/-3)
+---
+
+### Incident Patch 3: `bbad05e8` (2026-12-11)
+**Commit Message**: fix(metric-engine): keep region count gauges in sync with engine state (#11083)
+
+* fix(metric-engine): keep region count gauges in sync with engine state
+
+The physical and logical region count gauges were updated at scattered
+lifecycle call sites that did not pair up:
+
+- Batch open never counted the physical region, but closing or dropping
+  it decremented the gauge, driving it negative.
+- Creating or dropping a logical region did not update the logical
+  region gauge, while closing its physical region subtracted all of its
+  logical regions. Reopening only counted logical regions seen for the
+  first time, so reopened ones were never added back.
+
+Update both gauges where MetricEngineState inserts or removes an entry
+in its physical and logical region maps, so they track the size of
+those maps across create, open, catchup, sync, close, drop and cleanup.
+
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+
+* refactor(metric-engine): update the logical region gauge once per state change
+
+Recovery now registers logical regions through add_logical_regions, so
+the single-region variant and its duplicated gauge update are gone. Bulk
+inserts and removals apply the change in the logical region map
+
+**File**: `src/metric-engine/src/engine.rs` (modified, +114/-14)
 ```diff
-@@ -844,10 +844,59 @@ mod test {
+@@ -828,8 +828,10 @@ mod test {
+ 
+     use super::*;
+     use crate::maybe_skip_kafka_log_store_integration_test;
++    use crate::metrics::{LOGICAL_REGION_COUNT, PHYSICAL_REGION_COUNT};
+     use crate::test_util::{
+-        TestEnv, build_rows, create_logical_region_request, row_schema_with_tags,
++        TestEnv, build_rows, create_logical_region_request, open_default_physical_region_request,
++        row_schema_with_tags,
+     };
  
      #[tokio::test]
-     async fn test_plan_time_window_lower_bound() {
--        use datafusion_expr::{col, lit};
-+        use common_catalog::consts::{DEFAULT_CATALOG_NAME, DEFAULT_SCHEMA_NAME};
-+        use common_recordbatch::RecordBatch;
-+        use datafusion_expr::{ident, lit};
-+        use datatypes::prelude::ConcreteDataType;
-+        use datatypes::schema::{ColumnSchema, Schema};
-+        use table::test_util::MemTable;
+@@ -1454,19 +1456,7 @@ mod test {
+         env.init_metric_region().await;
+         let engine = env.metric();
+         let physical_region_id = env.default_physical_region_id();
+-        let open = || {
+-            RegionRequest::Open(RegionOpenRequest {
+-                engine: METRIC_ENGINE_NAME.to_string(),
+-                table_dir: TestEnv::default_table_dir(),
+-                path_type: PathType::Bare,
+-                options: [(PHYSICAL_TABLE_METADATA_KEY.to_string(), String::new())]
+-                    .into_iter()
+-                    .collect(),
+-                skip_wal_replay: false,
+-                checkpoint: None,
+-                requirements: Default::default(),
+-            })
+-        };
++        let open = || RegionRequest::Open(open_default_physical_region_request());
+         let close = || RegionRequest::Close(RegionCloseRequest::default());
+         // Fills the metadata cache, which outlives the close.
+         engine
+@@ -1907,4 +1897,114 @@ mod test {
+                 .is_none()
+         );
+     }
 +
-         let query_engine = create_test_query_engine();
-         let ctx = QueryContext::arc();
- 
-+        // `col()` would re-parse `Tag.X` as the qualified column `tag."x"`.
-+        query_engine
-+            .engine_state()
-+            .catalog_manager()
-+            .as_any()
-+            .downcast_ref::<catalog::memory::MemoryCatalogManager>()
-+            .unwrap()
-+            .register_table_sync(catalog::RegisterTableRequest {
-+                catalog: DEFAULT_CATALOG_NAME.to_string(),
-+                schema: DEFAULT_SCHEMA_NAME.to_string(),
-+                table_name: "quoted_ts".to_string(),
-+                table_id: 4099,
-+                table: {
-+                    let columns: Vec<datatypes::vectors::VectorRef> = vec![
-+                        Arc::new(datatypes::vectors::UInt32Vector::from_vec(vec![1, 2, 3])),
-+                        Arc::new(datatypes::vectors::TimestampMillisecondVector::from_vec(
-+                            vec![1, 2, 3],
-+                        )),
-+                    ];
-+                    MemTable::table(
-+                        "quoted_ts",
-+                        RecordBatch::new(
-+                            Arc::new(Schema::new(vec![
-+                                ColumnSchema::new(
-+                                    "number",
-+                                    ConcreteDataType::uint32_datatype(),
-+                                    false,
-+                                ),
-+                                ColumnSchema::new(
-+                                    "Tag.X",
-+                                    ConcreteDataType::timestamp_millisecond_datatype(),
-+                                    false,
-+                                )
-+                                .with_time_index(true),
-+                            ])),
-+                            columns,
-+                        )
-+                        .unwrap(),
-+                    )
-+                },
-+            })
++    /// Returns the physical and logical region counts.
++    ///
++    /// The gauges are process-global. Nextest runs each test in its own process, so no other test
++    /// moves them while a test runs.
++    fn region_counts() -> (i64, i64) {
++        (PHYSICAL_REGION_COUNT.get(), LOGICAL_REGION_COUNT.get())
++    }
++
++    async fn batch_open_physical_region(engine: &MetricEngine, physical_region_id: RegionId) {
++        let responses = engine
++            .handle_batch_open_requests(
++                1,
++                vec![(physical_region_id, open_default_physical_region_request())],
++            )
++            .await
 +            .unwrap();
++        assert_eq!(responses.len(), 1);
++        let (region_id, response) = responses.into_iter().next().unwrap();
++        assert_eq!(region_id, physical_region_id);
++        response.unwrap();
++    }
 +
-         let testcases = [
-             // same alias is not same column
-             (
-@@ -999,6 +1048,16 @@ mod test {
-                 ),
-                 "SELECT sum(cte.number), cte.number, date_bin('5 minutes', cte.ts) AS time_window, cte.bucket_name FROM (SELECT numbers_with_ts.number, numbers_with_ts.ts, CASE WHEN (numbers_with_ts.number < 5) THEN 'bucket_0_5' WHEN (numbers_with_ts.number >= 5) THEN 'bucket_5_inf' END AS bucket_name FROM numbers_with_ts WHERE ((ts >= CAST('1970-01-01 00:00:00' AS TIMESTAMP)) AND (ts <= CAST('1970-01-01 00:05:00' AS TIMESTAMP)))) AS cte GROUP BY cte.number, date_bin('5 minutes', cte.ts), cte.bucket_name",
-             ),
-+            (
-+                r#"SELECT date_bin('5 minutes', "Tag.X") AS time_window FROM quoted_ts GROUP BY time_window;"#,
-+                Timestamp::new(23, TimeUnit::Millisecond),
-+                (
-+                    "Tag.X".to_string(),
-+                    Some(Timestamp::new(0, TimeUnit::Millisecond)),
-+                    Some(Timestamp::new(300000, TimeUnit::Millisecond)),
-+                ),
-+                r#"SELECT date_bin('5 minutes', quoted_ts."Tag.X") AS time_window FROM quoted_ts WHERE (("Tag.X" >= CAST('1970-01-01 00:00:00' AS TIMESTAMP)) AND ("Tag.X" <= CAST('1970-01-01 00:05:00' AS TIMESTAMP))) GROUP BY date_bin('5 minutes', quoted_ts."Tag.X")"#,
-+            ),
-         ];
- 
-         for (sql, current, expected, expected_unparsed) in testcases {
-@@ -1024,9 +1083,9 @@ mod test {
-                 };
-                 let lower = to_df_literal(lower);
-                 let upper = to_df_literal(upper.unwrap());
--                let expr = col(&col_name)
-+                let expr = ident(&col_name)
-                     .gt_eq(lit(lower))
--                    .and(col(&col_name).lt_eq(lit(upper)));
-+                    .and(ident(&col_name).lt_eq(lit(upper)));
-                 let mut add_filter = AddFilterRewriter::new(expr);
-                 let plan = plan.rewrite(&mut add_filter).unwrap().data;
-                 df_plan_to_sql(&plan).unwrap()
++    #[tokio::test]
++    async fn test_region_count_gauges_after_batch_open_and_drop() {
++        let env = TestEnv::new().await;
++        let engine = env.metric();
++        let physical_region_id = env.default_physical_region_id();
++        let (physical, logical) = region_counts();
++        env.init_metric_region().await;
++        assert_eq!(PHYSICAL_REGION_COUNT.get(), physical + 1);
++        engine
++            .handle_request(
++                physical_region_id,
++                RegionRequest::Close(RegionCloseRequest::default()),
++            )
++            .await
++            .unwrap();
++        assert_eq!(PHYSICAL_REGION_COUNT.get(), physical);
++
++        batch_open_physical_region(&engine, physical_region_id).await;
++        assert_eq!(PHYSICAL_REGION_COUNT.get(), physical + 1);
++        // Opening an opened region again must not count it twice.
++        let opened = region_counts();
++        batch_open_physical_region(&engine, physical_region_id).await;
++        assert_eq!(region_counts(), opened);
++
++        engine
++            .set_region_role(physical_region_id, RegionRole::Leader)
++            .unwrap();
++        engine
++            .handle_request(
++                physical_region_id,
++                RegionRequest::Drop(RegionDropRequest {
++                    fast_path: false,
++                    force: true,
++                    partial_drop: false,
++                }),
++            )
++            .await
++            .unwrap();
++        assert_eq!(region_counts(), (physical, logical));
++    }
++
++    #[tokio::test]
++    async fn test_logical_region_count_after_create_close_reopen_and_drop() {
++        let env = TestEnv::new().await;
++        let engine = env.metric();
++        let physical_region_id = env.default_physical_region_id();
++        let (physical, logical) = region_counts();
++        env.init_metric_region().await;
++        let dropped_logical_region_id = RegionId::new(4, 2);
++        env.create_logical_region(physical_region_id, dropped_logical_region_id)
++            .await;
++        assert_eq!(region_counts(), (physical + 1, logical + 2));
++
++        engine
++            .handle_request(
++                physical_region_id,
++                RegionRequest::Close(RegionCloseRequest::default()),
++            )
++            .await
++            .unwrap();
++        assert_eq!(region_counts(), (physical, logical));
++
++        engine
++            .handle_request(
++                physical_region_id,
++                RegionRequest::Open(open_default_physical_region_request()),
++            )
++            .await
++            .unwrap();
++        assert_eq!(region_c
 ```
 
-**File**: `src/mito2/src/read/range_cache.rs` (modified, +12/-1)
+**File**: `src/metric-engine/src/engine/bulk_insert.rs` (modified, +4/-17)
 ```diff
-@@ -472,7 +472,7 @@ mod tests {
-     use common_time::timestamp::TimeUnit;
-     use datafusion::physical_plan::metrics::ExecutionPlanMetricsSet;
-     use datafusion_common::ScalarValue;
--    use datafusion_expr::{Between, Expr, col, lit};
-+    use datafusion_expr::{Between, Expr, col, ident, lit};
-     use smallvec::smallvec;
-     use store_api::storage::{FileId, RegionId};
+@@ -245,16 +245,13 @@ mod tests {
+     use mito2::config::MitoConfig;
+     use mito2::sst::parquet::metadata::MetadataLoader;
+     use mito2::sst::parquet::reader::MetadataCacheMetrics;
+-    use store_api::metric_engine_consts::{
+-        DATA_SCHEMA_TABLE_ID_COLUMN_NAME, METRIC_ENGINE_NAME, PHYSICAL_TABLE_METADATA_KEY,
+-        PRIMARY_KEY_ENCODING,
+-    };
++    use store_api::metric_engine_consts::{DATA_SCHEMA_TABLE_ID_COLUMN_NAME, PRIMARY_KEY_ENCODING};
+     use store_api::mito_engine_options::EXPERIMENTAL_SST_FLOAT_FIELD_ENCODING;
+     use store_api::path_utils::table_dir;
+     use store_api::region_engine::RegionEngine;
+     use store_api::region_request::{
+-        PathType, RegionBulkInsertsRequest, RegionCloseRequest, RegionFlushRequest,
+-        RegionOpenRequest, RegionPutRequest, RegionRequest,
++        RegionBulkInsertsRequest, RegionCloseRequest, RegionFlushRequest, RegionPutRequest,
++        RegionRequest,
+     };
+     use store_api::storage::{RegionId, ScanRequest};
  
-@@ -1144,6 +1144,17 @@ mod tests {
+@@ -572,17 +569,7 @@ mod tests {
+         reopened
+             .handle_request(
+                 physical_region_id,
+-                RegionRequest::Open(RegionOpenRequest {
+-                    engine: METRIC_ENGINE_NAME.to_string(),
+-                    table_dir: TestEnv::default_table_dir(),
+-                    path_type: PathType::Bare,
+-                    options: [(PHYSICAL_TABLE_METADATA_KEY.to_string(), String::new())]
+-                        .into_iter()
+-                        .collect(),
+-                    skip_wal_replay: false,
+-                    checkpoint: None,
+-                    requirements: Default::default(),
+-                }),
++                RegionRequest::Open(test_util::open_default_physical_region_request()),
+             )
+             .await
+             .unwrap();
+```
+
+**File**: `src/metric-engine/src/engine/close.rs` (modified, +0/-3)
+```diff
+@@ -22,7 +22,6 @@ use store_api::storage::RegionId;
+ 
+ use crate::engine::MetricEngineInner;
+ use crate::error::{CloseMitoRegionSnafu, Result};
+-use crate::metrics::PHYSICAL_REGION_COUNT;
+ use crate::utils;
+ 
+ impl MetricEngineInner {
+@@ -102,8 +101,6 @@ impl MetricEngineInner {
+             .await
+             .context(CloseMitoRegionSnafu { region_id })?;
+ 
+-        PHYSICAL_REGION_COUNT.dec();
+-
+         Ok(0)
+     }
+ }
+```
+
+**File**: `src/metric-engine/src/engine/create.rs` (modified, +0/-2)
+```diff
+@@ -50,7 +50,6 @@ use crate::error::{
+     MultipleFieldColumnSnafu, NoFieldColumnSnafu, ParseRegionIdSnafu, PhysicalRegionNotFoundSnafu,
+     Result, SerializeColumnMetadataSnafu, UnexpectedRequestSnafu,
+ };
+-use crate::metrics::PHYSICAL_REGION_COUNT;
+ use crate::utils::{
+     self, append_manifest_info, encode_manifest_info_to_extensions, to_data_region_id,
+     to_metadata_region_id,
+@@ -186,7 +185,6 @@ impl MetricEngineInner {
+         info!(
+             "Created physical metric region {region_id}, primary key encoding={primary_key_encoding}, physical_region_options={physical_region_options:?}"
+         );
+-        PHYSICAL_REGION_COUNT.inc();
+ 
+         // remember this table
+         self.state.write().unwrap().add_physical_region(
+```
+
+**File**: `src/metric-engine/src/engine/drop.rs` (modified, +0/-3)
+```diff
+@@ -24,7 +24,6 @@ use crate::engine::MetricEngineInner;
+ use crate::error::{
+     CloseMitoRegionSnafu, LogicalRegionNotFoundSnafu, PhysicalRegionBusySnafu, Result,
+ };
+-use crate::metrics::PHYSICAL_REGION_COUNT;
+ use crate::utils;
+ 
+ impl MetricEngineInner {
+@@ -141,8 +140,6 @@ impl MetricEngineInner {
+             .await
+             .with_context(|_| CloseMitoRegionSnafu { region_id })?;
+ 
+-        PHYSICAL_REGION_COUNT.dec();
+-
+         // Update engine state
+         self.state
+             .write()
+```
+
+**File**: `src/metric-engine/src/engine/open.rs` (modified, +2/-9)
+```diff
+@@ -35,7 +35,6 @@ use crate::error::{
+     BatchOpenMitoRegionSnafu, CleanUpMitoRegionSnafu, InvalidRequestSnafu, MitoReadOperationSnafu,
+     NoOpenRegionResultSnafu, OpenMitoRegionSnafu, PhysicalRegionNotFoundSnafu, Result,
+ };
+-use crate::metrics::{LOGICAL_REGION_COUNT, PHYSICAL_REGION_COUNT};
+ use crate::utils;
+ 
+ impl MetricEngineInner {
+@@ -251,7 +250,6 @@ impl MetricEngineInner {
+                 .write()
+                 .unwrap()
+                 .remove_physical_region(region_id)?;
+-            PHYSICAL_REGION_COUNT.dec();
+         }
+ 
+         Ok(data_region_response.affected_rows)
+@@ -379,7 +377,6 @@ impl MetricEngineInner {
+             .context(BatchOpenMitoRegionSnafu {})?;
+ 
+         info!("Opened physical metric region {region_id}");
+-        PHYSICAL_REGION_COUNT.inc();
+ 
+         Ok(0)
+     }
+@@ -439,9 +436,7 @@ impl MetricEngineInner {
+                 time_index_unit,
+             );
+             // recover logical regions
+-            for logical_region_id in &logical_regions {
+-                state.add_logical_region(physical_region_id, *logical_region_id);
+-            }
++            state.add_logical_regions(physical_region_id, logical_regions.iter().copied());
+         }
+ 
+         // Covers every registered logical region, not only those with cached columns: a fill for
+@@ -474,7 +469,7 @@ impl MetricEngineInner {
+         }
+ 
+         let mut opened_logical_region_ids = Vec::new();
+-        // The `recover_states` may be called multiple times, we only count the logical regions
++        // The `recover_states` may be called multiple times, we only return the logical regions
+         // that are opened for the first time.
+         for logical_region_id in logical_regions {
+             if self
+@@ -486,8 +481,6 @@ impl MetricEngineInner {
+             }
+         }
+ 
+-        LOGICAL_REGION_COUNT.add(opened_logical_region_ids.len() as i64);
+-
+         Ok(opened_logical_region_ids)
+     }
+ }
+```
+
+**File**: `src/metric-engine/src/engine/state.rs` (modified, +15/-23)
+```diff
+@@ -27,7 +27,7 @@ use store_api::storage::RegionId;
+ use crate::engine::options::PhysicalRegionOptions;
+ use crate::engine::region_metadata::LogicalColumns;
+ use crate::error::{PhysicalRegionNotFoundSnafu, Result};
+-use crate::metrics::LOGICAL_REGION_COUNT;
++use crate::metrics::{LOGICAL_REGION_COUNT, PHYSICAL_REGION_COUNT};
+ use crate::utils::to_data_region_id;
+ 
+ pub struct PhysicalRegionState {
+@@ -122,9 +122,11 @@ impl PhysicalRegionState {
+ /// Internal states of metric engine
+ #[derive(Default)]
+ pub(crate) struct MetricEngineState {
+-    /// Physical regions states.
++    /// States of the opened physical regions, counted by [`PHYSICAL_REGION_COUNT`] as they are
++    /// added and removed.
+     physical_regions: HashMap<RegionId, PhysicalRegionState>,
+-    /// Mapping from logical region id to physical region id.
++    /// Mapping from opened logical region id to physical region id, counted by
++    /// [`LOGICAL_REGION_COUNT`] as they are added and removed.
+     logical_regions: HashMap<RegionId, RegionId>,
+     /// Cache for the column metadata of logical regions.
+     /// The column order is the same with the order in the metadata, which is
+@@ -142,7 +144,7 @@ impl MetricEngineState {
+         time_index_unit: TimeUnit,
+     ) {
+         let physical_region_id = to_data_region_id(physical_region_id);
+-        self.physical_regions.insert(
++        let previous = self.physical_regions.insert(
+             physical_region_id,
+             PhysicalRegionState::new(
+                 physical_columns,
+@@ -151,6 +153,9 @@ impl MetricEngineState {
+                 time_index_unit,
+             ),
+         );
++        if previous.is_none() {
++            PHYSICAL_REGION_COUNT.inc();
++        }
+     }
+ 
+     /// # Panic
+@@ -183,11 +188,13 @@ impl MetricEngineState {
+     ) {
+         let physical_region_id = to_data_region_id(physical_region_id);
+         let state = self.physical_regions.get_mut(&physical_region_id).unwrap();
++        let previous_len = self.logical_regions.len();
+         for logical_region_id in logical_region_ids {
+             state.logical_regions.insert(logical_region_id);
+             self.logical_regions
+                 .insert(logical_region_id, physical_region_id);
+         }
++        LOGICAL_REGION_COUNT.add((self.logical_regions.len() - previous_len) as i64);
+     }
+ 
+     pub fn invalid_logical_regions_cache(
+@@ -199,23 +206,6 @@ impl MetricEngineState {
          }
      }
  
-+    #[test]
-+    fn test_implied_time_range_dotted_mixed_case_column() {
-+        // `col()` would split `Tag.X` into the qualified column `tag."x"`.
-+        let expr = ident("Tag.X").gt_eq(ts_lit(1000));
-+
-+        assert_eq!(
-+            Some(TimestampRange::from_start(ms_ts(1000))),
-+            implied_time_range_from_exprs("Tag.X", TimeUnit::Millisecond, &[&expr])
-+        );
-+    }
-+
-     #[test]
-     fn test_selector_after_merge_changes_fingerprint() {
-         let ordinary = test_scan_fingerprint(
+-    /// # Panic
+-    /// if the physical region does not exist
+-    pub fn add_logical_region(
+-        &mut self,
+-        physical_region_id: RegionId,
+-        logical_region_id: RegionId,
+-    ) {
+-        let physical_region_id = to_data_region_id(physical_region_id);
+-        self.physical_regions
+-            .get_mut(&physical_region_id)
+-            .unwrap()
+-            .logical_regions
+-            .insert(logical_region_id);
+-        self.logical_regions
+-            .insert(logical_region_id, physical_region_id);
+-    }
+-
+     /// Replace the logical columns of the logical region with given columns.
+     pub fn set_logical_columns(&mut self, logical_region_id: RegionId, columns: LogicalColumns) {
+         self.logical_columns.insert(logical_region_id, columns);
+@@ -271,13 +261,14 @@ impl MetricEngineState {
+             })?
+             .logical_regions;
+ 
+-        LOGICAL_REGION_COUNT.sub(logical_regions.len() as i64);
+-
++        let previous_len = self.logical_regions.len();
+         for logical_region in logical_regions {
+             self.logical_regions.remove(logical_region);
+             self.logical_columns.remove(logical_region);
+         }
++        LOGICAL_REGION_COUNT.sub((previous_len - self.logical_regions.len()) as i64);
+         self.physical_regions.remove(&physical_region_id);
++        PHYSICAL_REGION_COUNT.dec();
+         Ok(())
+     }
+ 
+@@ -288,6 +279,7 @@ impl MetricEngineState {
+                 region_id: logical_region_id,
+             },
+         )?;
++        LOGICAL_REGION_COUNT.dec();
+ 
+         self.physical_regions
+             .get_mut(&physical_region_id)
 ```
 
-**File**: `src/mito2/src/read/series_scan/prepared/tests.rs` (modified, +3/-3)
+**File**: `src/metric-engine/src/test_util.rs` (modified, +16/-0)
 ```diff
-@@ -21,7 +21,7 @@ use api::v1::region::build_index_request;
- use api::v1::value::ValueData;
- use api::v1::{ColumnDataType, ColumnSchema, Rows};
- use datafusion::physical_plan::metrics::ExecutionPlanMetricsSet;
--use datafusion_expr::{col, lit};
-+use datafusion_expr::{col, ident, lit};
- use datatypes::prelude::ConcreteDataType;
- use datatypes::series::SeriesOrdering;
- use datatypes::series::raw::RawSeriesChunk;
-@@ -829,7 +829,7 @@ async fn raw_merge_requires_scan_range_to_satisfy_residuals() {
-     let (_env, engine, region) = fixture().await;
-     build(&engine, &region).await;
-     let metadata = region.version().metadata.clone();
--    let time = col(&metadata.time_index_column().column_schema.name);
-+    let time = ident(&metadata.time_index_column().column_schema.name);
-     let range_start = Timestamp::new_millisecond(1000);
-     let range_end = Timestamp::new_millisecond(3000);
-     let timestamp = |value| lit(ScalarValue::TimestampMillisecond(Some(value), None));
-@@ -840,7 +840,7 @@ async fn raw_merge_requires_scan_range_to_satisfy_residuals() {
-         .iter()
-         .find(|column| column.semantic_type == api::v1::SemanticType::Field)
-         .unwrap();
--    let field_filter = col(&field.column_schema.name).gt(lit(0.0f64));
-+    let field_filter = ident(&field.column_schema.name).gt(lit(0.0f64));
-     for (scan_start, residuals, covered) in [
-         (
-             range_start,
+@@ -360,6 +360,22 @@ pub fn alter_logical_region_add_tag_columns(
+     }
+ }
+ 
++/// Returns a [RegionOpenRequest] that opens the physical region with
++/// [`TestEnv::default_table_dir`] as its table directory.
++pub fn open_default_physical_region_request() -> RegionOpenRequest {
++    RegionOpenRequest {
++        engine: METRIC_ENGINE_NAME.to_string(),
++        table_dir: TestEnv::default_table_dir(),
++        path_type: PathType::Bare,
++        options: [(PHYSICAL_TABLE_METADATA_KEY.to_string(), String::new())]
++            .into_iter()
++            .collect(),
++        skip_wal_replay: false,
++        checkpoint: None,
++        requirements: Default::default(),
++    }
++}
++
+ /// Generate a [RegionCreateRequest] for logical region.
+ /// Only need to specify tag column's name
+ pub fn create_logical_region_request(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11074** (2026-12-09): test(mito2): run the stale manifest commit test against a second leader (@fengjiachun)
-- **PR #11070** (2026-12-09): test(sqlness): cover sketch DDL rejection in the default build (@WenyXu)
-- **PR #11068** (2026-12-09): fix(meta): use byte ranges for RDS key prefixes (@v0y4g3r)
-- **PR #11065** (2026-12-09): test(promql): share the native integration setup and drop a subsumed prefix test (@killme2008)
-- **PR #11063** (2026-12-09): fix(mito2): drop a catchup whose caller gave up before it makes the region writable (@fengjiachun)
-- **PR #11056** (2026-12-09): fix(query): reject invalid PromQL lookback values, default non-positive ones like Prometheus (@boaz2026)
+- **PR #11137** (2026-12-11): fix(gc): fail route discovery instead of silently skipping a table (@discord9)
+- **PR #11133** (2026-12-11): fix: skip GC tables whose route can't be read and unstick one-window flow retries (@killme2008)
+- **PR #11129** (2026-12-11): feat(meta)!: negotiate admin responses and remove gRPC-port admin routes (@WenyXu)
+- **PR #11126** (2026-12-11): perf: skip unread time index and internal columns in unordered scans (@killme2008)
+- **PR #11125** (2026-12-11): fix(mito2): keep encoded SSTs after ambiguous flush commits (@evenyag)
+- **PR #11124** (closed): perf(mito2): read fewer bytes on cold parquet scans (@killme2008)
 
 ---
 
@@ -3535,61 +2928,33 @@ Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compare stored names exactly when altering or selecting objects
+## X. meta-srv): check procedure manager readiness before admitting region migrations
 
 **RULE**:
-When implementing operations in `src/cli/src/data.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/meta-srv/AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cc28e3a2`: compare stored names exactly when altering or selecting objects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9aef3c17`: meta-srv): check procedure manager readiness before admitting region migrations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli/src/data.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta-srv/AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use common_telemetry::warn;
-
-use crate::error::{Result, SchemaNotFoundSnafu};
-
-/// Resolves a user-requested schema name against the names the target stores.
-///
-/// An exact stored name wins silently. Otherwise a *unique* case-insensitive
-/// match is accepted for compatibility with the pre-exact CLI and returned with
-/// the warning to log, which names both spellings. Several such matches are
-/// ambiguous: they are returned as candidates for the caller's "not found"
-/// error, so no work starts on a guess. `legacy_equal` is the comparator the
-/// calling surface used before schema names became exact.
-pub(crate) fn resolve_requested_schema<'a, F>(
-    schema: &str,
-    available: &'a [String],
-    legacy_equal: F,
-) -> std::result::Result<(&'a String, Option<String>), Vec<String>>
-where
-    F: Fn(&str, &str) -> bool,
-{
-    if let Some(name) = available.iter().find(|name| name.as_str() == schema) {
-        return Ok((name, None));
-    }
-
-    let mut legacy_matches = available
-        .iter()
-        .filter(|name| legacy_equal(name.as_str(), schema));
-    let Some(name) = legacy_matches.next() else {
-        return Err(Vec::new());
-    };
-    let mut candidates = vec![name.clone()
+  attempts count as a refusal. New submissions return `RetryLater` until
+  procedure recovery finishes, so recovered migrations reclaim their tracker
+  slots first.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use crate::error::Result;
+  attempts count as a refusal.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cc28e3a2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9aef3c17` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

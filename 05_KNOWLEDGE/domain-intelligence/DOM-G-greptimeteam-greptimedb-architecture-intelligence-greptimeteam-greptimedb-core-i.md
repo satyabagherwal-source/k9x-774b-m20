@@ -4,24 +4,24 @@
 {
   "source_repository": "GreptimeTeam/greptimedb",
   "source_url": "https://github.com/GreptimeTeam/greptimedb",
-  "source_version": "c757d00c",
+  "source_version": "5c3238d6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T02:55:55.669Z",
+  "timestamp": "2026-12-12T06:08:06.030Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-greptimeteam-greptimedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `c757d00c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T02:55:55.669Z`  
+> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `5c3238d6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T06:08:06.030Z`  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from GreptimeTeam/greptimedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T02:55:53.634Z  
+> **Harvest Timestamp**: 2026-12-12T06:08:04.117Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6880 stars
+- **Stars / Engagement**: 6895 stars
 
 ---
 
@@ -479,6 +479,42 @@ where
         })
 }
 
+/// Default checkpoint path for the legacy identity of `schemas`: the path the
+/// CLI derived while it folded schema names. Earlier releases wrote their
+/// checkpoints here.
+pub(crate) fn legacy_default_state_path(
+    snapshot_id: &str,
+    target_addr: &str,
+    catalog: &str,
+    schemas: &[String],
+) -> Option<PathBuf> {
+    let home = default_home_dir_with(|key| std::env::var_os(key));
+    let cwd = std::env::current_dir().ok();
+    legacy_default_state_path_with(
+        home.as_deref(),
+        cwd.as_deref(),
+        snapshot_id,
+        target_addr,
+        catalog,
+        schemas,
+    )
+}
+
+fn legacy_default_state_path_with(
+    home: Option<&Path>,
+    cwd: Option<&Path>,
+    snapshot_id: &str,
+    target_addr: &str,
+    catalog: &str,
+    schemas: &[String],
+) -> Option<PathBuf> {
+    default_state_path_for_file_with(
+        home,
+        cwd,
+        legacy_import_state_file_name(snapshot_id, target_addr, catalog, schemas),
+    )
+}
+
 fn default_state_path_with(
     home: Option<&Path>,
     cwd: Option<&Path>,
@@ -487,7 +523,18 @@ fn default_state_path_with(
     catalog: &str,
     schemas: &[String],
 ) -> Option<PathBuf> {
-    let file_name = import_state_file_name(snapshot_id, target_addr, catalog, schemas);
+    default_state_path_for_file_with(
+        home,
+        cwd,
+        import_state_file_name(snapshot_id, target_addr, catalog, schemas),
+    )
+}
+
+fn default_state_path_for_file_with(
+    home: Option<&Path>,
+    cwd: Option<&Path>,
+    file_name: String,
+) -> Option<PathBuf> {
     match (home, cwd) {
         (Some(home), _) => Some(
             home.join(IMPORT_STATE_ROOT)
@@ -505,15 +552,48 @@ fn import_state_file_name(
     catalog: &str,
     schemas: &[String],
 ) -> String {
+    import_state_file_name_for_hash(
+        snapshot_id,
+        target_addr,
+        import_identity_hash(catalog, schemas),
+    )
+}
+
+fn legacy_import_state_file_name(
+    snapshot_id: &str,
+    target_addr: &str,
+    catalog: &str,
+    schemas: &[String],
+) -> String {
+    import_state_file_name_for_hash(
+        snapshot_id,
+        target_addr,
+        import_identity_hash_for(catalog, &legacy_canonical_schema_selection(schemas)),
+    )
+}
+
+fn import_state_file_name_for_hash(snapshot_id: &str, target_addr: &str, hash: String) -> String {
     format!(
         ".import_state_{}_{}_{}.json",
         encode_path_segment(snapshot_id),
         encode_path_segment(target_addr),
-        import_identity_hash(catalog, schemas)
+        hash
     )
 }
 
 pub(crate) fn canonical_schema_selection(schemas: &[String]) -> Vec<String> {
+    let mut canonicalized = schemas.to_vec();
+    canonicalized.sort();
+    canonicalized.dedup();
+    canonicalized
+}
+
+/// The selection as the folding CLI derived it: each selected schema
+/// ASCII-lowercased, then sorted and deduped.
+///
+/// Only used to locate - and refuse - a checkpoint written by that CLI. It
+/// never identifies a selection we import, and never a task.
+pub(crate) fn legacy_canonical_schema_selection(schemas: &[String]) -> Vec<String> {
     let mut canonicalized = schemas
         .iter()
         .map(|schema| schema.to_ascii_lowercase())
@@ -528,6 +608,10 @@ pub(crate) fn canonical_schema_selection(schemas: &[String]) -> Vec<String> {
 /// Rust does not guarantee its algorithm across releases, which would make a
 /// state file written by one toolchain undiscoverable by another.
 fn import_identity_hash(catalog: &str, schemas: &[String]) -> String {
+    import_identity_hash_for(catalog, &canonical_schema_selection(schemas))
+}
+
+fn import_identity_hash_for(catalog: &str, selection: &[String]) -> String {
     const FNV_OFFSET: u64 = 0xcbf29ce484222325;
     const FNV_PRIME: u64 = 0x100000001b3;
 
@@ -544,75 +628,9 @@ fn import_identity_hash(catalog: &str, schemas: &[String]) -> String {
     // 0xff cannot appear in valid UTF-8, so it works as an unambiguous
     // field separator between adjacent identifiers.
     hash = hash_bytes(hash, &[0xff]);
-    for schema in canonical_schema_selection(schemas) {
+    for schema in selection {
         hash = hash_bytes(hash, schema.as_bytes());
-        hash = hash_bytes(hash, &[0xff]);
-    }
-    format!("{hash:016x}")
-}
-
-pub(crate) async fn load_import_state(path: &Path) -> Result<Option<ImportState>> {
-    match tokio::fs::read(path).await {
-        Ok(bytes) => {
-            let mut state: ImportState =
-                serde_json::from_slice(&bytes).context(ImportStateParseSnafu)?;
-            normalize_import_state_for_resume(&mut state);
-            Ok(Some(state))
-        }
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
-        Err(source) => Err(source).context(ImportStateIoSnafu {
-            path: path.display().to_string(),
-        }),
-    }
-}
-
-/// Caller must hold the lock acquired via `try_acquire_import_state_lock`.
-pub(crate) async fn save_import_state(path: &Path, state: &ImportState) -> Result<()> {
-    if let Some(parent) = path.parent() {
-        tokio::fs::create_dir_all(parent)
-            .await
-            .context(ImportStateIoSnafu {
-                path: parent.display().to_string(),
-            })?;
-    }
-
-    let bytes =
-        serde_json::to_vec_pretty(state).expect("ImportState should always be serializable");
-    let tmp_path = unique_tmp_path(path);
-    let mut file = tokio::fs::File::create(&tmp_path)
-        .await
-        .context(ImportStateIoSnafu {
-            path: tmp_path.display().to_string(),
-        })?;
-    file.write_all(&bytes).await.context(ImportStateIoSnafu {
-        path: tmp_path.display().to_string(),
-    })?;
-    file.sync_all().await.context(ImportStateIoSnafu {
-        path: tmp_path.display().to_string(),
-    })?;
-    // Close before rename; Windows forbids renaming an open file.
-    drop(file);
-
-    tokio::fs::rename(&tmp_path, path)
-        .await
-        .context(ImportStateIoSnafu {
-            path: path.display().to_string(),
-        })?;
-    sync_parent_dir(path).await?;
-    Ok(())
-}
-
-pub(crate) fn try_acquire_import_state_lock(path: &Path) -> Result<ImportStateLockGuard> {
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent).context(ImportStateIoSnafu {
-            path: parent.display().to_string(),
-        })?;
-    }
-
-    let lock_path = import_state_lock_path(path);
-    let file = std::fs::OpenOptions::new()
-        .create(true)
-        .read
+    
 ```
 
 ### Core Architecture Module: `src/cli/src/metadata/control/utils.rs`
@@ -1756,11 +1774,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11048** (2026-12-09): **fix(promql): refuse a non-equality `__name__` matcher on the native route**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## What's changed and what's your intention?  **The native route now refuses a `__name__` matcher whose operator is not `=`, with the same error the existing planner gives**, instead of answering an empty table.  `TQL EVAL (0, 10, '5s') {__name__=~"test"}` answered a header-only table (columns `time`, value, `__name__`, zero rows) while `{__name__="test"}` answered four rows over the same data. Prometheus answers those four for the regex too. The reason it answered nothing: a non-`=` name matcher takes the discovery branch, which strips the matcher and enumerates only the metric engine's logical tables (`DfTableSourceProvider::logical_metric_tables`), so a plain table named `test` is invisible and the plan is an empty input. Meanwhile the existing planner refuses the matcher outright (`Matcher operator =~ is not supported for __name__`).  Answering natively needs discovery to cover everything `__name__` can name, which it does not today; until then this route refuses like the existing planner does, because a silent "no data" for data that exists is the worst of the three answers.  ## Refer to a related PR or issue link (optional)  Found while recording the native corpus (#10119); tracked in #10772 together with the other native edge cases.  ## Validation  - New test `native_non_equal_name_matcher_is_refused_like_the_existing_planner` (`src/query/src/promql/planner/t
+- **Issue #11137** (2026-12-11): **fix(gc): fail route discovery instead of silently skipping a table**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue. Found while auditing GC behaviour on main.  ## What's changed and what's your intention?  ### Problem  `BatchGcProcedure::discover_route_for_regions` swallowed a table-route read error (`warn!` + `continue`) and still returned `Ok`. The acquisition could therefore **succeed while omitting live destination regions**: those destinations were never asked for their file references, so `file_refs[source]` lacked files a live region still imports. GC of a **dropped** source region deletes any listed file that no reference protects, with **no age threshold** (`should_delete_file` returns `true` before consulting the object's last-modified time), so it could delete a file another live region still reads.  Reachability: metasrv reads routes through a cached KV backend. `find_related_regions`' batch read can be served warm, any route transaction invalidates that key, and a transient error on the following exact-key read inside discovery is precisely the error that was swallowed. A leaderless destination entry is a second, currently unproven, variant.  ### Change  `discover_route_for_regions` now propagates the route error instead of skipping the table. The caller already uses `?`, so the acquisition fails, `self.data.region_routes` is never assigned, `State::Gcing` is never reached, and no `PackedGcRegions` instruction is ever b
 
-- **Issue #11040** (2026-12-08): **fix(mito2): keep null-count pruning exact after lossy column type changes**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link  Follow-up to #10862. Refs #10861.  ## What's changed and what's your intention?  After `ALTER COLUMN` changes a column's type, old SSTs are read through a safe cast. A value that fails the cast (for example a flushed `STRING 'abc'` read as `BIGINT`) becomes `NULL`, but the file's Parquet null count still reports zero. `IS NULL` can then prune the row group that contains the row, so the converted NULL is not returned.  `RowGroupPruningStats::null_counts` returned the raw file counts without checking whether the expected-schema cast can introduce NULL. This change only uses those counts when the cast is guaranteed to preserve non-NULL values:  - Same type, numeric-to-float, numeric-to-string, float-to-float, integer   widening, and timestamp narrowing keep the file counts. - String parsing, integer narrowing, float-to-integer, decimal, and timestamp   widening return unknown (`None`), disabling null-count pruning for that   column. DataFusion keeps the row group when the count is unknown. - Min/max pruning is unchanged.  A second code path also needed a guard. `SimpleFilterContext::new_opt` used to apply `filter.cast_timestamp_unit` to every type-changed column. For an altered nullable timestamp **field**, that filter ran against raw SST values before `FlatCompatBatch::compat` converted overflowing values to NULL, so `IS NULL` d
+- **Issue #11133** (2026-12-11): **fix: skip GC tables whose route can't be read and unstick one-window flow retries**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue. Found by an internal code survey (bug 43) and in review.  ## What's changed and what's your intention?  ### Problem  - GC: `GcScheduler::aggregate_candidates_by_datanode` returned on the first table whose `get_table_route` failed, so one such table aborted the whole GC tick. A table dropped after its regions last reported stats hits this with `TableRouteNotFound`. - Flow: after a failed query the batching task retries with a budget of one window. When the first dirty range spans several windows, `DirtyTimeWindows::gen_filter_exprs` sees a surplus equal to `window_size`, takes nothing and returns no filter. The task treats that as no new data and keeps the budget at one, so the range is never queried again until new data or a restart changes it.  ### Change  - GC: a table whose route lookup fails is logged and skipped; the other tables in the tick are still collected. `aggregate_candidates_by_datanode` is now infallible. `dropped.rs` already handles route errors this way. - Flow: `gen_filter_exprs` compares the remaining budget with `window_size` and computes the split point as durations instead of whole seconds. A one-window budget takes the first window and leaves the rest queued, and a window that is not a whole number of seconds no longer splits past the budget.  ### Behavior changes  | Case | Before | After | | ---
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1777,795 +1795,1109 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3ec30fc1` (2026-12-08)
-**Commit Message**: fix(servers): close and drain logical table batcher worker before exit (#10808)
+### Incident Patch 1: `9aef3c17` (2026-12-11)
+**Commit Message**: fix(meta-srv): check procedure manager readiness before admitting region migrations (#11080)
 
-* fix(servers): close and drain logical table batcher worker before exit
+* fix(meta-srv): wait for procedure recovery before admitting region migrations
 
-Close the worker command receiver and drain already-queued or reserved
-submissions until rx.recv() returns None before exiting on idle timeout
-or shutdown. During shutdown, keep flushing inline without waiting on
-the flush concurrency limiter.
+RegionMigrationManager::submit_procedure and submit_region_migration_task
+inserted tracker guards without checking whether the procedure manager had
+finished recovery. A failover or manual migration admitted during recovery
+could take a region's tracker slot before the persisted migration's loader
+ran; the loader then silently dropped the conflicting guard and the
+recovered procedure ran untracked.
+
+Reject both entry points with RetryLater until the procedure manager is
+ready, matching DrainDatanodeManager. Internal callers (drain cursor and
+dispatch) run inside procedures that only execute after every loader has
+restored its guards, so they are unchanged.
+
+Move the recovery-gating state store from the drain manager tests into the
+shared region migration test utilities and reuse it for the new regression
+test.
 
 Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-* fix(servers): harden logical table batcher shutdown and idle flush limits
+* test(meta-srv): pin region migration admission before tracker reservation
 
-Subscribe to shutdown synchronously before spawning the worker, race
-flush-limiter acquisition against shutdown while closing the channel
-before inline flushing, enforce flush concurrency limits for idle-closed
-final batches, and synchronize worker lifecycle tests on channel closure
-and task completion.
+Submit an invalid task while recovery is held so the test fails if the
+readiness 
 
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
-
-* refactor(servers): simplify logical table batcher dispatch and shutdown test
-
-Share one drain-and-dispatch path after select! in start_worker, build
-the flush future once inside dispatch_flush, combine the two shutdown
-drain cases into a single worker fixture, and trim redundant comments.
-
-Signed-off-by: jeremyhi <[REDACTED_E
-
-**File**: `src/servers/src/batcher/logical_table/batch.rs` (modified, +1/-39)
+**File**: `src/meta-srv/AGENTS.md` (modified, +3/-1)
 ```diff
-@@ -16,10 +16,9 @@ use std::collections::HashSet;
- use std::time::Instant;
+@@ -66,7 +66,9 @@ abstraction, election, key encoding, and the DDL manager live in `common-meta`;
+   A source that keeps refusing the downgrade (`write_fence_unconfirmed`) past its lease deadline
+   is rolled back, never taken over; a source that is unreachable from the start keeps the
+   slow path. `DowngradeLeaderRegion::downgrade_region_with_retry` documents which failed
+-  attempts count as a refusal.
++  attempts count as a refusal. New submissions return `RetryLater` until
++  procedure recovery finishes, so recovered migrations reclaim their tracker
++  slots first.
+ - **HTTP drain administration**: `service/admin/datanode.rs` checks the same leader
+   predicate as gRPC procedure submission. Drain submissions and restoring scheduling
+   wait for procedure recovery and share admission control in `procedure/drain_datanode/manager.rs`; retain both
+```
+
+**File**: `src/meta-srv/src/procedure.rs` (modified, +16/-1)
+```diff
+@@ -16,7 +16,7 @@ use async_trait::async_trait;
+ use common_meta::error::{self, Result};
+ use common_meta::leadership_notifier::LeadershipChangeListener;
+ use common_procedure::ProcedureManagerRef;
+-use snafu::ResultExt;
++use snafu::{ResultExt, ensure};
  
- use catalog::CatalogManagerRef;
--use common_batcher::flush_limiter::FlushLimiter;
- use common_error::ext::BoxedError;
- use common_query::{WriteProgress, prelude};
--use common_telemetry::{debug, warn};
-+use common_telemetry::debug;
- use operator::write_dispatcher::TrackedWrite;
- use operator::write_dispatcher::WriteDispatcherRef;
- use partition::manager::PartitionRuleManagerRef;
-@@ -49,43 +48,6 @@ pub(crate) struct Batch {
-     pub(crate) waiters: Vec<FlushWaiter>,
- }
+ pub mod drain_datanode;
+ pub mod region_migration;
+@@ -28,6 +28,21 @@ mod tests;
+ pub mod utils;
+ pub mod wal_prune;
  
--/// Spawns a physical flush with the configured concurrency limit.
--pub(crate) async fn spawn_flush(
--    flush: Batch,
--    partition_manager: PartitionRuleManagerRef,
--    write_dispatcher: WriteDispatcherRef,
--    catalog_manager: CatalogManagerRef,
--    flow_notification_tx: FlowNotifier,
--    flush_limiter: FlushLimiter,
--) {
--    match flush_limiter.acquire().await {
--        Ok(permit) => {
--            tokio::spawn(async move {
--                let _permit = permit;
--                flush_batch_with_managers(
--                    flush,
--                    partition_manager,
--                    write_dispatcher,
--                    catalog_manager,
--                    flow_notification_tx,
--                )
--                .await;
--            });
++/// Rejects new work with [`RetryLater`](crate::error::Error::RetryLater) until the procedure
++/// manager is ready. [`is_ready`](common_procedure::ProcedureManager::is_ready) is false while
++/// recovery is in progress and also while the manager is stopped.
++pub(crate) fn ensure_procedure_manager_ready(
++    procedure_manager: &ProcedureManagerRef,
++) -> crate::error::Result<()> {
++    ensure!(
++        procedure_manager.is_ready(),
++        crate::error::RetryLaterSnafu {
++            reason: "procedure manager has not completed recovery",
++        }
++    );
++    Ok(())
++}
++
+ #[derive(Clone)]
+ pub struct ProcedureManagerListenerAdapter(pub ProcedureManagerRef);
+ 
+```
+
+**File**: `src/meta-srv/src/procedure/drain_datanode/manager.rs` (modified, +12/-92)
+```diff
+@@ -33,6 +33,7 @@ use crate::procedure::drain_datanode::{
+     Context as DrainDatanodeContext, DEFAULT_DRAIN_TIMEOUT, DrainDatanodeProcedure,
+     DrainDatanodeProcedureTask, MAX_PARALLELISM, PersistentContext,
+ };
++use crate::procedure::ensure_procedure_manager_ready;
+ use crate::procedure::region_migration::manager::RegionMigrationManagerRef;
+ 
+ pub type DrainDatanodeManagerRef = Arc<DrainDatanodeManager>;
+@@ -178,7 +179,7 @@ impl DrainDatanodeManager {
+                 err_msg: "the timeout exceeds the supported deadline range",
+             })?;
+ 
+-        self.ensure_ready()?;
++        ensure_procedure_manager_ready(&self.procedure_manager)?;
+         let Some(guard) = self.tracker.insert_running_procedure(&task) else {
+             return error::DrainDatanodeRunningSnafu {
+                 node_id: task.node_id,
+@@ -214,7 +215,7 @@ impl DrainDatanodeManager {
+     /// Restores scheduling only when no drain owns the node.
+     pub async fn mark_schedulable(&self, node_id: DatanodeId) -> Result<()> {
+         let _admission = self.admission.lock().await;
+-        self.ensure_ready()?;
++        ensure_procedure_manager_ready(&self.procedure_manager)?;
+         ensure!(
+             !self.tracker.contains(node_id),
+             error::DrainDatanodeRunningSnafu { node_id }
+@@ -225,16 +226,6 @@ impl DrainDatanodeManager {
+         Ok(())
+     }
+ 
+-    fn ensure_ready(&self) -> Result<()> {
+-        ensure!(
+-            self.procedure_manager.is_ready(),
+-            error::RetryLaterSnafu {
+-                reason: "procedure manager has not completed recovery",
+-            }
+-        );
+-        Ok(())
+-    }
+-
+     /// Registers the loader of [`DrainDatanodeProcedure`].
+     pub(crate) fn try_start(&self) -> Result<()> {
+         let table_metadata_manager = self.table_metadata_manager.clone();
+@@ -283,7 +274,7 @@ mod tests {
+     use common_error::ext::ErrorExt;
+     use common_error::status_code::StatusCode;
+     use common_procedure::store::state_store::StateStore;
+-    use common_procedure::{Procedure, ProcedureId, ProcedureManagerRef, Status};
++    use common_procedure::{Procedure, ProcedureId, ProcedureManagerRef};
+     use tokio::sync::Notify;
+ 
+     use crate::error;
+@@ -296,32 +287,7 @@ mod tests {
+         DEFAULT_PARALLELISM, DrainDatanodeProcedure, DrainDatanodeProcedureTask,
+         DrainDatanodeStrategy,
+     };
+-
+-    struct HoldDrainLock {
+-        entered: Arc<Notify>,
+-        release: Arc<Notify>,
+-    }
+-
+-    #[async_trait::async_trait]
+-    impl Procedure for HoldDrainLock {
+-        fn type_name(&self) -> &str {
+-            "test-hold-drain-lock"
 -        }
--        Err(err) => {
--            warn!(err; "Flush semaphore closed, flushing inline");
--            flush_batch_with_managers(
--                flush,
--                partition_manager,
--                write_dispatcher,
--                catalog_manager,
--                flow_notification_tx,
--            )
--            .await;
+-        async fn execute(
+-            &mut self,
+-            _: &common_procedure::Context,
+-        ) -> common_procedure::Result<Status> {
+-            self.entered.notify_one();
+-            self.release.notified().await;
+-            Ok(Status::done())
+-        }
+-        fn dump(&self) -> common_procedure::Result<String> {
+-            Ok(String::new())
+-        }
+-        fn lock_key(&self) -> common_procedure::LockKey {
+-            common_procedure::LockKey::single_exclusive("__drain_datanode/1")
 -        }
 -    }
--}
--
- /// Connects shared routing and dispatch dependencies to a physical flush.
- pub(crate) async fn flush_batch_with_managers(
-     flush: Batch,
-```
-
-**File**: `src/servers/src/batcher/logical_table/pending_worker.rs` (modified, +433/-144)
-```diff
-@@ -23,12 +23,13 @@ use common_batcher::flush_policy::timing::TimingFlushPolicy;
- use common_batcher::pending_worker::PendingWorker as PendingCore;
- use common_batcher::worker_registry::WorkerRegistry;
- use common_query::WriteProgress;
--use common_telemetry::debug;
-+use common_telemetry::{debug, warn};
- use operator::write_dispatcher::WriteDispatcherRef;
- use partition::manager::PartitionRuleManagerRef;
- use session::context::QueryContextRef;
- use table::metadata::TableId;
- use tokio::sync::{OwnedSemaphorePermit, broadcast, mpsc, oneshot};
-+use tokio::task::JoinHandle;
++    use crate::procedure::test_util::hold_lock;
  
- use crate::batcher::flow_notifier::FlowNotifier;
- use crate::batcher::logical_table::BatchKey;
-@@ -112,18 +113,22 @@ pub(crate) fn start_worker(
-     worker_idle_timeout: Duration,
-     flush_policy: TimingFlushPolicy,
-     flush_limiter: FlushLimiter,
--) {
-+) -> JoinHandle<()> {
-+    // Subscribe synchronously before spawning so a shutdown broadcast sent
-+    // before the worker's first poll is never missed.
-+    let mut shutdown_rx = shutdown.subscribe();
-+
-     tokio::spawn(async move {
-         // The business batch and pending flush are populated and drained together.
-         let mut batch = None;
-         let mut pending_flush = PendingCore::new(flush_policy);
--        let mut shutdown_rx = shutdown.subscribe();
-+        let mut shutting_down = false;
-         let idle_deadline = tokio::time::Instant::now() + worker_idle_timeout;
-         let idle_timer = tokio::time::sleep_until(idle_deadline);
-         tokio::pin!(idle_timer);
- 
-         loop {
--            tokio::select! {
-+            let trigger = tokio::select! {
-                 cmd = rx.recv() => {
-                     match cmd {
-                         Some(WorkerCommand::Submit { table_batches, total_rows, ctx, response_tx, _permit, _completion }) => {
-@@ -135,7 +140,7 @@ pub(crate) fn start_worker(
-                                 total_rows,
-                             );
-                             let progress = ctx.write_progress().cloned();
--                            let pending_batch = batch.get_or_insert_with(||{
-+                            let pending_batch = batch.get_or_insert_with(|| {
-                                 PENDING_BATCHES.inc();
-                                 PendingBatch::new(ctx)
-                             });
-@@ -149,83 +154,118 @@ pub(crate) fn start_worker(
-                             pending_batch.inputs += 1;
-                             PENDING_ROWS.add(total_rows as i64);
- 
--                            if let Some(flush) = drain_batch(&mut batch, &mut pending_flush, Some(FlushTrigger::Submission)) {
--                                batch::spawn_flush(
--                                    flush,
--                                    partition_manager.clone(),
--                                    write_dispatcher.clone(),
--                                    catalog_manager.clone(),
--                                    flow_notification_tx.clone(),
--                                    flush_limiter.clone(),
--                                ).await;
--                            }
--                        }
--                        None => {
--                            if let Some(flush) = drain_batch(&mut batch, &mut pending_flush, None) {
--                                batch::flush_batch_with_managers(
--                                    flush,
--                                    partition_manager.clone(),
--                                    write_dispatcher.clone(),
--                                    catalog_manager.clone(),
--                                    flow_notification_tx.clone(),
--                                ).await;
--                            }
--                            break;
-+                            Some(FlushTrigger::Submission)
-                         }
-+                        None => None,
-                         #[cfg(test)]
-                         Some(WorkerCommand::Ack { ack_tx }) => {
-                             let _ = ack_tx.send(());
-+                            continue;
-                         }
-                     }
-                 }
--                _ = &mut idle_timer => {
-+                _ = &mut idle_timer, if !worker_tx.is_closed() => {
-                     if !should_close_worker_on_idle_timeout(
-                         pending_flush.total_rows(),
-                         rx.len(),
-                     ) {
-                         idle_timer
-                             .as_mut()
-                             .reset(tokio::time::Instant::now() + worker_idle_timeout);
--                        continue;
--                    }
--
--                    debug!(
--                        "Closing idle pending rows worker due to timeout: catalog={}, schema={}, physical_table={}",
--                        key.catalog,
--                        key.schema,
--                        key.physical_table
--                    );
--                    break;
--                }
--         
-```
-
----
-
-### Incident Patch 2: `83852138` (2026-12-08)
-**Commit Message**: fix(mito2): keep null-count pruning exact after lossy column type changes (#11040)
-
-When ALTER COLUMN changes a column's type, old SSTs are read through a safe
-cast. A value that fails the cast (for example a string that cannot parse as
-an integer) reads back as NULL, but the file's Parquet null count still says
-zero. `IS NULL` can then prune the row group containing that row.
-
-Gate null-count pruning on a cast that cannot introduce NULL. Numeric
-floats/strings and timestamp narrowing keep the file counts; string parsing,
-integer narrowing, float-to-integer, and timestamp widening report unknown and
-disable null-count pruning for that column. Min/max pruning is unchanged.
-
-Also stop pushing timestamp-unit predicates down for altered field columns.
-Only the time index is Exact and restricted to widening; field predicates are
-Inexact and are re-applied after FlatCompatBatch::compat, so evaluating them
-against raw SST values would drop rows that overflowed to NULL.
-
-Add sqlness cases for string-to-integer, timestamp widening and timestamp-to-
-integer, including a real NULL next to an overflowing value. Add unit tests for
-the cast whitelist and the pruning gate.
-
-Refs #10862.
-
-Signed-o
-
-**File**: `src/mito2/src/sst/parquet/reader.rs` (modified, +13/-6)
-```diff
-@@ -2016,12 +2016,19 @@ impl SimpleFilterContext {
-                             // widened time index unit) can make columns with
-                             // the same id have different types across SSTs;
-                             // evaluating the original filter may raise an
--                            // invalid cross-type comparison. Timestamp
--                            // predicates are not re-applied above this scan,
--                            // so cast them into the file's unit instead of
--                            // dropping them; other mismatches keep the
--                            // conservative skip (the query layer re-applies
--                            // those predicates).
-+                            // invalid cross-type comparison.
-+                            //
-+                            // Only the time index (SemanticType::Timestamp) is
-+                            // safe to evaluate against the file's raw unit: it
-+                            // is pushed down as Exact and is restricted to
-+                            // widening. Field predicates are Inexact and are
-+                            // re-applied after FlatCompatBatch::compat, which
-+                            // converts invalid/overflowing values to NULL;
-+                            // evaluating them against raw SST values here
-+                            // would drop rows the upper filter cannot recover.
-+                            if column.semantic_type != SemanticType::Timestamp {
-+                                return None;
-+                            }
-                             match filter.cast_timestamp_unit(&sst_column.column_schema.data_type) {
-                                 Some(TimestampUnitCast::Filter(filter)) => {
-                                     MaybeFilter::Filter(filter)
-```
-
-**File**: `src/mito2/src/sst/parquet/stats.rs` (modified, +184/-3)
-```diff
-@@ -22,7 +22,7 @@ use api::v1::SemanticType;
- use datafusion_common::pruning::PruningStatistics;
- use datafusion_common::{Column, ScalarValue};
- use datatypes::arrow::array::{ArrayRef, BooleanArray, UInt64Array};
--use datatypes::data_type::DataType;
-+use datatypes::data_type::{ConcreteDataType, DataType};
- use parquet::file::metadata::RowGroupMetaData;
- use store_api::metadata::RegionMetadataRef;
- use store_api::storage::ColumnId;
-@@ -110,6 +110,28 @@ impl<'a, T> RowGroupPruningStats<'a, T> {
-         datatypes::arrow::compute::cast(&values, &expected_arrow_type).ok()
+     fn task() -> DrainDatanodeProcedureTask {
+         DrainDatanodeProcedureTask {
+@@ -334,21 +300,11 @@ mod tests {
      }
  
-+    /// Returns whether the file's null counts still describe the values after
-+    /// the expected-schema cast.
-+    ///
-+    /// Safe casts preserve NULL, but casts such as string to integer turn
-+    /// non-NULL values into NULL when parsing fails. Those casts make the old
-+    /// null count unreliable, so pruning must treat the count as unknown.
-+    fn null_counts_are_exact(&self, column_id: ColumnId) -> bool {
-+        let Some(expected_metadata) = self.expected_metadata.as_ref() else {
-+            return true;
-+        };
-+        let Some(expected_column) = expected_metadata.column_by_id(column_id) else {
-+            return false;
-+        };
-+        let Some(file_column) = self.read_format.metadata().column_by_id(column_id) else {
-+            return false;
-+        };
-+        cast_never_introduces_null(
-+            &file_column.column_schema.data_type,
-+            &expected_column.column_schema.data_type,
+     async fn hold_drain_lock(procedure_manager: &ProcedureManagerRef) -> Arc<Notify> {
+-        let entered = Arc::new(Notify::new());
+-        let release = Arc::new(Notify::new());
+-        procedure_manager
+-            .submit(common_procedure::ProcedureWithId::with_random_id(Box::new(
+-                HoldDrainLock {
+-                    entered: entered.clone(),
+-                    release: release.clone(),
+-                },
+-            )))
+-            .await
+-            .unwrap();
+-        tokio::time::timeout(Duration::from_secs(5), entered.notified())
+-            .await
+-            .unwrap();
+-        release
++        hold_lock(
++            procedure_manager,
++            common_procedure::LockKey::single_exclusive("__drain_datanode/1"),
 +        )
-+    }
-+
-     /// Returns the default value of all row groups for `column` according to the metadata.
-     fn compat_default_value(&self, column: &str) -> Option<ArrayRef> {
-         let metadata = self.expected_metadata.as_ref()?;
-@@ -168,7 +190,10 @@ impl<T: Borrow<RowGroupMetaData>> PruningStatistics for RowGroupPruningStats<'_,
-     fn null_counts(&self, column: &Column) -> Option<ArrayRef> {
-         let column_id = self.column_id_to_prune(&column.name)?;
-         match self.read_format.null_counts(self.row_groups, column_id) {
--            StatValues::Values(values) => Some(values),
-+            // File null counts describe the file's values, not the values after
-+            // a lossy read-time cast. Keep them only when the cast cannot turn
-+            // a non-NULL value into NULL.
-+            StatValues::Values(values) => self.null_counts_are_exact(column_id).then_some(values),
-             StatValues::NoColumn => self.compat_null_count(&column.name),
-             StatValues::NoStats => None,
-         }
-@@ -185,12 +210,58 @@ impl<T: Borrow<RowGroupMetaData>> PruningStatistics for RowGroupPruningStats<'_,
++        .await
+     }
+ 
+     #[tokio::test]
+@@ -408,42 +364,10 @@ mod tests {
+         env.procedure_manager().stop().await.unwrap();
+     }
+ 
+-    struct RecoveryGate {
+-        store: common_meta::state_store::KvStateStore,
+-        entered: tokio::sync::Notify,
+-        release: tokio::sync::Notify,
+-    }
+-
+-    #[async_trait::async_trait]
+-    impl common_procedure::store::state_store::StateStore for RecoveryGate {
+-        async fn put(&self, key: &str, value: Vec<u8>) -> common_procedure::Result<()> {
+-            self.store.put(key, value).await
+-        }
+-
+-        async fn walk_top_down(
+-            &self,
+-            path: &str,
+-        ) -> common_procedure::Result<common_procedure::store::state_store::KeyValueStream>
+-        {
+-            if path == "procedure/" {
+-                self.entered.notify_one();
+-                self.release.notified(
+```
+
+**File**: `src/meta-srv/src/procedure/region_migration/manager.rs` (modified, +146/-25)
+```diff
+@@ -35,6 +35,7 @@ use table::table_name::TableName;
+ 
+ use crate::error::{self, Result};
+ use crate::metrics::{METRIC_META_REGION_MIGRATION_DATANODES, METRIC_META_REGION_MIGRATION_FAIL};
++use crate::procedure::ensure_procedure_manager_ready;
+ use crate::procedure::region_migration::utils::{
+     self, RegionMigrationAnalysis, RegionMigrationTaskBatch, analyze_region_migration_task,
+ };
+@@ -441,6 +442,7 @@ impl RegionMigrationManager {
+         &self,
+         task: RegionMigrationTaskBatch,
+     ) -> Result<SubmitRegionMigrationTaskResult> {
++        ensure_procedure_manager_ready(&self.procedure_manager)?;
+         let procedure_context = ProcedureContext {
+             actor: None,
+             event_context: Some(PersistentEventContext::new(
+@@ -757,6 +759,7 @@ impl RegionMigrationManager {
+         procedure_context: ProcedureContext,
+         mut task: RegionMigrationProcedureTask,
+     ) -> Result<Option<ProcedureId>> {
++        ensure_procedure_manager_ready(&self.procedure_manager)?;
+         if let Some(event_context) = procedure_context.event_context.as_ref() {
+             task.trigger_reason =
+                 RegionMigrationTriggerReason::from_trigger_reason(event_context.reason);
+@@ -802,17 +805,21 @@ mod test {
+ 
+     use common_meta::key::table_route::LogicalTableRouteValue;
+     use common_meta::key::test_utils::new_test_table_info;
++    use common_meta::lock_key::RegionLock;
+     use common_meta::rpc::router::Region;
+     use common_meta::state_store::KvStateStore;
+-    use common_procedure::ProcedureManager;
+     use common_procedure::local::{LocalManager, ManagerConfig, PauseAware};
++    use common_procedure::store::ProcedureMessage;
++    use common_procedure::store::state_store::StateStore;
+     use common_procedure::test_util::InMemoryPoisonStore;
++    use common_procedure::{LockKey, Procedure, ProcedureManager};
+     use tokio::sync::Notify;
+ 
+     use super::*;
+     use crate::procedure::region_migration::test_util::{
+         TestRegionFollowerMigrationProcedureFactory, TestingEnv, new_persistent_context,
+     };
++    use crate::procedure::test_util::{RecoveryGate, hold_lock};
+ 
+     #[tokio::test]
+     async fn test_build_mixed_role_batches() {
+@@ -989,14 +996,12 @@ mod test {
+                 Duration::from_secs(30),
+                 RegionMigrationTriggerReason::Manual,
+             );
+-            let result = manager
+-                .submit_procedure(ProcedureContext::default(), task.clone())
+-                .await;
+-            if installed {
+-                assert_matches!(result, Err(error::Error::SubmitProcedure { .. }));
+-            } else {
+-                assert!(result.unwrap().is_none());
+-            }
++            assert_matches!(
++                manager
++                    .submit_procedure(ProcedureContext::default(), task.clone())
++                    .await,
++                Err(error::Error::RetryLater { .. })
++            );
+             assert!(!manager.tracker().contains(region_id));
+             env.procedure_manager().start().await.unwrap();
+             let id = manager
+@@ -1106,12 +1111,10 @@ mod test {
+         env.create_physical_table_metadata(new_test_table_info(1024), region_routes)
+             .await;
+ 
+-        // A stopped manager must reject submission and release all migration guards.
+-        // Starting it then allows the same regions to be submitted successfully.
+-        for started in [false, true] {
+-            if started {
+-                procedure_manager.start().await.unwrap();
+-            }
++        // A manager stopped during submission must reject it and release all migration guards.
++        // Restarting it then allows the same regions to be submitted successfully.
++        procedure_manager.start().await.unwrap();
++        for stopped in [true, false] {
+             let submission = async {
+                 if batch {
+                     let result = manager
+@@ -1157,21 +1160,15 @@ mod test {
+             for region_id in &region_ids {
+                 assert!(manager.tracker.contains(*region_id));
+             }
++            if stopped {
++                procedure_manager.stop().await.unwrap();
++            }
+ 
+             gate.release.notify_one();
+             let result = tokio::time::timeout(Duration::from_secs(5), &mut submission)
+                 .await
+                 .expect("Submission should return after registration");
+-            if started {
+-                let procedure_id = result.unwrap().unwrap();
+-                assert!(
+-                    procedure_manager
+-                        .procedure_state(procedure_id)
+-                        .await
+-                        .unwrap()
+-                        .is_some()
+-                );
+-            } else {
++            if stopped {
+                 assert_matches!(
+                     result.unwrap_err(),
+                     error::Error::SubmitProcedure {
+@@ -1182,11 +1179,124 @@ mod test {
+                 for region_id in &region_ids {
+    
+```
+
+**File**: `src/meta-srv/src/procedure/test_util.rs` (modified, +108/-1)
+```diff
+@@ -15,9 +15,14 @@
+ use std::collections::HashMap;
+ #[cfg(test)]
+ use std::sync::Arc;
++#[cfg(test)]
++use std::time::Duration;
+ 
+ #[cfg(test)]
+-use common_procedure::{Context, ContextProvider, ProcedureId, ProcedureState};
++use common_procedure::{
++    Context, ContextProvider, LockKey, Procedure, ProcedureId, ProcedureManagerRef, ProcedureState,
++    ProcedureWithId, Status,
++};
+ #[cfg(test)]
+ use common_procedure_test::MockContextProvider;
+ 
+@@ -32,13 +37,16 @@ use common_meta::key::TableMetadataManagerRef;
+ use common_meta::key::table_route::TableRouteValue;
+ use common_meta::key::test_utils::new_test_table_info;
+ use common_meta::key::topic_name::TopicNameKey;
++use common_meta::kv_backend::KvBackendRef;
+ use common_meta::peer::Peer;
+ use common_meta::region_registry::{
+     LeaderRegion, LeaderRegionManifestInfo, LeaderRegionRegistryRef,
+ };
+ use common_meta::rpc::router::{Region, RegionRoute};
+ use common_meta::sequence::Sequence;
++use common_meta::state_store::KvStateStore;
+ use common_meta::wal_provider::RegionWalOptions;
++use common_procedure::store::state_store::{KeyValueStream, StateStore};
+ use common_time::util::current_time_millis;
+ use common_wal::options::{KafkaWalOptions, WalOptions};
+ use store_api::logstore::EntryId;
+@@ -506,3 +514,102 @@ impl ContextProvider for ProcedureStateReceiverProvider {
+         self.inner.acquire_lock(key).await
      }
  }
- 
-+/// Returns whether casting a non-NULL value from `from` to `to` is guaranteed
-+/// to stay non-NULL.
-+///
-+/// String parsing, integer narrowing, float-to-integer, and timestamp widening
-+/// can all produce NULL, so their old null counts must not be used for pruning.
-+/// Float narrowing, numeric-to-string, and timestamp narrowing preserve the
-+/// input null bitmap (overflow floats become `±inf`, not NULL).
-+fn cast_never_introduces_null(from: &ConcreteDataType, to: &ConcreteDataType) -> bool {
-+    if from == to || from.is_null() {
-+        return true;
-+    }
 +
-+    // All numeric values fit in a float (possibly with rounding/inf), and
-+    // numeric formatting preserves the null bitmap.
-+    if from.is_numeric() && (to.is_float() || to.is_string()) {
-+        return true;
-+    }
-+
-+    // Timestamp narrowing divides the value; widening can overflow i64.
-+    if from.is_timestamp() && to.is_timestamp() && !from.is_timestamp_unit_widening_to(to) {
-+        return true;
-+    }
-+
-+    let Some((from_signed, from_bits)) = integer_width(from) else {
-+        return false;
-+    };
-+    let Some((to_signed, to_bits)) = integer_width(to) else {
-+        return false;
-+    };
-+    to_bits > from_bits && (to_signed || !from_signed)
++/// A [`StateStore`] that holds procedure recovery until `release` is notified.
++pub struct RecoveryGate {
++    store: KvStateStore,
++    /// Notified when recovery starts loading procedures.
++    pub entered: tokio::sync::Notify,
++    /// Lets the held recovery continue.
++    pub release: tokio::sync::Notify,
 +}
 +
-+fn integer_width(data_type: &ConcreteDataType) -> Option<(bool, u32)> {
-+    Some(match data_type {
-+        ConcreteDataType::Int8(_) => (true, 8),
-+        ConcreteDataType::Int16(_) => (true, 16),
-+        ConcreteDataType::Int32(_) => (true, 32),
-+        ConcreteDataType::Int64(_) => (true, 64),
-+        ConcreteDataType::UInt8(_) => (false, 8),
-+        ConcreteDataType::UInt16(_) => (false, 16),
-+        ConcreteDataType::UInt32(_) => (false, 32),
-+        ConcreteDataType::UInt64(_) => (false, 64),
-+        _ => return None,
++impl RecoveryGate {
++    /// Wraps `kv_backend` and holds recovery until `release` is notified.
++    pub fn new(kv_backend: KvBackendRef) -> Self {
++        Self {
++            store: KvStateStore::new(kv_backend),
++            entered: tokio::sync::Notify::new(),
++            release: tokio::sync::Notify::new(),
++        }
++    }
++}
++
++#[async_trait::async_trait]
++impl StateStore for RecoveryGate {
++    async fn put(&self, key: &str, value: Vec<u8>) -> common_procedure::Result<()> {
++        self.store.put(key, value).await
++    }
++
++    async fn walk_top_down(&self, path: &str) -> common_procedure::Result<KeyValueStream> {
++        if path == "procedure/" {
++            self.entered.notify_one();
++            self.release.notified().await;
++        }
++        self.store.walk_top_down(path).await
++    }
++
++    async fn batch_delete(&self, keys: &[String]) -> common_procedure::Result<()> {
++        self.store.batch_delete(keys).await
++    }
++
++    async fn delete(&self, key: &str) -> common_procedure::Result<()> {
++        self.store.delete(key).await
++    }
++}
++
++/// A procedure that holds `lock_key` until `release` is notified.
++#[cfg(test)]
++struct HoldLock {
++    lock_key: LockKey,
++    entered: Arc<tokio::sync::Notify>,
++    release: Arc<tokio::sync::Notify>,
++}
++
++#[cfg(test)]
++#[async_trait::async_trait]
++impl Procedure for HoldLock {
++    fn type_name(&self) -> &str {
++        "test-hold-lock"
++    }
++
++    async fn execute(&mut self, _: &Context) -> common_procedure::Result<Status> {
++        self.entered.notify_one();
++        self.release.notified().await;
++        Ok(Status::done())
++    }
++
++    fn dump(&self) -> common_procedure::Result<String> {
++        Ok(String::new())
++    }
++
++    fn lock_key(&self) -> LockKey {
++        self.lock_key.clone()
++    }
++}
++
++/// Submits a procedure that holds `lock_key` and returns once it runs; notifying the
++/// returned handle releases the lock.
++#[cfg(test)]
++pub async fn hold_lock(
++    procedure_manager: &ProcedureManagerRef,
++    lock_key: LockKey,
++) -> Arc<tokio::sync::Notify> {
++    let entered = Arc::new(tokio::sync::Notify::new());
++    let release = Arc::new(tokio::sync::Notify::new());
++    let procedure = HoldLock {
++        lock_key,
++        entered: entered.clone(),
++        release: release.clone(),
++    };
++    tokio::time::timeout(Duration::from_secs(5), async {
++        procedure_manager
++            .submit(ProcedureWithId::with_random_id(Box::new(procedure)))
++            .await
++            .unwrap();
++        entered.notified().await;
 +    })
++    .await
++    .expect("the lock holder should be submitted and start running");
++    release
 +}
-+
- #[cfg(test)]
- mod tests {
-     use std::sync::Arc;
- 
-     use datafusion_common::Column;
--    use datatypes::arrow::array::{Array, Int64Array, TimestampMicrosecondArray};
-+    use datatypes::arrow::array::{Array, Int64Array, TimestampMicrosecondArray, UInt64Array};
-     use datatypes::arrow::datatypes::TimeUnit;
-     use datatypes::prelude::ConcreteDataType;
-     use parquet::basic::Type as PhysicalType;
-@@ -254,6 +325,55 @@ mod tests {
-             .unwrap()
-     }
- 
-+    /// Builds one row group whose `fi
-```
-
-**File**: `tests/cases/standalone/common/alter/change_col_type_null.result` (added, +166/-0)
-```diff
-@@ -0,0 +1,166 @@
-+-- A flushed STRING value that cannot cast to BIGINT reads back as NULL after
-+-- MODIFY COLUMN. The old Parquet null count must not prune the row group that
-+-- contains it.
-+CREATE TABLE change_col_type_null (ts TIMESTAMP TIME INDEX, s STRING NULL);
-+
-+Affected Rows: 0
-+
-+INSERT INTO change_col_type_null VALUES (1, 'abc'), (2, '123');
-+
-+Affected Rows: 2
-+
-+ADMIN FLUSH_TABLE('change_col_type_null');
-+
-++-------------------------------------------+
-+| ADMIN FLUSH_TABLE('change_col_type_null') |
-++-------------------------------------------+
-+| 0                                         |
-++-------------------------------------------+
-+
-+ALTER TABLE change_col_type_null MODIFY COLUMN s BIGINT;
-+
-+Affected Rows: 0
-+
-+SELECT ts, s FROM change_col_type_null WHERE s IS NULL ORDER BY ts;
-+
-++-------------------------+---+
-+| ts                      | s |
-++-------------------------+---+
-+| 1970-01-01T00:00:00.001 |   |
-++-------------------------+---+
-+
-+SELECT ts, s FROM change_col_type_null WHERE s IS NOT NULL ORDER BY ts;
-+
-++-------------------------+-----+
-+| ts                      | s   |
-++-------------------------+-----+
-+| 1970-01-01T00:00:00.002 | 123 |
-++-------------------------+-----+
-+
-+SELECT ts, s FROM change_col_type_null ORDER BY ts;
-+
-++-------------------------+-----+
-+| ts                      | s   |
-++-------------------------+-----+
-+| 1970-01-01T00:00:00.001 |     |
-+| 1970-01-01T00:00:00.002 | 123 |
-++-------------------------+-----+
-+
-+DROP TABLE change_col_type_null;
-+
-+Affected Rows: 0
-+
-+-- A nullable TIMESTAMP(3) field widened to TIMESTAMP(9): the year-3000 value
-+-- overflows i64 nanoseconds and is converted to NULL by the compat cast.
-+CREATE TABLE change_col_type_ts_widen (
-+    ts TIMESTAMP TIME INDEX,
-+    t TIMESTAMP(3) NULL
-+);
-+
-+Affected Rows: 0
-+
-+INSERT INTO change_col_type_ts_widen
-+    VALUES (1, '2000-01-01 00:00:00'), (2, NULL), (3, '3000-01-01 00:00:00');
-+
-+Affected Rows: 3
-+
-+ADMIN FLUSH_TABLE('change_col_type_ts_widen');
-+
-++-----------------------------------------------+
-+| ADMIN FLUSH_TABLE('change_col_type_ts_widen') |
-++-----------------------------------------------+
-+| 0                                             |
-++-----------------------------------------------+
-+
-+ALTER TABLE change_col_type_ts_widen MODIFY COLUMN t TIMESTAMP(9);
-+
-+Affected Rows: 0
-+
-+SELECT ts, t FROM change_col_type_ts_widen WHERE t IS NULL ORDER BY ts;
-+
-++-------------------------+---+
-+| ts                      | t |
-++-------------------------+---+
-+| 1970-01-01T00:00:00.002 |   |
-+| 1970-01-01T00:00:00.003 |   |
-++-------------------------+---+
-+
-+SELECT ts, t FROM change_col_type_ts_widen WHERE t IS NOT NULL ORDER BY ts;
-+
-++-------------------------+---------------------+
-+| ts                      | t                   |
-++-------------------------+---------------------+
-+| 1970-01-01T00:00:00.001 | 2000-01-01T00:00:00 |
-++-------------------------+---------------------+
-+
-+SELECT ts, t FROM change_col_type_ts_widen ORDER BY ts;
-+
-++-------------------------+---------------------+
-+| ts                      | t                   |
-++-------------------------+---------------------+
-+| 1970-01-01T00:00:00.001 | 2000-01-01T00:00:00 |
-+| 1970-01-01T00:00:00.002 |                     |
-+| 1970-01-01T00:00:00.003 |                     |
-++-------------------------+---------------------+
-+
-+DROP TABLE change_col_type_ts_widen;
-+
-+Affected Rows: 0
-+
-+-- A nullable TIMESTAMP(3) field cast to INT: the year-3000 value overflows
-+-- i32 and becomes NULL, while the 1970 value remains a valid integer.
-+CREATE TABLE change_col_type_ts_int (
-+    ts TIMESTAMP TIME INDEX,
-+    t TIMESTAMP(3) NULL
-+);
-+
-+Affected Rows: 0
-+
-+INSERT INTO change_col_type_ts_int
-+    VALUES (1, '1970-01-01 00:00:01'), (2, NULL), (3, '3000-01-01 00:00:00');
-+
-+Affected Rows: 3
-+
-+ADMIN FLUSH_TABLE('change_col_type_ts_int');
-+
-++---------------------------------------------+
-+| ADMIN FLUSH_TABLE('change_col_type_ts_int') |
-++---------------------------------------------+
-+| 0                                           |
-++---------------------------------------------+
-+
-+ALTER TABLE change_col_type_ts_int MODIFY COLUMN t INT;
-+
-+Affected Rows: 0
-+
-+SELECT ts, t FROM change_col_type_ts_int WHERE t IS NULL ORDER BY ts;
-+
-++-------------------------+---+
-+| ts                      | t |
-++-------------------------+---+
-+| 1970-01-01T00:00:00.002 |   |
-+| 1970-01-01T00:00:00.003 |   |
-++-------------------------+---+
-+
-+SELECT ts, t FROM change_col_type_ts_int WHERE t IS NOT NULL ORDER BY ts;
-+
-++-------------------------+------+
-+| ts                      | t    |
-++-------------------------+------+
-+| 1970-01-01T00:00:00.001 | 1000 |
-++-------------------------+------+
-+
-+SELECT ts, t FROM change_col_type_ts_int ORDER BY ts;
-+
-++-------------------------+------+
-+| ts                      | t    |
-++-------------------------+------+
-+| 1970-01-01T00:00:00.001 | 1000 |
-+| 1970-01-01T00:00:00.002 |  
-```
-
-**File**: `tests/cases/standalone/common/alter/change_col_type_null.sql` (added, +62/-0)
-```diff
-@@ -0,0 +1,62 @@
-+-- A flushed STRING value that cannot cast to BIGINT reads back as NULL after
-+-- MODIFY COLUMN. The old Parquet null count must not prune the row group that
-+-- contains it.
-+CREATE TABLE change_col_type_null (ts TIMESTAMP TIME INDEX, s STRING NULL);
-+
-+INSERT INTO change_col_type_null VALUES (1, 'abc'), (2, '123');
-+
-+ADMIN FLUSH_TABLE('change_col_type_null');
-+
-+ALTER TABLE change_col_type_null MODIFY COLUMN s BIGINT;
-+
-+SELECT ts, s FROM change_col_type_null WHERE s IS NULL ORDER BY ts;
-+
-+SELECT ts, s FROM change_col_type_null WHERE s IS NOT NULL ORDER BY ts;
-+
-+SELECT ts, s FROM change_col_type_null ORDER BY ts;
-+
-+DROP TABLE change_col_type_null;
-+
-+-- A nullable TIMESTAMP(3) field widened to TIMESTAMP(9): the year-3000 value
-+-- overflows i64 nanoseconds and is converted to NULL by the compat cast.
-+CREATE TABLE change_col_type_ts_widen (
-+    ts TIMESTAMP TIME INDEX,
-+    t TIMESTAMP(3) NULL
-+);
-+
-+INSERT INTO change_col_type_ts_widen
-+    VALUES (1, '2000-01-01 00:00:00'), (2, NULL), (3, '3000-01-01 00:00:00');
-+
-+ADMIN FLUSH_TABLE('change_col_type_ts_widen');
-+
-+ALTER TABLE change_col_type_ts_widen MODIFY COLUMN t TIMESTAMP(9);
-+
-+SELECT ts, t FROM change_col_type_ts_widen WHERE t IS NULL ORDER BY ts;
-+
-+SELECT ts, t FROM change_col_type_ts_widen WHERE t IS NOT NULL ORDER BY ts;
-+
-+SELECT ts, t FROM change_col_type_ts_widen ORDER BY ts;
-+
-+DROP TABLE change_col_type_ts_widen;
-+
-+-- A nullable TIMESTAMP(3) field cast to INT: the year-3000 value overflows
-+-- i32 and becomes NULL, while the 1970 value remains a valid integer.
-+CREATE TABLE change_col_type_ts_int (
-+    ts TIMESTAMP TIME INDEX,
-+    t TIMESTAMP(3) NULL
-+);
-+
-+INSERT INTO change_col_type_ts_int
-+    VALUES (1, '1970-01-01 00:00:01'), (2, NULL), (3, '3000-01-01 00:00:00');
-+
-+ADMIN FLUSH_TABLE('change_col_type_ts_int');
-+
-+ALTER TABLE change_col_type_ts_int MODIFY COLUMN t INT;
-+
-+SELECT ts, t FROM change_col_type_ts_int WHERE t IS NULL ORDER BY ts;
-+
-+SELECT ts, t FROM change_col_type_ts_int WHERE t IS NOT NULL ORDER BY ts;
-+
-+SELECT ts, t FROM change_col_type_ts_int ORDER BY ts;
-+
-+DROP TABLE change_col_type_ts_int;
 ```
 
 ---
 
-### Incident Patch 3: `c757d00c` (2026-12-08)
-**Commit Message**: fix(meta): join table lock key components with a slash (#11017)
+### Incident Patch 2: `30c2a43e` (2026-12-11)
+**Commit Message**: fix(operator): reject out-of-range PostgreSQL statement_timeout values (#11079)
 
-* fix(meta): join table lock key components with a slash
+* fix: reject out-of-range PostgreSQL statement_timeout values
 
-The table procedure lock joined catalog, schema and table with a dot. A dot is
-legal inside a name component, so two different tables could share one lock:
-(a, b.c, d) and (a.b, c, d) both produced a.b.c.d. The lock is exclusive and
-held for a whole procedure, so unrelated CREATE, DROP, RENAME and CREATE VIEW
-operations falsely serialised and could time out.
+A PostgreSQL `SET statement_timeout` value with a unit suffix panicked
+when its numeric part did not fit in u64, and the unit conversion
+multiplied without checking, so large values panicked in debug builds
+and wrapped in release builds. Return the existing "Unsupported timeout
+expr" error for both cases instead.
 
-Join with a slash instead: DDL rejects a slash inside a name component, so the
-joined key is unambiguous. The lock is process-local and rebuilt from the table
-reference on recovery, so nothing is persisted in the old format and a rolling
-upgrade cannot strand a lock.
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
+* test: cover hour timeout and assert the overflow error category
 
-* test(meta): assert lock keys differ instead of pinning spellings
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-The collision test only needs the two keys to differ; pinning four exact strings
-would also fail for a harmless format change. Drop the case that accepted a
-slash inside a component, since the fix relies on DDL rejecting that input.
+* fix: report out-of-range statement_timeout as an invalid value
 
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
+An out-of-range PostgreSQL `SET statement_timeout` value is a valid
+expression with a value that does not fit, so return
+`InvalidConfigValue` (InvalidArguments) instead of `NotSupported`.
+Input that does not match the supported syntax keeps `NotSupported`.
+An unknown unit now falls through to that error instead of panicking.
 
-* fix(meta): join schema lock key components with a slas
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-**File**: `src/common/meta/src/ddl/tests/drop_table.rs` (modified, +2/-2)
+* fix: match only ASCII digits in unit-suffixed statement_timeout
+
+`\d` matches any Unicode digit, so a value such as '１ms' reached the
+u64 parser
+
+**File**: `src/operator/src/statement/set.rs` (modified, +66/-24)
 ```diff
-@@ -186,7 +186,7 @@ fn test_drop_table_lock_key_includes_table_name() {
-     assert!(
-         keys.iter().any(|key| matches!(
-             key,
--            StringKey::Exclusive(key) if key == "__table_name_lock/greptime.public.foo"
-+            StringKey::Exclusive(key) if key == "__table_name_lock/greptime/public/foo"
-         )),
-         "drop lock keys should include the table name: {keys:?}"
-     );
-@@ -1791,7 +1791,7 @@ async fn test_undrop_table_lock_key_includes_original_table_name_before_prepare(
-     assert!(
-         keys.iter().any(|key| matches!(
-             key,
--            StringKey::Exclusive(key) if key == "__table_name_lock/greptime.public.foo"
-+            StringKey::Exclusive(key) if key == "__table_name_lock/greptime/public/foo"
-         )),
-         "undrop lock keys should include the original table name: {keys:?}"
-     );
+@@ -32,11 +32,11 @@ use crate::error::{InvalidConfigValueSnafu, InvalidSqlSnafu, NotSupportedSnafu,
+ 
+ lazy_static! {
+     // Regex rules:
+-    // The string must start with a number (one or more digits).
++    // The string must start with a number (one or more ASCII digits).
+     // The number must be followed by one of the valid time units (ms, s, min, h, d).
+     // The string must end immediately after the unit, meaning there can be no extra
+     // characters or spaces after the valid time specification.
+-    static ref PG_TIME_INPUT_REGEX: Regex = Regex::new(r"^(\d+)(ms|s|min|h|d)$").unwrap();
++    static ref PG_TIME_INPUT_REGEX: Regex = Regex::new(r"^([0-9]+)(ms|s|min|h|d)$").unwrap();
+ }
+ 
+ /// Sets the session WAL policy for ordinary inserts without changing table options.
+@@ -434,27 +434,33 @@ fn parse_pg_query_timeout_input(input: &str) -> Result<u64> {
+     match input.parse::<u64>() {
+         Ok(timeout) => Ok(timeout),
+         Err(_) => {
+-            if let Some(captures) = PG_TIME_INPUT_REGEX.captures(input) {
+-                let value = captures[1].parse::<u64>().expect("regex failed");
+-                let unit = &captures[2];
+-
+-                match unit {
+-                    "ms" => Ok(value),
+-                    "s" => Ok(value * 1000),
+-                    "min" => Ok(value * 60 * 1000),
+-                    "h" => Ok(value * 60 * 60 * 1000),
+-                    "d" => Ok(value * 24 * 60 * 60 * 1000),
+-                    _ => unreachable!("regex failed"),
+-                }
+-            } else {
+-                NotSupportedSnafu {
+-                    feat: format!(
+-                        "Unsupported timeout expr {} in set variable statement",
+-                        input
+-                    ),
+-                }
+-                .fail()
+-            }
++            let unsupported = || NotSupportedSnafu {
++                feat: format!(
++                    "Unsupported timeout expr {} in set variable statement",
++                    input
++                ),
++            };
++            let captures = PG_TIME_INPUT_REGEX
++                .captures(input)
++                .with_context(unsupported)?;
++            let unit_millis: u64 = match &captures[2] {
++                "ms" => 1,
++                "s" => 1000,
++                "min" => 60 * 1000,
++                "h" => 60 * 60 * 1000,
++                "d" => 24 * 60 * 60 * 1000,
++                _ => return unsupported().fail(),
++            };
++            captures[1]
++                .parse::<u64>()
++                .ok()
++                .and_then(|value| value.checked_mul(unit_millis))
++                .with_context(|| session::session_config::InvalidConfigValueSnafu {
++                    name: "statement_timeout",
++                    value: input,
++                    hint: format!("Timeout must not exceed {} milliseconds", u64::MAX),
++                })
++                .context(InvalidConfigValueSnafu)
+         }
+     }
+ }
+@@ -466,6 +472,7 @@ mod test {
+     use sql::ast::{Expr, Value};
+ 
+     use super::set_skip_wal;
++    use crate::error::Error;
+     use crate::statement::set::{parse_pg_query_timeout_input, set_experimental_dist_join};
+ 
+     #[test]
+@@ -543,7 +550,14 @@ mod test {
+         assert!(parse_pg_query_timeout_input("").is_err());
+         assert!(parse_pg_query_timeout_input(" 50 ms").is_err());
+         assert!(parse_pg_query_timeout_input("5s 1ms").is_err());
+-        assert!(parse_pg_query_timeout_input("3a").is_err());
++        assert!(matches!(
++            parse_pg_query_timeout_input("3a"),
++            Err(Error::NotSupported { .. })
++        ));
++        assert!(matches!(
++            parse_pg_query_timeout_input("１ms"),
++            Err(Error::NotSupported { .. })
++        ));
+         assert!(parse_pg_query_timeout_input("1.5min").is_err());
+         assert!(parse_pg_query_timeout_input("ms").is_err());
+         assert!(parse_pg_query_timeout_input("a").is_err());
+@@ -553,5 +567,33 @@ mod test {
+         assert_eq!(12, parse_pg_query_timeout_input("12ms").unwrap());
+         assert_eq!(2000, parse_pg_query_timeout_input("2s").unwrap());
+         assert_eq!(60000, parse_pg_query_timeout_input("1min").unwrap());
++        assert_eq!(3_600_000, parse_pg_query_timeout_input("1h").unwrap());
++    }
++
++    #[test]
++    fn test_parse_pg_query_timeout_input_overflow() {
++        assert!(matches!(
++            parse_pg_query_timeout_input("99999999999999999999999ms"),
++            Err(Error::InvalidConfigValue { .. })
++        ));
++        assert!(matches!(
++            parse_pg_query_timeout_input(&format!("{}s", u64::MAX)),
++            Err(Error::InvalidConfigValue { .. })
++        ));
++        assert_eq!(
++            u64::MAX,
++            parse_pg_query_timeout_input(&format!("{}ms", u64::MAX)).unwrap()
++        );
++
++        let day_millis = 24 * 60 * 60 * 1000;
++        let max_days = u64::MAX / day_millis;
++        assert_eq!(
++            max_days * day_millis,
++            parse_pg_
 ```
 
-**File**: `src/common/meta/src/lock_key.rs` (modified, +49/-7)
+---
+
+### Incident Patch 3: `bbad05e8` (2026-12-11)
+**Commit Message**: fix(metric-engine): keep region count gauges in sync with engine state (#11083)
+
+* fix(metric-engine): keep region count gauges in sync with engine state
+
+The physical and logical region count gauges were updated at scattered
+lifecycle call sites that did not pair up:
+
+- Batch open never counted the physical region, but closing or dropping
+  it decremented the gauge, driving it negative.
+- Creating or dropping a logical region did not update the logical
+  region gauge, while closing its physical region subtracted all of its
+  logical regions. Reopening only counted logical regions seen for the
+  first time, so reopened ones were never added back.
+
+Update both gauges where MetricEngineState inserts or removes an entry
+in its physical and logical region maps, so they track the size of
+those maps across create, open, catchup, sync, close, drop and cleanup.
+
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+
+* refactor(metric-engine): update the logical region gauge once per state change
+
+Recovery now registers logical regions through add_logical_regions, so
+the single-region variant and its duplicated gauge update are gone. Bulk
+inserts and removals apply the change in the logical region map
+
+**File**: `src/metric-engine/src/engine.rs` (modified, +114/-14)
 ```diff
-@@ -14,7 +14,6 @@
+@@ -828,8 +828,10 @@ mod test {
  
- use std::fmt::Display;
+     use super::*;
+     use crate::maybe_skip_kafka_log_store_integration_test;
++    use crate::metrics::{LOGICAL_REGION_COUNT, PHYSICAL_REGION_COUNT};
+     use crate::test_util::{
+-        TestEnv, build_rows, create_logical_region_request, row_schema_with_tags,
++        TestEnv, build_rows, create_logical_region_request, open_default_physical_region_request,
++        row_schema_with_tags,
+     };
  
--use common_catalog::{format_full_table_name, format_schema_name};
- use common_procedure::StringKey;
- use store_api::storage::{RegionId, TableId};
+     #[tokio::test]
+@@ -1454,19 +1456,7 @@ mod test {
+         env.init_metric_region().await;
+         let engine = env.metric();
+         let physical_region_id = env.default_physical_region_id();
+-        let open = || {
+-            RegionRequest::Open(RegionOpenRequest {
+-                engine: METRIC_ENGINE_NAME.to_string(),
+-                table_dir: TestEnv::default_table_dir(),
+-                path_type: PathType::Bare,
+-                options: [(PHYSICAL_TABLE_METADATA_KEY.to_string(), String::new())]
+-                    .into_iter()
+-                    .collect(),
+-                skip_wal_replay: false,
+-                checkpoint: None,
+-                requirements: Default::default(),
+-            })
+-        };
++        let open = || RegionRequest::Open(open_default_physical_region_request());
+         let close = || RegionRequest::Close(RegionCloseRequest::default());
+         // Fills the metadata cache, which outlives the close.
+         engine
+@@ -1907,4 +1897,114 @@ mod test {
+                 .is_none()
+         );
+     }
++
++    /// Returns the physical and logical region counts.
++    ///
++    /// The gauges are process-global. Nextest runs each test in its own process, so no other test
++    /// moves them while a test runs.
++    fn region_counts() -> (i64, i64) {
++        (PHYSICAL_REGION_COUNT.get(), LOGICAL_REGION_COUNT.get())
++    }
++
++    async fn batch_open_physical_region(engine: &MetricEngine, physical_region_id: RegionId) {
++        let responses = engine
++            .handle_batch_open_requests(
++                1,
++                vec![(physical_region_id, open_default_physical_region_request())],
++            )
++            .await
++            .unwrap();
++        assert_eq!(responses.len(), 1);
++        let (region_id, response) = responses.into_iter().next().unwrap();
++        assert_eq!(region_id, physical_region_id);
++        response.unwrap();
++    }
++
++    #[tokio::test]
++    async fn test_region_count_gauges_after_batch_open_and_drop() {
++        let env = TestEnv::new().await;
++        let engine = env.metric();
++        let physical_region_id = env.default_physical_region_id();
++        let (physical, logical) = region_counts();
++        env.init_metric_region().await;
++        assert_eq!(PHYSICAL_REGION_COUNT.get(), physical + 1);
++        engine
++            .handle_request(
++                physical_region_id,
++                RegionRequest::Close(RegionCloseRequest::default()),
++            )
++            .await
++            .unwrap();
++        assert_eq!(PHYSICAL_REGION_COUNT.get(), physical);
++
++        batch_open_physical_region(&engine, physical_region_id).await;
++        assert_eq!(PHYSICAL_REGION_COUNT.get(), physical + 1);
++        // Opening an opened region again must not count it twice.
++        let opened = region_counts();
++        batch_open_physical_region(&engine, physical_region_id).await;
++        assert_eq!(region_counts(), opened);
++
++        engine
++            .set_region_role(physical_region_id, RegionRole::Leader)
++            .unwrap();
++        engine
++            .handle_request(
++                physical_region_id,
++                RegionRequest::Drop(RegionDropRequest {
++                    fast_path: false,
++                    force: true,
++                    partial_drop: false,
++                }),
++            )
++            .await
++            .unwrap();
++        assert_eq!(region_counts(), (physical, logical));
++    }
++
++    #[tokio::test]
++    async fn test_logical_region_count_after_create_close_reopen_and_drop() {
++        let env = TestEnv::new().await;
++        let engine = env.metric();
++        let physical_region_id = env.default_physical_region_id();
++        let (physical, logical) = region_counts();
++        env.init_metric_region().await;
++        let dropped_logical_region_id = RegionId::new(4, 2);
++        env.create_logical_region(physical_region_id, dropped_logical_region_id)
++            .await;
++        assert_eq!(region_counts(), (physical + 1, logical + 2));
++
++        engine
++            .handle_request(
++                physical_region_id,
++                RegionRequest::Close(RegionCloseRequest::default()),
++            )
++            .await
++            .unwrap();
++        assert_eq!(region_counts(), (physical, logical));
++
++        engine
++            .handle_request(
++                physical_region_id,
++                RegionRequest::Open(open_default_physical_region_request()),
++            )
++            .await
++            .unwrap();
++        assert_eq!(region_c
+```
+
+**File**: `src/metric-engine/src/engine/bulk_insert.rs` (modified, +4/-17)
+```diff
+@@ -245,16 +245,13 @@ mod tests {
+     use mito2::config::MitoConfig;
+     use mito2::sst::parquet::metadata::MetadataLoader;
+     use mito2::sst::parquet::reader::MetadataCacheMetrics;
+-    use store_api::metric_engine_consts::{
+-        DATA_SCHEMA_TABLE_ID_COLUMN_NAME, METRIC_ENGINE_NAME, PHYSICAL_TABLE_METADATA_KEY,
+-        PRIMARY_KEY_ENCODING,
+-    };
++    use store_api::metric_engine_consts::{DATA_SCHEMA_TABLE_ID_COLUMN_NAME, PRIMARY_KEY_ENCODING};
+     use store_api::mito_engine_options::EXPERIMENTAL_SST_FLOAT_FIELD_ENCODING;
+     use store_api::path_utils::table_dir;
+     use store_api::region_engine::RegionEngine;
+     use store_api::region_request::{
+-        PathType, RegionBulkInsertsRequest, RegionCloseRequest, RegionFlushRequest,
+-        RegionOpenRequest, RegionPutRequest, RegionRequest,
++        RegionBulkInsertsRequest, RegionCloseRequest, RegionFlushRequest, RegionPutRequest,
++        RegionRequest,
+     };
+     use store_api::storage::{RegionId, ScanRequest};
  
-@@ -57,6 +56,13 @@ impl From<CatalogLock<'_>> for StringKey {
+@@ -572,17 +569,7 @@ mod tests {
+         reopened
+             .handle_request(
+                 physical_region_id,
+-                RegionRequest::Open(RegionOpenRequest {
+-                    engine: METRIC_ENGINE_NAME.to_string(),
+-                    table_dir: TestEnv::default_table_dir(),
+-                    path_type: PathType::Bare,
+-                    options: [(PHYSICAL_TABLE_METADATA_KEY.to_string(), String::new())]
+-                        .into_iter()
+-                        .collect(),
+-                    skip_wal_replay: false,
+-                    checkpoint: None,
+-                    requirements: Default::default(),
+-                }),
++                RegionRequest::Open(test_util::open_default_physical_region_request()),
+             )
+             .await
+             .unwrap();
+```
+
+**File**: `src/metric-engine/src/engine/close.rs` (modified, +0/-3)
+```diff
+@@ -22,7 +22,6 @@ use store_api::storage::RegionId;
+ 
+ use crate::engine::MetricEngineInner;
+ use crate::error::{CloseMitoRegionSnafu, Result};
+-use crate::metrics::PHYSICAL_REGION_COUNT;
+ use crate::utils;
+ 
+ impl MetricEngineInner {
+@@ -102,8 +101,6 @@ impl MetricEngineInner {
+             .await
+             .context(CloseMitoRegionSnafu { region_id })?;
+ 
+-        PHYSICAL_REGION_COUNT.dec();
+-
+         Ok(0)
+     }
+ }
+```
+
+**File**: `src/metric-engine/src/engine/create.rs` (modified, +0/-2)
+```diff
+@@ -50,7 +50,6 @@ use crate::error::{
+     MultipleFieldColumnSnafu, NoFieldColumnSnafu, ParseRegionIdSnafu, PhysicalRegionNotFoundSnafu,
+     Result, SerializeColumnMetadataSnafu, UnexpectedRequestSnafu,
+ };
+-use crate::metrics::PHYSICAL_REGION_COUNT;
+ use crate::utils::{
+     self, append_manifest_info, encode_manifest_info_to_extensions, to_data_region_id,
+     to_metadata_region_id,
+@@ -186,7 +185,6 @@ impl MetricEngineInner {
+         info!(
+             "Created physical metric region {region_id}, primary key encoding={primary_key_encoding}, physical_region_options={physical_region_options:?}"
+         );
+-        PHYSICAL_REGION_COUNT.inc();
+ 
+         // remember this table
+         self.state.write().unwrap().add_physical_region(
+```
+
+**File**: `src/metric-engine/src/engine/drop.rs` (modified, +0/-3)
+```diff
+@@ -24,7 +24,6 @@ use crate::engine::MetricEngineInner;
+ use crate::error::{
+     CloseMitoRegionSnafu, LogicalRegionNotFoundSnafu, PhysicalRegionBusySnafu, Result,
+ };
+-use crate::metrics::PHYSICAL_REGION_COUNT;
+ use crate::utils;
+ 
+ impl MetricEngineInner {
+@@ -141,8 +140,6 @@ impl MetricEngineInner {
+             .await
+             .with_context(|_| CloseMitoRegionSnafu { region_id })?;
+ 
+-        PHYSICAL_REGION_COUNT.dec();
+-
+         // Update engine state
+         self.state
+             .write()
+```
+
+**File**: `src/metric-engine/src/engine/open.rs` (modified, +2/-9)
+```diff
+@@ -35,7 +35,6 @@ use crate::error::{
+     BatchOpenMitoRegionSnafu, CleanUpMitoRegionSnafu, InvalidRequestSnafu, MitoReadOperationSnafu,
+     NoOpenRegionResultSnafu, OpenMitoRegionSnafu, PhysicalRegionNotFoundSnafu, Result,
+ };
+-use crate::metrics::{LOGICAL_REGION_COUNT, PHYSICAL_REGION_COUNT};
+ use crate::utils;
+ 
+ impl MetricEngineInner {
+@@ -251,7 +250,6 @@ impl MetricEngineInner {
+                 .write()
+                 .unwrap()
+                 .remove_physical_region(region_id)?;
+-            PHYSICAL_REGION_COUNT.dec();
+         }
+ 
+         Ok(data_region_response.affected_rows)
+@@ -379,7 +377,6 @@ impl MetricEngineInner {
+             .context(BatchOpenMitoRegionSnafu {})?;
+ 
+         info!("Opened physical metric region {region_id}");
+-        PHYSICAL_REGION_COUNT.inc();
+ 
+         Ok(0)
+     }
+@@ -439,9 +436,7 @@ impl MetricEngineInner {
+                 time_index_unit,
+             );
+             // recover logical regions
+-            for logical_region_id in &logical_regions {
+-                state.add_logical_region(physical_region_id, *logical_region_id);
+-            }
++            state.add_logical_regions(physical_region_id, logical_regions.iter().copied());
+         }
+ 
+         // Covers every registered logical region, not only those with cached columns: a fill for
+@@ -474,7 +469,7 @@ impl MetricEngineInner {
+         }
+ 
+         let mut opened_logical_region_ids = Vec::new();
+-        // The `recover_states` may be called multiple times, we only count the logical regions
++        // The `recover_states` may be called multiple times, we only return the logical regions
+         // that are opened for the first time.
+         for logical_region_id in logical_regions {
+             if self
+@@ -486,8 +481,6 @@ impl MetricEngineInner {
+             }
+         }
+ 
+-        LOGICAL_REGION_COUNT.add(opened_logical_region_ids.len() as i64);
+-
+         Ok(opened_logical_region_ids)
+     }
+ }
+```
+
+**File**: `src/metric-engine/src/engine/state.rs` (modified, +15/-23)
+```diff
+@@ -27,7 +27,7 @@ use store_api::storage::RegionId;
+ use crate::engine::options::PhysicalRegionOptions;
+ use crate::engine::region_metadata::LogicalColumns;
+ use crate::error::{PhysicalRegionNotFoundSnafu, Result};
+-use crate::metrics::LOGICAL_REGION_COUNT;
++use crate::metrics::{LOGICAL_REGION_COUNT, PHYSICAL_REGION_COUNT};
+ use crate::utils::to_data_region_id;
+ 
+ pub struct PhysicalRegionState {
+@@ -122,9 +122,11 @@ impl PhysicalRegionState {
+ /// Internal states of metric engine
+ #[derive(Default)]
+ pub(crate) struct MetricEngineState {
+-    /// Physical regions states.
++    /// States of the opened physical regions, counted by [`PHYSICAL_REGION_COUNT`] as they are
++    /// added and removed.
+     physical_regions: HashMap<RegionId, PhysicalRegionState>,
+-    /// Mapping from logical region id to physical region id.
++    /// Mapping from opened logical region id to physical region id, counted by
++    /// [`LOGICAL_REGION_COUNT`] as they are added and removed.
+     logical_regions: HashMap<RegionId, RegionId>,
+     /// Cache for the column metadata of logical regions.
+     /// The column order is the same with the order in the metadata, which is
+@@ -142,7 +144,7 @@ impl MetricEngineState {
+         time_index_unit: TimeUnit,
+     ) {
+         let physical_region_id = to_data_region_id(physical_region_id);
+-        self.physical_regions.insert(
++        let previous = self.physical_regions.insert(
+             physical_region_id,
+             PhysicalRegionState::new(
+                 physical_columns,
+@@ -151,6 +153,9 @@ impl MetricEngineState {
+                 time_index_unit,
+             ),
+         );
++        if previous.is_none() {
++            PHYSICAL_REGION_COUNT.inc();
++        }
+     }
+ 
+     /// # Panic
+@@ -183,11 +188,13 @@ impl MetricEngineState {
+     ) {
+         let physical_region_id = to_data_region_id(physical_region_id);
+         let state = self.physical_regions.get_mut(&physical_region_id).unwrap();
++        let previous_len = self.logical_regions.len();
+         for logical_region_id in logical_region_ids {
+             state.logical_regions.insert(logical_region_id);
+             self.logical_regions
+                 .insert(logical_region_id, physical_region_id);
+         }
++        LOGICAL_REGION_COUNT.add((self.logical_regions.len() - previous_len) as i64);
+     }
+ 
+     pub fn invalid_logical_regions_cache(
+@@ -199,23 +206,6 @@ impl MetricEngineState {
+         }
+     }
+ 
+-    /// # Panic
+-    /// if the physical region does not exist
+-    pub fn add_logical_region(
+-        &mut self,
+-        physical_region_id: RegionId,
+-        logical_region_id: RegionId,
+-    ) {
+-        let physical_region_id = to_data_region_id(physical_region_id);
+-        self.physical_regions
+-            .get_mut(&physical_region_id)
+-            .unwrap()
+-            .logical_regions
+-            .insert(logical_region_id);
+-        self.logical_regions
+-            .insert(logical_region_id, physical_region_id);
+-    }
+-
+     /// Replace the logical columns of the logical region with given columns.
+     pub fn set_logical_columns(&mut self, logical_region_id: RegionId, columns: LogicalColumns) {
+         self.logical_columns.insert(logical_region_id, columns);
+@@ -271,13 +261,14 @@ impl MetricEngineState {
+             })?
+             .logical_regions;
+ 
+-        LOGICAL_REGION_COUNT.sub(logical_regions.len() as i64);
+-
++        let previous_len = self.logical_regions.len();
+         for logical_region in logical_regions {
+             self.logical_regions.remove(logical_region);
+             self.logical_columns.remove(logical_region);
+         }
++        LOGICAL_REGION_COUNT.sub((previous_len - self.logical_regions.len()) as i64);
+         self.physical_regions.remove(&physical_region_id);
++        PHYSICAL_REGION_COUNT.dec();
+         Ok(())
+     }
+ 
+@@ -288,6 +279,7 @@ impl MetricEngineState {
+                 region_id: logical_region_id,
+             },
+         )?;
++        LOGICAL_REGION_COUNT.dec();
+ 
+         self.physical_regions
+             .get_mut(&physical_region_id)
+```
+
+**File**: `src/metric-engine/src/test_util.rs` (modified, +16/-0)
+```diff
+@@ -360,6 +360,22 @@ pub fn alter_logical_region_add_tag_columns(
      }
  }
  
-+/// Joins catalog and schema with `/`, which DDL rejects inside a name component
-+/// (`NAME_PATTERN_REG`). A `.` is legal inside a component, so joining with `.` lets two
-+/// different databases share one lock key.
-+fn schema_lock_key(catalog: &str, schema: &str) -> String {
-+    format!("{catalog}/{schema}")
++/// Returns a [RegionOpenRequest] that opens the physical region with
++/// [`TestEnv::default_table_dir`] as its table directory.
++pub fn open_default_physical_region_request() -> RegionOpenRequest {
++    RegionOpenRequest {
++        engine: METRIC_ENGINE_NAME.to_string(),
++        table_dir: TestEnv::default_table_dir(),
++        path_type: PathType::Bare,
++        options: [(PHYSICAL_TABLE_METADATA_KEY.to_string(), String::new())]
++            .into_iter()
++            .collect(),
++        skip_wal_replay: false,
++        checkpoint: None,
++        requirements: Default::default(),
++    }
 +}
 +
- /// [SchemaLock] acquires the lock on the database level.
- pub enum SchemaLock {
-     Read(String),
-@@ -65,11 +71,11 @@ pub enum SchemaLock {
- 
- impl SchemaLock {
-     pub fn read(catalog: &str, schema: &str) -> Self {
--        Self::Read(format_schema_name(catalog, schema))
-+        Self::Read(schema_lock_key(catalog, schema))
-     }
- 
-     pub fn write(catalog: &str, schema: &str) -> Self {
--        Self::Write(format_schema_name(catalog, schema))
-+        Self::Write(schema_lock_key(catalog, schema))
-     }
- }
- 
-@@ -99,7 +105,10 @@ pub enum TableNameLock {
- 
- impl TableNameLock {
-     pub fn new(catalog: &str, schema: &str, table: &str) -> Self {
--        Self::Write(format_full_table_name(catalog, schema, table))
-+        // Join with `/`, which DDL rejects inside a name component
-+        // (`NAME_PATTERN_REG`), so the joined key is unambiguous. A `.` is legal in a
-+        // component, so `.`-joined names of different tables can collide.
-+        Self::Write(format!("{catalog}/{schema}/{table}"))
-     }
- }
- 
-@@ -125,6 +134,9 @@ pub enum FlowNameLock {
- 
- impl FlowNameLock {
-     pub fn new(catalog: &str, flow_name: &str) -> Self {
-+        // Still joined with `.` on purpose: flow names are only unquoted, not validated
-+        // against `NAME_PATTERN_REG`, so a quoted flow name may contain `/` and switching
-+        // to `/` here would introduce a new collision. Fix the flow-name validation first.
-         Self::Write(format!("{catalog}.{flow_name}"))
-     }
- }
-@@ -283,12 +295,12 @@ mod tests {
-         let string_key: StringKey = SchemaLock::read("foo", "bar").into();
-         assert_eq!(
-             string_key,
--            StringKey::Share(format!("{}/{}", SCHEMA_LOCK_PREFIX, "foo.bar"))
-+            StringKey::Share(format!("{}/{}", SCHEMA_LOCK_PREFIX, "foo/bar"))
-         );
-         let string_key: StringKey = SchemaLock::write("foo", "bar").into();
-         assert_eq!(
-             string_key,
--            StringKey::Exclusive(format!("{}/{}", SCHEMA_LOCK_PREFIX, "foo.bar"))
-+            StringKey::Exclusive(format!("{}/{}", SCHEMA_LOCK_PREFIX, "foo/bar"))
-         );
-         // The table lock
-         let string_key: StringKey = TableLock::Read(1024).into();
-@@ -305,7 +317,7 @@ mod tests {
-         let string_key: StringKey = TableNameLock::new("foo", "bar", "baz").into();
-         assert_eq!(
-             string_key,
--            StringKey::Exclusive(format!("{}/{}", TABLE_NAME_LOCK_PREFIX, "foo.bar.baz"))
-+            StringKey::Exclusive(format!("{}/{}", TABLE_NAME_LOCK_PREFIX, "foo/bar/baz"))
-         );
-         // The flow name lock
-         let string_key: StringKey = FlowNameLock::new("foo", "baz").into();
-@@ -349,4 +361,34 @@ mod tests {
-             StringKey::Exclusive(format!("{}/{}", REMOTE_WAL_LOCK_PREFIX, "foo"))
-         );
-     }
-+
-+    fn table_name_lock_key(catalog: &str, schema: &str, table: &str) -> String {
-+        let key: StringKey = TableNameLock::new(catalog, schema, table).into();
-+        key.as_string().clone()
-+    }
-+
-+    #[test]
-+    fn test_schema_lock_distinguishes_dotted_components() {
-+        let left: StringKey = SchemaLock::write("a", "b.c").into();
-+        let right: StringKey = SchemaLock::write("a.b", "c").into();
-+        assert_ne!(left, right);
-+
-+        // Database-level DDL takes a schema write lock while table-level DDL takes a read
-+        // lock on its own database, so these two must not contend either.
-+        let left: StringKey = SchemaLock::write("greptime", "b.c").into();
-+        let right: StringKey = SchemaLock::read("greptime.b", "c").into();
-+        assert_ne!(left, right);
-+    }
-+
-+    #[test]
-+    fn test_table_name_lock_distinguishes_dotted_components() {
-+        assert_ne!(
-+            table_name_lock_key("a", "b.c", "d"),
-+            table_name_lock_key("a.b", "c", "d")
-+        );
-+        assert_ne!(
-+            table_name_lock_key("greptime", "b.c", "d"),
-+            table_name_lock_key("greptime", "b", "c.d")
-+        );
-+    }
- }
+ /// Generate a [RegionCreateRequest] for logical region.
+ /// Only need to specify tag column's name
+ pub fn create_logical_region_request(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11048** (closed): fix(promql): refuse a non-equality `__name__` matcher on the native route (@discord9)
-- **PR #11040** (2026-12-08): fix(mito2): keep null-count pruning exact after lossy column type changes (@xingzihai)
-- **PR #11034** (closed): feat: answer ungrouped time-index MIN and MAX from SST metadata (@Aumnertic)
-- **PR #11030** (2026-12-08): perf: consolidate approved Narthex and native PromQL optimizations (@evenyag)
-- **PR #11029** (2026-12-08): feat(metric-engine): include native histogram field in auto-created physical tables (@shuiyisong)
-- **PR #11027** (2026-12-08): docs: require structured PR descriptions for agent-drafted changes (@v0y4g3r)
+- **PR #11137** (2026-12-11): fix(gc): fail route discovery instead of silently skipping a table (@discord9)
+- **PR #11133** (2026-12-11): fix: skip GC tables whose route can't be read and unstick one-window flow retries (@killme2008)
+- **PR #11129** (2026-12-11): feat(meta)!: negotiate admin responses and remove gRPC-port admin routes (@WenyXu)
+- **PR #11126** (2026-12-11): perf: skip unread time index and internal columns in unordered scans (@killme2008)
+- **PR #11125** (2026-12-11): fix(mito2): keep encoded SSTs after ambiguous flush commits (@evenyag)
+- **PR #11124** (closed): perf(mito2): read fewer bytes on cold parquet scans (@killme2008)
 
 ---
 
@@ -2585,69 +2917,33 @@ Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. servers): close and drain logical table batcher worker before exit
+## X. meta-srv): check procedure manager readiness before admitting region migrations
 
 **RULE**:
-When implementing operations in `src/servers/src/batcher/logical_table/batch.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/meta-srv/AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3ec30fc1`: servers): close and drain logical table batcher worker before exit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9aef3c17`: meta-srv): check procedure manager readiness before admitting region migrations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/servers/src/batcher/logical_table/batch.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta-srv/AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use common_telemetry::debug;
+  attempts count as a refusal. New submissions return `RetryLater` until
+  procedure recovery finishes, so recovered migrations reclaim their tracker
+  slots first.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use common_batcher::flush_limiter::FlushLimiter;
-use common_telemetry::{debug, warn};
-/// Spawns a physical flush with the configured concurrency limit.
-pub(crate) async fn spawn_flush(
-    flush: Batch,
-    partition_manager: PartitionRuleManagerRef,
-    write_dispatcher: WriteDispatcherRef,
-    catalog_manager: CatalogManagerRef,
-    flow_notification_tx: FlowNotifier,
-    flush_limiter: FlushLimiter,
-) {
-    match flush_limiter.acquire().await {
-        Ok(permit) => {
-            tokio::spawn(async move {
-                let _permit = permit;
-                flush_batch_with_managers(
-                    flush,
-                    partition_manager,
-                    write_dispatcher,
-                    catalog_manager,
-                    flow_notification_tx,
-                )
-                .await;
-            });
-        }
-        Err(err) => {
-            warn!(err; "Flush semaphore closed, flushing inline");
-            flush_batch_with_managers(
-                flush,
-                partition_manager,
-                write_dispatcher,
-                catalog_manager,
-                flow_notification_tx,
-            )
-            .await;
-        }
-    }
-}
-
+  attempts count as a refusal.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3ec30fc1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9aef3c17` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

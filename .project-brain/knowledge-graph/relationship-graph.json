@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-12T05:15:06.456Z",
+  "updated_at": "2026-12-12T06:08:39.156Z",
   "statistics": {
-    "total_nodes": 904,
+    "total_nodes": 905,
     "total_edges": 332,
     "domain_distribution": {
-      "D": 479,
+      "D": 480,
       "M": 1,
       "H": 212,
       "J": 27,
@@ -20157,6 +20157,28 @@
       ],
       "created_at": "2026-12-12T05:15:06.456Z",
       "updated_at": "2026-12-12T05:15:06.456Z"
+    },
+    "DOM-D-74E62D08": {
+      "id": "DOM-D-74E62D08",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): microsoft/agent-governance-toolkit",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  \n> **Source**: github ([https://gi -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  \n> **Source**: github ([https://gi",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://microsoft-agent-governance-toolkit/microsoft-agent-governance-toolkit-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T06:08:10.448Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (microsoft-agent-governance-toolkit)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-12T06:08:39.156Z",
+      "updated_at": "2026-12-12T06:08:39.156Z"
     }
   },
   "edges": [

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T05:57:48.228Z",
+  "last_updated": "2026-12-12T06:08:44.016Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T03:59:56.429Z",
@@ -203,9 +203,9 @@
       "staged_for_review": 1
     },
     "microsoft-agent-governance-toolkit-learnings.md": {
-      "processed_at": "2026-12-11T06:52:54.561Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-12T06:08:39.161Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "rtk-ai-rtk-learnings.md": {
       "processed_at": "2026-12-11T12:33:39.140Z",
@@ -838,7 +838,7 @@
       "staged_for_review": 1
     },
     "greptimeteam-greptimedb-learnings.md": {
-      "processed_at": "2026-12-10T03:33:56.644Z",
+      "processed_at": "2026-12-12T06:08:42.506Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2548,7 +2548,7 @@
       "staged_for_review": 0
     },
     "hf-openai-community-gpt2-learnings.md": {
-      "processed_at": "2026-12-11T04:43:08.694Z",
+      "processed_at": "2026-12-12T06:08:09.713Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4758,7 +4758,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10008,
-  "total_canonical_promoted": 895,
-  "total_staged_for_review": 7420
+  "total_dossiers_evaluated": 10011,
+  "total_canonical_promoted": 896,
+  "total_staged_for_review": 7421
 }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
-> **Source Version**: `1656992c`  
+> **Source Version**: `4545eb14`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T06:52:48.277Z  
+> **Timestamp**: 2026-12-12T06:08:00.128Z  
 > **Learning ID**: `learn-github-microsoft-agent-governance-toolkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T06:52:48.272Z  
+> **Harvest Timestamp**: 2026-12-12T06:08:00.125Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: AI Agent Governance Toolkit — Policy enforcement, zero-trust identity, execution sandboxing, and reliability engineering for autonomous AI agents. Covers 10/10 OWASP Agentic Top 10.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 6665 stars
+- **Stars / Engagement**: 6656 stars
 
 ---
 
@@ -405,79 +405,138 @@ export function writeHookOutput(payload) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8cad9d8d` (2026-12-10)
-**Commit Message**: fix(agentmesh-mcp): reject a sub-second nonce ttl in the message signer (#4713)
+### Incident Patch 1: `4545eb14` (2026-12-12)
+**Commit Message**: docs: align community and support references with GitHub Discussions (#4718)
 
-A nonce_ttl under one second truncated to 0 in verify(), so each nonce
-expired as soon as it was stored and a replayed message verified.
-Require both the nonce ttl and the timestamp tolerance to be at least
-one second, as #4692 does for rate-limit windows.
-
-Fixes #4712
-
-Signed-off-by: Nishar Miya <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `.github/linters/markdown-link-check.json` (modified, +0/-1)
 ```diff
-@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **policy-engine: agent-control-spec 0.4.0-alpha.4 (#4224).** The engine now accepts both manifest contracts (`0.4.0-alpha.1`, `0.5.0-alpha.1`); `bundle_url` and `system_prompt_url` are accepted on a pinned chain and fetched by the bundled dispatchers at dispatch time; `acs_builder_set_url_fetch_limits` stores the limits and returns `0` instead of the former `-1` "unsupported"; `REMOVED_MANIFEST_FIELDS` is deprecated in favour of `UNSUPPORTED_MANIFEST_FIELDS`. See BREAKING_CHANGES.md for the consumer-side notes.
- 
- ### Fixed
-+- **`agentmesh-mcp` `McpMessageSigner` rejects a nonce TTL or timestamp tolerance under one second.** `new` only rejected zero, but `verify` uses both in whole seconds, so a `nonce_ttl` such as 500 ms truncated to `0`, each nonce expired as soon as it was stored, and a replayed message verified. Both values must now be at least one second; `new` returns `InvalidConfig` otherwise, as #4692 does for rate-limit windows (#4712).
- - **`agent-os`: `agentos check --staged` now checks staged files with non-ASCII names.** `cmd_check` and `PolicyChecker.check_staged_files` read the staged file list from `git diff --cached --name-only` in text mode. With git's default `core.quotepath=true` a name such as `設定.py` came back as `"\350\250\255\345\256\232.py"`, which does not exist on disk, so the file was reported as "File not found" and not checked. With `core.quotepath=false` set, the UTF-8 output was decoded with the ANSI code page, which raised `UnicodeDecodeError` on Windows with a CJK code page. Both git calls now run with `-c core.quotepath=false` and decode the output as UTF-8.
- - **`agent-os`: OpenAI Agents governance hooks now see tool-call arguments.** `GovernanceRunHooks.on_tool_start` read `tool.args`, which an OpenAI Agents SDK `FunctionTool` does not have, while `on_tool_end` supplied empty arguments, so policies could not inspect the model-supplied arguments at either point for a `FunctionTool`. The hooks now read the arguments from `context.tool_arguments` (decoding JSON objects and keeping custom-tool or non-object input as text under `input`) and correlate pre- and post-tool checks by the SDK `tool_call_id`.
- - **Conversation guardian no longer misses patterns hidden behind invisible characters (#4124).** Zero-width characters, soft hyphens, variation selectors and similar code points inserted inside a word let an escalation or offensive phrase pass the `agent-os` conversation guardian unchanged. The detectors now run over normalized views of each message with those characters removed, so the same phrases are caught at the same scores, while emoji, right-to-left and CJK text score as before.
+@@ -55,7 +55,6 @@
+     { "pattern": "genai\\.owasp\\.org" },
+     { "pattern": "learn\\.microsoft\\.com" },
+     { "pattern": "microsoft\\.com/en-us/security/blog" },
+-    { "pattern": "dcbadge\\.limes\\.pink" },
+     { "pattern": "agent-governance-python/agent-lightning/pull" },
+     { "pattern": "azure-container-apps/blob" },
+     { "pattern": "^(?!https?://|mailto:|#)" }
 ```
 
-**File**: `agent-governance-rust/agentmesh-mcp/src/mcp/signing.rs` (modified, +24/-2)
+**File**: `README.md` (modified, +1/-2)
 ```diff
-@@ -92,8 +92,12 @@ impl McpMessageSigner {
-                 "message signing secret must not be empty",
-             ));
-         }
--        if timestamp_tolerance.is_zero() || nonce_ttl.is_zero() {
--            return Err(McpError::InvalidConfig("tolerances must be > 0"));
-+        // verify() works in whole seconds; a sub-second nonce_ttl would
-+        // truncate to 0, expire each nonce at once and accept replays.
-+        if timestamp_tolerance.as_secs() == 0 || nonce_ttl.as_secs() == 0 {
-+            return Err(McpError::InvalidConfig(
-+                "timestamp tolerance and nonce ttl must be at least one second",
-+            ));
-         }
-         Ok(Self {
-             secret,
-@@ -213,4 +217,22 @@ mod tests {
-             Err(McpError::ReplayDetected)
-         ));
-     }
-+    #[test]
-+    fn rejects_sub_second_tolerances() {
-+        // A 500ms nonce_ttl truncated to 0 and let a replayed message verify.
-+        for (tolerance, ttl) in [
-+            (Duration::from_secs(60), Duration::from_millis(500)),
-+            (Duration::from_millis(500), Duration::from_secs(120)),
-+        ] {
-+            let result = McpMessageSigner::new(
-+                b"message-secret".to_vec(),
-+                Arc::new(FixedClock::new(SystemTime::UNIX_EPOCH)),
-+                Arc::new(DeterministicNonceGenerator::from_values(vec!["n1".into()])),
-+                Arc::new(InMemoryNonceStore::default()),
-+                tolerance,
-+                ttl,
-+            );
-+            assert!(matches!(result, Err(McpError::InvalidConfig(_))));
-+        }
-+    }
- }
+@@ -22,7 +22,6 @@
+ </p>
+ 
+ [![CI](https://github.com/microsoft/agent-governance-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/microsoft/agent-governance-toolkit/actions/workflows/ci.yml)
+-[![Discord](https://dcbadge.limes.pink/api/server/TxMRqY3pFr?style=flat)](https://discord.gg/TxMRqY3pFr)
+ [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+ [![PyPI version](https://img.shields.io/pypi/v/agent-governance-toolkit?label=PyPI)](https://pypi.org/project/agent-governance-toolkit/)
+ [![npm](https://img.shields.io/npm/v/%40microsoft/agent-governance-sdk?label=npm)](https://www.npmjs.com/package/@microsoft/agent-governance-sdk)
+@@ -418,7 +417,7 @@ See [Known Limitations](docs/LIMITATIONS.md) for honest design boundaries and re
+ 
+ ## Contributing
+ 
+-[Contributing Guide](CONTRIBUTING.md) · [Community](docs/COMMUNITY.md) · [Discord](https://discord.gg/TxMRqY3pFr) · [Security Policy](SECURITY.md) · [Changelog](CHANGELOG.md)
++[Contributing Guide](CONTRIBUTING.md) · [Community](docs/COMMUNITY.md) · [Security Policy](SECURITY.md) · [Changelog](CHANGELOG.md)
+ 
+ **Using AGT?** Add your organization to [ADOPTERS.md](docs/ADOPTERS.md).
+ 
+```
+
+**File**: `agent-governance-python/agent-mesh/docs/GTM-PLAN.md` (modified, +0/-4)
+```diff
+@@ -99,13 +99,11 @@ pip install agent-os-kernel[nexus,iatp]
+ ### 30-Day Targets
+ - [ ] 500 GitHub stars (combined repos)
+ - [ ] 100 PyPI downloads/week
+-- [ ] 50 Discord members
+ - [ ] 1 design partner signed
+ 
+ ### 90-Day Targets
+ - [ ] 2,000 GitHub stars
+ - [ ] 1,000 PyPI downloads/week
+-- [ ] 500 Discord members
+ - [ ] 3 enterprise pilots
+ - [ ] 1 published case study
+ 
+@@ -123,7 +121,6 @@ pip install agent-os-kernel[nexus,iatp]
+ - [x] PyPI package builds verified
+ - [ ] Launch blog post drafted
+ - [ ] Social media posts prepared
+-- [ ] Discord server set up
+ - [ ] Email to early supporters drafted
+ 
+ ### Launch Day (T-0)
+@@ -147,7 +144,6 @@ pip install agent-os-kernel[nexus,iatp]
+ |----------|---------|--------|
+ | PyPI account | Package publishing | ✅ Ready |
+ | GitHub org | Repository hosting | ✅ Ready |
+-| Discord server | Community | ⏳ Needed |
+ | Landing page | Marketing | ⏳ Needed |
+ | Analytics | Track adoption | ⏳ Needed |
+ 
+```
+
+**File**: `agent-governance-python/agent-os/docs/tutorials/vscode-extension.md` (modified, +1/-1)
+```diff
+@@ -574,7 +574,7 @@ If the extension feels slow:
+ 
+ - **Documentation**: [the AGT documentation site](https://microsoft.github.io/agent-governance-toolkit/)
+ - **Issues**: [github.com/microsoft/agent-governance-toolkit/issues](https://github.com/microsoft/agent-governance-toolkit/issues)
+-- **Discord**: Join our community for real-time help
++- **Discussions**: [GitHub Discussions](https://github.com/microsoft/agent-governance-toolkit/discussions)
+ 
+ ---
+ 
+```
+
+**File**: `docs/i18n/README.es.md` (modified, +1/-2)
+```diff
+@@ -29,7 +29,6 @@ owner: agt-maintainers
+ </p>
+ 
+ [![CI](https://github.com/microsoft/agent-governance-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/microsoft/agent-governance-toolkit/actions/workflows/ci.yml)
+-[![Discord](https://dcbadge.limes.pink/api/server/TxMRqY3pFr?style=flat)](https://discord.gg/TxMRqY3pFr)
+ [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/microsoft/agent-governance-toolkit/blob/main/LICENSE)
+ [![PyPI version](https://img.shields.io/pypi/v/agent-governance-toolkit?label=PyPI)](https://pypi.org/project/agent-governance-toolkit/)
+ [![npm](https://img.shields.io/npm/v/%40microsoft/agent-governance-sdk?label=npm)](https://www.npmjs.com/package/@microsoft/agent-governance-sdk)
+@@ -417,7 +416,7 @@ Consulta [Limitaciones conocidas](../LIMITATIONS.md) para conocer los límites d
+ 
+ ## Contribuir
+ 
+-[Guía de contribución](https://github.com/microsoft/agent-governance-toolkit/blob/main/CONTRIBUTING.md) · [Comunidad](../COMMUNITY.md) · [Discord](https://discord.gg/TxMRqY3pFr) · [Política de seguridad](https://github.com/microsoft/agent-governance-toolkit/blob/main/SECURITY.md) · [Registro de cambios](https://github.com/microsoft/agent-governance-toolkit/blob/main/CHANGELOG.md)
++[Guía de contribución](https://github.com/microsoft/agent-governance-toolkit/blob/main/CONTRIBUTING.md) · [Comunidad](../COMMUNITY.md) · [Política de seguridad](https://github.com/microsoft/agent-governance-toolkit/blob/main/SECURITY.md) · [Registro de cambios](https://github.com/microsoft/agent-governance-toolkit/blob/main/CHANGELOG.md)
+ 
+ **¿Usas AGT?** Añade tu organización a [ADOPTERS.md](../ADOPTERS.md).
+ 
+```
+
+**File**: `docs/i18n/README.ko.md` (modified, +1/-2)
+```diff
+@@ -28,7 +28,6 @@ owner: agt-maintainers
+ </p>
+ 
+ [![CI](https://github.com/microsoft/agent-governance-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/microsoft/agent-governance-toolkit/actions/workflows/ci.yml)
+-[![Discord](https://dcbadge.limes.pink/api/server/TxMRqY3pFr?style=flat)](https://discord.gg/TxMRqY3pFr)
+ [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/microsoft/agent-governance-toolkit/blob/main/LICENSE)
+ [![PyPI version](https://img.shields.io/pypi/v/agent-governance-toolkit?label=PyPI)](https://pypi.org/project/agent-governance-toolkit/)
+ [![npm](https://img.shields.io/npm/v/%40microsoft/agent-governance-sdk?label=npm)](https://www.npmjs.com/package/@microsoft/agent-governance-sdk)
+@@ -391,7 +390,7 @@ AGT는 OS 커널 레벨이 아닌 애플리케이션 미들웨어 레이어에
+ 
+ ## 기여하기 (Contributing)
+ 
+-[기여 가이드](https://github.com/microsoft/agent-governance-toolkit/blob/main/CONTRIBUTING.md) · [커뮤니티](../COMMUNITY.md) · [Discord](https://discord.gg/TxMRqY3pFr) · [보안 정책](https://github.com/microsoft/agent-governance-toolkit/blob/main/SECURITY.md) · [변경 이력](https://github.com/microsoft/agent-governance-toolkit/blob/main/CHANGELOG.md)
++[기여 가이드](https://github.com/microsoft/agent-governance-toolkit/blob/main/CONTRIBUTING.md) · [커뮤니티](../COMMUNITY.md) · [보안 정책](https://github.com/microsoft/agent-governance-toolkit/blob/main/SECURITY.md) · [변경 이력](https://github.com/microsoft/agent-governance-toolkit/blob/main/CHANGELOG.md)
+ 
+ **AGT를 사용 중이신가요?** [ADOPTERS.md](../ADOPTERS.md)에 귀하의 조직을 추가해 주세요.
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4718** (2026-12-12): docs: align community and support references with GitHub Discussions (@Knapp-Kevin)
 - **PR #4713** (2026-12-10): fix(agentmesh-mcp): reject a sub-second nonce ttl in the message signer (@miyannishar)
 - **PR #4709** (2026-12-08): chore(deps): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agent-mesh/packages/mcp-proxy (@dependabot[bot])
 - **PR #4708** (2026-12-08): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agentmesh-integrations/mastra-agentmesh (@dependabot[bot])
 - **PR #4707** (2026-12-08): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-typescript (@dependabot[bot])
 - **PR #4705** (2026-12-08): chore(deps): Bump ws from 8.21.0 to 8.23.0 in /agent-governance-typescript/agent-os-vscode (@dependabot[bot])
-- **PR #4704** (2026-12-08): chore(deps-dev): Update uvicorn requirement from <1.0,>=0.54.0 to >=0.55.0,<1.0 in /agent-governance-python/agent-sre (@dependabot[bot])
 
 ---
 
@@ -491,34 +550,3 @@ Signed-off-by: Nishar Miya <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. agentmesh-mcp): reject a sub-second nonce ttl in the message signer
-
-**RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `8cad9d8d`: agentmesh-mcp): reject a sub-second nonce ttl in the message signer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-// Verified production-grade fix pattern:
-- **`agentmesh-mcp` `McpMessageSigner` rejects a nonce TTL or timestamp tolerance under one second.** `new` only rejected zero, but `verify` uses both in whole seconds, so a `nonce_ttl` such as 500 ms truncated to `0`, each nonce expired as soon as it was stored, and a replayed message verified. Both values must now be at least one second; `new` returns `InvalidConfig` otherwise, as #4692 does for rate-limit windows (#4712).
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8cad9d8d` are properly handled with clean fallback behavior.

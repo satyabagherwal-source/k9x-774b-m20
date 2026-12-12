@@ -18306,3 +18306,7 @@
 | `CYCLE-20261212-6BGI` | `2026-12-12T05:57:25.506Z` | `FacebookAI/xlm-roberta-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md` | Yes (`1b80c821...`) |
 | `CYCLE-20261212-6HVG` | `2026-12-12T05:57:33.820Z` | `open-ani/animeko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13619` | Yes (`64cf9697...`) |
 | `CYCLE-20261212-6NN4` | `2026-12-12T05:57:41.296Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md` | Yes (`0a0bfcd1...`) |
+| `CYCLE-20261212-JPFG` | `2026-12-12T06:07:50.140Z` | `openai-community/gpt2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md` | Yes (`72104504...`) |
+| `CYCLE-20261212-JXQ7` | `2026-12-12T06:08:00.895Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md` | Yes (`0786e758...`) |
+| `CYCLE-20261212-K1EO` | `2026-12-12T06:08:05.664Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13620` | Yes (`09e8d688...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T06:08:39.160Z` | `microsoft-agent-governance-toolkit` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-74E62D08` [Domain D] | Yes (`d2eef7d8...`) |
