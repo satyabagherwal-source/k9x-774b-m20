@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T08:48:45.482Z",
+  "last_updated": "2026-12-12T08:59:51.641Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1715,14 +1715,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-large-en-v1-5",
-      "content_hash": "43b91bb335ff2bcc8aa22c45117ce37fd617b3a5938081e74f4129248c65bba5",
-      "verified_at": "2026-12-11T07:16:17.329Z",
+      "content_hash": "30e75d956bbb7fb4ec311b956efcc72e84c5e47d444bac4c6b4a71f4c517bb79",
+      "verified_at": "2026-12-12T08:59:36.774Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T07:16:17.329Z"
+      "last_updated": "2026-12-12T08:59:36.774Z"
     },
     "zai-org/GLM-5.3": {
       "repository": "zai-org/GLM-5.3",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "1670a78e05219e538cade906dd7599487b169d708e13cb802bab910bbb5679fc",
-      "verified_at": "2026-12-10T06:03:22.667Z",
+      "content_hash": "173142c6cd133688a9485d0c6750fc48e02ab52629a4b9d8114b08569319b919",
+      "verified_at": "2026-12-12T08:59:51.640Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T06:03:22.667Z"
+      "last_updated": "2026-12-12T08:59:51.640Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",
@@ -9786,14 +9786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-temporalio-temporal",
-      "content_hash": "ec1bea207d63aa7551fb557652998658105332989d965bca13917c8400156177",
-      "verified_at": "2026-12-11T01:45:43.985Z",
+      "content_hash": "db15c133efd6ea2ba0d7efa6a8105c136ce8ba01a29727ac1adb6bdba74d36a8",
+      "verified_at": "2026-12-12T08:59:46.567Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T01:45:43.985Z"
+      "last_updated": "2026-12-12T08:59:46.567Z"
     },
     "Mintplex-Labs/anything-llm": {
       "repository": "Mintplex-Labs/anything-llm",
@@ -22334,6 +22334,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-12T08:48:19.912Z"
+    },
+    "ukisai/Swift-Qwen4-35B-A3B": {
+      "repository": "ukisai/Swift-Qwen4-35B-A3B",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-ukisai-swift-qwen4-35b-a3b",
+      "content_hash": "c690bb5340b42f865739d63f3150e980cc70a0c58a9a48df1fc14bda1c1eee23",
+      "verified_at": "2026-12-12T08:59:34.650Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-12T08:59:34.650Z"
     }
   },
   "repos": {

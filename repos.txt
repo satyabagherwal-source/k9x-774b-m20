@@ -5912,3 +5912,7 @@ https://github.com/kuratlielia/uiarc
 # --- Automatically Discovered by AI Scout Engine [2026-12-12T08:45:12.215Z] ---
 # [AI-AGENTS] massCodeIO/massCode (3913 score) - Local-first Markdown developer workspace: code snippets, linked notes, HTTP/Grap
 https://github.com/massCodeIO/massCode
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-12T08:59:27.468Z] ---
+# [HUGGINGFACE-AI-MODELS] ukisai/Swift-Qwen4-35B-A3B (1990 score) - Verified Hugging Face Model: ukisai/Swift-Qwen4-35B-A3B (199 likes, 0 downloads)
+https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B

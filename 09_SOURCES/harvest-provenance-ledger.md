@@ -18381,3 +18381,8 @@ Every entry in this ledger must capture:
 | `learn-github-masscodeio-masscode` | `https://github.com/massCodeIO/massCode` | `75f55965` | Multi-dimensional audit evidence | 2026-12-12T08:48:19.901Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `3526e33f` | Multi-dimensional audit evidence | 2026-12-12T08:48:45.470Z |
 | `learn-dom-l-b0e7892b` | `project://masscodeio-masscode` | `75f55965` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/masscodeio-masscode-learnings.md` | 2026-12-12T08:49:30.455Z |
+| `learn-huggingface-ukisai-swift-qwen4-35b-a3b` | `https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-12T08:59:34.643Z |
+| `learn-huggingface-baai-bge-large-en-v1-5` | `https://huggingface.co/BAAI/bge-large-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-12T08:59:36.767Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `33f8ae8b` | Multi-dimensional audit evidence | 2026-12-12T08:59:46.560Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `4d643e7f` | Multi-dimensional audit evidence | 2026-12-12T08:59:51.632Z |
+| `learn-dom-d-c41fef69` | `project://hf-ukisai-swift-qwen4-35b-a3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-learnings.md` | 2026-12-12T09:00:22.562Z |

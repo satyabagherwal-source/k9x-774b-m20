@@ -55,8 +55,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-large-en-v1.5",
     "sourceVersion": "hf-baai-bge-large-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "43b91bb335ff2bcc8aa22c45117ce37fd617b3a5938081e74f4129248c65bba5",
-    "lastHarvestedAt": "2026-12-11T07:16:17.318Z",
+    "contentHash": "30e75d956bbb7fb4ec311b956efcc72e84c5e47d444bac4c6b4a71f4c517bb79",
+    "lastHarvestedAt": "2026-12-12T08:59:36.767Z",
     "learningId": "learn-huggingface-baai-bge-large-en-v1-5"
   },
   "hf-zai-org-glm-5.3": {
@@ -6023,10 +6023,10 @@
     "repository": "RediSearch/RediSearch",
     "platform": "github",
     "sourceUrl": "https://github.com/RediSearch/RediSearch",
-    "sourceVersion": "c9b6c9ea",
+    "sourceVersion": "4d643e7f",
     "license": "NOASSERTION",
-    "contentHash": "1670a78e05219e538cade906dd7599487b169d708e13cb802bab910bbb5679fc",
-    "lastHarvestedAt": "2026-12-10T06:03:22.660Z",
+    "contentHash": "173142c6cd133688a9485d0c6750fc48e02ab52629a4b9d8114b08569319b919",
+    "lastHarvestedAt": "2026-12-12T08:59:51.632Z",
     "learningId": "learn-github-redisearch-redisearch"
   },
   "taiga-family-taiga-ui": {
@@ -6463,10 +6463,10 @@
     "repository": "temporalio/temporal",
     "platform": "github",
     "sourceUrl": "https://github.com/temporalio/temporal",
-    "sourceVersion": "0738d5ea",
+    "sourceVersion": "33f8ae8b",
     "license": "MIT",
-    "contentHash": "ec1bea207d63aa7551fb557652998658105332989d965bca13917c8400156177",
-    "lastHarvestedAt": "2026-12-11T01:45:43.975Z",
+    "contentHash": "db15c133efd6ea2ba0d7efa6a8105c136ce8ba01a29727ac1adb6bdba74d36a8",
+    "lastHarvestedAt": "2026-12-12T08:59:46.560Z",
     "learningId": "learn-github-temporalio-temporal"
   },
   "mintplex-labs-anything-llm": {
@@ -14748,5 +14748,15 @@
     "contentHash": "0b84f53861f73c02a2128f2ba5dd5827788d9b85a1921709dded8f83856191b2",
     "lastHarvestedAt": "2026-12-12T08:48:19.901Z",
     "learningId": "learn-github-masscodeio-masscode"
+  },
+  "hf-ukisai-swift-qwen4-35b-a3b": {
+    "repository": "ukisai/Swift-Qwen4-35B-A3B",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
+    "sourceVersion": "hf-ukisai-swift-qwen4-35b-a3b",
+    "license": "Open-Source",
+    "contentHash": "c690bb5340b42f865739d63f3150e980cc70a0c58a9a48df1fc14bda1c1eee23",
+    "lastHarvestedAt": "2026-12-12T08:59:34.643Z",
+    "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b"
   }
 }

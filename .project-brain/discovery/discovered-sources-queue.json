@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-12T08:49:34.265Z",
+  "updated_at": "2026-12-12T09:00:25.834Z",
   "stats": {
-    "total_discovered": 17438,
-    "approved_pending_harvest": 16576,
+    "total_discovered": 17440,
+    "approved_pending_harvest": 16578,
     "harvested_count": 0,
     "rejected_count": 862,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 16535,
+      "COMMUNITY_AND_EXPERT": 16537,
       "OFFICIAL_DOCUMENTATION": 521,
       "STANDARDS_AND_SPECIFICATIONS": 213,
       "ENGINEERING_BLOGS": 9,
@@ -377632,6 +377632,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/onejs-one-learnings.md",
         "fileName": "onejs-one-learnings.md"
+      }
+    },
+    "SRC-D98F4525ECDE": {
+      "id": "SRC-D98F4525ECDE",
+      "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
+      "title": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T09:00:22.652Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-learnings.md",
+        "fileName": "hf-ukisai-swift-qwen4-35b-a3b-learnings.md"
+      }
+    },
+    "SRC-46CA54C139FA": {
+      "id": "SRC-46CA54C139FA",
+      "url": "https://linear.app/temporal/issue/MTC-919",
+      "title": "https://linear.app/temporal/issue/MTC-919",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-12T09:00:25.834Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
+        "fileName": "temporalio-temporal-learnings.md"
       }
     }
   }

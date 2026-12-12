@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-2Q19",
-    "timestamp": "2026-12-10T09:07:14.637Z",
-    "repository": "CompVis/stable-diffusion-v1-4",
-    "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
-    "contentHash": "55e9d161f68f74ec864b0b1999067fe7de7a9066e2d2fa5702dfee3cca526ff0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-2RYA",
-    "timestamp": "2026-12-10T09:07:17.122Z",
-    "repository": "google/tcmalloc",
-    "learningId": "learn-github-google-tcmalloc",
-    "contentHash": "35491f57124c5e800e9c990196fb73c4645ccbc388163ef5444f23620d9caf80",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-JNXB",
-    "timestamp": "2026-12-10T09:20:25.055Z",
-    "repository": "hexgrad/Kokoro-82M",
-    "learningId": "learn-huggingface-hexgrad-kokoro-82m",
-    "contentHash": "8559afa3ce7e10aab14a5a5a35cacd5496c4d95c4cbc252f9ae5de018969f0ff",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-JZY3",
-    "timestamp": "2026-12-10T09:20:40.635Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "3638582dead51d1aad20b92acfc8817c4977395bc17cfffe57ca6a66bb4a1a2c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-K09L",
     "timestamp": "2026-12-10T09:20:41.049Z",
     "repository": "Mintplex-Labs/anything-llm",
@@ -7492,6 +7432,66 @@
     "contentHash": "b947ede3fcc771709eea5afccf228c0b211b750547c833d56329333d6025f3e9",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-OKFI",
+    "timestamp": "2026-12-12T08:59:34.638Z",
+    "repository": "ukisai/Swift-Qwen4-35B-A3B",
+    "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b",
+    "contentHash": "c690bb5340b42f865739d63f3150e980cc70a0c58a9a48df1fc14bda1c1eee23",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-OM2J",
+    "timestamp": "2026-12-12T08:59:36.763Z",
+    "repository": "BAAI/bge-large-en-v1.5",
+    "learningId": "learn-huggingface-baai-bge-large-en-v1-5",
+    "contentHash": "30e75d956bbb7fb4ec311b956efcc72e84c5e47d444bac4c6b4a71f4c517bb79",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-OTMK",
+    "timestamp": "2026-12-12T08:59:46.556Z",
+    "repository": "temporalio/temporal",
+    "learningId": "learn-github-temporalio-temporal",
+    "contentHash": "db15c133efd6ea2ba0d7efa6a8105c136ce8ba01a29727ac1adb6bdba74d36a8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-OXJG",
+    "timestamp": "2026-12-12T08:59:51.628Z",
+    "repository": "RediSearch/RediSearch",
+    "learningId": "learn-github-redisearch-redisearch",
+    "contentHash": "173142c6cd133688a9485d0c6750fc48e02ab52629a4b9d8114b08569319b919",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

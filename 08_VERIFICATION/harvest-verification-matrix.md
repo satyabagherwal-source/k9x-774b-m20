@@ -18348,3 +18348,8 @@
 | `CYCLE-20261212-A3SN` | `2026-12-12T08:48:19.895Z` | `massCodeIO/massCode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13647` | Yes (`0b84f538...`) |
 | `CYCLE-20261212-ANIX` | `2026-12-12T08:48:45.465Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13648, Rule 13649, Rule 13650` | Yes (`b947ede3...`) |
 | `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T08:49:30.455Z` | `masscodeio-masscode` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-B0E7892B` [Domain L] | Yes (`4c5a4987...`) |
+| `CYCLE-20261212-OKFI` | `2026-12-12T08:59:34.638Z` | `ukisai/Swift-Qwen4-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-learnings.md` | Yes (`c690bb53...`) |
+| `CYCLE-20261212-OM2J` | `2026-12-12T08:59:36.763Z` | `BAAI/bge-large-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-large-en-v1.5-learnings.md` | Yes (`30e75d95...`) |
+| `CYCLE-20261212-OTMK` | `2026-12-12T08:59:46.556Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13651` | Yes (`db15c133...`) |
+| `CYCLE-20261212-OXJG` | `2026-12-12T08:59:51.628Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13652` | Yes (`173142c6...`) |
+| `CYCLE-2026-12-12-PROJ-EVOLVE` | `2026-12-12T09:00:22.562Z` | `hf-ukisai-swift-qwen4-35b-a3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C41FEF69` [Domain D] | Yes (`cb616e8f...`) |

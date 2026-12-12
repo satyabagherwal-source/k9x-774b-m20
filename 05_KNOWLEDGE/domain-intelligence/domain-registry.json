@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T08:49:38.144Z",
-  "total_records": 3900,
+  "last_updated": "2026-12-12T09:00:26.624Z",
+  "total_records": 3903,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1331,
+      "total": 1334,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1446,7 +1446,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-ace-music-ace-music-v1-flash-learnings-core-i",
         "DOM-D-46D20388",
         "DOM-D-74E62D08",
-        "DOM-D-DA30AD9E"
+        "DOM-D-DA30AD9E",
+        "domain_intelligence-research-knowledge-intelligence-ukisai-swift-qwen4-35b-a3b-core-invariants",
+        "DOM-D-C41FEF69",
+        "domain_intelligence-research-knowledge-intelligence-hf-ukisai-swift-qwen4-35b-a3b-learnings-core-inv"
       ]
     },
     "E": {
@@ -18035,8 +18038,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-large-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-large-en-v1-5-research-knowledge-intelligence-baai-bge-large-en-v1-5.md",
       "repository": "BAAI/bge-large-en-v1.5",
-      "content_hash": "17c28d62d147b2d5d4d975138b80217a99609070a8e1d564ccfbd39dfc041408",
-      "created_at": "2026-12-11T07:16:17.759Z"
+      "content_hash": "f1450bb90c2bc623c2f36d9850bf3783182c08e36bd1725a13a613ff249efc7b",
+      "created_at": "2026-12-12T08:59:37.089Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-core-invariants",
@@ -18113,8 +18116,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-large-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-large-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-.md",
       "repository": "hf-baai-bge-large-en-v1.5-learnings",
-      "content_hash": "887a51cb10522905336d83601f793e301673abc5324126f47a37d959768d77f1",
-      "created_at": "2026-12-11T07:16:36.174Z"
+      "content_hash": "1a3bb7f4fc548f14b452e16a7fc69cd20bbd42c3e52b209d7adc6e2b1a632faf",
+      "created_at": "2026-12-12T09:00:25.223Z"
     },
     "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-learnings-core-invariants",
@@ -21729,8 +21732,8 @@
       "title": "Architecture Intelligence: temporalio/temporal Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-architecture-intelligence-temporalio-temporal-core-invariant.md",
       "repository": "temporalio/temporal",
-      "content_hash": "36a033170c128089fa6b39b19e6f6043834431294c330ac38f00393731eccd4e",
-      "created_at": "2026-12-09T16:44:10.596Z"
+      "content_hash": "500b46d469a4595841f43bc116d941b28233bb0f89dae20573b5eda343f3fe39",
+      "created_at": "2026-12-12T08:59:47.121Z"
     },
     "DOM-D-3FA9CA89": {
       "record_id": "DOM-D-3FA9CA89",
@@ -21789,8 +21792,8 @@
       "title": "Architecture Intelligence: temporalio-temporal-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-learnings-architecture-intelligence-temporalio-temporal-lear.md",
       "repository": "temporalio-temporal-learnings",
-      "content_hash": "8490237ad4daac18d31adcfe8a4dcfb4d45df63b42f59db946e0326adca81cac",
-      "created_at": "2026-12-09T16:44:20.540Z"
+      "content_hash": "3378e76ecdb203f8d6f4635e0824756592735432c9d55202cfb48a102f517279",
+      "created_at": "2026-12-12T09:00:26.624Z"
     },
     "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants",
@@ -29451,8 +29454,8 @@
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "repository": "RediSearch/RediSearch",
-      "content_hash": "762f0b3867ebca39435f225ade3db951f257be5b96edab6956d46179a679877c",
-      "created_at": "2026-12-10T06:03:23.250Z"
+      "content_hash": "5550627ee3eb028a5ec5ef63de7623cc643fc1559cc2bf18c9411120d954da13",
+      "created_at": "2026-12-12T08:59:52.238Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants",
@@ -68705,6 +68708,66 @@
       "repository": "masscodeio-masscode-learnings",
       "content_hash": "5d194e818f649f85409972439139b96b81761143de279967c9eac7deb6555883",
       "created_at": "2026-12-12T08:49:32.780Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ukisai-swift-qwen4-35b-a3b-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-qwen4-35b-a3b-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: ukisai/Swift-Qwen4-35B-A3B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-qwen4-35b-a3b-research-knowledge-intelligence-ukisai-swift-qwen4.md",
+      "repository": "ukisai/Swift-Qwen4-35B-A3B",
+      "content_hash": "bbc9dd61f98e963a6d6a815ebacdba7fb3b85f65a7b3b1a201e5aa7420a7f769",
+      "created_at": "2026-12-12T08:59:34.952Z"
+    },
+    "DOM-D-C41FEF69": {
+      "record_id": "DOM-D-C41FEF69",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): ukisai/Swift-Qwen4-35B-A3B",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B))  \n> **Source Version**: `hf-ukisai-sw`  \n> **License**: Open-Source",
+      "content_hash": "cb616e8f5c2a9bb9874a3b699ce3e417862874ed9bb41afc4dd32a214e1558d6",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-learnings.md`  \n> **Source**: huggingface ([https://hu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-learnings.md`  \n> **Source**: huggingface ([https://hu",
+      "provenance": {
+        "source_uri": "project://hf-ukisai-swift-qwen4-35b-a3b/hf-ukisai-swift-qwen4-35b-a3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-12T08:59:55.355Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ukisai-swift-qwen4-35b-a3b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-ukisai-swift-qwen4-35b-a3b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-12T09:00:22.493Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ukisai-swift-qwen4-35b-a3b-learnings-core-inv": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ukisai-swift-qwen4-35b-a3b-learnings-core-inv",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-ukisai-swift-qwen4-35b-a3b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-qwen4-35b-a3b-learnings-research-knowledge-intelligence-hf-ukisa.md",
+      "repository": "hf-ukisai-swift-qwen4-35b-a3b-learnings",
+      "content_hash": "7195e346556f2456dcc93a395cb576880dce0775168beead91211dfdd07e0485",
+      "created_at": "2026-12-12T09:00:23.153Z"
     }
   }
 }

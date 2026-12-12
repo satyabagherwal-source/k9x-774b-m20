@@ -24025,5 +24025,17 @@
     "qualityScore": 3913,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-12T08:41:44.604Z"
+  },
+  {
+    "name": "ukisai/Swift-Qwen4-35B-A3B",
+    "fullName": "ukisai/Swift-Qwen4-35B-A3B",
+    "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: ukisai/Swift-Qwen4-35B-A3B (199 likes, 0 downloads)",
+    "likes": 199,
+    "downloads": 0,
+    "qualityScore": 1990,
+    "discoveredAt": "2026-12-12T08:57:19.295Z"
   }
 ]

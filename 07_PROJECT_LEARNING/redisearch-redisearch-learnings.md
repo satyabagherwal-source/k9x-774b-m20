@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source**: github ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
-> **Source Version**: `c9b6c9ea`  
+> **Source Version**: `4d643e7f`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T06:03:21.315Z  
+> **Timestamp**: 2026-12-12T08:59:50.253Z  
 > **Learning ID**: `learn-github-redisearch-redisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T06:03:21.310Z  
+> **Harvest Timestamp**: 2026-12-12T08:59:50.249Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A query and indexing engine for Redis, providing secondary indexing, full-text search, vector similarity search and aggregations.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6248 stars
+- **Stars / Engagement**: 6250 stars
 
 ---
 
@@ -619,6 +619,7 @@ import {
   type Evidence,
   type FileRef,
   type Finding,
+  type GateWaiver,
   type Measurement,
   type NewFinding,
   type Retro,
@@ -815,7 +816,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
       },
       run: (input, thread, signal) =>
         withOwnedJob(tool('amend'), thread, async (state) => {
-          const { jo
+ 
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/gates.ts`
@@ -868,8 +869,10 @@ export async function checkClaim<X extends object>(o: {
   stage: Stage;
   base: string;
   candidate: string;
+  /** Whether an operator waived `problem` for this claim. */
+  waived?: (problem: string) => boolean;
 }): Promise<string[]> {
-  const { root, vcs, profile, state, stage, base, candidate } = o;
+  const { root, vcs, profile, state, stage, base, candidate, waived = () => false } = o;
   const { plan } = state.job;
   const files = parseDiff(await vcs.diff(base, candidate));
   const own = files.filter((f) => profile.classify(f.path) !== 'generated');
@@ -879,9 +882,13 @@ export async function checkClaim<X extends object>(o: {
     own.map((f) => f.path),
     paths,
   );
-  if (stray.length)
-    return [`it changes ${stray.join(', ')}, outside ${paths.join(', ')}; revert or amend`];
-  const problems = blankOnlyFiles(own).map((p) => `${p} changes only blank lines; restore it`);
+  const problems = stray.length
+    ? [`it changes ${stray.join(', ')}, outside ${paths.join(', ')}; revert or amend`]
+    : [];
+  // Out of scope, the other gates only add noise, unless an operator waived the scope problem:
+  // then they run, so that waiver lets nothing else through.
+  if (problems.length && !waived(problems[0])) return problems;
+  problems.push(...blankOnlyFiles(own).map((p) => `${p} changes only blank lines; restore it`));
   for (const { path } of files) {
     const before = await vcs.readFileAt(base, path);
     const after = await vcs.readFileAt(candidate, path);
@@ -1291,8 +1298,16 @@ export interface Job<X = {}> {
     at: string;
     by: string;
   }[];
+  /**
+   * Gate problems operators accepted, each for one revision of a stage, worded exactly as the gate
+   * reported it. Claiming that revision again leaves only that problem out; every other gate,
+   * check and review still runs.
+   */
+  gateWaivers: GateWaiver[];
   /** The last claim the floor refused, which an operator may waive. */
   floorRefusal?: { stage: Stage; candidate: string; tokens: number; floor: number };
+  /** The gate problems of the last claim the gates refused, which an operator may waive. */
+  gateRefusal?: { stage: Stage; candidate: string; problems: string[] };
   /** The size band of the last measured claim, refused or not, and how often it repeated. */
   pressure?: { band: Band; repeats: number; stage: Stage; tokens: number };
   started: string;
@@ -1321,6 +1336,15 @@ export interface Job<X = {}> {
   /** {@link progressMark} at the last automatic continuation. */
   continued?: string;
   retro?: Retro;
+}
+
+export interface GateWaiver {
+  stage: Stage;
+  candidate: string;
+  problem: string;
+  reason: string;
+  at: string;
+  by: string;
 }
 
 /** What one assessment of a candidate showed, bound to its stage, base and plan. */
@@ -1455,21 +1479,7 @@ export interface Retro {
 export function hash(...parts: unknown[]): string {
   const sorted = (_: string, value: unknown) =>
     value && typeof value === 'object' && !Array.isArray(value)
-      ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)))
-      : value;
-  return createHash('sha256').update(JSON.stringify(parts, sorted)).digest('hex').slice(0, 16);
-}
-
-export function newState<X extends object>(owner: string, plan: Plan<X>): State<X> {
-  const job: Job<X> = {
-    ...{ owner, plan, planHash: '', started: new Date().toISOString() },
-    ...{ sourceTokens: 0, sizeGrants: [], floorWaivers: [], benchWaivers: [] },
-    ...{ admitted: {}, prs: {}, used: 0, grants: [], created: 0, delivered: 0, posted: [] },
-  };
-  return { job, evidence: [], findings: {} };
-}
-
-export const budget = (job: Job) =
+      ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.local
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/plan.ts`
@@ -1944,993 +1954,257 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b35a6dc4` (2026-12-09)
-**Commit Message**: rust-port: let operators waive a benchmark regression (#12867)
+### Incident Patch 1: `a5d3ffe5` (2026-12-11)
+**Commit Message**: [MOD-22069] Fix safe loader memory leaks on upstream EOF or error (#12895)
 
-A stage whose bench check measures Rust slower than C could never be
-admitted, even when a maintainer accepts the regression and judges
-performance with macro benchmarks instead.
+Fix safe loader scratch result leaks on EOF and error
 
-The operator-only command 'Waive a benchmark regression' offers the
-latest claim that failed only on a measured slowdown, never a crashed or
-incompletely measured bench, and records the operator's reason. The
-waiver covers one stage, one exact revision and one bench command.
-Claiming that revision again runs every check; the bench stays recorded
-as failed, its finding closes as waived rather than passed, and the
-cited tests, reproductions, reviewers and admission go on as usual.
-Reviewers and the stage PR are told it failed and why it was waived.
-A new revision needs another waiver.
-
-Amp-Thread-ID: https://ampcode.com/threads/T-0bedf2fc-45be-46d5-863d-7ff3f947472c
+Amp-Thread-ID: https://ampcode.com/threads/T-87d7586e-f7da-47d9-8472-238e77c525ae
 
 Co-authored-by: Amp <[REDACTED_EMAIL]>
 
-**File**: `.amp/plugins/rust-port/README.md` (modified, +10/-1)
+**File**: `src/result_processor.c` (modified, +1/-0)
 ```diff
-@@ -80,7 +80,16 @@ and changed-part diff. A claim under an unreviewed plan is refused. Each
-    floor withdraws the refusal from waiving.
- 2. **Checks**, in cost-ordered groups, one at a time: every check in a group runs and its failures
-    are reported together, stopping before the next group if any failed. Bench runs alone, last;
--   then every fixed finding's reproduction.
-+   then every fixed finding's reproduction. A maintainer who accepts a benchmark slowdown, say to
-+   judge it with macro benchmarks instead, has an operator run **rust-port: Waive a benchmark
-+   regression** in the worker's thread. It offers the latest claim of a stage that failed only
-+   because a bench check measured Rust too slow, never a bench that crashed or measured
-+   incompletely, and records the reason given. Claiming that exact revision again runs every
-+   check; that bench command's slowdown stays a failure in the evidence, its finding closes as
-+   `waived`, not `passed`, and the cited tests, reproductions, reviewers and admission go on as
-+   usual. Reviewers and the PR are told it failed and why it was waived. A waiver covers one
-+   revision and one bench command: any other failure still holds the claim back, and a fix in
-+   a new revision, even a rebase, needs another.
- 3. **Reviewers**, if all passed: one thread per role for the whole job, including the plan and
-    its amendments. Threads rotate near 200k context tokens with their role's open and closed
-    findings. A finding blocks only if its failing test fails, its deletion keeps the tests
+@@ -1764,6 +1764,7 @@ static int rpSafeLoaderNext_Accumulate(ResultProcessor *rp, SearchResult *res) {
+       break;
+     }
+   }
++  SearchResult_Destroy(&resToBuffer);
+   rp->parent->resultLimit = bufferLimit; // Restore the result limit
+   // A stop requested by this loader's checkpoint under a RETURN stop policy still ends the query
+   // after this buffer. A stop held upstream ends it when that stage runs out of rows.
 ```
 
-**File**: `.amp/plugins/rust-port/amp/plugin.ts` (modified, +26/-0)
+**File**: `tests/pytests/test_multithread.py` (modified, +23/-0)
 ```diff
-@@ -398,6 +398,32 @@ export default async function (amp: PluginAPI) {
-     },
-   );
+@@ -15,6 +15,29 @@ def initEnv(moduleArgs: str = 'WORKERS 1', **kwargs):
+     return env
  
-+  command(
-+    'waive-bench',
-+    'Waive a benchmark regression',
-+    "Operator-only: accept one revision's benchmark slowdown, with the reason, so its claim goes on",
-+    async (ctx) => {
-+      const refusal = await port.benchRefusal();
-+      if (!refusal) return ctx.ui.notify('No claim is held back only by a benchmark slowdown');
-+      const { stage, candidate, command, problem } = refusal;
-+      const WAIVE = `Waive it for ${stage} at ${candidate.slice(0, 10)}`;
-+      const choice = await ctx.ui.select({
-+        title: 'Waive the benchmark regression?',
-+        message: `${stage} at ${candidate}: \`${command}\` failed: ${problem}\n\nA waiver lets this exact revision's slowdown in this check through, recorded as a failure with your reason on its PR. Claiming it again runs every check, the cited tests, reproductions and reviewers; any other failure still holds it back. A new revision needs a new waiver.`,
-+        options: [WAIVE, 'Keep the benchmark gate'],
-+        requireHuman: true,
-+      });
-+      if (choice !== WAIVE) return;
-+      const reason = await ctx.ui.input({
-+        title: 'Why is this regression accepted?',
-+        helpText: 'Recorded with the waiver and shown on the stage PR.',
-+        requireHuman: true,
-+      });
-+      if (!reason?.trim()) return ctx.ui.notify('No reason given, so nothing was waived');
-+      await port.waiveBench(refusal, reason, amp.system.user?.email ?? 'unknown');
-+    },
-+  );
+ 
++@skip(cluster=True)
++def test_safe_loader_upstream_error_cleanup():
++    """An APPLY error must release the scratch result's document metadata reference."""
++    env = initEnv()
++    env.expect('FT.CREATE', 'idx', 'SCHEMA', 't', 'TEXT', 'n', 'NUMERIC', 'SORTABLE').ok()
++    getConnectionByEnv(env).execute_command('HSET', 'doc:0', 't', 'hello')
++    env.expect('FT.AGGREGATE', 'idx', '*', 'APPLY', '@n * 2', 'AS', 'doubled',
++               'GROUPBY', 1, '@t', 'REDUCE', 'COUNT', 0, 'AS', 'count').error().contains(
++        'Could not find the value for a parameter name, consider using EXISTS if applicable for n')
 +
-   command(
-     'settle',
-     'Settle a disputed finding',
++
++@skip(cluster=True)
++def test_safe_loader_upstream_eof_cleanup():
++    """A pager reaching EOF must release scratch row storage, checked by LeakSanitizer."""
++    env = initEnv()
++    env.expect('FT.CREATE', 'idx', 'SCHEMA', 'v', 'VECTOR', 'FLAT', 6,
++               'TYPE', 'FLOAT32', 'DIM', 1, 'DISTANCE_METRIC', 'L2').ok()
++    vector = b'\x00\x00\x80\x3f'
++    getConnectionByEnv(env).execute_command('HSET', 'doc:0', 'v', vector)
++    env.expect('FT.SEARCH', 'idx', '*=>[KNN 1 @v $vec]', 'LIMIT', 1, 10,
++               'PARAMS', 2, 'vec', vector, 'DIALECT', 2).equal([1])
++
++
+ @skip(cluster=True)
+ def test_workers_pause_nowait():
+     """Pause dispatch while a query is parked and keep the next query queued until resume."""
 ```
 
-**File**: `.amp/plugins/rust-port/core/checks.ts` (modified, +19/-2)
+---
+
+### Incident Patch 2: `5a278dfd` (2026-12-10)
+**Commit Message**: rust-port: require swap mutants only for Rust code it adds (#12889)
+
+The swap gate asked for a mutants check whenever the swap touched Rust
+outside its FFI crate. A swap that only deletes a C benchmark's build
+script or links the FFI crate in with extern crate or use gives cargo
+mutants nothing to mutate, so the check then fails as finding no mutants
+and the swap cannot be admitted either way.
+
+The gate now counts a file only when its added lines hold code beyond
+comments, attributes, use, extern crate and mod declarations. Any added
+function, statement or macro call still requires the check.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-27668eac-9c6c-45c6-9f95-f3aa32891648
+
+**File**: `.amp/plugins/rust-port/c-to-rust/port.ts` (modified, +20/-2)
 ```diff
-@@ -40,8 +40,19 @@ export interface CheckResult extends Check {
-    * performance claim is measured by.
-    */
-   measurements?: Record<string, number>;
-+  /** The operator who let this failed check's {@link slowdown} through, and why; it still failed. */
-+  waived?: { by: string; at: string; reason: string };
+@@ -308,8 +308,12 @@ export async function checkSwap(
+       `${o.stage} changes the pure crate ${o.rust} writes (${misplaced.join(', ')}): move these ` +
+         `changes into the ${o.rust} commit, claim ${o.rust} again, then rebase ${o.stage} onto it`,
+     );
+-  // Exports are not mutation candidates, but other Rust the swap adds is.
+-  const pure = changed.filter((f) => layout.isPure(f) && !misplaced.includes(f));
++  // Exports are not mutation candidates, but other Rust the swap adds is. Deleted lines, imports
++  // and linkage, such as a removed build script or an `extern crate`, give it nothing to mutate.
++  const pure = o.files
++    .filter((f) => changed.includes(f.path) && layout.isPure(f.path) && addsCode(f.added))
++    .map((f) => f.path)
++    .filter((f) => !misplaced.includes(f));
+   if (pure.length && !o.plan.stages[o.stage].checks.flat().some((c) => c.kind === 'mutants'))
+     problems.push(
+       `${o.stage} changes Rust outside its FFI crate (${pure.join(', ')}): add a mutants check`,
+@@ -353,6 +357,20 @@ export async function checkSwap(
+   return problems;
  }
  
-+/** Whether a check holds its stage back: it failed, and no operator waived the failure. */
-+export const fails = (c: CheckResult) => !!c.problem && !c.waived;
-+
 +/**
-+ * Whether a check failed only because a benchmark judge found Rust too slow: it measured every
-+ * benchmark, so the failure is a regression an operator may waive, not a broken run.
++ * Whether added Rust lines hold anything but comments, attributes, `use`, `extern crate` and
++ * `mod` declarations: code cargo mutants could mutate. A macro call counts, since it may expand
++ * to code.
 + */
-+export const slowdown = (c: CheckResult) => c.kind === 'bench' && !!c.problem && !!c.measurements;
-+
- /** Where checks and trials run: the checkout, a directory for their logs, and the claim's signal and environment. */
- export interface CheckEnv {
-   root: string;
-@@ -53,6 +64,8 @@ export interface CheckEnv {
-   plan: Plan<any>;
-   judges: Record<string, Judge<any>>;
-   debug: (message: string) => void;
-+  /** The operator's waiver of a failed check's slowdown, if one covers it. */
-+  waive?: (result: CheckResult) => CheckResult['waived'];
- }
- 
- export const readLog = async (path: string) =>
-@@ -84,11 +97,15 @@ export async function runChecks(run: CheckEnv, groups: Check[][]): Promise<Check
-                 plan,
-               });
-       Object.assign(result, verdict);
-+      if (slowdown(result)) {
-+        const waived = run.waive?.(result);
-+        if (waived) result.waived = waived;
-+      }
-       run.debug(
--        `check \`${check.command}\` ${result.problem ?? 'passed'} in ${result.ms}ms: ${log}`,
-+        `check \`${check.command}\` ${result.problem ?? 'passed'}${result.waived ? ` (waived by ${result.waived.by})` : ''} in ${result.ms}ms: ${log}`,
-       );
-       results.push(result);
--      failed ||= !!result.problem;
-+      failed ||= fails(result);
-     }
-     if (failed) break;
-   }
-```
-
-**File**: `.amp/plugins/rust-port/core/engine.ts` (modified, +107/-18)
-```diff
-@@ -24,7 +24,15 @@
-  */
- import { mkdir, writeFile } from 'node:fs/promises';
- import { join } from 'node:path';
--import { readLog, runChecks, testRan, type CheckEnv, type CheckResult } from './checks.ts';
-+import {
-+  fails,
-+  readLog,
-+  runChecks,
-+  slowdown,
-+  testRan,
-+  type CheckEnv,
-+  type CheckResult,
-+} from './checks.ts';
- import {
-   confirmProposals,
-   performanceVerdict,
-@@ -596,6 +604,11 @@ export function engine<X extends object>(o: EngineOptions<X>) {
-       job.used++;
-       evidence = result.evidence;
-       state.evidence.push(evidence);
-+      // A waived slowdown failed again: its finding closes as waived, never as passed.
-+      for (const c of evidence.checks.filter((c) => c.waived))
-+        for (const f of outstanding(state))
-+          if (f.stage === stage && f.key === checkKey(stage, c))
-+            f.closed = { resolution: 'waived', reason: c.waived!.reason, approvedBy: c.waived!.by };
-       replaceFindings(state, stage, 'check', await checkFailures(evidence));
-       addFindings(state, result.findings);
-       // Saved before the forge is asked, so a forge failure cannot lose the evidence.
-@@ -744,6 +757,12 @@ export function engine<X extends object>(o: EngineOptions<X>) {
-     const env: CheckEnv = {
-       ...{ root, dir, vcs, signal: stop, plan: job.plan, judges: profile.judges, debug },
-       vars: { ...profile.checkEnv, CLAIM_BASE: base, CLAIM_CANDIDATE: candidate },
-+      waive: (c) => {
-+        const w = job.benchWaivers.find(
-+          (w) => w.stage === stage && w.candidate === candidate && w.command === c.command,
-+        );
-+        return w && { by: w.by, at: w.at, reason: w.reason };
-+      },
-     };
-     const planned = job.plan.stages[stage].checks;
-     const checks: CheckResult[] = await runChecks(env, planned);
-@@ -755,7 +774,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
-       });
-     // A failed check already rejects the candidate, and the checks after it ran none of their
-     // tests, so neither the cited tests nor the fixes' reproductions are looked at.
--    const rejected = checks.some((c) => c.problem);
-+    const rejected = checks.some(fails);
-     if (!rejected) {
-       const logs = (await Promise.all(checks.map((c) => readLog(c.log)))).join('\n');
-       const unrun = citedTests(job.plan, stage).filter((t) => !testRan(logs, t.name));
-@@ -776,7 +795,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
-     }
- 
-     const earlier = reviewedEvidence(state, stage);
--    const failing = checks.some((c) => c.problem);
-+    const failing = checks.some(fails);
-     const same = failing
-       ? undefined
-       : earlier.find((e) => e.patch === patch && e.plan === stagePlanHash(job, stage));
-@@ -796,6 +815,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
-         amendments: job.amendments?.slice(prior?.amendments ?? 0),
-         stat: diffStat(parseDiff(text)),
-         notes: profile.describeChange?.(parseDiff(text)),
-+        waived: checks.filter((c) => c.waived),
-         ...{ signal: stop, timeoutMs, debug },
-       });
-     }
-@@ -815,26 +835,33 @@ export function engine<X extends object>(o: EngineOptions<X>) {
-     return { evidence, findings };
-   }
- 
--  /** Failed checks, as findings that only a later passing assessment closes. */
-+  /**
-+   * Failed checks, as findings that only a later passing assessment, or the operator's waiver of
-+   * the same revision's slowdown, closes.
-+   */
-   async function checkFailures(evidence: Evidence): Promise<NewFinding[]> {
-     const { stage, candidate } = evidence;
-     return Promise.all(
--      evidence.checks
--        .filter((c) => c.problem)
--        .map(async (c) => {
--          const tail = (await readLog(c.log)).trimEnd().split('\n').slice(-20).join('\n');
--          return {
--            ...{ key: `check:${stage}:${c.kind}:${c.command}`, source: 'check' as const, stage },
--            ...{ revision: candidate, blocking: true, title: `${c.kind} check ${c.problem}` },
--            body: [c.log && `Log: ${c.log}`, 'Fix the failure and claim again.', tail]
--              .filter(Boolean)
--              .join('\n'),
--            links: [],
--          };
--        }),
-+      evidence.checks.filter(fails).map(async (c) => {
-+        const tail = (await readLog(c.log)).trimEnd().split('\n').slice(-20).join('\n');
-+        const waivable =
-+          slowdown(c) &&
-+          `Only an operator can accept this slowdown for this exact revision, with ${profile.name}: Waive a benchmark regression; if a maintainer accepted it, report that with ${tool('blocked')}.`;
-+        return {
-+          ...{ key: checkKey(stage, c), source: 'check' as const, stage },
-+          ...{ revision: candidate, blocking: true, title: `${c.kind} check ${c.problem}` },
-+          body: [c.log && `Log: ${c.log}`, 'Fix the failure and claim again.', waivable, tail]
-+            .filter(Boolean)
-+            .join('\n'),
-+          links: [],
-+        };
-+      }
-```
-
-**File**: `.amp/plugins/rust-port/core/job.ts` (modified, +28/-6)
-```diff
-@@ -12,7 +12,7 @@
-  * findings, which are everything left to do. Functions here only read and change that state.
-  */
- import { createHash } from 'node:crypto';
--import type { CheckResult } from './checks.ts';
-+import { fails, type CheckResult } from './checks.ts';
- import type { Band } from './size.ts';
- import { planParts, type Amendment, type Plan } from './plan.ts';
- import type { PR, Stage } from './ports.ts';
-@@ -57,6 +57,20 @@ export interface Job<X = {}> {
-     by: string;
-     applied?: { tokens: number; evidence: number };
-   }[];
-+  /**
-+   * Benchmark slowdowns operators accepted, each for one bench `command` of one revision of a
-+   * stage, with the failure they saw. Claiming that revision again runs every check, and lets that
-+   * command's slowdown through, as a failure, to the cited tests, reproductions and reviewers.
-+   */
-+  benchWaivers: {
-+    stage: Stage;
-+    candidate: string;
-+    command: string;
-+    problem: string;
-+    reason: string;
-+    at: string;
-+    by: string;
-+  }[];
-   /** The last claim the floor refused, which an operator may waive. */
-   floorRefusal?: { stage: Stage; candidate: string; tokens: number; floor: number };
-   /** The size band of the last measured claim, refused or not, and how often it repeated. */
-@@ -155,8 +169,11 @@ export interface Finding {
-   /** The PRs a reply was posted on. */
-   answered?: number[];
-   closed?: {
--    /** `superseded`: the same failure was reported again on a newer revision. */
--    resolution: 'fixed' | 'no-change' | 'passed' | 'superseded';
-+    /**
-+     * `superseded`: the same failure was reported again on a newer revision. `waived`: the check
-+     * failed again, but an operator, `approvedBy`, accepted its slowdown for the `reason` given.
-+     */
-+    resolution: 'fixed' | 'no-change' | 'passed' | 'superseded' | 'waived';
-     reason?: string;
-     evidence?: FileRef[];
-     /** Who accepted the no-change of a confirmed reviewer finding: its reviewer or a human. */
-@@ -226,7 +243,7 @@ export function hash(...parts: unknown[]): string {
- export function newState<X extends object>(owner: string, plan: Plan<X>): State<X> {
-   const job: Job<X> = {
-     ...{ owner, plan, planHash: '', started: new Date().toISOString() },
--    ...{ sourceTokens: 0, sizeGrants: [], floorWaivers: [] },
-+    ...{ sourceTokens: 0, sizeGrants: [], floorWaivers: [], benchWaivers: [] },
-     ...{ admitted: {}, prs: {}, used: 0, grants: [], created: 0, delivered: 0, posted: [] },
-   };
-   return { job, evidence: [], findings: {} };
-@@ -299,7 +316,8 @@ export const evidenceFor = (
-       e.stage === stage && e.candidate === o.candidate && e.base === o.base && e.plan === o.plan,
-   );
- 
--export const passed = (evidence: Evidence) => evidence.checks.every((c) => !c.problem);
-+/** Whether nothing in the evidence holds the stage back; a waived slowdown still shows as failed. */
-+export const passed = (evidence: Evidence) => !evidence.checks.some(fails);
- 
- /** The stage's reviewed evidence, including before amendments, oldest first. */
- export const reviewedEvidence = (state: State, stage: Stage) =>
-@@ -539,7 +557,11 @@ export function runReport(state: State): string {
-     `- ${assessed.join('; ')}.`,
-     `- ${findings.length} findings: ${tally((f) => f.source, ['review', 'plan', 'comment', 'check', 'ci'])}. ` +
-       `${reviewed.filter((f) => f.blocking).length} of ${reviewed.length} reviewer findings confirmed or citing a rule.`,
--    `- Closed: ${tally((f) => f.closed?.resolution, ['fixed', 'no-change', 'passed', 'superseded'])}.`,
-+    `- Closed: ${tally((f) => f.closed?.resolution, ['fixed', 'no-change', 'passed', 'superseded', 'waived'])}.`,
-+    ...job.benchWaivers.map(
-+      (w) =>
-+        `- \`${w.stage}\` at ${w.candidate.slice(0, 10)}: benchmark regression waived by ${w.by} on ${w.at}: ${w.reason} The check \`${w.command}\` failed: ${w.problem}`,
-+    ),
-     ...Object.entries(job.merged ?? {}).map(
-       ([s, m]) => `- \`${s}\` merged as #${m!.number} in ${m!.commit.slice(0, 10)}.`,
-     ),
-```
-
-**File**: `.amp/plugins/rust-port/core/review.ts` (modified, +5/-1)
-```diff
-@@ -11,6 +11,7 @@
-  * Reviewer threads: what they are told, how a stage's reviewers run, and the proposals they reply
-  * with, which {@link confirmProposals} then tries.
-  */
-+import type { CheckResult } from './checks.ts';
- import type { FileRef, Finding, Measurement, Repro } from './job.ts';
- import { describePlan, type Amendment, type Plan } from './plan.ts';
- import type { Host, Profile, Stage } from './ports.ts';
-@@ -82,6 +83,8 @@ interface StageReview<X extends object> {
-   stat: string;
-   /** What the profile asks reviewers to look at in this diff. */
-   notes?: string;
-+  /** Checks that failed on a slowdown an operator waived, so reviewers are not told they passed. */
-+  waived?: CheckResult[];
- }
- 
- const at = (r: { path: string; line?: number }) => `${r.path}${r.line ? `:${r.line}` : ''}`;
-@@ -142,9 +145,10 @@ ${o.stat}
- 
- These checks passed: ${checks
-     .flat()
-+    .filter((c) => !o.waived?.some((w) => w.command === c.command))
-     .map((c) => `\`${c.command}\``)
-     .join(', ')}.
--${o.notes ? `\n${o.notes}\n` : ''}
-+${(o.waived ?? []).map((w) => `\`${w.command}\` failed: ${w.problem} ${w.waived!.by} waived it: ${w.waived!.reason}\n`).join('')}${o.notes ? `\n${o.notes}\n` : ''}
- Repository rules are in ${o.profile.ruleFiles}.
- 
- ## The plan
-```
-
-**File**: `.amp/plugins/rust-port/core/state-file.ts` (modified, +1/-0)
-```diff
-@@ -54,6 +54,7 @@ export function stateFile<X>(o: {
-     }
-     state.job.sizeGrants ??= [];
-     state.job.floorWaivers ??= [];
-+    state.job.benchWaivers ??= [];
-     for (const finding of Object.values(state.findings) as any[]) {
-       const reviewer = finding.reviewer;
-       if (reviewer?.label) {
-```
-
-**File**: `.amp/plugins/rust-port/core/test/engine.test.ts` (modified, +89/-0)
-```diff
-@@ -231,6 +231,95 @@ test('an operator waiver lets one refused revision past the floor, then bounds l
-   assert.match(await run('claim', { stage: 'a', revision: same }), /Stage a admitted/);
- });
- 
-+/** Stage `a` with bench checks that read `files`: a log saying `slow` measures Rust 1.12x C. */
-+async function benching(files = ['a/speed.txt']) {
-+  const benched = structuredClone(plan);
-+  for (const file of files)
-+    benched.stages.a.checks.push([{ kind: 'bench', command: `cat ${file}` }]);
-+  const judges: Profile['judges'] = {
-+    bench: ({ log }) =>
-+      log.includes('slow')
-+        ? {
-+            measurements: { chinese: 1.12 },
-+            problem: 'is too slow compared with C: chinese 1.12x.',
-+          }
-+        : { measurements: { chinese: 0.9 } },
-+  };
-+  const fake = fakeHost();
-+  return { ...fake, ...(await setup(fake.host, judges, benched)) };
++function addsCode(added: string[]): boolean {
++  const rest = added
++    .join('\n')
++    .replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, '')
++    .replace(/#!?\[[^\]]*\]/g, '')
++    .replace(/\b(pub(\([^)]*\))?\s+)?(use|extern\s+crate)\b[^;]*;|\bmod\s+\w+\s*;/g, '');
++  return /\S/.test(rest);
 +}
 +
-+test('a benchmark slowdown holds admission until an operator waives that revision, then the claim goes on', async () => {
-+  const { port, run, commit, state, published, started, sent } = await benching();
-+  const slow = await commit({ 'a/t.txt': 'pins\n', 'a/speed.txt': 'slow\n' });
-+  assert.match(await run('claim', { stage: 'a', revision: slow }), /was not admitted/);
-+  let saved = await state();
-+  const [finding] = Object.values(saved.findings).filter((f) => f.source === 'check');
-+  assert.match(finding.body, /Waive a benchmark regression/);
-+  await assert.rejects(
-+    run('close', { id: finding.id, resolution: 'no-change', reason: 'macro', evidence: [] }),
-+    /closes itself once it passes/,
-+  );
-+  assert.equal(started.length, 0);
-+  assert.equal(published.length, 0);
-+  // Claiming the same revision again without a waiver fails the same way.
-+  assert.match(await run('claim', { stage: 'a', revision: slow }), /was not admitted/);
-+  assert.equal(isAdmitted((await state()).job, 'a'), false);
-+
-+  const refusal = (await port.benchRefusal())!;
-+  assert.deepEqual(refusal, {
-+    ...{ stage: 'a', candidate: slow, command: 'cat a/speed.txt' },
-+    problem: 'is too slow compared with C: chinese 1.12x.',
+ /**
+  * The C and C++ tests a diff deletes: definitions it removes and does not add back, as a
+  * rewritten one would be. Only the swap may delete them, each listed in `replacedTests`.
+```
+
+**File**: `.amp/plugins/rust-port/dist/plugin.js` (modified, +19/-2)
+```diff
+@@ -22018,8 +22018,12 @@ async function checkSwap(layout, o) {
+     if (misplaced.length)
+         problems.push(`${o.stage} changes the pure crate ${o.rust} writes (${misplaced.join(', ')}): move these ` +
+             `changes into the ${o.rust} commit, claim ${o.rust} again, then rebase ${o.stage} onto it`);
+-    // Exports are not mutation candidates, but other Rust the swap adds is.
+-    const pure = changed.filter((f) => layout.isPure(f) && !misplaced.includes(f));
++    // Exports are not mutation candidates, but other Rust the swap adds is. Deleted lines, imports
++    // and linkage, such as a removed build script or an `extern crate`, give it nothing to mutate.
++    const pure = o.files
++        .filter((f) => changed.includes(f.path) && layout.isPure(f.path) && addsCode(f.added))
++        .map((f) => f.path)
++        .filter((f) => !misplaced.includes(f));
+     if (pure.length && !o.plan.stages[o.stage].checks.flat().some((c) => c.kind === 'mutants'))
+         problems.push(`${o.stage} changes Rust outside its FFI crate (${pure.join(', ')}): add a mutants check`);
+     const headers = tracked.filter((f) => f.startsWith(layout.headers));
+@@ -22056,6 +22060,19 @@ async function checkSwap(layout, o) {
+             'that calls it at the Rust API');
+     return problems;
+ }
++/**
++ * Whether added Rust lines hold anything but comments, attributes, `use`, `extern crate` and
++ * `mod` declarations: code cargo mutants could mutate. A macro call counts, since it may expand
++ * to code.
++ */
++function addsCode(added) {
++    const rest = added
++        .join('\n')
++        .replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, '')
++        .replace(/#!?\[[^\]]*\]/g, '')
++        .replace(/\b(pub(\([^)]*\))?\s+)?(use|extern\s+crate)\b[^;]*;|\bmod\s+\w+\s*;/g, '');
++    return /\S/.test(rest);
++}
+ /**
+  * The C and C++ tests a diff deletes: definitions it removes and does not add back, as a
+  * rewritten one would be. Only the swap may delete them, each listed in `replacedTests`.
+```
+
+**File**: `.amp/plugins/rust-port/redisearch/test/gates.test.ts` (modified, +29/-0)
+```diff
+@@ -240,6 +240,35 @@ test('the swap may change the tests of the pure crate the Rust writes, and other
+   ]);
+ });
+ 
++test('a swap needs a mutants check only for Rust code it adds outside its FFI crate', async () => {
++  const { commit, diff, swap } = await repository();
++  const bencher = 'src/redisearch_rs/geo_bencher/';
++  const base = await commit({
++    [`${bencher}build.rs`]: 'fn main() {\n    build_utils::bind_foreign_c_symbols();\n}\n',
++    [`${bencher}src/lib.rs`]: 'pub fn bench() {}\n',
 +  });
-+  await port.waiveBench(refusal, 'Macro benchmarks will judge it.', 'op@example.com');
-+  assert.equal(await port.benchRefusal(), undefined);
-+  assert.match(sent.at(-1)!.message, /op@example.com waived the benchmark regression of a/);
-+
-+  assert.match(await run('claim', { stage: 'a', revision: slow }), /Stage a admitted/);
-+  saved = await state();
-+  const bench = saved.evidence.at(-1)!.checks.find((c) => c.kind === 'bench')!;
-+  assert.equal(bench.problem, 'is too slow compared with C: chinese 1.12x.');
-+  assert.deepEqual(
-+    { ...bench.waived, at: undefined },
-+    { by: 'op@example.com', reason: 'Macro benchmarks will judge it.', at: undefined },
-+  );
-+  const closed = Object.values(saved.findings)
-+    .filter((f) => f.source === 'check')
-+    .map((f) => f.closed);
-+  assert.deepEqual(closed.at(-1), {
-+    ...{ resolution: 'waived', reason: 'Macro benchmarks will judge it.' },
-+    approvedBy: 'op@example.com',
++  const plan = portPlan({
++    module: [],
++    symbols: [],
++    replacedTests: [],
++    stages: { swap: { checks: [] } },
 +  });
-+  assert.ok(!closed.some((c) => c?.resolution === 'passed'));
-+  // The reviewers ran, told the bench failed and was waived rather than that it passed.
-+  assert.equal(started.length, 1);
-+  const brief = sent.find((m) => m.thread === started[0].id)!.message;
-+  assert.match(brief, /These checks passed: `echo pins`\./);
-+  assert.match(brief, /`cat a\/speed.txt` failed: is too slow .* op@example.com waived it/);
-+  assert.match(published.at(-1)!.body, /Benchmark regression waived.*Macro benchmarks/);
-+  assert.match(published.at(-1)!.body, /benchmark regression waived by op@example.com/);
++  const check = async (candidate: string) => swap(plan, candidate, await diff(base, candidate));
++  // Deleting a build script and linking a crate in give cargo mutants nothing to mutate.
++  const linkage = await commit({
++    [`${bencher}build.rs`]: '',
++    [`${bencher}src/lib.rs`]:
++      '// Links the exports.\nextern crate geo_ffi as _;\n#[expect(unused)]\nuse geo::Geo;\npub fn bench() {}\n',
++  });
++  assert.deepEqual(await check(linkage), []);
++  const behavior = await commit({
++    [`${bencher}src/lib.rs`]: 'extern crate geo_ffi as _;\npub fn bench() -> u32 {\n    1\n}\n',
++  });
++  assert.deepEqual(await check(behavior), [
++    `swap changes Rust outside its FFI crate (${bencher}src/lib.rs): add a mutants check`,
++  ]);
 +});
 +
-+test('a benchmark waiver covers one revision and one bench command, never a broken bench', async () => {
-+  const { port, run, commit } = await benching(['a/speed.txt', 'a/other.txt']);
-+  const broken = await commit({ 'a/t.txt': 'pins\n' });
-+  assert.match(await run('claim', { stage: 'a', revision: broken }), /was not admitted/);
-+  assert.equal(await port.benchRefusal(), undefined);
-+
-+  const slow = await commit({ 'a/speed.txt': 'slow\n', 'a/other.txt': 'slow\n' });
-+  await run('claim', { stage: 'a', revision: slow });
-+  await port.waiveBench((await port.benchRefusal())!, 'Accepted.', 'op@example.com');
-+  // The second bench command now runs, and its slowdown is not waived.
-+  assert.match(await run('claim', { stage: 'a', revision: slow }), /was not admitted/);
-+  const second = (await port.benchRefusal())!;
-+  assert.deepEqual([second.candidate, second.command], [slow, 'cat a/other.txt']);
-+
-+  const fix = await commit({ 'a/t.txt': 'pins fixed\n' });
-+  assert.match(await run('claim', { stage: 'a', revision: fix }), /was not admitted/);
-+  const next = (await port.benchRefusal())!;
-+  assert.deepEqual([next.candidate, next.command], [fix, 'cat a/speed.txt']);
-+});
-+
- test('a refusal is no longer offered for waiving once a later revision passes the floor', async () => {
-   const { port, run, com
+ test('a plan made before replacedTests existed replaces no test', async () => {
+   const { commit, swap } = await repository();
+   const plan = portPlan({ module: [], symbols: [], stages: { swap: { checks: [] } } });
 ```
 
 ---
 
-### Incident Patch 2: `54eb4ba8` (2026-12-09)
-**Commit Message**: [MOD-21902] review-tier: count code lines and apply the procedure's small-fix and T1 rules (#12845)
+### Incident Patch 3: `4d643e7f` (2026-12-11)
+**Commit Message**: [MOD-22069] Prevent debug scan overread after index creation (#12898)
 
-* Count code lines for the review procedure's small-fix limit
+Fix debug scan callback selection for queued scanners
 
-The procedure now measures its small-fix limit in code lines: product
-source without tests, mocks, inline Rust test modules, comments, or
-blank lines. The floor reports that count next to the raw and counted
-totals, so the review-tier session and the PR comment can show it.
+Amp-Thread-ID: https://ampcode.com/threads/T-2cd000f7-8db3-4b5e-beb9-1dce22f7412e
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Amp <[REDACTED_EMAIL]>
 
-* Teach review-tier the procedure's small-fix and T1 rules
-
-The procedure page now has a soft small-fix limit in code lines, a T1
-small fix for error and breach paths, a narrower general T3 rule, and a
-contract definition for INFO metrics. The skill measures all three line
-counts, checks each T1 small-fix condition by name, and treats lock or
-lifetime wording in a PR description as a reason to inspect the code
-rather than as a T3 verdict.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Count pointer writes as code and settle the soft small-fix limit
-
-A line starting with `*` was always a comment, so `*err = 1;` dropped
-out of the code count and out of the T3 hunk rules. Treat `*` as a
-block-c
-
-**File**: `.github/scripts/review_tier.py` (modified, +69/-5)
+**File**: `src/indexes_scan.c` (modified, +2/-2)
 ```diff
-@@ -61,6 +61,9 @@ class FileDiff:
-     new_path: str | None  # None for a deleted file
-     # Each hunk line with its prefix: " " context, "-" removed, "+" added.
-     lines: list[str] = field(default_factory=list)
-+    # The text git prints after a hunk's `@@` header (the enclosing item),
-+    # keyed by the index in `lines` of the hunk's first line.
-+    hunk_context: dict[int, str] = field(default_factory=dict)
+@@ -417,8 +417,8 @@ static void Indexes_ScanAndReindexTask(IndexesScanner *scanner) {
+   } else {
+     RedisModule_Log(ctx, "notice", "Scanning index %s in background", scanner->spec_name_for_logs);
+   }
+-  if (globalDebugCtx.debugMode) {
+-    // If we are in debug mode, we need to use the debug scanner function
++  if (scanner->isDebug) {
++    // The callback requires a DebugIndexesScanner, even if debug mode changed after queueing.
+     scanner_func = (RedisModuleScanCB)DebugIndexes_ScanProc;
  
-     @property
-     def path(self) -> str:
-@@ -169,6 +172,7 @@ def parse_diff(diff: str) -> list[FileDiff]:
-             old_count, new_count = m.groups()
-             old_left = 1 if old_count is None else int(old_count)
-             new_left = 1 if new_count is None else int(new_count)
-+            cur.hunk_context[len(cur.lines)] = text[m.end() :].strip()
-     return files
- 
- 
-@@ -211,7 +215,24 @@ def any_glob(*patterns: str) -> Callable[[str], bool]:
- )
- # Matches the `*.txt` test-data glob, but defines test targets, so it counts.
- is_build_file = any_glob("**/CMakeLists.txt")
--COMMENT = re.compile(r"^\s*(//|/\*|\*)")
-+# A block comment's continuation `*` is followed by a space or the line end, which
-+# a dereference such as `*err = 1;` never is.
-+COMMENT = re.compile(r"^\s*(//|/\*|\*/|\*(\s|$))")
-+# Test doubles and test-support crates that live outside the test directories.
-+is_test_support = any_glob(
-+    "**/redis_mock/**",
-+    "**/mock/**",
-+    "**/mock.rs",
-+    "**/mock_*.rs",
-+    "**/*_test_utils/**",
-+    "**/*_bencher/**",
-+    "**/tracing_assert/**",
-+)
-+CFG_TEST = re.compile(r"^\s*#\[cfg\(test\)\]\s*$")
-+RUST_ATTR = re.compile(r"^\s*#\[")
-+INLINE_MOD = re.compile(r"^(\s*)(?:pub(?:\([^)]*\))?\s+)?mod\s+\w+\s*\{\s*$")
-+# A hunk header names only the enclosing item, not its `#[cfg(test)]`.
-+TEST_MOD_CONTEXT = re.compile(r"^(?:pub(?:\([^)]*\))?\s+)?mod\s+\w*tests?\w*\s*\{")
- 
- 
- Matcher = Callable[[Sequence[FileDiff]], Iterator[tuple[str, str]]]
-@@ -407,19 +428,61 @@ def generated(path: str, exists: Callable[[str], bool]) -> bool:
-     return p.name in ("parser.c", "parser.h") and exists(str(p.with_name("parser.y")))  # Lemon
- 
- 
-+def code_lines(f: FileDiff) -> int:
-+    """Added and removed lines that are neither blank nor comments, outside
-+    inline Rust test modules.
-+
-+    A test module is a `mod name {` right after `#[cfg(test)]`, up to the `}`
-+    at its indentation, or a hunk whose header names a `mod tests {`. Each
-+    hunk starts outside a test module unless its header says otherwise, and
-+    both sides of the diff share one walk, so this is an estimate.
-+    """
-+    rust = f.path.endswith(".rs")
-+    pending = False
-+    test_mod_end: str | None = None  # the line that closes the test module
-+    n = 0
-+    for i, line in enumerate(f.lines):
-+        text = line[1:]
-+        if rust and i in f.hunk_context:
-+            # Lines between hunks are unseen, so each hunk starts from its header alone.
-+            pending = False
-+            test_mod_end = "}" if TEST_MOD_CONTEXT.match(f.hunk_context[i]) else None
-+        if rust and test_mod_end is None:
-+            if CFG_TEST.match(text):
-+                pending = True
-+            elif pending and not RUST_ATTR.match(text):
-+                if m := INLINE_MOD.match(text):
-+                    test_mod_end = m.group(1) + "}"
-+                pending = False
-+        in_tests = test_mod_end is not None
-+        if in_tests and text.rstrip() == test_mod_end:
-+            test_mod_end = None
-+        if line[:1] in "+-" and not in_tests and text.strip() and not COMMENT.match(text):
-+            n += 1
-+    return n
-+
-+
- def changed_lines(files: Sequence[FileDiff], exists: Callable[[str], bool]) -> dict[str, int]:
-+    """Changed lines three ways: `raw`; `counted`, without generated files and
-+    test data, for the T1 and split limits; and `code`, product source only,
-+    for the small-fix limit."""
-     in_diff = {p for f in files for p in f.paths}
- 
-     def known(p: str) -> bool:
-         return p in in_diff or exists(p)
- 
--    raw = counted = 0
-+    raw = counted = code = 0
-     for f in files:
-         n = sum(1 for _ in f.changed())
-         raw += n
--        if not (generated(f.path, known) or (is_test_data(f.path) and not is_build_file(f.path))):
-+        if generated(f.path, known):
-+            continue
-+        if not (is_test_data(f.path) and not is_build_file(f.path)):
-             counted += n
--    return {"raw": raw, "counted": counted}
-+        excluded = is_test(f.path) or is_test_support(f.path) or is_vendored(f.path)
-+        if is_source(f.path) and not excluded:
-+            code += code_lines(f)
-+    return {"raw": raw, "counted": counted, "code": code}
- 
- 
- def compute_floor(diff: str, exists: Callable[[str], bool] = lambda p: Path(p).exists()) -> dict:
-@@ -515,7 +578,8 @@ def decide(
-         lines.append(f"\n**Floor `{floor_tier.label}`:** no rule in the diff matched.")
-     cl = floor.get("changed_lines")
-     if cl:
--        lines.append(f"Changed lines: {cl['counted']} counted, {cl['raw'
+     // If background indexing paused, wait until it is resumed
 ```
 
-**File**: `.github/scripts/tests/test_review_tier.py` (modified, +96/-5)
+**File**: `tests/pytests/test_debug_commands.py` (modified, +16/-0)
 ```diff
-@@ -60,7 +60,7 @@ def test_docs_only_diff_is_t0(self) -> None:
-         result = floor(modified("docs/guide.md", " intro", "-old", "+new"))
-         self.assertEqual(result["tier"], "T0")
-         self.assertEqual(result["findings"], [])
--        self.assertEqual(result["changed_lines"], {"raw": 2, "counted": 2})
-+        self.assertEqual(result["changed_lines"], {"raw": 2, "counted": 2, "code": 0})
+@@ -671,6 +671,22 @@ def testPauseOnScannedDocs(env: Env):
+     docs_in_index = env.cmd('FT.SEARCH', 'idx2', '*')[0]
+     env.assertEqual(docs_in_index, num_docs)
  
-     def test_t3_path(self) -> None:
-         result = floor(modified("src/gc/gc.c", "-int a;", "+int b;"))
-@@ -199,7 +199,7 @@ def test_mode_only_change(self) -> None:
-         diff = "diff --git a/src/gc/gc.c b/src/gc/gc.c\nold mode 100644\nnew mode 100755\n"
-         result = floor(diff)
-         self.assertEqual(rules(result), {("T3 path", "src/gc/gc.c")})
--        self.assertEqual(result["changed_lines"], {"raw": 0, "counted": 0})
-+        self.assertEqual(result["changed_lines"], {"raw": 0, "counted": 0, "code": 0})
- 
-     def test_rename_with_an_edit(self) -> None:
-         diff = (
-@@ -228,14 +228,96 @@ def test_generated_files_are_not_counted(self) -> None:
-             modified("src/redisearch_rs/headers/foo.h", "+x"),
-             modified("tests/cpptests/vecsim/unit/data/v.bin", "+x"),
-         )
--        self.assertEqual(result["changed_lines"], {"raw": 8, "counted": 2})
-+        self.assertEqual(result["changed_lines"], {"raw": 8, "counted": 2, "code": 0})
- 
-     def test_test_cmakelists_is_counted(self) -> None:
-         result = floor(
-             modified("tests/cpptests/CMakeLists.txt", "-a", "+b"),
-             modified("tests/pytests/data/words.txt", "+x"),
-         )
--        self.assertEqual(result["changed_lines"], {"raw": 3, "counted": 2})
-+        self.assertEqual(result["changed_lines"], {"raw": 3, "counted": 2, "code": 0})
++@skip(cluster=True)
++def testEnableDebugAfterScanQueued(env: Env):
++    """Enabling debug mode must not turn a queued normal scanner into a debug scanner."""
++    env.expect('HSET', 'doc', 'name', 'hello').equal(1)
++    # EXEC holds the GIL until debug mode is enabled, after the normal scanner is allocated.
++    env.expect('MULTI').ok()
++    env.expect('FT.CREATE', 'idx', 'SCHEMA', 'name', 'TEXT').equal('QUEUED')
++    env.expect(bgScanCommand(), 'SET_PAUSE_BEFORE_SCAN', 'true').equal('QUEUED')
++    try:
++        env.expect('EXEC').equal(['OK', 'OK'])
++        waitForIndex(env, 'idx')
++        env.expect('FT.SEARCH', 'idx', 'hello', 'NOCONTENT').equal([1, 'doc'])
++    finally:
++        env.cmd(bgScanCommand(), 'SET_PAUSE_BEFORE_SCAN', 'false')
 +
-+    def test_code_lines_skip_tests_comments_and_blank_lines(self) -> None:
-+        result = floor(
-+            modified(
-+                "src/query.c",
-+                " int a;",
-+                "-int b = 1;",
-+                "+int b = 2;",
-+                "+",
-+                "+// why",
-+                "+/* start",
-+                "+ * more",
-+                "+ *",
-+                "+ */",
-+            ),
-+            modified("tests/pytests/test_query.py", "+def test_fix(env):", "+    pass"),
-+            modified("tests/cpptests/test_cpp_query.cpp", "+TEST_F(Q, Fix) {}"),
-+            modified("src/redisearch_rs/redis_mock/src/call.rs", "+fn mocked() {}"),
-+            modified(
-+                "src/redisearch_rs/rqe_iterators_test_utils/src/mock_context.rs", "+fn m() {}"
-+            ),
-+            modified("src/redisearch_rs/geo_bencher/build.rs", "+fn main() {}"),
-+            modified("deps/rmutil/util.c", "+int x;"),
-+        )
-+        self.assertEqual(result["changed_lines"]["code"], 2)
-+        self.assertEqual(result["changed_lines"]["counted"], 15)
 +
-+    def test_code_lines_count_a_pointer_write(self) -> None:
-+        result = floor(modified("src/query.c", "+  *err = 1;", "+  *(char**)out = s;"))
-+        self.assertEqual(result["changed_lines"]["code"], 2)
-+
-+    def test_pointer_write_matches_a_hunk_rule(self) -> None:
-+        result = floor(modified("src/query.c", "+*lock = pthread_mutex_lock(&m);"))
-+        self.assertEqual(result["tier"], "T3")
-+
-+    def test_code_lines_skip_an_inline_rust_test_module(self) -> None:
-+        result = floor(
-+            modified(
-+                "src/redisearch_rs/foo/src/lib.rs",
-+                "-fn f() -> u8 { 1 }",
-+                "+fn f() -> u8 { 2 }",
-+                " ",
-+                "+#[cfg(test)]",
-+                "+mod tests {",
-+                "+    #[test]",
-+                "+    fn fixed() {",
-+                "+        assert_eq!(super::f(), 2);",
-+                "+    }",
-+                "+}",
-+                "+fn g() {}",
-+            )
-+        )
-+        # `#[cfg(test)]` itself counts: it sits outside the module.
-+        self.assertEqual(result["changed_lines"]["code"], 4)
-+
-+    def test_code_lines_skip_a_hunk_inside_mod_tests(self) -> None:
-+        diff = (
-+            "diff --git a/src/redisearch_rs/foo/src/lib.rs b/src/redisearch_rs/foo/src/lib.rs\n"
-+            "--- a/src/redisearch_rs/foo/src/lib.rs\n+++ b/src/redisearch_rs/foo/src/lib.rs\n"
-+            "@@ -1,1 +1,1 @@ impl Foo {\n-    let a = 1;\n+    let a = 2;\n"
-+            "@@ -40,1 +40,2 @@ mod tests {\n     #[test]\n+    fn more() {}\n"
-+        )
-+        result = review_tier.compute_floor(diff, exists=lambda _: False)
-+        self.assertEqual(result["changed_lines"]["code"], 2)
-+
-+    def test_code_lines_resume_in_the_hunk_after_a_test_module(self) -> None:
-+        path = "src/redisearch_rs/foo/src/lib.rs"
-+        diff = (
-+            f"diff --git a/{path} b/{path}\n--- a/{path}\n+++ b/{path}\n"
-+            "@@ -1,2 +1,3 @@\n #[cfg(test)]\n mod tests {\n+    fn helper() {}\n"
-+            "@@ -90,1 +91,2 @@ fn later() {\n     let a = 1;\n+    let b = 2;\n"
-+        )
-+        result =
-```
-
-**File**: `.skills/review-tier/SKILL.md` (modified, +50/-10)
-```diff
-@@ -39,11 +39,23 @@ authoritative and may be wrong.
- 
- ## Step 2: Measure the change
- 
--Count changed lines (additions plus deletions) without generated files and test data, because
--the size limits exclude them. In RediSearch, generated files include
--`src/redisearch_rs/headers/*.h`, `Cargo.lock`, `src/query_parser/v2/parser.c` (from
--`parser.y`), and `src/aggregate/expr/lexer.c` and other Ragel output (from `.rl`). Report both
--numbers: the raw total and the counted total.
-+The page's size limits don't all count lines the same way, so measure three numbers and report
-+all three:
-+- **Raw:** additions plus deletions.
-+- **Counted:** raw without generated files and test data, for the T1 limit and the split
-+  guideline. In RediSearch, generated files include `src/redisearch_rs/headers/*.h`,
-+  `Cargo.lock`, `src/query_parser/v2/parser.c` (from `parser.y`), and
-+  `src/aggregate/expr/lexer.c` and other Ragel output (from `.rl`).
-+- **Code:** for the small-fix limit, only lines in product source (C, C++, Rust). Tests, test
-+  mocks and support crates (`redis_mock`, `mock/`, `mock.rs`, `mock_*.rs`, `*_test_utils/`,
-+  `*_bencher/`, `tracing_assert/`), inline Rust test modules (`#[cfg(test)] mod`), comments,
-+  blank lines, and vendored `deps/` don't count.
-+
-+The small-fix limit is soft: a code owner can accept a fix above it and say why. You can't see
-+that acceptance, so a fix over the limit doesn't qualify for a small-fix route in your verdict.
-+Give the tier it gets without the route, and say that a code owner can still accept it.
-+The page says the limit keeps features and refactors out of the route, so a change that is
-+mostly a feature or a refactor doesn't belong in the route at any size.
- 
- Also note which modules the PR touches. "Inside one module" is part of the T1 test.
- 
-@@ -75,7 +87,20 @@ limits), apply it to every file, including files on no list. Small diffs often f
- Read the PR description and commit messages for the reason behind the change, because authors
- often state the concurrency reason there and not in the code. Phrases like "without the spec
- read lock", "outlive a lock release", "dangling", "another thread", or a new `unsafe` block
--justified by lock state all mean the change is about shared state, whatever its size.
-+justified by lock state send you to check the code for shared state. They don't decide the tier:
-+the change is T3 when it adds or reorders a lock or changes what threads share, whatever its
-+size.
-+
-+The general rule covers shared logic and behavior other code relies on. A fix that only makes
-+one code path do what is already defined (documented behavior, an existing test, or what the
-+sibling path or the original C code does) follows the normal tier rules, unless it touches a
-+listed T3 path. Concurrency is on that list, so a fix that adds or reorders a lock stays T3 even
-+when the sibling path already takes that lock. Name what defines the behavior when you apply
-+this, because "already defined" is the claim a reviewer will check.
-+
-+For `INFO` and other reported metrics, apply the page's contract definition. Renaming,
-+removing, or redefining a field is a contract change. Fixing a counter to match its documented
-+meaning is a bug fix.
- 
- ## Step 4: Check the T2 triggers
- 
-@@ -85,7 +110,8 @@ These raise a PR to at least T2 whatever its size:
- - It changes agent instruction files: `.skills/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`,
-   `.cursor/`, `.github/copilot-instructions.md`, `.amp/` policy and prompt files, and similar
-   files. Markdown here is still T2.
--- It changes features or behavior in query, indexing, result-processing, or cluster code.
-+- It changes features or behavior in query, indexing, result-processing, or cluster code, unless
-+  it is a T1 small fix (see Step 6).
- 
- ## Step 5: Check the experimental exception
- 
-@@ -118,9 +144,20 @@ the PR's current `risk:` label, if it has one. An author's label can be raised b
- lowered, so if the label is higher than your result, keep the label and say that the author
- chose it.
- 
--When two rows of the tier table both match and the page doesn't say which wins (for example,
--a 40-line bug fix in result-processing code fits both T1's size test and T2's "behavior
--change"), pick the higher tier and name the gap in the page.
-+A fix in query, indexing, result-processing, or cluster code can be a T1 small fix rather than
-+a T2 behavior change. Check each condition the page sets, and say which ones the PR meets:
-+- It is within the small-fix limit, in code lines.
-+- It adds a regression test that fails on the base commit. Name the test. If you can't tell
-+  that it fails on base, say so; don't assume it does.
-+- It acts only on an error or breach path, meaning code that runs only when an operation fails
-+  or hits a limit. Name the condition that guards the changed code.
-+- It changes no contract. Fewer rows after a stop, under a policy that already promises a
-+  partial reply, is not a contract change.
-+
-+If any of them 
-```
-
----
-
-### Incident Patch 3: `c9b6c9ea` (2026-12-09)
-**Commit Message**: CI: skip builds and tests for documentation-only pull requests (#12871)
-
-* CI: skip builds and tests for documentation-only pull requests
-
-A pull request that changed only Markdown still built the module and
-ran unit tests, coverage, sanitizer and VecSim checks, because those
-jobs were gated only on the Amp-only signal.
-
-Add ONLY_DOCS_CHANGED, true when every changed file is Markdown,
-reStructuredText, AsciiDoc, docs/**, or agent instructions under
-.skills/ or .claude/. It has its own allowlist instead of reusing
-CODE_CHANGED, whose ignore list also drops *.txt build and test
-inputs. basic-test, coverage, sanitize, vecsim, miri and rust-valgrind
-skip on it, enforce:* labels still force them, and pr-validation
-accepts the skipped VecSim job.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* CI: fail closed when the docs-only check sees no changed files
-
-changed-files turns a failed initial diff into an empty file list with
-only a warning, so "nothing outside the docs allowlist changed" alone
-would read as docs-only and skip every build. Also require a match
-inside the allowlist. Correct the workflow comment: lint and amp-tests
-still run for docs under .github/workflows/, action
-
-**File**: `.github/workflows/event-pull_request.yml` (modified, +18/-10)
-```diff
-@@ -6,7 +6,11 @@ name: Pull Request Flow
- # coverage, sanitize). Each pipeline runs its own build and its own test jobs
- # (unit + Rust + standalone flow + coordinator flow), so e.g. basic-test's
- # tests never wait on the sanitize build. MIRI runs as its own top-level job,
--# untethered from the build artifact since it compiles its own tests.
-+# untethered from the build artifact since it compiles its own tests. A
-+# documentation-only change (ONLY_DOCS_CHANGED in task-check-changes.yml) skips
-+# basic-test, coverage, sanitize, vecsim, miri and rust-valgrind. Docs under
-+# .github/workflows/, actions/ or scripts/ still count as a workflow change, so
-+# lint and amp-tests run for them.
- 
- # Floor, not a grant: every job below declares what it needs, so this only
- # stops a job added later from silently inheriting the repository default.
-@@ -70,8 +74,9 @@ jobs:
- 
-   basic-test:
-     needs: [check-what-changed, get-latest-redis-tag, spellcheck]
--    # A change confined to .amp/ runs only the Amp plugin tests, unless the label asks for more.
--    if: ${{ (needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' || contains(github.event.pull_request.labels.*.name, 'enforce:test')) && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
-+    # A change confined to .amp/ runs only the Amp plugin tests, and a documentation-only change
-+    # runs none, unless the label asks for more.
-+    if: ${{ ((needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' && needs.check-what-changed.outputs.ONLY_DOCS_CHANGED != 'true') || contains(github.event.pull_request.labels.*.name, 'enforce:test')) && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
-     permissions:
-       contents: read
-       packages: write
-@@ -93,8 +98,9 @@ jobs:
- 
-   coverage:
-     needs: [check-what-changed, get-latest-redis-tag, spellcheck]
--    # Skipped as a whole for a change confined to .amp/: it has no C, Rust or Python lines to cover.
--    if: ${{ vars.ENABLE_CODE_COVERAGE != 'false' && needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
-+    # Skipped as a whole for a change confined to .amp/ or to documentation: it has no C, Rust or
-+    # Python lines to cover.
-+    if: ${{ vars.ENABLE_CODE_COVERAGE != 'false' && needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' && needs.check-what-changed.outputs.ONLY_DOCS_CHANGED != 'true' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
-     permissions:
-       contents: read
-       packages: write
-@@ -116,8 +122,9 @@ jobs:
- 
-   sanitize:
-     needs: [check-what-changed, get-latest-redis-tag, spellcheck]
--    # A change confined to .amp/ runs only the Amp plugin tests, unless the label asks for more.
--    if: ${{ (needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' || contains(github.event.pull_request.labels.*.name, 'enforce:sanitize')) && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
-+    # A change confined to .amp/ runs only the Amp plugin tests, and a documentation-only change
-+    # runs none, unless the label asks for more.
-+    if: ${{ ((needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' && needs.check-what-changed.outputs.ONLY_DOCS_CHANGED != 'true') || contains(github.event.pull_request.labels.*.name, 'enforce:sanitize')) && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
-     permissions:
-       contents: read
-       packages: write
-@@ -191,7 +198,7 @@ jobs:
- 
-   vecsim:
-     needs: check-what-changed
--    if: ${{ needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' }}
-+    if: ${{ needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' && needs.check-what-changed.outputs.ONLY_DOCS_CHANGED != 'true' }}
-     permissions:
-       contents: read
-       actions: read
-@@ -233,6 +240,7 @@ jobs:
-           profile: administrator
-           profile-region: us-east-1
-           async: true
--      # VecSim must have run and passed, except for a change confined to .amp/, which skips it.
--      - if: (needs.vecsim.result != 'success' && !(needs.vecsim.result == 'skipped' && needs.check-what-changed.outputs.ONLY_AMP_CHANGED == 'true')) || contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
-+      # VecSim must have run and passed, except for a change confined to .amp/ or to
-+      # documentation, which skips it.
-+      - if: (needs.vecsim.result != 'success' && !(needs.vecsim.result == 'skipped' && (needs.check-what-changed.outputs.ONLY_AMP_CHANGED == 'true' || needs.check-what-changed.outputs.ONLY_DOCS_CHANGED == 'true'))) || contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
-         run: exit 1
-```
-
-**File**: `.github/workflows/task-check-changes.yml` (modified, +41/-2)
-```diff
-@@ -37,12 +37,18 @@ on:
-           Safe signal to run only the Amp plugin tests and skip the C/C++, Rust and
-           Python suites.
-         value: ${{ jobs.change-checks.outputs.ONLY_AMP_CHANGED }}
-+      ONLY_DOCS_CHANGED:
-+        description: >-
-+          Indicates every changed file is documentation (Markdown, reStructuredText,
-+          AsciiDoc, docs/**, or agent instructions under .skills/ and .claude/). Safe
-+          signal to skip every build and test suite.
-+        value: ${{ jobs.change-checks.outputs.ONLY_DOCS_CHANGED }}
-       MIRI_RELEVANT:
-         description: >-
-           False only when the change is confined to a category MIRI can't be affected
-           by (it only interprets the Rust workspace, src/redisearch_rs): pure C/C++ unit
--          test edits, or pure Python flow test edits.
--        value: ${{ jobs.change-checks.outputs.ONLY_CPP_TESTS_CHANGED != 'true' && jobs.change-checks.outputs.ONLY_PY_TESTS_CHANGED != 'true' }}
-+          test edits, pure Python flow test edits, or documentation.
-+        value: ${{ jobs.change-checks.outputs.ONLY_CPP_TESTS_CHANGED != 'true' && jobs.change-checks.outputs.ONLY_PY_TESTS_CHANGED != 'true' && jobs.change-checks.outputs.ONLY_DOCS_CHANGED != 'true' }}
- 
- jobs:
-   change-checks:
-@@ -87,6 +93,11 @@ jobs:
-           steps.check-cmake.outputs.changed != 'true' &&
-           steps.check-workflows.outputs.changed != 'true'
-         }}
-+      # Its own allowlist rather than "not CODE_CHANGED": check-code also ignores *.txt,
-+      # which covers build and test inputs (deps/stemmers/modules.txt, include_bytes! data).
-+      # Requires a docs match as well as no other match: changed-files turns a failed diff
-+      # into an empty file list with only a warning, which would otherwise read as docs-only.
-+      ONLY_DOCS_CHANGED: ${{ steps.check-docs.outputs.changed == 'true' && steps.check-non-docs.outputs.changed != 'true' }}
-     steps:
-       - name: Checkout
-         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-@@ -205,6 +216,34 @@ jobs:
-         with:
-           files: |
-                 .amp/**
-+      - name: Check if documentation was changed
-+        id: check-docs
-+        uses: redislabsdev/redisearch-ci-common/.github/actions/changed-paths@v1
-+        with: # Keep in sync with check-non-docs' files_ignore.
-+          files: |
-+                docs/**
-+                .skills/**
-+                **/.skills/**
-+                **/.claude/**
-+                **/*.md
-+                **/*.markdown
-+                **/*.rst
-+                **/*.adoc
-+      - name: Check if anything other than documentation was changed
-+        id: check-non-docs
-+        uses: redislabsdev/redisearch-ci-common/.github/actions/changed-paths@v1
-+        with: # No Markdown here is compiled (no include_str! of a .md) or read by the PR pipeline.
-+          files: |
-+                **
-+          files_ignore: |
-+                docs/**
-+                .skills/**
-+                **/.skills/**
-+                **/.claude/**
-+                **/*.md
-+                **/*.markdown
-+                **/*.rst
-+                **/*.adoc
-       - name: Check if rust micro-benchmarks were changed
-         id: check-micro-benchmarks
-         uses: redislabsdev/redisearch-ci-common/.github/actions/changed-paths@v1
+ @skip(cluster=True)
+ def testPauseBeforeScan(env: Env):
+     num_docs = 10
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12871** (2026-12-09): CI: skip builds and tests for documentation-only pull requests (@eyalrund)
-- **PR #12870** (2026-12-09): rust-port: keep the pure crate out of the swap and follow the base past skipped stages (@gdesmott)
-- **PR #12869** (closed): ci: shard the coverage standalone flow tests and MIRI further (@gdesmott)
-- **PR #12867** (2026-12-09): rust-port: let operators waive a benchmark regression (@gdesmott)
-- **PR #12866** (2026-12-09): Require docs on every Rust struct field and enum variant (@gdesmott)
-- **PR #12861** (2026-12-09): [MOD-17755] Bind vector yield keys through typed iterator APIs (@gdesmott)
+- **PR #12900** (2026-12-10): rust-port: let operators waive claim gates (@gdesmott)
+- **PR #12898** (2026-12-11): [MOD-22069] Prevent debug scan overread after index creation (@JonasKruckenberg)
+- **PR #12895** (2026-12-11): [MOD-22069] Fix safe loader memory leaks on upstream EOF or error (@JonasKruckenberg)
+- **PR #12894** (2026-12-10): [MOD-21780] Cover the disk numeric top-k optimizer routing (@GuyAv46)
+- **PR #12890** (closed): [MOD-20941] Expose the Flex INDEXMISSING schema count (@dkyurtovv)
+- **PR #12889** (2026-12-10): rust-port: require swap mutants only for Rust code it adds (@gdesmott)
 
 ---
 
@@ -2950,37 +2224,28 @@ still run for docs under .github/workflows/, action
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rust-port: let operators waive a benchmark regression
+## X. [MOD-22069] Fix safe loader memory leaks on upstream EOF or error
 
 **RULE**:
-When implementing operations in `.amp/plugins/rust-port/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/result_processor.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b35a6dc4`: rust-port: let operators waive a benchmark regression. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a5d3ffe5`: [MOD-22069] Fix safe loader memory leaks on upstream EOF or error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.amp/plugins/rust-port/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/result_processor.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-   then every fixed finding's reproduction. A maintainer who accepts a benchmark slowdown, say to
-   judge it with macro benchmarks instead, has an operator run **rust-port: Waive a benchmark
-   regression** in the worker's thread. It offers the latest claim of a stage that failed only
-   because a bench check measured Rust too slow, never a bench that crashed or measured
-   incompletely, and records the reason given. Claiming that exact revision again runs every
-   check; that bench command's slowdown stays a failure in the evidence, its finding closes as
-   `waived`, not `passed`, and the cited tests, reproductions, reviewers and admission go on as
-   usual. Reviewers and the PR are told it failed and why it was waived. A waiver covers one
-   revision and one bench command: any other failure still holds the claim back, and a fix in
-   a new revision, even a rebase, needs another.
+  SearchResult_Destroy(&resToBuffer);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-   then every fixed finding's reproduction.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b35a6dc4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a5d3ffe5` are properly handled with clean fallback behavior.

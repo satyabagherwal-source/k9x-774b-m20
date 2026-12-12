@@ -4,22 +4,22 @@
 {
   "source_repository": "temporalio/temporal",
   "source_url": "https://github.com/temporalio/temporal",
-  "source_version": "0738d5ea",
+  "source_version": "33f8ae8b",
   "license": "MIT",
-  "timestamp": "2026-12-11T01:45:44.360Z",
+  "timestamp": "2026-12-12T08:59:46.877Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-temporalio-temporal",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `0738d5ea`).  
-> **License**: MIT | **Timestamp**: `2026-12-11T01:45:44.360Z`  
+> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `33f8ae8b`).  
+> **License**: MIT | **Timestamp**: `2026-12-12T08:59:46.877Z`  
 > **Learning ID**: `learn-github-temporalio-temporal`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `temporalio/temporal` (Commit: `0738d5ea`)
+- **Target Repository**: `temporalio/temporal` (Commit: `33f8ae8b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T01:45:42.297Z  
+> **Harvest Timestamp**: 2026-12-12T08:59:45.216Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 25003 stars
+- **Stars / Engagement**: 25027 stars
 
 ---
 
@@ -2112,707 +2112,705 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b4836b8` (2026-12-10)
-**Commit Message**: Fix SQLite IsDupEntryError matching unrelated errors (#12872)
+### Incident Patch 1: `33f8ae8b` (2026-12-11)
+**Commit Message**: Dynamic partitioning: merge scale state when switching backlog managers (#13390)
 
 ## What changed?
-SQLite `IsDupEntryError` now returns true only for a primary key or
-unique constraint violation.
+When switching backlog managers, merge partition scaling state to
+initialize the new metadata.
 
 ## Why?
-The old check ANDed the driver code with `SQLITE_CONSTRAINT |
-SQLITE_CONSTRAINT_PRIMARYKEY | SQLITE_CONSTRAINT_UNIQUE` (0xE13).
-modernc returns extended result codes, so `SQLITE_BUSY`, a missing
-table, NOT NULL and other real failures shared a bit with that mask, and
-callers treated them as "row already exists".
+The priority and fairness backlog managers maintain separate metadata
+records, and dynamic partitioning scaling state is stored in the
+metadata. When switching metadata, we need to merge+copy the scale state
+to avoid losing track of partitions that may have backlog.
 
-Bare `SQLITE_CONSTRAINT` (19) isn't treated as a duplicate. modernc
-turns extended result codes on for every connection, and real dup cases
-come back as `SQLITE_CONSTRAINT_PRIMARYKEY` (1555) and
-`SQLITE_CONSTRAINT_UNIQUE` (2067). 19 is the parent code for every
-constraint kind. MySQL only matches 1062 and Postgres only 23505, so
-this lines up with those plugins.
+## How did you test it?
+- [ ] built
+- [ ] run locally and tested manually
+- [ ] covered by existing tests
+- [x] added new unit test(s)
+- [x] added new functional test(s)
 
-Fixes #12837
+**File**: `service/matching/backlog_manager_test.go` (modified, +1/-1)
+```diff
+@@ -99,7 +99,7 @@ func (s *BacklogManagerTestSuite) SetupTest() {
+ 	s.ptqMgr = NewMockphysicalTaskQueueManager(s.controller)
+ 	s.ptqMgr.EXPECT().QueueKey().Return(queue).AnyTimes()
+ 	s.ptqMgr.EXPECT().GetFairnessWeightOverrides().AnyTimes().Return(fairnessWeightOverrides{ /* To avoid deadlock with gomock method */ })
+-	s.ptqMgr.EXPECT().StartScaleManager(gomock.Any()).AnyTimes()
++	s.ptqMgr.EXPECT().StartScaleManager(gomock.Any(), gomock.Any()).AnyTimes()
+ 	// New task queues assume the other table may have tasks (to allow migration), so draining gets set up.
+ 	s.ptqMgr.EXPECT().SetupDraining().AnyTimes()
+ 
+```
+
+**File**: `service/matching/bits.go` (modified, +16/-1)
+```diff
+@@ -1,6 +1,9 @@
+ package matching
+ 
+-import "math/bits"
++import (
++	"math/bits"
++	"slices"
++)
+ 
+ // bitSet encapsulates simple bit manipulation functions on a uint64 slice.
+ type bitSet []uint64
+@@ -32,6 +35,18 @@ func (bs bitSet) set(i int32) bitSet {
+ 	return bs
+ }
+ 
++// union returns the bitwise or of two bit sets. It does not modify either input.
++func (bs bitSet) union(other bitSet) bitSet {
++	if len(bs) < len(other) {
++		bs, other = other, bs
++	}
++	out := slices.Clone(bs)
++	for i, w := range other {
++		out[i] |= w
++	}
++	return out
++}
++
+ // clear clears a bit (and shrinks the slice to the minimum required).
+ // note: caller must assign the result, as with append.
+ func (bs bitSet) clear(i int32) bitSet {
+```
+
+**File**: `service/matching/bits_test.go` (modified, +13/-0)
+```diff
+@@ -6,6 +6,19 @@ import (
+ 	"github.com/stretchr/testify/require"
+ )
+ 
++func TestBitSetUnion(t *testing.T) {
++	a := bitSet{0b0101}
++	b := bitSet{0b0011, 1}
++	require.Equal(t, bitSet{0b0111, 1}, a.union(b))
++	require.Equal(t, bitSet{0b0111, 1}, b.union(a))
++	require.Equal(t, bitSet{0b0101}, a, "must not modify input")
++	require.Equal(t, bitSet{0b0011, 1}, b, "must not modify input")
++
++	require.Equal(t, a, a.union(nil))
++	require.Equal(t, a, bitSet(nil).union(a))
++	require.Empty(t, bitSet(nil).union(nil))
++}
++
+ func TestBitSet(t *testing.T) {
+ 	var bs bitSet
+ 
+```
+
+**File**: `service/matching/db.go` (modified, +6/-0)
+```diff
+@@ -488,6 +488,12 @@ func (db *taskQueueDB) SetOtherHasTasks(ctx context.Context, value bool) error {
+ 	return db.updateTaskQueueLocked(ctx, false)
+ }
+ 
++func (db *taskQueueDB) getScaleState() *persistencespb.PartitionScaleState {
++	db.Lock()
++	defer db.Unlock()
++	return db.scaleState
++}
++
+ // UpdateScaleState sets the partition scale state (in memory). If syncToDB is true, it also tries to persist it to the DB.
+ // If syncToDB is false, ctx is not used.
+ func (db *taskQueueDB) UpdateScaleState(ctx context.Context, scaleState *persistencespb.PartitionScaleState, syncToDB bool) error {
+```
+
+**File**: `service/matching/fair_backlog_manager.go` (modified, +3/-2)
+```diff
+@@ -144,8 +144,9 @@ func (c *fairBacklogManagerImpl) initState(state taskQueueState, err error) {
+ 
+ 	// Pass scale info back to physical tq from unversioned (default) queue.
+ 	// This must be done before c.initializedError.Set().
+-	if c.queueKey().Partition().IsRoot() && !c.queueKey().IsVersioned() && !c.isDraining {
+-		c.pqMgr.StartScaleManager(state.scaleState)
++	// If we're going to set up draining, let the draining manager do it, so it can merge state.
++	if c.queueKey().Partition().IsRoot() && !c.queueKey().IsVersioned() && (c.isDraining || !state.otherHasTasks) {
++		c.pqMgr.StartScaleManager(state.scaleState, c.isDraining)
+ 	}
+ 
+ 	if state.otherHasTasks {
+```
+
+**File**: `service/matching/physical_task_queue_manager.go` (modified, +35/-2)
+```diff
+@@ -305,8 +305,41 @@ func (c *physicalTaskQueueManagerImpl) WaitUntilInitialized(ctx context.Context)
+ 	return err
+ }
+ 
+-// StartScaleManager is called by backlog manager after it's loaded metadata from the default queue. (New matcher only.)
+-func (c *physicalTaskQueueManagerImpl) StartScaleManager(scaleState *persistencespb.PartitionScaleState) {
++// StartScaleManager is called by a backlog manager of the root partition's default queue after
++// it's loaded metadata. If there's no draining backlog manager, the active one calls this with
++// its scale state. Otherwise, the draining one calls this with fromDraining=true and the scale
++// state from the other table.
++//
++// Scale state is stored in task queue metadata, and the fairness and non-fairness tables have
++// separate metadata, so when we switch, the active one may have missing or stale scale state.
++// The active backlog manager defers starting the scale manager when it has a draining backlog
++// manager, so we can merge in the other table's scale state here first.
++//
++// This is sufficient to never lose track of partitions with backlog, without having to read
++// both metadata records on every load:
++//   - The draining backlog manager always writes OtherHasTasks=true to its own (the other)
++//     record. So the first time the root loads after a switch, the active record will have
++//     OtherHasTasks=true, and we'll get here.
++//   - The scale manager doesn't start, so scale state in the active record doesn't change,
++//     until after the draining backlog manager has taken ownership of the other record.
++//   - The merged state is in the active db in memory before the drain can finish, so the
++//     write that sets OtherHasTasks=false on the active record also persists the merged state.
++//
++// So whenever the active record has OtherHasTasks=false, its scale state supersedes the other.
++func (c *physicalTaskQueueManagerImpl) StartScaleManager(scaleState *persistencespb.PartitionScaleState, fromDraining bool) {
++	if fromDraining {
++		db := c.backlogMgr.getDB()
++		merged, changed := mergeScaleStates(db.getScaleState(), scaleState, time.Now())
++		if changed {
++			c.logger.Info("merged partition scale state from draining queue",
++				tag.Int32("read", scaleStateToReadCount(merged)),
++				tag.Int32("target", merged.GetTarget()))
++			// Update in memory only (ctx is unused). This will be persisted on the next metadata
++			// write, which will be no later than the write that clears OtherHasTasks.
++			_ = db.UpdateScaleState(c.tqCtx, merged, false)
++		}
++		scaleState = merged
++	}
+ 	c.partitionMgr.StartScaleManager(scaleState)
+ }
+ 
+```
+
+**File**: `service/matching/physical_task_queue_manager_interface.go` (modified, +5/-3)
+```diff
+@@ -18,9 +18,11 @@ type (
+ 		Start()
+ 		Stop(unloadCause)
+ 		WaitUntilInitialized(context.Context) error
+-		// StartScaleManager is called by backlog manager after it's loaded metadata from the
+-		// default queue. (New matcher only.)
+-		StartScaleManager(*persistencespb.PartitionScaleState)
++		// StartScaleManager is called by a backlog manager of the root partition's default
++		// queue after it's loaded metadata: by the active one if there's no draining one,
++		// otherwise by the draining one (with fromDraining=true), which merges the scale state
++		// from its own table into the active one's scale state first.
++		StartScaleManager(scaleState *persistencespb.PartitionScaleState, fromDraining bool)
+ 		// UpdateScaleState is called from the scale manager to update the scale state in the db.
+ 		UpdateScaleState(*persistencespb.PartitionScaleState, bool) error
+ 		SetupDraining()
+```
+
+**File**: `service/matching/physical_task_queue_manager_mock.go` (modified, +4/-4)
+```diff
+@@ -370,15 +370,15 @@ func (mr *MockphysicalTaskQueueManagerMockRecorder) Start() *gomock.Call {
+ }
+ 
+ // StartScaleManager mocks base method.
+-func (m *MockphysicalTaskQueueManager) StartScaleManager(arg0 *persistence.PartitionScaleState) {
++func (m *MockphysicalTaskQueueManager) StartScaleManager(scaleState *persistence.PartitionScaleState, fromDraining bool) {
+ 	m.ctrl.T.Helper()
+-	m.ctrl.Call(m, "StartScaleManager", arg0)
++	m.ctrl.Call(m, "StartScaleManager", scaleState, fromDraining)
+ }
+ 
+ // StartScaleManager indicates an expected call of StartScaleManager.
+-func (mr *MockphysicalTaskQueueManagerMockRecorder) StartScaleManager(arg0 any) *gomock.Call {
++func (mr *MockphysicalTaskQueueManagerMockRecorder) StartScaleManager(scaleState, fromDraining any) *gomock.Call {
+ 	mr.mock.ctrl.T.Helper()
+-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "StartScaleManager", reflect.TypeOf((*MockphysicalTaskQueueManager)(nil).StartScaleManager), arg0)
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "StartScaleManager", reflect.TypeOf((*MockphysicalTaskQueueManager)(nil).StartScaleManager), scaleState, fromDraining)
+ }
+ 
+ // Stop mocks base method.
+```
+
+---
+
+### Incident Patch 2: `5ae82cbf` (2026-12-11)
+**Commit Message**: multi-session queries go to the normal queue on bound worker's death (#13476)
+
+## What changed?
+- WISOTT
+
+## Why?
+Queries on a workflow bound to a multi-session worker failed whenever
+that worker hadn't polled recently, even if it was alive, and an idle
+workflow of a dead worker stayed unqueryable
+([MTC-919](https://linear.app/temporal/issue/MTC-919)). This changes
+that.
 
 ## How did you test it?
 - [x] built
 - [ ] run locally and tested manually
 - [x] covered by existing tests
 - [x] added new unit test(s)
-- [ ] added new functional test(s)
+- [x] added new functional test(s)
 
-New `TestIsDupEntryError` uses a temp file db and real driver errors:
-dup primary key, unique violation, NOT NULL, missing table, and
-`SQLITE_BUSY` 
+## Potential risks
 
-**File**: `common/persistence/sql/sqlplugin/sqlite/driver.go` (modified, +12/-5)
-```diff
-@@ -10,18 +10,25 @@ import (
- 
- const (
- 	goSQLDriverName       = "sqlite"
--	sqlConstraintCodes    = sqlite3.SQLITE_CONSTRAINT | sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY | sqlite3.SQLITE_CONSTRAINT_UNIQUE
- 	sqlTableExistsPattern = "SQL logic error: table .* already exists \\(1\\)"
- )
- 
- var sqlTableExistsRegex = regexp.MustCompile(sqlTableExistsPattern)
- 
- func (*db) IsDupEntryError(err error) bool {
--	if sqlErr, ok := errors.AsType[*sqlite.Error](err); ok {
--		return sqlErr.Code()&sqlConstraintCodes != 0
-+	sqlErr, ok := errors.AsType[*sqlite.Error](err)
-+	if !ok {
-+		return false
-+	}
-+	// modernc enables extended result codes. A duplicate row is a primary-key
-+	// or unique violation. Other constraint failures use a different extended
-+	// code, and a bare SQLITE_CONSTRAINT is not a duplicate either.
-+	switch sqlErr.Code() {
-+	case sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY, sqlite3.SQLITE_CONSTRAINT_UNIQUE:
-+		return true
-+	default:
-+		return false
- 	}
--
--	return false
- }
- 
- func isTableExistsError(err error) bool {
-```
-
-**File**: `common/persistence/sql/sqlplugin/sqlite/driver_test.go` (added, +99/-0)
-```diff
-@@ -0,0 +1,99 @@
-+package sqlite
-+
-+import (
-+	"errors"
-+	"path/filepath"
-+	"testing"
-+
-+	"github.com/jmoiron/sqlx"
-+	"github.com/stretchr/testify/require"
-+	"modernc.org/sqlite"
-+	sqlite3 "modernc.org/sqlite/lib"
-+)
-+
-+func TestIsDupEntryError(t *testing.T) {
-+	t.Parallel()
-+
-+	dsn := "file:" + filepath.Join(t.TempDir(), "test.db") + "?mode=rwc&cache=private&_pragma=busy_timeout(0)"
-+	conn, err := sqlx.Connect(goSQLDriverName, dsn)
-+	require.NoError(t, err)
-+	t.Cleanup(func() { _ = conn.Close() })
-+
-+	_, err = conn.Exec(`CREATE TABLE t (
-+		id INTEGER PRIMARY KEY,
-+		uniq TEXT UNIQUE,
-+		nn TEXT NOT NULL
-+	)`)
-+	require.NoError(t, err)
-+	_, err = conn.Exec(`INSERT INTO t (id, uniq, nn) VALUES (1, 'a', 'x')`)
-+	require.NoError(t, err)
-+
-+	ctx := t.Context()
-+	d := &db{}
-+	for _, tc := range []struct {
-+		name     string
-+		sql      string
-+		wantCode int
-+		wantDup  bool
-+		holdLock bool
-+	}{
-+		{
-+			name:     "primary key",
-+			sql:      `INSERT INTO t (id, uniq, nn) VALUES (1, 'b', 'y')`,
-+			wantCode: sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY,
-+			wantDup:  true,
-+		},
-+		{
-+			name:     "unique",
-+			sql:      `INSERT INTO t (id, uniq, nn) VALUES (2, 'a', 'y')`,
-+			wantCode: sqlite3.SQLITE_CONSTRAINT_UNIQUE,
-+			wantDup:  true,
-+		},
-+		{
-+			name:     "not null",
-+			sql:      `INSERT INTO t (id, uniq) VALUES (3, 'c')`,
-+			wantCode: sqlite3.SQLITE_CONSTRAINT_NOTNULL,
-+			wantDup:  false,
-+		},
-+		{
-+			name:     "missing table",
-+			sql:      `SELECT * FROM missing`,
-+			wantCode: sqlite3.SQLITE_ERROR,
-+			wantDup:  false,
-+		},
-+		{
-+			name:     "busy",
-+			sql:      `INSERT INTO t (id, uniq, nn) VALUES (4, 'd', 'z')`,
-+			wantCode: sqlite3.SQLITE_BUSY,
-+			wantDup:  false,
-+			holdLock: true,
-+		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			var execErr error
-+			if tc.holdLock {
-+				conn2, err := sqlx.Connect(goSQLDriverName, dsn)
-+				require.NoError(t, err)
-+				t.Cleanup(func() { _ = conn2.Close() })
-+
-+				lock, err := conn2.Conn(ctx)
-+				require.NoError(t, err)
-+				t.Cleanup(func() { _ = lock.Close() })
-+
-+				_, err = lock.ExecContext(ctx, "BEGIN IMMEDIATE")
-+				require.NoError(t, err)
-+				t.Cleanup(func() { _, _ = lock.ExecContext(ctx, "ROLLBACK") })
-+
-+				_, execErr = conn.ExecContext(ctx, tc.sql)
-+			} else {
-+				_, execErr = conn.Exec(tc.sql)
-+			}
-+			require.Error(t, execErr)
-+
-+			sqlErr, ok := errors.AsType[*sqlite.Error](execErr)
-+			require.True(t, ok)
-+			require.Equal(t, tc.wantCode, sqlErr.Code())
-+			require.Equal(t, tc.wantDup, d.IsDupEntryError(execErr))
-+		})
-+	}
-+}
-```
-
+<!-- CURSOR_SUMMARY -->
 ---
 
-### Incident Patch 2: `74418e59` (2026-12-10)
-**Commit Message**: Fix dynamic config subscription callback ordering (#12768)
+> [!NOTE]
+> **Medium Risk**
+> Changes query routing and sticky-worker availability for session-bound
+workflows without unbinding on fallback, which can affect operability
+and latency for multi-session sessions.
+> 
+> **Overview**
+> Fixes **MTC-919** so workflow queries on multi-session bindings behave
+like tasks: Matching treats a bound worker as available when it has
+recent polls **or** heartbeats, lets the query wait on the sticky queue
+for a live worker, and returns `StickyWorkerUnavailable` only when the
+worker is gone.
+> 
+> **History** retries failed sticky queries on the **normal task queue**
 
-## What changed?
-- Serialize callbacks per subscription for both regular and constrained
-defaults, while keeping callbacks outside `subscriptionLock`
-- Coalesce pending updates to the latest converted value with at most
-one active delivery goroutine and one pending value per subscription
-- Add a deterministic regression test to the existing subscription suite
-using `synctest`
 
-## Why?
-Fixes #12722
-
-Detached callbacks can complete out of order and leave a subscriber
-permanently stale
-The delivery loop preserves the newest value without an unbounded queue,
-an idle goroutine per subscription, or another client lookup
-
-## How did you test it?
-The regression blocks the callback for value 1 while values 2 through 8
-arrive, then verifies delivery of [1, 8]
-Before the fix, both dispatch paths failed all five race-enabled runs
-and ended on stale value 1
-
-Passed locally with Go 1.27.0 on macOS arm64:
-- `go test -tags test_dep -race -count=100 -run
-'TestSubscriptionSuite/TestSubscriptionDeliveryOrder'
-./common/dynamicconfig/`
-- `go test -tags test_dep -race -shuffle=on -count=10
-./common/dynamicconfig/`
-- `go test -tags test_dep,temp
-
-**File**: `common/dynamicconfig/collection.go` (modified, +33/-3)
+**File**: `common/metrics/metric_defs.go` (modified, +4/-0)
 ```diff
-@@ -29,6 +29,8 @@ type (
- 	// Collection implements lookup and constraint logic on top of a Client.
- 	// The rest of the server code should use Collection as the interface to dynamic config,
- 	// instead of the low-level Client.
-+	// Subscription callbacks run serially per subscription, outside subscriptionLock.
-+	// Pending updates are coalesced so that a slow callback is followed by the latest value.
- 	Collection struct {
- 		client   Client
- 		logger   log.Logger
-@@ -58,7 +60,9 @@ type (
- 		def  T
- 		cdef []TypedConstrainedValue[T] // nil for regular settings, populated for constrained default settings
- 		// protected by subscriptionLock in Collection:
--		raw any // raw value that last sent value was converted from
-+		raw     any // most recently observed raw value
-+		pending *T
-+		running bool
- 	}
- 
- 	subscriptionCallbackSettings struct {
-@@ -517,7 +521,7 @@ func dispatchUpdate[T any](
- 	}
- 
- 	sub.raw = raw
--	go sub.f(newVal)
-+	sub.dispatch(c, newVal)
- }
- 
- // called with subscriptionLock
-@@ -544,7 +548,33 @@ func dispatchUpdateWithConstrainedDefault[T any](
- 	}
- 
- 	sub.raw = raw
--	go sub.f(newVal)
-+	sub.dispatch(c, newVal)
-+}
-+
-+// dispatch is called with subscriptionLock held. It keeps at most one delivery goroutine
-+// and one pending value per subscription, regardless of how long a callback takes.
-+func (sub *subscription[T]) dispatch(c *Collection, value T) {
-+	sub.pending = &value
-+	if sub.running {
-+		return
-+	}
-+	sub.running = true
-+
-+	go func() {
-+		for {
-+			c.subscriptionLock.Lock()
-+			pending := sub.pending
-+			sub.pending = nil
-+			if pending == nil {
-+				sub.running = false
-+				c.subscriptionLock.Unlock()
-+				return
-+			}
-+			c.subscriptionLock.Unlock()
-+
-+			sub.f(*pending)
-+		}
-+	}()
- }
- 
- func convertWithCache[T any](c *Collection, key Key, convert func(any) (T, error), cvp *ConstrainedValue) (T, error) {
+@@ -1948,6 +1948,10 @@ var (
+ 		"workflow_unbound_from_session_worker",
+ 		WithDescription("Workflows released from a dead multi-session worker; their pending work waits for the next bind."),
+ 	)
++	SessionQueryFallbackCounter = NewCounterDef(
++		"session_query_fallback",
++		WithDescription("Queries on a workflow bound to a dead multi-session worker, answered from the normal task queue; the workflow stays bound until the drain or a task moves it."),
++	)
+ 	SessionWorkerQueueDrainCounter = NewCounterDef(
+ 		"session_worker_queue_drain",
+ 		WithDescription("Drains of a dead multi-session worker's sticky queue, by outcome: completed (emptied and unloaded), stopped (ended early; the drain is best effort), or start_failed."),
 ```
 
-**File**: `common/dynamicconfig/collection_test.go` (modified, +58/-0)
+**File**: `service/history/api/queryworkflow/api.go` (modified, +12/-11)
 ```diff
-@@ -7,9 +7,11 @@ import (
- 	"sync"
- 	"sync/atomic"
- 	"testing"
-+	"testing/synctest"
- 	"time"
+@@ -368,8 +368,8 @@ func queryDirectlyThroughMatching(
+ 		false,
+ 	)
  
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
- 	"github.com/stretchr/testify/suite"
- 	enumspb "go.temporal.io/api/enums/v1"
- 	enumsspb "go.temporal.io/server/api/enums/v1"
-@@ -653,6 +655,62 @@ func (s *subscriptionSuite) TestSubscriptionGlobal() {
- 	s.Empty(vals, "should not deliver update")
+-	// A workflow bound to a worker servicing sessions always has its worker's sticky queue set. Its query does not fall
+-	// back to the normal task queue: never for an exclusive worker, and for now not for a multi-session one (MTC-919).
++	// A workflow bound to a worker servicing sessions always has its worker's sticky queue set. Its query waits for a
++	// live worker, and falls back to the normal task queue only when a multi-session worker is dead.
+ 	sessionBound := msResp.GetSessionState() != nil
+ 	if msResp.GetIsStickyTaskQueueEnabled() &&
+ 		len(msResp.GetStickyTaskQueue().GetName()) != 0 &&
+@@ -407,20 +407,21 @@ func queryDirectlyThroughMatching(
+ 					QueryRejected: matchingResp.GetQueryRejected(),
+ 				}}, nil
+ 		}
+-		if sessionBound {
+-			// A query never moves a workflow off its bound worker, so its error is returned as is.
+-			// TODO (Shivam): For a non-exclusive binding, Matching rejects the query at once when the bound worker has
+-			// not polled recently, so the query fails even if the worker is alive, and an idle workflow of a dead worker
+-			// stays unqueryable until something else moves it. Agreed approach (MTC-919): Matching checks the worker's
+-			// heartbeats for queries as it does for tasks, so a live worker's query waits until the caller's deadline;
+-			// only when the worker is dead does History unbind the workflow (unbindsession.UnbindFromDeadWorker)
+-			// and retry the query on the normal queue.
++		// A query doesn't change a bound workflow, not even its sticky queue, so it never moves the workflow off a dead
++		// multi-session worker: the drain or the next task does. Its query is answered from the normal queue, as it is
++		// once the workflow has moved.
++		if sessionBound && (!common.IsStickyWorkerUnavailable(err) || msResp.GetSessionState().GetExclusiveWorker()) {
+ 			return nil, err
+ 		}
++		// TODO (Shivam): unbind the workflow here, as resetstickytaskqueue does for a workflow without sessions, once a
++		// persisted write on the query path is acceptable.
++		if sessionBound {
++			metrics.SessionQueryFallbackCounter.With(metricsHandler).Record(1, metrics.NamespaceTag(nsEntry.Name().String()))
++		}
+ 		if !common.IsContextDeadlineExceededErr(err) && !common.IsContextCanceledErr(err) && !common.IsStickyWorkerUnavailable(err) {
+ 			return nil, err
+ 		}
+-		if msResp.GetWorkflowStatus() == enumspb.WORKFLOW_EXECUTION_STATUS_RUNNING {
++		if !sessionBound && msResp.GetWorkflowStatus() == enumspb.WORKFLOW_EXECUTION_STATUS_RUNNING {
+ 			resetContext, cancel := rpc.ResetContextTimeout(ctx, 5*time.Second)
+ 			clearStickinessStartTime := time.Now().UTC()
+ 			_, err := resetstickytaskqueue.Invoke(resetContext, &historyservice.ResetStickyTaskQueueRequest{
+```
+
+**File**: `service/history/history_engine_test.go` (modified, +19/-8)
+```diff
+@@ -733,12 +733,13 @@ func (s *engineSuite) TestQueryWorkflow_DirectlyThroughMatching() {
  }
  
-+func (s *subscriptionSuite) TestSubscriptionDeliveryOrder() {
+ /*
+-TestSessionQueryDoesNotFallback tests queries for a workflow bound to worker S, exclusively or not:
++TestSessionQuery tests queries for a workflow bound to worker S, exclusively or not:
+ 1. Load the persisted workflow binding and issue a query with a caller deadline.
+ 2. Send exactly one query to sticky queue S while preserving that deadline.
+-3. Return the result or Matching error without unbinding the workflow or retrying on the normal queue.
++3. Return the result or Matching error without changing the workflow. Only when a multi-session S is dead is the query
++retried on the normal queue, still without unbinding the workflow.
+ */
+-func (s *engineSuite) TestSessionQueryDoesNotFallback() {
++func (s *engineSuite) TestSessionQuery() {
+ 	s.historyEngine.matchingClient = s.mockMatchingClient
+ 	s.historyEngine.rawMatchingClient = s.mockMatchingClient
+ 	for _, exclusive := range []bool{true, false} {
+@@ -764,7 +765,8 @@ func (s *engineSuite) TestSessionQueryDoesNotFallback() {
+ 				addWorkflowTaskCompletedEvent(&s.Suite, ms, wt.ScheduledEventID, started.GetEventId(), "worker")
+ 				s.Require().NoError(ms.SetStickyTaskQueue("S", nil))
+ 				ms.GetExecutionInfo().SessionState = &persistencespb.SessionState{ExclusiveWorker: exclusive}
+-				// The workflow is never updated: a failed query does not unbind it.
++				// The workflow is never updated: a failed query does not unbind it, even when it falls back to the normal queue.
++				fallsBack := !exclusive && common.IsStickyWorkerUnavailable(tc.err)
+ 				s.mockExecutionMgr.EXPECT().GetWorkflowExecution(gomock.Any(), gomock.Any()).Return(
+ 					&persistence.GetWorkflowExecutionResponse{State: workflow.TestCloneToProto(t.Context(), ms)}, nil)
+ 
+@@ -782,19 +784,28 @@ func (s *engineSuite) TestSessionQueryDoesNotFallback() {
+ 						require.Equal(t, callerDeadline, deadline)
+ 						return &matchingservice.QueryWorkflowResponse{QueryResult: expectedResult}, tc.err
+ 					}).Times(1)
++				if fallsBack {
++					s.mockMatchingClient.EXPECT().QueryWorkflow(gomock.Any(), gomock.Any()).DoAndReturn(
++						func(_ context.Context, req *matchingservice.QueryWorkflowRequest, _ ...grpc.CallOption) (*matchingservice.QueryWorkflowResponse, error) {
++							require.Equal(t, "foo", req.GetTaskQueue().GetName())
++							require.Equal(t, enumspb.TASK_QUEUE_KIND_NORMAL, req.GetTaskQueue().GetKind())
++							require.Nil(t, req.GetSessionDirective())
++							return &matchingservice.QueryWorkflowResponse{QueryResult: expectedResult}, nil
++						}).Times(1)
++				}
+ 				response, err := s.historyEngine.QueryWorkflow(ctx, &historyservice.QueryWorkflowRequest{
+ 					NamespaceId: tests.NamespaceID.String(),
+ 					Request: &workflowservice.QueryWorkflowRequest{
+ 						Execution: execution,
+ 						Query:     &querypb.WorkflowQuery{},
+ 					},
+ 				})
+-				if tc.err != nil {
+-					require.ErrorIs(t, err, tc.err)
+-					require.Nil(t, response)
+-				} else {
++				if fallsBack || tc.err == nil {
+ 					require.NoError(t, err)
+ 					protorequire.ProtoEqual(t, expectedResult, response.GetResponse().GetQueryResult())
++				} else {
++					require.ErrorIs(t, err, tc.err)
++					require.Nil(t, response)
+ 				}
+ 			})
+ 		}
+```
+
+**File**: `service/matching/matching_engine.go` (modified, +44/-52)
+```diff
+@@ -840,26 +840,15 @@ func (e *matchingEngineImpl) AddWorkflowTask(
+ 	// Session context permits loading a sticky partition even if there are no pollers, since session workflow tasks
+ 	// should be spooled to the backlog
+ 	sessionDirective := addRequest.GetSessionDirective()
+-	exclusiveSession := sessionDirective.GetIsExclusiveWorkerAssigned()
+ 	// TODO (Shivam): for a multi-session task, load with create=false first, run checkBoundWorker, and load with
+ 	// create=true only if the worker is alive, so a dead worker's sticky queue is not created or loaded for nothing.
+ 	pm, _, err := e.getTaskQueuePartitionManager(ctx, partition, !sticky || sessionDirective != nil, loadCauseTask)
+ 	if err != nil {
+ 		return "", false, err
+ 	}
+ 	if sticky {
+-		switch {
+-		case sessionDirective == nil:
+-			// An ordinary sticky task: its worker is gone if it has not polled recently.
+-			if !stickyWorkerAvailable(pm) {
+-				return "", false, serviceerrors.NewStickyWorkerUnavailable()
+-			}
+-		case !exclusiveSession:
+-			if err := e.checkBoundWorker(ctx, pm); err != nil {
+-				return "", false, err
+-			}
+-		default:
+-			// An exclusive binding's tasks wait for their worker, so it is never checked.
++		if err := e.checkBoundWorker(ctx, pm, sessionDirective); err != nil {
++			return "", false, err
+ 		}
+ 	}
+ 
+@@ -920,18 +909,8 @@ func (e *matchingEngineImpl) AddActivityTask(
+ 		return "", false, err
+ 	}
+ 	if sticky {
+-		switch {
+-		case sessionDirective == nil:
+-			// An ordinary sticky task: its worker is gone if it has not polled recently.
+-			if !stickyWorkerAvailable(pm) {
+-				return "", false, serviceerrors.NewStickyWorkerUnavailable()
+-			}
+-		case !sessionDirective.GetIsExclusiveWorkerAssigned():
+-			if err := e.checkBoundWorker(ctx, pm); err != nil {
+-				return "", false, err
+-			}
+-		default:
+-			// An exclusive binding's tasks wait for their worker, so it is never checked.
++		if err := e.checkBoundWorker(ctx, pm, sessionDirective); err != nil {
++			return "", false, err
+ 		}
+ 	}
+ 
+@@ -1467,22 +1446,18 @@ func (e *matchingEngineImpl) QueryWorkflow(
+ 		"QueryWorkflow called with unexpected partition kind") {
+ 		return nil, serviceerror.NewInternal("QueryWorkflow called with unexpected partition kind")
+ 	}
+-	// Assigned sessions accept queries even without recent pollers.
+-	pm, _, err := e.getTaskQueuePartitionManager(ctx, partition, !sticky, loadCauseQuery)
++	// A bound workflow's query waits for its live worker, so its sticky partition is loaded even if there are no pollers.
++	sessionDirective := queryRequest.GetSessionDirective()
++	// TODO (Shivam): for a multi-session query, load with create=false first, run checkBoundWorker, and load with
++	// create=true only if the worker is alive, so a dead worker's sticky queue is not created or loaded for nothing.
++	pm, _, err := e.getTaskQueuePartitionManager(ctx, partition, !sticky || sessionDirective != nil, loadCauseQuery)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	if sticky && !stickyWorkerAvailable(pm) {
+-		// Only a workflow bound to a single-session worker waits for it; other sticky queries are reported unavailable.
+-		// TODO (Shivam): A query on a workflow bound to a multi-session worker fails here instead of waiting for a live worker (MTC-919).
+-		if !queryRequest.GetSessionDirective().GetIsExclusiveWorkerAssigned() {
+-			return nil, serviceerrors.NewStickyWorkerUnavailable()
+-		}
+-		if pm == nil {
+-			pm, _, err = e.getTaskQueuePartitionManager(ctx, partition, true, loadCauseQuery)
+-			if err != nil {
+-				return nil, err
+-			}
++	if sticky {
++		// History answers a dead multi-session worker's query from the normal queue; a live one's query waits for it.
++		if err := e.checkBoundWorker(ctx, pm, sessionDirective); err != nil {
++			return nil, err
+ 		}
+ 	}
+ 
+@@ -4306,21 +4281,37 @@ func stickyWorkerAvailable(pm taskQueuePartitionManager) bool {
+ 	return pm != nil && pm.HasPollerAfter("", time.Now().Add(-stickyPollerUnavailableWindow))
+ }
+ 
+-// checkBoundWorker returns StickyWorkerUnavailable when the multi-session worker that owns this sticky queue is dead,
+-// so History unbinds the workflow. The worker counts as alive if it polled the queue recently, or if it still appears
+-// in the worker heartbeat registry.
+-func (e *matchingEngineImpl) checkBoundWorker(ctx context.Context, pm taskQueuePartitionManager) error {
+-	if stickyWorkerAvailable(pm) {
++// checkBoundWorker returns StickyWorkerUnavailable when the worker that owns this sticky queue is gone, so History
++// sends the task or query elsewhere:
++//   - no session directive: an ordinary sticky worker is gone if it has not polled the queue recently.
++//   - multi-session binding: the worker is alive if it polled the queue recently, or if it still appears in the worker
++//     heartbeat registry; otherwise History unbinds the workflow for a task, and answers a query from the normal queue.
++//   - exclusive binding: never checked; its tasks and queries wait for their worker.
++func (e *matchingEngineImpl) checkBoundWork
+```
+
+**File**: `service/matching/matching_engine_test.go` (modified, +115/-10)
+```diff
+@@ -8541,20 +8541,125 @@ func (s *matchingEngineSuite) TestDrainSessionWorkerQueue() {
+ 	}
+ }
+ 
+-// TestQueryWorkflowStickyWithoutExclusiveDirective tests that a sticky query for a workflow without an exclusive binding
++// TestQueryWorkflowStickyWithoutSessionDirective tests that a sticky query for a workflow that is not bound to a worker
+ // fails at once when the queue has no recent poller, without reading the queue's metadata, as for any sticky query.
+-func TestQueryWorkflowStickyWithoutExclusiveDirective(t *testing.T) {
++func TestQueryWorkflowStickyWithoutSessionDirective(t *testing.T) {
+ 	t.Parallel()
+ 	tv := testvars.New(t)
+-	for _, directive := range []*taskqueuespb.TaskSessionDirective{nil, {}} {
+-		// The strict mock fails the test on any metadata read.
+-		engine := &matchingEngineImpl{taskManager: persistence.NewMockTaskManager(gomock.NewController(t)), logger: log.NewTestLogger()}
+-		response, err := engine.QueryWorkflow(t.Context(), &matchingservice.QueryWorkflowRequest{
+-			NamespaceId: tv.NamespaceID().String(), TaskQueue: tv.StickyTaskQueue(), SessionDirective: directive,
++	// The strict mock fails the test on any metadata read.
++	engine := &matchingEngineImpl{taskManager: persistence.NewMockTaskManager(gomock.NewController(t)), logger: log.NewTestLogger()}
++	response, err := engine.QueryWorkflow(t.Context(), &matchingservice.QueryWorkflowRequest{
++		NamespaceId: tv.NamespaceID().String(), TaskQueue: tv.StickyTaskQueue(),
++	})
++	require.ErrorAs(t, err, new(*serviceerrors.StickyWorkerUnavailable))
++	require.Nil(t, response)
++	require.Empty(t, engine.partitions)
++}
++
++// TestMultiSessionQueryAdmission verifies that a query on a workflow bound to a multi-session worker waits for a worker
++// that heartbeats or polled recently, even after its sticky partition was unloaded, and is reported unavailable only
++// when the worker is dead, so History answers it from the normal queue. A registry failure is not a death signal.
++func (s *matchingEngineSuite) TestMultiSessionQueryAdmission() {
 +	for _, tc := range []struct {
-+		name    string
-+		setting interface {
-+			Key() dynamicconfig.Key
-+			Subscribe(*dynamicconfig.Collection) dynamicconfig.TypedSubscribable[int]
-+		}
++		name      string
++		recent    bool
++		unloaded  bool
++		lookup    bool
++		lookupErr error
++		admitted  bool
 +	}{
-+		{
-+			name:    "regular default",
-+			setting: dynamicconfig.NewGlobalIntSetting("deliveryOrder", 0, ""),
-+		},
-+		{
-+			name: "constrained default",
-+			setting: dynamicconfig.NewGlobalIntSettingWithConstrainedDefault(
-+				"deliveryOrderConstrained",
-+				[]dynamicconfig.TypedConstrainedValue[int]{{Value: 0}},
-+				"",
-+			),
-+		},
++		{name: "live worker without poll history", lookup: true, admitted: true},
++		{name: "recent poller", recent: true, admitted: true},
++		{name: "reloaded partition, worker still heartbeating", unloaded: true, lookup: true, admitted: true},
++		{name: "dead worker", lookup: true, lookupErr: serviceerror.NewNotFound("worker missing")},
++		{name: "namespace has no worker observations", lookup: true, lookupErr: serviceerror.NewNamespaceNotFound("empty registry")},
++		{name: "reloaded partition, worker gone", unloaded: true, lookup: true, lookupErr: serviceerror.NewNotFound("worker missing")},
++		{name: "registry RPC failure", lookup: true, lookupErr: serviceerror.NewUnavailable("registry unavailable")},
 +	} {
 +		s.Run(tc.name, func() {
-+			synctest.Test(s.T(), func(t *testing.T) {
-+				const updates = 8
-+				release := make(chan struct{})
-+				vals := make(chan int, updates)
-+				_, cancel := tc.setting.Subscribe(s.cln)(func(v int) {
-+					if v == 1 {
-+						<-release
-+					}
-+					vals <- v
-+				})
-+				defer cancel()
-+
-+				key := tc.setting.Key().String()
-+				s.client.SetValue(key, 1)
-+				synctest.Wait() // The first callback is blocked.
-+
-+				for v := 2; v <= updates; v++ {
-+					s.client.SetValue(key, v)
-+				}
-+				synctest.Wait()
-+				close(release)
-+				synctest.Wait()
-+
-+				close(vals)
-+				var observed []int
-+				for v := range vals {
-+					observed = append(observed, v)
-+				}
-+				require.Equal(t, []int{1, updates}, observed)
-+			})
-+		})
-+	}
-+}
-+
- func (s *subscriptionSuite) TestSubscriptionGlobal_DoesNotCallUnchanged() {
- 	setting := dynamicconfig.NewGlobalBoolSetting(testGetBoolPropertyKey, true, "")
- 	vals := make(chan bool, 1)
-```
-
----
-
-### Incident Patch 3: `3242ced7` (2026-12-10)
-**Commit Message**: Fix field matching in GCS visibility archival queries (#12507)
-
-## What changed?
-Parse the basename of GCS visibility object keys and compare each
-requested hash with its exact filename field. Validate the extension and
-field count, and use the Run ID and Workflow Type preconditions for
-their respective query predicates.
-
-Add regression coverage for cross-field matches, partial matches, object
-prefixes containing underscores, malformed filenames, and all three
-predicates through the visibility archiver's Query method.
-
-## Why?
-A record with WorkflowType='target' and WorkflowId='other' could match
-WorkflowId='target' because the filter searched the entire object name.
-Run ID and Workflow Type predicates also used the Workflow ID filter.
-
-Fixes #12506. This branch is based on main and is independent of the
-pagination fix in #12494.
-
-## How did you test it?
-Before the fix, each of the three Query regression cases returned three
-records instead of the one matching the requested field.
-
-- [x] built
-- [x] run locally and tested manually
-- [x] covered by existing tests
-- [x] added new unit test(s)
-- [ ] added new functional test(s)
-
-Passed:
-- `go test -tags test_dep ./common/archiver/gclo
-
-**File**: `common/archiver/gcloud/util.go` (modified, +15/-54)
-```diff
-@@ -4,6 +4,7 @@ import (
- 	"encoding/json"
- 	"errors"
- 	"fmt"
-+	"path"
- 	"strconv"
- 	"strings"
- 	"time"
-@@ -140,74 +141,34 @@ func convertToExecutionInfo(record *archiverspb.VisibilityRecord, saTypeMap sear
- }
- 
- func newRunIDPrecondition(runID string) connector.Precondition {
--	return func(subject any) bool {
--
--		if runID == "" {
--			return true
--		}
--
--		fileName, ok := subject.(string)
--		if !ok {
--			return false
--		}
--
--		if strings.Contains(fileName, runID) {
--			fileNameParts := strings.SplitN(fileName, "_", 5)
--			if len(fileNameParts) != 5 {
--				return true
--			}
--			return strings.Contains(fileName, fileNameParts[4])
--		}
--
--		return false
--	}
-+	return newVisibilityFilenamePrecondition(runID, 4)
- }
- 
- func newWorkflowIDPrecondition(workflowID string) connector.Precondition {
--	return func(subject any) bool {
--
--		if workflowID == "" {
--			return true
--		}
--
--		fileName, ok := subject.(string)
--		if !ok {
--			return false
--		}
--
--		if strings.Contains(fileName, workflowID) {
--			fileNameParts := strings.SplitN(fileName, "_", 5)
--			if len(fileNameParts) != 5 {
--				return true
--			}
--			return strings.Contains(fileName, fileNameParts[3])
--		}
--
--		return false
--	}
-+	return newVisibilityFilenamePrecondition(workflowID, 3)
- }
- 
- func newWorkflowTypeNamePrecondition(workflowTypeName string) connector.Precondition {
--	return func(subject any) bool {
-+	return newVisibilityFilenamePrecondition(workflowTypeName, 2)
-+}
- 
--		if workflowTypeName == "" {
-+func newVisibilityFilenamePrecondition(value string, fieldIndex int) connector.Precondition {
-+	return func(subject any) bool {
-+		if value == "" {
- 			return true
- 		}
--
- 		fileName, ok := subject.(string)
- 		if !ok {
- 			return false
- 		}
--
--		if strings.Contains(fileName, workflowTypeName) {
--			fileNameParts := strings.SplitN(fileName, "_", 5)
--			if len(fileNameParts) != 5 {
--				return true
--			}
--			return strings.Contains(fileName, fileNameParts[2])
-+		name, ok := strings.CutSuffix(path.Base(fileName), ".visibility")
-+		if !ok {
-+			return false
- 		}
--
--		return false
-+		// Object path prefixes may contain underscores, so split only the filename.
-+		// Fields are index, timestamp, workflow type hash, workflow ID hash, and run ID hash.
-+		fields := strings.Split(name, "_")
-+		return len(fields) == 5 && fields[fieldIndex] == value
- 	}
- }
- 
-```
-
-**File**: `common/archiver/gcloud/util_test.go` (modified, +44/-33)
-```diff
-@@ -1,13 +1,15 @@
- package gcloud
- 
- import (
-+	"strings"
- 	"testing"
- 	"time"
- 
- 	"github.com/stretchr/testify/require"
- 	"github.com/stretchr/testify/suite"
- 	historypb "go.temporal.io/api/history/v1"
- 	"go.temporal.io/server/common"
-+	"go.temporal.io/server/common/archiver/gcloud/connector"
- 	"go.temporal.io/server/common/codec"
- 	"google.golang.org/protobuf/types/known/timestamppb"
- )
-@@ -149,39 +151,6 @@ func (s *utilSuite) TestWorkflowIdPrecondition() {
- 
- }
- 
--func (s *utilSuite) TestRunIdPrecondition() {
--	testCases := []struct {
--		workflowID     string
--		runID          string
--		fileName       string
--		expectedResult bool
--	}{
--		{
--			workflowID:     "4418294404690464320",
--			runID:          "15619178330501475177",
--			fileName:       "closeTimeout_2020-02-27T09:42:28Z_12851121011173788097_4418294404690464320_15619178330501475177.visibility",
--			expectedResult: true,
--		},
--		{
--			workflowID:     "4418294404690464320",
--			runID:          "15619178330501475177",
--			fileName:       "closeTimeout_2020-02-27T09:42:28Z_12851121011173788097_4418294404690464320_unkonwnRunID.visibility",
--			expectedResult: false,
--		},
--		{
--			workflowID:     "4418294404690464320",
--			runID:          "",
--			fileName:       "closeTimeout_2020-02-27T09:42:28Z_12851121011173788097_4418294404690464320_unkonwnRunID.visibility",
--			expectedResult: true,
--		},
--	}
--
--	for _, testCase := range testCases {
--		s.Equal(testCase.expectedResult, newRunIDPrecondition(testCase.runID)(testCase.fileName))
--	}
--
--}
--
- func (s *utilSuite) TestWorkflowTypeNamePrecondition() {
- 	testCases := []struct {
- 		workflowID       string
-@@ -218,3 +187,45 @@ func (s *utilSuite) TestWorkflowTypeNamePrecondition() {
- 	}
- 
- }
-+
-+func TestVisibilityFieldPreconditions(t *testing.T) {
-+	t.Parallel()
-+	for _, field := range []struct {
-+		name       string
-+		newFilter  func(string) connector.Precondition
-+		value      string
-+		otherValue string
-+	}{
-+		{"workflow type", newWorkflowTypeNamePrecondition, "11", "22"},
-+		{"workflow ID", newWorkflowIDPrecondition, "22", "33"},
-+		{"run ID", newRunIDPrecondition, "33", "11"},
-+	} {
-+		t.Run(field.name, func(t *testing.T) {
-+			t.Parallel()
-+			filename := "closeTimeout_2020-02-27T09:42:28Z_11_22_33.visibility"
-+			for _, tc := range []struct {
-+				name    string
-+				subject any
-+				value   string
-+				want    bool
-+			}{
-+				{"exact match", filename, field.value, true},
-+				{"different field", filename, field.otherValue, false},
-+				{"substring", filename, field.value[:1], false},
-+				{"longer value", filename, field.value + "0", false},
-+				{"full object path", "archive_with_underscores/namespace_with_underscores/" + filename, field.value, true},
-+				{"match only in prefix", "archive/99/" + filename, "99", false},
-+				{"malformed filename", field.value + ".visibility", field.value, false},
-+				{"wrong extension", strings.TrimSuffix(filename, ".visibility") + ".history", field.value, false},
-+				{"extra field", strings.TrimSuffix(filename, ".visibility") + "_44.visibility", field.value, false},
-+				{"non string", 123, field.value, false},
-+				{"empty filter", filename, "", true},
-+			} {
-+				t.Run(tc.name, func(t *testing.T) {
-+					t.Parallel()
-+					require.Equal(t, tc.want, field.newFilter(tc.value)(tc.subject))
-+				})
-+			}
-+		})
-+	}
-+}
-```
-
-**File**: `common/archiver/gcloud/visibility_archiver.go` (modified, +2/-2)
-```diff
-@@ -252,11 +252,11 @@ func (v *visibilityArchiver) queryPrefix(ctx context.Context, uri archiver.URI,
- 	}
- 
- 	if request.parsedQuery.runID != nil {
--		filters = append(filters, newWorkflowIDPrecondition(hash(*request.parsedQuery.runID)))
-+		filters = append(filters, newRunIDPrecondition(hash(*request.parsedQuery.runID)))
- 	}
- 
- 	if request.parsedQuery.workflowType != nil {
--		filters = append(filters, newWorkflowIDPrecondition(hash(*request.parsedQuery.workflowType)))
-+		filters = append(filters, newWorkflowTypeNamePrecondition(hash(*request.parsedQuery.workflowType)))
- 	}
- 
- 	filenames, completed, currentCursorPos, err := v.gcloudStorage.QueryWithFilters(ctx, uri, prefix, request.pageSize, token.Offset, filters)
-```
-
-**File**: `common/archiver/gcloud/visibility_archiver_test.go` (modified, +70/-0)
-```diff
-@@ -475,3 +475,73 @@ func (s *visibilityArchiverSuite) TestQuery_EmptyQuery_Pagination() {
- 	}
- 	s.Len(executions, 2, "there should be exactly 2 unique executions")
- }
-+
-+func TestVisibilityQueryFieldFilters(t *testing.T) {
-+	t.Parallel()
-+	for _, tc := range []struct {
-+		field string
-+		index int
-+	}{
-+		{WorkflowType, 0},
-+		{WorkflowID, 1},
-+		{RunID, 2},
-+	} {
-+		t.Run(tc.field, func(t *testing.T) {
-+			t.Parallel()
-+			controller := gomock.NewController(t)
-+			storage := connector.NewMockClient(controller)
-+			arch := newVisibilityArchiver(log.NewNoopLogger(), metrics.NoopMetricsHandler, storage)
-+			uri, err := archiver.NewURI("gs://bucket/archive_with_underscores")
++			t := s.T()
++			ctx := t.Context()
++			tv := testvars.New(t).WithNamespaceID(s.ns.ID())
++			partition := newTestTaskQueue(tv.NamespaceID().String(), tv.TaskQueue().GetName(), enumspb.TASK_QUEUE_TYPE_WORKFLOW).
++				StickyPartition(tv.StickyTaskQueue().GetName())
++			pm, _, err := s.matchingEngine.getTaskQueuePartitionManager(ctx, partition, true, loadCauseUnspecified)
 +			require.NoError(t, err)
-+			closeTime := time.Date(2020, 2, 5, 12, 0, 0, 0, time.UTC)
-+			var filenames []string
-+			var expected *workflowpb.WorkflowExecutionInfo
-+			for i := range 3 {
-+				fields := []string{"workflow-type", "workflow-id", "run-id"}
-+				fields[i] = "target"
-+				record := &archiverspb.VisibilityRecord{
-+					NamespaceId:      "namespace_with_underscores",
-+					WorkflowTypeName: fields[0],
-+					WorkflowId:       fields[1],
-+					RunId:            fields[2],
-+					CloseTime:        timestamp.TimePtr(closeTime),
-+				}
-+				filename := constructVisibilityFilename(record.NamespaceId, record.WorkflowTypeName, record.WorkflowId, record.RunId, indexKeyCloseTimeout, closeTime)
-+				filenames = append(filenames, "archive_with_underscores/"+filename)
-+				encoded, err := encode(record)
-+				require.NoError(t, err)
-+				storage.EXPECT().Get(gomock.Any(), uri, filename).Return(encoded, nil).MaxTimes(1)
-+				if i == tc.index {
-+					expected, err = convertToExecutionInfo(record, searchattribute.TestNameTypeMap())
-+					require.NoError(t, err)
-+				}
++			require.NoError(t, pm.WaitUntilInitialized(ctx))
++			queue := pm.(*taskQueuePartitionManagerImpl).defaultQueue().(*physicalTaskQueueManagerImpl)
++			metadata := &pollMetadata{
++				workerInstanceKey: tv.WorkerInstanceKey(),
++				sessionOptions:    multiSessionOptions(),
++				conditions:        &matchingservice.PollConditions{NoWait: true},
 +			}
-+			storage.EXPECT().Exist(gomock.Any(), uri, "").Return(true, nil)
-+			storage.EXPECT().QueryWithFilters(gomock.Any(), uri, gomock.Any(), 10, 0, gomock.Any()).DoAndReturn(
-+				func(_ context.Context, _ archiver.URI, _ string, _ int, _ int, filters []connector.Precondition) ([]string, bool, int, error) {
-+					var matches []string
-+					for _, filename := range filenames {
-+						matched := true
-+						for _, filter := range filters {
-+							if !filter(filename) {
-+								matched = false
-+								break
-+							}
-+						}
-+						if matched {
-+							matches = append(matches, filename)
-+						}
-+					}
-+					return matches, true, len(matches), nil
-+				})
-+			response, err := arch.Query(t.Context(), uri, &archiver.QueryVisibilityRequest{
-+				NamespaceID: "namespace_with_underscores",
-+				PageSize:    10,
-+				Query:       tc.field + " = 'target' AND CloseTime = '2020-02-05T12:00:00Z' AND SearchPrecision = 'Day'",
-+			}, searchattribute.TestNameTypeMap())
-+			require.NoError(t, err)
-+			require.Len(t, response.Executions, 1)
-+			protorequire.ProtoEqual(t, expected, response.Executions[0])
-+		})
-+	}
++			_, _, err = pm.PollTask(context.WithValue(ctx, identityKey, tv.WorkerIdentity()), metadata)
++			require.ErrorIs(t, err, errNoTasks)
++			if !tc.recent {
++				queue.RemovePoller(pollerIdentity(tv.WorkerIdentity()))
++				require.False(t, stickyWorkerAvailable(pm))
++			}
++			if tc.lookup {
++				s.mockMatchingClient.EXPECT().DescribeWorker(gomock.Any(), &matchingservice.DescribeWorkerRequest{
++					NamespaceId: tv.NamespaceID().String(),
++					Request:     &workflowservice.DescribeWorkerRequest{Namespace: s.ns.Name().String(), WorkerInstanceKey: partition.RpcName()},
++				}).Return(&matchingservice.DescribeWorkerResponse{}, tc.lookupErr)
++			}
++			if tc.unloaded {
++				s.matchingEngine.unloadTaskQueuePartition(pm, unloadCauseUnspecified)
++			}
++
++			request := &matchingservice.QueryWorkflowRequest{
++				NamespaceId: tv.NamespaceID().String(), TaskQueue: tv.StickyTaskQueue(),
++				QueryRequest: &workflowservice.QueryWorkflowRequest{
++					Namespace: s.ns.Name().String(), Execution: tv.WorkflowExecution(),
++					Query: &querypb.WorkflowQuery{QueryType: "q"},
++				},
++				SessionDirective: &taskqueuespb.TaskSessionDirective{},
++			}
++			if !tc.admitted {
++				_, err := s.matchingEngine.QueryWorkflow(ctx, request)
++				if _, unavailable := errors.AsType[*serviceerror.Unavailable](tc.lookupErr); unavailable {
++
+```
+
+**File**: `tests/multi_session_test.go` (modified, +97/-0)
+```diff
+@@ -130,6 +130,31 @@ func (e *sessionMoveEnv) pollWorkflowTask(
+ 	return err
+ }
+ 
++type queryResult struct {
++	response *workflowservice.QueryWorkflowResponse
++	err      error
 +}
++
++// queryInBackground sends a query and returns where its result arrives.
++func (e *sessionMoveEnv) queryInBackground() <-chan queryResult {
++	results := make(chan queryResult, 1)
++	go func() {
++		response, err := e.env.FrontendClient().QueryWorkflow(e.t.Context(), &workflowservice.QueryWorkflowRequest{
++			Namespace: e.env.Namespace().String(), Execution: e.tv.WorkflowExecution(), Query: e.tv.Query(),
++		})
++		results <- queryResult{response: response, err: err}
++	}()
++	return results
++}
++
++// answerLegacyQuery answers a query task on queue as worker.
++func (e *sessionMoveEnv) answerLegacyQuery(worker string, queue *taskqueuepb.TaskQueue) {
++	_, err := e.poller.PollWorkflowTask(e.workflowPollRequest(worker, queue)).HandleLegacyQuery(e.tv, func(*workflowservice.PollWorkflowTaskQueueResponse) (*workflowservice.RespondQueryTaskCompletedRequest, error) {
++		return &workflowservice.RespondQueryTaskCompletedRequest{CompletedType: enumspb.QUERY_RESULT_TYPE_ANSWERED}, nil
++	}, taskpoller.WithTimeout(30*time.Second))
++	require.NoError(e.t, err)
++}
++
+ // stickyPollTimeout is just above the frontend's 2s minimum long-poll timeout, below which a poll is rejected
+ // before reaching Matching. Short polls leave more room inside Matching's 10s sticky poller window, which is
+ // what keeps a registered worker "alive" in these tests.
+@@ -798,6 +823,78 @@ func TestWorkflowSessionUpdateUnbindsFromDeadWorker(t *testing.T) {
+ 	}
+ }
+ 
++// WorkflowSessionQuerySuite tests queries on workflows bound to a multi-session worker.
++type WorkflowSessionQuerySuite struct {
++	parallelsuite.Suite[*WorkflowSessionQuerySuite]
++}
++
++func TestWorkflowSessionQuerySuite(t *testing.T) {
++	parallelsuite.Run(t, &WorkflowSessionQuerySuite{})
++}
++
++/*
++TestQueryOnDeadWorker tests a query on an idle workflow whose multi-session worker is dead:
++ 1. Worker A binds the session and dies: it never polls its sticky queue and records no heartbeat.
++ 2. The query is sent to A's sticky queue; Matching reports A unavailable, so the query is answered from the normal queue.
++ 3. The query doesn't change the workflow: it stays bound to A until the drain or a task moves it.
++*/
++func (s *WorkflowSessionQuerySuite) TestQueryOnDeadWorker() {
++	e := newSessionMoveEnv(s.T(), 10*time.Second)
++	e.bindToAWith(time.Second)
++
++	results := e.queryInBackground()
++	e.answerLegacyQuery("B", e.tv.TaskQueue())
++	s.NoError(s.Rcv(results).err)
++	s.ProtoEqual(&sessionpb.SessionInfo{WorkerQueue: e.instanceKey("A")}, persistedBinding(s.T(), e.env, e.tv.WorkflowExecution()))
++}
++
++/*
++TestQueryOnClosedWorkflow tests a query on a workflow that closed on its multi-session worker:
++ 1. Worker A binds the session and completes the workflow, which releases the binding.
++ 2. The query is answered from the normal queue.
++*/
++func (s *WorkflowSessionQuerySuite) TestQueryOnClosedWorkflow() {
++	e := newSessionMoveEnv(s.T(), 10*time.Second)
++	e.bindToAWith(time.Second, &commandpb.Command{
++		CommandType: enumspb.COMMAND_TYPE_COMPLETE_WORKFLOW_EXECUTION,
++		Attributes:  &commandpb.Command_CompleteWorkflowExecutionCommandAttributes{CompleteWorkflowExecutionCommandAttributes: &commandpb.CompleteWorkflowExecutionCommandAttributes{}},
++	})
++	s.Nil(persistedBinding(s.T(), e.env, e.tv.WorkflowExecution()))
++
++	results := e.queryInBackground()
++	e.answerLegacyQuery("B", e.tv.TaskQueue())
++	s.NoError(s.Rcv(results).err)
++}
++
++/*
++TestQueryWaitsForLiveWorker tests a query on a workflow whose multi-session worker is alive but not
++polling, as when it is busy:
++ 1. Worker A binds the session, never polls its sticky queue, and records a heartbeat, so it is alive only through the
++    worker heartbeat registry.
++ 2. A query waits on A's sticky queue until the caller's deadline, and the workflow stays bound to A.
++ 3. A later query is answered by A from its sticky queue.
++*/
++func (s *WorkflowSessionQuerySuite) TestQueryWaitsForLiveWorker() {
++	e := newSessionMoveEnv(s.T(), 10*time.Second)
++	e.bindToAWith(time.Second)
++	e.recordHeartbeat("A")
++
++	ctx, cancel := context.WithTimeout(s.Context(), 3*time.Second)
++	defer cancel()
++	_, err := e.env.FrontendClient().QueryWorkflow(ctx, &workflowservice.QueryWorkflowRequest{
++		Namespace: e.env.Namespace().String(), Execution: e.tv.WorkflowExecution(), Query: e.tv.Query(),
++	})
++	// Matching uses the last second of the query's deadline to report that the queue had no recent poller, as for any
++	// query whose worker does not poll in time.
++	var failedPrecondition *serviceerror.FailedPrecondition
++	s.ErrorAs(err, &failedPrecondition)
++	s.ProtoEqual(&sessionpb.SessionInfo{WorkerQueue: e.instanceKey("A")}, persistedBinding(s.T(), e.env, e.tv.WorkflowExecution()))
++
++	results := e.queryInBackground()
++	e.answerLegacyQuery("A", e.stickyQueue("A"))
++	s.NoError(s.Rcv(results).err)
++}
++
+ /*
+ TestWor
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13783** (closed): Restrict who can start image promotion workflows with an Actions policy (@alvin-huang)
-- **PR #13779** (2026-12-10): Dp/sched exclude calendar validation (@davidporter-id-au)
-- **PR #13776** (closed): Allow admin DeleteWorkflowExecution by namespace ID (@jannaerin)
-- **PR #13765** (2026-12-10): 1.33.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13764** (2026-12-10): Update test shard salt (@temporal-cicd[bot])
-- **PR #13760** (2026-12-10): contextutil: take iter.Seq in `WithLatestDeadline` (@carlydf)
+- **PR #13840** (2026-12-12): [v1.32.x] Bump default admin-tools CLI to 1.10.2 (@chanric)
+- **PR #13839** (2026-12-12): [v1.31.x] Bump default admin-tools CLI to 1.10.2 (@chanric)
+- **PR #13832** (closed): Add functional test for reads from a shard context that lost its lease (@stephanos)
+- **PR #13821** (closed): Declare the request scope of a persistence request next to its type (@stephanos)
+- **PR #13819** (2026-12-11): [v1.33.x] Make CreateSchedule cross-path retries recover from their own sentinels (#13293, #13702) (@davidporter-id-au)
+- **PR #13815** (2026-12-11): Move calendar matcher tests into calendar_test.go (@davidporter-id-au)
 
 ---
 
@@ -2832,46 +2830,31 @@ Passed:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. SQLite IsDupEntryError matching unrelated errors
+## X. Dynamic partitioning: merge scale state when switching backlog managers
 
 **RULE**:
-When implementing operations in `common/persistence/sql/sqlplugin/sqlite/driver.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `service/matching/backlog_manager_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b4836b8`: SQLite IsDupEntryError matching unrelated errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `33f8ae8b`: Dynamic partitioning: merge scale state when switching backlog managers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/persistence/sql/sqlplugin/sqlite/driver.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `service/matching/backlog_manager_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	sqlErr, ok := errors.AsType[*sqlite.Error](err)
-	if !ok {
-		return false
-	}
-	// modernc enables extended result codes. A duplicate row is a primary-key
-	// or unique violation. Other constraint failures use a different extended
-	// code, and a bare SQLITE_CONSTRAINT is not a duplicate either.
-	switch sqlErr.Code() {
-	case sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY, sqlite3.SQLITE_CONSTRAINT_UNIQUE:
-		return true
-	default:
-		return false
+	s.ptqMgr.EXPECT().StartScaleManager(gomock.Any(), gomock.Any()).AnyTimes()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	sqlConstraintCodes    = sqlite3.SQLITE_CONSTRAINT | sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY | sqlite3.SQLITE_CONSTRAINT_UNIQUE
-	if sqlErr, ok := errors.AsType[*sqlite.Error](err); ok {
-		return sqlErr.Code()&sqlConstraintCodes != 0
-
-	return false
+	s.ptqMgr.EXPECT().StartScaleManager(gomock.Any()).AnyTimes()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b4836b8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `33f8ae8b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
