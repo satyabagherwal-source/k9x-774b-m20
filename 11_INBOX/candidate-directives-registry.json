@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T05:37:13.701Z",
+  "last_updated": "2026-12-12T05:48:09.362Z",
   "directives": [
     {
       "id": "CD-001",
@@ -136727,11 +136727,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-Z7HJ",
+      "id": "CD-UEBY",
       "directive_title": "web): screen local serve-web requests by host and origin",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-Z7HJ-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-UEBY-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-12",
@@ -137499,6 +137499,44 @@
       "source_repo": "starrocks-starrocks",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-492EA3--tool-sql-tester-run-cleanup-with-the-uu.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-UCTH",
+      "directive_title": "Repair three cli_e2e tests that fail on build workers",
+      "source_repo": "dicklesworthstone-destructive_command_guard-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UCTH-repair-three-cli_e2e-tests-that-fail-on-build-workers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-8DAF48",
+      "directive_title": "Forensic Learning Record (Deep Inspection): jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8DAF48-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-C38D7D",
+      "directive_title": "Repair three cli_e2e tests that fail on build workers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dicklesworthstone-destructive_command_guard",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C38D7D-repair-three-cli-e2e-tests-that-fail-on-.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-115CC6",
+      "directive_title": "web): screen local serve-web requests by host and origin",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-115CC6-web-screen-local-serve-web-requests-by-h.md",
       "staged_date": "2026-12-12"
     }
   ]

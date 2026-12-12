@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T05:37:13.966Z",
+  "last_updated": "2026-12-12T05:48:09.634Z",
   "total_records": 3878,
   "domains": {
     "A": {
@@ -10611,8 +10611,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "d5e9aa25f70f5255f399262097e3016e70aa2425deb3eea41aa4f3dfccb7e411",
-      "created_at": "2026-12-12T03:59:55.677Z"
+      "content_hash": "800bd0245a84711d41513b8a627e1d64eb11dad484f635f9834fcf731d0d5ade",
+      "created_at": "2026-12-12T05:48:09.634Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -16531,8 +16531,8 @@
       "title": "Research & Knowledge Intelligence: jonatasgrosman/wav2vec2-large-xlsr-53-japanese Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-research-knowledge-intelligenc.md",
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "d0fd75dfbe99c198367ebaac4f61e4e947228966f9817cbebc6a24ae919fdf94",
-      "created_at": "2026-12-11T04:16:09.370Z"
+      "content_hash": "d037c5a09467cf2fdfc7b4e27ff958702279a7cbeb53ba9dddb4b5227fedbca8",
+      "created_at": "2026-12-12T05:47:54.755Z"
     },
     "domain_intelligence-research-knowledge-intelligence-laion-clap-htsat-fused-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-laion-clap-htsat-fused-core-invariants",
@@ -16600,8 +16600,8 @@
       "title": "Research & Knowledge Intelligence: hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings-research-knowledge-i.md",
       "repository": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings",
-      "content_hash": "a62fe43dc2f827b1ba3a9cc387a8b00bfa65c98d9e66472d16877a1e62e6d257",
-      "created_at": "2026-12-11T04:16:21.821Z"
+      "content_hash": "cfe259f09fccf1726f71d736a7e3e69021c191f3302c2a7aa90f32cf1308d3eb",
+      "created_at": "2026-12-12T05:48:06.653Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebookai-xlm-roberta-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebookai-xlm-roberta-base-core-invariants",
@@ -24309,8 +24309,8 @@
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "content_hash": "60a82f1c3c9e48f03603954bed7f615baaa887bebd742e4791442667373d1c58",
-      "created_at": "2026-12-09T23:48:22.852Z"
+      "content_hash": "daa7a444e71fabb1d049556e50f29303df0dec4d07269cbc358058101fca2fc0",
+      "created_at": "2026-12-12T05:47:56.721Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants",
@@ -24327,8 +24327,8 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-learnings-architecture-intelligence-.md",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "content_hash": "e04bc2bb85abada3311111b29c97a9cc9143b1bff1a7923ffcc74f0b433d3330",
-      "created_at": "2026-12-09T23:48:39.948Z"
+      "content_hash": "b0da2fe61306e087f44520ccda9e2bce4f7ffa07e901fa56072f3d2816a5ce7d",
+      "created_at": "2026-12-12T05:48:07.675Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants",

@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T05:37:09.593Z",
-    "lastVerified": "2026-12-12T05:37:09.593Z",
+    "lastChecked": "2026-12-12T05:48:06.049Z",
+    "lastVerified": "2026-12-12T05:48:06.049Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -90,9 +90,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-12T00:11:36.607Z",
+    "lastChecked": "2026-12-12T05:48:01.043Z",
     "revisionIdentifier": "908f8ab4",
-    "lastVerified": "2026-12-12T00:11:36.607Z"
+    "lastVerified": "2026-12-12T05:48:01.043Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "Mintplex-Labs/anything-llm",
@@ -114,9 +114,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-12T05:02:08.826Z",
+    "lastChecked": "2026-12-12T05:48:06.042Z",
     "revisionIdentifier": "99e7344f",
-    "lastVerified": "2026-12-12T05:02:08.826Z"
+    "lastVerified": "2026-12-12T05:48:06.042Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -5375,5 +5375,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dicklesworthstone-destructive_command_guard": {
+    "name": "Dicklesworthstone/destructive_command_guard",
+    "officialUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T05:47:54.414Z",
+    "lastVerified": "2026-12-12T05:47:54.414Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+    "contentHash": "9569b936fdaa2e8adefce7fcdd11ab9fbaabd618e8170897fc1f4ad7d19866b8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese": {
+    "name": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+    "officialUrl": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T05:47:53.548Z",
+    "lastVerified": "2026-12-12T05:47:53.548Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
+    "contentHash": "4645c877862cf4817963a604a4dc79a71b301732fcd2cd2745cd2360e254cec6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gkd-kit-gkd": {
+    "name": "gkd",
+    "officialUrl": "https://github.com/gkd-kit/gkd",
+    "lastChecked": "2026-12-12T05:47:56.394Z",
+    "revisionIdentifier": "301e7e0a",
+    "lastVerified": "2026-12-12T05:47:56.394Z"
+  },
+  "snyk-driftctl": {
+    "name": "driftctl",
+    "officialUrl": "https://github.com/snyk/driftctl",
+    "lastChecked": "2026-12-12T05:47:58.655Z",
+    "revisionIdentifier": "724f896a",
+    "lastVerified": "2026-12-12T05:47:58.655Z"
+  },
+  "pingcap-talent-plan": {
+    "name": "talent-plan",
+    "officialUrl": "https://github.com/pingcap/talent-plan",
+    "lastChecked": "2026-12-12T05:48:03.548Z",
+    "revisionIdentifier": "8e91311a",
+    "lastVerified": "2026-12-12T05:48:03.548Z"
   }
 }

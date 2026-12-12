@@ -18301,3 +18301,5 @@
 | `CYCLE-20261212-FV2L` | `2026-12-12T05:36:51.213Z` | `BAAI/bge-reranker-v2-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md` | Yes (`397670f9...`) |
 | `CYCLE-20261212-FW0Q` | `2026-12-12T05:36:52.442Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13616` | Yes (`0b636371...`) |
 | `CYCLE-20261212-G6GO` | `2026-12-12T05:37:05.976Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13617` | Yes (`f3af7a72...`) |
+| `CYCLE-20261212-U2SB` | `2026-12-12T05:47:54.395Z` | `jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md` | Yes (`4645c877...`) |
+| `CYCLE-20261212-U42Z` | `2026-12-12T05:47:56.075Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13618` | Yes (`9569b936...`) |

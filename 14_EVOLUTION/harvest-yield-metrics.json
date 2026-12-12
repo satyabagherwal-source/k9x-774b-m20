@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T05:37:05.988Z",
-  "total_cycles_completed": 17276,
-  "total_learnings_persisted": 17276,
-  "total_rules_promoted": 14742,
+  "last_updated": "2026-12-12T05:47:56.088Z",
+  "total_cycles_completed": 17278,
+  "total_learnings_persisted": 17278,
+  "total_rules_promoted": 14743,
   "history": [
-    {
-      "timestamp": "2026-12-11T14:50:13.608Z",
-      "repository": "rustls/rustls",
-      "learningId": "learn-github-rustls-rustls",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T15:03:08.719Z",
-      "repository": "meta-llama/Llama-3.1-8B-Instruct",
-      "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T15:03:15.974Z",
       "repository": "NervJS/taro",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-12T05:37:05.988Z",
       "repository": "StarRocks/starrocks",
       "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T05:47:54.408Z",
+      "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+      "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T05:47:56.088Z",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

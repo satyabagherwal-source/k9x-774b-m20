@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-RV4G",
-    "timestamp": "2026-12-10T06:38:49.936Z",
-    "repository": "ClickHouse/ClickHouse",
-    "learningId": "learn-github-clickhouse-clickhouse",
-    "contentHash": "ecbb7ec6177948e4a4e401b8f6b64b6073d92eeb6413c4c956c9f3acb00edc67",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-7KJZ",
-    "timestamp": "2026-12-10T06:51:02.735Z",
-    "repository": "Cloudflare/clef-flash",
-    "learningId": "learn-huggingface-cloudflare-clef-flash",
-    "contentHash": "7e8778dc5f9ca10a5774b97de57b3e2bdabb464c5f627341618c267e445a64f4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-7NIE",
     "timestamp": "2026-12-10T06:51:06.566Z",
     "repository": "biomejs/biome",
@@ -7490,6 +7460,36 @@
     "repository": "StarRocks/starrocks",
     "learningId": "learn-github-starrocks-starrocks",
     "contentHash": "f3af7a72310ecca25f93cdb065c318cd45c5d96dde5e5d5b4c4016a73a50c0bf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-U2SB",
+    "timestamp": "2026-12-12T05:47:54.395Z",
+    "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+    "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
+    "contentHash": "4645c877862cf4817963a604a4dc79a71b301732fcd2cd2745cd2360e254cec6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-U42Z",
+    "timestamp": "2026-12-12T05:47:56.075Z",
+    "repository": "Dicklesworthstone/destructive_command_guard",
+    "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+    "contentHash": "9569b936fdaa2e8adefce7fcdd11ab9fbaabd618e8170897fc1f4ad7d19866b8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

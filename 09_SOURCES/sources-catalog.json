@@ -1125,8 +1125,8 @@
     "sourceUrl": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
     "sourceVersion": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
     "license": "Open-Source",
-    "contentHash": "b1e4ba172904244dc2a8ef0b41a283436ec986e0aae1c308f4a731d0eb04eec7",
-    "lastHarvestedAt": "2026-12-11T04:16:09.014Z",
+    "contentHash": "4645c877862cf4817963a604a4dc79a71b301732fcd2cd2745cd2360e254cec6",
+    "lastHarvestedAt": "2026-12-12T05:47:54.401Z",
     "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese"
   },
   "hf-facebookai-xlm-roberta-base": {
@@ -6143,10 +6143,10 @@
     "repository": "Dicklesworthstone/destructive_command_guard",
     "platform": "github",
     "sourceUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
-    "sourceVersion": "92490c85",
+    "sourceVersion": "4d962a93",
     "license": "NOASSERTION",
-    "contentHash": "293ba4f73c241258b0c04d5a94c21e1df0d02d67f4b04c313d24d21f132a2ea2",
-    "lastHarvestedAt": "2026-12-09T23:48:21.933Z",
+    "contentHash": "9569b936fdaa2e8adefce7fcdd11ab9fbaabd618e8170897fc1f4ad7d19866b8",
+    "lastHarvestedAt": "2026-12-12T05:47:56.081Z",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard"
   },
   "xinthink-react-native-material-kit": {

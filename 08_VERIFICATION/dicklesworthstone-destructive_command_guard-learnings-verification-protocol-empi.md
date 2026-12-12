@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T23:48:39.401Z",
+  "timestamp": "2026-12-12T05:48:07.224Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dicklesworthstone-destructive_command_guard-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dicklesworthstone-destructive_command_guard-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T23:48:39.401Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T05:48:07.224Z`  
 > **Learning ID**: `LEARN-EVO-dicklesworthstone-destructive_command_guard-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source**: github ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
-> **Source Version**: `92490c85`  
+> **Source Version**: `4d962a93`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T23:48:20.931Z  
+> **Timestamp**: 2026-12-12T05:47:54.421Z  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T23:48:20.920Z  
+> **Harvest Timestamp**: 2026-12-12T05:47:54.414Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6423 stars
+- **Stars / Engagement**: 6429 stars
 
 ---
 
@@ -2534,804 +2534,364 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `92490c85` (2026-12-09)
-**Commit Message**: fix(history): bound retention work and surface capacity drops
+### Incident Patch 1: `ceb2470a` (2026-12-12)
+**Commit Message**: Repair three cli_e2e tests that fail on build workers
 
-Automatic retention now flushes new audit entries before one 256-row
-maintenance batch, continues unfinished backlogs on later turns, and records
-completion only after the expired backlog is drained. Routine maintenance
-no longer vacuums the database or forces a truncating WAL checkpoint.
+allow_rejects_group_prefix_pack_id still expected `dcg allow` to succeed
+without a terminal. 91eeaa91 made approval grants require one, so the
+valid-pack half failed and the rejected-pack half could pass for the wrong
+reason. Both halves now answer the dialog through the approval terminal
+helper, and the rejection must name the unknown pack.
 
-Enable FTS5 secure-delete lazily inside the pruning transaction so removing
-old indexed commands can reclaim pages at the hard size cap instead of
-growing delete records and failing with SQLITE_FULL. Keep parent unlinking,
-FTS updates, and deletes atomic without raising the page limit.
+doctor_fix_installs_hook_and_config and
+project_install_hook_runs_without_interactive_path compared the recorded
+hook with Cargo's path for the binary. Linux reports a running executable
+with symlinks resolved, and the workers reach this checkout through a
+linked directory, so a correct hook did not match. They now expect the
+resolved path on Linux.
 
-Warn on stderr once per process when capacity recovery still drops audit
-entries, independently of opt-in diagnostics. Share cap enforcement between
-writers and direct opens, and avoid vacuuming over-limit databases when the
-available free pages cannot restore the configured limit.
+The failures predate c77ea71c (bd-r0j4), which only changes self-heal.
+cli_e2e: 295 passed. codex_hook_protocol: 104 passed. Clippy is clean.
 
-Add regressions for bounded maintenance, rollback, hard-cap FTS recovery,
-retained children, and warnings from the real hook. Document retention,
-capacity recovery, and the SQLite 3.42+ requirement for external FTS readers.
-Also resolve existing pinned-toolchain formatting/
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `docs/configuration.md` (modified, +38/-0)
+**File**: `tests/cli_e2e.rs` (modified, +27/-12)
 ```diff
-@@ -438,6 +438,8 @@ enabled = false            # opt-in
- redaction_mode = "pattern" # "pattern" | "full" | "none"
- retention_days = 90
- max_size_mb = 500
-+auto_prune = false         # opt in to automatic age-based retention
-+prune_check_interval_hours = 24
- # database_path = "~/.local/state/dcg/history.db"
- ```
+@@ -21,6 +21,19 @@ fn dcg_binary() -> std::path::PathBuf {
+     std::path::PathBuf::from(env!("CARGO_BIN_EXE_dcg"))
+ }
  
-@@ -466,6 +468,42 @@ Directories dcg creates for the database are `0700` on Unix. `dcg doctor`
- reports the resolved path, its source, and whether the hook can write there
- (check id `history` in `--format json`).
- 
-+### Retention and capacity
-+
-+Set `auto_prune = true` to expire commands older than `retention_days`.
-+Automatic cleanup deletes at most 256 expired rows per transaction and returns
-+to pending writes between batches. New audit entries are flushed before
-+scheduled cleanup, including during short-lived hook shutdown. An unfinished
-+backlog remains eligible for the next maintenance turn or hook invocation;
-+the daily completion timestamp is recorded only after the backlog is drained.
-+Routine cleanup reuses freed pages without a full database `VACUUM` or an
-+exclusive WAL checkpoint.
-+
-+The `max_size_mb` limit applies to logical SQLite pages, including committed
-+pages still in the WAL. At capacity, automatic retention attempts one expired
-+batch and retries the pending write once. It preserves commands inside the
-+retention window. If the write still cannot fit, or automatic retention is
-+disabled, DCG prints a warning to stderr once per process that audit entries
-+are being dropped. The warning does not require `DCG_LOG` or
-+`DCG_HISTORY_DIAGNOSTICS` and does not include command contents. Command
-+evaluation continues independently of history storage.
-+
-+Use `dcg history stats` (or `--json`) to inspect allocated, reusable, and
-+configured bytes. For manual cleanup, preview the affected rows and then run
-+the same age cutoff with `--yes`:
-+
-+```bash
-+dcg history prune --older-than-days 14 --dry-run
-+dcg history prune --older-than-days 14 --yes
-+```
-+
-+Both manual and automatic pruning keep the full-text search index in sync.
-+Pruning enables FTS5 `secure-delete` so removing old search entries does not
-+need to accumulate deletion records at the size cap. After the first prune,
-+external tools that read this search index need SQLite 3.42.0 or newer; DCG's
-+bundled SQLite supports it. This setting is not a guarantee of secure erasure
-+from the database file, WAL, or backups.
-+
- ## Decision Log
- 
- ```toml
-```
-
-**File**: `src/cli.rs` (modified, +14/-5)
-```diff
-@@ -18,9 +18,10 @@ use crate::evaluator::{
- use crate::exit_codes::{EXIT_DENIED, EXIT_WARNING};
- use crate::highlight::{HighlightSpan, format_highlighted_command, should_use_color};
- use crate::history::{
--    CommandEntry, ENV_HISTORY_DISABLED, ExportOptions, HistoryCapacity, HistoryDb, HistoryPathSource,
--    HistoryStats, HistoryWriter, InteractiveAllowlistAuditEntry, InteractiveAllowlistOptionType,
--    Outcome, ResolvedHistoryPath, SuggestionAction, SuggestionAuditEntry,
-+    CommandEntry, ENV_HISTORY_DISABLED, ExportOptions, HistoryCapacity, HistoryDb,
-+    HistoryPathSource, HistoryStats, HistoryWriter, InteractiveAllowlistAuditEntry,
-+    InteractiveAllowlistOptionType, Outcome, ResolvedHistoryPath, SuggestionAction,
-+    SuggestionAuditEntry,
- };
- use crate::interactive::{
-     AllowlistScope, InteractiveConfig, InteractiveResult, check_interactive_available,
-@@ -23562,14 +23563,22 @@ fn confirm_allowlist_entry(
-     path: &std::path::Path,
-     entry: &toml_edit::Table,
- ) -> std::io::Result<()> {
--    println!("Add this exception to {path:?}?");
-+    // Approval prompts need quoted, escaped paths, including non-UTF-8 bytes.
-+    struct QuotedPath<'a>(&'a std::path::Path);
-+    impl std::fmt::Display for QuotedPath<'_> {
-+        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-+            std::fmt::Debug::fmt(self.0, f)
-+        }
-+    }
-+
-+    println!("Add this exception to {}?", QuotedPath(path));
-     if !entry.contains_key("paths") {
-         println!("  Path scope: all directories covered by this allowlist");
-     }
-     if !entry.contains_key("expires_at") {
-         println!("  Expires: never");
-     }
--    for (key, value) in entry.iter() {
-+    for (key, value) in entry {
-         // Keep fields on separate lines while escaping controls in untrusted values.
-         println!("  {key} = {}", value.to_string().escape_debug());
-     }
-```
-
-**File**: `src/evaluator.rs` (modified, +62/-35)
-```diff
-@@ -34662,16 +34662,26 @@ fn resolve_variable_bindings(
-                     return None;
-                 }
-                 values = Some(match mode {
--                    VariableResolution::DeleteOperand => vec![literal_assignment_value(raw)
--                        .or_else(|| {
-+                    VariableResolution::DeleteOperand => {
-+                        vec![literal_assignment_value(raw).or_else(|| {
-                             let value = mktemp_scratch_assignment_value(raw)
-                                 .or_else(|| mktemp_explicit_tmp_assignment_value(raw))?;
--                            let success_required = posix_scalar_assignment(segment) == Some((name, raw))
--                                && conditional_binding_dominates_redirect(source, end, segment_start);
-+                            let success_required = posix_scalar_assignment(segment)
-+                                == Some((name, raw))
-+                                && conditional_binding_dominates_redirect(
-+                                    source,
-+                                    end,
-+                                    segment_start,
-+                                );
-                             (success_required
--                                || failed_temp_creation_has_safe_operands(source, segment_ranges, segment_start))
-+                                || failed_temp_creation_has_safe_operands(
-+                                    source,
-+                                    segment_ranges,
-+                                    segment_start,
-+                                ))
-                             .then_some(value)
--                        })?],
-+                        })?]
-+                    }
-                     VariableResolution::Literal
-                     | VariableResolution::RedirectLiteral
-                     | VariableResolution::QuotedUseLiteral
-@@ -34858,7 +34868,9 @@ fn segment_may_rebind_variable(
-     let command_word_was_quoted = matches!(first, Cow::Owned(_));
-     let original_path_source = matches!(
-         mode,
--        VariableResolution::DeleteOperand | VariableResolution::RedirectLiteral | VariableResolution::Redirect { .. }
-+        VariableResolution::DeleteOperand
-+            | VariableResolution::RedirectLiteral
-+            | VariableResolution::Redirect { .. }
-     );
-     if original_path_source
-         && !command_word_was_quoted
-@@ -38391,21 +38403,22 @@ fn evaluate_core_filesystem_pack(
-     // masked as data by the matching view. Recompute original ranges too:
-     // trimming a masked segment can otherwise drop a trailing export operand
-     // or an expansion that changes a later redirect (#634).
--    let path_proof_ranges =
--        if matches!(shell_dialect, ShellDialect::Posix | ShellDialect::Unknown)
--            && original_command.len() <= crate::heredoc::MAX_SUBSTITUTION_SOURCE_BYTES
--            && original_command.contains('$')
--            && (original_command.contains('>') || original_command.contains("rm") || original_command.contains("find"))
--        {
--            let ranges = command_segment_ranges(original_command);
--            if ranges.len() <= MAX_REDIRECT_PROOF_SEGMENTS {
--                ranges
--            } else {
--                Vec::new()
--            }
-+    let path_proof_ranges = if matches!(shell_dialect, ShellDialect::Posix | ShellDialect::Unknown)
-+        && original_command.len() <= crate::heredoc::MAX_SUBSTITUTION_SOURCE_BYTES
-+        && original_command.contains('$')
-+        && (original_command.contains('>')
-+            || original_command.contains("rm")
-+            || original_command.contains("find"))
-+    {
-+        let ranges = command_segment_ranges(original_command);
-+        if ranges.len() <= MAX_REDIRECT_PROOF_SEGMENTS {
-+            ranges
-         } else {
-             Vec::new()
--        };
-+        }
++/// The path dcg records for itself when it installs a hook. Linux reports a
++/// running executable with symlinks resolved, so a checkout reached through a
++/// linked directory is recorded by its real path.
++fn recorded_dcg_path() -> String {
++    let binary = dcg_binary();
++    let recorded = if cfg!(target_os = "linux") {
++        binary.canonicalize().expect("resolve the test binary")
 +    } else {
-+        Vec::new()
++        binary
 +    };
- 
-     for &(segment_start, segment_end) in segment_ranges {
-         if deadline_exceeded(deadline) || remaining_below(deadline, &crate::perf::PATTERN_MATCH) {
-@@ -38830,14 +38843,16 @@ fn evaluate_core_filesystem_pack(
-         if matches!(
-             &rm_decision,
-             crate::packs::core::filesystem::RmParseDecision::Deny(_)
--        ) && delete_source.is_some_and(|(start, raw)| rm_segment_resolves_to_allowed_literals(
--            original_command,
--            &path_proof_ranges,
--            start,
--            raw,
--            rm_automated_stdin,
--            shell_dialect,
--        )) {
-+        ) && delete_source.is_some_and(|(start, raw)| {
-+            rm_segment_resolves_to_allowed_literals(
-+                original_command,
-+                &path_proof_ranges,
-+                start,
-+                raw,
-+                rm_automated_stdin,
-+                shell_dialect,
-+            )
-+        }) {
-             rm_decision = crate::packs::core::filesystem::RmParseDecision::Allow;
-         } else if let Some(denied) = rm_segment_r
-```
-
-**File**: `src/heredoc.rs` (modified, +13/-3)
-```diff
-@@ -2906,7 +2906,7 @@ fn typescript_runner<'a>(mut words: impl Iterator<Item = &'a str>) -> Option<(us
-             let mut options = true;
-             for (index, word) in words.enumerate() {
-                 match unquoted_word(word) {
--                    "--yes" | "-y" | "--no-install" if options => continue,
-+                    "--yes" | "-y" | "--no-install" if options => {}
-                     "--" if options => options = false,
-                     package => {
-                         // An npm package spec is not an executable path. A
-@@ -6229,7 +6229,14 @@ fn extract_ssh_inline_scripts(
-                 let runs_ssh = quoted
-                     || positions.get_or_init(|| command_word_positions(command, tokens))[index];
-                 if runs_ssh
--                    && !push_joined_payload(command, payload, limits, extracted, skip_reasons, "ssh")
-+                    && !push_joined_payload(
-+                        command,
-+                        payload,
-+                        limits,
-+                        extracted,
-+                        skip_reasons,
-+                        "ssh",
-+                    )
-                 {
-                     return;
-                 }
-@@ -28124,7 +28131,10 @@ EOF";
-             // A file-only command substitution supplies an argument. A real
-             // redirect in the outer command or an executable child still goes.
-             ("kill $(< job.pid)", None),
--            ("kill $( < 'job pid' ) 2>log", Some("kill $( < 'job pid' )      ")),
-+            (
-+                "kill $( < 'job pid' ) 2>log",
-+                Some("kill $( < 'job pid' )      "),
-+            ),
-             ("echo $(<file wc)", Some("echo $(      wc)")),
-             ("echo $(< \"$file\")", Some("echo $(         )")),
-             ("cat <<EOF", None),
-```
-
-**File**: `src/history/mod.rs` (modified, +233/-37)
-```diff
-@@ -73,7 +73,8 @@ pub const ENV_HISTORY_DISABLED: &str = "DCG_HISTORY_DISABLED";
- /// These report acknowledgement deadlines and intentional busy drops without
- /// recording commands or changing the hook's timeout, retry, or drop policy.
- /// They also let subprocess persistence tests distinguish a known best-effort
--/// omission from unexplained data loss. Normal robot/hook output stays silent.
-+/// omission from unexplained data loss. Healthy history stays silent; capacity
-+/// drops warn independently of this setting.
- pub const ENV_HISTORY_DIAGNOSTICS: &str = "DCG_HISTORY_DIAGNOSTICS";
- 
- /// Maximum admitted entries per writer, including entries in its active batch.
-@@ -88,6 +89,9 @@ pub const MAX_PENDING_HISTORY_BYTES: usize = 16 * 1024 * 1024;
- /// request's slot. Shutdown never needs either an entry or a flush slot.
- pub const MAX_PENDING_HISTORY_FLUSHES: usize = 64;
- 
-+/// Continue an overdue prune in separate turns, leaving time for new entries.
-+const PRUNE_CONTINUATION_INTERVAL: Duration = Duration::from_millis(100);
-+
- /// Admission result, not a durability acknowledgement. Accepted entries may
- /// still be dropped by the existing best-effort storage policy.
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-@@ -154,6 +158,21 @@ fn history_diagnostic(status: &str, detail: std::fmt::Arguments<'_>) {
-     }
- }
- 
-+fn warn_history_capacity_once(dropped: usize) {
-+    static WARNED: std::sync::Once = std::sync::Once::new();
-+    WARNED.call_once(|| {
-+        use std::io::Write as _;
-+        // Capacity loss must be visible even without opt-in tracing. Keep
-+        // commands and paths out of the warning, and tolerate a closed pipe.
-+        let _ = writeln!(
-+            std::io::stderr().lock(),
-+            "[dcg-history] Warning: history storage is full; dropped {dropped} audit entries. \
-+             Check free disk space and `dcg history stats`; prune expired entries \
-+             or raise history.max_size_mb."
-+        );
-+    });
++    recorded.to_string_lossy().into_owned()
 +}
 +
- /// Whether [`ENV_HISTORY_DISABLED`] is set to `1` or `true` (case-insensitive).
- #[must_use]
- pub fn history_disabled_by_env() -> bool {
-@@ -788,6 +807,7 @@ fn history_receive_timeout(
-     config: &WorkerConfig,
-     batch_empty: bool,
-     history_disabled: bool,
-+    prune_pending: bool,
-     last_flush: Instant,
-     last_prune_check: Instant,
-     now: Instant,
-@@ -801,8 +821,7 @@ fn history_receive_timeout(
-             .saturating_sub(now.saturating_duration_since(last_flush))
-     });
-     let prune = config.auto_prune.then(|| {
--        config
--            .prune_check_interval
-+        history_prune_interval(config, prune_pending)
-             .saturating_sub(now.saturating_duration_since(last_prune_check))
-     });
-     match (flush, prune) {
-@@ -812,6 +831,14 @@ fn history_receive_timeout(
-     }
+ /// Helper to run dcg with arguments and capture output.
+ ///
+ /// Hermetic, for the same reason `tests/golden_artifacts.rs` is: without an
+@@ -788,38 +801,40 @@ fn fail_closed_oversized_input_is_denied() {
+     );
  }
  
-+fn history_prune_interval(config: &WorkerConfig, prune_pending: bool) -> Duration {
-+    if prune_pending {
-+        config.prune_check_interval.min(PRUNE_CONTINUATION_INTERVAL)
-+    } else {
-+        config.prune_check_interval
-+    }
-+}
-+
- #[allow(clippy::needless_pass_by_value)]
- fn history_worker(db: HistoryDb, receiver: mpsc::Receiver<HistoryMessage>, config: WorkerConfig) {
-     run_history_worker(db, config, |timeout| match timeout {
-@@ -833,14 +860,10 @@ fn run_history_worker(
-     let mut batch = PendingHistoryBatch::new(config.batch_size);
-     let mut last_flush = Instant::now();
-     let mut last_prune_check = Instant::now();
-+    let mut prune_pending = config.auto_prune;
-+    let mut initial_receive = true;
-     let db_path = db.path().map(std::path::Path::to_path_buf);
+-/// Run a `dcg` subcommand with an isolated HOME/XDG and capture output.
+-fn run_dcg_subcmd(args: &[&str]) -> std::process::Output {
++/// Run a `dcg` subcommand with an isolated HOME/XDG on a terminal where the
++/// operator confirms any approval dialog, and capture output.
++fn run_dcg_subcmd_confirmed(args: &[&str]) -> std::process::Output {
+     let temp = tempfile::tempdir().expect("failed to create temp dir");
+     let home_dir = temp.path().join("home");
+     let xdg_config_dir = temp.path().join("xdg_config");
+     std::fs::create_dir_all(&home_dir).unwrap();
+     std::fs::create_dir_all(&xdg_config_dir).unwrap();
+-    Command::new(dcg_binary())
++    let mut command = Command::new(dcg_binary());
++    command
+         .env_clear()
+         .env("HOME", &home_dir)
+         .env("USERPROFILE", &home_dir)
+         .env("XDG_CONFIG_HOME", &xdg_config_dir)
+         .env("DCG_ALLOWLIST_SYSTEM_PATH", "")
+         .current_dir(temp.path())
+-        .args(args)
+-        .output()
+-        .expect("failed to run dcg subcommand")
++        .args(args);
++    approval_terminal::run(&command, "y")
+ }
  
--    // Reclaim expired rows before installing the cap on an existing database.
--    if config.auto_prune {
--        check_and_prune(&db, config.retention_days);
--        last_prune_check = Instant::now();
--    }
--
-     let mut history_disabled = match db.enforce_live_size_limit(config.max_size_bytes) {
-         Ok(true) => false,
-         Ok(false) => {
-@@ -867,16 +890,20 @@ fn run_history_worker(
-             &config,
-             batch.entries.is_empty(),
-             history_disabled,
-+            prune_pending,
-             last_flush,
-             last_prune_check,
-             Instant::now(),
+ #[test]
+ fn allow_rejects_group_prefix_pack_id() {
+     // Regression (issue #162): a bare group prefix like `core` can never match
+     // (allowlist matching is on the full concrete pack id), so it must be
+     // rejected rather than written as a silent no-op entry.
+-    let bad = run_dcg_subcmd(&["allow", "--reason", "test", "core:reset-hard"]);
++    let bad = run_dcg_subcmd_confirmed(&["allow", "--reason", "test", "core:reset-hard"]);
++    let bad_stderr = String::from_utf8_lossy(&bad.stderr);
+     assert!(
+-        !bad.status.success(),
+-        "`dcg allow core:reset-hard` must be rejected (group prefix never matches)"
++        !bad.status.success() && bad_stderr.contains("Unknown pack ID 'core'"),
++        "`dcg allow core:reset-hard` must be rejected (group prefix never matches).\nstderr: {bad_stderr}"
+     );
+ 
+     // The exact concrete pack id is still accepted.
+-    let good = run_dcg_subcmd(&["allow", "--reason", "ok", "core.git:reset-hard"]);
++    let good = run_dcg_subcmd_confirmed(&["allow", "--reason", "ok", "core.git:reset-hard"]);
+     assert!(
+         good.status.success(),
+         "`dcg allow core.git:reset-hard` (valid concrete pack) must succeed.\nstderr: {}",
+@@ -7307,7 +7322,7 @@ mod config_tests {
+             .and_then(|h| h.get("PreToolUse"))
+             .and_then(|arr| arr.as_array())
+             .expect("PreToolUse array");
+-        let expected_dcg = dcg_binary().to_string_lossy().into_owned();
++        let expected_dcg = recorded_dcg_path();
+         let has_dcg = hooks.iter().any(|entry| {
+             entry.get("matcher").and_then(|m| m.as_str()) == Some("Bash|PowerShell|Monitor")
+                 && entry
+@@ -7393,7 +7408,7 @@ mod config_tests {
+             .expect("hook command");
+         assert_ne!(command, "dcg");
+         assert!(
+-            command.contains(binary.to_string_lossy().as_ref()),
++            command.contains(&recorded_dcg_path()),
+             "hook must name the exact test binary: {command}"
          );
-         // recv_timeout(0) still returns a buffered message. Service an expired
-         // timer before receiving again, so a constantly readable channel cannot
-         // starve a partial-batch flush or periodic maintenance.
--        let message = if timeout == Some(Duration::ZERO) {
-+        // On startup, give an already-queued audit entry the first turn even
-+        // if opening the database or scheduler delay consumed the timer.
-+        let message = if timeout == Some(Duration::ZERO) && !initial_receive {
-             Err(mpsc::RecvTimeoutError::Timeout)
-         } else {
-+            initial_receive = false;
-             receive(timeout)
-         };
-         match message {
-@@ -909,31 +936,38 @@ fn run_history_worker(
-                 // marker 
-```
-
-**File**: `src/history/schema.rs` (modified, +230/-53)
-```diff
-@@ -118,7 +118,7 @@ pub const CURRENT_SCHEMA_VERSION: u32 = 6;
- pub const DEFAULT_DB_FILENAME: &str = "history.db";
  
- /// Maximum expired entries deleted in one write transaction.
--const PRUNE_BATCH_SIZE: u32 = 256;
-+pub(super) const PRUNE_BATCH_SIZE: u32 = 256;
- 
- fn prune_cutoff(days: u64) -> Option<SqliteValue> {
-     Utc::now()
-@@ -845,7 +845,7 @@ impl HistoryDb {
-     ) -> Result<Self, HistoryError> {
-         let db = Self::open(path)?;
-         let max_bytes = u64::from(max_size_mb.max(1)).saturating_mul(1024 * 1024);
--        let _under_limit = db.enforce_size_limit(max_bytes)?;
-+        let _under_limit = db.enforce_live_size_limit(max_bytes)?;
-         Ok(db)
-     }
- 
-@@ -913,54 +913,6 @@ impl HistoryDb {
-         }
-     }
- 
--    /// Configure SQLite's hard main-database page limit.
--    ///
--    /// If an existing database is already over the requested limit and has
--    /// free pages, compact it once before applying the limit. Returns `false`
--    /// when live data still exceeds the cap; callers should stop writing rather
--    /// than allowing the file to continue growing.
--    pub(crate) fn enforce_size_limit(&self, max_bytes: u64) -> Result<bool, HistoryError> {
--        if self.path.is_none() {
--            return Ok(true);
--        }
--
--        // The main file can be smaller than committed logical pages still in
--        // the WAL. Do not require an exclusive TRUNCATE checkpoint on every
--        // open: readers may pin the WAL, and the check must remain accurate.
--        let page_size_row = self.conn.query_row("PRAGMA page_size")?;
--        let page_size = u64::try_from(sv_to_i64(&page_size_row.values()[0]))
--            .unwrap_or(4096)
--            .max(1);
--        let max_pages = (max_bytes / page_size).max(1);
--        let page_count = self.conn.query_row("PRAGMA page_count")?;
--        let mut current_pages =
--            u64::try_from(sv_to_i64(&page_count.values()[0])).unwrap_or(u64::MAX);
--
--        if current_pages > max_pages {
--            let freelist = self.conn.query_row("PRAGMA freelist_count")?;
--            if sv_to_i64(&freelist.values()[0]) > 0 {
--                self.vacuum()?;
--                let page_count = self.conn.query_row("PRAGMA page_count")?;
--                current_pages =
--                    u64::try_from(sv_to_i64(&page_count.values()[0])).unwrap_or(u64::MAX);
--            }
--        }
--
--        // SQLite silently refuses to lower max_page_count below the current
--        // database size. Read the effective limit rather than assuming that
--        // executing the PRAGMA installed the requested cap.
--        let installed = self
--            .conn
--            .query_row(&format!("PRAGMA max_page_count={max_pages};"))?;
--        let installed_pages = u64::try_from(sv_to_i64(&installed.values()[0])).unwrap_or(u64::MAX);
--
--        let journal_limit = (max_bytes / 10).clamp(page_size, 16 * 1024 * 1024);
--        self.conn
--            .execute(&format!("PRAGMA journal_size_limit={journal_limit};"))?;
--
--        Ok(current_pages <= max_pages && installed_pages <= max_pages)
--    }
--
-     /// Count total commands in the database.
-     ///
-     /// # Errors
-@@ -1111,9 +1063,29 @@ impl HistoryDb {
-             return Ok(0);
-         }
- 
--        let params = [cutoff.clone(), SqliteValue::Integer(i64::from(PRUNE_BATCH_SIZE))];
-+        let params = [
-+            cutoff.clone(),
-+            SqliteValue::Integer(i64::from(PRUNE_BATCH_SIZE)),
-+        ];
-         self.conn.execute("BEGIN IMMEDIATE")?;
-         let result = (|| {
-+            // The default FTS5 delete path appends delete keys and may need a
-+            // new segment at COMMIT. At the page cap that can make deletion
-+            // fail with SQLITE_FULL even though these rows are expired.
-+            // Remove postings in place instead, without raising the page cap.
-+            // Configure lazily inside this transaction so empty/read-only
-+            // maintenance and ordinary opens do not acquire a write lock.
-+            let secure_delete = self
-+                .conn
-+                .query("SELECT v FROM commands_fts_config WHERE k = 'secure-delete'")?;
-+            if secure_delete
-+                .first()
-+                .is_none_or(|row| sv_to_i64(&row.values()[0]) != 1)
-+            {
-+                self.conn.execute(
-+                    "INSERT INTO commands_fts(commands_fts, rank) VALUES('secure-delete', 1)",
-+                )?;
-+            }
-             // Keep newer children when their parent expires. Both selections
-             // see the same ids because this transaction holds the write lock.
-             self.conn.execute_with_params(
-@@ -4819,7 +4791,10 @@ mod tests {
-             db.prune_older_than_days(7, true).unwrap(),
-             u64::from(PRUNE_BATCH_SIZE) + 1
-         );
--        assert_eq!(db.prune_expired_batch(7).unwrap(), u64::from(PRUNE_BATCH_SIZE));
-+        assert_eq!(
-+            db.prune_expired_batch(7).unwrap(),
-+            u64::fro
-```
-
-**File**: `src/history/storage_limits.rs` (modified, +62/-15)
-```diff
-@@ -27,7 +27,11 @@ impl HistoryDb {
-             "SELECT page_count * page_size, freelist_count * page_size
-              FROM pragma_page_count, pragma_freelist_count, pragma_page_size",
-         )?;
--        let [SqliteValue::Integer(allocated), SqliteValue::Integer(reusable)] = row.values() else {
-+        let [
-+            SqliteValue::Integer(allocated),
-+            SqliteValue::Integer(reusable),
-+        ] = row.values()
-+        else {
-             return Err(HistoryError::IntegrityCheckFailed(
-                 "SQLite returned invalid history page counts".to_string(),
-             ));
-@@ -37,12 +41,18 @@ impl HistoryDb {
-             HistoryError::IntegrityCheckFailed("negative history database size".to_string())
-         })?;
-         let reusable_bytes = (*reusable).try_into().map_err(|_| {
--            HistoryError::IntegrityCheckFailed("negative reusable history database size".to_string())
-+            HistoryError::IntegrityCheckFailed(
-+                "negative reusable history database size".to_string(),
-+            )
-         })?;
-         let warning = if allocated_bytes > limit_bytes {
--            Some("History exceeds history.max_size_mb. New entries may be dropped until space is reclaimed or the limit is raised.")
-+            Some(
-+                "History exceeds history.max_size_mb. New entries may be dropped until space is reclaimed or the limit is raised.",
-+            )
-         } else if allocated_bytes == limit_bytes && reusable_bytes == 0 {
--            Some("History has reached history.max_size_mb with no reusable pages. New entries that need more pages may be dropped.")
-+            Some(
-+                "History has reached history.max_size_mb with no reusable pages. New entries that need more pages may be dropped.",
-+            )
-         } else {
-             None
-         };
-@@ -56,10 +66,12 @@ impl HistoryDb {
- 
-     /// Install the worker's page cap without a routine TRUNCATE checkpoint.
-     ///
--    /// As with the synchronous maintenance path, compact a database with free
--    /// pages once if it is over budget. Healthy under-budget opens perform only
--    /// pragma queries and connection-local configuration. Ordinary WAL close
--    /// handling and autocheckpointing remain enabled.
-+    /// Compact an over-budget database only when its free pages can bring it
-+    /// back within the limit. Rewriting a database that still cannot accept
-+    /// writes would repeat the same expensive work on every hook invocation.
-+    /// Healthy under-budget opens perform only pragma queries and
-+    /// connection-local configuration. Ordinary WAL close handling and
-+    /// autocheckpointing remain enabled.
-     pub(crate) fn enforce_live_size_limit(&self, max_bytes: u64) -> Result<bool, HistoryError> {
-         if self.path().is_none() {
-             return Ok(true);
-@@ -71,12 +83,7 @@ impl HistoryDb {
-         }
- 
-         let page_size = history_page_size(self)?;
--        let max_pages = (max_bytes / page_size).max(1);
--        if pragma_integer(self, "PRAGMA main.page_count")? > max_pages
--            && pragma_integer(self, "PRAGMA main.freelist_count")? > 0
--        {
--            self.vacuum()?;
--        }
-+        self.compact_reclaimable_overage(max_bytes)?;
- 
-         let installed = install_page_limit(self, max_bytes, page_size)?;
-         let journal_limit = (max_bytes / 10).clamp(page_size, 16 * 1024 * 1024);
-@@ -366,6 +373,43 @@ mod tests {
-         assert!(logical_bytes <= CAP);
-     }
- 
-+    #[test]
-+    fn over_cap_live_data_does_not_trigger_futile_compaction() {
-+        let temp = tempfile::tempdir().unwrap();
-+        let path = temp.path().join("unreclaimable.db");
-+        let db = HistoryDb::open(Some(path.clone())).unwrap();
-+        add_payload(&db);
-+        db.connection()
-+            .execute("DELETE FROM size_probe WHERE rowid = 1")
-+            .unwrap();
-+
-+        let page_size = pragma_integer(&db, "PRAGMA main.page_size").unwrap();
-+        let pages = pragma_integer(&db, "PRAGMA main.page_count").unwrap();
-+        let free = pragma_integer(&db, "PRAGMA main.freelist_count").unwrap();
-+        let wal_before = wal_length(&path);
-+        assert!(free > 0);
-+        assert!((pages - free) * page_size > CAP);
-+
-+        assert!(!db.enforce_live_size_limit(CAP).unwrap());
-+        assert_eq!(
-+            pragma_integer(&db, "PRAGMA main.page_count").unwrap(),
-+            pages
-+        );
-+        assert_eq!(
-+            pragma_integer(&db, "PRAGMA main.freelist_count").unwrap(),
-+            free
-+        );
-+        assert_eq!(wal_length(&path), wal_before);
-+        assert!(db.connection().is_autocommit());
-+        assert_eq!(
-+            db.connection()
-+                .query_row("SELECT COUNT(*) FROM size_probe")
-+                .unwrap()
-+                .values(),
-+            &[SqliteValue::Integer(31)]
-+        );
-+    }
-+
-     #[test]
-     fn installed_limit_rejects_growth_and_retains_committed_rows() {
-         let tem
-```
-
-**File**: `src/packs/careful_company_running_windows/guardrails.rs` (modified, +8/-8)
-```diff
-@@ -117,13 +117,13 @@ pub(crate) enum DcgControlActionProof {
- /// data arguments for command-shaped text.
- pub(crate) fn agent_grant_span(command: &str, dialect: ShellDialect) -> Option<Range<usize>> {
-     let names_dcg = command.contains("dcg");
--    if !command.contains("allow") && !(names_dcg && command.contains(['\'', '"', '\\', '`', '^'])) {
-+    if !(command.contains("allow") || names_dcg && command.contains(['\'', '"', '\\', '`', '^'])) {
-         return None;
-     }
--    if !names_dcg
--        && !crate::heredoc::names_interpreter(command, "dcg")
--        && !crate::heredoc::names_interpreter(command, "destructive_command_guard")
--        && !(dialect != ShellDialect::Posix && command.contains(['^', '`']))
-+    if !(names_dcg
-+        || crate::heredoc::names_interpreter(command, "dcg")
-+        || crate::heredoc::names_interpreter(command, "destructive_command_guard")
-+        || dialect != ShellDialect::Posix && command.contains(['^', '`']))
-     {
-         return None;
-     }
-@@ -456,9 +456,9 @@ fn dcg_segment_action_span(
-     let Some(name) = name else {
-         return DcgSegmentAction::Unprovable;
-     };
--    if !name.eq_ignore_ascii_case("dcg")
--        && !name.eq_ignore_ascii_case("dcg.exe")
--        && !(expected_rule == "agent-grant" && crate::allowlist::is_dcg_binary_name(name))
-+    if !(name.eq_ignore_ascii_case("dcg")
-+        || name.eq_ignore_ascii_case("dcg.exe")
-+        || expected_rule == "agent-grant" && crate::allowlist::is_dcg_binary_name(name))
-     {
-         return DcgSegmentAction::Unprovable;
-     }
 ```
 
 ---
 
-### Incident Patch 2: `da01ad88` (2026-12-09)
-**Commit Message**: Distinguish reboot queries from commands that reboot a machine
+### Incident Patch 2: `c77ea71c` (2026-12-12)
+**Commit Message**: Keep a Cargo build of dcg from replacing the installed hook
 
-Recognize complete, literal requests for reboot history, executable lookup, and file inspection. Check the original outer command so a compound, rebound utility, or remote/deferred launcher retains its established rule. Keep the existing reboot rule ID for actual operations.
+Self-heal registered whichever dcg binary was running. A cargo run, a
+piped repro, or an integration test with the real HOME wrote that build
+tree path into the user's Claude settings. After the target directory
+was cleaned, the hook named a missing file and Claude Code ran every
+command unguarded. The installed dcg was no longer the binary being
+invoked, so nothing healed the setting. That is bd-r0j4, seen on fleet
+workers whose hook pointed at a reaped debug/dcg.
 
-Refs #691
+ensure_hook_registered_inner now returns before registration when the
+running executable is a Cargo artifact and DCG_SELF_HEAL_HOOK is not an
+explicit true value. is_cargo_build_output treats deps/ as the parent
+artifact directory and recognizes a sibling .cargo-lock, a .fingerprint
+directory, or a dep-info file beside the binary. An installed
+.local/bin/dcg and a directory that is merely named deps are not build
+trees. parse_env_bool is pub(crate) so the hook path and the config
+parser share one reading of the override. The override exists for tests
+that redirect HOME and still need to exercise self-heal.
 
-**File**: `src/evaluator.rs` (modified, +36/-0)
+The unit test builds those layouts under a temp direc
+
+**File**: `src/cli.rs` (modified, +83/-0)
 ```diff
-@@ -694,6 +694,12 @@ impl<'a> SafePatternInputs<'a> {
-         if deadline_exceeded(deadline) {
-             return false;
-         }
-+        if pack.id == "system.services"
-+            && self.source.parent.is_none()
-+            && crate::packs::system::services::is_reboot_read_query(&self.source.command)
-+        {
-+            return true;
-+        }
-         let builtin = REGISTRY.get_entry(&pack.id).is_some();
-         if builtin && let Some(decision) = pack.semantic_safe_decision(detection_input) {
-             // Structural argv proofs (for example kubectl's effective dry-run
-@@ -56609,6 +56615,36 @@ mod tests {
-         }
-     }
- 
-+    #[test]
-+    fn reboot_read_queries_require_the_original_complete_request() {
-+        for dialect in [ShellDialect::Posix, ShellDialect::Unknown] {
-+            for command in ["last reboot", "cat reboot.log", "command -v reboot"] {
-+                let result =
-+                    evaluate_with_pack_ids_in_dialect(command, &["system.services"], dialect);
-+                assert_eq!(
-+                    result.decision,
-+                    EvaluationDecision::Allow,
-+                    "{dialect:?} {command}"
-+                );
-+            }
-+            for command in [
-+                r#"last() { "$1"; }; last reboot"#,
-+                r#"cat() { "$1"; }; cat /sbin/reboot"#,
-+                "PATH=/opt/other cat /sbin/reboot",
-+                "/opt/other/cat /sbin/reboot",
-+                "last reboot && /sbin/reboot",
-+                "ssh host /sbin/reboot",
-+                "echo reboot | batch",
-+                "docker run alpine reboot",
-+                "fastboot reboot",
-+            ] {
-+                let result =
-+                    evaluate_with_pack_ids_in_dialect(command, &["system.services"], dialect);
-+                assert!(result.is_denied(), "{dialect:?} {command}: {result:?}");
-+            }
-+        }
-+    }
-+
-     #[test]
-     fn at_and_batch_run_piped_source_as_deferred_shell_issue_627() {
-         // `at`/`batch` read a job from stdin and run it later with /bin/sh,
-```
-
-**File**: `src/packs/mod.rs` (modified, +3/-0)
-```diff
-@@ -1110,6 +1110,9 @@ impl Pack {
-     /// pattern in another (`docker system prune`).
-     #[must_use]
-     pub fn check(&self, cmd: &str) -> Option<DestructiveMatch> {
-+        if self.id == "system.services" && system::services::is_reboot_read_query(cmd) {
-+            return None;
-+        }
-         // Authorization-store paths depend on leading directory changes.
-         // Keep the full source for this pack's structural write proof; its
-         // safe regexes already exclude shell separators and redirections.
-```
-
-**File**: `src/packs/system/services.rs` (modified, +48/-0)
-```diff
-@@ -103,6 +103,25 @@ macro_rules! ssh_option {
+@@ -21643,10 +21643,50 @@ fn ensure_hook_registered_inner(
+         crate::agent::Agent::ClaudeCode | crate::agent::Agent::Unknown => claude_settings_path(),
+         _ => default_claude_settings_path(),
      };
++    if is_cargo_build_output(&current_dcg_executable()?) && !self_heal_explicitly_enabled() {
++        return Ok(());
++    }
+     let lock_path = self_heal_lock_path(&settings_path);
+     ensure_hook_registered_at(&settings_path, &lock_path)
  }
  
-+/// True only for a complete, literal read or lookup. The caller must supply
-+/// the original request: extracting a later `last reboot` would discard a
-+/// shell function that redefined `last` to execute its argument.
-+pub(crate) fn is_reboot_read_query(command: &str) -> bool {
-+    static READ_QUERY: LazyCompiledRegex = LazyCompiledRegex::new(
-+        r#"(?x) \A [\x20\t]*
-+            (?:
-+                (?:/(?:usr/)?bin/)?(?:last(?:[\x20\t]+-x)?|which|whereis)
-+                    [\x20\t]+(?:--[\x20\t]+)?(?:reboot|'reboot'|"reboot")
-+              | (?:type(?:[\x20\t]+-[aPt])?|command[\x20\t]+-[vV])
-+                    [\x20\t]+(?:--[\x20\t]+)?(?:reboot|'reboot'|"reboot")
-+              | (?:/(?:usr/)?bin/)?(?:cat|stat|ls(?:[\x20\t]+-[alhd]+)?)
-+                    [\x20\t]+(?:--[\x20\t]+)?(?:[A-Za-z0-9_./-]+/)?
-+                    reboot(?:[._-][A-Za-z0-9_.-]+)?
-+            ) [\x20\t]* \z "#,
-+    );
-+    command.contains("reboot") && READ_QUERY.is_match(command)
++/// Whether `executable` is an artifact in a directory Cargo builds into.
++///
++/// Self-heal registers the running binary as the user's hook. Run from a
++/// build tree (`cargo run`, a piped repro, an integration test without
++/// `DCG_SELF_HEAL_HOOK=0`), it replaced the installed dcg in the real
++/// settings with that build. Once the build tree was cleaned the hook named
++/// a missing file, Claude Code ran every command unguarded, and nothing
++/// healed it because the installed dcg was no longer invoked (bd-r0j4: root
++/// on two fleet workers pointed at reaped `debug/dcg` builds).
++///
++/// Cargo marks each artifact directory with `.cargo-lock` (classic layout:
++/// also `.fingerprint/`, with test binaries in `deps/`) and writes a
++/// `<binary>.d` dep-info file beside uplifted binaries.
++fn is_cargo_build_output(executable: &std::path::Path) -> bool {
++    let Some(directory) = executable.parent() else {
++        return false;
++    };
++    let artifacts = if directory.file_name().is_some_and(|name| name == "deps") {
++        directory.parent().unwrap_or(directory)
++    } else {
++        directory
++    };
++    artifacts.join(".cargo-lock").is_file()
++        || artifacts.join(".fingerprint").is_dir()
++        || executable.with_extension("d").is_file()
 +}
 +
- /// Create the Services pack.
- #[must_use]
- pub fn create_pack() -> Pack {
-@@ -523,6 +542,35 @@ mod tests {
-         }
++/// `DCG_SELF_HEAL_HOOK` set to a true value lets a build-tree binary heal,
++/// for tests that redirect HOME to check self-heal itself.
++fn self_heal_explicitly_enabled() -> bool {
++    std::env::var("DCG_SELF_HEAL_HOOK")
++        .ok()
++        .as_deref()
++        .and_then(crate::config::parse_env_bool)
++        == Some(true)
++}
++
+ /// Path to the advisory lock file that serializes concurrent self-heal
+ /// writers of `settings_path`.
+ ///
+@@ -37835,6 +37875,49 @@ added_at = 2026-08-01T12:00:00Z
+         );
      }
  
 +    #[test]
-+    fn reboot_queries_read_one_literal_argument() {
-+        let pack = create_pack();
-+        for command in [
-+            "last reboot",
-+            "/usr/bin/last -x reboot",
-+            "which -- reboot",
-+            "command -v 'reboot'",
-+            "type -a reboot",
-+            "ls -l /sbin/reboot",
-+            "cat reboot.log",
-+            "stat -- /var/log/reboot.log",
-+        ] {
-+            assert_allows(&pack, command);
-+        }
-+        for command in [
-+            "reboot",
-+            "last reboot; /sbin/reboot",
-+            "cat $(reboot)",
-+            "launchctl reboot system",
-+            "loginctl reboot",
-+            "docker exec c reboot",
-+            "kubectl exec p -- reboot",
-+            "adb reboot",
-+        ] {
-+            assert_blocks_with_pattern(&pack, command, "reboot");
-+        }
++    fn build_tree_binaries_are_cargo_build_output_installed_ones_are_not() {
++        let root = tempfile::tempdir().unwrap();
++        let place = |relative: &str, markers: &[&str]| {
++            let executable = root.path().join(relative);
++            let directory = executable.parent().unwrap();
++            std::fs::create_dir_all(directory).unwrap();
++            std::fs::write(&executable, b"").unwrap();
++            for marker in markers {
++                let marker = root.path().join(marker);
++                if marker.extension().is_some_and(|ext| ext == "d")
++                    || marker.file_name().is_some_and(|name| name == ".cargo-lock")
++                {
++                    std::fs::write(marker, b"").unwrap();
++                } else {
++                    std::fs::create_dir_all(marker).unwrap();
++                }
++            }
++            executable
++        };
++        // The layout found on vmi1152480: .cargo-lock and dcg.d, no .fingerprint.
++        let uplifted = place(
++            "target-revdcg/debug/dcg",
++            &[
++                "target-revdcg/debug/.cargo-lock",
++                "target-revdcg/debug/dcg.d",
++            ],
++        );
++        assert!(is_cargo_build_output(&uplifted));
++        let test_binary = place("t/debug/deps/dcg-0123abcd", &["t/debug/.cargo-lock"]);
++        assert!(is_cargo_build_output(&test_binary));
++        let classic = place("c/release/dcg", &["c/release/.fingerprint"]);
++        assert!(is_cargo_build_output(&classic));
++        let dep_info_only = place("odd/dcg", &["odd/dcg.d"]);
++        assert!(is_cargo_build_output(&dep_info_only));
++
++        let installed = place(".local/bin/dcg", &[]);
++        assert!(!is_cargo_build_output(&installed));
++        // A directory merely named deps is not a build tree.
++        let deps_named = place("opt/deps/dcg", &[]);
++        assert!(!is_cargo_build_output(&deps_named));
 +    }
 +
      #[test]
-     fn reboot_is_reachable_via_keywords() {
-         let pack = create_pack();
+     fn self_heal_at_repairs_isolated_settings_end_to_end() {
+         // End-to-end through the real repair path (lock + atomic replace)
+```
+
+**File**: `src/config.rs` (modified, +1/-1)
+```diff
+@@ -6288,7 +6288,7 @@ history_window = "24h"
+     }
+ }
+ 
+-fn parse_env_bool(value: &str) -> Option<bool> {
++pub(crate) fn parse_env_bool(value: &str) -> Option<bool> {
+     match value.trim().to_ascii_lowercase().as_str() {
+         "1" | "true" | "yes" | "y" | "on" => Some(true),
+         "0" | "false" | "no" | "n" | "off" => Some(false),
+```
+
+**File**: `tests/codex_hook_protocol.rs` (modified, +66/-0)
+```diff
+@@ -3242,6 +3242,8 @@ fn redirected_home_receives_every_hook_write() {
+         .env("PATH", std::env::var("PATH").unwrap_or_default())
+         .env("HOME", home.path())
+         .env("USERPROFILE", home.path())
++        // A build-tree binary self-heals only on explicit request (bd-r0j4).
++        .env("DCG_SELF_HEAL_HOOK", "1")
+         .env("NO_COLOR", "1")
+         .env("DCG_HOOK_TIMEOUT_MS", SEMANTIC_TEST_TIMEOUT_MS)
+         .stdin(Stdio::piped())
+@@ -3302,6 +3304,70 @@ fn redirected_home_receives_every_hook_write() {
+     );
+ }
+ 
++/// A dcg run from its build tree must not take over the user's hook (bd-r0j4).
++///
++/// Self-heal used to register whichever binary ran in hook mode. A `cargo
++/// run` or piped repro with the real HOME replaced the installed dcg in the
++/// real settings with a `debug/dcg` build; after the build tree was cleaned the
++/// hook named a missing file and every command ran unguarded. With self-heal
++/// left at its default, the build-tree binary still evaluates and denies, and
++/// the settings file stays byte-identical.
++#[test]
++fn build_tree_binary_never_replaces_the_installed_hook() {
++    let home = make_hermetic_home();
++    let claude_dir = home.path().join(".claude");
++    std::fs::create_dir_all(&claude_dir).unwrap();
++    let settings = claude_dir.join("settings.json");
++    let installed = r#"{
++  "hooks": {
++    "PreToolUse": [
++      {
++        "matcher": "Bash",
++        "hooks": [{ "type": "command", "command": "dcg" }]
++      }
++    ]
++  }
++}
++"#;
++    std::fs::write(&settings, installed).unwrap();
++
++    let mut cmd = Command::new(dcg_binary());
++    cmd.env_clear()
++        .env("PATH", std::env::var("PATH").unwrap_or_default())
++        .env("HOME", home.path())
++        .env("USERPROFILE", home.path())
++        .env("NO_COLOR", "1")
++        .env("DCG_HOOK_TIMEOUT_MS", SEMANTIC_TEST_TIMEOUT_MS)
++        .stdin(Stdio::piped())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped());
++    let mut child = cmd.spawn().expect("failed to spawn dcg process");
++    child
++        .stdin
++        .as_mut()
++        .unwrap()
++        .write_all(
++            with_payload_cwd(
++                &build_claude_payload("git reset --hard HEAD~1"),
++                home.path(),
++            )
++            .as_bytes(),
++        )
++        .unwrap();
++    let output = child.wait_with_output().unwrap();
++    let stderr = String::from_utf8_lossy(&output.stderr);
++    assert!(
++        String::from_utf8_lossy(&output.stdout).contains("\"permissionDecision\":\"deny\""),
++        "the build-tree binary must still deny; stderr={stderr}"
++    );
++    assert_eq!(
++        std::fs::read_to_string(&settings).unwrap(),
++        installed,
++        "a build-tree binary rewrote the installed hook; stderr={stderr}"
++    );
++    assert!(!stderr.contains("repaired automatically"), "{stderr}");
++}
++
+ // ---------------------------------------------------------------------------
+ // P2.14.4 — Mixed protocol parallel: Codex + Claude in same storm
+ // ---------------------------------------------------------------------------
+```
+
+---
+
+### Incident Patch 3: `03a3e294` (2026-12-11)
+**Commit Message**: beads: file bd-r0j4 (hook self-heal hijacks real settings with test/scratch dcg builds)
+
+Fleet sweep 2026-12-11 found root hooks on vmi1149989 and vmi1152480 pointing
+at reaped or review-lane debug dcg builds, and a stale scratch dcg hook on trj.
+Hooks repaired on the hosts; the code fix is tracked in the bead.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.beads/issues.jsonl` (modified, +1/-0)
+```diff
+@@ -118,6 +118,7 @@
+ {"id":"bd-ps-posix-sanitizer-crosses-statements-7sda","title":"PowerShell: POSIX sanitizer masks echo data across a PowerShell statement separator","description":"In the PowerShell dialect (no external pack needed), these allow:\n- `echo \"x\\\"; git reset --hard; \\\"y\"`\n- `echo \"x\\\" ; git push --force ; \\\"y\"`\n- `echo \"x\\\" | git reset --hard | \\\"y\"`\n\nThe same arguments after `Write-Output` deny (reset-hard, push-force-long). PowerShell does not\nescape with a backslash, so `\"x\\\"` ends at its second quote and `git reset --hard` is its own\nstatement; `echo` is PowerShell's alias for Write-Output. Step 5 runs the POSIX sanitizer\n(`sanitize_for_pattern_matching`) for every dialect but cmd. It reads `\"x\\\"; git ...; \\\"y\"` as\none double-quoted string and masks it as echo data, across the PowerShell statement separators.\nStep 5 already skips the POSIX sanitizer for cmd for the same hazard.\n\nFix direction: for PowerShell, when the POSIX-sanitized view blanks a byte that the PowerShell\ntokenizer (`tokenize_for_shell_dialect(_, PowerShell)`) reads as a statement separator, start from\nthe raw command instead; `mask_powershell_output_argument_data` still masks Write-Output/echo data\nin PowerShell's own syntax. Measure with the PowerShell corpus differential.\n","status":"closed","priority":1,"issue_type":"bug","created_at":"2026-11-03T04:35:04.018597Z","created_by":"jemanuel","updated_at":"2026-11-03T06:01:07.034477Z","closed_at":"2026-11-03T06:01:07.024768Z","close_reason":"Fixed in b25dc1f4: PowerShell keeps the raw command where the POSIX mask blanks a PS separator; Step 6 gates each PS statement; a PS statement-start keyword is never inert; all comment-aware.","source_repo":"destructive_command_guard","compaction_level":0,"original_size":0}
+ {"id":"bd-pwvp","title":"fix(core.filesystem): 'bq rm -r -f' attributed to rm-r-f-separate, not the bq rule","description":"'bq rm -r -f my_project:my_dataset' is blocked by core.filesystem:rm-r-f-separate rather than database.bigquery:bq-rm-recursive. Reproduced with database.bigquery DISABLED, so it predates that pack — core.filesystem is always enabled (tier 1) and matches the 'rm -r -f' token run before any tier-7 database pack is consulted.\n\nThe command IS blocked, so this is not a safety hole; it is a wrong-guidance / wrong-rule_id bug of the #288 class (a rule firing on tokens belonging to a different command). The agent is told about filesystem deletion and offered filesystem alternatives for what is actually a BigQuery dataset drop, and the rule_id recorded in history/stats/allowlists is misleading.\n\nOther forms attribute correctly: 'bq rm -r my_dataset' and 'bq rm --recursive my_dataset' -> database.bigquery:bq-rm-recursive; 'bq rm my_dataset.t' -> database.bigquery:bq-rm.\n\nLikely fix: core.filesystem's rm rules should require rm to be the resolved argv0 (parse_rm_command / executables= scoping, per #289-B) rather than matching the token run anywhere. Touching core.filesystem is high-risk — it is the always-on tier-1 pack — so this needs its own careful change with the full corpus as the guard.\n\nFound 2026-08-10 while implementing bd-sysv.","status":"closed","priority":3,"issue_type":"bug","created_at":"2026-08-11T00:22:08.258796Z","created_by":"jemanuel","updated_at":"2026-08-11T04:17:34.362061Z","closed_at":"2026-08-11T04:17:34.360578Z","close_reason":"Fixed the symptom (misleading guidance), deliberately NOT by scoping. Scoping core.filesystem's recursive-force rules to executables=[rm] would turn a recursive-force `git rm` (no core.git rule) and the `bq` equivalent (bigquery is opt-in, core.filesystem always-on) into ALLOW, plus an unbounded class of future CLIs whose subcommand is literally rm. Blocking with imperfect guidance beats not blocking. Explanation now names the subcommand case and points at the owning pack; a test pins the coverage so a future scoping attempt fails loudly. Related pack-layer anchoring issue filed as bd-migo. Verified: lib 3646/3646, corpus+explanations+audit suites pass, fmt and clippy -D warnings clean.","source_repo":"destructive_command_guard","compaction_level":0,"original_size":0}
+ {"id":"bd-qny3","title":"install.sh --no-configure still writes shell completions, overwriting an existing _dcg with no backup","description":"`maybe_install_completions` runs after every `install.sh` run. `--no-configure` skips agent configuration only. So a `--no-configure --dest <dir>` install still writes `$XDG_DATA_HOME/zsh/site-functions/_dcg` (or the bash or fish completion file) in the caller's home, and it overwrites an existing file there with no backup.\n\nSeen on 2026-11-01. A 0.15.3 → 0.16.0 upgrade on an agent host, run with `--no-configure --require-minisign --dest <staging dir>`, replaced the user's existing `_dcg`. The completion directory's mtime did not change, so the file was overwritten in place, not created. Nothing outside `--dest` was expected to change.\n\nFix, eith
 ```
 
 #### Recent Merged Pull Requests:
@@ -3360,51 +2920,66 @@ Refs #691
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. history): bound retention work and surface capacity drops
+## X. Repair three cli_e2e tests that fail on build workers
 
 **RULE**:
-When implementing operations in `docs/configuration.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/cli_e2e.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `92490c85`: history): bound retention work and surface capacity drops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ceb2470a`: Repair three cli_e2e tests that fail on build workers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/configuration.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/cli_e2e.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-auto_prune = false         # opt in to automatic age-based retention
-prune_check_interval_hours = 24
-### Retention and capacity
+/// The path dcg records for itself when it installs a hook. Linux reports a
+/// running executable with symlinks resolved, so a checkout reached through a
+/// linked directory is recorded by its real path.
+fn recorded_dcg_path() -> String {
+    let binary = dcg_binary();
+    let recorded = if cfg!(target_os = "linux") {
+        binary.canonicalize().expect("resolve the test binary")
+    } else {
+        binary
+    };
+    recorded.to_string_lossy().into_owned()
+}
 
-Set `auto_prune = true` to expire commands older than `retention_days`.
-Automatic cleanup deletes at most 256 expired rows per transaction and returns
-to pending writes between batches. New audit entries are flushed before
-scheduled cleanup, including during short-lived hook shutdown. An unfinished
-backlog remains eligible for the next maintenance turn or hook invocation;
-the daily completion timestamp is recorded only after the backlog is drained.
-Routine cleanup reuses freed pages without a full database `VACUUM` or an
-exclusive WAL checkpoint.
-
-The `max_size_mb` limit applies to logical SQLite pages, including committed
-pages still in the WAL. At capacity, automatic retention attempts one expired
-batch and retries the pending write once. It preserves commands inside the
-retention window. If the write still cannot fit, or automatic retention is
-disabled, DCG prints a warning to stderr once per process that audit entries
-are being dropped. The warning does not require `DCG_LOG` or
-`DCG_HISTORY_DIAGNOSTICS` and does not include command contents. Command
-e
+/// Run a `dcg` subcommand with an isolated HOME/XDG on a terminal where the
+/// operator confirms any approval dialog, and capture output.
+fn run_dcg_subcmd_confirmed(args: &[&str]) -> std::process::Output {
+    let mut command = Command::new(dcg_binary());
+    command
+        .args(args);
+    approval_terminal::run(&command, "y")
+    let bad = run_dcg_subcmd_confirmed(&["allow", "--reason", "test", "core:reset-hard"]);
+    let bad_stderr = String::from_utf8_lossy(&bad.stderr);
+        !bad.status.success() && bad_stderr.contains("Unknown pack ID 'core'"),
+        "`dcg allow core:reset-hard` must be rejected (group prefix never matches).\nstderr: {bad_stderr}"
+    let good = run_dcg_subcmd_confirmed(&["allow", "--reason
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+/// Run a `dcg` subcommand with an isolated HOME/XDG and capture output.
+fn run_dcg_subcmd(args: &[&str]) -> std::process::Output {
+    Command::new(dcg_binary())
+        .args(args)
+        .output()
+        .expect("failed to run dcg subcommand")
+    let bad = run_dcg_subcmd(&["allow", "--reason", "test", "core:reset-hard"]);
+        !bad.status.success(),
+        "`dcg allow core:reset-hard` must be rejected (group prefix never matches)"
+    let good = run_dcg_subcmd(&["allow", "--reason", "ok", "core.git:reset-hard"]);
+        let expected_dcg = dcg_binary().to_string_lossy().into_owned();
+            command.contains(binary.to_string_lossy().as_ref()),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `92490c85` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ceb2470a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

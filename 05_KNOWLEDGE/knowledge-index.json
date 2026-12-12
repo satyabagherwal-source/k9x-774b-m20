@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T05:37:14.230Z",
+  "last_updated": "2026-12-12T05:48:09.914Z",
   "total_verified_learnings": 9292,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34389,
+  "total_items": 34392,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5e9aa25f70f5255f399262097e3016e70aa2425deb3eea41aa4f3dfccb7e411",
+      "content_hash": "800bd0245a84711d41513b8a627e1d64eb11dad484f635f9834fcf731d0d5ade",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T03:59:55.677Z"
+      "persisted_at": "2026-12-12T05:48:09.634Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "24072d29367af06cdec6e8aaf03085d7cf5343d0356ac04e5f1a33ef18e2bc16",
+      "content_hash": "d45ed1e751a1820d6d22c550a8ed9fc8797591cd5aa6295ff39c146034415392",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T03:59:56.057Z"
+      "persisted_at": "2026-12-12T05:48:09.914Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -234580,7 +234580,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
       "source_version": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "b1e4ba172904244dc2a8ef0b41a283436ec986e0aae1c308f4a731d0eb04eec7",
+      "content_hash": "4645c877862cf4817963a604a4dc79a71b301732fcd2cd2745cd2360e254cec6",
       "dossier_path": "07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md",
       "promoted_rules": [],
@@ -234589,7 +234589,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T04:16:08.650Z",
+      "verified_at": "2026-12-12T05:47:54.073Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234606,9 +234606,9 @@
       "title": "Research & Knowledge Intelligence: jonatasgrosman/wav2vec2-large-xlsr-53-japanese Core Invariants",
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
       "source_version": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "d0fd75dfbe99c198367ebaac4f61e4e947228966f9817cbebc6a24ae919fdf94",
+      "content_hash": "d037c5a09467cf2fdfc7b4e27ff958702279a7cbeb53ba9dddb4b5227fedbca8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T04:16:09.370Z"
+      "persisted_at": "2026-12-12T05:47:54.755Z"
     },
     "learn-huggingface-laion-clap-htsat-fused": {
       "learning_id": "learn-huggingface-laion-clap-htsat-fused",
@@ -234669,9 +234669,9 @@
       "title": "Research & Knowledge Intelligence: hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings Core Invariants",
       "repository": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings",
       "source_version": "HEAD",
-      "content_hash": "a62fe43dc2f827b1ba3a9cc387a8b00bfa65c98d9e66472d16877a1e62e6d257",
+      "content_hash": "cfe259f09fccf1726f71d736a7e3e69021c191f3302c2a7aa90f32cf1308d3eb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T04:16:21.821Z"
+      "persisted_at": "2026-12-12T05:48:06.653Z"
     },
     "learn-huggingface-facebookai-xlm-roberta-base": {
       "learning_id": "learn-huggingface-facebookai-xlm-roberta-base",
@@ -264204,8 +264204,8 @@
       "slug": "dicklesworthstone-destructive_command_guard",
       "platform": "github",
       "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-      "source_version": "92490c85",
-      "content_hash": "293ba4f73c241258b0c04d5a94c21e1df0d02d67f4b04c313d24d21f132a2ea2",
+      "source_version": "4d962a93",
+      "content_hash": "9569b936fdaa2e8adefce7fcdd11ab9fbaabd618e8170897fc1f4ad7d19866b8",
       "dossier_path": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "promoted_rules": [
@@ -264278,6 +264278,11 @@
           "number": 12949,
           "title": "Require human terminal review for DCG approval grants",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13618,
+          "title": "Repair three cli_e2e tests that fail on build workers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264285,7 +264290,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T23:48:21.533Z",
+      "verified_at": "2026-12-12T05:47:55.709Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264327,10 +264332,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "source_version": "92490c85",
-      "content_hash": "60a82f1c3c9e48f03603954bed7f615baaa887bebd742e4791442667373d1c58",
+      "source_version": "4d962a93",
+      "content_hash": "daa7a444e71fabb1d049556e50f29303df0dec4d07269cbc358058101fca2fc0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T23:48:22.852Z"
+      "persisted_at": "2026-12-12T05:47:56.721Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma",
@@ -264340,9 +264345,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in dicklesworthstone-destructive_command_guard-learnings",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "54b854e06215f832b9de2a76b90d8a8001c927c803eade690ebcbe2a0afecba8",
+      "content_hash": "f1f02684915602089a2f9a3e50bc20382842815241a49e23a891e8ef84ad6f55",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T23:48:40.307Z"
+      "persisted_at": "2026-12-12T05:48:07.959Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_",
@@ -264352,9 +264357,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dicklesworthstone-destructive_command_guard-learnings",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "4517b90a792c1117efa6b56f58b9cb976335b691e1a8c16c4acca057ae671324",
+      "content_hash": "b439c1bb702772b39606480ce64bc4213618eaf547474e794247b95d0a6268a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T23:48:40.606Z"
+      "persisted_at": "2026-12-12T05:48:08.425Z"
     },
     "rule-8661": {
       "learning_id": "rule-8661",
@@ -264426,9 +264431,9 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "e04bc2bb85abada3311111b29c97a9cc9143b1bff1a7923ffcc74f0b433d3330",
+      "content_hash": "b0da2fe61306e087f44520ccda9e2bce4f7ffa07e901fa56072f3d2816a5ce7d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T23:48:39.948Z"
+      "persisted_at": "2026-12-12T05:48:07.675Z"
     },
     "rule-8662": {
       "learning_id": "rule-8662",
@@ -354889,10 +354894,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/dicklesworthstone-destructive_command_guard-agent-contract-dicklesworthstone-des.md",
       "title": "Agent Contract: Dicklesworthstone/destructive_command_guard Autonomous Specialist Persona",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "source_version": "4e6cb47a",
-      "content_hash": "171bfb642557adda48ad4c5d80b2d8b657f83a2136ded77d29fc6327ca6fe7bc",
+      "source_version": "4d962a93",
+      "content_hash": "e9f77337e1b27931c0e1bea16fd9b58d65525aa8f1f61a47fe77b96b33b59ad6",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T19:00:29.995Z"
+      "persisted_at": "2026-12-12T05:47:57.229Z"
     },
     "rule-10337": {
       "learning_id": "rule-10337",
@@ -478423,13 +478428,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Z7HJ-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UEBY-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f58ed2d35eaad003022f3ecd3e0fa4f4be19aa6f3e5ed94743dc15686ac9eed4",
+      "content_hash": "9d9602bc72f188b884d6c4e905c82d074f61b83e6da5ba9a0e9ed1b4ebedc3bc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T03:59:55.311Z"
+      "persisted_at": "2026-12-12T05:48:09.362Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -479982,6 +479987,44 @@
       "content_hash": "db1c9d961468fccc3bc414aa95f1eb3c8f25e395b953ea53ea5136a0d53c4aea",
       "domain_letter": "L",
       "persisted_at": "2026-12-12T05:37:10.803Z"
+    },
+    "rule-13618": {
+      "learning_id": "rule-13618",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13618,
+      "title": "Repair three cli_e2e tests that fail on build workers",
+      "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
+      "source_version": "4d962a93",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T05:47:55.709Z"
+    },
+    "candidate_directive-repair-three-cli_e2e-tests-that-fail-on-build-workers": {
+      "item_id": "candidate_directive-repair-three-cli_e2e-tests-that-fail-on-build-workers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UCTH-repair-three-cli_e2e-tests-that-fail-on-build-workers.md",
+      "title": "Repair three cli_e2e tests that fail on build workers",
+      "repository": "dicklesworthstone-destructive_command_guard-learnings",
+      "source_version": "HEAD",
+      "content_hash": "475568ba5691581c710e8a5272492d05a3cee506bc4722443bbae3dca5676401",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T05:48:07.401Z"
+    },
+    "agent_contract-agent-contract-dicklesworthstone-destructive_command_guard-learnings-autonomous-": {
+      "item_id": "agent_contract-agent-contract-dicklesworthstone-destructive_command_guard-learnings-autonomous-",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/dicklesworthstone-destructive_command_guard-learnings-agent-contract-dickleswort.md",
+      "title": "Agent Contract: dicklesworthstone-destructive_command_guard-learnings Autonomous Specialist Persona",
+      "repository": "dicklesworthstone-destructive_command_guard-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5a728c2d2016678e9fbb042fa6b47db4007e3625d958914cc8e13364abffb3d6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T05:48:08.190Z"
     }
   },
   "ai-builder-brain": {

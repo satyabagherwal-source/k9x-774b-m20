@@ -18334,3 +18334,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baai-bge-reranker-v2-m3` | `https://huggingface.co/BAAI/bge-reranker-v2-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-12T05:36:51.219Z |
 | `learn-github-kubearmor-kubearmor` | `https://github.com/kubearmor/KubeArmor` | `3e4f7afe` | Multi-dimensional audit evidence | 2026-12-12T05:36:52.447Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `d1ec07c9` | Multi-dimensional audit evidence | 2026-12-12T05:37:05.982Z |
+| `learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese` | `https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | `hf-jonatas` | Multi-dimensional audit evidence | 2026-12-12T05:47:54.401Z |
+| `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `4d962a93` | Multi-dimensional audit evidence | 2026-12-12T05:47:56.081Z |
