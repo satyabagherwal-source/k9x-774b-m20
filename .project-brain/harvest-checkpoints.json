@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T07:31:20.713Z",
+  "last_updated": "2026-12-12T07:42:30.311Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1655,14 +1655,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-base-en-v1-5",
-      "content_hash": "31fc3a08139fb9735bf24f6a735b679dc498db558abccefbc384631273aca30f",
-      "verified_at": "2026-12-11T06:18:00.157Z",
+      "content_hash": "bf58d6fa1e3f2974e9a7669c785b62ee651d3b51a213bab7aef3018bcfe99942",
+      "verified_at": "2026-12-12T07:42:30.310Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T06:18:00.157Z"
+      "last_updated": "2026-12-12T07:42:30.310Z"
     },
     "sentence-transformers/paraphrase-multilingual-mpnet-base-v2": {
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",

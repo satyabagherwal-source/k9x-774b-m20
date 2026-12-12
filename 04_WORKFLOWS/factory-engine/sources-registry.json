@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T07:31:25.120Z",
-    "lastVerified": "2026-12-12T07:31:25.120Z",
+    "lastChecked": "2026-12-12T07:42:41.908Z",
+    "lastVerified": "2026-12-12T07:42:41.908Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -274,8 +274,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T06:55:56.167Z",
-    "lastVerified": "2026-12-12T06:55:56.167Z",
+    "lastChecked": "2026-12-12T07:42:41.901Z",
+    "lastVerified": "2026-12-12T07:42:41.901Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -867,8 +867,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T02:11:45.514Z",
-    "lastVerified": "2026-12-12T02:11:45.514Z",
+    "lastChecked": "2026-12-12T07:42:36.864Z",
+    "lastVerified": "2026-12-12T07:42:36.864Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -5965,5 +5965,50 @@
     "lastChecked": "2026-12-12T07:31:18.795Z",
     "revisionIdentifier": "2eca0edb",
     "lastVerified": "2026-12-12T07:31:18.795Z"
+  },
+  "alexpasmantier-television": {
+    "name": "television",
+    "officialUrl": "https://github.com/alexpasmantier/television",
+    "lastChecked": "2026-12-12T07:42:26.876Z",
+    "revisionIdentifier": "d91ab5b6",
+    "lastVerified": "2026-12-12T07:42:26.876Z"
+  },
+  "hf-baai-bge-base-en-v1.5": {
+    "name": "BAAI/bge-base-en-v1.5",
+    "officialUrl": "https://huggingface.co/BAAI/bge-base-en-v1.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T07:42:29.425Z",
+    "lastVerified": "2026-12-12T07:42:29.425Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
+    "contentHash": "bf58d6fa1e3f2974e9a7669c785b62ee651d3b51a213bab7aef3018bcfe99942",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kizitonwose-calendar": {
+    "name": "Calendar",
+    "officialUrl": "https://github.com/kizitonwose/Calendar",
+    "lastChecked": "2026-12-12T07:42:32.026Z",
+    "revisionIdentifier": "c2711b3c",
+    "lastVerified": "2026-12-12T07:42:32.026Z"
+  },
+  "databricks-click": {
+    "name": "click",
+    "officialUrl": "https://github.com/databricks/click",
+    "lastChecked": "2026-12-12T07:42:34.368Z",
+    "revisionIdentifier": "47ff7d1b",
+    "lastVerified": "2026-12-12T07:42:34.368Z"
+  },
+  "activeloopai-deeplake": {
+    "name": "deeplake",
+    "officialUrl": "https://github.com/activeloopai/deeplake",
+    "lastChecked": "2026-12-12T07:42:39.427Z",
+    "revisionIdentifier": "f432041f",
+    "lastVerified": "2026-12-12T07:42:39.427Z"
   }
 }

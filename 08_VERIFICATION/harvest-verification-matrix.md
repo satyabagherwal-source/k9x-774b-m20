@@ -18327,3 +18327,4 @@
 | `CYCLE-20261212-2F6N` | `2026-12-12T07:18:22.559Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13626` | Yes (`2834c065...`) |
 | `CYCLE-20261212-IVPZ` | `2026-12-12T07:31:10.487Z` | `google/vit-base-patch16-224` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md` | Yes (`94f47006...`) |
 | `CYCLE-20261212-J3LJ` | `2026-12-12T07:31:20.695Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13627` | Yes (`6f90f191...`) |
+| `CYCLE-20261212-XG9J` | `2026-12-12T07:42:30.295Z` | `BAAI/bge-base-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-base-en-v1.5-learnings.md` | Yes (`bf58d6fa...`) |

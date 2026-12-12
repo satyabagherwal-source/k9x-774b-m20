@@ -18360,3 +18360,4 @@ Every entry in this ledger must capture:
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `85df3c18` | Multi-dimensional audit evidence | 2026-12-12T07:18:22.564Z |
 | `learn-huggingface-google-vit-base-patch16-224` | `https://huggingface.co/google/vit-base-patch16-224` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-12T07:31:10.493Z |
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `0ceb8845` | Multi-dimensional audit evidence | 2026-12-12T07:31:20.701Z |
+| `learn-huggingface-baai-bge-base-en-v1-5` | `https://huggingface.co/BAAI/bge-base-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-12T07:42:30.302Z |

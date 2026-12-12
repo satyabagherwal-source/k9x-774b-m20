@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-I5L5",
-    "timestamp": "2026-12-10T07:55:15.785Z",
-    "repository": "Qwen/Qwen3-0.6B",
-    "learningId": "learn-huggingface-qwen-qwen3-0-6b",
-    "contentHash": "ad02375a90d83c1e55cc3a23f5d0bf242bc75d6155198427cf908a3d22871204",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-I72S",
     "timestamp": "2026-12-10T07:55:17.716Z",
     "repository": "astral-sh/uv",
@@ -7492,6 +7477,21 @@
     "contentHash": "6f90f1912159a2229f8b0d8b4eaaeec68cc08a39a612ffc875dc943073c59413",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-XG9J",
+    "timestamp": "2026-12-12T07:42:30.295Z",
+    "repository": "BAAI/bge-base-en-v1.5",
+    "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
+    "contentHash": "bf58d6fa1e3f2974e9a7669c785b62ee651d3b51a213bab7aef3018bcfe99942",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
