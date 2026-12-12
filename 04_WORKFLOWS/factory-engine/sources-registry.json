@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T19:26:55.689Z",
-    "lastVerified": "2026-12-12T19:26:55.689Z",
+    "lastChecked": "2026-12-12T20:22:52.660Z",
+    "lastVerified": "2026-12-12T20:22:52.660Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T20:09:13.980Z",
-    "lastVerified": "2026-12-12T20:09:13.980Z",
+    "lastChecked": "2026-12-12T20:22:56.059Z",
+    "lastVerified": "2026-12-12T20:22:56.059Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -745,9 +745,9 @@
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "lastChecked": "2026-12-12T14:11:36.213Z",
+    "lastChecked": "2026-12-12T20:22:47.792Z",
     "revisionIdentifier": "9c7bed82",
-    "lastVerified": "2026-12-12T14:11:36.213Z"
+    "lastVerified": "2026-12-12T20:22:47.792Z"
   },
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
@@ -2466,9 +2466,9 @@
   "giancarloerra-socraticode": {
     "name": "SocratiCode",
     "officialUrl": "https://github.com/giancarloerra/SocratiCode",
-    "lastChecked": "2026-12-11T19:18:56.037Z",
+    "lastChecked": "2026-12-12T20:22:50.205Z",
     "revisionIdentifier": "09797716",
-    "lastVerified": "2026-12-11T19:18:56.037Z"
+    "lastVerified": "2026-12-12T20:22:50.205Z"
   },
   "asciinema-asciinema": {
     "name": "asciinema",
@@ -2992,12 +2992,12 @@
     "officialUrl": "https://github.com/skyhook-io/radar",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-11T21:15:14.691Z",
-    "lastVerified": "2026-12-11T21:15:14.691Z",
+    "lastChecked": "2026-12-12T20:22:49.432Z",
+    "lastVerified": "2026-12-12T20:22:49.432Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "dfdc1c804d9195bef26075da31e16459e826492bc6b8053a173477faa8dbc287",
+    "contentHash": "e07404b9cee81ca8d78bc8dfde370323d1323b9cad1f3d827a2491d90d6755e7",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -8630,5 +8630,46 @@
     "lastChecked": "2026-12-12T20:08:56.411Z",
     "revisionIdentifier": "9f063621",
     "lastVerified": "2026-12-12T20:08:56.411Z"
+  },
+  "indexable-inc-blaze": {
+    "name": "indexable-inc/blaze",
+    "officialUrl": "https://github.com/indexable-inc/blaze",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T20:22:42.972Z",
+    "lastVerified": "2026-12-12T20:22:42.972Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-indexable-inc-blaze",
+    "contentHash": "1a9372cb823a321d2c1835619984289061896b7f25324bf287e857e865fd712c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 9,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "code-forge-io-seo-tools": {
+    "name": "seo-tools",
+    "officialUrl": "https://github.com/code-forge-io/seo-tools",
+    "lastChecked": "2026-12-12T20:22:39.860Z",
+    "revisionIdentifier": "e1e672b3",
+    "lastVerified": "2026-12-12T20:22:39.860Z"
+  },
+  "jacklandrin-onlyswitch": {
+    "name": "jacklandrin/OnlySwitch",
+    "officialUrl": "https://github.com/jacklandrin/OnlySwitch",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-12T20:22:47.496Z",
+    "lastVerified": "2026-12-12T20:22:47.496Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-jacklandrin-onlyswitch",
+    "contentHash": "92d2949ffd355399440257e15bcef5fc8b1d378b7a2d857539e32db44f2f54b1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

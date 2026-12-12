@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T20:09:10.290Z",
-  "total_cycles_completed": 17457,
-  "total_learnings_persisted": 17457,
-  "total_rules_promoted": 14885,
+  "last_updated": "2026-12-12T20:22:51.626Z",
+  "total_cycles_completed": 17460,
+  "total_learnings_persisted": 17460,
+  "total_rules_promoted": 14888,
   "history": [
-    {
-      "timestamp": "2026-12-12T04:36:43.807Z",
-      "repository": "anshpay/simbox",
-      "learningId": "learn-github-anshpay-simbox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T04:36:48.413Z",
-      "repository": "goss-org/goss",
-      "learningId": "learn-github-goss-org-goss",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T04:36:53.646Z",
-      "repository": "apple/foundationdb",
-      "learningId": "learn-github-apple-foundationdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T04:50:15.073Z",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
@@ -1403,6 +1382,27 @@
       "repository": "Ontos-AI/knowhere",
       "learningId": "learn-github-ontos-ai-knowhere",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T20:22:45.138Z",
+      "repository": "indexable-inc/blaze",
+      "learningId": "learn-github-indexable-inc-blaze",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T20:22:49.524Z",
+      "repository": "jacklandrin/OnlySwitch",
+      "learningId": "learn-github-jacklandrin-onlyswitch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T20:22:51.626Z",
+      "repository": "skyhook-io/radar",
+      "learningId": "learn-github-skyhook-io-radar",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

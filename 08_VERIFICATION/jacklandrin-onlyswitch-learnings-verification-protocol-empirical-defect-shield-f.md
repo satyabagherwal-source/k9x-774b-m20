@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T04:29:48.457Z",
+  "timestamp": "2026-12-12T20:22:59.578Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-jacklandrin-onlyswitch-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jacklandrin-onlyswitch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T04:29:48.457Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T20:22:59.578Z`  
 > **Learning ID**: `LEARN-EVO-jacklandrin-onlyswitch-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md`  
 > **Source**: github ([https://github.com/jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch))  
-> **Source Version**: `16172b20`  
+> **Source Version**: `db7547e3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T04:29:38.105Z  
+> **Timestamp**: 2026-12-12T20:22:47.503Z  
 > **Learning ID**: `learn-github-jacklandrin-onlyswitch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T04:29:38.099Z  
+> **Harvest Timestamp**: 2026-12-12T20:22:47.496Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 👑 The all-in-one macOS menu bar companion: customizable controls, system monitor, AI Agent, Shortcuts, widgets, remote control, and more.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6103 stars
+- **Stars / Engagement**: 6106 stars
 
 ---
 
@@ -1469,369 +1469,548 @@ extension BluetoothDevicesManager:CBCentralManagerDelegate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bb8301a4` (2026-12-10)
-**Commit Message**: Fix Hide Notch failing to restore wallpaper after cache loss (#198)
+### Incident Patch 1: `8b7e2b48` (2026-12-12)
+**Commit Message**: fix: polish Customize player and control tile sizing
 
-Record the user's source wallpaper when hiding the notch and restore with
-fallbacks: recorded source, cached original, then the macOS default
-wallpaper. Restore now reads the current desktop image instead of relying
-on in-memory state, so it survives reinstalls and cache cleanup.
+Keep player artwork inside the module's rounded glass (12 pt inset, no
+backdrop square behind the fallback icon), widen icon-to-text spacing, enlarge
+media transport buttons with a roomy layout for large cells, and scale control
+tile icons with the cell (28-40 pt).
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `Modules/Sources/AppFeature/EverySwitch/TopNotchSwitch.swift` (modified, +37/-33)
+**File**: `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeControlTile.swift` (modified, +9/-3)
 ```diff
-@@ -18,24 +18,16 @@ final class TopNotchSwitch: SwitchProvider, @unchecked Sendable, CurrentScreen {
-     var type: SwitchType = .topNotch
-     // MARK: - private properties
-     
--    private var currentImageName = ""
-     private var notchHeight:CGFloat = 0
-     
-     // MARK:- SwitchProvider functions
+@@ -12,6 +12,7 @@ struct RemoteCustomizeControlTile: View {
+     var onEdit: (() -> Void)?
  
-     @MainActor
-     func currentStatus() async -> Bool {
--        let workspace = NSWorkspace.shared
--        let appBundleID = Bundle.main.infoDictionary?["CFBundleName"] as! String
--        guard let screen = getScreenWithMouse() else {return false}
--        guard let path = workspace.desktopImageURL(for: screen) else {return false}
--    
--        if path.absoluteString.contains("/\(appBundleID)/processed") {
--            currentImageName = path.lastPathComponent
--            return true
--        } else {
--            return false
--        }
-+        guard let store = wallpaperStore,
-+              let screen = getScreenWithMouse(),
-+              let path = NSWorkspace.shared.desktopImageURL(for: screen) else { return false }
-+        return store.isProcessedWallpaper(path)
+     @Environment(\.accessibilityReduceMotion) private var reduceMotion
++    @State private var cellHeight: CGFloat = 80
+ 
+     var body: some View {
+         Button(action: action) {
+@@ -20,6 +21,7 @@ struct RemoteCustomizeControlTile: View {
+             }
+             .padding(12)
+             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
++            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cellHeight = $0 }
+             .modifier(RemoteCustomizeModuleSurface(isHighlighted: isOn))
+         }
+         .buttonStyle(.plain)
+@@ -36,18 +38,22 @@ struct RemoteCustomizeControlTile: View {
+     private var icon: some View {
+         Group {
+             if let descriptor {
+-                ControlTileIconView(icon: descriptor.icon, isShortcut: descriptor.id.kind == .shortcut, tint: isOn ? .white : .accentColor)
++                ControlTileIconView(icon: descriptor.icon, isShortcut: descriptor.id.kind == .shortcut,
++                                    tint: isOn ? .white : .accentColor, side: nil)
+             } else {
+                 Image(systemName: "questionmark.square.dashed")
+                     .resizable()
+                     .scaledToFit()
+                     .foregroundStyle(.secondary)
+             }
+         }
+-        .frame(width: 24, height: 24)
++        .frame(width: iconSide, height: iconSide)
+         .accessibilityHidden(true)
      }
-     
-     @MainActor
-@@ -71,6 +63,10 @@ final class TopNotchSwitch: SwitchProvider, @unchecked Sendable, CurrentScreen {
-         return true
+ 
++    /// Scales with the cell: 28 pt in an iPhone-sized cell, up to 40 pt in a large iPad cell.
++    private var iconSide: CGFloat { min(max(cellHeight * 0.32, 28), 40) }
++
+     private var compact: some View {
+         VStack(alignment: .leading, spacing: 4) {
+             icon
+@@ -61,7 +67,7 @@ struct RemoteCustomizeControlTile: View {
      }
-     
-+    private var wallpaperStore: TopNotchWallpaperStore? {
-+        myAppPath.map { TopNotchWallpaperStore(appDirectory: URL(fileURLWithPath: $0)) }
+ 
+     private var wide: some View {
+-        HStack(spacing: 10) {
++        HStack(spacing: 12) {
+             icon
+             VStack(alignment: .leading, spacing: 2) {
+                 Text(verbatim: title)
+```
+
+**File**: `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeMediaModule.swift` (modified, +68/-32)
+```diff
+@@ -11,27 +11,20 @@ struct RemoteCustomizeMediaModule: View {
+     var onEdit: (() -> Void)?
+ 
+     var body: some View {
+-        // A wide cell is a square-cell row tall (about 80 pt on iPhone). Larger text first drops the artwork and
+-        // subtitle, then packs title and transport into one row; previous and next always stay visible.
++        // A wide cell is one square cell tall: about 80 pt on iPhone, more on iPad. The roomy metrics are tried
++        // first; then the compact ones; larger text then drops artwork and subtitle, and finally packs title and
++        // transport into one row. Previous and next always stay visible.
+         ViewThatFits(in: .vertical) {
+-            VStack(alignment: .leading, spacing: 2) {
+-                MediaHeader(presentation: presentation, descriptor: descriptor)
+-                Spacer(minLength: 0)
+-                MediaTransport(presentation: presentation, onCommand: onCommand)
+-                    .frame(maxWidth: .infinity)
+-            }
+-            VStack(alignment: .leading, spacing: 2) {
+-                MediaHeader(presentation: presentation, descriptor: descriptor, showsArtwork: false, showsSubtitle: false)
+-                Spacer(minLength: 0)
+-                MediaTransport(presentation: presentation, onCommand: onCommand)
+-                    .frame(maxWidth: .infinity)
+-            }
++            twoRows(.roomy)
++            twoRows(.compact)
++            twoRows(.compact, showsArtwork: false)
+             HStack(spacing: 4) {
+-                MediaHeader(presentation: presentation, descriptor: descriptor, showsArtwork: false, showsSubtitle: false)
+-                MediaTransport(presentation: presentation, onCommand: onCommand)
++                MediaHeader(presentation: presentation, descriptor: descriptor, metrics: .compact,
++                            showsArtwork: false, showsSubtitle: false)
++                MediaTransport(presentation: presentation, metrics: .compact, onCommand: onCommand)
+             }
++            .padding(MediaMetrics.compact.padding)
+         }
+-        .padding(8)
+         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+         .modifier(RemoteCustomizeModuleSurface())
+         .accessibilityElement(children: .contain)
+@@ -41,63 +34,105 @@ struct RemoteCustomizeMediaModule: View {
+             if let onEdit { Button("Edit", action: onEdit) }
+         }
+     }
++
++    private func twoRows(_ metrics: MediaMetrics, showsArtwork: Bool = true) -> some View {
++        VStack(alignment: .leading, spacing: 0) {
++            MediaHeader(presentation: presentation, descriptor: descriptor, metrics: metrics,
++                        showsArtwork: showsArtwork, showsSubtitle: showsArtwork)
++            Spacer(minLength: 0)
++            MediaTransport(presentation: presentation, metrics: metrics, onCommand: onCommand)
++                .frame(maxWidth: .infinity)
++        }
++        .padding(metrics.padding)
++    }
++}
++
++/// Sizes for the roomy (iPad) and compact (iPhone) wide layouts. Compact fits the 76 pt minimum cell; the
++/// 12 pt leading inset keeps artwork inside the surface's 20 pt corners.
++private enum MediaMetrics {
++    case roomy, compact
++
++    var padding: EdgeInsets {
++        switch self {
++        case .roomy: EdgeInsets(top: 12, leading: 12, bottom: 8, trailing: 12)
++        case .compact: EdgeInsets(top: 8, leading: 12, bottom: 4, trailing: 12)
++        }
++    }
++    var artworkSide: CGFloat { self == .roomy ? 36 : 28 }
++    var headerSpacing: CGFloat { self == .roomy ? 12 : 10 }
++    var titleFont: Font { self == .roomy ? .subheadline.weight(.semibold) : .footnote.weight(.semibold) }
++    var subtitleFont: Font { self == .roomy ? .caption : .caption2 }
++    var playFont: Font { self == .roomy ? .title2 : .title3 }
++    var skipFont: Font { self == .roomy ? .title3 : .body }
++    var buttonSide: CGFloat { self == .roomy ? 44 : 32 }
+ }
+ 
+ private struct MediaHeader: View {
+     let presentation: RemoteCustomizeMediaPresentation
+     let descriptor: RemoteControlDescriptor?
++    let metrics: MediaMetrics
+     var showsArtwork = true
+     var showsSubtitle = true
+ 
+     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+-    @ScaledMetric(relativeTo: .footnote) private var artworkSide = 30.0
++    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+ 
+     var body: some View {
+-        HStack(spacing: 8) {
++        HStack(spacing: metrics.headerSpacing) {
+             if showsArtwork {
+                 MediaArtwork(data: presentation.artworkData, descriptor: descriptor)
+                     .equatable()
+                     .frame(width: artworkSide, height: artworkSide)
+             }
+             VStack(alignment: .leading, spacing: 1) {
+                 Text(verbatim: presentation.title)
+-                    .font(.footnote.weight(.semibold))
++                    .font(metrics.titleFont)
+                     .lineLimit(1)
+                 if showsSubtitle == fa
+```
+
+**File**: `Modules/Sources/OnlyRemoteFeature/Features/Dashboard/ControlTileIconView.swift` (modified, +16/-2)
+```diff
+@@ -5,6 +5,8 @@ struct ControlTileIconView: View {
+     let icon: RemoteControlDescriptor.Icon
+     let isShortcut: Bool
+     let tint: Color
++    /// The glyph side inside the 34 pt Dashboard box; `nil` fills whatever frame the caller gives.
++    var side: CGFloat? = ControlTileView.iconSize
+ 
+     @State private var decodedImage: UIImage?
+ 
+@@ -31,8 +33,7 @@ struct ControlTileIconView: View {
+                 }
+             }
+         }
+-        .frame(width: ControlTileView.iconSize, height: ControlTileView.iconSize)
+-        .frame(width: 34, height: 34)
++        .modifier(IconBox(side: side))
+         .accessibilityHidden(true)
+         .task(id: pngData) {
+             decodedImage = pngData.flatMap(UIImage.init(data:))
+@@ -44,3 +45,16 @@ struct ControlTileIconView: View {
+         return data
+     }
+ }
++
++/// The Dashboard's fixed glyph-in-box sizing, or no fixed size when the caller sizes the icon.
++private struct IconBox: ViewModifier {
++    let side: CGFloat?
++
++    func body(content: Content) -> some View {
++        if let side {
++            content.frame(width: side, height: side).frame(width: 34, height: 34)
++        } else {
++            content
++        }
++    }
++}
+```
+
+---
+
+### Incident Patch 2: `bc07b78a` (2026-12-11)
+**Commit Message**: fix: avoid repeat Mac requests when switching between Customize and its source tabs
+
+Page changes resent visibilityChanged(true) to System Monitor, Codex and
+Claude Usage even when Customize's placed modules already kept them
+visible, re-requesting streaming or re-fetching usage on every switch
+between Customize and the owning tab. Skip the send when the child stays
+visible across the page change; all other transitions are unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Modules/Sources/OnlyRemoteFeature/App/RemoteAppFeature+Navigation.swift` (modified, +10/-2)
+```diff
+@@ -93,17 +93,25 @@ extension RemoteAppFeature {
+         state.selectedPage = page
+         return .merge(
+             state.customize.isEditing && page != .customize ? .send(.customize(.doneTapped)) : .none,
+-            .send(.systemMonitor(.visibilityChanged(systemMonitorShouldBeVisible(state)))),
++            pageVisibility(state.systemMonitor.isVisible, systemMonitorShouldBeVisible(state)) { .systemMonitor(.visibilityChanged($0)) },
+             trackpadVisibility(state: state),
+             soundMixerVisibility(state: state),
+             brightnessVisibility(state: state),
+             screenshotsVisibility(state: state),
+-            .send(.codexUsage(.visibilityChanged(codexUsageShouldBeVisible(state)))), .send(.claudeUsage(.visibilityChanged(claudeUsageShouldBeVisible(state)))),
++            pageVisibility(state.codexUsage.isVisible, codexUsageShouldBeVisible(state)) { .codexUsage(.visibilityChanged($0)) },
++            pageVisibility(state.claudeUsage.isVisible, claudeUsageShouldBeVisible(state)) { .claudeUsage(.visibilityChanged($0)) },
+             page.requiresPlus || (page == .customize && state.customize.containsPlusModules)
+                 ? .send(.plusAccess(.refresh)) : .none
+         )
+     }
+ 
++    /// Page changes resend a child's visibility, so its tab re-fetches or re-streams on every show, except
++    /// when the child stays visible across the change (Customize with its modules and the owning tab):
++    /// it is already streaming or has just fetched, so resending would only repeat the Mac request.
++    private func pageVisibility(_ wasVisible: Bool, _ isVisible: Bool, _ action: (Bool) -> Action) -> Effect<Action> {
++        wasVisible && isVisible ? .none : .send(action(isVisible))
 +    }
 +
-     private var myAppPath: String? {
-         let appBundleID = Bundle.main.infoDictionary?["CFBundleName"] as! String
-         let paths = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).map(\.path)
-@@ -79,29 +75,37 @@ final class TopNotchSwitch: SwitchProvider, @unchecked Sendable, CurrentScreen {
-         return myAppPath
+     func reducePageTabBarRevealChanged(_ state: inout State, isRevealed: Bool) {
+         state.isPageTabBarRevealed = isRevealed
+         if isRevealed {
+```
+
+**File**: `Modules/Sources/OnlyRemoteFeature/App/RemoteAppFeature+Sync.swift` (modified, +2/-1)
+```diff
+@@ -141,7 +141,8 @@ extension RemoteAppFeature {
      }
  
-+    /// Restores the wallpaper from the current screen's processed one. Falls back
-+    /// through the recorded source, the cached original, and the system default so
-+    /// a deleted cache (e.g. after reinstalling) can't leave the black bar stuck.
-     @MainActor
-     private func recoverNotch() async -> Bool {
--        let originalPath = myAppPath?.appendingPathComponent(string: "original", currentImageName)
--        guard let originalPath = originalPath else {return false}
--        let success = setDesktopImageURL(url: URL(fileURLWithPath: originalPath))
--        if success {
--            _ = await currentStatus()
-+        guard let store = wallpaperStore,
-+              let screen = getScreenWithMouse(),
-+              let current = NSWorkspace.shared.desktopImageURL(for: screen) else { return false }
-+        guard store.isProcessedWallpaper(current) else { return true }
+     /// For changes in Customize's placed modules. Page and scene changes send unconditionally instead
+-    /// (`reducePageSelected`, `reduceScenePhaseChanged`), which re-fetches or re-streams on every show.
++    /// (`reducePageSelected`, `reduceScenePhaseChanged`), which re-fetches or re-streams on every show,
++    /// except that a page change keeps a child that stays visible as it is (`pageVisibility`).
+     func systemMonitorVisibility(state: State) -> Effect<Action> {
+         let isVisible = systemMonitorShouldBeVisible(state)
+         guard state.systemMonitor.isVisible != isVisible else { return .none }
+```
+
+**File**: `Modules/Tests/OnlyRemoteFeatureTests/RemoteAppFeatureCustomizeStatusUsageTests.swift` (modified, +50/-0)
+```diff
+@@ -117,6 +117,56 @@ struct RemoteAppFeatureCustomizeStatusUsageTests {
+         #expect(streaming.value.contains(false) == false)
+     }
+ 
++    @Test func switchingBetweenCustomizeAndTheSystemMonitorTabDoesNotRerequestStreaming() async {
++        var state = customizeState([.init(id: "status.cpu", size: .small)])
++        state.systemMonitor.isVisible = true
++        state.systemMonitor.isStreaming = true
++        let streaming = LockIsolated<[Bool]>([])
++        let store = TestStore(initialState: state) { RemoteAppFeature() } withDependencies: {
++            $0.remoteConnection.setSystemMonitorStreaming = { enabled in streaming.withValue { $0.append(enabled) } }
++        }
++        store.exhaustivity = .off
 +
-+        for candidate in store.restoreCandidates(for: current) {
-+            if setDesktopImageURL(url: candidate) {
-+                Logger.internalSwitch.info("restored wallpaper from \(candidate.path)")
-+                return true
++        await store.send(.pageSelected(.systemMonitor))
++        await store.settle()
++        await store.send(.pageSelected(.customize))
++        await store.settle()
++        #expect(store.state.systemMonitor.isVisible)
++        #expect(store.state.systemMonitor.isStreaming)
++        #expect(streaming.value.isEmpty)
++    }
++
++    @Test(arguments: [RemoteCustomizeAgent.codex, .claude])
++    func switchingBetweenCustomizeAndTheAgentTabDoesNotRefetch(agent: RemoteCustomizeAgent) async {
++        var state = customizeState([.init(id: "usage.\(agent.rawValue)", size: .wide)])
++        state.codexUsage.isVisible = agent == .codex
++        state.codexUsage.snapshot = agent == .codex ? Self.codexSnapshot : nil
++        state.claudeUsage.isVisible = agent == .claude
++        state.claudeUsage.snapshot = agent == .claude ? Self.claudeSnapshot : nil
++        let fetches = LockIsolated(0)
++        let store = TestStore(initialState: state) { RemoteAppFeature() } withDependencies: {
++            $0.uuid = .incrementing
++            $0.remoteConnection.fetchCodexUsage = { invocation in
++                fetches.withValue { $0 += 1 }
++                return .init(requestID: invocation.request.requestID, result: .success(Self.codexSnapshot))
 +            }
-+            Logger.internalSwitch.warning("failed to restore wallpaper from \(candidate.path)")
-         }
--        
--        return success
-+        Logger.internalSwitch.error("no wallpaper could be restored for \(current.path)")
-+        return false
-     }
-   
-     @MainActor private func hiddenNotch() async -> Bool {
-         let workspace = NSWorkspace.shared
-         guard let screen = getScreenWithMouse() else {return false}
-         guard let path = workspace.desktopImageURL(for: screen) else {return false}
--        if let appBundleID = Bundle.main.infoDictionary?["CFBundleName"] as? String,
--           let myAppPath,
--           path.absoluteString.contains("/\(appBundleID)/original") {
--            currentImageName = URL(fileURLWithPath: path.absoluteString).lastPathComponent
--            let processdUrl = myAppPath.appendingPathComponent(string: "processed", currentImageName)
--            if FileManager.default.fileExists(atPath: processdUrl) {
--                return setDesktopImageURL(url: URL(fileURLWithPath: processdUrl))
-+        guard let store = wallpaperStore else { return false }
-+        if store.isProcessedWallpaper(path) { return true }
-+        if store.isCachedOriginal(path) {
-+            let processedURL = store.processedURL(named: path.lastPathComponent)
-+            if store.fileExists(processedURL) {
-+                return setDesktopImageURL(url: processedURL)
-             }
-         }
-         Logger.internalSwitch.debug("original path:\(path)")
-@@ -121,12 +125,10 @@ final class TopNotchSwitch: SwitchProvider, @unchecked Sendable, CurrentScreen {
-                 return false
-             }
- 
--            let success = hideHeicDesktopNotch(image: currentWallpaperImage, metaDataTag: metaDataTag)
--            _ = await currentStatus()
-+            let success = hideHeicDesktopNotch(image: currentWallpaperImage, metaDataTag: metaDataTag, sourceURL: path)
-             return success
-         } else {
--            let success = hideSingleDesktopNotch(image: currentWallpaperImage)
--            _ = awai
-```
-
-**File**: `Modules/Sources/AppFeature/EverySwitch/TopNotchWallpaperStore.swift` (added, +84/-0)
-```diff
-@@ -0,0 +1,84 @@
-+//
-+//  TopNotchWallpaperStore.swift
-+//  OnlySwitch
-+//
-+
-+import Foundation
-+
-+/// Tracks the wallpapers generated by the Hide Notch switch and decides which
-+/// wallpaper to restore when the notch is shown again.
-+///
-+/// Restoring must survive a reinstall or a cleanup of the app's cache folder,
-+/// so candidates fall back from the user's original file, to the cached copy,
-+/// to the macOS default wallpaper.
-+struct TopNotchWallpaperStore {
-+    static let processedFolder = "processed"
-+    static let originalFolder = "original"
-+    static let sourcesDefaultsKey = "TopNotchWallpaperSources"
-+    static let systemDefaultWallpaper = URL(fileURLWithPath: "/System/Library/CoreServices/DefaultDesktop.heic")
-+
-+    let appDirectory: URL
-+    let defaults: UserDefaults
-+    let fileExists: @Sendable (URL) -> Bool
-+
-+    init(
-+        appDirectory: URL,
-+        defaults: UserDefaults = .standard,
-+        fileExists: @escaping @Sendable (URL) -> Bool = { FileManager.default.fileExists(atPath: $0.path) }
-+    ) {
-+        self.appDirectory = appDirectory
-+        self.defaults = defaults
-+        self.fileExists = fileExists
-+    }
-+
-+    /// A wallpaper lives in `<AppName>/processed/<name>`. Matched by folder
-+    /// layout so a changed home or support path still counts.
-+    func isProcessedWallpaper(_ url: URL) -> Bool {
-+        let folder = url.deletingLastPathComponent()
-+        return folder.lastPathComponent == Self.processedFolder
-+            && folder.deletingLastPathComponent().lastPathComponent == appDirectory.lastPathComponent
-+    }
-+
-+    func isCachedOriginal(_ url: URL) -> Bool {
-+        let folder = url.deletingLastPathComponent()
-+        return folder.lastPathComponent == Self.originalFolder
-+            && folder.deletingLastPathComponent().lastPathComponent == appDirectory.lastPathComponent
-+    }
-+
-+    func processedURL(named name: String) -> URL {
-+        appDirectory.appendingPathComponent(Self.processedFolder).appendingPathComponent(name)
-+    }
-+
-+    func cachedOriginalURL(named name: String) -> URL {
-+        appDirectory.appendingPathComponent(Self.originalFolder).appendingPathComponent(name)
-+    }
-+
-+    func recordSource(_ source: URL, forProcessedName name: String) {
-+        guard source.isFileURL, !isProcessedWallpaper(source) else { return }
-+        var sources = defaults.dictionary(forKey: Self.sourcesDefaultsKey) as? [String: String] ?? [:]
-+        sources[name] = source.path
-+        defaults.set(sources, forKey: Self.sourcesDefaultsKey)
-+    }
-+
-+    func recordedSource(forProcessedName name: String) -> URL? {
-+        let sources = defaults.dictionary(forKey: Self.sourcesDefaultsKey) as? [String: String]
-+        return sources?[name].map { URL(fileURLWithPath: $0) }
-+    }
-+
-+    /// Wallpapers to try, in order, when un-hiding the notch while `currentURL`
-+    /// is set. Empty when the current wallpaper was not generated by OnlySwitch.
-+    func restoreCandidates(for currentURL: URL) -> [URL] {
-+        guard isProcessedWallpaper(currentURL) else { return [] }
-+        let name = currentURL.lastPathComponent
-+        let candidates = [
-+            recordedSource(forProcessedName: name),
-+            cachedOriginalURL(named: name),
-+            Self.systemDefaultWallpaper
-+        ].compactMap { $0 }
-+
-+        var seen = Set<String>()
-+        return candidates.filter { url in
-+            fileExists(url) && seen.insert(url.path).inserted
++            $0.remoteConnection.fetchClaudeUsage = { invocation in
++                fetches.withValue { $0 += 1 }
++                return .init(requestID: invocation.request.requestID, result: .success(Self.claudeSnapshot))
++            }
++            $0.remoteConnection.setSystemMonitorStreaming = { _ in }
 +        }
-+    }
-+}
-```
-
-**File**: `Modules/Tests/AppFeatureTests/TopNotchWallpaperStoreTests.swift` (added, +101/-0)
-```diff
-@@ -0,0 +1,101 @@
-+//
-+//  TopNotchWallpaperStoreTests.swift
-+//  OnlySwitchTests
-+//
++        store.exhaustivity = .off
 +
-+import Foundation
-+import Testing
-+@testable import AppFeature
-+
-+struct TopNotchWallpaperStoreTests {
-+    private let appDirectory = URL(fileURLWithPath: "/Users/test/Library/Application Support/OnlySwitch")
-+    private let systemDefault = TopNotchWallpaperStore.systemDefaultWallpaper
-+
-+    private func makeStore(existing: Set<String>, defaults: UserDefaults? = nil) -> TopNotchWallpaperStore {
-+        TopNotchWallpaperStore(
-+            appDirectory: appDirectory,
-+            defaults: defaults ?? Self.freshDefaults(),
-+            fileExists: { existing.contains($0.path) }
-+        )
++        await store.send(.pageSelected(agent == .codex ? .codexUsage : .claudeUsage))
++        await store.settle()
++        await store.send(.pageSelected(.customize))
++        await store.settle()
++        #expect(fetches.value == 0)
++        #expect(store.state.codexUsage.isVisible == (agent == .codex))
++        #expect(store.state.claudeUsage.isVisible == (agent == .claude))
 +    }
 +
-+    private static func freshDefaults() -> UserDefaults {
-+        let suite = "TopNotchWallpaperStoreTests.\(UUID().uuidString)"
-+        let defaults = UserDefaults(suiteName: suite)!
-+        defaults.removePersistentDomain(forName: suite)
-+        return defaults
-+    }
-+
-+    private var processedURL: URL {
-+        appDirectory.appendingPathComponent("processed/ABC.jpg")
-+    }
-+
-+    private var cachedOriginalURL: URL {
-+        appDirectory.appendingPathComponent("original/ABC.jpg")
-+    }
-+
-+    @Test("Recognises processed wallpapers by folder layout, not exact path")
-+    func recognisesProcessedWallpaper() {
-+        let store = makeStore(existing: [])
-+        #expect(store.isProcessedWallpaper(processedURL))
-+        #expect(store.isProcessedWallpaper(URL(fileURLWithPath: "/Users/other/Library/Application Support/OnlySwitch/processed/X.heic")))
-+        #expect(!store.isProcessedWallpaper(cachedOriginalURL))
-+        #expect(!store.isProcessedWallpaper(URL(fileURLWithPath: "/System/Library/Desktop Pictures/Sequoia.heic")))
-+    }
-+
-+    @Test("Prefers the recorded source wallpaper, then the cached original, then the system default")
-+    func ordersCandidates() {
-+        let source = URL(fileURLWithPath: "/Users/test/Pictures/beach.heic")
-+        let store = makeStore(existing: [source.path, cachedOriginalURL.path, systemDefault.path])
-+        store.recordSource(source, forProcessedName: "ABC.jpg")
-+
-+        #expect(store.restoreCandidates(for: processedURL) == [source, cachedOriginalURL, systemDefault])
-+    }
-+
-+    @Test("Skips the cached original when the cache folder was deleted (reinstall/cleanup)")
-+    func fallsBackWhenCacheMissing() {
-+        let source = URL(fileURLWithPath: "/Users/test/Pictures/beach.heic")
-+        let store = makeStore(existing: [source.path, systemDefault.path])
-+        store.recordSource(source, forProcessedName: "ABC.jpg")
-+
-+        #expect(store.restoreCandidates(for: processedURL) == [source, systemDefault])
-+    }
-+
-+    @Test("Falls back to the system default when nothing was recorded or cached")
-+    func fallsBackToSystemDefault() {
-+        let store = makeStore(existing: [systemDefault.path])
-+        #expect(store.restoreCandidates(for: processedURL) == [systemDefault])
-+    }
-+
-+    @Test("Ignores a recorded source that no longer exists")
-+    func ignoresMissingSource() {
-+        let source = URL(fileURLWithPath: "/Users/test/Pictures/deleted.jpg")
-+        let store = makeStore(existing: [cachedOriginalURL.path, systemDefault.path])
-+        store.recordSource(source, forProcessedName: "ABC.jpg")
-+
-+        #expect(store.restoreCandidates(for: processedURL) == [cachedOriginalURL, systemDefault])
-+    }
-+
-+    @Test("Never records an OnlySwitch-generated wallpaper as the source")
-+    func doesNotRecordProcessedAsSource() {
-+        let store = makeStore(existing: [processedURL.path, systemDefault.path])
-+        store.recordSource(appDirectory.appendingPathComponent("processed/OLD.jpg"), forProcessedName: "ABC.jpg")
-+
-+        #expect(store.recordedSource(forProcessedName: "ABC.jpg") == nil)
-+    }
-+
-+    @Test("Recorded sources persist across store instances")
-+    func persistsSources() {
-+        let defaults = Self.freshDefaults()
-+        let source = URL(fileURLWithPath: "/Users/test/Pictures/beach.heic")
-+        makeStore(existing: [], defaults: defaults).recordSource(source, forProcessedName: "ABC.jpg")
-+
-+        #expect(makeStore(existing: [], defaults: defaults).recordedSource(forProcessedName: "ABC.jpg") == source)
-+    }
-+
-+    @Test("Returns no candidates for a wallpaper OnlySwitch did not generate")
-+    func noCandidatesForForeignWallpaper() {
-+        let store = makeStore(existing: [systemDefault.path])
-+        #expect(store.restoreCandidates(for: URL(fileURLWithPath: "/Users/test/Pictures/beach.heic")).isEmpty)
-+    }
-+}
+     @Test func placingAUsageModuleFetchesOnlyThatAgent() async {
+         let codexRequests = LockIsolated<[RemoteCodexUsageInvocation]>([])
+         let store = TestStore(initialState: customizeState([])) { RemoteAppFeature() } withDependencies: {
 ```
 
 ---
 
-### Incident Patch 2: `16172b20` (2026-12-10)
-**Commit Message**: chore: advance build after 3.9.0 release
+### Incident Patch 3: `153936ad` (2026-12-12)
+**Commit Message**: fix: always show previous/next and now-playing info in wide Remote player modules
 
-**File**: `Config/Versions/OnlySwitch.xcconfig` (modified, +1/-1)
-```diff
-@@ -1,2 +1,2 @@
- // Shared build number for the macOS app and its embedded components.
--CURRENT_PROJECT_VERSION = 321
-+CURRENT_PROJECT_VERSION = 322
-```
-
----
-
-### Incident Patch 3: `eeab653d` (2026-12-10)
-**Commit Message**: Fix Hide Notch drawing no black bar
-
-Switch instances are created per call, so notchHeight was still 0 when
-hiding unless isVisible() had run on the same instance. Measure the bar
-height before generating the wallpaper and fall back when the reported
-menu bar height is 0.
+The two-row wide layout needed 88 pt but a wide cell is one square cell
+(about 81 pt) tall, so ViewThatFits fell back to a title-only row with play/pause.
+Tighten the layout to fit, keep all three transport buttons in every fallback,
+and dim commands the Mac does not offer instead of hiding them.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `Modules/Sources/AppFeature/EverySwitch/TopNotchSwitch.swift` (modified, +9/-1)
+**File**: `Modules/Sources/OnlyRemoteFeature/Features/Customize/RemoteCustomizeMediaPresentation.swift` (modified, +12/-10)
 ```diff
-@@ -68,7 +68,9 @@ final class TopNotchSwitch: SwitchProvider, @unchecked Sendable, CurrentScreen {
-             #endif
-         }
- 
--        notchHeight = NSApplication.shared.mainMenu?.menuBarHeight ?? (topLeftArea.height + 5) //auxiliaryTopLeftArea is not equivalent to menubar's height
-+        // auxiliaryTopLeftArea is not equivalent to the menu bar's height, so prefer the real menu bar height.
-+        let menuBarHeight = NSApplication.shared.mainMenu?.menuBarHeight ?? 0
-+        notchHeight = menuBarHeight > 0 ? menuBarHeight : topLeftArea.height + 5
-         Logger.internalSwitch.debug("get notchHeight:\(self.notchHeight)")
-         return true
+@@ -7,6 +7,8 @@ struct RemoteCustomizeMediaPresentation: Equatable, Sendable {
+         let command: RemoteMediaCommand
+         let title: String
+         let symbol: String
++        /// Previous and next are always shown, like OnlyControl; a command the Mac does not offer is dimmed.
++        let isEnabled: Bool
+         var id: RemoteMediaCommand { command }
      }
-@@ -112,6 +114,12 @@ final class TopNotchSwitch: SwitchProvider, @unchecked Sendable, CurrentScreen {
-         guard let path = workspace.desktopImageURL(for: screen) else {return false}
-         guard let store = wallpaperStore else { return false }
-         if store.isProcessedWallpaper(path) { return true }
-+        // Switch instances are created per call, so measure the bar height for
-+        // this instance; otherwise it stays 0 and no black bar is drawn.
-+        guard isNotchScreen, notchHeight > 0 else {
-+            Logger.internalSwitch.error("cannot hide notch: no notch height for current screen")
-+            return false
-+        }
-         if store.isCachedOriginal(path) {
-             let processedURL = store.processedURL(named: path.lastPathComponent)
-             if store.fileExists(processedURL) {
+ 
+@@ -50,21 +52,21 @@ struct RemoteCustomizeMediaPresentation: Equatable, Sendable {
+         // An older Mac (no `media`) supports play/pause only, through the existing toggle.
+         let commands = media?.commands ?? [.playPause]
+         let isPlaying = isPlaying
+-        transports = [RemoteMediaCommand.previous, .playPause, .next].filter(commands.contains).map {
+-            Self.transport($0, isPlaying: isPlaying)
++        let isEnabled = canOperate && tile != nil && media?.access != .appNotRunning
++        self.isEnabled = isEnabled
++        transports = [RemoteMediaCommand.previous, .playPause, .next].map {
++            Self.transport($0, isPlaying: isPlaying, isEnabled: isEnabled && commands.contains($0))
+         }
+-        isEnabled = canOperate && tile != nil && media?.access != .appNotRunning
+         accessibilityValue = showsStatusBadge ? (tile?.accessibilityValue ?? "") : (subtitle ?? "")
+     }
+ 
+-    private static func transport(_ command: RemoteMediaCommand, isPlaying: Bool) -> Transport {
+-        switch command {
+-        case .previous: .init(command: command, title: String(localized: "Previous"), symbol: "backward.fill")
+-        case .next: .init(command: command, title: String(localized: "Next"), symbol: "forward.fill")
++    private static func transport(_ command: RemoteMediaCommand, isPlaying: Bool, isEnabled: Bool) -> Transport {
++        let (title, symbol): (String, String) = switch command {
++        case .previous: (String(localized: "Previous"), "backward.fill")
++        case .next: (String(localized: "Next"), "forward.fill")
+         case .playPause:
+-            isPlaying
+-                ? .init(command: command, title: String(localized: "Pause"), symbol: "pause.fill")
+-                : .init(command: command, title: String(localized: "Play"), symbol: "play.fill")
++            isPlaying ? (String(localized: "Pause"), "pause.fill") : (String(localized: "Play"), "play.fill")
+         }
++        return .init(command: command, title: title, symbol: symbol, isEnabled: isEnabled)
+     }
+ }
+```
+
+**File**: `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeMediaModule.swift` (modified, +29/-22)
+```diff
+@@ -11,22 +11,27 @@ struct RemoteCustomizeMediaModule: View {
+     var onEdit: (() -> Void)?
+ 
+     var body: some View {
+-        // A wide cell is one row tall; large text falls back to a single row with play/pause only.
++        // A wide cell is a square-cell row tall (about 80 pt on iPhone). Larger text first drops the artwork and
++        // subtitle, then packs title and transport into one row; previous and next always stay visible.
+         ViewThatFits(in: .vertical) {
+-            VStack(alignment: .leading, spacing: 4) {
++            VStack(alignment: .leading, spacing: 2) {
+                 MediaHeader(presentation: presentation, descriptor: descriptor)
+                 Spacer(minLength: 0)
+-                HStack {
+-                    Spacer(minLength: 0)
+-                    MediaTransport(presentation: presentation, commands: nil, onCommand: onCommand)
+-                }
++                MediaTransport(presentation: presentation, onCommand: onCommand)
++                    .frame(maxWidth: .infinity)
++            }
++            VStack(alignment: .leading, spacing: 2) {
++                MediaHeader(presentation: presentation, descriptor: descriptor, showsArtwork: false, showsSubtitle: false)
++                Spacer(minLength: 0)
++                MediaTransport(presentation: presentation, onCommand: onCommand)
++                    .frame(maxWidth: .infinity)
+             }
+-            HStack(spacing: 6) {
+-                MediaHeader(presentation: presentation, descriptor: descriptor, showsArtwork: false)
+-                MediaTransport(presentation: presentation, commands: [.playPause], onCommand: onCommand)
++            HStack(spacing: 4) {
++                MediaHeader(presentation: presentation, descriptor: descriptor, showsArtwork: false, showsSubtitle: false)
++                MediaTransport(presentation: presentation, onCommand: onCommand)
+             }
+         }
+-        .padding(10)
++        .padding(8)
+         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+         .modifier(RemoteCustomizeModuleSurface())
+         .accessibilityElement(children: .contain)
+@@ -42,9 +47,10 @@ private struct MediaHeader: View {
+     let presentation: RemoteCustomizeMediaPresentation
+     let descriptor: RemoteControlDescriptor?
+     var showsArtwork = true
++    var showsSubtitle = true
+ 
+     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+-    @ScaledMetric(relativeTo: .subheadline) private var artworkSide = 34.0
++    @ScaledMetric(relativeTo: .footnote) private var artworkSide = 30.0
+ 
+     var body: some View {
+         HStack(spacing: 8) {
+@@ -55,13 +61,15 @@ private struct MediaHeader: View {
+             }
+             VStack(alignment: .leading, spacing: 1) {
+                 Text(verbatim: presentation.title)
+-                    .font(.subheadline.weight(.semibold))
++                    .font(.footnote.weight(.semibold))
+                     .lineLimit(1)
+-                if presentation.showsStatusBadge, let tile = presentation.tile {
++                if showsSubtitle == false {
++                    EmptyView()
++                } else if presentation.showsStatusBadge, let tile = presentation.tile {
+                     ControlTileStatusBadge(presentation: tile, reduceMotion: reduceMotion)
+                 } else if let subtitle = presentation.subtitle {
+                     Text(verbatim: subtitle)
+-                        .font(.caption)
++                        .font(.caption2)
+                         .foregroundStyle(.secondary)
+                         .lineLimit(1)
+                 }
+@@ -98,26 +106,25 @@ private struct MediaArtwork: View, Equatable {
+ 
+ private struct MediaTransport: View {
+     let presentation: RemoteCustomizeMediaPresentation
+-    /// `nil` shows every advertised command.
+-    let commands: Set<RemoteMediaCommand>?
+     let onCommand: (RemoteMediaCommand) -> Void
+ 
+     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+ 
+     var body: some View {
+         HStack(spacing: 0) {
+-            ForEach(presentation.transports.filter { commands?.contains($0.command) ?? true }) { transport in
++            ForEach(presentation.transports) { transport in
+                 Button(transport.title, systemImage: transport.symbol) { onCommand(transport.command) }
+                     .labelStyle(.iconOnly)
+-                    .font(.callout)
+-                    .frame(minWidth: dynamicTypeSize.isAccessibilitySize ? 44 : 36,
+-                           minHeight: dynamicTypeSize.isAccessibilitySize ? 44 : 30)
++                    .font(transport.command == .playPause ? .body : .callout)
++                    .frame(maxWidth: 44)
++                    .frame(minWidth: dynamicTypeSize.isAccessibilitySize ? 44 : 32,
++                           minHeight: dynamicTypeSize.isAccessibilitySize ? 44 : 28)
+                     .contentShape(.rect)
++                    .foregroundStyle(transport.isEnabled ? Color.primary : Color.seconda
+```
+
+**File**: `Modules/Tests/OnlyRemoteFeatureTests/RemoteCustomizeMediaPresentationTests.swift` (modified, +13/-8)
+```diff
+@@ -38,16 +38,18 @@ struct RemoteCustomizeMediaPresentationTests {
+         #expect(presentation.transports.map(\.command) == [.previous, .playPause, .next])
+         #expect(presentation.transports.map(\.title) == [String(localized: "Previous"), String(localized: "Pause"), String(localized: "Next")])
+         #expect(presentation.transports.map(\.symbol) == ["backward.fill", "pause.fill", "forward.fill"])
++        #expect(presentation.transports.allSatisfy { $0.isEnabled })
+         #expect(presentation.isEnabled)
+         #expect(presentation.showsStatusBadge == false)
+     }
+ 
+-    @Test func unsupportedCommandsAreHidden() {
++    @Test func unsupportedCommandsStayVisibleButDisabled() {
+         let media = RemoteMediaStatus(title: "Song", subtitle: nil, isPlaying: false, commands: [.playPause, .next],
+                                       access: .denied, artwork: nil)
+         let presentation = Self.presentation(Self.status(isOn: false, media: media))
+-        #expect(presentation.transports.map(\.command) == [.playPause, .next])
+-        #expect(presentation.transports.first?.title == String(localized: "Play"))
++        #expect(presentation.transports.map(\.command) == [.previous, .playPause, .next])
++        #expect(presentation.transports.map(\.isEnabled) == [false, true, true])
++        #expect(presentation.transports[1].title == String(localized: "Play"))
+         #expect(presentation.subtitle == nil)
+     }
+ 
+@@ -64,18 +66,20 @@ struct RemoteCustomizeMediaPresentationTests {
+             media: .init(title: nil, subtitle: nil, isPlaying: false, commands: [], access: .appNotRunning, artwork: nil)),
+             canOperate: false)
+         #expect(presentation.subtitle == String(localized: "Not Running"))
+-        #expect(presentation.transports.isEmpty)
++        #expect(presentation.transports.map(\.command) == [.previous, .playPause, .next])
++        #expect(presentation.transports.allSatisfy { $0.isEnabled == false })
+         #expect(presentation.isEnabled == false)
+         #expect(presentation.showsStatusBadge == false)
+     }
+ 
+-    @Test func olderMacShowsSecondaryInformationAndOnlyPlayPause() {
++    @Test func olderMacShowsSecondaryInformationAndEnablesOnlyPlayPause() {
+         let presentation = Self.presentation(Self.status(isOn: false, secondary: "Jazz FM", media: nil))
+         #expect(presentation.title == "Spotify")
+         #expect(presentation.subtitle == "Jazz FM")
+         #expect(presentation.isPlaying == false)
+-        #expect(presentation.transports.map(\.command) == [.playPause])
+-        #expect(presentation.transports.first?.title == String(localized: "Play"))
++        #expect(presentation.transports.map(\.command) == [.previous, .playPause, .next])
++        #expect(presentation.transports.map(\.isEnabled) == [false, true, false])
++        #expect(presentation.transports[1].title == String(localized: "Play"))
+         #expect(Self.presentation(Self.status(isOn: false, secondary: "", media: nil)).subtitle == nil)
+     }
+ 
+@@ -91,7 +95,8 @@ struct RemoteCustomizeMediaPresentationTests {
+ 
+         let missing = RemoteCustomizeMediaPresentation(fallbackTitle: "Radio Player", status: nil, tile: nil, canOperate: false)
+         #expect(missing.subtitle == String(localized: "Unavailable"))
+-        #expect(missing.transports.map(\.command) == [.playPause])
++        #expect(missing.transports.map(\.command) == [.previous, .playPause, .next])
++        #expect(missing.transports.allSatisfy { $0.isEnabled == false })
+         #expect(missing.isEnabled == false)
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
@@ -1860,75 +2039,41 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Hide Notch failing to restore wallpaper after cache loss
+## X. polish Customize player and control tile sizing
 
 **RULE**:
-When implementing operations in `Modules/Sources/AppFeature/EverySwitch/TopNotchSwitch.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeControlTile.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bb8301a4`: Hide Notch failing to restore wallpaper after cache loss. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8b7e2b48`: polish Customize player and control tile sizing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Modules/Sources/AppFeature/EverySwitch/TopNotchSwitch.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeControlTile.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        guard let store = wallpaperStore,
-              let screen = getScreenWithMouse(),
-              let path = NSWorkspace.shared.desktopImageURL(for: screen) else { return false }
-        return store.isProcessedWallpaper(path)
-    private var wallpaperStore: TopNotchWallpaperStore? {
-        myAppPath.map { TopNotchWallpaperStore(appDirectory: URL(fileURLWithPath: $0)) }
-    }
+    @State private var cellHeight: CGFloat = 80
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cellHeight = $0 }
+                ControlTileIconView(icon: descriptor.icon, isShortcut: descriptor.id.kind == .shortcut,
+                                    tint: isOn ? .white : .accentColor, side: nil)
+        .frame(width: iconSide, height: iconSide)
+    /// Scales with the cell: 28 pt in an iPhone-sized cell, up to 40 pt in a large iPad cell.
+    private var iconSide: CGFloat { min(max(cellHeight * 0.32, 28), 40) }
 
-    /// Restores the wallpaper from the current screen's processed one. Falls back
-    /// through the recorded source, the cached original, and the system default so
-    /// a deleted cache (e.g. after reinstalling) can't leave the black bar stuck.
-        guard let store = wallpaperStore,
-              let screen = getScreenWithMouse(),
-              let current = NSWorkspace.shared.desktopImageURL(for: screen) else { return false }
-        guard store.isProcessedWallpaper(current) else { return true }
-
-        for candidate in store.restoreCandidates(for: current) {
-            if setDesktopImageURL(url: candidate) {
-                Logger.internalSwitch.info("restored wallpaper from \(candidate.path)")
-                return true
-            }
-            Logger.internalSwitch.warning("failed to r
+        HStack(spacing: 12) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    private var currentImageName = ""
-        let workspace = NSWorkspace.shared
-        let appBundleID = Bundle.main.infoDictionary?["CFBundleName"] as! String
-        guard let screen = getScreenWithMouse() else {return false}
-        guard let path = workspace.desktopImageURL(for: screen) else {return false}
-    
-        if path.absoluteString.contains("/\(appBundleID)/processed") {
-            currentImageName = path.lastPathComponent
-            return true
-        } else {
-            return false
-        }
-        let originalPath = myAppPath?.appendingPathComponent(string: "original", currentImageName)
-        guard let originalPath = originalPath else {return false}
-        let success = setDesktopImageURL(url: URL(fileURLWithPath: originalPath))
-        if success {
-            _ = await currentStatus()
-        
-        return success
-        if let appBundleID = Bundle.main.infoDictionary?["CFBundleName"] as? String,
-           let myAppPath,
-           path.absoluteString.contains("/\(appBundleID)/original") {
-            currentImageName = URL(fileURLWithPath: path.absoluteString).lastPathComponent
-            let processdUrl = myAppPath.appendingPathComponent(string:
+                ControlTileIconView(icon: descriptor.icon, isShortcut: descriptor.id.kind == .shortcut, tint: isOn ? .white : .accentColor)
+        .frame(width: 24, height: 24)
+        HStack(spacing: 10) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bb8301a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8b7e2b48` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

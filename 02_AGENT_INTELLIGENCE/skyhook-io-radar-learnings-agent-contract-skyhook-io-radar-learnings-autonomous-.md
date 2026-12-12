@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T21:15:28.833Z",
+  "timestamp": "2026-12-12T20:23:01.462Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T21:15:28.833Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T20:23:01.462Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `af414a24`  
+> **Source Version**: `6acffa52`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T21:15:14.699Z  
+> **Timestamp**: 2026-12-12T20:22:49.443Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T21:15:14.691Z  
+> **Harvest Timestamp**: 2026-12-12T20:22:49.432Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4417 stars
+- **Stars / Engagement**: 4421 stars
 
 ---
 
@@ -2359,85 +2359,65 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af414a24` (2026-12-11)
-**Commit Message**: Emerald accent and Radar Cloud dark surfaces across the app (#3218)
+### Incident Patch 1: `6acffa52` (2026-12-12)
+**Commit Message**: Restore the blue accent, keep the new dark surfaces (#3232)
 
 ## Summary
 
-Radar's accent moves from mid-blue to emerald, the colour Radar Cloud
-already uses, and dark mode takes Radar Cloud's surfaces, so the two
-products read as one. The change is set where the look is set
-(`variables.css`); other pages only stop hard-coding a brand step where
-they meant "the accent".
+Restores Radar's blue accent while the colour direction is reconsidered.
+Only the hue changes back; the rest of #3218 stays: the Radar Cloud dark
+surfaces, the neutral nav pill and the figure typeface.
 
 ## What changed
 
-- **Brand scale → emerald** (`--brand-50`…`--brand-900`). White on
-`#10B981` is 2.5:1, so light mode fills buttons and active toggles one
-step darker (`brand-700`), and dark mode puts dark ink on the bright
-emerald (`--on-brand`).
-- **Dark surfaces** follow Radar Cloud: a darker canvas with the nav
-rail at the canvas colour, panels above it, and floating surfaces
-(menus, popovers, dialogs) a step above the panels instead of equal to
-them. Wells and fields are a small step below their panel, so inner
-cards read the same in a drawer and in the expanded view.
-- **Active toggles read the accent.** Topology's view switch, the
-GitOps, Traffic and filter-rail toggles and the filter count used a
-fixed `skyhook-500/600` step; they now use `bg-accent text-on-brand`, so
-they get the readable fill in bot
+- `--brand-50`…`--brand-900` return to the blue scale, and
+`--color-brand` / `--color-brand-light` to their earlier picks
+(`brand-600` / `brand-400`, `brand-700` / `--brand-text-on-dark`).
+- `--on-brand` is white again in both themes: the blue fills are dark
+enough to carry white, which is why it had dark ink only for bright
+emerald.
+- Topology's view switch, the GitOps, Traffic and filter-rail toggles,
+the filter count and Checks' cluster checkbox return to their fixed
+`skyhook-500/600` fills. In dark mode the blue accent (`#6A9FE0`) is too
+light for white text on a small toggle.
+- Everything else that reads the accent (buttons, the nav icon,
+selection tints, the topology focus ring) follows from the tokens.
+- DESIGN.md's accent description and tables follow.
 
-**File**: `DESIGN.md` (modified, +17/-17)
+## Testing
+
+- `tsc` clean; k8s-ui topology, gitops, shared and checks tests and web
+traffic tests pass.
+
+**File**: `DESIGN.md` (modified, +6/-6)
 ```diff
 @@ -6,7 +6,7 @@ Source files: `packages/k8s-ui/src/theme/variables.css` (tokens), `tailwind-them
  
  ## 1. Visual Theme & Atmosphere
  
--Cool, professional, data-dense. A barely-blue-tinted neutral palette — not generic gray, not flashy. Light mode defaults to cool off-white surfaces; dark mode to deep navy-black. The brand accent is a refined mid-blue (`#4A7CC9` light / `#6A9FE0` dark) — saturated enough to stand out, restrained enough for a tool you stare at all day. Information density is high (K8s dashboards), so the palette relies on subtle background layering and muted borders rather than heavy visual chrome.
-+Cool, professional, data-dense. A barely-blue-tinted neutral palette — not generic gray, not flashy. Light mode defaults to cool off-white surfaces; dark mode to deep navy-black. The brand accent is emerald (`#047857` light / `#10B981` dark): saturated enough to stand out, restrained enough for a tool you stare at all day. Information density is high (K8s dashboards), so the palette relies on subtle background layering and muted borders rather than heavy visual chrome.
+-Cool, professional, data-dense. A barely-blue-tinted neutral palette — not generic gray, not flashy. Light mode defaults to cool off-white surfaces; dark mode to deep navy-black. The brand accent is emerald (`#047857` light / `#10B981` dark): saturated enough to stand out, restrained enough for a tool you stare at all day. Information density is high (K8s dashboards), so the palette relies on subtle background layering and muted borders rather than heavy visual chrome.
++Cool, professional, data-dense. A barely-blue-tinted neutral palette — not generic gray, not flashy. Light mode defaults to cool off-white surfaces; dark mode to deep navy-black. The brand accent is a refined mid-blue (`#4A7CC9` light / `#6A9FE0` dark) — saturated enough to stand out, restrained enough for a tool you stare at all day. Information density is high (K8s dashboards), so the palette relies on subtle background layering and muted borders rather than heavy visual chrome.
  
  **Key characteristics:**
  - Light/dark via `light-dark()` CSS function + `.dark` class toggle
-@@ -21,15 +21,15 @@ Cool, professional, data-dense. A barely-blue-tinted neutral palette — not gen
- ### Backgrounds
- | Token | CSS Variable | Light | Dark | Use for |
- |-------|-------------|-------|------|---------|
--| `bg-theme-base` | `--bg-base` | `#F0F3F9` | `#0B0F1E` | Page background, header, toolbar chrome |
--| `bg-theme-surface` | `--bg-surface` | `#F8FBFE` | `#14192A` | Panels: cards, tables, side panes, graph nodes |
--| `bg-theme-raised` | `--bg-raised` | = surface | = surface | Small things that float over the page: menus, popovers, dialogs, chart tooltips, canvas controls |
--| `bg-theme-sheet` | `--bg-sheet` | = surface | = surface | Drawers and side sheets. `bg-theme-sheet-expanded` (= base) is a drawer opened to full page |
--| `bg-theme-well` | `--bg-well` | = base | = base | A recessed area inside a panel or sheet: inner cards (`.card-inner`, `.card-inner-lg`), code and log blocks, inline code chips |
--| `bg-theme-field` | `--bg-field` | = base | = base | Text inputs, selects and checkboxes drawn as wells |
--| `bg-theme-elevated` | `--bg-elevated` | `#E6ECF5` | `#1E2338` | Fills inside a panel: inputs, chips, count badges, header strips, subtle hover fills. Never a floating surface |
--| `bg-theme-hover` | `--bg-hover` | `#DDE5F2` | `#282E48` | Hover states on interactive elements |
--| `bg-theme-active` | `--bg-active` | `#D3DCEC` | `#1C2840` | Active/pressed states |
-+| `bg-theme-base` | `--bg-base` | `#F0F3F9` | `#050B14` | Page background, header, toolbar chrome |
-+| `bg-theme-surface` | `--bg-surface` | `#F8FBFE` | `#0E1A2C` | Panels: cards, tables, side panes, graph nodes |
-+| `bg-theme-raised` | `--bg-raised` | `#FFFFFF` | `#17253D` | Small things that float over the page: menus, popovers, dialogs, chart tooltips, canvas controls |
-+| `bg-theme-sheet` | `--bg-sheet` | = surface | = surface | Drawers and side sheets. `bg-theme-sheet-expanded` (= sheet) is a drawer opened to full page |
-+| `bg-theme-well` | `--bg-well` | `#F1F4F9` | `#0A1626` | A recessed area inside a panel or sheet: inner cards (`.card-inner`, `.card-inner-lg`), code and log blocks, inline code chips |
-+| `bg-theme-field` | `--bg-field` | = well | = well | Text inputs, selects and checkboxes drawn as wells |
-+| `bg-theme-elevated` | `--bg-elevated` | `#EBEFF6` | `#142238` | Fills inside a panel: inputs, chips, count badges, header strips, subtle hover fills. Never a floating surface |
-+| `bg-theme-hover` | `--bg-hover` | `#E1E7F2` | `#1F2F4A` | Hover states on interactive elements |
-+| `bg-theme-active` | `--bg-active` | `#D3DCEC` | `#283B59` tinted with brand | Active/pressed states |
- 
- ### Text
- | Token | CSS Variable | Light | Dark | Use for |
-@@ -43,19 +43,19 @@ Cool, professional, data-dense. A barely-blue-tinted neutral palette — not gen
- ### Borders
- | Token | CSS Variable | Light | Dark | Use for |
- |-------|-------------|-------|------|---------|
--| `border-theme-border` | `--border-default` | `#D8E0EE` | `#222840` | Standard borders (cards, inputs, dividers) |
--| `border-theme-border-light` | `--border-light` | `#CDD6E8` | `#2C324A` | Slightly heavier borders |
-+| `border-theme-border` | `--border-default` | `#D8E0EE` | `#22304A` | Standard borders (cards, inputs, dividers) |
-+| `border-theme-border-light` | `--border-light` | `#CDD6E8` | `#2A3853` | Slightly heavier borders |
- | `border-theme-border-subtle` | `--border-subtle` | `rgba(74,100,180,0.07)` | `rgba(255,255,255,0.04)` | Very subtle separators |
- 
+@@ -50,12 +50,12 @@ Cool, professional, data-dense. A barely-blue-tinted neutral palette — not gen
  ### Brand & Accent
  | Token | CSS Variable | Light | Dark | Use for |
  |-------|-------------|-------|------|---------|
--| `bg-accent` / `text-accent` | `--accent` | `#4A7CC9` | `#6A9FE0` | Primary actions, active states, links |
--| `bg-accent-light` | `--accent-light` | `#3B66A8` | `#8BB5EA` | Hover on accent elements |
--| `bg-accent
+-| `bg-accent` / `text-accent` | `--accent` | brand-700 `#047857` | brand-500 `#10B981` | Primary actions, active states, links |
+-| `bg-accent-light` | `--accent-light` | brand-800 `#065F46` | brand-400 `#34D399` | Hover on accent elements |
+-| `bg-accent-muted` | `--accent-muted` | brand-600 at 12% | brand-400 at 18% | Subtle accent backgrounds |
+-| `text-accent-text` | `--accent-text` | brand-800 `#065F46` | brand-400 `#34D399` | Accent-colored text |
++| `bg-accent` / `text-accent` | `--accent` | `#4A7CC9` | `#6A9FE0` | Primary actions, active states, links |
++| `bg-accent-light` | `--accent-light` | `#3B66A8` | `#8BB5EA` | Hover on accent elements |
++| `bg-accent-muted` | `--accent-muted` | `rgba(74,124,201,0.12)` | `rgba(106,159,224,0.18)` | Subtle accent backgrounds |
++| `text-accent-text` | `--accent-text` | `#3B66A8` | `#8BB5EA` | Accent-colored text |
+ 
+-Full brand scale (emerald): `--brand-50` (`#ECFDF5`) through `--brand-900` (`#064E3B`) in `variables.css`, available as `bg-skyhook-*` / `text-skyhook-*` utilities. It is the only place the hue is set: `--color-brand`, `--color-brand-light`, the accent, selection and glow tokens, the `skyhook-*` utilities and the topology focus ring all read from it. Never write a brand hex or `rgba(74, 124, 201, …)` elsewhere; mix from the scale (`color-mix(in srgb, var(--brand-600) 12%, transparent)`).
++Full brand scale: `--brand-50` (`#EBF2FA`) through `--brand-900` (`#1F365C`) in `variables.css`, available as `bg-skyhook-*` / `text-skyhook-*` utilities. It is the only place the hue is set: `--color-brand`, `--color-brand-light`, the accent, selection and glow tokens, the `skyhook-*` utilities and the topology focus ring all read from it. Never write a brand hex or `rgba(74, 124, 201, …)` elsewhere; mix from the scale (`color-mix(in srgb, var(--brand-600) 12%, transparent)`).
+ 
+ ### Where each part of the look is set
+ One place each, so a change of look is a change there, not at every use:
 ```
 
 **File**: `packages/k8s-ui/src/components/checks/ChecksView.tsx` (modified, +1/-1)
@@ -2446,8 +2426,8 @@ they get the readable fill in bot
                    onClick={() => onToggle(o.id)}
                    className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm text-theme-text-secondary transition-colors hover:bg-theme-hover hover:text-theme-text-primary"
                  >
--                  <span className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-sm border ${on ? 'border-[var(--color-radar-accent,var(--accent))] bg-[var(--color-radar-accent,var(--accent))] text-white' : 'border-theme-border'}`}>
-+                  <span className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-sm border ${on ? 'border-[var(--color-radar-accent,var(--accent))] bg-[var(--color-radar-accent,var(--accent))] text-on-brand' : 'border-theme-border'}`}>
+-                  <span className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-sm border ${on ? 'border-[var(--color-radar-accent,var(--accent))] bg-[var(--color-radar-accent,var(--accent))] text-on-brand' : 'border-theme-border'}`}>
++                  <span className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-sm border ${on ? 'border-[var(--color-radar-accent,var(--accent))] bg-[var(--color-radar-accent,var(--accent))] text-white' : 'border-theme-border'}`}>
                      {on && <span className="text-[9px] leading-none">✓</span>}
                    </span>
                    <span className="min-w-0 truncate">
@@ -2459,8 +2439,8 @@ they get the readable fill in bot
                onClick={() => onPresetChange(value)}
                className={`rounded-md px-2 py-1.5 text-left text-[11px] font-medium transition-colors ${
                  preset === value
--                  ? 'bg-skyhook-500 text-on-brand'
-+                  ? 'bg-accent text-on-brand'
+-                  ? 'bg-accent text-on-brand'
++                  ? 'bg-skyhook-500 text-on-brand'
                    : 'bg-theme-elevated text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
                }`}
              >
@@ -2472,8 +2452,8 @@ they get the readable fill in bot
                  onClick={() => onModeChange(item)}
                  className={`rounded-md px-2 py-1.5 text-left text-[11px] transition-colors ${
                    mode === item
--                    ? 'bg-skyhook-500 text-on-brand'
-+                    ? 'bg-accent text-on-brand'
+-                    ? 'bg-accent text-on-brand'
++                    ? 'bg-skyhook-500 text-on-brand'
                      : 'bg-theme-elevated text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
                  }`}
                >
@@ -2481,8 +2461,8 @@ they get the readable fill in bot
                      lifecycleFilter === value
                        ? value === 'terminating'
                          ? 'bg-orange-500 text-white'
--                        : 'bg-skyhook-500 text-on-brand'
-+                        : 'bg-accent text-on-brand'
+-                        : 'bg-accent text-on-brand'
++                        : 'bg-skyhook-500 text-on-brand'
                        : 'bg-theme-elevated text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
                    }`}
                  >
@@ -2490,8 +2470,8 @@ they get the readable fill in bot
          type="button"
          onClick={onClick}
          className={`inline-flex h-8 w-8 items-center justify-center transition-colors ${
--          active ? 'bg-skyhook-500 text-on-brand' : 'bg-theme-base text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
-+          active ? 'bg-accent text-on-brand' : 'bg-theme-base text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
+-          active ? 'bg-accent text-on-brand' : 'bg-theme-base text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
++          active ? 'bg-skyhook-500 text-on-brand' : 'bg-theme-base text-theme-text-secondary hover:bg-theme-hover hover:text-theme-text-primary'
          }`}
        >
          <Icon className="h-3.5 w-3.5" />
@@ -2503,8 +2483,8 @@ they get the readable fill in bot
              className={clsx(
                'rounded-md px-2.5 py-1 text-xs transition-colors',
                preset === value
--                ? 'bg-skyhook-600 text-on-brand'
-+                ? 'bg-accent text-on-brand'
+-                ? 'bg-accent text-on-brand'
++                ? 'bg-skyhook-600 text-on-brand'
                  : 'text-theme-text-secondary hover:bg-theme-elevated hover:text-theme-text-primary'
              )}
            >
@@ -2516,8 +2496,8 @@ they get the readable fill in bot
            <SlidersHorizontal className="h-4 w-4 text-theme-text-secondary" aria-hidden />
            Filters
            {activeCount > 0 && (
--            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-skyhook-500 px-1 text-[10px] font-semibold leading-none text-on-brand">
-+            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold leading-none text-on-brand">
+-            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold leading-none text-on-brand">
++            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-skyhook-500 px-1 text-[10px] font-semibold leading-none text-on-brand">
                {activeCount}
              </span>
            )}
@@ -2529,8 +2509,8 @@ they get the readable fill in bot
            onClick={() => onViewModeChange('resources')}
            className={`px-2.5 py-1 text-xs rounded-md transition-colors ${
              viewMode === 'resources'
--              ? 'bg-skyhook-600 text-on-brand'
-+              ? 'bg-accent text-on-brand'
+-              ? 'bg-accent text-on-brand'
++              ? 'bg-skyhook-600 text-on-brand'
                : 'text-theme-text-secondary hover:text-theme-text-primary hover:bg-theme-elevated'
            }`}
          >
@@ -2538,8 +2518,8 @@ they get the readable fill in bot
              onClick={() => onViewModeChange('traffic')}
              className={`px-2.5 py-1 text-xs rounded-md transition-colors whitespace-nowrap ${
                viewMode === 'traffic'
--                ? 'bg-skyhook-600 text-on-brand'
-+                ? 'bg-accent text-on-brand'
+-                ? 'bg-accent text-on-brand'
++                ? 'bg-skyhook-600 text-on-brand'
                  : 'text-theme-text-secondary hover:text-theme-text-primary hover:bg-theme-elevated'
              }`}
            >
@@ -2547,748 +2527,73 @@ they get the readable fill in bot
              onClick={() => onViewModeChange('fleet')}
              className={`px-2.5 py-1 text-xs rounded-md transition-colors ${
                viewMode === 'fleet'
--                ? 'bg-skyhook-600 text-on-brand'
-+                ? 'bg-accent text-on-brand'
+-                ? 'bg-accent text-on-brand'
++                ? 'bg-skyhook-600 text-on-brand'
                  : 'text-theme-text-secondary hover:text-theme-text-primary hover:bg-theme-elevated'
              }`}
              title="Cluster API fleet view — shows only CAPI resources and nodes"
 ```
 
-**File**: `packages/k8s-ui/src/components/ui/SummaryTile.tsx` (modified, +1/-1)
+**File**: `packages/k8s-ui/src/theme/variables.css` (modified, +17/-19)
 ```diff
-@@ -43,7 +43,7 @@ export function SummaryTile({
-   const value$ = loading ? (
-     <div className="my-1 h-3.5 w-8 animate-pulse rounded bg-theme-hover" aria-hidden />
-   ) : (
--    <div className={`text-sm font-semibold ${toneClass}`}>{value}</div>
-+    <div className={`num text-sm font-semibold ${toneClass}`}>{value}</div>
-   )
-   const label$ = phoneLabel ? (
-     <div className="text-xs text-theme-text-tertiary">
-```
-
----
-
-### Incident Patch 2: `3dc849cd` (2026-12-11)
-**Commit Message**: Stop a failing kubeconfig sign-in plugin from running dozens of times (#2600)
-
-## What is wrong today
-
-When a kubeconfig user signs in through an exec credential plugin
-(kubelogin, `aws eks get-token`, `gke-gcloud-auth-plugin`, a custom
-script) and the plugin fails:
-
-- **Startup runs the plugin dozens of times.** `InitializeCluster`
-starts the `/version` check and subsystem init (discovery plus about 30
-RBAC checks) at the same time. client-go runs exec plugins one at a
-time, so the queued calls keep running the failing plugin after the
-check has already failed. With a plugin that sleeps 2 s and exits 1,
-main runs it 19-24 times in the first 20 seconds (5 of 5 runs). A
-browser sign-in plugin opens a tab on every run.
-- **Opening the page while Radar is connecting adds more runs.**
-`/api/capabilities` only skips its RBAC checks when fully disconnected.
-On main, a request sent 3 s after startup gets no answer within 30 s
-while the plugin keeps running.
-- **A plugin waiting on a sign-in nobody finishes looks like a network
-timeout,** so the page treats it as one and keeps retrying on its own
-schedule.
-- **The error screen doesn't show the real error.** It shows `exit code
-1`. For non-
-
-**File**: `cmd/desktop/main.go` (modified, +3/-0)
-```diff
-@@ -251,6 +251,9 @@ func main() {
+@@ -13,31 +13,29 @@
+ :root {
+   color-scheme: light;
  
- 	app.SetGlobals(cfg)
- 	versionpkg.SetDesktop(true)
-+	// Someone is at the window to click Retry, so stop re-running a failing
-+	// sign-in plugin (which may open a browser tab each time) after a few tries.
-+	k8s.SetAutomaticRetryLimit(3)
- 	// Installs the in-app updater can't replace (AppImage, .deb/.rpm, a folder
- 	// Radar can't write to) get no updater (below) and no cleanup of an .old
- 	// file Radar didn't make; the UI says how to update instead.
-```
-
-**File**: `docs/connection-lifecycle.md` (modified, +2/-2)
-```diff
-@@ -32,7 +32,7 @@ The live update stream's change reader, deferred-sync watch and topology builds
- 
- The outage timestamp (`disconnectedAt`) starts when a context first reports disconnected. It carries through errors and connecting statuses for the same context, including retries. A connected status clears it. Changing contexts ends the previous context's outage and starts a fresh timestamp if the new context reports disconnected.
- 
--A first load, then a switch from A to B (`performContextSwitch` in `internal/k8s/context_manager.go`). IDs are a 10-character boot nonce and a counter that every admission in the process increments; the IDs below are examples. Startup installs a candidate and runs cache initialization in parallel with its connectivity check. It takes the operation gate for admission, so offline settings saves can complete while the caches warm up.
-+A first load, then a switch from A to B (`performContextSwitch` in `internal/k8s/context_manager.go`). IDs are a 10-character boot nonce and a counter that every admission in the process increments; the IDs below are examples. Startup installs a candidate and checks connectivity first; cache initialization starts only once that check passes, because each discovery, permission and list call runs the exec credential plugin again. It takes the operation gate for admission, so offline settings saves can complete while the caches warm up.
- 
- ```mermaid
- sequenceDiagram
-@@ -41,7 +41,7 @@ sequenceDiagram
-   participant A as Cluster A
-   participant B as Cluster B
-   Note over Radar: start · nothing serving · writes get 503
--  Radar->>A: install a candidate, probe and build caches in parallel
-+  Radar->>A: install a candidate, probe, then build caches
-   Radar->>Radar: admit K7QXM2RDTA-1
-   Radar-->>Tab: connected A · K7QXM2RDTA-1
-   Tab->>Radar: writes send X-Radar-Connection: K7QXM2RDTA-1
-```
-
-**File**: `internal/app/bootstrap.go` (modified, +27/-47)
-```diff
-@@ -9,7 +9,6 @@ import (
- 	"path/filepath"
- 	"slices"
- 	"strings"
--	"sync/atomic"
- 	"time"
- 
- 	"k8s.io/apimachinery/pkg/util/validation"
-@@ -38,6 +37,9 @@ import (
- 
- var clusterConnectionProbe = k8s.TestClusterConnection
- 
-+// Replaced in tests to observe when boot starts subsystem init.
-+var initSubsystems = (*k8s.Connection).InitSubsystems
-+
- // AppConfig holds all parsed configuration for the Radar application.
- type AppConfig struct {
- 	Kubeconfig     string
-@@ -601,9 +603,11 @@ func CreateServer(cfg AppConfig) *server.Server {
- // Progress is broadcast via SSE so the browser can show updates.
- // Callbacks must be registered via RegisterCallbacks before calling this.
- //
--// The /version connectivity check runs in parallel with subsystem init
--// (RBAC checks + informer sync) so neither blocks the other. If the
--// connectivity check fails, subsystem init is canceled immediately.
-+// The /version connectivity check runs first, as a context switch does.
-+// Subsystem init (discovery, RBAC checks, informers) starts only after it
-+// passes: each of those calls runs the exec credential plugin, so starting
-+// them alongside a failing check ran a broken or browser-based plugin dozens
-+// of times at once.
- func InitializeCluster() {
- 	log.Printf("── Kubernetes initialization · %s ─────────────────────────", k8s.SanitizeForLog(k8s.GetContextName()))
- 
-@@ -620,20 +624,11 @@ func InitializeCluster() {
- 		ProgressMsg: "Testing cluster connectivity...",
- 	})
- 
--	// Run connectivity check and subsystem init in parallel.
--	// Subsystem init (RBAC + informers) makes API calls that implicitly
--	// verify connectivity, so starting them together saves ~1-2s.
--	// If /version fails, we cancel subsystem init via context.
- 	// Derived from the operation context so a context switch or retry
--	// cancels our goroutines immediately.
-+	// cancels this attempt immediately.
- 	ctx, cancel := context.WithCancel(operation)
- 	defer cancel()
- 
--	// Gate: subsystem progress messages only update the UI after /version
--	// confirms connectivity. Before that the user sees "Testing cluster
--	// connectivity..." / "Retrying cluster connectivity..." from CheckClusterAccess.
--	var connected atomic.Bool
+-  /* ── Brand (emerald, as Radar Cloud) ──
++  /* ── Brand (refined blue — more life than slate, less generic than tech blue) ──
+      The one place the product's hue is set. Everything brand-coloured reads
+      from this scale: the `skyhook-*` utilities (tailwind-theme.css), the
+      brand/accent roles below, selection tints, glows and the topology focus
+      ring. To try another hue, change the scale and the two role picks under
+      it; nothing else hardcodes it. */
+-  --brand-50: #ECFDF5;
+-  --brand-100: #D1FAE5;
+-  --brand-200: #A7F3D0;
+-  --brand-300: #6EE7B7;
+-  --brand-400: #34D399;
+-  --brand-500: #10B981;
+-  --brand-600: #059669;
+-  --brand-700: #047857;
+-  --brand-800: #065F46;
+-  --brand-900: #064E3B;
+-  /* Brand-coloured text on dark surfaces. */
+-  --brand-text-on-dark: #6EE7B7;
 -
- 	// Exec credential plugins (EKS, GKE) may need 7-10s on first invocation
- 	// to refresh SSO/OAuth tokens. Give them a longer deadline so the retry
- 	// loop has room for two full attempts. Without exec auth, 10s is plenty
-@@ -643,34 +638,17 @@ func InitializeCluster() {
- 		versionDeadline = 25 * time.Second
- 	}
- 	versionCtx, versionCancel := context.WithTimeout(ctx, versionDeadline)
--
--	versionErr := make(chan error, 1)
--	go func() {
--		defer versionCancel()
--		versionErr <- CheckClusterAccess(versionCtx)
--	}()
--
--	subsystemErr := make(chan error, 1)
--	go func() {
--		subsystemErr <- build.InitSubsystems(ctx, func(msg string) {
--			if connected.Load() {
--				k8s.SetConnectionStatusIfCurrent(operation, k8s.ConnectionStatus{
--					State:       k8s.StateConnecting,
--					Context:     k8s.GetContextName(),
--					ProgressMsg: msg,
--				})
--			}
--		})
--	}()
--
--	// Wait for connectivity check first
--	if err := <-versionErr; err != nil {
--		cancel() // Cancel subsystem init — RBAC goroutines will see ctx.Err()
--
--		// Update status IMMEDIATELY so the UI shows the error page.
--		// Don't wait for subsystem drain — exec credential plugins serialize
--		// API calls, so draining 20+ RBAC checks can take 30+ seconds.
-+	err := CheckClusterAccess(versionCtx)
-+	versionCancel()
-+	if err != nil {
- 		errorType := k8s.ClassifyError(err)
-+		// A plugin waiting on a sign-in nobody finished times out like a slow
-+		// network. With the endpoint answering, it is the plugin: report it as
-+		// a sign-in failure so the server's reconnect loop owns the retries
-+		// instead of the page re-running the plugin on its own schedule.
-+		if k8s.CurrentCredentialPluginStuck(ctx, err) {
-+			errorType = "auth-plugin-stuck"
-+		}
- 		k8s.SetConnectionStatusIfCurrent(operation, k8s.ConnectionStatus{
- 			State:     k8s.StateDisconnected,
- 			Context:   k8s.GetContextName(),
-@@ -679,12 +657,9 @@ func InitializeCluster() {
- 		})
- 		log.Printf("[ops] InitializeCluster FAILED: %v (errorType=%s, %v elapsed)", err, errorType, time.Since(clusterStart))
+-  /* White on #10B981 is 2.5:1, so light mode fills one step darker and dark
+-     mode puts dark ink on the bright emerald. */
+-  --color-brand: light-dark(var(--brand-700), var(--brand-500));
+-  --color-brand-light: light-dark(var(--brand-800), var(--brand-400));
++  --brand-50: #EBF2FA;
++  --brand-100: #D2E2F4;
++  --brand-200: #A8C7E8;
++  --brand-300: #7EACDC;
++  --brand-400: #6A9FE0;
++  --brand-500: #5088CC;
++  --brand-600: #4A7CC9;
++  --brand-700: #3B66A8;
++  --brand-800: #2D4E82;
++  --brand-900: #1F365C;
++  /* Brand-coloured text on dark surfaces sits between 200 and 300. */
++  --brand-text-on-dark: #8BB5EA;
++
++  --color-brand: light-dark(var(--brand-600), var(--brand-400));
++  --color-brand-light: light-dark(var(--brand-700), var(--brand-text-on-dark));
+   /* Text and icons on a brand-coloured fill (brand buttons, current-step chips, count pills). */
+-  --on-brand: light-dark(#FFFFFF, #04120C);
++  --on-brand: white;
  
--		// The timeline may still be opening. Let startup finish while this
--		// candidate closes. A Retry waits for the same Close before reopening.
--		go build.Close()
-+		build.Close()
- 		return
- 	}
--	connected.Store(true)
- 	k8s.LogTiming(" Cluster access check: %v", time.Since(clusterStart))
- 
- 	// Connectivity confirmed — kick off progress updates for remaining init
-@@ -694,8 +669,13 @@ func InitializeCluster() {
- 		ProgressMsg: "Loading workloads...",
- 	})
- 
--	// Connectivity confirmed — wait for subsystem init to finish
--	if err := <-subsystemErr; err != nil {
-+	if err := initSubsystems(build, ctx, func(msg string) {
-+		k8s.SetConnectionStatusIfCurrent(operation, k8s.ConnectionStatus{
-+			State:       k8s.StateConnecting,
-+			Conte
-```
-
-**File**: `internal/app/bootstrap_test.go` (modified, +98/-34)
-```diff
-@@ -5,12 +5,12 @@ import (
- 	"errors"
- 	"fmt"
- 	"io"
-+	"net"
- 	"net/http"
- 	"net/http/httptest"
- 	"path/filepath"
- 	"slices"
- 	"strings"
--	"sync"
- 	"testing"
- 	"time"
- 
-@@ -575,18 +575,6 @@ func TestValidateNamespaceFanout(t *testing.T) {
- 	}
- }
- 
--type startupCloseStore struct {
--	timeline.EventStore
--	release <-chan struct{}
--	closed  chan<- struct{}
--}
--
--func (s startupCloseStore) Close() error {
--	<-s.release
--	defer close(s.closed)
--	return s.EventStore.Close()
--}
--
- func TestInitializeClusterClosesFailedCandidate(t *testing.T) {
- 	for _, scenario := range []string{"access", "subsystems", "admission"} {
- 		t.Run(scenario, func(t *testing.T) {
-@@ -609,17 +597,7 @@ func TestInitializeClusterClosesFailedCandidate(t *testing.T) {
- 			})
- 			t.Cleanup(func() { k8s.RegisterIntegrationBuilder(nil) })
- 			binding := make(chan *timeline.StoreBinding, 1)
--			release, closed := make(chan struct{}), make(chan struct{})
--			releaseClose := sync.OnceFunc(func() { close(release) })
--			defer releaseClose()
- 			k8s.RegisterTimelineInit(func(b *timeline.StoreBinding) error {
--				if scenario == "access" {
--					if err := b.InitStore(timeline.DefaultStoreConfig()); err != nil {
--						t.Error(err)
--					} else {
--						timeline.SetStoreForTest(startupCloseStore{b.Store(), release, closed})
--					}
--				}
- 				binding <- b
- 				if scenario == "subsystems" {
- 					return errors.New("cannot initialize timeline")
-@@ -631,12 +609,6 @@ func TestInitializeClusterClosesFailedCandidate(t *testing.T) {
- 			t.Cleanup(func() { clusterConnectionProbe = previousProbe })
- 			clusterConnectionProbe = func(ctx context.Context) error {
- 				if scenario == "access" {
--					select {
--					case b := <-binding:
--						binding <- b
--					case <-ctx.Done():
--						return ctx.Err()
--					}
- 					return errors.New("connection refused")
- 				}
- 				return nil
-@@ -656,17 +628,19 @@ func TestInitializeClusterClosesFailedCandidate(t *testing.T) {
- 				t.Fatal("startup waited for the failed candidate's timeline to close")
- 			}
- 			if scenario == "access" {
--				releaseClose()
- 				select {
--				case <-closed:
--				case <-time.After(5 * time.Second):
--					t.Fatal("access failure did not close the startup timeline")
-+				case <-binding:
-+					t.Fatal("access failure initialized the startup timeline")
-+				default:
- 				}
- 			}
- 			if k8s.Current() != build || !build.PortForwards().Closed() || build.ID() != "" ||
--				!(<-binding).Retired() || k8s.ServingConnectionID() != "" {
-+				k8s.ServingConnectionID() != "" {
- 				t.Fatal("startup failure left the candidate open or lost its identity")
- 			}
-+			if scenario != "access" && !(<-binding).Retired() {
-+				t.Fatal("startup failure left the timeline binding open")
-+			}
- 			if promoted, syncing := build.SnapshotCaches(); promoted != nil || syncing != nil {
- 				t.Fatal("startup failure left a cache attached")
- 			}
-@@ -685,3 +659,93 @@ func TestInitializeClusterClosesFailedCandidate(t *testing.T) {
- 		})
- 	}
- }
-+
-+func stubBootProbes(t *testing.T, probeErr error, initErr error) (probes, inits *int, order *[]string) {
-+	t.Helper()
-+	k8s.ResetTestState()
-+	t.Cleanup(k8s.ResetTestState)
-+	previousProbe, previousInit := clusterConnectionProbe, initSubsystems
-+	t.Cleanup(func() { clusterConnectionProbe, initSubsystems = previousProbe, previousInit })
-+	probes, inits, order = new(int), new(int), &[]string{}
-+	clusterConnectionProbe = func(context.Context) error {
-+		*probes++
-+		*order = append(*order, "version")
-+		return probeErr
-+	}
-+	initSubsystems = func(*k8s.Connection, context.Context, func(string)) error {
-+		*inits++
-+		*order = append(*order, "subsystems")
-+		return initErr
-+	}
-+	return probes, inits, order
-+}
-+
-+func TestInitializeClusterSkipsSubsystemsWhenVersionCheckFails(t *testing.T) {
-+	_, inits, _ := stubBootProbes(t, errors.New("getting credentials: exec: executable kubelogin failed with exit code 1"), nil)
-+
-+	InitializeCluster()
-+
-+	if *inits != 0 {
-+		t.Fatalf("subsystem init ran %d times after a failed version check, want 0", *inits)
-+	}
-+	if status := k8s.GetConnectionStatus(); status.State != k8s.StateDisconnected || status.ErrorType != "auth" {
-+		t.Fatalf("status = %+v, want disconnected with auth error", status)
-+	}
-+}
-+
-+func TestInitializeClusterStartsSubsystemsAfterVersionCheckPasses(t *testing.T) {
-+	_, _, order := stubBootProbes(t, nil, errors.New("stop after init"))
-+
-+	InitializeCluster()
-+
-+	if strings.Join(*order, ",") != "version,subsystems" {
-+		t.Fatalf("boot order = %v, want version check then subsystem init", *order)
-+	}
-+}
-+
-+func bootWithHungPlugin(t *testing.T, endpoint string) {
-+	t.Helper()
-+	stubBootProbes(t, fmt.Errorf("auth plugin timeout: %w", context.DeadlineExceeded), nil)
-+	prevExec := k8s.SetTestContextUsesExec(true)
-+	prevConfig := k8s.SetTestConfig(&rest.Config{Host: endpoint, TLSClientConfig: rest.TLSClientConfig{Insecure: true}})
-+	t.Cleanup(func() {
-+		k8s.SetTestContextUsesExec(prevExec)
-+		k8s.SetTestConfig(prevConfig)
-+	})
-+	InitializeCluster()
-+
-```
-
-**File**: `internal/k8s/connection_state.go` (modified, +22/-0)
-```diff
-@@ -50,6 +50,10 @@ type ConnectionStatus struct {
- 	// answers again. Absent means no signal: reachable, or an older Radar.
- 	// Set by the publisher; callers leave it empty.
- 	APIUnreachableSince string `json:"apiUnreachableSince,omitempty"`
-+	// AutoRetryStopped: Radar has stopped reconnecting on its own (desktop
-+	// app, after repeated failures) and waits for the user to retry. Set by
-+	// the publisher; callers leave it false.
-+	AutoRetryStopped bool `json:"autoRetryStopped,omitempty"`
- }
- 
- var (
-@@ -291,6 +295,7 @@ func updateConnectionStatusLocked(status ConnectionStatus) (ConnectionStatus, bo
- 	status.DisconnectedAt = outageStart(connectionStatus, status, time.Now())
- 	status.ConnectionID = servingIDLocked()
- 	status.APIUnreachableSince = apiUnreachableSinceLocked(status)
-+	status.AutoRetryStopped = status.State == StateDisconnected && automaticRetriesStopped()
- 	if connectionStatus == status {
- 		return status, false
- 	}
-@@ -308,6 +313,7 @@ func updateConnectionStatusLocked(status ConnectionStatus) (ConnectionStatus, bo
- 
- func connectionStatusChanged(status ConnectionStatus) {
- 	if status.State == StateConnected {
-+		resetAutomaticRetries()
- 		resetInconclusiveStreak()
- 	}
- 	if status.State == StateDisconnected && runtimeAuthRecoveryOwed.Load() {
-@@ -316,6 +322,22 @@ func connectionStatusChanged(status ConnectionStatus) {
- 	notifyConnectionChange(status)
- }
- 
-+// publishAutomaticRetriesStopped flags the current disconnect so the error
-+// screen stops saying Radar keeps checking in the background.
-+func publishAutomaticRetriesStopped() {
-+	connectionStatusMu.Lock()
-+	status := connectionStatus
-+	// A Retry may have reset the count after the caller decided to stop.
-+	if status.State != StateDisconnected || status.AutoRetryStopped || !automaticRetriesStopped() {
-+		connectionStatusMu.Unlock()
-+		return
-+	}
-+	status.AutoRetryStopped = true
-+	connectionStatus = status
-+	connectionStatusMu.Unlock()
-+	notifyConnectionChange(status)
-+}
-+
- func notifyConnectionChange(status ConnectionStatus) {
- 	connectionCallbacksMu.RLock()
- 	callbacks := make([]ConnectionChangeCallback, len(connectionCallbacks))
-```
-
-**File**: `internal/k8s/context_manager.go` (modified, +9/-0)
-```diff
-@@ -242,6 +242,7 @@ var ErrReconnectSuperseded = errors.New("reconnect superseded by a newer operati
- var ErrRetryAfterStop = errors.New("the cluster switch was stopped, so there is no connection to retry")
- 
- func PerformContextSwitch(newContext string) error {
-+	resetAutomaticRetries()
- 	return performContextSwitch(newContext, 0, false, nil)
- }
- 
-@@ -315,6 +316,11 @@ func credentialPluginStuck(ctx context.Context, prepared *preparedContext, probe
- 	return getRuntimeAuthEndpointProbe()(endpointCtx, prepared.config) == nil
- }
- 
-+// CurrentCredentialPluginStuck applies the same rule to the active context.
-+func CurrentCredentialPluginStuck(ctx context.Context, probeErr error) bool {
-+	return credentialPluginStuck(ctx, &preparedContext{usesExec: UsesExecAuth(), config: GetConfig()}, probeErr)
-+}
-+
- // checkedSwitch carries a context that was prepared and found reachable
- // before the switch took contextOpMu.
- type checkedSwitch struct {
-@@ -335,6 +341,7 @@ func PerformCheckedContextSwitch(ctx context.Context, newContext string) error {
- }
- 
- func performCheckedContextSwitch(ctx context.Context, newContext string, tracker *ContextSwitchTracker) error {
-+	resetAutomaticRetries()
- 	checked := &checkedSwitch{ctx: ctx, tracker: tracker}
- 	if !shouldCheckBeforeSwitch(newContext) {
- 		return performContextSwitch(newContext, 0, false, checked)
-@@ -389,6 +396,8 @@ func RetryLocalConnection(ctx context.Context) error {
- }
- 
- func retryCurrentConnection(retry *checkedSwitch) error {
-+	// A user's Retry gives automatic reconnects a fresh budget.
-+	resetAutomaticRetries()
- 	if err := contextOperationsBlockedErr(); err != nil {
- 		return fmt.Errorf("%w: %w", ErrContextSwitchPreflight, err)
- 	}
-```
-
-**File**: `internal/k8s/runtime_auth_recovery.go` (modified, +80/-1)
-```diff
-@@ -6,12 +6,13 @@ import (
- 	"fmt"
- 	"log"
- 	"strings"
-+	"sync"
- 	"sync/atomic"
- 	"time"
- )
- 
- const (
--	defaultRuntimeAuthRecoveryInitialInterval = 30 * time.Second
-+	defaultRuntimeAuthRecoveryInitialInterval = 5 * time.Second
- 	defaultRuntimeAuthRecoveryMaxInterval     = 5 * time.Minute
- 	// A hung exec plugin leaks a blocked goroutine per probe (client-go
- 	// serializes plugin invocations process-wide, so at most one child
-@@ -40,15 +41,61 @@ var (
- 	// nil selects the production reconnect path; tests replace it to isolate
- 	// recovery-loop timing and retry behavior.
- 	runtimeAuthReconnect func(string, uint64) error
-+
-+	// Zero means retry forever. The desktop app sets a limit: someone is at
-+	// the screen to click Retry, and each retry re-runs the credential
-+	// plugin, which for a browser sign-in opens a new tab.
-+	runtimeAuthRecoveryRetryLimit atomic.Int32
-+	// Guards the two counters below. A reset and the counting of a failure
-+	// must not interleave, or a Retry could land between the generation
-+	// check and the increment.
-+	runtimeAuthRecoveryCountMu sync.Mutex
-+	// Failed automatic retries since the last connect, Retry, or switch.
-+	runtimeAuthRecoveryFailures int32
-+	// Bumped by each reset, so a probe that started before a Retry or
-+	// switch doesn't count against the next attempt's budget.
-+	runtimeAuthRecoveryResets uint64
- )
- 
-+// SetAutomaticRetryLimit stops automatic reconnects after limit consecutive
-+// failures, until the user retries or switches context. Desktop only. It
-+// applies only to contexts that use an exec credential plugin: retrying a
-+// static token or certificate runs nothing, and keeps picking up a re-login
-+// that rewrites the kubeconfig (oc login).
-+func SetAutomaticRetryLimit(limit int) {
-+	runtimeAuthRecoveryRetryLimit.Store(int32(limit))
-+}
-+
-+func automaticRetriesStopped() bool {
-+	runtimeAuthRecoveryCountMu.Lock()
-+	defer runtimeAuthRecoveryCountMu.Unlock()
-+	return automaticRetriesStoppedLocked()
-+}
-+
-+func automaticRetriesStoppedLocked() bool {
-+	limit := runtimeAuthRecoveryRetryLimit.Load()
-+	return limit > 0 && runtimeAuthRecoveryFailures >= limit
-+}
-+
-+// resetAutomaticRetries is called when the user retries or switches context,
-+// and on every successful connect.
-+func resetAutomaticRetries() {
-+	runtimeAuthRecoveryCountMu.Lock()
-+	defer runtimeAuthRecoveryCountMu.Unlock()
-+	runtimeAuthRecoveryResets++
-+	runtimeAuthRecoveryFailures = 0
-+}
-+
- // startRuntimeAuthRecovery keeps a headless deployment (MCP-only, no browser
- // tab) from wedging permanently after an auth failure: nothing else would
- // ever retry once the user restores credentials, so the server re-probes on a
- // backoff and reconnects itself. Browser sessions benefit too — the reconnect
- // surfaces through SSE and the status poll. The worker reads its target from
- // the live connection status, so one worker serves consecutive episodes.
- func startRuntimeAuthRecovery() {
-+	if automaticRetriesStopped() {
-+		return
-+	}
- 	if !runtimeAuthRecoveryActive.CompareAndSwap(false, true) {
- 		select {
- 		case runtimeAuthRecoveryNudge <- struct{}{}:
-@@ -112,6 +159,9 @@ func runRuntimeAuthRecovery() {
- 			continue
- 		}
- 		contextName := status.Context
-+		runtimeAuthRecoveryCountMu.Lock()
-+		observedResets := runtimeAuthRecoveryResets
-+		runtimeAuthRecoveryCountMu.Unlock()
- 		ctx, cancel := context.WithTimeout(context.Background(), connectionTestOperationTimeout())
- 		err := getRuntimeAuthProbe()(ctx)
- 		cancel()
-@@ -131,6 +181,9 @@ func runRuntimeAuthRecovery() {
- 			}
- 		}
- 		if err != nil {
-+			if recordAutomaticRetryFailure(observedResets) {
-+				return
-+			}
- 			interval = nextRuntimeAuthRecoveryInterval(interval, err, maxInterval, hungInterval)
- 			continue
- 		}
-@@ -143,6 +196,9 @@ func runRuntimeAuthRecovery() {
- 		}
- 		if switchErr != nil {
- 			log.Printf("[k8s] Automatic reconnect failed for context %q: %v", SanitizeForLog(contextName), switchErr)
-+			if recordAutomaticRetryFailure(observedResets) {
-+				return
-+			}
- 			interval = nextRuntimeAuthRecoveryInterval(interval, switchErr, maxInterval, hungInterval)
- 			continue
- 		}
-@@ -152,6 +208,29 @@ func runRuntimeAuthRecovery() {
- 	}
- }
- 
-+// recordAutomaticRetryFailure counts a failed automatic retry and reports
-+// whether automatic retries have now stopped.
-+func recordAutomaticRetryFailure(observedResets uint64) bool {
-+	if !UsesExecAuth() {
-+		return false
-+	}
-+	runtimeAuthRecoveryCountMu.Lock()
-+	if runtimeAuthRecoveryResets != observedResets {
-+		runtimeAuthRecoveryCountMu.Unlock()
-+		return false
-+	}
-+	runtimeAuthRecoveryFailures++
-+	failures := runtimeAuthRecoveryFailures
-+	stopped := automaticRetriesStoppedLocked()
-+	runtimeAuthRecoveryCountMu.Unlock()
-+	if !stopped {
-+		return false
-+	}
-+	log.Printf("[k8s] Stopped automatic reconnects after %d failed attempts; waiting for Retry", failures)
-+	publishAutomaticRetriesStopped()
-+	return true
-+}
-+
- func runtimeAuthRecoveryStillOwed() bool {
- 	return runtimeAuthRecoveryOwed.Load() && Ge
-```
-
-**File**: `internal/k8s/runtime_auth_test.go` (modified, +167/-0)
-```diff
-@@ -1722,3 +1722,170 @@ func TestAuthRecoveryReopensClosedCandidateWithoutBrowser(t *testing.T) {
- 		t.Fatalf("recovery effects = %+v, want [%+v]", effects, want)
- 	}
- }
-+
-+func TestRuntimeAuthRecoveryFirstRetryIsQuick(t *testing.T) {
-+	ResetTestState()
-+	t.Cleanup(ResetTestState)
-+	if initial, _, _ := runtimeAuthRecoveryIntervals(); initial != 5*time.Second {
-+		t.Fatalf("first automatic retry after %v, want 5s", initial)
-+	}
-+}
-+
-+func waitForRecoveryWorkerExit(t *testing.T) {
-+	t.Helper()
-+	deadline := time.Now().Add(2 * time.Second)
-+	for runtimeAuthRecoveryActive.Load() {
-+		if time.Now().After(deadline) {
-+			t.Fatal("recovery worker did not stop")
-+		}
-+		time.Sleep(time.Millisecond)
-+	}
-+}
-+
-+func TestRuntimeAuthRecoveryStopsAfterRetryLimitUntilUserRetries(t *testing.T) {
-+	ResetTestState()
-+	t.Cleanup(ResetTestState)
-+	prevExec := SetTestContextUsesExec(true)
-+	t.Cleanup(func() { SetTestContextUsesExec(prevExec) })
-+	setRuntimeAuthRecoveryIntervalsForTest(time.Millisecond, 2*time.Millisecond)
-+	SetAutomaticRetryLimit(3)
-+	var probes atomic.Int32
-+	setRuntimeAuthProbe(func(context.Context) error {
-+		probes.Add(1)
-+		return errors.New("getting credentials: exec: executable kubelogin failed with exit code 1")
-+	})
-+	disconnected := ConnectionStatus{State: StateDisconnected, Context: "desktop-context", ErrorType: "auth"}
-+
-+	SetConnectionStatus(disconnected)
-+	waitForRecoveryWorker(t)
-+	waitForRecoveryWorkerExit(t)
-+	time.Sleep(20 * time.Millisecond)
-+	if got := probes.Load(); got != 3 {
-+		t.Fatalf("automatic retries = %d, want 3 then stop", got)
-+	}
-+	if status := GetConnectionStatus(); !status.AutoRetryStopped {
-+		t.Fatalf("status = %+v, want AutoRetryStopped", status)
-+	}
-+	if !RuntimeAuthRecoveryOwed() {
-+		t.Fatal("recovery debt cleared while still disconnected; the browser would start retrying")
-+	}
-+
-+	// Retry runs the user's reconnect, which fails here, and the handler
-+	// publishes the failure. That must restart the automatic cycle.
-+	// The Retry may run the plugin once itself; count only what follows.
-+	_ = RetryCurrentConnection()
-+	afterRetry := probes.Load()
-+	SetConnectionStatus(disconnected)
-+	if GetConnectionStatus().AutoRetryStopped {
-+		t.Fatal("status still says retries stopped right after the user retried")
-+	}
-+	waitForRecoveryWorker(t)
-+	waitForRecoveryWorkerExit(t)
-+	if got := probes.Load() - afterRetry; got != 3 {
-+		t.Fatalf("automatic retries after Retry = %d, want 3", got)
-+	}
-+
-+	// Switching context also gives the next outage a fresh budget.
-+	_ = PerformContextSwitch("desktop-context")
-+	afterSwitch := probes.Load()
-+	SetConnectionStatus(disconnected)
-+	waitForRecoveryWorker(t)
-+	waitForRecoveryWorkerExit(t)
-+	if got := probes.Load() - afterSwitch; got != 3 {
-+		t.Fatalf("automatic retries after a context switch = %d, want 3", got)
-+	}
-+
-+	// A successful connect resets the count for the next outage.
-+	t.Cleanup(SnapshotTestConnection())
-+	PublishTestConnectionStatus(ConnectionStatus{State: StateConnected, Context: "desktop-context"})
-+	afterConnect := probes.Load()
-+	SetConnectionStatus(disconnected)
-+	waitForRecoveryWorker(t)
-+	waitForRecoveryWorkerExit(t)
-+	if got := probes.Load() - afterConnect; got != 3 {
-+		t.Fatalf("automatic retries after reconnecting = %d, want 3", got)
-+	}
-+}
-+
-+func TestRuntimeAuthRecoveryKeepsRetryingWithoutLimit(t *testing.T) {
-+	ResetTestState()
-+	t.Cleanup(ResetTestState)
-+	setRuntimeAuthRecoveryIntervalsForTest(time.Millisecond, 2*time.Millisecond)
-+	var probes atomic.Int32
-+	setRuntimeAuthProbe(func(context.Context) error {
-+		probes.Add(1)
-+		return errors.New("getting credentials: exec: executable kubelogin failed with exit code 1")
-+	})
-+
-+	SetConnectionStatus(ConnectionStatus{State: StateDisconnected, Context: "server-context", ErrorType: "auth"})
-+	deadline := time.Now().Add(2 * time.Second)
-+	for probes.Load() < 10 {
-+		if time.Now().After(deadline) {
-+			t.Fatalf("automatic retries = %d, want server mode to keep going", probes.Load())
-+		}
-+		time.Sleep(time.Millisecond)
-+	}
-+	if !runtimeAuthRecoveryActive.Load() || GetConnectionStatus().AutoRetryStopped {
-+		t.Fatal("server mode stopped retrying")
-+	}
-+}
-+
-+func TestRuntimeAuthRecoveryProbeFromBeforeRetryDoesNotCount(t *testing.T) {
-+	ResetTestState()
-+	t.Cleanup(ResetTestState)
-+	prevExec := SetTestContextUsesExec(true)
-+	t.Cleanup(func() { SetTestContextUsesExec(prevExec) })
-+	setRuntimeAuthRecoveryIntervalsForTest(time.Millisecond, 2*time.Millisecond)
-+	SetAutomaticRetryLimit(1)
-+	started, release := make(chan struct{}), make(chan struct{})
-+	var probes atomic.Int32
-+	setRuntimeAuthProbe(func(context.Context) error {
-+		if probes.Add(1) == 1 {
-+			close(started)
-+			<-release
-+		}
-+		return errors.New("getting credentials: exec: executable kubelogin failed with exit code 1")
-+	})
-+
-+	SetConnectionStatus(ConnectionStatus{State: StateDisconnected, Context: "desktop-context", ErrorType: "auth"})
-+	<-started
-+	resetAutomaticRetries() // the user clicked Retry while that probe 
+   /* ── Semantic status (theme-independent) ── */
+   --color-success: #22C55E;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3232** (2026-12-12): Restore the blue accent, keep the new dark surfaces (@nadaverell)
 - **PR #3222** (2026-12-10): Show a Flux HelmRelease mid-upgrade as Progressing, not Released (@nadaverell)
 - **PR #3221** (2026-12-10): Pod problem filters for Failing and Degraded pods (@nadaverell)
 - **PR #3220** (2026-12-10): Treat a DaemonSet with no matching nodes as healthy (@nadaverell)
 - **PR #3219** (2026-12-11): Drawings on page headers (@nadaverell)
 - **PR #3218** (2026-12-11): Emerald accent and Radar Cloud dark surfaces across the app (@nadaverell)
-- **PR #3215** (2026-12-11): Stop Radar Cloud install paths from setting rbac.secrets (@nadaverell)
 
 ---
 
@@ -3308,13 +2613,13 @@ schedule.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Emerald accent and Radar Cloud dark surfaces across the app
+## X. Restore the blue accent, keep the new dark surfaces
 
 **RULE**:
 When implementing operations in `DESIGN.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af414a24`: Emerald accent and Radar Cloud dark surfaces across the app. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6acffa52`: Restore the blue accent, keep the new dark surfaces. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `DESIGN.md`.
@@ -3322,29 +2627,27 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-Cool, professional, data-dense. A barely-blue-tinted neutral palette — not generic gray, not flashy. Light mode defaults to cool off-white surfaces; dark mode to deep navy-black. The brand accent is emerald (`#047857` light / `#10B981` dark): saturated enough to stand out, restrained enough for a tool you stare at all day. Information density is high (K8s dashboards), so the palette relies on subtle background layering and muted borders rather than heavy visual chrome.
-| `bg-theme-base` | `--bg-base` | `#F0F3F9` | `#050B14` | Page background, header, toolbar chrome |
-| `bg-theme-surface` | `--bg-surface` | `#F8FBFE` | `#0E1A2C` | Panels: cards, tables, side panes, graph nodes |
-| `bg-theme-raised` | `--bg-raised` | `#FFFFFF` | `#17253D` | Small things that float over the page: menus, popovers, dialogs, chart tooltips, canvas controls |
-| `bg-theme-sheet` | `--bg-sheet` | = surface | = surface | Drawers and side sheets. `bg-theme-sheet-expanded` (= sheet) is a drawer opened to full page |
-| `bg-theme-well` | `--bg-well` | `#F1F4F9` | `#0A1626` | A recessed area inside a panel or sheet: inner cards (`.card-inner`, `.card-inner-lg`), code and log blocks, inline code chips |
-| `bg-them
+Cool, professional, data-dense. A barely-blue-tinted neutral palette — not generic gray, not flashy. Light mode defaults to cool off-white surfaces; dark mode to deep navy-black. The brand accent is a refined mid-blue (`#4A7CC9` light / `#6A9FE0` dark) — saturated enough to stand out, restrained enough for a tool you stare at all day. Information density is high (K8s dashboards), so the palette relies on subtle background layering and muted borders rather than heavy visual chrome.
+| `bg-accent` / `text-accent` | `--accent` | `#4A7CC9` | `#6A9FE0` | Primary actions, active states, links |
+| `bg-accent-light` | `--accent-light` | `#3B66A8` | `#8BB5EA` | Hover on accent elements |
+| `bg-accent-muted` | `--accent-muted` | `rgba(74,124,201,0.12)` | `rgba(106,159,224,0.18)` | Subtle accent backgrounds |
+| `text-accent-text` | `--accent-text` | `#3B66A8` | `#8BB5EA` | Accent-colored text |
+Full brand scale: `--brand-50` (`#EBF2FA`) through `--brand-900` (`#1F365C`) in `variables.css`, available as `bg-skyhook-*` / `text-skyhook-*` utilities. It is the only place the hue is set: `--color-brand`, `--color-brand-light`, the accent, selection and glow tokens, the `skyhook-*` utilities and the
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-Cool, professional, data-dense. A barely-blue-tinted neutral palette — not generic gray, not flashy. Light mode defaults to cool off-white surfaces; dark mode to deep navy-black. The brand accent is a refined mid-blue (`#4A7CC9` light / `#6A9FE0` dark) — saturated enough to stand out, restrained enough for a tool you stare at all day. Information density is high (K8s dashboards), so the palette relies on subtle background layering and muted borders rather than heavy visual chrome.
-| `bg-theme-base` | `--bg-base` | `#F0F3F9` | `#0B0F1E` | Page background, header, toolbar chrome |
-| `bg-theme-surface` | `--bg-surface` | `#F8FBFE` | `#14192A` | Panels: cards, tables, side panes, graph nodes |
-| `bg-theme-raised` | `--bg-raised` | = surface | = surface | Small things that float over the page: menus, popovers, dialogs, chart tooltips, canvas controls |
-| `bg-theme-sheet` | `--bg-sheet` | = surface | = surface | Drawers and side sheets. `bg-theme-sheet-expanded` (= base) is a drawer opened to full page |
-| `bg-theme-well` | `--bg-well` | = base | = base | A recessed area inside a panel or sheet: inner cards (`.card-inner`, `.card-inner-lg`), code and log blocks, inline code chips |
-| `bg
+Cool, professional, data-dense. A barely-blue-tinted neutral palette — not generic gray, not flashy. Light mode defaults to cool off-white surfaces; dark mode to deep navy-black. The brand accent is emerald (`#047857` light / `#10B981` dark): saturated enough to stand out, restrained enough for a tool you stare at all day. Information density is high (K8s dashboards), so the palette relies on subtle background layering and muted borders rather than heavy visual chrome.
+| `bg-accent` / `text-accent` | `--accent` | brand-700 `#047857` | brand-500 `#10B981` | Primary actions, active states, links |
+| `bg-accent-light` | `--accent-light` | brand-800 `#065F46` | brand-400 `#34D399` | Hover on accent elements |
+| `bg-accent-muted` | `--accent-muted` | brand-600 at 12% | brand-400 at 18% | Subtle accent backgrounds |
+| `text-accent-text` | `--accent-text` | brand-800 `#065F46` | brand-400 `#34D399` | Accent-colored text |
+Full brand scale (emerald): `--brand-50` (`#ECFDF5`) through `--brand-900` (`#064E3B`) in `variables.css`, available as `bg-skyhook-*` / `text-skyhook-*` utilities. It is the only place the hue is set: `--color-brand`, `--color-brand-light`, the accent, selection and glo
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af414a24` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6acffa52` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

@@ -18539,3 +18539,6 @@ Every entry in this ledger must capture:
 | `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `b72f9e1a` | Multi-dimensional audit evidence | 2026-12-12T20:08:57.637Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `0cce2091` | Multi-dimensional audit evidence | 2026-12-12T20:09:10.282Z |
 | `learn-dom-d-bf4d2978` | `project://ontos-ai-knowhere` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md` | 2026-12-12T20:09:55.567Z |
+| `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `f4ea70bd` | Multi-dimensional audit evidence | 2026-12-12T20:22:45.129Z |
+| `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `db7547e3` | Multi-dimensional audit evidence | 2026-12-12T20:22:49.516Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `6acffa52` | Multi-dimensional audit evidence | 2026-12-12T20:22:51.619Z |
