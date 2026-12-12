@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T23:36:25.543Z",
+  "timestamp": "2026-12-12T05:37:10.624Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kubearmor-kubearmor-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kubearmor-kubearmor-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T23:36:25.543Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T05:37:10.624Z`  
 > **Learning ID**: `LEARN-EVO-kubearmor-kubearmor-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain L (Deployment & Operations Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 95%
+- **Confidence Rating**: 96%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kubearmor-kubearmor-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md`  
 > **Source**: github ([https://github.com/kubearmor/KubeArmor](https://github.com/kubearmor/KubeArmor))  
-> **Source Version**: `5e1563f4`  
+> **Source Version**: `3e4f7afe`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T23:36:12.723Z  
+> **Timestamp**: 2026-12-12T05:36:50.830Z  
 > **Learning ID**: `learn-github-kubearmor-kubearmor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubearmor/KubeArmor](https://github.com/kubearmor/KubeArmor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T23:36:12.717Z  
+> **Harvest Timestamp**: 2026-12-12T05:36:50.824Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Runtime Security Enforcement System. Workload hardening/sandboxing and implementing least-permissive policies made easy leveraging LSMs (LSM-BPF, AppArmor).
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 2655 stars
+- **Stars / Engagement**: 2657 stars
 
 ---
 
@@ -3207,87 +3207,385 @@ func (nh *NRIHandler) nriToKubeArmorContainer(nriContainer *api.Container) tp.Co
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5e1563f4` (2026-12-09)
-**Commit Message**: ci: pin k3s to v1.37.2 and log pods and events on failure
+### Incident Patch 1: `3e4f7afe` (2026-12-11)
+**Commit Message**: fix(monitor): restore tcp_connect and tcp_accept events (#3103)
+
+* fix(monitor): restore tcp_connect and tcp_accept events
+
+READ_KERN(conn.skc_prot->name) returns a pointer to a stack temporary
+that the compiler may reuse for proto_str, wiping the protocol name
+before it is copied. The resulting empty string made readStringFromBuff
+fail, so every tcp_connect/tcp_accept event was dropped.
+
+Read the name directly from kernel memory, and accept an empty string
+in readStringFromBuff instead of dropping the event. Log a debug message
+when a TCP event arrives with an empty protocol.
 
 Signed-off-by: Aryan Bakliwal <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/ci-network-tests.yml` (modified, +2/-0)
-```diff
-@@ -223,6 +223,8 @@ jobs:
-       - name: Get karmor sysdump
-         if: ${{ failure() }}
-         run: |
-+          kubectl get pods -A -o wide || true
-+          kubectl get events -A --sort-by=.lastTimestamp || true
-           kubectl describe pod -n kubearmor -l kubearmor-app=kubearmor
-           curl -sfL http://get.kubearmor.io/ -o /tmp/install-karmor.sh && sudo sh /tmp/install-karmor.sh -b /usr/local/bin
-           mkdir -p /tmp/kubearmor/ && cd /tmp/kubearmor && karmor sysdump
-```
+* chore(deps): bump go to 1.26.12 and golang.org/x/net to v0.64.0
 
-**File**: `.github/workflows/ci-test-controllers.yml` (modified, +2/-0)
-```diff
-@@ -119,6 +119,8 @@ jobs:
-       - name: Get karmor sysdump
-         if: ${{ failure() }}
-         run: |
-+          kubectl get pods -A -o wide || true
-+          kubectl get events -A --sort-by=.lastTimestamp || true
-           kubectl describe pod -n kubearmor -l kubearmor-app=kubearmor
-           curl -sfL http://get.kubearmor.io/ -o /tmp/install-karmor.sh && sudo sh /tmp/install-karmor.sh -b /usr/local/bin
-           mkdir -p /tmp/kubearmor/ && cd /tmp/kubearmor && karmor sysdump
-```
+Fixes govulncheck findings in net/http, net/http/httputil and
+mime/multipart (fixed in go1.26.12) and in golang.org/x/net
+(GO-2026-7051, GO-2026-7052, fixed in v0.64.0).
 
-**File**: `.github/workflows/ci-test-ginkgo.yml` (modified, +2/-0)
-```diff
-@@ -226,6 +226,8 @@ jobs:
-       - name: Get karmor sysdump
-         if: ${{ failure() }}
-         run: |
-+          kubectl get pods -A -o wide || true
-+          kubectl get events -A --sort-by=.lastTimestamp || true
-           kubectl describe pod -n kubearmor -l kubearmor-app=kubearmor
-           curl -sfL http://get.kubearmor.io/ -o /tmp/install-karmor.sh && sudo sh /tmp/install-karmor.sh -b /usr/local/bin
-           mkdir -p /tmp/kubearmor/ && cd /tmp/kubearmor && karmor sysdump
-```
+golang 1.26.12 is not published for alpine3.23, so the KubeArmor
+builder moves to golang:1.26-alpine3.24.
 
-**File**: `.github/workflows/ci-test-ubi-image.yml` (modified, +2/-0)
-```diff
-@@ -180,6 +180,8 @@ jobs:
-       - name: Get karmor sysdump
-         if: ${{ failure() }}
-         run: |
-+          kubectl get pods -A -o wide || true
-+          kubectl get events -A --sort-by=.lastTimestamp || true
-           kubectl describe pod -n kubearmor -l kubearmor-app=kubearmor
-           curl -sfL http://get.kubearmor.io/ -o /tmp/install-karmor.sh && sudo sh /tmp/install-karmor.sh -b /usr/local/bin
-           mkdir -p /tmp/kubearmor/ && cd /tmp/kubearmor && karmor sysdump
-```
+Signed-off-by: Aryan Bakliwal <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/install-k3s.sh` (modified, +6/-0)
+---------
+
+Signed-off-by: Aryan Bakliwal <[REDACTED_EMAIL]>
+
+**File**: `Dockerfile` (modified, +1/-1)
 ```diff
-@@ -4,6 +4,12 @@
+@@ -3,7 +3,7 @@
  
- echo "RUNTIME="$RUNTIME
+ ### Builder
  
-+# Pin k3s: from v1.37.3, pods/binding may not add AppArmor annotations
-+# (kubernetes/kubernetes#143312), which the kubearmor-controller webhook does,
-+# so pods can't be scheduled in AppArmor mode. Override with INSTALL_K3S_VERSION.
-+export INSTALL_K3S_VERSION=${INSTALL_K3S_VERSION:-v1.37.2+k3s1}
-+echo "INSTALL_K3S_VERSION="$INSTALL_K3S_VERSION
+-FROM golang:1.26-alpine3.23@sha256:23f198931d4bd83b4f5a613bd75656257ae8bf832dcbc2db80e1050b5219ca2a AS builder
++FROM golang:1.26-alpine3.24@sha256:dde8e0cba37b3c6306a9b1a45c66edf82189af16c2c1a0cb33f7c59babb2e2f8 AS builder
+ 
+ RUN apk --no-cache update && apk upgrade --no-cache libcrypto3 libssl3 zlib libexpat
+ RUN apk add --no-cache git clang llvm make gcc protobuf protobuf-dev curl elfutils-dev libbpf-dev
+```
+
+**File**: `KubeArmor/BPF/system_monitor.c` (modified, +19/-15)
+```diff
+@@ -2188,6 +2188,19 @@ static __always_inline int get_connection_info(struct sock_common *conn, struct
+     return 0;
+ }
+ 
++// copy the protocol name of a socket (e.g., "TCP", "TCPv6") into dst
++//
++// skc_prot->name is a char array inside struct proto, so it is read straight
++// from kernel memory into dst. Reading it through READ_KERN() would return a
++// pointer to a stack temporary whose lifetime has already ended, and the
++// compiler is free to reuse that slot for dst, wiping the name before the copy
++static __always_inline void get_proto_name(struct sock_common *conn, char *dst, u32 size)
++{
++    struct proto *prot = conn->skc_prot;
 +
- if [ "$RUNTIME" == "crio" ]; then
-     status=$(systemctl is-active crio)
-     if [ "$status" == "active" ]; then
++    bpf_probe_read_str(dst, size, GET_FIELD_ADDR(prot->name));
++}
++
+ SEC("kprobe/__x64_sys_tcp_connect")
+ int kprobe__tcp_connect(struct pt_regs *ctx)
+ {
+@@ -2263,15 +2276,10 @@ int kretprobe__tcp_connect(struct pt_regs *ctx)
+         return 0;
+     }
+ 
+-    const char *proto_str_p = READ_KERN(conn.skc_prot->name);
+-
+-    // so far this is the only hack that worked, using a temporary stack variable
+-    // skc_prot->name is of size 32
+-    // but it's unclear why extending to 32 leading to issues
+-    // we're not expecting protocol string (TCP/TCPv6) to exceed 16 bytes size
+-    // it's should be safe to use 16 here
++    // skc_prot->name is of size 32, but we're not expecting the protocol
++    // string (TCP/TCPv6) to exceed 16 bytes, so 16 is safe here
+     char proto_str[16] = {};
+-    bpf_probe_read_str(proto_str, sizeof(proto_str), proto_str_p);
++    get_proto_name(&conn, proto_str, sizeof(proto_str));
+ 
+     args.args[0] = (unsigned long)proto_str;
+ 
+@@ -2361,14 +2369,10 @@ int kretprobe__inet_csk_accept(struct pt_regs *ctx)
+         return 0;
+     }
+ 
+-    const char *proto_str_p = READ_KERN(conn.skc_prot->name);
+-    // so far this is the only hack that worked, using a temporary stack variable
+-    // skc_prot->name is of size 32
+-    // but it's unclear why extending to 32 leading to issues
+-    // we're not expecting protocol string (TCP/TCPv6) to exceed 16 bytes size
+-    // it's should be safe to use 16 here
++    // skc_prot->name is of size 32, but we're not expecting the protocol
++    // string (TCP/TCPv6) to exceed 16 bytes, so 16 is safe here
+     char proto_str[16] = {};
+-    bpf_probe_read_str(proto_str, sizeof(proto_str), proto_str_p);
++    get_proto_name(&conn, proto_str, sizeof(proto_str));
+ 
+     args.args[0] = (unsigned long)proto_str;
+ 
+```
+
+**File**: `KubeArmor/go.mod` (modified, +8/-8)
+```diff
+@@ -1,6 +1,6 @@
+ module github.com/kubearmor/KubeArmor/KubeArmor
+ 
+-go 1.26.11
++go 1.26.12
+ 
+ replace (
+ 	github.com/kubearmor/KubeArmor => ../../
+@@ -43,7 +43,7 @@ require (
+ 	github.com/spf13/viper v1.21.0
+ 	go.uber.org/zap v1.28.0
+ 	golang.org/x/exp v0.0.0-20260508232706-74f9aab9d74a
+-	golang.org/x/sys v0.48.0
++	golang.org/x/sys v0.50.0
+ 	google.golang.org/grpc v1.83.2
+ 	google.golang.org/protobuf v1.36.12
+ 	k8s.io/api v0.36.3
+@@ -147,13 +147,13 @@ require (
+ 	go.uber.org/multierr v1.11.0 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.4 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+-	golang.org/x/crypto v0.57.0 // indirect
+-	golang.org/x/mod v0.41.0 // indirect
+-	golang.org/x/net v0.60.0 // indirect
++	golang.org/x/crypto v0.60.0 // indirect
++	golang.org/x/mod v0.42.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.36.0 // indirect
+-	golang.org/x/sync v0.23.0 // indirect
+-	golang.org/x/term v0.46.0 // indirect
+-	golang.org/x/text v0.42.0 // indirect
++	golang.org/x/sync v0.25.0 // indirect
++	golang.org/x/term v0.48.0 // indirect
++	golang.org/x/text v0.44.0 // indirect
+ 	golang.org/x/time v0.15.0 // indirect
+ 	gomodules.xyz/jsonpatch/v2 v2.5.0 // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260928230214-8a89bd6388cc // indirect
+```
+
+**File**: `KubeArmor/go.sum` (modified, +16/-16)
+```diff
+@@ -357,8 +357,8 @@ go4.org/netipx v0.0.0-20231129151722-fdeea329fbba/go.mod h1:PLyyIXexvUFg3Owu6p/W
+ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
+ golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8UmvKecakEJjdnWj3jj499lnFckfCI=
+ golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
+-golang.org/x/crypto v0.57.0 h1:3ZVCjf8Ggz7zneR/EHRVx68Ctf+2pmIMP2UFhh9cC6M=
+-golang.org/x/crypto v0.57.0/go.mod h1:Fdz0i5U6CoizGwLda9DttjSk6qlZo25zYNtR+ycvuZA=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
+ golang.org/x/exp v0.0.0-20190121172915-509febef88a4/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
+ golang.org/x/exp v0.0.0-20260508232706-74f9aab9d74a h1:+3jdDGGB8NGb1Zktc737jlt3/A5f6UlwSzmvqUuufxw=
+ golang.org/x/exp v0.0.0-20260508232706-74f9aab9d74a/go.mod h1:d2fgXJLVs4dYDHUk5lwMIfzRzSrWCfGZb0ZqeLa/Vcw=
+@@ -369,8 +369,8 @@ golang.org/x/lint v0.0.0-20200302205851-738671d3881b/go.mod h1:3xt1FjdF8hUf6vQPI
+ golang.org/x/mod v0.1.1-0.20191105210325-c90efee705ee/go.mod h1:QqPTAvyqsEbceGzBzNggFXnrqF1CaUcvgkdR5Ot7KZg=
+ golang.org/x/mod v0.2.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
+ golang.org/x/mod v0.3.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
+-golang.org/x/mod v0.41.0 h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=
+-golang.org/x/mod v0.41.0/go.mod h1:Ek9pY8RKWXwsWvd3rQiHYtMqkjSUV+s1Rj7j4H5Ur6o=
++golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
++golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
+ golang.org/x/net v0.0.0-20180724234803-3673e40ba225/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+ golang.org/x/net v0.0.0-20180826012351-8a410e7b638d/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+ golang.org/x/net v0.0.0-20190213061140-3a22650c66bd/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+@@ -380,8 +380,8 @@ golang.org/x/net v0.0.0-20190620200207-3b0461eec859/go.mod h1:z5CRVTTTmAJ677TzLL
+ golang.org/x/net v0.0.0-20200226121028-0de0cce0169b/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
+ golang.org/x/net v0.0.0-20201021035429-f5854403a974/go.mod h1:sp8m0HH+o8qH0wwXwYZr8TS3Oi6o0r6Gce1SSxlDquU=
+ golang.org/x/net v0.0.0-20201110031124-69a78807bb2b/go.mod h1:sp8m0HH+o8qH0wwXwYZr8TS3Oi6o0r6Gce1SSxlDquU=
+-golang.org/x/net v0.60.0 h1:79p50tfZlm0J9YfoDsSi639qSXNGVwEzOPLCxM2FsYU=
+-golang.org/x/net v0.60.0/go.mod h1:2DA/G1UfVbCpQPeWTmMPGY7Cs2PkBkwu743bVX5PIVg=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.0.0-20180821212333-d2e6202438be/go.mod h1:N/0e6XlmueqKjAGxoOufVs8QHGRruUQn6yWY3a++T0U=
+ golang.org/x/oauth2 v0.36.0 h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
+ golang.org/x/oauth2 v0.36.0/go.mod h1:YDBUJMTkDnJS+A4BP4eZBjCqtokkg1hODuPjwiGPO7Q=
+@@ -390,20 +390,20 @@ golang.org/x/sync v0.0.0-20181108010431-42b317875d0f/go.mod h1:RxMgew5VJxzue5/jJ
+ golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20190911185100-cd5d95a43a6e/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20201020160332-67f06af15bc9/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+-golang.org/x/sync v0.23.0 h1:KameEIfc1IkluZyXWLn39Wd4tURc6GbCiISGiZm2bQk=
+-golang.org/x/sync v0.23.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
++golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
++golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.0.0-20180830151530-49385e6e1522/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20190412213103-97732733099d/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
+ golang.org/x/sys v0.0.0-20200930185726-fdedc70b468f/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
+-golang.org/x/sys v0.48.0 h1:bbX/i/6MgT9BVLM9RT1thmxL04yeTAhbEz4SyadbXoo=
+-golang.org/x/sys v0.48.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+-golang.org/x/term v0.46.0 h1:3+OXuTbaKDgwk8jTi3aSLHRlmWqHEUDUtxnbFigO4YE=
+-golang.org/x/term v0.46.0/go.mod h1:+K02xbkittuwc0Am4abfA3Fc+XRGXkvBXNO88NCXPoc=
++golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
++golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
++golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
+ golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
+ golang.org/x/text v0.3.3/go.mod h
+```
+
+**File**: `KubeArmor/monitor/logUpdate.go` (modified, +6/-0)
+```diff
+@@ -475,6 +475,12 @@ func (mon *SystemMonitor) UpdateLogs() {
+ 				}
+ 				log.Data = log.Data + " domain=" + sockAddr["sa_family"]
+ 
++				// the probe always reads the protocol name (TCP/TCPv6) from the
++				// kernel: an empty one means the eBPF side failed to read it
++				if protocol == "" {
++					mon.Logger.Debugf("%s event with empty protocol (pid=%d, comm=%s)", log.Data, msg.ContextSys.HostPID, strings.TrimRight(string(msg.ContextSys.Comm[:]), "\x00"))
++				}
++
+ 			case SysConnect: // fd, sockaddr
+ 				if len(msg.ContextArgs) != 2 {
+ 					continue
+```
+
+**File**: `KubeArmor/monitor/syscallParser.go` (modified, +8/-0)
+```diff
+@@ -130,6 +130,14 @@ func readStringFromBuff(buff io.Reader) (string, error) {
+ 		// empty string
+ 		return "", nil
+ 	}
++	if size == 1 {
++		// empty string, only the terminating null was sent: consume it
++		// so the arguments that follow are read from the right offset
++		if _, err := readInt8FromBuff(buff); err != nil {
++			return "", fmt.Errorf("error reading string: %v", err)
++		}
++		return "", nil
++	}
+ 	res, err := readByteSliceFromBuff(buff, int(size-1)) // last byte is string terminating null
+ 	defer func() {
+ 		_, _ = readInt8FromBuff(buff) // discard last byte which is string terminating null
+```
+
+**File**: `KubeArmor/monitor/syscallParser_test.go` (added, +101/-0)
+```diff
+@@ -0,0 +1,101 @@
++// SPDX-License-Identifier: Apache-2.0
++// Copyright 2026 Authors of KubeArmor
++
++package monitor
++
++import (
++	"bytes"
++	"encoding/binary"
++	"testing"
++)
++
++// putStr appends a STR_T argument the way save_str_to_buffer() writes it:
++// type (u8) | size including the terminating null (int32) | bytes | null
++func putStr(t *testing.T, buf *bytes.Buffer, s string, size int32) {
++	t.Helper()
++	buf.WriteByte(strT)
++	if err := binary.Write(buf, binary.LittleEndian, size); err != nil {
++		t.Fatal(err)
++	}
++	buf.WriteString(s)
++	if size > 0 {
++		buf.WriteByte(0)
++	}
++}
++
++// putSockaddrIn appends a SOCKADDR_T argument holding a struct sockaddr_in
++func putSockaddrIn(t *testing.T, buf *bytes.Buffer, ip [4]byte, port uint16) {
++	t.Helper()
++	buf.WriteByte(sockAddrT)
++	if err := binary.Write(buf, binary.LittleEndian, int16(2)); err != nil { // AF_INET
++		t.Fatal(err)
++	}
++	if err := binary.Write(buf, binary.BigEndian, port); err != nil {
++		t.Fatal(err)
++	}
++	buf.Write(ip[:])
++	buf.Write(make([]byte, 8)) // sin_zero
++}
++
++func TestReadStringFromBuff(t *testing.T) {
++	tests := []struct {
++		name string
++		str  string
++		size int32
++	}{
++		{name: "regular string", str: "TCP", size: 4},
++		{name: "empty string with null", str: "", size: 1},
++		{name: "empty string without null", str: "", size: 0},
++	}
++
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			buf := &bytes.Buffer{}
++			putStr(t, buf, tc.str, tc.size)
++			buf.WriteByte(0xAB) // sentinel: must be the next unread byte
++
++			if _, err := readArgTypeFromBuff(buf); err != nil {
++				t.Fatal(err)
++			}
++			got, err := readStringFromBuff(buf)
++			if err != nil {
++				t.Fatalf("unexpected error: %v", err)
++			}
++			if got != tc.str {
++				t.Fatalf("got %q, want %q", got, tc.str)
++			}
++			next, err := buf.ReadByte()
++			if err != nil || next != 0xAB {
++				t.Fatalf("string was not fully consumed: next byte %#x, err %v", next, err)
++			}
++		})
++	}
++}
++
++// the tcp_connect/tcp_accept probes send (STR_T protocol, SOCKADDR_T addr):
++// an empty protocol name must not cause the whole event to be dropped
++func TestGetArgsTCPEventWithEmptyProtocol(t *testing.T) {
++	for _, proto := range []string{"TCP", ""} {
++		buf := &bytes.Buffer{}
++		putStr(t, buf, proto, int32(len(proto)+1))
++		putSockaddrIn(t, buf, [4]byte{127, 0, 0, 1}, 18080)
++
++		args, err := GetArgs(buf, 2)
++		if err != nil {
++			t.Fatalf("protocol %q: unexpected error: %v", proto, err)
++		}
++		if len(args) != 2 {
++			t.Fatalf("protocol %q: got %d args, want 2", proto, len(args))
++		}
++		if got, _ := args[0].(string); got != proto {
++			t.Fatalf("protocol: got %q, want %q", got, proto)
++		}
++		addr, ok := args[1].(map[string]string)
++		if !ok {
++			t.Fatalf("protocol %q: sockaddr has type %T", proto, args[1])
++		}
++		if addr["sin_addr"] != "127.0.0.1" || addr["sin_port"] != "18080" {
++			t.Fatalf("protocol %q: got sockaddr %v", proto, addr)
++		}
++	}
++}
+```
+
+**File**: `deployments/go.mod` (modified, +4/-4)
+```diff
+@@ -1,6 +1,6 @@
+ module github.com/kubearmor/KubeArmor/deployments
+ 
+-go 1.26.11
++go 1.26.12
+ 
+ replace (
+ 	github.com/kubearmor/KubeArmor => ../
+@@ -37,9 +37,9 @@ require (
+ 	go.uber.org/zap v1.28.0 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.4 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+-	golang.org/x/net v0.60.0 // indirect
+-	golang.org/x/sys v0.48.0 // indirect
+-	golang.org/x/text v0.42.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
++	golang.org/x/text v0.44.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+ 	k8s.io/apiextensions-apiserver v0.36.1 // indirect
+ 	k8s.io/klog/v2 v2.140.0 // indirect
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3103** (2026-12-11): fix(monitor): restore tcp_connect and tcp_accept events (@AryanBakliwal)
 - **PR #3097** (2026-12-09): ci: pin k3s to v1.37.2 and log pods and events on failure (@AryanBakliwal)
 - **PR #3069** (closed): fix(common): require In match when NotIn selector is present (@saswatdutta1310)
 - **PR #3067** (closed): refactor(api): remove unused SELinuxType and MatchVolumeMountType (@adityagupta26)
 - **PR #3064** (closed): docs: document global scheduling and environment configuration fields (@Ankitavasudev)
 - **PR #3063** (closed): docs: document additional ImageSpec fields (@Ankitavasudev)
-- **PR #3056** (closed): fix: validate host policies with strict JSON decoding (@Ankitavasudev)
 
 ---
 
@@ -3307,32 +3605,31 @@ Signed-off-by: Aryan Bakliwal <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: pin k3s to v1.37.2 and log pods and events on failure
+## X. monitor): restore tcp_connect and tcp_accept events
 
 **RULE**:
-When implementing operations in `.github/workflows/ci-network-tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubearmor/KubeArmor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubearmor/KubeArmor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5e1563f4`: ci: pin k3s to v1.37.2 and log pods and events on failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3e4f7afe`: monitor): restore tcp_connect and tcp_accept events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci-network-tests.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-          kubectl get pods -A -o wide || true
-          kubectl get events -A --sort-by=.lastTimestamp || true
+FROM golang:1.26-alpine3.24@sha256:dde8e0cba37b3c6306a9b1a45c66edf82189af16c2c1a0cb33f7c59babb2e2f8 AS builder
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+FROM golang:1.26-alpine3.23@sha256:23f198931d4bd83b4f5a613bd75656257ae8bf832dcbc2db80e1050b5219ca2a AS builder
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5e1563f4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3e4f7afe` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

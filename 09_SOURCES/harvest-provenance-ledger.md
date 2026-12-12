@@ -18331,3 +18331,6 @@ Every entry in this ledger must capture:
 | `learn-github-u-root-u-root` | `https://github.com/u-root/u-root` | `aca3375e` | Multi-dimensional audit evidence | 2026-12-12T05:25:52.900Z |
 | `learn-github-octodns-octodns` | `https://github.com/octodns/octodns` | `e50a3e6a` | Multi-dimensional audit evidence | 2026-12-12T05:26:00.250Z |
 | `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `fb79c10b` | Multi-dimensional audit evidence | 2026-12-12T05:26:05.044Z |
+| `learn-huggingface-baai-bge-reranker-v2-m3` | `https://huggingface.co/BAAI/bge-reranker-v2-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-12T05:36:51.219Z |
+| `learn-github-kubearmor-kubearmor` | `https://github.com/kubearmor/KubeArmor` | `3e4f7afe` | Multi-dimensional audit evidence | 2026-12-12T05:36:52.447Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `d1ec07c9` | Multi-dimensional audit evidence | 2026-12-12T05:37:05.982Z |

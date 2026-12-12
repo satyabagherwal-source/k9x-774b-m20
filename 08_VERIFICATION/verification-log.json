@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-RI9S",
-    "timestamp": "2026-12-10T06:38:33.280Z",
-    "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
-    "learningId": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated",
-    "contentHash": "e39ccab82321b114778f67a5f30c36c57effccc0b2f55d1f2c4e817cb6cf58a8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-RKC0",
-    "timestamp": "2026-12-10T06:38:35.952Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "dd402518f95e8f427cc30186bc808175763e929eb0adde162e0a4a86fdefb522",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-RROK",
-    "timestamp": "2026-12-10T06:38:45.476Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "1d513ff007e41ac94aea4b4a77087f6c3d100a7257879c321ab8e6b6193bb39b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-RV4G",
     "timestamp": "2026-12-10T06:38:49.936Z",
     "repository": "ClickHouse/ClickHouse",
@@ -7490,6 +7445,51 @@
     "repository": "citusdata/citus",
     "learningId": "learn-github-citusdata-citus",
     "contentHash": "68df2fa9a652eb779d33c8ed63bddc7b976d677562c6bb1a6846177c6fa04f50",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-FV2L",
+    "timestamp": "2026-12-12T05:36:51.213Z",
+    "repository": "BAAI/bge-reranker-v2-m3",
+    "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
+    "contentHash": "397670f94a1c11779caa5b57fda7118bef39af10fa13dcc9784d947cd69af002",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-FW0Q",
+    "timestamp": "2026-12-12T05:36:52.442Z",
+    "repository": "kubearmor/KubeArmor",
+    "learningId": "learn-github-kubearmor-kubearmor",
+    "contentHash": "0b636371aafd260fd9507be6fa96a7cff50e106903451c744f3e4b50ecbe5eec",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-G6GO",
+    "timestamp": "2026-12-12T05:37:05.976Z",
+    "repository": "StarRocks/starrocks",
+    "learningId": "learn-github-starrocks-starrocks",
+    "contentHash": "f3af7a72310ecca25f93cdb065c318cd45c5d96dde5e5d5b4c4016a73a50c0bf",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

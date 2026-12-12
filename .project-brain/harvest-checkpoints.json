@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T05:26:05.055Z",
+  "last_updated": "2026-12-12T05:37:05.991Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1475,14 +1475,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-reranker-v2-m3",
-      "content_hash": "cf8bf1d42ee2ce4dc8d07c13983fa8512f5deeb87e61c92627c4cbba617157e8",
-      "verified_at": "2026-12-11T04:05:05.258Z",
+      "content_hash": "397670f94a1c11779caa5b57fda7118bef39af10fa13dcc9784d947cd69af002",
+      "verified_at": "2026-12-12T05:36:51.227Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T04:05:05.258Z"
+      "last_updated": "2026-12-12T05:36:51.227Z"
     },
     "jonatasgrosman/wav2vec2-large-xlsr-53-japanese": {
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
@@ -7956,14 +7956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-starrocks-starrocks",
-      "content_hash": "13f9c23b6a6244a5939062967e9309806600c96761564449a9c4817d8b9c9cb7",
-      "verified_at": "2026-12-10T02:59:16.569Z",
+      "content_hash": "f3af7a72310ecca25f93cdb065c318cd45c5d96dde5e5d5b4c4016a73a50c0bf",
+      "verified_at": "2026-12-12T05:37:05.991Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T02:59:16.569Z"
+      "last_updated": "2026-12-12T05:37:05.991Z"
     },
     "lobehub/lobe-ui": {
       "repository": "lobehub/lobe-ui",
@@ -9261,14 +9261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kubearmor-kubearmor",
-      "content_hash": "47da01c4148bf5bdadc0001b7d0803746874647b5162ef886b868918155c4c5c",
-      "verified_at": "2026-12-09T23:36:14.299Z",
+      "content_hash": "0b636371aafd260fd9507be6fa96a7cff50e106903451c744f3e4b50ecbe5eec",
+      "verified_at": "2026-12-12T05:36:52.456Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T23:36:14.299Z"
+      "last_updated": "2026-12-12T05:36:52.456Z"
     },
     "callstack/agent-device": {
       "repository": "callstack/agent-device",

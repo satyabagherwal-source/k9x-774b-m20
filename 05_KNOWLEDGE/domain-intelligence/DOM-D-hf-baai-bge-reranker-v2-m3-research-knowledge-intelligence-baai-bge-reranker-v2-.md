@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
   "source_version": "hf-baai-bge-reranker-v2-m3",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T04:05:05.579Z",
+  "timestamp": "2026-12-12T05:36:51.549Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-baai-bge-reranker-v2-m3",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [BAAI/bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) (Revision: `hf-baai-bg`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T04:05:05.579Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T05:36:51.549Z`  
 > **Learning ID**: `learn-huggingface-baai-bge-reranker-v2-m3`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/BAAI/bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T04:05:04.246Z  
+> **Harvest Timestamp**: 2026-12-12T05:36:50.354Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-classification
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 13289728 downloads | 1246 likes
+- **Stars / Engagement**: 13216482 downloads | 1248 likes
 
 ---
 

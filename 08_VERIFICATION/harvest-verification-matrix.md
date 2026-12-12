@@ -18298,3 +18298,6 @@
 | `CYCLE-20261212-1R3Y` | `2026-12-12T05:25:52.894Z` | `u-root/u-root` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13613` | Yes (`aceb0924...`) |
 | `CYCLE-20261212-1WS4` | `2026-12-12T05:26:00.244Z` | `octodns/octodns` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13614` | Yes (`2b730f7a...`) |
 | `CYCLE-20261212-20H9` | `2026-12-12T05:26:05.037Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13615` | Yes (`68df2fa9...`) |
+| `CYCLE-20261212-FV2L` | `2026-12-12T05:36:51.213Z` | `BAAI/bge-reranker-v2-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md` | Yes (`397670f9...`) |
+| `CYCLE-20261212-FW0Q` | `2026-12-12T05:36:52.442Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13616` | Yes (`0b636371...`) |
+| `CYCLE-20261212-G6GO` | `2026-12-12T05:37:05.976Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13617` | Yes (`f3af7a72...`) |

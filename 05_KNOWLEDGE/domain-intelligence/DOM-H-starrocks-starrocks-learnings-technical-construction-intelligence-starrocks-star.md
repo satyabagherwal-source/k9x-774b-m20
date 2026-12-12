@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T02:59:23.845Z",
+  "timestamp": "2026-12-12T05:37:13.530Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-starrocks-starrocks-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [starrocks-starrocks-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T02:59:23.845Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T05:37:13.530Z`  
 > **Learning ID**: `LEARN-EVO-starrocks-starrocks-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from starrocks-starrocks-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source**: github ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
-> **Source Version**: `cb4c6cc6`  
+> **Source Version**: `d1ec07c9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T02:59:15.026Z  
+> **Timestamp**: 2026-12-12T05:37:04.437Z  
 > **Learning ID**: `learn-github-starrocks-starrocks`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T02:59:15.020Z  
+> **Harvest Timestamp**: 2026-12-12T05:37:04.432Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12336 stars
+- **Stars / Engagement**: 12339 stars
 
 ---
 
@@ -1842,612 +1842,947 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b0a2175f` (2026-12-09)
-**Commit Message**: [BugFix] Make ThreadPoolToken::wait() report tasks dropped by a shutdown (#86326)
-
-Signed-off-by: Yixin Luo <[REDACTED_EMAIL]>
-Co-authored-by: code-factory <[REDACTED_EMAIL]>
-
-**File**: `be/src/common/thread/threadpool.cpp` (modified, +30/-19)
-```diff
-@@ -103,6 +103,16 @@ void log_task_exception(const std::string& pool_name, const char* kind, const ch
-     } catch (...) {
-     }
- }
-+
-+// What a finished wait reports when a shutdown discarded 'num_dropped_tasks' queued tasks. Built after the pool lock
-+// is released, since a non-OK status allocates.
-+Status dropped_tasks_status(int64_t num_dropped_tasks) {
-+    if (num_dropped_tasks > 0) {
-+        return Status::Aborted(strings::Substitute(
-+                "$0 queued tasks were dropped by a thread pool shutdown without running", num_dropped_tasks));
-+    }
-+    return Status::OK();
-+}
- } // namespace
- 
- using std::string;
-@@ -250,28 +260,29 @@ void ThreadPoolToken::shutdown() {
-     }
- }
- 
--void ThreadPoolToken::wait() {
--    std::unique_lock l(_pool->_lock);
--    _pool->check_not_pool_thread_unlocked();
--    _not_running_cond.wait(l, [&]() { return !is_active(); });
--}
--
--Status ThreadPoolToken::wait_and_check_dropped() {
--    std::unique_lock l(_pool->_lock);
--    _pool->check_not_pool_thread_unlocked();
--    _not_running_cond.wait(l, [&]() { return !is_active(); });
--    if (_num_dropped_tasks > 0) {
--        return Status::Aborted(Substitute("$0 queued tasks were dropped by a thread pool shutdown without running",
--                                          _num_dropped_tasks));
-+Status ThreadPoolToken::wait() {
-+    int64_t num_dropped_tasks = 0;
-+    {
-+        std::unique_lock l(_pool->_lock);
-+        _pool->check_not_pool_thread_unlocked();
-+        _not_running_cond.wait(l, [&]() { return !is_active(); });
-+        num_dropped_tasks = _num_dropped_tasks;
-     }
--    return Status::OK();
-+    return dropped_tasks_status(num_dropped_tasks);
- }
- 
--bool ThreadPoolToken::wait_for(const MonoDelta& delta) {
--    std::unique_lock l(_pool->_lock);
--    _pool->check_not_pool_thread_unlocked();
--    return _not_running_cond.wait_for(l, std::chrono::nanoseconds(delta.ToNanoseconds()),
--                                      [&]() { return !is_active(); });
-+ThreadPoolToken::WaitResult ThreadPoolToken::wait_for(const MonoDelta& delta) {
-+    int64_t num_dropped_tasks = 0;
-+    {
-+        std::unique_lock l(_pool->_lock);
-+        _pool->check_not_pool_thread_unlocked();
-+        if (!_not_running_cond.wait_for(l, std::chrono::nanoseconds(delta.ToNanoseconds()),
-+                                        [&]() { return !is_active(); })) {
-+            return WaitResult{false, Status::OK()};
-+        }
-+        num_dropped_tasks = _num_dropped_tasks;
-+    }
-+    return WaitResult{true, dropped_tasks_status(num_dropped_tasks)};
- }
- 
- void ThreadPoolToken::transition(State new_state) {
-```
-
-**File**: `be/src/common/thread/threadpool.h` (modified, +19/-14)
-```diff
-@@ -482,21 +482,26 @@ class ThreadPoolToken {
-     // on their completion before returning.
-     void shutdown();
- 
--    // Waits until all the tasks submitted via this token are completed.
-+    // Blocks until the token is idle: no task submitted through it is queued or running. That always happens, so
-+    // the wait itself cannot fail.
-     //
--    // Also returns once the pool or this token is shut down, and a shutdown discards the queued tasks without
--    // running them. A caller that uses the results of its tasks should call wait_and_check_dropped() instead.
--    void wait();
--
--    // Like wait(), but returns Aborted if a shutdown of the pool or of this token discarded any task queued
--    // on this token without running it.
--    Status wait_and_check_dropped();
-+    // The status says whether every task submitted through the token ran: Aborted if a shutdown of the pool or of
-+    // this token discarded queued tasks without running them, OK otherwise. That is a fact about the token's past,
-+    // so every later call returns it too. A caller that only needs the tasks to be gone, such as a destructor, may
-+    // ignore it. A non-OK status allocates, which only happens after such a shutdown.
-+    Status wait();
-+
-+    // What wait_for() found.
-+    struct [[nodiscard]] WaitResult {
-+        // Whether the token became idle before the time ran out.
-+        bool idle = false;
-+        // What wait() would return. Always OK while the token is not idle: until then a task may still be running,
-+        // and it may use what a caller would release on an error.
-+        Status status;
-+    };
- 
--    // Waits for all submissions using this token are complete, or until 'delta'
--    // time elapses.
--    //
--    // Returns true if all submissions are complete, false otherwise.
--    [[nodiscard]] bool wait_for(const MonoDelta& delta);
-+    // Like wait(), but gives up once 'delta' time elapses.
-+    WaitResult wait_for(const MonoDelta& delta);
- 
- private:
-     // All possible token states. Legal state transitions:
-@@ -572,7 +577,7 @@ class ThreadPoolToken {
-     int _active_threads{0};
- 
-     // Number of queued tasks that a shutdown of the pool or of this token discarded without running them.
--    // Updated in the same critical section that quiesces the token, so it is final when wait() returns.
-+    // Updated in the same critical section that quiesces the token, so it is final when a wait ends.
-     int64_t _num_dropped_tasks{0};
- 
-     // Whether ThreadPool::new_token() added this token to its pool's set. Set under the pool lock before the token is
-```
-
-**File**: `be/src/connector/common/spill_partition_chunk_writer.cpp` (modified, +19/-5)
-```diff
-@@ -176,7 +176,10 @@ Status SpillPartitionChunkWriter::flush() {
- }
- 
- Status SpillPartitionChunkWriter::wait_flush() {
--    _chunk_spill_token->wait();
-+    // A spill that a shutdown dropped lost its chunks. Report it through the error handler, like the merge does, so
-+    // that the sink fails while finish() still runs and closes the output stream: returning the error here would
-+    // skip finish() and leave the driver waiting on a stream nobody closes.
-+    _handle_err(_chunk_spill_token->wait());
-     return Status::OK();
- }
- 
-@@ -207,14 +210,25 @@ Status SpillPartitionChunkWriter::finish() {
- const int64_t SpillPartitionChunkWriter::kWaitMilliseconds = 10;
- 
- bool SpillPartitionChunkWriter::is_finished() {
--    bool finished = _chunk_spill_token->wait_for(MonoDelta::FromMilliseconds(kWaitMilliseconds)) &&
--                    _block_merge_token->wait_for(MonoDelta::FromMilliseconds(kWaitMilliseconds));
--    return finished;
-+    auto spilled = _chunk_spill_token->wait_for(MonoDelta::FromMilliseconds(kWaitMilliseconds));
-+    if (!spilled.idle) {
-+        return false;
-+    }
-+    auto merged = _block_merge_token->wait_for(MonoDelta::FromMilliseconds(kWaitMilliseconds));
-+    if (!merged.idle) {
-+        return false;
-+    }
-+    // Both tokens are idle. Spill or merge tasks that a shutdown dropped lost their data; report it like the other
-+    // asynchronous failures.
-+    _handle_err(spilled.status);
-+    _handle_err(merged.status);
-+    return true;
- }
- 
- Status SpillPartitionChunkWriter::merge_blocks() {
-     SCOPED_TIMER(_sink_profile ? _sink_profile->merge_blocks_timer : nullptr);
--    _chunk_spill_token->wait();
-+    // Merging without the spill tasks a shutdown dropped would lose their chunks.
-+    RETURN_IF_ERROR(_chunk_spill_token->wait());
-     auto write_func = [this](Chunk* chunk) { return _flush_chunk(chunk, false); };
-     auto flush_func = [this]() {
-         // Commit file after each merge function to ensure the data written to one file is ordered,
-```
-
-**File**: `be/src/data_sink/tablet/olap_table_sink.cpp` (modified, +2/-1)
-```diff
-@@ -875,7 +875,8 @@ Status OlapTableSink::_send_chunk(RuntimeState* state, Chunk* chunk, bool nonblo
-                         _has_automatic_partition = true;
-                         return Status::EAgain("");
-                     } else {
--                        _automatic_partition_token->wait();
-+                        // A shutdown that dropped the task leaves _automatic_partition_status untouched.
-+                        RETURN_IF_ERROR(_automatic_partition_token->wait());
-                         RETURN_IF_ERROR(this->_automatic_partition_status);
-                         // after the partition is created, go through the data again
-                         RETURN_IF_ERROR(_vectorized_partition->find_tablets(chunk, &_partitions, &_record_hashes,
-```
-
-**File**: `be/src/storage/lake/lake_persistent_index_parallel_compact_mgr.cpp` (modified, +8/-2)
-```diff
-@@ -328,10 +328,15 @@ StatusOr<bool> AsyncCompactCB::wait_for(int timeout_ms) {
-         return true;
-     }
-     bool succ = true;
-+    // Aborted when a shutdown dropped tasks. The status their cancellation sets and the counts below already catch
-+    // those tasks with more precise messages, so this only takes effect if they do not.
-+    Status dropped;
-     if (timeout_ms < 0) {
--        _thread_pool_token->wait();
-+        dropped = _thread_pool_token->wait();
-     } else {
--        succ = _thread_pool_token->wait_for(MonoDelta::FromMilliseconds(timeout_ms));
-+        auto waited = _thread_pool_token->wait_for(MonoDelta::FromMilliseconds(timeout_ms));
-+        succ = waited.idle;
-+        dropped = std::move(waited.status);
-     }
-     if (succ) {
-         ADOPT_TRACE(_trace_guard.get());
-@@ -351,6 +356,7 @@ StatusOr<bool> AsyncCompactCB::wait_for(int timeout_ms) {
-                                             "down",
-                                             _num_submitted - _num_done, _num_submitted)));
-             }
-+            _status.update(dropped);
-             status = _status;
-         }
-         RETURN_IF_ERROR(status);
-```
-
-**File**: `be/src/storage/lake/lake_replication_txn_manager.cpp` (modified, +4/-1)
-```diff
-@@ -848,8 +848,11 @@ Status LakeReplicationTxnManager::execute_file_copy_tasks(std::vector<Replicatio
-             submit_status = std::move(st);
-         }
-     }
--    token->wait();
-+    // A worker that a pool shutdown dropped can leave tasks that no worker ran, and their results still hold the
-+    // OK they start with. Fail rather than count those files as copied.
-+    Status dropped = token->wait();
-     RETURN_IF_ERROR(submit_status);
-+    RETURN_IF_ERROR(dropped);
-     for (const auto& result : task_results) {
-         RETURN_IF_ERROR(result);
-     }
-```
-
-**File**: `be/src/storage/lake/load_spill_pipeline_merge_context.cpp` (modified, +3/-1)
-```diff
-@@ -68,7 +68,9 @@ Status LoadSpillPipelineMergeContext::merge_task_results() {
-     // all tasks complete, so no new tasks should be added anyway.
-     std::lock_guard<std::mutex> lg(_merge_tasks_mutex);
-     if (_token != nullptr) {
--        _token->wait();
-+        // A merge task that a pool shutdown dropped never produced its segments; merging the others would lose
-+        // its rows.
-+        RETURN_IF_ERROR(_token->wait());
-     }
- 
-     // Consolidate in flush (slot) order. Tasks are registered via add_merge_task() from concurrent eager
-```
-
-**File**: `be/src/storage/lake/parallel_task_runner.cpp` (modified, +17/-6)
-```diff
-@@ -15,6 +15,7 @@
- #include "storage/lake/parallel_task_runner.h"
- 
- #include <memory>
-+#include <new>
- #include <utility>
- 
- #include "base/debug/trace.h"
-@@ -29,7 +30,8 @@ ParallelTaskRunner::ParallelTaskRunner(ThreadPoolToken* token)
- 
- ParallelTaskRunner::~ParallelTaskRunner() {
-     // A task still in flight would write into _mutex / _status as they are destroyed. wait() rather than
--    // join(): join() allocates the status it reports, and a destructor must not throw.
-+    // join(): join() copies the status it reports, which allocates when it is an error, and a destructor must
-+    // not throw; wait() does not throw.
-     wait();
- }
- 
-@@ -60,19 +62,28 @@ void ParallelTaskRunner::run(std::function<Status()> task) {
- void ParallelTaskRunner::wait() {
-     if (_token != nullptr) {
-         // Cheap on an already-idle token, so no need to track whether we have waited before; that also
--        // keeps a runner reusable across two phases sharing one token.
--        _token->wait();
-+        // keeps a runner reusable across two phases sharing one token. The caller only needs the tasks gone,
-+        // so the dropped-task error is join()'s to report.
-+        //
-+        // That error is built only after the wait has finished, and building it allocates. This runs in the
-+        // destructor and in unwind guards, where a std::bad_alloc would terminate the process, so it is
-+        // swallowed: the tasks are gone either way.
-+        try {
-+            (void)_token->wait();
-+        } catch (const std::bad_alloc&) {
-+            // Nothing to do: see above.
-+        }
-     }
- }
- 
- Status ParallelTaskRunner::join() {
-     Status dropped;
-     if (_token != nullptr) {
--        // A plain wait() also returns once a shutdown has dropped queued tasks without running them.
--        // Returning OK then would hand the caller results that were never computed: a null sstable that
-+        // The wait also ends once a shutdown has dropped queued tasks without running them. Returning OK
-+        // then would hand the caller results that were never computed: a null sstable that
-         // LakePersistentIndex::init dereferences, or a PK index rebuilt without the rows of the dropped
-         // segment scans, which then lets a publish commit duplicate keys.
--        dropped = _token->wait_and_check_dropped();
-+        dropped = _token->wait();
-     }
-     std::lock_guard<std::mutex> l(_mutex);
-     _status.update(dropped);
-```
-
----
-
-### Incident Patch 2: `ffe184d1` (2026-12-09)
-**Commit Message**: [BugFix] Fail the storage volume access check when the temp file cannot be deleted (#85102)
+### Incident Patch 1: `285f8af7` (2026-12-11)
+**Commit Message**: [Tool] SQL-tester: run CLEANUP with the uuids the case's statements got (#86581)
 
 Signed-off-by: Yongbing Wang <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `docs/en/faq/shared_data_faq.md` (modified, +1/-1)
+**File**: `test/lib/choose_cases.py` (modified, +1/-1)
 ```diff
-@@ -15,7 +15,7 @@ Check the BE log (`be.INFO`) to identify the exact cause. Common causes include:
- 
- - Misconfigured object storage settings (for example, `aws_s3_path`, `endpoint`, `authentication`).
- - Object storage service instability or exceptions.
--- For `CREATE STORAGE VOLUME` or `ALTER STORAGE VOLUME`, StarRocks validates storage accessibility in shared-data mode when the FE configuration `enable_storage_volume_access_check` is enabled (enabled by default). If this check is disabled, validation is skipped. If validation fails, fix credentials, endpoint, or network access first, and then retry.
-+- For `CREATE STORAGE VOLUME` or `ALTER STORAGE VOLUME`, StarRocks validates storage accessibility in shared-data mode when the FE configuration `enable_storage_volume_access_check` is enabled (enabled by default). If this check is disabled, validation is skipped. The check writes a temporary file to each location and then deletes it, so the credential needs permission to delete objects as well as to write them. If validation fails, fix credentials, endpoint, or network access first, and then retry.
- 
- Other errors:
- 
+@@ -55,7 +55,7 @@ def __init__(self, ctx, name, file, sql, result, info, cleanup=None, tags=None):
+             self.sql: List = sql
+             self.ori_sql: List = copy.deepcopy(sql)
+             self.result: List = result
+-            # custom cleanup commands
++            # CLEANUP statements as written, ${uuidN} not replaced; tearDown runs the replaced ones (see _init_data)
+             self.cleanup: List = cleanup or []
+             # case tags (e.g., @arrow_flight_sql, @sequential)
+             self.tags: List = tags or []
 ```
 
-**File**: `docs/en/sql-reference/sql-statements/cluster-management/storage_volume/ALTER_STORAGE_VOLUME.md` (modified, +1/-1)
+**File**: `test/lib/sr_sql_lib.py` (modified, +3/-1)
 ```diff
-@@ -13,7 +13,7 @@ ALTER STORAGE VOLUME alters the credential properties, comment, or status (`enab
- > - Only users with the ALTER privilege on a specific storage volume can perform this operation.
- > - The `TYPE` and `LOCATIONS` of an existing storage volume, and the properties `aws.s3.enable_partitioned_prefix` and `aws.s3.num_partitioned_prefix`, cannot be altered. StarRocks does not block changes to other properties such as the endpoint or region, and the new values apply to all existing databases and tables that use the storage volume. Alter these properties only to access the same storage, for example, to rotate credentials. If the new values point to different storage, the data of the existing databases and tables becomes inaccessible.
- > - When `enabled` is `false`, the corresponding storage volume cannot be referenced.
--> - In shared-data mode, StarRocks performs a storage accessibility check during `ALTER STORAGE VOLUME` only when the `enable_storage_volume_access_check` configuration is enabled (enabled by default). If this check is enabled and the updated credentials or endpoint cannot access remote storage, the statement fails. You can turn off this check by disabling `enable_storage_volume_access_check`.
-+> - In shared-data mode, StarRocks performs a storage accessibility check during `ALTER STORAGE VOLUME` only when the `enable_storage_volume_access_check` configuration is enabled (enabled by default). If this check is enabled and the updated credentials or endpoint cannot access remote storage, the statement fails. The check writes a temporary file to each location and then deletes it, so the statement also fails if the updated credentials can write objects but cannot delete them. You can turn off this check by disabling `enable_storage_volume_access_check`.
+@@ -244,6 +244,8 @@ def __init__(self, *args, **kwargs):
+         self.data_path = common_data_path
+         self.db = list()
+         self.resource = list()
++        # The case's CLEANUP statements with this run's uuids, set by _init_data; empty until then.
++        self.case_cleanup = list()
+         self.arrow_sql_lib = ArrowSqlLib()
+         # The alter statement each thread last ran, see _remember_alter.
+         self._last_alter_local = threading.local()
+@@ -985,7 +987,7 @@ def _create_iceberg_catalog_hadoop(self, catalog_name):
  
- ## Syntax
- 
+     def create_paimon_ddl_catalog(self, catalog_name, warehouse_id, catalog_type="filesystem"):
+         """Create an isolated Paimon catalog; catalogs in one case share the warehouse."""
+-        # CLEANUP runs outside the normal statement UUID substitution.
++        # For CLEANUP blocks that name the warehouse as ${paimon_ddl_warehouse_id}.
+         self.paimon_ddl_warehouse_id = warehouse_id
+         properties = {"type": "paimon", "paimon.catalog.type": catalog_type}
+         if catalog_type == "hive":
 ```
 
-**File**: `docs/en/sql-reference/sql-statements/cluster-management/storage_volume/CREATE_STORAGE_VOLUME.md` (modified, +1/-1)
+**File**: `test/lib/test_case_cleanup.py` (added, +112/-0)
 ```diff
-@@ -14,7 +14,7 @@ A storage volume consists of the properties and credential information of the re
- >
- > Only users with the CREATE STORAGE VOLUME privilege on the SYSTEM level can perform this operation.
- >
--> In shared-data mode, StarRocks performs a storage accessibility check for each `LOCATION` during `CREATE STORAGE VOLUME` when the FE configuration item `enable_storage_volume_access_check` is enabled (enabled by default). If this check is enabled and credential, endpoint, or network access is invalid, the statement fails immediately. You can turn off this check by disabling `enable_storage_volume_access_check`.
-+> In shared-data mode, StarRocks performs a storage accessibility check for each `LOCATION` during `CREATE STORAGE VOLUME` when the FE configuration item `enable_storage_volume_access_check` is enabled (enabled by default). If this check is enabled and credential, endpoint, or network access is invalid, the statement fails immediately. The check writes a temporary file to each `LOCATION` and then deletes it, so the statement also fails if the credential can write objects but cannot delete them. You can turn off this check by disabling `enable_storage_volume_access_check`.
- 
- ## Syntax
- 
+@@ -0,0 +1,112 @@
++#!/usr/bin/env python
++# Copyright 2021-present StarRocks, Inc. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++"""
++Tests for a case's CLEANUP block: tearDown runs it with the uuids the case's other statements got.
++
++Needs the packages run.py needs, but no cluster: test_sql_cases is given one case to pick when it is
++imported, and the lib is built without its __init__. Run from test/: python3 -m unittest lib.test_case_cleanup
++"""
++
++import os
++import re
++import sys
++import unittest
++from unittest import mock
++
++sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
++
++from lib import CLEANUP_FLAG  # noqa: E402
++from lib import choose_cases  # noqa: E402
++
++CLEANUP = ["drop role if exists r_${uuid1};", "drop database if exists db_${uuid0};"]
++CASE = choose_cases.ChooseCase.CaseTR(
++    None,
++    "test_cleanup_with_uuid",
++    "",
++    ["create database db_${uuid0};", "create role r_${uuid1};", {"type": CLEANUP_FLAG, "cmd": list(CLEANUP)}],
++    [None, None, None],
++    "-- name: test_cleanup_with_uuid",
++    cleanup=list(CLEANUP),
++)
++
++# test_sql_cases picks the cases to run when it is imported.
++with mock.patch.object(choose_cases, "choose_cases", return_value=mock.Mock(case_list=[CASE])):
++    import test_sql_cases  # noqa: E402
++
++
++class FakeCase(test_sql_cases.TestSQLCases):
++    """TestSQLCases without its __init__ (which reads conf/sr.conf); statements are recorded, not run."""
++
++    def __init__(self):
++        self.case_info = CASE
++        self.case_cleanup = []
++        self.db, self.resource = [], []
++        self.other_fe_skipped = False
++        self.keep_alive = False
++        self.connection_pool = None
++        self.execute_sql = mock.Mock(name="execute_sql")
++        self.execute_single_statement = mock.Mock(name="execute_single_statement")
++        for name in ("drop_database", "drop_resource", "close_starrocks", "close_trino", "close_spark",
++                     "close_hive", "close_other_fe"):
++            setattr(self, name, mock.Mock(name=name))
++
++    def ran(self):
++        return [c[0][0] for c in self.execute_single_statement.call_args_list]
++
++
++def expected_cleanup(sql_list):
++    """CLEANUP with the uuids the case's create statements got."""
++    db = re.search(r"db_([0-9a-f]{32})", sql_list[0]).group(1)
++    role = re.search(r"r_([0-9a-f]{32})", sql_list[1]).group(1)
++    return ["drop role if exists r_%s;" % role, "drop database if exists db_%s;" % db]
++
++
++class CaseCleanupUuidTest(unittest.TestCase):
++    def test_cleanup_names_the_objects_the_case_created(self):
++        case = FakeCase()
++        sql_list = case._init_data(CASE.sql)
++
++        case.tearDown()
++
++        self.assertEqual(expected_cleanup(sql_list), case.ran())
++
++    def test_a_rerun_cleans_up_its_own_objects(self):
++        case = FakeCase()
++        first = case._init_data(CASE.sql)
++        second = case._init_data(CASE.sql)
++        self.assertNotEqual(first, second)
++
++        case.tearDown()
++
++        self.assertEqual(expected_cleanup(second), case.ran())
++
++    def test_case_that_never_got_its_uuids_runs_no_cleanup(self):
++        # e.g. its set-up failed: nothing ran, and the statements as written name no object
++        case = FakeCase()
++
++        case.tearDown()
++
++        case.execute_single_statement.assert_not_called()
++
++    def test_parsed_case_keeps_its_statements_as_written(self):
++        # a rerun of the case must get new uuids, so they go on the running case only
++        FakeCase()._init_data(CASE.sql)
++
++        self.assertEqual(CLEANUP, CASE.sql[2]["cmd"])
++        self.assertEqual(CLEANUP, CASE.cleanup)
++
++
++if __name__ == "__main__":
++    unittest.main()
 ```
 
-**File**: `docs/ja/faq/shared_data_faq.md` (modified, +1/-0)
+**File**: `test/test_sql_cases.py` (modified, +5/-2)
 ```diff
-@@ -15,6 +15,7 @@ BE ログ (`be.INFO`) を確認して、正確な原因を特定してくださ
+@@ -139,9 +139,9 @@ def tearDown(self):
  
- - オブジェクトストレージ設定の誤設定（例：`aws_s3_path`、`endpoint`、`authentication`）。
- - オブジェクトストレージサービスの不安定性や例外。
-+- `CREATE STORAGE VOLUME` または `ALTER STORAGE VOLUME` では、FE 設定 `enable_storage_volume_access_check` が有効な場合（デフォルトで有効）、StarRocks は共有データモードでストレージのアクセス可能性を検証します。このチェックが無効な場合、検証はスキップされます。チェックでは各ストレージパスに一時ファイルを書き込んでから削除するため、認証情報にはオブジェクトの書き込み権限に加えて削除権限も必要です。検証に失敗した場合は、まず認証情報、エンドポイント、またはネットワークアクセスを修正してから再試行してください。
+         log.info("[TearDown begin]: %s" % self.case_info.name)
  
- その他のエラー：
+-        # run custom cleanup (always, unless the case was skipped for want of a second FE)
++        # run the case's CLEANUP as _init_data left it, unless the case was skipped for want of a second FE
+         try:
+-            self.run_case_cleanup(getattr(self.case_info, "cleanup", None))
++            self.run_case_cleanup(self.case_cleanup)
+         except Exception as e:
+             log.warning(f"cleanup error: {e}")
  
-```
-
-**File**: `docs/ja/sql-reference/sql-statements/cluster-management/storage_volume/ALTER_STORAGE_VOLUME.md` (modified, +1/-0)
-```diff
-@@ -15,6 +15,7 @@ products: [oss, enterprise, cloud, anywhere]
- > - 特定のストレージボリュームに対して ALTER 権限を持つユーザーのみがこの操作を実行できます。
- > - 既存のストレージボリュームの `TYPE` と `LOCATIONS`、およびプロパティ `aws.s3.enable_partitioned_prefix` と `aws.s3.num_partitioned_prefix` は変更できません。StarRocks はエンドポイントやリージョンなどその他のプロパティの変更をブロックせず、新しい値はそのストレージボリュームを使用する既存のすべてのデータベースとテーブルに適用されます。これらのプロパティは、同じストレージにアクセスする場合（例：クレデンシャルのローテーション）にのみ変更してください。新しい値が別のストレージを指す場合、既存のデータベースとテーブルのデータにアクセスできなくなります。
- > - `enabled` が `false` の場合、対応するストレージボリュームは参照できません。
-+> - 共有データモードでは、`enable_storage_volume_access_check` 設定が有効な場合（デフォルトで有効）にのみ、StarRocks は `ALTER STORAGE VOLUME` の実行時にストレージのアクセス可能性チェックを実行します。このチェックが有効で、更新後のクレデンシャルまたはエンドポイントでリモートストレージにアクセスできない場合、ステートメントは失敗します。チェックでは各ストレージパスに一時ファイルを書き込んでから削除するため、更新後のクレデンシャルでオブジェクトを書き込めても削除できない場合もステートメントは失敗します。`enable_storage_volume_access_check` を無効にすると、このチェックをオフにできます。
+@@ -178,6 +178,7 @@ def tearDown(self):
+     def _init_data(self, sql_list: List) -> List:
+         self.db = list()
+         self.resource = list()
++        self.case_cleanup = list()
  
- ## 構文
+         sql_list = self._replace_uuid_variables(sql_list)
  
-```
-
-**File**: `docs/ja/sql-reference/sql-statements/cluster-management/storage_volume/CREATE_STORAGE_VOLUME.md` (modified, +2/-0)
-```diff
-@@ -15,6 +15,8 @@ products: [oss, enterprise, cloud, anywhere]
- > **注意**
- >
- > SYSTEM レベルで CREATE STORAGE VOLUME 権限を持つユーザーのみがこの操作を実行できます。
-+>
-+> 共有データモードでは、FE 設定項目 `enable_storage_volume_access_check` が有効な場合（デフォルトで有効）、StarRocks は `CREATE STORAGE VOLUME` の実行時に各 `LOCATION` に対してストレージのアクセス可能性チェックを実行します。このチェックが有効で、認証情報、エンドポイント、またはネットワークアクセスが無効な場合、ステートメントは即座に失敗します。チェックでは各 `LOCATION` に一時ファイルを書き込んでから削除するため、認証情報でオブジェクトを書き込めても削除できない場合もステートメントは失敗します。`enable_storage_volume_access_check` を無効にすると、このチェックをオフにできます。
- 
- ## 構文
- 
-```
-
-**File**: `docs/zh/faq/shared_data_faq.md` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@ products: [oss, enterprise]
- 
- - 对象存储设置错误（例如，`aws_s3_path`、`endpoint`、`authentication`）。
- - 对象存储服务不稳定或异常。
--- 对于 `CREATE STORAGE VOLUME` 和 `ALTER STORAGE VOLUME`，shared_data 模式下默认会执行存储可访问性校验；该行为受 FE 配置项 `enable_storage_volume_access_check` 控制，可通过关闭该配置禁用校验。若校验失败，请先修复凭证、端点或网络连通性后再重试。
-+- 对于 `CREATE STORAGE VOLUME` 和 `ALTER STORAGE VOLUME`，shared_data 模式下默认会执行存储可访问性校验；该行为受 FE 配置项 `enable_storage_volume_access_check` 控制，可通过关闭该配置禁用校验。校验会在每个存储路径下写入一个临时文件再将其删除，因此凭证需要同时具备写入和删除对象的权限。若校验失败，请先修复凭证、端点或网络连通性后再重试。
- 
- 其他错误：
- 
-```
-
-**File**: `docs/zh/sql-reference/sql-statements/cluster-management/storage_volume/ALTER_STORAGE_VOLUME.md` (modified, +1/-1)
-```diff
-@@ -16,7 +16,7 @@ products: [oss, enterprise, cloud, anywhere]
- > - 仅拥有特定存储卷 ALTER 权限的用户可以执行该操作。
- > - 已有存储卷的 `TYPE`、`LOCATIONS` 以及属性 `aws.s3.enable_partitioned_prefix` 和 `aws.s3.num_partitioned_prefix` 无法更改。StarRocks 不会阻止更改 Endpoint、Region 等其他属性，新值会作用于所有使用该存储卷的已有数据库和表。仅应在访问同一存储时更改这些属性，例如轮换认证信息。如果新值指向其他存储，已有数据库和表的数据将无法访问。
- > - `enabled` 为 `false` 的存储卷无法被引用。
--> - 在 shared_data 模式下，执行 `ALTER STORAGE VOLUME` 时默认会进行存储可访问性校验；该行为受 FE 配置项 `enable_storage_volume_access_check` 控制，可通过关闭该配置禁用校验。如果更新后的凭证或端点无法访问远端存储，语句会失败。
-+> - 在 shared_data 模式下，执行 `ALTER STORAGE VOLUME` 时默认会进行存储可访问性校验；该行为受 FE 配置项 `enable_storage_volume_access_check` 控制，可通过关闭该配置禁用校验。如果更新后的凭证或端点无法访问远端存储，语句会失败。校验会在每个存储路径下写入一个临时文件再将其删除，因此如果更新后的凭证可以写入对象但无法删除对象，语句同样会失败。
- 
- ## 语法
- 
+@@ -213,6 +214,8 @@ def _init_data(self, sql_list: List) -> List:
+                             self.resource.append(resource_name)
+             elif isinstance(sql, dict) and sql.get("type", "") == CLEANUP_FLAG:
+                 tools.assert_in("cmd", sql, "CLEANUP STATEMENT FORMAT ERROR!")
++                # tearDown runs these: they carry the uuids this run gave the case's other statements.
++                self.case_cleanup.extend(sql["cmd"])
+                 for each_cmd in sql["cmd"]:
+                     db_name = self._get_db_name(each_cmd)
+                     if len(db_name) > 0:
 ```
 
 ---
 
-### Incident Patch 3: `e7bee3a9` (2026-12-10)
-**Commit Message**: [BugFix] Do not mark the shared TRUE constant as estimated in list partition cardinality estimation (#86467)
+### Incident Patch 2: `b6553ad5` (2026-12-11)
+**Commit Message**: [BugFix] Roll back only the catalogs a cancelled restore changed (#86671)
 
-Signed-off-by: tqqq <[REDACTED_EMAIL]>
-Co-authored-by: tqqq <[REDACTED_EMAIL]>
+Signed-off-by: Yixin Luo <[REDACTED_EMAIL]>
+Co-authored-by: Yixin Luo <[REDACTED_EMAIL]>
+Co-authored-by: code-factory <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/statistics/StatisticsCalculator.java` (modified, +33/-17)
+**File**: `fe/fe-core/src/main/java/com/starrocks/backup/BackupHandler.java` (modified, +21/-2)
 ```diff
-@@ -260,6 +260,13 @@ public void estimatorStats() {
+@@ -117,6 +117,7 @@
+ import java.util.stream.Collectors;
  
-     @Override
-     public Void visitOperator(Operator node, ExpressionContext context) {
-+        return visitOperator(node, context, false);
+ import static com.starrocks.scheduler.MVActiveChecker.MV_BACKUP_INACTIVE_REASON;
++import static com.starrocks.server.CatalogMgr.ResourceMappingCatalog.isResourceMappingCatalog;
+ import static com.starrocks.sql.analyzer.BackupRestoreAnalyzer.isIncrementalOrAutoMv;
+ 
+ public class BackupHandler extends LeaderDaemon implements Writable, MemoryTrackable {
+@@ -732,20 +733,38 @@ protected void checkAndFilterRestoreCatalogsInBackupMeta(RestoreStmt stmt, Backu
+                 ErrorReport.reportDdlException(ErrorCode.ERR_COMMON_ERROR,
+                         "Can not find restore catalog: " + catalogRef.getCatalogName());
+             }
++            rejectResourceMappingCatalogForRestore(hitCatalog.get().getName());
+ 
+             if (catalogRef.getAlias() != null && !catalogRef.getAlias().isEmpty()) {
+                 if (catalogRef.getAlias().equalsIgnoreCase(InternalCatalog.DEFAULT_INTERNAL_CATALOG_NAME)) {
+                     ErrorReport.reportDdlException(ErrorCode.ERR_COMMON_ERROR,
+                             "Do not support set alias as default catalog for external catalog restore");
+                 }
++                rejectResourceMappingCatalogForRestore(catalogRef.getAlias());
+                 hitCatalog.get().setName(catalogRef.getAlias());
+             }
+ 
+             restoredCatalogs.add(hitCatalog.get());
+         }
+ 
+-        if (!restoredCatalogs.isEmpty()) {
+-            backupMeta.setCatalogs(restoredCatalogs);
++        if (restoredCatalogs.isEmpty()) {
++            // Restore all of them, except the hidden catalogs of resources that older versions backed up.
++            // A resource creates its own catalog, so restoring one would only replace it.
++            restoredCatalogs = catalogsInBackupMeta.stream()
++                    .filter(catalog -> !isResourceMappingCatalog(catalog.getName()))
++                    .collect(Collectors.toList());
++            if (restoredCatalogs.isEmpty()) {
++                ErrorReport.reportDdlException(ErrorCode.ERR_COMMON_ERROR,
++                        "No external catalog can be restored from snapshot " + stmt.getLabel());
++            }
++        }
++        backupMeta.setCatalogs(restoredCatalogs);
 +    }
 +
-+    // predicateEstimated: the scan's row count already applied its whole predicate (the per-partition estimate of a
-+    // list partitioned table), so a predicate that is TRUE once the partition conjuncts are removed is not estimated
-+    // again. It is passed per call instead of marked on the shared ConstantOperator.TRUE.
-+    private Void visitOperator(Operator node, ExpressionContext context, boolean predicateEstimated) {
-         ScalarOperator predicate = null;
-         long limit = Operator.DEFAULT_LIMIT;
- 
-@@ -278,7 +285,8 @@ public Void visitOperator(Operator node, ExpressionContext context) {
- 
-         Statistics statistics = context.getStatistics();
-         ScalarOperator selectivityPredicate = removePartitionPredicate(predicate, node, statistics);
--        if (null != selectivityPredicate && !selectivityPredicate.isNotEvalEstimate()) {
-+        if (null != selectivityPredicate && !selectivityPredicate.isNotEvalEstimate()
-+                && !(predicateEstimated && selectivityPredicate.isConstantTrue())) {
-             Statistics scanStatistics = statistics;
-             if (selectivityPredicate != predicate
-                     && scanStatistics.getStatsSource() == Statistics.StatsSource.ANALYZE_PARTITIONS) {
-@@ -435,7 +443,8 @@ private Void computeOlapScanNode(Operator node, ExpressionContext context, Table
-         builder.setOutputRowCount(tableRowCount);
- 
-         // 5. deal with predicate cardinality for list partition table
--        adjustPredicateCardinality(olapTable, selectedPartitionIds, node, colRefToColumnMetaMap, builder);
-+        boolean predicateEstimated =
-+                adjustPredicateCardinality(olapTable, selectedPartitionIds, node, colRefToColumnMetaMap, builder);
- 
-         // 6. deal with OlapScan which is generated by MV
-         if (isRewrittenMvGE(node, table, context)) {
-@@ -446,44 +455,46 @@ private Void computeOlapScanNode(Operator node, ExpressionContext context, Table
++    private void rejectResourceMappingCatalogForRestore(String catalogName) throws DdlException {
++        if (isResourceMappingCatalog(catalogName)) {
++            ErrorReport.reportDdlException(ErrorCode.ERR_COMMON_ERROR,
++                    "Can not restore catalog " + catalogName + ", it belongs to an external resource");
          }
-         context.setStatistics(builder.build());
- 
--        return visitOperator(node, context);
-+        return visitOperator(node, context, predicateEstimated);
      }
  
-     /**
-      * For LIST partition table, we cannot use the table_rows * predicate_selectivity to estimate the output rows of
-      * ScanOperator, since the predicate selectivity is calculated with the table-level NDV, which may not be able
-      * to represent partition-level NDV.
-      * So here we use SUM(partition_rows * partition predicate_selectivity)  to estimate output rows of ScanOperator
-+     *
-+     * @return whether the output rows now reflect the scan's whole predicate
-      */
--    private void adjustPredicateCardinality(OlapTable table,
--                                            Collection<Long> partitions,
--                                            Operator node,
--                                            Map<ColumnRefOperator, Column> columnMap,
--                                            Statistics.Builder statistics) {
-+    private boolean adjustPredicateCardinality(OlapTable table,
-+                                               Collection<Long> partitions,
-+                                               Operator node,
-+                                               Map<ColumnRefOperator, Column> columnMap,
-+                                               Statistics.Builder statistics) {
-         if (optimizerContext != null &&
-                 !optimizerContext.getSessionVariable().isEnablePartitionLevelCardinalityEstimation()) {
--            return;
-+            return false;
-         }
-         if (node.getPredicate() == null) {
--            return;
-+            return false;
-         }
-         PartitionInfo partitionInfo = table.getPartitionInfo();
-         if (!partitionInfo.isListPartition() || CollectionUtils.isEmpty(partitions)) {
--            return;
-+            return false;
-         }
-         ListPartitionInfo listPartitionInfo = (ListPartitionInfo) partitionInfo;
-         long totalPartitions = listPartitionInfo.getPartitionIds(false).size();
-         double selectedRatio = 1.0 * partitions.size() / totalPartitions;
-         if (selectedRatio > 0.3 || partitions.size() > 128) {
-             // if select most partitions, usually the table-level statistics is good enough
--            return;
-+            return false;
-         }
- 
-         ScalarOperator predicate = node.getPredicate();
-         Map<Long, Statistics> partitionStatistics =
-                 StatisticsCalcUtils.getPartitionStatistics(node, table, columnMap, statistics);
-         if (MapUtils.isEmpty(partitionStatistics)) {
--            return;
-+            return false;
-         }
-         long tableRows = 0;
- 
-@@ -495,12 +506,15 @@ private void adjustPredicateCardinality(OlapTable table,
-             Stati
 ```
 
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/optimizer/statistics/StatisticsCalculatorTest.java` (modified, +58/-0)
+**File**: `fe/fe-core/src/main/java/com/starrocks/backup/RestoreJob.java` (modified, +47/-14)
 ```diff
-@@ -54,6 +54,7 @@
- import com.starrocks.sql.optimizer.dump.MockDumpInfo;
- import com.starrocks.sql.optimizer.dump.QueryDumpInfo;
- import com.starrocks.sql.optimizer.operator.AggType;
-+import com.starrocks.sql.optimizer.operator.Operator;
- import com.starrocks.sql.optimizer.operator.Projection;
- import com.starrocks.sql.optimizer.operator.UKFKConstraints;
- import com.starrocks.sql.optimizer.operator.logical.LogicalAggregationOperator;
-@@ -821,6 +822,63 @@ public Statistics getTableStatistics(OptimizerContext session, String catalogNam
-         Assertions.assertEquals(2, statistics.getColumnStatistic(date).getDistinctValuesCount(), 0.001);
+@@ -99,6 +99,7 @@
+ import com.starrocks.fs.HdfsUtil;
+ import com.starrocks.metric.MetricRepo;
+ import com.starrocks.persist.ColocatePersistInfo;
++import com.starrocks.server.CatalogMgr;
+ import com.starrocks.server.GlobalStateMgr;
+ import com.starrocks.server.WarehouseManager;
+ import com.starrocks.sql.analyzer.SemanticException;
+@@ -208,6 +209,10 @@ public enum RestoreJobState {
+     // store some remote table ids that is skipped to restore, eg: mv is active in local db
+     protected Set<Long> skipRestoreRemoteTableIds = Sets.newHashSet();
+ 
++    // catalog name -> the catalog of that name before this job replaced it, or null if there was none.
++    // Only catalogs this job has touched are here, so cancelling rolls back exactly these.
++    private Map<String, Catalog> catalogsBeforeRestore = Maps.newLinkedHashMap();
++
+     private MvRestoreContext mvRestoreContext;
+ 
+     private AgentBatchTask batchTask;
+@@ -511,18 +516,29 @@ private void checkIfNeedCancel() {
+     private void checkAndPrepareMeta() {
+         MetricRepo.COUNTER_UNFINISHED_RESTORE_JOB.increase(1L);
+         if (backupMeta != null && !backupMeta.getCatalogs().isEmpty()) {
+-            // short cut for external catalog restore
+-            try {
+-                for (Catalog catalog : backupMeta.getCatalogs()) {
+-                    globalStateMgr.getCatalogMgr().createCatalogForRestore(catalog);
++            // short cut for external catalog restore.
++            // Hold the job lock, so that cancel() rolls back either none or all of the catalogs replaced here.
++            synchronized (this) {
++                if (isDone()) {
++                    return;
++                }
++                CatalogMgr catalogMgr = globalStateMgr.getCatalogMgr();
++                try {
++                    for (Catalog catalog : backupMeta.getCatalogs()) {
++                        String catalogName = catalog.getName();
++                        if (!catalogsBeforeRestore.containsKey(catalogName)) {
++                            catalogsBeforeRestore.put(catalogName, catalogMgr.getCatalogByName(catalogName));
++                        }
++                        catalogMgr.createCatalogForRestore(catalog);
++                    }
++                } catch (DdlException e) {
++                    status = new Status(ErrCode.COMMON_ERROR,
++                            "Failed to restore external catalog, errmsg: " + e.getMessage());
++                    return;
+                 }
+-            } catch (DdlException e) {
+-                status = new Status(ErrCode.COMMON_ERROR,
+-                        "Failed to restore external catalog, errmsg: " + e.getMessage());
+-                return;
+-            }
+ 
+-            persistStateChange(RestoreJobState.COMMITTING);
++                persistStateChange(RestoreJobState.COMMITTING);
++            }
+             return;
+         }
+ 
+@@ -2186,10 +2202,9 @@ public void cancelInternal(boolean isReplay) {
+             }
+         }
+ 
+-        if (backupMeta != null && !backupMeta.getCatalogs().isEmpty()) {
+-            for (Catalog catalog : backupMeta.getCatalogs()) {
+-                globalStateMgr.getCatalogMgr().dropCatalogForRestore(catalog, isReplay);
+-            }
++        // CatalogMgr journals each catalog change by itself, so a replayed cancel has no catalog to roll back
++        if (!isReplay) {
++            rollbackRestoredCatalogs();
+         }
+ 
+         for (ColocatePersistInfo colocatePersistInfo : colocatePersistInfos) {
+@@ -2219,6 +2234,24 @@ public void cancelInternal(boolean isReplay) {
+         LOG.info("finished to cancel restore job. is replay: {}. {}", isReplay, this);
+     }
+ 
++    private synchronized void rollbackRestoredCatalogs() {
++        CatalogMgr catalogMgr = globalStateMgr.getCatalogMgr();
++        for (Map.Entry<String, Catalog> entry : catalogsBeforeRestore.entrySet()) {
++            String catalogName = entry.getKey();
++            Catalog previous = entry.getValue();
++            try {
++                catalogMgr.dropCatalogForRestore(catalogName);
++                if (previous != null) {
++                    catalogMgr.createCatalog(previous.getType(), catalogName, previous.getComment(), previous.getConfig());
++                }
++                LOG.info("rolled back catalog {} when cancelling restore job {}", catalogName, label);
++            } catch (Exception e) {
++                LOG.warn("failed to roll back catalog {} when cancelling restore job {}", catalogName, label, e);
++            }
++        }
++        catalogsBeforeRestore.clear();
++    }
++
+     private void setTableStateToNormal(Database db) {
+         for (BackupTableInfo tblInfo : jobInfo.tables.values()) {
+             if (skipRestoreRemoteTableIds.contains(tblInfo.id)) {
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/server/CatalogMgr.java` (modified, +4/-8)
+```diff
+@@ -100,7 +100,7 @@ public void createCatalog(CreateCatalogStmt stmt) throws DdlException {
+     }
+ 
+     public void createCatalogForRestore(Catalog catalog) throws DdlException {
+-        dropCatalogForRestore(catalog, false);
++        dropCatalogForRestore(catalog.getName());
+         createCatalog(catalog.getType(), catalog.getName(), catalog.getComment(), catalog.getConfig());
+     }
+ 
+@@ -152,13 +152,9 @@ public void createCatalog(String type, String catalogName, String comment, Map<S
+         }
+     }
+ 
+-    public void dropCatalogForRestore(Catalog catalog, boolean isReplay) {
+-        if (!isReplay && catalogExists(catalog.getName())) {
+-            DropCatalogStmt stmt = new DropCatalogStmt(catalog.getName());
+-            dropCatalog(stmt);
+-        } else if (isReplay) {
+-            DropCatalogLog dropCatalogLog = new DropCatalogLog(catalog.getName());
+-            replayDropCatalog(dropCatalogLog);
++    public void dropCatalogForRestore(String catalogName) {
++        if (catalogExists(catalogName)) {
++            dropCatalog(new DropCatalogStmt(catalogName));
+         }
+     }
+ 
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/BackupRestoreAnalyzer.java` (modified, +8/-2)
+```diff
+@@ -30,6 +30,7 @@
+ import com.starrocks.common.ErrorCode;
+ import com.starrocks.common.ErrorReport;
+ import com.starrocks.qe.ConnectContext;
++import com.starrocks.server.CatalogMgr;
+ import com.starrocks.server.GlobalStateMgr;
+ import com.starrocks.sql.ast.AstVisitorExtendInterface;
+ import com.starrocks.sql.ast.BackupStmt;
+@@ -83,10 +84,10 @@ public Void visitBackupStatement(BackupStmt backupStmt, ConnectContext context)
+ 
+                 if (backupStmt.allExternalCatalog()) {
+                     backupStmt.getExternalCatalogRefs().clear();
+-                    // get all catalog from CatalogMgr
++                    // get all catalog from CatalogMgr, except the hidden ones that belong to resources
+                     backupStmt.getExternalCatalogRefs().addAll(
+                             GlobalStateMgr.getCurrentState().getCatalogMgr().getCatalogs().keySet()
+-                                    .stream().filter(x -> !x.equalsIgnoreCase(InternalCatalog.DEFAULT_INTERNAL_CATALOG_NAME))
++                                    .stream().filter(CatalogMgr::isExternalCatalog)
+                                     .map(x -> new CatalogRef(x)).collect(Collectors.toList()));
+                 }
+ 
+@@ -199,6 +200,11 @@ private void validateExternalCatalogsForBackup(List<CatalogRef> catalogRefs) {
+                             "Do not support Backup/Restore the entire default catalog");
+                 }
+ 
++                if (CatalogMgr.ResourceMappingCatalog.isResourceMappingCatalog(catalogName)) {
++                    ErrorReport.reportSemanticException(ErrorCode.ERR_COMMON_ERROR,
++                            "Can not back up catalog " + catalogName + ", it belongs to an external resource");
++                }
++
+                 if (!GlobalStateMgr.getCurrentState().getCatalogMgr().catalogExists(catalogName)) {
+                     ErrorReport.reportSemanticException(ErrorCode.ERR_COMMON_ERROR,
+                             "external catalog " + catalogName + " does not existed.");
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/backup/RestoreJobExternalCatalogTest.java` (added, +221/-0)
+```diff
+@@ -0,0 +1,221 @@
++// Copyright 2021-present StarRocks, Inc. All rights reserved.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package com.starrocks.backup;
++
++import com.google.common.collect.Lists;
++import com.google.common.collect.Maps;
++import com.google.common.collect.Sets;
++import com.starrocks.backup.RestoreJob.RestoreJobState;
++import com.starrocks.backup.mv.MvRestoreContext;
++import com.starrocks.catalog.Catalog;
++import com.starrocks.catalog.ExternalCatalog;
++import com.starrocks.common.DdlException;
++import com.starrocks.server.CatalogMgr;
++import com.starrocks.server.GlobalStateMgr;
++import com.starrocks.sql.ast.AbstractBackupStmt.BackupObjectType;
++import com.starrocks.sql.ast.CatalogRef;
++import com.starrocks.sql.ast.DropCatalogStmt;
++import com.starrocks.sql.ast.LabelName;
++import com.starrocks.sql.ast.RestoreStmt;
++import com.starrocks.sql.parser.NodePosition;
++import com.starrocks.utframe.UtFrameUtils;
++import mockit.Invocation;
++import mockit.Mock;
++import mockit.MockUp;
++import org.junit.jupiter.api.AfterEach;
++import org.junit.jupiter.api.Assertions;
++import org.junit.jupiter.api.BeforeAll;
++import org.junit.jupiter.api.Test;
++
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.Set;
++import java.util.stream.Collectors;
++
++public class RestoreJobExternalCatalogTest {
++    private static final String OLD_URI = "thrift://127.0.0.1:9083";
++    private static final String SNAPSHOT_URI = "thrift://127.0.0.2:9083";
++    private static final String MAPPING_CATALOG = "resource_mapping_inside_catalog_hive_r1";
++
++    private static CatalogMgr catalogMgr;
++
++    @BeforeAll
++    public static void beforeClass() throws Exception {
++        UtFrameUtils.createMinStarRocksCluster();
++        catalogMgr = GlobalStateMgr.getCurrentState().getCatalogMgr();
++    }
++
++    @AfterEach
++    public void tearDown() {
++        for (String name : catalogMgr.getCatalogs().keySet()) {
++            if (name.startsWith("ext_")) {
++                catalogMgr.dropCatalog(new DropCatalogStmt(name));
++            }
++        }
++    }
++
++    private static Map<String, String> hiveConfig(String uri) {
++        Map<String, String> config = new HashMap<>();
++        config.put("type", "hive");
++        config.put("hive.metastore.uris", uri);
++        return config;
++    }
++
++    private static Catalog createLocalCatalog(String name) throws DdlException {
++        catalogMgr.createCatalog("hive", name, "local", hiveConfig(OLD_URI));
++        return catalogMgr.getCatalogByName(name);
++    }
++
++    private static Catalog snapshotCatalog(String name) {
++        return new ExternalCatalog(1L, name, "snapshot", hiveConfig(SNAPSHOT_URI));
++    }
++
++    private static RestoreJob createJob(List<Catalog> catalogs) {
++        BackupMeta backupMeta = new BackupMeta(Lists.newArrayList());
++        backupMeta.setCatalogs(catalogs);
++        RestoreJob job = new RestoreJob("restore_catalogs", "2026-12-09-00-00-00", -1, "", new BackupJobInfo(),
++                false, 1, 3600_000L, GlobalStateMgr.getCurrentState(), 1L, backupMeta, new MvRestoreContext());
++        job.setRepo(new Repository(1L, "repo", false, "bos://repo", null));
++        return job;
++    }
++
++    private static void assertLocalDefinition(String name) {
++        Catalog catalog = catalogMgr.getCatalogByName(name);
++        Assertions.assertNotNull(catalog, name);
++        Assertions.assertEquals("local", catalog.getComment());
++        Assertions.assertEquals(OLD_URI, catalog.getConfig().get("hive.metastore.uris"));
++    }
++
++    @Test
++    public void testCancelPendingJobKeepsExistingCatalogs() throws Exception {
++        Catalog existing = createLocalCatalog("ext_existing");
++        RestoreJob job = createJob(Lists.newArrayList(snapshotCatalog("ext_existing"), snapshotCatalog("ext_new")));
++
++        Assertions.assertTrue(job.cancel().ok());
++
++        Assertions.assertEquals(RestoreJobState.CANCELLED, job.getState());
++        Assertions.assertSame(existing, catalogMgr.getCatalogByName("ext_existing"));
++        Assertions.assertFalse(catalogMgr.catalogExists("ext_new"));
++    }
++
++    @Test
++    public void testCancelAfterRestoreRollsBackCatalogs() throws Exception {
++        createLocalCatalog("ext_existing");
++        Catalog untouched = createLocalCatalog("ext_untouched");
++        RestoreJob job = createJob(Lists.newArrayList(snapshotCatalog("ext_existing"), snapshotCatalog("ext_new")));
++
++        job.run(
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/analyzer/AnalyzeBackupRestoreTest.java` (modified, +23/-0)
+```diff
+@@ -23,6 +23,8 @@
+ import com.starrocks.common.Pair;
+ import com.starrocks.server.GlobalStateMgr;
+ import com.starrocks.sql.ast.BackupStmt;
++import com.starrocks.sql.ast.CatalogRef;
++import com.starrocks.sql.ast.DropResourceStmt;
+ import mockit.Mock;
+ import mockit.MockUp;
+ import org.junit.jupiter.api.Assertions;
+@@ -31,6 +33,7 @@
+ 
+ import java.util.ArrayList;
+ import java.util.Collection;
++import java.util.List;
+ 
+ import static com.starrocks.sql.analyzer.AnalyzeTestUtil.analyzeFail;
+ import static com.starrocks.sql.analyzer.AnalyzeTestUtil.analyzeSuccess;
+@@ -68,6 +71,26 @@ public Status initRepository() {
+         AnalyzeTestUtil.getStarRocksAssert().withCatalog(sqlCatalog);
      }
  
 +    @Test
-+    public void testListPartitionEstimateDoesNotMarkSharedTrue() throws Exception {
-+        // A list partition scan whose predicate is only partition conjuncts leaves ConstantOperator.TRUE once they are
-+        // removed. Its per-partition estimate must not mark the shared TRUE as estimated: the mark would make a later
-+        // scan with an already-applied predicate skip its column refinement.
-+        starRocksAssert.withTable("CREATE TABLE `test_list_partition_true` (\n" +
-+                "  `k1` int NOT NULL,\n" +
-+                "  `v1` int NULL\n" +
-+                ") ENGINE=OLAP\n" +
-+                "DUPLICATE KEY(`k1`)\n" +
-+                "PARTITION BY LIST (k1) (\n" +
-+                "PARTITION p1 VALUES IN (\"1\"),\n" +
-+                "PARTITION p2 VALUES IN (\"2\"),\n" +
-+                "PARTITION p3 VALUES IN (\"3\"),\n" +
-+                "PARTITION p4 VALUES IN (\"4\")\n" +
-+                ")\n" +
-+                "DISTRIBUTED BY HASH(`k1`) BUCKETS 1\n" +
-+                "PROPERTIES (\"replication_num\" = \"1\");");
-+        OlapTable table = (OlapTable) connectContext.getGlobalStateMgr().getLocalMetastore()
-+                .getDb("statistics_test").getTable("test_list_partition_true");
-+        table.getPartitions().forEach(partition ->
-+                partition.getDefaultPhysicalPartition().getLatestBaseIndex().setRowCount(1000));
-+        Partition p1 = table.getPartition("p1");
-+        ColumnRefOperator k1 = columnRefFactory.create("k1", IntegerType.INT, false);
-+        Column k1Column = table.getColumn("k1");
-+        new MockUp<StatisticsCalcUtils>() {
-+            @Mock
-+            public Map<Long, Statistics> getPartitionStatistics(Operator node, OlapTable olapTable,
-+                                                                Map<ColumnRefOperator, Column> columns,
-+                                                                Statistics.Builder statistics) {
-+                return Map.of(p1.getId(), Statistics.builder().setOutputRowCount(100)
-+                        .addColumnStatistic(k1, new ColumnStatistic(1, 1, 0, 4, 1)).build());
-+            }
-+        };
-+        LogicalOlapScanOperator olapScan = new LogicalOlapScanOperator(table, ImmutableMap.of(k1, k1Column),
-+                ImmutableMap.of(k1Column, k1), null, -1,
-+                new BinaryPredicateOperator(BinaryType.EQ, k1, ConstantOperator.createInt(1)),
-+                table.getBaseIndexMetaId(), List.of(p1.getId()), null, false, Lists.newArrayList(),
-+                Lists.newArrayList(), Lists.newArrayList(), false);
++    public void testBackupSkipsResourceMappingCatalogs() throws Exception {
++        AnalyzeTestUtil.getStarRocksAssert().withResource("CREATE EXTERNAL RESOURCE hive_res PROPERTIES (" +
++                "\"type\" = \"hive\", \"hive.metastore.uris\" = \"thrift://127.0.0.1:9083\")");
++        String mappingCatalog = "resource_mapping_inside_catalog_hive_hive_res";
++        Assertions.assertTrue(GlobalStateMgr.getCurrentState().getCatalogMgr().catalogExists(mappingCatalog));
 +        try {
-+            GroupExpression groupExpression = new GroupExpression(olapScan, Lists.newArrayList());
-+            groupExpression.setGroup(new Group(0));
-+            ExpressionContext expressionContext = new ExpressionContext(groupExpression);
-+            new StatisticsCalculator(expressionContext, columnRefFactory, optimizerContext).estimatorStats();
++            BackupStmt stmt = (BackupStmt) analyzeSuccess("BACKUP ALL EXTERNAL CATALOGS SNAPSHOT snapshot_label2 " +
++                    "TO `repo` PROPERTIES (\"type\" = \"full\",\"timeout\" = \"3600\");");
++            List<String> catalogs = stmt.getExternalCatalogRefs().stream().map(CatalogRef::getCatalogName).toList();
++            Assertions.assertTrue(catalogs.contains("catalog1"), catalogs.toString());
++            Assertions.assertFalse(catalogs.contains(mappingCatalog), catalogs.toString());
 +
-+            Statistics statistics = expressionContext.getStatistics();
-+            Assertions.assertEquals(100, statistics.getOutputRowCount(), 0.001);
-+            Assertions.assertEquals(1, statistics.getColumnStatistic(k1).getDistinctValuesCount(), 0.001);
-+            Assertions.assertFalse(ConstantOperator.TRUE.isNotEvalEstimate());
-+
-+            // a later scan whose predicate is TRUE once its applied conjuncts are removed still refines their columns
-+            testAnalyzedPartitionRowsDoNotFilterRemovedColumnsTwice();
++            analyzeFail("BACKUP EXTERNAL CATALOG (" + mappingCatalog + ") SNAPSHOT snapshot_label2 TO `repo` " +
++                    "PROPERTIES (\"type\" = \"full\",\"timeout\" = \"3600\");", "belongs to an external resource");
 +        } finally {
-+            ConstantOperator.TRUE.setNotEvalEstimate(false);
++            GlobalStateMgr.getCurrentState().getResourceMgr().dropResource(new DropResourceStmt("hive_res"));
 +        }
 +    }
 +
      @Test
-     public void testAnalyzedPartitionRowsAlreadyDropNulls() {
-         LogicalIcebergScanOperator scan = icebergScan("partitioned_db", "t1");
+     public void testBackup() {
+         analyzeSuccess("BACKUP SNAPSHOT test.snapshot_label2 TO `repo` ON ( t0, t1 ) " +
+```
+
+---
+
+### Incident Patch 3: `447849c8` (2026-12-11)
+**Commit Message**: [BugFix] Exit a failed BE start without running static destructors (#86650)
+
+Signed-off-by: Kevin Cai <[REDACTED_EMAIL]>
+Co-authored-by: Kevin Cai <[REDACTED_EMAIL]>
+
+**File**: `be/src/compute_env/staros/staros_worker_runtime.cpp` (modified, +5/-4)
+```diff
+@@ -417,10 +417,10 @@ std::shared_ptr<staros::starlet::Starlet> get_starlet() {
+     return std::atomic_load(&g_starlet);
+ }
+ 
+-void init_staros_worker(const std::shared_ptr<starcache::StarCache>& star_cache,
+-                        TableMetricsManager* table_metrics_mgr) {
++Status init_staros_worker(const std::shared_ptr<starcache::StarCache>& star_cache,
++                          TableMetricsManager* table_metrics_mgr) {
+     if (std::atomic_load(&g_starlet) != nullptr) {
+-        return;
++        return Status::OK();
+     }
+ 
+     if (star_cache) {
+@@ -486,7 +486,7 @@ void init_staros_worker(const std::shared_ptr<starcache::StarCache>& star_cache,
+     fslib::FLAGS_star_cache_block_size_bytes = config::starlet_star_cache_block_size_bytes;
+ 
+     // Before the starlet runtime exists, so that no read stream is ever created unscheduled.
+-    EXIT_IF_ERROR(enable_remote_io_scheduler());
++    RETURN_IF_ERROR(enable_remote_io_scheduler());
+ 
+     staros::starlet::StarletConfig starlet_config;
+     starlet_config.rpc_port = config::starlet_port;
+@@ -498,6 +498,7 @@ void init_staros_worker(const std::shared_ptr<starcache::StarCache>& star_cache,
+     std::atomic_store(&g_worker, std::move(worker));
+     starlet->init(starlet_config);
+     starlet->start();
++    return Status::OK();
+ }
+ 
+ void shutdown_staros_worker() {
+```
+
+**File**: `be/src/compute_env/staros/staros_worker_runtime.h` (modified, +2/-2)
+```diff
+@@ -50,8 +50,8 @@ std::shared_ptr<StarOSWorker> get_staros_worker();
+ // any moment, and a raw pointer would dangle across the blocking starmgr RPCs behind these calls.
+ std::shared_ptr<staros::starlet::Starlet> get_starlet();
+ 
+-void init_staros_worker(const std::shared_ptr<starcache::StarCache>& star_cache,
+-                        TableMetricsManager* table_metrics_mgr = nullptr);
++Status init_staros_worker(const std::shared_ptr<starcache::StarCache>& star_cache,
++                          TableMetricsManager* table_metrics_mgr = nullptr);
+ void shutdown_staros_worker();
+ void set_starlet_in_shutdown();
+ 
+```
+
+**File**: `be/src/service/service_be/CMakeLists.txt` (modified, +1/-0)
+```diff
+@@ -24,6 +24,7 @@ set(SERVICE_BE_FILES
+     http_service.cpp
+     internal_service.cpp
+     starrocks_be.cpp
++    start_failure.cpp
+     arrow_flight_sql_service.cpp
+     arrow_flight_auth_server_middleware.cpp
+     arrow_flight_call_header_utils.cpp
+```
+
+**File**: `be/src/service/service_be/starrocks_be.cpp` (modified, +35/-40)
+```diff
+@@ -32,7 +32,6 @@
+ #include "common/config_ingest_fwd.h"
+ #include "common/config_lake_fwd.h"
+ #include "common/config_network_fwd.h"
+-#include "common/glog_init.h"
+ #include "common/metrics/process_metrics_registry.h"
+ #include "common/process_exit.h"
+ #include "common/status.h"
+@@ -57,6 +56,7 @@
+ #include "service/service_be/arrow_flight_sql_service.h"
+ #include "service/service_be/http_service.h"
+ #include "service/service_be/internal_service.h"
++#include "service/service_be/start_failure.h"
+ #include "storage/lake/metacache.h"
+ #include "storage/storage_env.h"
+ #ifndef __APPLE__
+@@ -95,7 +95,7 @@ StorageEngine* init_storage_engine(RuntimeEnv* runtime_env, std::vector<StorePat
+     options.need_write_cluster_id = !as_cn;
+     StorageEngine* engine = nullptr;
+ 
+-    EXIT_IF_ERROR(StorageEngine::open(options, &engine));
++    EXIT_START_IF_ERROR(StorageEngine::open(options, &engine));
+ 
+     return engine;
+ }
+@@ -164,11 +164,12 @@ extern void shutdown_tracer();
+ void start_be(const std::vector<StorePath>& paths, bool as_cn) {
+     std::string process_name = as_cn ? "CN" : "BE";
+ 
++    // A failed start step leaves through exit_on_start_failure() (or EXIT_START_IF_ERROR), never exit(): once the
++    // caches are up, exit() aborts in a static destructor instead of exiting with the error code.
+     int start_step = 1;
+ #ifdef USE_STAROS
+-    // Before any cache or thread exists, so that refusing an invalid value is a clean exit: an exit() once the
+-    // data cache is up aborts in its static destructor.
+-    EXIT_IF_ERROR(validate_remote_io_scheduler_config());
++    // Before any cache or thread exists, so that an invalid value is refused before anything starts.
++    EXIT_START_IF_ERROR(validate_remote_io_scheduler_config());
+ #endif
+     // Metric singletons keep registry back-pointers, so the process registry must outlive shutdown.
+     static auto* process_metrics_registry = new ProcessMetricsRegistry("starrocks_be");
+@@ -178,27 +179,27 @@ void start_be(const std::vector<StorePath>& paths, bool as_cn) {
+     LOG(INFO) << process_name << " start step " << start_step++ << ": daemon threads start successfully";
+ 
+ #ifndef __APPLE__
+-    EXIT_IF_ERROR(
++    EXIT_START_IF_ERROR(
+             connector::init_builtin_connector_runtime(std::string(getenv("STARROCKS_HOME")) + "/lib/jdbc_drivers"));
+     LOG(INFO) << process_name << " start step " << start_step++ << ": connector runtime init successfully";
+ #endif
+ 
+     // init network option
+     if (!BackendOptions::init(as_cn)) {
+-        exit(-1);
++        exit_on_start_failure(-1);
+     }
+     LOG(INFO) << process_name << " start step " << start_step++ << ": backend network options init successfully";
+ 
+     auto* platform_env = PlatformEnv::GetInstance();
+     PlatformEnvOptions platform_env_options;
+     platform_env_options.metrics = process_metrics_registry->root_registry();
+     platform_env_options.store_paths = paths;
+-    EXIT_IF_ERROR(platform_env->init(std::move(platform_env_options)));
++    EXIT_START_IF_ERROR(platform_env->init(std::move(platform_env_options)));
+     LOG(INFO) << process_name << " start step " << start_step++ << ": platform env init successfully";
+ 
+     // init runtime env
+     auto* runtime_env = RuntimeEnv::GetInstance();
+-    EXIT_IF_ERROR(runtime_env->init(process_metrics_registry->root_registry()));
++    EXIT_START_IF_ERROR(runtime_env->init(process_metrics_registry->root_registry()));
+     LOG(INFO) << process_name << " start step " << start_step++ << ": runtime env init successfully";
+ 
+     // cache env should be initialized before init_storage_engine,
+@@ -216,7 +217,7 @@ void start_be(const std::vector<StorePath>& paths, bool as_cn) {
+     cache_init_options.metrics = process_metrics_registry->root_registry();
+     cache_init_options.process_mem_limit = runtime_env->process_mem_limit();
+     cache_init_options.process_mem_tracker = runtime_env->process_mem_tracker();
+-    EXIT_IF_ERROR(cache_env->init(cache_init_options));
++    EXIT_START_IF_ERROR(cache_env->init(cache_init_options));
+     LOG(INFO) << process_name << " start step " << start_step++ << ": cache env init successfully";
+ #else
+     // On macOS, skip DataCache initialization
+@@ -228,21 +229,21 @@ void start_be(const std::vector<StorePath>& paths, bool as_cn) {
+     LOG(INFO) << process_name << " start step " << start_step++ << ": storage engine init successfully";
+ 
+     auto* exec_env = ExecEnv::GetInstance();
+-    EXIT_IF_ERROR(connector::bootstrap_builtin_connectors());
++    EXIT_START_IF_ERROR(connector::bootstrap_builtin_connectors());
+     auto* process_metrics = process_metrics_registry->root_registry();
+-    EXIT_IF_ERROR(runtime_env->init_execution_thread_pools(process_metrics));
++    EXIT_START_IF_ERROR(runtime_env->init_execution_thread_pools(process_metrics));
+     register_pipeline_prepare_pool_metric_hook(runtime_env);
+ 
+     auto compute_env = std::make_unique<ComputeEnv>();
+-    EXIT_IF_ERROR(compute_env->init(make_compute_env_options(runtime
+```
+
+**File**: `be/src/service/service_be/start_failure.cpp` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
++// Copyright 2021-present StarRocks, Inc. All rights reserved.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#include "service/service_be/start_failure.h"
++
++#include <glog/logging.h>
++#include <unistd.h>
++
++#include <cstdio>
++
++namespace starrocks {
++
++void exit_on_start_failure(int exit_code) {
++    // Flush rather than shut glog down: shutdown_logging() may only run once, and _exit() skips the
++    // static destructors that would otherwise flush the buffered log lines.
++    google::FlushLogFiles(google::GLOG_INFO);
++    std::fflush(nullptr);
++    _exit(exit_code);
++}
++
++void exit_on_start_failure(const Status& status) {
++    LOG(ERROR) << status.message();
++    exit_on_start_failure(1);
++}
++
++} // namespace starrocks
+```
+
+**File**: `be/src/service/service_be/start_failure.h` (added, +44/-0)
+```diff
+@@ -0,0 +1,44 @@
++// Copyright 2021-present StarRocks, Inc. All rights reserved.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include "common/status.h"
++
++namespace starrocks {
++
++// Ends the BE process with `exit_code` after a start-up step failed, without running atexit handlers or
++// static destructors: log files and stdio are flushed, then the process leaves through _exit().
++//
++// Once the caches and background threads are up, exit() destroys statics those threads still use. It
++// also aborts the process outright when a cache is up: the StarCache that starlet keeps in a static
++// shared_ptr closes its RocksDB instance from that static's destructor, which runs after RocksDB's own
++// static PeriodicWorkScheduler is gone, so the close locks a destroyed mutex and RocksDB aborts with
++// "pthread lock: Invalid argument". A failed start must exit with its code, not leave a crash behind.
++[[noreturn]] void exit_on_start_failure(int exit_code);
++
++// Logs `status` and ends the process through exit_on_start_failure(1).
++[[noreturn]] void exit_on_start_failure(const Status& status);
++
++} // namespace starrocks
++
++// Like EXIT_IF_ERROR, but ends the process through exit_on_start_failure(). Use it in the BE start-up
++// sequence, where a failure can come after caches or background threads exist.
++#define EXIT_START_IF_ERROR(stmt)                         \
++    do {                                                  \
++        auto&& status__ = (stmt);                         \
++        if (!status__.ok()) {                             \
++            ::starrocks::exit_on_start_failure(status__); \
++        }                                                 \
++    } while (false)
+```
+
+**File**: `be/test/CMakeLists.txt` (modified, +1/-0)
+```diff
+@@ -174,6 +174,7 @@ set(EXEC_FILES
+         ./base/auth/auth_info_test.cpp
+         ./service/service_be/http_auth_response_test.cpp
+         ./service/service_be/internal_service_test.cpp
++        ./service/service_be/start_failure_test.cpp
+         )
+ 
+ if (NOT APPLE)
+```
+
+**File**: `be/test/service/service_be/start_failure_test.cpp` (added, +62/-0)
+```diff
+@@ -0,0 +1,62 @@
++// Copyright 2021-present StarRocks, Inc. All rights reserved.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#include "service/service_be/start_failure.h"
++
++#include <gtest/gtest.h>
++
++#include <cstdlib>
++#include <string>
++
++#include "common/status.h"
++
++namespace starrocks {
++
++// The death tests fork and re-run the binary; the threadsafe style is the one that is safe with the
++// threads the test environment has already started. The previous style comes back after each test.
++class StartFailureTest : public testing::Test {
++protected:
++    void SetUp() override { testing::FLAGS_gtest_death_test_style = "threadsafe"; }
++    void TearDown() override { testing::FLAGS_gtest_death_test_style = _death_test_style; }
++
++private:
++    std::string _death_test_style = testing::FLAGS_gtest_death_test_style;
++};
++
++// The atexit handler stands in for the static destructor that aborts a failed BE start which leaves
++// through exit(): the process only ends with the given code if the handler never runs.
++TEST_F(StartFailureTest, exit_on_start_failure_skips_static_destructors) {
++    EXPECT_EXIT(
++            {
++                std::atexit([] { std::abort(); });
++                exit_on_start_failure(3);
++            },
++            testing::ExitedWithCode(3), "");
++}
++
++TEST_F(StartFailureTest, exit_start_if_error_logs_status_and_exits_with_1) {
++    EXPECT_EXIT(
++            {
++                std::atexit([] { std::abort(); });
++                EXIT_START_IF_ERROR(Status::InternalError("start step failed"));
++            },
++            testing::ExitedWithCode(1), "start step failed");
++}
++
++TEST_F(StartFailureTest, exit_start_if_error_continues_on_ok) {
++    EXIT_START_IF_ERROR(Status::OK());
++    SUCCEED();
++}
++
++} // namespace starrocks
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #86470** (2026-12-10): [Doc] Remove the deleted pipeline_analytic_enable_ignore_nulls_streaming BE config (@trueeyu)
-- **PR #86468** (2026-12-10): [Refactor] Restructure the external table scan statistics code (@starrocks-bot[bot])
-- **PR #86467** (2026-12-10): [BugFix] Do not mark the shared TRUE constant as estimated in list partition cardinality estimation (@starrocks-bot[bot])
-- **PR #86466** (2026-12-10): [BugFix] Fix optimizer not correctly setting NDV for outer joins (backport #82205) (backport #84701) (@mergify[bot])
-- **PR #86465** (2026-12-10): [Enhancement] Make BROADCAST_JOIN_MEM_EXCEED_PENALTY factor configurable through session variables (backport #80941) (@mergify[bot])
-- **PR #86464** (2026-12-10): [Enhancement] Implement lead operator streaming (backport #79333) (@mergify[bot])
+- **PR #86787** (2026-12-12): [BugFix] Fail the storage volume access check when the temp file cannot be deleted (backport #85102) (backport #86411) (@mergify[bot])
+- **PR #86786** (2026-12-12): [BugFix] Make ThreadPoolToken::wait() report tasks dropped by a shutdown (backport #86326) (backport #86377) (@mergify[bot])
+- **PR #86785** (2026-12-12): [BugFix] Drop lake compactions whose input rowsets were all replaced (backport #86369) (backport #86386) (@mergify[bot])
+- **PR #86784** (2026-12-12): [BugFix] Support FILTER (WHERE ...) on GROUP_CONCAT / STRING_AGG (backport #86259) (backport #86303) (@mergify[bot])
+- **PR #86783** (2026-12-12): [BugFix] Do not answer an Iceberg GROUP BY from file min/max when a grouping key was transform-partitioned under an older spec (backport #86339) (backport #86348) (@mergify[bot])
+- **PR #86781** (closed): [Refactor] Let a data sink say whether it is a connector file sink (@hit2024)
 
 ---
 
@@ -2467,74 +2802,31 @@ Co-authored-by: tqqq <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Make ThreadPoolToken::wait() report tasks dropped by a shutdown
+## X. [Tool] SQL-tester: run CLEANUP with the uuids the case's statements got
 
 **RULE**:
-When implementing operations in `be/src/common/thread/threadpool.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/lib/choose_cases.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b0a2175f`: [BugFix] Make ThreadPoolToken::wait() report tasks dropped by a shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `285f8af7`: [Tool] SQL-tester: run CLEANUP with the uuids the case's statements got. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `be/src/common/thread/threadpool.cpp`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/lib/choose_cases.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-
-// What a finished wait reports when a shutdown discarded 'num_dropped_tasks' queued tasks. Built after the pool lock
-// is released, since a non-OK status allocates.
-Status dropped_tasks_status(int64_t num_dropped_tasks) {
-    if (num_dropped_tasks > 0) {
-        return Status::Aborted(strings::Substitute(
-                "$0 queued tasks were dropped by a thread pool shutdown without running", num_dropped_tasks));
-    }
-    return Status::OK();
-}
-Status ThreadPoolToken::wait() {
-    int64_t num_dropped_tasks = 0;
-    {
-        std::unique_lock l(_pool->_lock);
-        _pool->check_not_pool_thread_unlocked();
-        _not_running_cond.wait(l, [&]() { return !is_active(); });
-        num_dropped_tasks = _num_dropped_tasks;
-    return dropped_tasks_status(num_dropped_tasks);
-ThreadPoolToken::WaitResult ThreadPoolToken::wait_for(const MonoDelta& delta) {
-    int64_t num_dropped_tasks = 0;
-    {
-        std::unique_lock l(_pool->_lock);
-        _pool->check_not_pool_thread_unlocked();
-        if (!_not_running_cond.wait_for(l, std::chrono::nanoseconds(delta.ToNanoseconds()),
-                                        [&]() { return !is_active(); })) {
-            return WaitResult{false
+            # CLEANUP statements as written, ${uuidN} not replaced; tearDown runs the replaced ones (see _init_data)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-void ThreadPoolToken::wait() {
-    std::unique_lock l(_pool->_lock);
-    _pool->check_not_pool_thread_unlocked();
-    _not_running_cond.wait(l, [&]() { return !is_active(); });
-}
-
-Status ThreadPoolToken::wait_and_check_dropped() {
-    std::unique_lock l(_pool->_lock);
-    _pool->check_not_pool_thread_unlocked();
-    _not_running_cond.wait(l, [&]() { return !is_active(); });
-    if (_num_dropped_tasks > 0) {
-        return Status::Aborted(Substitute("$0 queued tasks were dropped by a thread pool shutdown without running",
-                                          _num_dropped_tasks));
-    return Status::OK();
-bool ThreadPoolToken::wait_for(const MonoDelta& delta) {
-    std::unique_lock l(_pool->_lock);
-    _pool->check_not_pool_thread_unlocked();
-    return _not_running_cond.wait_for(l, std::chrono::nanoseconds(delta.ToNanoseconds()),
-                                      [&]() { return !is_active(); });
+            # custom cleanup commands
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b0a2175f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `285f8af7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T05:26:12.176Z",
+  "last_updated": "2026-12-12T05:37:13.966Z",
   "total_records": 3878,
   "domains": {
     "A": {
@@ -18439,8 +18439,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "e340647953d781a802c06a5278784cd48cfc944ca4da7363a1ed83ab2300903d",
-      "created_at": "2026-12-10T02:59:17.140Z"
+      "content_hash": "b693269e9309177aeca0efa0ed9cc10a27728ed261beab70cd49f3e1329a079e",
+      "created_at": "2026-12-12T05:37:06.575Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -18517,8 +18517,8 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-learnings-technical-construction-intelligence-starrocks-star.md",
       "repository": "starrocks-starrocks-learnings",
-      "content_hash": "13582883999fd053d3ff97c0050428c9f1d0ac19ca3730656923dc75a1966199",
-      "created_at": "2026-12-10T02:59:24.292Z"
+      "content_hash": "499b0e7d9a01e133e882a4528b8573df98c344bd42d933a4c803571af45154f7",
+      "created_at": "2026-12-12T05:37:13.966Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants",
@@ -34216,8 +34216,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-reranker-v2-m3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-research-knowledge-intelligence-baai-bge-reranker-v2-.md",
       "repository": "BAAI/bge-reranker-v2-m3",
-      "content_hash": "8e8e9183b2108c8311123f4666704876296ba457cfb33cb639cbd07fc5bcbb47",
-      "created_at": "2026-12-11T04:05:05.580Z"
+      "content_hash": "a6d6631d868911461cf1ef984be99df8e6473ef7720d79d0d68b4e424d709d8f",
+      "created_at": "2026-12-12T05:36:51.549Z"
     },
     "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants",
@@ -34276,8 +34276,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-reranker-v2-m3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-learnings-research-knowledge-intelligence-hf-baai-bge.md",
       "repository": "hf-baai-bge-reranker-v2-m3-learnings",
-      "content_hash": "23b1b95f4842eaedba5cbdcc2250d745974e2030dc1bd24c83133b99f07dc277",
-      "created_at": "2026-12-11T04:05:30.656Z"
+      "content_hash": "5073d371e7778c653e94fd754bbb14ec57f520835c0fc5d098b8991da78dc48f",
+      "created_at": "2026-12-12T05:37:12.435Z"
     },
     "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants",
@@ -34345,8 +34345,8 @@
       "title": "Deployment & Operations Intelligence: kubearmor/KubeArmor Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-deployment-operations-intelligence-kubearmor-kubearmor-core-.md",
       "repository": "kubearmor/KubeArmor",
-      "content_hash": "f185d4def8e0f54ae42cade0e6ed0c23287e5e365efb39ae815a9002a00e1894",
-      "created_at": "2026-12-09T23:36:14.968Z"
+      "content_hash": "fd4f0af28795a19a14a2b3f825ab367ed8a2e0843eb79d823c4f70f20f38dca7",
+      "created_at": "2026-12-12T05:36:53.098Z"
     },
     "domain_intelligence-deployment-operations-intelligence-kubearmor-kubearmor-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-kubearmor-kubearmor-learnings-core-invariants",
@@ -34354,8 +34354,8 @@
       "title": "Deployment & Operations Intelligence: kubearmor-kubearmor-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-learnings-deployment-operations-intelligence-kubearmor-kubea.md",
       "repository": "kubearmor-kubearmor-learnings",
-      "content_hash": "f7f690f3944b9bc16a9f5b06dafb0bbe0d10ce4df859de2eeb4b383c5a8b8eda",
-      "created_at": "2026-12-09T23:36:26.002Z"
+      "content_hash": "beeeaa83e7a78ab18410ee1ccb54a9714010d413b73656142f8e3a0c588cd092",
+      "created_at": "2026-12-12T05:37:11.087Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhaliq-minimax-h3-image-character-swap-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhaliq-minimax-h3-image-character-swap-core-inv",

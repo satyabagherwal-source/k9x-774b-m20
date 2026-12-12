@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T05:26:12.503Z",
+  "last_updated": "2026-12-12T05:37:14.230Z",
   "total_verified_learnings": 9292,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34384,
+  "total_items": 34389,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -234210,7 +234210,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
       "source_version": "hf-baai-bge-reranker-v2-m3",
-      "content_hash": "cf8bf1d42ee2ce4dc8d07c13983fa8512f5deeb87e61c92627c4cbba617157e8",
+      "content_hash": "397670f94a1c11779caa5b57fda7118bef39af10fa13dcc9784d947cd69af002",
       "dossier_path": "07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md",
       "promoted_rules": [
@@ -234230,7 +234230,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T04:05:04.889Z",
+      "verified_at": "2026-12-12T05:36:50.865Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241821,8 +241821,8 @@
       "slug": "starrocks-starrocks",
       "platform": "github",
       "source_url": "https://github.com/StarRocks/starrocks",
-      "source_version": "cb4c6cc6",
-      "content_hash": "13f9c23b6a6244a5939062967e9309806600c96761564449a9c4817d8b9c9cb7",
+      "source_version": "d1ec07c9",
+      "content_hash": "f3af7a72310ecca25f93cdb065c318cd45c5d96dde5e5d5b4c4016a73a50c0bf",
       "dossier_path": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "promoted_rules": [
@@ -241955,6 +241955,11 @@
           "number": 13262,
           "title": "[BugFix] Make ThreadPoolToken::wait() report tasks dropped by a shutdown",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13617,
+          "title": "[Tool] SQL-tester: run CLEANUP with the uuids the case's statements got",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241962,7 +241967,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T02:59:16.234Z",
+      "verified_at": "2026-12-12T05:37:05.655Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242004,10 +242009,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "repository": "StarRocks/starrocks",
-      "source_version": "cb4c6cc6",
-      "content_hash": "e340647953d781a802c06a5278784cd48cfc944ca4da7363a1ed83ab2300903d",
+      "source_version": "d1ec07c9",
+      "content_hash": "b693269e9309177aeca0efa0ed9cc10a27728ed261beab70cd49f3e1329a079e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T02:59:17.140Z"
+      "persisted_at": "2026-12-12T05:37:06.575Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks",
@@ -242016,10 +242021,10 @@
       "relative_path": "08_VERIFICATION/starrocks-starrocks-verification-protocol-empirical-defect-shield-for-starrocks-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarRocks/starrocks",
       "repository": "StarRocks/starrocks",
-      "source_version": "cb4c6cc6",
-      "content_hash": "1a06fe24b1b65796a194a89be0bc7b2d6a8fffd1a5be3498dfbcb5d0e88b5cf4",
+      "source_version": "d1ec07c9",
+      "content_hash": "85bc839f15f2c935b9fe0113ed7883fcf73768dbcbc538a13a50e77e1b4c6d9f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T02:59:17.396Z"
+      "persisted_at": "2026-12-12T05:37:06.827Z"
     },
     "learn-huggingface-autotrust-jev-27b-vl": {
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
@@ -242147,9 +242152,9 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "13582883999fd053d3ff97c0050428c9f1d0ac19ca3730656923dc75a1966199",
+      "content_hash": "499b0e7d9a01e133e882a4528b8573df98c344bd42d933a4c803571af45154f7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T02:59:24.292Z"
+      "persisted_at": "2026-12-12T05:37:13.966Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings",
@@ -242159,9 +242164,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for starrocks-starrocks-learnings",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f7db1faa8634f3b776866605a96d2ba09ce534448f2adda697431b0c39adb37",
+      "content_hash": "e08c905ae2bd30a3e9806258fb2b7ca3fe833cdd5fb3cffb74aee3ca179076f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T02:59:24.566Z"
+      "persisted_at": "2026-12-12T05:37:14.230Z"
     },
     "learn-github-oven-sh-bun": {
       "learning_id": "learn-github-oven-sh-bun",
@@ -310145,9 +310150,9 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-reranker-v2-m3 Core Invariants",
       "repository": "BAAI/bge-reranker-v2-m3",
       "source_version": "hf-baai-bge-reranker-v2-m3",
-      "content_hash": "8e8e9183b2108c8311123f4666704876296ba457cfb33cb639cbd07fc5bcbb47",
+      "content_hash": "a6d6631d868911461cf1ef984be99df8e6473ef7720d79d0d68b4e424d709d8f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T04:05:05.580Z"
+      "persisted_at": "2026-12-12T05:36:51.549Z"
     },
     "rule-9310": {
       "learning_id": "rule-9310",
@@ -310357,9 +310362,9 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-reranker-v2-m3-learnings Core Invariants",
       "repository": "hf-baai-bge-reranker-v2-m3-learnings",
       "source_version": "HEAD",
-      "content_hash": "23b1b95f4842eaedba5cbdcc2250d745974e2030dc1bd24c83133b99f07dc277",
+      "content_hash": "5073d371e7778c653e94fd754bbb14ec57f520835c0fc5d098b8991da78dc48f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T04:05:30.656Z"
+      "persisted_at": "2026-12-12T05:37:12.435Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-callstack-agent-device-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-callstack-agent-device-learnings",
@@ -310642,8 +310647,8 @@
       "slug": "kubearmor-kubearmor",
       "platform": "github",
       "source_url": "https://github.com/kubearmor/KubeArmor",
-      "source_version": "5e1563f4",
-      "content_hash": "47da01c4148bf5bdadc0001b7d0803746874647b5162ef886b868918155c4c5c",
+      "source_version": "3e4f7afe",
+      "content_hash": "0b636371aafd260fd9507be6fa96a7cff50e106903451c744f3e4b50ecbe5eec",
       "dossier_path": "07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md",
       "promoted_rules": [
@@ -310671,6 +310676,11 @@
           "number": 13239,
           "title": "pin k3s to v1.37.2 and log pods and events on failure",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13616,
+          "title": "restore tcp_connect and tcp_accept events",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -310678,7 +310688,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T23:36:13.949Z",
+      "verified_at": "2026-12-12T05:36:52.113Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -310720,10 +310730,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-deployment-operations-intelligence-kubearmor-kubearmor-core-.md",
       "title": "Deployment & Operations Intelligence: kubearmor/KubeArmor Core Invariants",
       "repository": "kubearmor/KubeArmor",
-      "source_version": "5e1563f4",
-      "content_hash": "f185d4def8e0f54ae42cade0e6ed0c23287e5e365efb39ae815a9002a00e1894",
+      "source_version": "3e4f7afe",
+      "content_hash": "fd4f0af28795a19a14a2b3f825ab367ed8a2e0843eb79d823c4f70f20f38dca7",
       "domain_letter": "L",
-      "persisted_at": "2026-12-09T23:36:14.968Z"
+      "persisted_at": "2026-12-12T05:36:53.098Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-kubearmor-kubearmor": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-kubearmor-kubearmor",
@@ -310732,10 +310742,10 @@
       "relative_path": "12_DECISIONS/ADR-kubearmor-kubearmor-adr-subsystem-boundary-modular-decoupling-in-kubearmor-kubea.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in kubearmor/KubeArmor",
       "repository": "kubearmor/KubeArmor",
-      "source_version": "5e1563f4",
-      "content_hash": "8dd4fdf98b66a095d572721ba14c30c6e2d19b41fcd3b5f17af06d043770c178",
+      "source_version": "3e4f7afe",
+      "content_hash": "e305781451d7ac27eed4f98cbb4a00d6d69d24746883e6cdb76774b53a8e9e40",
       "domain_letter": "L",
-      "persisted_at": "2026-12-09T23:36:15.234Z"
+      "persisted_at": "2026-12-12T05:36:53.373Z"
     },
     "agent_contract-agent-contract-kubearmor-kubearmor-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-kubearmor-kubearmor-autonomous-specialist-persona",
@@ -310744,10 +310754,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/kubearmor-kubearmor-agent-contract-kubearmor-kubearmor-autonomous-specialist-per.md",
       "title": "Agent Contract: kubearmor/KubeArmor Autonomous Specialist Persona",
       "repository": "kubearmor/KubeArmor",
-      "source_version": "5e1563f4",
-      "content_hash": "9cbe1ca221f8a889b3396cf0f2cc59aa35b2a487683e02563a8aaa6e11e968b7",
+      "source_version": "3e4f7afe",
+      "content_hash": "df23604bd5485b0c7fab492d27336ab587ed284854b2a51342cee007f5364928",
       "domain_letter": "L",
-      "persisted_at": "2026-12-09T23:36:15.471Z"
+      "persisted_at": "2026-12-12T05:36:53.604Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kubearmor-kubearmor": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubearmor-kubearmor",
@@ -310756,10 +310766,10 @@
       "relative_path": "08_VERIFICATION/kubearmor-kubearmor-verification-protocol-empirical-defect-shield-for-kubearmor-.md",
       "title": "Verification Protocol: Empirical Defect Shield for kubearmor/KubeArmor",
       "repository": "kubearmor/KubeArmor",
-      "source_version": "5e1563f4",
-      "content_hash": "d273d86ff3afe7be84173a0ee8f6bc96e43277bbc28e7f48951e55d79ab8d47f",
+      "source_version": "3e4f7afe",
+      "content_hash": "de3befa396dd9c0b003587b4a89f9b77770173d7405b8730e9d82b46a7a1c23c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T23:36:15.724Z"
+      "persisted_at": "2026-12-12T05:36:53.841Z"
     },
     "rule-9319": {
       "learning_id": "rule-9319",
@@ -310821,9 +310831,9 @@
       "title": "Deployment & Operations Intelligence: kubearmor-kubearmor-learnings Core Invariants",
       "repository": "kubearmor-kubearmor-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7f690f3944b9bc16a9f5b06dafb0bbe0d10ce4df859de2eeb4b383c5a8b8eda",
+      "content_hash": "beeeaa83e7a78ab18410ee1ccb54a9714010d413b73656142f8e3a0c588cd092",
       "domain_letter": "L",
-      "persisted_at": "2026-12-09T23:36:26.002Z"
+      "persisted_at": "2026-12-12T05:37:11.087Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-kubearmor-kubearmor-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-kubearmor-kubearmor-learnings",
@@ -310833,9 +310843,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in kubearmor-kubearmor-learnings",
       "repository": "kubearmor-kubearmor-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec83b85448fa113271ab5d236e6a8d337cac3bb7ead7c12b7b5727a376cdf865",
+      "content_hash": "da6cb597eae0ed9fced898d7c3fd11f916db2f9ef362fd019915a240dbf7dd33",
       "domain_letter": "L",
-      "persisted_at": "2026-12-09T23:36:26.288Z"
+      "persisted_at": "2026-12-12T05:37:11.351Z"
     },
     "agent_contract-agent-contract-kubearmor-kubearmor-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-kubearmor-kubearmor-learnings-autonomous-specialist-persona",
@@ -310845,9 +310855,9 @@
       "title": "Agent Contract: kubearmor-kubearmor-learnings Autonomous Specialist Persona",
       "repository": "kubearmor-kubearmor-learnings",
       "source_version": "HEAD",
-      "content_hash": "f975a92a129f7bbf220e622c5e173feb7de6082cd38dbde6e91815d1e6d9e199",
+      "content_hash": "5e0c092bb52d4ee4e3c6f0f367ed9f83412eccca59ed5f902453d2bf67af5a3b",
       "domain_letter": "L",
-      "persisted_at": "2026-12-09T23:36:26.526Z"
+      "persisted_at": "2026-12-12T05:37:11.579Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kubearmor-kubearmor-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubearmor-kubearmor-learnings",
@@ -310857,9 +310867,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kubearmor-kubearmor-learnings",
       "repository": "kubearmor-kubearmor-learnings",
       "source_version": "HEAD",
-      "content_hash": "486e7ddf8011c072315ea75f8bea9cdf57a09f02480b54f092d2fe9c81072e16",
+      "content_hash": "9b1f491b93b8f6da006729e22c867a1176711bdd4128a23101c20a2129277b5b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T23:36:26.754Z"
+      "persisted_at": "2026-12-12T05:37:11.817Z"
     },
     "candidate_directive-desktop-hotspot-base64-intrinsic": {
       "item_id": "candidate_directive-desktop-hotspot-base64-intrinsic",
@@ -479908,6 +479918,70 @@
       "content_hash": "82616d5286f047cee4aa26f427501270e93f97355194593075571a4b75704008",
       "domain_letter": "H",
       "persisted_at": "2026-12-12T05:26:09.745Z"
+    },
+    "rule-13616": {
+      "learning_id": "rule-13616",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13616,
+      "title": "restore tcp_connect and tcp_accept events",
+      "source_url": "https://github.com/kubearmor/KubeArmor",
+      "source_version": "3e4f7afe",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T05:36:52.113Z"
+    },
+    "candidate_directive-restore-tcp_connect-and-tcp_accept-events": {
+      "item_id": "candidate_directive-restore-tcp_connect-and-tcp_accept-events",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FWAT-restore-tcp_connect-and-tcp_accept-events.md",
+      "title": "restore tcp_connect and tcp_accept events",
+      "repository": "kubearmor/KubeArmor",
+      "source_version": "3e4f7afe",
+      "content_hash": "a5e4b9fb9bb3992c391c42113dc1c6e16af81b34a30141038df9ce745312a118",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-12T05:36:52.810Z"
+    },
+    "rule-13617": {
+      "learning_id": "rule-13617",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13617,
+      "title": "[Tool] SQL-tester: run CLEANUP with the uuids the case's statements got",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "d1ec07c9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T05:37:05.655Z"
+    },
+    "candidate_directive-tool-sql-tester-run-cleanup-with-the-uuids-the-case-s-statements-got": {
+      "item_id": "candidate_directive-tool-sql-tester-run-cleanup-with-the-uuids-the-case-s-statements-got",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GCF6-tool-sql-tester-run-cleanup-with-the-uuids-the-case-s-statements-got.md",
+      "title": "[Tool] SQL-tester: run CLEANUP with the uuids the case's statements got",
+      "repository": "starrocks-starrocks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b1caf8dc6d09b63b1ba923f23f0bdfb5f14021ad14a1ab32fe316acb5d06c482",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T05:37:13.701Z"
+    },
+    "candidate_directive-monitor-restore-tcp_connect-and-tcp_accept-events": {
+      "item_id": "candidate_directive-monitor-restore-tcp_connect-and-tcp_accept-events",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GA6M-monitor-restore-tcp_connect-and-tcp_accept-events.md",
+      "title": "monitor): restore tcp_connect and tcp_accept events",
+      "repository": "kubearmor-kubearmor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "db1c9d961468fccc3bc414aa95f1eb3c8f25e395b953ea53ea5136a0d53c4aea",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-12T05:37:10.803Z"
     }
   },
   "ai-builder-brain": {
