@@ -18413,3 +18413,5 @@ Every entry in this ledger must capture:
 | `learn-github-jhspetersson-fselect` | `https://github.com/jhspetersson/fselect` | `633018cd` | Multi-dimensional audit evidence | 2026-12-12T10:45:07.574Z |
 | `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `96724449` | Multi-dimensional audit evidence | 2026-12-12T10:45:14.654Z |
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `56ae92a4` | Multi-dimensional audit evidence | 2026-12-12T10:45:19.872Z |
+| `learn-huggingface-unsloth-embeddinggemma-2-gguf` | `https://huggingface.co/unsloth/embeddinggemma-2-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-12T10:56:48.708Z |
+| `learn-github-joreilly-peopleinspace` | `https://github.com/joreilly/PeopleInSpace` | `def72752` | Multi-dimensional audit evidence | 2026-12-12T10:56:56.112Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T10:45:19.885Z",
+  "last_updated": "2026-12-12T10:56:56.121Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -845,14 +845,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
-      "content_hash": "948312104db0424076adab9462a5e7b0156a173c64cfe29fbb3382f15ed5b012",
-      "verified_at": "2026-12-11T09:12:00.257Z",
+      "content_hash": "945cca6fd068fb44873196e991acaf57672fdbe7359a23a069bfc9f7ebebc3bf",
+      "verified_at": "2026-12-12T10:56:48.717Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T09:12:00.257Z"
+      "last_updated": "2026-12-12T10:56:48.717Z"
     },
     "Cloudflare/clef": {
       "repository": "Cloudflare/clef",
@@ -10836,14 +10836,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-joreilly-peopleinspace",
-      "content_hash": "18f7323946194b1088f8fd70530db7164c21d40cc2cbc3ba459417985058dade",
-      "verified_at": "2026-11-11T14:39:02.042Z",
+      "content_hash": "bc4319b2ed1d21fc15093738f32daf61c9558bd82125a9ccfcdad6839a395c4f",
+      "verified_at": "2026-12-12T10:56:56.121Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-11T14:39:02.042Z"
+      "last_updated": "2026-12-12T10:56:56.121Z"
     },
     "valeriansaliou/sonic": {
       "repository": "valeriansaliou/sonic",

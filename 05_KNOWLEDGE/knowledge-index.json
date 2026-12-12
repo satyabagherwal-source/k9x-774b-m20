@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T10:45:28.621Z",
-  "total_verified_learnings": 9297,
+  "last_updated": "2026-12-12T10:57:04.730Z",
+  "total_verified_learnings": 9298,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34552,
+  "total_items": 34559,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -234829,9 +234829,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d6ae73c963e17bc3883f7bd22646f020f24fe0d79d78f0c8b0d04f050bee63b",
+      "content_hash": "c607aa503fb6a97764bf2a23c8093431885fba7768ec70f48cb57591b77a5e82",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T06:20:27.178Z"
+      "persisted_at": "2026-12-12T10:57:04.463Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234841,9 +234841,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb4db1bccd95149e78e424027e9b8ee4f6c8ea479b517e8479652bbb76aa6e37",
+      "content_hash": "e143d22e8f994637345629debd23ab7c5248032957de219f3c321b6b1a166d8b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T06:20:27.490Z"
+      "persisted_at": "2026-12-12T10:57:04.730Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -243684,7 +243684,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
       "source_version": "hf-unsloth-embeddinggemma-2-gguf",
-      "content_hash": "948312104db0424076adab9462a5e7b0156a173c64cfe29fbb3382f15ed5b012",
+      "content_hash": "945cca6fd068fb44873196e991acaf57672fdbe7359a23a069bfc9f7ebebc3bf",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md",
       "promoted_rules": [
@@ -243709,7 +243709,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T09:11:59.929Z",
+      "verified_at": "2026-12-12T10:56:48.423Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243726,9 +243726,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/embeddinggemma-2-GGUF Core Invariants",
       "repository": "unsloth/embeddinggemma-2-GGUF",
       "source_version": "hf-unsloth-embeddinggemma-2-gguf",
-      "content_hash": "0a02bf74e50dd290f26f8262fbe0ea6e82ab983d07a843dbfa46c33a1d4c6c4e",
+      "content_hash": "ea56626b4c0693d1a642f5192285ddba235cb904fe8dcb06ccd2e68224270148",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T03:25:33.982Z"
+      "persisted_at": "2026-12-12T10:56:49.030Z"
     },
     "learn-github-apache-arrow": {
       "learning_id": "learn-github-apache-arrow",
@@ -244145,9 +244145,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-embeddinggemma-2-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "6bb2b68b24ccf8d6ebcc4ea3238d705364e0081424c0f58cc876069a6865858c",
+      "content_hash": "acaeff7a8636a8b6c43047490fe4d7ac7a819cfa9488814ab97437892c823928",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T03:25:46.701Z"
+      "persisted_at": "2026-12-12T10:57:00.832Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants",
@@ -453608,13 +453608,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZXA5-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VNVW-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "0db9f0981020f7a4277f419a6dc004fc7bd44be3fb829e5862e406b14e703162",
+      "content_hash": "ff117ba1ecf5525bdc432a9e4c21dd6eb950783736ecdd83075b2aa6c840d4d3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T06:20:26.813Z"
+      "persisted_at": "2026-12-12T10:57:04.172Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -482400,6 +482400,113 @@
       "content_hash": "3369d46bcaae113017d5bad1506a631da5d65e5a909c0c4954d55737b8f0ea11",
       "domain_letter": "G",
       "persisted_at": "2026-12-12T10:45:27.908Z"
+    },
+    "learn-github-joreilly-peopleinspace": {
+      "learning_id": "learn-github-joreilly-peopleinspace",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "joreilly/PeopleInSpace",
+      "repository": "joreilly/PeopleInSpace",
+      "slug": "joreilly-peopleinspace",
+      "platform": "github",
+      "source_url": "https://github.com/joreilly/PeopleInSpace",
+      "source_version": "def72752",
+      "content_hash": "bc4319b2ed1d21fc15093738f32daf61c9558bd82125a9ccfcdad6839a395c4f",
+      "dossier_path": "07_PROJECT_LEARNING/joreilly-peopleinspace-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/joreilly-peopleinspace-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 13671,
+          "title": "Update Kotlin to 2.5.0",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-12T10:56:55.789Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-13671": {
+      "learning_id": "rule-13671",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13671,
+      "title": "Update Kotlin to 2.5.0",
+      "source_url": "https://github.com/joreilly/PeopleInSpace",
+      "source_version": "def72752",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T10:56:55.789Z"
+    },
+    "candidate_directive-update-kotlin-to-2-5-0": {
+      "item_id": "candidate_directive-update-kotlin-to-2-5-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VMUN-update-kotlin-to-2-5-0.md",
+      "title": "Update Kotlin to 2.5.0",
+      "repository": "joreilly-peopleinspace-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b5fe6801adede4da7556c5aee34a2666f24f162d9fc056bbaf363c2ea366011b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T10:57:02.831Z"
+    },
+    "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-peopleinspace-architecture-intelligence-joreilly-peopleinspace-core-inv.md",
+      "title": "Architecture Intelligence: joreilly/PeopleInSpace Core Invariants",
+      "repository": "joreilly/PeopleInSpace",
+      "source_version": "def72752",
+      "content_hash": "34fea1a8d6e3063afebf22e8d37d0989ae39f922b3c75d9157c8438b806d4085",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T10:56:56.689Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-joreilly-peopleinspace": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-joreilly-peopleinspace",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/joreilly-peopleinspace-verification-protocol-empirical-defect-shield-for-joreill.md",
+      "title": "Verification Protocol: Empirical Defect Shield for joreilly/PeopleInSpace",
+      "repository": "joreilly/PeopleInSpace",
+      "source_version": "def72752",
+      "content_hash": "5223ac3aa672ad63418572db71a5240f1e57dc1f5430f1f43606237fff3f7ec9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T10:56:56.932Z"
+    },
+    "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-peopleinspace-learnings-architecture-intelligence-joreilly-peopleinspac.md",
+      "title": "Architecture Intelligence: joreilly-peopleinspace-learnings Core Invariants",
+      "repository": "joreilly-peopleinspace-learnings",
+      "source_version": "HEAD",
+      "content_hash": "48854dbbe180d6817aa17c9935701d7e363a4b44c7b77726d6b9a8fd5d26cdf7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-12T10:57:03.111Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-joreilly-peopleinspace-learnin": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-joreilly-peopleinspace-learnin",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/joreilly-peopleinspace-learnings-verification-protocol-empirical-defect-shield-f.md",
+      "title": "Verification Protocol: Empirical Defect Shield for joreilly-peopleinspace-learnings",
+      "repository": "joreilly-peopleinspace-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4e154d96674ee644f95893e104355068711cf39e5f462c8dc8e180e353fcbda5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T10:57:03.353Z"
     }
   },
   "ai-builder-brain": {

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-B89Q",
-    "timestamp": "2026-12-10T11:33:49.598Z",
-    "repository": "xevrion/hatchzip",
-    "learningId": "learn-github-xevrion-hatchzip",
-    "contentHash": "b7260d72e73114a6546ca110c84222f7f6a9c3dcef55e4fdf9a3b654b530a09c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-PFLN",
-    "timestamp": "2026-12-10T11:44:52.283Z",
-    "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
-    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
-    "contentHash": "978f662803546188e050683017280b6a937abbc182890cd3431fc764d565a8cb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-PGZC",
     "timestamp": "2026-12-10T11:44:54.072Z",
     "repository": "apache/maka",
@@ -7490,6 +7460,36 @@
     "repository": "tickernelz/opencode-mem",
     "learningId": "learn-github-tickernelz-opencode-mem",
     "contentHash": "26d0111ac3b13039e06e389eacf00de59e296bc1ff6a7e5b387a3b4c088ca26a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-VBY8",
+    "timestamp": "2026-12-12T10:56:48.704Z",
+    "repository": "unsloth/embeddinggemma-2-GGUF",
+    "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
+    "contentHash": "945cca6fd068fb44873196e991acaf57672fdbe7359a23a069bfc9f7ebebc3bf",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-VHNW",
+    "timestamp": "2026-12-12T10:56:56.108Z",
+    "repository": "joreilly/PeopleInSpace",
+    "learningId": "learn-github-joreilly-peopleinspace",
+    "contentHash": "bc4319b2ed1d21fc15093738f32daf61c9558bd82125a9ccfcdad6839a395c4f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

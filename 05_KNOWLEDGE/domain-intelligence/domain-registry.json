@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T10:45:28.280Z",
-  "total_records": 3908,
+  "last_updated": "2026-12-12T10:57:04.463Z",
+  "total_records": 3910,
   "domains": {
     "A": {
       "total": 40,
@@ -1643,7 +1643,7 @@
       ]
     },
     "G": {
-      "total": 614,
+      "total": 616,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2258,7 +2258,9 @@
         "domain_intelligence-architecture-intelligence-skytable-skytable-core-invariants",
         "domain_intelligence-architecture-intelligence-skytable-skytable-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-anshpay-simbox-core-invariants",
-        "domain_intelligence-architecture-intelligence-anshpay-simbox-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-anshpay-simbox-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-core-invariants",
+        "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-learnings-core-invariants"
       ]
     },
     "H": {
@@ -16699,8 +16701,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "5d6ae73c963e17bc3883f7bd22646f020f24fe0d79d78f0c8b0d04f050bee63b",
-      "created_at": "2026-12-12T06:20:27.178Z"
+      "content_hash": "c607aa503fb6a97764bf2a23c8093431885fba7768ec70f48cb57591b77a5e82",
+      "created_at": "2026-12-12T10:57:04.463Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -18877,8 +18879,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/embeddinggemma-2-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-embeddinggemma-2-gguf-research-knowledge-intelligence-unsloth-embeddi.md",
       "repository": "unsloth/embeddinggemma-2-GGUF",
-      "content_hash": "0a02bf74e50dd290f26f8262fbe0ea6e82ab983d07a843dbfa46c33a1d4c6c4e",
-      "created_at": "2026-12-06T03:25:33.982Z"
+      "content_hash": "ea56626b4c0693d1a642f5192285ddba235cb904fe8dcb06ccd2e68224270148",
+      "created_at": "2026-12-12T10:56:49.030Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-core-invariants",
@@ -18955,8 +18957,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-embeddinggemma-2-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-embeddinggemma-2-gguf-learnings-research-knowledge-intelligence-hf-un.md",
       "repository": "hf-unsloth-embeddinggemma-2-gguf-learnings",
-      "content_hash": "6bb2b68b24ccf8d6ebcc4ea3238d705364e0081424c0f58cc876069a6865858c",
-      "created_at": "2026-12-06T03:25:46.701Z"
+      "content_hash": "acaeff7a8636a8b6c43047490fe4d7ac7a819cfa9488814ab97437892c823928",
+      "created_at": "2026-12-12T10:57:00.832Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-learnings-core-invariants",
@@ -68893,6 +68895,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-12T10:15:51.654Z"
+    },
+    "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: joreilly/PeopleInSpace Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-peopleinspace-architecture-intelligence-joreilly-peopleinspace-core-inv.md",
+      "repository": "joreilly/PeopleInSpace",
+      "content_hash": "34fea1a8d6e3063afebf22e8d37d0989ae39f922b3c75d9157c8438b806d4085",
+      "created_at": "2026-12-12T10:56:56.689Z"
+    },
+    "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-joreilly-peopleinspace-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: joreilly-peopleinspace-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-peopleinspace-learnings-architecture-intelligence-joreilly-peopleinspac.md",
+      "repository": "joreilly-peopleinspace-learnings",
+      "content_hash": "48854dbbe180d6817aa17c9935701d7e363a4b44c7b77726d6b9a8fd5d26cdf7",
+      "created_at": "2026-12-12T10:57:03.111Z"
     }
   }
 }

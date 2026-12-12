@@ -675,8 +675,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/embeddinggemma-2-GGUF",
     "sourceVersion": "hf-unsloth-embeddinggemma-2-gguf",
     "license": "Open-Source",
-    "contentHash": "948312104db0424076adab9462a5e7b0156a173c64cfe29fbb3382f15ed5b012",
-    "lastHarvestedAt": "2026-12-11T09:12:00.249Z",
+    "contentHash": "945cca6fd068fb44873196e991acaf57672fdbe7359a23a069bfc9f7ebebc3bf",
+    "lastHarvestedAt": "2026-12-12T10:56:48.708Z",
     "learningId": "learn-huggingface-unsloth-embeddinggemma-2-gguf"
   },
   "hf-cloudflare-clef": {
@@ -7193,10 +7193,10 @@
     "repository": "joreilly/PeopleInSpace",
     "platform": "github",
     "sourceUrl": "https://github.com/joreilly/PeopleInSpace",
-    "sourceVersion": "2db46a03",
+    "sourceVersion": "def72752",
     "license": "Apache-2.0",
-    "contentHash": "18f7323946194b1088f8fd70530db7164c21d40cc2cbc3ba459417985058dade",
-    "lastHarvestedAt": "2026-11-11T14:39:02.030Z",
+    "contentHash": "bc4319b2ed1d21fc15093738f32daf61c9558bd82125a9ccfcdad6839a395c4f",
+    "lastHarvestedAt": "2026-12-12T10:56:56.112Z",
     "learningId": "learn-github-joreilly-peopleinspace"
   },
   "valeriansaliou-sonic": {

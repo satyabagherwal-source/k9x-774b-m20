@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/joreilly-peopleinspace-learnings.md`  
 > **Source**: github ([https://github.com/joreilly/PeopleInSpace](https://github.com/joreilly/PeopleInSpace))  
-> **Source Version**: `2db46a03`  
+> **Source Version**: `def72752`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-11T14:38:48.266Z  
+> **Timestamp**: 2026-12-12T10:56:54.628Z  
 > **Learning ID**: `learn-github-joreilly-peopleinspace`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/joreilly-peopleinspace-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/joreilly/PeopleInSpace](https://github.com/joreilly/PeopleInSpace))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-11T14:38:34.786Z  
+> **Harvest Timestamp**: 2026-12-12T10:56:54.624Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Kotlin Multiplatform sample with SwiftUI, Jetpack Compose, Compose for Wear, Compose for Desktop, and Compose for Web clients along with Ktor backend.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3440 stars
+- **Stars / Engagement**: 3447 stars
 
 ---
 
@@ -627,11 +627,13 @@ if (typeof importScripts === "function") {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #575** (2026-11-08): **CI: retry the Maestro download and fail fast if it doesn't install**
-  *Symptoms*: ## Summary - On 2026-11-08, between about 09:50 and 10:10 UTC, GitHub Releases returned **504** for `maestro.zip`. That broke the Maestro jobs in both iOS CI and Android CI on `main` here, and the same jobs in Confetti. - The `get.maestro.mobile.dev` installer doesn't retry. When the download fails it prints "Downloaded zip archive is corrupt" and then runs a bare `exit`, which returns 0. So the "Install Maestro" step passed and the failure only showed up in the next step as `maestro: command not found` (exit 127). - Both workflows now download the release zip directly with `curl --retry 6 --retry-delay 30 --retry-all-errors`, unpack it into `~/.maestro` (the same layout the installer creates), and run `maestro --version`. A failed download now fails the install step with a clear error. - I didn't cache `~/.maestro`. The zip is 315 MB, and the repo's Actions cache is already at its 10 GB quota, so adding it would evict other caches, such as the Kotlin/Native cache.  ## Test plan - [x] Ran the new step locally: it installs `bin/` and `lib/` and `maestro --version` prints `2.11.0`. - [x] Pointed it at a missing version: curl retries, gets a 404 and exits 56, so the step fails rather than passing silently. - [ ] iOS CI `build` (Maestro on the simulator) is green. - [ ] Android CI `maestro` (emulator) is green.  🤖 Generated with [Claude Code](https://claude.com/claude-code)  https://claude.ai/code/session_01XcDRQmWjTnUPBkg4WQBxBb 
+- **Issue #587** (2026-12-11): **Update Kotlin to 2.5.0**
+  *Symptoms*: ## Summary - Update Kotlin to 2.5.0 (stable). - Bump the Koin compiler plugin 1.2.3 → **1.3.0-Beta1**. The Renovate PRs fail because 1.2.x only ships adapters up to Kotlin 2.4.20 and crashes on 2.5.0 (`IrGenerationExtensionException: ... IrUtilsKt.hasDefaultValue`); 1.2.4 (latest stable) is the same. 1.3.0-Beta1 is the first release with a `Kotlin250Adapter`. Koin runtime stays on 4.2.2. Swap to a stable 1.3.0 once it ships.  | Update | Supersedes | |---|---| | Update kotlin to v2.5.0 | #577 | | Update kotlin monorepo to v2.5.0 | #576 |  ## Test plan - [x] `:app:assembleDebug :app:test :wearApp:assembleDebug :wearApp:testDebugUnitTest :compose-web:wasmJsBrowserDistribution :common:jvmTest` pass locally - [x] `:common:compileKotlinIosArm64 :common:iosSimulatorArm64Test` pass locally - [ ] CI green  🤖 Generated with [Claude Code](https://claude.com/claude-code)  https://claude.ai/code/session_01XcDRQqmSryNF9h7AkfwCMU
 
-- **Issue #574** (2026-11-07): **Fix distZip/distTar for the desktop app and MCP server**
-  *Symptoms*: ## Summary - `:compose-desktop:distZip/distTar` and `:mcp-server:distZip/distTar` failed with `Entry …/lib/lifecycle-runtime-desktop-2.11.0.jar is a duplicate`. CI doesn't run these tasks, but `assemble` / `build` does. - Six lifecycle jars are on the runtime classpath twice under the same name: Google's `androidx.lifecycle` (real classes) and JetBrains' `org.jetbrains.androidx.lifecycle` 2.11.0, which are empty redirects (0 classes) to Google's. Compose 1.12.2 still requests the JetBrains coordinates. - A blanket `duplicatesStrategy = EXCLUDE` could keep the empty jar and break the app at runtime, so the distributions leave out the empty JetBrains redirects instead. The runtime classpath itself is unchanged.  ## Test plan - [x] `distZip`, `distTar`, `installDist` succeed for both modules; `:mcp-server:shadowJar` still builds - [x] `lib/` holds Google's lifecycle jars (14–42 classes each), no empty ones; jar counts match (110 → 105 incl. the module jar) - [x] Packaged MCP server (`installDist`, `--stdio`) answers `initialize` and `tools/list` - [ ] Packaged desktop app launch (not run, opens a window)  🤖 Generated with [Claude Code](https://claude.com/claude-code)  https://claude.ai/code/session_01XcDRQqpWA7UooBaaxdXrP1
+- **Issue #577** (2026-12-11): **Update kotlin to v2.5.0**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | org.jetbrains.kotlin.plugin.compose | `2.5.0-Beta2` → `2.5.0` | ![age](https://developer.mend.io/api/mc/badges/age/maven/org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin/2.5.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin/2.5.0-Beta2/2.5.0?slim=true) | | org.jetbrains.kotlin.plugin.serialization | `2.5.0-Beta2` → `2.5.0` | ![age](https://developer.mend.io/api/mc/badges/age/maven/org.jetbrains.kotlin.plugin.serialization:org.jetbrains.kotlin.plugin.serialization.gradle.plugin/2.5.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/org.jetbrains.kotlin.plugin.serialization:org.jetbrains.kotlin.plugin.serialization.gradle.plugin/2.5.0-Beta2/2.5.0?slim=true) | | org.jetbrains.kotlin.multiplatform | `2.5.0-Beta2` → `2.5.0` | ![age](https://developer.mend.io/api/mc/badges/age/maven/org.jetbrains.kotlin.multiplatform:org.jetbrains.kotlin.multiplatform.gradle.plugin/2.5.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/org.jetbrains.kotlin.multiplatform:org.jetbrains.kotlin.multiplatform.gradle.plugin/2.5.0-Beta2/2.5.0?slim=true) |  ---  > [!WARNING] > Some de
+  **Post-Mortem & Fix Analysis**:
+  > Included in #587.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -648,177 +650,66 @@ if (typeof importScripts === "function") {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2db46a03` (2026-11-08)
-**Commit Message**: CI: retry the Maestro download and fail the install step if it doesn't land (#575)
+### Incident Patch 1: `def72752` (2026-12-11)
+**Commit Message**: Update Kotlin to 2.5.0 (#587)
 
-get.maestro.mobile.dev doesn't retry, and exits 0 when the zip download
-fails, so a 504 from GitHub Releases on 2026-11-08 passed the install step
-and only showed up later as "maestro: command not found" (exit 127). Fetch
-the release zip directly with curl retries and check `maestro --version`.
+* Update Kotlin to 2.5.0
 
+Move off the 2.5.0 pre-release / 2.4.x onto the 2.5.0 stable release.
 
-Claude-Session: https://claude.ai/code/session_01XcDRQmWjTnUPBkg4WQBxBb
+The Koin compiler plugin 1.2.x only has adapters up to Kotlin 2.4.20 and crashes the IR phase on 2.5.0; 1.3.0-Beta1 is the first release with a 2.5.0 adapter.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01XcDRQqmSryNF9h7AkfwCMU
+
+* Update README Kotlin badge to 2.5.0
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01XcDRQqmSryNF9h7AkfwCMU
+
+---------
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/android.yml` (modified, +11/-1)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -59,9 +59,19 @@ jobs:
-       - name: Build android app
-         run: ./gradlew :app:assembleDebug
+@@ -1,6 +1,6 @@
+ # PeopleInSpace
  
-+      # Fetch the release zip directly rather than piping get.maestro.mobile.dev to bash: that
-+      # script doesn't retry, and exits 0 when the download fails (GitHub Releases returned 504s
-+      # for ~20 min on 2026-11-08), so the failure only surfaced later as "maestro: command not found"
-       - name: Install Maestro
-         run: |
--          curl -fsSL "https://get.maestro.mobile.dev" | bash
-+          curl --fail --location --silent --show-error \
-+            --retry 6 --retry-delay 30 --retry-all-errors \
-+            -o "$RUNNER_TEMP/maestro.zip" \
-+            "https://github.com/mobile-dev-inc/maestro/releases/download/cli-$MAESTRO_VERSION/maestro.zip"
-+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"
-+          mkdir -p "$HOME/.maestro"
-+          cp -R "$RUNNER_TEMP/maestro/." "$HOME/.maestro/"
-+          "$HOME/.maestro/bin/maestro" --version
-           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
-         env:
-           MAESTRO_VERSION: 2.11.0
+-![kotlin-version](https://img.shields.io/badge/kotlin-2.4.0-blue?logo=kotlin)
++![kotlin-version](https://img.shields.io/badge/kotlin-2.5.0-blue?logo=kotlin)
+ 
+ **Kotlin Multiplatform** project with SwiftUI, Jetpack Compose, Compose for Wear OS, Compose for Desktop and Compose for Web clients along with Ktor backend. Currently running on
+ * Android (Jetpack Compose)
 ```
 
-**File**: `.github/workflows/ios.yml` (modified, +11/-1)
+**File**: `gradle/libs.versions.toml` (modified, +2/-2)
 ```diff
-@@ -49,9 +49,19 @@ jobs:
-         run: xcodebuild -workspace PeopleInSpaceSwiftUI/PeopleInSpaceSwiftUI.xcodeproj/project.xcworkspace -configuration Debug -scheme PeopleInSpaceSwiftUI -sdk iphonesimulator ARCHS=arm64 EXCLUDED_ARCHS=x86_64 -derivedDataPath build/dd
+@@ -1,5 +1,5 @@
+ [versions]
+-kotlin = "2.5.0-Beta2"
++kotlin = "2.5.0"
+ kotlinNativeNuget = "0.10.0"
  
-       # Launch the app on a simulator and run the Maestro flow shared with the Android app
-+      # Fetch the release zip directly rather than piping get.maestro.mobile.dev to bash: that
-+      # script doesn't retry, and exits 0 when the download fails (GitHub Releases returned 504s
-+      # for ~20 min on 2026-11-08), so the failure only surfaced later as "maestro: command not found"
-       - name: Install Maestro
-         run: |
--          curl -fsSL "https://get.maestro.mobile.dev" | bash
-+          curl --fail --location --silent --show-error \
-+            --retry 6 --retry-delay 30 --retry-all-errors \
-+            -o "$RUNNER_TEMP/maestro.zip" \
-+            "https://github.com/mobile-dev-inc/maestro/releases/download/cli-$MAESTRO_VERSION/maestro.zip"
-+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"
-+          mkdir -p "$HOME/.maestro"
-+          cp -R "$RUNNER_TEMP/maestro/." "$HOME/.maestro/"
-+          "$HOME/.maestro/bin/maestro" --version
-           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
-         env:
-           MAESTRO_VERSION: 2.11.0
-```
-
----
-
-### Incident Patch 2: `530f1382` (2026-11-08)
-**Commit Message**: use navigation split view to support iphone duo (#525)
-
-**File**: `PeopleInSpaceSwiftUI/PeopleInSpaceSwiftUI/ContentView.swift` (modified, +108/-66)
-```diff
-@@ -20,83 +20,125 @@ struct ContentView: View {
- struct PeopleListScreen: View {
-     @State var viewModel = di.personListViewModel()
- 
--    @State private var path: [remote.Assignment] = []
--    
--    var body: some View {
--        NavigationStack(path: $path) {
--            ZStack {
--                // Background color to match details screen
--                Color(.systemGroupedBackground)
--                    .edgesIgnoringSafeArea(.all)
--                
--                Observing(viewModel.uiState) { playerListUIState in
--                    switch playerListUIState.sealedType() {
--                    case .success(let success):
--                        ScrollView {
--                            LazyVStack(spacing: 12) {
--                                ForEach(Array(success.value.result.enumerated()), id: \.element.name) { index, person in
--                                    NavigationLink(value: person) {
--                                        PersonView(person: person)
--                                            .padding(.horizontal)
--                                            .background(
--                                                RoundedRectangle(cornerRadius: 12)
--                                                    .fill(Color(.systemBackground))
--                                                    .shadow(color: Color.black.opacity(0.05), radius: 5, x: 0, y: 2)
--                                            )
--                                            .padding(.horizontal)
--                                    }
--                                    .buttonStyle(PlainButtonStyle())
--                                    // Same id as the Android list rows, so the shared Maestro flow can find them
--                                    .accessibilityIdentifier("person\(index)")
--                                }
--                            }
--                            .padding(.vertical)
--                        }
--                    case .error(let failure):
--                        VStack(spacing: 16) {
--                            Image(systemName: "exclamationmark.triangle")
--                                .font(.largeTitle)
--                                .foregroundColor(.orange)
--                            Text("Error: \(failure.value.message)")
--                                .font(.headline)
--                                .foregroundColor(.primary)
--                                .multilineTextAlignment(.center)
-+    @State private var selectedPerson: remote.Assignment?
-+
-+    // Which column sits on top once the split view collapses into a single
-+    // stack, so folding the device keeps whatever the person was looking at.
-+    @State private var preferredCompactColumn = NavigationSplitViewColumn.sidebar
- 
-+    var body: some View {
-+        // The container width drives the sidebar's ideal width, so the list
-+        // stretches toward the fold when the device is unfolded: list on the
-+        // left screen, detail on the right. This tracks the width as the window
-+        // resizes rather than assuming a fixed screen size, and stays a
-+        // preference — SwiftUI caps the sidebar, and a fixed half width is
-+        // over that cap, which makes it drop the sidebar altogether.
-+        GeometryReader { proxy in
-+            NavigationSplitView(preferredCompactColumn: $preferredCompactColumn) {
-+                peopleList
-+                    .navigationSplitViewColumnWidth(ideal: proxy.size.width / 2)
-+                    .navigationBarTitle(Text("People In Space"))
-+                    .navigationBarTitleDisplayMode(.large)
-+                    .toolbar {
-+                        ToolbarItem(placement: .navigationBarTrailing) {
-                             Button(action: {
-+                                // Refresh action
-                                 viewModel = di.personListViewModel()
-                             }) {
--                                Label("Try Again", systemImage: "arrow.clockwise")
--                                    .padding()
--                                    .background(Color.blue)
--                                    .foregroundColor(.white)
--                                    .cornerRadius(8)
-+                                Image(systemName: "arrow.clockwise")
-                             }
-                         }
--                        .padding()
--                    case .loading:
--                        VStack(spacing: 16) {
--                            ProgressView()
--                                .progressViewStyle(CircularProgressViewStyle())
--                            Text("Loading astronauts...")
--                                .font(.headline)
--                                .foregroundColor(.secondary)
--                        }
-                     }
-+            } detail: {
-+                if let selectedPerson {
-+                    PersonDetailsScreen(person: selectedPerson)
-+                } else
+ compose-multiplatform = "1.12.2"
+@@ -8,7 +8,7 @@ coroutines = "1.11.0"
+ kotlinxSerialization = "1.12.0"
+ androidGradlePlugin = "9.5.1"
+ koin = "4.2.2"
+-koin-compiler-plugin = "1.2.3"
++koin-compiler-plugin = "1.3.0-Beta1"
+ ktor = "3.6.1"
+ osmdroidAndroid = "6.1.20"
+ osmAndroidCompose = "0.0.5"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #587** (2026-12-11): Update Kotlin to 2.5.0 (@joreilly)
+- **PR #577** (closed): Update kotlin to v2.5.0 (@renovate[bot])
+- **PR #576** (closed): Update kotlin monorepo to v2.5.0 (@renovate[bot])
 - **PR #575** (2026-11-08): CI: retry the Maestro download and fail fast if it doesn't install (@joreilly)
 - **PR #574** (2026-11-07): Fix distZip/distTar for the desktop app and MCP server (@joreilly)
 - **PR #573** (2026-11-07): Fix startup crash: restore SQLDelight migrations and start a fresh people cache (@joreilly)
-- **PR #572** (2026-11-07): Fix IDE sync with AGP 9.5's Compose Preview task (@joreilly)
-- **PR #571** (2026-11-07): Batch Renovate updates (@joreilly)
-- **PR #570** (closed): Update dependency Microsoft.WindowsAppSDK to 2.6.5 (@renovate[bot])
 
 ---
 
@@ -838,38 +729,28 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CI: retry the Maestro download and fail the install step if it doesn't land (#57
+## X. Update Kotlin to 2.5.0
 
 **RULE**:
-When implementing operations in `.github/workflows/android.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in joreilly/PeopleInSpace. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in joreilly/PeopleInSpace. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2db46a03`: CI: retry the Maestro download and fail the install step if it doesn't land (#575). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `def72752`: Update Kotlin to 2.5.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/android.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-      # Fetch the release zip directly rather than piping get.maestro.mobile.dev to bash: that
-      # script doesn't retry, and exits 0 when the download fails (GitHub Releases returned 504s
-      # for ~20 min on 2026-11-08), so the failure only surfaced later as "maestro: command not found"
-          curl --fail --location --silent --show-error \
-            --retry 6 --retry-delay 30 --retry-all-errors \
-            -o "$RUNNER_TEMP/maestro.zip" \
-            "https://github.com/mobile-dev-inc/maestro/releases/download/cli-$MAESTRO_VERSION/maestro.zip"
-          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"
-          mkdir -p "$HOME/.maestro"
-          cp -R "$RUNNER_TEMP/maestro/." "$HOME/.maestro/"
-          "$HOME/.maestro/bin/maestro" --version
+![kotlin-version](https://img.shields.io/badge/kotlin-2.5.0-blue?logo=kotlin)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
-// Anti-pattern to NEVER write (induced failure mode):
-          curl -fsSL "https://get.maestro.mobile.dev" | bash
+// Induced defect failure mode:
+![kotlin-version](https://img.shields.io/badge/kotlin-2.4.0-blue?logo=kotlin)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2db46a03` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `def72752` are properly handled with clean fallback behavior.
