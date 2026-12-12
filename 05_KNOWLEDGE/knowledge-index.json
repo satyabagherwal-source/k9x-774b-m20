@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T12:19:05.206Z",
+  "last_updated": "2026-12-12T12:36:24.049Z",
   "total_verified_learnings": 9298,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34612,
+  "total_items": 34625,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -246391,16 +246391,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
       "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
-      "content_hash": "01d8c16a5b44743931fbc1c6f1ae24554b1924334286e722d7468f71000f314d",
+      "content_hash": "db3fdbd7a93a8655e3eb0046283699f48721bbecd5c9b91919cf4b463698f841",
       "dossier_path": "07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13691,
+          "title": "Zero-Collateral Binary Tensor Splicing Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13692,
+          "title": "Quantization Scale and Codebook Alignment Invariant for Weight Surgery",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T10:26:13.822Z",
+      "verified_at": "2026-12-12T12:36:12.534Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254438,8 +254449,8 @@
       "slug": "nativescript-nativescript",
       "platform": "github",
       "source_url": "https://github.com/NativeScript/NativeScript",
-      "source_version": "33a21241",
-      "content_hash": "85e60a15d6d4e75c891e1fe0c70f2858a6c78f06dfce07f4a416c9671c55a0c8",
+      "source_version": "cfc2b60e",
+      "content_hash": "52ba2edc888fc364d91c4124476172912c0a8fc7f18c70beeb776b97baf97220",
       "dossier_path": "07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
       "promoted_rules": [
@@ -254482,6 +254493,11 @@
           "number": 13324,
           "title": "pre-bundle platform-main packages in dev",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13689,
+          "title": "detach TabView \"More\" controllers from their tab bar controller",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254489,7 +254505,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T08:56:15.491Z",
+      "verified_at": "2026-12-12T12:34:25.535Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254543,10 +254559,10 @@
       "relative_path": "08_VERIFICATION/nativescript-nativescript-verification-protocol-empirical-defect-shield-for-nati.md",
       "title": "Verification Protocol: Empirical Defect Shield for NativeScript/NativeScript",
       "repository": "NativeScript/NativeScript",
-      "source_version": "33a21241",
-      "content_hash": "b1167ed47c140d309e2b194415f03f939c2b4ad10f2cfae6b9e831ab4c39eea6",
+      "source_version": "cfc2b60e",
+      "content_hash": "afe803ef3d00932026672073c34d220dedb0a227ce49bac173e59249aa38b5a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T08:56:17.221Z"
+      "persisted_at": "2026-12-12T12:34:27.418Z"
     },
     "rule-8574": {
       "learning_id": "rule-8574",
@@ -254618,9 +254634,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nativescript-nativescript-learnings",
       "repository": "nativescript-nativescript-learnings",
       "source_version": "HEAD",
-      "content_hash": "caa884a33d7d411b69dc8b5fa425fe440ba343e8427394261999e0ff397f2c21",
+      "content_hash": "c16ba972d76d999edfd77b27785ec685ecba94be838b4e36c28332d09778b234",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T08:56:23.545Z"
+      "persisted_at": "2026-12-12T12:36:22.317Z"
     },
     "domain_intelligence-architecture-intelligence-rook-rook-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-rook-rook-learnings-core-invariants",
@@ -338319,10 +338335,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativescript-nativescript-technical-construction-intelligence-nativescript-nativ.md",
       "title": "Technical Construction Intelligence: NativeScript/NativeScript Core Invariants",
       "repository": "NativeScript/NativeScript",
-      "source_version": "33a21241",
-      "content_hash": "09992cf6213e41a17615ad50249d82f15f6d1610d5ed4b14d121c39d0b6fca75",
+      "source_version": "cfc2b60e",
+      "content_hash": "a2af4728b5736f9883d30ce9e8f8f021d4b36d677b2194676cd520f5d8ddb6e1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T08:56:16.778Z"
+      "persisted_at": "2026-12-12T12:34:26.967Z"
     },
     "candidate_directive-webpack-keep-source-map-positions-in-native-class-loaders": {
       "item_id": "candidate_directive-webpack-keep-source-map-positions-in-native-class-loaders",
@@ -338344,9 +338360,9 @@
       "title": "Technical Construction Intelligence: nativescript-nativescript-learnings Core Invariants",
       "repository": "nativescript-nativescript-learnings",
       "source_version": "HEAD",
-      "content_hash": "d400ce3dd9dbc4302a6f98cfc8cc3644e7bb42c039f7a160c88fb3d2bde16be8",
+      "content_hash": "902e8870b43ad1da08a8359e78086feda1ba66f4a73375924ea118760267a72b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T08:56:23.127Z"
+      "persisted_at": "2026-12-12T12:36:21.926Z"
     },
     "rule-9930": {
       "learning_id": "rule-9930",
@@ -423525,8 +423541,8 @@
       "slug": "datalevin-datalevin",
       "platform": "github",
       "source_url": "https://github.com/datalevin/datalevin",
-      "source_version": "6ea35950",
-      "content_hash": "bcc7f07f530070c56be6248013d543ef22cedeadd39441cb257f48739c46d448",
+      "source_version": "2cb50b45",
+      "content_hash": "1fe9879e1d62e85c8a469436a1a8ed7f25a14b060131430520982ae29d8b6d75",
       "dossier_path": "07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
       "promoted_rules": [
@@ -423549,6 +423565,11 @@
           "number": 13314,
           "title": "remove some ns from cljdoc",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13690,
+          "title": "add timeout to tpch harness",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -423556,7 +423577,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T08:07:40.992Z",
+      "verified_at": "2026-12-12T12:34:32.940Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -423598,10 +423619,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-technical-construction-intelligence-datalevin-datalevin-core.md",
       "title": "Technical Construction Intelligence: datalevin/datalevin Core Invariants",
       "repository": "datalevin/datalevin",
-      "source_version": "6ea35950",
-      "content_hash": "4f597899bc6254dc0ddcffe55511f5a9c1459ed47e56a571dffb82fdd2fea859",
+      "source_version": "2cb50b45",
+      "content_hash": "61d8cae567868970db4169b3376dc410cd07b805609f4e93e940827bdbcfa9b6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T08:07:41.938Z"
+      "persisted_at": "2026-12-12T12:34:34.263Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin",
@@ -423610,10 +423631,10 @@
       "relative_path": "08_VERIFICATION/datalevin-datalevin-verification-protocol-empirical-defect-shield-for-datalevin-.md",
       "title": "Verification Protocol: Empirical Defect Shield for datalevin/datalevin",
       "repository": "datalevin/datalevin",
-      "source_version": "6ea35950",
-      "content_hash": "b1f059dd8b8d8816bd5526714cddb38f62898429e69a97a9b905ea2045db7b9c",
+      "source_version": "2cb50b45",
+      "content_hash": "c34658a2ab4568d936dec685341ef6c20920a065162918913857b247ae3c2e73",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T08:07:42.196Z"
+      "persisted_at": "2026-12-12T12:34:34.693Z"
     },
     "rule-12125": {
       "learning_id": "rule-12125",
@@ -423701,9 +423722,9 @@
       "title": "Technical Construction Intelligence: datalevin-datalevin-learnings Core Invariants",
       "repository": "datalevin-datalevin-learnings",
       "source_version": "HEAD",
-      "content_hash": "df2bf4632cf51c86be9207d8c51aed3ba09523b9bbd45a9b03aa36fa20ccfe37",
+      "content_hash": "76accf1cbbd7025478ae792b24521febe67d63db6885cdb75f6e5cd2c71134f7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T23:17:59.306Z"
+      "persisted_at": "2026-12-12T12:36:23.659Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin-learnings",
@@ -423713,9 +423734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for datalevin-datalevin-learnings",
       "repository": "datalevin-datalevin-learnings",
       "source_version": "HEAD",
-      "content_hash": "065c4d0bd3d98657403e75ccc512f1a9e98eb759e752f3249f47142b007f90be",
+      "content_hash": "3338a75803d2927d26012bbb4e591f41e2ea2212d109fefedf79f7198e14550b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T23:17:59.546Z"
+      "persisted_at": "2026-12-12T12:36:24.049Z"
     },
     "candidate_directive-cli-return-instead-of-null-for-vcluster-list-output-json-with-no-cl": {
       "item_id": "candidate_directive-cli-return-instead-of-null-for-vcluster-list-output-json-with-no-cl",
@@ -483249,6 +483270,170 @@
       "content_hash": "dfc2d5d352408b22fb64aa976a47c14733b3033c1065c1d7cddaa7f1b5182f89",
       "domain_letter": "K",
       "persisted_at": "2026-12-12T12:19:00.507Z"
+    },
+    "rule-13689": {
+      "learning_id": "rule-13689",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13689,
+      "title": "detach TabView \"More\" controllers from their tab bar controller",
+      "source_url": "https://github.com/NativeScript/NativeScript",
+      "source_version": "cfc2b60e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T12:34:25.535Z"
+    },
+    "candidate_directive-detach-tabview-more-controllers-from-their-tab-bar-controller": {
+      "item_id": "candidate_directive-detach-tabview-more-controllers-from-their-tab-bar-controller",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CVUW-detach-tabview-more-controllers-from-their-tab-bar-controller.md",
+      "title": "detach TabView \"More\" controllers from their tab bar controller",
+      "repository": "NativeScript/NativeScript",
+      "source_version": "cfc2b60e",
+      "content_hash": "a7ac75c0b1327ff88e9ebd07db082f1f2fb2a17592a261f23683b70bb37eb80c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T12:34:26.506Z"
+    },
+    "rule-13690": {
+      "learning_id": "rule-13690",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13690,
+      "title": "add timeout to tpch harness",
+      "source_url": "https://github.com/datalevin/datalevin",
+      "source_version": "2cb50b45",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T12:34:32.940Z"
+    },
+    "candidate_directive-add-timeout-to-tpch-harness": {
+      "item_id": "candidate_directive-add-timeout-to-tpch-harness",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FDW8-add-timeout-to-tpch-harness.md",
+      "title": "add timeout to tpch harness",
+      "repository": "datalevin-datalevin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "586bfed74fc290bac91ecb37c6c63e888cfb4208d1abfaf79713aced614745e6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T12:36:23.196Z"
+    },
+    "rule-13691": {
+      "learning_id": "rule-13691",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13691,
+      "title": "Zero-Collateral Binary Tensor Splicing Invariant",
+      "source_url": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T12:36:12.534Z"
+    },
+    "rule-13692": {
+      "learning_id": "rule-13692",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13692,
+      "title": "Quantization Scale and Codebook Alignment Invariant for Weight Surgery",
+      "source_url": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T12:36:12.534Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated-g": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated-g",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-quality-verification-intell.md",
+      "title": "Quality & Verification Intelligence: SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF Core Invariants",
+      "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
+      "content_hash": "1b3d24b0f03723331ffbe02572ee141d33b114002eb3e40547751879006cf94d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T12:36:13.785Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-sc117-qwen3-8-flash-next-gsq-r": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sc117-qwen3-8-flash-next-gsq-r",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-verification-protocol-empir.md",
+      "title": "Verification Protocol: Empirical Defect Shield for SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
+      "content_hash": "1d82a2b5f552a5f024b2caf02910ebfe1d83655a2101bef1a594ed36a4a730d7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T12:36:14.179Z"
+    },
+    "candidate_directive-zero-collateral-binary-tensor-splicing-invariant": {
+      "item_id": "candidate_directive-zero-collateral-binary-tensor-splicing-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FA54-zero-collateral-binary-tensor-splicing-invariant.md",
+      "title": "Zero-Collateral Binary Tensor Splicing Invariant",
+      "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "180d4bc3795b19573b9639eee50601b52d96e45460bbc3a794792679ca1d6a0b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T12:36:18.330Z"
+    },
+    "candidate_directive-quantization-scale-and-codebook-alignment-invariant-for-weight-surgery": {
+      "item_id": "candidate_directive-quantization-scale-and-codebook-alignment-invariant-for-weight-surgery",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FA55-quantization-scale-and-codebook-alignment-invariant-for-weight-surgery.md",
+      "title": "Quantization Scale and Codebook Alignment Invariant for Weight Surgery",
+      "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1ce47e5f6536ca83ac9bf358d6691d89117e0a55ab129fda6122c7f48420aab6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T12:36:18.735Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterate": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterate",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-learnings-quality-verificat.md",
+      "title": "Quality & Verification Intelligence: hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings Core Invariants",
+      "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1866674663ee46e1569858f7ecc9b6e1fb12ebe9d6bce549db924494423336f8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T12:36:19.135Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-sc117-qwen3-8-flash-next-gs": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-sc117-qwen3-8-flash-next-gs",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-learnings-verification-prot.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
+      "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "005a3c7352f9ebea6cbc9dd530369fe8cadaaea6aab5c545ea0ff6037e84af22",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-12T12:36:19.505Z"
+    },
+    "candidate_directive-ios-detach-tabview-more-controllers-from-their-tab-bar-controller": {
+      "item_id": "candidate_directive-ios-detach-tabview-more-controllers-from-their-tab-bar-controller",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FCA7-ios-detach-tabview-more-controllers-from-their-tab-bar-controller.md",
+      "title": "ios): detach TabView \"More\" controllers from their tab bar controller",
+      "repository": "nativescript-nativescript-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4c99c1064e775809008e50d94661a366fd3a5af8087f06f44992860ae6c0cd6f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T12:36:21.104Z"
     }
   },
   "ai-builder-brain": {

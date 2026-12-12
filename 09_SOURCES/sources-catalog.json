@@ -255,8 +255,8 @@
     "sourceUrl": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
     "sourceVersion": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "01d8c16a5b44743931fbc1c6f1ae24554b1924334286e722d7468f71000f314d",
-    "lastHarvestedAt": "2026-12-11T10:26:14.218Z",
+    "contentHash": "db3fdbd7a93a8655e3eb0046283699f48721bbecd5c9b91919cf4b463698f841",
+    "lastHarvestedAt": "2026-12-12T12:36:13.020Z",
     "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf"
   },
   "hf-deepseek-ai-deepseek-r1": {
@@ -7453,10 +7453,10 @@
     "repository": "NativeScript/NativeScript",
     "platform": "github",
     "sourceUrl": "https://github.com/NativeScript/NativeScript",
-    "sourceVersion": "33a21241",
+    "sourceVersion": "cfc2b60e",
     "license": "MIT",
-    "contentHash": "85e60a15d6d4e75c891e1fe0c70f2858a6c78f06dfce07f4a416c9671c55a0c8",
-    "lastHarvestedAt": "2026-12-10T08:56:15.945Z",
+    "contentHash": "52ba2edc888fc364d91c4124476172912c0a8fc7f18c70beeb776b97baf97220",
+    "lastHarvestedAt": "2026-12-12T12:34:26.053Z",
     "learningId": "learn-github-nativescript-nativescript"
   },
   "oramasearch-orama": {
@@ -14063,10 +14063,10 @@
     "repository": "datalevin/datalevin",
     "platform": "github",
     "sourceUrl": "https://github.com/datalevin/datalevin",
-    "sourceVersion": "6ea35950",
+    "sourceVersion": "2cb50b45",
     "license": "EPL-2.0",
-    "contentHash": "bcc7f07f530070c56be6248013d543ef22cedeadd39441cb257f48739c46d448",
-    "lastHarvestedAt": "2026-12-10T08:07:41.324Z",
+    "contentHash": "1fe9879e1d62e85c8a469436a1a8ed7f25a14b060131430520982ae29d8b6d75",
+    "lastHarvestedAt": "2026-12-12T12:34:33.401Z",
     "learningId": "learn-github-datalevin-datalevin"
   },
   "hf-google-medgemma-2-26b-a4b-it": {

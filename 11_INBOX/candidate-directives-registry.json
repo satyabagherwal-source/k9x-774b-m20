@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T12:19:04.418Z",
+  "last_updated": "2026-12-12T12:36:23.196Z",
   "directives": [
     {
       "id": "CD-001",
@@ -138845,6 +138845,88 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F2CE28-requirements-replace-orjson-with-meteorj.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-CVUW",
+      "directive_title": "detach TabView \"More\" controllers from their tab bar controller",
+      "source_repo": "NativeScript/NativeScript",
+      "source_commit": "cfc2b60e",
+      "staged_file": "11_INBOX/candidate-directives/CD-CVUW-detach-tabview-more-controllers-from-their-tab-bar-controller.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FDW8",
+      "directive_title": "add timeout to tpch harness",
+      "source_repo": "datalevin-datalevin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FDW8-add-timeout-to-tpch-harness.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-1A0156",
+      "directive_title": "Scale Inversion Crash in MoE Layer Splicing (BUG-TRANSPLANT-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1A0156-scale-inversion-crash-in-moe-layer-splic.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-REV-4FEE79",
+      "directive_title": "GGUF v3 Alignment Padding Drift Under SIMD Loading (BUG-ALIGN-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4FEE79-gguf-v3-alignment-padding-drift-under-si.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-FA54",
+      "directive_title": "Zero-Collateral Binary Tensor Splicing Invariant",
+      "source_repo": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FA54-zero-collateral-binary-tensor-splicing-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-FA55",
+      "directive_title": "Quantization Scale and Codebook Alignment Invariant for Weight Surgery",
+      "source_repo": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FA55-quantization-scale-and-codebook-alignment-invariant-for-weight-surgery.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-FCA7",
+      "directive_title": "ios): detach TabView \"More\" controllers from their tab bar controller",
+      "source_repo": "nativescript-nativescript-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FCA7-ios-detach-tabview-more-controllers-from-their-tab-bar-controller.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E5B802",
+      "directive_title": "add timeout to tpch harness",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "datalevin-datalevin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E5B802-add-timeout-to-tpch-harness.md",
       "staged_date": "2026-12-12"
     }
   ]

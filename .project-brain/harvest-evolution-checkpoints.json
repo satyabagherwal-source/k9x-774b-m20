@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T12:19:05.444Z",
+  "last_updated": "2026-12-12T12:36:24.380Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T12:19:02.337Z",
@@ -408,7 +408,7 @@
       "staged_for_review": 0
     },
     "nativescript-nativescript-learnings.md": {
-      "processed_at": "2026-12-10T08:56:21.586Z",
+      "processed_at": "2026-12-12T12:36:19.911Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2723,9 +2723,9 @@
       "staged_for_review": 1
     },
     "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md": {
-      "processed_at": "2026-12-11T10:26:25.814Z",
+      "processed_at": "2026-12-12T12:36:17.838Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 2
     },
     "hf-qwen-qwen3-4b-learnings.md": {
       "processed_at": "2026-12-11T10:36:01.000Z",
@@ -4338,7 +4338,7 @@
       "staged_for_review": 1
     },
     "datalevin-datalevin-learnings.md": {
-      "processed_at": "2026-12-05T23:17:58.709Z",
+      "processed_at": "2026-12-12T12:36:22.729Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4783,7 +4783,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 10089,
+  "total_dossiers_evaluated": 10092,
   "total_canonical_promoted": 913,
-  "total_staged_for_review": 7472
+  "total_staged_for_review": 7476
 }

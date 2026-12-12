@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T23:17:58.875Z",
+  "timestamp": "2026-12-12T12:36:22.993Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-datalevin-datalevin-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [datalevin-datalevin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T23:17:58.875Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T12:36:22.993Z`  
 > **Learning ID**: `LEARN-EVO-datalevin-datalevin-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 86%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from datalevin-datalevin-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/datalevin-datalevin-learnings.md`  
 > **Source**: github ([https://github.com/datalevin/datalevin](https://github.com/datalevin/datalevin))  
-> **Source Version**: `fc56446e`  
+> **Source Version**: `2cb50b45`  
 > **License**: EPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T23:17:52.940Z  
+> **Timestamp**: 2026-12-12T12:34:30.975Z  
 > **Learning ID**: `learn-github-datalevin-datalevin`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/datalevin-datalevin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/datalevin/datalevin](https://github.com/datalevin/datalevin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T23:17:52.934Z  
+> **Harvest Timestamp**: 2026-12-12T12:34:30.968Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A simple, fast and versatile Datalog database
 - **Primary Language / Ecosystem**: Clojure
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1501 stars
+- **Stars / Engagement**: 1504 stars
 
 ---
 
@@ -64,6 +64,112 @@ The following architectural invariants have been empirically discovered and reco
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `src/rust/src/roaring/bitmap/util.rs`
+```
+use core::ops::{Bound, RangeBounds, RangeInclusive};
+
+/// Returns the container key and the index
+/// in this container for a given integer.
+#[inline]
+pub fn split(value: u32) -> (u16, u16) {
+    ((value >> 16) as u16, value as u16)
+}
+
+/// Returns the original integer from the container
+/// key and the index of it in the container.
+#[inline]
+pub fn join(high: u16, low: u16) -> u32 {
+    (u32::from(high) << 16) + u32::from(low)
+}
+
+#[derive(Debug, Copy, Clone, PartialEq, Eq)]
+pub enum ConvertRangeError {
+    Empty,
+    StartGreaterThanEnd,
+    StartAndEndEqualExcluded,
+}
+
+/// Convert a `RangeBounds<u32>` object to `RangeInclusive<u32>`,
+pub fn convert_range_to_inclusive<R>(range: R) -> Result<RangeInclusive<u32>, ConvertRangeError>
+where
+    R: RangeBounds<u32>,
+{
+    let start_bound = range.start_bound().cloned();
+    let end_bound = range.end_bound().cloned();
+    match (start_bound, end_bound) {
+        (Bound::Excluded(s), Bound::Excluded(e)) if s == e => {
+            Err(ConvertRangeError::StartAndEndEqualExcluded)
+        }
+        (Bound::Included(s) | Bound::Excluded(s), Bound::Included(e) | Bound::Excluded(e))
+            if s > e =>
+        {
+            Err(ConvertRangeError::StartGreaterThanEnd)
+        }
+        _ => {
+            let start = match start_bound {
+                Bound::Included(s) => s,
+                Bound::Excluded(s) => s.checked_add(1).ok_or(ConvertRangeError::Empty)?,
+                Bound::Unbounded => 0,
+            };
+
+            let end = match end_bound {
+                Bound::Included(e) => e,
+                Bound::Excluded(e) => e.checked_sub(1).ok_or(ConvertRangeError::Empty)?,
+                Bound::Unbounded => u32::MAX,
+            };
+
+            if start > end {
+                // This handles e.g. `x..x`: we've ruled out `start > end` overall, so a value must
+                // have been changed via exclusion.
+                Err(ConvertRangeError::Empty)
+            } else {
+                Ok(start..=end)
+            }
+        }
+    }
+}
+
+```
+
+### Core Architecture Module: `src/rust/src/roaring/treemap/util.rs`
+```
+use core::ops::{Bound, RangeBounds, RangeInclusive};
+
+#[inline]
+pub fn split(value: u64) -> (u32, u32) {
+    ((value >> 32) as u32, value as u32)
+}
+
+#[inline]
+pub fn join(high: u32, low: u32) -> u64 {
+    (u64::from(high) << 32) | u64::from(low)
+}
+
+/// Convert a `RangeBounds<u64>` object to `RangeInclusive<u64>`,
+pub fn convert_range_to_inclusive<R>(range: R) -> Option<RangeInclusive<u64>>
+where
+    R: RangeBounds<u64>,
+{
+    let start: u64 = match range.start_bound() {
+        Bound::Included(&i) => i,
+        Bound::Excluded(&u64::MAX) => return None,
+        Bound::Excluded(&i) => i + 1,
+        Bound::Unbounded => 0,
+    };
+    let end: u64 = match range.end_bound() {
+        Bound::Included(&i) => i,
+        Bound::Excluded(&0) => return None,
+        Bound::Excluded(&i) => i - 1,
+        Bound::Unbounded => u64::MAX,
+    };
+    if end < start {
+        return None;
+    }
+    Some(start..=end)
+}
+
+```
 
 ### Core Architecture Module: `benchmarks/LDBC-SNB-bench/neo4j/bulk-import.py`
 ```
@@ -1747,536 +1853,6 @@ export class DatalevinJavaError extends DatalevinError {
 
 ```
 
-### Core Architecture Module: `bindings/javascript/src/form.js`
-```
-function tokenText(value, prefix) {
-  if (typeof value !== "string") {
-    throw new TypeError(`Datalevin token names must be strings, got ${typeof value}.`);
-  }
-  const text = prefix && value.startsWith(prefix) ? value.slice(prefix.length) : value;
-  if (text.length === 0) {
-    throw new TypeError("Datalevin token names must not be empty.");
-  }
-  if (/\s/.test(text)) {
-    throw new TypeError(`Datalevin token names must not contain whitespace: ${JSON.stringify(value)}.`);
-  }
-  return text;
-}
-
-function tokenPool() {
-  const references = new Map();
-  const finalizer = new FinalizationRegistry(({ name, reference }) => {
-    if (references.get(name) === reference) {
-      references.delete(name);
-    }
-  });
-
-  return {
-    get(name) {
-      const value = references.get(name)?.deref();
-      if (value === undefined) {
-        references.delete(name);
-      }
-      return value;
-    },
-    set(name, value) {
-      const reference = new WeakRef(value);
-      references.set(name, reference);
-      finalizer.register(value, { name, reference });
-    }
-  };
-}
-
-const KEYWORDS = tokenPool();
-const DATALOG_SYMBOLS = tokenPool();
-const UUIDS = tokenPool();
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-
-export class Keyword {
-  constructor(name) {
-    const text = tokenText(name, ":");
-    const existing = KEYWORDS.get(text);
-    if (existing !== undefined) {
-      return existing;
-    }
-    this.name = text;
-    Object.freeze(this);
-    KEYWORDS.set(text, this);
-  }
-
-  toString() {
-    return `:${this.name}`;
-  }
-}
-
-export class DatalogSymbol {
-  constructor(name) {
-    const text = tokenText(name, "");
-    const existing = DATALOG_SYMBOLS.get(text);
-    if (existing !== undefined) {
-      return existing;
-    }
-    this.name = text;
-    Object.freeze(this);
-    DATALOG_SYMBOLS.set(text, this);
-  }
-
-  toString() {
-    return this.name;
-  }
-}
-
-export class Uuid {
-  constructor(value) {
-    if (value instanceof Uuid) {
-      return value;
-    }
-    if (typeof value !== "string") {
-      throw new TypeError(`Datalevin UUID values must be strings, got ${typeof value}.`);
-    }
-    const text = value.toLowerCase();
-    if (!UUID_PATTERN.test(text)) {
-      throw new TypeError(`Invalid UUID value: ${JSON.stringify(value)}.`);
-    }
-    const existing = UUIDS.get(text);
-    if (existing !== undefined) {
-      return existing;
-    }
-    this.value = text;
-    Object.freeze(this);
-    UUIDS.set(text, this);
-  }
-
-  toString() {
-    return this.value;
-  }
-
-  toJSON() {
-    return this.value;
-  }
-}
-
-export function uuid(value) {
-  return value instanceof Uuid ? value : new Uuid(value);
-}
-
-export class Form {
-  toForm() {
-    throw new TypeError(`${this.constructor.name}.toForm() is not implemented.`);
-  }
-}
-
-export class EdnList extends Form {
-  constructor(...items) {
-    super();
-    this.items = immutableSnapshot(items);
-    Object.freeze(this);
-  }
-
-  get length() {
-    return this.items.length;
-  }
-
-  at(index) {
-    return this.items.at(index);
-  }
-
-  [Symbol.iterator]() {
-    return this.items[Symbol.iterator]();
-  }
-
-  toForm() {
-    return this;
-  }
-
-  asData() {
-    return formData(this);
-  }
-}
-
-export function ednList(...items) {
-  return new EdnList(...items);
-}
-
-export function quote(value) {
-  return new EdnList(new DatalogSymbol("quote"), value);
-}
-
-const IMMUTABLE_SNAPSHOTS = new WeakSet();
-const DATE_MUTATORS = [
-  "setDate",
-  "setFullYear",
-  "setHours",
-  "setMilliseconds",
-  "setMinutes",
-  "setMonth",
-  "setSeconds",
-  "setTime",
-  "setUTCDate",
-  "setUTCFullYear",
-  "setUTCHours",
-  "setUTCMilliseconds",
-  "setUTCMinutes",
-  "setUTCMonth",
-  "setUTCSeconds",
-  "setYear"
-];
-const BYTE_MUTATORS = new Set(["copyWithin", "fill", "reverse", "set", "sort"]);
-
-function mutationError() {
-  throw new TypeError("Datalevin form snapshots are immutable.");
-}
-
-function readonlyMap(entries) {
-  const target = new Map(entries);
-  Object.freeze(target);
-  let result;
-  result = new Proxy(target, {
-    get(current, property) {
-      if (property === "set" || property === "delete" || property === "clear") {
-        return mutationError;
-      }
-      if (property === "valueOf") {
-        return () => result;
-      }
-      if (property === "forEach") {
-        return (callback, thisArg) => current.forEach(
-          (item, key) => callback.call(thisArg, item, key, result)
-        );
-      }
-      const item = Reflect.get(current, property, current);
-      return typeof item === "function" ? item.bind(current) : item;
-    },
-    set: mutationError,
-    defineProperty: mutationError,
-    deleteProperty: mutationError,
-    setPrototypeOf: mutationError
-  });
-  IMMUTABLE_SNAPSHOTS.add(result);
-  return result;
-}
-
-function readonlySet(items) {
-  const target = new Set(items);
-  Object.freeze(target);
-  let result;
-  result = new Proxy(target, {
-    get(current, property) {
-      if (property === "add" || property === "delete" || property === "clear") {
-        return mutationError;
-      }
-      if (property === "valueOf") {
-        return () => result;
-      }
-      if (property === "forEach") {
-        return (callback, thisArg) => current.forEach(
-          (item) => callback.call(thisArg, item, item, result)
-        );
-      }
-      const item = Reflect.get(current, property, current);
-      return typeof item === "function" ? item.bind(current) : item;
-    },
-    set: mutationError,
-    defineProperty: mutationError,
-    deleteProperty: mutationError,
-    setPrototypeOf: mutationError
-  });
-  IMMUTABLE_SNAPSHOTS.add(result);
-  return result;
-}
-
-function readonlyDate(value) {
-  const target = new Date(value.getTime());
-  Object.freeze(target);
-  const result = new Proxy(target, {
-    get(current, property) {
-      if (DATE_MUTATORS.includes(property)) {
-        return mutationError;
-      }
-      const item = Reflect.get(current, property, current);
-      return typeof item === "function" ? item.bind(current) : item;
-    },
-    set: mutationError,
-    defineProperty: mutationError,
-    deleteProperty: mutationError,
-    setPrototypeOf: mutationError
-  });
-  IMMUTABLE_SNAPSHOTS.add(result);
-  return result;
-}
-
-function readonlyBytes(value) {
-  const target = Uint8Array.from(value);
-  let result;
-  result = new Proxy(target, {
-    get(current, property) {
-      if (property === "buffer") {
-        return current.buffer.slice(
-          current.byteOffset,
-          current.byteOffset + current.byteLength
-        );
-      }
-      if (property === "subarray") {
-        return (...args) => Uint8Array.from(current.subarray(...args));
-      }
-      if (property === "valueOf") {
-        return () => result;
-      }
-      if (BYTE_MUTATORS.has(property)) {
-        return mutationError;
-      }
-      const item = Reflect.get(current, property, current);
-      return typeof item === "function" ? item.bind(current) : item;
-    },
-    set: mutationError,
-    defineProperty: mutationError,
-    deleteProperty: mutationError,
-    setPrototypeOf: mutationError
-  });
-  IMMUTABLE_SNAPSHOTS.add(result);
-  return result;
-}
-
-function plainObject(value) {
-  if (value === null || typeof value !== "object") {
-    return false;
-  }
-  const prototype = Object.getPrototypeOf(value);
-  return prototype === Object.prototype || prototype === null;
-}
-
-function withContainer(value, active, build) {
-  if (active.has(value)) {
-    throw new TypeError("Datalevin forms cannot contain cyclic containers.");
-  }
-  active.add(value);
-  try {
-    return build();
-  } finally {
-    active.delete(value);
-  }
-}
-
-export function immutableSnapshot(value, active = new Set()) {
-  if (
-    value === null
-    || (typeof value !== "object" && typeof value !== "function")
-    || value instanceof Keyword
-    || value instanceof DatalogSymbol
-    || value instanceof Uuid
-    || value instanceof Form
-    || IMMUTABLE_SNAPSHOTS.has(value)
-  ) {
-    return value;
-  }
-
-  if (value instanceof Date) {
-    return readonlyDate(value);
-  }
-  if (value instanceof Uint8Array) {
-    return readonlyBytes(value);
-  }
-  if (Array.isArray(value)) {
-    return withContainer(value, active, () => {
-      const result = value.map((item) => immutableSnapshot(item, active));
-      IMMUTABLE_SNAPSHOTS.add(result);
-      return Object.freeze(result);
-    });
-  }
-  if (value instanceof Map) {
-    return withContainer(value, active, () => readonlyMap(
-      Array.from(
-        value,
-        ([key, item]) => [
-          immutableSnapshot(key, active),
-          immutableSnapshot(item, active)
-        ]
-      )
-    ));
-  }
-  if (value instanceof Set) {
-    return withContainer(value, active, () => readonlySet(
-      Array.from(value, (item) => immutableSnapshot(item, active))
-    ));
-  }
-  if (plainObject(value)) {
-    return withContainer(value, active, () => {
-      const result = Object.create(Object.getPrototypeOf(value));
-      for (const [key, item] of Object.entries(value)) {
-        Object.defineProperty(result, key, {
-          configurable: false,
-          enumerable: true,
-          value: immutableSnapshot(item, active),
-          writable: false
-        });
-      }
-      IMMUTABLE_SNAPSHOTS.add(result);
-      return Object.freeze(result);
-    });
-  }
-
-  // Backend handles and other non-structural host objects are atomic values.
-  return value;
-}
-
-export class RawForm extends Form {
-  constructor(value) {
-    super();
-    this.value = immutableSnapshot(value);
-    Object.freeze(this);
-  }
-
-  toForm() {
-    return this.value;
-  }
-}
-
-export function formData(value) {
-  if (value instanceof EdnList) {
-    return new EdnList(...Array.from(value, formData));
-  }
-  if (value instanceof Form) {
-    return formData(value.toForm());
-  }
-  if (value instanceof Keyword || value instanceof DatalogSymbol) {
-    return value.toString();
-  }
-  if (value instanceof Map) {
-    return new Map(Array.from(value, ([key, item]) => [formData(key), formData(item)]));
-  }
-  if (value instanceof Set) {
-    return new Set(Array.from(value, formData));
-  }
-  if (Array.isArray(value
-```
-
-### Core Architecture Module: `bindings/javascript/src/index.js`
-```
-export { Client } from "./client.js";
-export { Connection } from "./connection.js";
-export { Database } from "./database.js";
-export {
-  PreparedRead,
-  executePrepared,
-  indexAttr,
-  prepareGetValue,
-  preparePull,
-  prepareQuery,
-  transactAck
-} from "./prepared.js";
-export { Entity } from "./entity.js";
-export {
-  DatalevinConfigurationError,
-  DatalevinError,
-  DatalevinJavaError,
-  DatalevinJvmError
-} from "./errors.js";
-export {
-  abortTransact,
-  analyze,
-  apiInfo,
-  cardinality,
-  connect,
-  datom,
-  datomA,
-  datomAdded,
-  datomE,
-  datomIs,
-  datomTx,
-  datomV,
-  datalogKv,
-  embeddingAttr,
-  embeddingOptions,
-  execJson,
-  explicitTransactionTimeout,
-  fillDb,
-  fulltextAttr,
-  idocAttr,
-  idocDomain,
-  idocOptions,
-  initDb,
-  jvmStarted,
-  keyword,
-  listenDb,
-  maxEid,
-  newClient,
-  newLlamaEmbedder,
-  newLlamaGenerator,
-  newSearchEngine,
-  newVectorIndex,
-  openKv,
-  readEdn,
-  reIndex,
-  schemaAttr,
-  searchIndexWriter,
-  searchDomain,
-  searchOptions,
-  setExplicitTransactionTimeout,
-  startJvm,
-  symbol,
-  transact,
-  transactAsync,
-  txDataToSimulatedReport,
-  txAdd,
-  txEntity,
-  txEnsure,
-  txRetract,
-  txRetractEntity,
-  unlistenDb,
-  updateKv,
-  vectorAttr,
-  vectorOptions,
-  withTransaction,
-  writeEdn
-} from "./interop.js";
-export { interop } from "./raw.js";
-export {
-  DatalogSymbol,
-  EdnList,
-  Keyword,
-  Uuid,
-  ednList,
-  quote,
-  uuid
-} from "./form.js";
-export {
-  FulltextOptions,
-  IdocMatchOptions,
-  PullAttr,
-  PullNested,
-  PullSelector,
-  Query,
-  VectorSearchOptions,
-  q
-} from "./query.js";
-export { LookupRef, PatchOp, TxData, tx } from "./transaction.js";
-export { KV, KVTransaction, RawBuffer, RawKV } from "./kv.js";
-export { LlamaEmbedder, LlamaGenerator } from "./llm.js";
-export {
-  SearchEngine,
-  SearchIndexWriter,
-  createAnalyzer,
-  createMaxLengthTokenFilter,
-  createMinLengthTokenFilter,
-  createNgramTokenFilter,
-  createRegexpTokenizer,
-  createStemmingTokenFilter,
-  createStopWordsTokenFilter,
-  enStopWordsTokenFilter,
-  lowerCaseTokenFilter,
-  prefixTokenFilter,
-  unaccentTokenFilter
-} from "./search.js";
-export {
-  UdfDescriptor,
-  UdfRegistry,
-  createUdfRegistry,
-  udfDescriptor
-} from "./udf.js";
-export { VectorIndex } from "./vector.js";
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -2304,655 +1880,842 @@ export { VectorIndex } from "./vector.js";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fc56446e` (2026-12-05)
-**Commit Message**: fix filter
+### Incident Patch 1: `79400866` (2026-12-11)
+**Commit Message**: add timeout to tpch harness
 
-**File**: `benchmarks/tpcds-bench/test/data/sf1-seed42-answers.edn` (added, +482/-0)
+**File**: `benchmarks/tpch-bench/README.md` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,482 @@
-+{
-+ "013-0" [nil nil nil nil]
-+ "013-1" [27 1612.98 1433.7 1433.7]
-+ "013-10" [1 154.09 68.73 68.73]
-+ "013-11" [81 9744.3 6411.15 6411.15]
-+ "013-12" [4 252.44 87.36 87.36]
-+ "013-13" [3 416.25 253.08 253.08]
-+ "013-14" [49 2880.71 2601.9 2601.9]
-+ "013-15" [5 376.5 317.6 317.6]
-+ "013-16" [25 2389.5 2239.25 2239.25]
-+ "013-17" [2 174.66 106.2 106.2]
-+ "013-18" [3 319.41 190.56 190.56]
-+ "013-19" [1 161.24 100 100]
-+ "013-2" [2 276.68 158.3 158.3]
-+ "013-20" [27 1612.98 1433.7 1433.7]
-+ "013-21" [4 265.05 161.3 161.3]
-+ "013-22" [76 6224.4 6015.4 6015.4]
-+ "013-23" [14 917.28 305.76 305.76]
-+ "013-24" [4 495.72 295.76 295.76]
-+ "013-25" [15 848.7 562.05 562.05]
-+ "013-26" [30 1627.2 1436.7 1436.7]
-+ "013-27" [6 636.84 443.64 443.64]
-+ "013-28" [8 523.2 341.44 341.44]
-+ "013-29" [2 132.72 64.52 64.52]
-+ "013-3" [nil nil nil nil]
-+ "013-30" [5 475.6 258.08 258.08]
-+ "013-31" [2 224.32 147.88 147.88]
-+ "013-4" [4 295.32 170.72 170.72]
-+ "013-5" [5 587.4 317.6 317.6]
-+ "013-6" [25 1420.75 936.75 936.75]
-+ "013-7" [nil nil nil nil]
-+ "013-8" [nil nil nil nil]
-+ "013-9" [4 295.32 170.72 170.72]
-+ "018-0" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-1" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-10" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-11" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-12" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-13" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-14" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-15" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-16" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-17" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-18" ["AAAAAAAAHFOCAAAA" "United States" "NV" "Eureka County" 77 102.07 0 80.63 -287.21 1993 4]
-+ "018-19" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-2" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-20" ["AAAAAAAAINACAAAA" "United States" "MD" "Caroline County" 9 13.81 0 10.21 -67.76 1930 1]
-+ "018-21" ["AAAAAAAAHFOCAAAA" "United States" "TX" "Dimmit County" 54 51.64 0 40.79 -102.06 1948 5]
-+ "018-22" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-23" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-24" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-25" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-26" ["AAAAAAAAGBCEAAAA" "United States" "AL" "Cheyenne County" 13 27.05 0 10.47 -689.43 1970 1]
-+ "018-27" ["AAAAAAAAFMJCAAAA" "United States" "NY" "Cattaraugus County" 100 94.78 0 20.85 -7393 1990 3]
-+ "018-28" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-29" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-3" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-30" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-31" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-4" ["AAAAAAAACALBAAAA" "United States" "AL" "Walker County" 88 102.96 0 22.65 -2221.12 1967 3]
-+ "018-5" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-6" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-7" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-8" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "018-9" [nil nil nil nil nil nil nil nil nil nil nil]
-+ "019-0" [4001002 236 27.28]
-+ "019-1" [6008008 818 4544.96]
-+ "019-10" [8005005 9 0]
-+ "019-11" [nil nil nil]
-+ "019-12" [nil nil nil]
-+ "019-13" [4001001 423 0]
-+ "019-14" [nil nil nil]
-+ "019-15" [nil nil nil]
-+ "019-16" [10003003 28 435.2]
-+ "019-17" [nil nil nil]
-+ "019-18" [nil nil nil]
-+ "019-19" [nil nil nil]
-+ "019-2" [nil nil nil]
-+ "019-20" [8006004 357 8774.73]
-+ "019-21" [nil nil nil]
-+ "019-22" [1002002 66 8711.5]
-+ "019-23" [3001002 403 76.34]
-+ "019-24" [nil nil nil]
-+ "019-25" [3002001 924 1066.55]
-+ "019-26" [2001001 670 110.97]
-+ "019-27" [nil nil nil]
-+ "019-28" [10004014 28 2225.3]
-+ "019-29" [nil nil nil]
-+ "019-3" [3003002 211 2622.6]
-+ "019-30" [nil nil nil]
-+ "019-31" [nil nil nil]
-+ "019-4" [nil nil nil]
-+ "019-5" [nil nil nil]
-+ "019-6" [8013005 760 1331.68]
-+ "019-7" [nil nil nil]
-+ "019-8" [nil nil nil]
-+ "019-9" [4001002 467 119.32]
-+ "025-0" ["AAAAAAAAOOPBAAAA" "Other, sure benefits shall not expect failures. Only separate things can assess for a children; public trusts may take j" "AAAAAAAAKAAAAAAA" "bar" -1075.44 296.92 -193.86 8175 144309 78542]
-+ "025-1" ["AAAAAAAAAFGAAAAA" "In addition young years go both contents. Parents question only finally involved texts. Too great files can fit commercial differen" "AAAAAAAAIAAAAAAA" "eing" -443.64 143.51 -765.68 1617 169123 88978]
-+ "025-10" ["AAAAAAAABMLBAAAA" "Modern areas ought to see hence; individuals ought to burn ago letters. Now sure s" "AAAAAAAAIAAAAAAA" "bar" 2417.44 109.09 401.96 965 101521 55341]
-+ "025-11" [nil nil nil nil nil nil nil nil nil nil]
-+ "025-12" ["AAAAAAAAEECDAAAA" "Principles would play reluctantly legal shops. Full years go nearby bottles. Times can search pretty other dogs. Satisfied, per" "AAAAAAAAIAAAAAAA" "eing" -31.5 51.35 73.37 12869 92016 54500]
-
+@@ -131,6 +131,10 @@ Pass `0.01` for a quick smoke run. The release check uses scale factor 1.
+ - Use the same data, query order, machine, and database settings. Run without
+   competing builds, tests, or benchmarks.
+ - Loading, indexing, verification, and warmup are excluded from reported times.
++- All three timing runners accept `:timeout` in seconds and default to 120.
++  They record `timeout` in the CSV and continue with the next query.
++  Completed rows are flushed during the pass. PostgreSQL uses a session
++  statement timeout and Datalevin uses its cooperative query deadline.
+ - Datalevin disables query-result caching. Each process starts with fresh plan
+   caches; normal plan caching remains enabled within the pass.
+ - Datalevin and SQLite timings include consuming results. PostgreSQL reports
 ```
 
-**File**: `src/datalevin/conn.clj` (modified, +10/-6)
+**File**: `benchmarks/tpch-bench/src/datalevin_tpch/common.clj` (modified, +16/-1)
 ```diff
-@@ -117,15 +117,19 @@
-   [conn f & args]
-   (apply alter-meta! (conn-state conn) f args))
+@@ -9,7 +9,7 @@
+    [datalevin.core :as d]
+    [datalevin-tpch.jcch :as jcch])
+   (:import
+-   [java.io File]))
++   [java.io File Writer]))
  
--(defn conn-from-db
-+(defn- conn-from-current-db
-   [db]
--  {:pre [(db/db? db)]}
-   (datalog/attach! db)
-   (wrap-conn
-    (atom db :meta {:listeners (atom {})
-                    :db-listeners (atom {})
-                    :runtime-opts (db/runtime-opts db)})))
+ ;; ---------------------------------------------------------------------------
+ ;; Paths
+@@ -45,6 +45,21 @@
+ (defn timing-file [{:keys [workload]} engine]
+   (str (when (= workload :jcch) "jcch_") engine "_pass.csv"))
  
-+(defn conn-from-db
-+  [db]
-+  {:pre [(db/db? db)]}
-+  (conn-from-current-db db))
++(defn benchmark-timeout-ms
++  "Shared per-query deadline for benchmark passes. :timeout is in seconds."
++  ^long [{:keys [timeout] :or {timeout 120}}]
++  (when-not (and (pos-int? timeout)
++                 (<= timeout (quot Integer/MAX_VALUE 1000)))
++    (throw (ex-info "Expected a positive :timeout in seconds"
++                    {:timeout timeout})))
++  (* 1000 (long timeout)))
 +
- (defn conn-from-datoms
-   ([datoms] (conn-from-db (db/init-db datoms)))
-   ([datoms dir] (conn-from-db (db/init-db datoms dir)))
-@@ -134,10 +138,10 @@
-    (conn-from-db (db/init-db datoms dir schema opts))))
++(defn write-timing-row!
++  "Keep completed timing rows visible while later queries run."
++  [^Writer writer row]
++  (d/write-csv writer [row])
++  (.flush writer))
++
+ (defn tbl-dir ^File [] (io/file (data-dir) "tbl"))
  
- (defn create-conn
--  ([] (conn-from-db (db/empty-db)))
--  ([dir] (conn-from-db (lifecycle/open-db dir nil nil)))
--  ([dir schema] (conn-from-db (lifecycle/open-db dir schema nil)))
--  ([dir schema opts] (conn-from-db (lifecycle/open-db dir schema opts))))
-+  ([] (conn-from-current-db (db/empty-db)))
-+  ([dir] (create-conn dir nil nil))
-+  ([dir schema] (create-conn dir schema nil))
-+  ([dir schema opts] (conn-from-current-db (lifecycle/open-db dir schema opts))))
- 
- (defn close
-   [conn]
+ (defn tbl-file
 ```
 
-**File**: `src/datalevin/db.clj` (modified, +4/-1)
+**File**: `benchmarks/tpch-bench/src/datalevin_tpch/datalevin.clj` (modified, +35/-21)
 ```diff
-@@ -952,7 +952,10 @@
-      (cache/ensure-cache
-        store (if info (:last-modified info) (last-modified store))
-        (when info (:max-tx info))
--       (when info (:schema-revision info)))
-+       (when info (:schema-revision info))
-+       ;; A remote open already supplied the cache options with its counters.
-+       ;; A follow-up read can require HA admission while peers are starting.
-+       (get-in info [:opts :cache-limit]))
-      (start-sampling store)
-      db)))
- 
+@@ -6,6 +6,7 @@
+    [datalevin.query :as query]
+    [datalevin.query.cache :as cache]
+    [datalevin.query.plan :as plan]
++   [datalevin.timeout :as timeout]
+    [datalevin.util :as u]
+    [datalevin-bench.host :as host]
+    [datalevin-tpch.common :as c]
+@@ -251,36 +252,49 @@
+     :dir      database directory (default \"db-jcch\" for JCC-H)
+     :queries  vector of query numbers, or :all (default :all)
+     :out      CSV output path (default \"jcch_datalevin_pass.csv\" for JCC-H)
++    :timeout  per-query timeout in seconds (default 120)
+     :explain? report preparation and remaining wall time (default true)"
+   [{:keys [dir queries out explain?]
+     :or   {explain? true} :as opts}]
+-  (let [config (c/workload opts)
+-        forms  (q/workload-queries config)
+-        ids    (selected-ids queries)
+-        out    (or out (c/timing-file config "datalevin"))
+-        db-dir (c/project-file (or dir (c/datalevin-dir config)))
+-        _      (when-not (.isFile (io/file db-dir "data.mdb"))
+-                 (throw
+-                   (ex-info "Benchmark database missing. Run :datalevin-db."
+-                            {:dir (.getPath db-dir)
+-                             :workload (:workload config)})))
+-        conn   (d/get-conn (.getPath db-dir))]
++  (let [config     (c/workload opts)
++        forms      (q/workload-queries config)
++        ids        (selected-ids queries)
++        out        (or out (c/timing-file config "datalevin"))
++        timeout-ms (c/benchmark-timeout-ms opts)
++        db-dir     (c/project-file (or dir (c/datalevin-dir config)))
++        _          (when-not (.isFile (io/file db-dir "data.mdb"))
++                     (throw (ex-info
++                              "Benchmark database missing. Run :datalevin-db."
++                              {:dir (.getPath db-dir)
++                               :workload (:workload config)})))
++        conn       (d/get-conn (.getPath db-dir))]
+     (try
+       (require-reference-schema! conn)
+       (host/with-paused-media
+         (with-open [w (io/writer (c/project-file out))]
+-          (d/write-csv w [["Query" "Rows" "Prepare (ms)" "Execution (ms)"
+-                           "Wall (ms)"]])
++          (c/write-timing-row!
++            w ["Query" "Rows" "Prepare (ms)" "Execution (ms)" "Wall (ms)"])
+           (doseq [n ids]
+             (print (format "  q%-2d ... " n)) (flush)
+-            (let [{:keys [rows prepare-ms exec-ms wall-ms]}
+-                  (run-one (d/db conn) n explain?
+-                           (or (get forms n) (q/datalog n)))]
+-              (println (format "%,.1f ms" (double wall-ms)))
+-              (d/write-csv w [[n rows
+-                               (or prepare-ms "")
+-                               (or exec-ms "")
+-                               (format "%.3f" (double wall-ms))]])))))
++            (let [result
++                  (try
++                    (binding [timeout/*deadline*
++                              (timeout/effective-deadline timeout-ms)]
++                      (let [result (run-one (d/db conn) n explain?
++                                            (or (get forms n) (q/datalog n)))]
++                        (timeout/assert-time-left)
++                        result))
++                    (catch Exception e
++                      (when-not (some #(= :query/timeout (:type (ex-data %)))
++                                      (take-while some? (iterate ex-cause e)))
++                        (throw e))))]
++              (if-let [{:keys [rows prepare-ms exec-ms wall-ms]} result]
++                (do (println (format "%,.1f ms" (double wall-ms)))
++                    (c/write-timing-row!
++                      w [n rows (or prepare-ms "") (or exec-ms "")
++                         (format "%.3f" (double wall-ms))]))
++                (do (println "TIMEOUT")
++                    (c/write-timing-row! w [n "timeout" "" "" ""])))))))
+       (finally
+         (d/close conn)))
+     (println "Results written to" out))
 ```
 
-**File**: `src/datalevin/db/read_cache.clj` (modified, +8/-3)
+**File**: `benchmarks/tpch-bench/src/datalevin_tpch/postgres.clj` (modified, +32/-28)
 ```diff
-@@ -129,6 +129,8 @@
-   ([store target]
-    (refresh-cache store target nil))
-   ([store target remote-max-tx]
-+   (refresh-cache store target remote-max-tx nil))
-+  ([store target remote-max-tx cache-limit]
-    (if (writing-view? store)
-      (when (instance? Store store)
-        (stage-invalidation! store nil target 1 nil))
-@@ -139,7 +141,8 @@
-          (dir store)
-          (fn [^LRUCache old]
-            (let [target (long (or target 0))
--                 cache  (LRUCache. (:cache-limit (opts store)) target cache-dependencies)]
-+                 limit  (or cache-limit (:cache-limit (opts store)))
-+                 cache  (LRUCache. limit target cache-dependencies)]
-              (if old
-                (locking old
-                  (when (.isDisabled old) (.disable cache))
-@@ -156,6 +159,8 @@
-   ([store target remote-max-tx]
-    (ensure-cache store target remote-max-tx nil))
-   ([store target remote-max-tx schema-revision]
-+   (ensure-cache store target remote-max-tx schema-revision nil))
-+  ([store target remote-max-tx schema-revision cache-limit]
-    (when-not (writing-view? store)
-      (let [target        (long (or target 0))
-          cached-max-tx (cached-remote-cache-max-tx store)]
-@@ -166,12 +171,12 @@
-                       (some? cached-max-tx)
-                       (< (long cached-max-tx)
-                          (long remote-max-tx))))
--           (refresh-cache store target remote-max-tx)
-+           (refresh-cache store target remote-max-tx cache-limit)
-            (do
-              (.setTarget cache target)
-              (mark-remote-cache-max-tx! store remote-max-tx)
-              (mark-remote-cache-check! store)))
--         (refresh-cache store target remote-max-tx))
-+         (refresh-cache store target remote-max-tx cache-limit))
-        (mark-remote-schema-revision! store schema-revision)))))
+@@ -7,12 +7,11 @@
+   (:require
+    [clojure.java.io :as io]
+    [clojure.string :as s]
+-   [datalevin.core :as d]
+    [datalevin-tpch.common :as c]
+    [datalevin-bench.host :as host])
+   (:import
+    [java.io File PipedReader PipedWriter]
+-   [java.sql Connection DriverManager]
++   [java.sql Connection DriverManager SQLException]
+    [org.postgresql PGConnection]
+    [org.postgresql.copy CopyManager]))
  
- (defn refresh-remote-cache!
+@@ -110,6 +109,23 @@
+     (sequential? queries) (map long queries)
+     :else (throw (ex-info "Unsupported :queries value" {:queries queries}))))
+ 
++(defn- run-one [^Connection conn sql]
++  (try
++    (with-open [stmt (.createStatement conn)
++                rs   (.executeQuery stmt sql)]
++      (when-not (.next rs)
++        (throw (ex-info "EXPLAIN returned no plan" {})))
++      (let [json      (.getString rs 1)
++            plan-time (second (re-find #"\"Planning Time\": ([0-9.]+)" json))
++            exec-time (second (re-find #"\"Execution Time\": ([0-9.]+)" json))]
++        (println (str plan-time " + " exec-time " ms"))
++        [plan-time exec-time]))
++    (catch Exception e
++      (if (and (instance? SQLException e)
++               (= "57014" (.getSQLState ^SQLException e)))
++        (do (println "TIMEOUT") ["timeout" ""])
++        (do (println "ERROR:" (.getMessage e)) ["error" ""])))))
++
+ (defn bench
+   "Run the selected PostgreSQL workload using EXPLAIN (ANALYZE, FORMAT JSON).
+ 
+@@ -120,37 +136,25 @@
+     :user     PostgreSQL user
+     :pass     PostgreSQL password
+     :queries  vector of query numbers, or :all
++    :timeout  per-query timeout in seconds (default 120)
+     :out      CSV output path (default \"jcch_postgres_pass.csv\" for JCC-H)"
+   [{:keys [out queries] :as opts}]
+-  (let [config (c/workload opts)
+-        out    (or out (c/timing-file config "postgres"))
+-        c-opts (conn-opts opts config)]
++  (let [config     (c/workload opts)
++        out        (or out (c/timing-file config "postgres"))
++        c-opts     (conn-opts opts config)
++        timeout-ms (c/benchmark-timeout-ms opts)]
+     (host/with-paused-media
+       (with-open [conn (get-connection c-opts)
+                   w    (io/writer (c/project-file out))]
+-      (d/write-csv w [["Query" "Planning (ms)" "Execution (ms)"]])
+-      (doseq [n (query-numbers queries)]
+-        (let [sql  (str "EXPLAIN (ANALYZE, FORMAT JSON) "
+-                        (s/replace (s/trim (c/query-sql config :postgres n))
+-                                   #";\s*$" ""))
+-              stmt (.createStatement conn)]
+-          (print (format "  q%-2d ... " n)) (flush)
+-          (try
+-            (let [rs (.executeQuery stmt sql)]
+-              (when (.next rs)
+-                (let [json      (.getString rs 1)
+-                      plan-time (second (re-find #"\"Planning Time\": ([0-9.]+)"
+-                                                 json))
+-                      exec-time
+-                      (second (re-find #"\"Execution Time\": ([0-9.]+)" json))]
+-                  (println (str plan-time " + " exec-time " ms"))
+-                  (d/write-csv w [[n plan-time exec-time]])))
+-              (.close rs))
+-            (catch Exception e
+-              (println "ERROR:" (.getMessage e))
+-              (d/write-csv w [[n "error" ""]]))
+-            (finally
+-              (.close stmt)))))))
++        (with-open [stmt (.createStatement conn)]
++          (.execute stmt (str "SET statement_timeout = " timeout-ms)))
++        (c/write-timing-row! w ["Query" "Planning (ms)" "Execution (ms)"])
++        (doseq [n (query-numbers queries)]
++          (let [sql (str "EXPLAIN (ANALYZE, FORMAT JSON) "
++                         (s/replace (s/trim (c/query-sql config :postgres n))
++                                    #";\s*$" ""))]
++            (print (format "  q%-2d ... " n)) (flush)
++            (c/write-timing-row! w (into [n] (run-one conn sql)))))))
+     (println "Results written to" out))
+   (shutdown-agents)
+   (System/exit 0))
 ```
 
-**File**: `src/datalevin/query/optimizer/plan_build/filters.clj` (modified, +42/-42)
+**File**: `benchmarks/tpch-bench/src/datalevin_tpch/sqlite.clj` (modified, +22/-21)
 ```diff
-@@ -223,52 +223,52 @@
-   (let [steps      (vec (:steps previous))
-         comparison (peek steps)
-         projection (when (< 1 (count steps)) (nth steps (- (count steps) 2)))
--        test-step  (first (:steps stage))
--        fields     (:attrs-v projection)
--        [[attr opts]] (:attrs-v test-step)
--        value      (:constant-value opts)
--        [[f x y :as call]] (:clause comparison)]
-+        test-step  (first (:steps stage))]
-     (when (and (number? (:size previous))
-                (<= (long c/hash-join-min-input-size) (long (:size previous)))
-                projection comparison test-step
-                (= :merge (qplan/step-type projection) (qplan/step-type test-step))
--               (= :tuple-predicate (qplan/step-type comparison))
--               (= (:cols comparison) (:cols projection) (:cols test-step))
--               (= (:index test-step) (dec (count (:cols projection))))
--               (not-any? :result [projection test-step])
--               (= 1 (count (:attrs-v test-step)))
--               (:constant-pred? opts) (:skip? opts) (nil? (:fidx opts))
--               (string? value)
--               (= 3 (count call))
--               (#{'< '<= '> '>=} f)
--               (< 1 (count fields))
--               (= (count fields) (count (distinct (map first fields))))
--               (every? (fn [[_ {:keys [skip? pred fidx]}]]
--                         (not (or skip? pred fidx)))
--                       fields)
--               (let [cols (:cols projection)]
--                 (when (<= (count fields) (count cols))
--                   (let [payload (subvec cols (- (count cols) (count fields))
--                                         (dec (count cols)))]
--                     (every? (fn [v] (some #(and (set? %) (contains? % v)) payload)) [x y])))))
--      (let [{:keys [schema revision]} @snapshot
--            props (mapv #(schema (first %)) fields)
--            target (schema attr)]
--        (when (and (= :db.type/string (:db/valueType target))
--                   (not (:db/noindex target))
--                   (= :db.type/ref (:db/valueType (peek props)))
--                   (every? #(not= :db.cardinality/many (:db/cardinality %)) props)
--                   (every? #(= :db.type/string (:db/valueType %)) (pop props)))
--          (let [key  (b/indexable nil (:db/aid target) value :db.type/string c/g0)
--                aids (mapv :db/aid props)]
--            (when (and (apply < aids) (not (b/giant? key))
--                       ;; Price one posting scan against per-candidate lookups.
--                       (< (long (i/av-size store attr value)) (long (:size previous))))
--              (qplan/->ReferenceMembershipStep
--                [projection comparison test-step]
--                {:key key :index (:index projection) :aids (int-array aids) :revision revision}
--                (:in projection) (:out test-step) (:cols test-step)
--                (:strata test-step) (:seen-or-joins test-step)))))))))
-+               (= :tuple-predicate (qplan/step-type comparison)))
-+      (let [fields (:attrs-v projection)
-+            [[attr opts]] (:attrs-v test-step)
-+            value (:constant-value opts)
-+            [[f x y :as call]] (:clause comparison)]
-+        (when (and (= (:cols comparison) (:cols projection) (:cols test-step))
-+                   (= (:index test-step) (dec (count (:cols projection))))
-+                   (not-any? :result [projection test-step])
-+                   (= 1 (count (:attrs-v test-step)))
-+                   (:constant-pred? opts) (:skip? opts) (nil? (:fidx opts))
-+                   (string? value)
-+                   (= 3 (count call))
-+                   (#{'< '<= '> '>=} f)
-+                   (< 1 (count fields))
-+                   (= (count fields) (count (distinct (map first fields))))
-+                   (every? (fn [[_ {:keys [skip? pred fidx]}]]
-+                             (not (or skip? pred fidx)))
-+                           fields)
-+                   (let [cols (:cols projection)]
-+                     (when (<= (count fields) (count cols))
-+                       (let [payload (subvec cols (- (count cols) (count fields))
-+                                             (dec (count cols)))]
-+                         (every? (fn [v] (some #(and (set? %) (contains? % v)) payload)) [x y])))))
-+          (let [{:keys [schema revision]} @snapshot
-+                props (mapv #(schema (first %)) fields)
-+                target (schema attr)]
-+            (when (and (= :db.type/string (:db/valueType target))
-+                       (not (:db/noindex target))
-+                       (= :db.type/ref (:db/valueType (peek props)))
-+                       (every? #(not= :db.cardinality/many (:db/cardinality %)) props)
-+                       (every? #(= :db.type/string (:db/valueType %)) (pop props)))
-+              (let [key  (b/indexable nil (:db/aid target) value :db.type/string c/g0)
-+                    aids (mapv :db/aid props)]
-+                (when (an
-```
-
-**File**: `src/datalevin/remote.clj` (modified, +12/-9)
-```diff
-@@ -265,12 +265,15 @@
-       (#'cl/enable-ha-write-retry! active-client))))
- 
- (defn- close-ha-transaction!
--  [routing-client request-type args]
--  ;; On failure, keep routing pinned so the with-transaction cleanup path can
--  ;; send abort to the session that still owns the transaction.
--  (let [result (#'cl/normal-request routing-client request-type args true)]
--    (enable-ha-transaction-retry! routing-client)
--    result))
-+  ([routing-client request-type db-name]
-+   (close-ha-transaction! routing-client request-type db-name false))
-+  ([routing-client request-type db-name return-db-info?]
-+   ;; On failure, keep routing pinned so the with-transaction cleanup path can
-+   ;; send abort to the session that still owns the transaction.
-+   (let [args   (cond-> [db-name] return-db-info? (conj true))
-+         result (#'cl/normal-request routing-client request-type args true)]
-+     (enable-ha-transaction-retry! routing-client)
-+     result)))
- 
- (defn- abort-ha-transaction!
-   [routing-client request-type db-name]
-@@ -932,7 +935,7 @@
- 
-   (close-transact [_]
-     (let [result (metadata-write! metadata-cache
--                                  #(close-ha-transaction! tx-client :close-transact [db-name]))]
-+                                  #(close-ha-transaction! tx-client :close-transact db-name))]
-       ;; Raw imports can commit before the opening counters are consumed.
-       ;; The next DB view must fetch committed metadata and advance its floor.
-       (vreset! open-db-info (sampling-open-info @open-db-info))
-@@ -967,7 +970,7 @@
-         result  (metadata-write!
-                   (.-metadata-cache store)
-                   #(close-ha-transaction! (.-tx-client store) :close-transact
--                                          [(.-db-name store) true])
-+                                          (.-db-name store) true)
-                   (fn [state reply]
-                     (if-let [info (:db-info reply)]
-                       (with-db-info state info)
-@@ -1403,7 +1406,7 @@
-                  closed?)))
- 
-   (close-transact-kv [_]
--    (close-ha-transaction! tx-client :close-transact-kv [db-name]))
-+    (close-ha-transaction! tx-client :close-transact-kv db-name))
- 
-   (abort-transact-kv [_]
-     (abort-ha-transaction! tx-client :abort-transact-kv db-name))
+@@ -7,7 +7,6 @@
+   (:require
+    [clojure.java.io :as io]
+    [clojure.string :as s]
+-   [datalevin.core :as d]
+    [datalevin-tpch.common :as c]
+    [datalevin-bench.host :as host])
+   (:import
+@@ -114,11 +113,11 @@
+     :queries  vector of query numbers, or :all
+     :out      CSV output path (default \"jcch_sqlite_pass.csv\" for JCC-H)
+     :timeout  per-query timeout in seconds (default 120)"
+-  [{:keys [path queries out timeout]
+-    :or   {timeout 120} :as opts}]
+-  (let [config (c/workload opts)
+-        out    (or out (c/timing-file config "sqlite"))
+-        f      (c/project-file (or path (c/sqlite-name config)))]
++  [{:keys [path queries out] :as opts}]
++  (let [config     (c/workload opts)
++        out        (or out (c/timing-file config "sqlite"))
++        timeout-ms (c/benchmark-timeout-ms opts)
++        f          (c/project-file (or path (c/sqlite-name config)))]
+     (when-not (.isFile f)
+       (throw (ex-info "Benchmark database missing. Run :sqlite-db."
+                       {:path (.getPath f) :workload (:workload config)})))
+@@ -134,7 +133,7 @@
+         (.execute stmt "PRAGMA case_sensitive_like=ON"))
+       (let [pool (Executors/newSingleThreadExecutor)]
+         (try
+-          (d/write-csv w [["Query" "Rows" "Wall (ms)"]])
++          (c/write-timing-row! w ["Query" "Rows" "Wall (ms)"])
+           (doseq [n (query-numbers queries)]
+             (let [sql  (c/query-sql config :sqlite n)
+                   stmt (.createStatement conn)
+@@ -149,20 +148,22 @@
+                                     [rows (/ (- (System/nanoTime) t0)
+                                              1.0e6)])))]
+               (print (format "  q%-2d ... " n)) (flush)
+-              (try
+-                (let [[rows ms] (.get fut timeout TimeUnit/SECONDS)]
+-                  (println (format "%,.1f ms (%d rows)" (double ms) rows))
+-                  (d/write-csv w [[n rows (format "%.3f" (double ms))]]))
+-                (catch TimeoutException _
+-                  (.cancel fut true)
+-                  (try (.cancel stmt) (catch Exception _))
+-                  (println "TIMEOUT")
+-                  (d/write-csv w [[n "timeout" ""]]))
+-                (catch Exception e
+-                  (println "ERROR:" (.getMessage e))
+-                  (d/write-csv w [[n "error" ""]]))
+-                (finally
+-                  (.close stmt)))))
++              (let [row
++                    (try
++                      (let [[rows ms] (.get fut timeout-ms
++                                            TimeUnit/MILLISECONDS)]
++                        (println (format "%,.1f ms (%d rows)" (double ms) rows))
++                        [n rows (format "%.3f" (double ms))])
++                      (catch TimeoutException _
++                        (.cancel fut true)
++                        (try (.cancel stmt) (catch Exception _))
++                        (println "TIMEOUT")
++                        [n "timeout" ""])
++                      (catch Exception e
++                        (println "ERROR:" (.getMessage e))
++                        [n "error" ""])
++                      (finally (.close stmt)))]
++                (c/write-timing-row! w row))))
+           (finally
+             (.shutdown pool))))))
+     (println "Results written to" out))
 ```
 
 ---
 
-### Incident Patch 2: `46519720` (2026-12-05)
-**Commit Message**: fix giant id refresh
+### Incident Patch 2: `cde2336a` (2026-12-11)
+**Commit Message**: release gated on benchmark performance regressions
 
-**File**: `src/datalevin/binding/cpp.clj` (modified, +16/-3)
+**File**: `benchmarks/math-bench/src/datalevin_bench/core.clj` (modified, +4/-1)
 ```diff
-@@ -126,6 +126,12 @@
-   (close-resolution-cursor! [rtx]
-     "Release EAV cursor before its native transaction is committed or aborted."))
+@@ -53,11 +53,14 @@
+   [dir]
+   (d/conn-from-datoms datoms dir schema {:kv-opts {:mapsize 300}}))
  
-+(defprotocol IWriterGiantId
-+  (giant-id-floor [rtx]
-+    "Return the next giant ID for the writer, or zero before its first use.")
-+  (advance-giant-id-floor! [rtx next-id]
-+    "Keep the writer's giant ID floor at or above next-id."))
++(defn query-latency [run-query db]
++  (core/bench (run-query db)))
 +
- (declare restore-rollback-states!)
+ (defn- bench-query [run-query]
+   (let [dir (u/tmp-dir (str "math-query-" (UUID/randomUUID)))]
+     (try
+       (with-open [conn (load-data dir)]
+-        (core/bench (run-query (d/db conn))))
++        (query-latency run-query (d/db conn)))
+       (finally (u/delete-files dir)))))
  
- (deftype Rtx [^:unsynchronized-mutable lmdb
-@@ -144,7 +150,14 @@
-               ^boolean owns-buffers?
-               ^ArrayList native-leases
-               ^:unsynchronized-mutable ^Cursor resolution-cursor
--              ^:unsynchronized-mutable ^IdentityHashMap rollback-states]
-+              ^:unsynchronized-mutable ^IdentityHashMap rollback-states
-+              ^:unsynchronized-mutable ^long next-giant-id]
-+
-+  IWriterGiantId
-+  (giant-id-floor [_] next-giant-id)
-+  (advance-giant-id-floor! [_ next-id]
-+    (set! next-giant-id (max next-giant-id (long next-id)))
-+    nil)
- 
-   l/ITransactionRollback
-   (transaction-states [_] rollback-states)
-@@ -344,7 +357,7 @@
-         (buffer/new-bufval c/+max-key-size+)
-         (buffer/new-bufval c/+max-key-size+)
-         (bf/allocate-buffer c/+max-key-size+) nil (volatile! false)
--        (AtomicBoolean.) true (ArrayList. 1) nil nil))
-+        (AtomicBoolean.) true (ArrayList. 1) nil nil 0))
- 
- (defn- retain-reader-lease!
-   [^Rtx rtx lease]
-@@ -586,7 +599,7 @@
-                      (AtomicBoolean.)
-                      false (let [leases (ArrayList. 1)]
-                              (when lease (.add leases lease))
--                             leases) nil nil))
-+                             leases) nil nil 0))
-           (catch Throwable e
-             (when lease (.close ^AutoCloseable lease))
-             (throw e))))))
+ (defn run-q1 [db]
 ```
 
-**File**: `src/datalevin/storage.clj` (modified, +14/-4)
+**File**: `benchmarks/stats-ceb/scripts/verify-regression.sh` (modified, +5/-4)
 ```diff
-@@ -440,10 +440,15 @@
-     (set! max-gt (max (long max-gt) (long (init-max-gt lmdb)))))
+@@ -21,9 +21,10 @@ tar -xzf "$archive" --strip-components=1 -C "$root/artifact" \
+   "$prefix/workloads/stats_CEB/stats_CEB.sql"
  
-   (giant-id-for-write! [this]
--    (let [writer (when (lmdb/writing? lmdb) @write-txn)]
--      (when (or (nil? writer) (not (identical? giant-id-writer writer)))
-+    (let [writer (when (lmdb/writing? lmdb) @write-txn)
-+          floor  (if writer (long (cpp/giant-id-floor writer)) 0)]
-+      ;; Multiple Store views can allocate inside the same native writer.
-+      (if (zero? floor)
-         (sync-giant-id! this)
--        (set! giant-id-writer writer))
-+        (set! max-gt (max (long max-gt) floor)))
-+      (when writer
-+        (cpp/advance-giant-id-floor! writer max-gt))
-+      (set! giant-id-writer writer)
-       max-gt))
+ STATS_OUT="$root" python3 benchmarks/stats-ceb/scripts/prepare.py
+-stats_deps='{:aliases {:stats {:extra-paths ["benchmarks/stats-ceb/src"]}}}'
+-clojure -J-Xmx5g -Sdeps "$stats_deps" -M:dev:stats \
+-  -m datalevin-stats-ceb.verify "$root"
+-if [[ -n ${1:-} ]]; then
++clojure -J-Xmx5g -M:dev benchmarks/stats-ceb/src/datalevin_stats_ceb/verify.clj "$root"
++if [[ ${1:-} == 1.2.11 ]]; then
++  # STATS-CEB was introduced after 1.2.11 and that baseline timed out.
++  echo "STATS-CEB counts verified. Timing comparisons start with 1.2.12."
++elif [[ -n ${1:-} ]]; then
+   python3 script/release-perf.py "$1" stats "$root/db" "$root"
+ fi
+```
+
+**File**: `benchmarks/stats-ceb/src/datalevin_stats_ceb/verify.clj` (modified, +6/-7)
+```diff
+@@ -47,7 +47,7 @@
+                           {:table table :expected expected
+                            :actual actual})))))))
  
-   (ensure-current! [this]
-@@ -524,7 +529,12 @@
+-(defn verify-count! [db {:strs [id query answer]}]
++(defn- verify-count! [db {:strs [id query answer]}]
+   (let [actual (try
+                  (binding [timeout/*deadline* (timeout/to-deadline 120000)]
+                    (execute/count-plan* (cache/parsed-q (edn/read-string query))
+@@ -80,9 +80,8 @@
+             (verify-count! db query)))))
+     (println "Verified all" (count workload) "STATS-CEB counts.")))
  
-   (max-gt [_] max-gt)
+-(defn -main [root]
+-  (try
+-    (verify! root)
+-    (finally
+-      (plan/shutdown-pipe-thread-pool!)
+-      (shutdown-agents))))
++(try
++  (verify! (first *command-line-args*))
++  (finally
++    (plan/shutdown-pipe-thread-pool!)
++    (shutdown-agents)))
+```
+
+**File**: `benchmarks/tpch-bench/scripts/verify-regression.sh` (modified, +1/-0)
+```diff
+@@ -24,6 +24,7 @@ for stream in normal skew; do
+ done
+ if [[ $status == 0 && -n ${2:-} ]]; then
+   for stream in normal skew; do
++    echo "Comparing per-query JCC-H $stream performance"
+     python3 ../../script/release-perf.py "$2" jcch "$root/datalevin" \
+       "$root/$stream" || status=1
+   done
+```
+
+**File**: `benchmarks/write-bench/src/datalevin_bench/core.clj` (modified, +21/-19)
+```diff
+@@ -1086,7 +1086,7 @@
+             (.close conn)
+             (throw t)))))))
  
--  (advance-max-gt [_] (set! max-gt (inc ^long max-gt)))
-+  (advance-max-gt [_]
-+    (let [next-id (inc ^long max-gt)]
-+      (set! max-gt next-id)
-+      (when giant-id-writer
-+        (cpp/advance-giant-id-floor! giant-id-writer next-id))
-+      next-id))
+-(defn mixed
++(defn run-mixed-pass
+   "Run a mixed workload against a database produced by `write`. Each request
+   performs an indexed read followed by an upsert submission. Sync tasks complete
+   each write before continuing; async tasks keep a bounded write pipeline."
+@@ -1126,25 +1126,27 @@
+                        :tx-fn (:tx-fn context)
+                        :add-fn (:add-fn context)})]
+         ((:verify! context))
+-        (h/print-result!
+-          :measurement
+-          (assoc metrics
+-                 :started-at started-at
+-                 :finished-at (str (Instant/now))
+-                 :target dir
+-                 :task (:name info)
+-                 :batch 1
+-                 :threads 1
+-                 :async? (:async? info)
+-                 :closed-loop? (not (:async? info))
+-                 :in-flight (when (:async? info) in-flight)
+-                 :durability-profile effective-profile
+-                 :seed seed
+-                 :workload workload-description
+-                 :storage (:storage context))))
++        (assoc metrics
++               :started-at started-at
++               :finished-at (str (Instant/now))
++               :target dir
++               :task (:name info)
++               :batch 1
++               :threads 1
++               :async? (:async? info)
++               :closed-loop? (not (:async? info))
++               :in-flight (when (:async? info) in-flight)
++               :durability-profile effective-profile
++               :seed seed
++               :workload workload-description
++               :storage (:storage context)))
+       (finally
+-        ((:close! context))))
+-    nil))
++        ((:close! context))))))
++
++(defn mixed
++  "Run one measured mixed pass and print its CSV report."
++  [opts]
++  (h/print-result! :measurement (run-mixed-pass opts)))
  
-   (max-tx [_] max-tx)
+ (defn dl-init
+   [{:keys [dir total seed]
+```
+
+**File**: `benchmarks/ycsb-bench/src/ycsb_bench/store.clj` (modified, +1/-2)
+```diff
+@@ -2,7 +2,6 @@
+   "KV and Datalog implementations of the same logical record operations."
+   (:require
+    [datalevin.core :as d]
+-   [datalevin.inline :as inl]
+    [datalevin.interpret :as inter]
+    [datalevin.kv :as kv]
+    [datalevin.server :as server]
+@@ -34,7 +33,7 @@
+   (worker-store [store worker] "Return the handle assigned to this worker."))
  
+ (defn for-worker [store worker]
+-  (if (inl/implements-protocol? WorkerStores store)
++  (if (satisfies? WorkerStores store)
+     (worker-store store worker)
+     store))
+ 
+```
+
+**File**: `release.clj` (modified, +33/-26)
+```diff
+@@ -1,6 +1,9 @@
+ #!/usr/bin/env clojure
+ 
+-"USAGE: ./release.clj <new-version>"
++"USAGE: ./release.clj <new-version>
++
++The release compares individual benchmark cases with the previous release.
++A 1.25x slowdown in latency or inverse throughput blocks publication."
+ 
+ (def new-v (first *command-line-args*))
+ 
+@@ -131,15 +134,20 @@
+ 
+ (defn- previous-release []
+   (let [version-key #(mapv parse-long (str/split % #"\."))
+-        tags        (str/split-lines
+-                      (sh "git" "tag" "--merged" "HEAD" "--sort=-v:refname"))]
+-    (or (first (filter #(and (re-matches #"\d+\.\d+\.\d+" %)
+-                             (neg? (compare (version-key %) (version-key new-v))))
+-                       tags))
+-        (throw (ex-info "No previous release tag for benchmark comparison"
+-                        {:version new-v})))))
+-
+-(defn- run-benchmark-and-federation-tests []
++        current     (current-version)
++        target      (version-key new-v)
++        earlier?    #(neg? (compare (version-key %) target))]
++    (if (earlier? current)
++      current
++      ;; The checkout may already carry the version being released.
++      (let [tags (sh "git" "tag" "--merged" "HEAD" "--sort=-v:refname")]
++        (or (first (filter #(and (re-matches #"\d+\.\d+\.\d+" %)
++                                 (earlier? %))
++                           (str/split-lines tags)))
++            (throw (ex-info "No previous release for benchmark comparison"
++                            {:version new-v})))))))
++
++(defn- run-benchmark-and-federation-tests [baseline]
+   ;; Each test alias loads its own Clojure dependencies.
+   (println
+     "\n\n[ Preparing Java classes for benchmark and federation tests ]\n")
+@@ -151,29 +159,28 @@
+   (println "\n\n[ Running TPC-H benchmark tests ]\n")
+   (sh "clojure" "-M:test" :dir "benchmarks/tpch-bench")
+ 
+-  (let [baseline (previous-release)]
+-    (doseq [suite ["math" "job" "ldbc" "openrulebench" "idoc" "write"
+-                   "ycsb" "tpcc" "tpch"]]
+-      (sh "python3" "script/release-perf.py" baseline suite))
+-
+-  (println "\n\n[ Verifying all JCC-H queries against SQLite ]\n")
+-  (sh "./scripts/verify-regression.sh" "1" baseline :dir "benchmarks/tpch-bench")
+-
+   (println "\n\n[ Running DSB query tests ]\n")
+   (sh "clojure" "-M:dev:test" :dir "benchmarks/tpcds-bench")
+ 
++  (println "\n\n[ Running federation tests ]\n")
++  (run-postgres-tests federation-dir "POSTGRES_TEST_URL")
++
++  (println "\n\n[ Checking benchmark performance against" baseline "]\n")
++  (doseq [suite ["math" "job" "ldbc" "openrulebench" "idoc" "write"
++                 "ycsb" "tpcc" "tpch"]]
++    (sh "python3" "script/release-perf.py" baseline suite))
++
++  ;; These checks also time each binding using their freshly verified fixtures.
++  (println "\n\n[ Verifying all JCC-H queries against SQLite ]\n")
++  (sh "./scripts/verify-regression.sh" "1" baseline
++      :dir "benchmarks/tpch-bench")
++
+   (println "\n\n[ Checking all 480 DSB SPJ bindings against SQL answers ]\n")
+   (sh "./scripts/verify-regression.sh" baseline :dir "benchmarks/tpcds-bench")
+ 
+-  (println
+-    (clojure.core/str
+-      "\n\n[ Checking all 146 STATS-CEB bindings against published SQL "
+-      "counts ]\n"))
++  (println "\n\n[ Checking all 146 STATS-CEB bindings against SQL counts ]\n")
+   (sh "./scripts/verify-regression.sh" baseline :dir "benchmarks/stats-ceb"))
+ 
+-  (println "\n\n[ Running federation tests ]\n")
+-  (run-postgres-tests federation-dir "POSTGRES_TEST_URL"))
+-
+ (defn run-tests []
+   (println "\n\n[ Running lein tests ]\n")
+   (sh "./lein-test" :dir "script")
+@@ -205,7 +212,7 @@
+   (println "\n\n[ Running write benchmark tests ]\n")
+   (sh "clojure" "-M:test" :dir "benchmarks/write-bench")
+ 
+-  (run-benchmark-and-federation-tests)
++  (run-benchmark-and-federation-tests (previous-release))
+ 
+   (println "\n\n[ Testing jar ]\n")
+   (sh "./jar" :dir "script")
+```
+
+**File**: `script/release-perf.py` (modified, +95/-46)
+```diff
+@@ -1,7 +1,13 @@
+-"""Compare Datalevin benchmark cases in separate JVMs on the release host."""
++"""Compare each Datalevin case with the previous release on the same host.
++
++Run e.g. python3 script/release-perf.py 1.2.11 math from the checkout.
++Latency is candidate/baseline. Rates are baseline/candidate.
++"""
+ import argparse
++from decimal import Decimal
+ import json
+ import math
++import os
+ from pathlib import Path
+ import re
+ import shutil
+@@ -11,22 +17,22 @@
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ DRIVER = ROOT / "script" / "release_bench.clj"
+-# The verification scripts supply their generated SF1 stores to the last three.
++# Benchmark project and minimum number of per-case measurements.
+ SUITES = {
+-    "math": "math-bench",
+-    "job": "JOB-bench",
+-    "ldbc": "LDBC-SNB-bench",
+-    "openrulebench": "openrulebench",
+-    "idoc": "idoc-bench",
+-    "write": "write-bench",
+-    "ycsb": "ycsb-bench",
+-    "tpcc": "tpcc-bench",
+-    "tpch": "tpch-bench",
+-    "jcch": "tpch-bench",
+-    "dsb": "tpcds-bench",
+-    "stats": "tpcds-bench",
++    "math": ("math-bench", 4),
++    "job": ("JOB-bench", 113),
++    "ldbc": ("LDBC-SNB-bench", 21),
++    "openrulebench": ("openrulebench", 5),
++    "idoc": ("idoc-bench", 20),
++    "write": ("write-bench", 22),
++    "ycsb": ("ycsb-bench", 96),
++    "tpcc": ("tpcc-bench", 6),
++    "tpch": ("tpch-bench", 22),
++    "jcch": ("tpch-bench", 22),
++    "dsb": ("tpcds-bench", 480),
++    "stats": ("tpcds-bench", 146),
+ }
+-THRESHOLD = 1.25
++THRESHOLD = Decimal("1.25")
+ 
+ 
+ def compare(baseline, candidate):
+@@ -36,55 +42,82 @@ def compare(baseline, candidate):
+     failures = []
+     for case in sorted(baseline):
+         before, after = baseline[case], candidate[case]
+-        if any(not math.isfinite(v) or v <= 0 for v in (before, after)):
++        if any(type(v) not in (int, float) or not math.isfinite(v) or v <= 0
++               for v in (before, after)):
+             raise ValueError(f"{case}: invalid measurements {before}, {after}")
++        before, after = Decimal(str(before)), Decimal(str(after))
+         unit = case.rsplit("/", 1)[-1]
+         if unit == "ms":
+-            ratio = after / before
++            numerator, denominator = after, before
+         elif unit in ("ops-per-sec", "tpmC"):
+-            ratio = before / after
++            numerator, denominator = before, after
+         else:
+             raise ValueError(f"{case}: unknown measurement unit")
+-        if ratio >= THRESHOLD:
++        if numerator >= THRESHOLD * denominator:
++            ratio = numerator / denominator
+             failures.append(f"{case}: {before:g} -> {after:g} ({ratio:.3f}x)")
+     return failures
+ 
+ 
++def copy_store(source, destination):
++    if not (source / "data.mdb").is_file():
++        raise ValueError(f"missing benchmark database {source}")
++    if sys.platform == "darwin":
++        subprocess.run(["cp", "-Rc", source, destination], check=True)
++    else:
++        shutil.copytree(source, destination)
++    # Each copy has its own process locks and LMDB reader table.
++    (destination / "lock.mdb").unlink(missing_ok=True)
++    (destination / "write-protocol.lock").unlink(missing_ok=True)
++
++
+ def measure(suite, version, scratch, inputs):
+-    cwd = ROOT / "benchmarks" / SUITES[suite]
++    cwd = ROOT / "benchmarks" / SUITES[suite][0]
+     coord = (f'{{:mvn/version "{version}"}}' if version
+              else '{:local/root "../.."}')
+     # The candidate's suite and fixture are identical in both JVMs. In
+     # particular, never put the candidate's engine source on the baseline path.
+-    paths = ' :extra-paths ["../stats-ceb/src"]' if suite == "stats" else ""
+-    deps = ('{:aliases {:release-perf {:extra-deps {datalevin/datalevin '
+-            + coord + '} :override-deps {datalevin/datalevin ' + coord + '}'
+-            + paths + '}}}')
++    dep_map = '{datalevin/datalevin ' + coord + '}'
++    deps = ('{:aliases {:release-perf {:extra-deps ' + dep_map
++            + ' :override-deps ' + dep_map + '}}}')
+     cmd = ["clojure", "-J-Xmx8g", "-J-Dclojure.compiler.direct-linking=true",
+            "-J--add-opens=java.base/java.nio=ALL-UNNAMED",
+            "-J--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
+            "-J--add-opens=java.base/java.lang=ALL-UNNAMED",
+            "-J--add-opens=java.base/java.util=ALL-UNNAMED",
+            "-J--enable-native-access=ALL-UNNAMED", "-Sdeps", deps]
+-    scratch.mkdir()
+-    if inputs:
+-        source, *rest = inputs
+-        if not (source / "data.mdb").is_file():
+-            raise ValueError(f"{suite}: missing benchmark database {source}")
+-        # Each engine opens its own copy. LMDB can write metadata on open.
+-        destination = scratch / "store"
+-        if sys.platform == "darwin":
+-            subprocess.run(["cp", "-Rc", source, destination], check=True)
+-        else:
+-            shutil.copytree(source, destination)
+-        inputs = [destination, *rest]
++    if version:
++        cmd.insert(1, f"-J-Ddatalevin.release.ba
 ```
 
 ---
 
-### Incident Patch 3: `b9614e42` (2026-12-05)
-**Commit Message**: fix warnings
+### Incident Patch 3: `96d390bf` (2026-12-11)
+**Commit Message**: fix missing in and out bound for dtlv
 
-**File**: `src/datalevin/query/optimizer/live_projection.clj` (modified, +14/-7)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -114,9 +114,9 @@
-                 after (storage/long-key-fanout-summary store attr compact projected-index)]
-             (when (and before after)
-               (let [postings (- (long (:sum before)) (long (:sum after)))
--                    saved (+ (est/estimate-link-cost (- n d) postings)
-+                    saved (+ (long (est/estimate-link-cost (- n d) postings))
-                              (est/materialized-output-cost postings (inc (count indices))))
--                    cost (+ (est/estimate-hash-join-cost n 0)
-+                    cost (+ (long (est/estimate-hash-join-cost n 0))
-                             (est/materialized-output-cost d (count indices)))]
-                 {:rows n :distinct d :postings (:sum before) :avoided-postings postings
-                  :net (- saved cost) :cost cost}))))))))
-@@ -144,7 +144,10 @@
-   ;; A thin cohort with repeated keys can miss a few very expensive posting
-   ;; lists. Reprice once with a wider cohort near the decision boundary.
-   ;; Both draws may use the same root pool, so never sum their evidence.
--  (and (< rows 64) (<= (* 2 distinct) rows) (<= (* -0.25 cost) net 0)))
-+  (let [rows (long rows)]
-+    (and (< rows 64)
-+         (<= (* 2 (long distinct)) rows)
-+         (<= (* -0.25 (double cost)) (double net) 0.0))))
+@@ -6,6 +6,7 @@
+ - [Federation] `q-reducible` for streaming results.
  
- (defn- choose [database steps sites]
-   (let [init (first steps)
-@@ -159,24 +162,28 @@
-         uncertain (select-keys sites (keep (fn [[i m]] (when (close-call? m) i)) first-pass))
-         second-pass (when (seq uncertain)
-                       (binding [u/*reservoir-sampling-seed*
--                                (some-> u/*reservoir-sampling-seed* long unchecked-inc)]
-+                                (when-some [seed u/*reservoir-sampling-seed*]
-+                                  (unchecked-inc (long seed)))]
-                         (measurements database steps uncertain (* 4 sample/sample-limit))))]
-     (reduce-kv
-       (fn [best i first-work]
-         (let [other (get second-pass i)
-               work (or other first-work)
-               site (sites i)
--              saving (* (:size site) (/ (double (:net work)) (:rows work)))]
-+              saving (* (double (:size site)) (/ (double (:net work)) (long (:rows work))))]
-           (if (> saving (double (or (:saving best) 0)))
-             (assoc site :saving saving :samples (if other 2 1) :evidence work)
-             best)))
-       nil first-pass)))
+ ### Fixed
++- [dtlv] missing *out* and *in* bound for `exec`.
+ - [Planner] cap cost estimation overflow.
+ - [Planner] remove accidental clause order dependencies.
  
- (defn- place [stages {:keys [site variables indices]} steps]
--  (let [input (steps site) width (count (:cols input)) offset (- width (count indices))
-+  (let [site (long site)
-+        input (steps site) width (count (:cols input)) offset (- width (count indices))
-         layout (fn [cols] (into (mapv cols indices) (subvec cols width)))
-         positions (zipmap indices (range))
--        idx (fn [i] (if (< i width) (positions i) (- i offset)))
-+        idx (fn [i]
-+              (let [i (long i)]
-+                (if (< i width) (positions i) (- i offset))))
-         remap (fn [step]
-                 (cond-> (update step :cols layout)
-                   (some? (:index step)) (update :index idx)
 ```
 
-**File**: `src/datalevin/query/optimizer/plan_build.clj` (modified, +3/-2)
+**File**: `src/datalevin/interpret.clj` (modified, +5/-1)
 ```diff
-@@ -363,7 +363,8 @@
-                             (let [subset (if node-ids (.members ^DPKey k) (set k))
-                                   best   (get m subset)]
-                               ;; min-key keeps the last entry on a cost tie.
--                              (if (or (nil? best) (not (< (:cost best) (:cost candidate))))
-+                              (if (or (nil? best)
-+                                      (>= (long (:cost best)) (long (:cost candidate))))
-                                 (assoc! m subset candidate)
-                                 m)))
-                           (transient {}) plans))]
-@@ -428,7 +429,7 @@
-       (let [table (.get tables i)
-             in    (:in (first (:steps (first plans))))
-             plan  (table (dp-table-key table node-ids in))]
--        (cons (if (zero? i)
-+        (cons (if (zero? (long i))
-                 (dissoc plan ::join/merge-layout ::join/value-columns ::join/filtered-keys
-                         ::join/key-sources)
-                 (dissoc plan ::join/key-sources))
+@@ -131,6 +131,8 @@
+   (let [f (io/file f)
+         s (slurp f)]
+     (sci/with-bindings {sci/ns   @sci/ns
++                        sci/out  *out*
++                        sci/err  *err*
+                         sci/file (.getAbsolutePath f)}
+       (sci/eval-string* ctx s))))
+ 
+@@ -139,7 +141,9 @@
+   Datalevin functions and some Clojure core functions."
+   [code]
+   (let [reader (sci/reader code)]
+-    (sci/with-bindings {sci/ns @sci/ns}
++    (sci/with-bindings {sci/ns  @sci/ns
++                        sci/out *out*
++                        sci/err *err*}
+       (loop []
+         (let [next-form (sci/parse-next ctx reader)]
+           (when-not (= ::sci/eof next-form)
 ```
 
-**File**: `src/datalevin/query/optimizer/plan_build/join.clj` (modified, +6/-4)
+**File**: `src/datalevin/main.clj` (modified, +3/-0)
 ```diff
-@@ -329,7 +329,7 @@
-     :_ref   [type attr]
-     [type attr]))
- 
--(def ^:private min-dimension-hits 4)
-+(def ^:private ^:const min-dimension-hits 4)
- 
- (defn- estimate-link-size
-   [db link-e {:keys [type attr attrs tgt var]} ^ConcurrentHashMap ratios
-@@ -362,7 +362,7 @@
-           ;; observed match rate, retaining the degree guard for skew among
-           ;; matching keys. Later producers still use the guarded evidence.
-           (* (double prev-size)
--             (if (and (::filtered-keys prev-plan) (= :_ref type) (zero? index)
-+             (if (and (::filtered-keys prev-plan) (= :_ref type) (zero? (long index))
-                       hits (>= (long hits) min-dimension-hits))
-                (max mean (* (/ (double hits) n) matching-degree))
-                ratio)))
-@@ -430,7 +430,7 @@
-           (zero? total) 1.0
-           (:result init) (min 1.0 (/ (double sum) total))
-           (>= (long hits) min-dimension-hits)
--          (min 1.0 (* (/ (double sum) n) (/ (double (:mcount init)) total)))
-+          (min 1.0 (* (/ (double sum) (long n)) (/ (double (:mcount init)) total)))
-           :else 1.0)))))
- 
- (defn- source-posting-prefix?
-@@ -471,7 +471,9 @@
-                            f))]
-         ;; The fraction prices the initial restriction. Scalar lookups later
-         ;; in the target still contribute their own measured yield.
--        (if (pos? size) (max 1 (estimate-round (* (double size) (double fraction)))) size))
-+        (if (pos? (long size))
-+          (max 1 (estimate-round (* (double size) (double fraction))))
-+          size))
-       size)))
- 
- (defn- reverse-range-size
+@@ -578,6 +578,9 @@
+         ctx        (sci/init (update i/sci-opts :namespaces
+                                      merge {'clojure.core {'*e last-error}}))]
+     (sci/with-bindings {sci/ns     @sci/ns
++                        sci/in     *in*
++                        sci/out    *out*
++                        sci/err    *err*
+                         last-error @last-error}
+       (loop []
+         (prompt ctx)
 ```
 
-**File**: `src/datalevin/query/optimizer/plan_cost.clj` (modified, +1/-1)
+**File**: `test/datalevin/interpret_quotation_test.clj` (modified, +9/-0)
 ```diff
-@@ -229,7 +229,7 @@
-                     value-scan-keys (+ matches (* (long value-scan-keys) ^double c/magic-cost-pred))
-                     pred            (* (long mcount) ^double c/magic-cost-pred)
-                     :else           (double mcount))
--        init-cost (estimate-round (* ^double c/magic-cost-init-scan-e work))]
-+        init-cost (estimate-round (* ^double c/magic-cost-init-scan-e (double work)))]
-     (if (< 1 (count steps))
-       (+ ^long init-cost (base-merge-cost init (peek steps) matches))
-       init-cost)))
-```
-
-**File**: `src/datalevin/query/optimizer/range.clj` (modified, +13/-6)
-```diff
-@@ -633,13 +633,20 @@
-     (let [arms (mapv interval-arm (rest form))]
-       (when (and (every? some? arms) (apply = (map first arms)))
-         (let [types (reduce into #{} (map peek arms))
-+              v     (ffirst arms)
-               lo    (apply min (map second arms))
--              hi    (apply max (map #(nth % 2) arms))
--              t     (cond (= types #{Long}) :db.type/long
--                          (= types #{Double}) :db.type/double)]
--          (when (and t (<= lo hi))
--            [(ffirst arms) t [[:closed (if (and (double? lo) (zero? lo)) -0.0 lo)]
--                              [:closed (if (and (double? hi) (zero? hi)) 0.0 hi)]]]))))))
-+              hi    (apply max (map #(nth % 2) arms))]
-+          (cond
-+            (= types #{Long})
-+            (when (<= (long lo) (long hi))
-+              [v :db.type/long [[:closed lo] [:closed hi]]])
+@@ -63,3 +63,12 @@
+       (is (nil? (evaluate "(Thread/sleep 0)")))
+       (doseq [value [nil true false 42 "text"]]
+         (is (= value (evaluate (pr-str value))))))))
 +
-+            (= types #{Double})
-+            (let [lo (double lo)
-+                  hi (double hi)]
-+              (when (<= lo hi)
-+                [v :db.type/double [[:closed (if (zero? lo) -0.0 lo)]
-+                                    [:closed (if (zero? hi) 0.0 hi)]]]))))))))
- 
- (defn- pushdown-implied-interval
-   [context helpers form]
++(deftest exec-code-prints-to-host-streams
++  (is (= "42\nnil\n" (with-out-str (i/exec-code "(println 42)"))))
++  (let [err (java.io.StringWriter.)]
++    (binding [*err* err]
++      (is (= "nil\n"
++             (with-out-str
++               (i/exec-code "(binding [*out* *err*] (println :x))")))))
++    (is (= ":x\n" (str err)))))
 ```
 
-**File**: `src/datalevin/query/optimizer/reference_filters.clj` (modified, +1/-1)
+**File**: `test/datalevin/query/planner_reuse_test.clj` (added, +67/-0)
 ```diff
-@@ -142,7 +142,7 @@
-             result))))))
- 
- (defn- sample-filter-ratio
--  [step ^List sample ^List output]
-+  ^double [step ^List sample ^List output]
-   (if (pos? (.size output))
-     (/ (double (.size output)) (.size sample))
-     (if (some (comp :fidx second) (:attrs-v step))
-```
-
-**File**: `src/datalevin/query/plan/terminal.clj` (modified, +1/-1)
-```diff
-@@ -206,7 +206,7 @@
-   ^long [db {:keys [attr attrs-v]} ^long total [keys ^QueryKey$KeyMap counts]]
-   (let [matches (db/-val-eq-scan-e-list db keys 0 attr)
-         ^List qualifying (db/-eav-scan-v-list db matches 1 attrs-v)
--        n (if qualifying (.size qualifying) 0)]
-+        n (long (if qualifying (.size qualifying) 0))]
-     (timeout/assert-time-left)
-     (loop [i 0 total total]
-       (if (< i n)
+@@ -0,0 +1,67 @@
++(ns datalevin.query.planner-reuse-test
++  (:require
++   [clojure.test :refer [deftest is use-fixtures]]
++   [datalevin.core :as d]
++   [datalevin.query.execute.rewrite :as rewrite]
++   [datalevin.query.resolve.pattern :as pattern]
++   [datalevin.query.resolve.witness :as witness]
++   [datalevin.test.core :refer [db-fixture]]))
++
++(use-fixtures :each db-fixture)
++
++(deftest range-first-lookup-retains-all-matching-values
++  (with-open [conn (d/create-conn
++                     nil {:row/time {:db/valueType :db.type/long}
++                          :row/tag {:db/valueType :db.type/ref
++                                    :db/cardinality :db.cardinality/many}})]
++    (d/transact! conn (for [time (range 8000)]
++                        {:row/time time
++                         :row/tag (if (even? time) [1 2] [1 3])}))
++    (let [query '[:find ?tag (count ?row)
++                  :in $ [?tag ...] ?from ?until
++                  :where [?row :row/tag ?tag] [?row :row/time ?time]
++                  [(<= ?from ?time)] [(< ?time ?until)]]
++          plan  (d/explain {:run? true} query @conn [1 2] 200 600)]
++      (is (= '[?row :row/tag ?tag] (:range-first-bound-lookup plan)))
++      (is (= #{[1 400] [2 200]} (set (:result plan))))
++      (binding [pattern/*range-first-domain-filter?* false]
++        (is (= #{[1 400] [2 200]} (set (d/q query @conn [1 2] 200 600))))))))
++
++(deftest repeated-native-selection-is-one-relation-source
++  (with-open [conn (d/create-conn nil {:edge/from {:db/valueType :db.type/long}
++                                       :edge/to {:db/valueType :db.type/long}
++                                      :edge/time {:db/valueType :db.type/long}})]
++    (d/transact! conn [{:edge/from 1 :edge/to 2 :edge/time 1}
++                      {:edge/from 2 :edge/to 3 :edge/time 2}
++                      {:edge/from 1 :edge/to 3 :edge/time 3}
++                      {:edge/from 3 :edge/to 4 :edge/time 4}])
++    (let [edges '[:find ?a ?b :in $ ?end
++                  :where [?e :edge/from ?a] [?e :edge/to ?b]
++                  [?e :edge/time ?time] [(< ?time ?end)]]
++          call  (list 'q edges '$ 4)
++          query (into '[:find ?a ?b ?c :in $ :where]
++                      [[call '[[?a ?b]]] [call '[[?b ?c]]]
++                       [call '[[?a ?c]]]])
++          plan  (d/explain {:run? true} query @conn)]
++      (is (= [{:rows 3 :consumers 3}] (:shared-independent-relations plan)))
++      (is (= #{[1 2 3]} (set (:result plan))))
++      (binding [rewrite/*share-independent-relations?* false]
++        (is (= #{[1 2 3]} (set (d/q query @conn))))))))
++
++(deftest correlated-pair-lookup-can-probe-the-smaller-postings
++  (with-open [conn (d/create-conn
++                     nil {:member/forum {:db/valueType :db.type/ref}
++                          :member/person {:db/valueType :db.type/ref}})]
++    (d/transact! conn (for [person (range 10 100)]
++                        {:member/forum 1 :member/person person}))
++    (let [query '[:find ?label :in $ [[?forum ?person ?label]]
++                  :where (not-join [?forum ?person]
++                           [?m :member/forum ?forum]
++                           [?m :member/person ?person])]
++          rows [[1 10 :present] [1 11 :also-present] [1 110 :missing]]
++          plan (d/explain {:run? true} query @conn rows)]
++      (is (= #{[:missing]} (set (:result plan))))
++      (is (= :member/person
++             (get-in plan [:existence-witness-plans 0 :anchor-attribute])))
++      (binding [witness/*cost-pair-anchors?* false]
++        (is (= #{[:missing]} (set (d/q query @conn rows))))))))
 ```
 
 #### Recent Merged Pull Requests:
@@ -2981,56 +2744,24 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in sf1-seed42-answers.edn
+## X. add timeout to tpch harness
 
 **RULE**:
-When implementing operations in `benchmarks/tpcds-bench/test/data/sf1-seed42-answers.edn`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in datalevin/datalevin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `benchmarks/tpch-bench/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in datalevin/datalevin. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fc56446e`: filter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `79400866`: add timeout to tpch harness. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Clojure data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/tpcds-bench/test/data/sf1-seed42-answers.edn`.
+Subsystems managing Clojure data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/tpch-bench/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```clojure
 // Verified production-grade fix pattern:
-{
- "013-0" [nil nil nil nil]
- "013-1" [27 1612.98 1433.7 1433.7]
- "013-10" [1 154.09 68.73 68.73]
- "013-11" [81 9744.3 6411.15 6411.15]
- "013-12" [4 252.44 87.36 87.36]
- "013-13" [3 416.25 253.08 253.08]
- "013-14" [49 2880.71 2601.9 2601.9]
- "013-15" [5 376.5 317.6 317.6]
- "013-16" [25 2389.5 2239.25 2239.25]
- "013-17" [2 174.66 106.2 106.2]
- "013-18" [3 319.41 190.56 190.56]
- "013-19" [1 161.24 100 100]
- "013-2" [2 276.68 158.3 158.3]
- "013-20" [27 1612.98 1433.7 1433.7]
- "013-21" [4 265.05 161.3 161.3]
- "013-22" [76 6224.4 6015.4 6015.4]
- "013-23" [14 917.28 305.76 305.76]
- "013-24" [4 495.72 295.76 295.76]
- "013-25" [15 848.7 562.05 562.05]
- "013-26" [30 1627.2 1436.7 1436.7]
- "013-27" [6 636.84 443.64 443.64]
- "013-28" [8 523.2 341.44 341.44]
- "013-29" [2 132.72 64.52 64.52]
- "013-3" [nil nil nil nil]
- "013-30" [5 475.6 258.08 258.08]
- "013-31" [2 224.32 147.88 147.88]
- "013-4" [4 295.32 170.72 170.72]
- "013-5" [5 587.4 317.6 317.6]
- "013-6" [25 1420.75 936.75 936.75]
- "013-7" [nil nil nil nil]
- "013-8" [nil nil nil nil]
- "013-9" [4 295.32 170.72 170.72]
- "018-0" [nil nil nil nil nil nil nil nil nil nil nil]
- "018-1" [nil nil nil nil nil nil nil nil nil nil nil]
- "018-10" [nil 
+- All three timing runners accept `:timeout` in seconds and default to 120.
+  They record `timeout` in the CSV and continue with the next query.
+  Completed rows are flushed during the pass. PostgreSQL uses a session
+  statement timeout and Datalevin uses its cooperative query deadline.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3040,7 +2771,7 @@ Subsystems managing Clojure data structures, boundary deserialization, API parsi
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fc56446e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `79400866` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

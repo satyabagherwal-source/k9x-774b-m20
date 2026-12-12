@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T12:19:04.701Z",
-  "total_records": 3924,
+  "last_updated": "2026-12-12T12:36:23.659Z",
+  "total_records": 3926,
   "domains": {
     "A": {
       "total": 40,
@@ -3607,7 +3607,7 @@
       ]
     },
     "K": {
-      "total": 308,
+      "total": 310,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3916,7 +3916,9 @@
         "domain_intelligence-quality-verification-intelligence-open-ani-animeko-core-invariants",
         "domain_intelligence-quality-verification-intelligence-open-ani-animeko-learnings-core-invariants",
         "DOM-K-2FD2CE74",
-        "DOM-K-5B819E5C"
+        "DOM-K-5B819E5C",
+        "domain_intelligence-quality-verification-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated-g",
+        "domain_intelligence-quality-verification-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterate"
       ]
     },
     "L": {
@@ -41187,8 +41189,8 @@
       "title": "Technical Construction Intelligence: NativeScript/NativeScript Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativescript-nativescript-technical-construction-intelligence-nativescript-nativ.md",
       "repository": "NativeScript/NativeScript",
-      "content_hash": "09992cf6213e41a17615ad50249d82f15f6d1610d5ed4b14d121c39d0b6fca75",
-      "created_at": "2026-12-10T08:56:16.778Z"
+      "content_hash": "a2af4728b5736f9883d30ce9e8f8f021d4b36d677b2194676cd520f5d8ddb6e1",
+      "created_at": "2026-12-12T12:34:26.967Z"
     },
     "domain_intelligence-technical-construction-intelligence-nativescript-nativescript-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nativescript-nativescript-learnings-core-inv",
@@ -41196,8 +41198,8 @@
       "title": "Technical Construction Intelligence: nativescript-nativescript-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativescript-nativescript-learnings-technical-construction-intelligence-nativesc.md",
       "repository": "nativescript-nativescript-learnings",
-      "content_hash": "d400ce3dd9dbc4302a6f98cfc8cc3644e7bb42c039f7a160c88fb3d2bde16be8",
-      "created_at": "2026-12-10T08:56:23.127Z"
+      "content_hash": "902e8870b43ad1da08a8359e78086feda1ba66f4a73375924ea118760267a72b",
+      "created_at": "2026-12-12T12:36:21.926Z"
     },
     "domain_intelligence-technical-construction-intelligence-comfy-org-minimax-h3-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-comfy-org-minimax-h3-core-invariants",
@@ -56938,8 +56940,8 @@
       "title": "Technical Construction Intelligence: datalevin/datalevin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-technical-construction-intelligence-datalevin-datalevin-core.md",
       "repository": "datalevin/datalevin",
-      "content_hash": "4f597899bc6254dc0ddcffe55511f5a9c1459ed47e56a571dffb82fdd2fea859",
-      "created_at": "2026-12-10T08:07:41.938Z"
+      "content_hash": "61d8cae567868970db4169b3376dc410cd07b805609f4e93e940827bdbcfa9b6",
+      "created_at": "2026-12-12T12:34:34.263Z"
     },
     "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant",
@@ -56947,8 +56949,8 @@
       "title": "Technical Construction Intelligence: datalevin-datalevin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-learnings-technical-construction-intelligence-datalevin-data.md",
       "repository": "datalevin-datalevin-learnings",
-      "content_hash": "df2bf4632cf51c86be9207d8c51aed3ba09523b9bbd45a9b03aa36fa20ccfe37",
-      "created_at": "2026-12-05T23:17:59.306Z"
+      "content_hash": "76accf1cbbd7025478ae792b24521febe67d63db6885cdb75f6e5cd2c71134f7",
+      "created_at": "2026-12-12T12:36:23.659Z"
     },
     "DOM-I-E2E7E848": {
       "record_id": "DOM-I-E2E7E848",
@@ -69228,6 +69230,24 @@
       "repository": "hf-autotrust-gev-26b-decide-nvfp4-learnings",
       "content_hash": "c47c261087a2bb4d62f1c04dad1e51ec3ff74afeb24d1e985f094a5202c49b78",
       "created_at": "2026-12-12T12:18:59.968Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated-g": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated-g",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-quality-verification-intell.md",
+      "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "content_hash": "1b3d24b0f03723331ffbe02572ee141d33b114002eb3e40547751879006cf94d",
+      "created_at": "2026-12-12T12:36:13.785Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterate": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterate",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-learnings-quality-verificat.md",
+      "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
+      "content_hash": "1866674663ee46e1569858f7ecc9b6e1fb12ebe9d6bce549db924494423336f8",
+      "created_at": "2026-12-12T12:36:19.135Z"
     }
   }
 }

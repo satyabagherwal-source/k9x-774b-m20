@@ -18402,3 +18402,6 @@
 | `CYCLE-20261212-9BNU` | `2026-12-12T12:03:40.746Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13685` | Yes (`d0be1627...`) |
 | `CYCLE-20261212-9HOE` | `2026-12-12T12:03:48.542Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13686` | Yes (`80251eff...`) |
 | `CYCLE-20261212-SWC5` | `2026-12-12T12:18:54.005Z` | `autotrust/GEV-26B-Decide-NVFP4` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13687, Rule 1405, Rule 13688` | Yes (`de90b2e5...`) |
+| `CYCLE-20261212-CVI6` | `2026-12-12T12:34:26.046Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13689` | Yes (`52ba2edc...`) |
+| `CYCLE-20261212-D16B` | `2026-12-12T12:34:33.395Z` | `datalevin/datalevin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13690` | Yes (`1fe9879e...`) |
+| `CYCLE-20261212-F61H` | `2026-12-12T12:36:13.013Z` | `SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13691, Rule 13692` | Yes (`db3fdbd7...`) |

@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T12:18:58.481Z",
-    "lastVerified": "2026-12-12T12:18:58.481Z",
+    "lastChecked": "2026-12-12T12:36:17.459Z",
+    "lastVerified": "2026-12-12T12:36:17.459Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -169,9 +169,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-12T05:57:32.087Z",
+    "lastChecked": "2026-12-12T12:34:23.592Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-12T05:57:32.087Z"
+    "lastVerified": "2026-12-12T12:34:23.592Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch/meilisearch",
@@ -193,9 +193,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-12T11:30:21.538Z",
+    "lastChecked": "2026-12-12T12:34:28.811Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-12T11:30:21.538Z"
+    "lastVerified": "2026-12-12T12:34:28.811Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -631,9 +631,9 @@
   "kube-rs-kube": {
     "name": "kube",
     "officialUrl": "https://github.com/kube-rs/kube",
-    "lastChecked": "2026-12-11T14:09:59.665Z",
+    "lastChecked": "2026-12-12T12:34:21.178Z",
     "revisionIdentifier": "7ebcf95c",
-    "lastVerified": "2026-12-11T14:09:59.665Z"
+    "lastVerified": "2026-12-12T12:34:21.178Z"
   },
   "defguard-defguard": {
     "name": "defguard",
@@ -7121,5 +7121,63 @@
     "lastChecked": "2026-12-12T12:17:43.698Z",
     "revisionIdentifier": "5ea8ccdc",
     "lastVerified": "2026-12-12T12:17:43.698Z"
+  },
+  "railwayapp-nixpacks": {
+    "name": "nixpacks",
+    "officialUrl": "https://github.com/railwayapp/nixpacks",
+    "lastChecked": "2026-12-12T12:34:13.705Z",
+    "revisionIdentifier": "144b4f9a",
+    "lastVerified": "2026-12-12T12:34:13.705Z"
+  },
+  "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf": {
+    "name": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+    "officialUrl": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T12:34:16.320Z",
+    "lastVerified": "2026-12-12T12:34:16.320Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
+    "contentHash": "db3fdbd7a93a8655e3eb0046283699f48721bbecd5c9b91919cf4b463698f841",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nativescript-nativescript": {
+    "name": "NativeScript/NativeScript",
+    "officialUrl": "https://github.com/NativeScript/NativeScript",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-12T12:34:23.848Z",
+    "lastVerified": "2026-12-12T12:34:23.848Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nativescript-nativescript",
+    "contentHash": "52ba2edc888fc364d91c4124476172912c0a8fc7f18c70beeb776b97baf97220",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "datalevin-datalevin": {
+    "name": "datalevin/datalevin",
+    "officialUrl": "https://github.com/datalevin/datalevin",
+    "sourceType": "github",
+    "technology": "Clojure",
+    "lastChecked": "2026-12-12T12:34:30.968Z",
+    "lastVerified": "2026-12-12T12:34:30.968Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-datalevin-datalevin",
+    "contentHash": "1fe9879e1d62e85c8a469436a1a8ed7f25a14b060131430520982ae29d8b6d75",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 9,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }
