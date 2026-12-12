@@ -18401,3 +18401,4 @@
 | `CYCLE-20261212-9546` | `2026-12-12T12:03:32.262Z` | `orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md` | Yes (`c44af7a1...`) |
 | `CYCLE-20261212-9BNU` | `2026-12-12T12:03:40.746Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13685` | Yes (`d0be1627...`) |
 | `CYCLE-20261212-9HOE` | `2026-12-12T12:03:48.542Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13686` | Yes (`80251eff...`) |
+| `CYCLE-20261212-SWC5` | `2026-12-12T12:18:54.005Z` | `autotrust/GEV-26B-Decide-NVFP4` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13687, Rule 1405, Rule 13688` | Yes (`de90b2e5...`) |

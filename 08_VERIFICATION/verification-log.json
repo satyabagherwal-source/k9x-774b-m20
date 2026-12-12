@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-Z2GE",
-    "timestamp": "2026-12-10T12:20:21.422Z",
-    "repository": "MohamedRejeb/compose-rich-editor",
-    "learningId": "learn-github-mohamedrejeb-compose-rich-editor",
-    "contentHash": "bb8ed46f818747de0facdcc27b96f4fc5b9d0617c0eb48d4405f78486784f5cf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-Z3VD",
     "timestamp": "2026-12-10T12:20:23.257Z",
     "repository": "argoproj/argo-workflows",
@@ -7492,6 +7477,21 @@
     "contentHash": "80251eff8082b25f58fb33c5de8a15c547ad11d9cfd50ac0cbc1e45aec540aed",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-SWC5",
+    "timestamp": "2026-12-12T12:18:54.005Z",
+    "repository": "autotrust/GEV-26B-Decide-NVFP4",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
+    "contentHash": "de90b2e561c2178b57589a368835c6698e6b9d1b920d0514596a3d63521ae21c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

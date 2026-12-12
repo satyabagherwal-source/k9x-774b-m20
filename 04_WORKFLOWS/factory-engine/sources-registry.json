@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T10:57:00.293Z",
-    "lastVerified": "2026-12-12T10:57:00.293Z",
+    "lastChecked": "2026-12-12T12:17:46.223Z",
+    "lastVerified": "2026-12-12T12:17:46.223Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T12:03:52.822Z",
-    "lastVerified": "2026-12-12T12:03:52.822Z",
+    "lastChecked": "2026-12-12T12:18:58.481Z",
+    "lastVerified": "2026-12-12T12:18:58.481Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -90,9 +90,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-12T05:48:01.043Z",
+    "lastChecked": "2026-12-12T12:17:41.178Z",
     "revisionIdentifier": "908f8ab4",
-    "lastVerified": "2026-12-12T05:48:01.043Z"
+    "lastVerified": "2026-12-12T12:17:41.178Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "Mintplex-Labs/anything-llm",
@@ -569,9 +569,9 @@
   "projectcontour-contour": {
     "name": "contour",
     "officialUrl": "https://github.com/projectcontour/contour",
-    "lastChecked": "2026-12-11T13:58:19.429Z",
+    "lastChecked": "2026-12-12T12:17:38.697Z",
     "revisionIdentifier": "33ed744c",
-    "lastVerified": "2026-12-11T13:58:19.429Z"
+    "lastVerified": "2026-12-12T12:17:38.697Z"
   },
   "hashicorp-boundary": {
     "name": "boundary",
@@ -7083,5 +7083,43 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "str4d-rage": {
+    "name": "rage",
+    "officialUrl": "https://github.com/str4d/rage",
+    "lastChecked": "2026-12-12T12:17:31.203Z",
+    "revisionIdentifier": "39ca692d",
+    "lastVerified": "2026-12-12T12:17:31.203Z"
+  },
+  "hf-autotrust-gev-26b-decide-nvfp4": {
+    "name": "autotrust/GEV-26B-Decide-NVFP4",
+    "officialUrl": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T12:17:33.738Z",
+    "lastVerified": "2026-12-12T12:17:33.738Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
+    "contentHash": "de90b2e561c2178b57589a368835c6698e6b9d1b920d0514596a3d63521ae21c",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jordanbaird-ice": {
+    "name": "Ice",
+    "officialUrl": "https://github.com/jordanbaird/Ice",
+    "lastChecked": "2026-12-12T12:17:36.164Z",
+    "revisionIdentifier": "11edd391",
+    "lastVerified": "2026-12-12T12:17:36.164Z"
+  },
+  "oracle-devrel-oracle-ai-developer-hub": {
+    "name": "oracle-ai-developer-hub",
+    "officialUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
+    "lastChecked": "2026-12-12T12:17:43.698Z",
+    "revisionIdentifier": "5ea8ccdc",
+    "lastVerified": "2026-12-12T12:17:43.698Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T12:03:48.564Z",
+  "last_updated": "2026-12-12T12:18:54.021Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -260,14 +260,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
-      "content_hash": "7612746ad2ffda06db428e851ea5efb3b232ae4f03b5fdcba3d2de8bcf1c51ca",
-      "verified_at": "2026-12-11T10:14:49.677Z",
+      "content_hash": "de90b2e561c2178b57589a368835c6698e6b9d1b920d0514596a3d63521ae21c",
+      "verified_at": "2026-12-12T12:18:54.020Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T10:14:49.677Z"
+      "last_updated": "2026-12-12T12:18:54.020Z"
     },
     "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF": {
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",

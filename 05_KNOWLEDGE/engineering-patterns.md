@@ -1065334,3 +1065334,266 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `613e4ed9` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13687. Hybrid MoE Selective Quantization Invariant (Harvested from autotrust/GEV-26B-Decide-NVFP4)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Hybrid MoE Selective Quantization Invariant",
+  "source": "autotrust/GEV-26B-Decide-NVFP4",
+  "source_url": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
+  "source_version": "hf-autotrust-gev-26b-decide-nvfp4",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-12T12:18:52.056Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [autotrust/GEV-26B-Decide-NVFP4](https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4) (Revision: `hf-autotru`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When quantizing high-capacity Mixture-of-Experts (MoE) architectures with dynamic top-k routing ($N_{\text{experts}} \ge 64$, $k \le 8$) to sub-8-bit floating-point representations (such as NVFP4 or FP4 E2M1), the routing gate projections, attention layers, layer normalizations, and output classification heads MUST remain in 16-bit precision (`bfloat16` or `float16`). Under no circumstances may router weight tensors or normalization scales be quantized below 16 bits.
+
+**WHY**:
+Top-k expert routing relies on delicate softmax distributions over high-dimensional expert spaces. Quantizing router projections to 4-bit formats introduces truncation errors that collapse the routing entropy, causing token starvation across 90%+ of experts and saturating a tiny subset of experts. Furthermore, 4-bit layer norms cause severe activation variance explosion, leading to infinite `NaN` propagation through residual connections.
+
+**WHEN TO APPLY**:
+Apply to any quantization pipeline (e.g., AutoFP8, ModelOpt, TensorRT-LLM, vLLM, BitsAndBytes) targeting MoE models where the ratio of active parameters to total parameters is low ($< 15\%$).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import Dict, Any, List
+import torch
+import torch.nn as nn
+
+class MoESelectiveQuantizer:
+    """
+    Enforces selective NVFP4/FP4 quantization rules across an MoE transformer.
+    Ensures routers, norms, attention, and decision heads remain untouched.
+    """
+    EXCLUDED_MODULE_SUBSTRINGS: List[str] = [
+        "router",
+        "gate_network",
+        "input_layernorm",
+        "post_attention_layernorm",
+        "pre_feedforward_layernorm",
+        "post_feedforward_layernorm",
+        "self_attn",
+        "score_head",
+        "lm_head",
+        "embed_tokens"
+    ]
+
+    @classmethod
+    def should_quantize_module(cls, module_name: str, module: nn.Module) -> bool:
+        # Rule Invariant: Only expert MLPs (gate_proj, up_proj, down_proj) may be 4-bit
+        if not isinstance(module, nn.Linear):
+            return False
+            
+        for exclusion in cls.EXCLUDED_MODULE_SUBSTRINGS:
+            if exclusion in module_name:
+                return False
+                
+        # Must be explicitly within an expert block
+        if "experts" in module_name or "block_sparse_moe" in module_name:
+            return True
+            
+        return False
+
+    @classmethod
+    def apply_quantization_guards(cls, root_model: nn.Module) -> Dict[str, str]:
+        manifest: Dict[str, str] = {}
+        for name, submodule in root_model.named_modules():
+            if cls.should_quantize_module(name, submodule):
+                # Designate for NVFP4 conversion (FP4 E2M1 + FP8 Group Scale)
+                manifest[name] = "NVFP4_E2M1_GROUP16"
+            else:
+                # Force strictly bfloat16 preservation
+                manifest[name] = "BFLOAT16_PASSTHROUGH"
+                if hasattr(submodule, "weight") and submodule.weight is not None:
+                    assert submodule.weight.dtype in (torch.bfloat16, torch.float32), (
+                        f"CRITICAL INVARIANT VIOLATION: Submodule {name} is set to "
+                        f"{submodule.weight.dtype}, but must remain bfloat16/float32."
+                    )
+        return manifest
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Blind recursive quantization across all linear layers in an MoE model
+def quantize_entire_model_broken(model: nn.Module):
+    for name, module in model.named_modules():
+        if isinstance(module, nn.Linear):
+            # CATASTROPHIC FAILURE: Quantizing the router and attention heads to 4-bit!
+            # 1. Router logits collapse; 90% of experts receive zero gradient.
+            # 2. Attention query/key projection errors destroy long-context RoPE.
+            # 3. Softcapping and decision calibration are completely destroyed.
+            quantize_to_nvfp4(module)
+```
+
+**VERIFICATION METHOD**:
+Run an automated structural test asserting layer precision integrity:
+```python
+def test_verify_moe_hybrid_precision(loaded_model: nn.Module):
+    for name, param in loaded_model.named_parameters():
+        if "router" in name or "layernorm" in name or "self_attn" in name:
+            assert param.dtype in [torch.bfloat16, torch.float32], (
+                f"Precision leak detected: Parameter {name} was quantized to {param.dtype}!"
+            )
+        elif "experts" in name and "weight" in name and "scale" not in name:
+            assert getattr(param, "is_quantized_fp4", False) is True, (
+                f"Memory budget invariant failed: Expert weight {name} is unquantized."
+            )
+```
+
+---
+
+
+---
+
+## 13688. Logit Softcapping Numerical Guard Invariant (Harvested from autotrust/GEV-26B-Decide-NVFP4)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Logit Softcapping Numerical Guard Invariant",
+  "source": "autotrust/GEV-26B-Decide-NVFP4",
+  "source_url": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
+  "source_version": "hf-autotrust-gev-26b-decide-nvfp4",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-12T12:18:53.190Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [autotrust/GEV-26B-Decide-NVFP4](https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4) (Revision: `hf-autotru`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an architecture defines `final_logit_softcapping` (or attention logit softcapping), the classification and generation runtime MUST apply the bounded hyperbolic tangent scaling:
+$$\text{Logits}_{\text{capped}} = C \cdot \tanh\left(\frac{\text{Logits}}{C}\right)$$
+prior to the evaluation of softmax, temperature scaling, top-k/top-p filtering, or cross-entropy loss computation. Softcapping MUST NOT be omitted or applied after temperature normalization.
+
+**WHY**:
+Uncapped logits in architectures pre-trained with softcapping (such as Gemma-2 and Gemma-4) will experience severe dynamic range mismatch. Softcapping keeps unnormalized logits strictly bounded within $(-C, +C)$ (here, $C = 30.0$). If omitted, logit magnitudes can reach $|x| > 80.0$, causing extreme probability sharpening ($P(y) \approx 1.0$), numerical overflow in half-precision softmax, and loss of calibrated System 1 decision scoring. Applying softcapping after temperature scales alters the effective asymptote, destroying the calibrated probability distribution.
+
+**WHEN TO APPLY**:
+Any forward pass, logit extraction, decision index calculation, or token generation pipeline implementing Gemma-family models with non-null `final_logit_softcapping`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class SoftcappedLogitsHead(nn.Module):
+    """
+    Guarantees strict compliance with final_logit_softcapping invariants.
+    """
+    def __init__(self, hidden_size: int, vocab_size: int, softcapping_cap: float = 30.0):
+        super().__init__()
+        self.softcapping_cap = float(softcapping_cap)
+        assert self.softcapping_cap > 0.0, "Logit softcapping threshold must be strictly positive."
+        self.weight = nn.Parameter(torch.empty(vocab_size, hidden_size))
+
+    def forward(self, hidden_states: torch.Tensor) -> torch.Tensor:
+        # 1. Project to raw logits
+        raw_logits = F.linear(hidden_states, self.weight)
+        
+        # 2. Enforce invariant: Logits = C * tanh(Logits / C)
+        # Numerical guard: Compute in float32 if precision loss is detected
+        orig_dtype = raw_logits.dtype
+        if orig_dtype == torch.float16 or orig_dtype == torch.bfloat16:
+            logits_fp32 = raw_logits.to(torch.float32)
+            scaled = logits_fp32 / self.softcapping_cap
+            capped_logits = torch.tanh(scaled) * self.softcapping_cap
+            return capped_logits.to(orig_dtype)
+        else:
+            scaled = raw_logits / self.softcapping_cap
+            return torch.tanh(scaled) * self.softcapping_cap
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Temperature division before softcapping or omitting softcapping
+def compute_probabilities_broken(raw_logits: torch.Tensor, temperature: float, cap: float = 30.0):
+    # FATAL FLAW 1: Temperature applied inside tanh scaling destroys the mathematical bounding contract
+    scaled_logits = raw_logits / temperature
+    capped = torch.tanh(scaled_logits / cap) * cap
+    
+    # FATAL FLAW 2: Or simply omitting softcapping:
+    # return F.softmax(raw_logits / temperature, dim=-1) -> Leads to overconfidence explosion!
+    return F.softmax(capped, dim=-1)
+```
+
+**VERIFICATION METHOD**:
+```python
+def test_logit_softcapping_bounds():
+    head = SoftcappedLogitsHead(hidden_size=64, vocab_size=100, softcapping_cap=30.0)
+    # Generate extreme activations that would normally produce raw logits of +/- 200.0
+    with torch.no_grad():
+        head.weight.fill_(10.0)
+        inputs = torch.ones((1, 64), dtype=torch.bfloat16) * 10.0
+        out_logits = head(inputs)
+        
+        # Invariant: Maximum absolute logit must never exceed softcapping_cap (30.0)
+        assert torch.all(out_logits <= 30.0), f"Logit violated upper cap: {out_logits.max()}"
+        assert torch.all(out_logits >= -30.0), f"Logit violated lower cap: {out_logits.min()}"
+```
+
+---

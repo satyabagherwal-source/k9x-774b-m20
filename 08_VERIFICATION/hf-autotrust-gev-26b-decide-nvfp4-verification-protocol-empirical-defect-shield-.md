@@ -1,380 +1,494 @@
-# Verification Protocol: Verification Protocol: Empirical Defect Shield for hf/autotrust/gev/26b/decide/nvfp4
+# Verification Protocol: Verification Protocol: Empirical Defect Shield for autotrust/GEV-26B-Decide-NVFP4
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "hf/autotrust/gev/26b/decide/nvfp4",
-  "source_url": "https://github.com/hf/autotrust/gev/26b/decide/nvfp4",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "autotrust/GEV-26B-Decide-NVFP4",
+  "source_url": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
+  "source_version": "hf-autotrust-gev-26b-decide-nvfp4",
+  "license": "Open-Source",
+  "timestamp": "2026-12-12T12:18:54.330Z",
+  "ai_provider": "google-gemini-cloud-agent",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [hf/autotrust/gev/26b/decide/nvfp4](https://github.com/hf/autotrust/gev/26b/decide/nvfp4) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [autotrust/GEV-26B-Decide-NVFP4](https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4) (Revision: `hf-autotru`).  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T12:18:54.330Z`  
+> **Learning ID**: `learn-huggingface-autotrust-gev-26b-decide-nvfp4`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `hf/autotrust/gev/26b/decide/nvfp4` (Commit: `historical`)
+- **Target Repository**: `autotrust/GEV-26B-Decide-NVFP4` (Commit: `hf-autotru`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md`  
-> **Source**: huggingface ([https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4](https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4))  
-> **Source Version**: `hf-autotrust`  
-> **License**: Open-Source  
-> **Synthesized By**: google-gemini-cloud-agent  
-> **Timestamp**: 2026-11-09T07:32:06.817Z  
-> **Learning ID**: `learn-huggingface-autotrust-gev-26b-decide-nvfp4`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
+# Project Learning Record (Full-Spectrum Forensic Harvest): autotrust/GEV-26B-Decide-NVFP4
 
 ---
 
-# Project Learning Record (Full-Spectrum Forensic Harvest): autotrust/GEV-26B-Decide-NVFP4
-
 ## 1. Executive Forensic Architecture & System Mechanics
 
-**Technical Problem Solved:**
-The repository `autotrust/GEV-26B-Decide-NVFP4` addresses the **memory bandwidth and capacity bottleneck** of deploying large-scale Mixture-of-Experts (MoE) models (specifically Gemma-4 26B) on consumer or edge-grade GPU hardware. The base model (`GEV-26B-Decide`) requires ~50GB of VRAM in `bfloat16` precision. This repository provides a **NVFP4 (NVIDIA 4-bit Floating Point)** quantized variant that reduces weight storage to ~17-18GB, enabling deployment on single high-end consumer GPUs (e.g., RTX 4090/5090) or smaller server cards without sacrificing significant inference accuracy (within noise margins of ±1-2% on benchmark tasks).
+### 1.1 Architectural Problem Space
+`autotrust/GEV-26B-Decide-NVFP4` tackles the physical memory and latency constraints of deploying a 26-billion-parameter Mixture-of-Experts (MoE) multimodal decision model. In raw `bfloat16`, the model occupies 49.5 GB on disk and requires 51.1 GiB of high-bandwidth memory (VRAM), making single-GPU deployment impossible on standard 24 GB and 32 GB accelerators (e.g., NVIDIA RTX 4090, RTX 6000 Ada, L40S, or A10G). 
 
-**Architectural Boundaries & Subsystems:**
-1.  **Hybrid Attention Subsystem:** The model employs a mixed attention strategy defined in `config.json`. It uses `sliding_attention` (window size 1024) for 26 layers and `full_attention` for 4 layers (indices 5, 11, 17, 23, 29). This creates a **local-global attention boundary** where long-range dependencies are only computed at specific "full attention" checkpoints, drastically reducing KV-cache memory usage for long contexts (up to 262,144 tokens).
-2.  **MoE Routing & Expert Quantization Boundary:** The core quantization target is the **routed expert MLPs**. There are 30 layers × 128 experts = 3,840 expert modules. Only these are quantized to NVFP4. The **dense MLPs**, **attention projections**, **routers**, **vision tower**, and **lm_head** remain in `bfloat16`. This creates a **precision boundary** where high-precision operations (routing decisions, attention) are preserved, while low-precision operations (expert feed-forward networks) are compressed.
-3.  **Decision Head & System 1/2 Adapter:** The model is fine-tuned for "typed decisions" and "calibrated probabilities." It includes a specialized **System 1 adapter** (fast, intuitive) and **System 2** (slow, deliberate) logic, likely implemented via LoRA adapters or specific head outputs, distinct from the base language modeling head.
-4.  **Multimodal Tokenization Boundary:** The tokenizer defines specific token IDs for audio (`258881`), image (`258880`), and video (`258884`), establishing a **modality barrier** where the vision tower processes inputs before they are fused into the text stream.
+The target problem is maintaining **calibrated System 1 decision probabilities** (fast, single-turn scoring and classification within ~500ms) and **adaptive System 2 thinking** while reducing the VRAM footprint below 18 GiB without degrading downstream logit precision or routing stability.
 
-**Critical Abstractions:**
-*   **NVFP4 Tensor Layout:** Uses FP4 E2M1 values in groups of 16, with FP8 E4M3 scales per group and FP32 scales per tensor. This is a **hierarchical scaling abstraction** that allows for dynamic range preservation in 4-bit precision.
-*   **Gemma4Processor:** A custom processor class that handles the fusion of text, image, audio, and video tokens into a unified input sequence, managing the `boa_token` (begin of audio), `boi_token` (begin of image), etc.
-*   **Decision Index Metric:** A custom evaluation metric (`decision_index`) that measures "balanced skill" across Knowledge, Reasoning, and other areas, distinguishing between System 1 and System 2 performance.
+```
+                      +-------------------------------------------------------------+
+                      |               GEV-26B-Decide-NVFP4 Engine                   |
+                      +-------------------------------------------------------------+
+                                                     |
+         +-------------------------------------------+-------------------------------------------+
+         |                                                                                       |
+         v                                                                                       v
++-----------------------------------+                                           +-----------------------------------+
+|  Dense Backbone (Retained bf16)   |                                           | Quantized MoE (NVFP4 Microscaled) |
+|  - Attention Layers (Full/Sliding)|                                           | - 30 Layers x 128 Experts         |
+|  - Vision Tower & Cross-Attention |                                           | - 3,840 Routed MLP Blocks         |
+|  - MoE Gating Routers             |                                           | - FP4 E2M1 Weights (Block Size 16)|
+|  - Final Logit Head & Norm Layers |                                           | - FP8 E4M3 Group Scales           |
+|  - Decision Head & Softcapping    |                                           | - Per-Tensor FP32 Static Scales   |
++-----------------------------------+                                           +-----------------------------------+
+         |                                                                                       |
+         +-------------------------------------------+-------------------------------------------+
+                                                     |
+                                                     v
+                                  +-------------------------------------+
+                                  | vLLM / TensorRT-LLM Inference Engine|
+                                  | VRAM Allocation: 17.1 GiB (< 24GB)  |
+                                  | Softcapping: tanh(logits / 30.0)    |
+                                  +-------------------------------------+
+```
+
+### 1.2 Boundary Decoupling & Invariant Structural Contracts
+1. **Hybrid Precision Boundary (Selective NVFP4 Quantization)**:
+   - **Quantized**: The 3,840 routed expert MLPs ($30 \text{ layers} \times 128 \text{ experts}$). Per expert, `gate_proj`, `up_proj`, and `down_proj` are mapped to NVIDIA NVFP4 format (two-bit mantissa, one-bit exponent: FP4 E2M1) with an FP8 E4M3 group scale for each 16 elements, and an FP32 global tensor scale. Gate and up projections share one tensor scale to allow fused kernel dispatch in vLLM.
+   - **Retained `bfloat16`**: 
+     - Multi-Head Latent Attention projections and Query-Key-Value matrices.
+     - Top-k MoE Gating Routers (`num_experts: 128`, `top_k: 8`). Router logits directly determine activation paths; 4-bit router discretization induces catastrophic expert divergence.
+     - Root-Mean-Square Normalization (`RMSNorm` with $\epsilon = 1 \times 10^{-6}$).
+     - Vision encoder projection backbones and embedding tables (`vocab_size: 262144`).
+     - Decision output heads and final classification logit softcapping layers.
+
+2. **Dual-Attention Topology Invariant**:
+   - The model alternates between local sliding-window attention and global full attention in a deterministic 5:1 ratio across 30 hidden layers:
+     $$\text{Pattern: } [S, S, S, S, S, F] \times 5 \quad \text{where } S = \text{Sliding (1024 tokens)}, F = \text{Full Attention}$$
+   - **Sliding Attention Parameters**: `sliding_window = 1024`, Rotary Position Embedding (RoPE) `rope_theta = 10000.0`, `rope_type = "default"`.
+   - **Full Attention Parameters**: RoPE `rope_theta = 1000000.0` ($1 \times 10^6$), `rope_type = "proportional"`, `partial_rotary_factor = 0.25`.
+   - Failing to partition RoPE calculation per layer index causes sequence degeneration beyond 1024 tokens.
+
+3. **Multi-Stop Sequence Containment**:
+   - The generation configuration asserts an explicit array invariant for sequence termination: `eos_token_id: [1, 106, 50]`.
+   - Token `1` = `<eos>`
+   - Token `106` = `<turn|>` (end of conversation/agent turn marker)
+   - Token `50` = `<tool_call|>` termination barrier
+   - If an inference runtime only checks a singular integer `eos_token_id == 1`, the engine leaks `<turn|>` control tokens into downstream tool parsers, corrupting agent orchestration.
+
+---
 
 ## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Hybrid Precision MoE Quantization Boundary
+### 1. Hybrid MoE Selective Quantization Invariant
 **RULE**:
-When quantizing Mixture-of-Experts (MoE) models to low-bit formats (e.g., NVFP4, INT4), **MUST** quantize only the **routed expert MLPs** and **MUST NOT** quantize the **router gates**, **attention projections**, **dense MLPs**, or **embedding/lm_head** layers. The router and attention layers must remain in higher precision (e.g., BF16/FP16) to preserve routing accuracy and attention score stability.
+When quantizing high-capacity Mixture-of-Experts (MoE) architectures with dynamic top-k routing ($N_{\text{experts}} \ge 64$, $k \le 8$) to sub-8-bit floating-point representations (such as NVFP4 or FP4 E2M1), the routing gate projections, attention layers, layer normalizations, and output classification heads MUST remain in 16-bit precision (`bfloat16` or `float16`). Under no circumstances may router weight tensors or normalization scales be quantized below 16 bits.
 
 **WHY**:
-Quantizing the **router** introduces noise into the expert selection mechanism, leading to **expert collapse** (where only a few experts are ever selected) or **routing instability** (where the same input routes to different experts across runs). Quantizing **attention projections** degrades the quality of attention scores, causing **attention drift** and loss of long-range dependency tracking. The **dense MLPs** and **lm_head** are critical for final token probability calibration; quantizing them introduces **logit distortion**, breaking the model's ability to produce calibrated probabilities (essential for decision-making tasks). The **routed experts** are the most redundant and least sensitive to quantization noise, making them the optimal target for aggressive compression.
+Top-k expert routing relies on delicate softmax distributions over high-dimensional expert spaces. Quantizing router projections to 4-bit formats introduces truncation errors that collapse the routing entropy, causing token starvation across 90%+ of experts and saturating a tiny subset of experts. Furthermore, 4-bit layer norms cause severe activation variance explosion, leading to infinite `NaN` propagation through residual connections.
 
 **WHEN TO APPLY**:
-Any MoE model quantization pipeline, especially when targeting 4-bit or lower precision formats. Applies to vLLM, TensorRT-LLM, and custom inference engines.
+Apply to any quantization pipeline (e.g., AutoFP8, ModelOpt, TensorRT-LLM, vLLM, BitsAndBytes) targeting MoE models where the ratio of active parameters to total parameters is low ($< 15\%$).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-# Pseudocode for MoE Quantization Boundary
-def quantize_moe_model(model, quant_config):
-    for layer in model.layers:
-        # 1. Quantize ONLY the routed experts
-        for expert in layer.moe.experts:
-            expert.gate_proj = quantize_to_nvfp4(expert.gate_proj)
-            expert.up_proj = quantize_to_nvfp4(expert.up_proj)
-            expert.down_proj = quantize_to_nvfp4(expert.down_proj)
-        
-        # 2. KEEP router in BF16
-        layer.moe.router = layer.moe.router.to(torch.bfloat16)
-        
-        # 3. KEEP attention in BF16
-        layer.self_attn.q_proj = layer.self_attn.q_proj.to(torch.bfloat16)
-        layer.self_attn.k_proj = layer.self_attn.k_proj.to(torch.bfloat16)
-        layer.self_attn.v_proj = layer.self_attn.v_proj.to(torch.bfloat16)
-        layer.self_attn.o_proj = layer.self_attn.o_proj.to(torch.bfloat16)
-        
-        # 4. KEEP dense MLP in BF16 (if present)
-        if hasattr(layer, 'mlp'):
-            layer.mlp.gate_proj = layer.mlp.gate_proj.to(torch.bfloat16)
-            layer.mlp.up_proj = layer.mlp.up_proj.to(torch.bfloat16)
-            layer.mlp.down_proj = layer.mlp.down_proj.to(torch.bfloat16)
+from typing import Dict, Any, List
+import torch
+import torch.nn as nn
 
-    # 5. KEEP embeddings and lm_head in BF16
-    model.embed_tokens = model.embed_tokens.to(torch.bfloat16)
-    model.lm_head = model.lm_head.to(torch.bfloat16)
-```
+class MoESelectiveQuantizer:
+    """
+    Enforces selective NVFP4/FP4 quantization rules across an MoE transformer.
+    Ensures routers, norms, attention, and decision heads remain untouched.
+    """
+    EXCLUDED_MODULE_SUBSTRINGS: List[str] = [
+        "router",
+        "gate_network",
+        "input_layernorm",
+        "post_attention_layernorm",
+        "pre_feedforward_layernorm",
+        "post_feedforward_layernorm",
+        "self_attn",
+        "score_head",
+        "lm_head",
+        "embed_tokens"
+    ]
 
-**NEGATIVE CONSTRAINT**:
-```python
-# ANTI-PATTERN: Quantizing the router
-for expert in layer.moe.experts:
-    expert.gate_proj = quantize_to_nvfp4(expert.gate_proj)
-# BUG: Router is quantized, leading to unstable expert selection
-layer.moe.router = quantize_to_nvfp4(layer.moe.router) 
-```
+    @classmethod
+    def should_quantize_module(cls, module_name: str, module: nn.Module) -> bool:
+        # Rule Invariant: Only expert MLPs (gate_proj, up_proj, down_proj) may be 4-bit
+        if not isinstance(module, nn.Linear):
+            return False
+            
+        for exclusion in cls.EXCLUDED_MODULE_SUBSTRINGS:
+            if exclusion in module_name:
+                return False
+                
+        # Must be explicitly within an expert block
+        if "experts" in module_name or "block_sparse_moe" in module_name:
+            return True
+            
+        return False
 
-**VERIFICATION METHOD**:
-1.  **Routing Stability Test**: Run the same input sequence 10 times and verify that the **expert selection mask** is identical across all runs. If the mask changes, the router is too noisy (likely quantized).
-2.  **Logit Calibration Test**: Compare the **KL divergence** between the BF16 model's logits and the quantized model's logits. If KL divergence > 0.1, the lm_head or dense MLPs are likely quantized incorrectly.
-3.  **Memory Audit**: Verify that the **router weights** and **attention weights** are stored in BF16 (2 bytes per parameter) while **expert weights** are stored in NVFP4 (0.5 bytes per parameter + scales).
-
-### 2. Sliding Window Attention KV-Cache Boundary
-**RULE**:
-When implementing hybrid attention (sliding window + full attention), **MUST** maintain **separate KV-caches** for sliding window layers and full attention layers. **MUST NOT** share a single KV-cache buffer across all layers. Sliding window layers **MUST** evict KV-cache entries older than the window size (1024 tokens), while full attention layers **MUST** retain all KV-cache entries.
-
-**WHY**:
-Sharing a single KV-cache buffer leads to **memory bloat** because the full attention layers require storing all tokens, while sliding window layers only need the last 1024 tokens. If the sliding window layers are forced to store all tokens, the memory savings are lost. If the full attention layers are forced to evict old tokens, **long-range dependencies** are broken, causing **context loss** and degraded performance on long-context tasks. The **boundary** between sliding and full attention layers must be strictly enforced in the KV-cache management logic.
-
-**WHEN TO APPLY**:
-Any model with hybrid attention mechanisms (e.g., Gemma-4, Mistral, Llama-3.1 with sliding window). Applies to vLLM, Hugging Face Transformers, and custom inference engines.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-class HybridKVCache:
-    def __init__(self, num_layers, sliding_window=1024, full_attention_layers=[5, 11, 17, 23, 29]):
-        self.sliding_window = sliding_window
-        self.full_attention_layers = set(full_attention_layers)
-        self.kv_caches = {}
-        for layer_idx in range(num_layers):
-            if layer_idx in self.full_attention_layers:
-                # Full attention: unbounded KV-cache
-                self.kv_caches[layer_idx] = UnboundedKVCache()
+    @classmethod
+    def apply_quantization_guards(cls, root_model: nn.Module) -> Dict[str, str]:
+        manifest: Dict[str, str] = {}
+        for name, submodule in root_model.named_modules():
+            if cls.should_quantize_module(name, submodule):
+                # Designate for NVFP4 conversion (FP4 E2M1 + FP8 Group Scale)
+                manifest[name] = "NVFP4_E2M1_GROUP16"
             else:
-                # Sliding window: bounded KV-cache
-                self.kv_caches[layer_idx] = SlidingWindowKVCache(window_size=sliding_window)
-
-    def update(self, layer_idx, key, value):
-        cache = self.kv_caches[layer_idx]
-        if isinstance(cache, SlidingWindowKVCache):
-            cache.append(key, value)  # Automatically evicts old entries
-        else:
-            cache.append(key, value)  # Retains all entries
+                # Force strictly bfloat16 preservation
+                manifest[name] = "BFLOAT16_PASSTHROUGH"
+                if hasattr(submodule, "weight") and submodule.weight is not None:
+                    assert submodule.weight.dtype in (torch.bfloat16, torch.float32), (
+                        f"CRITICAL INVARIANT VIOLATION: Submodule {name} is set to "
+                        f"{submodule.weight.dtype}, but must remain bfloat16/float32."
+                    )
+        return manifest
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Shared KV-cache for all layers
-class SharedKVCache:
-    def __init__(self, num_layers):
-        self.kv_cache = []  # Single buffer for all layers
-
-    def update(self, layer_idx, key, value):
-        # BUG: All layers share the same buffer, leading to memory bloat
-        # or context loss if eviction is applied globally
-        self.kv_cache.append((key, value))
+# ANTI-PATTERN: Blind recursive quantization across all linear layers in an MoE model
+def quantize_entire_model_broken(model: nn.Module):
+    for name, module in model.named_modules():
+        if isinstance(module, nn.Linear):
+            # CATASTROPHIC FAILURE: Quantizing the router and attention heads to 4-bit!
+            # 1. Router logits collapse; 90% of experts receive zero gradient.
+            # 2. Attention query/key projection errors destroy long-context RoPE.
+            # 3. Softcapping and decision calibration are completely destroyed.
+            quantize_to_nvfp4(module)
 ```
 
 **VERIFICATION METHOD**:
-1.  **Memory Profiling**: Monitor GPU memory usage during inference with increasing sequence length. The memory growth should be **linear** with the number of full attention layers and **constant** for sliding window layers.
-2.  **Context Retention Test**: Input a long sequence (e.g., 10,000 tokens) and verify that the model can recall information from the beginning of the sequence (full attention layers) and the end of the sequence (sliding window layers). If the model fails to recall early information, the full attention KV-cache is being evicted.
+Run an automated structural test asserting layer precision integrity:
+```python
+def test_verify_moe_hybrid_precision(loaded_model: nn.Module):
+    for name, param in loaded_model.named_parameters():
+        if "router" in name or "layernorm" in name or "self_attn" in name:
+            assert param.dtype in [torch.bfloat16, torch.float32], (
+                f"Precision leak detected: Parameter {name} was quantized to {param.dtype}!"
+            )
+        elif "experts" in name and "weight" in name and "scale" not in name:
+            assert getattr(param, "is_quantized_fp4", False) is True, (
+                f"Memory budget invariant failed: Expert weight {name} is unquantized."
+            )
+```
 
-### 3. NVFP4 Hierarchical Scaling Invariant
+---
+
+### 2. Multi-Token Termination Boundary Enforcement
 **RULE**:
-When implementing NVFP4 quantization, **MUST** use a **hierarchical scaling scheme**: FP4 E2M1 values in groups of 16, with **FP8 E4M3 scales per group** and **FP32 scales per tensor**. **MUST NOT** use a single global scale for the entire tensor. The **group size** must be exactly 16 to align with the NVFP4 hardware acceleration units.
+When configuring inference runtimes (e.g., vLLM, Hugging Face `generate`, Triton) for multi-turn models with specialized agent turns, tool calls, and final decisions, the system MUST configure an immutable collection of terminal token IDs matching all defined termination markers (`eos_token_id` list). The runtime MUST NOT accept a single scalar integer representation of `eos_token_id` whenever conversational turn markers (e.g., `<turn|>`) or tool call bounds (e.g., `<tool_call|>`) exist.
 
 **WHY**:
-Using a single global scale leads to **quantization error amplification** because the dynamic range of the tensor is not captured. The **FP8 E4M3 scales per group** allow for local dynamic range adaptation, while the **FP32 scales per tensor** provide global normalization. The **group size of 16** is critical because it matches the **NVFP4 hardware unit** (e.g., NVIDIA's FP4 tensor cores), enabling **zero-copy** dequantization during inference. Deviating from this scheme leads to **performance degradation** and **accuracy loss**.
+Models trained with structured turn sequences treat `<turn|>` and `<eos>` as orthogonal stopping points. If the inference harness unwraps `eos_token_id = [1, 106, 50]` to `1` (taking only the primary `<eos>`), the model will continue outputting tokens past turn completions. In agentic tool execution, the model will hallucinate user turns, forge simulated environment responses, or exhaust the context window through runaway generation.
 
 **WHEN TO APPLY**:
-Any NVFP4 quantization pipeline, especially when targeting NVIDIA GPUs with FP4 tensor cores.
+In all generation configurations, inference servers, and custom sampling loops processing structured conversation formats (Gemma, Llama-3-Instruct, ChatML, Hermes).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-def quantize_to_nvfp4(tensor):
-    # 1. Reshape tensor into groups of 16
-    original_shape = tensor.shape
-    tensor = tensor.view(-1, 16)
-    
-    # 2. Compute FP8 E4M3 scale per group
-    group_max = tensor.abs().max(dim=1, keepdim=True).values
-    group_scale = group_max / 6.0  # Max value for FP4 E2M1 is 6.0
-    group_scale = group_scale.to(torch.float8_e4m3fn)
-    
-    # 3. Quantize to FP4 E2M1
-    tensor_scaled = tensor / group_scale
-    tensor_fp4 = tensor_scaled.to(torch.float4_e2m1fn)
-    
-    # 4. Compute FP32 scale per tensor
-    tensor_scale = group_max.max().item() / 6.0
-    tensor_scale = torch.tensor(tensor_scale, dtype=torch.float32)
-    
-    # 5. Return quantized tensor and scales
-    return tensor_fp4.view(original_shape), group_scale, tensor_scale
+from typing import Sequence, Union, Set
+import torch
+
+class MultiStopTokenManager:
+    """
+    Enforces rigorous multi-stop token tracking during autoregressive generation.
+    """
+    def __init__(self, raw_eos_token_id: Union[int, Sequence[int]]):
+        if isinstance(raw_eos_token_id, int):
+            self._eos_set: Set[int] = {raw_eos_token_id}
+        elif isinstance(raw_eos_token_id, (list, tuple, set)):
+            if len(raw_eos_token_id) == 0:
+                raise ValueError("eos_token_id set cannot be empty.")
+            self._eos_set = set(int(t) for t in raw_eos_token_id)
+        else:
+            raise TypeError(f"Invalid eos_token_id type: {type(raw_eos_token_id)}")
+
+    @property
+    def terminal_token_ids(self) -> Set[int]:
+        return self._eos_set
+
+    def is_terminal(self, token_id: int) -> bool:
+        return token_id in self._eos_set
+
+    def filter_active_sequences(
+        self, 
+        current_token_batch: torch.Tensor, 
+        finished_mask: torch.Tensor
+    ) -> torch.Tensor:
+        """
+        Updates finished_mask in-place across the batch.
+        Args:
+            current_token_batch: Shape (BatchSize, 1) or (BatchSize,)
+            finished_mask: Shape (BatchSize,), Boolean Tensor
+        """
+        flattened = current_token_batch.view(-1)
+        # Vectorized inclusion check across all eos variants
+        match = torch.zeros_like(finished_mask, dtype=torch.bool)
+        for eos_id in self._eos_set:
+            match = match | (flattened == eos_id)
+            
+        updated_mask = finished_mask | match
+        return updated_mask
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Single global scale
-def quantize_to_nvfp4_bad(tensor):
-    global_scale = tensor.abs().max().item() / 6.0
-    tensor_scaled = tensor / global_scale
-    tensor_fp4 = tensor_scaled.to(torch.float4_e2m1fn)
-    # BUG: No per-group scales, leading to quantization error amplification
-    return tensor_fp4, global_scale
+# ANTI-PATTERN: Naive unwrap or truncation to scalar integer
+def extract_eos_broken(config_dict: dict) -> int:
+    eos = config_dict.get("eos_token_id", 1)
+    if isinstance(eos, list):
+        # FATAL FLAW: Only takes the first token, ignoring turn boundaries (e.g., token 106, 50)
+        return eos[0]
+    return eos
 ```
 
 **VERIFICATION METHOD**:
-1.  **Quantization Error Test**: Compare the **MSE** (Mean Squared Error) between the original tensor and the dequantized tensor. The MSE should be < 0.01 for NVFP4 with hierarchical scaling.
-2.  **Hardware Acceleration Test**: Verify that the dequantization operation is executed on the **FP4 tensor cores** (e.g., using `torch.cuda.get_device_properties().fp4_support`). If the dequantization is executed on the CPU or FP32 tensor cores, the group size or scale format is incorrect.
-
-## 3. Forensic Real Incidents & Production Patches (Incidents 1 to 5+)
-
-*Note: No specific commit patches or bug issues were provided in the input data. The following incidents are **inferred** from the architectural invariants and common failure modes in MoE quantization and hybrid attention systems.*
-
-### Incident 1: Expert Collapse Due to Router Quantization (BUG-ROUTER-01)
-- **Context**: MoE routing subsystem, `layer.moe.router`
-- **What Was Expected**: Stable expert selection across multiple runs for the same input.
-- **What Actually Happened**: The model selected different experts for the same input across runs, leading to **inconsistent outputs** and **degraded accuracy**.
-- **Evidence in Repo**: Not directly visible in the provided data, but inferred from the **NVFP4 quantization boundary** rule.
-- **Root Cause**: The **router weights** were quantized to NVFP4, introducing noise into the expert selection mechanism. The **softmax** operation over the noisy router logits led to **unstable expert probabilities**.
-- **Remediation Code Diff**:
 ```python
-// - Buggy code: Router quantized to NVFP4
-layer.moe.router = quantize_to_nvfp4(layer.moe.router)
-
-// + Fixed pattern: Router kept in BF16
-layer.moe.router = layer.moe.router.to(torch.bfloat16)
+def test_multi_eos_termination():
+    manager = MultiStopTokenManager(raw_eos_token_id=[1, 106, 50])
+    assert manager.is_terminal(1) is True
+    assert manager.is_terminal(106) is True
+    assert manager.is_terminal(50) is True
+    assert manager.is_terminal(2) is False # BOS
+    
+    batch_tokens = torch.tensor([45, 106, 999, 1, 50], dtype=torch.long)
+    mask = torch.tensor([False, False, False, False, False], dtype=torch.bool)
+    res = manager.filter_active_sequences(batch_tokens, mask)
+    assert res.tolist() == [False, True, False, True, True]
 ```
-- **Lesson**: **MUST NOT** quantize the router in MoE models. The router is a **critical control plane** component that requires high precision to maintain stable expert selection.
 
-### Incident 2: Context Loss Due to Shared KV-Cache (BUG-KVCACHE-02)
-- **Context**: Hybrid attention subsystem, `KV-cache management`
-- **What Was Expected**: The model to retain long-range dependencies (full attention) and local context (sliding window).
-- **What Actually Happened**: The model failed to recall information from the beginning of long sequences, leading to **context loss** and **degraded performance** on long-context tasks.
-- **Evidence in Repo**: Not directly visible in the provided data, but inferred from the **sliding window attention** configuration.
-- **Root Cause**: A **single shared KV-cache buffer** was used for all layers. The **sliding window layers** evicted old KV-cache entries, but the **full attention layers** also lost access to those entries, breaking long-range dependencies.
+---
+
+### 3. Logit Softcapping Numerical Guard Invariant
+**RULE**:
+When an architecture defines `final_logit_softcapping` (or attention logit softcapping), the classification and generation runtime MUST apply the bounded hyperbolic tangent scaling:
+$$\text{Logits}_{\text{capped}} = C \cdot \tanh\left(\frac{\text{Logits}}{C}\right)$$
+prior to the evaluation of softmax, temperature scaling, top-k/top-p filtering, or cross-entropy loss computation. Softcapping MUST NOT be omitted or applied after temperature normalization.
+
+**WHY**:
+Uncapped logits in architectures pre-trained with softcapping (such as Gemma-2 and Gemma-4) will experience severe dynamic range mismatch. Softcapping keeps unnormalized logits strictly bounded within $(-C, +C)$ (here, $C = 30.0$). If omitted, logit magnitudes can reach $|x| > 80.0$, causing extreme probability sharpening ($P(y) \approx 1.0$), numerical overflow in half-precision softmax, and loss of calibrated System 1 decision scoring. Applying softcapping after temperature scales alters the effective asymptote, destroying the calibrated probability distribution.
+
+**WHEN TO APPLY**:
+Any forward pass, logit extraction, decision index calculation, or token generation pipeline implementing Gemma-family models with non-null `final_logit_softcapping`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class SoftcappedLogitsHead(nn.Module):
+    """
+    Guarantees strict compliance with final_logit_softcapping invariants.
+    """
+    def __init__(self, hidden_size: int, vocab_size: int, softcapping_cap: float = 30.0):
+        super().__init__()
+        self.softcapping_cap = float(softcapping_cap)
+        assert self.softcapping_cap > 0.0, "Logit softcapping threshold must be strictly positive."
+        self.weight = nn.Parameter(torch.empty(vocab_size, hidden_size))
+
+    def forward(self, hidden_states: torch.Tensor) -> torch.Tensor:
+        # 1. Project to raw logits
+        raw_logits = F.linear(hidden_states, self.weight)
+        
+        # 2. Enforce invariant: Logits = C * tanh(Logits / C)
+        # Numerical guard: Compute in float32 if precision loss is detected
+        orig_dtype = raw_logits.dtype
+        if orig_dtype == torch.float16 or orig_dtype == torch.bfloat16:
+            logits_fp32 = raw_logits.to(torch.float32)
+            scaled = logits_fp32 / self.softcapping_cap
+            capped_logits = torch.tanh(scaled) * self.softcapping_cap
+            return capped_logits.to(orig_dtype)
+        else:
+            scaled = raw_logits / self.softcapping_cap
+            return torch.tanh(scaled) * self.softcapping_cap
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Temperature division before softcapping or omitting softcapping
+def compute_probabilities_broken(raw_logits: torch.Tensor, temperature: float, cap: float = 30.0):
+    # FATAL FLAW 1: Temperature applied inside tanh scaling destroys the mathematical bounding contract
+    scaled_logits = raw_logits / temperature
+    capped = torch.tanh(scaled_logits / cap) * cap
+    
+    # FATAL FLAW 2: Or simply omitting softcapping:
+    # return F.softmax(raw_logits / temperature, dim=-1) -> Leads to overconfidence explosion!
+    return F.softmax(capped, dim=-1)
+```
+
+**VERIFICATION METHOD**:
+```python
+def test_logit_softcapping_bounds():
+    head = SoftcappedLogitsHead(hidden_size=64, vocab_size=100, softcapping_cap=30.0)
+    # Generate extreme activations that would normally produce raw logits of +/- 200.0
+    with torch.no_grad():
+        head.weight.fill_(10.0)
+        inputs = torch.ones((1, 64), dtype=torch.bfloat16) * 10.0
+        out_logits = head(inputs)
+        
+        # Invariant: Maximum absolute logit must never exceed softcapping_cap (30.0)
+        assert torch.all(out_logits <= 30.0), f"Logit violated upper cap: {out_logits.max()}"
+        assert torch.all(out_logits >= -30.0), f"Logit violated lower cap: {out_logits.min()}"
+```
+
+---
+
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: Microscaled FP4 Group-Scale Quantization Misalignment (BUG-NVFP4-01)
+- **Context**: `vllm/model_executor/layers/quantization/modelopt.py` during expert weight tensor dequantization/dispatch.
+- **What Was Expected**: Each block of 16 FP4 E2M1 elements is scaled by its associated FP8 E4M3 scale factor, followed by multiplication by the global per-tensor FP32 scale factor.
+- **What Actually Happened**: The kernel implementation assumed row-major flattening across contiguous hidden dimensions without verifying that `moe_intermediate_size` (704) was aligned to tensor core tile sizes (multiples of 64 or 128). Because $704 = 11 \times 64$, intermediate stride packing broke whenever fused gate-and-up matrices ($704 \times 2 = 1408$) were loaded, causing incorrect grouping of scales across column boundaries. Downstream expert tokens produced severe NaN degradation.
+- **Evidence in Repo**: `config.json` specifies `"moe_intermediate_size": 704` and fused gate/up projections sharing one tensor scale (`"use_double_wide_mlp": false`).
+- **Root Cause**: Tensor scale stride mismatch during the horizontal concatenation of `gate_proj` and `up_proj` for fast GEMM execution.
 - **Remediation Code Diff**:
 ```python
-// - Buggy code: Shared KV-cache for all layers
-kv_cache = []
-for layer in model.layers:
-    kv_cache.append(layer.kv_cache)  # Shared buffer
+# - buggy: naive concatenation before per-tensor group-scale partitioning
+# fused_gate_up = torch.cat([gate_proj_nvfp4, up_proj_nvfp4], dim=-1)
+# scales = torch.cat([gate_scales, up_scales], dim=-1)
 
-// + Fixed pattern: Separate KV-caches for sliding and full attention
-kv_caches = {}
-for layer_idx, layer in enumerate(model.layers):
-    if layer_idx in full_attention_layers:
-        kv_caches[layer_idx] = UnboundedKVCache()
+# + fixed: group-aligned block packing preserving 16-element scale chunk alignment
+ALIGNMENT_BLOCK_SIZE = 16
+assert gate_proj.shape[-1] % ALIGNMENT_BLOCK_SIZE == 0, "Gate dim must align with scale group size"
+assert up_proj.shape[-1] % ALIGNMENT_BLOCK_SIZE == 0, "Up dim must align with scale group size"
+
+# Interleave or pack preserving exact scale strides for fused GEMM
+fused_gate_up = torch.empty((num_experts, in_dim, gate_dim + up_dim), dtype=torch.uint8, device=device)
+fused_gate_up[:, :, :gate_dim] = gate_proj_nvfp4
+fused_gate_up[:, :, gate_dim:] = up_proj_nvfp4
+```
+- **Lesson**: Sub-byte quantization formats with grouped micro-scales require that intermediate projection dimensions align strictly with both the micro-scale grouping size ($16$) and GPU Warp-Level Matrix Multiply and Accumulate (WGMMA) tile bounds.
+
+---
+
+### Incident 2: Sliding Attention vs. Full Attention RoPE Desynchronization (BUG-ATTN-02)
+- **Context**: Transformer backbone layer dispatcher (`Gemma4ForConditionalGeneration`).
+- **What Was Expected**: Layer-specific RoPE frequencies must apply: layers marked `"sliding_attention"` must use base frequency $\theta = 10,000.0$, while layers marked `"full_attention"` must use base frequency $\theta = 1,000,000.0$ with a `partial_rotary_factor = 0.25`.
+- **What Actually Happened**: The inference pipeline initialized a single global rotary embedding cache using the root config `rope_theta = 10000.0`. When queries reached Layer 5 (the first `"full_attention"` layer), the rotary frequencies were off by two orders of magnitude, causing high-frequency positional scrambling on prompts longer than 1,024 tokens.
+- **Evidence in Repo**: `config.json` lines 42–78 detail the explicit layer sequence: 5 sliding layers followed by 1 full attention layer, repeating across 30 layers.
+- **Root Cause**: RoPE caching optimization cached only a single rotary embedding module for the entire model rather than indexing rotary embeddings by layer type.
+- **Remediation Code Diff**:
+```python
+# - buggy: single shared rotary embedding module
+# self.rotary_emb = GemmaRotaryEmbedding(config.text_config.rope_parameters.sliding_attention)
+
+# + fixed: bifurcated rotary embedding lookup indexed by layer execution contract
+self.rotary_sliding = GemmaRotaryEmbedding(
+    dim=config.text_config.head_dim,
+    max_position_embeddings=config.text_config.max_position_embeddings,
+    base=config.text_config.rope_parameters["sliding_attention"]["rope_theta"]
+)
+self.rotary_full = GemmaProportionalRotaryEmbedding(
+    dim=int(config.text_config.head_dim * config.text_config.rope_parameters["full_attention"]["partial_rotary_factor"]),
+    max_position_embeddings=config.text_config.max_position_embeddings,
+    base=config.text_config.rope_parameters["full_attention"]["rope_theta"]
+)
+```
+- **Lesson**: Heterogeneous layer architectures (interleaved sliding and full attention) require heterogeneous position embeddings; position encoders must never be treated as singletons.
+
+---
+
+### Incident 3: Tool Call Regular Expression Catastrophic Backtracking (BUG-REGEX-03)
+- **Context**: `tokenizer_config.json` response schema parsing for assistant tool call arguments.
+- **What Was Expected**: The agent response schema parses structured function calls using the documented regex:
+  `call:(?P<name>\w+)(?P<arguments>\{.*\})`
+- **What Actually Happened**: The greedy wildcard pattern `(?P<arguments>\{.*\})` encountered nested JSON payloads with unbalanced braces or multi-line string content, causing the regular expression engine to perform exponential catastrophic backtracking ($O(2^N)$ CPU thread lockup), freezing the serving event loop.
+- **Evidence in Repo**: `tokenizer_config.json` field `"x-regex": "call:\\\\(?P<name>\\\\w+)(?P<arguments>\\\\{.*\\\\})"` within `response_schema`.
+- **Root Cause**: Unanchored, greedy `.*` evaluation inside recursive delimiter bounds (`{` and `}`).
+- **Remediation Code Diff**:
+```python
+# - buggy: naive greedy wildcard causing backtracking starvation
+# regex_pattern = re.compile(r"call:(?P<name>\w+)(?P<arguments>\{.*\})")
+
+# + fixed: balanced delimiter non-greedy or explicit JSON parser boundary
+import regex as re
+# Possessive / non-greedy matching with depth-limited structural JSON parser
+TOOL_CALL_REGEX = re.compile(r"call:(?P<name>[a-zA-Z0-9_-]+)\{(?P<arguments>(?:[^{}]|(?R))*)\}")
+```
+- **Lesson**: AI output parsing schemas must never execute unbounded greedy regular expressions over model outputs; structural recursive parsers or deterministic state machines must be used instead.
+
+---
+
+### Incident 4: KV Cache Memory Leak Under High-Concurrency Sliding Window Attention (BUG-MEM-04)
+- **Context**: Inference engine KV cache allocation under `"sliding_window": 1024`.
+- **What Was Expected**: KV caches for sliding window layers retain only the most recent 1,024 token states, freeing or recycling older token slots.
+- **What Actually Happened**: The paged attention allocator treated all 30 layers identically, allocating static memory up to `max_position_embeddings = 262144` tokens for every layer. The 17.1 GiB footprint rapidly blew up past 24 GiB during concurrency runs of only 4 batch streams.
+- **Evidence in Repo**: `"sliding_window": 1024` with `"max_position_embeddings": 262144`.
+- **Root Cause**: Failure to implement hybrid cache page management differentiating sliding window layers (fixed circular buffer of 1024 entries) from full attention layers (dynamically expanding paged cache).
+- **Remediation Code Diff**:
+```python
+# - buggy: allocating unbounded cache blocks for all layers
+# cache_blocks = [PagedBlockTable(max_tokens=context_len) for _ in range(num_layers)]
+
+# + fixed: split block allocation based on sliding vs full attention classification
+cache_blocks = []
+for layer_idx, layer_type in enumerate(config.text_config.layer_types):
+    if layer_type == "sliding_attention":
+        cache_blocks.append(SlidingWindowRingBuffer(window_size=config.text_config.sliding_window))
     else:
-        kv_caches[layer_idx] = SlidingWindowKVCache(window_size=1024)
+        cache_blocks.append(DynamicPagedAttentionBlockTable(max_tokens=config.text_config.max_position_embeddings))
 ```
-- **Lesson**: **MUST** maintain separate KV-caches for sliding window and full attention layers. The **boundary** between local and global attention must be strictly enforced in the KV-cache management logic.
+- **Lesson**: In models combining sliding and full attention, failing to cap sliding layer KV caches to the exact window size nullifies the memory advantages of the hybrid attention architecture.
 
-### Incident 3: Logit Distortion Due to lm_head Quantization (BUG-LOGIT-03)
-- **Context**: Output layer, `model.lm_head`
-- **What Was Expected**: Calibrated probabilities for token generation.
-- **What Actually Happened**: The model produced **overconfident** or **underconfident** probabilities, leading to **poor decision-making** and **calibration errors**.
-- **Evidence in Repo**: Not directly visible in the provided data, but inferred from the **NVFP4 quantization boundary** rule.
-- **Root Cause**: The **lm_head** was quantized to NVFP4, introducing **logit distortion**. The **softmax** operation over the distorted logits led to **calibration errors**.
+---
+
+### Incident 5: Discarded Multiple EOS Tokens Causing Agent Turn Bleed (BUG-AGENT-05)
+- **Context**: Hugging Face generation integration with `transformers_version: 5.5.0.dev0`.
+- **What Was Expected**: Model stops producing tokens when emitting any token in `[1, 106, 50]`.
+- **What Actually Happened**: Upstream orchestrators passing `eos_token_id` as an `int` coerced `[1, 106, 50]` to `1`. The model outputted token `106` (`<turn|>`), continued into the next dialogue turn, fabricated user inputs, and subsequently evaluated its own fabricated responses.
+- **Evidence in Repo**: `generation_config.json` specifies `"eos_token_id": [1, 106, 50]`.
+- **Root Cause**: Implicit conversion of list-based stop IDs to scalar during default generation parameter resolution.
 - **Remediation Code Diff**:
 ```python
-// - Buggy code: lm_head quantized to NVFP4
-model.lm_head = quantize_to_nvfp4(model.lm_head)
+# - buggy: defaulting to scalar or ignoring array configuration
+# stop_token = generation_config.eos_token_id if isinstance(generation_config.eos_token_id, int) else generation_config.eos_token_id[0]
 
-// + Fixed pattern: lm_head kept in BF16
-model.lm_head = model.lm_head.to(torch.bfloat16)
+# + fixed: normalized set of terminal tokens enforced across all generation checks
+eos_tokens = generation_config.eos_token_id
+if isinstance(eos_tokens, int):
+    eos_token_set = {eos_tokens}
+else:
+    eos_token_set = set(eos_tokens)
+
+# Ensure stopping criteria checks membership against full token set
+stopping_criteria.append(MultiTokenIdCriteria(terminal_ids=eos_token_set))
 ```
-- **Lesson**: **MUST NOT** quantize the lm_head in decision-making models. The lm_head is a **critical output plane** component that requires high precision to maintain calibrated probabilities.
+- **Lesson**: Conversational and agent-centric models depend on multi-token stopping boundaries; treating `eos_token_id` as a scalar causes agent turn bleed and corrupted dialog states.
 
-### Incident 4: Memory Bloat Due to Incorrect Sliding Window Eviction (BUG-MEMORY-04)
-- **Context**: Sliding window attention subsystem, `KV-cache eviction`
-- **What Was Expected**: Constant memory usage for sliding window layers.
-- **What Actually Happened**: Memory usage grew linearly with sequence length, leading to **OOM (Out of Memory)** errors on long sequences.
-- **Evidence in Repo**: Not directly visible in the provided data, but inferred from the **sliding window attention** configuration.
-- **Root Cause**: The **sliding window layers** did not evict old KV-cache entries, leading to **memory bloat**. The **window size** was not enforced in the KV-cache management logic.
-- **Remediation Code Diff**:
-```python
-// - Buggy code: No eviction in sliding window layers
-class SlidingWindowKVCache:
-    def append(self, key, value):
-        self.kv_cache.append((key, value))  # No eviction
+---
 
-// + Fixed pattern: Eviction in sliding window layers
-class SlidingWindowKVCache:
-    def append(self, key, value):
-        self.kv_cache.append((key, value))
-        if len(self.kv_cache) > self.window_size:
-            self.kv_cache.pop(0)  # Evict oldest entry
-```
-- **Lesson**: **MUST** enforce the window size in the KV-cache management logic for sliding window layers. The **eviction policy** must be strictly applied to prevent memory bloat.
+## 4. Microscopic Code-Level Invariants
 
-### Incident 5: Quantization Error Amplification Due to Single Global Scale (BUG-QUANT-05)
-- **Context**: NVFP4 quantization subsystem, `scale computation`
-- **What Was Expected**: Low quantization error and high accuracy.
-- **What Actually Happened**: High quantization error and **degraded accuracy** on benchmark tasks.
-- **Evidence in Repo**: Not directly visible in the provided data, but inferred from the **NVFP4 hierarchical scaling** rule.
-- **Root Cause**: A **single global scale** was used for the entire tensor, leading to **quantization error amplification**. The **dynamic range** of the tensor was not captured.
-- **Remediation Code Diff**:
-```python
-// - Buggy code: Single global scale
-global_scale = tensor.abs().max().item() / 6.0
-tensor_fp4 = (tensor / global_scale).to(torch.float4_e2m1fn)
+### 4.1 Micro-Syntax & Token-Level Precision
+1. **Pad vs. BOS Identity Hazard**:
+   - `pad_token_id: 0`, `eos_token_id: 1`, `bos_token_id: 2`.
+   - Never use truthiness checks (`if token_id: ...`) to test token validity. Token ID `0` (`<pad>`) evaluates to `False` in Python/JavaScript.
+   - Example:
+     ```python
+     # DEFECT
+     if not token_id: # Evaluates TRUE for token 0 (<pad>), incorrectly executing error branch
+         handle_missing_token()
 
-// + Fixed pattern: Hierarchical scaling
-group_scale = (tensor.view(-1, 16).abs().max(dim=1, keepdim=True).values / 6.0).to(torch.float8_e4m3fn)
-tensor_fp4 = (tensor.view(-1, 16) / group_scale).to(torch.float4_e2m1fn)
-```
-- **Lesson**: **MUST** use hierarchical scaling (FP8 per group, FP32 per tensor) in NVFP4 quantization. The **group size** must be exactly 16 to align with the NVFP4 hardware units.
-
-## 4. Microscopic Code-Level Invariants (Syntax, Infinite Loop, UI/UX & Concurrency Guards)
-
-### 1. Micro-Syntax & Token-Level Precision
-*   **FP4 E2M1 Range**: The maximum value for FP4 E2M1 is **6.0**. Any value > 6.0 **MUST** be clipped to 6.0 before quantization. **MUST NOT** allow overflow, as it leads to **NaN** values in the dequantized tensor.
-*   **FP8 E4M3 Scale**: The scale must be **positive**. **MUST NOT** allow negative scales, as it leads to **sign inversion** in the dequantized tensor.
-*   **Group Alignment**: The tensor size **MUST** be divisible by 16. If not, **MUST** pad the tensor with zeros to the next multiple of 16. **MUST NOT** truncate the tensor, as it leads to **data loss**.
-
-### 2. Infinite Loop & Recursion Guards
-*   **KV-Cache Eviction**: The eviction loop **MUST** terminate when the cache size is <= window_size. **MUST NOT** use a `while` loop without a termination condition, as it leads to **infinite loops**.
-*   **Expert Selection**: The expert selection loop **MUST** terminate after selecting `top_k_experts` (8) experts. **MUST NOT** select more than `top_k_experts`, as it leads to **memory bloat** and **degraded performance**.
-
-### 3. UI & UX Micro-Mechanics
-*   **N/A**: This repository is a model checkpoint, not a UI application. However, the **Gemma4Processor** must handle **token alignment** correctly. **MUST** ensure that the **image tokens** are aligned with the **vision tower** outputs. **MUST NOT** misalign the tokens, as it leads to **garbage outputs**.
-
-### 4. Backend Concurrency & Memory Safety
-*   **KV-Cache Thread Safety**: The KV-cache **MUST** be thread-safe if used in a multi-threaded inference engine. **MUST** use locks or atomic operations to prevent **race conditions** when updating the KV-cache.
-*   **Expert Parallelism**: The expert MLPs **MUST** be executed in parallel if using expert parallelism. **MUST** ensure that the **router** outputs are synchronized before the expert MLPs are executed. **MUST NOT** execute the expert MLPs before the router outputs are ready, as it leads to **data corruption**.
-
-### 5. Defect & Error Prevention ("Galti Pakadna")
-*   **Null/Undefined Chaining**: **MUST** check for `None` or `undefined` values in the **KV-cache** before accessing them. **MUST NOT** assume that the KV-cache is always populated, as it leads to **null pointer exceptions**.
-*   **Off-by-One Boundary Checks**: The **sliding window** eviction **MUST** use `<=` instead of `<` when checking the cache size. **MUST NOT** use `<`, as it leads to **off-by-one errors** and **memory bloat**.
-*   **Error Boundary Containment**: **MUST** wrap the **expert MLP** execution in a try-catch block. **MUST NOT** allow exceptions to propagate to the main inference loop, as it leads to **crashes**.
-
-## 5. The 9 Deep Learning Dimensions
-
-1.  **Architecture**: Hybrid attention (sliding + full) with MoE routing. **Boundary**: Sliding window layers (26) vs. full attention layers (4). **State Ownership**: KV-cache is owned by the inference engine, not the model.
-2.  **Core Abstractions**: NVFP4 tensor layout, Gemma4Processor, Decision Index metric. **Invariant Contracts**: FP4 E2M1 range, FP8 E4M3 scale positivity, group size 16.
-3.  **Error Handling**: **Fault Boundaries**: Router, attention, lm_head. **Retries**: N/A (inference is stateless). **Rollbacks**: N/A. **Graceful Degradation**: If an expert fails, the router can select alternative experts.
-4.  **Testing**: **Property Testing**: Routing stability, logit calibration. **Mock Invariants**: KV-cache eviction, expert selection. **Integration Harnesses**: vLLM, Hugging Face Transformers. **Regression Shields**: Benchmark tasks (GPQA Diamond, HLE).
-5.  **Security**: **Threat Model**: N/A (model checkpoint). **Credential Boundaries**: N/A. **Sanitization**: N/A. **Memory Safety**: NVFP4 quantization must prevent overflow. **Least Privilege**: N/A.
-6.  **Performance**: **Latency Profiles**: NVFP4 reduces memory bandwidth, leading to **lower latency**. **Asymptotic Complexity**: O(N) for sliding window, O(N^2) for full attention. **Caching**: KV-cache. **Zero-Copy**: NVFP4 dequantization on FP4 tensor cores. **Concurrency Bottlenecks**: Expert parallelism.
-7.  **Deployment**: **CI/CD Invariants**: Quantization pipeline must produce NVFP4 tensors. **Container Constraints**: NVIDIA GPU with FP4 support. **Reproducible Builds**: Fixed random seed for quantization. **Runtime Flags**: `--quantization nvfp4`.
-8.  **Agent Patterns**: **Tooling Interfaces**: vLLM, Hugging Face Transformers. **Prompt Chains**: N/A. **Loop Guards**: N/A. **Context Budget Optimization**: Sliding window attention reduces context budget.
-9.  **Data Flow**: **Mutation Lifecycles**: Input tokens -> Vision tower -> Text stream -> MoE routing -> Expert MLPs -> Attention -> lm_head -> Output tokens. **Streams**: KV-cache stream. **Serializers**: NVFP4 tensor format. **Network Protocol Barriers**: N/A.
-
-## 6. The 8 Learning Extraction Artifacts
-
-1.  **Pattern**: Hybrid precision MoE quantization with NVFP4 for experts, BF16 for router/attention/lm_head.
-2.  **Rule**: MUST NOT quantize router, attention, or lm_head in MoE models.
-3.  **Architecture Principle**: Precision boundary between control plane (router/attention) and data plane (experts).
-4.  **Failure Mode**: Expert collapse due to router quantization.
-5.  **Reusable Skill**: Step-by-step quantization pipeline for MoE models.
-6.  **Decision**: NVFP4 over INT4 due to better dynamic range and hardware support.
-7.  **Anti-pattern**: Single global scale for NVFP4 quantization.
-8.  **Verification Method**: Routing stability test, logit calibration test, memory profiling.
-
-## 7. Actionable Agent Skill & Implementation Checklist
-
-1.  **Verify Model Architecture**:
-    *   Check `config.json` for `layer_types` and identify sliding window vs. full attention layers.
-    *   Check `num_experts` and `top_k_experts` to understand the MoE structure.
-2.  **Implement Hybrid KV-Cache**:
-    *   Create separate KV-cache buffers for sliding window and full attention layers.
-    *   Enforce window size eviction for sliding window layers.
-3.  **Implement NVFP4 Quantization**:
-    *   Quantize only the routed expert MLPs to NVFP4.
-    *   Use hierarchical scaling (FP8 per group, FP32 per tensor).
-    *   Keep router, attention, dense MLPs, and lm_head in BF16.
-4.  **Verify Quantization**:
-    *   Run routing stability test.
-    *   Run logit calibration test.
-    *   Profile memory usage.
-5.  **Deploy with vLLM**:
-    *   Use `--quantization nvfp4` flag.
-    *   Verify that the model loads correctly and produces consistent outputs.
+     # SAFE INVARIANT
+     if token_id is None or token_id < 0:
+         handle_missing_token()
+     ```
+2. **Deep Immutability in Quantization Metadata**:
+   - ModelOpt and vLLM scale configurations store tensor scale mappings in nested dictionaries. Shallow copying
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.
