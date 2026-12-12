@@ -4,22 +4,22 @@
 {
   "source_repository": "infiniflow/infinity",
   "source_url": "https://github.com/infiniflow/infinity",
-  "source_version": "ec05a3a1",
+  "source_version": "d24c9383",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T03:25:50.782Z",
+  "timestamp": "2026-12-12T19:26:59.990Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-infiniflow-infinity",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `ec05a3a1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T03:25:50.782Z`  
+> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `d24c9383`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T19:26:59.990Z`  
 > **Learning ID**: `learn-github-infiniflow-infinity`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `infiniflow/infinity` (Commit: `ec05a3a1`)
+- **Target Repository**: `infiniflow/infinity` (Commit: `d24c9383`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T03:25:48.742Z  
+> **Harvest Timestamp**: 2026-12-12T19:26:57.874Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1392,334 +1392,832 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ec4a221e` (2026-12-10)
-**Commit Message**: fix(release): unblock macOS packaging and honor prerelease tags (#3653)
+### Incident Patch 1: `ab58e99e` (2026-12-11)
+**Commit Message**: fix(storage): limit durability syncs to written files
 
-**File**: `.github/workflows/release.yml` (modified, +4/-4)
+**File**: `rust_engine/crates/cli/src/main.rs` (modified, +24/-19)
 ```diff
-@@ -31,7 +31,7 @@ on:
-   # The "create tags" trigger is specifically focused on the creation of new tags, while the "push tags" trigger is activated when tags are pushed, including both new tag creations and updates to existing tags.
-   push:
-     tags:
--      - 'v*.*.*'                  # normal release
-+      - 'v*.*.*'                  # stable and prerelease tags
- 
- permissions:
-   contents: write
-@@ -61,7 +61,7 @@ jobs:
-         run: |
-           if [[ ${GITHUB_EVENT_NAME} != 'schedule' ]]; then
-             RELEASE_TAG=${GITHUB_REF#refs/tags/}
--            if [[ ${RELEASE_TAG} == v* ]]; then
-+            if [[ ${RELEASE_TAG} =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-               PRERELEASE=false
-             else
-               PRERELEASE=true
-@@ -83,7 +83,7 @@ jobs:
-   # --clobber merges rather than replaces), so no arch waits for another.
-   packages:
-     needs: prepare
--    name: packages (${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
-+    name: packages (${{ matrix.os }}-${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
-     strategy:
-       fail-fast: false
-       matrix:
-@@ -370,7 +370,7 @@ jobs:
- 
-   infinity-sdk:
-     needs: [prepare, release]
--    if: startsWith(github.ref, 'refs/tags/v')
-+    if: needs.prepare.outputs.prerelease == 'false'
-     runs-on: ubuntu-latest
-     steps:
-       - name: Check out code
+@@ -69,15 +69,12 @@ async fn open_catalog(dir: PathBuf) -> common::Result<Catalog> {
+ /// Opens the transaction manager: one RocksDB for the catalog and every other
+ /// record, like the engine. Blocking for the same reason as [`open_catalog`].
+ async fn open_txn(dir: PathBuf) -> common::Result<(TxnManager, Arc<dyn MetaStore>)> {
+-    // No `spawn_blocking`: the WAL open is async now, so there is no long
+-    // blocking call left to move. The catalog's RocksDB open and one
+-    // `create_dir_all` stay synchronous - both are the reference's own
+-    // `KVInstance::Init`, and a `mkdir` is a single syscall.
+-    let store: Arc<dyn MetaStore> = Arc::new(RocksMetaStore::open(catalog_dir(&dir))?);
+-    std::fs::create_dir_all(dir.join("wal")).map_err(|e| common::Error::Io {
+-        path: dir.join("wal"),
+-        source: e,
+-    })?;
++    let catalog_path = catalog_dir(&dir);
++    let store: Arc<dyn MetaStore> = Arc::new(
++        executor::scheduler()
++            .spawn_blocking(move || RocksMetaStore::open(catalog_path))
++            .await?,
++    );
+     let m = TxnManager::open(wal_path(&dir), store.clone()).await?;
+     Ok((m, store))
+ }
+@@ -210,12 +207,17 @@ async fn serve_from_config(path: Option<&str>, maintenance: bool) -> common::Res
+         .parent()
+         .map(Path::to_path_buf)
+         .unwrap_or_else(|| PathBuf::from("/var/infinity"));
+-    for sub in ["catalog", "persistence", "wal", "log", "tmp"] {
+-        std::fs::create_dir_all(root.join(sub)).map_err(|e| common::Error::Io {
+-            path: root.join(sub),
+-            source: e,
+-        })?;
+-    }
++    let root_to_create = root.clone();
++    executor::scheduler()
++        .spawn_blocking(move || {
++            for sub in ["catalog", "persistence", "wal", "log", "tmp"] {
++                let path = root_to_create.join(sub);
++                storage::format::create_dir_all_synced(&path)
++                    .map_err(|e| common::Error::io(path, e))?;
++            }
++            Ok::<(), common::Error>(())
++        })
++        .await?;
+     let host = toml_value(&text, "server_address").unwrap_or_else(|| "0.0.0.0".into());
+     let client_port = toml_value(&text, "client_port").unwrap_or_else(|| "23817".into());
+     let http_port = toml_value(&text, "http_port").unwrap_or_else(|| "23820".into());
+@@ -257,7 +259,9 @@ async fn serve_from_config(path: Option<&str>, maintenance: bool) -> common::Res
+         // alone opens an empty engine in which the block files have nothing to
+         // belong to.
+         for (dir, prefix) in [("data", "data"), ("catalog", "catalog")] {
+-            match storage::s3::restore_tree(client, &root.join(dir), prefix) {
++            let root = root.join(dir);
++            let result = storage::s3::restore_tree(client, &root, prefix).await;
++            match result {
+                 Ok(n) if n > 0 => println!("object store: restored {n} {prefix} file(s) from s3"),
+                 Ok(_) => {}
+                 Err(e) => common::log_error!("object store: restoring {prefix} failed: {e}"),
+@@ -797,7 +801,7 @@ async fn run(args: &[String]) -> common::Result<()> {
+             let mut t = m.begin();
+             t.put(k.clone().into_bytes(), v.clone().into_bytes());
+             let ts = m.commit(t).await?;
+-            m.flush()?;
++            m.flush().await?;
+             println!("committed {k}={v} at ts={ts}");
+             Ok(())
+         }
+@@ -849,7 +853,8 @@ async fn run(args: &[String]) -> common::Result<()> {
+         }
+         "query" => {
+             let sql = args[2..].join(" ");
+-            let e = Engine::open_async(&dir, Default::default()).await?;
++            let e = Arc::new(Engine::open_async(&dir, Default::default()).await?);
++            e.install_engine_handle();
+             for r in e.execute(&sql).await? {
+                 print_result(&r);
+             }
+@@ -1175,7 +1180,7 @@ async fn run_smoke(dir: &Path) -> common::Result<()> {
+             );
+             m.commit(t).await?;
+         }
+-        m.flush()?;
++        m.flush().await?;
+     }
+     // 3. "restart": reopen catalog and replay WAL into a *fresh* kv to prove recovery
+     let c = open_catalog(dir.to_path_buf()).await?;
 ```
 
-**File**: `scripts/release.sh` (modified, +23/-22)
+**File**: `rust_engine/crates/executor/src/blocks/chunk.rs` (modified, +34/-104)
 ```diff
-@@ -86,13 +86,7 @@ if [[ ! "$RELEASE_TAG" =~ ^[a-zA-Z][a-zA-Z0-9._-]*$ ]]; then
-     echo "Examples: v0.7.0, 0.7.0-dev1, test-0.7.0"
-     exit 1
- fi
--if [[ "$RELEASE_TAG" =~ ^v ]]; then
--    PRERELEASE=false
--else
--    PRERELEASE=true
--fi
- GITHUB_SHA=$(git rev-parse HEAD)
--REMOTE_NAME=$(git remote -v | awk '/github\.com[/:]infiniflow\/infinity/ && $3 == "(fetch)" {print $1; exit}')
- RELEASE_DATETIME=$(date --rfc-3339=seconds)
- WORKSPACE="$(git rev-parse --show-toplevel)"
- RUST_DIR="$WORKSPACE/rust_engine"
-@@ -119,7 +113,7 @@ die()     { echo -e "${C_RED}Error: $1${C_RESET}" >&2; exit 1; }
- 
- function git_retag() {
-     if [[ "$RELEASE_TAG" =~ ^v ]]; then
--        # For official releases (tags starting with 'v'), check if current commit has the tag
-+        # Versioned releases must already have their tag on the current commit.
-         CURRENT_TAGS=$(git tag --points-at HEAD)
-         if echo "$CURRENT_TAGS" | grep -qx "$RELEASE_TAG"; then
-             echo "Current commit already has tag $RELEASE_TAG, skipping retag."
-@@ -135,9 +129,12 @@ function git_retag() {
-             exit 1
-         fi
-     else
--        # For prereleases, allow retagging
--        git tag -f $RELEASE_TAG HEAD
--        git push -f $REMOTE_NAME $RELEASE_TAG:refs/tags/$RELEASE_TAG
-+        # The nightly tag follows the current commit.
-+        local remote_name
-+        remote_name=$(git remote -v | awk '$2 ~ /github\.com(\/|:)infiniflow\/infinity(\.git)?$/ && $3 == "(fetch)" && !found { print $1; found = 1 }')
-+        [[ -n "$remote_name" ]] || die "no Git remote for infiniflow/infinity"
-+        git tag -f "$RELEASE_TAG" HEAD
-+        git push -f "$remote_name" "$RELEASE_TAG:refs/tags/$RELEASE_TAG"
-     fi
+@@ -121,7 +121,7 @@ pub(crate) fn publish_bmp_chunks(
+         if *chunk_segment != u64::from(segment) {
+             continue;
+         }
+-        if std::fs::create_dir_all(seg_dir).is_err() {
++        if storage::format::create_dir_all_synced(seg_dir).is_err() {
+             // Keep the image: the caller's queue was drained before this ran,
+             // and a chunk it never wrote has no record - the documents would be
+             // gone at the next restart. It is returned to the caller so the next
+@@ -156,79 +156,6 @@ pub(crate) fn publish_bmp_chunks(
+     (chunks, failed)
  }
  
-@@ -176,6 +173,10 @@ function version_fields() {
- 
- function set_versions() {
-     version_fields
-+    PRERELEASE=true
-+    if [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-+        PRERELEASE=false
-+    fi
-     if [[ -n "$RAW_SUFFIX" ]]; then
-         # A version tag with a suffix sorts below its corresponding release.
-         RELEASE_VERSION="${V_MAJOR}.${V_MINOR}.${V_PATCH}~${RAW_SUFFIX}"
-@@ -327,14 +328,14 @@ function build_rust() {
-     if [[ "$HOST_OS" == linux ]]; then
-         linker="$(libstdcpp_static_linker || true)"
-     fi
--    local -a envs=()
-+    local -a build_env=(env)
-     if [[ "$HOST_OS" == linux ]]; then
-         # An inherited encoded value takes precedence over RUSTFLAGS.
--        envs+=(-u CARGO_ENCODED_RUSTFLAGS)
-+        build_env+=(-u CARGO_ENCODED_RUSTFLAGS)
-     fi
-     if [[ -n "$linker" ]]; then
--        envs+=("CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=$linker")
--        envs+=("CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=$linker")
-+        build_env+=("CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=$linker")
-+        build_env+=("CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=$linker")
-         ok "static libstdc++: no libstdc++.so.6 dependency"
-     fi
-     # Pin the instruction set here too, not only in the workflow: a manual run
-@@ -343,26 +344,26 @@ function build_rust() {
-     if [[ "$HOST_OS" == linux ]]; then
-         case "$HOST_ARCH" in
-             amd64)
--                envs+=("RUSTFLAGS=-C link-arg=-fuse-ld=mold -C target-cpu=x86-64-v3")
-+                build_env+=("RUSTFLAGS=-C link-arg=-fuse-ld=mold -C target-cpu=x86-64-v3")
-                 # RocksDB's C side; `-mpclmul` because no x86-64-vN level defines
-                 # `__PCLMUL__` and `crc32c.cc` needs it.
--                envs+=("CFLAGS_x86_64_unknown_linux_gnu=-march=x86-64-v3 -mpclmul")
--                envs+=("CXXFLAGS_x86_64_unknown_linux_gnu=-march=x86-64-v3 -mpclmul")
-+                build_env+=("CFLAGS_x86_64_unknown_linux_gnu=-march=x86-64-v3 -mpclmul")
-+                build_env+=("CXXFLAGS_x86_64_unknown_linux_gnu=-march=x86-64-v3 -mpclmul")
-                 ;;
-             arm64)
-                 # Keep the C++ release's ARMv8-A baseline. Use RUSTFLAGS to
-                 # replace the workspace's native CPU flag because RocksDB's
-                 # build script reads the first target-cpu option.
--                envs+=("RUSTFLAGS=-C link-arg=-fuse-ld=mold -C target-cpu=generic")
--                envs+=("CFLAGS_aarch64_unknown_linux_gnu=-march=armv8-a")
--                envs+=("CXXFLAGS_aarch64_unknown_linux_gnu=-march=armv8-a")
-+                build_env+=("RUSTFLAGS=-C link-arg=-fuse-ld=mold -C target-cpu=generic")
-+                build_env+=("CFLAGS_aarch64_unknown_linux_gnu=-march=armv8-a")
-+                build_env+=("CXXFLAGS_aarch64_unknown_linux_gnu=-march=armv8-a")
-                 ;;
-         esac
-     fi
-     # `RUSTC_WRAPPER` is cleared so a sccache binary that is not installed does
-     # not fail the build; the release job installs the pinned toolchain itself.
-     ( cd "$RUST_DIR" \
--        && env "${envs[@]}" RUSTC_WRAPPER="${RUSTC_WRAPPER:-}" \
-+        && "${build_env[@]}" RUSTC_WRAPPER="${RUSTC_WRAPPER:-}" \
-              cargo build --release -p cli -p embedded-ffi -p ana
-```
-
----
-
-### Incident Patch 2: `ec05a3a1` (2026-12-11)
-**Commit Message**: fix(go): return pool capacity for dead connections (#3658)
-
-**File**: `go/connection_pool.go` (modified, +7/-1)
-```diff
-@@ -305,8 +305,14 @@ func (p *ConnectionPool) Put(conn *InfinityConnection) error {
- 
- 	// Check if connection is still valid
- 	if !conn.IsConnected() {
--		p.releaseLocked(pooledConn)
-+		detached := p.releaseLocked(pooledConn)
- 		p.mu.Unlock()
-+		if detached != nil {
-+			detached.Disconnect()
-+			p.mu.Lock()
-+			p.releaseSlot()
-+			p.mu.Unlock()
-+		}
- 		return NewInfinityException(int(ErrorCodeClientClose), "Connection is dead, removed from pool")
- 	}
- 
-```
-
-**File**: `go/connection_pool_ut_test.go` (modified, +44/-1)
-```diff
-@@ -15,16 +15,59 @@
- package infinity
- 
- import (
-+	"context"
- 	"net"
- 	"sync"
+-/// The full-text chunks on disk, one per block, named `ft_{base_row_id:016x}`.
+-///
+-/// The chunk **id** is the catalog's, never the chunk's position in the
+-/// directory: `DumpMemIndex`'s full-text case calls `AddNewChunkIndex1` with the
+-/// id `GetAndSetNextChunkID` handed out, and that counter only moves forward.
+-/// Numbering the files `0..n` in row order handed a retired id to a later
+-/// chunk (`Cleanup` removes the file but not the counter), and a re-dump of an
+-/// already-recorded block rewrote its record under a different id. `existing`
+-/// maps a chunk's first row id to the id its record already owns, so a
+-/// re-publish keeps it; `next_id` supplies the ones no record names yet.
+-pub(crate) fn publish_fulltext_chunks(
+-    seg_dir: &Path,
+-    existing: &std::collections::HashMap<u64, u32>,
+-    next_id: &mut u32,
+-) -> Vec<IndexChunk> {
+-    let mut chunks = Vec::new();
+-    let Ok(entries) = std::fs::read_dir(seg_dir) else {
+-        return chunks;
+-    };
+-    for entry in entries.flatten() {
+-        let name = entry.file_name().to_string_lossy().to_string();
+-        let Some(hex) = name
+-            .strip_prefix("ft_")
+-            .and_then(|rest| rest.strip_suffix(".dic"))
+-        else {
+-            continue;
+-        };
+-        // A merged chunk is `ft_{base:016x}_{rows:x}` (`fulltext_base_name`
+-        // with a row count, written by `optimize_chunks`); a plain one is just
+-        // the base. Both record their first row id the same way, and the file
+-        // name is what a record has to repeat.
+-        let (base_hex, merged_rows) = match hex.split_once('_') {
+-            Some((first, rows)) => (first, u64::from_str_radix(rows, 16).ok()),
+-            None => (hex, None),
+-        };
+-        let Ok(base_row_id) = u64::from_str_radix(base_hex, 16) else {
+-            continue;
+-        };
+-        let base = storage::definition::format::fulltext_base_name(base_row_id, merged_rows);
+-        // The `.len` file is the chunk's per-document column length
+-        // (`u32[row_cnt]`, `RawFileWorker` in `chunk_index_meta_impl.cpp:157`),
+-        // so it carries both numbers the reference records in the chunk info:
+-        // the document count and the total term count
+-        // (`MemoryIndexer::GetDocTermCount` sums the lengths). The reference
+-        // needs the term count: a full-text query drops the whole search when
+-        // it is zero (`TermQueryNode::CreateSearch`, `query_node_impl.cpp:435`).
+-        let Some((row_count, term_count)) =
+-            fulltext_chunk_counts(&seg_dir.join(format!("{base}.len")))
+-        else {
+-            continue;
+-        };
+-        let chunk_id = match existing.get(&base_row_id) {
+-            Some(id) => *id,
+-            None => {
+-                let id = *next_id;
+-                *next_id += 1;
+-                id
+-            }
+-        };
+-        chunks.push(IndexChunk {
+-            chunk_id,
+-            base_name: base,
+-            base_row_id,
+-            row_count,
+-            term_count,
+-            index_size: 0,
+-            commit_ts: 0,
+-        });
+-    }
+-    chunks.sort_by_key(|c| c.chunk_id);
+-    chunks
+-}
 -
- 	"testing"
- 	"time"
+ /// Discover chunk files for index kinds without a dedicated catalog publisher.
+ pub(crate) fn publish_chunk_files(
+     seg_dir: &Path,
+@@ -279,28 +206,6 @@ pub(crate) fn publish_chunk_files(
+     chunks
+ }
  
- 	"github.com/apache/thrift/lib/go/thrift"
- 	thriftapi "github.com/infiniflow/infinity-go-sdk/internal/thrift"
- )
+-/// The document count and the total term count of a full-text chunk, read
+-/// from its `.len` file.
+-///
+-/// The file is the chunk's per-document column length, a bare `u32[row_cnt]`
+-/// (`RawFileWorker` in `chunk_index_meta_impl.cpp:157`). The reference
+-/// records the same two numbers in the chunk info: the document count and the
+-/// sum of the lengths (`MemoryIndexer::GetDocTermCount`,
+-/// `memory_indexer_impl.cpp:636`).
+-pub(crate) fn fulltext_chunk_counts(len_path: &Path) -> Option<(u64, u64)> {
+-    let bytes = storage::chunk_store::read_file(len_path).ok()?;
+-    if bytes.len() % 4 != 0 {
+-        return None;
+-    }
+-    let mut doc_count = 0u64;
+-    let mut term_count = 0u64;
+-    for chunk in bytes.as_chunks::<4>().0 {
+-        doc_count += 1;
+-        term_count += u32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]) as u64;
+-    }
+-    Some((doc_count, term_count))
+-}
+-
+ /// `chunk_{id}.idx` files under `dir`, ordered by chunk id. The reference
+ /// appends one chunk per memo
+```
+
+**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +440/-427)
+```diff
+@@ -440,10 +440,13 @@ impl Engine {
+     /// [`Self::write_blocks_bounded`] for an async caller: it awaits the
+     /// table's bottom gate instead of blocking on it.
+     pub async fn write_blocks_bounded_async(&self, table: &str, bound_ts: u64) -> Result<usize> {
+-        let gate = self.bottom_gate(table);
+-        let _turn =
+-            crate::engine::statements::lock_or_report(&gate, "block write: bottom gate").await;
+-        self.write_blocks_mode(table, &[], false, bound_ts)
++        let turn = self.bottom_gate(table).lock_owned().await;
++        let table = table.to_owned();
++        self.flush_leaf(move |engine| {
++            let _turn = turn;
++            engine.write_blocks_bounded_locked(&table, bound_ts)
++        })
++        .await
+     }
  
-+func TestPutDeadConnectionReturnsSlot(t *testing.T) {
-+	first := silentPeer(t)
-+	replacement := silentPeer(t)
-+	connections := []*InfinityConnection{first, replacement}
-+	pool, err := NewConnectionPool(ConnectionPoolConfig{MaxOpen: 1, MaxIdle: 1}, func(URI) (*InfinityConnection, error) {
-+		conn := connections[0]
-+		connections = connections[1:]
-+		return conn, nil
-+	})
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	t.Cleanup(func() {
-+		_ = first.transport.Close()
-+		_ = replacement.transport.Close()
-+		first.IsConnected()
-+		replacement.IsConnected()
-+		_ = pool.Close()
-+	})
-+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
-+	defer cancel()
-+	conn, err := pool.GetContext(ctx)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := conn.transport.Close(); err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := pool.Put(conn); err == nil {
-+		t.Fatal("Put accepted a dead connection")
-+	}
-+	if got := pool.Stats().TotalConnections; got != 0 {
-+		t.Fatalf("the dead connection still occupies a slot: total = %d", got)
-+	}
-+	conn, err = pool.GetContext(ctx)
-+	if err != nil {
-+		t.Fatalf("checkout after returning a dead connection: %v", err)
-+	}
-+	if conn != replacement {
-+		t.Fatal("checkout did not get the replacement connection")
-+	}
-+}
+     /// [`Self::write_blocks`] with the checkpoint's upper bound spelled out.
+@@ -490,12 +493,14 @@ impl Engine {
+         table: &str,
+         bound_ts: u64,
+     ) -> Result<usize> {
+-        let gate = self.bottom_gate(table);
+-        let _turn = gate.lock().await;
++        let turn = self.bottom_gate(table).lock_owned().await;
+         let engine = std::sync::Arc::clone(self);
+         let table = table.to_string();
+         crate::scheduler::scheduler()
+-            .spawn_blocking(move || engine.write_blocks_mode(&table, &[], false, bound_ts))
++            .spawn_blocking(move || {
++                let _turn = turn;
++                engine.write_blocks_mode(&table, &[], false, bound_ts)
++            })
+             .await
+     }
+ 
+@@ -512,17 +517,116 @@ impl Engine {
+     /// marker cannot be trusted here: one of these callers runs inside a
+     /// `before_wal` callback that may execute on a different thread than the
+     /// one that set it.)
++    #[cfg(test)]
+     pub(crate) fn write_blocks_commit(&self, table: &str, ts: u64) -> Result<usize> {
+         self.write_blocks_mode(table, &[], false, ts)
+     }
+ 
+-    /// [`Self::write_blocks_commit`] for an **import**, whose blocks the
+-    /// reference keeps in memory: the files are written (so `SHOW BLOCKS` and a
+-    /// reader see them) but not fsynced, and the next checkpoint is what makes
+-    /// them durable. Matches `WalCmdImportV2`, which carries the extent and
+-    /// no rows.
+-    pub(crate) fn write_blocks_import(&self, table: &str, ts: u64) -> Result<usize> {
+-        self.write_blocks_mode_with(table, &[], false, ts, false)
++    /// Completes only the blocks named by the Import frame. In-flight
++    /// appends and timestamps for other segments cannot clip these extents.
++    pub(crate) fn publish_import_blocks(
++        &self,
++        table: &str,
++        extents: &[(u32, usize)],
++        ts: u64,
++    ) -> Result<()> {
++        let meta = self
++            .storage
++            .catalog
++            .get_table_by_name(table)?
++            .ok_or_else(|| Error::NotFound(format!("table '{table}'")))?;
++        let db = self.database_id_of(table);
++        let root = self.blocks_root();
++        let table_key = self.table_key(table);
++        let db_id = db.to_string();
++        let table_id = meta.id.to_string();
++        let store = self.storage.catalog.store();
++        let mut segments = Vec::with_capacity(extents.len());
++        for &(segment, rows) in extents {
++            if rows == 0 {
++                return Err(Error::Storage(format!(
++                    "COPY reserved an empty segment {segment}"
++                )));
++            }
++            let mut blocks = Vec::new();
++            let mut segment_filter = crate::fast_rough_filter::Filters::new(&meta.types);
++            for start in (0..rows).step_by(DEFAULT_BLOCK_CAPACITY) {
++                let block = (start / DEFAULT_BLOCK_CAPACITY) as u16;
++                let expected = (rows - start).min(DEFAULT_BLOCK_CAPACITY);
++                let staged_filter = {
++                    let tables = self.tables.lock().unwrap();
++                    tables
++                        .get(&table_key)
++                        .and_then(|entry| entry.staged_import_blocks.get(&(segment, block)))
++                        .filter(|staged| staged.rows == expected)
++                        .map(|staged| staged.filter.clone())
++                }
++                .ok_or_else(|| {
++                    Error::Storage(format!(
++                        "COPY block {segment}/{block} was not staged completely"
++                    ))
++                })?;
++                let dir = root.join(storage::format::block_dir(db, meta.id, segment, block));
++                for (&id, ty) in meta.ids.iter().zip(&meta.types) {
++                    let path = dir.join(storage::format::column_file(id));
++                    std::fs::metadata(&path).map_err(|e| Error::io(&path, e))?;
++                    if column_type_of(ty).is_some_and(is_var_buffer_type) {
++                        let path = dir.join(storage::format::column_outline_file(id));
++                        std::fs::metadata(&path).map_err(|e| Error::io(&path, e))?;
++                    }
+```
+
+**File**: `rust_engine/crates/executor/src/blocks/misc.rs` (modified, +45/-0)
+```diff
+@@ -1010,6 +1010,51 @@ mod tests {
+     use crate::QueryResult;
+     use tempfile::tempdir;
+ 
++    #[tokio::test]
++    #[allow(clippy::await_holding_lock)] // Pause the blocking writer at its mirror lock.
++    async fn cancelling_a_block_write_keeps_the_bottom_gate_until_it_finishes() {
++        let dir = tempdir().unwrap();
++        let e = std::sync::Arc::new(
++            Engine::open_async(dir.path(), Default::default())
++                .await
++                .unwrap(),
++        );
++        e.install_engine_handle();
++        e.execute("CREATE TABLE cancel_block_write (id INT);")
++            .await
++            .unwrap();
++        e.execute("INSERT INTO cancel_block_write VALUES (42);")
++            .await
++            .unwrap();
++        let table = e.qualified_table("cancel_block_write");
++        let mirror = mirror_write_lock(&table);
++        let paused = mirror.lock().unwrap();
++        e.block_index_for(&table).unwrap();
++        let writing = {
++            let e = std::sync::Arc::clone(&e);
++            let table = table.clone();
++            crate::scheduler::scheduler().spawn_task(async move {
++                e.write_blocks(&table).await.unwrap();
++            })
++        };
++        let wait = std::time::Duration::from_secs(5);
++        tokio::time::timeout(wait, async {
++            while e.tables.lock().unwrap()[&table].block_index.is_some() {
++                tokio::task::yield_now().await;
++            }
++        })
++        .await
++        .unwrap();
++        writing.abort();
++        assert!(writing.await.unwrap_err().is_cancelled());
++        let gate = e.bottom_gate(&table);
++        assert!(gate.try_lock().is_err());
++        drop(paused);
 +
- // silentPeer accepts the TCP connection and then never answers, which is the
- // peer that used to hold `Disconnect` - and the pool's lock under it - for
- // ever: the synchronous client sets no read deadline of its own.
++        let _finished = tokio::time::timeout(wait, gate.lock()).await.unwrap();
++        assert_eq!(e.visible_block_ids(&table).len(), 1);
++    }
++
+     async fn row_strings(engine: &Engine, sql: &str) -> Vec<Vec<String>> {
+         let mut out = Vec::new();
+         for r in engine.execute(sql).await.unwrap() {
 ```
 
----
-
-### Incident Patch 3: `448d5cab` (2026-12-10)
-**Commit Message**: fix(release): include platform in package filenames (#3656)
-
-**File**: `.github/workflows/release.yml` (modified, +3/-2)
+**File**: `rust_engine/crates/executor/src/engine/admin.rs` (modified, +47/-41)
 ```diff
-@@ -328,10 +328,11 @@ jobs:
- 
-           | Package | Contents |
-           |---|---|
--          | `infinity-<arch>` | The server binary, configuration, analyzer dictionaries, and the systemd unit on Linux |
--          | `infinity-dev-<arch>` | `libinfinity_embedded.a` and `librag_analyzer.a` with their C headers, pkg-config files, and analyzer dictionaries |
-+          | `infinity-<os>-<arch>-<version>` | The server binary, configuration, analyzer dictionaries, and the systemd unit on Linux |
-+          | `infinity-dev-<os>-<arch>-<version>` | `libinfinity_embedded.a` and `librag_analyzer.a` with their C headers, pkg-config files, and analyzer dictionaries |
- 
-           Formats: `.deb` and `.rpm` for Linux, `.tar.gz` for Linux and macOS.
-+          Asset names use `linux` or `macos` and write prerelease versions with a hyphen, such as `0.7.6-dev2`.
-           The binaries do not depend on `libstdc++.so.6`; the only C library
-           requirement is glibc, pinned in the packages to what the build needs.
-           BODY
+@@ -388,7 +388,13 @@ impl Engine {
+         // (`PopulateIndex(…, kCompact)` runs inside the transaction, so
+         // `current_ts()` - still the previous commit here - is not it).
+         crate::engine::with_chunk_ts(compact_ts, async {
+-            self.populate_secondary_indexes(table);
++            let table = table.to_owned();
++            let _ = self
++                .flush_leaf(move |engine| {
++                    engine.populate_secondary_indexes(&table);
++                    Ok(())
++                })
++                .await;
+         })
+         .await;
+         let qualified = self.qualified_table(table);
+@@ -419,7 +425,7 @@ impl Engine {
+             // that is torn in two (`Engine::with_text_dir_gate`).
+             let sources_owned: Vec<u32> = sources.to_vec();
+             Self::with_text_dir_gate(&shared, async {
+-                crate::engine::state::seal_text_index_gated(&shared).await;
++                let _ = crate::engine::state::seal_text_index_gated(&shared).await;
+                 self.rewrite_text_chunk_segments(&qualified, im.id, merged_segment, &sources_owned);
+             })
+             .await;
+@@ -668,8 +674,7 @@ impl Engine {
+         // published rows into a source segment between them would be retired
+         // without ever being copied. `EngineTxn` commits take this gate but not
+         // `batch_gate`, so the batch gate alone does not exclude them.
+-        let compact_gate = self.bottom_gate(table);
+-        let compact_turn = compact_gate.lock().await;
++        let compact_turn = std::sync::Arc::new(self.bottom_gate(table).lock_owned().await);
+         // Compaction moves rows between segments without changing how many are
+         // live, so the counter survives even though the mirror's row-id
+         // snapshot does not (it stops matching the moment the first row moves).
+@@ -694,7 +699,13 @@ impl Engine {
+             // No bound: every buffered row of this table is already committed
+             // (a checkpoint's bound only decides which rows the *files* claim),
+             // so this writes them all.
+-            let _ = self.write_blocks_bounded_locked(table, u64::MAX);
++            let table = table.to_owned();
++            let writing = std::sync::Arc::clone(&compact_turn);
++            self.flush_leaf(move |engine| {
++                let _writing = writing;
++                engine.write_blocks_bounded_locked(&table, u64::MAX)
++            })
++            .await?;
+         }
+         // The layout the row ids were allocated in, before anything moves:
+         // `next_seg` counts from every segment, and the append log is rebased
+@@ -754,18 +765,10 @@ impl Engine {
+         // between left the frame and the deprecations durable while the merged
+         // segment had no blocks at all - the table came back with those rows
+         // gone.
+-        // Ensure merged block/index-chunk files are durable on the data
+-        // filesystem before committing the compaction, so a concurrent
+-        // checkpoint's `txn.flush()` cannot advance `synced` past this commit
+-        // while its files are still only in the page cache.
+-        storage::wal::WalManager::sync_dir_fs(&self.dir.join("data")).await?;
+         let turn = self.txn.reserve_commit_ts();
+         let compact_ts = turn.ts();
+-        // `compact_turn` (taken at the top of this pass) is still held, which is
+-        // what makes the commit and the pre-write above one step with respect to
+-        // every other writer of this table. The callback below is a synchronous
+-        // `FnOnce` on a runtime worker that already holds the commit turn and
+-        // `commit_lock`, so it can neither `.await` nor take the gate.
++        // Keep `compact_turn` through block publication and WAL append so the
++        // source and merged segments stay ordered with other table writers.
+         self.txn
+             .commit_at_deferred_with(t, compact_ts, async |_txn| {
+                 // Drop every source position that no compacted row reuses. The
+@@ -938,25 +941,25 @@ impl Engine {
+                 // Same rule as an import: the published rows and the block they
+                 // land in are one step, or a checkpoint between them writes a block
+                 // whose bitmap coverage came from a journal without these rows.
+-                let _held = crate::engine::statements::HeldBottom::enter(&self.table_key(table));
+-                self.publish_encoded_rows(table, &merged)?;
+-                // The moved rows are published under their new ids now: add them
+-                // to the full-text caches the merge kept (see the note where the
+-                // caches are no longer dropped).
+-                // Inside the commit callback: no `.await` is allowed here, so
+-                // the thread-local form is the one that applies.
+-                self.reindex_compacted_text(table, &rows, base, compact_ts)
+-                    .await;
+-                // `PrepareCommitCompact`: the merged s
 ```
 
-**File**: `docs/getstarted/deploy_infinity_server.mdx` (modified, +3/-2)
+**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +298/-243)
 ```diff
-@@ -24,6 +24,7 @@ This document provides guidance on deploying the Infinity database using binary,
+@@ -195,7 +195,7 @@ impl Engine {
+                 continue;
+             };
+             let seg_dir = self.index_segment_dir(table, index_id, segment as u32);
+-            if std::fs::create_dir_all(&seg_dir).is_err() {
++            if storage::format::create_dir_all_synced(&seg_dir).is_err() {
+                 continue;
+             }
+             let path = seg_dir.join(format!("chunk_{next}.idx"));
+@@ -942,6 +942,8 @@ impl Engine {
+         // inside the commit, after the conflict check, so the ids follow
+         // commit-ts order and a transaction that loses the conflict never
+         // spends one.
++        let import = self.import_gate(table);
++        let _append = import.read().await;
+         let turn = self.txn.begin_write();
+         let ts = turn.ts();
+         // A `std::sync::Mutex` shared with the `before_wal` callback: it only
+@@ -1333,6 +1335,8 @@ impl Engine {
+         });
+         // `GetWriteCommitTS` -> `SubmitForAllocation`: the ids are taken in
+         // commit-ts order, so a checkpoint always sees a dense prefix.
++        let import = self.import_gate(table);
++        let _append = import.read().await;
+         let turn = self.txn.begin_write();
+         let ts = turn.ts();
+         let count = rows.len();
+@@ -2530,7 +2534,8 @@ impl Engine {
+             self.dump_hnsw_over_capacity(index_table).await;
+             self.dump_sparse_and_multivector_over_capacity(index_table)
+                 .await;
+-            self.dump_secondary_over_capacity_blocking(index_table);
++            self.dump_secondary_over_capacity_after_commit(index_table)
++                .await;
+         }
+         // This batch's index growth, folded into the engine-wide total (plan
+         // 4.2): one table's delta, not a scan of every table. It belongs here,
+@@ -2964,7 +2969,7 @@ impl Engine {
+                     // tail stays in memory, readers merge it, and the next
+                     // write or checkpoint seals the same rows.
+                     if let Some(_serial) = Self::try_text_dir_gate(&shared).await {
+-                        crate::engine::state::seal_text_index_gated(&shared).await;
++                        let _ = crate::engine::state::seal_text_index_gated(&shared).await;
+                         // Only this index's own chunks. The recorder is reached
+                         // under this index's gate, but a column-wide record
+                         // would drain a sibling index's `unrecorded` queue too:
+@@ -3050,7 +3055,7 @@ impl Engine {
+     ///
+     /// `done` is the batch position `slots` starts at, `take` how many rows of
+     /// that batch this run covers, and `base` the row id of `slots[done]`.
+-    pub(crate) fn stage_complete_slot_blocks(
++    pub(crate) async fn stage_complete_slot_blocks(
+         &self,
+         table: &str,
+         done: usize,
+@@ -3070,7 +3075,7 @@ impl Engine {
+             let (segment, block) = crate::blocks::block_of(base + k);
+             *blocks.entry((segment, block)).or_default() += 1;
+         }
+-        let types = self.table_schema(table).unwrap_or_default();
++        let types = self.column_types(table)?;
+         let shape = crate::fast_rough_filter::Filters::new(&types);
+         // The block's fast rough filter needs a `Value` per tracked cell. Fixed
+         // width columns can give one from their slot (`decode_scalar_value`), so
+@@ -3116,7 +3121,8 @@ impl Engine {
+                     }
+                 }
+             }
+-            self.write_import_block(table, root, segment, block, &rows)?;
++            self.write_import_block(table, root, segment, block, &rows)
++                .await?;
+             let mut tables = self.tables.lock().unwrap();
+             tables
+                 .entry(self.table_key(table))
+@@ -3139,22 +3145,17 @@ impl Engine {
+         Ok(written)
+     }
  
- This section provides instructions on deploying Infinity using binary package on Linux x86_64. You can download the binary package (deb, rpm, or tgz) for your Linux system from https://github.com/infiniflow/infinity/releases. The prebuilt packages require glibc 2.39 or later, for example Ubuntu 24.04, Debian 13, RHEL 10. On a host with an older glibc, `rpm -i` rejects the dependency and `dpkg -i` installs it unconfigured; a tarball installs but the server fails to start with a `GLIBC_2.39 not found` loader error, because the binary is built against the build host's libc.
- 
-+The release asset name includes the operating system and architecture. Choose `linux-x86_64-v3`, `linux-arm64`, or `macos-arm64` for your platform. Prerelease filenames use a hyphen before the suffix, as in `infinity-linux-arm64-0.7.6-dev2.tar.gz`. The Linux commands below use `0.7.6` as the example version.
- 
- <Tabs
-   defaultValue="fedora"
-@@ -35,7 +36,7 @@ This section provides instructions on deploying Infinity using binary package on
- 
- Fedora/RHEL/CentOS/OpenSUSE
- ```bash
--sudo rpm -i infinity-0.7.5-x86_64.rpm
-+sudo rpm -i infinity-linux-x86_64-v3-0.7.6.rpm
- ```
- 
- ```bash
-@@ -46,7 +47,7 @@ sudo systemctl start infinity
-   <TabItem value="ubuntu">
- 
- ```bash
--sudo dpkg -i infinity-0.7.5-x86_64.deb
-+sudo dpkg -i infinity-linux-x86_64-v3-0.7.6.deb
- ```
- 
- ```bash
+-    pub(crate) fn stage_complete_import_blocks_with<F>(
++    pub(crate) async fn stage_import_blocks(
+         &self,
+         table: &str,
+         rows: &[(usize, Vec<Value>)],
+         root: &std::path::Path,
+-        mut slots: F,
+-    ) -> Result<Vec<usize>>
+-    where
+-        F: FnMut(usize) -> Option<Vec<Option<Vec<u8>>>>,
+-    {
++    ) -> Result<()> {
+         if rows.is_empty() {
+-            return Ok(Vec::new());
++            return Ok(());
+         }
+-        // Group by block; a block is written only when every one of its slots
+-        // is present, so the file always describes the window the commit will
+-        // read it as.
++        // The COPY reader hands us block-aligned batches. The statement's
++        // final batch can fill a prefix of its last block.
+         type BlockKey = (u32, u16);
+         type BlockRows<'a> = Vec<(usize, &'a Vec<Value>)>;
+         let mut by_block: std::collections::BTreeMap<BlockKey, BlockRows<'_>> = Default::default();
+@@ -3165,17 +3166,18 @@ impl Engine {
+                 .push((*seq, values));
+         }
+         let capacity = storage::definition::format::DEFAULT_BLOCK_CAPACITY;
+-        let typ
 ```
 
-**File**: `scripts/release.sh` (modified, +6/-6)
+**File**: `rust_engine/crates/executor/src/engine/import.rs` (modified, +313/-639)
 ```diff
-@@ -205,9 +205,6 @@ function detect_host() {
-         arm64|aarch64)  HOST_ARCH=arm64 ;;
-         *)              die "unsupported host arch: $(uname -m)" ;;
-     esac
--    # Package naming follows the C++ pipeline, so the C++ release's asset names
--    # and these stay recognisable to the same operator.
--    #
-     # Only the x86-64-v3 baseline ships. It is the AVX2 level (Haswell, 2013)
-     # and the one the Rust workspace's SIMD kernels are compiled against; v2
-     # gives up the 256-bit registers they rely on, and v4 excludes every CPU
-@@ -748,9 +745,12 @@ function make_packages() {
-     fi
+@@ -18,169 +18,13 @@
  
-     PACKAGE_ASSETS=()
--    local ver="$PACKAGE_VERSION" runtime_asset dev_asset
--    runtime_asset="${prefix}-${ver}"
--    dev_asset="${dev_prefix}-${ver}"
-+    local ver="$PACKAGE_VERSION"
-+    local asset_platform="${HOST_OS/darwin/macos}-${PACKAGE_ARCH/aarch64/arm64}"
-+    # GitHub normalizes tildes in asset filenames. Keep them in package metadata.
-+    local asset_version="${ver/\~/-}"
-+    local runtime_asset="infinity-${asset_platform}-${asset_version}"
-+    local dev_asset="infinity-dev-${asset_platform}-${asset_version}"
-     stage_runtime "$rt_tree"
-     stage_dev "$dv_tree" "$ver"
-     stage_resources "$resources" "$rt_tree/usr/share/infinity/resource"
+ use super::*;
+ 
+-/// Stored text an import keeps in memory before it spills to disk.
+-///
+-/// The import commits once, so its rows cannot reach the block writer early;
+-/// holding every row's stored text until then made the peak the *statement*
+-/// (11 KiB per row at 1536d - 5.8 GiB for one 500k-row segment, measured on
+-/// `spann_scale_1536d`). Past this much text the rows go to a scratch file and
+-/// are replayed a batch at a time, so the import's memory is a batch whatever
+-/// the file's size.
+-const IMPORT_SPILL_BYTES: usize = 64 * 1024 * 1024;
+-
+-/// The rows one `COPY` stages for the block writer, spilled past
+-/// [`IMPORT_SPILL_BYTES`].
+-pub(crate) struct StagedRows {
+-    /// Rows kept in memory (the whole set while it stays under the threshold).
+-    memory: Vec<(usize, String)>,
+-    /// The scratch file once the threshold is crossed: path and writer.
+-    spill: Option<(std::path::PathBuf, std::io::BufWriter<std::fs::File>)>,
+-    /// Rows staged so far, in both modes.
+-    count: usize,
+-    /// Bytes of stored text held so far, in both modes.
+-    bytes: usize,
+-}
+-
+-impl StagedRows {
+-    pub(crate) fn new() -> Self {
+-        Self {
+-            memory: Vec::new(),
+-            spill: None,
+-            count: 0,
+-            bytes: 0,
+-        }
+-    }
+-
+-    pub(crate) fn is_empty(&self) -> bool {
+-        self.count == 0
+-    }
+-
+-    /// Stages one row's stored text, moving the set to disk when it grows past
+-    /// the threshold. `dir` is where the scratch file lives.
+-    fn push(&mut self, seq: usize, text: String, dir: &std::path::Path) -> Result<()> {
+-        self.count += 1;
+-        self.bytes += text.len();
+-        if self.spill.is_none() {
+-            if self.bytes <= IMPORT_SPILL_BYTES {
+-                self.memory.push((seq, text));
+-                return Ok(());
+-            }
+-            std::fs::create_dir_all(dir).map_err(|e| Error::io(dir, e))?;
+-            let path = dir.join(format!(
+-                "import-spill-{}-{}.rows",
+-                std::process::id(),
+-                self.count
+-            ));
+-            let file = std::fs::File::create(&path).map_err(|e| Error::io(&path, e))?;
+-            let mut writer = std::io::BufWriter::with_capacity(1 << 20, file);
+-            for (seq, text) in self.memory.drain(..) {
+-                Self::write_row(&mut writer, &path, seq, &text)?;
+-            }
+-            self.spill = Some((path, writer));
+-            // The row that crossed the threshold goes to the file too, below:
+-            // returning here dropped exactly one row per segment, and the block
+-            // writer caught it ("block 0.0 holds 8191 of the 8192 rows
+-            // committed at ts 10").
+-        }
+-        let (path, writer) = self.spill.as_mut().unwrap();
+-        let path = path.clone();
+-        Self::write_row(writer, &path, seq, &text)
+-    }
+-
+-    fn write_row(
+-        writer: &mut impl std::io::Write,
+-        path: &std::path::Path,
+-        seq: usize,
+-        text: &str,
+-    ) -> Result<()> {
+-        let len = u32::try_from(text.len())
+-            .map_err(|_| Error::Invalid("import: a row's stored text exceeds 4 GiB".into()))?;
+-        writer
+-            .write_all(&(seq as u64).to_le_bytes())
+-            .and_then(|()| writer.write_all(&len.to_le_bytes()))
+-            .and_then(|()| writer.write_all(text.as_bytes()))
+-            .map_err(|e| Error::io(path, e))
+-    }
+-
+-    /// Pushes what the writer still holds to the file, so [`Self::replay`] can
+-    /// read it back.
+-    fn flush(&mut self) -> Result<()> {
+-        use std::io::Write;
+-        if let Some((path, writer)) = self.spill.as_mut() {
+-            let path = path.clone();
+-            writer.flush().map_err(|e| Error::io(&path, e))?;
+-        }
+-        Ok(())
+-    }
+-
+-    /// Hands every staged row to `row`, in staging order, calling `batch_done`
+-    /// at each boundary in `batches` (one entry per import batch).
+-    ///
+-    /// One pass for the whole set: the caller publishes a batch, writes the
+-    /// block it landed in, and drops it, so the append buffer never holds more
+-    /// than one batch either.
+-    pub(crate) fn replay_batches(
+-        &self,
+-        batches: &[usize],
+-        mut row: impl FnMut(usize, &str) -> Result<()>,
+-        mut batch_done: impl FnMut(usize) -> Result<()>,
+-    ) -> Result<()> {
+-        let mut batch = 0usize;
+-        let mut left = batches.first().copied().unwrap_or(0);
+-        let mut end_batch = |batch: &mut usize, left: &mut usize| -> Result<()> {
+-            batch_done(*batch)?;
+-            *batch += 1;
+-            *left = batches.get(*batch).copied().unwrap_or(0);
+-            Ok(())
+-        };
+-        let Some((path, _)) = self.spill.as_ref() else {
+-            for (seq, text) in &self.memory {
+-                row(*seq, text.as_str())?;
+-                left = left.saturating_sub(1);
+-                if left == 0 {
+-                    end_batch(
+```
+
+**File**: `rust_engine/crates/executor/src/engine/index_build.rs` (modified, +241/-227)
+```diff
+@@ -118,99 +118,106 @@ pub(crate) fn fail_analyzer_reads(count: u32) {
+ }
+ 
+ impl Engine {
+-    /// Rebuilds all declared indexes from stored rows (called on open).
+-    pub(crate) fn rebuild_indexes(&self) -> Result<()> {
+-        // A new index may have appeared since the last write.
+-        for e in self.tables.lock().unwrap().values_mut() {
+-            e.hnsw_topup = true;
+-            // Sealed chunk readers are reloaded from the mirror below.
+-            e.vector.clear();
+-            e.ivf.clear();
+-            e.ivf_mem.clear();
++    /// Invalidates the vector caches before reading their mirrors again.
++    pub(crate) fn invalidate_index_caches(&self, table: Option<&str>) {
++        let key = table.map(|name| self.table_key(name));
++        let mut tables = self.tables.lock().unwrap();
++        let invalidate = |entry: &mut crate::engine::TableEntry| {
++            entry.hnsw_topup = true;
++            entry.vector.clear();
++            entry.ivf.clear();
++            entry.ivf_mem.clear();
++        };
++        if let Some(key) = key {
++            tables.get_mut(&key).into_iter().for_each(invalidate);
++        } else {
++            tables.values_mut().for_each(invalidate);
+         }
++    }
++
++    /// Opens one declared index's mirrors and fills its recoverable gaps.
++    pub(crate) fn rebuild_index(&self, im: &IndexMeta) -> Result<()> {
+         let profile = std::env::var_os("INFINITY_PROFILE_OPEN").is_some();
+-        for im in self.storage.catalog.list_indexes()? {
+-            let started = std::time::Instant::now();
+-            if (im.index_type.eq_ignore_ascii_case("BMP")
+-                || im.index_type.eq_ignore_ascii_case("SPARSE"))
+-                && !self.can_recover_whole_index(&im)?
+-            {
+-                continue;
+-            }
+-            if is_secondary_kind(&im.index_type) {
+-                let function = self.functional_from_meta(&im);
+-                if let Some(function) = &function {
+-                    self.register_functional_index(
+-                        &im.table,
+-                        &im.column,
+-                        &function.base,
+-                        &function.func,
+-                        &function.returns,
+-                    );
+-                }
+-                self.load_secondary_index(&im, function.as_ref())?;
+-            }
+-            // A vector index's persisted HNSW graph, loaded so the search path
+-            // can walk it (best-effort: a table without a mirror just brute
+-            // forces).
+-            if im.index_type.eq_ignore_ascii_case("HNSW") {
+-                let segments = self.load_vector_indexes(&im.table, &im.name);
+-                if !segments.is_empty() {
+-                    let tkey = self.table_key(&im.table);
+-                    self.tables
+-                        .lock()
+-                        .unwrap()
+-                        .entry(tkey)
+-                        .or_default()
+-                        .vector
+-                        .insert(im.id, segments.into_iter().map(Arc::new).collect());
+-                }
+-            }
+-            // A BMP index maps its chunks and rebuilds its tail from the rows
+-            // they do not cover, like a secondary index: without this the
+-            // registry has no entry after a reopen, so the write hook
+-            // (`update_sparse_indexes`) has nothing to feed and the next
+-            // `DumpIndex` seals an empty tail - which is why the second run of
+-            // a mutated table produced no second chunk.
+-            if (im.index_type.eq_ignore_ascii_case("BMP")
+-                || im.index_type.eq_ignore_ascii_case("SPARSE"))
+-                && self
+-                    .table_schema(&im.table)?
+-                    .iter()
+-                    .any(|c| c == &im.column)
+-            {
+-                let width = self
+-                    .table_schema(&im.table)
+-                    .ok()
+-                    .and_then(|s| s.iter().position(|c| c == &im.column))
+-                    .and_then(|i| self.column_types(&im.table).ok()?.get(i).cloned())
+-                    .map(|ty| sparse_idx_width(&ty));
+-                if let Some(width) = width {
+-                    let _ = self.sparse_index_by_id(&im.table, &im.column, im.id, width);
+-                }
++        let started = std::time::Instant::now();
++        if (im.index_type.eq_ignore_ascii_case("BMP")
++            || im.index_type.eq_ignore_ascii_case("SPARSE"))
++            && !self.can_recover_whole_index(im)?
++        {
++            return Ok(());
++        }
++        if is_secondary_kind(&im.index_type) {
++            let function = self.functional_from_meta(im);
++            if let Some(function) = &function {
++                self.register_functional_index(
++                    &im.table,
++                    &im.column,
++                    &function.base,
++                    &function.func,
++                    &function.returns,
++                );
+             }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3660** (2026-12-12): feat(rust): add PostgreSQL protocol compatibility for DBX (@yuzhichang)
+- **PR #3659** (2026-12-11): fix(storage): limit durability syncs to written files (@yuzhichang)
 - **PR #3658** (2026-12-11): fix(go): return pool capacity for dead connections (@yuzhichang)
 - **PR #3657** (2026-12-10): ci(release): stop scheduled nightly releases (@yuzhichang)
 - **PR #3656** (2026-12-10): fix(release): include platform in package filenames (@yuzhichang)
 - **PR #3655** (2026-12-10): fix(release): package only the requested version (@yuzhichang)
-- **PR #3653** (2026-12-10): fix(release): unblock macOS packaging and honor prerelease tags (@yuzhichang)
-- **PR #3652** (2026-12-10): fix(release): bundle dictionaries in native packages (@yuzhichang)
 
 ---
 
@@ -1739,37 +2237,72 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): unblock macOS packaging and honor prerelease tags
+## X. storage): limit durability syncs to written files
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust_engine/crates/cli/src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ec4a221e`: release): unblock macOS packaging and honor prerelease tags. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ab58e99e`: storage): limit durability syncs to written files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/cli/src/main.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-      - 'v*.*.*'                  # stable and prerelease tags
-            if [[ ${RELEASE_TAG} =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-    name: packages (${{ matrix.os }}-${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
-    if: needs.prepare.outputs.prerelease == 'false'
+    let catalog_path = catalog_dir(&dir);
+    let store: Arc<dyn MetaStore> = Arc::new(
+        executor::scheduler()
+            .spawn_blocking(move || RocksMetaStore::open(catalog_path))
+            .await?,
+    );
+    let root_to_create = root.clone();
+    executor::scheduler()
+        .spawn_blocking(move || {
+            for sub in ["catalog", "persistence", "wal", "log", "tmp"] {
+                let path = root_to_create.join(sub);
+                storage::format::create_dir_all_synced(&path)
+                    .map_err(|e| common::Error::io(path, e))?;
+            }
+            Ok::<(), common::Error>(())
+        })
+        .await?;
+            let root = root.join(dir);
+            let result = storage::s3::restore_tree(client, &root, prefix).await;
+            match result {
+            m.flush().await?;
+            let e = Arc::new(Engine::open_async(&dir, Default::default()).await?);
+            e.install_engine_handle();
+        m.flush().await?;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-      - 'v*.*.*'                  # normal release
-            if [[ ${RELEASE_TAG} == v* ]]; then
-    name: packages (${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
-    if: startsWith(github.ref, 'refs/tags/v')
+    // No `spawn_blocking`: the WAL open is async now, so there is no long
+    // blocking call left to move. The catalog's RocksDB open and one
+    // `create_dir_all` stay synchronous - both are the reference's own
+    // `KVInstance::Init`, and a `mkdir` is a single syscall.
+    let store: Arc<dyn MetaStore> = Arc::new(RocksMetaStore::open(catalog_dir(&dir))?);
+    std::fs::create_dir_all(dir.join("wal")).map_err(|e| common::Error::Io {
+        path: dir.join("wal"),
+        source: e,
+    })?;
+    for sub in ["catalog", "persistence", "wal", "log", "tmp"] {
+        std::fs::create_dir_all(root.join(sub)).map_err(|e| common::Error::Io {
+            path: root.join(sub),
+            source: e,
+        })?;
+    }
+            match storage::s3::restore_tree(client, &root.join(dir), prefix) {
+            m.flush()?;
+            let e = Engine::open_async(&dir, Default::default()).await?;
+        m.flush()?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ec4a221e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ab58e99e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

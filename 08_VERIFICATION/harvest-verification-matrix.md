@@ -18493,3 +18493,6 @@
 | `CYCLE-20261212-87LO` | `2026-12-12T19:02:43.068Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13743` | Yes (`8d8bc121...`) |
 | `CYCLE-20261212-8CAL` | `2026-12-12T19:02:49.149Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13744` | Yes (`41ee76ff...`) |
 | `CYCLE-20261212-OKA3` | `2026-12-12T19:15:25.995Z` | `datalab-to/indra-ocr` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-datalab-to-indra-ocr-learnings.md` | Yes (`ac1fa523...`) |
+| `CYCLE-20261212-33QJ` | `2026-12-12T19:26:44.395Z` | `tencent/Hy-Memory-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md` | Yes (`58feb99b...`) |
+| `CYCLE-20261212-35F2` | `2026-12-12T19:26:46.574Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13745` | Yes (`016ad990...`) |
+| `CYCLE-20261212-3FGV` | `2026-12-12T19:26:59.599Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13746` | Yes (`a366a11e...`) |

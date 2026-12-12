@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T03:25:45.474Z",
+  "timestamp": "2026-12-12T19:27:04.131Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-erkamyaman-rust-anything-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [erkamyaman-rust-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T03:25:45.474Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T19:27:04.131Z`  
 > **Learning ID**: `LEARN-EVO-erkamyaman-rust-anything-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from erkamyaman-rust-anything-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `cd835764`  
+> **Source Version**: `ee55c32b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T03:25:34.640Z  
+> **Timestamp**: 2026-12-12T19:26:44.922Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T03:25:34.636Z  
+> **Harvest Timestamp**: 2026-12-12T19:26:44.916Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 14429 stars
+- **Stars / Engagement**: 16328 stars
 
 ---
 
@@ -1947,11 +1947,11 @@ pub fn is_default_this_binding(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1477** (2026-12-04): **Python CLI migration blockers**
-  *Symptoms*: ### What happened  SRRC ports SRC 1.46, an executable Python CLI named `src` with no `.py` extension, to Rust. The upstream source is pinned at [`2d8dd870`](https://gitlab.com/esr/src/-/tree/2d8dd870b56493b1eddd7ec2ac018d78bce3e849). The obligations scanner misclassifies this migration, the Python bridge cannot round-trip some distinct strings, and `app wire` does not reach helpers inside existing native Rust dispatch.   ### How to reproduce  ```shell ### 1. The obligations scanner misses the CLI  **Reproduce:** In a separate Rust migration workspace, keep the upstream executable at `reference/src/src` and exclude `reference/` in `.gitignore`. Run `rust-anything obligations . --check`. Then, in a disposable copy, make the same Python file visible as `src.py` and rerun with the existing CLI cases.  **Actual:** In SRRC, the root is classified as a TypeScript library and the check reports five unattested families. Forced Python analysis sees zero source files; `obligations . --lang python --check` was rejected. With the byte-identical staged `src.py` and 122 recorded CLI cases, the check sees 157 exports, seven environment entries and five error paths without matching evidence, plus the five unattested families. It still does not enumerate the CLI commands or flags. A configured extensionless Python script also failed to expose the command and flag inventory.  **Expected:** Support an explicit upstream entry point and language override for obligations checks, including extension
+- **Issue #2150** (2026-12-11): **Hard-coded /bin/kill: cancel and timeout don't work on NixOS/Nix**
+  *Symptoms*: ### What happened  While packaging rust-anything for Nix I found that timeouts and cancels kill the process group with `Command::new("/bin/kill")` (process.rs, app.rs, harness.rs, harness_swift.rs). There is no /bin/kill on NixOS or in the Nix build sandbox. The error is swallowed (`let _ =`), so only the direct child gets killed and its descendants keep running.  It also breaks 8 unit tests (list below). One more test calls /bin/echo by absolute path.  The simplest fix would be "kill" resolved via PATH. Alternatively rustix::process::kill_process_group, since rustix is already a dependency. I'm happy to send a PR for whichever you prefer.  ### How to reproduce  ```shell Make /bin/kill unreachable on Linux (e.g. bind-mount /dev/null over it in a mount namespace, keep `kill` on PATH) and run:    cargo test --lib -- cancelled_call descendant_holding  8 tests fail, e.g.:   process::tests::a_cancelled_call_stops_its_programs_and_starts_no_more   process::tests::a_descendant_holding_the_pipes_does_not_outlast_the_limit   harness::tests::a_cancelled_call_stops_the_driver_it_runs   mcp::tests::a_cancelled_call_has_its_child_killed_and_is_waited_for_at_the_end_of_input   (plus 4 more of the same kind in app, harness, mcp and process)  With "/bin/kill" changed to "kill" in the four places, they all pass. ```  ### Output  ```text process.rs:1104:9: assertion failed: !out.success() ```  ### rust-anything version  5.3.1  ### Language being ported  Not language specific  ### Environment  
 
-- **Issue #1476** (2026-12-04): **Python CLI migration blockers**
-  *Symptoms*: ### What happened  SRRC ports SRC 1.46, an executable Python CLI named `src` with no `.py` extension, to Rust. The upstream source is pinned at [`2d8dd870`](https://gitlab.com/esr/src/-/tree/2d8dd870b56493b1eddd7ec2ac018d78bce3e849). The obligations scanner misclassifies this migration, the Python bridge cannot round-trip some distinct strings, and `app wire` does not reach helpers inside existing native Rust dispatch.   ### How to reproduce  ```shell ### 1. The obligations scanner misses the CLI  **Reproduce:** In a separate Rust migration workspace, keep the upstream executable at `reference/src/src` and exclude `reference/` in `.gitignore`. Run `rust-anything obligations . --check`. Then, in a disposable copy, make the same Python file visible as `src.py` and rerun with the existing CLI cases.  **Actual:** In SRRC, the root is classified as a TypeScript library and the check reports five unattested families. Forced Python analysis sees zero source files; `obligations . --lang python --check` was rejected. With the byte-identical staged `src.py` and 122 recorded CLI cases, the check sees 157 exports, seven environment entries and five error paths without matching evidence, plus the five unattested families. It still does not enumerate the CLI commands or flags. A configured extensionless Python script also failed to expose the command and flag inventory.  **Expected:** Support an explicit upstream entry point and language override for obligations checks, including extension
+- **Issue #2078** (2026-12-10): **C++: Unsuccessful port of JavaScriptCore, failed at the first step**
+  *Symptoms*: ### What happened  i gave claude code the JSCore checkout from the webkit repository (https://github.com/webkit/webkit). and it said the following: "I haven't started porting or launched any agents. Before splitting this across agents, I need you to choose an approach, because rust-anything can't port JavaScriptCore the way its normal process expects." followed by "What I found  - Size: this checkout's JavaScriptCore is about 1.14 million lines of C++. It also needs WTF (605k lines), the LLInt interpreter written in offlineasm (22.7k lines), the Ruby assembler that builds it (13k), Python code generators (12.5k) and built-in functions written in JS (3.5k). It has several JIT tiers (Baseline, DFG, FTL/B3/Air, the Wasm compilers and the regex JIT). There is a built jsc at WebKitBuild/JSCOnly/Release/bin/jsc. The JSTests folder isn't in this checkout. - rust-anything doesn't support C++. analyze --whole-app treated the code as C and read only the header files:   - 1,992 of 2,014 files failed to parse.   - It found no good first units to port.   - It marked 26 core folders (runtime/, parser/, bytecode/, heap/, jit/, dfg/, wasm/…) as "keep in the original".   - It took the program for a server, because of the remote inspector socket.   - It listed 1,078 decisions, mostly side effects of the wrong language. I won't walk you through those.    So its per-unit check (record, diff, gate) can't compare C++ engine code against the original. I won't claim that check passed for any engine 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1968,107 +1968,255 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `89b416c5` (2026-12-05)
-**Commit Message**: fix(csharp): count TimeProvider.System as reading the clock (#1670)
+### Incident Patch 1: `31356448` (2026-12-12)
+**Commit Message**: Recognise CACurrentMediaTime, NSDate and NSUUID as Swift clock and randomness (#2223)
 
-**File**: `CHANGELOG.md` (modified, +3/-0)
+* Recognise CACurrentMediaTime, NSDate and NSUUID as Swift clock and rando
+
+* Drop tests/swift_clock.rs, the unit tests cover the same rows; changelog line for #2203
+
+---------
+
+Co-authored-by: t <t@t>
+
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -174,6 +174,9 @@
-   such a function in C# and `analyze` lists it. A string or format with a date, and
-   `DateTimeStyles.NoCurrentDateDefault`, still compute from their arguments, as in PowerShell
-   (#1560 by @XiaoBinGan).
-+- C#: `TimeProvider.System` counts as reading the clock, so `bridge` keeps a function that takes
-+  nothing and calls `GetUtcNow`, `GetLocalNow`, `GetTimestamp` or `LocalTimeZone` on it, and
-+  `analyze` lists it. A `TimeProvider` passed in as a parameter still does not count (#1575).
- - `gate`'s `error cases` line says what it counts and names it: "the 1 function that raises an
-   error on purpose (`chunk`) has a recorded failing case", and up to three names, then "and N
-   more", when there are several. It no longer reads as if only one function can fail next to a
+@@ -2,6 +2,8 @@
+ 
+ ## Unreleased
+ 
++- Swift: a function that calls `CACurrentMediaTime()`, `NSDate()` or `NSUUID()` stays in Swift, like
++  `Date()` and `UUID()` already did (#2203).
+ - `record --help`, the MCP `record` tool's `test_command` and the Ruby language page say that
+   `--from-tests` captures Ruby test suites too (`-- bundle exec rspec`). Before, they named only
+   TS/JS and Python (#2193).
 ```
 
-**File**: `src/lang/effects.rs` (modified, +41/-1)
+**File**: `src/lang/effects.rs` (modified, +15/-0)
 ```diff
-@@ -450,6 +450,11 @@ fn clock_and_random(lang: Lang) -> &'static [&'static str] {
-             "DateTime.Today",
-             "DateTimeOffset.Now",
-             "DateTimeOffset.UtcNow",
-+            // Also `GetLocalNow`, `GetTimestamp` and `LocalTimeZone`. A `TimeProvider`
-+            // passed in as a parameter is not the singleton. The trailing dot is the member
-+            // boundary: `TimeProvider.Systematic` is another member. `find` trims it from the
-+            // reason, and `System.TimeProvider.System.` still matches.
-+            "TimeProvider.System.",
-             "Random",
-             "Guid.NewGuid",
-             // Also `Environment.TickCount64`.
-@@ -2280,13 +2285,18 @@ mod tests {
-         for code in [
-             "public static long Uptime() => Environment.TickCount64;",
-             "public static long Stamp() => System.Diagnostics.Stopwatch.GetTimestamp();",
-+            "public static long Now() => TimeProvider.System.GetUtcNow().ToUnixTimeSeconds();",
-+            "public static long Now() => System.TimeProvider.System.GetUtcNow().ToUnixTimeSeconds();",
+@@ -745,6 +745,11 @@ fn clock_and_random(lang: Lang) -> &'static [&'static str] {
+             "arc4random_buf(",
+             "drand48(",
+             "CFAbsoluteTimeGetCurrent(",
++            // The media clock, and the Foundation classes that read the clock and draw the same
++            // random id as `Date()` and `UUID()`.
++            "CACurrentMediaTime(",
++            "NSDate()",
++            "NSUUID()",
+             "DispatchTime.now(",
+             "mach_absolute_time(",
+             "Date(timeIntervalSinceNow:",
+@@ -3607,10 +3612,14 @@ mod tests {
+             "return String(describing: SuspendingClock.now)",
+             "return String(describing: SuspendingClock().now)",
+             "return time(nil)",
++            "return CACurrentMediaTime()",
++            "return NSDate().timeIntervalSince1970",
          ] {
-             assert!(reason(Lang::Csharp, &[], code).is_some(), "{code}");
+             let code = format!("public func f() -> Double {{\n    {body}\n}}");
+             assert!(reason(Lang::Swift, &[], &code).is_some(), "{body}");
          }
--        // A member of something else that is not the `System` namespace is not the clock.
-+        // A member of something else that is not the `System` namespace is not the clock, and
-+        // neither is a `TimeProvider` passed in as a parameter.
-         for code in [
-             "public static long Ticks() => clock.DateTime.Now.Ticks;",
-             "public static long Ticks() => MySystem.DateTime.Now.Ticks;",
-+            "public static long Now(TimeProvider provider) => provider.GetUtcNow().ToUnixTimeSeconds();",
-+            "public static long Now() => TimeProvider.Systematic.GetUtcNow().ToUnixTimeSeconds();",
-         ] {
-             assert_eq!(reason(Lang::Csharp, &[], code), None, "{code}");
-         }
-@@ -2958,6 +2968,18 @@ function f(): string {
-                 "class X { static long F() { return DateTimeOffset.UtcNow.ToUnixTimeSeconds(); } }",
++        let uuid = "public func f() -> String {\n    return NSUUID().uuidString\n}";
++        assert!(reason(Lang::Swift, &[], uuid).is_some(), "NSUUID");
+         // A fixed date from the argument, and an instance property, are not the clock.
+         for body in [
+             "return Date(timeIntervalSince1970: x).timeIntervalSince1970",
+@@ -4489,6 +4498,12 @@ function f(): string {
+                 "public func stamp() -> Double {\n    return CFAbsoluteTimeGetCurrent()\n}\n",
                  Risk::ClockAndRandom,
              ),
 +            (
-+                Lang::Csharp,
-+                "X.cs",
-+                "class X { static long F() { return TimeProvider.System.GetUtcNow().ToUnixTimeSeconds(); } }",
-+                Risk::ClockAndRandom,
-+            ),
-+            (
-+                Lang::Csharp,
-+                "X.cs",
-+                "class X { static long F() { return System.TimeProvider.System.GetUtcNow().ToUnixTimeSeconds(); } }",
++                Lang::Swift,
++                "Media.swift",
++                "public func mediaTime() -> Double {\n    return CACurrentMediaTime()\n}\n",
 +                Risk::ClockAndRandom,
 +            ),
              (
-                 Lang::Kotlin,
-                 "X.kt",
-@@ -3040,6 +3062,24 @@ function f(): string {
-                 "long elapsed(const struct clock_ops *ops, long start) {\n    return ops->time(0) - start;\n}\n",
-                 Risk::ClockAndRandom,
-             ),
-+            (
-+                Lang::Csharp,
-+                "X.cs",
-+                "class X { static long F(TimeProvider provider) { return provider.GetUtcNow().ToUnixTimeSeconds(); } }",
-+                Risk::ClockAndRandom,
-+            ),
-+            (
-+                Lang::Csharp,
-+                "X.cs",
-+                "class X { static long F() { return MyTimeProvider.System.GetUtcNow().ToUnixTimeSeconds(); } }",
-+                Risk::ClockAndRandom,
-+            ),
-+            (
-+                Lang::Csharp,
-+                "X.cs",
-+                "class X { static long F() { return TimeProvider.Systematic.GetUtcNow().ToUnixTimeSeconds(); } }",
-+                Risk::ClockAndRandom,
-+            ),
-         ] {
-             let facts = crate::lang::scan(lang, path, code);
-             assert!(
+                 Lang::Ruby,
+                 "deck.rb",
 ```
 
 ---
 
-### Incident Patch 2: `936406a4` (2026-12-05)
-**Commit Message**: fix(go): compare side effects of panicking calls (#1699)
+### Incident Patch 2: `0d6d352e` (2026-12-12)
+**Commit Message**: fix(java): let callers of functional operator methods bridge (#2250)
+
+* fix(java): keep functional operator signatures from blocking callers
+
+* fix(java): preserve state blockers alongside callbacks
+
+---------
+
+Co-authored-by: Kam <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
+```diff
+@@ -26,6 +26,9 @@
+   (also as `[IO.Path]::`) or `New-TemporaryFile` stays in PowerShell, like C#'s
+   `Path.GetTempFileName()` already did. A longer cmdlet name such as `New-TemporaryFileName` is
+   not matched (#2188).
++- Java: methods that take or return a `UnaryOperator`, `BinaryOperator`, `BiConsumer` or
++  `BiPredicate` stay in Java because they take or return a function. Callers with bridgeable
++  signatures can now be selected independently (#2243).
+ - Swift: a function that calls `CACurrentMediaTime()`, `NSDate()` or `NSUUID()` stays in Swift, like
+   `Date()` and `UUID()` already did (#2203).
+ - `record --help`, the MCP `record` tool's `test_command` and the Ruby language page say that
+```
+
+**File**: `docs/STATUS.md` (modified, +1/-1)
+```diff
+@@ -75,7 +75,7 @@ Details of every run: [real-world.md](real-world.md) (TS/JS) and
+ | `analyze` scope, public API, merged cycles, why-these-picks and Node version (TS/JS; scope's folder rule and merging in every language) | Tested | `tests/analyze.rs` on a written monorepo (private package, root scripts, a tool config, a file no entry imports, a runtime cycle, a callback export) and `src/analyze/scope.rs`, `src/ts/engines.rs` unit tests; output compared byte for byte across two copies written in opposite orders. Tried by hand on maskito 5.6.1 (2026-12-07, macOS arm64): 106 units became 30, demo and Cypress packages left out, entries found through tsconfig `paths`, the engines warning under Node 22. Entry mapping from `dist/` paths back to `src/` is a heuristic; packages built by a bundler config with no `exports`/`main` and no tsconfig `paths` are planned whole |
+ | Parameters decoded inside a function in `analyze` and `record` (TS/JS) | Tested | an exported function that passes a parameter, directly or through one local, to `JSON.parse`, `atob`, `Buffer.from` with `base64`/`base64url`/`hex`, `decodeURIComponent` or `new URLSearchParams` is named with the call and its line (`src/ts/scan.rs`, `tests/analyze.rs`), and `record` lists it after its summary (`tests/loop.rs`, the #679 `payloadDate` shape); both commands recommend real payloads with `--inputs` even for decoders that accept any string. A function that only calls `JSON.stringify` is not. Python is not checked yet |
+ | Ported functions that log or warn, in `analyze` and `bridge` (Python, TS/JS) | Tested | a function whose only side effect is Python `logging` (`logging.info` and the other level calls, a logger from `logging.getLogger`, a module-level `logger` assigned from it), Python `warnings.warn` or TS/JS `process.emitWarning` is bridged, and its unit's `notes` (`analyze --json`, the MCP `analyze` result) and `bridge`'s notes name it with what the port changes; one that also prints to standard error, reads the environment or uses global state stays in the original (`src/lang/effects.rs`, `src/lang/python.rs` and `src/ts/exports.rs` unit tests, `tests/json_output.rs`). `logging` and `warnings` imported under another name (`import logging as lg`, `from logging import info`, `import warnings as w`, `from warnings import warn`) are recognised. A logger imported from another module, a logger used in a class method, and `from logging import *` or `from warnings import *` are not. `process.emitWarning` is also recognised through a module-level import from `process` or `node:process`, `const { emitWarning } = process` or `require('process')`, not through a destructuring inside the function |
+-| Calls followed in `bridge` and `analyze` (Java, Kotlin) | Tested | a function reaching a class object, a singleton (`X.instance()`, `getInstance()`) or, in Java, a static field that is not `final`, directly or through another function of the unit, stays in the original, chains named (`tests/state_through_calls.rs`); calls are not followed into other units, and other languages do not list calls yet |
++| Calls followed in `bridge` and `analyze` (Java, Kotlin) | Tested | a function reaching a class object, a singleton (`X.instance()`, `getInstance()`) or, in Java, a static field that is not `final`, directly or through another function of the unit, stays in the original, chains named (`tests/state_through_calls.rs`); a Java method kept for a `java.util.function` operator, consumer or predicate parameter can still have bridgeable callers; calls are not followed into other units, and other languages do not list calls yet |
+ | `BigDecimal` and `BigInteger` seams (Java) | Tested | a method taking or returning `java.math.BigDecimal` or `BigInteger` stays in Java without passing a state reason to its callers, unless it also reads app state, the clock or the default locale (`src/lang/java.rs`, `a_seam_over_a_bigdecimal_method_is_bridged_but_not_one_over_state`). Run by hand on 2026-12-05 (Linux x86-64, OpenJDK 21.0.13): a String seam over a `HALF_UP` fee and `HALF_EVEN` tax was bridged with a synthetic Java payment-message unit (UPI and CBDC style XML, ISO 8583 helpers); 4,096/4,096 cases matched and gate passed; the fixture is not kept in the repository |
+ | Arguments after the call and standard output in `record` and `diff` | Tested (TS/JS napi, Python, Ruby, Go, Java, Kotlin, PHP, C#) | Python replay checks a mutated keyword argument whose binding name differs from its original spelling (`tests/post_call_state.rs`). A call that writes an empty string (`sys.stdout.write("")`), alone or beside printed text, is recorded with `stdout_empty` (with an empty `stdout` when it printed nothing), and `diff` names it in a note instead of passing it in silence, since a port's `stdout` string holds text, not the calls that wrote it (`tests/post_call_state.rs`, 2026-12-08, macOS arm64); the generated Python shadow counts the calls that made an empty write it could not compare in `stats["
+```
+
+**File**: `docs/types.md` (modified, +1/-1)
+```diff
+@@ -228,7 +228,7 @@ and so are any other returned pointer ("who frees it must be designed") and vari
+ | `TreeSet<String>`, `SortedSet<String>`, `NavigableSet<String>`, `LinkedHashSet<String>` | `Vec<String>` | in the set's order; repeated elements are a mismatch |
+ | `Set<String>`, `HashSet<String>` | refused | an unordered collection |
+ | `BigInteger`, `BigDecimal` | refused | an immutable JDK value: bridge a `public static` seam that takes and returns its `toString()` text |
+-| `Function<Integer, Integer>`, `Runnable` | refused | takes or returns a function |
++| `Function<Integer, Integer>`, `UnaryOperator<Integer>`, `Runnable` | refused | takes or returns a function |
+ | `Stream<String>` | refused | a lazy sequence |
+ 
+ Generic and variadic methods are refused.
+```
+
+**File**: `src/lang/java.rs` (modified, +72/-11)
+```diff
+@@ -503,7 +503,7 @@ fn java_to_ts_inner(t: &str, in_param: bool) -> Result<String, String> {
+         _ => (t, Vec::new()),
+     };
+     let qualified = head.trim();
+-    let head = qualified.rsplit('.').next().unwrap_or(qualified);
++    let head = qualified.rsplit('.').next().unwrap_or(qualified).trim();
+     let arg = |i: usize| -> Result<String, String> {
+         args.get(i).map_or_else(
+             || Err(format!("raw `{head}`")),
+@@ -546,9 +546,18 @@ fn java_to_ts_inner(t: &str, in_param: bool) -> Result<String, String> {
+         "Set" | "HashSet" if jdk_set(qualified) => {
+             return Err(format!("uses `{head}`, an unordered collection"));
+         }
++        "UnaryOperator" | "BinaryOperator" | "BiConsumer" | "BiPredicate"
++            if qualified == head
++                || qualified
++                    .split('.')
++                    .map(str::trim)
++                    .eq(["java", "util", "function", head]) =>
++        {
++            return Err(FUNCTION_REASON.into());
++        }
+         "Function" | "BiFunction" | "Supplier" | "Consumer" | "Predicate" | "Runnable"
+         | "Callable" | "Comparator" => {
+-            return Err("takes or returns a function".into());
++            return Err(FUNCTION_REASON.into());
+         }
+         "Stream" | "Iterator" | "IntStream" => {
+             return Err(format!("uses `{head}`, a lazy sequence"));
+@@ -566,6 +575,8 @@ fn java_to_ts_inner(t: &str, in_param: bool) -> Result<String, String> {
+ /// `new BigDecimal(String)` reads back with the same scale) can be bridged.
+ pub const JDK_VALUE_PREFIX: &str = "uses `java.math.";
+ 
++const FUNCTION_REASON: &str = "takes or returns a function";
++
+ fn jdk_value(head: &str) -> String {
+     format!(
+         "{JDK_VALUE_PREFIX}{head}`, an immutable JDK value: bridge a `public static` seam that takes and \
+@@ -582,12 +593,17 @@ fn jdk_math(qualified: &str) -> bool {
+     }
+ }
+ 
+-/// Records `reason` as the method's blocker. The first reason wins, except that one callers
+-/// inherit (a project class, state) replaces a JDK value reason, which they do not.
++/// A callback or immutable JDK value keeps this method in Java, but a separate state
++/// dependency must still be visible to its callers.
++fn yields_to_state(reason: &str) -> bool {
++    reason == FUNCTION_REASON || reason.starts_with(JDK_VALUE_PREFIX)
++}
++
++/// Records the first blocker unless a later state dependency must propagate to callers.
+ fn keep_reason(blocker: &mut Option<String>, reason: String) {
+     match blocker {
+         None => *blocker = Some(reason),
+-        Some(b) if b.starts_with(JDK_VALUE_PREFIX) && super::holds_state(&reason) => *b = reason,
++        Some(b) if yields_to_state(b) && super::holds_state(&reason) => *b = reason,
+         Some(_) => {}
+     }
+ }
+@@ -784,12 +800,7 @@ pub fn exports(path: &str, source: &str) -> Vec<ExportedFn> {
+             // A port would read the machine it runs on, not the one the original ran on, so a
+             // method that reads the clock or the default locale stays here (issue #745, after its
+             // first part landed in 36c426e).
+-            // A JDK value type keeps the method here but is not state, so it must not hide state
+-            // the method also reads: that reason is the one callers inherit.
+-            let value_only = blocker
+-                .as_deref()
+-                .is_some_and(|b| b.starts_with(JDK_VALUE_PREFIX));
+-            if blocker.is_none() || value_only {
++            if blocker.as_deref().is_none_or(yields_to_state) {
+                 let state = super::reads_clock(&calls)
+                     .or_else(|| super::reads_default_locale(&calls))
+                     .or_else(|| super::reads_singleton(&calls))
+@@ -1343,6 +1354,33 @@ public class Totals {
+         );
+     }
+ 
++    #[test]
++    fn a_callback_does_not_hide_a_project_class_from_callers() {
++        let source = r#"import java.util.function.UnaryOperator;
++class Config {}
++public class Ops {
++    public static String apply(UnaryOperator<String> f, Config config, String s) {
++        return f.apply(s);
++    }
++    public static String shout(String s) {
++        return apply(String::toUpperCase, new Config(), s);
++    }
++}"#;
++        let fns = exports("Ops.java", source);
++        let at = |name: &str| fns.iter().position(|f| f.name == name).unwrap();
++        assert_eq!(
++            fns[at("apply")].blocker.as_deref(),
++            Some("uses the class `Config`")
++        );
++        let chained = crate::bridge::state_through_calls(&fns);
++        assert!(
++            chained[at("shout")]
++                .as_deref()
++                .is_some_and(|r| r.contains("uses the class `Config`")),
++            "{chained:?}"
++        );
++    }
++
+     #[test]
+     fn a_bigdecimal_does_not_hide_a_project_class_from_callers() {
+         let source = "package a;\n\
+@@ -1472,6 +1510,29 @@ public class Totals {
+         );
+         assert_eq!(java_to_ts("double[]").unwrap(), "number[]");
+         as
+```
+
+---
+
+### Incident Patch 3: `ee55c32b` (2026-12-12)
+**Commit Message**: fix(rules): read a hand-written RULES.md with its byte-order mark and in UTF-16, instead of as no rules (#2258)
+
+* fix(rules): read a hand-written RULES.md with its byte-order mark and in UTF-16, instead of as no rules
+
+* docs(changelog): RULES.md with a byte-order mark or in UTF-16 (#2258)
+
+Co-authored-by: 吴佳浩Alben <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Kam <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
@@ -2076,490 +2224,87 @@ Observed empirical fixes and code patches:
  
  ## Unreleased
  
-+- Go: `record` keeps argument mutations and stdout from calls that panic, and `diff` checks
-+  both even when the port also panics. Re-record older Go cases that include panics to capture
-+  these effects (#1698).
- - Go: the built-in `print(` and `log/slog`'s top-level `slog.Info(`, `slog.Warn(`,
-   `slog.Error(`, `slog.Debug(` and `slog.Log(` count as printing, like `println(` and
-   `log.Print`, so `bridge` keeps a function that writes to standard error in Go (#1564).
++- `rules` and every agent prompt read a hand-written `rust/RULES.md` saved with a byte-order mark
++  or as UTF-16 (Notepad, PowerShell 5's `>`), as the other hand-edited files are read. Before, the
++  mark hid the first rule and a UTF-16 file read as no rules (#2258).
+ - `doctor` prints a broken Codex `config.toml` as one line in the `Codex mcp` row, the position and
+   the message (`TOML parse error at line 3, column 13: unclosed array`), so the table and the `fix:`
+   line stay in place. `--json` carries the same line (#2262).
 ```
 
-**File**: `docs/how-it-works.md` (modified, +3/-0)
+**File**: `src/rules.rs` (modified, +46/-1)
 ```diff
-@@ -94,6 +94,9 @@ they also compare what it did besides returning:
-   compares such a case by return value only and says so (`legacy recording: N of M cases hold no
-   post-call state ...`). Record again to compare both.
- 
-+For Go, record again if existing cases include panics. Older recordings of those calls could
-+omit argument changes and stdout even when marked `"post": true`.
-+
- How a port does it. `bridge` gives a parameter the body changes in place a `&mut` type in
- `port.rs` (`xs: &mut Vec<f64>`), and a function that prints an extra `stdout: &mut String`; the
- port changes the first as the original does and writes what the original prints to the second.
-```
-
-**File**: `src/codegen_go.rs` (modified, +174/-11)
-```diff
-@@ -1580,11 +1580,11 @@ pub fn driver(m: &Manifest, import_path: &str) -> String {
-             lhs.push("err".into());
-         }
-         let call = format!("pkg.{}({})", f.name, args.join(", "));
--        // What the call did besides returning: the arguments after it, and what it printed.
--        let state = format!("[]any{{{}}}", args.join(", "));
-+        // Keep the decoded arguments in scope for the deferred snapshot, including after a panic.
-         let _ = writeln!(
-             cases,
--            "\t\tbefore := driverState({state})\n\t\tstartCapture()"
-+            "\t\tstate := []any{{{}}}\n\t\tbefore = driverState(state)\n\t\tstartCapture()\n\t\tcapturedArgs = state",
-+            args.join(", ")
-         );
-         if lhs.is_empty() {
-             let _ = writeln!(cases, "\t\t{call}");
-@@ -1593,7 +1593,7 @@ pub fn driver(m: &Manifest, import_path: &str) -> String {
-         }
-         let _ = writeln!(
-             cases,
--            "\t\tfx, now := driverEffects(before, {state}, endCapture())"
-+            "\t\tcapturedArgs = nil\n\t\tfx, now := driverEffects(before, state, endCapture())"
-         );
-         if fallible {
-             cases.push_str(
-@@ -1937,11 +1937,42 @@ func driverEffects(before string, args []any, printed string) (map[string]any, a
- 	return fx, now
+@@ -114,8 +114,15 @@ fn collapse_whitespace(rule: &str) -> String {
  }
  
-+// Snapshot the values while recovery is active. An argument's MarshalJSON can
-+// itself panic, so store only encoded data and mark an unavailable snapshot.
-+func driverPanicEffects(out map[string]any, before string, args []any, printed string) {
-+	fx := map[string]any{}
-+	if printed != "" {
-+		fx["stdout"] = printed
-+	}
-+	out["fx"] = fx
-+	defer func() {
-+		if recover() != nil {
-+			out["effects_error"] = "argument snapshot panicked"
-+		}
-+	}()
-+	text, err := json.Marshal(driverEncodeAll(args))
-+	if err != nil {
-+		out["effects_error"] = "could not encode the argument snapshot"
-+		return
-+	}
-+	now := json.RawMessage(text)
-+	out["now"] = now
-+	if string(text) != before {
-+		fx["args_after"] = now
-+	}
-+}
-+
- func call(name string, args []json.RawMessage) (out map[string]any) {
-+	var capturedArgs []any
-+	var before string
- 	defer func() {
- 		if r := recover(); r != nil {
--			endCapture()
--			out = map[string]any{"panic": fmt.Sprint(r)}
-+			printed := endCapture()
-+			out = map[string]any{}
-+			if capturedArgs != nil {
-+				driverPanicEffects(out, before, capturedArgs, printed)
-+			}
-+			out["panic"] = fmt.Sprint(r)
- 		}
- 	}()
- 	switch name {
-@@ -2014,6 +2045,10 @@ func record(inputs, out string) {
- 			}
- 			continue
- 		}
-+		if result["effects_error"] != nil {
-+			// An unobservable effect must count as a dropped case.
-+			continue
-+		}
- 		line := map[string]any{"fn": c.Fn, "args": c.Args}
- 		fx, _ := result["fx"].(map[string]any)
- 		delete(result, "fx")
-@@ -2112,14 +2147,17 @@ func diff(cases, out string) {
- 				}
- 			}
- 		} else if got["missing"] == nil {
-+			delete(got, "effects_error")
- 			legacy++
- 		}
- 		same := false
--		if p, ok := got["panic"]; ok && strings.Contains(fmt.Sprint(p), "Rust panic:") {
--			same = false
--		} else if _, ok := expected["panic"]; ok {
--			// Panic messages differ between Go and Rust; that it panicked is the behavior.
--			_, same = got["panic"]
-+		if p, panicked := got["panic"]; panicked {
-+			if want, ok := expected["panic"]; ok && !strings.Contains(fmt.Sprint(p), "Rust panic:") {
-+				// Ignore panic text for comparison, while keeping it in mismatch reports.
-+				got["panic"] = want
-+				same = canon(expected) == canon(got)
-+				got["panic"] = p
-+			}
- 		} else {
- 			same = canon(expected) == canon(got)
- 		}
-@@ -2732,6 +2770,131 @@ func Echo(s string) (string, error) { return s, nil }
-         assert!(rs.contains("match run(|| port::echo(ra_arg0))"), "{rs}");
-     }
- 
-+    #[test]
-+    fn a_panicking_argument_marshaler_does_not_escape_panic_recovery() {
-+        if !std::process::Command::new("go")
-+            .arg("version")
-+            .output()
-+            .is_ok_and(|out| out.status.success())
-+        {
-+            return;
-+        }
-+        let dir = crate::app::temp_dir("go-panic-effects-marshal").unwrap();
-+        let src = r#"package check
-+
-+import "fmt"
-+
-+type Item struct { Broken bool }
-+
-+func (item Item) MarshalJSON() ([]byte, error) {
-+    if item.Broken { panic("cannot marshal") }
-+    return []byte("{}"), nil
-+}
-+
-+func Check(items []Item) {
-+    items[0].Broken = true
-+    fmt.Println("before panic")
-+    panic("original panic")
-+}
-+"#;
-+        let manifest = Manifest {
-+            schema: String::new(),
-+            root: dir.clone(),
-+            root_written: None,
-+            unit: "check/".into(),
-+            language: crate::lang::Lang::Go,
-+            kind: crate::bridge::Kind::Ffi,
-+            crate_name: "check-rs".into(),
-+            exports: crate::lang::go::exports("check/check.go", src),
-+            classes: vec![],
-+            js_only: vec![],
-+            batches: vec![],
-+            allocator: Default::default(),
-+            float_tol
-```
-
-**File**: `src/mismatch.rs` (modified, +6/-1)
-```diff
-@@ -340,11 +340,16 @@ pub fn locate_value(expected: &Value, actual: &Value) -> At {
-     }
-     let (e_ok, a_ok) = (expected.get("ok"), actual.get("ok"));
-     let (e_err, a_err) = (expected.get("error"), actual.get("error"));
-+    let matching_panic = expected.get("panic").is_some()
-+        && actual
-+            .get("panic")
-+            .and_then(Value::as_str)
-+            .is_some_and(|text| !text.contains("Rust panic:"));
-     // The result agrees: the call differed in what it did besides returning.
-     let result_agrees = match (e_ok, a_ok, e_err, a_err) {
-         (Some(e), Some(a), _, _) => e == a,
-         (_, _, Some(_), Some(_)) => true,
--        _ => false,
-+        _ => matching_panic,
-     };
-     if result_agrees {
-         let mut reordered = None;
-```
-
-**File**: `src/tolerance.rs` (modified, +44/-1)
-```diff
-@@ -159,7 +159,25 @@ pub fn apply(
- ) -> crate::harness::DiffOutcome {
-     let before = outcome.mismatches.len();
-     outcome.mismatches.retain(|m| {
--        !values_close_with_order(&m["expected"], &m["actual"], tolerance, ignore_key_order)
-+        let expected = &m["expected"];
-+        let actual = &m["actual"];
-+        if let Some(panic) = actual.get("panic").and_then(Value::as_str) {
-+            // Go's driver matches panics at the Go boundary without comparing the message.
-+            if panic.contains("Rust panic:") {
-+                return true;
-+            }
-+            if let Some(message) = expected.get("panic").filter(|value| value.is_string()) {
-+                let mut comparable = actual.clone();
-+                comparable["panic"] = message.clone();
-+                return !values_close_with_order(
-+                    expected,
-+                    &comparable,
-+                    tolerance,
-+                    ignore_key_order,
-+                );
-+            }
-+        }
-+        !values_close_with_order(expected, actual, tolerance, ignore_key_order)
-     });
-     let forgiven = before - outcome.mismatches.len();
-     outcome.passed += forgiven;
-@@ -252,6 +270,31 @@ mod tests {
-         assert_eq!(out.mismatches[0]["args"], json!([3]));
-     }
- 
-+    #[test]
-+    fn go_panic_effects_can_match_within_tolerance_but_rust_panics_cannot() {
-+        let outcome = crate::harness::DiffOutcome {
-+            total: 4,
-+            failed: 4,
-+            mismatches: vec![
-+                json!({"expected": {"panic": "original", "args_after": [[1.25]]},
-+                       "actual": {"panic": "port", "args_after": [[1.2500000001]]}}),
-+                json!({"expected": {"panic": "original", "args_after": [[1.25]]},
-+                       "actual": {"panic": "port", "args_after": [[1.26]]}}),
-+                json!({"expected": {"panic": "Rust panic: port"},
-+                       "actual": {"panic": "Rust panic: port"}}),
-+                json!({"expected": {"panic": "original", "stdout": "text"},
-+                       "actual": {"panic": "port", "stdout": ""}}),
-+            ],
-+            ..Default::default()
-+        };
-+        let out = apply(outcome, 1e-9, true);
-+        assert_eq!((out.passed, out.failed), (1, 3));
-+        assert_eq!(out.mismatches[0]["actual"]["args_after"], json!([[1.26]]));
-+        assert_eq!(out.mismatches[0]["actual"]["panic"], "port");
-+        assert_eq!(out.mismatches[1]["actual"]["panic"], "Rust panic: port");
-+        assert_eq!(out.mismatches[2]["actual"]["stdout"], "");
-+    }
-+
-     #[test]
-     fn tolerance_is_checked() {
-         assert!(check(1e-9).is_ok());
-```
-
-**File**: `tests/native.rs` (modified, +71/-0)
-```diff
-@@ -2711,6 +2711,77 @@ fn go_cgo_library_changes_the_callers_slice_and_prints_through_the_caller() {
-     std::fs::remove_dir_all(root).unwrap();
- }
- 
-+#[test]
-+fn go_diff_checks_slice_mutations_and_stdout_before_a_panic() {
-+    if !common::have("go") {
-+        return;
-+    }
-+    let root = project(
-+        "go-panic-effects",
-+        &[
-+            ("go.mod", "module example.com/panicfx\n\ngo 1.22\n"),
-+            (
-+                "fx/fx.go",
-+                r#"package fx
-+
-+import "fmt"
-+
-+func Check(xs []int) int {
-+    if len(xs) == 0 { return 0 }
-+    xs[0] = 42
-+    fmt.Println("invalid value")
-+    panic("invalid input")
-+}
-+"#,
-+            ),
-+        ],
-+    );
-+    let diff_port = |update: &str, print: &str| {
-+        let port = format!(
-+            r#"#![forbid(unsafe_code)]
-+
-+pub fn check(xs: &mut Vec<i64>, stdout: &mut String) -> Result<i64, String> {{
-+    if xs.is_empty() {{ return Ok(0); }}
-+    {update}
-+    {print}
-+    Err("rejected by Rust".into())
-+}}
-+"#
-+        );
-+        build_and_diff(&root, "fx/", "panic-fx-go-rs", Kind::Ffi, &port)
+ /// The rules in the repository's rules file, in order; none when it does not exist.
++///
++/// The file is written by hand, so it is read as the other hand-edited files are
++/// (`known_failures`, `known_diffs`, `analyze::read_source`): a byte-order mark is not part of the
++/// first rule, and a file a Windows editor saved as UTF-16 still gives its rules instead of none.
+ pub fn load(root: &Path) -> Vec<String> {
+-    parse(&std::fs::read_to_string(file(root)).unwrap_or_default())
++    let Some((text, _)) = crate::analyze::read_source(&file(root)) else {
++        return Vec::new();
 +    };
-+    let update = "xs[0] = 42;";
-+    let print = r#"stdout.push_str("invalid value\n");"#;
-+    let faithful = diff_port(update, print);
-+    assert_eq!(faithful.failed, 0, "{:#?}", faithful.mismatches);
-+    let missing_mutation = diff_port("", print);
-+    let missing_stdout = diff_port(update, "let _ = stdout;");
-+    assert!(
-+        missing_mutation.failed > 0 && missing_stdout.failed > 0,
-+        "missing mutation passed {} and failed {}; missing stdout passed {} and failed {}",
-+        missing_mutation.passed,
-+        missing_mutation.failed,
-+        missing_stdout.passed,
-+        missing_stdout.failed,
-+    );
-+    assert!(
-+        missing_mutation
-+            .mismatches
-+            .iter()
-+            .all(|row| row["at"]["channel"] == "arguments after the call"),
-+        "{:#?}",
-+        missing_mutation.mismatches
-+    );
-+    assert!(
-+        missing_stdout
-+            .mismatches
-+            .iter()
-+            .all(|row| row["at"]["channel"] == "stdout"),
-+        "{:#?}",
-+        missing_stdout.mismatches
-+    );
-+}
-+
- #[test]
- fn go_port_rebuilt_after_its_name_owner_leaves_runs_the_new_library() {
-     if !common::have("go") {
-```
-
----
-
-### Incident Patch 3: `8b546fb7` (2026-12-05)
-**Commit Message**: fix(spec): count a changed approved case that passes as passing (#1671)
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -32,6 +32,9 @@
-   returns its `toString()` text, and is no longer passed to its callers, so such a seam over money
-   code can be bridged. A method that also reads a singleton, a static field, the clock or the
-   default locale keeps that reason, and callers inherit it as before.
-+- `spec check`: an approved case that was edited since its approval but still passes counts as
-+  passing in "approved cases: N of M pass". Before, it counted in the total only, so the line named
-+  a failure that no `failing` line showed (#1671 by @XiaoBinGan).
- - HTTP recordings can opt into response bindings: capture a generated resource ID and use it
-   in later request paths. Response references check that later requests reached the same resource;
-   replaying one flow case includes its preceding state changes. Existing recordings are unchanged
-```
-
-**File**: `src/spec.rs` (modified, +39/-8)
-```diff
-@@ -419,6 +419,17 @@ fn approved_cases_fail(failed: usize, total: usize) -> String {
-     }
++    parse(crate::lang::without_bom(&text))
  }
  
-+/// How many approved cases pass. `total` counts every case with an approval record, changed ones
-+/// too, so `passed` counts the same cases: counting only the current approvals made the status
-+/// line name a failure that no `failing` line shows, for a case that still passes.
-+fn count(cases: &[CaseResult]) -> Count {
-+    let approved = || cases.iter().filter(|c| c.standing != Standing::Draft);
-+    Count {
-+        passed: approved().filter(|c| c.passed).count(),
-+        total: approved().count(),
-+    }
-+}
-+
- fn first_line(text: &str) -> &str {
-     text.lines().find(|l| !l.trim().is_empty()).unwrap_or("")
- }
-@@ -490,14 +501,7 @@ pub fn check(dir: &Path, case: Option<&str>) -> Result<CheckOutcome> {
-     } else {
-         Vec::new()
-     };
--    let approved_cases = cases.iter().filter(|c| c.standing != Standing::Draft);
--    let approved = Count {
--        passed: approved_cases
--            .clone()
--            .filter(|c| c.standing == Standing::Approved && c.passed)
--            .count(),
--        total: approved_cases.count(),
--    };
-+    let approved = count(&cases);
-     checks.extend(crate::gate::rust_checks(&dir, &target));
-     checks.push(placeholders_check(&dir));
-     let trend = (built && case.is_none() && approved.total > 0).then(|| {
-@@ -717,6 +721,33 @@ pub fn approve_text(outcome: &ApproveOutcome) -> String {
- mod tests {
-     use super::*;
+ /// Appends each rule that is not in the file yet, creating the file when needed. With no rules
+@@ -249,6 +256,44 @@ mod tests {
+         assert!(out.added.is_empty());
+     }
  
 +    #[test]
-+    fn a_changed_case_that_passes_counts_as_passing() {
-+        let cases = vec![
-+            CaseResult {
-+                name: "hello".into(),
-+                standing: Standing::Changed,
-+                passed: true,
-+            },
-+            CaseResult {
-+                name: "no-name".into(),
-+                standing: Standing::Approved,
-+                passed: true,
-+            },
-+            CaseResult {
-+                name: "draft".into(),
-+                standing: Standing::Draft,
-+                passed: true,
-+            },
-+        ];
-+        let counted = count(&cases);
-+        assert_eq!(
-+            (counted.passed, counted.total),
-+            (2, 2),
-+            "a changed case is not a draft, and it passes"
-+        );
++    fn a_rules_file_a_windows_editor_saved_keeps_every_rule() {
++        let dir = crate::app::temp_dir("rules-encoded").unwrap();
++        std::fs::create_dir_all(dir.join("rust")).unwrap();
++        let path = dir.join(FILE);
++        let rules = ["keep the empty array first", "tabs count as one column"];
++        // Notepad saves UTF-8 with a byte-order mark; Windows PowerShell 5's `>` and `Out-File`
++        // save UTF-16 with one. The first line here is a rule and not a heading, as in a file
++        // written by hand or emptied and started again.
++        for text in [
++            format!("- {}\n- {}\n", rules[0], rules[1]),
++            format!("# Port rules\n\n- {}\n- {}\n", rules[0], rules[1]),
++        ] {
++            std::fs::write(&path, format!("\u{feff}{text}").as_bytes()).unwrap();
++            let marked = load(&dir);
++            let wide: Vec<u8> = format!("\u{feff}{text}")
++                .encode_utf16()
++                .flat_map(u16::to_le_bytes)
++                .collect();
++            std::fs::write(&path, wide).unwrap();
++            let utf16 = load(&dir);
++            let asked = section(&dir);
++            assert_eq!(
++                marked, rules,
++                "a byte-order mark is not part of the first rule ({text:?})"
++            );
++            assert_eq!(
++                utf16, rules,
++                "a UTF-16 rules file keeps its rules ({text:?})"
++            );
++            assert!(
++                utf16.iter().all(|r| asked.contains(&format!("- {r}\n"))),
++                "an agent prompt keeps every rule ({text:?}): {asked}"
++            );
++        }
++        std::fs::remove_dir_all(&dir).unwrap();
 +    }
 +
      #[test]
-     fn an_edited_input_folder_named_by_fs_base_needs_a_new_approval() {
-         let root = crate::app::temp_dir("spec-fs-base").unwrap();
-```
-
-**File**: `tests/spec.rs` (modified, +34/-0)
-```diff
-@@ -314,6 +314,40 @@ fn failed_count_reads_fails_for_one_failure_and_fail_for_more() {
-     assert_eq!(two.approved.total, 2);
- }
- 
-+#[test]
-+fn a_changed_case_that_still_passes_is_not_reported_as_failing() {
-+    let root = temp("changed-passing");
-+    let app = root.join("greet");
-+    spec::new_app(&app, None).unwrap();
-+    write(&app.join("src/main.rs"), SIMPLE_HELLO);
-+    write(
-+        &app.join(spec::CASES).join("hello.toml"),
-+        "bin.name = \"greet\"\nargs = []\nstatus.code = 0\nfs.sandbox = true\n",
-+    );
-+    write(
-+        &app.join(spec::CASES).join("hello.stdout"),
-+        "Hello, world!\n",
-+    );
-+    spec::approve(&app, &[]).unwrap();
-+
-+    // A comment is an edit to the case, so the approval is stale, but the app still matches it.
-+    write(
-+        &app.join(spec::CASES).join("hello.toml"),
-+        "bin.name = \"greet\"\nargs = []\nstatus.code = 0\nfs.sandbox = true\n\n# edited\n",
-+    );
-+    let check = spec::check(&app, None).unwrap();
-+    assert_eq!(standing(&check, "hello"), (Standing::Changed, true));
-+    assert!(!check.done, "a changed case still waits for the user");
-+    assert_eq!(
-+        (check.approved.passed, check.approved.total),
-+        (1, 1),
-+        "the case passes, so the status line cannot name a failure"
-+    );
-+    let text = spec::text(&check);
-+    assert!(text.contains("approved cases: 1 of 1 pass"), "{text}");
-+    assert!(!text.contains("failing hello"), "{text}");
-+}
-+
- #[test]
- fn spec_check_with_case_reads_the_approved_case_singular() {
-     let root = temp("with-case");
+     fn rules_added_at_once_are_all_kept() {
+         for run in 0..50 {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1760** (2026-12-05): fix(ruby): deduplicate mapped YARD union type parts (e.g. true, false -> boolean) (@Sinfinal)
-- **PR #1758** (2026-12-05): fix(obligations): refuse attest, waive and --check in a folder with no source (@Plastic-time)
-- **PR #1757** (2026-12-05): fix(kotlin): refuse CharArray with UTF-16 reason instead of uses the class (@Sinfinal)
-- **PR #1754** (2026-12-05): fix(go): report complex64/complex128 as unsupported complex types, not unexported (@Sinfinal)
-- **PR #1751** (2026-12-05): fix(app shadow): hash quoted JSON keys in mismatch paths and groups (@Sinfinal)
-- **PR #1744** (2026-12-05): fix(app record): name the file that holds no command to run (@XiaoBinGan)
+- **PR #2273** (2026-12-12): fix(doctor): name `mcpServers` that is not an object instead of suggesting `setup` (@hemanthexe)
+- **PR #2271** (2026-12-12): fix(audit): name the crate folder relatively in enable's preflight notes, so the log keeps no absolute path (@XiaoBinGan)
+- **PR #2270** (2026-12-12): `diff --help` and the MCP `redact` option call redacted output 'safe to (@flaviomartil)
+- **PR #2269** (2026-12-12): docs: name every captured stdout call in "What a call is compared on" (@leninworld)
+- **PR #2268** (2026-12-12): fix(log): name `go` in `log --help` and the MCP `log` tool (@leninworld)
+- **PR #2267** (2026-12-12): fix(android): name ANDROID_NDK_HOME when it hides a usable NDK (@Jackzigen)
 
 ---
 
@@ -2579,13 +2324,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. csharp): count TimeProvider.System as reading the clock
+## X. Recognise CACurrentMediaTime, NSDate and NSUUID as Swift clock and randomness
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `89b416c5`: csharp): count TimeProvider.System as reading the clock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `31356448`: Recognise CACurrentMediaTime, NSDate and NSUUID as Swift clock and randomness. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2593,9 +2338,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- C#: `TimeProvider.System` counts as reading the clock, so `bridge` keeps a function that takes
-  nothing and calls `GetUtcNow`, `GetLocalNow`, `GetTimestamp` or `LocalTimeZone` on it, and
-  `analyze` lists it. A `TimeProvider` passed in as a parameter still does not count (#1575).
+- Swift: a function that calls `CACurrentMediaTime()`, `NSDate()` or `NSUUID()` stays in Swift, like
+  `Date()` and `UUID()` already did (#2203).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2605,7 +2349,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `89b416c5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `31356448` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

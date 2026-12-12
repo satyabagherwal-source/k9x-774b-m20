@@ -18526,3 +18526,6 @@ Every entry in this ledger must capture:
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `4a598bf2` | Multi-dimensional audit evidence | 2026-12-12T19:02:43.072Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `59150485` | Multi-dimensional audit evidence | 2026-12-12T19:02:49.154Z |
 | `learn-huggingface-datalab-to-indra-ocr` | `https://huggingface.co/datalab-to/indra-ocr` | `hf-datalab` | Multi-dimensional audit evidence | 2026-12-12T19:15:26.002Z |
+| `learn-huggingface-tencent-hy-memory-30b-a3b` | `https://huggingface.co/tencent/Hy-Memory-30B-A3B` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-12T19:26:44.400Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `ee55c32b` | Multi-dimensional audit evidence | 2026-12-12T19:26:46.579Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `d24c9383` | Multi-dimensional audit evidence | 2026-12-12T19:26:59.604Z |

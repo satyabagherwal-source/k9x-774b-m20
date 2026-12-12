@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261211-DYKI",
-    "timestamp": "2026-12-11T05:19:42.402Z",
-    "repository": "xerj-org/xerj",
-    "learningId": "learn-github-xerj-org-xerj",
-    "contentHash": "5037139ad652b2a6c81bcfe9fe7cf523da5fc24c5aebad9e2d13c3f58d58fa9e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-RRMS",
-    "timestamp": "2026-12-11T05:30:26.596Z",
-    "repository": "intfloat/multilingual-e5-small",
-    "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
-    "contentHash": "dea17fa07839d5144c47ba247a01005a70dab117ddbd9fd2e471d73b3fe5b9ec",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261211-RTR3",
-    "timestamp": "2026-12-11T05:30:29.343Z",
-    "repository": "flox/flox",
-    "learningId": "learn-github-flox-flox",
-    "contentHash": "4ca2b2a90d01c28c30a291c7bec4942d45a7719a4e3709543a00c733a2bfc119",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261211-RX1H",
     "timestamp": "2026-12-11T05:30:33.605Z",
     "repository": "lottie-react-native/lottie-react-native",
@@ -7492,6 +7447,51 @@
     "contentHash": "ac1fa523b1b27978ee9090c1622d51f621bbdda23dcad53247ea0c8c20d05d22",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-33QJ",
+    "timestamp": "2026-12-12T19:26:44.395Z",
+    "repository": "tencent/Hy-Memory-30B-A3B",
+    "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
+    "contentHash": "58feb99be098cfe65e805b516bf21ef3c2787ed91b466741ff2ea190531a4052",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-35F2",
+    "timestamp": "2026-12-12T19:26:46.574Z",
+    "repository": "erkamyaman/rust-anything",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "016ad990f15a64abdb4cc76de355757ad45f1bf3f090c5337dc866f4c4b47070",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-3FGV",
+    "timestamp": "2026-12-12T19:26:59.599Z",
+    "repository": "infiniflow/infinity",
+    "learningId": "learn-github-infiniflow-infinity",
+    "contentHash": "a366a11ee999dcb69e72061bf2a3b061c016f21b299ba1ecb016d3117c4b1543",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

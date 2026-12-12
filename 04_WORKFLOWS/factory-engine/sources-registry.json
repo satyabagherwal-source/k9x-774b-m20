@@ -4,8 +4,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T18:40:23.678Z",
-    "lastVerified": "2026-12-12T18:40:23.678Z",
+    "lastChecked": "2026-12-12T19:26:55.689Z",
+    "lastVerified": "2026-12-12T19:26:55.689Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T19:15:37.068Z",
-    "lastVerified": "2026-12-12T19:15:37.068Z",
+    "lastChecked": "2026-12-12T19:27:03.491Z",
+    "lastVerified": "2026-12-12T19:27:03.491Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -413,9 +413,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-12T13:18:29.902Z",
+    "lastChecked": "2026-12-12T19:26:50.861Z",
     "revisionIdentifier": "8574a8a0",
-    "lastVerified": "2026-12-12T13:18:29.902Z"
+    "lastVerified": "2026-12-12T19:26:50.861Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -2204,11 +2204,21 @@
     "lastVerified": "2026-12-12T17:20:18.483Z"
   },
   "infiniflow-infinity": {
-    "name": "infinity",
+    "name": "infiniflow/infinity",
     "officialUrl": "https://github.com/infiniflow/infinity",
-    "lastChecked": "2026-12-11T18:29:14.193Z",
-    "revisionIdentifier": "ec05a3a1",
-    "lastVerified": "2026-12-11T18:29:14.193Z"
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-12T19:26:57.874Z",
+    "lastVerified": "2026-12-12T19:26:57.874Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-infiniflow-infinity",
+    "contentHash": "a366a11ee999dcb69e72061bf2a3b061c016f21b299ba1ecb016d3117c4b1543",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ratatui-ratatui": {
     "name": "ratatui/ratatui",
@@ -2759,9 +2769,9 @@
   "sorintlab-stolon": {
     "name": "stolon",
     "officialUrl": "https://github.com/sorintlab/stolon",
-    "lastChecked": "2026-12-11T20:26:28.388Z",
+    "lastChecked": "2026-12-12T19:26:48.405Z",
     "revisionIdentifier": "bcea7a75",
-    "lastVerified": "2026-12-11T20:26:28.388Z"
+    "lastVerified": "2026-12-12T19:26:48.405Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -8445,5 +8455,46 @@
     "lastChecked": "2026-12-12T19:15:27.250Z",
     "revisionIdentifier": "9eca97b8",
     "lastVerified": "2026-12-12T19:15:27.250Z"
+  },
+  "erkamyaman-rust-anything": {
+    "name": "erkamyaman/rust-anything",
+    "officialUrl": "https://github.com/erkamyaman/rust-anything",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T19:26:44.916Z",
+    "lastVerified": "2026-12-12T19:26:44.916Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "016ad990f15a64abdb4cc76de355757ad45f1bf3f090c5337dc866f4c4b47070",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 24,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-tencent-hy-memory-30b-a3b": {
+    "name": "tencent/Hy-Memory-30B-A3B",
+    "officialUrl": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T19:26:43.442Z",
+    "lastVerified": "2026-12-12T19:26:43.442Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
+    "contentHash": "58feb99be098cfe65e805b516bf21ef3c2787ed91b466741ff2ea190531a4052",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "siteline-swiftui-introspect": {
+    "name": "swiftui-introspect",
+    "officialUrl": "https://github.com/siteline/swiftui-introspect",
+    "lastChecked": "2026-12-12T19:26:45.844Z",
+    "revisionIdentifier": "44764c65",
+    "lastVerified": "2026-12-12T19:26:45.844Z"
   }
 }

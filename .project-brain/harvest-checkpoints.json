@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T19:15:26.012Z",
+  "last_updated": "2026-12-12T19:26:59.615Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2751,14 +2751,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
-      "content_hash": "c7ba640570d003efcbcc439b9aae9fc049cca85b2ae134999934e405049d166d",
-      "verified_at": "2026-12-06T12:13:02.571Z",
+      "content_hash": "58feb99be098cfe65e805b516bf21ef3c2787ed91b466741ff2ea190531a4052",
+      "verified_at": "2026-12-12T19:26:44.410Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T12:13:02.571Z"
+      "last_updated": "2026-12-12T19:26:44.410Z"
     },
     "Addy0-com/free-open-technical-SEO-crawler": {
       "repository": "Addy0-com/free-open-technical-SEO-crawler",
@@ -11466,14 +11466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infiniflow-infinity",
-      "content_hash": "79b6c7436bde654b297506547b6277b032402dc7edddc2b76ceb17dc15e2503c",
-      "verified_at": "2026-12-11T03:25:50.441Z",
+      "content_hash": "a366a11ee999dcb69e72061bf2a3b061c016f21b299ba1ecb016d3117c4b1543",
+      "verified_at": "2026-12-12T19:26:59.614Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T03:25:50.441Z"
+      "last_updated": "2026-12-12T19:26:59.614Z"
     },
     "astral-sh/ruff": {
       "repository": "astral-sh/ruff",
@@ -19461,14 +19461,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-erkamyaman-rust-anything",
-      "content_hash": "c04a19084ae8ee398f37f5bc2d814a7557997e38db99452a22393e86f4def930",
-      "verified_at": "2026-12-10T11:12:54.191Z",
+      "content_hash": "016ad990f15a64abdb4cc76de355757ad45f1bf3f090c5337dc866f4c4b47070",
+      "verified_at": "2026-12-12T19:26:46.589Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T11:12:54.191Z"
+      "last_updated": "2026-12-12T19:26:46.589Z"
     },
     "akhaliq/MiniMax-H3-Image-Character-Swap": {
       "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",

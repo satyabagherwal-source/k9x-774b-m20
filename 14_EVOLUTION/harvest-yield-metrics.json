@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T19:15:26.008Z",
-  "total_cycles_completed": 17447,
-  "total_learnings_persisted": 17447,
-  "total_rules_promoted": 14878,
+  "last_updated": "2026-12-12T19:26:59.611Z",
+  "total_cycles_completed": 17450,
+  "total_learnings_persisted": 17450,
+  "total_rules_promoted": 14880,
   "history": [
-    {
-      "timestamp": "2026-12-12T03:47:01.773Z",
-      "repository": "etcd-io/etcd",
-      "learningId": "learn-github-etcd-io-etcd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T03:59:41.796Z",
-      "repository": "FermionResearch/Phonon-2",
-      "learningId": "learn-huggingface-fermionresearch-phonon-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T04:10:36.109Z",
-      "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-      "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T04:10:38.158Z",
       "repository": "cloudwego/volo",
@@ -1403,6 +1382,27 @@
       "repository": "datalab-to/indra-ocr",
       "learningId": "learn-huggingface-datalab-to-indra-ocr",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T19:26:44.407Z",
+      "repository": "tencent/Hy-Memory-30B-A3B",
+      "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T19:26:46.586Z",
+      "repository": "erkamyaman/rust-anything",
+      "learningId": "learn-github-erkamyaman-rust-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T19:26:59.611Z",
+      "repository": "infiniflow/infinity",
+      "learningId": "learn-github-infiniflow-infinity",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T19:15:40.847Z",
+  "last_updated": "2026-12-12T19:27:06.690Z",
   "directives": [
     {
       "id": "CD-001",
@@ -140082,6 +140082,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-896376-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-3J3F",
+      "directive_title": "Recognise CACurrentMediaTime, NSDate and NSUUID as Swift clock and randomness",
+      "source_repo": "erkamyaman-rust-anything-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3J3F-recognise-cacurrentmediatime-nsdate-and-nsuuid-as-swift-clock-and-randomness.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-3FRK",
+      "directive_title": "limit durability syncs to written files",
+      "source_repo": "infiniflow/infinity",
+      "source_commit": "d24c9383",
+      "staged_file": "11_INBOX/candidate-directives/CD-3FRK-limit-durability-syncs-to-written-files.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-0ED2CA",
+      "directive_title": "Recognise CACurrentMediaTime, NSDate and NSUUID as Swift clock and randomness",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "erkamyaman-rust-anything",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0ED2CA-recognise-cacurrentmediatime-nsdate-and-.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-3KXN",
+      "directive_title": "storage): limit durability syncs to written files",
+      "source_repo": "infiniflow-infinity-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3KXN-storage-limit-durability-syncs-to-written-files.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
     }
   ]
 }
