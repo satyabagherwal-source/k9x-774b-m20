@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `8b824bbc`  
+> **Source Version**: `9823850b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T15:49:25.424Z  
+> **Timestamp**: 2026-12-12T16:42:39.508Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T15:49:25.418Z  
+> **Harvest Timestamp**: 2026-12-12T16:42:39.502Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 33043 stars
+- **Stars / Engagement**: 33095 stars
 
 ---
 
@@ -2025,11 +2025,14 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16799** (2026-12-11): **[Bug] DBX 自动生成表数据预览 SQL 时，对 JSON 字段 `source_payload` 直接调用了 `LEFT()` 和 `LENGTH()`：**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  MatrixOne 8.0.30-MatrixOne-v4.2.8-hotfix-20261127 ，兼容mysql驱动，用的mysql驱动连接  ### 问题描述 / Problem description  ```sql CREATE TABLE `drawing_source` (   `source_id`              CHAR(64)         NOT NULL,   `source_system`          VARCHAR(8)       NOT NULL,   `external_id`            VARCHAR(512)     NOT NULL,   `source_version_key`     VARCHAR(256)     NOT NULL,   `business_day`           DATE          DEFAULT NULL,   `received_at`            DATETIME(6)      NOT NULL,   `source_locator`         TEXT          DEFAULT NULL COMMENT '源系统中的原图位置，FTP 为完整路径，PLM 为稳定路径或文件标识，未提供时为空',   `ftp_mtime`              DATETIME      DEFAULT NULL,   `moi_source_file_id`     CHAR(36)      DEFAULT NULL COMMENT '本次来源的 MOI Catalog 原 PDF 文件 ID。MOI 托管对象的 S3 Key 为工作区 ID/此文件 ID，bucket 由环境配置提供。原 PDF 未入库时为空',   `moi_manifest_file_id`   CHAR(36)      DEFAULT NULL,   `source_payload`         JSON          DEFAULT NULL,   `drawing_number`         VARCHAR(256)  DEFAULT NULL,   `resolution_status`      VARCHAR(64)      NOT NULL,   `moi_source_pdf_s3_uri`  VARCHAR(2048) DEFAULT NULL COMMENT '历史候选字段，已停用。请使用工作区 ID 和 moi_source_file_id 定位原 PDF',   PRIMARY KEY (`source_id`),   UNIQUE KEY `source_system` (   `source_system`,   `external_id`,   `source_version_key` ) );  SELECT   `source_id`,   `source_system`,   `external_id`,   `source_version_key`,   `business_day`,   `received_at`,   LEFT(`source_locator`, 4195) AS `source_locator`,   CONCAT('T:4194:', LENGTH(`source_locator`
+- **Issue #16888** (2026-12-12): **[Bug] OceanBase MySQL 模式连接失败提示中的用户名与输入不一致**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  OceanBase MySQL 模式。现场数据库版本和 DBX 完整版本号待确认。  ### 问题描述 / Problem description  在用户名字段填入包含租户和集群的登录名，例如 `dbx_user9@tenant_2#demo_cluster_v44440005`（虚构账号）。服务端返回 `1045 (42000)` 时，连接失败 Toast 只显示 `Access denied for user 'dbx_user9'@'…'`，看起来与表单中提交的用户名不一致。  期望在提示中同时看到服务端报错和本次提交的完整登录用户名。  ### 验证 / Validation  本地握手测试确认模拟服务收到完整登录名。用户现场返回 `1045` 的原因仍待确认。显示问题由 Draft PR #16889 跟进。 
 
-- **Issue #16789** (2026-12-11): **[Bug] Oracle 分区表 PARTITION(P30) 后的别名无法识别，T. 字段补全为空**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  Oracle 11.2.0.4.0（分区表；同一 schema 的普通表提示正常）  ### 问题描述 / Problem description  ### 复现步骤  1. 连接 Oracle 11.2，新建查询，输入：     ```sql    SELECT * FROM T_PART PARTITION(P30) T    ```     （`T_PART` 为按天分区的业务表，`P30` 是其中一个分区；表名已脱敏）  2. 在 SELECT 列表或 WHERE 中输入 `T.`，等待字段提示。 3. 实际没有任何字段候选，也没有报错；`PARTITION` 反而被高亮成表别名，`T` 不被识别。 4. 对照：去掉 `PARTITION(P30)` 后，`FROM T_PART T` 的别名提示完全正常；保留分区子句、去掉别名，改用 `T_PART.` 限定列时字段提示也正常。 5. 同样语句在 DataGrip 中 `T.` 的字段提示正常。  ### 期望结果  `T` 应被识别为 `T_PART` 的别名，`T.` 能弹出字段列表，`T.*` 可展开，hover / Ctrl+Click 正常——与非分区表 `FROM T_NORMAL x` 的行为一致。  ### 实际结果  - `T.` 无字段候选； - 编辑器把 `PARTITION` 当成表别名（别名高亮落在 `PARTITION` 上）； - 受影响的还有 `T.*` 展开、Ctrl+Click 跳转和 hover。  ### 影响  Oracle 环境里分区表很常见，别名一失效，字段补全和多表 JOIN 基本不可用；只能去掉别名、用全表名限定列，写法很别扭。  ### 定位（0.6.79 源码，供参考）  - 补全侧：`apps/desktop/src/lib/sql/sqlCompletion.ts` 的 `extractReferencedTables` 用正则 `FROM 表名 [AS] 别名` 提取表引用，表名与别名之间只允许空白。`partition` 虽然已在 `ALIAS_BLACKLIST` 里，但只是避免把 `PARTITION` 当别名，不会跳过 `(P30)`，真正的 `T` 仍然不会被捕获。 - 语义侧：`apps/desktop/src/lib/sql/semantic/model.ts` 的 `parseTableSource` → `aliasAfter`，`ALIAS_BLACKLIST` 没有 `partition`；随后的 `correlationColumnsAfter` 会把 `(P30)` 当作列别名列表，最终得到 `alias=PARTITION`、`columns=[P30]`，所以别名高亮落在 `PARTITION` 上。  ### 建议修复  两处都在读取表名之后、解析别名之前跳过 `PARTITION (...)` / `SUBPARTITION (...)`（以及 `SAMPLE [BLOCK] (...)`）子句，再解析 `[AS] alias`；只补黑名单不够。  建议回归用例：  - `FROM t PARTITION (p30) x` - `FROM t PARTITION (p30) AS x` - `FROM t PARTITION (p30)`（无别名） - 现有 `FROM (SELECT ...) x(a)` 的列
+- **Issue #16884** (2026-12-12): **[Bug] SQL 悬停表名展示表结构时表注释遮挡**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：oah🍃  ### AI 摘要 鼠标悬停 SQL 语句中的表名时，展示的表结构中表注释出现遮挡，影响查看。  ### 原始描述 sql语句 鼠标悬停表名 展示表结构 中的表注释出现遮挡
+  **Post-Mortem & Fix Analysis**:
+  > <img width="950" height="82" alt="image" src="https://github.com/user-attachments/assets/8c6ecb09-b6e9-4e81-893a-52119738ea0b" />
+  > /claim
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2046,1451 +2049,1180 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5c374455` (2026-12-11)
-**Commit Message**: fix(drivers): cache resolved host IPs to avoid .local DNS timeouts
+### Incident Patch 1: `70bd50ba` (2026-12-12)
+**Commit Message**: fix(layout): 窗口变窄时保持工作区可用（#16570） (#16671)
 
-**File**: `crates/dbx-driver-mysql/src/mysql.rs` (modified, +805/-58)
+* fix(layout): keep the workspace usable when the window narrows (#16570)
+
+Panel widths are stored in pixels and were only capped while dragging, so
+they kept their old size after the window shrank and the flex-1 editor
+collapsed to zero width.
+
+Reserve 320px for the editor, let the sidebar and the SQL panels shrink
+(min 200px / 240px, restoring their stored width when the window grows
+again), and keep the panels' own width the preferred size.
+
+* fix(layout): keep the workspace minimums off narrow Web (#16570)
+
+The 200/320/240px minimums came from the 760px Tauri window floor
+(`minWidth` in tauri.conf.json), but App.vue also renders the Web build:
+there a phone is about 390px, the sidebar is an overlay, and a right panel
+still sits next to the editor, so the editor's 320px plus the panel's 240px
+could not both hold and the last panel was pushed out of the window. A
+desktop window with several right panels open had the same problem.
+
+Measure the workspace row, count the right panels that are actually visible
+and apply the minimums only in the desktop shell while they fit. Narrow Web
+and crowded rows keep the pre-#16570 shrink layout instea
+
+**File**: `apps/desktop/src/App.vue` (modified, +69/-11)
 ```diff
-@@ -9,8 +9,8 @@ use sqlparser::dialect::MySqlDialect;
- use sqlparser::parser::Parser;
- use std::borrow::Cow;
- use std::collections::{HashMap, HashSet};
--#[cfg(test)]
- use std::future::Future;
-+use std::net::IpAddr;
- use std::ops::ControlFlow;
- use std::ops::Deref;
- use std::path::PathBuf;
-@@ -196,6 +196,7 @@ impl MySqlMetadataCapabilities {
- #[derive(Debug, Clone)]
- pub struct MySqlPool {
-     inner: mysql_async::Pool,
-+    opts: mysql_async::Opts,
-     max_connections: usize,
-     data_charset: Option<MySqlDataCharset>,
-     checkout_verifications: std::sync::Arc<MySqlCheckoutVerifications>,
-@@ -225,8 +226,10 @@ impl MySqlPool {
-         mysql_async::Opts: TryFrom<O>,
-         <mysql_async::Opts as TryFrom<O>>::Error: std::error::Error,
-     {
-+        let opts = mysql_async::Opts::try_from(opts).unwrap();
-         Self {
--            inner: mysql_async::Pool::new(opts),
-+            inner: mysql_async::Pool::new::<mysql_async::Opts>(opts.clone()),
-+            opts,
-             max_connections: max_connections.max(1),
-             data_charset: None,
-             checkout_verifications: Default::default(),
-@@ -236,6 +239,10 @@ impl MySqlPool {
-         }
-     }
- 
-+    pub fn opts(&self) -> &mysql_async::Opts {
-+        &self.opts
-+    }
-+
-     /// Pre-seed metadata query compatibility for Doris/SelectDB connections so
-     /// the pool avoids doomed `DATA_TYPE` / `EXPRESSION` column probes from the
-     /// very first metadata query.
-@@ -334,6 +341,10 @@ pub trait MySqlPoolAccess {
-     fn mariadb_version_probe_lock(&self) -> Option<&tokio::sync::Mutex<()>> {
-         None
-     }
-+
-+    fn resolved_dns_host(&self) -> Option<(&str, &[IpAddr])> {
-+        None
-+    }
+@@ -88,6 +88,7 @@ import { readSyncMethod, readWebDavAutoUploadConfig, readWebDavBackupSelection,
+ import { readS3AutoUploadConfig, readS3BackupSelection, recordS3SyncSuccess, s3SyncTarget, writeS3LastUploadAt } from "@/lib/s3/s3AutoUploadConfig";
+ import { useScheduledDatabaseBackups } from "@/composables/useScheduledDatabaseBackups";
+ import { appShellMinSizeStyleForScale, shouldDrawDesktopWindowFrame, shouldDrawLinuxFloatingFrame, useWindowControls } from "@/composables/useWindowControls";
++import { shouldApplyWorkspaceMinimums, workspaceEditorClasses, workspacePanelClasses } from "@/lib/layout/workspaceMinimums";
+ import { createOpenTabsRestorationBarrier, initializeDesktopOpenTabs, initializeOpenTabs, type OpenTabsRestorationBarrier } from "@/lib/app/openTabsStartup";
+ import { finishAppCloseWithRequiredPersist } from "@/lib/app/appClosePersistence";
+ import { useSaveSqlFolderSelection } from "@/composables/useSaveSqlFolderSelection";
+@@ -668,6 +669,57 @@ function updateNarrowWebLayout(event: MediaQueryListEvent) {
+   narrowWebLayout.value = event.matches;
+   narrowSidebarOpen.value = false;
  }
++
++// Width budget of the workspace row (sidebar | editor | right panels), measured
++// from the row itself so padding and window chrome are already excluded. The
++// 200/320/240px minimums are the desktop 760px floor, so they stay off in the
++// Web build and whenever the visible panels cannot fit them; the row then keeps
++// its original shrink layout instead of overflowing (see lib/layout/workspaceMinimums).
++const workspaceLayoutRef = ref<HTMLDivElement | null>(null);
++const workspaceLayoutWidth = ref(0);
++const workspaceColumnGap = ref(0);
++const workspaceShortcutWidths = ref<number[]>([]);
++let workspaceLayoutResizeObserver: ResizeObserver | undefined;
++let workspaceLayoutChildObserver: MutationObserver | undefined;
++const workspaceRightPanelCount = computed(() => {
++  if (isZenMode.value || isSpecialPageActive.value) return 0;
++  // A maximized right panel takes the whole row and hides the editor.
++  if (isAiPanelMaximized.value || isHistoryPanelMaximized.value) return 0;
++  // The AI panel also exists in detached windows; the SQL panels do not.
++  const panels = [showAiPanel.value, !isDetachedWindowContext && showHistory.value, !isDetachedWindowContext && showSqlLibraryPanel.value, !isDetachedWindowContext && showSqlFilePanel.value];
++  return panels.filter(Boolean).length;
++});
++const workspaceMinimumsActive = computed(() =>
++  shouldApplyWorkspaceMinimums({
++    availableWidth: workspaceLayoutWidth.value,
++    // Detached windows never render the sidebar in the row.
++    sidebarInFlow: !isDetachedWindowContext && sidebarOpen.value && !narrowWebLayout.value && !isZenMode.value,
++    rightPanelCount: workspaceRightPanelCount.value,
++    columnGap: workspaceColumnGap.value,
++    fixedColumnWidths: workspaceShortcutWidths.value,
++    desktop: isDesktop,
++  }),
++);
++
++function observeWorkspaceLayout() {
++  const element = workspaceLayoutRef.value;
++  if (!isDesktop || !element || typeof ResizeObserver === "undefined") return;
++  const measureRowOverhead = () => {
++    workspaceColumnGap.value = Number.parseFloat(getComputedStyle(element).columnGap) || 0;
++    workspaceShortcutWidths.value = Array.from(element.querySelectorAll<HTMLElement>(":scope > nav[data-plugin-shortcut-position]"), (bar) => bar.getBoundingClientRect().width);
++  };
++  // `contentRect` already excludes the row's own padding, so the measurement is
++  // the space the panels actually share. ResizeObserver callbacks run before
++  // paint, so the row never paints the wrong variant after 0 has been measured.
++  workspaceLayoutResizeObserver = new ResizeObserver(([entry]) => {
++    workspaceLayoutWidth.value = entry?.contentRect.width ?? 0;
++    measureRowOverhead();
++  });
++  workspaceLayoutResizeObserver.observe(element);
++  // The shortcut rail can mount after plugins load without resizing the row.
++  workspaceLayoutChildObserver = new MutationObserver(measureRowOverhead);
++  workspaceLayoutChildObserver.observe(element, { childList: true });
++}
+ const aiPanelReady = ref(false);
+ void loadUiTuning();
+ const { sidebarWidth, aiPanelWidth, historyWidth, sqlLibraryWidth, sqlFilePanelWidth, tabBarWidth, tabBarCollapsed, startSidebarResize, startAiPanelResize, startHistoryResize, startSqlLibraryResize, startSqlFilePanelResize, startLeftTabBarResize, startRightTabBarResize, setTabBarCollapsed } =
+@@ -1570,6 +1622,8 @@ useScheduledDatabaseBackups({ scheduler: true });
  
- /// Connections that passed a `PING` this recently skip the next liveness
-@@ -453,6 +464,14 @@ impl MySqlPoolAccess for MySqlPool {
-     fn mariadb_version_probe_lock(&self) -> Option<&tokio::sync::Mutex<()>> {
-         Some(&self.metadata_capabilities.mariadb_version_probe_lock)
-     }
-+
-+    fn resolved_dns_host(&self) -> Option<(&str, &[IpAddr])> {
-+        if self.opts.socket().is_some() {
-+            return None;
-+        }
-+        let ips = self.opts.resolved_ips().as_deref()?;
-+        Some((mysql_async_tcp_host(self.opts.ip_or_hostname()), ips))
-+    }
- }
- 
- impl MySqlPoolAccess for mysql_async::Pool {
-@@ -2033,6 +2052,76 @@ async fn connect_pool_attempt(
-     result
- }
- 
-+#[derive(Debug, Clone)]
-+struct ResolvedMySqlHost {
-+    host: String,
-+    port: u16,
-+    ips: Vec<IpAddr>,
-+    from_cache: bool,
-+}
-+
-+async fn system_lookup_mysql_host_ips(host: String, port: u16) -> std::io::Result<Vec<IpAddr>> {
-+    let resolved = tokio::net::lookup_host((host.as_str(), port)).await?;
-+    Ok(resolved.map(|addr| addr.ip()).collect())
-+}
-+
-+fn mysql_url_tcp_endpoint(url: &str) -> Result<Option<(String, u16)>, String> {
-+    let tls_url = mysql_tls_url(url)?;
-+    let opts =
-+        mysql_async::Opts::from_url(&mysql_async_url(&tls_url.url)).map_err(|e| format!("Invalid MySQL URL: {e}"))?;
-+    if opts.socket().is_some() {
-+        return Ok(None);
-+    }
-+    let tcp_host = mysql_async_tcp_host(opts.ip_or_hostname()).to_string();
-+    if dbx_driver_support::dns_cache::parse_ip_literal(&tcp_host).is_some() {
-+        return Ok(None);
-+    }
-+    Ok(Some((tcp_host, opts.tcp_port())))
-+}
-+
-+async fn resolve_mysql_host_with_cache<F, Fut>(
-+    url: &str,
-+    remaining: Duration,
-+    display_timeout: Duration,
-+    cache: &dbx_driver_support::dns_cache::DnsCache,
-+    lookup: F,
-+) -> Result<Option<ResolvedMySqlHost>, String>
-+where
-+    F: FnOnce(String, u16) -> Fut + Send + 'static,
-+    Fut: Future<Output = std::io::Result<Vec<IpAddr>>> + Send + 'static,
-+{
-+    let Some((host, port)) = mysql_url_tcp_endpoint(url)? else {
-+        return Ok(None);
-+    };
-+    if remaining.is_zero() {
-+        return Err(format!("MySQL connection timed out after {} seconds", display_timeout.as_secs()));
-+    }
-+    let resolved = tokio::time::timeout(remaining, cache.resolve_ips_with(&host, port, lookup))
-+        .await
-+        .map_err(|_| format!("MySQL connection timed out after {} seconds", display_timeout.as_secs()))?
-+        .map_err(|err| format!("MySQL connection failed: {err}"))?;
-+    Ok(Some(ResolvedMySqlHost { host, port, ips: resolved.ips, from_cache: resolved.from_cache }))
-+}
-+
-+fn mysql_error_is_transport_connect(error: &mysql_async::Error) -> bool {
-+    match error {
-+        mysql_async::Error::Io(mysql_async::IoError::Io(io_err)) => {
-+            if matches!(io_err.kind(), std::io::ErrorKind::UnexpectedEof | std::io::ErrorKind::BrokenPipe) {
-+                return false;
-+            }
-+            let message = io_err.to_string();
-+            !mysql_error_should_retry_without_tcp_keepalive(&message) && !mysql_error_should_retry_without_ssl(&message)
-+        }
-+        _ => false,
-+    }
-+}
-+
-+fn invalidate_mysql_pool_dns_cache<P: MySqlPoolAccess + ?Sized>(pool: &P) {
-+    if let Some((host, ips)) = pool.resolved_dns_host() 
+ const appVersion = ref("");
+ const isClassicLayout = computed(() => settingsStore.editorSettings.appLayout === "classic");
++const workspaceEditorClass = computed(() => workspaceEditorClasses({ minimumsActive: workspaceMinimumsActive.value, classic: isClassicLayout.value, detached: isDetachedWindowContext }));
++const workspacePanelClass = computed(() => workspacePanelClasses({ minimumsActive: workspaceMinimumsActive.value }));
+ const isVerticalTabPlacement = computed(() => settings
 ```
 
-**File**: `crates/dbx-driver-postgres/src/postgres.rs` (modified, +201/-25)
+**File**: `apps/desktop/src/components/layout/AppSidebar.vue` (modified, +1/-1)
 ```diff
-@@ -2998,43 +2998,112 @@ where
-         .unwrap_or_else(|| std::io::Error::new(std::io::ErrorKind::InvalidInput, "no socket addresses to dial")))
+@@ -243,7 +243,7 @@ defineExpose({ focusSearch, locateTabInSidebar, disconnectAllActiveConnections,
+ </script>
+ 
+ <template>
+-  <div data-app-sidebar class="app-sidebar-panel h-full shrink-0 relative select-none" :class="classicLayout ? '' : 'dbx-panel bg-background'" :style="{ width: sidebarWidth + 'px' }" @keydown="onSidebarKeydown">
++  <div data-app-sidebar class="app-sidebar-panel h-full shrink-0 relative select-none max-w-full" :class="classicLayout ? '' : 'dbx-panel bg-background'" :style="{ width: sidebarWidth + 'px' }" @keydown="onSidebarKeydown">
+     <div class="h-full flex flex-col overflow-hidden rounded-[inherit]">
+       <div class="app-sidebar-toolbar flex items-center gap-px px-3 text-xs font-medium text-muted-foreground border-b bg-muted/20" :class="classicLayout ? 'h-9' : 'h-10'">
+         <span v-if="showConnectionMultiSelectToolbar" class="flex min-w-0 self-stretch items-center" data-tauri-drag-region>
+```
+
+**File**: `apps/desktop/src/components/layout/SidebarReveal.vue` (modified, +4/-2)
+```diff
+@@ -2,8 +2,10 @@
+ import { computed, onUnmounted, ref, watch } from "vue";
+ import { SIDEBAR_HOVER_DELAY_DEFAULT, normalizeSidebarHoverDelay } from "@/lib/sidebar/sidebarHoverSettings";
+ import { isPanelResizing } from "@/lib/app/panelResizeState";
++import { workspaceSidebarPanelClasses } from "@/lib/layout/workspaceMinimums";
+ 
+-const props = withDefaults(defineProps<{ pinned: boolean; enabled: boolean; classicLayout: boolean; overlayPinned?: boolean; hoverEnabled?: boolean; hoverDelay?: number }>(), { hoverEnabled: true, hoverDelay: SIDEBAR_HOVER_DELAY_DEFAULT });
++const props = withDefaults(defineProps<{ pinned: boolean; enabled: boolean; classicLayout: boolean; overlayPinned?: boolean; workspaceMinimums?: boolean; hoverEnabled?: boolean; hoverDelay?: number }>(), { hoverEnabled: true, hoverDelay: SIDEBAR_HOVER_DELAY_DEFAULT });
++const pinnedPanelClass = computed(() => workspaceSidebarPanelClasses({ minimumsActive: props.workspaceMinimums === true }));
+ const panel = ref<HTMLElement | null>(null);
+ const revealed = ref(false);
+ const visible = computed(() => props.enabled && (props.pinned || revealed.value));
+@@ -110,7 +112,7 @@ defineExpose({ dismiss });
+       ref="panel"
+       data-sidebar-reveal-panel
+       :data-sidebar-preview="!pinned && revealed ? '' : undefined"
+-      :class="pinned && !overlayPinned ? 'h-full shrink-0' : ['sidebar-reveal-overlay bg-background-solid', { 'sidebar-reveal-inset': !classicLayout }]"
++      :class="pinned && !overlayPinned ? pinnedPanelClass : ['sidebar-reveal-overlay bg-background-solid', { 'sidebar-reveal-inset': !classicLayout }]"
+       @pointerenter="enterPanel"
+       @pointerleave="leave"
+     >
+```
+
+**File**: `apps/desktop/src/components/layout/__tests__/SidebarReveal.spec.ts` (modified, +20/-2)
+```diff
+@@ -7,7 +7,7 @@ import { beginPanelResize, endPanelResize } from "@/lib/app/panelResizeState";
+ let app: ReturnType<typeof createApp>;
+ let host: HTMLDivElement;
+ let mountedCount: number;
+-const props = reactive({ pinned: false, enabled: true, classicLayout: false, hoverEnabled: true, hoverDelay: 300 });
++const props = reactive({ pinned: false, enabled: true, classicLayout: false, hoverEnabled: true, hoverDelay: 300, workspaceMinimums: false, overlayPinned: false });
+ const edge = () => host.querySelector<HTMLElement>("[data-sidebar-reveal-edge]")!;
+ const panel = () => host.querySelector<HTMLElement>("[data-sidebar-reveal-panel]")!;
+ const preview = () => panel().hasAttribute("data-sidebar-preview");
+@@ -25,7 +25,7 @@ async function reveal() {
+ 
+ beforeEach(() => {
+   vi.useFakeTimers();
+-  Object.assign(props, { pinned: false, enabled: true, classicLayout: false, hoverEnabled: true, hoverDelay: 300 });
++  Object.assign(props, { pinned: false, enabled: true, classicLayout: false, hoverEnabled: true, hoverDelay: 300, workspaceMinimums: false, overlayPinned: false });
+   mountedCount = 0;
+   host = document.createElement("div");
+   document.body.append(host);
+@@ -191,6 +191,24 @@ describe("sidebar hover preview", () => {
+     expect(preview()).toBe(false);
+   });
+ 
++  it("keeps the pinned sidebar at its stored width unless the row enforces minimums", async () => {
++    props.pinned = true;
++    await nextTick();
++    expect(panel().classList.contains("shrink-0")).toBe(true);
++    expect(panel().classList.contains("min-w-[200px]")).toBe(false);
++    props.workspaceMinimums = true;
++    await nextTick();
++    expect(panel().classList.contains("shrink")).toBe(true);
++    expect(panel().classList.contains("min-w-[200px]")).toBe(true);
++  });
++
++  it("leaves the narrow-Web overlay unconstrained even when minimums are on", async () => {
++    Object.assign(props, { pinned: true, overlayPinned: true, workspaceMinimums: true });
++    await nextTick();
++    expect(panel().classList.contains("sidebar-reveal-overlay")).toBe(true);
++    expect(panel().classList.contains("min-w-[200px]")).toBe(false);
++  });
++
+   it("disables reveal and cancels pending opening in zen mode", async () => {
+     pointer(edge(), "pointerenter");
+     props.enabled = false;
+```
+
+**File**: `apps/desktop/src/lib/layout/__tests__/workspaceMinimums.spec.ts` (added, +99/-0)
+```diff
+@@ -0,0 +1,99 @@
++import { readFileSync } from "node:fs";
++import { describe, expect, it } from "vitest";
++import { requiredWorkspaceMinWidth, shouldApplyWorkspaceMinimums, WORKSPACE_EDITOR_MIN_WIDTH, WORKSPACE_PANEL_MIN_WIDTH, WORKSPACE_SIDEBAR_MIN_WIDTH, workspaceEditorClasses, workspacePanelClasses, workspaceSidebarPanelClasses } from "../workspaceMinimums";
++
++// The row's content box, i.e. what the panels share. On desktop the 760px Tauri
++// floor leaves 752px after the panel gutter's 4px padding, and the Web build can
++// be a phone at 390px.
++const desktopMinimumWindowRow = 752;
++const phoneRow = 390;
++
++describe("workspace minimum width budget", () => {
++  it("needs the documented 760px floor for sidebar + editor + one panel", () => {
++    expect(requiredWorkspaceMinWidth(true, 1)).toBe(760);
++    expect(WORKSPACE_SIDEBAR_MIN_WIDTH + WORKSPACE_EDITOR_MIN_WIDTH + WORKSPACE_PANEL_MIN_WIDTH).toBe(760);
++    expect(requiredWorkspaceMinWidth(false, 1)).toBe(560);
++    expect(requiredWorkspaceMinWidth(false, 0)).toBe(320);
++  });
++
++  it("never applies to the Web build, however wide the browser is", () => {
++    for (const availableWidth of [phoneRow, 760, 1440, 2560]) {
++      expect(shouldApplyWorkspaceMinimums({ availableWidth, sidebarInFlow: false, rightPanelCount: 1, desktop: false })).toBe(false);
++      expect(shouldApplyWorkspaceMinimums({ availableWidth, sidebarInFlow: true, rightPanelCount: 1, desktop: false })).toBe(false);
++    }
++  });
++
++  it("falls back to the original layout when a narrow desktop row cannot fit the minimums", () => {
++    // A side-by-side editor + panel at phone width is exactly the case the review
++    // rejected: 390 < 320 + 240, so the panels must keep their own layout.
++    expect(shouldApplyWorkspaceMinimums({ availableWidth: phoneRow, sidebarInFlow: false, rightPanelCount: 1, desktop: true })).toBe(false);
++    // Sidebar pushes it further over the budget.
++    expect(shouldApplyWorkspaceMinimums({ availableWidth: 500, sidebarInFlow: true, rightPanelCount: 1, desktop: true })).toBe(false);
++    // One pixel short of the budget is still short.
++    expect(shouldApplyWorkspaceMinimums({ availableWidth: 559, sidebarInFlow: false, rightPanelCount: 1, desktop: true })).toBe(false);
++  });
++
++  it("applies once the visible panels fit", () => {
++    expect(shouldApplyWorkspaceMinimums({ availableWidth: 560, sidebarInFlow: false, rightPanelCount: 1, desktop: true })).toBe(true);
++    expect(shouldApplyWorkspaceMinimums({ availableWidth: desktopMinimumWindowRow, sidebarInFlow: true, rightPanelCount: 0, desktop: true })).toBe(true);
++    expect(shouldApplyWorkspaceMinimums({ availableWidth: 1440, sidebarInFlow: true, rightPanelCount: 2, desktop: true })).toBe(true);
++  });
++
++  it("reserves the panel gaps and rendered shortcut rail before enabling minimums", () => {
++    const panels = { sidebarInFlow: true, rightPanelCount: 1, desktop: true, columnGap: 4 };
++    expect(shouldApplyWorkspaceMinimums({ ...panels, availableWidth: 760 })).toBe(false);
++    expect(shouldApplyWorkspaceMinimums({ ...panels, availableWidth: 768 })).toBe(true);
++    expect(shouldApplyWorkspaceMinimums({ ...panels, fixedColumnWidths: [40], availableWidth: 811 })).toBe(false);
++    expect(shouldApplyWorkspaceMinimums({ ...panels, fixedColumnWidths: [40], availableWidth: 812 })).toBe(true);
++  });
++
++  it("falls back as soon as one more panel would overflow the row", () => {
++    // 200 + 320 + 3 * 240 = 1240 > 1200: the fourth panel used to be pushed out.
++    expect(shouldApplyWorkspaceMinimums({ availableWidth: 1200, sidebarInFlow: true, rightPanelCount: 3, desktop: true })).toBe(false);
++    expect(shouldApplyWorkspaceMinimums({ availableWidth: 1240, sidebarInFlow: true, rightPanelCount: 3, desktop: true })).toBe(true);
++    expect(shouldApplyWorkspaceMinimums({ availableWidth: 1440, sidebarInFlow: true, rightPanelCount: 4, desktop: true })).toBe(false);
++  });
++
++  it("stays off until the row has been measured", () => {
++    expect(shouldApplyWorkspaceMinimums({ availableWidth: 0, sidebarInFlow: true, rightPanelCount: 0, desktop: true })).toBe(false);
++    expect(shouldApplyWorkspaceMinimums({ availableWidth: Number.NaN, sidebarInFlow: true, rightPanelCount: 0, desktop: true })).toBe(false);
++    expect(requiredWorkspaceMinWidth(true, Number.NaN)).toBe(520);
++    expect(requiredWorkspaceMinWidth(true, -2)).toBe(520);
++  });
++});
++
++describe("workspace minimum classes", () => {
++  it("keeps the pre-#16570 shrink layout when the minimums are inactive", () => {
++    expect(workspaceEditorClasses({ minimumsActive: false, classic: false, detached: false })).toBe("flex-1 min-w-0 overflow-hidden dbx-panel bg-background");
++    expect(workspaceEditorClasses({ minimumsActive: false, classic: true, detached: false })).toBe("flex-1 min-w-0 overflow-hidden");
++    expect(workspaceEditorClasses({ minimumsActive: false, classic: false, detached: true })).toBe("flex-1 min-w-0 overflow-hidden bg-background");
++  
+```
+
+**File**: `apps/desktop/src/lib/layout/workspaceMinimums.ts` (added, +73/-0)
+```diff
+@@ -0,0 +1,73 @@
++/**
++ * Width budget for the workspace row: sidebar | editor | right-hand panels.
++ *
++ * 760 CSS px is the Tauri window floor (`src-tauri/tauri.conf.json` minWidth) and
++ * the arithmetic behind it is 200 sidebar + 320 editor + 240 right panel. That
++ * floor is a desktop-only guarantee: App.vue also renders the Web build, which
++ * can be a phone (≈390 px) and where the sidebar is an overlay instead of a
++ * column. On top of that, the desktop can open several right panels at once, so
++ * a hard min-width either squeezes the editor to nothing or pushes the last
++ * panel out of the window.
++ *
++ * The minimums therefore only apply while they still fit in the row, and only in
++ * the desktop shell; otherwise the row keeps its original layout (the flexible
++ * editor absorbs the missing width, the panels keep their stored width).
++ */
++export const WORKSPACE_SIDEBAR_MIN_WIDTH = 200;
++export const WORKSPACE_EDITOR_MIN_WIDTH = 320;
++export const WORKSPACE_PANEL_MIN_WIDTH = 240;
++
++export interface WorkspaceRowWidths {
++  /** Content-box width of the workspace row measured from the DOM; 0 while unmeasured. */
++  availableWidth: number;
++  /** The sidebar is pinned in the flex row (not the narrow-Web overlay). */
++  sidebarInFlow: boolean;
++  /** Right-hand panels visible next to the editor. */
++  rightPanelCount: number;
++  /** Flex gap between columns, in CSS pixels. */
++  columnGap?: number;
++  /** Rendered widths of additional fixed columns, such as the shortcut rail. */
++  fixedColumnWidths?: readonly number[];
++  /** Tauri shell, i.e. the only place the 760px floor exists. */
++  desktop: boolean;
++}
++
++/** Smallest row width the minimums need, given what is currently visible. */
++export function requiredWorkspaceMinWidth(sidebarInFlow: boolean, rightPanelCount: number): number {
++  const panels = Number.isFinite(rightPanelCount) ? Math.max(0, Math.trunc(rightPanelCount)) : 0;
++  return (sidebarInFlow ? WORKSPACE_SIDEBAR_MIN_WIDTH : 0) + WORKSPACE_EDITOR_MIN_WIDTH + panels * WORKSPACE_PANEL_MIN_WIDTH;
++}
++
++export function shouldApplyWorkspaceMinimums({ availableWidth, sidebarInFlow, rightPanelCount, columnGap = 0, fixedColumnWidths = [], desktop }: WorkspaceRowWidths): boolean {
++  if (!desktop) return false;
++  if (!Number.isFinite(availableWidth) || availableWidth <= 0) return false;
++  const panels = Number.isFinite(rightPanelCount) ? Math.max(0, Math.trunc(rightPanelCount)) : 0;
++  const fixedColumns = fixedColumnWidths.filter((width) => Number.isFinite(width) && width > 0);
++  const gapCount = panels + fixedColumns.length + Number(sidebarInFlow);
++  const overhead = gapCount * columnGap + fixedColumns.reduce((sum, width) => sum + width, 0);
++  return availableWidth >= requiredWorkspaceMinWidth(sidebarInFlow, panels) + overhead;
++}
++
++/**
++ * `data-editor-content` classes. `minimumsActive` off keeps the pre-#16570
++ * layout: `min-w-0` lets the editor give its width to the panels.
++ */
++export function workspaceEditorClasses({ minimumsActive, classic, detached }: { minimumsActive: boolean; classic: boolean; detached: boolean }): string {
++  const sizing = `flex-1 ${minimumsActive ? "min-w-[320px]" : "min-w-0"} overflow-hidden`;
++  if (detached) return `${sizing} bg-background`;
++  return classic ? sizing : `${sizing} dbx-panel bg-background`;
++}
++
++/**
++ * Right-hand panel classes without the surface background, which differs
++ * between the classic layout and the panel layout. `shrink-0` is the original
++ * behaviour and is what the fallback returns to.
++ */
++export function workspacePanelClasses({ minimumsActive }: { minimumsActive: boolean }): string {
++  return `h-full ${minimumsActive ? "shrink min-w-[240px]" : "shrink-0"} relative z-30 isolate`;
++}
++
++/** Pinned `SidebarReveal` panel classes; the overlay branch is untouched. */
++export function workspaceSidebarPanelClasses({ minimumsActive }: { minimumsActive: boolean }): string {
++  return minimumsActive ? "h-full shrink min-w-[200px]" : "h-full shrink-0";
++}
+```
+
+---
+
+### Incident Patch 2: `b00584e7` (2026-12-12)
+**Commit Message**: fix(grid): stop prompting uncommitted result changes after commit (#16677) (#16716)
+
+* fix(grid): keep pending-changes guard synced with live editor and commit lifecycle
+
+* fix(grid): resync detail draft on discard and clear multi-result snapshots on reload
+
+* test(grid): add regression tests for committed result set pending-changes guard
+
+* fix(grid): guard multi-result reload and skip auto-refresh with pending drafts
+
+**File**: `apps/desktop/src/App.vue` (modified, +4/-1)
+```diff
+@@ -1329,6 +1329,7 @@ const {
+   dangerSql,
+   showResultChangesDialog,
+   onResultChangesConfirm,
++  confirmReplaceResultGroupChanges,
+   showDangerDialog,
+   suppressDangerConfirm,
+   tryExecute,
+@@ -1594,7 +1595,9 @@ async function requestMultiDbExecute() {
+ const dialogs = useDialogSources();
+ const { getDatabaseOptions } = useDatabaseOptions({ activate: false });
+ const { openLineageTarget, openDatabaseSearchTarget, openDiagramTarget, openObjectBrowserTableTarget, onStructureEditorSaved, openTableTarget } = useNavigationTargets(dialogs);
+-const { onExecuteSql, onReloadData, onPaginate, onSort } = useDataGridActions(activeTab);
++const { onExecuteSql, onReloadData, onPaginate, onSort } = useDataGridActions(activeTab, {
++  confirmReplacePendingResultChanges: confirmReplaceResultGroupChanges,
++});
+ const { setupTauriListeners, cleanupTauriListeners } = useTauriEvents({
+   openTableTarget,
+   openSqlFilePath,
+```
+
+**File**: `apps/desktop/src/components/grid/DataGrid.vue` (modified, +21/-1)
+```diff
+@@ -429,6 +429,7 @@ import { parseDataGridOrderByInput } from "@/lib/dataGrid/dataGridOrderByParser"
+ import type { CellPosition } from "@/lib/dataGrid/gridSelection";
+ import type { GridSnapshotSource } from "@/lib/gridSnapshot/gridSnapshot";
+ import { createDataGridRuntimeScope } from "@/lib/dataGrid/dataGridRuntime";
++import { tabResultGroupPendingChangesState } from "@/lib/dataGrid/dataGridPendingChanges";
+ import { useDataGridEditor } from "@/composables/useDataGridEditor";
+ import { useDataGridSort } from "@/composables/useDataGridSort";
+ import { buildDataGridStructuredOrderBy, combineDataGridOrderByInputs, useDataGridSortBuilder } from "@/composables/useDataGridSortBuilder";
+@@ -859,7 +860,7 @@ const emit = defineEmits<{
+ }>();
+ 
+ const autoRefresh = useDataGridAutoRefresh({
+-  canRefresh: computed(() => !isSaving.value && !props.loading),
++  canRefresh: computed(() => !isSaving.value && !props.loading && !hasPendingChanges.value && !hasPendingDataEditorDraft.value),
+   refresh: () => reloadTableData("auto-refresh"),
+ });
+ const autoRefreshIntervalSeconds = autoRefresh.intervalSeconds;
+@@ -5411,6 +5412,8 @@ watch(saveConfirmOpen, (isOpen) => {
+   void connectionStore.loadSalesforceCurrentUser(props.connectionId);
+ });
+ 
++let resyncDetailEditOnDiscard: (() => void) | undefined;
++
+ const editor = useDataGridEditor({
+   result: computed(() => props.result),
+   editable: computed(() => effectiveEditable.value),
+@@ -5430,6 +5433,7 @@ const editor = useDataGridEditor({
+   onSaveConflict: (message) => toast(message, 5000),
+   onAdoptedSaveCompleted: () => toast(t("grid.saveCompleted"), 3000),
+   hasPendingEditorDraft: () => hasPendingDataEditorDraft.value,
++  onChangesDiscarded: () => resyncDetailEditOnDiscard?.(),
+   sql: computed(() => props.sql),
+   searchText,
+   whereFilterInput,
+@@ -6068,6 +6072,19 @@ async function onToolbarRefresh() {
  }
  
--/// Resolve a single-host PostgreSQL config ahead of the driver's own dial and
--/// pin it to the first reachable resolved address (Happy Eyeballs, RFC 8305).
-+#[derive(Debug, Clone)]
-+struct PinnedPostgresHost {
-+    host: String,
-+    ips: Vec<IpAddr>,
-+    from_cache: bool,
+ async function reloadTableData(intent: DataGridReloadIntent) {
++  const currentResultTab = props.context === "results" && props.tabId ? queryStore.tabs.find((candidate) => candidate.id === props.tabId) : undefined;
++  const groupPendingState = currentResultTab?.mode === "query" ? tabResultGroupPendingChangesState(currentResultTab) : undefined;
++  if (intent === "auto-refresh" && (isSaving.value || props.loading || hasPendingChanges.value || hasPendingDataEditorDraft.value || groupPendingState !== undefined)) {
++    return;
++  }
++  const deferReloadPreparation = (intent === "refresh" || intent === "row-identifier-change") && currentResultTab?.mode === "query" && (currentResultTab.results?.length ?? 0) > 1 && groupPendingState !== undefined;
++  if (deferReloadPreparation) {
++    // Whole-group refresh goes through the shared pending-changes guard first,
++    // so avoid arming the busy overlay or discarding local transaction state
++    // before the user confirms replacement.
++    emit("reload", props.sql, searchText.value, currentWhereInput(), effectiveOrderBy(), pageSize.value, hasPendingConditionInputs() ? 0 : (currentPage.value - 1) * pageSize.value, intent);
++    return;
++  }
+   if (transactionActive.value) {
+     discardChanges();
+   }
+@@ -8873,6 +8890,7 @@ const {
+   canCompareDetailJson,
+   activeValueEditorActions,
+   resetDetailEdit,
++  resyncDetailEdit,
+   syncEditorFromDetailEdit,
+   startDetailEdit,
+   commitDetailEdit,
+@@ -8887,6 +8905,7 @@ const {
+   openDetailJsonCompare,
+   setDetailNull,
+ } = detailEdit;
++resyncDetailEditOnDiscard = resyncDetailEdit;
+ 
+ const hasPendingDataEditorDraft = computed(() => hasPendingDetailEditorDraft.value || hasPendingInlineEditorDraft.value);
+ const oracleLoadAllWouldDiscardEdits = computed(() => {
+@@ -12440,6 +12459,7 @@ function applyGeneratedDetailValue(kind: CellValueGenerationKind, generationOpti
+     preserveEmptyString: kind === "empty",
+   });
+   detailEditValue.value = cellEditorTextForValue(value, detail.colIndex);
++  detailEditOriginalValue.value = detailEditValue.value;
+   syncEditorFromDetailEdit();
+   isEditingDetail.value = activeCellDetailTab.value === "valueEditor";
+   detailCell.value = { ...detailCell.value! };
+```
+
+**File**: `apps/desktop/src/components/grid/__tests__/DataGridCommittedPendingGuard.spec.ts` (added, +741/-0)
+```diff
+@@ -0,0 +1,741 @@
++// @vitest-environment happy-dom
++
++import { computed, createApp, defineComponent, h, KeepAlive, markRaw, nextTick, ref, type App, type PropType } from "vue";
++import { createPinia, setActivePinia } from "pinia";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import i18n from "@/i18n";
++import type { ColumnInfo, ConnectionConfig, QueryResult, QueryTab } from "@/types/database";
++import { TooltipProvider } from "@/components/ui/tooltip";
++
++const apiMocks = vi.hoisted(() => ({
++  prepareDataGridSave: vi.fn(),
++  executeBatch: vi.fn(),
++  executeInTransaction: vi.fn(),
++  executeInManualTransaction: vi.fn(),
++  executeQuery: vi.fn(),
++  executeMultiWithProgress: vi.fn(),
++  analyzeEditableQueryEditability: vi.fn(),
++  prepareQueryPaginationExecutionPlan: vi.fn(),
++  cancelQuery: vi.fn(),
++  closeQuerySession: vi.fn(),
++  closeClientConnectionSession: vi.fn(),
++}));
++
++vi.mock("@/lib/backend/api", async (importOriginal) => {
++  const actual = await importOriginal<typeof import("@/lib/backend/api")>();
++  return {
++    ...actual,
++    prepareDataGridSave: apiMocks.prepareDataGridSave,
++    executeBatch: apiMocks.executeBatch,
++    executeInTransaction: apiMocks.executeInTransaction,
++    executeInManualTransaction: apiMocks.executeInManualTransaction,
++    executeQuery: apiMocks.executeQuery,
++    executeMultiWithProgress: apiMocks.executeMultiWithProgress,
++    analyzeEditableQueryEditability: apiMocks.analyzeEditableQueryEditability,
++    prepareQueryPaginationExecutionPlan: apiMocks.prepareQueryPaginationExecutionPlan,
++    cancelQuery: apiMocks.cancelQuery,
++    closeQuerySession: apiMocks.closeQuerySession,
++    closeClientConnectionSession: apiMocks.closeClientConnectionSession,
++    saveEditorSettings: vi.fn().mockResolvedValue(undefined),
++    saveOpenTabsState: vi.fn().mockResolvedValue(undefined),
++    saveHistory: vi.fn().mockResolvedValue(undefined),
++    getTablePartitionStatus: vi.fn().mockResolvedValue(null),
++    listObjectStatistics: vi.fn().mockResolvedValue([]),
++    getTableComment: vi.fn().mockResolvedValue(null),
++    buildDataGridContextFilterCondition: vi.fn().mockResolvedValue(null),
++    buildTableSelectSql: vi.fn().mockResolvedValue("SELECT id, name FROM users"),
++    unlockConnectionWrites: vi.fn(),
++    lockConnectionWrites: vi.fn(),
++    connectionWriteUnlockState: vi.fn().mockResolvedValue(0),
++  };
++});
++
++vi.mock("vue-virtual-scroller", async () => {
++  const { defineComponent, h } = await import("vue");
++  return {
++    RecycleScroller: defineComponent({
++      props: {
++        items: {
++          type: Array as PropType<unknown[]>,
++          default: () => [],
++        },
++      },
++      setup(props, { attrs, slots }) {
++        return () =>
++          h(
++            "div",
++            attrs,
++            props.items.map((item) => slots.default?.({ item })),
++          );
++      },
++    }),
++  };
++});
++
++vi.mock("@/composables/useDataGridColumnResize", async (importOriginal) => {
++  const actual = await importOriginal<typeof import("@/composables/useDataGridColumnResize")>();
++  const { ref } = await import("vue");
++  return {
++    ...actual,
++    useDataGridColumnResize: () => ({
++      initColumnWidths: vi.fn(),
++      onResizeStart: vi.fn(),
++      autoFitColumn: vi.fn(),
++      hasUserSizedColumns: ref(false),
++      renderedColumnWidths: ref([100, 160]),
++      totalWidth: ref(260),
++      columnVars: ref({ "--total-w": "260px" }),
++      getIsResizing: () => false,
++    }),
++  };
++});
++
++import DataGrid from "../DataGrid.vue";
++import { clearDataGridPendingSnapshotsForTab, dataGridPendingChangesState } from "@/composables/useDataGridEditor";
++import { useDataGridActions } from "@/composables/useDataGridActions";
++import { useSqlExecution } from "@/composables/useSqlExecution";
++import type { DataGridReloadIntent } from "@/lib/dataGrid/dataGridToolbar";
++import { resultGridCacheKey, resultGridInstanceKey, resultSqlForGrid } from "@/lib/tabs/tabPresentation";
++import { useConnectionStore } from "@/stores/connectionStore";
++import { useHistoryStore } from "@/stores/historyStore";
++import { useQueryStore } from "@/stores/queryStore";
++import { useSettingsStore } from "@/stores/settingsStore";
++
++const mountedApps: Array<{ app: App; host: HTMLElement; tabId: string }> = [];
++
++function createResult(rows: QueryResult["rows"]): QueryResult {
++  return markRaw<QueryResult>({
++    columns: ["id", "name"],
++    rows,
++    affected_rows: rows.length,
++    execution_time_ms: 1,
++  });
 +}
 +
-+async fn system_lookup_postgres_host_ips(host: String, port: u16) -> std::io::Result<Vec<IpAddr>> {
-+    let resolved = tokio::net::lookup_host((host.as_str(), port)).await?;
-+    Ok(resolved.map(|addr| addr.ip()).collect())
-+}
++function mountResultGridWithExecution(options: { keepAlive?: boolean; tabId?: string } = {}) {
++  const pinia = createPinia();
++  setActivePinia(pinia);
++  const settingsStore = useSettingsStore();
++  settingsStore.updateEditorSettings({
++    dataGridRenderMode: "canvas",
++    dataGridMultiRowTranspose: false,
++    dataGridHideNullColumns: false,
++    dataGridStripedRows: true,
++    dataGridQuickEntry: false,
++    dataGridCellDetailDialogDefaul
+```
+
+**File**: `apps/desktop/src/composables/__tests__/useDataGridActions.refreshActiveResultRun.spec.ts` (modified, +139/-4)
+```diff
+@@ -69,10 +69,20 @@ vi.mock("@/stores/settingsStore", () => ({
+   }),
+ }));
+ 
+-vi.mock("@/composables/useDataGridEditor", () => ({
+-  clearDataGridPendingSnapshot: mocks.clearDataGridPendingSnapshot,
+-  clearDataGridPendingSnapshotsForTab: mocks.clearDataGridPendingSnapshotsForTab,
+-}));
++vi.mock("@/composables/useDataGridEditor", async (importOriginal) => {
++  const actual = await importOriginal<typeof import("@/composables/useDataGridEditor")>();
++  return {
++    ...actual,
++    clearDataGridPendingSnapshot: vi.fn((cacheKey: string) => {
++      mocks.clearDataGridPendingSnapshot(cacheKey);
++      actual.clearDataGridPendingSnapshot(cacheKey);
++    }),
++    clearDataGridPendingSnapshotsForTab: vi.fn((tabId: string) => {
++      mocks.clearDataGridPendingSnapshotsForTab(tabId);
++      actual.clearDataGridPendingSnapshotsForTab(tabId);
++    }),
++  };
++});
+ 
+ vi.mock("@/composables/useToast", () => ({
+   useToast: () => ({ toast: mocks.toast }),
+@@ -278,4 +288,129 @@ describe("useDataGridActions refreshActiveResultRun integration", () => {
+     expect(tab().result?.rows).toEqual([[7]]);
+     expect(tab().result?.sourceLabel).toBe("app.t");
+   });
 +
-+fn postgres_error_is_connect(err: &tokio_postgres::Error) -> bool {
-+    err.as_db_error().is_none() && err.to_string().contains("error connecting to server")
-+}
++  it("clears cached pending snapshots for every replaced result set when refreshing a multi-result query (#16677)", async () => {
++    mocks.executeMulti.mockResolvedValueOnce([resultOf([[1]]), resultOf([[2]])]).mockResolvedValueOnce([resultOf([[10]]), resultOf([[20]])]);
++    const { useQueryStore } = await import("@/stores/queryStore");
++    const { useDataGridActions } = await import("@/composables/useDataGridActions");
++    const { resultGridInstanceKey } = await import("@/lib/tabs/tabPresentation");
++    const store = useQueryStore();
++    const tabId = store.createTab("mysql-1", "app", "Query");
++    const tab = () => store.tabs.find((item) => item.id === tabId)!;
++    const actions = useDataGridActions(computed(() => tab()));
 +
-+/// Resolve a single-host PostgreSQL config ahead of the driver's own dial via
-+/// the shared DNS cache and pin it to a resolved `hostaddr`.
- ///
--/// The winning IP is passed as `hostaddr`, so the driver's dial goes straight
--/// to the reachable address while TLS still validates against the original
--/// hostname. Returns the config unchanged when there is nothing to race:
--/// several hosts, an explicit `hostaddr`, a Unix socket, an IP literal, a
--/// single resolved address, or an inconclusive probe (the driver's own dial
--/// then surfaces the real error).
--async fn pin_postgres_hostaddr(pg_config: &tokio_postgres::Config) -> tokio_postgres::Config {
-+/// The chosen IP is passed as `hostaddr`, so `tokio-postgres` dials it directly
-+/// without repeating DNS resolution (avoiding repeated macOS `.local` mDNS
-+/// timeouts) while TLS still validates SNI and certificates against the
-+/// original `Host::Tcp(host)` hostname. Multi-address hosts race via Happy
-+/// Eyeballs (RFC 8305) to pick the first reachable address.
-+async fn pin_postgres_hostaddr_with_cache<F, Fut>(
-+    pg_config: &tokio_postgres::Config,
-+    cache: &dbx_driver_support::dns_cache::DnsCache,
-+    lookup: F,
-+) -> (tokio_postgres::Config, Option<PinnedPostgresHost>)
-+where
-+    F: Fn(String, u16) -> Fut + Clone + Send + 'static,
-+    Fut: Future<Output = std::io::Result<Vec<IpAddr>>> + Send + 'static,
-+{
-     let mut pg_config = pg_config.clone();
-     let [Host::Tcp(host)] = pg_config.get_hosts() else {
--        return pg_config;
-+        return (pg_config, None);
-     };
--    if !pg_config.get_hostaddrs().is_empty() || host.parse::<IpAddr>().is_ok() {
--        return pg_config;
-+    if !pg_config.get_hostaddrs().is_empty() || dbx_driver_support::dns_cache::parse_ip_literal(host).is_some() {
-+        return (pg_config, None);
-     }
-+    let host = host.clone();
-     let port = pg_config.get_ports().first().copied().unwrap_or(5432);
--    let Ok(resolved) = tokio::net::lookup_host((host.as_str(), port)).await else {
--        return pg_config;
-+    let Ok(resolved) = cache.resolve_ips_with(&host, port, lookup.clone()).await else {
-+        return (pg_config, None);
-     };
--    let mut addrs: Vec<SocketAddr> = resolved.collect();
--    addrs.sort();
--    addrs.dedup();
--    if addrs.len() < 2 {
--        return pg_config;
++    await store.executeCurrentSql("SELECT 1; SELECT 2");
++    expect(tab().results).toHaveLength(2);
++    store.setActiveResultIndex(tabId, 1);
++    const firstResultKey = resultGridInstanceKey({ ...tab(), activeResultIndex: 0 });
++    const secondResultKey = resultGridInstanceKey({ ...tab(), activeResultIndex: 1 });
++    mocks.clearDataGridPendingSnapshot.mockClear();
 +
-+    if resolved.ips.len() == 1 {
-+        pg_config.hostaddr(resolved.ips[0]);
-+        return (pg_config, Some(PinnedPostgresHost { host, ips: resolved.ips, from_cache: resolved.from_cache }));
-     }
++    await actions.onReloadData(tabId, "SELECT 2", "", "", "", undefined, undefined, "refresh");
 +
-+    let addrs: Vec<SocketAddr> = resolved.ips.iter().map(|ip| SocketAddr::new(*ip, port)).collect();
-     // The probe only picks the address; the driver's own dial (with its
-     // connect_timeout and TLS setup) still opens the real connection.
-     let probe =
-         tokio::time::timeout(super::tcp_probe_timeout(), happy_eyeballs_dial(&addrs, HAPPY_EYEBALLS_STAGGER)).await;
-     if let Ok(Ok(winner)) = probe {
-         if let Ok(addr) = winner.peer_addr() {
-             pg_config.hostaddr(addr.ip());
-+            return (pg_config, Some(PinnedPostgresHost { host, ips: resolved.ips, from_cache: resolved.from_cache }));
-         }
-     }
--    pg_config
++    expect(mocks.clearDataGridPendingSnapshot).toHaveBeenCalledWith(firstResultKey);
++    expect(mocks.clearDataGridPendingSnapshot).toHaveBeenCalledWith(secondResultKey);
++  });
 +
-+    cache.invalidate_if_matches(&host, &resolved.ips);
-+    if resolved.from_cache {
-+        if let Ok(fresh) = cache.resolve_ips_with(&host, port, lookup).await {
-+            if fresh.ips != resolved.ips {
-+                if fresh.ips.len() == 1 {
-+                    pg_config.hostaddr(fresh.ips[0]);
-+                    return (pg_config, Some(PinnedPostgresHost { host, ips: fresh.ips, from_cache: false }));
-+                }
-+                let fresh_addrs: Vec<SocketAddr> = fresh.ips.iter().map(|ip| SocketAddr::new(*ip, port)).collect();
-+                let retry_probe = tokio::time::timeout(
-+                    super::tcp_probe_timeout(),
-+                    happy_eyeballs_dial(&fresh_addrs, HAPPY_EYEBALLS_STAGGER),
-+                )
-+                .await;
-+                if let Ok(Ok(winner)) = retry_probe {
-+                    if let Ok(addr) = winner.peer_addr() {
-+                        pg_config.hostaddr(addr.ip());
++  it("guards whole-group manual refresh and skips auto-refresh when a non-active result carries a real cached draft", async () => {
++    mocks.executeMulti.mockResolvedValueOnce([resultOf([[1]]), resultOf([[2]])]).mockResolvedValueOnce([resultOf([[10]]), resultOf([[20]])]);
++    const { ref } = await import("vue");
++    const { useQueryStore } = await import("@/stores/queryStore");
++    const { useDataGridActions } = await import("@/composables/useDataGridActions");
++    const { clearDataGridPendingSnapshotsForTab, dataGridPendingChangesState, useDataGridEditor } = await import("@/composables/useDataGridEditor");
++    const { resultGridInstanceKey } = await import("@/lib/tabs/tabPresentation");
++    const { tabResultGroupPendingChangesState } = await import("@/lib/dataGrid/dataGridPendingChanges");
++    const store = useQueryStore();
++    const tabId = store.createTab("mysql-1", "app", "Query");
++    const tab = () => store.tabs.find((item) => item.id === tabId)!;
++
++    let decision: "proceed" | "cancelled" | "busy" = "cancelled";
++    const confirmReplacePendingResultChanges = vi.fn(async (candidateTab, options?: { allowPrompt?: boolean }) => {
++      const state = tabResultGroupPendingChangesState(candidateTab);
++      if (options?.allowPrompt === false) return state ? "busy" : "proceed";
++      return state === "pending" ? decision : state === "saving" ? "busy" : "proceed";
++    });
++    const actions = useDataGridActions(
++      computed(() => tab()),
++      { confirmReplacePendingResultChanges },
++    );
++
++    try {
++      await store.executeCurrentSql("SELECT 1; SELECT 2");
++      expect(tab().results).toHaveLength(2);
++      const firstResultKey = resultGridInstanceKey({ ...tab(), activeResultIndex: 0 });
++      const secondResultKey = resultGridInstanceKey({ ...tab(), activeResultIndex: 1 });
++
++      // Stage a genuine uncommitted edit in Result 0 and cache it as if switching away to Result 1.
++      const firstResultEditor = useDataGridEditor({
++        result: computed(() => tab().results![0]!),
++        editable: computed(() => true),
++        tableMeta: computed(() => ({
++          tableName: "t1",
++          columns: [{ name: "value", data_type: "int", is_nullable: false, column_default: null, is_primary_key: true, extra: null }],
++          primaryKeys: ["value"],
++        })),
++        connectionId: computed(() => "mysql-1"),
++        database: computed(() => "app"),
 +    
 ```
 
-**File**: `crates/dbx-driver-sqlserver/src/sqlserver.rs` (modified, +20/-13)
+**File**: `apps/desktop/src/composables/__tests__/useDataGridActions.spec.ts` (modified, +1/-0)
 ```diff
-@@ -929,7 +929,8 @@ async fn try_connect(
-             config.database(db);
-         }
-         // The TCP address is taken before `hostNameInCertificate` replaces the host used for the TLS check.
--        let addr = config.get_addr();
-+        let tcp_host = if endpoint.host.is_empty() { "localhost".to_string() } else { endpoint.host.to_string() };
-+        let tcp_port = current_port;
-         match verification {
-             Some(verification) => {
-                 if let Some(ca_file) = &verification.ca_file {
-@@ -966,16 +967,22 @@ async fn try_connect(
-                     }
-                 })?
-         } else {
--            tokio::time::timeout(remaining_connect, TcpStream::connect(addr))
--                .await
--                .map_err(|_| format!("SQL Server connection timed out ({}s)", timeout.as_secs()))?
--                .map_err(|e| {
--                    if redirects > 0 {
--                        format!("SQL Server connection on routed address `{current_host}:{current_port}` failed: {e}")
--                    } else {
--                        format!("SQL Server connection failed: {e}")
-+            dbx_driver_support::dns_cache::connect_tcp_cached(&tcp_host, tcp_port, remaining_connect).await.map_err(
-+                |err| match err {
-+                    dbx_driver_support::dns_cache::TcpConnectError::Timeout => {
-+                        format!("SQL Server connection timed out ({}s)", timeout.as_secs())
-                     }
--                })?
-+                    dbx_driver_support::dns_cache::TcpConnectError::Io(e) => {
-+                        if redirects > 0 {
-+                            format!(
-+                                "SQL Server connection on routed address `{current_host}:{current_port}` failed: {e}"
-+                            )
-+                        } else {
-+                            format!("SQL Server connection failed: {e}")
-+                        }
-+                    }
-+                },
-+            )?
-         };
-         let _ = tcp.set_nodelay(true);
+@@ -33,6 +33,7 @@ const mocks = vi.hoisted(() => ({
  
-@@ -5873,9 +5880,9 @@ mod tests {
+ vi.mock("vue-i18n", () => ({
+   useI18n: () => ({ t: (key: string) => key }),
++  createI18n: () => ({ install: () => {}, global: { t: (key: string) => key, locale: { value: "en" } } }),
+ }));
  
-         let try_connect = source.split("\nasync fn try_connect(").nth(1).unwrap();
-         let try_connect = try_connect.split("fn row_to_json").next().unwrap();
--        let addr = try_connect.find("let addr = config.get_addr();").unwrap();
--        assert!(addr < try_connect.find("config.host(host_name)").unwrap());
--        assert!(try_connect.contains("TcpStream::connect(addr)"));
-+        let tcp_host = try_connect.find("let tcp_host =").unwrap();
-+        assert!(tcp_host < try_connect.find("config.host(host_name)").unwrap());
-+        assert!(try_connect.contains("connect_tcp_cached(&tcp_host, tcp_port, remaining_connect)"));
-     }
- 
-     #[test]
+ vi.mock("@/lib/backend/api", () => ({
 ```
 
-**File**: `crates/dbx-driver-support/src/db.rs` (modified, +6/-5)
+**File**: `apps/desktop/src/composables/__tests__/useDataGridCellDetailEdit.spec.ts` (modified, +41/-0)
 ```diff
-@@ -379,11 +379,12 @@ where
- }
+@@ -250,4 +250,45 @@ describe("useDataGridCellDetailEdit", () => {
  
- pub async fn probe_tcp_endpoint(label: &str, host: &str, port: u16, timeout: Duration) -> Result<(), String> {
--    tokio::time::timeout(timeout, tokio::net::TcpStream::connect((host, port)))
--        .await
--        .map_err(|_| format!("{label} TCP connection timed out ({}s)", timeout.as_secs()))?
--        .map(|_| ())
--        .map_err(|e| format!("{label} TCP connection failed: {e}"))
-+    crate::dns_cache::connect_tcp_cached(host, port, timeout).await.map(|_| ()).map_err(|err| match err {
-+        crate::dns_cache::TcpConnectError::Timeout => {
-+            format!("{label} TCP connection timed out ({}s)", timeout.as_secs())
-+        }
-+        crate::dns_cache::TcpConnectError::Io(io_err) => format!("{label} TCP connection failed: {io_err}"),
-+    })
- }
- 
- #[cfg(test)]
-```
-
-**File**: `crates/dbx-driver-support/src/dns_cache.rs` (added, +718/-0)
-```diff
-@@ -0,0 +1,718 @@
-+use std::collections::HashMap;
-+use std::fmt;
-+use std::future::Future;
-+use std::io;
-+use std::net::{IpAddr, Ipv6Addr, SocketAddr};
-+use std::sync::{Arc, Mutex, OnceLock};
-+use std::time::Duration;
-+
-+use tokio::net::{lookup_host, TcpStream};
-+use tokio::sync::watch;
-+use tokio::time::Instant;
-+
-+/// Default lifetime of a cached host resolution.
-+///
-+/// Long enough to cover initial connection, browsing databases, opening tables,
-+/// and spawning tab/query pools without re-triggering macOS `mDNSResponder`'s
-+/// ~5 s `.local` unicast fallback timeout, yet short enough for DNS changes to
-+/// refresh naturally even without a connect failure.
-+pub const DEFAULT_DNS_CACHE_TTL: Duration = Duration::from_secs(120);
-+
-+/// Maximum number of distinct hostnames kept in the process-wide DNS cache.
-+pub const DEFAULT_DNS_CACHE_CAPACITY: usize = 256;
-+
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub struct ResolvedHost {
-+    pub ips: Vec<IpAddr>,
-+    pub from_cache: bool,
-+}
-+
-+#[derive(Debug)]
-+pub enum TcpConnectError {
-+    Timeout,
-+    Io(io::Error),
-+}
-+
-+impl fmt::Display for TcpConnectError {
-+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        match self {
-+            Self::Timeout => f.write_str("connection timed out"),
-+            Self::Io(err) => err.fmt(f),
-+        }
-+    }
-+}
-+
-+impl std::error::Error for TcpConnectError {
-+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-+        match self {
-+            Self::Timeout => None,
-+            Self::Io(err) => Some(err),
-+        }
-+    }
-+}
-+
-+type SharedLookupResult = Result<Vec<IpAddr>, (io::ErrorKind, String)>;
-+
-+#[derive(Clone)]
-+struct CacheEntry {
-+    ips: Vec<IpAddr>,
-+    expires_at: Instant,
-+    last_used_at: Instant,
-+}
-+
-+struct InFlightLookup {
-+    receiver: watch::Receiver<Option<SharedLookupResult>>,
-+    lookup_id: u64,
-+}
-+
-+#[derive(Default)]
-+struct CacheState {
-+    entries: HashMap<String, CacheEntry>,
-+    in_flight: HashMap<String, InFlightLookup>,
-+    next_lookup_id: u64,
-+}
-+
-+impl CacheState {
-+    fn insert_entry(&mut self, key: String, ips: Vec<IpAddr>, ttl: Duration, max_entries: usize, now: Instant) {
-+        if max_entries == 0 || ttl.is_zero() || ips.is_empty() {
-+            return;
-+        }
-+        self.entries.retain(|_, entry| entry.expires_at > now);
-+        if !self.entries.contains_key(&key) && self.entries.len() >= max_entries {
-+            if let Some(evict_key) = self
-+                .entries
-+                .iter()
-+                .min_by_key(|(_, entry)| (entry.last_used_at, entry.expires_at))
-+                .map(|(candidate, _)| candidate.clone())
-+            {
-+                self.entries.remove(&evict_key);
-+            }
-+        }
-+        self.entries.insert(key, CacheEntry { ips, expires_at: now + ttl, last_used_at: now });
-+    }
-+}
-+
-+struct InFlightCleanupGuard {
-+    state: Arc<Mutex<CacheState>>,
-+    key: String,
-+    lookup_id: u64,
-+    armed: bool,
-+}
-+
-+impl Drop for InFlightCleanupGuard {
-+    fn drop(&mut self) {
-+        if !self.armed {
-+            return;
-+        }
-+        let mut state = self.state.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-+        if state.in_flight.get(&self.key).is_some_and(|flight| flight.lookup_id == self.lookup_id) {
-+            state.in_flight.remove(&self.key);
-+        }
-+    }
-+}
-+
-+/// Bounded, TTL-based, single-flight application DNS cache.
-+///
-+/// Keyed by normalized hostname (case-insensitive) and storing deduplicated IP
-+/// addresses in resolver order. Callers must preserve the original hostname for
-+/// TLS SNI and certificate hostname verification whenever dialing cached IPs.
-+#[derive(Clone)]
-+pub struct DnsCache {
-+    ttl: Duration,
-+    max_entries: usize,
-+    state: Arc<Mutex<CacheState>>,
-+}
-+
-+impl DnsCache {
-+    pub fn new(ttl: Duration, max_entries: usize) -> Self {
-+        Self { ttl, max_entries, state: Arc::new(Mutex::new(CacheState::default())) }
-+    }
-+
-+    pub async fn resolve_ips(&self, host: &str, port: u16) -> io::Result<ResolvedHost> {
-+        self.resolve_ips_with(host, port, system_lookup_ips).await
-+    }
-+
-+    /// Resolves `host` using the cache and single-flight deduplication, calling
-+    /// `lookup` only on a cache miss when no lookup for `host` is in flight.
-+    ///
-+    /// The underlying lookup runs in a spawned Tokio task so cancelling or
-+    /// timing out one waiter cannot cancel another waiter sharing the lookup.
-+    pub async fn resolve_ips_with<F, Fut>(&self, host: &str, port: u16, lookup: F) -> io::Result<ResolvedHost>
-+    where
-+        F: FnOnce(String, u16) -> Fut + Send + 'static,
-+        Fut: Future<Output = io::Result<Vec<IpAddr>>> + Send + 'static,
-+    {
-+        let trimmed = host.trim();
-+        if trimmed.is_empty() {
-+            return Err(io::Error::new(io::ErrorKind::InvalidInput, "DNS lookup host cannot be empty"));
-+        }
-+        if let Some(ip) = parse_ip_literal(trimmed) {
-+        
-```
-
-**File**: `crates/dbx-driver-support/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -5,6 +5,7 @@ pub use dbx_types::{models, types};
- 
- pub mod db;
- pub mod ddl_scan;
-+pub mod dns_cache;
- pub mod document_result;
- pub mod elasticsearch_sql;
- pub mod execution;
-```
-
-**File**: `crates/dbx-drivers/src/db/proxy_tunnel.rs` (modified, +13/-7)
-```diff
-@@ -133,10 +133,12 @@ async fn proxy_forward_loop(listener: TcpListener, proxy: ProxyEndpoint, remote:
- }
- 
- async fn connect_via_proxy(proxy: &ProxyEndpoint, remote: &RemoteEndpoint) -> Result<TcpStream, String> {
--    let stream = timeout(CONNECT_TIMEOUT, TcpStream::connect((proxy.host.as_str(), proxy.port)))
-+    let stream = dbx_driver_support::dns_cache::connect_tcp_cached(&proxy.host, proxy.port, CONNECT_TIMEOUT)
-         .await
--        .map_err(|_| "Proxy connection timed out".to_string())?
--        .map_err(|e| format!("Failed to connect proxy: {e}"))?;
-+        .map_err(|err| match err {
-+            dbx_driver_support::dns_cache::TcpConnectError::Timeout => "Proxy connection timed out".to_string(),
-+            dbx_driver_support::dns_cache::TcpConnectError::Io(e) => format!("Failed to connect proxy: {e}"),
-+        })?;
- 
-     match proxy.proxy_type {
-         ProxyType::Http => http_connect(stream, proxy, remote).await,
-@@ -528,10 +530,14 @@ pub async fn test_proxy_endpoint(
-     // Strip brackets if user typed IPv6 as [fe80::1]
-     let host = host.trim_start_matches('[').trim_end_matches(']');
- 
--    let mut stream = timeout(CONNECT_TIMEOUT, TcpStream::connect((host, port)))
--        .await
--        .map_err(|_| format!("Proxy connection timed out ({:?})", CONNECT_TIMEOUT))?
--        .map_err(|e| format!("Failed to connect to proxy: {e}"))?;
-+    let mut stream = dbx_driver_support::dns_cache::connect_tcp_cached(host, port, CONNECT_TIMEOUT).await.map_err(
-+        |err| match err {
-+            dbx_driver_support::dns_cache::TcpConnectError::Timeout => {
-+                format!("Proxy connection timed out ({:?})", CONNECT_TIMEOUT)
-+            }
-+            dbx_driver_support::dns_cache::TcpConnectError::Io(e) => format!("Failed to connect to proxy: {e}"),
-+        },
-+    )?;
- 
-     let handshake_result = timeout(CONNECT_TIMEOUT, async {
-         match proxy_type {
-```
-
-**File**: `crates/dbx-drivers/src/db/ssh_tunnel.rs` (modified, +26/-1)
-```diff
-@@ -489,7 +489,32 @@ pub async fn connect_and_authenticate(
-     let connect_fut = async move {
-         match proxy_stream {
-             Some(stream) => client::connect_stream(config, stream, handler).await,
--            None => client::connect(config, (direct_host.as_str(), connect_port), handler).await,
-+            None => {
-+                let socket = match dbx_driver_support::dns_cache::connect_tcp_cached(
-+                    &direct_host,
-+                    connect_port,
-+                    connect_timeout,
-+                )
-+                .await
-+                {
-+                    Ok(socket) => socket,
-+                    Err(dbx_driver_support::dns_cache::TcpConnectError::Timeout) => {
-+                        return Err(russh::Error::from(std::io::Error::new(
-+                            std::io::ErrorKind::TimedOut,
-+                            "SSH TCP connection timed out",
-+                        )));
-+                    }
-+                    Err(dbx_driver_support::dns_cache::TcpConnectError::Io(err)) => {
-+                        return Err(russh::Error::from(err));
-+                    }
-+                };
-+                if config.as_ref().nodelay {
-+                    if let Err(err) = socket.set_nodelay(true) {
-+                        log::warn!("SSH set_nodelay() failed: {err}");
-+                    }
-+                }
-+                client::connect_stream(config, socket, handler).await
-+            }
-         }
-     };
-     tokio::pin!(connect_fut);
-```
-
----
-
-### Incident Patch 2: `d5a79dbe` (2026-12-10)
-**Commit Message**: fix(ai): refresh schema options after the AI target database changes
-
-**File**: `apps/desktop/src/components/editor/AiAssistant.vue` (modified, +28/-2)
-```diff
-@@ -2911,8 +2911,34 @@ const aiSchemaOptions = computed(() => {
- async function loadAiSchemas() {
-   const connection = boundConnection.value;
-   if (!connection || !showAiSchemaSelector.value) return;
--  await loadSchemaOptions(connection.id, aiSchemaDatabaseKey.value);
--}
-+  // Opening the picker is the user's explicit "show me the current schemas"
-+  // signal. A list can go stale without a target change (CREATE SCHEMA in
-+  // another client), so re-read it instead of trusting the shared cache
-+  // (#16609).
-+  await loadSchemaOptions(connection.id, aiSchemaDatabaseKey.value, true);
-+}
-+
-+// #16609: the schema picker used to load only when it was opened, so a list
-+// cached before the chat was retargeted (often just `public`) survived the
-+// database switch and hid schemas created later in the new target. Follow the
-+// editor toolbar's pattern and treat a target change as a metadata boundary:
-+// force a fresh read for the new database instead of reusing the old answer.
-+watch([boundConnectionId, aiSchemaDatabaseKey], ([connectionId, database], [previousConnectionId, previousDatabase]) => {
-+  if (!connectionId || !database || !showAiSchemaSelector.value) return;
-+  // Not `immediate`, so the first callback already carries a real previous
-+  // binding. Only a move between two bound targets is a retarget: a binding
-+  // arriving from empty (an unbound chat's first connection, or its first
-+  // database) is the initial selection settling, and the picker reads that
-+  // list when it is first opened.
-+  const targetChanged = !!previousConnectionId && previousConnectionId === connectionId && !!previousDatabase && previousDatabase !== database;
-+  const connectionChanged = !!previousConnectionId && previousConnectionId !== connectionId;
-+  if (!targetChanged && !connectionChanged) return;
-+  // Passive refresh, like the toolbar's prefetch: it is not a request to
-+  // connect, so a connection the user closed in the sidebar stays closed. The
-+  // picker re-reads when the user opens it.
-+  if (connectionStore.isConnectionClosedByUser(connectionId)) return;
-+  void loadSchemaOptions(connectionId, database, true).catch(() => {});
-+});
- 
- async function loadDatabases(connection = boundConnection.value): Promise<string[]> {
-   if (!connection || !supportsAiAssistantContext(connection.db_type)) return [];
-```
-
-**File**: `apps/desktop/src/components/editor/__tests__/AiAssistant.mount.spec.ts` (modified, +129/-1)
-```diff
-@@ -15,6 +15,8 @@ import { beginPanelResize, endPanelResize } from "@/lib/app/panelResizeState";
- import { useSettingsStore } from "@/stores/settingsStore";
- import { useConnectionStore } from "@/stores/connectionStore";
- import { useToast } from "@/composables/useToast";
-+import { schemaOptionsCacheKey } from "@/composables/useSchemaOptions";
-+import { invalidateSchemaOptionsCache, schemaOptionsByKey } from "@/lib/database/schemaOptionsCache";
- import type { ConnectionConfig, QueryTab } from "@/types/database";
- import type { PluginAiRecommendationHostUpdate } from "@/lib/plugins/pluginHostBridge";
- import { queryErrorSelection, type AiExternalContextRequest } from "@/lib/ai/aiExternalContext";
-@@ -55,6 +57,10 @@ const aiAssistantMountApi = vi.hoisted(() => ({
-   // Empty by default, so no existing test's behavior changes.
-   databaseNames: [] as string[],
-   schemaNames: [] as string[],
-+  // Per-database answers let a test show that retargeting reads the new target's
-+  // schema set rather than the list cached for the old one (#16609).
-+  schemaNamesByDatabase: undefined as undefined | ((database: string) => string[]),
-+  listSchemasCalls: [] as Array<{ connectionId: string; database: string }>,
-   codeHighlighterDelayMs: 0,
-   // Skill catalog + body a test wants the backend to answer with.
-   skillCatalog: {
-@@ -284,7 +290,11 @@ vi.mock("@/lib/backend/api", async (importOriginal) => {
-     // Metadata reads a real send performs before `runAgentStream`. Without these
-     // the panel would hit the HTTP backend inside happy-dom and the request
-     // would never leave, which is exactly the moment under test.
--    listSchemas: () => Promise.resolve(aiAssistantMountApi.schemaNames),
-+    listSchemas: (connectionId: string, database: string) => {
-+      aiAssistantMountApi.listSchemasCalls.push({ connectionId, database });
-+      const names = aiAssistantMountApi.schemaNamesByDatabase?.(database) ?? aiAssistantMountApi.schemaNames;
-+      return Promise.resolve(names);
-+    },
-     listDatabases: () => Promise.resolve(aiAssistantMountApi.databaseNames.map((name) => ({ name }))),
-     // `loadDatabaseOptions`/`loadSchemaOptions` call `ensureConnected`, which
-     // probes health for an already-flagged connection; without this stub the
-@@ -317,6 +327,10 @@ afterEach(() => {
-   aiAssistantMountApi.loadConversations = undefined;
-   aiAssistantMountApi.databaseNames = [];
-   aiAssistantMountApi.schemaNames = [];
-+  aiAssistantMountApi.schemaNamesByDatabase = undefined;
-+  aiAssistantMountApi.listSchemasCalls = [];
-+  invalidateSchemaOptionsCache("postgres");
-+  schemaOptionsByKey.value = {};
-   aiAssistantMountApi.codeHighlighterDelayMs = 0;
-   aiAssistantMountApi.skillCatalog = { defaultRoot: { status: "ok", skills: [] }, customRoot: null };
-   aiAssistantMountApi.skillReadResult = undefined;
-@@ -1949,6 +1963,120 @@ describe("AiAssistant mount", () => {
-     expect(errors.map(String)).toEqual([]);
+     expect(editor.detailEditValue.value).toBe("plain text");
    });
- 
-+  // #16609: the AI schema picker shared the editor's cache, but unlike the
-+  // editor toolbar it did not react to a target-database change. Retargeting
-+  // therefore left the picker showing the old database's cached `public` list
-+  // and hid schemas that already existed in the new target.
-+  it("reloads the retargeted database's schemas instead of reusing the old picker cache (#16609)", async () => {
-+    aiAssistantMountApi.databaseNames = ["postgres", "appdb"];
-+    // `reporting` already exists in appdb; only the picker's cache is behind.
-+    aiAssistantMountApi.schemaNamesByDatabase = (database) => (database === "appdb" ? ["public", "reporting"] : ["public"]);
-+    aiAssistantMountApi.conversations = [storedConversation({ id: "conv-pg", connectionId: "postgres", connectionName: "PostgreSQL", database: "postgres", schema: "public" })];
-+    const { container, errors, pinia } = await mountPanel(true, POSTGRES, (settings) => {
-+      configureAiPanel(settings);
-+      settings.restoreLastConversation = true;
++
++  it("resyncs or resets stale drafts when grid changes are discarded or reloaded (#16677)", async () => {
++    const activeDetail = ref<DataGridCellDetail | null>(detail("original"));
++    const activeTab = ref<"details" | "valueEditor">("valueEditor");
++    const syncEditor = vi.fn();
++    const editor = useDataGridCellDetailEdit({
++      activeDetail: computed(() => activeDetail.value),
++      activeTab,
++      jsonFormatted: computed(() => false),
++      databaseType: computed(() => "mysql"),
++      resultRows: computed(() => [["id", "original"]]),
++      getColumnInfo: () => undefined,
++      getRowItem: () => ({ sourceIndex: 0, isNew: false, isDeleted: false }),
++      hydrateLargeValueCell: async () => true,
++      applyCellValue: vi.fn(),
++      restoreCellValue: vi.fn(),
++      syncEditor,
++      refreshDetail: vi.fn(),
++      warnFormattedJsonEdit: vi.fn(),
 +    });
-+    useConnectionStore(pinia).connectedIds.add(POSTGRES.id);
-+    await settle();
 +
-+    const schemaOptions = () => [...container.querySelectorAll<HTMLButtonElement>('[data-slot="popover-content"] button')].map((button) => button.textContent?.trim() ?? "");
-+    const schemaTrigger = () => [...container.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.title === "public" || button.title === i18n.global.t("editor.selectSchema"));
++    await editor.startDetailEdit();
++    editor.detailEditValue.value = "unsaved draft";
++    expect(editor.hasPendingDetailEditorDraft.value).toBe(true);
 +
-+    // Prime the shared cache with the old target's schema list.
-+    schemaTrigger()!.click();
-+    await vi.waitFor(() => expect(schemaOptions()).toContain("public"));
-+    expect(schemaOptions()).not.toContain("reporting");
-+    schemaTrigger()!.click();
++    activeDetail.value = detail("reloaded");
++    editor.resyncDetailEdit();
++    expect(editor.hasPendingDetailEditorDraft.value).toBe(false);
++    expect(editor.detailEditValue.value).toBe("reloaded");
++    expect(editor.detailEditOriginalValue.value).toBe("reloaded");
++    expect(syncEditor).toHaveBeenLastCalledWith("reloaded", "");
 +
-+    // The editor read appdb's schemas before `reporting` was created. The
-+    // picker shares that cache, so the retarget starts from a stale list.
-+    const appdbKey = schemaOptionsCacheKey(POSTGRES.id, "appdb", false);
-+    schemaOptionsByKey.value[appdbKey] = ["public"]
-```
-
-**File**: `apps/desktop/src/composables/__tests__/useSchemaOptions.spec.ts` (modified, +64/-1)
-```diff
-@@ -1,6 +1,6 @@
- import { beforeEach, describe, expect, it, vi } from "vitest";
- import { schemaOptionsCacheKey, schemaOptionsForConnection, useSchemaOptions } from "@/composables/useSchemaOptions";
--import { invalidateSchemaOptionsCache, schemaOptionsByKey } from "@/lib/database/schemaOptionsCache";
-+import { invalidateSchemaOptionsCache, loadingSchemaOptionsByKey, schemaOptionRequestGenerations, schemaOptionRequests, schemaOptionsByKey } from "@/lib/database/schemaOptionsCache";
- 
- const listSchemas = vi.hoisted(() => vi.fn());
- 
-@@ -51,6 +51,9 @@ describe("schemaOptionsCacheKey", () => {
- describe("invalidateSchemaOptionsCache (#14582)", () => {
-   beforeEach(() => {
-     schemaOptionsByKey.value = {};
-+    loadingSchemaOptionsByKey.value = {};
-+    schemaOptionRequests.clear();
-+    schemaOptionRequestGenerations.clear();
-   });
- 
-   it("drops both system-schema variants of one database and keeps the neighbours", () => {
-@@ -68,6 +71,15 @@ describe("invalidateSchemaOptionsCache (#14582)", () => {
-     expect(schemaOptionsByKey.value[otherConnection]).toEqual(["y"]);
-   });
- 
-+  it("clears the loading flag of a superseded request", () => {
-+    const key = schemaOptionsCacheKey("c1", "app", false);
-+    loadingSchemaOptionsByKey.value[key] = true;
-+
-+    invalidateSchemaOptionsCache("c1", "app");
-+
-+    expect(loadingSchemaOptionsByKey.value[key]).toBeUndefined();
++    activeTab.value = "details";
++    await Promise.resolve();
++    await editor.startDetailEdit();
++    editor.detailEditValue.value = "details draft";
++    expect(editor.hasPendingDetailEditorDraft.value).toBe(true);
++    editor.resyncDetailEdit();
++    expect(editor.isEditingDetail.value).toBe(false);
++    expect(editor.hasPendingDetailEditorDraft.value).toBe(false);
 +  });
-+
-   it("drops every database of the connection when none is named", () => {
-     schemaOptionsByKey.value = { [schemaOptionsCacheKey("c1", "app", false)]: ["a"], [schemaOptionsCacheKey("c1", "archive", false)]: ["b"], [schemaOptionsCacheKey("c2", "app", false)]: ["c"] };
- 
-@@ -89,6 +101,9 @@ describe("invalidateSchemaOptionsCache (#14582)", () => {
- describe("useSchemaOptions sharing (#14582)", () => {
-   beforeEach(() => {
-     schemaOptionsByKey.value = {};
-+    loadingSchemaOptionsByKey.value = {};
-+    schemaOptionRequests.clear();
-+    schemaOptionRequestGenerations.clear();
-     listSchemas.mockReset();
-   });
- 
-@@ -114,3 +129,51 @@ describe("useSchemaOptions sharing (#14582)", () => {
-     expect(toolbar.getSchemaOptionsForDb("c1", "app")).toEqual(["public", "reporting"]);
-   });
  });
-+
-+describe("forced schema refresh after an AI target change (#16609)", () => {
-+  beforeEach(() => {
-+    schemaOptionsByKey.value = {};
-+    loadingSchemaOptionsByKey.value = {};
-+    schemaOptionRequests.clear();
-+    schemaOptionRequestGenerations.clear();
-+    listSchemas.mockReset();
-+  });
-+
-+  it("re-reads the target database instead of reusing its cached list", async () => {
-+    const picker = useSchemaOptions();
-+    listSchemas.mockResolvedValueOnce(["public"]).mockResolvedValueOnce(["public", "reporting"]);
-+
-+    await picker.loadSchemaOptions("c1", "app");
-+    expect(picker.getSchemaOptionsForDb("c1", "app")).toEqual(["public"]);
-+
-+    await picker.loadSchemaOptions("c1", "app", true);
-+    expect(listSchemas).toHaveBeenCalledTimes(2);
-+    expect(listSchemas).toHaveBeenLastCalledWith("c1", "app");
-+    expect(picker.getSchemaOptionsForDb("c1", "app")).toEqual(["public", "reporting"]);
-+  });
-+
-+  it("does not let an older in-flight response overwrite the forced refresh", async () => {
-+    const picker = useSchemaOptions();
-+    let resolveStale: ((names: string[]) => void) | undefined;
-+    listSchemas
-+      .mockImplementationOnce(
-+        () =>
-+          new Promise<string[]>((resolve) => {
-+            resolveStale = resolve;
-+          }),
-+      )
-+      .mockResolvedValueOnce(["public", "reporting"]);
-+
-+    const stale = picker.loadSchemaOptions("c1", "app");
-+    await vi.waitFor(() => expect(listSchemas).toHaveBeenCalledTimes(1));
-+    const fresh = picker.loadSchemaOptions("c1", "app", true);
-+    await vi.waitFor(() => expect(listSchemas).toHaveBeenCalledTimes(2));
-+
-+    resolveStale?.(["public"]);
-+    await stale;
-+    await fresh;
-+
-+    expect(picker.getSchemaOptionsForDb("c1", "app")).toEqual(["public", "reporting"]);
-+    expect(picker.isLoadingSchemas("c1", "app")).toBe(false);
-+  });
-+});
 ```
 
-**File**: `apps/desktop/src/composables/useSchemaOptions.ts` (modified, +22/-11)
+**File**: `apps/desktop/src/composables/__tests__/useDataGridEditor.spec.ts` (modified, +163/-1)
 ```diff
-@@ -2,7 +2,7 @@ import { useConnectionStore } from "@/stores/connectionStore";
- import { isSchemaAware as isSchemaAwareType, isSingleDatabase, usesTreeSchemaMode } from "@/lib/database/databaseCapabilities";
- import { sortSidebarNames } from "@/lib/database/databaseTree";
- import { filterSchemaNamesForConnection } from "@/lib/database/visibleDatabases";
--import { loadingSchemaOptionsByKey, schemaOptionsByKey } from "@/lib/database/schemaOptionsCache";
-+import { invalidateSchemaOptionsCache, loadingSchemaOptionsByKey, schemaOptionRequestGenerations, schemaOptionRequests, schemaOptionsByKey } from "@/lib/database/schemaOptionsCache";
- import type { ConnectionConfig } from "@/types/database";
+@@ -1,5 +1,5 @@
+ // @vitest-environment happy-dom
+-import { computed, createApp, nextTick, ref, type Ref } from "vue";
++import { computed, createApp, defineComponent, h, KeepAlive, nextTick, ref, type Ref } from "vue";
+ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+ import { clearDataGridPendingSnapshot, dataGridPendingChangesState, DATA_GRID_QUICK_ENTRY_DRAFT_ROW_ID, useDataGridEditor, type CustomSaveHandler } from "@/composables/useDataGridEditor";
+ import { clearDataGridClipboardCopy, parseDataGridClipboard, rememberDataGridClipboardCopy } from "@/lib/dataGrid/dataGridClipboard";
+@@ -207,6 +207,168 @@ describe("pending result changes before execution", () => {
+     app = undefined;
+     expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
+   });
++
++  it("clears pending state after committing when a snapshot was captured while editing (#16677)", async () => {
++    mocks.prepareDataGridSave.mockReset().mockResolvedValue({ statements: ["UPDATE people SET last='CC'"], rollbackStatements: [] });
++    mocks.executeBatch.mockReset().mockResolvedValue({ affected_rows: 1 });
++    mocks.getConfig.mockReset().mockReturnValue(undefined);
++    mocks.addHistory.mockReset().mockResolvedValue(undefined);
++
++    const editor = mountEditor();
++    editor.startEdit(0, 2);
++    editor.editValue.value = "CC";
++    // Simulate a scroll or tab-switch snapshot landing while the cell editor is open.
++    editor.savePendingSnapshot(true, true);
++    editor.commitEdit();
++    expect(editor.hasPendingChanges.value).toBe(true);
++    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBe("pending");
++
++    await editor.saveChanges();
++    expect(editor.hasPendingChanges.value).toBe(false);
++    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
++
++    // Unmounting afterwards must not resurrect the stale cached editingCell either.
++    app!.unmount();
++    app = undefined;
++    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
++  });
++
++  it("clears stale cached state after KeepAlive reactivation and commit, undo, or rollback (#16677)", async () => {
++    const show = ref(true);
++    let editor!: ReturnType<typeof useDataGridEditor>;
++    host = document.createElement("div");
++    document.body.append(host);
++    const GridChild = defineComponent({
++      setup() {
++        editor = createEditor(undefined, true, key, undefined, [["AA", null, "BB"]]);
++        editor.discardChanges();
++        return () => h("div");
++      },
++    });
++    app = createApp({
++      setup() {
++        return () => h(KeepAlive, null, { default: () => (show.value ? h(GridChild) : null) });
++      },
++    });
++    app.mount(host);
++
++    editor.applyCellValue(0, 2, "CC");
++    show.value = false;
++    await nextTick();
++    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBe("pending");
++
++    show.value = true;
++    await nextTick();
++    editor.undoPendingChange();
++    expect(editor.hasPendingChanges.value).toBe(false);
++    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
++
++    // Even after a subsequent unmount, the old deactivated snapshot is gone.
++    app.unmount();
++    app = undefined;
++    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
++  });
++
++  it("ignores untouched blank rows and unmodified cell editors while protecting modified inline drafts (#16677)", async () => {
++    const editor = mountEditor();
++    editor.addRow();
++    await nextTick();
++    expect(editor.hasPendingChanges.value).toBe(false);
++    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
++
++    // Unmounting with only an untouched blank row and unmodified editor must stay clean.
++    app!.unmount();
++    app = undefined;
++    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
++
++    const second = mountEditor();
++    second.startEdit(0, 2);
++    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
++    app!.unmount();
++    app = undefined;
++    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
++
++    // A genuinely modified inline draft must still block query execution after unmount.
++    const third = mountEditor();
++    third.startEdit(0, 2);
++    third.editValue.value = "CC";
++    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBe("pending");
++    app!.unmount();
++    app = undefined;
++    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBe("pending");
++  });
++
++  it("cancels a debounced scroll snapshot when saving so stale edits cannot be written back (#16677)", async () => {
++    vi.useFakeTimers();
++    try {
++      mocks.prepareDataGridSave.mockReset().mockResolvedValue({ statements: ["UPDATE people SET last='CC'"], rollbackStatements: [] });
++      mocks.executeBatch.mockReset().mockResolvedValue({ affe
+```
+
+**File**: `apps/desktop/src/composables/useDataGridActions.ts` (modified, +29/-1)
+```diff
+@@ -15,6 +15,8 @@ import { loadVirtualRowIdentifier } from "@/lib/table/virtualRowIdentifier";
  import * as api from "@/lib/backend/api";
- 
-@@ -24,7 +24,6 @@ export function useSchemaOptions() {
- 
-   const schemaOptions = schemaOptionsByKey;
-   const loadingSchemaOptions = loadingSchemaOptionsByKey;
--  const schemaRequests = new Map<string, Promise<void>>();
- 
-   function cacheKey(connectionId: string, database: string) {
-     return schemaOptionsCacheKey(connectionId, database, connectionStore.getConfig(connectionId)?.show_system_schemas === true);
-@@ -34,30 +33,42 @@ export function useSchemaOptions() {
-     return isSchemaAwareType(connectionStore.getConfig(connectionId)?.db_type);
-   }
- 
--  async function loadSchemaOptions(connectionId: string, database: string) {
-+  async function loadSchemaOptions(connectionId: string, database: string, force = false) {
-     if (!isSchemaAware(connectionId)) return;
-     const connection = connectionStore.getConfig(connectionId);
-     const dbType = connection?.db_type;
-     if (!database && !isSingleDatabase(dbType) && !usesTreeSchemaMode(dbType)) return;
-+
-+    // A forced read is a metadata freshness boundary: the picker may be holding
-+    // a list loaded before the schema set changed, or before the AI chat was
-+    // retargeted to this database (#16609). Drop both in-flight and cached
-+    // answers for the scope before starting the replacement request.
-+    if (force) invalidateSchemaOptionsCache(connectionId, database);
-     const key = cacheKey(connectionId, database);
--    if (hasSchemaOptionsCacheEntry(schemaOptions.value, key)) return;
--    const pending = schemaRequests.get(key);
--    if (pending) return pending;
-+    if (!force && hasSchemaOptionsCacheEntry(schemaOptions.value, key)) return;
-+    const pending = schemaOptionRequests.get(key);
-+    if (pending && !force) return pending;
-+
-+    const generation = (schemaOptionRequestGenerations.get(key) ?? 0) + 1;
-+    schemaOptionRequestGenerations.set(key, generation);
- 
-     const request = (async () => {
-       loadingSchemaOptions.value[key] = true;
-       try {
-         await connectionStore.ensureConnected(connectionId, { activate: false });
--        schemaOptions.value[key] = schemaOptionsForConnection(await api.listSchemas(connectionId, database), connection, database);
-+        const names = schemaOptionsForConnection(await api.listSchemas(connectionId, database), connection, database);
-+        if (schemaOptionRequestGenerations.get(key) === generation) schemaOptions.value[key] = names;
-       } catch (e) {
--        schemaOptions.value[key] = [];
-+        if (schemaOptionRequestGenerations.get(key) === generation) schemaOptions.value[key] = [];
-         throw e;
-       } finally {
--        loadingSchemaOptions.value[key] = false;
--        schemaRequests.delete(key);
-+        if (schemaOptionRequestGenerations.get(key) === generation) {
-+          loadingSchemaOptions.value[key] = false;
-+          schemaOptionRequests.delete(key);
-+        }
-       }
-     })();
--    schemaRequests.set(key, request);
-+    schemaOptionRequests.set(key, request);
-     return request;
-   }
- 
-```
-
-**File**: `apps/desktop/src/lib/database/schemaOptionsCache.ts` (modified, +17/-2)
-```diff
-@@ -12,14 +12,29 @@ import { ref } from "vue";
- export const schemaOptionsByKey = ref<Record<string, string[]>>({});
- export const loadingSchemaOptionsByKey = ref<Record<string, boolean>>({});
- 
-+/**
-+ * In-flight list requests and the generation they were started under. They are
-+ * shared with the cache so a forced refresh can supersede an older request;
-+ * without the generation guard, a slow stale response would write itself back
-+ * after the refresh and restore the very list we just dropped (#16609).
-+ */
-+export const schemaOptionRequests = new Map<string, Promise<void>>();
-+export const schemaOptionRequestGenerations = new Map<string, number>();
-+
- /**
-  * Drops the cached schema lists for a connection, or for a single database of it.
-  * Keys are `<connectionId>:<database>:<system filter>`, so a database-scoped
-  * invalidation matches both system-schema variants without touching other databases.
-+ * A generation bump also makes any in-flight response for those keys obsolete.
-  */
- export function invalidateSchemaOptionsCache(connectionId: string, database?: string): void {
-   const prefix = database === undefined ? `${connectionId}:` : `${connectionId}:${database}:`;
--  for (const key of Object.keys(schemaOptionsByKey.value)) {
--    if (key.startsWith(prefix)) delete schemaOptionsByKey.value[key];
-+  const affected = new Set([...Object.keys(schemaOptionsByKey.value), ...Object.keys(loadingSchemaOptionsByKey.value), ...schemaOptionRequests.keys(), ...schemaOptionRequestGenerations.keys()]);
-+  for (const key of affected) {
-+    if (!key.startsWith(prefix)) continue;
-+    delete schemaOptionsByKey.value[key];
-+    delete loadingSchemaOptionsByKey.value[key];
-+    schemaOptionRequests.delete(key);
-+    schemaOptionRequestGenerations.set(key, (schemaOptionRequestGenerations.get(key) ?? 0) + 1);
-   }
+ import type { ColumnInfo, QueryTab } from "@/types/database";
+ import { useToast } from "@/composables/useToast";
++import { dataGridPendingChangesState } from "@/composables/useDataGridEditor";
++import { tabResultGroupPendingChangesState } from "@/lib/dataGrid/dataGridPendingChanges";
+ import { effectiveDatabaseTypeForConnection, metadataSchemaForConnection } from "@/lib/database/jdbcDialect";
+ import { invalidateTableMetadataCache, loadTableColumns, loadTableMetadata, TABLE_METADATA_CACHE_TTL_MS } from "@/lib/metadata/tableMetadataCache";
+ import { isDataTabMetadataLifecycleStale } from "@/lib/sidebar/dataTabOpenPolicy";
+@@ -45,7 +47,11 @@ function visibleQuerySortColumns(columns: string[], hiddenColumnIndexes: number[
+   return { resultColumns, columnIndex: visibleColumnIndex };
  }
+ 
+-export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>) {
++export interface UseDataGridActionsOptions {
++  confirmReplacePendingResultChanges?: (tab: QueryTab, options?: { allowPrompt?: boolean }) => Promise<"proceed" | "cancelled" | "busy">;
++}
++
++export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>, options: UseDataGridActionsOptions = {}) {
+   const { t } = useI18n();
+   const { toast } = useToast();
+   const connectionStore = useConnectionStore();
+@@ -54,6 +60,20 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
+   const pendingDataReloads = new Set<QueryTab>();
+   const metadataRequests = new WeakMap<QueryTab, object>();
+ 
++  async function allowResultGroupReload(tab: QueryTab, intent?: DataGridReloadIntent): Promise<boolean> {
++    const allowPrompt = intent !== "auto-refresh";
++    if (options.confirmReplacePendingResultChanges) {
++      return (await options.confirmReplacePendingResultChanges(tab, { allowPrompt })) === "proceed";
++    }
++    const state = tabResultGroupPendingChangesState(tab);
++    if (!allowPrompt) return state === undefined;
++    if (state === "saving") {
++      toast(t("grid.queryWhileSaving"), 5000);
++      return false;
++    }
++    return state === undefined;
++  }
++
+   // A data-grid action names the tab that emitted the event, so a queued
+   // or late-routed event cannot fall back to whichever tab is active now.
+   function resolveActionTab(tabId: string | undefined): QueryTab | undefined {
+@@ -328,6 +348,7 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
+     const startedAt = performance.now();
+     const elapsed = () => `${Math.round(performance.now() - startedAt)}ms`;
+     if (tab.mode === "data" && tableMetaForDataTab(tab)) {
++      if (intent === "auto-refresh" && dataGridPendingChangesState(tab.id, tab.id, tab.resultViewGeneration)) return;
+       if (pendingDataReloads.has(tab)) return;
+       pendingDataReloads.add(tab);
+       const registered = queryStore.tabs.includes(tab);
+@@ -556,6 +577,7 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
+     if ((intent === "refresh" || intent === "auto-refresh" || intent === "row-identifier-change") && tab.mode === "query" && (tab.results?.length ?? 0) > 1) {
+       const resultGroupSql = tab.resultBaseSql || tab.lastExecutedSql || tab.sql;
+       if (!resultGroupSql.trim()) return;
++      if (!(await allowResultGroupReload(tab, intent))) return;
+       tab.resultSortColumn = undefined;
+       tab.resultSortColumnIndex = undefined;
+       tab.resultSortDirection = undefined;
+@@ -571,6 +593,9 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
+       });
+       return;
+     }
++    if (tab.mode === "query" && intent === "auto-refresh" && !(await allowResultGroupReload(tab, intent))) {
++      return;
++    }
+     if (tab.resultSortedSql) {
+       const sortColumns = visibleQuerySortColumns(tab.result?.columns ?? [], tab.result?.hidden_column_indexes, tab.resultSortColumnIndex ?? -1);
+       const rebuildHiddenKeySort = !!tab.result?.hidden_column_indexes?.length && tab.resultSortMode === "database" && !!tab.resultSortDirection && !!tab.resultSortColumn && !!sortColumns;
+@@ -605,6 +630,9 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
+       });
+       return;
+     }
++    if (tab.mode === "query" && (tab.results?.length ?? 0) > 1 && !(await allowResultGroupReload(tab, intent))) {
++      return;
++    }
+     await queryStore.executeCurrentTab();
+   }
+ 
 ```
 
 ---
 
-### Incident Patch 3: `1ab9de0b` (2026-12-10)
-**Commit Message**: fix(oracle): honor configured connection timeout
+### Incident Patch 3: `2878b9bd` (2026-12-12)
+**Commit Message**: fix(web): start table exports without waiting for progress events (#16895)
 
-**File**: `agents/drivers/oracle-go/main.go` (modified, +118/-4)
+Submit the export before subscribing to SSE so a proxy waiting for the first event cannot block the request. Replay the latest progress for fast exports and keep existing subscribers connected for older clients.
+
+Fixes #16893
+
+**File**: `apps/desktop/src/lib/backend/__tests__/tableExportStart.spec.ts` (added, +55/-0)
 ```diff
-@@ -42,6 +42,15 @@ const maxAgentSessions = 256
- const oracleLegacyLOBMaxMajorVersion = 10
- const oracleDatabaseVersionProbeTimeout = 3 * time.Second
- 
-+// Oracle 自身的默认值，仅在旧客户端未下发 connect_timeout_secs 时兜底。
-+// 配置值只受 maxOracleConnectTimeoutSecs 约束（与 Rust 侧
-+// ConnectionConfig::effective_connect_timeout_secs 的 1..300 保持一致）。
-+const (
-+	defaultOracleConnectTimeout = 15 * time.Second
-+	defaultOracleTestTimeout    = 5 * time.Second
-+	maxOracleConnectTimeoutSecs = 300
-+)
+@@ -0,0 +1,55 @@
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { startTableExport } from "@/lib/backend/http";
++import type { TableExportRequest } from "@/lib/backend/tauri";
 +
- const oracleDatabaseVersionSQL = `
- SELECT VERSION
- FROM PRODUCT_COMPONENT_VERSION
-@@ -327,6 +336,23 @@ type connectParams struct {
- 	ConnectionString string `json:"connection_string"`
- 	// DriverProfile 由 DBX 下传；"oci" 走 OCI（thick）驱动，其余走内置的 thin 驱动。
- 	DriverProfile string `json:"driver_profile"`
-+	// ConnectTimeoutSecs 是 DBX 下发的有效连接超时（秒）。旧客户端不下发，
-+	// 因此各建连入口仍保留自己的默认值作为兜底。
-+	ConnectTimeoutSecs int `json:"connect_timeout_secs"`
-+}
++const request: TableExportRequest = { exportId: "export-1", connectionId: "local", database: "test", tableName: "orders", filePath: "orders.csv", format: "csv" };
 +
-+// effectiveConnectTimeout 返回本次建连预算。传入的 fallback 只用于
-+// ConnectTimeoutSecs 缺省/非法的旧客户端；配置值不会被 fallback 压低，
-+// 只按 maxOracleConnectTimeoutSecs 截断。
-+func (p connectParams) effectiveConnectTimeout(fallback time.Duration) time.Duration {
-+	if p.ConnectTimeoutSecs <= 0 {
-+		return fallback
-+	}
-+	secs := p.ConnectTimeoutSecs
-+	if secs > maxOracleConnectTimeoutSecs {
-+		secs = maxOracleConnectTimeoutSecs
-+	}
-+	return time.Duration(secs) * time.Second
- }
- 
- // usesOCIProfile 判断本次连接是否选择了 OCI（thick）驱动。
-@@ -1168,7 +1194,7 @@ func (s *server) dispatch(method string, params map[string]json.RawMessage) (any
- 		if err := decodeParams(params, &cp); err != nil {
- 			return nil, false, err
- 		}
--		db, err := openAndPingDB(cp, 5*time.Second)
-+		db, err := openAndPingDB(cp, cp.effectiveConnectTimeout(defaultOracleTestTimeout))
- 		if err != nil {
- 			return nil, false, err
- 		}
-@@ -1376,11 +1402,12 @@ func (s *server) connect(params connectParams) error {
- 		return nil
- 	}
- 	_ = s.disconnect()
--	db, err := openConfiguredSessionDB(params, 15*time.Second)
-+	timeout := params.effectiveConnectTimeout(defaultOracleConnectTimeout)
-+	db, err := openConfiguredSessionDB(params, timeout)
- 	if err != nil {
- 		return err
- 	}
--	majorVersion, versionKnown := oracleServerMajorVersion(db, 15*time.Second)
-+	majorVersion, versionKnown := oracleServerMajorVersion(db, timeout)
- 	s.db = db
- 	s.params = params
- 	s.legacyLOBFetchDeferred = shouldUseLegacyOracleLOBFetch(params, majorVersion, versionKnown)
-@@ -1510,7 +1537,10 @@ func (s *server) ensureLegacyOracleLOBFetch() error {
- 		s.legacyLOBFetchDeferred = false
- 		return nil
- 	}
--	db, err := openConfiguredSessionDB(effectiveParams, 15*time.Second)
-+	db, err := openConfiguredSessionDB(
-+		effectiveParams,
-+		effectiveParams.effectiveConnectTimeout(defaultOracleConnectTimeout),
-+	)
- 	if err != nil {
- 		return err
- 	}
-@@ -1687,6 +1717,12 @@ func openDBWithStringConverter(params connectParams, stringConverter converters.
- }
- 
- func openAndPingDB(params connectParams, timeout time.Duration) (*sql.DB, error) {
-+	// OCI（godror）的 Ping 只认连接串里的 connect_timeout，不认 context
-+	// deadline（godror README），因此把本次实际预算写回参数，供
-+	// buildOCIDSN 注入。thin 路径由 pingDB 的 ctx 约束，不读取该值。
-+	if secs := int(timeout / time.Second); secs > 0 {
-+		params.ConnectTimeoutSecs = secs
-+	}
- 	db, err := openDB(params)
- 	if err != nil {
- 		return nil, err
-@@ -1780,12 +1816,14 @@ func buildDSN(params connectParams) string {
- 		}
- 		values := parsed.Query()
- 		setOracleDefaultPrefetchRows(values)
-+		setOracleDefaultConnectTimeoutValues(values, params.ConnectTimeoutSecs)
- 		parsed.RawQuery = values.Encode()
- 		return parsed.String()
- 	}
- 	username := params.Username
- 	options := parseURLParams(params.URLParams)
- 	setOracleDefaultPrefetchRowsMap(options)
-+	setOracleDefaultConnectTimeoutMap(options, params.ConnectTimeoutSecs)
- 	if params.SysDBA {
- 		options["AUTH TYPE"] = "SYSDBA"
- 	}
-@@ -1830,6 +1868,82 @@ func setOracleDefaultPrefetchRowsMap(options map[string]string) {
- 	options["PREFETCH_ROWS"] = oracleDefaultPrefetchRows
- }
- 
-+// go-ora 的 Dialer 默认只给 60s 建连超时（configurations.ParseConfig），
-+// 用户配置更大的预算必须在 DSN 里显式下发，否则 TCP 建连会先被截断。
-+const oracleConnectTimeoutOption = "CONNECTION TIMEOUT"
++describe("web table export", () => {
++  afterEach(() => vi.unstubAllGlobals());
 +
-+type oracleConnectTimeoutKeyKind int
++  it.each(["Done", "Error", "Cancelled"] as const)("starts before opening the progress stream and handles an immediate %s", async (status) => {
++    const post = vi.fn().mockResolvedValue(Response.json({ exportId: request.exportId }));
++    vi.stubGlobal("fetch", post);
++    const link = { href: "", click: vi.fn() };
++    vi.stubGlobal("document", { createElement: () => link });
 +
-+const (
-+	oracleTimeoutKeyNone oracleConnectTimeoutKeyKind = iota
-+	oracleTimeoutKeyCanonical
-+	// go-ora 只解析带空格的 CONNECT/CONNECTION TIMEOUT；下划线写法是常见
-+	// 笔误，识别后按原值改写成驱动可读的键，避免既忽略用户意图又覆盖配置。
-+	oracleTimeoutKeyAlias
-+)
++    const streams: ProgressStream[] = [];
++    class ProgressStream {
++      close = vi.fn();
++      onmessage?: (event: { data: string }) => void;
++      constructor(readonly url: string) {
++        streams.push(this);
++      }
++    }
++    vi.stubGlobal("EventSource", ProgressStream);
 +
-+func setOracleDefaultConnectTimeoutValues(values url.Values, secs int) {
-+	var aliasValue []string
-+	hasAlias, hasCanonical := false, false
-+	for key, entries := range values {
-+		switch classifyOracleConnectTimeoutKey(key) {
-+		case oracleTimeoutKeyCanonical:
-+			hasCanonical = true
-+		case oracleTimeoutKeyAlias:
-+			if !hasAlias {
-+				aliasValue = entries
-+			}
-+			hasAlias = true
-+			// go-ora 会把不认识的键当成致命错误，必须先移除再改写。
-+			delete(values, key)
-+		}
-+	}
-+	switch {
-+	case hasCanonical:
-+	case hasAlias:
-+		values[oracleConnectTimeoutOption] = aliasValue
-+	case secs > 0:
-+		values.Set(oracleConnectTimeoutOption, 
++    const onProgress = vi.fn();
++    const result = startTableExport(request, onProgress);
++    expect(post).toHaveBeenCalledWith("/api/export/table", expect.objectContaining({ method: "POST", body: JSON.stringify({ request }) }));
++    expect(streams).toHaveLength(0);
++    await vi.waitFor(() => expect(streams).toHaveLength(1));
++    const [source] = streams;
++    expect(source.url).toBe("/api/export/table/progress/export-1");
++
++    const progress = { exportId: request.exportId, tableName: request.tableName, status, rowsExported: 12, totalRows: 12, errorMessage: status === "Error" ? "export interrupted" : undefined };
++    source.onmessage?.({ data: JSON.stringify(progress) });
++    if (status === "Error") {
++      await expect(result).rejects.toThrow("export interrupted");
++    } else {
++      await expect(result).resolves.toEqual(progress);
++    }
++    expect(post).toHaveBeenCalledOnce();
++    expect(onProgress).toHaveBeenCalledWith(progress);
++    expect(source.close).toHaveBeenCalledOnce();
++    expect(link.click).toHaveBeenCalledTimes(status === "Done" ? 1 : 0);
++    if (status === "Done") expect(link.href).toBe("/api/export/table/download/export-1");
++  });
++
++  it("does not subscribe when the server rejects the export", async () => {
++    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ message: "rejected" }, { status: 400 })));
++    const stream = vi.fn();
++    vi.stubGlobal("EventSource", stream);
++    await expect(startTableExport(request, vi.fn())).rejects.toThrow("rejected");
++    expect(stream).not.toHaveBeenCalled();
++  });
++});
 ```
 
-**File**: `agents/drivers/oracle-go/main_test.go` (modified, +157/-0)
+**File**: `apps/desktop/src/lib/backend/http.ts` (modified, +3/-9)
 ```diff
-@@ -9,6 +9,7 @@ import (
- 	"fmt"
- 	"io"
- 	"math"
-+	"net"
- 	"net/url"
- 	"os"
- 	"reflect"
-@@ -5908,3 +5909,159 @@ func TestOraclePlanTableNamePrefersSessionUserTable(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestEffectiveConnectTimeout(t *testing.T) {
-+	cases := []struct {
-+		name     string
-+		secs     int
-+		fallback time.Duration
-+		want     time.Duration
-+	}{
-+		{name: "missing config keeps the caller default", secs: 0, fallback: 15 * time.Second, want: 15 * time.Second},
-+		{name: "negative config keeps the caller default", secs: -1, fallback: 5 * time.Second, want: 5 * time.Second},
-+		{name: "configured value beats the legacy default", secs: 60, fallback: 5 * time.Second, want: 60 * time.Second},
-+		{name: "configured value is clamped to the shared maximum", secs: 500, fallback: 15 * time.Second, want: 300 * time.Second},
-+	}
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			params := connectParams{ConnectTimeoutSecs: tc.secs}
-+			if got := params.effectiveConnectTimeout(tc.fallback); got != tc.want {
-+				t.Fatalf("effectiveConnectTimeout() = %v, want %v", got, tc.want)
-+			}
-+		})
-+	}
-+}
-+
-+func TestDecodeParamsKeepsConfiguredConnectTimeout(t *testing.T) {
-+	var params connectParams
-+	if err := decodeParams(map[string]json.RawMessage{
-+		"connect_timeout_secs": json.RawMessage(`45`),
-+	}, &params); err != nil {
-+		t.Fatalf("decodeParams() error: %v", err)
-+	}
-+	if got := params.effectiveConnectTimeout(defaultOracleConnectTimeout); got != 45*time.Second {
-+		t.Fatalf("config timeout = %v, want 45s", got)
-+	}
-+}
-+
-+// A listener that accepts but never speaks the Oracle protocol keeps the
-+// handshake blocked, so the only way test_connection can finish in ~1s is the
-+// configured budget overriding the legacy 5s default.
-+func TestTestConnectionHonorsConfiguredTimeout(t *testing.T) {
-+	listener, err := net.Listen("tcp", "127.0.0.1:0")
-+	if err != nil {
-+		t.Fatalf("listen: %v", err)
-+	}
-+	defer listener.Close()
-+	port := listener.Addr().(*net.TCPAddr).Port
-+	params := map[string]json.RawMessage{
-+		"host":                 json.RawMessage(`"127.0.0.1"`),
-+		"port":                 json.RawMessage(strconv.Itoa(port)),
-+		"database":             json.RawMessage(`"ORCLPDB1"`),
-+		"username":             json.RawMessage(`"u"`),
-+		"password":             json.RawMessage(`"p"`),
-+		"connect_timeout_secs": json.RawMessage(`1`),
-+	}
-+	started := time.Now()
-+	if _, _, err := newServer().dispatch("test_connection", params); err == nil {
-+		t.Fatal("test_connection against a silent listener must fail")
-+	}
-+	elapsed := time.Since(started)
-+	if elapsed < 900*time.Millisecond {
-+		t.Fatalf("test_connection returned after %v, want it to wait for the configured 1s budget", elapsed)
-+	}
-+	if elapsed > 4*time.Second {
-+		t.Fatalf("test_connection waited %v, want about the configured 1s budget", elapsed)
-+	}
-+}
-+
-+// connect is the entry the desktop app uses and has its own 15s legacy
-+// default, so the same silent listener has to prove that path honors the
-+// configured budget too.
-+func TestConnectHonorsConfiguredTimeout(t *testing.T) {
-+	listener, err := net.Listen("tcp", "127.0.0.1:0")
-+	if err != nil {
-+		t.Fatalf("listen: %v", err)
-+	}
-+	defer listener.Close()
-+	port := listener.Addr().(*net.TCPAddr).Port
-+	params := map[string]json.RawMessage{
-+		"host":                 json.RawMessage(`"127.0.0.1"`),
-+		"port":                 json.RawMessage(strconv.Itoa(port)),
-+		"database":             json.RawMessage(`"ORCLPDB1"`),
-+		"username":             json.RawMessage(`"u"`),
-+		"password":             json.RawMessage(`"p"`),
-+		"connect_timeout_secs": json.RawMessage(`1`),
-+	}
-+	started := time.Now()
-+	if _, _, err := newServer().dispatch("connect", params); err == nil {
-+		t.Fatal("connect against a silent listener must fail")
-+	}
-+	elapsed := time.Since(started)
-+	if elapsed < 900*time.Millisecond {
-+		t.Fatalf("connect returned after %v, want it to wait for the configured 1s budget", elapsed)
-+	}
-+	if elapsed > 4*time.Second {
-+		t.Fatalf("connect waited %v, want about the configured 1s budget", elapsed)
-+	}
-+}
-+
-+func TestBuildDSNCarriesConfiguredConnectTimeout(t *testing.T) {
-+	dsn := buildDSN(connectParams{
-+		Host:               "db.example.com",
-+		Port:               1521,
-+		Database:           "XE",
-+		Username:           "scott",
-+		Password:           "tiger",
-+		ConnectTimeoutSecs: 120,
-+	})
-+	config, err := configurations.ParseConfig(dsn)
-+	if err != nil {
-+		t.Fatalf("go-ora rejected the generated DSN: %v (dsn: %s)", err, dsn)
-+	}
-+	if config.SessionInfo.ConnectTimeout != 120*time.Second {
-+		t.Fatalf("thin driver connect timeout = %v, want 120s; dsn: %s", config.SessionInfo.ConnectTimeout, dsn)
-+	}
-+}
-+
-+func TestBuildDSNPreservesUserConnectTimeout(t *testing.T) {
-+	cases := map[string]connectParams{
-+		"url params": {
-+			Host: "h", Port: 1521, Database: "XE", Username: "u", Password: "p",
-+			URLParams:          "CONNECTION+TIMEOUT=5",
-+			ConnectTimeoutSecs: 120,
-+		},
-+		"conne
+@@ -4047,9 +4047,11 @@ export async function recordDatabaseExportDestination(_directory: string): Promi
+ 
+ export async function startTableExport(request: TableExportRequest, onProgress: (progress: TableExportProgress) => void): Promise<TableExportProgress> {
+   const { exportId } = request;
++  // A proxy may hold the SSE response until the first progress event. The server
++  // replays the latest event even if a small table finishes before we subscribe.
++  await post("/api/export/table", { request });
+ 
+   return new Promise((resolve, reject) => {
+-    let started = false;
+     let settled = false;
+     const eventSource = new EventSource(apiUrl(`/api/export/table/progress/${exportId}`));
+ 
+@@ -4060,14 +4062,6 @@ export async function startTableExport(request: TableExportRequest, onProgress:
+       callback();
+     };
+ 
+-    eventSource.onopen = () => {
+-      if (started) return;
+-      started = true;
+-      post("/api/export/table", { request }).catch((error) => {
+-        finish(() => reject(error));
+-      });
+-    };
+-
+     eventSource.onmessage = (event) => {
+       const progress: TableExportProgress = JSON.parse(event.data);
+       onProgress(progress);
 ```
 
-**File**: `agents/drivers/oracle-go/oci_dsn.go` (modified, +43/-8)
+**File**: `crates/dbx-web/src/routes/table_export.rs` (modified, +74/-18)
 ```diff
-@@ -3,7 +3,9 @@ package main
- import (
- 	"errors"
- 	"fmt"
-+	"regexp"
- 	"strings"
-+	"time"
- )
+@@ -17,6 +17,7 @@ use serde::Deserialize;
  
- // OCI（thick）连接的 DSN 构造。
-@@ -29,10 +31,17 @@ func buildOCIDSN(params connectParams) (string, error) {
- 	if _, _, err := oracleLegacyOptions(check); err != nil {
- 		return "", err
- 	}
--	target := ociConnectTarget(params)
-+	target, timeoutApplies := ociConnectTarget(params)
- 	if target == "" {
- 		return "", errors.New("OCI connection requires a host with a service name, or a TNS alias")
- 	}
-+	if timeoutApplies {
-+		// godror 的 Ping/Open 只认连接串里的超时，不认 context deadline，
-+		// 因此（没有自带 Oracle Net 超时的）描述符必须带上用户配置的预算。
-+		if secs := int(params.effectiveConnectTimeout(0) / time.Second); secs > 0 {
-+			target = withOCIDescriptorConnectTimeout(target, secs)
-+		}
-+	}
- 	fields := []string{
- 		"connectString=" + ociLogfmtValue(target),
- 		"user=" + ociLogfmtValue(params.Username),
-@@ -49,32 +58,58 @@ func buildOCIDSN(params connectParams) (string, error) {
+ use crate::error::AppError;
+ use crate::routes::export_download::{attachment_content_disposition, export_download_filename};
++use crate::sse::{TransferProgressChannel, TransferReplayEventKind};
+ use crate::state::{WebExportFile, WebState};
  
- // ociConnectTarget 返回 OCI 连接目标：完整连接描述符或 TNS 别名。
- //
-+// 第二个返回值表示目标是否可以追加 CONNECT_TIMEOUT。TNS 别名做不到
-+// （别名不能携带 Easy Connect 参数，其超时由 tnsnames.ora/Oracle Net 决定），
-+// 其余形式：DBX 自建的描述符，以及用户提供的单个 (DESCRIPTION=...) 描述符，
-+// 都可以在未显式声明 CONNECT_TIMEOUT 时补上用户配置的预算；
-+// (DESCRIPTION_LIST=...)、带 Easy Connect 参数或已声明超时的描述符保持原样。
-+//
- // 优先使用 DBX 下发的连接串（oci8 或 thin 形式，两种都按同一套规则解析），
- // 没有连接串时退回 host + port + 服务名，保证手工构造的连接也能用。
--func ociConnectTarget(params connectParams) string {
-+func ociConnectTarget(params connectParams) (string, bool) {
- 	info := parseOracleJDBCURL(params.ConnectionString)
- 	switch info.Kind {
- 	case "descriptor":
--		return info.Descriptor
-+		return info.Descriptor, true
- 	case "tns":
--		return info.Database
-+		return info.Database, false
- 	case "service":
--		return ociDescriptor(info.Host, info.Port, "SERVICE_NAME", info.Database)
-+		return ociDescriptor(info.Host, info.Port, "SERVICE_NAME", info.Database), true
- 	case "sid":
--		return ociDescriptor(info.Host, info.Port, "SID", info.Database)
-+		return ociDescriptor(info.Host, info.Port, "SID", info.Database), true
- 	}
- 	host := strings.TrimSpace(params.Host)
- 	database := strings.TrimSpace(params.Database)
- 	if host == "" || database == "" {
--		return ""
-+		return "", false
- 	}
- 	port := params.Port
- 	if port <= 0 {
- 		port = 1521
- 	}
--	return ociDescriptor(host, port, "SERVICE_NAME", database)
-+	return ociDescriptor(host, port, "SERVICE_NAME", database), true
-+}
-+
-+// withOCIDescriptorConnectTimeout 在 DESCRIPTION 层追加 CONNECT_TIMEOUT，
-+// 等价于 Easy Connect 的 connect_timeout；只处理单个 DESCRIPTION 描述符，
-+// 已声明该参数或带 Easy Connect 参数的目标保持原样。Oracle Net 允许在
-+// 参数名与等号周围加空白，因此按语法而非固定字符串识别。
-+func withOCIDescriptorConnectTimeout(descriptor string, secs int) string {
-+	trimmed := strings.TrimSpace(descriptor)
-+	if secs <= 0 || !strings.HasSuffix(trimmed, ")") || !oracleOCIDescriptionPrefixRegexp.MatchString(trimmed) {
-+		return descriptor
-+	}
-+	if oracleOCIConnectTimeoutRegexp.MatchString(trimmed) {
-+		return descriptor
-+	}
-+	return trimmed[:len(trimmed)-1] + fmt.Sprintf("(CONNECT_TIMEOUT=%d)", secs) + ")"
+ #[derive(Deserialize)]
+@@ -31,6 +32,23 @@ pub struct CancelExportRequest {
+     pub export_id: String,
  }
  
-+var (
-+	oracleOCIDescriptionPrefixRegexp = regexp.MustCompile(`(?i)^\(\s*DESCRIPTION\s*=`)
-+	oracleOCIConnectTimeoutRegexp    = regexp.MustCompile(`(?i)\(\s*CONNECT_TIMEOUT\s*=`)
-+)
-+
- func ociDescriptor(host string, port int, key, value string) string {
- 	return fmt.Sprintf(
- 		"(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=%s)(PORT=%d))(CONNECT_DATA=(%s=%s)))",
-```
-
-**File**: `agents/drivers/oracle-go/oci_dsn_test.go` (modified, +71/-0)
-```diff
-@@ -148,3 +148,74 @@ func TestOCIProfileDetection(t *testing.T) {
- 		t.Fatal("plain Oracle connections must keep using the thin driver")
- 	}
- }
-+
-+func TestBuildOCIDSNAddsConfiguredConnectTimeout(t *testing.T) {
-+	dsn, err := buildOCIDSN(connectParams{
-+		Host:               "db.example.com",
-+		Port:               1522,
-+		Database:           "ORCLPDB1",
-+		Username:           "scott",
-+		Password:           "tiger",
-+		ConnectTimeoutSecs: 60,
-+	})
-+	if err != nil {
-+		t.Fatalf("unexpected error: %v", err)
-+	}
-+	want := `connectString="(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=db.example.com)(PORT=1522))(CONNECT_DATA=(SERVICE_NAME=ORCLPDB1))(CONNECT_TIMEOUT=60))"` +
-+		` user="scott" password="tiger"` + ociDSNTail
-+	if dsn != want {
-+		t.Fatalf("dsn = %q, want %q", dsn, want)
-+	}
++// Older web clients subscribe before starting the export. Both requests must
++// use the same channel regardless of which arrives first.
++async fn table_export_channel(state: &WebState, key: &str) -> Arc<TransferProgressChannel> {
++    let mut channels = state.transfer_progress_channels.write().await;
++    channels.entry(key.to_string()).or_insert_with(|| Arc::new(TransferProgressChannel::new())).clone()
 +}
 +
-+func TestBuildOCIDSNClampsConfiguredConnectTimeout(t *testing.T) {
-+	dsn, err := buildOCIDSN(connectParams{
-+		Host:               "h",
-+		Database:           "svc",
-+		Username:           "u",
-+		Password:           "p",
-+		ConnectTimeoutSecs: 500,
-+	})
-+	if err != nil {
-+		t.Fatalf("unexpected error: %v", err)
-+	}
-+	if !strings.Contains(dsn, "(CONNECT_TIMEOUT=300)") {
-+		t.Fatalf("dsn = %q, want the timeout clamped to 300s", dsn)
-+	}
++fn send_table_export_progress(channel: &TransferProgressChannel, progress: &TableExportProgress) {
++    if let Ok(json) = serde_json::to_string(progress) {
++        let kind = match progress.status {
++            ExportStatus::Done | ExportStatus::Error | ExportStatus::Cancelled => TransferReplayEventKind::Terminal,
++            _ => TransferReplayEventKind::Progress,
++        };
++        channel.send(json, kind);
++    }
 +}
 +
-+func TestBuildOCIDSNDoesNotRewriteUnsupportedTargets(t *testing.T) {
-+	listDescriptor := "(DESCRIPTION_LIST=(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=h)(PORT=1521))(CONNECT_DATA=(SID=x))))"
-+	declaredDescriptor := "(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=h)(PORT=1521))(CONNECT_DATA=(SID=x))(CONNECT_TIMEOUT=7))"
-+	cases := map[string]struct {
-+		connectionString string
-+		wantTimeout      string
-+		wantInjected     bool
-+	}{
-+		"tns alias":                    {connectionString: "jdbc:oracle:oci8:@ORCLPDB1"},
-+		"description list":             {connectionString: "jdbc:oracle:oci8:@" + listDescriptor},
-+		"descriptor declares timeout":  {connectionString: "jdbc:oracle:oci8:@" + declaredDescriptor, wantTimeout: "(CONNECT_TIMEOUT=7)"},
-+		"padded description name":      {connectionString: "jdbc:oracle:oci8:@(DESCRIPTION = (ADDRESS=(PROTOCOL=TCP)(HOST=h)(PORT=1521))(CONNECT_DATA=(SID=x)))", wantTimeout: "(CONNECT_TIMEOUT=60)", wantInjected: true},
-+		"padded declared timeout":      {connectionString: "jdbc:oracle:oci8:@(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=h)(PORT=1521))(CONNECT_DATA=(SID=x))(CONNECT_TIMEOUT = 7))", wantTimeout: "(CONNECT_TIMEOUT = 7)"},
-+		"single user descriptor gains": {connectionString: "jdbc:oracle:oci8:@(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=h)(PORT=1521))(CONNECT_DATA=(SID=x)))", wantTimeout: "(CONNECT_TIMEOUT=60)", wantInjected: true},
-+	}
-+	for name, tc := range cases {
-+		t.Run(name, func(t *testing.T) {
-+			dsn, err := buildOCIDSN(connectParams{
-+				ConnectionString:   tc.connectionString,
-+				Username:           "u",
-+				Password:           "p",
-+				ConnectTimeoutSecs: 60,
-+			})
-+			if err != nil {
-+				t.Fatalf("unexpected error: %v", err)
-+			}
-+			if !strings.Contains(dsn, tc.wantTimeout) {
-+				t.Fatalf("dsn = %q, want %s", dsn, tc.wantTimeout)
-+			}
-+			if strings.Contains(dsn, "(CONNECT_TIMEOUT=60)") != tc.wantInjected {
-+				t.Fatalf("dsn = %q, injected budget mismatch, want injected=%v", dsn, tc.wantInjected)
-+			}
-+		})
-+	}
-+}
-```
-
-**File**: `agents/drivers/oracle-go/tns.go` (modified, +1/-0)
-```diff
-@@ -31,6 +31,7 @@ func buildDSNForConnect(params connectParams) (string, error) {
- 	}
- 	options := parseURLParams(params.URLParams)
- 	setOracleDefaultPrefetchRowsMap(options)
-+	setOracleDefaultConnectTimeoutMap(options, params.ConnectTimeoutSecs)
- 	if params.SysDBA {
- 		options["AUTH TYPE"] = "SYSDBA"
- 	}
-```
-
-**File**: `agents/drivers/oracle-go/tns_test.go` (modified, +24/-0)
-```diff
-@@ -6,6 +6,9 @@ import (
- 	"path/filepath"
- 	"strings"
- 	"testing"
-+	"time"
-+
-+	"github.com/sijms/go-ora/v2/configurations"
- )
+ pub async fn start_table_export(
+     State(state): State<Arc<WebState>>,
+     Json(body): Json<StartExportRequest>,
+@@ -65,10 +83,8 @@ pub async fn start_table_export(
+         .await
+         .insert(export_id.clone(), WebExportFile { file_path, download_filename, format: ext.to_string() });
  
- func TestBuildDSNForConnectResolvesTNSAlias(t *testing.T) {
-@@ -57,6 +60,27 @@ func TestBuildDSNForConnectPreservesTNSPrefetchRows(t *testing.T) {
- 	}
+-    let tx = {
+-        let mut channels = state.sse_channels.write().await;
+-        channels.entry(export_id.clone()).or_insert_with(|| tokio::sync::broadcast::channel::<String>(256).0).clone()
+-    };
++    let channel_key = format!("table-export:{export_id}");
++    let tx = table_export_channel(&state, &channel_key).await;
+ 
+     let app = state.app.clone();
+     let state_clone = state.clone();
+@@ -82,9 +98,7 @@ pub async fn start_table_export(
+             if matches!(progress.status, ExportStatus::Cancelled) {
+                 cancelled_progress.store(true, Ordering::SeqCst);
+             }
+-            if let Ok(json) = serde_json::to_string(&progress) {
+-                let _ = tx.send(json);
+-            }
++            send_table_export_progress(&tx, &progress);
+         })
+         .await;
+ 
+@@ -99,17 +113,21 @@ pub async fn start_table_export(
+                 status: ExportStatus::Error,
+                 error_message: Some(e),
+             };
+-            if let Ok(json) = serde_json::to_string(&progress) {
+-                let _ = tx.send(json);
+-            }
++            send_table_export_progress(&tx, &progress);
+         } else if cancelled.load(Ordering::SeqCst) {
+             let _ = tokio::fs::remove_file(&req.file_path).await;
+             state_clone.export_files.write().await.remove(&req.export_id);
+         }
+ 
+         dbx_core::database_export::clear_export_cancelled(&req.export_id).await;
+-        tokio::time::sleep(Duration::from_secs(5)).await;
+-        state_clone.remove_sse_channel(&req.export_id).await;
++        // A small export may finish before the browser opens its progress stream.
++        tokio::spawn(async move {
++            tokio::time::sleep(Duration::from_secs(30)).await;
++            let mut channels = state_clone.transfer_progress_channels.write().await;
++            if channels.get(&channel_key).is_some_and(|current| Arc::ptr_eq(current, &tx)) {
++                channels.remove(&channel_key);
++            }
++        });
+     });
+ 
+     Ok(Json(serde_json::json!({ "exportId": export_id })))
+@@ -119,12 +137,8 @@ pub async fn table_export_progress(
+     State(state): State<Arc<WebState>>,
+     Path(export_id): Path<String>,
+ ) -> Result<Sse<impl Stream<Item = Result<axum::response::sse::Event, std::convert::Infallible>>>, AppError> {
+-    let tx = {
+-        let mut channels = state.sse_channels.write().await;
+-        channels.entry(export_id).or_insert_with(|| tokio::sync::broadcast::channel::<String>(256).0).clone()
+-    };
+-    let rx = tx.subscribe();
+-    Ok(crate::sse::sse_from_channel(rx))
++    let channel = table_export_channel(&state, &format!("table-export:{export_id}")).await;
++    Ok(crate::sse::sse_from_transfer_channel(channel))
  }
  
-+func TestBuildDSNForConnectCarriesConfiguredConnectTimeout(t *testing.T) {
-+	tnsAdmin := t.TempDir()
-+	writeTNSNames(t, tnsAdmin, "DBX = (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=db.example.com)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=XE)))")
-+	dsn, err := buildDSNForConnect(connectParams{
-+		ConnectionString:   oracleTNSJDBCURL("DBX", tnsAdmin),
-+		Username:           "scott",
-+		Password:           "tiger",
-+		ConnectTimeoutSecs: 120,
-+	})
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	config, err := configurations.ParseConfig(dsn)
-+	if err != nil {
-+		t.Fatalf("go-ora rejected the generated TNS DSN: %v (dsn: %s)", err, dsn)
-+	}
-+	if config.SessionInfo.ConnectTimeout != 120*time.Second {
-+		t.Fatalf("TNS driver connect timeout = %v, want 120s; dsn: %s", config.SessionInfo.ConnectTimeout, dsn)
-+	}
-+}
+ pub async fn cancel_table_export(
+@@ -172,10 +186,52 @@ pub async fn table_export_download(
+ mod tests {
+     use super::*;
+     use axum::body::to_bytes;
++    use axum::response::IntoResponse;
+     use dbx_core::connection::AppState;
++    use futures::StreamExt;
+ 
+     use crate::state::WebExportFile;
+ 
++    async fn subscribe(state: &Arc<WebState>, id: &str) -> axum::body::BodyDataStream {
++        table_export_progress(State(state.clone()), Path(id.to_string()))
++            .await
++            .unwrap_or_else(|error| panic!("{}", error.message))
++            .into_response()
++            .into_body()
++            .into_data_stream()
++    }
 +
- func TestBuildDSNForConnectRejectsMissingTNSAdmin(t *testing.T) {
- 	_, err := buildDSNForConnect(connectParams{ConnectionString: "jdbc:oracle:thin:@DBX_FAILOVER"})
- 	if err == nil || !strings.Contains(err.Error(), "TNS_ADMIN") {
++    #[tokio::test]
++    async fn table_export_reports_the_same
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16855** (2026-12-11): fix(mysql): JSON 列大值预览先 CAST 再截断，兼容 MatrixOne（#16799） (@nanmu-self)
-- **PR #16854** (2026-12-11): fix(clickhouse): cast Float32 and BFloat16 filter literals to match column precision (#16744) (@Evvvvvvvan)
-- **PR #16852** (2026-12-11): fix(sidebar): preserve scroll position when expanding wide tables (#15721) (@Evvvvvvvan)
-- **PR #16851** (2026-12-11): fix(results): prevent fullscreen result-tab tooltips from covering tabs (#15645) (@Evvvvvvvan)
-- **PR #16850** (2026-12-11): fix(sql-data): omit derived column alias list when sorting Transwarp queries (#15586) (@Evvvvvvvan)
-- **PR #16849** (2026-12-11): feat(mq): display Kafka partition consumer host alongside leader host (#16503) (@Evvvvvvvan)
+- **PR #16913** (2026-12-12): docs(import): 说明表数据导入的三个入口 (@dienaso)
+- **PR #16906** (closed): fix(connection): preserve saved configurations and database write identity (@efeire)
+- **PR #16905** (closed): feat(editor): preserve transactions and drafts across execution and debugging (@efeire)
+- **PR #16902** (closed): feat(settings): organize preferences, typography and translated controls (@efeire)
+- **PR #16901** (closed): feat(export): preserve export options, paged results and safe downloads (@efeire)
+- **PR #16900** (closed): fix(transfer): preserve Xugu table structure during copies (@efeire)
 
 ---
 
@@ -3510,66 +3242,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. drivers): cache resolved host IPs to avoid .local DNS timeouts
+## X. layout): 窗口变窄时保持工作区可用（#16570）
 
 **RULE**:
-When implementing operations in `crates/dbx-driver-mysql/src/mysql.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/App.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5c374455`: drivers): cache resolved host IPs to avoid .local DNS timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70bd50ba`: layout): 窗口变窄时保持工作区可用（#16570）. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/dbx-driver-mysql/src/mysql.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/App.vue`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::net::IpAddr;
-    opts: mysql_async::Opts,
-        let opts = mysql_async::Opts::try_from(opts).unwrap();
-            inner: mysql_async::Pool::new::<mysql_async::Opts>(opts.clone()),
-            opts,
-    pub fn opts(&self) -> &mysql_async::Opts {
-        &self.opts
-    }
+import { shouldApplyWorkspaceMinimums, workspaceEditorClasses, workspacePanelClasses } from "@/lib/layout/workspaceMinimums";
 
-
-    fn resolved_dns_host(&self) -> Option<(&str, &[IpAddr])> {
-        None
-    }
-
-    fn resolved_dns_host(&self) -> Option<(&str, &[IpAddr])> {
-        if self.opts.socket().is_some() {
-            return None;
-        }
-        let ips = self.opts.resolved_ips().as_deref()?;
-        Some((mysql_async_tcp_host(self.opts.ip_or_hostname()), ips))
-    }
-#[derive(Debug, Clone)]
-struct ResolvedMySqlHost {
-    host: String,
-    port: u16,
-    ips: Vec<IpAddr>,
-    from_cache: bool,
-}
-
-async fn system_lookup_mysql_host_ips(host: String, port: u16) -> std::io::Result<Vec<IpAddr>> {
-    let resolved = tokio::net::lookup_host((host.as_str(), port)).await?;
-    Ok(resolved.map(|addr| addr.ip()).collect())
-}
-
-fn mysql_url_tcp_endpoint(url: &str) -> Result<Option<(String, u16)>, String> {
-    let tls_url = mysql_tls_url(url)?;
-    let opts =
-        mysql_async::Opts::from_url(&mysql_async_url(&tls_url.url)).map_e
+// Width budget of the workspace row (sidebar | editor | right panels), measured
+// from the row itself so padding and window chrome are already excluded. The
+// 200/320/240px minimums are the desktop 760px floor, so they stay off in the
+// Web build and whenever the visible panels cannot fit them; the row then keeps
+// its original shrink layout instead of overflowing (see lib/layout/workspaceMinimums).
+const workspaceLayoutRef = ref<HTMLDivElement | null>(null);
+const workspaceLayoutWidth = ref(0);
+const workspaceColumnGap = ref(0);
+const workspaceShortcutWidths = ref<number[]>([]);
+let workspaceLayoutResizeObserver: ResizeObserver | undefined;
+let workspaceLayoutChildObserver: MutationObserver | undefined;
+const workspaceRightPanelCount = computed(() => {
+  if (isZenMode.value || isSpecialPageActive.value) return 0;
+  // A maximized right panel takes the whole row and hides the editor.
+  if (isAiPanelMaximized.value || isHistoryPanelMaximized.value) return 0;
+  // The AI panel also exists in detached windows; the SQL panels do not.
+  const panels = [show
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-#[cfg(test)]
-            inner: mysql_async::Pool::new(opts),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5c374455` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70bd50ba` are properly handled with clean fallback behavior.

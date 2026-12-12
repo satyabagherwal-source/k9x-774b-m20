@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T16:31:38.102Z",
-  "total_records": 3930,
+  "last_updated": "2026-12-12T16:42:48.814Z",
+  "total_records": 3932,
   "domains": {
     "A": {
       "total": 40,
@@ -2267,7 +2267,7 @@
       ]
     },
     "H": {
-      "total": 1019,
+      "total": 1021,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3287,7 +3287,9 @@
         "domain_intelligence-technical-construction-intelligence-autotrust-gev-26b-decide-nvfp4-core-invarian",
         "domain_intelligence-technical-construction-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-",
         "DOM-H-14621B50",
-        "DOM-H-C8464B95"
+        "DOM-H-C8464B95",
+        "domain_intelligence-technical-construction-intelligence-apache-arrow-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-apache-arrow-learnings-core-invariants"
       ]
     },
     "I": {
@@ -11971,8 +11973,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "bdf282e11377c3bc6964baf4fb7136157167e9a7c559e432c2a309d5a3324e87",
-      "created_at": "2026-12-11T15:49:27.949Z"
+      "content_hash": "1a67a1140230b5d9c1c56b8ec32f0a36818064ea9516e47034f8f00c3872aedb",
+      "created_at": "2026-12-12T16:42:41.721Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -20955,8 +20957,8 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-learnings-research-knowledge-int.md",
       "repository": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings",
-      "content_hash": "e4825957f59d7e9082980b2628e3ede5296cda9b1b523249ec9aa8585105baa9",
-      "created_at": "2026-12-06T07:49:16.734Z"
+      "content_hash": "467f01fd040f4d2bc98dc3c5a871220b97a497a4884f6eb414cf44e3540afdb0",
+      "created_at": "2026-12-12T16:42:47.637Z"
     },
     "DOM-D-F32FC521": {
       "record_id": "DOM-D-F32FC521",
@@ -22017,8 +22019,8 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-learnings-technical-construction-intelligence-t8y2-dbx-learnings-core-i.md",
       "repository": "t8y2-dbx-learnings",
-      "content_hash": "7a97a2a4a9abcb5a2343e19c3c85ebcf43a16c321f6fbd9d92c387c2173ecde3",
-      "created_at": "2026-12-10T12:56:50.052Z"
+      "content_hash": "93dd10fa9acf61aad9ddbe5a7326c4c8b9f840a8b9c8294cc3c84e84c6d6c344",
+      "created_at": "2026-12-12T16:42:48.814Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
@@ -35324,8 +35326,8 @@
       "title": "Research & Knowledge Intelligence: dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-research-knowledge-intelligence-.md",
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
-      "content_hash": "a67423e03b150cd3e79008fb36108d301b084c5667477c8bd6f3d41a0df81630",
-      "created_at": "2026-12-06T07:48:59.212Z"
+      "content_hash": "2655b3ebacc0cb9a3f449d8e6321ab81900d0579610316d9fe161261ef3b4711",
+      "created_at": "2026-12-12T16:42:26.124Z"
     },
     "domain_intelligence-architecture-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-thaw-app-thaw-core-invariants",
@@ -69346,6 +69348,24 @@
       "repository": "hf-francisring-prism-learnings",
       "content_hash": "ae8bd66d40ca333b4511bfe72f9ae36b53504d4639f4faeee833c41c05a687dd",
       "created_at": "2026-12-12T13:57:56.930Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-apache-arrow-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-apache-arrow-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: apache/arrow Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-arrow-technical-construction-intelligence-apache-arrow-core-invariants.md",
+      "repository": "apache/arrow",
+      "content_hash": "4218ce43264c418d3589d87a2fd473177315be0d89422a670fb0794f3d70e267",
+      "created_at": "2026-12-12T16:42:30.124Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-apache-arrow-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-apache-arrow-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: apache-arrow-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-arrow-learnings-technical-construction-intelligence-apache-arrow-learning.md",
+      "repository": "apache-arrow-learnings",
+      "content_hash": "b8a530cad0763f548a3441bdbb3732376dca2283ef4a6e466dc3fbd1a07964a7",
+      "created_at": "2026-12-12T16:42:46.750Z"
     }
   }
 }

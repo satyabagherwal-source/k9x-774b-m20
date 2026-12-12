@@ -18487,3 +18487,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-fishaudio-drama-3` | `https://huggingface.co/fishaudio/drama-3` | `hf-fishaud` | Multi-dimensional audit evidence | 2026-12-12T16:31:14.481Z |
 | `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `7622d31a` | Multi-dimensional audit evidence | 2026-12-12T16:31:17.242Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `436dfe74` | Multi-dimensional audit evidence | 2026-12-12T16:31:31.049Z |
+| `learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-12T16:42:25.787Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `d74964a3` | Multi-dimensional audit evidence | 2026-12-12T16:42:29.494Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `9823850b` | Multi-dimensional audit evidence | 2026-12-12T16:42:41.074Z |

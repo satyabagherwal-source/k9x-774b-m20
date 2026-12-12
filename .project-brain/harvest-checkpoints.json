@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T16:31:31.130Z",
+  "last_updated": "2026-12-12T16:42:41.084Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2272,14 +2272,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
-      "content_hash": "a70d5e5cc9aa98f96e9bcf0579d93e84f2100837390bc7f41ebe7670780b3cbc",
-      "verified_at": "2026-12-06T07:48:58.876Z",
+      "content_hash": "f5bdebadaa2e98e9f10c0807d42dc8e9f3d188fb9577a205e67b5fb8cd6cb8f2",
+      "verified_at": "2026-12-12T16:42:25.796Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T07:48:58.876Z"
+      "last_updated": "2026-12-12T16:42:25.796Z"
     },
     "amplifthq/opentag": {
       "repository": "amplifthq/opentag",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "dcc7443f88dac6886867fe799271f793f5e377d523b66410926a8dfab4cd08f0",
-      "verified_at": "2026-12-11T15:49:27.165Z",
+      "content_hash": "56aef603927cb6b833d7e2b0de3d7a789e9471acea05b13a23d122e519181df9",
+      "verified_at": "2026-12-12T16:42:41.084Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T15:49:27.165Z"
+      "last_updated": "2026-12-12T16:42:41.084Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -11436,14 +11436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-arrow",
-      "content_hash": "a70b3deec175644bcfa3365102b68570e7354c1207b513a83dfe452f28393e7f",
-      "verified_at": "2026-12-10T08:21:26.076Z",
+      "content_hash": "238ddfdb76b76c1c8ea3ee43a3ba81c4bf036d9bf8e3d24bf7b7477e0814aeb1",
+      "verified_at": "2026-12-12T16:42:29.503Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T08:21:26.076Z"
+      "last_updated": "2026-12-12T16:42:29.503Z"
     },
     "CrossPaste/crosspaste-desktop": {
       "repository": "CrossPaste/crosspaste-desktop",

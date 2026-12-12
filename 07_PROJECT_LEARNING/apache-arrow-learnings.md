@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source**: github ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
-> **Source Version**: `bd5925c3`  
+> **Source Version**: `d74964a3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T08:21:24.491Z  
+> **Timestamp**: 2026-12-12T16:42:27.888Z  
 > **Learning ID**: `learn-github-apache-arrow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T08:21:20.245Z  
+> **Harvest Timestamp**: 2026-12-12T16:42:27.883Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17499 stars
+- **Stars / Engagement**: 17491 stars
 
 ---
 
@@ -1392,11 +1392,13 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56013** (2026-12-10): **GH-56012: [CI][Python] Remove skipping test_arrow_cogrouped_map, test_arrow_grouped_map and test_arrow_map on Spark integration**
-  *Symptoms*: ### Rationale for this change  Spark was using a deprecated PyArrow API that was making the test fail. This is why it was skipped. Spark has now merged the fix usage of PyArrow API: - https://issues.apache.org/jira/browse/SPARK-62139  ### What changes are included in this PR?  Remove the skip and also remove old skips that are passing now that we install pandas on the Docker image.  ### Are these changes tested?  Yes via archery  ### Are there any user-facing changes?  No  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code), please disclose below whether and how AI was used in this PR.  **PR code and description written by:**  - [x] Human - [ ] AI  **Reviewed before submission by:**  - [x] Human - [ ] AI - [ ] Not reviewed  * GitHub Issue: Closes #56012  Closes: https://github.com/apache/arrow/issues/44986  ^ Both issues are closed with this PR 
+- **Issue #56171** (2026-12-12): **WIP**
+  *Symptoms*: 
+  **Post-Mortem & Fix Analysis**:
+  > more changes needed, will re-raise it
 
-- **Issue #56012** (2026-12-10): **[CI][Python] Remove skip for pyspark.sql.tests.arrow.test_arrow_map on spark integration job**
-  *Symptoms*: ### Describe the enhancement requested  Spark merged the fix: - https://github.com/apache/spark/pull/60763  For deprecated usage of PyArrow. We should be able to remove the skip on our integration tests.  ### Component(s)  Continuous Integration, Python
+- **Issue #56041** (2026-12-11): **GH-56040: [CI] Windows jobs fail: unzip is no longer on the windows-2022 runner image**
+  *Symptoms*: ### Rationale for this change  CI failures due to runner update no longer including unzip  ### What changes are included in this PR?  Use tar.exe instead of unzip  ### Are these changes tested?  By CI  ### Are there any user-facing changes?  No  ### Was AI used for this PR?  **PR code and description written by:**  - [x] Human - [x] AI  **Reviewed before submission by:**  - [x] Human - [x] AI - [ ] Not reviewed  * GitHub Issue: Closes #56040 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1413,233 +1415,618 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `005001e2` (2026-12-09)
-**Commit Message**: GH-55758: [Python] Buggy top_k_unstable/bottom_k_unstable (#55759)
+### Incident Patch 1: `ba3d55b0` (2026-12-11)
+**Commit Message**: GH-51228: [Python] Raise instead of crashing on an invalid registry (#51247)
 
 ### Rationale for this change
 
-top_k_unstable/bottom_k_unstable functions behavior is buggy.
+Passing an invalid registry to a tabular call or UDF registration can
+terminate Python. Applications should receive TypeError instead.
+
+Fixes https://github.com/apache/arrow/issues/51228.
 
 ### What changes are included in this PR?
 
-New `_select_k_sort_keys` helper is defined to update the current
-handling of options in top_k_unstable/bottom_k_unstable functions.
+Validate the registry type before using it. The same check covers
+scalar, vector, aggregate, and tabular function registration, as well as
+calling a tabular function directly. Default and explicit valid
+registries keep working exactly as before.
 
 ### Are these changes tested?
 
-Yes.
+Built this branch's Cython extension locally against a debug libarrow
+(commit d86783570). Before the fix, a stock PyPI install (26.0.1)
+crashes outright on both the tabular call and UDF registration paths;
+after it, both raise a clean TypeError:
+
+```console
+$ python3 -c "import pyarrow as pa; import pyarrow.compute as pc; pc.call_tabular_function('', [], 1)"
+# Stock pyarrow 26.0.1:
+Segmentation fault: 11
+# This branch's build (27.0.0.dev123+gd86783570):
+TypeError: func_registry must be a FunctionRegistry
+
+$ python3 -c "import pyarrow as pa; import pyarrow.compute as pc; pc.r
+
+**File**: `python/pyarrow/_compute.pyx` (modified, +4/-0)
+```diff
+@@ -3489,6 +3489,8 @@ def _register_user_defined_function(register_func, func, function_name, function
+ 
+     if func_registry is None:
+         c_func_registry = NULL
++    elif not isinstance(func_registry, FunctionRegistry):
++        raise TypeError("func_registry must be a FunctionRegistry")
+     else:
+         c_func_registry = (<FunctionRegistry>func_registry).registry
+ 
+@@ -3523,6 +3525,8 @@ def call_tabular_function(function_name, args=None, func_registry=None):
+     c_func_name = tobytes(function_name)
+     if func_registry is None:
+         c_func_registry = NULL
++    elif not isinstance(func_registry, FunctionRegistry):
++        raise TypeError("func_registry must be a FunctionRegistry")
+     else:
+         c_func_registry = (<FunctionRegistry>func_registry).registry
+     if args is None:
+```
+
+**File**: `python/pyarrow/tests/test_compute.py` (modified, +27/-0)
+```diff
+@@ -243,6 +243,33 @@ def test_list_functions():
+     assert "add" in pc.list_functions()
+ 
+ 
++def test_call_tabular_function_rejects_invalid_registry():
++    # Pass a minimal valid args (an empty list) rather than None, so this test
++    # fails only on registry validation and not on how args is handled.
++    with pytest.raises(TypeError,
++                       match="func_registry must be a FunctionRegistry"):
++        pc.call_tabular_function("", [], 1)
++
++
++@pytest.mark.parametrize("register_function", [
++    pc.register_scalar_function,
++    pc.register_vector_function,
++    pc.register_aggregate_function,
++    pc.register_tabular_function,
++])
++def test_register_function_rejects_invalid_registry(register_function):
++    with pytest.raises(TypeError,
++                       match="func_registry must be a FunctionRegistry"):
++        register_function(
++            func=lambda context: None,
++            function_name="invalid_registry",
++            function_doc={"summary": "", "description": ""},
++            in_types={},
++            out_type=pa.struct([]),
++            func_registry=1,
++        )
++
++
+ def _check_get_function(name, expected_func_cls, expected_ker_cls,
+                         min_num_kernels=1):
+     func = pc.get_function(name)
+```
+
+---
+
+### Incident Patch 2: `bd935f3b` (2026-12-11)
+**Commit Message**: GH-56019: [C++][Parquet] Fix GeoArrow JSON parsing with simdjson 5.4.1 (#56021)
+
+### Rationale for this change
+
+Recent simdjson versions (such as 5.4.1) do not guarantee that a
+`simdjson::ondemand::value` remains valid after further iterating the
+current document. This results in test failures in the GeoArrow to
+Parquet metadata unit tests.
+
+### What changes are included in this PR?
+
+1. Ensure that a `simdjson::ondemand::value` is unwrapped immediately
+when iterating over the elements of a GeoArrow JSON CRS descriptor
+2. Add a `GetJsonAsVariant` internal helper to facilitate unwrapping a
+`simdjson::ondemand::value` into different possible value types
+3. Add a `Node::ToString` method to allow making unit test failures more
+informative
+
+### Are these changes tested?
+
+Yes, by existing tests.
 
 ### Are there any user-facing changes?
 
-No.
+No, just a bugfix.
 
 ### Was AI used for this PR?
 
-Yes, I used Claude to write up changes I wanted and to add a test. I
-have revised the suggestion and run the checks.
+In accordance to the [AI generation
+guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code),
+please disclose below whether and how AI was used in this PR.
 
 **PR code and description written by:**
 
-- [ ] Human
-- [X] AI
+- [x] Human
+- [ ] AI
+
+**Reviewed before submission by:**
+
+- [x] Human
+- [ ] AI
+
+**File**: `cpp/src/arrow/util/simdjson_internal.h` (modified, +59/-0)
+```diff
+@@ -25,6 +25,7 @@
+ #include <string_view>
+ #include <unordered_map>
+ #include <utility>
++#include <variant>
+ #include <vector>
+ 
+ #include <simdjson.h>
+@@ -283,6 +284,7 @@ inline Result<simdjson::ondemand::json_type> GetJsonType(
+ // Result<bool> because peeking the nonRootScalar can fail (parsed lazily)
+ ARROW_EXPORT Result<bool> IsJsonNull(simdjson::ondemand::value& value);
+ 
++// Unwrap JSON value as the given type (for example `int64_t` or `std::string_view`)
+ template <typename SimdjsonValueType>
+ Result<SimdjsonValueType> GetJsonAs(simdjson::ondemand::value& value) {
+   ARROW_ASSIGN_OR_RAISE(auto json_type, GetJsonType(value));
+@@ -303,6 +305,63 @@ Result<SimdjsonValueType> GetJsonAs(simdjson::ondemand::value& value) {
+   }
+ }
+ 
++namespace detail {
++
++template <typename T>
++struct JsonToVariantTraits;
++
++template <>
++struct JsonToVariantTraits<std::string> {
++  using UnwrapType = std::string_view;
++  static constexpr auto kJsonType = simdjson::ondemand::json_type::string;
++};
++
++template <>
++struct JsonToVariantTraits<int64_t> {
++  using UnwrapType = int64_t;
++  static constexpr auto kJsonType = simdjson::ondemand::json_type::number;
++};
++
++// TODO implement JsonToVariantTraits for other types when necessary (bool...)
++
++template <typename Variant, typename... Ts>
++struct JsonToVariantImpl;
++
++template <typename Variant>
++struct JsonToVariantImpl<Variant> {
++  static Result<Variant> Unwrap(simdjson::ondemand::json_type type,
++                                simdjson::ondemand::value& value) {
++    return Status::Invalid("Unexpected JSON type ",
++                           ::arrow::internal::JsonTypeName(type));
++  }
++};
++
++template <typename Variant, typename T, typename... OtherTs>
++struct JsonToVariantImpl<Variant, T, OtherTs...> {
++  static Result<Variant> Unwrap(simdjson::ondemand::json_type type,
++                                simdjson::ondemand::value& value) {
++    using Traits = JsonToVariantTraits<T>;
++    if (type == Traits::kJsonType) {
++      ARROW_ASSIGN_OR_RAISE(auto unwrapped,
++                            GetJsonAs<typename Traits::UnwrapType>(value));
++      return Variant(T(std::move(unwrapped)));
++    }
++    // Try other types
++    return JsonToVariantImpl<Variant, OtherTs...>::Unwrap(type, value);
++  }
++};
++
++}  // namespace detail
++
++// Unwrap JSON value as a variant of the given types
++// (for example `std::variant<int64_t, std::string>`)
++template <typename... Ts>
++Result<std::variant<Ts...>> GetJsonAsVariant(simdjson::ondemand::value& value) {
++  ARROW_ASSIGN_OR_RAISE(
++      auto type, ResolveSimdjsonResult(value.type(), "Failed to determine JSON type"));
++  return detail::JsonToVariantImpl<std::variant<Ts...>, Ts...>::Unwrap(type, value);
++}
++
+ template <typename T>
+ Result<T> GetJsonField(simdjson::ondemand::object& object, std::string_view key) {
+   for (auto field_result : object) {
+```
+
+**File**: `cpp/src/parquet/arrow/arrow_schema_test.cc` (modified, +3/-1)
+```diff
+@@ -1326,7 +1326,9 @@ class TestConvertArrowSchema : public ::testing::Test {
+     for (int i = 0; i < expected_schema_node->field_count(); i++) {
+       auto lhs = result_schema_node->field(i);
+       auto rhs = expected_schema_node->field(i);
+-      EXPECT_TRUE(lhs->Equals(rhs.get()));
++      EXPECT_TRUE(lhs->Equals(rhs.get()))
++          << "unequal schema node, result = " << lhs->ToString()
++          << ", expected = " << rhs->ToString();
+     }
+   }
+ 
+```
+
+**File**: `cpp/src/parquet/geospatial/util_json_internal.cc` (modified, +40/-42)
+```diff
+@@ -17,8 +17,10 @@
+ 
+ #include "parquet/geospatial/util_json_internal.h"
+ 
++#include <optional>
+ #include <string>
+ #include <string_view>
++#include <variant>
+ 
+ #include "arrow/extension_type.h"
+ #include "arrow/result.h"
+@@ -32,6 +34,10 @@ namespace parquet {
+ 
+ namespace {
+ 
++using ::arrow::internal::GetJsonAs;
++using ::arrow::internal::GetJsonAsVariant;
++using ::arrow::internal::ResolveSimdjsonResult;
++
+ // An upper bound on the expected nesting depth of a geospatial JSON metadata object
+ constexpr int kMaxJsonDepth = 20;
+ constexpr std::string_view kUnknownCrs = "srid:0";
+@@ -58,7 +64,7 @@ ::arrow::Result<std::string> GeospatialGeoArrowCrsToParquetCrs(
+     return std::string(kUnknownCrs);
+   }
+ 
+-  auto crs_string_result = ::arrow::internal::GetJsonAs<std::string_view>(json_crs);
++  auto crs_string_result = GetJsonAs<std::string_view>(json_crs);
+ 
+   if (crs_string_result.ok()) {
+     auto crs_string = *crs_string_result;
+@@ -74,9 +80,7 @@ ::arrow::Result<std::string> GeospatialGeoArrowCrsToParquetCrs(
+     return std::string(crs_string);
+   }
+ 
+-  ARROW_ASSIGN_OR_RAISE(
+-      auto crs_object,
+-      ::arrow::internal::GetJsonAs<simdjson::ondemand::object>(json_crs));
++  ARROW_ASSIGN_OR_RAISE(auto crs_object, GetJsonAs<simdjson::ondemand::object>(json_crs));
+ 
+   // Attempt to detect common PROJJSON representations of longitude/latitude and return
+   // an empty crs to maximize compatibility with readers that do not implement CRS
+@@ -89,41 +93,38 @@ ::arrow::Result<std::string> GeospatialGeoArrowCrsToParquetCrs(
+     auto identifier = *std::move(identifier_result);
+ 
+     std::optional<std::string_view> authority_string;
+-    std::optional<simdjson::ondemand::value> code;
++    std::optional<std::variant<int64_t, std::string>> code_value;
+ 
+     for (auto field_result : identifier) {
+-      ARROW_ASSIGN_OR_RAISE(auto field,
+-                            ::arrow::internal::ResolveSimdjsonResult(
+-                                field_result, "Failed to iterate JSON object"));
++      ARROW_ASSIGN_OR_RAISE(
++          auto field,
++          ResolveSimdjsonResult(field_result, "Failed to iterate JSON object"));
+ 
+-      ARROW_ASSIGN_OR_RAISE(auto key,
+-                            ::arrow::internal::ResolveSimdjsonResult(
+-                                field.unescaped_key(), "Failed to get JSON object key"));
++      ARROW_ASSIGN_OR_RAISE(
++          auto key,
++          ResolveSimdjsonResult(field.unescaped_key(), "Failed to get JSON object key"));
+ 
+       if (key == "authority") {
+-        ARROW_ASSIGN_OR_RAISE(
+-            auto authority,
+-            ::arrow::internal::GetJsonAs<std::string_view>(field.value()));
+-        authority_string = authority;
++        ARROW_ASSIGN_OR_RAISE(authority_string.emplace(),
++                              GetJsonAs<std::string_view>(field.value()));
+       } else if (key == "code") {
+-        code = field.value();
++        // Extract the code value now, as the simdjson::ondemand::field can
++        // become invalid after iterating other fields.
++        ARROW_ASSIGN_OR_RAISE(code_value.emplace(),
++                              (GetJsonAsVariant<int64_t, std::string>(field.value())));
+       }
+     }
+ 
+-    if (authority_string && code) {
+-      auto code_string_result = ::arrow::internal::GetJsonAs<std::string_view>(*code);
+-
+-      if (code_string_result.ok()) {
+-        auto code_string = *code_string_result;
+-
+-        if ((*authority_string == "OGC" && code_string == "CRS84") ||
+-            (*authority_string == "EPSG" && code_string == "4326")) {
++    if (authority_string && code_value) {
++      const auto* code_string = std::get_if<std::string>(&*code_value);
++      if (code_string) {
++        if ((*authority_string == "OGC" && *code_string == "CRS84") ||
++            (*authority_string == "EPSG" && *code_string == "4326")) {
+           return "";
+         }
+       } else if (*authority_string == "EPSG") {
+-        auto code_int_result = ::arrow::internal::GetJsonAs<int64_t>(*code);
+-
+-        if (code_int_result.ok() && *code_int_result == 4326) {
++        const auto* code_int = std::get_if<int64_t>(&*code_value);
++        if (code_int && *code_int == 4326) {
+           return "";
+         }
+       }
+@@ -132,13 +133,12 @@ ::arrow::Result<std::string> GeospatialGeoArrowCrsToParquetCrs(
+ 
+   // If we could not detect a longitude/latitude CRS, just write the string to the
+   // LogicalType crs (being sure to unescape a JSON string into a regular string)
+-  RETURN_NOT_OK(::arrow::internal::ResolveSimdjsonResult(crs_object.reset(),
+-                                                         "Failed to reset 'crs' object")
+-                    .status());
++  RETURN_NOT_OK(
++      ResolveSimdjsonResult(crs_object.reset(), "Failed to reset 'crs' object").status());
+ 
+-  ARROW_ASSIGN_OR_RAISE(auto raw_crs,
+-                        ::arrow::internal::ResolveSimdjsonResult(
+-                            crs_object.raw_json(), "Failed to get raw 'crs' JSON"));
++  ARROW_AS
+```
+
+**File**: `cpp/src/parquet/schema.cc` (modified, +135/-125)
+```diff
+@@ -55,6 +55,135 @@ void CheckColumnBounds(int column_index, size_t max_columns) {
+ 
+ namespace schema {
+ 
++// ----------------------------------------------------------------------
++// Schema printing
++
++namespace {
++
++void PrintRepLevel(Repetition::type repetition, std::ostream& stream) {
++  switch (repetition) {
++    case Repetition::REQUIRED:
++      stream << "required";
++      break;
++    case Repetition::OPTIONAL:
++      stream << "optional";
++      break;
++    case Repetition::REPEATED:
++      stream << "repeated";
++      break;
++    default:
++      break;
++  }
++}
++
++void PrintType(const PrimitiveNode* node, std::ostream& stream) {
++  switch (node->physical_type()) {
++    case Type::BOOLEAN:
++      stream << "boolean";
++      break;
++    case Type::INT32:
++      stream << "int32";
++      break;
++    case Type::INT64:
++      stream << "int64";
++      break;
++    case Type::INT96:
++      stream << "int96";
++      break;
++    case Type::FLOAT:
++      stream << "float";
++      break;
++    case Type::DOUBLE:
++      stream << "double";
++      break;
++    case Type::BYTE_ARRAY:
++      stream << "binary";
++      break;
++    case Type::FIXED_LEN_BYTE_ARRAY:
++      stream << "fixed_len_byte_array(" << node->type_length() << ")";
++      break;
++    default:
++      break;
++  }
++}
++
++void PrintConvertedType(const PrimitiveNode* node, std::ostream& stream) {
++  auto lt = node->converted_type();
++  const auto& la = node->logical_type();
++  if (la && la->is_valid() && !la->is_none()) {
++    stream << " (" << la->ToString() << ")";
++  } else if (lt == ConvertedType::DECIMAL) {
++    stream << " (" << ConvertedTypeToString(lt) << "("
++           << node->decimal_metadata().precision << "," << node->decimal_metadata().scale
++           << "))";
++  } else if (lt != ConvertedType::NONE) {
++    stream << " (" << ConvertedTypeToString(lt) << ")";
++  }
++}
++
++struct SchemaPrinter : public Node::ConstVisitor {
++  explicit SchemaPrinter(std::ostream& stream, int indent_width)
++      : stream_(stream), indent_(0), indent_width_(2) {}
++
++  void Indent() {
++    if (indent_ > 0) {
++      std::string spaces(indent_, ' ');
++      stream_ << spaces;
++    }
++  }
++
++  void Visit(const Node* node) {
++    Indent();
++    if (node->is_group()) {
++      Visit(static_cast<const GroupNode*>(node));
++    } else {
++      // Primitive
++      Visit(static_cast<const PrimitiveNode*>(node));
++    }
++  }
++
++  void Visit(const PrimitiveNode* node) {
++    PrintRepLevel(node->repetition(), stream_);
++    stream_ << " ";
++    PrintType(node, stream_);
++    stream_ << " field_id=" << node->field_id() << " " << node->name();
++    PrintConvertedType(node, stream_);
++    stream_ << ";" << std::endl;
++  }
++
++  void Visit(const GroupNode* node) {
++    PrintRepLevel(node->repetition(), stream_);
++    stream_ << " group " << "field_id=" << node->field_id() << " " << node->name();
++    auto lt = node->converted_type();
++    const auto& la = node->logical_type();
++    if (la && la->is_valid() && !la->is_none()) {
++      stream_ << " (" << la->ToString() << ")";
++    } else if (lt != ConvertedType::NONE) {
++      stream_ << " (" << ConvertedTypeToString(lt) << ")";
++    }
++    stream_ << " {" << std::endl;
++
++    indent_ += indent_width_;
++    for (int i = 0; i < node->field_count(); ++i) {
++      node->field(i)->VisitConst(this);
++    }
++    indent_ -= indent_width_;
++    Indent();
++    stream_ << "}" << std::endl;
++  }
++
++  std::ostream& stream_;
++  int indent_;
++  int indent_width_;
++};
++
++}  // namespace
++
++void PrintSchema(const Node* schema, std::ostream& stream, int indent_width) {
++  SchemaPrinter printer(stream, indent_width);
++  printer.Visit(schema);
++}
++
+ // ----------------------------------------------------------------------
+ // ColumnPath
+ 
+@@ -115,6 +244,12 @@ const std::shared_ptr<ColumnPath> Node::path() const {
+   return ColumnPath::FromNode(*this);
+ }
+ 
++std::string Node::ToString() const {
++  std::ostringstream ss;
++  PrintSchema(this, ss);
++  return std::move(ss).str();
++}
++
+ bool Node::EqualsInternal(const Node* other) const {
+   return type_ == other->type_ && name_ == other->name_ &&
+          repetition_ == other->repetition_ && converted_type_ == other->converted_type_ &&
+@@ -653,131 +788,6 @@ void SchemaToThrift(const GroupNode* schema, std::vector<format::SchemaElement>*
+   schema->VisitConst(&visitor);
+ }
+ 
+-// ----------------------------------------------------------------------
+-// Schema printing
+-
+-static void PrintRepLevel(Repetition::type repetition, std::ostream& stream) {
+-  switch (repetition) {
+-    case Repetition::REQUIRED:
+-      stream << "required";
+-      break;
+-    case Repetition::OPTIONAL:
+-      stream << "optional";
+-      break;
+-    case Repetition::REPEATED:
+-      stream << "repeated";
+-      break;
+-    default:
+-      break;
+-  }
+-}
+-
+-static void PrintType(const PrimitiveNode* node, std::ostream& stream) {
+-  switch (node->physical_type()) {
+-    case Type::BOOLEAN:
+-      stream << "boolean";
+-      brea
+```
+
+**File**: `cpp/src/parquet/schema.h` (modified, +2/-0)
+```diff
+@@ -132,6 +132,8 @@ class PARQUET_EXPORT Node {
+ 
+   const std::shared_ptr<ColumnPath> path() const;
+ 
++  std::string ToString() const;
++
+   virtual void ToParquet(void* element) const = 0;
+ 
+   // Node::Visitor abstract class for walking schemas with the visitor pattern
+```
+
+---
+
+### Incident Patch 3: `da98a8eb` (2026-12-11)
+**Commit Message**: GH-56039: [CI][Python] Fix conda-python-emscripten failure on Chromedriver (#56036)
+
+### Rationale for this change
+See #56039. Chrome version `159.0.8154.58` gets installed, but
+Chromedriver for that exact patch returns HTTP 404.
+### What changes are included in this PR?
+Keep Chrome from apt and check for Chromedriver by MAJOR.MINOR.BUILD, as
+patch versions can differ.
+### Are these changes tested?
+Yes, also by CI.
+### Are there any user-facing changes?
+No.
+### Was AI used for this PR?
+
+In accordance to the [AI generation
+guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code),
+please disclose below whether and how AI was used in this PR.
+
+**PR code and description written by:**
+
+- [X] Human
+- [ ] AI
 
 **Reviewed before submission by:**
 
 - [X] Human
-- [ ] AI
+- [x] AI
 - [ ] Not reviewed
 
-* GitHub Issue: Closes #55758
+* GitHub Issue: Closes #56039
 
----------
-
-Co-authored-by: tadeja <[REDACTED_EMAIL]>
-Co-authored-by: Rok Mihevc <[REDACTED_EMAIL]>
-
-**File**: `python/pyarrow/compute.py` (modified, +45/-23)
+**File**: `ci/scripts/install_chromedriver.sh` (modified, +5/-1)
 ```diff
-@@ -567,6 +567,35 @@ def fill_null(values, fill_value):
-     return call_function("coalesce", [values, fill_value])
+@@ -36,8 +36,12 @@ if [ "$chrome_version" != "latest" ] && [ "${CHROME_VERSION_FULL%%.*}" != "$chro
+   exit 1
+ fi
  
- 
-+def _select_k_sort_keys(values, sort_keys, null_placements, order):
-+    is_array_like = not isinstance(values, (pa.Table, pa.RecordBatch))
-+    if is_array_like and sort_keys is not None:
-+        raise ValueError(
-+            "sort_keys is only supported for table-like input")
++# Chromedriver has to match only Chrome's MAJOR.MINOR.BUILD, the patch may differ.
++CHROMEDRIVER_VERSION=$(wget --no-verbose -O - \
++  "https://googlechromelabs.github.io/chrome-for-testing/LATEST_RELEASE_${CHROME_VERSION_FULL%.*}")
 +
-+    if (isinstance(sort_keys, (str, bytes)) or
-+            isinstance(null_placements, (str, bytes))):
-+        raise TypeError(
-+            "sort_keys and null_placements must be list-like, "
-+            "not str or bytes")
-+
-+    if is_array_like:
-+        sort_keys = ["dummy"]
-+    else:
-+        sort_keys = list(sort_keys) if sort_keys is not None else []
-+    if null_placements is None:
-+        return [(key, order, "at_end") for key in sort_keys]
-+
-+    null_placements = list(null_placements)
-+    if len(null_placements) != len(sort_keys):
-+        if is_array_like:
-+            raise ValueError(
-+                "null_placements must have one element for array input")
-+        raise ValueError(
-+            "sort_keys and null_placements must have the same length")
-+    return [(key, order, null_placements[i]) for i, key in enumerate(sort_keys)]
-+
-+
- def top_k_unstable(
-         values, k, sort_keys=None, null_placements=None, *, memory_pool=None):
-     """
-@@ -583,10 +612,12 @@ def top_k_unstable(
-     k : int
-         The number of `k` elements to keep.
-     sort_keys : List-like
--        Column key names to order by when input is table-like data.
--    null_placements : A list of "at_start" or "at_end"
--        Whether nulls and NaNs are placed at the start or at the end.
--        Accepted values are "at_end", "at_start".
-+        Column names or field references to order by when input is table-like
-+        data. Required for table-like input, not supported for array-like input.
-+    null_placements : List-like of "at_start" or "at_end", optional
-+        Whether nulls and NaNs are placed at the start or at the end,
-+        for each key in `sort_keys` or single element for array input.
-+        If not passed, "at_end" is used for every key.
-     memory_pool : MemoryPool, optional
-         If not passed, will allocate memory from the default memory pool.
- 
-@@ -608,13 +639,8 @@ def top_k_unstable(
-       2
-     ]
-     """
--    if sort_keys is None:
--        sort_keys = []
--    if isinstance(values, (pa.Array, pa.ChunkedArray)):
--        sort_keys.append(("dummy", "descending", "at_end"))
--    else:
--        sort_keys = [(sort_key, "descending", null_placement)
--                     for sort_key, null_placement in zip(sort_keys, null_placements)]
-+    sort_keys = _select_k_sort_keys(
-+        values, sort_keys, null_placements, "descending")
-     options = SelectKOptions(k, sort_keys)
-     return call_function("select_k_unstable", [values], options, memory_pool)
- 
-@@ -635,10 +661,12 @@ def bottom_k_unstable(
-     k : int
-         The number of `k` elements to keep.
-     sort_keys : List-like
--        Column key names to order by when input is table-like data.
--    null_placements : A list of "at_start" or "at_end"
--        Whether nulls and NaNs are placed at the start or at the end.
--        Accepted values are "at_end", "at_start".
-+        Column names or field references to order by when input is table-like
-+        data. Required for table-like input, not supported for array-like input.
-+    null_placements : List-like of "at_start" or "at_end", optional
-+        Whether nulls and NaNs are placed at the start or at the end,
-+        for each key in `sort_keys` or single element for array input.
-+        If not passed, "at_end" is used for every key.
-     memory_pool : MemoryPool, optional
-         If not passed, will allocate memory from the default memory pool.
- 
-@@ -660,14 +688,8 @@ def bottom_k_unstable(
-       2
-     ]
-     """
--    if sort_keys is None:
--        sort_keys = []
--    if isinstance(values, (pa.Array, pa.ChunkedArray)):
--        sort_keys.append(("dummy", "ascending", "at_end"))
--    else:
--        sort_keys = [(sort_key, "ascending", null_placement)
--                     for sort_key, null_placement in zip(sort_keys, null_placements)]
--
-+    sort_keys = _select_k_sort_keys(
-+        values, sort_keys, null_placements, "ascending")
-     options = SelectKOptions(k, sort_keys)
-     return call_function("select_k_unstable", [values], options, memory_pool)
- 
-```
-
-**File**: `python/pyarrow/tests/test_compute.py` (modified, +59/-0)
-```diff
-@@ -3257,6 +3257,65 @@ def validate_select_k(select_k_indices, tbl, sort_keys, stable_sort=False):
-         pc.select_k_unstable(table, k=k, sort_keys=[("unknown", "ascending", "at_end")])
- 
- 
-+def test_top_k_bottom_k():
-+    arr = pa.array([1, 2, None, 0])
-+    table = pa.table({"a": [1, 2, None], "b": [None, 0, 1]})
-+
-+    # null_placements defaults to "at_end" for every key
-+    assert pc.top_k_unstable(table, k=2, sort_keys=["a"]).to_pylist() == [1, 0]
-+    assert pc.bottom_k_unstable(
-+        table, k=2, sort_keys=("a", "b")).to_pylist() == [0, 1]
-+
-+    # field references are accepted as sort keys
-+    assert pc.top_k_unstable(
-+        table, k=2, sort_keys=[pc.field("a")]).to_pylist() == [1, 0]
-+    assert pc.bottom_k_unstable(
-+        table, k=2, sort_keys=[pc.field("a"), pc.field("b")]).to_pylist() == [0, 1]
-+
-+    # null_placements is applied per key
-+    tied = pa.table({"a": [1, None, 0, 0], "b": [1, 0, None, 1]})
-+    assert pc.top_k_unstable(
-+        tied, k=2, sort_keys=["a", "b"],
-+        null_placements=["at_end", "at_start"]).to_pylist() == [0, 2]
-+    assert pc.bottom_k_unstable(
-+        tied, k=2, sort_keys=["a", "b"],
-+        null_placements=["at_end", "at_start"]).to_pylist() == [2, 3]
-+
-+    # null_placements "at_start" is not ignored for array input
-+    assert pc.top_k_unstable(arr, k=2, null_placements=[
-+                             "at_start"]).to_pylist() == [2, 1]
-+    assert pc.bottom_k_unstable(arr, k=2, null_placements=[
-+                                "at_start"]).to_pylist() == [2, 3]
-+
-+    # lists are supported
-+    assert pc.top_k_unstable([1, 2, None, 0], k=2).to_pylist() == [1, 0]
-+    assert pc.bottom_k_unstable([1, 2, None, 0], k=2).to_pylist() == [3, 0]
-+
-+    for func in [pc.top_k_unstable, pc.bottom_k_unstable]:
-+        sort_keys = ["a"]
-+        with pytest.raises(ValueError, match="only supported for table-like"):
-+            func(arr, k=2, sort_keys=sort_keys)
-+        with pytest.raises(ValueError, match="only supported for table-like"):
-+            func([1, 2, None, 0], 2, sort_keys=["a"])
-+        with pytest.raises(ValueError, match="only supported for table-like"):
-+            func(arr, k=2, sort_keys="a")
-+        with pytest.raises(ValueError, match="must have one element"):
-+            func(arr, k=2, null_placements=["at_start", "at_end"])
-+        with pytest.raises(TypeError, match="must be list-like"):
-+            func(arr, k=2, null_placements="at_start")
-+        assert sort_keys == ["a"]  # list is not mutated
-+        with pytest.raises(TypeError, match="must be list-like"):
-+            func(table, k=2, sort_keys="a")
-+        with pytest.raises(TypeError, match="must be list-like"):
-+            func(table, k=2, sort_keys=b"a")
-+        with pytest.raises(TypeError, match="must be list-like"):
-+            func(table, k=2, sort_keys=["a"], null_placements="at_end")
-+        with pytest.raises(ValueError, match="same length"):
-+            func(table, k=2, sort_keys=["a", "b"], null_placements=["at_end"])
-+        with pytest.raises(TypeError, match="'int' object is not iterable"):
-+            func(arr, k=2, null_placements=1)
-+
-+
- def test_array_sort_indices():
-     arr = pa.array([1, 2, None, 0])
-     result = pc.array_sort_indices(arr)
+ CHROME_DOWNLOAD_URL="https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${CHROME_DEB_VERSION}_amd64.deb"
+-CHROMEDRIVER_DOWNLOAD_URL="https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION_FULL}/linux64/chromedriver-linux64.zip"
++CHROMEDRIVER_DOWNLOAD_URL="https://storage.googleapis.com/chrome-for-testing-public/${CHROMEDRIVER_VERSION}/linux64/chromedriver-linux64.zip"
+ wget --no-verbose -O /tmp/google-chrome.deb "${CHROME_DOWNLOAD_URL}"
+ apt-get update
+ apt install -qqy /tmp/google-chrome.deb
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56013** (2026-12-10): GH-56012: [CI][Python] Remove skipping test_arrow_cogrouped_map, test_arrow_grouped_map and test_arrow_map on Spark integration (@raulcd)
-- **PR #55986** (2026-12-07): MINOR: [Dev] Add taepper to collaborators (@pitrou)
-- **PR #55983** (2026-12-09): GH-55982: [Python] Add Python to Arrow conversion for Month and DayTime (@AlenkaF)
-- **PR #55974** (2026-12-08): GH-55973: [Python][Dataset] Support pickling Datasets with a filter attached (@adamreeve)
-- **PR #55972** (2026-12-10): GH-55971: [C++][Python] Hide bundled zstd symbols on Emscripten (@agriyakhetarpal)
-- **PR #55964** (closed): GH-31597: [Python] Fix nogil declarations in libarrow_python.pxd (@dorodo0721)
+- **PR #56171** (closed): WIP (@rohitkathuria102)
+- **PR #56041** (2026-12-11): GH-56040: [CI] Windows jobs fail: unzip is no longer on the windows-2022 runner image (@thisisnic)
+- **PR #56036** (2026-12-11): GH-56039: [CI][Python] Fix conda-python-emscripten failure on ChromeDriver (@tadeja)
+- **PR #56026** (2026-12-10): GH-56025: [CI][C++] Migrate CI job from MINGW64 to UCRT64 (@raulcd)
+- **PR #56024** (2026-12-11): GH-56023: [Python][CI] Change default PIPX_HOME on macOS to have permission to install GCS testbench (@raulcd)
+- **PR #56021** (2026-12-11): GH-56019: [C++][Parquet] Fix GeoArrow JSON parsing with simdjson 5.4.1 (@pitrou)
 
 ---
 
@@ -1659,79 +2046,31 @@ Co-authored-by: Rok Mihevc <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GH-55758: [Python] Buggy top_k_unstable/bottom_k_unstable
+## X. GH-51228: [Python] Raise instead of crashing on an invalid registry
 
 **RULE**:
-When implementing operations in `python/pyarrow/compute.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/pyarrow/_compute.pyx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `005001e2`: GH-55758: [Python] Buggy top_k_unstable/bottom_k_unstable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ba3d55b0`: GH-51228: [Python] Raise instead of crashing on an invalid registry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/pyarrow/compute.py`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/pyarrow/_compute.pyx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-def _select_k_sort_keys(values, sort_keys, null_placements, order):
-    is_array_like = not isinstance(values, (pa.Table, pa.RecordBatch))
-    if is_array_like and sort_keys is not None:
-        raise ValueError(
-            "sort_keys is only supported for table-like input")
-
-    if (isinstance(sort_keys, (str, bytes)) or
-            isinstance(null_placements, (str, bytes))):
-        raise TypeError(
-            "sort_keys and null_placements must be list-like, "
-            "not str or bytes")
-
-    if is_array_like:
-        sort_keys = ["dummy"]
-    else:
-        sort_keys = list(sort_keys) if sort_keys is not None else []
-    if null_placements is None:
-        return [(key, order, "at_end") for key in sort_keys]
-
-    null_placements = list(null_placements)
-    if len(null_placements) != len(sort_keys):
-        if is_array_like:
-            raise ValueError(
-                "null_placements must have one element for array input")
-        raise ValueError(
-            "sort_keys and null_placements must have the same length")
-    return [(key, order, null_placements[i]) for i, key in enumerate(sort_keys)]
-
-
-        Column names or field references to order by when input is table
+    elif not isinstance(func_registry, FunctionRegistry):
+        raise TypeError("func_registry must be a FunctionRegistry")
+    elif not isinstance(func_registry, FunctionRegistry):
+        raise TypeError("func_registry must be a FunctionRegistry")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        Column key names to order by when input is table-like data.
-    null_placements : A list of "at_start" or "at_end"
-        Whether nulls and NaNs are placed at the start or at the end.
-        Accepted values are "at_end", "at_start".
-    if sort_keys is None:
-        sort_keys = []
-    if isinstance(values, (pa.Array, pa.ChunkedArray)):
-        sort_keys.append(("dummy", "descending", "at_end"))
-    else:
-        sort_keys = [(sort_key, "descending", null_placement)
-                     for sort_key, null_placement in zip(sort_keys, null_placements)]
-        Column key names to order by when input is table-like data.
-    null_placements : A list of "at_start" or "at_end"
-        Whether nulls and NaNs are placed at the start or at the end.
-        Accepted values are "at_end", "at_start".
-    if sort_keys is None:
-        sort_keys = []
-    if isinstance(values, (pa.Array, pa.ChunkedArray)):
-        sort_keys.append(("dummy", "ascending", "at_end"))
-    else:
-        sort_keys = [(sort_key, "ascending", null_placement)
-                     for sort_key, null_placement in zip(sort_keys, null_placements)]
-
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `005001e2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ba3d55b0` are properly handled with clean fallback behavior.

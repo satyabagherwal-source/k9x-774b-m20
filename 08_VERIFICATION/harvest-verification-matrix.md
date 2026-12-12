@@ -18454,3 +18454,6 @@
 | `CYCLE-20261212-TESS` | `2026-12-12T16:31:14.476Z` | `fishaudio/drama-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md` | Yes (`d963b771...`) |
 | `CYCLE-20261212-TGXH` | `2026-12-12T16:31:17.237Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13723` | Yes (`bb6e4f0e...`) |
 | `CYCLE-20261212-TRL0` | `2026-12-12T16:31:31.044Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`675b13df...`) |
+| `CYCLE-20261212-7SS5` | `2026-12-12T16:42:25.781Z` | `dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md` | Yes (`f5bdebad...`) |
+| `CYCLE-20261212-7VN4` | `2026-12-12T16:42:29.488Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13724` | Yes (`238ddfdb...`) |
+| `CYCLE-20261212-84KS` | `2026-12-12T16:42:41.068Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13725` | Yes (`56aef603...`) |
