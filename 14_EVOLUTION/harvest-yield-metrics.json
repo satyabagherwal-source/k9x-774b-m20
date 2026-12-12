@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T23:04:17.007Z",
-  "total_cycles_completed": 17477,
-  "total_learnings_persisted": 17477,
-  "total_rules_promoted": 14902,
+  "last_updated": "2026-12-12T23:26:09.932Z",
+  "total_cycles_completed": 17479,
+  "total_learnings_persisted": 17479,
+  "total_rules_promoted": 14904,
   "history": [
-    {
-      "timestamp": "2026-12-12T05:47:56.088Z",
-      "repository": "Dicklesworthstone/destructive_command_guard",
-      "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-12T05:57:25.515Z",
-      "repository": "FacebookAI/xlm-roberta-base",
-      "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-12T05:57:33.829Z",
       "repository": "open-ani/animeko",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-12T23:04:17.007Z",
       "repository": "modelcontextprotocol/kotlin-sdk",
       "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T23:25:59.310Z",
+      "repository": "sharkdp/bat",
+      "learningId": "learn-github-sharkdp-bat",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T23:26:09.932Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

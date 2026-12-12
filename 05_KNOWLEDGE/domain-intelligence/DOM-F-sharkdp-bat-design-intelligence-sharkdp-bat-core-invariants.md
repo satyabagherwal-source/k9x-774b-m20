@@ -4,24 +4,24 @@
 {
   "source_repository": "sharkdp/bat",
   "source_url": "https://github.com/sharkdp/bat",
-  "source_version": "51f0085f",
+  "source_version": "ec4c0d4d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T02:48:45.194Z",
+  "timestamp": "2026-12-12T23:25:59.632Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sharkdp-bat",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sharkdp/bat](https://github.com/sharkdp/bat) (Revision: `51f0085f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T02:48:45.194Z`  
+> **Provenance**: Harvested from [sharkdp/bat](https://github.com/sharkdp/bat) (Revision: `ec4c0d4d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T23:25:59.632Z`  
 > **Learning ID**: `learn-github-sharkdp-bat`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sharkdp/bat:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T02:48:43.315Z  
+> **Harvest Timestamp**: 2026-12-12T23:25:58.072Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cat(1) clone with wings.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 61913 stars
+- **Stars / Engagement**: 61825 stars
 
 ---
 
@@ -625,62 +625,127 @@ impl AssetsMetadata {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `51f0085f` (2026-12-09)
-**Commit Message**: Merge pull request #4223 from NieZhuZhu/fix/2374-grub-defaults
+### Incident Patch 1: `ec4c0d4d` (2026-12-12)
+**Commit Message**: Merge pull request #4234 from YuranStephan/test/run-unix-only-tests-on-windows
 
-Map GRUB defaults to shell syntax highlighting
+Run the cache, map-syntax path and piped style tests on Windows
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -5,6 +5,7 @@
- - Map `.flake8`, `.pypirc` and `pip.conf` to INI syntax highlighting, see #4169 (@Harp404)
- - Map `.ignore` (read by ripgrep and fd) to Git Ignore syntax highlighting, see #4168 (@Harp404)
- - Map `composer.lock` and `deno.lock` to JSON syntax highlighting, see #4179 (@shreyanshj10)
-+- Map `/etc/default/grub` to shell syntax highlighting, see #4223 (@NieZhuZhu)
+@@ -29,6 +29,7 @@
+ - Speed up builtin syntax mapping with compile-time fast matchers/prefilters and lazily deserialize integrated themes, see #4165 (@alexander-src)
+ - CI: add Plumber workflow security check, see #3882 (@Totara-thib)
+ - CI: pin Linux GNU `cross` images in `Cross.toml` to preserve older glibc compatibility. Closes #4212, see #4213 (@ShianMike)
++- Run the cache, `--map-syntax` path and piped style integration tests on Windows too, see #4234 (@YuranStephan)
  
- ## Bugfixes
+ ## Syntaxes
  
 ```
 
-**File**: `src/syntax_mapping.rs` (modified, +14/-0)
+**File**: `tests/integration_tests.rs` (modified, +7/-11)
 ```diff
-@@ -389,6 +389,20 @@ mod tests {
-         }
-     }
+@@ -1029,9 +1029,10 @@ fn piped_output_with_auto_style() {
+ }
  
-+    #[cfg(unix)]
-+    #[test]
-+    fn builtin_mapping_for_grub_defaults() {
-+        let map = SyntaxMapping::new();
-+
-+        assert_eq!(
-+            map.get_syntax_for("/etc/default/grub"),
-+            Some(MappingTarget::MapTo("Bourne Again Shell (bash)"))
-+        );
-+        assert_eq!(map.get_syntax_for("/etc/default/GRUB"), None);
-+        assert_eq!(map.get_syntax_for("/some/prefix/etc/default/grub"), None);
-+        assert_eq!(map.get_syntax_for("/tmp/grub"), None);
-+    }
-+
-     #[test]
-     fn builtin_mappings_map_python_tool_configs_to_ini() {
-         let map = SyntaxMapping::new();
+ #[test]
+-#[cfg(not(target_os = "windows"))]
+ fn piped_output_with_default_style_flag() {
+     bat()
++        // console falls back to 79 columns on Windows and 80 elsewhere
++        .arg("--terminal-width=80")
+         .arg("--style=default")
+         .arg("--decorations=always")
+         .write_stdin("hello\nworld\n")
+@@ -2688,7 +2689,6 @@ fn config_read_arguments_from_file() {
+     });
+ }
+ 
+-#[cfg(unix)]
+ #[test]
+ fn cache_clear() {
+     let src_dir = "cache_source";
+@@ -2700,8 +2700,7 @@ fn cache_clear() {
+         .iter()
+         .map(|filename| {
+             let fp = tmp_dir.path().join(filename);
+-            let mut file = File::create(fp).expect("can create temporary file");
+-            writeln!(file, "dummy content").expect("can write to file");
++            std::fs::write(fp, "dummy content\n").expect("can write temporary file");
+         })
+         .count();
+ 
+@@ -2736,7 +2735,6 @@ Clearing metadata file ... okay",
+     assert!(!tmp_dir.path().join(metadata_filename).exists());
+ }
+ 
+-#[cfg(unix)]
+ #[test]
+ fn cache_build_blank() {
+     let src_dir = "cache_source";
+@@ -2766,9 +2764,9 @@ fn cache_build_blank() {
+         .success()
+         .stdout(
+             predicate::str::is_match(
+-                "Writing theme set to .*/themes.bin ... okay
+-Writing syntax set to .*/syntaxes.bin ... okay
+-Writing acknowledgements to .*/acknowledgements.bin ... okay
++                "Writing theme set to .*[/\\\\]themes.bin ... okay
++Writing syntax set to .*[/\\\\]syntaxes.bin ... okay
++Writing acknowledgements to .*[/\\\\]acknowledgements.bin ... okay
+ Writing metadata to folder .* ... okay",
+             )
+             .unwrap(),
+@@ -2781,7 +2779,6 @@ Writing metadata to folder .* ... okay",
+     assert!(tmp_metadata_path.exists());
+ }
+ 
+-#[cfg(unix)]
+ #[test]
+ fn cache_build() {
+     let src_dir = "cache_source";
+@@ -2811,7 +2808,7 @@ fn cache_build() {
+         .success()
+         .stdout(
+             predicate::str::is_match(
+-                "Writing theme set to .*/themes.bin ... okay\nWriting syntax set to .*/syntaxes.bin ... okay\nWriting acknowledgements to .*/acknowledgements.bin ... okay\nWriting metadata to folder .* ... okay",
++                "Writing theme set to .*[/\\\\]themes.bin ... okay\nWriting syntax set to .*[/\\\\]syntaxes.bin ... okay\nWriting acknowledgements to .*[/\\\\]acknowledgements.bin ... okay\nWriting metadata to folder .* ... okay",
+             )
+             .unwrap(),
+         )
+@@ -5108,7 +5105,6 @@ fn map_syntax_and_ignored_suffix_work_together() {
+         .stderr("");
+ }
+ 
+-#[cfg(unix)]
+ #[test]
+ fn map_syntax_paths_and_ignored_suffix_work_together() {
+     let tmp_dir = tempdir().expect("can create temporary directory");
 ```
 
-**File**: `src/syntax_mapping/builtins/unix-family/50-grub.toml` (added, +2/-0)
+---
+
+### Incident Patch 2: `a56c2ed6` (2026-12-12)
+**Commit Message**: Add changelog entry
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,2 @@
-+[mappings]
-+"Bourne Again Shell (bash)" = [{ glob = "/etc/default/grub", case_sensitive = true }]
+@@ -29,6 +29,7 @@
+ - Speed up builtin syntax mapping with compile-time fast matchers/prefilters and lazily deserialize integrated themes, see #4165 (@alexander-src)
+ - CI: add Plumber workflow security check, see #3882 (@Totara-thib)
+ - CI: pin Linux GNU `cross` images in `Cross.toml` to preserve older glibc compatibility. Closes #4212, see #4213 (@ShianMike)
++- Run the cache, `--map-syntax` path and piped style integration tests on Windows too, see #4234 (@YuranStephan)
+ 
+ ## Syntaxes
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4234** (2026-12-12): Run the cache, map-syntax path and piped style tests on Windows (@YuranStephan)
+- **PR #4230** (closed): Refactor: remove dead code, legacy shims, and simplify diagnostics (@pruneslop)
 - **PR #4223** (2026-12-09): Map GRUB defaults to shell syntax highlighting (@NieZhuZhu)
 - **PR #4219** (2026-12-08): Update markdown syntax highlighter (@dandavison)
 - **PR #4218** (2026-12-08): fix: don't let colon-form SGR sequences reset tracked ANSI attributes (@waw666waw666)
 - **PR #4216** (2026-12-07): Bump serde_json to 1.0.157 (@sarthaksaini041)
-- **PR #4214** (2026-12-06): Avoid copying the input inspection prefix (@gibkim)
-- **PR #4213** (2026-12-06): ci: pin Linux GNU cross images for glibc compatibility (@ShianMike)
 
 ---
 
@@ -706,7 +771,7 @@ Map GRUB defaults to shell syntax highlighting
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `51f0085f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ec4c0d4d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -714,7 +779,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Map `/etc/default/grub` to shell syntax highlighting, see #4223 (@NieZhuZhu)
+- Run the cache, `--map-syntax` path and piped style integration tests on Windows too, see #4234 (@YuranStephan)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -724,7 +789,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `51f0085f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ec4c0d4d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

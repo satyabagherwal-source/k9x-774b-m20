@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T23:15:13.008Z",
+  "last_updated": "2026-12-12T23:26:17.470Z",
   "total_records": 3955,
   "domains": {
     "A": {
@@ -10688,8 +10688,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "879546dc491e2edb820632a428f48232e14ae684d43a16478107d0a374ff93cd",
-      "created_at": "2026-12-12T22:54:37.530Z"
+      "content_hash": "baff612253a3128be5fe3f282432fc49fb274166fc0f36d08d70a5f10a523f54",
+      "created_at": "2026-12-12T23:26:17.470Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -26489,8 +26489,8 @@
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "repository": "sharkdp/bat",
-      "content_hash": "43735669b411f152b1c77645f5184da5d69c64717a03d4959756e25763b894a3",
-      "created_at": "2026-12-11T02:48:45.552Z"
+      "content_hash": "01da3ab9924843d17ccaf54ebc2b6faed64766739a134493065ccd807d51c65b",
+      "created_at": "2026-12-12T23:25:59.909Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants",
@@ -26507,8 +26507,8 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-learnings-design-intelligence-sharkdp-bat-learnings-core-invariants.md",
       "repository": "sharkdp-bat-learnings",
-      "content_hash": "7f4eb5d0d179f903ffb68c43f1e4f42c529b9b12d18f5ea90aeb7a9f409e4827",
-      "created_at": "2026-12-11T02:49:03.650Z"
+      "content_hash": "df5ac1cf26389ff6a26211a3b82e4dfdb254390d1d7f598901852033fe8e496f",
+      "created_at": "2026-12-12T23:26:14.563Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -33597,8 +33597,8 @@
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "51d49a713b9c37eb6d67855f6ffdcf95ee10d4bfe91ef36806f59c26d5975493",
-      "created_at": "2026-12-10T00:53:10.891Z"
+      "content_hash": "297b5b83d3827e996de2dd4839eb4e5a27c95778ebb74d74db051f309c6bdd8b",
+      "created_at": "2026-12-12T23:26:10.544Z"
     },
     "DOM-D-714854BB": {
       "record_id": "DOM-D-714854BB",
@@ -33648,8 +33648,8 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-learnings-technical-construction-intelligence-tailscale-tail.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "cead88bf7cf1967f25f580514f619e5c8eb17d1eb0857573bc2fd4db78d996aa",
-      "created_at": "2026-12-10T00:53:15.675Z"
+      "content_hash": "44c0de409bcc86287f5e570d14106855c0c2071ce5404b9d81dd14915b504381",
+      "created_at": "2026-12-12T23:26:16.014Z"
     },
     "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants",

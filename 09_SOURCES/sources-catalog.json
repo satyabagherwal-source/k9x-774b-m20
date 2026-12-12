@@ -2483,10 +2483,10 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "51f0085f",
+    "sourceVersion": "ec4c0d4d",
     "license": "Apache-2.0",
-    "contentHash": "50bfef223295987d368534bde54cdfa7f4937c09b860db3abe65dbecde53f5d5",
-    "lastHarvestedAt": "2026-12-11T02:48:44.700Z",
+    "contentHash": "8d6b733db65c14bc63f731bbb7273124b47384cb231a3cdfb9b2f9e97b388c01",
+    "lastHarvestedAt": "2026-12-12T23:25:59.304Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "9579b9d4",
+    "sourceVersion": "ebd3c03f",
     "license": "BSD-3-Clause",
-    "contentHash": "ab6b0573f2fa09d13be2b8b416de445c7ab3c1169a7bce195ace703268e42b99",
-    "lastHarvestedAt": "2026-12-12T17:47:52.484Z",
+    "contentHash": "415ef4eb883dd9d88fb5a962508f12af6b1b686460b30e6a0017f65ebffbc032",
+    "lastHarvestedAt": "2026-12-12T23:26:09.926Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {

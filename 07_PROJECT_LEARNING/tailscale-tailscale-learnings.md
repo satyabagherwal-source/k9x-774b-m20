@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `9579b9d4`  
+> **Source Version**: `ebd3c03f`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T17:47:50.826Z  
+> **Timestamp**: 2026-12-12T23:26:08.342Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T17:47:50.821Z  
+> **Harvest Timestamp**: 2026-12-12T23:26:08.337Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40722 stars
+- **Stars / Engagement**: 40727 stars
 
 ---
 
@@ -821,397 +821,244 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5550ecc3` (2026-09-30)
-**Commit Message**: logtail: don't panic on Write of only a verbosity prefix
+### Incident Patch 1: `7b4b13bf` (2026-11-28)
+**Commit Message**: util/httphdr: reject overflowing range lengths and endpoints
 
-After stripping a [v1]/[v2] prefix, Write indexed buf[len(buf)-1]
-with no length check, panicking on inputs like Write([]byte("[v1] ")).
-Skip the stderr echo when nothing remains after the prefix.
+Reject inclusive byte ranges whose computed length cannot fit in int64,
+instead of returning a negative length with ok=true. Reject formatter
+inputs whose computed endpoint exceeds the int64 domain used by the
+parsers, and calculate inclusive endpoints without intermediate overflow.
 
-Fixes #21546
+Add regression tests for unrepresentable lengths and endpoints while
+preserving valid ranges at the int64 boundaries.
 
-Signed-off-by: Aniket <[REDACTED_EMAIL]>
+Fixes #22707
 
-**File**: `logtail/logtail.go` (modified, +1/-1)
+Change-Id: I0ccd2d72909fe6a7ac282dbf854f35d12a5c6a4d
+Signed-off-by: Jeremy Schoemaker <[REDACTED_EMAIL]>
+
+**File**: `util/httphdr/httphdr.go` (modified, +9/-7)
 ```diff
-@@ -1246,7 +1246,7 @@ func (lg *Logger) Write(buf []byte) (int, error) {
- 	inLen := len(buf) // length as provided to us, before modifications to downstream writers
+@@ -7,6 +7,7 @@ package httphdr
  
- 	level, buf := parseAndRemoveLogLevel(buf)
--	if lg.stderr != nil && lg.stderr != io.Discard && int64(level) <= atomic.LoadInt64(&lg.stderrLevel) {
-+	if len(buf) > 0 && lg.stderr != nil && lg.stderr != io.Discard && int64(level) <= atomic.LoadInt64(&lg.stderrLevel) {
- 		if buf[len(buf)-1] == '\n' {
- 			lg.stderr.Write(buf)
- 		} else {
-```
-
-**File**: `logtail/logtail_test.go` (modified, +19/-0)
-```diff
-@@ -1096,3 +1096,22 @@ func BenchmarkWriteJSON(b *testing.B) {
- 		must.Get(lg.Write(testdataJSONLog))
- 	}
- }
-+
-+func TestLoggerWriteOnlyVerbosityPrefix(t *testing.T) {
-+	var stderr bytes.Buffer
-+	lg := &Logger{
-+		clock:       tstime.StdClock{},
-+		buffer:      NewMemoryBuffer(1024),
-+		stderr:      &stderr,
-+		stderrLevel: 2,
-+	}
-+	for _, inBuf := range [][]byte{[]byte("[v1] "), []byte("[v2] ")} {
-+		n, err := lg.Write(inBuf)
-+		if err != nil {
-+			t.Error(err)
-+		}
-+		if n != len(inBuf) {
-+			t.Errorf("logger.Write(%q) wrote %d bytes, expected %d", inBuf, n, len(inBuf))
-+		}
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `9579b9d4` (2026-12-12)
-**Commit Message**: tool/listpkgs: fix --affected-by-tag for external test packages
-
-When only an external test package (package foo_test or main_test)
-depended on a tag-affected package, computeAffected recorded the
-synthetic package's PkgPath (foo_test or foo.test) rather than foo,
-causing the output loop to drop foo. Map synthetic test package IDs
-back to their base import path, avoid propagating _test.go-only tag
-mentions to reverse dependencies, and allow comma-separated tags in
---affected-by-tag.
-
-Updates tailscale/corp#53324
-
-Change-Id: Ic720b2096e20b177559a1b89cb688cdff5832ec8
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-
-**File**: `tool/listpkgs/listpkgs.go` (modified, +74/-23)
-```diff
-@@ -29,7 +29,7 @@ var (
- 	withTagsAllStr    = flag.String("with-tags-all", "", "if non-empty, a comma-separated list of builds tags to require (a package will only be listed if it contains all of these build tags)")
- 	withoutTagsAnyStr = flag.String("without-tags-any", "", "if non-empty, a comma-separated list of build constraints to exclude (a package will be omitted if it contains any of these build tags)")
- 	shard             = flag.String("shard", "", "if non-empty, a string of the form 'N/M' to only print packages in shard N of M (e.g. '1/3', '2/3', '3/3/' for different thirds of the list)")
--	affectedByTag     = flag.String("affected-by-tag", "", "if non-empty, only list packages whose test binary would be affected by the presence or absence of this build tag")
-+	affectedByTag     = flag.String("affected-by-tag", "", "if non-empty, a comma-separated list of build tags; only list packages whose test binary would be affected by the presence or absence of any of these build tags")
- 	hasRootTests      = flag.Bool("has-root-tests", false, "list packages (as ./relative/path) containing _test.go files that call tstest.RequireRoot")
- 	hasGoGenerate     = flag.Bool("has-go-generate", false, "only list packages that contain at least one //go:generate directive")
+ import (
+ 	"bytes"
++	"math"
+ 	"strconv"
+ 	"strings"
  )
-@@ -79,7 +79,7 @@ func main() {
- 
- 	var affected map[string]bool // PkgPath → true
- 	if *affectedByTag != "" {
--		affected = computeAffected(pkgs, *affectedByTag)
-+		affected = computeAffected(pkgs, strings.Split(*affectedByTag, ","))
- 	}
- 
- 	seen := map[string]bool{}
-@@ -147,24 +147,31 @@ Pkg:
- }
- 
- // computeAffected returns the set of package paths whose test binaries would
--// differ with vs without the given build tag. It finds packages that directly
--// mention the tag, then propagates transitively via reverse dependencies.
--func computeAffected(pkgs []*packages.Package, tag string) map[string]bool {
-+// differ with vs without any of the given build tags. It finds packages that
-+// directly mention any tag, then propagates non-test mentions transitively via
-+// reverse dependencies.
-+func computeAffected(pkgs []*packages.Package, tags []string) map[string]bool {
- 	// Build a map from package ID to package for quick lookup.
- 	byID := make(map[string]*packages.Package, len(pkgs))
- 	for _, pkg := range pkgs {
- 		byID[pkg.ID] = pkg
- 	}
- 
--	// First pass: find directly affected package IDs.
-+	// First pass: find directly affected package IDs. A mention in a
-+	// non-test file propagates through reverse dependencies; a mention
-+	// only in a _test.go file affects only that package's test binary.
- 	directlyAffected := make(map[string]bool)
-+	affected := make(map[string]bool)
- 	for _, pkg := range pkgs {
--		if hasBuildTag(pkg, tag) {
-+		nonTest, test := pkgMentionsTags(pkg, tags)
-+		if nonTest {
- 			directlyAffected[pkg.ID] = true
-+		} else if test {
-+			affected[basePkgPath(pkg)] = true
+@@ -63,7 +64,7 @@ func ParseRange(hdr string) (ranges []Range, ok bool) {
+ 			prefix, suffix, hasDash := strings.Cut(elem, "-")
+ 			n, ok2 := parseNumber(prefix)
+ 			m, ok3 := parseNumber(suffix)
+-			if !hasDash || !ok2 || !ok3 || m < n {
++			if !hasDash || !ok2 || !ok3 || m < n || m-n == math.MaxInt64 {
+ 				return ranges, false
+ 			}
+ 			ranges = append(ranges, Range{n, m - n + 1})
+@@ -80,12 +81,12 @@ func FormatRange(ranges []Range) (hdr string, ok bool) {
+ 	for _, r := range ranges {
+ 		switch {
+ 		case r.Length > 0: // i.e., first-byte-pos "-" last-byte-pos
+-			if r.Start < 0 {
++			if r.Start < 0 || r.Length-1 > math.MaxInt64-r.Start {
+ 				return string(b), false
+ 			}
+ 			b = strconv.AppendUint(b, uint64(r.Start), 10)
+ 			b = append(b, '-')
+-			b = strconv.AppendUint(b, uint64(r.Start+r.Length-1), 10)
++			b = strconv.AppendUint(b, uint64(r.Start+(r.Length-1)), 10)
+ 			b = append(b, ',')
+ 		case r.Length == 0: // i.e., first-byte-pos "-"
+ 			if r.Start < 0 {
+@@ -144,7 +145,7 @@ func ParseContentRange(hdr string) (start, length, completeLength int64, ok bool
+ 		if suffix == "*" {
+ 			o, ok2 = -1, true
  		}
- 	}
- 
--	// Build reverse dependency graph: importedID → []importingID.
-+	// Build reverse dependency graph: importedID -> []importingID.
- 	reverseDeps := make(map[string][]string)
- 	for _, pkg := range pkgs {
- 		for _, imp := range pkg.Imports {
-@@ -190,41 +197,85 @@ func computeAffected(pkgs []*packages.Package, tag string) map[string]bool {
+-		if !hasDash || !hasSlash || !ok0 || !ok1 || !ok2 || m < n || (o >= 0 && o <= m) {
++		if !hasDash || !hasSlash || !ok0 || !ok1 || !ok2 || m < n || m-n == math.MaxInt64 || (o >= 0 && o <= m) {
+ 			return start, length, completeLength, false
  		}
- 	}
- 
--	// Map affected IDs back to PkgPaths. For-test variants like
--	// "foo [foo.test]" share the same PkgPath as "foo", so the
--	// result naturally deduplicates.
--	affected := make(map[string]bool)
-+	// Map affected IDs back to base import paths so synthetic test
-+	// variants (such as "foo_test [foo.test]" and "foo.test") mark "foo".
- 	for id := range affectedIDs {
- 		if pkg, ok := byID[id]; ok {
--			affected[pkg.PkgPath] = true
-+			affected[basePkgPath(pkg)] = true
- 		}
- 	}
- 	return affected
- }
- 
-+// basePkgPath returns the underlying import path for pkg, mapping synthetic
-+// test packages produced by [packages.Config.Tests] back to the package being
-+// tested.
-+func basePkgPath(pkg *packages.Package) string {
-+	if pkg.ID != pkg.PkgPath {
-+		if _, after, ok := strings.Cut(pkg.ID, " ["); ok {
-+			if base, ok := strings.CutSuffix(after, ".test]"); ok {
-+				return base
-+			}
-+		}
-+	}
-+	return strings.TrimSuffix(pkg.PkgPath, ".test")
-+}
-+
- func isThirdParty(pkg string) bool {
- 	return strings.HasPrefix(pkg, "tailscale.com/tempfork/")
- }
- 
--// hasBuildTag reports whether any source file in pkg mentions `tag`
--// in a //go:build constraint.
-+// hasBuildTag reports whether any source file in pkg mentions tag
-+// in a //go:build constraint or filename suffix.
- func hasBuildTag(pkg *packages.Package, tag string) bool {
- 	all := slices.Concat(pkg.CompiledGoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
--	suffix := "_" + tag + ".go"
- 	for _, name := range all {
--		if strings.HasSuffix(name, suffix) {
-+		if fileHasBuildTag(name, tag) {
- 			return true
- 		}
--		ok, err := fileMentionsTag(name, tag)
--		if err != nil {
--			log.Printf("reading %s: %v", name, err)
-+	}
-+	return false
-+}
-+
-+// pkgMentionsTags reports whether pkg directl
+ 		start = n
+@@ -171,14 +172,15 @@ func FormatContentRange(start, length, completeLength int64) (hdr string, ok boo
+ 		b = append(b, "*/"...)
+ 		b = strconv.AppendUint(b, uint64(completeLength), 10)
+ 		ok = true
+-	case start >= 0 && length > 0: // i.e., byte-range "/" (complete-length | "*")
++	case start >= 0 && length > 0 && length-1 <= math.MaxInt64-start: // i.e., byte-range "/" (complete-length | "*")
++		end := start + (length - 1)
+ 		b = strconv.AppendUint(b, uint64(start), 10)
+ 		b = append(b, '-')
+-		b = strconv.AppendUint(b, uint64(start+length-1), 10)
++		b = strconv.AppendUint(b, uint64(end), 10)
+ 		b = append(b, '/')
+ 		if completeLength >= 0 {
+ 			b = strconv.AppendUint(b, uint64(completeLength), 10)
+-			ok = completeLength >= start+length && start+length > 0
++			ok = completeLength > end
+ 		} else {
+ 			b = append(b, '*')
+ 			ok = true
 ```
 
-**File**: `tool/listpkgs/listpkgs_test.go` (added, +223/-0)
+**File**: `util/httphdr/httphdr_test.go` (modified, +39/-0)
 ```diff
-@@ -0,0 +1,223 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
+@@ -4,6 +4,7 @@
+ package httphdr
+ 
+ import (
++	"math"
+ 	"testing"
+ 
+ 	"github.com/google/go-cmp/cmp"
+@@ -41,6 +42,10 @@ func TestRange(t *testing.T) {
+ 		{"bytes=0-5,2-3", []Range{{0, 6}, {2, 2}}, true, true},
+ 		{"bytes=2-3,0-5", []Range{{2, 2}, {0, 6}}, true, true},
+ 		{"bytes=0-5,2-,-5", []Range{{0, 6}, {2, 0}, {0, -5}}, true, true},
++		{"bytes=0-9223372036854775806", []Range{{0, math.MaxInt64}}, true, true},
++		{"bytes=1-9223372036854775807", []Range{{1, math.MaxInt64}}, true, true},
++		{"bytes=9223372036854775807-9223372036854775807", []Range{{math.MaxInt64, 1}}, true, true},
++		{"bytes=0-9223372036854775807", nil, false, false},
+ 	}
+ 
+ 	for _, tt := range tests {
+@@ -78,6 +83,11 @@ func TestContentRange(t *testing.T) {
+ 		{"bytes #-5/6", contentRange{}, false, false},
+ 		{"bytes 5-#/6", contentRange{}, false, false},
+ 		{"bytes 5-5/#", contentRange{}, false, false},
++		{"bytes 0-9223372036854775806/*", contentRange{0, math.MaxInt64, -1}, true, true},
++		{"bytes 1-9223372036854775807/*", contentRange{1, math.MaxInt64, -1}, true, true},
++		{"bytes 9223372036854775807-9223372036854775807/*", contentRange{math.MaxInt64, 1, -1}, true, true},
++		{"bytes 0-9223372036854775806/9223372036854775807", contentRange{0, math.MaxInt64, math.MaxInt64}, true, true},
++		{"bytes 0-9223372036854775807/*", contentRange{}, false, false},
+ 	}
+ 
+ 	for _, tt := range tests {
+@@ -94,3 +104,32 @@ func TestContentRange(t *testing.T) {
+ 		}
+ 	}
+ }
 +
-+package main
-+
-+import (
-+	"os"
-+	"os/exec"
-+	"path/filepath"
-+	"runtime"
-+	"slices"
-+	"strings"
-+	"testing"
-+
-+	"golang.org/x/tools/go/packages"
-+)
-+
-+func TestBasePkgPath(t *testing.T) {
-+	tests := []struct {
-+		id      string
-+		pkgPath string
-+		want    string
-+	}{
-+		{
-+			id:      "example.com/foo",
-+			pkgPath: "example.com/foo",
-+			want:    "example.com/foo",
-+		},
-+		{
-+			id:      "example.com/foo [example.com/foo.test]",
-+			pkgPath: "example.com/foo",
-+			want:    "example.com/foo",
-+		},
-+		{
-+			id:      "example.com/foo_test [example.com/foo.test]",
-+			pkgPath: "example.com/foo_test",
-+			want:    "example.com/foo",
-+		},
-+		{
-+			id:      "example.com/foo.test",
-+			pkgPath: "example.com/foo.test",
-+			want:    "example.com/foo",
-+		},
-+		{
-+			id:      "example.com/foo_test",
-+			pkgPath: "example.com/foo_test",
-+			want:    "example.com/foo_test",
-+		},
-+		{
-+			id:      "example.com/foo_test_test [example.com/foo_test.test]",
-+			pkgPath: "example.com/foo_test_test",
-+			want:    "example.com/foo_test",
-+		},
-+		{
-+			id:      "example.com/helper [example.com/foo.test]",
-+			pkgPath: "example.com/helper",
-+			want:    "example.com/foo",
-+		},
-+	}
-+	for _, tc := range tests {
-+		pkg := &packages.Package{ID: tc.id, PkgPath: tc.pkgPath}
-+		if got := basePkgPath(pkg); got != tc.want {
-+			t.Errorf("basePkgPath(ID=%q, PkgPath=%q) = %q, want %q", tc.id, tc.pkgPath, got, tc.want)
++func TestFormatRangeOverflow(t *testing.T) {
++	for _, r := range []Range{
++		{math.MaxInt64, 2},
++		{2, math.MaxInt64},
++		{math.MaxInt64, math.MaxInt64},
++	} {
++		if got, ok := FormatRange([]Range{r}); ok {
++			t.Errorf("FormatRange(%v) = %q, true; want ok=false", r, got)
 +		}
++	}
++	if got, ok := FormatRange([]Range{{0, math.MinInt64}}); !ok || got != "bytes=-9223372036854775808" {
++		t.Errorf("FormatRange with MinInt64 suffix = %q, %v", got, ok)
 +	}
 +}
 +
-+func TestAffectedByTag(t *testing.T) {
-+	modDir := t.TempDir()
-+	files := map[string]string{
-+		"go.mod": "module example.com/mod\n\ngo 1.24\n",
-+
-+		// leaf is directly tagged with mytag.
-+		"leaf/leaf_tagged.go":   "//go:build mytag\n\npackage leaf\n\nfunc Value() int { return 1 }\n",
-+		"leaf/leaf_untagged.go": "//go:build !mytag\n\npackage leaf\n\nfunc Value() int { return 0 }\n",
-+
-+		// leaf2 is directly tagged with othertag for comma-separated tag tests.
-+		"leaf2/leaf2_tagged.go":   "//go:build othertag\n\npackage leaf2\n\nfunc Value() int { return 2 }\n",
-+		"leaf2/leaf2_untagged.go": "//go:build !othertag\n\npackage leaf2\n\nfunc Value() int { return 0 }\n",
-+
-+		// direct imports leaf from non-test code.
-+		"direct/direct.go": "package direct\n\nimport \"example.com/mod/leaf\"\n\nfunc F() int { return leaf.Value() }\n",
-+
-+		// inttest imports leaf only from an internal test file.
-+		"inttest/inttest.go":      "package inttest\n\nfunc F() int { return 1 }\n",
-+		"inttest/inttest_test.go": "package inttest\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/leaf\"\n)\n\nfunc TestF(t *testing.T) { _ = leaf.Value() }\n",
-+
-+		// exttest imports leaf only from an external test package.
-+		"exttest/exttest.go":      "package exttest\n\nfunc F() int { return 1 }\n",
-+		"exttest/exttest_test.go": "package exttest_test\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/exttest\"\n\t\"example.com/mod/leaf\"\n)\n\nfunc TestF(t *testing.T) { _ = exttest.F() + leaf.Value() }\n",
-+
-+		// transext imports direct (a transitive dep on leaf) only from an external test package.
-+		"transext/transext.go":      "package transext\n\nfunc F() int { return 1 }\n",
-+		"transext/transext_test.go": "package transext_test\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/direct\"\n)\n\nfunc TestF(t *testing.T) { _ = direct.F() }\n",
-+
-+		// onlyext has only an external test file (no non-test Go files) importing leaf.
-+		"onlyext/onlyext_test.go": "package onlyext_test\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/leaf\"\n)\n\nfunc TestF(t *testing.T) { _ = leaf.Value() }\n",
-+
-+		// cmdext is a main package whose package main_test imports leaf.
-+		"cmdext/main.go":      "package main\n\nfunc main() {}\n",
-+		"cmdext/main_test.go": "package main_test\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/leaf\"\n)\n\nfunc TestMain(t *testing.T) { _ = leaf.Value() }\n",
-+
-+		// taggedext has an external test file directly tagged with mytag and no other tests.
-+		"taggedext/taggedext.go":      "package taggedext\n\nfunc F() int { return 1 }\n",
-+		"taggedext/taggedext_test.go": "//go:build mytag\n\npackage taggedext_test\n\nimport \"testing\"\n\nfunc TestTagged(t *testing.T) {}\n",
-+
-+		// taggedextboth has a mytag-constrained external test alongside an untagged external test.
-+		"taggedextboth/taggedextboth.go":        "package taggedextboth\n\nfunc F() int { return 1 }\n",
-+		"taggedextboth/taggedextboth_test.go":   "package taggedextboth_test\n\nimport \"testing\"\n\nfunc TestUntagged(t *testing.T) {}\n",
-+		"taggedextboth/taggedextboth_m_test.go": "//go:build mytag\n\npackage taggedextboth_test\n\nimport \"testing\"\n\nfunc TestTagged(t *testing.T) {}\n",
-+
-+		// taggedextneg has an external test file directly tagged with !mytag.
-+		"taggedextneg/taggedextneg.go":      "package taggedextneg\n\nfunc F() int { return 1 }\n",
-+		"taggedextneg/taggedextneg_test.go": "//go:build !mytag\n\npackage taggedextneg_test\n\nimport \"te
++func TestFormatContentRangeOverflow(t *testing.T) {
++	for _, r := range []contentRange{
++		{math.MaxInt64, 2, -1},
++		{2, math.MaxInt64, -1},
++		{math.MaxInt64, math.MaxInt64, -1},
++		{math.MaxInt64, 2, math.MaxInt64},
++		{2, math.MaxInt64, math.MaxInt64},
++	} {
++		if got, ok := FormatContentRange(r.Start, r.Length, r.CompleteLength); ok {
++			t.Errorf("FormatContentRange(%v) = %q, true; want ok=false", r, got)
++		}
++	}
++}
 ```
 
 ---
 
-### Incident Patch 3: `01ed241d` (2026-12-12)
-**Commit Message**: ipn/ipnlocal: expose tailscaled build version in user metrics
+### Incident Patch 2: `ff18edbe` (2026-11-09)
+**Commit Message**: cmd/tailscaled: fix darwin launch daemon plist
 
-Expose the short daemon version as a single tailscaled_build_info
-gauge so operators can track fleet upgrades and spot version drift
-using their existing Prometheus targets.
+In `install_darwin.go` the contents of the plist (property list) file
+to define the tailscaled launch daemon is defined inline. However, the
+contents is specified starting with a newline character, which is
+invalid XML (see https://www.w3.org/TR/xml/#NT-prolog).
 
-RELNOTE: Client metrics now report the running tailscaled version.
+Not all XML readers will have a problem with this, but it turns out that
+Apple's own Xcode (which is the default application to open plist files
+on macOS) won't open this file, giving the error:
 
-Fixes #23136
-
-Change-Id: I1b619db52bbe50163e44ea44b19e3274cd316f51
-Signed-off-by: eth2353 <[REDACTED_EMAIL]>
-
-**File**: `ipn/ipnlocal/local.go` (modified, +9/-0)
-```diff
-@@ -611,6 +611,15 @@ func NewLocalBackend(logf logger.Logf, logID logid.PublicID, sys *tsd.System, lo
- 	ctx, cancel := context.WithCancelCause(context.Background())
- 	clock := tstime.StdClock{}
- 
-+	type buildLabels struct{ Version string }
-+	buildInfo := usermetric.NewMultiLabelMapWithRegistry[buildLabels](
-+		sys.UserMetricsRegistry(),
-+		"tailscaled_build_info",
-+		"gauge",
-+		"Build information about the running Tailscale daemon.",
-+	)
-+	buildInfo.Add(buildLabels{Version: version.Short()}, 1)
-+
- 	m := metrics{
- 		advertisedRoutes: sys.UserMetricsRegistry().NewGauge(
- 			"tailscaled_advertised_routes", "Number of advertised network routes (e.g. by a subnet router)"),
+```
+Failed to open property list: XML Parse Error on line 2: XML declaration
+allowed only at the start of the document
 ```
 
-**File**: `ipn/ipnlocal/local_test.go` (modified, +20/-0)
+Note that the launch daemon system itself reads the file just fine,
+which is why this incorrect file isn't a large issue.
+
+This change removes the newline so that the file contents start with the
+XML declaration (`<?xml ...`) and Xcode is happy to open it.
+
+Fixes: #22263
+Signed-off-by: Hayden Stainsby <[REDACTED_EMAIL]>
+
+**File**: `cmd/tailscaled/install_darwin.go` (modified, +1/-2)
 ```diff
-@@ -14,6 +14,7 @@ import (
- 	"math"
- 	"net"
- 	"net/http"
-+	"net/http/httptest"
- 	"net/netip"
- 	"os"
- 	"path/filepath"
-@@ -39,6 +40,7 @@ import (
- 	"tailscale.com/drive/driveimpl"
- 	"tailscale.com/envknob"
- 	"tailscale.com/feature"
-+	"tailscale.com/feature/buildfeatures"
- 	_ "tailscale.com/feature/condregister/portmapper"
- 	_ "tailscale.com/feature/guivisibility"
- 	"tailscale.com/health"
-@@ -83,6 +85,7 @@ import (
- 	"tailscale.com/util/syspolicy/rsop"
- 	"tailscale.com/util/syspolicy/setting"
- 	"tailscale.com/util/syspolicy/source"
-+	"tailscale.com/version"
- 	"tailscale.com/wgengine"
- 	"tailscale.com/wgengine/filter"
- 	"tailscale.com/wgengine/filter/filtertype"
-@@ -340,6 +343,23 @@ func (panicOnUseTransport) RoundTrip(*http.Request) (*http.Response, error) {
- 	panic("unexpected HTTP request")
- }
+@@ -25,8 +25,7 @@ func init() {
+ // future) a user-specific location.
+ //
+ // See man launchd.plist.
+-const darwinLaunchdPlist = `
+-<?xml version="1.0" encoding="UTF-8"?>
++const darwinLaunchdPlist = `<?xml version="1.0" encoding="UTF-8"?>
+ <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+ <plist version="1.0">
+ <dict>
+```
+
+---
+
+### Incident Patch 3: `ebd3c03f` (2026-12-10)
+**Commit Message**: feature/capture/dissector: fix disco DERP flag, Pong port, message types
+
+The DERP check called hasbit(flags, 0), which is always false since
+hasbit became bit.band(x, p) ~= 0 in #16089. Use the 0x01 mask that
+disco.ToPCAPFrame sets, so DERP frames and their DERP key are shown.
+
+Read the Pong source port big-endian to match Pong.AppendMarshal.
+It was read little-endian, so ports showed byte-swapped.
+
+Add names for disco message types 8 and 9 (Allocate UDP Relay
+Endpoint Request and Response).
+
+Updates #16089
+
+Signed-off-by: austinabell <[REDACTED_EMAIL]>
+
+**File**: `feature/capture/dissector/ts-dissector.lua` (modified, +4/-2)
+```diff
+@@ -75,7 +75,7 @@ function tsdisco_meta.dissector(buffer, pinfo, tree)
+     local subtree = tree:add(tsdisco_meta, buffer(), "DISCO metadata")
  
-+func TestBuildInfoMetric(t *testing.T) {
-+	if !buildfeatures.HasUserMetrics {
-+		t.Skip("user metrics disabled")
-+	}
-+	reg := newTestLocalBackend(t).UserMetricsRegistry()
-+	w := httptest.NewRecorder()
-+	reg.Handler(w, httptest.NewRequest("GET", "/metrics", nil))
-+
-+	want := fmt.Sprintf(`# TYPE tailscaled_build_info gauge
-+# HELP tailscaled_build_info Build information about the running Tailscale daemon.
-+tailscaled_build_info{version=%q} 1
-+`, version.Short())
-+	if got := w.Body.String(); !strings.Contains(got, want) {
-+		t.Errorf("want build metric %q, got:\n%s", want, got)
-+	}
-+}
-+
- func newTestLocalBackend(t testing.TB) *LocalBackend {
- 	bus := eventbustest.NewBus(t)
- 	return newTestLocalBackendWithSys(t, tsd.NewSystemWithBus(bus))
+     -- Parse flags
+-    local from_derp = hasbit(buffer(offset, 1):le_uint(), 0)
++    local from_derp = hasbit(buffer(offset, 1):le_uint(), 1)
+     subtree:add(DISCO_IS_DERP, from_derp) -- Flag bit 0
+     offset = offset + 1
+     -- Parse DERP public key
+@@ -132,6 +132,8 @@ function tsdisco_frame.dissector(buffer, pinfo, tree)
+     elseif message_type == 5 then subtree:add(DISCO_TYPE, "Bind UDP Relay Endpoint Challenge")
+     elseif message_type == 6 then subtree:add(DISCO_TYPE, "Bind UDP Relay Endpoint Answer")
+     elseif message_type == 7 then subtree:add(DISCO_TYPE, "Call me maybe via")
++    elseif message_type == 8 then subtree:add(DISCO_TYPE, "Allocate UDP Relay Endpoint Request")
++    elseif message_type == 9 then subtree:add(DISCO_TYPE, "Allocate UDP Relay Endpoint Response")
+     end
+ 
+     -- Message version
+@@ -158,7 +160,7 @@ function tsdisco_frame.dissector(buffer, pinfo, tree)
+     end
+     -- Src port (Pong)
+     if message_type == 2 then
+-        subtree:add(DISCO_PONG_SRC_PORT, buffer(offset, 2):le_uint())
++        subtree:add(DISCO_PONG_SRC_PORT, buffer(offset, 2):uint())
+         offset = offset + 2
+     end
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1240,28 +1087,42 @@ Signed-off-by: eth2353 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. logtail: don't panic on Write of only a verbosity prefix
+## X. util/httphdr: reject overflowing range lengths and endpoints
 
 **RULE**:
-When implementing operations in `logtail/logtail.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `util/httphdr/httphdr.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5550ecc3`: logtail: don't panic on Write of only a verbosity prefix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b4b13bf`: util/httphdr: reject overflowing range lengths and endpoints. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `logtail/logtail.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `util/httphdr/httphdr.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if len(buf) > 0 && lg.stderr != nil && lg.stderr != io.Discard && int64(level) <= atomic.LoadInt64(&lg.stderrLevel) {
+	"math"
+			if !hasDash || !ok2 || !ok3 || m < n || m-n == math.MaxInt64 {
+			if r.Start < 0 || r.Length-1 > math.MaxInt64-r.Start {
+			b = strconv.AppendUint(b, uint64(r.Start+(r.Length-1)), 10)
+		if !hasDash || !hasSlash || !ok0 || !ok1 || !ok2 || m < n || m-n == math.MaxInt64 || (o >= 0 && o <= m) {
+	case start >= 0 && length > 0 && length-1 <= math.MaxInt64-start: // i.e., byte-range "/" (complete-length | "*")
+		end := start + (length - 1)
+		b = strconv.AppendUint(b, uint64(end), 10)
+			ok = completeLength > end
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if lg.stderr != nil && lg.stderr != io.Discard && int64(level) <= atomic.LoadInt64(&lg.stderrLevel) {
+			if !hasDash || !ok2 || !ok3 || m < n {
+			if r.Start < 0 {
+			b = strconv.AppendUint(b, uint64(r.Start+r.Length-1), 10)
+		if !hasDash || !hasSlash || !ok0 || !ok1 || !ok2 || m < n || (o >= 0 && o <= m) {
+	case start >= 0 && length > 0: // i.e., byte-range "/" (complete-length | "*")
+		b = strconv.AppendUint(b, uint64(start+length-1), 10)
+			ok = completeLength >= start+length && start+length > 0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5550ecc3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b4b13bf` are properly handled with clean fallback behavior.

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T23:15:13.269Z",
+  "last_updated": "2026-12-12T23:26:17.744Z",
   "total_verified_learnings": 9305,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34857,
+  "total_items": 34859,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "c11a96d8",
-      "content_hash": "2e0cfe65d42754a9b317347f3d69e0a05b223a60548ed8044b95ea64406f2ccd",
+      "source_version": "ebd3c03f",
+      "content_hash": "22b7d0f2bf2e412dac8e109c95fc168c1607dc4c22687b1f5c203d73f6020259",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T11:10:37.877Z"
+      "persisted_at": "2026-12-12T23:26:10.816Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "879546dc491e2edb820632a428f48232e14ae684d43a16478107d0a374ff93cd",
+      "content_hash": "baff612253a3128be5fe3f282432fc49fb274166fc0f36d08d70a5f10a523f54",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T22:54:37.530Z"
+      "persisted_at": "2026-12-12T23:26:17.470Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "940f71038e50620d85da43e562567f09923fb88981397f86037dd699fe36183d",
+      "content_hash": "97a42e9dbba75312ec3abfe9a21265ce0a656aa20cd288931e0b30f01b4eb300",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T22:54:37.806Z"
+      "persisted_at": "2026-12-12T23:26:17.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -223782,13 +223782,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-M9NB-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-N3LX-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "caviraoss-longmemory-learnings",
+      "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "572dbf90edbf7f1f49eae8cf169872cc7e47d2c553ff9d77546664b0375807d5",
+      "content_hash": "aca8a8aa3ecf4ad61a05071135aed3ae1b7e81101f6003b0316da1f19883128c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T19:41:38.520Z"
+      "persisted_at": "2026-12-12T23:26:14.278Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -228131,8 +228131,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "9579b9d4",
-      "content_hash": "ab6b0573f2fa09d13be2b8b416de445c7ab3c1169a7bce195ace703268e42b99",
+      "source_version": "ebd3c03f",
+      "content_hash": "415ef4eb883dd9d88fb5a962508f12af6b1b686460b30e6a0017f65ebffbc032",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -228525,6 +228525,11 @@
           "number": 13734,
           "title": "don't panic on Write of only a verbosity prefix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13768,
+          "title": "util/httphdr: reject overflowing range lengths and endpoints",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228532,7 +228537,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T17:47:52.124Z",
+      "verified_at": "2026-12-12T23:26:09.579Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228635,9 +228640,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "801000e9cd76e82d26ece3b588d5f4da3da5b65f0a9717c2e2a1130edfc86edc",
+      "content_hash": "7b99f48f34fc91276a2e8fbf8e8fed89af8c7eb414e8fd52605b16a3bc334f6f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T17:48:00.261Z"
+      "persisted_at": "2026-12-12T23:26:16.288Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -250219,14 +250224,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_url": "https://github.com/CaviraOSS/LongMemory",
-      "source_version": "81686fc9",
+      "source_url": "https://github.com/sharkdp/bat",
+      "source_version": "ec4c0d4d",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-12T19:41:31.483Z"
+      "verified_at": "2026-12-12T23:25:58.953Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -276601,8 +276606,8 @@
       "slug": "sharkdp-bat",
       "platform": "github",
       "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "af7e2817",
-      "content_hash": "bd48405d3560537923bdfc910ee218e359ec648696c86cf3c1f720a7010a334d",
+      "source_version": "ec4c0d4d",
+      "content_hash": "8d6b733db65c14bc63f731bbb7273124b47384cb231a3cdfb9b2f9e97b388c01",
       "dossier_path": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "promoted_rules": [
@@ -276642,7 +276647,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T06:26:07.608Z",
+      "verified_at": "2026-12-12T23:25:58.953Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276684,10 +276689,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "repository": "sharkdp/bat",
-      "source_version": "51f0085f",
-      "content_hash": "43735669b411f152b1c77645f5184da5d69c64717a03d4959756e25763b894a3",
+      "source_version": "ec4c0d4d",
+      "content_hash": "01da3ab9924843d17ccaf54ebc2b6faed64766739a134493065ccd807d51c65b",
       "domain_letter": "F",
-      "persisted_at": "2026-12-11T02:48:45.552Z"
+      "persisted_at": "2026-12-12T23:25:59.909Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat",
@@ -276696,10 +276701,10 @@
       "relative_path": "08_VERIFICATION/sharkdp-bat-verification-protocol-empirical-defect-shield-for-sharkdp-bat.md",
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp/bat",
       "repository": "sharkdp/bat",
-      "source_version": "51f0085f",
-      "content_hash": "327ea377c5a982a6357d274a2d2fdb659dcd1244d86c7d2017ca316b54727e51",
+      "source_version": "ec4c0d4d",
+      "content_hash": "e0f7bb1f40bc0465686a42757d100f361b42dbded7a74e6e941eaf523237f74e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T02:48:45.887Z"
+      "persisted_at": "2026-12-12T23:26:00.180Z"
     },
     "candidate_directive-release-0-17-0": {
       "item_id": "candidate_directive-release-0-17-0",
@@ -276844,9 +276849,9 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f4eb5d0d179f903ffb68c43f1e4f42c529b9b12d18f5ea90aeb7a9f409e4827",
+      "content_hash": "df5ac1cf26389ff6a26211a3b82e4dfdb254390d1d7f598901852033fe8e496f",
       "domain_letter": "F",
-      "persisted_at": "2026-12-11T02:49:03.650Z"
+      "persisted_at": "2026-12-12T23:26:14.563Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings",
@@ -276856,9 +276861,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp-bat-learnings",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "c47fb5e1da0b7892029262aa09fc129582f7c88d5349b14470aaf2eb6dda78bc",
+      "content_hash": "61668db990c1683b1e2331e9e56f81690dcf0ee7d0c1b23712a12f83849e3dc0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T02:49:03.982Z"
+      "persisted_at": "2026-12-12T23:26:14.845Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -308888,10 +308893,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "3e30a85a",
-      "content_hash": "51d49a713b9c37eb6d67855f6ffdcf95ee10d4bfe91ef36806f59c26d5975493",
+      "source_version": "ebd3c03f",
+      "content_hash": "297b5b83d3827e996de2dd4839eb4e5a27c95778ebb74d74db051f309c6bdd8b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T00:53:10.891Z"
+      "persisted_at": "2026-12-12T23:26:10.544Z"
     },
     "rule-9268": {
       "learning_id": "rule-9268",
@@ -308927,9 +308932,9 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "cead88bf7cf1967f25f580514f619e5c8eb17d1eb0857573bc2fd4db78d996aa",
+      "content_hash": "44c0de409bcc86287f5e570d14106855c0c2071ce5404b9d81dd14915b504381",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T00:53:15.675Z"
+      "persisted_at": "2026-12-12T23:26:16.014Z"
     },
     "rule-9269": {
       "learning_id": "rule-9269",
@@ -479147,13 +479152,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IFU2-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-N5UY-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0cc3599b81d1456dec032426b4e27c955e0360adc087f0d733475eeb6970d265",
+      "content_hash": "dfca830bb00fca298574cf972cb2e598e8824360296cbe011832892bc54c4527",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T22:54:37.230Z"
+      "persisted_at": "2026-12-12T23:26:17.197Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -486851,6 +486856,32 @@
       "content_hash": "a59ec3a3da8769db7667b1bb2df8546c499b071e806ce302658bc1f270fdb10b",
       "domain_letter": "G",
       "persisted_at": "2026-12-12T23:04:47.390Z"
+    },
+    "rule-13768": {
+      "learning_id": "rule-13768",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13768,
+      "title": "util/httphdr: reject overflowing range lengths and endpoints",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "ebd3c03f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T23:26:09.579Z"
+    },
+    "candidate_directive-util-httphdr-reject-overflowing-range-lengths-and-endpoints": {
+      "item_id": "candidate_directive-util-httphdr-reject-overflowing-range-lengths-and-endpoints",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N4QH-util-httphdr-reject-overflowing-range-lengths-and-endpoints.md",
+      "title": "util/httphdr: reject overflowing range lengths and endpoints",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d5cb34f3c2bdb3fd3c06ed96a3880a7834d5105f4e3dbb3a8a40c43d9070cec",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T23:26:15.737Z"
     }
   },
   "ai-builder-brain": {

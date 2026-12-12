@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T23:04:17.010Z",
+  "last_updated": "2026-12-12T23:26:09.935Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3861,14 +3861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-bat",
-      "content_hash": "50bfef223295987d368534bde54cdfa7f4937c09b860db3abe65dbecde53f5d5",
-      "verified_at": "2026-12-11T02:48:44.711Z",
+      "content_hash": "8d6b733db65c14bc63f731bbb7273124b47384cb231a3cdfb9b2f9e97b388c01",
+      "verified_at": "2026-12-12T23:25:59.313Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T02:48:44.711Z"
+      "last_updated": "2026-12-12T23:25:59.313Z"
     },
     "karakeep-app/karakeep": {
       "repository": "karakeep-app/karakeep",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "ab6b0573f2fa09d13be2b8b416de445c7ab3c1169a7bce195ace703268e42b99",
-      "verified_at": "2026-12-12T17:47:52.493Z",
+      "content_hash": "415ef4eb883dd9d88fb5a962508f12af6b1b686460b30e6a0017f65ebffbc032",
+      "verified_at": "2026-12-12T23:26:09.935Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T17:47:52.493Z"
+      "last_updated": "2026-12-12T23:26:09.935Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",

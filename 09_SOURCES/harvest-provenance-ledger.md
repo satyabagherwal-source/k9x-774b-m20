@@ -18562,3 +18562,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-facebook-grog3d` | `https://huggingface.co/facebook/grog3d` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-12T23:04:07.145Z |
 | `learn-github-modelcontextprotocol-kotlin-sdk` | `https://github.com/modelcontextprotocol/kotlin-sdk` | `59fa923f` | Multi-dimensional audit evidence | 2026-12-12T23:04:17.002Z |
 | `learn-dom-d-0eeb89b7` | `project://hf-facebook-grog3d` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md` | 2026-12-12T23:04:44.878Z |
+| `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `ec4c0d4d` | Multi-dimensional audit evidence | 2026-12-12T23:25:59.304Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `ebd3c03f` | Multi-dimensional audit evidence | 2026-12-12T23:26:09.926Z |
