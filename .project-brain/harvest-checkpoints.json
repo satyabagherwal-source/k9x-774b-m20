@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-12T02:00:48.897Z",
+  "last_updated": "2026-12-12T02:11:47.996Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1250,14 +1250,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
-      "content_hash": "43c2cd4b3c784c0cf0c1f9c5190ed32752d8a19d797595aa9779aa53d40593c8",
-      "verified_at": "2026-12-10T12:08:33.853Z",
+      "content_hash": "ed12762cba25f08a1d9486ab589caded76cecd44501a0c87258b2184e1c2b412",
+      "verified_at": "2026-12-12T02:11:38.860Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T12:08:33.853Z"
+      "last_updated": "2026-12-12T02:11:38.860Z"
     },
     "meta-llama/Llama-2-7b-chat-hf": {
       "repository": "meta-llama/Llama-2-7b-chat-hf",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "ff80e4bcaa6aab7d94e8ef327deae32561fe492870b240016e019b5eb54a1cc3",
-      "verified_at": "2026-12-10T06:51:12.268Z",
+      "content_hash": "3ddeac96ceb4ea55ae85241bfa4a4969184757027b5c943e3b0671db81f37b95",
+      "verified_at": "2026-12-12T02:11:47.995Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T06:51:12.268Z"
+      "last_updated": "2026-12-12T02:11:47.995Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",

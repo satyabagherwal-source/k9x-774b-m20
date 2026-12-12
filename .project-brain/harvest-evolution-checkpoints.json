@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T02:00:56.315Z",
+  "last_updated": "2026-12-12T02:11:56.371Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-12T00:11:44.808Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-12T02:00:54.870Z",
+      "processed_at": "2026-12-12T02:11:54.904Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -988,7 +988,7 @@
       "staged_for_review": 1
     },
     "aquasecurity-trivy-learnings.md": {
-      "processed_at": "2026-12-10T06:51:24.090Z",
+      "processed_at": "2026-12-12T02:11:52.506Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2353,7 +2353,7 @@
       "staged_for_review": 1
     },
     "hf-openai-gpt-oss-20b-learnings.md": {
-      "processed_at": "2026-12-10T12:09:24.645Z",
+      "processed_at": "2026-12-12T02:11:51.807Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4738,7 +4738,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9948,
+  "total_dossiers_evaluated": 9951,
   "total_canonical_promoted": 893,
-  "total_staged_for_review": 7380
+  "total_staged_for_review": 7382
 }

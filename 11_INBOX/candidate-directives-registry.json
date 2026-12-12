@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T02:00:55.526Z",
+  "last_updated": "2026-12-12T02:11:55.574Z",
   "directives": [
     {
       "id": "CD-001",
@@ -136727,11 +136727,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-Q6EA",
+      "id": "CD-4BOY",
       "directive_title": "web): screen local serve-web requests by host and origin",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-Q6EA-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-4BOY-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-12",
@@ -136764,6 +136764,37 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-765215-web-screen-local-serve-web-requests-by-h.md",
+      "staged_date": "2026-12-12"
+    },
+    {
+      "id": "CD-4637",
+      "directive_title": "resolve uv dependencies by version when a package is locked in several",
+      "source_repo": "aquasecurity/trivy",
+      "source_commit": "775a5e4b",
+      "staged_file": "11_INBOX/candidate-directives/CD-4637-resolve-uv-dependencies-by-version-when-a-package-is-locked-in-several.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-4AJ7",
+      "directive_title": "python): resolve uv dependencies by version when a package is locked in several",
+      "source_repo": "aquasecurity-trivy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4AJ7-python-resolve-uv-dependencies-by-version-when-a-package-is-locked-in-several.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-12",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-391DE4",
+      "directive_title": "web): screen local serve-web requests by host and origin",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-391DE4-web-screen-local-serve-web-requests-by-h.md",
       "staged_date": "2026-12-12"
     }
   ]

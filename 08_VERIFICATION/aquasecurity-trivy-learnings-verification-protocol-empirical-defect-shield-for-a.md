@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T06:51:26.228Z",
+  "timestamp": "2026-12-12T02:11:53.899Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aquasecurity-trivy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aquasecurity-trivy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T06:51:26.228Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T02:11:53.899Z`  
 > **Learning ID**: `LEARN-EVO-aquasecurity-trivy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source**: github ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
-> **Source Version**: `8149a26c`  
+> **Source Version**: `775a5e4b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T06:51:10.313Z  
+> **Timestamp**: 2026-12-12T02:11:46.437Z  
 > **Learning ID**: `learn-github-aquasecurity-trivy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T06:51:10.306Z  
+> **Harvest Timestamp**: 2026-12-12T02:11:46.432Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40124 stars
+- **Stars / Engagement**: 40161 stars
 
 ---
 
@@ -1027,455 +1027,741 @@ type TracingConfiguration struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8149a26c` (2026-12-09)
-**Commit Message**: chore(deps): bump golang.org/x/net from 0.63.0 to 0.64.0 (#11881)
+### Incident Patch 1: `02c2308a` (2026-12-11)
+**Commit Message**: fix(python): resolve uv dependencies by version when a package is locked in several versions (#11314)
 
-**File**: `go.mod` (modified, +2/-2)
+**File**: `pkg/dependency/parser/python/uv/parse.go` (modified, +74/-58)
 ```diff
-@@ -112,9 +112,9 @@ require (
- 	github.com/zclconf/go-cty v1.20.0
- 	github.com/zclconf/go-cty-yaml v1.2.0
- 	go.etcd.io/bbolt v1.5.0
--	golang.org/x/crypto v0.59.0
-+	golang.org/x/crypto v0.60.0
- 	golang.org/x/mod v0.43.0
--	golang.org/x/net v0.63.0
-+	golang.org/x/net v0.64.0
- 	golang.org/x/sync v0.25.0
- 	golang.org/x/term v0.48.0
- 	golang.org/x/text v0.44.0
+@@ -20,67 +20,77 @@ type Lock struct {
+ 	Packages []Package `toml:"package"`
+ }
+ 
+-func (l Lock) packages() map[string]Package {
+-	return lo.SliceToMap(l.Packages, func(pkg Package) (string, Package) {
+-		return pkg.Name, pkg
++// packages groups the packages by name. A lockfile with a forked resolution
++// contains several versions of the same package, e.g. one per Python version.
++func (l Lock) packages() map[string][]Package {
++	return lo.GroupBy(l.Packages, func(pkg Package) string {
++		return pkg.Name
++	})
++}
++
++// resolve returns the locked package a dependency refers to.
++// uv records the version of a dependency when several versions of the package are locked,
++// so a dependency without a version refers to the only locked version of the package.
++func resolve(dep Dependency, packages map[string][]Package) (Package, bool) {
++	return lo.Find(packages[dep.Name], func(pkg Package) bool {
++		return dep.Version == "" || pkg.Version == dep.Version
+ 	})
+ }
+ 
+ type Manifest struct {
+ 	Members []string `toml:"members"`
+ }
+ 
+-// prodDeps returns the names of all production dependencies: every package reachable from
++// prodDeps returns the IDs of all production dependencies: every package reachable from
+ // the root package or a workspace member by following non-dev dependencies.
+-func prodDeps(root string, workspaces set.Set[string], packages map[string]Package) set.Set[string] {
++func prodDeps(root string, workspaces set.Set[string], packages map[string][]Package) set.Set[string] {
+ 	visited := set.New[string]()
+ 	if root != "" {
+-		walkPackageDeps(root, packages, visited)
++		for _, pkg := range packages[root] {
++			walkPackageDeps(pkg, packages, visited)
++		}
+ 	}
+ 	for name := range workspaces.Iter() {
+-		walkPackageDeps(name, packages, visited)
++		for _, pkg := range packages[name] {
++			walkPackageDeps(pkg, packages, visited)
++		}
+ 	}
+ 	return visited
+ }
+ 
+-func walkPackageDeps(name string, packages map[string]Package, visited set.Set[string]) {
+-	if visited.Contains(name) {
+-		return
+-	}
+-	pkg, exists := packages[name]
+-	if !exists {
++func walkPackageDeps(pkg Package, packages map[string][]Package, visited set.Set[string]) {
++	pkgID := packageID(pkg.Name, pkg.Version)
++	if visited.Contains(pkgID) {
+ 		return
+ 	}
+-	visited.Append(name)
+-	for depName := range pkg.nonDevDeps().Iter() {
+-		walkPackageDeps(depName, packages, visited)
++	visited.Append(pkgID)
++	for _, dep := range pkg.nonDevDeps() {
++		if depPkg, ok := resolve(dep, packages); ok {
++			walkPackageDeps(depPkg, packages, visited)
++		}
+ 	}
+ }
+ 
+ // rootAndWorkspaces walks the lockfile packages once and returns the name of the root
+-// package (empty if there is none), the set of workspace member names, and the set of
+-// direct dependency names collected from the root and every workspace member. The root
+-// and workspaces are the entry points of the dependency graph: everything reachable from
++// package (empty if there is none) and the set of workspace member names. The root and
++// workspaces are the entry points of the dependency graph: everything reachable from
+ // them is a production dependency.
+-func (l Lock) rootAndWorkspaces() (root string, workspaces, directDeps set.Set[string], err error) {
++func (l Lock) rootAndWorkspaces() (root string, workspaces set.Set[string], err error) {
+ 	workspaces = set.New[string]()
+-	directDeps = set.New[string]()
+ 
+ 	for _, pkg := range l.Packages {
+ 		switch {
+ 		case pkg.isRoot():
+ 			if root != "" {
+-				return "", nil, nil, xerrors.New("uv lockfile must contain 1 root package")
++				return "", nil, xerrors.New("uv lockfile must contain 1 root package")
+ 			}
+ 			root = pkg.Name
+-			directDeps.Append(pkg.directDeps().Items()...)
+ 		case slices.Contains(l.Manifest.Members, pkg.Name):
+ 			workspaces.Append(pkg.Name)
+-			directDeps.Append(pkg.directDeps().Items()...)
+ 		}
+ 	}
+ 
+-	return root, workspaces, directDeps, nil
++	return root, workspaces, nil
+ }
+ 
+ type Package struct {
+@@ -92,33 +102,34 @@ type Package struct {
+ 	OptionalDependencies map[string]Dependencies `toml:"optional-dependencies"`
+ }
+ 
+-func (p Package) directDeps() set.Set[string] {
++// dependsOn returns the IDs of the locked packages the package directly depends on.
++func (p Package) dependsOn(packages map[string][]Package) set.Set[string] {
++	ids := set.New[string]()
++	for _, dep := range p.directDeps() {
++		if depPkg, ok := resolve(dep, packages); ok {
++			ids.Append(packageID(depPkg.Name, depPkg.Version))
++		}
++	}
++	return ids
++}
++
++func (p Package) directDeps() Dependencies {
+ 	deps := p.nonDevDeps()
+ 	for _, groupDeps := range p.DevDependencies {
+-		deps.Append(groupDeps.toSet().Items()...)
++		deps = append(deps, groupDeps...)
+ 	}
+ 	return deps
+ }
+ 
+-func (p Package) nonDevDeps() set.Set[string] {
+-	deps := p.Dependencies.toSet()
++func (p Package) nonDevDeps() Dependencies {
++	deps := slices.Clone(p.Dependencies)
+ 	for _, groupDeps := range p.OptionalDependencies {
+-		deps.Append(groupDeps.toSet().Items()...)
++		deps = append(deps, g
 ```
 
-**File**: `go.sum` (modified, +4/-4)
+**File**: `pkg/dependency/parser/python/uv/parse_test.go` (modified, +12/-0)
 ```diff
-@@ -1100,8 +1100,8 @@ go.yaml.in/yaml/v4 v4.0.0-rc.3/go.mod h1:aZqd9kCMsGL7AuUv/m/PvWLdg5sjJsZ4oHDEnfP
- golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
- golang.org/x/crypto v0.0.0-20210513164829-c07d793c2f9a/go.mod h1:P+XmwS30IXTQdn5tA2iutPOUgjI07+tq3H3K9MVA1s8=
- golang.org/x/crypto v0.0.0-20220622213112-05595931fe9d/go.mod h1:IxCIyHEi3zRg3s0A5j5BB6A9Jmi73HwBIUl50j+osU4=
--golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
--golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
-+golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
-+golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
- golang.org/x/crypto/openpgp v0.1.0-deprecated h1:T+duersHJVuH6qLtQk22qtGKH5vZhxGSlL5SMFHclaQ=
- golang.org/x/crypto/openpgp v0.1.0-deprecated/go.mod h1:KQF17hRm+yCzhnZa+aRLbinf2TRZa+7G3TeEnHj6OoY=
- golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba h1:Ck8QetSgk912qxWLMCKxd0in+aiyBQyDSMae6e/xmpU=
-@@ -1113,8 +1113,8 @@ golang.org/x/net v0.0.0-20190603091049-60506f45cf65/go.mod h1:HSz+uSET+XFnRR8LxR
- golang.org/x/net v0.0.0-20200301022130-244492dfa37a/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
- golang.org/x/net v0.0.0-20210226172049-e18ecbb05110/go.mod h1:m0MpNAwzfU5UDzcl9v0D8zg8gWTRqZa9RBIspLL5mdg=
- golang.org/x/net v0.0.0-20211112202133-69e39bad7dc2/go.mod h1:9nx3DQGgdP8bBQD5qxJ1jj9UTztislL4KSBs9R2vV5Y=
--golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
--golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
-+golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
-+golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
- golang.org/x/oauth2 v0.0.0-20180821212333-d2e6202438be/go.mod h1:N/0e6XlmueqKjAGxoOufVs8QHGRruUQn6yWY3a++T0U=
- golang.org/x/oauth2 v0.37.0 h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
- golang.org/x/oauth2 v0.37.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+@@ -24,6 +24,18 @@ func TestParser_Parse(t *testing.T) {
+ 			wantPkgs: uvNormal,
+ 			wantDeps: uvNormalDeps,
+ 		},
++		{
++			name:     "multiple versions of the same package",
++			file:     "testdata/uv_multiple_versions.lock",
++			wantPkgs: uvMultipleVersions,
++			wantDeps: uvMultipleVersionsDeps,
++		},
++		{
++			name:     "versions of the same package with different relationship and dev",
++			file:     "testdata/uv_dev_versions.lock",
++			wantPkgs: uvDevVersions,
++			wantDeps: uvDevVersionsDeps,
++		},
+ 		{
+ 			name:     "workspace without root package",
+ 			file:     "testdata/uv_workspace_virtual.lock",
+```
+
+**File**: `pkg/dependency/parser/python/uv/parse_testcase.go` (modified, +73/-0)
+```diff
+@@ -50,6 +50,79 @@ var (
+ 		{ID: "requests@2.32.0", DependsOn: []string{"certifi@2024.12.14", "charset-normalizer@3.4.0", "idna@3.10", "urllib3@2.2.3"}},
+ 	}
+ 
++	// uv 0.10.12
++	// pyproject.toml of the "forkdemo" project, locked with `uv lock`:
++	//   requires-python = ">=3.9"
++	//   dependencies = [
++	//     "numpy>=1.24,<2; python_version < '3.10'",
++	//     "numpy>=2.1; python_version >= '3.10'",
++	//     "pandas>=2.0",
++	//   ]
++	//   [dependency-groups]
++	//   dev = ["pytest>=8"]
++	// The resolution forks by Python version, so numpy, pandas, pytest and iniconfig are locked
++	// in several versions. pytz is only required by pandas 2.3.3, which is a production dependency.
++	// sdist and wheels entries are removed from the lock file.
++	uvMultipleVersions = []ftypes.Package{
++		{ID: "forkdemo@0.1.0", Name: "forkdemo", Version: "0.1.0", Relationship: ftypes.RelationshipRoot},
++		{ID: "numpy@1.26.4", Name: "numpy", Version: "1.26.4", Relationship: ftypes.RelationshipDirect},
++		{ID: "numpy@2.2.6", Name: "numpy", Version: "2.2.6", Relationship: ftypes.RelationshipDirect},
++		{ID: "numpy@2.4.6", Name: "numpy", Version: "2.4.6", Relationship: ftypes.RelationshipDirect},
++		{ID: "numpy@2.5.3", Name: "numpy", Version: "2.5.3", Relationship: ftypes.RelationshipDirect},
++		{ID: "pandas@2.3.3", Name: "pandas", Version: "2.3.3", Relationship: ftypes.RelationshipDirect},
++		{ID: "pandas@3.0.6", Name: "pandas", Version: "3.0.6", Relationship: ftypes.RelationshipDirect},
++		{ID: "pytest@8.4.2", Name: "pytest", Version: "8.4.2", Relationship: ftypes.RelationshipDirect, Dev: true},
++		{ID: "pytest@9.1.1", Name: "pytest", Version: "9.1.1", Relationship: ftypes.RelationshipDirect, Dev: true},
++		{ID: "colorama@0.4.6", Name: "colorama", Version: "0.4.6", Relationship: ftypes.RelationshipIndirect, Dev: true},
++		{ID: "exceptiongroup@1.3.1", Name: "exceptiongroup", Version: "1.3.1", Relationship: ftypes.RelationshipIndirect, Dev: true},
++		{ID: "iniconfig@2.1.0", Name: "iniconfig", Version: "2.1.0", Relationship: ftypes.RelationshipIndirect, Dev: true},
++		{ID: "iniconfig@2.3.0", Name: "iniconfig", Version: "2.3.0", Relationship: ftypes.RelationshipIndirect, Dev: true},
++		{ID: "packaging@26.3", Name: "packaging", Version: "26.3", Relationship: ftypes.RelationshipIndirect, Dev: true},
++		{ID: "pluggy@1.6.0", Name: "pluggy", Version: "1.6.0", Relationship: ftypes.RelationshipIndirect, Dev: true},
++		{ID: "pygments@2.21.0", Name: "pygments", Version: "2.21.0", Relationship: ftypes.RelationshipIndirect, Dev: true},
++		{ID: "python-dateutil@2.9.0.post0", Name: "python-dateutil", Version: "2.9.0.post0", Relationship: ftypes.RelationshipIndirect},
++		{ID: "pytz@2026.4", Name: "pytz", Version: "2026.4", Relationship: ftypes.RelationshipIndirect},
++		{ID: "six@1.17.0", Name: "six", Version: "1.17.0", Relationship: ftypes.RelationshipIndirect},
++		{ID: "tomli@2.4.1", Name: "tomli", Version: "2.4.1", Relationship: ftypes.RelationshipIndirect, Dev: true},
++		{ID: "typing-extensions@4.16.0", Name: "typing-extensions", Version: "4.16.0", Relationship: ftypes.RelationshipIndirect, Dev: true},
++		{ID: "tzdata@2026.4", Name: "tzdata", Version: "2026.4", Relationship: ftypes.RelationshipIndirect},
++	}
++
++	uvMultipleVersionsDeps = []ftypes.Dependency{
++		{ID: "exceptiongroup@1.3.1", DependsOn: []string{"typing-extensions@4.16.0"}},
++		{ID: "forkdemo@0.1.0", DependsOn: []string{"numpy@1.26.4", "numpy@2.2.6", "numpy@2.4.6", "numpy@2.5.3", "pandas@2.3.3", "pandas@3.0.6", "pytest@8.4.2", "pytest@9.1.1"}},
++		{ID: "pandas@2.3.3", DependsOn: []string{"numpy@1.26.4", "numpy@2.2.6", "python-dateutil@2.9.0.post0", "pytz@2026.4", "tzdata@2026.4"}},
++		{ID: "pandas@3.0.6", DependsOn: []string{"numpy@2.4.6", "numpy@2.5.3", "python-dateutil@2.9.0.post0", "tzdata@2026.4"}},
++		{ID: "pytest@8.4.2", DependsOn: []string{"colorama@0.4.6", "exceptiongroup@1.3.1", "iniconfig@2.1.0", "packaging@26.3", "pluggy@1.6.0", "pygments@2.21.0", "tomli@2.4.1"}},
++		{ID: "pytest@9.1.1", DependsOn: []string{"colorama@0.4.6", "exceptiongroup@1.3.1", "iniconfig@2.3.0", "packaging@26.3", "pluggy@1.6.0", "pygments@2.21.0", "tomli@2.4.1"}},
++		{ID: "python-dateutil@2.9.0.post0", DependsOn: []string{"six@1.17.0"}},
++	}
++
++	// uv 0.10.12
++	// pyproject.toml of the "repro" project, locked with `uv lock`:
++	//   requires-python = ">=3.11"
++	//   dependencies = ["numpy>=2; python_version >= '3.12'"]
++	//   [dependency-groups]
++	//   dev = ["pandas>=3"]
++	// The root package only refers to numpy 2.5.5. numpy 2.4.6 is only required by pandas on
++	// Python 3.11, and pandas is a dev dependency, so the two numpy versions differ in both
++	// Relationship and Dev.
++	// sdist and wheels entries are removed from the lock file.
++	uvDevVersions = []ftypes.Package{
++		{ID: "repro@0.1.0", Name: "repro", Version: "0.1.0", Relationship: ftypes.RelationshipRoot},
++		{ID: "numpy@2.5.5", Name: "numpy", Version: "2.5.5", Relationship: ftypes.RelationshipDirect},
++		{ID: "pandas@3.1.2", Name: "pandas", V
+```
+
+**File**: `pkg/dependency/parser/python/uv/testdata/uv_dev_versions.lock` (added, +80/-0)
+```diff
+@@ -0,0 +1,80 @@
++version = 1
++revision = 3
++requires-python = ">=3.11"
++resolution-markers = [
++    "python_full_version >= '3.14' and sys_platform == 'win32'",
++    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
++    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
++    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
++    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
++    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
++    "python_full_version < '3.12' and sys_platform == 'win32'",
++    "python_full_version < '3.12' and sys_platform == 'emscripten'",
++    "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
++]
++
++[[package]]
++name = "numpy"
++version = "2.4.6"
++source = { registry = "https://pypi.org/simple" }
++resolution-markers = [
++    "python_full_version < '3.12' and sys_platform == 'win32'",
++    "python_full_version < '3.12' and sys_platform == 'emscripten'",
++    "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
++]
++
++[[package]]
++name = "numpy"
++version = "2.5.5"
++source = { registry = "https://pypi.org/simple" }
++resolution-markers = [
++    "python_full_version >= '3.14' and sys_platform == 'win32'",
++    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
++    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
++    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
++    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
++    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
++]
++
++[[package]]
++name = "pandas"
++version = "3.1.2"
++source = { registry = "https://pypi.org/simple" }
++dependencies = [
++    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
++    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
++    { name = "python-dateutil" },
++    { name = "tzdata", marker = "sys_platform == 'emscripten' or sys_platform == 'win32'" },
++]
++
++[[package]]
++name = "python-dateutil"
++version = "4.0.0"
++source = { registry = "https://pypi.org/simple" }
++dependencies = [
++    { name = "tzdata" },
++]
++
++[[package]]
++name = "repro"
++version = "0.1.0"
++source = { virtual = "." }
++dependencies = [
++    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
++]
++
++[package.dev-dependencies]
++dev = [
++    { name = "pandas" },
++]
++
++[package.metadata]
++requires-dist = [{ name = "numpy", marker = "python_full_version >= '3.12'", specifier = ">=2" }]
++
++[package.metadata.requires-dev]
++dev = [{ name = "pandas", specifier = ">=3" }]
++
++[[package]]
++name = "tzdata"
++version = "2026.6"
++source = { registry = "https://pypi.org/simple" }
+```
+
+**File**: `pkg/dependency/parser/python/uv/testdata/uv_multiple_versions.lock` (added, +251/-0)
+```diff
+@@ -0,0 +1,251 @@
++version = 1
++revision = 3
++requires-python = ">=3.9"
++resolution-markers = [
++    "python_full_version >= '3.14' and sys_platform == 'win32'",
++    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
++    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
++    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
++    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
++    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
++    "python_full_version == '3.11.*' and sys_platform == 'win32'",
++    "python_full_version == '3.11.*' and sys_platform == 'emscripten'",
++    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
++    "python_full_version == '3.10.*'",
++    "python_full_version < '3.10'",
++]
++
++[[package]]
++name = "colorama"
++version = "0.4.6"
++source = { registry = "https://pypi.org/simple" }
++
++[[package]]
++name = "exceptiongroup"
++version = "1.3.1"
++source = { registry = "https://pypi.org/simple" }
++dependencies = [
++    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
++]
++
++[[package]]
++name = "forkdemo"
++version = "0.1.0"
++source = { virtual = "." }
++dependencies = [
++    { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
++    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.10.*'" },
++    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
++    { name = "numpy", version = "2.5.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
++    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
++    { name = "pandas", version = "3.0.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
++]
++
++[package.dev-dependencies]
++dev = [
++    { name = "pytest", version = "8.4.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
++    { name = "pytest", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
++]
++
++[package.metadata]
++requires-dist = [
++    { name = "numpy", marker = "python_full_version < '3.10'", specifier = ">=1.24,<2" },
++    { name = "numpy", marker = "python_full_version >= '3.10'", specifier = ">=2.1" },
++    { name = "pandas", specifier = ">=2.0" },
++]
++
++[package.metadata.requires-dev]
++dev = [{ name = "pytest", specifier = ">=8" }]
++
++[[package]]
++name = "iniconfig"
++version = "2.1.0"
++source = { registry = "https://pypi.org/simple" }
++resolution-markers = [
++    "python_full_version < '3.10'",
++]
++
++[[package]]
++name = "iniconfig"
++version = "2.3.0"
++source = { registry = "https://pypi.org/simple" }
++resolution-markers = [
++    "python_full_version >= '3.14' and sys_platform == 'win32'",
++    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
++    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
++    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
++    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
++    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
++    "python_full_version == '3.11.*' and sys_platform == 'win32'",
++    "python_full_version == '3.11.*' and sys_platform == 'emscripten'",
++    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
++    "python_full_version == '3.10.*'",
++]
++
++[[package]]
++name = "numpy"
++version = "1.26.4"
++source = { registry = "https://pypi.org/simple" }
++resolution-markers = [
++    "python_full_version < '3.10'",
++]
++
++[[package]]
++name = "numpy"
++version = "2.2.6"
++source = { registry = "https://pypi.org/simple" }
++resolution-markers = [
++    "python_full_version == '3.10.*'",
++]
++
++[[package]]
++name = "numpy"
++version = "2.4.6"
++source = { registry = "https://pypi.org/simple" }
++resolution-markers = [
++    "python_full_version == '3.11.*' and sys_platform == 'win32'",
++    "python_full_version == '3.11.*' and sys_platform == 'emscripten'",
++    "python_full_version == '3.11.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
++]
++
++[[package]]
++name = "numpy"
++version = "2.5.3"
++source = { registry = "https://pypi.org/simple" }
++resolution-markers = [
++    "python_full_version >= '3.14' and sys_platform == 'win32'",
++    "python_full_version >= '3.14' and sys_platfo
+```
+
+**File**: `pkg/fanal/analyzer/language/python/uv/uv.go` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ func init() {
+ 	analyzer.RegisterPostAnalyzer(analyzer.TypeUv, NewUvAnalyzer)
+ }
+ 
+-const version = 1
++const version = 2
+ 
+ type uvAnalyzer struct {
+ 	logger     *log.Logger
 ```
 
 ---
 
-### Incident Patch 2: `f6c5b0d9` (2026-12-09)
-**Commit Message**: feat(crypto): describe ML-KEM and SLH-DSA keys and signature algorithms (#11635)
+### Incident Patch 2: `775a5e4b` (2026-12-11)
+**Commit Message**: fix(amazon): don't skip official packages with an unrecognized vendor (#11774)
 
-Co-authored-by: John B Joseph <[REDACTED_EMAIL]>
-
-**File**: `docs/guide/scanner/crypto.md` (modified, +6/-4)
+**File**: `pkg/fanal/analyzer/pkg/rpm/rpm.go` (modified, +10/-5)
 ```diff
-@@ -34,7 +34,7 @@ The report lists three kinds of assets, which are certificates, keys and algorit
- 
- A private key is reported with its size and algorithm, but the report never carries key values. Trivy does not decrypt an encrypted key, so the report records only its format and a digest.
- 
--A key that Trivy cannot decode, such as an Ed448, X25519, X448 or RSA-PSS key, is described from the algorithm OID in its encoding. Its size is reported only when the OID fixes it, as for Ed448, X25519 and X448, so an RSA-PSS key has no size. An algorithm that Trivy does not recognize is named by its OID, such as `1.3.101.110` for X25519.
-+A key that Trivy cannot decode, such as an Ed448, X25519, X448, ML-KEM, SLH-DSA or RSA-PSS key, is described from the algorithm OID in its encoding. Its size is reported only when the OID fixes it, as for Ed448, X25519, X448, ML-KEM and SLH-DSA, so an RSA-PSS key has no size. An algorithm that Trivy does not recognize is named by its OID, such as `1.3.101.110` for X25519.
- 
- An asset is identified by its content. For a certificate this is the SHA-256 of the DER, for a key the SHA-256 of the `SubjectPublicKeyInfo`, and for an algorithm the OID with its parameters. In CycloneDX output the same asset found in several files and layers is reported once, with a list of the places it was found, and each place states the file path and the layer. In JSON output `CryptoAssets` has one entry per place.
- 
-@@ -53,6 +53,8 @@ The levels are estimates for an algorithm and its parameters, taken from NIST an
- | DSA, (L, N) of (1024, 160) / (2048, 224) / (2048, 256) / (3072, 256) | 80 / 112 / 112 / 128 | 0 |
- | Ed25519 / Ed448 | 128 / 224 | 0 |
- | ML-DSA-44 / ML-DSA-65 / ML-DSA-87 | - | 2 / 3 / 5 |
-+| ML-KEM-512 / ML-KEM-768 / ML-KEM-1024 | - | 1 / 3 / 5 |
-+| SLH-DSA and HashSLH-DSA, parameter sets 128s and 128f / 192s and 192f / 256s and 256f, with SHA2 or SHAKE | - | 1 / 3 / 5 |
- | RSA, ECDSA and DSA signature algorithms | - | 0 |
- 
- A dash means that the level is left out of the report.
-@@ -63,13 +65,13 @@ The levels come from these publications:
- - EC takes the ECC strength ranges in Table 2 of NIST SP 800-57 Part 1 Rev. 5. The curve P-192 takes the nominal maximum of 80 from the Table 2 row that states at most 80 bits.
- - DSA takes the FFC entries in Table 2 of NIST SP 800-57 Part 1 Rev. 5 and the DSA strengths in Section 3 of [NIST SP 800-131A Rev. 2](https://csrc.nist.gov/pubs/sp/800/131/a/r2/final). The (1024, 160) pair takes the nominal maximum of 80 from the Table 2 row that states at most 80 bits.
- - Ed25519 and Ed448 take their strengths from [RFC 8032, Section 8.5](https://datatracker.ietf.org/doc/html/rfc8032#section-8.5).
--- ML-DSA takes its categories from [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final).
-+- ML-DSA takes its categories from [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final), ML-KEM from [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) and SLH-DSA from [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final). HashSLH-DSA uses the parameter sets of SLH-DSA and takes the same categories.
- - RSA, EC, DSA and EdDSA rest on integer factorization and discrete logarithms, which a sufficiently capable quantum computer breaks. Section 1.2 of FIPS 204 discusses this. They therefore meet none of the NIST categories.
- 
- A level is left out when it cannot be estimated:
- 
- - An RSA, ECDSA or DSA signature algorithm gets no classical level. The strength of such a signature is limited by the key that signed it, and that key belongs to the issuer, which the certificate does not carry. Ed25519 and Ed448 are different, because each of their OIDs fixes the curve.
--- ML-DSA gets no classical level, because FIPS 204 assigns its parameter sets a NIST category but no classical strength in bits.
-+- ML-DSA, ML-KEM and SLH-DSA get no classical level, because FIPS 203, FIPS 204 and FIPS 205 assign their parameter sets a NIST category but no classical strength in bits.
- - An algorithm whose parameters are not in the table, such as RSA with a key size of 2047 bits or a DSA pair that FIPS 186 does not define, gets no classical level, but still gets a NIST quantum security level of 0.
- - An algorithm that Trivy does not recognize, such as RSA-PSS or X25519, gets neither level. An encrypted private key has no algorithm in the report at all, because its algorithm stays inside the ciphertext.
- 
-@@ -242,7 +244,7 @@ $ trivy image --scanners crypto --format cyclonedx --file-patterns "crypto:etc/a
- - Certificate signing requests, certificate revocation lists (CRLs), and PKCS#7 bundles.
- - OpenSSH keys, JCEKS keystores, and OpenPGP keyrings.
- - Certificates and keys that use explicit EC curve parameters instead of a named curve.
--- X25519, X448, and Ed448 private keys. Trivy reports their public keys.
-+- X25519, X448, Ed448, ML-KEM and SLH-DSA private keys. Trivy reports their public keys.
- 
- From certificates and keys on the curve P-192, only the `EC-P-192` algorithm is extracted.
- 
-```
-
-**File**: `pkg/crypto/catalog.go` (modified, +64/-3)
-```diff
-@@ -172,20 +172,81 @@ var algorithms = map[string]algorithm{
- 		name:          "ML-DSA-44",
- 		family:        "ML-DSA",
- 		primitive:     ftypes.CryptoPrimitiveSignature,
--		strengthBasis: mldsaStrengthBasis(2),
-+		strengthBasis: postQuantumStrengthBasis(2),
- 	},
- 	"2.16.840.1.101.3.4.3.18": {
- 		name:          "ML-DSA-65",
- 		family:        "ML-DSA",
- 		primitive:     ftypes.CryptoPrimitiveSignature,
--		strengthBasis: mldsaStrengthBasis(3),
-+		strengthBasis: postQuantumStrengthBasis(3),
- 	},
- 	"2.16.840.1.101.3.4.3.19": {
- 		name:          "ML-DSA-87",
- 		family:        "ML-DSA",
- 		primitive:     ftypes.CryptoPrimitiveSignature,
--		strengthBasis: mldsaStrengthBasis(5),
-+		strengthBasis: postQuantumStrengthBasis(5),
- 	},
-+
-+	// ML-KEM has an OID per parameter set, and FIPS 203 section 8 assigns each a NIST category.
-+	// See https://www.rfc-editor.org/rfc/rfc9935#section-3
-+	"2.16.840.1.101.3.4.4.1": {
-+		name:          "ML-KEM-512",
-+		family:        "ML-KEM",
-+		primitive:     ftypes.CryptoPrimitiveKEM,
-+		strengthBasis: postQuantumStrengthBasis(1),
-+	},
-+	"2.16.840.1.101.3.4.4.2": {
-+		name:          "ML-KEM-768",
-+		family:        "ML-KEM",
-+		primitive:     ftypes.CryptoPrimitiveKEM,
-+		strengthBasis: postQuantumStrengthBasis(3),
-+	},
-+	"2.16.840.1.101.3.4.4.3": {
-+		name:          "ML-KEM-1024",
-+		family:        "ML-KEM",
-+		primitive:     ftypes.CryptoPrimitiveKEM,
-+		strengthBasis: postQuantumStrengthBasis(5),
-+	},
-+
-+	// SLH-DSA has an OID per parameter set, each used as both the key and the signature
-+	// algorithm, and FIPS 205 section 11 assigns each a NIST category. Unlike HashML-DSA,
-+	// HashSLH-DSA is allowed in X.509, so its OIDs are listed too, named with the pre-hash
-+	// function the OID fixes.
-+	// See https://www.rfc-editor.org/rfc/rfc9909#section-3
-+	"2.16.840.1.101.3.4.3.20": slhdsa("SLH-DSA-SHA2-128s", 1),
-+	"2.16.840.1.101.3.4.3.21": slhdsa("SLH-DSA-SHA2-128f", 1),
-+	"2.16.840.1.101.3.4.3.22": slhdsa("SLH-DSA-SHA2-192s", 3),
-+	"2.16.840.1.101.3.4.3.23": slhdsa("SLH-DSA-SHA2-192f", 3),
-+	"2.16.840.1.101.3.4.3.24": slhdsa("SLH-DSA-SHA2-256s", 5),
-+	"2.16.840.1.101.3.4.3.25": slhdsa("SLH-DSA-SHA2-256f", 5),
-+	"2.16.840.1.101.3.4.3.26": slhdsa("SLH-DSA-SHAKE-128s", 1),
-+	"2.16.840.1.101.3.4.3.27": slhdsa("SLH-DSA-SHAKE-128f", 1),
-+	"2.16.840.1.101.3.4.3.28": slhdsa("SLH-DSA-SHAKE-192s", 3),
-+	"2.16.840.1.101.3.4.3.29": slhdsa("SLH-DSA-SHAKE-192f", 3),
-+	"2.16.840.1.101.3.4.3.30": slhdsa("SLH-DSA-SHAKE-256s", 5),
-+	"2.16.840.1.101.3.4.3.31": slhdsa("SLH-DSA-SHAKE-256f", 5),
-+	"2.16.840.1.101.3.4.3.35": slhdsa("HashSLH-DSA-SHA2-128s-SHA-256", 1),
-+	"2.16.840.1.101.3.4.3.36": slhdsa("HashSLH-DSA-SHA2-128f-SHA-256", 1),
-+	"2.16.840.1.101.3.4.3.37": slhdsa("HashSLH-DSA-SHA2-192s-SHA-512", 3),
-+	"2.16.840.1.101.3.4.3.38": slhdsa("HashSLH-DSA-SHA2-192f-SHA-512", 3),
-+	"2.16.840.1.101.3.4.3.39": slhdsa("HashSLH-DSA-SHA2-256s-SHA-512", 5),
-+	"2.16.840.1.101.3.4.3.40": slhdsa("HashSLH-DSA-SHA2-256f-SHA-512", 5),
-+	"2.16.840.1.101.3.4.3.41": slhdsa("HashSLH-DSA-SHAKE-128s-SHAKE128", 1),
-+	"2.16.840.1.101.3.4.3.42": slhdsa("HashSLH-DSA-SHAKE-128f-SHAKE128", 1),
-+	"2.16.840.1.101.3.4.3.43": slhdsa("HashSLH-DSA-SHAKE-192s-SHAKE256", 3),
-+	"2.16.840.1.101.3.4.3.44": slhdsa("HashSLH-DSA-SHAKE-192f-SHAKE256", 3),
-+	"2.16.840.1.101.3.4.3.45": slhdsa("HashSLH-DSA-SHAKE-256s-SHAKE256", 5),
-+	"2.16.840.1.101.3.4.3.46": slhdsa("HashSLH-DSA-SHAKE-256f-SHAKE256", 5),
-+}
-+
-+// slhdsa describes an SLH-DSA or HashSLH-DSA parameter set by its name and NIST category.
-+func slhdsa(name string, category int) algorithm {
-+	return algorithm{
-+		name:          name,
-+		family:        "SLH-DSA",
-+		primitive:     ftypes.CryptoPrimitiveSignature,
-+		strengthBasis: postQuantumStrengthBasis(category),
-+	}
+@@ -25,7 +25,7 @@ func init() {
+ 	analyzer.RegisterAnalyzer(newRPMPkgAnalyzer())
  }
  
- // AlgorithmName returns the name of the algorithm an OID identifies, or the OID itself if
-```
-
-**File**: `pkg/crypto/key.go` (modified, +35/-5)
-```diff
-@@ -56,14 +56,44 @@ func DescribeRawPublicKey(
+-const version = 4
++const version = 5
+ 
+ var (
+ 	requiredFiles = []string{
+@@ -252,10 +252,15 @@ func splitFileName(filename string) (name, ver, rel string, err error) {
  }
  
- // fixedKeySizes holds the key size in bits for the algorithms whose OID fixes it. The size
--// is the length of the encoded key, defined by RFC 8032 as the parameter b for EdDSA and by
--// RFC 7748 for X25519 and X448.
-+// is the length of the encoded key, defined by RFC 8032 as the parameter b for EdDSA, by
-+// RFC 7748 for X25519 and X448, by FIPS 203 for ML-KEM and by FIPS 205 as 2n for SLH-DSA and
-+// HashSLH-DSA.
- // See https://www.rfc-editor.org/rfc/rfc8032#section-5.2
- // See https://www.rfc-editor.org/rfc/rfc7748#section-5
-+// See https://www.rfc-editor.org/rfc/rfc9935#section-4
-+// See https://www.rfc-editor.org/rfc/rfc9909#section-5
- var fixedKeySizes = map[string]int{
--	"1.3.101.110": 256, // X25519
--	"1.3.101.111": 448, // X448
--	"1.3.101.113": 456, // Ed448
-+	"1.3.101.110":             256,      // X25519
-+	"1.3.101.111":             448,      // X448
-+	"1.3.101.113":             456,      // Ed448
-+	"2.16.840.1.101.3.4.4.1":  800 * 8,  // ML-KEM-512
-+	"2.16.840.1.101.3.4.4.2":  1184 * 8, // ML-KEM-768
-+	"2.16.840.1.101.3.4.4.3":  1568 * 8, // ML-KEM-1024
-+	"2.16.840.1.101.3.4.3.20": 32 * 8,   // SLH-DSA-SHA2-128s
-+	"2.16.840.1.101.3.4.3.21": 32 * 8,   // SLH-DSA-SHA2-128f
-+	"2.16.840.1.101.3.4.3.22": 48 * 8,   // SLH-DSA-SHA2-192s
-+	"2.16.840.1.101.3.4.3.23": 48 * 8,   // SLH-DSA-SHA2-192f
-+	"2.16.840.1.101.3.4.3.24": 64 * 8,   // SLH-DSA-SHA2-256s
-+	"2.16.840.1.101.3.4.3.25": 64 * 8,   // SLH-DSA-SHA2-256f
-+	"2.16.840.1.101.3.4.3.26": 32 * 8,   // SLH-DSA-SHAKE-128s
-+	"2.16.840.1.101.3.4.3.27": 32 * 8,   // SLH-DSA-SHAKE-128f
-+	"2.16.840.1.101.3.4.3.28": 48 * 8,   // SLH-DSA-SHAKE-192s
-+	"2.16.840.1.101.3.4.3.29": 48 * 8,   // SLH-DSA-SHAKE-192f
-+	"2.16.840.1.101.3.4.3.30": 64 * 8,   // SLH-DSA-SHAKE-256s
-+	"2.16.840.1.101.3.4.3.31": 64 * 8,   // SLH-DSA-SHAKE-256f
-+	"2.16.840.1.101.3.4.3.35": 32 * 8,   // HashSLH-DSA-SHA2-128s-SHA-256
-+	"2.16.840.1.101.3.4.3.36": 32 * 8,   // HashSLH-DSA-SHA2-128f-SHA-256
-+	"2.16.840.1.101.3.4.3.37": 48 * 8,   // HashSLH-DSA-SHA2-192s-SHA-512
-+	"2.16.840.1.101.3.4.3.38": 48 * 8,   // HashSLH-DSA-SHA2-192f-SHA-512
-+	"2.16.840.1.101.3.4.3.39": 64 * 8,   // HashSLH-DSA-SHA2-256s-SHA-512
-+	"2.16.840.1.101.3.4.3.40": 64 * 8,   // HashSLH-DSA-SHA2-256f-SHA-512
-+	"2.16.840.1.101.3.4.3.41": 32 * 8,   // HashSLH-DSA-SHAKE-128s-SHAKE128
-+	"2.16.840.1.101.3.4.3.42": 32 * 8,   // HashSLH-DSA-SHAKE-128f-SHAKE128
-+	"2.16.840.1.101.3.4.3.43": 48 * 8,   // HashSLH-DSA-SHAKE-192s-SHAKE256
-+	"2.16.840.1.101.3.4.3.44": 48 * 8,   // HashSLH-DSA-SHAKE-192f-SHAKE256
-+	"2.16.840.1.101.3.4.3.45": 64 * 8,   // HashSLH-DSA-SHAKE-256s-SHAKE256
-+	"2.16.840.1.101.3.4.3.46": 64 * 8,   // HashSLH-DSA-SHAKE-256f-SHAKE256
- }
- 
- // describeKeyAsset describes a public or private key whose identity is the digest of the
-```
-
-**File**: `pkg/crypto/key_test.go` (modified, +103/-0)
-```diff
-@@ -274,6 +274,9 @@ func TestDescribeRawPublicKey(t *testing.T) {
- 	ed448 := marshalSPKI(t, asn1.ObjectIdentifier{1, 3, 101, 113}, make([]byte, 57))
- 	x448 := marshalSPKI(t, asn1.ObjectIdentifier{1, 3, 101, 111}, make([]byte, 56))
- 	rsaPSS := marshalSPKI(t, asn1.ObjectIdentifier{1, 2, 840, 113549, 1, 1, 10}, make([]byte, 270))
-+	mlkem768 := marshalSPKI(t, asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 4, 2}, make([]byte, 1184))
-+	slhdsaSHAKE256f := marshalSPKI(t, asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 3, 31}, make([]byte, 64))
-+	hashSLHDSASHA2128s := marshalSPKI(t, asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 3, 35}, make([]byte, 32))
- 
- 	ed448Algorithm := ftypes.CryptoAssetInfo{
- 		Kind: ftypes.CryptoKindAlgorithm,
-@@ -310,6 +313,43 @@ func TestDescribeRawPublicKey(t *testing.T) {
- 		},
+ func packageProvidedByVendor(pkg *rpmdb.PackageInfo) bool {
+-	if pkg.Vendor == "" {
+-		// Official Amazon packages may not contain `Vendor` field:
+-		// https://github.com/aquasecurity/trivy/issues/5887
+-		return strings.Contains(pkg.Release, "amzn")
++	// Packages built for Amazon Linux carry "amzn" in their release, but the vendor of the official
++	// ones is not always one of osVendors. It can be missing
++	// (https://github.com/aquasecurity/trivy/issues/5887), or be "Amazon" (Amazon Corretto),
++	// "Amazon Web Services, Inc", "Amazon AWS" or "Koji"
++	// (https://github.com/aquasecurity/trivy/issues/11824). A third-party package built for
++	// Amazon Linux is then scanned as an official one, which is better than skipping official
++	// packages and hiding their vulnerabilities.
++	if strings.Contains(pkg.Release, "amzn") {
++		return true
  	}
  
-+	mlkem768Algorithm := ftypes.CryptoAssetInfo{
-+		Kind: ftypes.CryptoKindAlgorithm,
-+		Identity: ftypes.CryptoIdentity{
-+			Method: ftypes.CryptoMethodOID,
-+			Value:  "2.16.840.1.101.3.4.4.2",
-+		},
-+		Name: "ML-KEM-768",
-+		Algorithm: &ftypes.CryptoAlgorithm{
-+			Family:    "ML-KEM",
-+			Primitive: ftypes.CryptoPrimitiveKEM,
-+		},
-+	}
-+	slhdsaSHAKE256fAlgorithm := ftypes.CryptoAssetInfo{
-+		Kind: ftypes.CryptoKindAlgorithm,
-+		Identity: ftypes.CryptoIdentity{
-+			Method: ftypes.CryptoMethodOID,
-+			Value:  "2.16.840.1.101.3.4.3.31",
-+		},
-+		Name: "SLH-DSA-SHAKE-256f",
-+		Algorithm: &ftypes.CryptoAlgorithm{
-+			Family:    "SLH-DSA",
-+			Primitive: ftypes.CryptoPrimitiveSignature,
-+		},
-+	}
-+	hashSLHDSASHA2128sAlgorithm := ftypes.CryptoAssetInfo{
-+		Kind: ftypes.CryptoKindAlgorithm,
-+		Identity: ftypes.CryptoIdentity{
-+			Method: ftypes.CryptoMethodOID,
-+			Value:  "2.16.840.1.101.3.4.3.35",
-+		},
-+		Name: "HashSLH-DSA-SHA2-128s-SHA-256",
-+		Algorithm: &ftypes.CryptoAlgorithm{
-+			Family:    "SLH-DSA",
-+			Primitive: ftypes.CryptoPrimitiveSignature,
-+		},
-+	}
-+
- 	tests := []struct {
- 		name          string
- 		spki          []byte
-@@ -371,6 +411,69 @@ func TestDescribeRawPublicKey(t *testing.T) {
- 			},
- 			wantAlgorithm: rsaPSSAlgorithm,
- 		},
-+		{
-+			name:    "ML-KEM-768 public key",
-+			spki:    mlkem768,
-+			keyType: ftypes.CryptoKeyTypePublic,
-+			wantKey: ftypes.CryptoAssetInfo{
-+				Kind:     ftypes.CryptoKindKey,
-+				KeyType:  ftypes.CryptoKeyTypePublic,
-+				Identity: ftypes.DigestIdentity(ftypes.CryptoMethodSPKISHA256, mlkem768),
-+				Name:     "ML-KEM-768 public key",
-+				Key:      &ftypes.CryptoKey{Size: 1184 * 8},
-+				Relationships: []ftypes.CryptoRelationship{{
-+					Type:         ftypes.CryptoRelationshipUsedWith,
-+					RelatedAsset: mlkem768Algorithm.Descriptor(),
-+				}},
-+			},
-+			wantAlgorithm: mlkem768Algorithm,
-+		},
-+		{
-+			name:    "SLH-DSA-SHAKE-256f public key",
-+			spki:    slhdsaSHAKE256f,
-+			keyType: ftypes.CryptoKeyTypePublic,
-+			wantKey: ftypes.CryptoAssetInfo{
-+				Kind:     ftypes.CryptoKindKey,
-+				KeyType:  ftypes.CryptoKeyTypePublic,
-+				Identity: ftypes.DigestIdentity(ftypes.CryptoMethodSPKISHA256, slhdsaSHAKE256f),
-+				Name:     "SLH-DSA-SHAKE-256f public key",
-+				Key:      &ftypes.CryptoKey{Size: 64 * 8},
-+				Relationships: []ftypes.CryptoRelationship{{
-+					Type:         ftypes.CryptoRelationshipUsedWith,
-+					RelatedAsset: slhdsaSHAKE256fAlgorithm.Descriptor(),
-+				}},
-+			},
-+			wantAlgorithm: slhdsaSHAKE256fAlgorithm,
-+		},
-+		{
-+			name:    "HashSLH-DSA-SHA2-128s-SHA-256 public key",
-+			spki:    hashSLHDSASHA2128s,
-+			keyType: ftypes.CryptoKeyTypePublic,
-+			wantKey: ftypes.CryptoAssetInfo{
-+				Kind:     ftypes.CryptoKindKey,
-+				KeyType:  ftypes.CryptoKeyTypePublic,
-+				Identity: ftypes.DigestIdentity(ftypes.CryptoMethodSPKISHA256, hashSLHDSASHA2128s),
-+				Name:     "HashSLH-DSA-SHA2-128s-SHA-256 public key",
-+				Key:      &ftypes.CryptoKey{Size: 32 * 8},
-+				Relationships: []ftypes.CryptoRelationship{{
-+					Type:         ftypes.CryptoRelationshipUsedWith,
-+					RelatedAsset: hashSLHDSASHA2128sAlgorithm.Descriptor(),
-+				}},
-+			},
-+			wantAlgorithm: hashSLHDSASHA2128sAlgorithm,
-+		},
-+		{
-+			name:    "ML-KEM-512 key of the wrong length",
-+			spki:    marshalSPKI(t, asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 4, 1}, make([]byte, 799)),
-+			keyType: ftypes.CryptoKeyTypePublic,
-+			wantErr: "6392 bits instead of 6400",
-+		},
-+		{
-+			name:    "SLH-DSA key of the wrong length",
-+			spki:    marshalSPKI(t, asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 3, 20}, make([]byte, 64)),
-+			keyType: ftypes.CryptoKeyTypePublic,
-+			wantErr: "512 bits instead of 256",
-+		},
- 		{
- 			name:    "Ed448 key of the wrong length",
- 			spki:    marshalSPKI(t, asn1.ObjectIdentifier{1, 3, 101, 113}, []byte{1}),
+ 	for _, vendor := range osVendors {
 ```
 
-**File**: `pkg/crypto/strength.go` (modified, +3/-3)
+**File**: `pkg/fanal/analyzer/pkg/rpm/rpm_test.go` (modified, +28/-0)
 ```diff
-@@ -87,9 +87,9 @@ var (
+@@ -294,3 +294,31 @@ func Test_rpmPkgAnalyzer_listPkgs(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func Test_packageProvidedByVendor(t *testing.T) {
++	tests := []struct {
++		name    string
++		vendor  string
++		release string
++		want    bool
++	}{
++		{name: "Red Hat", vendor: "Red Hat, Inc.", release: "1.el9", want: true},
++		{name: "Amazon Linux", vendor: "Amazon Linux", release: "1.amzn2023.0.1", want: true},
++		{name: "Amazon Linux without amzn in release", vendor: "Amazon Linux", release: "1", want: true},
++		{name: "no vendor, built for Amazon Linux", release: "1.amzn2023.0.2", want: true},
++		{name: "no vendor", release: "1.el9", want: false},
++		{name: "Amazon Corretto built for Amazon Linux", vendor: "Amazon", release: "1.amzn2023.1", want: true},
++		{name: "generic Amazon Corretto rpm", vendor: "Amazon", release: "1", want: false},
++		{name: "Amazon Web Services, Inc", vendor: "Amazon Web Services, Inc", release: "1.amzn2023.0.1", want: true},
++		{name: "Amazon AWS", vendor: "Amazon AWS", release: "0.amzn2", want: true},
++		{name: "Koji", vendor: "Koji", release: "10.amzn2.0.1", want: true},
++		{name: "third-party vendor", vendor: "Docker", release: "1.el9", want: false},
++		{name: "third-party vendor, built for Amazon Linux", vendor: "Docker", release: "1.amzn2", want: true},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			got := packageProvidedByVendor(&rpmdb.PackageInfo{Vendor: tt.vendor, Release: tt.release})
++			assert.Equal(t, tt.want, got)
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `7856e217` (2026-12-10)
+**Commit Message**: feat(amazon): add support for Amazon Linux 2027 (#11724)
+
+Co-authored-by: DmitriyLewen <[REDACTED_EMAIL]>
+
+**File**: `docs/guide/coverage/os/index.md` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ Trivy supports operating systems for
+ | [Rocky Linux](rocky.md)                        | 8, 9, 10                            | dnf/yum/rpm      |
+ | [Oracle Linux](oracle.md)                      | 5, 6, 7, 8, 9, 10                   | dnf/yum/rpm      |
+ | [Azure Linux (CBL-Mariner)](azure.md)          | 1.0, 2.0, 3.0                       | tdnf/dnf/yum/rpm |
+-| [Amazon Linux](amazon.md)                      | 1, 2, 2023                          | dnf/yum/rpm      |
++| [Amazon Linux](amazon.md)                      | 1, 2, 2023, 2027                    | dnf/yum/rpm      |
+ | [openSUSE Leap](suse.md)                       | 42, 15                              | zypper/rpm       |
+ | [openSUSE Tumbleweed](suse.md)                 | (n/a)                               | zypper/rpm       |
+ | [SUSE Linux Enterprise](suse.md)               | 11, 12, 15                          | zypper/rpm       |
+```
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ require (
+ 	github.com/aquasecurity/testdocker v0.0.0-20260423080828-99e7cbfdbe56
+ 	github.com/aquasecurity/tml v0.6.1
+ 	github.com/aquasecurity/trivy-checks v1.12.2-0.20261130103318-671ed08f30d4
+-	github.com/aquasecurity/trivy-db v0.0.0-20261106085459-47cac51ea952
++	github.com/aquasecurity/trivy-db v0.0.0-20261210083753-a5cad78003bd
+ 	github.com/aquasecurity/trivy-java-db v0.0.0-20240109071736-184bd7481d48
+ 	github.com/aquasecurity/trivy-kubernetes v0.9.1
+ 	github.com/aws/aws-sdk-go-v2 v1.48.1
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -168,8 +168,8 @@ github.com/aquasecurity/tml v0.6.1 h1:y2ZlGSfrhnn7t4ZJ/0rotuH+v5Jgv6BDDO5jB6A9gw
+ github.com/aquasecurity/tml v0.6.1/go.mod h1:OnYMWY5lvI9ejU7yH9LCberWaaTBW7hBFsITiIMY2yY=
+ github.com/aquasecurity/trivy-checks v1.12.2-0.20261130103318-671ed08f30d4 h1:ZxMFRelOEvjuFsK3NKAtJojJGyBLjqW274HOJQx54nA=
+ github.com/aquasecurity/trivy-checks v1.12.2-0.20261130103318-671ed08f30d4/go.mod h1:X48a6gpj0r3HV++kCCbyouYvmVvs2ry/ACBS7dn/0b0=
+-github.com/aquasecurity/trivy-db v0.0.0-20261106085459-47cac51ea952 h1:duBwRao9RXaSdyvucxeOgw6jFWik8G8IDSeDh0kMPFM=
+-github.com/aquasecurity/trivy-db v0.0.0-20261106085459-47cac51ea952/go.mod h1:iIEV2oGuZScvfyX2SMIn78iVMNnepgo0QuJJh/srgVI=
++github.com/aquasecurity/trivy-db v0.0.0-20261210083753-a5cad78003bd h1:YZahxm0IOHX1+rIvxtfPD3jLSkDa+ZKepRroLBB9/JU=
++github.com/aquasecurity/trivy-db v0.0.0-20261210083753-a5cad78003bd/go.mod h1:iIEV2oGuZScvfyX2SMIn78iVMNnepgo0QuJJh/srgVI=
+ github.com/aquasecurity/trivy-java-db v0.0.0-20240109071736-184bd7481d48 h1:JVgBIuIYbwG+ekC5lUHUpGJboPYiCcxiz06RCtz8neI=
+ github.com/aquasecurity/trivy-java-db v0.0.0-20240109071736-184bd7481d48/go.mod h1:Ldya37FLi0e/5Cjq2T5Bty7cFkzUDwTcPeQua+2M8i8=
+ github.com/aquasecurity/trivy-kubernetes v0.9.1 h1:bSErQcavKXDh7XMwbGX7Vy//jR5+xhe/bOgfn9G+9lQ=
+```
+
+**File**: `pkg/detector/ospkg/amazon/amazon.go` (modified, +16/-1)
+```diff
+@@ -9,7 +9,9 @@ import (
+ 	"golang.org/x/xerrors"
+ 
+ 	"github.com/aquasecurity/trivy-db/pkg/db"
++	dbTypes "github.com/aquasecurity/trivy-db/pkg/types"
+ 	"github.com/aquasecurity/trivy-db/pkg/vulnsrc/amazon"
++	"github.com/aquasecurity/trivy-db/pkg/vulnsrc/vulnerability"
+ 	osver "github.com/aquasecurity/trivy/pkg/detector/ospkg/version"
+ 	ftypes "github.com/aquasecurity/trivy/pkg/fanal/types"
+ 	"github.com/aquasecurity/trivy/pkg/log"
+@@ -25,6 +27,10 @@ var (
+ 		"2": time.Date(2026, 6, 30, 23, 59, 59, 0, time.UTC),
+ 		// Amazon Linux 2022 was renamed to 2023. AL2022 is not currently supported.
+ 		"2023": time.Date(2028, 3, 15, 23, 59, 59, 0, time.UTC),
++		// AL2027 is in public preview. This is the end of support of the preview packages;
++		// update it when AWS publishes the support timeline for the GA release.
++		// https://docs.aws.amazon.com/linux/al2027/release-notes/support-information.html
++		"2027": time.Date(2027, 3, 31, 23, 59, 59, 0, time.UTC),
  	}
  )
  
--// mldsaStrengthBasis is the basis of an ML-DSA parameter set, which FIPS 204 assigns a NIST
--// category without a classical strength to translate it into.
--func mldsaStrengthBasis(category int) strengthBasis {
-+// postQuantumStrengthBasis is the basis of a parameter set whose standard assigns a NIST
-+// category but no classical strength.
-+func postQuantumStrengthBasis(category int) strengthBasis {
- 	return strengthBasis{
- 		nistCategory: new(category),
+@@ -89,6 +95,15 @@ func (s *Scanner) Detect(ctx context.Context, osVer string, _ *ftypes.Repository
+ 					Custom:           adv.Custom,
+ 					DataSource:       adv.DataSource,
+ 				}
++
++				// A CVE can have a different severity in each Amazon Linux release,
++				// so use the severity of the scanned release when the DB has it.
++				if adv.Severity != dbTypes.SeverityUnknown {
++					vuln.SeveritySource = vulnerability.Amazon
++					vuln.Vulnerability = dbTypes.Vulnerability{
++						Severity: adv.Severity.String(),
++					}
++				}
+ 				vulns = append(vulns, vuln)
+ 			}
+ 		}
+@@ -112,7 +127,7 @@ func majorVersion(osVer string) string {
  	}
+ 	// The format `2023.xxx.xxxx` can be used.
+ 	major := osver.Major(fields[0])
+-	if major != "2" && major != "2022" && major != "2023" {
++	if major != "2" && major != "2022" && major != "2023" && major != "2027" {
+ 		return "1"
+ 	}
+ 	return major
 ```
 
-**File**: `pkg/crypto/strength_test.go` (modified, +27/-0)
+**File**: `pkg/detector/ospkg/amazon/amazon_test.go` (modified, +57/-0)
 ```diff
-@@ -72,6 +72,33 @@ func TestAssessStrength(t *testing.T) {
- 		{name: "ML-DSA-44", oid: "2.16.840.1.101.3.4.3.17", wantCategory: new(2)},
- 		{name: "ML-DSA-65", oid: "2.16.840.1.101.3.4.3.18", wantCategory: new(3)},
- 		{name: "ML-DSA-87", oid: "2.16.840.1.101.3.4.3.19", wantCategory: new(5)},
-+		{name: "ML-KEM-512", oid: "2.16.840.1.101.3.4.4.1", wantCategory: new(1)},
-+		{name: "ML-KEM-768", oid: "2.16.840.1.101.3.4.4.2", wantCategory: new(3)},
-+		{name: "ML-KEM-1024", oid: "2.16.840.1.101.3.4.4.3", wantCategory: new(5)},
-+		{name: "SLH-DSA-SHA2-128s", oid: "2.16.840.1.101.3.4.3.20", wantCategory: new(1)},
-+		{name: "SLH-DSA-SHA2-128f", oid: "2.16.840.1.101.3.4.3.21", wantCategory: new(1)},
-+		{name: "SLH-DSA-SHA2-192s", oid: "2.16.840.1.101.3.4.3.22", wantCategory: new(3)},
-+		{name: "SLH-DSA-SHA2-192f", oid: "2.16.840.1.101.3.4.3.23", wantCategory: new(3)},
-+		{name: "SLH-DSA-SHA2-256s", oid: "2.16.840.1.101.3.4.3.24", wantCategory: new(5)},
-+		{name: "SLH-DSA-SHA2-256f", oid: "2.16.840.1.101.3.4.3.25", wantCategory: new(5)},
-+		{name: "SLH-DSA-SHAKE-128s", oid: "2.16.840.1.101.3.4.3.26", wantCategory: new(1)},
-+		{name: "SLH-DSA-SHAKE-128f", oid: "2.16.840.1.101.3.4.3.27", wantCategory: new(1)},
-+		{name: "SLH-DSA-SHAKE-192s", oid: "2.16.840.1.101.3.4.3.28", wantCategory: new(3)},
-+		{name: "SLH-DSA-SHAKE-192f", oid: "2.16.840.1.101.3.4.3.29", wantCategory: new(3)},
-+		{name: "SLH-DSA-SHAKE-256s", oid: "2.16.840.1.101.3.4.3.30", wantCategory: new(5)},
-+		{name: "SLH-DSA-SHAKE-256f", oid: "2.16.840.1.101.3.4.3.31", wantCategory: new(5)},
-+		{name: "HashSLH-DSA-SHA2-128s-SHA-256", oid: "2.16.840.1.101.3.4.3.35", wantCategory: new(1)},
-+		{name: "HashSLH-DSA-SHA2-128f-SHA-256", oid: "2.16.840.1.101.3.4.3.36", wantCategory: new(1)},
-+		{name: "HashSLH-DSA-SHA2-192s-SHA-512", oid: "2.16.840.1.101.3.4.3.37", wantCategory: new(3)},
-+		{name: "HashSLH-DSA-SHA2-192f-SHA-512", oid: "2.16.840.1.101.3.4.3.38", wantCategory: new(3)},
-+		{name: "HashSLH-DSA-SHA2-256s-SHA-512", oid: "2.16.840.1.101.3.4.3.39", wantCategory: new(5)},
-+		{name: "HashSLH-DSA-SHA2-256f-SHA-512", oid: "2.16.840.1.101.3.4.3.40", wantCategory: new(5)},
-+		{name: "HashSLH-DSA-SHAKE-128s-SHAKE128", oid: "2.16.840.1.101.3.4.3.41", wantCategory: new(1)},
-+		{name: "HashSLH-DSA-SHAKE-128f-SHAKE128", oid: "2.16.840.1.101.3.4.3.42", wantCategory: new(1)},
-+		{name: "HashSLH-DSA-SHAKE-192s-SHAKE256", oid: "2.16.840.1.101.3.4.3.43", wantCategory: new(3)},
-+		{name: "HashSLH-DSA-SHAKE-192f-SHAKE256", oid: "2.16.840.1.101.3.4.3.44", wantCategory: new(3)},
-+		{name: "HashSLH-DSA-SHAKE-256s-SHAKE256", oid: "2.16.840.1.101.3.4.3.45", wantCategory: new(5)},
-+		{name: "HashSLH-DSA-SHAKE-256f-SHAKE256", oid: "2.16.840.1.101.3.4.3.46", wantCategory: new(5)},
+@@ -136,6 +136,43 @@ func TestScanner_Detect(t *testing.T) {
+ 				},
+ 			},
+ 		},
++		{
++			// ALAS2027-2026-007 (Important); "2027.0.20260903" is the release of the AL2027 image.
++			// The DB has the severity per package, so it is used for the scanned release.
++			name: "amazon linux 2027",
++			fixtures: []string{
++				"testdata/fixtures/amazon.yaml",
++				"testdata/fixtures/data-source.yaml",
++			},
++			args: args{
++				osVer: "2027.0.20260903",
++				pkgs: []ftypes.Package{
++					{
++						Name:    "libpcap",
++						Epoch:   14,
++						Version: "1.10.6",
++						Release: "1.amzn2027",
++					},
++				},
++			},
++			want: []types.DetectedVulnerability{
++				{
++					PkgName:          "libpcap",
++					VulnerabilityID:  "CVE-2026-6554",
++					InstalledVersion: "14:1.10.6-1.amzn2027",
++					FixedVersion:     "14:1.10.7-1.amzn2027",
++					SeveritySource:   vulnerability.Amazon,
++					Vulnerability: dbTypes.Vulnerability{
++						Severity: "HIGH",
++					},
++					DataSource: &dbTypes.DataSource{
++						ID:   vulnerability.Amazon,
++						Name: "Amazon Linux Security Center",
++						URL:  "https://alas.aws.amazon.com/",
++					},
++				},
++			},
++		},
  		{
- 			// The strength of a signature depends on the key of the issuer.
- 			name:         "signature algorithm",
+ 			name: "empty version",
+ 			fixtures: []string{
+@@ -277,6 +314,26 @@ func TestScanner_IsSupportedVersion(t *testing.T) {
+ 			},
+ 			want: true,
+ 		},
++		{
++			// Not read as Amazon Linux 1, which reached EOL in 2023.
++			name: "amazon linux 2027",
++			now:  time.Date(2026, 11, 23, 0, 0, 0, 0, time.UTC),
++			args: args{
++				osFamily: "amazon",
++				osVer:    "2027.0.20260903",
++			},
++			want: true,
++		},
++		{
++			// The end of support of the AL2027 public preview is 2027-03-31.
++			name: "amazon linux 2027 EOL",
++			now:  time.Date(2027, 4, 1, 0, 0, 0, 0, time.UTC),
++			args: args{
++				osFamily: "amazon",
++				osVer:    "2027.0.20260903",
++			},
++			want: false,
++		},
+ 		{
+ 			// A version-less "/etc/system-release" falls back to Amazon Linux 1,
+ 			// so the Amazon Linux 1 EOL date applies.
 ```
 
-**File**: `pkg/fanal/analyzer/crypto/crypto.go` (modified, +1/-1)
+**File**: `pkg/detector/ospkg/amazon/testdata/fixtures/amazon.yaml` (modified, +9/-1)
 ```diff
-@@ -24,7 +24,7 @@ func init() {
- }
- 
- const (
--	version = 6
-+	version = 7
- 
- 	// maxFileSize bounds what is read into memory. The eligible extensions are shared with
- 	// unrelated formats, such as Keynote presentations, which grow far beyond any file of
+@@ -25,4 +25,12 @@
+       pairs:
+         - key: CVE-2022-1941
+           value:
+-            FixedVersion: "3.19.6-1.amzn2023.0.1"
+\ No newline at end of file
++            FixedVersion: "3.19.6-1.amzn2023.0.1"
++- bucket: amazon linux 2027
++  pairs:
++    - bucket: libpcap
++      pairs:
++        - key: CVE-2026-6554
++          value:
++            FixedVersion: "14:1.10.7-1.amzn2027"
++            Severity: 3
 ```
 
-**File**: `pkg/fanal/types/crypto.go` (modified, +1/-1)
+**File**: `pkg/detector/ospkg/amazon/testdata/fixtures/data-source.yaml` (modified, +6/-1)
 ```diff
-@@ -214,7 +214,7 @@ func (a CryptoAssetInfo) validateKey() error {
- 
- func (a CryptoAssetInfo) validateAlgorithm() error {
- 	switch a.Algorithm.Primitive {
--	case CryptoPrimitiveUnknown, CryptoPrimitiveSignature, CryptoPrimitivePKE:
-+	case CryptoPrimitiveUnknown, CryptoPrimitiveSignature, CryptoPrimitivePKE, CryptoPrimitiveKEM:
- 	default:
- 		return xerrors.Errorf("unknown algorithm primitive %q", a.Algorithm.Primitive)
- 	}
+@@ -19,4 +19,9 @@
+       value:
+         ID: "amazon"
+         Name: "Amazon Linux Security Center"
+-        URL: "https://alas.aws.amazon.com/"
+\ No newline at end of file
++        URL: "https://alas.aws.amazon.com/"
++    - key: amazon linux 2027
++      value:
++        ID: "amazon"
++        Name: "Amazon Linux Security Center"
++        URL: "https://alas.aws.amazon.com/"
 ```
 
 #### Recent Merged Pull Requests:
@@ -1504,33 +1790,76 @@ Co-authored-by: John B Joseph <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump golang.org/x/net from 0.63.0 to 0.64.0
+## X. python): resolve uv dependencies by version when a package is locked in several 
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/dependency/parser/python/uv/parse.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8149a26c`: deps): bump golang.org/x/net from 0.63.0 to 0.64.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `02c2308a`: python): resolve uv dependencies by version when a package is locked in several versions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/dependency/parser/python/uv/parse.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	golang.org/x/crypto v0.60.0
-	golang.org/x/net v0.64.0
+// packages groups the packages by name. A lockfile with a forked resolution
+// contains several versions of the same package, e.g. one per Python version.
+func (l Lock) packages() map[string][]Package {
+	return lo.GroupBy(l.Packages, func(pkg Package) string {
+		return pkg.Name
+	})
+}
+
+// resolve returns the locked package a dependency refers to.
+// uv records the version of a dependency when several versions of the package are locked,
+// so a dependency without a version refers to the only locked version of the package.
+func resolve(dep Dependency, packages map[string][]Package) (Package, bool) {
+	return lo.Find(packages[dep.Name], func(pkg Package) bool {
+		return dep.Version == "" || pkg.Version == dep.Version
+// prodDeps returns the IDs of all production dependencies: every package reachable from
+func prodDeps(root string, workspaces set.Set[string], packages map[string][]Package) set.Set[string] {
+		for _, pkg := range packages[root] {
+			walkPackageDeps(pkg, packages, visited)
+		}
+		for _, pkg := range packages[name] {
+			walkPackageDeps(pkg, packages, visited)
+		}
+func walkPackageDeps(pkg Package, packages map[string][]Package, visited set.Set[string]) {
+	pkgID := packageID(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	golang.org/x/crypto v0.59.0
-	golang.org/x/net v0.63.0
+func (l Lock) packages() map[string]Package {
+	return lo.SliceToMap(l.Packages, func(pkg Package) (string, Package) {
+		return pkg.Name, pkg
+// prodDeps returns the names of all production dependencies: every package reachable from
+func prodDeps(root string, workspaces set.Set[string], packages map[string]Package) set.Set[string] {
+		walkPackageDeps(root, packages, visited)
+		walkPackageDeps(name, packages, visited)
+func walkPackageDeps(name string, packages map[string]Package, visited set.Set[string]) {
+	if visited.Contains(name) {
+		return
+	}
+	pkg, exists := packages[name]
+	if !exists {
+	visited.Append(name)
+	for depName := range pkg.nonDevDeps().Iter() {
+		walkPackageDeps(depName, packages, visited)
+// package (empty if there is none), the set of workspace member names, and the set of
+// direct dependency names collected from the root and every workspace member. The root
+// and workspaces are the entry points of the dependency graph: everything reachable from
+func (l Lock) rootAndWorkspaces() (root string, workspaces, directDeps set.Set[string], err error) {
+	directDeps = set.New[string]()
+				return "", nil, nil, xerrors.New("uv lockfile must contain 1 root package")
+			directD
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8149a26c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `02c2308a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

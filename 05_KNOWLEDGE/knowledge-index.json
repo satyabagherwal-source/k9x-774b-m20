@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-12T02:00:56.084Z",
+  "last_updated": "2026-12-12T02:11:56.139Z",
   "total_verified_learnings": 9288,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 34274,
+  "total_items": 34277,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbcdfd00facf2fc7286d62953a3c870ba07994bbdf976f22eae33f010ae323aa",
+      "content_hash": "9f1c665831b71494a9a4e0b5f0d090eea95ca7f59ae5223b0a7c1c99a16f721a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T02:00:55.820Z"
+      "persisted_at": "2026-12-12T02:11:55.877Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "75f3ec9e4da2080cc4172ee2ffecfb42d840ba1e7399e13bd48ef81c35721b1b",
+      "content_hash": "c731b9d1b28e43b399c9d729f7904cc011f5c3af4d7eb11b1134f10d3300077f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T02:00:56.084Z"
+      "persisted_at": "2026-12-12T02:11:56.139Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -227509,7 +227509,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/gpt-oss-20b",
       "source_version": "hf-openai-gpt-oss-20b",
-      "content_hash": "43c2cd4b3c784c0cf0c1f9c5190ed32752d8a19d797595aa9779aa53d40593c8",
+      "content_hash": "ed12762cba25f08a1d9486ab589caded76cecd44501a0c87258b2184e1c2b412",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md",
       "promoted_rules": [
@@ -227534,7 +227534,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T12:08:33.533Z",
+      "verified_at": "2026-12-12T02:11:38.530Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245314,8 +245314,8 @@
       "slug": "aquasecurity-trivy",
       "platform": "github",
       "source_url": "https://github.com/aquasecurity/trivy",
-      "source_version": "8149a26c",
-      "content_hash": "ff80e4bcaa6aab7d94e8ef327deae32561fe492870b240016e019b5eb54a1cc3",
+      "source_version": "775a5e4b",
+      "content_hash": "3ddeac96ceb4ea55ae85241bfa4a4969184757027b5c943e3b0671db81f37b95",
       "dossier_path": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "promoted_rules": [
@@ -245418,6 +245418,11 @@
           "number": 13294,
           "title": "bump golang.org/x/net from 0.63.0 to 0.64.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13583,
+          "title": "resolve uv dependencies by version when a package is locked in several",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245425,7 +245430,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T06:51:11.827Z",
+      "verified_at": "2026-12-12T02:11:47.650Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245467,10 +245472,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "repository": "aquasecurity/trivy",
-      "source_version": "8149a26c",
-      "content_hash": "feddf9a5d90c785a5cf40b42bd64c6ec014998e3281e04593c716eb8f59595ea",
+      "source_version": "775a5e4b",
+      "content_hash": "994cc9fb2e9ea2063515d5191b8e26a289f74cbc780f1e5a4d0a1e2045aa917b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T06:51:13.123Z"
+      "persisted_at": "2026-12-12T02:11:48.586Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy",
@@ -245479,10 +245484,10 @@
       "relative_path": "08_VERIFICATION/aquasecurity-trivy-verification-protocol-empirical-defect-shield-for-aquasecurit.md",
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity/trivy",
       "repository": "aquasecurity/trivy",
-      "source_version": "8149a26c",
-      "content_hash": "f6e5d541d7d7aef68c69b9a1c46b45ab5434476e648d8073b5b1657e17c5986b",
+      "source_version": "775a5e4b",
+      "content_hash": "ea218a8b7abc44c19e573957332b9eae2d9b0ee2bb0a02ea297b9d58511ff3f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T06:51:13.490Z"
+      "persisted_at": "2026-12-12T02:11:48.844Z"
     },
     "rule-8524": {
       "learning_id": "rule-8524",
@@ -245578,9 +245583,9 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa05c4142016c03e7a31bd05688c828dd93aece1fd2ec065eb2e9bd6620cf003",
+      "content_hash": "7551ca6fc70199ccccb724378b8f596ace35a9b89a496e1e50c7be7ced3bc7ac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T06:51:26.803Z"
+      "persisted_at": "2026-12-12T02:11:54.364Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings",
@@ -245590,9 +245595,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity-trivy-learnings",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "31c27aa4be52f3aaaeda5b7e4dca28e14cac2512a4ffc60325e46b9df4ca3b0f",
+      "content_hash": "45a4571f5fbf02a0cceacbc1509fed71b1270a5f326e79ad7e6bb7771e07e7e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T06:51:27.151Z"
+      "persisted_at": "2026-12-12T02:11:54.626Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
@@ -309036,9 +309041,9 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-20b Core Invariants",
       "repository": "openai/gpt-oss-20b",
       "source_version": "hf-openai-gpt-oss-20b",
-      "content_hash": "8334684c148a302d65c12bb84694028666ded3a7fdec8724b834f7099382478a",
+      "content_hash": "b0926775b85bdaa0487c810412205175cdd0da357086bc006af2060481a3a753",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T12:08:34.140Z"
+      "persisted_at": "2026-12-12T02:11:39.167Z"
     },
     "rule-9283": {
       "learning_id": "rule-9283",
@@ -309074,9 +309079,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-20b-learnings Core Invariants",
       "repository": "hf-openai-gpt-oss-20b-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a99fd6dde52651761354d1a30837b7c189193fa21a1851a6aad1970b84da874",
+      "content_hash": "c5b8d89642d428a1981db5cc78a805f12113a790eb10d87b2b29ef712f9f9c99",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T12:09:25.020Z"
+      "persisted_at": "2026-12-12T02:11:52.182Z"
     },
     "rule-9284": {
       "learning_id": "rule-9284",
@@ -478262,13 +478267,13 @@
       "item_id": "candidate_directive-web-screen-local-serve-web-requests-by-host-and-origin",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q6EA-web-screen-local-serve-web-requests-by-host-and-origin.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4BOY-web-screen-local-serve-web-requests-by-host-and-origin.md",
       "title": "web): screen local serve-web requests by host and origin",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f00ece80c36586e05b70e468378d465a17d0b631890ab3031a58906f8877fba5",
+      "content_hash": "ade746da19154027e28f4f8d18b2e430ed08acf5212f3a3292ef207c41e2b183",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T02:00:55.526Z"
+      "persisted_at": "2026-12-12T02:11:55.574Z"
     },
     "rule-13582": {
       "learning_id": "rule-13582",
@@ -478295,6 +478300,44 @@
       "content_hash": "5c037e2d4bcdb2d258415a97a24cc78291d52bb099911224b519b73a56e2f0e4",
       "domain_letter": "G",
       "persisted_at": "2026-12-12T02:00:54.031Z"
+    },
+    "rule-13583": {
+      "learning_id": "rule-13583",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13583,
+      "title": "resolve uv dependencies by version when a package is locked in several",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "775a5e4b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-12T02:11:47.650Z"
+    },
+    "candidate_directive-resolve-uv-dependencies-by-version-when-a-package-is-locked-in-several": {
+      "item_id": "candidate_directive-resolve-uv-dependencies-by-version-when-a-package-is-locked-in-several",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4637-resolve-uv-dependencies-by-version-when-a-package-is-locked-in-several.md",
+      "title": "resolve uv dependencies by version when a package is locked in several",
+      "repository": "aquasecurity/trivy",
+      "source_version": "775a5e4b",
+      "content_hash": "b2392e61363154269108140dd6d7d3b42dc949e4df5da47ecf9b109668036df8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T02:11:48.311Z"
+    },
+    "candidate_directive-python-resolve-uv-dependencies-by-version-when-a-package-is-locked-in-several": {
+      "item_id": "candidate_directive-python-resolve-uv-dependencies-by-version-when-a-package-is-locked-in-several",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4AJ7-python-resolve-uv-dependencies-by-version-when-a-package-is-locked-in-several.md",
+      "title": "python): resolve uv dependencies by version when a package is locked in several",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0dbd4373040157631f7784db7f616ac7e56a81d79dd5b519dc9487cfc0b58755",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-12T02:11:54.071Z"
     }
   },
   "ai-builder-brain": {

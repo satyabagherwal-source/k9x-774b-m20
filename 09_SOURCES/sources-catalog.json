@@ -955,8 +955,8 @@
     "sourceUrl": "https://huggingface.co/openai/gpt-oss-20b",
     "sourceVersion": "hf-openai-gpt-oss-20b",
     "license": "Open-Source",
-    "contentHash": "43c2cd4b3c784c0cf0c1f9c5190ed32752d8a19d797595aa9779aa53d40593c8",
-    "lastHarvestedAt": "2026-12-10T12:08:33.845Z",
+    "contentHash": "ed12762cba25f08a1d9486ab589caded76cecd44501a0c87258b2184e1c2b412",
+    "lastHarvestedAt": "2026-12-12T02:11:38.852Z",
     "learningId": "learn-huggingface-openai-gpt-oss-20b"
   },
   "hf-meta-llama-llama-2-7b-chat-hf": {
@@ -4663,10 +4663,10 @@
     "repository": "aquasecurity/trivy",
     "platform": "github",
     "sourceUrl": "https://github.com/aquasecurity/trivy",
-    "sourceVersion": "8149a26c",
+    "sourceVersion": "775a5e4b",
     "license": "Apache-2.0",
-    "contentHash": "ff80e4bcaa6aab7d94e8ef327deae32561fe492870b240016e019b5eb54a1cc3",
-    "lastHarvestedAt": "2026-12-10T06:51:12.256Z",
+    "contentHash": "3ddeac96ceb4ea55ae85241bfa4a4969184757027b5c943e3b0671db81f37b95",
+    "lastHarvestedAt": "2026-12-12T02:11:47.986Z",
     "learningId": "learn-github-aquasecurity-trivy"
   },
   "sfu-db-connector-x": {

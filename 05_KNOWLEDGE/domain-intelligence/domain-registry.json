@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T02:00:55.820Z",
+  "last_updated": "2026-12-12T02:11:55.877Z",
   "total_records": 3862,
   "domains": {
     "A": {
@@ -10595,8 +10595,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "fbcdfd00facf2fc7286d62953a3c870ba07994bbdf976f22eae33f010ae323aa",
-      "created_at": "2026-12-12T02:00:55.820Z"
+      "content_hash": "9f1c665831b71494a9a4e0b5f0d090eea95ca7f59ae5223b0a7c1c99a16f721a",
+      "created_at": "2026-12-12T02:11:55.877Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -19224,8 +19224,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "feddf9a5d90c785a5cf40b42bd64c6ec014998e3281e04593c716eb8f59595ea",
-      "created_at": "2026-12-10T06:51:13.123Z"
+      "content_hash": "994cc9fb2e9ea2063515d5191b8e26a289f74cbc780f1e5a4d0a1e2045aa917b",
+      "created_at": "2026-12-12T02:11:48.586Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -19251,8 +19251,8 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-learnings-technical-construction-intelligence-aquasecurity-tr.md",
       "repository": "aquasecurity-trivy-learnings",
-      "content_hash": "aa05c4142016c03e7a31bd05688c828dd93aece1fd2ec065eb2e9bd6620cf003",
-      "created_at": "2026-12-10T06:51:26.803Z"
+      "content_hash": "7551ca6fc70199ccccb724378b8f596ace35a9b89a496e1e50c7be7ced3bc7ac",
+      "created_at": "2026-12-12T02:11:54.364Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants",
@@ -33876,8 +33876,8 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-20b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-20b-research-knowledge-intelligence-openai-gpt-oss-20b-core-in.md",
       "repository": "openai/gpt-oss-20b",
-      "content_hash": "8334684c148a302d65c12bb84694028666ded3a7fdec8724b834f7099382478a",
-      "created_at": "2026-12-10T12:08:34.140Z"
+      "content_hash": "b0926775b85bdaa0487c810412205175cdd0da357086bc006af2060481a3a753",
+      "created_at": "2026-12-12T02:11:39.167Z"
     },
     "DOM-D-AE671E2B": {
       "record_id": "DOM-D-AE671E2B",
@@ -33927,8 +33927,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-20b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-20b-learnings-research-knowledge-intelligence-hf-openai-gpt-os.md",
       "repository": "hf-openai-gpt-oss-20b-learnings",
-      "content_hash": "0a99fd6dde52651761354d1a30837b7c189193fa21a1851a6aad1970b84da874",
-      "created_at": "2026-12-10T12:09:25.020Z"
+      "content_hash": "c5b8d89642d428a1981db5cc78a805f12113a790eb10d87b2b29ef712f9f9c99",
+      "created_at": "2026-12-12T02:11:52.182Z"
     },
     "domain_intelligence-product-intelligence-transact-rs-sqlx-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-transact-rs-sqlx-core-invariants",

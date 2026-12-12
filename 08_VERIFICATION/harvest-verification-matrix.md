@@ -18246,3 +18246,5 @@
 | `CYCLE-20261212-A335` | `2026-12-12T01:48:24.737Z` | `ZSeven-W/openpencil` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13581` | Yes (`f938f62c...`) |
 | `CYCLE-20261212-PV97` | `2026-12-12T02:00:41.083Z` | `zai-org/GLM-5.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md` | Yes (`db93f19a...`) |
 | `CYCLE-20261212-Q19U` | `2026-12-12T02:00:48.882Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13582` | Yes (`50c1e7fb...`) |
+| `CYCLE-20261212-3YSE` | `2026-12-12T02:11:38.846Z` | `openai/gpt-oss-20b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md` | Yes (`ed12762c...`) |
+| `CYCLE-20261212-45U4` | `2026-12-12T02:11:47.980Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13583` | Yes (`3ddeac96...`) |
