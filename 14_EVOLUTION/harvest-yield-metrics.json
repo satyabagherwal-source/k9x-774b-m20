@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-12T14:26:05.680Z",
-  "total_cycles_completed": 17381,
-  "total_learnings_persisted": 17381,
-  "total_rules_promoted": 14837,
+  "last_updated": "2026-12-12T14:40:54.321Z",
+  "total_cycles_completed": 17383,
+  "total_learnings_persisted": 17383,
+  "total_rules_promoted": 14838,
   "history": [
-    {
-      "timestamp": "2026-12-11T22:23:42.709Z",
-      "repository": "google-bert/bert-base-uncased",
-      "learningId": "learn-huggingface-google-bert-bert-base-uncased",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-11T22:23:53.371Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-11T22:34:41.341Z",
       "repository": "facebook/universal-brain-base",
@@ -1403,6 +1389,20 @@
       "repository": "facebook/sam3",
       "learningId": "learn-huggingface-facebook-sam3",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T14:40:51.609Z",
+      "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-12T14:40:54.321Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

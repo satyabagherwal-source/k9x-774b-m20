@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-12T14:26:21.287Z",
+  "last_updated": "2026-12-12T14:41:09.998Z",
   "total_records": 3930,
   "domains": {
     "A": {
@@ -10663,8 +10663,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "acc1ed825f4d50dfa7f9f21a2a507cf68b522f26cb9b314b450dda3c545fd9f3",
-      "created_at": "2026-12-12T14:26:21.287Z"
+      "content_hash": "676616b9da5a1e7c8cf259f08ff7789895efd2e7a648ebb699f6f477ce8b3ca5",
+      "created_at": "2026-12-12T14:41:09.998Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -17769,10 +17769,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "87072db3ad8b5dea70d94fb1e2860c4aafb697d6ed1ccdcc08dc810aa931b595",
-      "created_at": "2026-12-11T15:26:56.346Z"
+      "content_hash": "773a3e8521fe367cc787ea5b2bf4f68fa02f578d01a1eb7a44daa05f030044ac",
+      "created_at": "2026-12-12T14:40:55.166Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -17780,8 +17780,8 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-learnings-architecture-intelligence-codewhale-hq-codewhal.md",
       "repository": "codewhale-hq-codewhale-learnings",
-      "content_hash": "23c4134f78af885c84cc285e929b996d6c391ad0cba1454143570a0e46ae15bb",
-      "created_at": "2026-12-10T06:38:54.966Z"
+      "content_hash": "b3e8296b33e784f609ca45579448a5db11b290ed271527baed2fbdc9997d147e",
+      "created_at": "2026-12-12T14:41:06.809Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants",
@@ -20181,8 +20181,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-research-knowledge-intelligen.md",
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
-      "content_hash": "aa552ebbe5e19c31ecee566704027a57a8924ad95e3e5c1f568d20847c8e54f2",
-      "created_at": "2026-12-11T12:09:45.727Z"
+      "content_hash": "2d15a3b87dcf741f3b124bbfd25cb75b87f69ca13b3ddd599089b1a0a2776313",
+      "created_at": "2026-12-12T14:40:52.042Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -20226,8 +20226,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-learnings-research-knowledge-.md",
       "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
-      "content_hash": "c5089147bab8349c3cc8247ea36a17205c50416e04b76b168e561a1821ce2ffe",
-      "created_at": "2026-12-11T12:10:01.007Z"
+      "content_hash": "eecb85731eca7d0c36ca2b12d6a5a066ca1fce834991b6cc6e407bf551eda349",
+      "created_at": "2026-12-12T14:41:08.326Z"
     },
     "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-learnings-core-invariants",

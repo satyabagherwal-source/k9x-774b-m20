@@ -22,8 +22,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-12T14:26:16.992Z",
-    "lastVerified": "2026-12-12T14:26:16.992Z",
+    "lastChecked": "2026-12-12T14:41:02.730Z",
+    "lastVerified": "2026-12-12T14:41:02.730Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -276,8 +276,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T13:45:01.593Z",
-    "lastVerified": "2026-12-12T13:45:01.594Z",
+    "lastChecked": "2026-12-12T14:41:02.720Z",
+    "lastVerified": "2026-12-12T14:41:02.720Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -586,9 +586,9 @@
   "qdrant-qdrant": {
     "name": "qdrant",
     "officialUrl": "https://github.com/qdrant/qdrant",
-    "lastChecked": "2026-12-11T13:58:24.227Z",
+    "lastChecked": "2026-12-12T14:41:00.302Z",
     "revisionIdentifier": "9195906a",
-    "lastVerified": "2026-12-11T13:58:24.227Z"
+    "lastVerified": "2026-12-12T14:41:00.302Z"
   },
   "automattic-harper": {
     "name": "harper",
@@ -881,8 +881,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-12T07:42:36.864Z",
-    "lastVerified": "2026-12-12T07:42:36.864Z",
+    "lastChecked": "2026-12-12T14:40:57.917Z",
+    "lastVerified": "2026-12-12T14:40:57.917Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -1317,9 +1317,9 @@
   "go-kratos-kratos": {
     "name": "kratos",
     "officialUrl": "https://github.com/go-kratos/kratos",
-    "lastChecked": "2026-12-11T16:00:28.436Z",
+    "lastChecked": "2026-12-12T14:40:55.516Z",
     "revisionIdentifier": "56cfd65d",
-    "lastVerified": "2026-12-11T16:00:28.436Z"
+    "lastVerified": "2026-12-12T14:40:55.516Z"
   },
   "build-trust-ockam": {
     "name": "ockam",
@@ -7499,5 +7499,46 @@
     "lastChecked": "2026-12-12T14:26:07.176Z",
     "revisionIdentifier": "b0bed628",
     "lastVerified": "2026-12-12T14:26:07.176Z"
+  },
+  "codewhale-hq-codewhale": {
+    "name": "codewhale-hq/Codewhale",
+    "officialUrl": "https://github.com/codewhale-hq/Codewhale",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-12T14:40:52.310Z",
+    "lastVerified": "2026-12-12T14:40:52.310Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "45eefb9417f783d4b984d04a81a2c0cc5f8c604df20bd131ce47d159104651ed",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 15,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf": {
+    "name": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-12T14:40:50.442Z",
+    "lastVerified": "2026-12-12T14:40:50.442Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
+    "contentHash": "7e43c6624857a2601e9423967a4596f4f64227bed1ec9bacc0f9b15371f694f4",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "russhwolf-multiplatform-settings": {
+    "name": "multiplatform-settings",
+    "officialUrl": "https://github.com/russhwolf/multiplatform-settings",
+    "lastChecked": "2026-12-12T14:40:53.146Z",
+    "revisionIdentifier": "f95cdff4",
+    "lastVerified": "2026-12-12T14:40:53.146Z"
   }
 }

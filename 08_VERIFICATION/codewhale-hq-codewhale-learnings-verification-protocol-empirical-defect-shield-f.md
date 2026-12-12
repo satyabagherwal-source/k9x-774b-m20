@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T06:38:54.402Z",
+  "timestamp": "2026-12-12T14:41:06.246Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-codewhale-hq-codewhale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [codewhale-hq-codewhale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T06:38:54.402Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-12T14:41:06.246Z`  
 > **Learning ID**: `LEARN-EVO-codewhale-hq-codewhale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
-> **Source Version**: `2e69fed8`  
+> **Source Version**: `de468159`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T06:38:34.194Z  
+> **Timestamp**: 2026-12-12T14:40:52.321Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T06:38:34.188Z  
+> **Harvest Timestamp**: 2026-12-12T14:40:52.310Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41233 stars
+- **Stars / Engagement**: 41243 stars
 
 ---
 
@@ -1899,11 +1899,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7673** (2026-12-06): **delegated durable store still rejects sub-agent state on HarmonyOS hmdfs despite #7168**
-  *Symptoms*: ### Before you start  - [x] I searched existing issues and this is not a duplicate. 我已搜索过现有 issue。  ### What happened? 发生了什么？  在 HarmonyOS PC 上启动 Codewhale 会话后，启动输出出现告警：      Warn [transient] Failed to close sub-agent session <uuid>; session was not switched:     delegated durable store admission failed (private directory     "/storage/Users/currentUser/MyProjects/TLFHMES/.codewhale/state" is owned by uid 20001006     but this process runs as uid 20020069)  实际行为：  - 子代理的 durable state 准入被拒绝，只是打了 transient 告警，会话本身继续可用； - 该目录由本进程创建也会被报告为 uid 20001006，因此这不是 chown 能解决的问题； - 结果：HarmonyOS 上子代理无法跨 turn 持久化状态，且失败是静默降级的，排查成本高。  预期行为（任一即可）：  1. 像 #7168 的 private_footing 那样，把所有权校验记为 "unverifiable" 后放行该目录； 2. 或明确报错并指出这是 uid 合成的挂载点，给出受支持的配置方式，而不是藏在 transient 告警里。  关键证据：  - /proc/self/mountinfo 显示 /storage/Users/currentUser 挂的是 hmdfs； - 以 uid 20020069 新建文件，回读属主：/tmp (tmpfs) -> 20020069；hmdfs -> 20001006； - 对 hmdfs 上的对象 chmod 返回 EPERM，说明是 uid/mode 合成而非 mode 不支持； - v0.10.4 二进制里仍存在 "ownership guard cannot be verified; relying on the mount's own   access control for this private directory" 的 fallback 文案，说明 fallback 有实现但此路径未命中。  关联：#7168（已合并，2026-10-31）、#7195（HarmonyOS 说明文档）。   ### Steps to reproduce 复现步骤   1. 在 HarmonyOS PC 上，把工作区放在 hmdfs 用户目录下，例如    /storage/Users/currentUser/MyProjects/<project>。 2. 确认进程 uid 与文件回读属主不同：    - 进程 uid：20020069（本机沙箱 id）    - ls -ln <workspace>/.codewhale/state  ->  20001006 3. 用 codewhale 0.10.4 在该工作区启动一次会话，并触发任意 sub-agent 任务    （例如让它派发一个 worker）。 4. 观察启动后/子代理结束时
+- **Issue #7755** (2026-12-10): **bug(tui): resumed sessions drop saved tool cards except plan and data**
+  *Symptoms*: ## Summary  Resuming a tool-heavy session drops most saved tool cards. The replay projection rebuilds only `update_plan` and `show_data`, so read, shell, write/edit/patch, review, MCP, image and search work disappears from the resumed transcript.  ## Evidence  - `crates/tui/src/tui/history.rs:955-989` handles only those two tool families. - PR #7745 restores the other tool cards, marks unpaired calls stopped, preserves saved failures, and restores workspace-relative labels and locale. - The PR reports 139 focused history tests passing, but no live `/resume` PTY acceptance has run.  ## Acceptance  - Merge #7745 after review. - Resume a saved 0.10.5 session containing every supported tool family. - Verify completed, failed and interrupted/unpaired calls render honestly and keep their output readable. - Verify path labels and locale remain stable after resume. 
 
-- **Issue #7672** (2026-12-06): **error: Selected Fleet is missing or unreadable**
-  *Symptoms*: ### Before you start  - [x] I searched existing issues and this is not a duplicate. 我已搜索过现有 issue。  ### What happened? 发生了什么？  I keep encountering the error: "error: Selected Fleet is missing or unreadable; inspect /fleet and repair or clear the selection." When I first turn on my computer, I can open Codewhale, but after a while, it inevitably throws this error and becomes inaccessible.  ### Steps to reproduce 复现步骤  1. Run Codewhale  ### Codewhale version 版本  codewhale 0.10.1  ### Where did it happen? 在哪里出现？  Desktop app  ### Operating system 操作系统  Windows  ### How did you get Codewhale? 获取方式  Official script (codewhale.net/install.sh)  ### Provider and model 提供商和模型  _No response_  ### Terminal and shell 终端  _No response_  ### codewhale doctor --full (optional)  ```text  ```  ### Logs, screenshots, anything else (optional)  _No response_
+- **Issue #7752** (2026-12-10): **bug(tui): pending Work projections are reported as session save failures**
+  *Symptoms*: ## Summary  A pending Work/to-do projection can surface as `Session <id> could not be saved (a newer Work update remains pending). Recent work may not be saved.` even though the session persistence write succeeds.  Observed in 0.10.5 session `0ab39e59`: the main session had 436 messages and the newer checkpoint had 440 messages, with a later timestamp. Both documents parsed and retained their Work graph.  ## Cause  `publish_saved_work_projection` and `publish_saved_work_state` return `a newer Work update remains pending` when the active Work graph no longer matches the saved projection (`crates/tui/src/tui/ui/session_state.rs:108-127`, `crates/tui/src/tui/app.rs:7900-7913`). The stale-projection rejection is correct, but `persist_with_pending_work_boundary` propagates it through the session-save failure surface, which reports a generic persistence alarm.  ## Expected  - A stale Work projection remains pending and never rewinds newer Work state. - The UI distinguishes `session saved; Work views pending` from `session save failed`. - The generic SessionSaveFailed alarm is reserved for actual snapshot/build/actor failures. - A later successful save or matching Work publication retires the warning.  ## Acceptance  - Regression test: queue a stale session projection while a newer Work update is pending; assert no save-failure toast/standing alarm is emitted and the pending Work update survives. - Regression test: a real persistence actor failure still emits SessionSaveFailed and r
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1920,587 +1920,965 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e69fed8` (2026-12-10)
-**Commit Message**: ci(triage): use YAML block scalar in zh-hans-review-signal run step
+### Incident Patch 1: `2d313b04` (2026-12-12)
+**Commit Message**: Keep archive validation off async workers and document five contributor fixes
 
-An unquoted YAML run scalar containing ' #' truncated '#%s\n' as a YAML
-comment, leaving an unclosed single quote flagged by actionlint/shellcheck.
+Behaviour: validate session export destinations before creating directories and strictly after creation, run the CLI export on a blocking worker, compare the entire native npm version, respect URL boundaries and give actionable patch and working-directory advice.
 
-Checks:
-- actionlint -ignore SC2129: pass
-- node --test .github/scripts/zh-hans-review.test.js: 6 passed, 0 failed
-- node .github/scripts/release-workflows.test.js: pass
+Preserve the original commits and regression coverage from #7763, #7775, #7778, #7780 and #7785. Both path checks share a canonicalization site to keep the blocking budget unchanged. The first pass ran 887 config tests, 12 npm smoke tests and 16 archive tests. Recheck the consolidated helper and shell suite on the exact candidate.
 
-**File**: `.github/scripts/zh-hans-review.test.js` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +5/-0)
 ```diff
-@@ -415,6 +415,7 @@ test('workflow security and naming invariants hold for zh-hans-review, signal, a
-   assert.match(signalWorkflow, /^permissions:\s*\{\}\s*$/m);
-   assert.doesNotMatch(signalWorkflow, /actions\/checkout/);
-   assert.doesNotMatch(signalWorkflow, /run:.*\$\{\{/);
-+  assert.match(signalWorkflow, /^\s+run:\s*\|\s*$/m);
-   assert.match(signalWorkflow, /PR_NUMBER:\s*\$\{\{\s*github\.event\.pull_request\.number\s*\}\}/);
-   assert.match(signalWorkflow, /github\.event\.review\.user\.login == 'SparkofSpike'/);
- });
+@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Fixed
+ 
++- Provider URL checks now distinguish the host from query and fragment text and handle ambiguous host separators conservatively. Thanks [@asto18089](https://github.com/asto18089) ([#7775](https://github.com/codewhale-hq/Codewhale/pull/7775)).
++- Session exports reject nested destinations inside the session store before creating folders there. Thanks [@asto18089](https://github.com/asto18089) ([#7785](https://github.com/codewhale-hq/Codewhale/pull/7785)).
++- Patch and read-only shell errors now point to the current file tools. Thanks [@asto18089](https://github.com/asto18089) ([#7778](https://github.com/codewhale-hq/Codewhale/pull/7778)).
++- Shell errors now give separate recovery steps for a missing session workspace and an invalid working directory. Thanks [@asto18089](https://github.com/asto18089) ([#7780](https://github.com/codewhale-hq/Codewhale/pull/7780)).
++- The npm release check now rejects launchers reporting a different patch, prerelease or build version. Thanks [@laozidabo](https://github.com/laozidabo) ([#7763](https://github.com/codewhale-hq/Codewhale/pull/7763)).
+ - Stop skips local Whale voice loading after cancellation and preserves accepted inputs for hosted turns.
+ - Regex tool search skips serializing schemas for name matches and avoids tokenizing the catalog.
+ - Instruction-loss notices identify project files by their path relative to the checkout, so files with the same name can be distinguished.
 ```
 
-**File**: `.github/workflows/zh-hans-review-signal.yml` (modified, +2/-1)
+**File**: `crates/engine/src/session_export.rs` (modified, +22/-23)
 ```diff
-@@ -15,4 +15,5 @@ jobs:
-       - name: Emit review signal
-         env:
-           PR_NUMBER: ${{ github.event.pull_request.number }}
--        run: printf 'zh-hans review signal emitted for PR #%s\n' "${PR_NUMBER}"
-+        run: |
-+          printf 'zh-hans review signal emitted for PR #%s\n' "${PR_NUMBER}"
+@@ -165,22 +165,12 @@ pub fn write_session_archive(
+         .filter(|parent| !parent.as_os_str().is_empty())
+         .map_or_else(|| PathBuf::from("."), Path::to_path_buf);
+     let sessions_dir = sessions_dir.map(Path::canonicalize).transpose()?;
+-    if let Some(root) = &sessions_dir
+-        && existing_ancestor_of(&parent)?.starts_with(root)
+-    {
+-        return Err(io::Error::new(
+-            io::ErrorKind::InvalidInput,
+-            "export output must be outside the session store",
+-        ));
++    if let Some(root) = &sessions_dir {
++        check_archive_parent(&parent, root, true)?;
+     }
+     fs::create_dir_all(&parent)?;
+-    if let Some(root) = &sessions_dir
+-        && parent.canonicalize()?.starts_with(root)
+-    {
+-        return Err(io::Error::new(
+-            io::ErrorKind::InvalidInput,
+-            "export output must be outside the session store",
+-        ));
++    if let Some(root) = &sessions_dir {
++        check_archive_parent(&parent, root, false)?;
+     }
+     let artifact_files = match (options.include_artifacts, sessions_dir.as_deref()) {
+         (true, Some(root)) => match session_artifacts_dir(root, &session.metadata.id)? {
+@@ -273,19 +263,28 @@ pub fn write_session_archive(
+     Ok(summary)
+ }
+ 
+-fn existing_ancestor_of(path: &Path) -> io::Result<PathBuf> {
+-    let mut candidate = path.to_path_buf();
+-    loop {
++fn check_archive_parent(parent: &Path, root: &Path, allow_missing: bool) -> io::Result<()> {
++    let mut ancestors = parent.ancestors();
++    let resolved = loop {
++        let candidate = ancestors.next().ok_or(io::ErrorKind::NotFound)?;
++        let candidate = if candidate.as_os_str().is_empty() {
++            Path::new(".")
++        } else {
++            candidate
++        };
+         match candidate.canonicalize() {
+-            Ok(resolved) => return Ok(resolved),
+-            Err(error) if error.kind() == io::ErrorKind::NotFound => {
+-                if !candidate.pop() {
+-                    return Path::new(".").canonicalize().map_err(|_| error);
+-                }
+-            }
++            Ok(path) => break path,
++            Err(error) if allow_missing && error.kind() == io::ErrorKind::NotFound => continue,
+             Err(error) => return Err(error),
+         }
++    };
++    if resolved.starts_with(root) {
++        return Err(io::Error::new(
++            io::ErrorKind::InvalidInput,
++            "export output must be outside the session store",
++        ));
+     }
++    Ok(())
+ }
+ 
+ /// Directory holding this session's artifacts, when it exists. `session_id`
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +5/-0)
+```diff
+@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Fixed
+ 
++- Provider URL checks now distinguish the host from query and fragment text and handle ambiguous host separators conservatively. Thanks [@asto18089](https://github.com/asto18089) ([#7775](https://github.com/codewhale-hq/Codewhale/pull/7775)).
++- Session exports reject nested destinations inside the session store before creating folders there. Thanks [@asto18089](https://github.com/asto18089) ([#7785](https://github.com/codewhale-hq/Codewhale/pull/7785)).
++- Patch and read-only shell errors now point to the current file tools. Thanks [@asto18089](https://github.com/asto18089) ([#7778](https://github.com/codewhale-hq/Codewhale/pull/7778)).
++- Shell errors now give separate recovery steps for a missing session workspace and an invalid working directory. Thanks [@asto18089](https://github.com/asto18089) ([#7780](https://github.com/codewhale-hq/Codewhale/pull/7780)).
++- The npm release check now rejects launchers reporting a different patch, prerelease or build version. Thanks [@laozidabo](https://github.com/laozidabo) ([#7763](https://github.com/codewhale-hq/Codewhale/pull/7763)).
+ - Stop skips local Whale voice loading after cancellation and preserves accepted inputs for hosted turns.
+ - Regex tool search skips serializing schemas for name matches and avoids tokenizing the catalog.
+ - Instruction-loss notices identify project files by their path relative to the checkout, so files with the same name can be distinguished.
+```
+
+**File**: `crates/tui/src/lib.rs` (modified, +4/-2)
+```diff
+@@ -3138,9 +3138,11 @@ async fn run_async_main_dispatch(
+                     skip_artifacts,
+                     compression,
+                     force,
+-                }) => {
++                }) => tokio::task::spawn_blocking(move || {
+                     run_sessions_export(&id, output.as_deref(), skip_artifacts, compression, force)
+-                }
++                })
++                .await
++                .context("Session export failed to finish")?,
+                 Some(SessionsCommand::Migrate {
+                     old_path,
+                     new_path,
+```
+
+**File**: `docs/SUBAGENTS.md` (modified, +4/-0)
+```diff
+@@ -335,6 +335,10 @@ shell grant all judge `bash` calls by the same read-only grammar:
+ - with a network grant, `gh` issue/pr/release/repo/run/workflow view or list
+   reads.
+ 
++When the shell refuses a probe, use `read` or `grep_files` if the agent
++has access to them. If the probe is essential, report the blocked command
++and the findings so far to the parent.
++
+ `npm view` is refused even with a network grant: npm configuration can select
+ executable helpers, so package metadata reads are outside this bounded grammar.
+ 
+```
+
+**File**: `docs/TOOL_SURFACE.md` (modified, +6/-0)
+```diff
+@@ -90,6 +90,12 @@ of that line and continues at the following line. Increase `max_bytes`
+ within the operator's cap to see more of the same line. The existing
+ 2,000-character limit still applies to each line.
+ 
++If `apply_patch` cannot locate a hunk or finds several matches, use `read`
++to inspect the reported lines and regenerate the patch with unique context.
++For a shell working directory error, check the path in the message. Correct
++an explicitly requested directory directly. If the saved session workspace
++is gone, restore it or switch with `/workspace <path>`.
++
+ Tools keep their names across modes. Plan omits shell tools such as `bash` from
+ model requests, tool search and `execute_tools` discovery, and refuses shell calls and file mutations.
+ Work routes those calls through approval, sandbox, trusted-path,
+```
+
+**File**: `docs/features.toml` (modified, +3/-3)
+```diff
+@@ -89,7 +89,7 @@ owner = "crates/account-cli/src/computer.rs"
+ [[feature]]
+ id = "shell-tool"
+ name = "Shell tool"
+-summary = "Runs shell commands through approval and sandbox controls and records explicitly launched skill companions."
++summary = "Runs shell commands with approval and sandbox controls, records explicitly launched skill companions, and distinguishes a missing workspace from an invalid working directory."
+ status = "stable"
+ surfaces = { tui = "stable" }
+ since = "0.1.0"
+@@ -109,7 +109,7 @@ owner = "crates/engine/src/core/engine/tool_catalog.rs"
+ [[feature]]
+ id = "subagents"
+ name = "Sub-agents"
+-summary = "Delegates bounded work to background child agents with their own budgets."
++summary = "Delegates bounded work to child agents with their own budgets and suggests file tools when a read-only shell refuses a command."
+ status = "stable"
+ surfaces = { tui = "stable", api = "stable" }
+ since = "0.1.0"
+@@ -141,7 +141,7 @@ owner = "crates/engine/src/tools/web/consent.rs"
+ [[feature]]
+ id = "apply-patch"
+ name = "apply_patch"
+-summary = "Edits files with structured patches the user can review and undo."
++summary = "Edits files with reviewable, reversible patches and suggests reading the file again when patch context is missing or ambiguous."
+ status = "stable"
+ surfaces = { tui = "stable" }
+ since = "0.1.0"
+```
+
+**File**: `web/data/features.generated.json` (modified, +4/-4)
+```diff
+@@ -2,7 +2,7 @@
+   "format": "codewhale.features.v1",
+   "source": {
+     "path": "docs/features.toml",
+-    "sha256": "3171ea29694825fbfe70e47c21bb4a430df27aad2130be8ba8fec076b3bab865"
++    "sha256": "09d890fad18a30da9875180678da427e23a4009fdb8fab47ef8f485d90581819"
+   },
+   "features": [
+     {
+@@ -73,7 +73,7 @@
+     {
+       "id": "shell-tool",
+       "name": "Shell tool",
+-      "summary": "Runs shell commands through approval and sandbox controls and records explicitly launched skill companions.",
++      "summary": "Runs shell commands with approval and sandbox controls, records explicitly launched skill companions, and distinguishes a missing workspace from an invalid working directory.",
+       "status": "stable",
+       "surfaces": {
+         "tui": "stable"
+@@ -99,7 +99,7 @@
+     {
+       "id": "subagents",
+       "name": "Sub-agents",
+-      "summary": "Delegates bounded work to background child agents with their own budgets.",
++      "summary": "Delegates bounded work to child agents with their own budgets and suggests file tools when a read-only shell refuses a command.",
+       "status": "stable",
+       "surfaces": {
+         "tui": "stable",
+@@ -140,7 +140,7 @@
+     {
+       "id": "apply-patch",
+       "name": "apply_patch",
+-      "summary": "Edits files with structured patches the user can review and undo.",
++      "summary": "Edits files with reviewable, reversible patches and suggests reading the file again when patch context is missing or ambiguous.",
+       "status": "stable",
+       "surfaces": {
+         "tui": "stable"
 ```
 
 ---
 
-### Incident Patch 2: `574211ab` (2026-12-10)
-**Commit Message**: ci(triage): add zh-hans review gate and auto-label Simplified Chinese docs/locale PRs and issues
+### Incident Patch 2: `764813cd` (2026-12-11)
+**Commit Message**: fix(config): drop the nonexistent api.deepseeki.com compat host
 
-Contributors updating docs/zh_hans/, crates/localization/locales/zh-Hans.json,
-or docs/i18n/README.zh-CN.md previously merged without pinging @SparkofSpike
-or holding for Simplified Chinese terminology review against GLOSSARY.md, and
-triage.yml did not add lang:zh to PRs or route zh-Hans translation issues.
+`api.deepseeki.com` has no DNS record of any kind: as of 2026-12-12,
+A, AAAA, CNAME, MX, TXT and SRV all return NXDOMAIN from the domain's
+own authoritative nameservers (ns05/ns06.domaincontrol.com), and a
+random label under the zone is also NXDOMAIN, so the absence is not a
+wildcard. The apex `deepseeki.com` is registered to an unrelated third
+party per the whois in #5564. The name is a documented typo of
+`api.deepseek.com` that was never an official endpoint, so no
+configuration could have reached it over public DNS.
 
-Behaviour:
-- Add .github/scripts/zh-hans-review.js and .github/workflows/zh-hans-review.yml
-  posting the zh-hans-review commit status on pr.head.sha (success immediately
-  for non-zh PRs, @SparkofSpike-authored PRs, zh-review:bypass, or @SparkofSpike
-  approval; pending with auto-labels area:localization + lang:zh, graceful
-  reviewer request, and a single idempotent ping comment otherwise, deferring
-  pings on drafts until ready_for_review and checking renames via
-  previous_filename).
-- Add read-only .github/workflows/zh-hans-review-signal.yml (permissions: {})
-  on SparkofSpike pull_request_review submitted/dismissed events so fork PR
-  approvals safely re-trigger zh-hans-review via workflow_run with zero
-  untrusted checkout or secrets.
-- Extend .github/workflows/triage.yml to
+The host nonetheless sat in the shipped configuration from two merged
+sources: the Responses dialect asset host entries came from PR #7261,
+and the legacy-root guess that minted the `deepseek-cn` provider id
+from it came from PR #6394; #5564 is the docs-only issue that removed
+the "China fallback" claim and documented the DNS evidence and the
+fail-open key-leak risk. Every remaining surface that names it is dead
+weight: the Responses dialect registry (`responses_dialects.json`, the
+single committed owner from which the built-in binding is generated),
+the legacy-root provider guess, the Chat reasoning-d
 
-**File**: `.github/scripts/zh-hans-review.js` (added, +418/-0)
+**File**: `crates/config/assets/responses_dialects.json` (modified, +1/-4)
 ```diff
-@@ -0,0 +1,418 @@
-+'use strict';
-+
-+const REVIEWER = 'SparkofSpike';
-+const BYPASS_LABEL = 'zh-review:bypass';
-+const STATUS_CONTEXT = 'zh-hans-review';
-+const PR_COMMENT_MARKER = '<!-- codewhale:zh-hans-review-request -->';
-+const ISSUE_COMMENT_MARKER = '<!-- codewhale:zh-hans-issue-ping -->';
-+const REQUIRED_PR_LABELS = ['area:localization', 'lang:zh'];
-+
-+const ZH_HANS_PATH_PATTERNS = [
-+  /^docs\/zh_hans\//,
-+  /^crates\/localization\/locales\/zh-Hans\.json$/,
-+  /^docs\/i18n\/README\.zh-CN\.md$/,
-+];
-+
-+const ZH_HANS_EXPLICIT_ISSUE_RE =
-+  /(?:docs\/zh_hans\/?|readme\.zh-cn\.md|zh-hans\.json|中文文档|中文术语表|汉化|简体中文(?:文档|翻译|译法|术语|本地化|界面|词条)|zh[_-]hans\s+(?:doc|docs|translation|glossary|terminology|wording|locale)|zh[_-]cn\s+(?:doc|docs|readme|translation|glossary|terminology|wording))/i;
-+
-+const ZH_HANS_TRANSLATION_ISSUE_RE =
-+  /(?:术语|翻译|译法|校对|本地化|\bglossary\b|\bterminology\b|\btranslation\b)/i;
-+
-+const ZH_HANS_SIMPLIFIED_CONTEXT_RE =
-+  /(?:\bzh[_-]hans\b|\bzh[_-]cn\b|简体|中文)/i;
-+
-+const ZH_HANS_SURFACE_CONTEXT_RE =
-+  /(?:文档|\bdocs?\b|\blocale\b|\btui\b|界面|词条|\breadme\b|术语)/i;
-+
-+const TRADITIONAL_ONLY_ISSUE_RE =
-+  /(?:\bzh[_-]hant\b|\bzh[_-]tw\b|繁体|繁體|正體)/i;
-+
-+function isZhHansPath(filename) {
-+  if (typeof filename !== 'string') return false;
-+  return ZH_HANS_PATH_PATTERNS.some((pattern) => pattern.test(filename));
-+}
-+
-+function filterZhHansFiles(files) {
-+  if (!Array.isArray(files)) return [];
-+  const matched = new Set();
-+  for (const entry of files) {
-+    if (typeof entry === 'string') {
-+      if (isZhHansPath(entry)) matched.add(entry);
-+      continue;
+@@ -198,10 +198,7 @@
+         "urls": [
+           "https://api.deepseek.com",
+           "https://api.deepseek.com/v1",
+-          "https://api.deepseek.com/beta",
+-          "https://api.deepseeki.com",
+-          "https://api.deepseeki.com/v1",
+-          "https://api.deepseeki.com/beta"
++          "https://api.deepseek.com/beta"
+         ]
+       },
+       "profile": "deepseek_stateless_plain_reasoning"
+```
+
+**File**: `crates/config/src/legacy_root.rs` (modified, +0/-2)
+```diff
+@@ -502,8 +502,6 @@ fn plan_scope(scope: &Scope<'_>, mode: Mode, ops: &mut Vec<PlannedOp>) {
+         let lower = url.to_ascii_lowercase();
+         let guess = if lower.contains("integrate.api.nvidia.com") {
+             Some("nvidia-nim")
+-        } else if lower.contains("api.deepseeki.com") {
+-            Some("deepseek-cn")
+         } else {
+             None
+         };
+```
+
+**File**: `crates/config/src/legacy_root/tests.rs` (modified, +1/-1)
+```diff
+@@ -181,7 +181,7 @@ fn provider_guesses_are_written_only_when_no_layer_sets_provider() {
+     )));
+ 
+     let (root, _) = canonical("base_url = \"https://api.deepseeki.com/v1\"\n");
+-    assert_eq!(at(&root, &["provider"]), Some("deepseek-cn"));
++    assert_eq!(at(&root, &["provider"]), None);
+     assert_eq!(
+         at(&root, &["providers", "deepseek", "base_url"]),
+         Some("https://api.deepseeki.com/v1")
+```
+
+**File**: `crates/config/src/responses_dialect.rs` (modified, +34/-3)
+```diff
+@@ -490,9 +490,6 @@ mod tests {
+         "https://api.deepseek.com",
+         "https://api.deepseek.com/v1",
+         "https://api.deepseek.com/beta",
+-        "https://api.deepseeki.com",
+-        "https://api.deepseeki.com/v1",
+-        "https://api.deepseeki.com/beta",
+     ];
+ 
+     fn query<'a>(
+@@ -556,6 +553,40 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn the_dead_compat_host_is_absent_from_the_shipped_deepseek_binding() {
++        assert!(!include_str!("../assets/responses_dialects.json").contains("api.deepseeki.com"));
++        let binding = BUILTIN_BINDINGS
++            .iter()
++            .find(|binding| binding.provider_kind == ProviderKind::Deepseek)
++            .expect("deepseek binding");
++        for url in binding.base_urls.expect("urls") {
++            assert!(!url.contains("api.deepseeki.com"), "{url}");
++        }
++        assert_eq!(
++            selected(query(
++                WireFormat::Responses,
++                ProviderKind::Deepseek,
++                "responses",
++                "https://api.deepseeki.com/v1",
++                None,
++            )),
++            "standard"
++        );
++        for url in DEEPSEEK_URLS {
++            assert_eq!(
++                selected(query(
++                    WireFormat::Responses,
++                    ProviderKind::Deepseek,
++                    "responses",
++                    url,
++                    None,
++                )),
++                "deepseek_stateless_plain_reasoning"
++            );
++        }
 +    }
-+    if (!entry || typeof entry !== 'object') continue;
-+    if (isZhHansPath(entry.filename)) matched.add(entry.filename);
-+    if (isZhHansPath(entry.previous_filename)) matched.add(entry.previous_filename);
-+  }
-+  return [...matched];
-+}
 +
-+function isZhHansTranslationIssue(title, body) {
-+  const combined = `${title || ''}\n${body || ''}`;
-+  if (ZH_HANS_EXPLICIT_ISSUE_RE.test(combined)) return true;
-+  if (TRADITIONAL_ONLY_ISSUE_RE.test(combined) && !ZH_HANS_SIMPLIFIED_CONTEXT_RE.test(combined)) {
-+    return false;
-+  }
-+  const hasSimplifiedMarker = ZH_HANS_SIMPLIFIED_CONTEXT_RE.test(combined);
-+  if (TRADITIONAL_ONLY_ISSUE_RE.test(combined) && !/(?:简体|\bzh[_-]hans\b|\bzh[_-]cn\b)/i.test(combined)) {
-+    return false;
-+  }
-+  if (!hasSimplifiedMarker) return false;
-+  return (
-+    ZH_HANS_TRANSLATION_ISSUE_RE.test(combined) &&
-+    ZH_HANS_SURFACE_CONTEXT_RE.test(combined)
-+  );
-+}
-+
-+function hasReviewerApproval(reviews, reviewer = REVIEWER) {
-+  if (!Array.isArray(reviews)) return false;
-+  const target = reviewer.toLowerCase();
-+  const decisive = reviews
-+    .filter((review) => {
-+      const login = review && review.user && review.user.login;
-+      const state = review && review.state;
-+      return (
-+        typeof login === 'string' &&
-+        login.toLowerCase() === target &&
-+        (state === 'APPROVED' || state === 'CHANGES_REQUESTED' || state === 'DISMISSED')
-+      );
-+    })
-+    .sort((a, b) => {
-+      const timeA = Date.parse(a.submitted_at || '') || 0;
-+      const timeB = Date.parse(b.submitted_at || '') || 0;
-+      if (timeA !== timeB) return timeA - timeB;
-+      return (a.id || 0) - (b.id || 0);
-+    });
-+  if (decisive.length === 0) return false;
-+  return decisive[decisive.length - 1].state === 'APPROVED';
-+}
-+
-+function hasReviewedCommit(reviews, headSha, reviewer = REVIEWER) {
-+  if (!headSha || !Array.isArray(reviews)) return false;
-+  const target = reviewer.toLowerCase();
-+  return reviews.some((review) => {
-+    const login = review && review.user && review.user.login;
-+    const state = review && review.state;
-+    return (
-+      typeof login === 'string' &&
-+      login.toLowerCase() === target &&
-+      review.commit_id === headSha &&
-+      (state === 'CHANGES_REQUESTED' || state === 'COMMENTED')
-+    );
-+  });
-+}
-+
-+function evaluatePrGate({
-+  author,
-+  files,
-+  labels = [],
-+  reviews = [],
-+  reviewer = REVIEWER,
-+  bypassLabel = BYPASS_LABEL,
-+}) {
-+  const matchedFiles = filterZhHansFiles(files);
-+  if (matchedFiles.length === 0) {
-+    return {
-+      state: 'success',
-+      description: 'No Simplified Chinese doc or locale changes',
-+      needsReview: false,
-+      matchedFiles,
-+    };
-+  }
-+  if (typeof author === 'string' && author.toLowerCase() === reviewer.toLowerCase()) {
-+    return {
-+      state: 'success',
-+      description: `Authored by @${reviewer}`,
-+      needsReview: false,
-+      matchedFiles,
-+    };
-+  }
-+  const labelNames = new Set(
-+    labels
-+      .map((label) => (typeof label === 'string' ? label : label && label.name))
-+      .filter((name) => typeof name === 'string')
-+      .map((name) => name.toLowerCase()),
-+  );
-+  if (labelNames.has(bypassLabel.toLowerCase())) {
-+    return {
-+      state: 'success',
-+      description: `Bypassed via ${bypassLabel} label`,
-+      needsReview: false,
-+      matchedFiles,
-+    };
-+  }
-+  if (hasReviewerApprov
+     #[test]
+     fn selection_follows_protocol_then_binding() {
+         assert!(
 ```
 
-**File**: `.github/scripts/zh-hans-review.test.js` (added, +420/-0)
+**File**: `crates/engine/src/client.rs` (modified, +3/-4)
 ```diff
-@@ -0,0 +1,420 @@
-+'use strict';
-+
-+const test = require('node:test');
-+const assert = require('node:assert/strict');
-+const fs = require('node:fs');
-+const path = require('node:path');
-+
-+const gate = require('./zh-hans-review.js');
-+
-+const REPO_ROOT = path.resolve(__dirname, '..', '..');
-+
-+test('isZhHansPath and filterZhHansFiles match only Simplified Chinese targets including renames', () => {
-+  assert.equal(gate.isZhHansPath('docs/zh_hans/GLOSSARY.md'), true);
-+  assert.equal(gate.isZhHansPath('docs/zh_hans/nested/GUIDE.md'), true);
-+  assert.equal(gate.isZhHansPath('crates/localization/locales/zh-Hans.json'), true);
-+  assert.equal(gate.isZhHansPath('docs/i18n/README.zh-CN.md'), true);
-+
-+  assert.equal(gate.isZhHansPath('docs/GUIDE.md'), false);
-+  assert.equal(gate.isZhHansPath('crates/localization/locales/zh-Hant.json'), false);
-+  assert.equal(gate.isZhHansPath('crates/localization/locales/ja.json'), false);
-+  assert.equal(gate.isZhHansPath('docs/i18n/README.zh-TW.md'), false);
-+  assert.equal(gate.isZhHansPath('crates/tui/src/lib.rs'), false);
-+  assert.equal(gate.isZhHansPath(null), false);
-+
-+  assert.deepEqual(
-+    gate.filterZhHansFiles([
-+      { filename: 'docs/OLD_GUIDE.md', previous_filename: 'docs/zh_hans/OLD_GUIDE.md' },
-+      { filename: 'crates/tui/src/lib.rs' },
-+    ]),
-+    ['docs/zh_hans/OLD_GUIDE.md'],
-+  );
-+});
-+
-+test('isZhHansTranslationIssue matches zh-Hans doc/locale issues without false positives', () => {
-+  assert.equal(
-+    gate.isZhHansTranslationIssue('Fix composer wording in docs/zh_hans/GUIDE.md', ''),
-+    true,
-+  );
-+  assert.equal(
-+    gate.isZhHansTranslationIssue('Update zh-Hans.json glossary terms', ''),
-+    true,
-+  );
-+  assert.equal(
-+    gate.isZhHansTranslationIssue('中文文档术语不统一', 'composer 被译为编辑器和输入框'),
-+    true,
-+  );
-+  assert.equal(
-+    gate.isZhHansTranslationIssue('TUI 简体中文界面翻译建议', 'locale 词条校对'),
-+    true,
-+  );
-+  assert.equal(
-+    gate.isZhHansTranslationIssue('zh_hans terminology mismatch', 'docs wording for account'),
-+    true,
-+  );
-+
-+  assert.equal(
-+    gate.isZhHansTranslationIssue('启动时崩溃', 'macOS 15 打开终端闪退'),
-+    false,
-+  );
-+  assert.equal(
-+    gate.isZhHansTranslationIssue('Crash on startup', 'LANG=zh_CN.UTF-8 on Ubuntu 24.04'),
-+    false,
-+  );
-+  assert.equal(
-+    gate.isZhHansTranslationIssue('TUI flicker bug', 'settings.toml has locale = "zh-Hans"'),
-+    false,
-+  );
-+  assert.equal(
-+    gate.isZhHansTranslationIssue('Terminal input frozen', 'OS: Windows 11 简体中文版'),
-+    false,
-+  );
-+  assert.equal(
-+    gate.isZhHansTranslationIssue('Add English glossary for Fleet', 'Document Fleet terms in English docs'),
-+    false,
-+  );
-+  assert.equal(
-+    gate.isZhHansTranslationIssue('Japanese glossary', 'Add ja locale glossary doc'),
-+    false,
-+  );
-+  assert.equal(
-+    gate.isZhHansTranslationIssue('更新繁体中文翻译 zh-Hant.json', '修正繁體詞彙'),
-+    false,
-+  );
-+  assert.equal(
-+    gate.isZhHansTranslationIssue('Fix zh-TW README typo', 'docs/i18n/README.zh-TW.md'),
-+    false,
-+  );
-+});
-+
-+test('evaluatePrGate covers non-zh PRs, reviewer-authored PRs, bypass label, and review state transitions', () => {
-+  const nonZh = gate.evaluatePrGate({
-+    author: 'contributor',
-+    files: [{ filename: 'docs/GUIDE.md' }],
-+  });
-+  assert.equal(nonZh.state, 'success');
-+  assert.equal(nonZh.needsReview, false);
-+
-+  const byReviewer = gate.evaluatePrGate({
-+    author: 'sparkofspike',
-+    files: [{ filename: 'docs/zh_hans/ARCHITECTURE.md' }],
-+  });
-+  assert.equal(byReviewer.state, 'success');
-+  assert.equal(byReviewer.needsReview, false);
-+  assert.match(byReviewer.description, /SparkofSpike/);
-+
-+  const bypassed = gate.evaluatePrGate({
-+    author: 'Hmbown',
-+    files: [{ filename: 'docs/zh_hans/MODES.md' }],
-+    labels: [{ name: 'zh-review:bypass' }],
-+  });
-+  assert.equal(bypassed.state, 'success');
-+  assert.equal(bypassed.needsReview, false);
-+
-+  const unreviewed = gate.evaluatePrGate({
-+    author: 'luochen211',
-+    files: [{ filename: 'docs/zh_hans/INSTALL.md' }],
-+    reviews: [
-+      { id: 1, user: { login: 'someone-else' }, state: 'APPROVED', submitted_at: '2026-12-09T01:00:00Z' },
-+      { id: 2, user: { login: 'SparkofSpike' }, state: 'COMMENTED', submitted_at: '2026-12-09T02:00:00Z' },
-+    ],
-+  });
-+  assert.equal(unreviewed.state, 'pending');
-+  assert.equal(unreviewed.needsReview, true);
-+
-+  const approvedThenCommented = gate.evaluatePrGate({
-+    author: 'luochen211',
-+    files: [{ filename: 'crates/localization/locales/zh-Hans.json' }],
-+    reviews: [
-+      { id: 10, user: { login: 'SparkofSpike' }, state: 'APPROVED', submitted_at: '2026-12-09T03:00:00Z' },
-+      { id: 11, user: { login: 'SparkofSpike' }, state: 'COMMENTED', submitted_at: '2026-12-09T04:00:00Z' },
-+    ],
-+  });
-+  assert.equal(approvedThenCommented.state, 'success');
-+  assert.equal(approvedThenCommented.needsReview, false);
-+
-+  const approvedThenChangesRequested = gate.evaluatePrGate({
-+    author: 'luochen211',
-+    files: [{ f
+@@ -1313,10 +1313,9 @@ fn chat_completions_url(
+ }
+ 
+ fn is_official_deepseek_beta_base_url(base_url: &str) -> bool {
+-    matches!(
+-        base_url.trim_end_matches('/').to_ascii_lowercase().as_str(),
+-        "https://api.deepseek.com/beta" | "https://api.deepseeki.com/beta"
+-    )
++    base_url
++        .trim_end_matches('/')
++        .eq_ignore_ascii_case("https://api.deepseek.com/beta")
+ }
+ 
+ fn body_uses_strict_tools(body: &Value) -> bool {
 ```
 
-**File**: `.github/workflows/ci.yml` (modified, +1/-0)
+**File**: `crates/engine/src/client/chat.rs` (modified, +3/-18)
 ```diff
-@@ -221,6 +221,7 @@ jobs:
-           bash .github/scripts/update-homebrew-tap.test.sh
-           node .github/scripts/release-workflows.test.js
-           node --test .github/scripts/d8-executable.test.js
-+          node --test .github/scripts/zh-hans-review.test.js
-           node --test scripts/release/assemble-release-assets.test.js
-           node --test scripts/release/ensure-release-assets-absent.test.js
-           python3 -B scripts/test_ci_migration_wiring.py
+@@ -651,21 +651,9 @@ fn modelstudio_reasoning_effort_for_model(effort: &str) -> Option<&'static str>
+ /// `reasoning_effort: "none"` to the real endpoint, which documents no such tier
+ /// on this wire. Scheme stays exact so an http downgrade cannot claim the
+ /// dialect.
+-///
+-/// The host set deliberately includes the legacy typo host `api.deepseeki.com`,
+-/// which `docs/REBRAND.md` records as not an official endpoint and kept only for
+-/// existing configs (#1079). `deepseek_base_url_supports_strict_tools`, the beta
+-/// path guard, and the Responses dialect all accept it too; excluding it here
+-/// would make the same host DeepSeek for strict tools and Responses but not for
+-/// reasoning, silently dropping the toggle those configs rely on.
+ fn is_deepseek_chat_host(base_url: &str) -> bool {
+-    reqwest::Url::parse(base_url.trim()).is_ok_and(|url| {
+-        url.scheme() == "https"
+-            && matches!(
+-                url.host_str(),
+-                Some("api.deepseek.com" | "api.deepseeki.com")
+-            )
+-    })
++    reqwest::Url::parse(base_url.trim())
++        .is_ok_and(|url| url.scheme() == "https" && url.host_str() == Some("api.deepseek.com"))
+ }
+ 
+ /// Final reasoning-control pass shared by streaming and non-streaming Chat
+@@ -3757,10 +3745,7 @@ fn deepseek_base_url_supports_strict_tools(base_url: &str) -> bool {
+     let trimmed = base_url.trim_end_matches('/').to_ascii_lowercase();
+     let is_deepseek = trimmed == "https://api.deepseek.com"
+         || trimmed == "https://api.deepseek.com/v1"
+-        || trimmed == "https://api.deepseek.com/beta"
+-        || trimmed == "https://api.deepseeki.com"
+-        || trimmed == "https://api.deepseeki.com/v1"
+-        || trimmed == "https://api.deepseeki.com/beta";
++        || trimmed == "https://api.deepseek.com/beta";
+     !is_deepseek || trimmed.ends_with("/beta")
+ }
+ 
 ```
 
-**File**: `.github/workflows/triage.yml` (modified, +56/-18)
+**File**: `crates/engine/src/client/test_cases_05.rs` (modified, +4/-18)
 ```diff
-@@ -16,10 +16,22 @@ jobs:
-     runs-on: ubuntu-24.04
-     timeout-minutes: 10
-     steps:
-+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
-+        with:
-+          sparse-checkout: .github/scripts
-+          persist-credentials: false
-       - name: Auto-label by title, body and changed paths
-         uses: actions/github-script@v9
-         with:
-           script: |
-+            const {
-+              REVIEWER,
-+              ISSUE_COMMENT_MARKER,
-+              isZhHansPath,
-+              isZhHansTranslationIssue,
-+              ensureMarkerComment,
-+              buildIssuePingComment,
-+            } = require('./.github/scripts/zh-hans-review.js');
-             const pr = context.payload.pull_request;
-             const issue = context.payload.issue || pr;
-             const title = (issue.title || '').toLowerCase();
-@@ -45,6 +57,7 @@ jobs:
-                 [/^(crates\/(app-server|app-server-protocol)|npm\/runtime-sdk)\//, 'area:runtime-api'],
-                 [/^crates\/models\//, 'area:providers'],
-                 [/^(crates\/localization|docs\/zh_hans)\//, 'area:localization'],
-+                [/^docs\/i18n\/README\.zh-CN\.md$/, 'area:localization'],
-                 [/^(npm\/codewhale|scripts\/release)\//, 'area:install'],
-                 [/^(\.github|scripts\/ci)\//, 'area:ci'],
-                 [/^apps\/desktop\//, 'area:desktop'],
-@@ -53,11 +66,17 @@ jobs:
-               ];
-               const areas = new Set();
-               let docsOnly = files.length > 0;
-+              let touchesZhHans = false;
-               for (const f of files) {
-                 if (!/^(docs\/|[^/]+\.md$)/.test(f.filename)) docsOnly = false;
-+                if (isZhHansPath(f.filename) || isZhHansPath(f.previous_filename)) touchesZhHans = true;
-                 for (const [re, name] of pathRules) if (re.test(f.filename)) areas.add(name);
-               }
-               if (areas.size <= 4) areas.forEach(name => labels.add(name));
-+              if (touchesZhHans) {
-+                labels.add('area:localization');
-+                labels.add('lang:zh');
-+              }
-               if (docsOnly) labels.add('documentation');
-               if (/^feat(\(|!|:)/.test(title)) labels.add('enhancement');
-               if (/^fix(\(|!|:)/.test(title)) labels.add('bug');
-@@ -83,8 +102,11 @@ jobs:
-                 if (/\b(docs?|readme|documentation|typo|grammar|wording|spelling)\b/.test(title)) labels.add('documentation');
-                 if (/\b(question|how (?:do|to)|why does|what does|is it possible)\b/.test(title)) labels.add('question');
+@@ -1892,10 +1892,9 @@
+         }
+     }
  
--                // Locale — title contains CJK (Chinese, Japanese, Korean) characters
-                 if (/[぀-ヿ㐀-鿿가-힯]/.test(issue.title || '')) labels.add('lang:zh');
-+                if (isZhHansTranslationIssue(issue.title, issue.body)) {
-+                  labels.add('lang:zh');
-+                  labels.add('area:localization');
-+                }
- 
-                 // Areas (path-driven hints)
-                 if (/crates\/tui|\btui\b|ratatui|composer|sidebar/.test(text)) labels.add('area:tui');
-@@ -106,21 +128,37 @@ jobs:
- 
-             }
- 
--            if (labels.size === 0) return;
+-    /// A host that merely resembles DeepSeek's does not inherit the dialect, and
+-    /// neither does an http downgrade or a userinfo trick. The legacy typo host
+-    /// is the one exception: it is in the host set on purpose, for continuity
+-    /// with the strict-tools and Responses lists (see `docs/REBRAND.md`).
++    /// A host that merely resembles DeepSeek's does not inherit the dialect,
++    /// and neither does an http downgrade, a userinfo trick, or the retired
++    /// typo host `api.deepseeki.com`.
+     #[test]
+     fn a_lookalike_host_does_not_inherit_the_deepseek_dialect() {
+         for base_url in [
+@@ -1904,6 +1903,7 @@
+             "https://relay.example?x=@api.deepseek.com/v1",
+             "https://relay.example#@api.deepseek.com/v1",
+             "http://api.deepseek.com/v1",
++            "https://api.deepseeki.com/v1",
+         ] {
+             let mut body = json!({});
+             chat::apply_route_reasoning_controls(
+@@ -1923,20 +1923,6 @@
+                 "{base_url}"
+             );
+         }
 -
--            // Only add labels that already exist on the repo to avoid creating noise.
--            const existing = await github.paginate(github.rest.issues.listLabelsForRepo, {
--              owner: context.repo.owner,
--              repo: context.repo.repo,
--              per_page: 100,
--            });
--            const existingNames = new Set(existing.map(l => l.name));
--            const toAdd = [...labels].filter(name => existingNames.has(name));
--            if (toAdd.length === 0) return;
-+            if (labels.size > 0) {
-+              const existing = await github.paginate(github.rest.issues.listLabelsForRepo, {
-+                owner: context.repo.owner,
-+                repo: context.repo.repo,
-+                per_page: 100,
-+              });
-+              const existingNames = new Set(existing.map(l => l.name));
-+              const toAdd = [...labels].filter(name => existingNames.has(name));
-+              if (toAdd.length > 0) {
-+                await github.rest.issues.addLabels({
-+                  owner: context.repo.owner,
-+                  repo: context.repo.repo,
-+                  issue_number: issue.number,
-+                  labels: toAdd,
-+                });
-+              }
-+            }
+-        let mut body = json!({});
+-        chat::apply_route_reasoning_controls(
+-            &mut body,
+-            ProviderKind::Custom,
+-            "https://api.deepseeki.com/v1",
+-            "deepseek-flash",
+-            Some("off"),
+-        );
+-        assert_eq!(
+-            body.pointer("/thinking/type").and_then(Value::as_str),
+-            Some("disabled"),
+-            "the legacy typo host stays in the set: {body}"
+-        );
+     }
  
--            await github.rest.issues.addLabels({
--              owner: context.repo.owner,
--              repo: context.repo.repo,
--              issue_number: issue.number,
--              labels: toAdd,
--            });
-+            if (!pr && isZhHansTranslationIssue(issue.title, issue.body)) {
-+              const authorLogin = (issue.user && issue.user.login) || '';
-+              if (authorLogin.toLowerCase() !== REVIEWER.toLowerCase()) {
-+                await ensureMarkerComment({
-+                  github,
-+                  owner: c
+     /// The `deepseek` identity sends its toggle for any host: nothing in the
 ```
 
-**File**: `.github/workflows/zh-hans-review-signal.yml` (added, +18/-0)
+**File**: `crates/runtime/src/config.rs` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,18 @@
-+name: zh-hans review signal
-+
-+on:
-+  pull_request_review:
-+    types: [submitted, dismissed]
-+
-+permissions: {}
-+
-+jobs:
-+  signal:
-+    if: github.event.review.user.login == 'SparkofSpike'
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 5
-+    steps:
-+      - name: Emit review signal
-+        env:
-+          PR_NUMBER: ${{ github.event.pull_request.number }}
-+        run: printf 'zh-hans review signal emitted for PR #%s\n' "${PR_NUMBER}"
+@@ -10029,7 +10029,7 @@ pub fn base_url_uses_local_host(base_url: &str) -> bool {
+ 
+ pub fn normalize_base_url(base: &str) -> String {
+     let trimmed = base.trim_end_matches('/');
+-    let deepseek_domains = ["api.deepseek.com", "api.deepseeki.com"];
++    let deepseek_domains = ["api.deepseek.com"];
+     if deepseek_domains
+         .iter()
+         .any(|domain| trimmed.contains(domain))
 ```
 
-**File**: `.github/workflows/zh-hans-review.yml` (added, +45/-0)
+---
+
+### Incident Patch 3: `341a7451` (2026-12-11)
+**Commit Message**: fix(engine): retain worker evidence at budget limits
+
+Behaviour: child budget expiry moves from returning either the latest assistant text or raw activity excerpts to one bounded preview with a redacted worker report and attributable tool records.
+
+Use the same projection for Core stops and the settled wall-clock fallback while keeping the existing private transcript, checkpoint and delivery receipts.
+
+Verification: Engine library check, workspace formatting and changelog sync passed. Hermetic nextest passed 24 handback and related tests, including all 8 baseline cases and 6 focused regressions.
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,45 @@
-+name: zh-hans review gate
-+
-+on:
-+  pull_request_target:
-+    types: [opened, reopened, synchronize, ready_for_review, labeled, unlabeled]
-+  workflow_run:
-+    workflows: ["zh-hans review signal"]
-+    types: [completed]
-+  workflow_dispatch:
-+    inputs:
-+      pull_number:
-+        description: Pull request number to re-evaluate
-+        required: true
-+        type: string
-+
-+permissions:
-+  actions: read
-+  contents: read
-+  issues: write
-+  pull-requests: write
-+  statuses: write
-+
-+concurrency:
-+  group: zh-hans-review-${{ github.event.pull_request.number || github.event.inputs.pull_number || github.event.workflow_run.head_sha || github.run_id }}
-+  cancel-in-progress: false
-+
-+jobs:
-+  evaluate:
-+    name: Evaluate zh-hans review gate
-+    if: >-
-+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') &&
-+      (github.event_name != 'pull_request_target' || (github.event.action != 'labeled' && github.event.action != 'unlabeled') || github.event.label.name == 'zh-review:bypass')
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 5
-+    steps:
-+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
-+        with:
-+          sparse-checkout: .github/scripts
-+          persist-credentials: false
-+      - name: Evaluate Simplified Chinese review gate
-+        uses: actions/github-script@v9
-+        with:
-+          script: |
-+            const { run } = require('./.github/scripts/zh-hans-review.js');
-+            await run({ github, context, core });
+@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Restore lint coverage for the TUI's resumed tool-card regression tests.
+ - Clearing an App Server setting such as verbosity preserves unrelated saved settings and leaves inherited defaults implicit.
+ - Restore CI coverage for authority recap omissions in /context and session checkpoints during pending Work updates.
++- Workers that reach a budget limit keep a brief handback with their last visible report and recent tool records, with missing results identified.
+ - Direct tool errors report terminal status and recorded shell exit codes, with distinct guidance for user-input and command timeouts.
+ - Correct the code mode docs to describe Python and its tool discovery arguments.
+ - Restore every persisted tool card (including `read_file`, `grep_files`, `exec_shell`, `write_file`, `review`, MCP, `view_image`, `web_search`, and `update_plan`) when resuming a session, using the resumed session's workspace and honest failed/stopped `view_image` status. Thanks [@SparkofSpike](https://github.com/SparkofSpike) ([#7745](https://github.com/codewhale-hq/Codewhale/pull/7745), [#7755](https://github.com/codewhale-hq/Codewhale/issues/7755)).
 ```
 
-**File**: `AGENTS.md` (modified, +1/-0)
+**File**: `crates/engine/src/core/engine/child_host.rs` (modified, +17/-15)
 ```diff
-@@ -33,6 +33,7 @@ setup, issue and patch submission, and maintainer responsibilities.
- | Configuration and async work | Report invalid configuration as soon as it can be resolved. Use async I/O on Tokio, or move blocking work to a blocking worker or dedicated thread. |
- | Commands, providers and feature flags | Update the [feature registry](docs/features.toml) in the same change. Maintainers add release notes for user-visible changes under the [commit guidelines](CONTRIBUTING.md#commit-messages). |
- | Existing behavior | Review the [behavioral guards](crates/engine/tests/behavioural_guards.rs). Change a guard with the promise it represents. The [triage guide](docs/ISSUE_TRIAGE.md) defines regressions. |
-+| Simplified Chinese docs and locale | Follow [docs/zh_hans/GLOSSARY.md](docs/zh_hans/GLOSSARY.md) when editing `docs/zh_hans/`, `crates/localization/locales/zh-Hans.json`, or `docs/i18n/README.zh-CN.md`. PRs touching these paths request `@SparkofSpike` via the `zh-hans-review` commit status and wait for his approval before merging unless a maintainer explicitly adds `zh-review:bypass` (for first-time fork PRs where GitHub holds `zh-hans-review-signal.yml`, approve that signal run or dispatch `zh-hans-review.yml` with `pull_number`). |
- 
- ## Claiming a test passed
- 
+@@ -279,6 +279,23 @@ impl Engine {
+             SendMessageOutcome::Finished { status, error } => (status, error),
+             SendMessageOutcome::NotStarted { error } => (TurnOutcomeStatus::Failed, error),
+         };
++        if let Some(cause) = job.budget_reason() {
++            let report = crate::tools::subagent::budget_handback::latest_worker_text(
++                &self.session.messages,
++                job.fork_context,
++            )
++            .map(|text| self.redact_tool_output_for_transcript(&text));
++            return job
++                .finish(
++                    &self.session.messages,
++                    job.steps(),
++                    SubAgentStatus::BudgetExhausted,
++                    report,
++                    Some(&cause),
++                )
++                .await
++                .map(Some);
++        }
+         let own_start = self
+             .session
+             .messages
+@@ -315,21 +332,6 @@ impl Engine {
+                     .join("\n")
+             })
+             .filter(|text| !text.trim().is_empty());
+-        if let Some(cause) = job.budget_reason() {
+-            let partial = crate::tools::subagent::budget_handback::fallback_partial_text(
+-                &self.session.messages,
+-            );
+-            return job
+-                .finish(
+-                    &self.session.messages,
+-                    job.steps(),
+-                    SubAgentStatus::BudgetExhausted,
+-                    Some(partial),
+-                    Some(&cause),
+-                )
+-                .await
+-                .map(Some);
+-        }
+         let child_status = match (status, error.as_ref(), text.as_ref()) {
+             (TurnOutcomeStatus::Completed, None, Some(_)) => SubAgentStatus::Completed,
+             (TurnOutcomeStatus::Interrupted, _, _) => SubAgentStatus::Interrupted(
 ```
 
-**File**: `CHANGELOG.md` (modified, +4/-0)
+**File**: `crates/engine/src/tools/subagent/budget_handback.rs` (modified, +230/-80)
 ```diff
-@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ## [Unreleased]
- 
-+### Added
+@@ -1,3 +1,5 @@
++use codewhale_protocol::request::ToolCallKey;
 +
-+- Added automated Simplified Chinese documentation and locale review routing (`zh-hans-review` check, PR/issue auto-labeling with `lang:zh` and `area:localization`, automatic `@SparkofSpike` review requests, and `zh-review:bypass` maintainer escape hatch).
-+
- ### Fixed
+ use super::*;
  
- - Refreshed release documentation and package metadata for 0.10.5: canonical GHCR image names, published-release facts, current SDK and WinGet versions, and timeless install examples.
+ pub(super) fn wall_deadline(runtime: &SubAgentRuntime) -> Option<Instant> {
+@@ -36,9 +38,7 @@ pub(super) fn repair_stopped_tool_calls(messages: &mut Vec<Message>, cause: &str
+                 matches!(call, ContentBlock::ToolUse { .. }) && call.tool_call_key() == key
+             });
+         if is_final_call && let ContentBlock::ToolResult { content, .. } = block {
+-            *content = format!(
+-                "Tool call not executed: task execution stopped at its budget boundary. Terminal status: budget_exhausted. {cause}"
+-            );
++            *content = format!("{BUDGET_REPAIR_PREFIX} Terminal status: budget_exhausted. {cause}");
+         }
+     }
+ }
+@@ -88,103 +88,253 @@ pub(super) async fn write_digest_artifact(
+     }
+ }
+ 
+-pub(super) fn preview_partial_text(text: &str) -> String {
+-    const MAX_TEXT_CHARS: usize = 4_000;
+-    let total = text.chars().count();
+-    if total <= MAX_TEXT_CHARS {
+-        return text.to_string();
++const MAX_PARTIAL_CHARS: usize = 4_000;
++
++fn append_worker_report(digest: &mut String, report: &str) {
++    if !digest.is_empty() {
++        digest.push_str("\n\n");
++    }
++    digest.push_str("Worker report (unverified):\n");
++    let remaining = MAX_PARTIAL_CHARS.saturating_sub(digest.chars().count());
++    let total = report.chars().count();
++    if total <= remaining {
++        digest.push_str(report);
++        return;
+     }
+-    let preview: String = text.chars().take(MAX_TEXT_CHARS).collect();
+-    format!(
+-        "[Partial output truncated: {MAX_TEXT_CHARS} of {total} characters shown. To inspect the retained transcript, request agent status with detail and read its transcript_handle.]\n{preview}"
+-    )
++    let notice = |shown| {
++        format!(
++            "[Partial output truncated: {shown} of {total} characters shown. To inspect the retained transcript, request agent status with detail and read its transcript_handle.]\n"
++        )
++    };
++    let shown = remaining.saturating_sub(notice(remaining).chars().count());
++    digest.push_str(&notice(shown));
++    digest.extend(report.chars().take(shown));
+ }
+ 
+-/// Everything is bounded; the parent gets evidence, never a report.
+-pub fn fallback_partial_text(messages: &[Message]) -> String {
+-    const MAX_TOOL_ENTRIES: usize = 12;
+-    const MAX_THINKING_BYTES: usize = 1_500;
++fn own_history_start(messages: &[Message], fork_context: bool) -> Option<usize> {
++    if !fork_context {
++        return Some(0);
++    }
++    messages
++        .iter()
++        .rposition(|message| {
++            message.role == Role::System
++                && message.content.iter().any(|block| {
++                    matches!(block, ContentBlock::Text { text, .. }
++                        if text.starts_with(SUBAGENT_CONTEXT_OPEN))
++                })
++        })
++        .map(|index| index + 1)
++}
+ 
+-    if let Some(text) = messages
++pub(crate) fn latest_worker_text(messages: &[Message], fork_context: bool) -> Option<String> {
++    let own_start = own_history_start(messages, fork_context)?;
++    messages[own_start..]
+         .iter()
+         .rev()
+-        .filter(|message| message.role == Role::Assistant)
+-        .flat_map(|message| message.content.iter().rev())
+-        .find_map(|block| match block {
+-            ContentBlock::Text { text, .. } if !text.trim().is_empty() => Some(text),
+-            _ => None,
++        .filter(|message| message.role.is_assistant_like())
++        .find_map(|message| {
++            let text = message
++                .content
++                .iter()
++                .filter_map(|block| match block {
++                    ContentBlock::Text { text, .. } if !text.trim().is_empty() => {
++                        Some(text.as_str())
++                    }
++                    _ => None,
++                })
++                .collect::<Vec<_>>()
++                .join("\n");
++            (!text.is_empty()).then_some(text)
+         })
++}
++
++pub(super) fn partial_text(
++    messages: &[Message],
++    agent_id: &str,
++    fork_context: bool,
++    report: Option<&str>,
++    redact: impl Fn(&str) -> String,
++) -> String {
++    let own_start = own_history_start(messages, fork_context);
++    let mut digest = tool_activity(messages, agent_id, own_start, &redact);
++    let report = report
++        .filter(|text| !text.trim().is_empty())
++        .map(str::to_owned)
++        .or_else(|| latest_worker_text(messages, fork_context));
++    if let Some(report) = report {
++        append_worker_report(&mut digest, &redact(&report));
++    } else {
++        if !digest.is_empty() {
++            digest.push_str("\n\n");
++        }
++        if own_start.is_some() {
++            digest.push_str("No assistant text was recorded.");
++        } else {
++            digest.push_str("No attributable worker report was retained.");
++        }
++        digest.push_str(" Inspect the retained transcript for details.");
++    }
++    digest
++}
++
++fn
+```
+
+**File**: `crates/engine/src/tools/subagent/budget_handback_tests.rs` (modified, +240/-51)
+```diff
+@@ -87,6 +87,7 @@ async fn fixture(mode: &'static str, first_tokens: u64, max_steps: u32) -> Fixtu
+                     let path = if mode == "uncapped-scout" { format!("part-{call}.md") } else { "README.md".to_string() };
+                     let content = match mode {
+                         "tool-only" => Value::Null,
++                        "mixed" => json!("RECORDED_FINDING: checksum validation is missing. fixture-key"),
+                         "truncated" => json!(format!("RECORDED_FINDING{}TAIL", "界".repeat(4_000))),
+                         _ => json!("RECORDED_FINDING: checksum validation is missing."),
+                     };
+@@ -302,7 +303,12 @@ async fn owner_step_limit_preserves_tool_only_work_without_an_extra_request() {
+     assert_eq!(terminal_limit_kind(&result), Some(AgentLimitKind::Step));
+     assert_eq!(result.steps_taken, 2);
+     assert_eq!(result.usage.as_ref().unwrap().total_tokens, Some(45));
+-    assert!(result.result.as_deref().unwrap().contains("README.md"));
++    let digest = result.result.as_deref().unwrap();
++    assert!(
++        digest.contains("Read README.md — result retained"),
++        "{digest}"
++    );
++    assert!(!digest.contains("TOOL_EVIDENCE"), "{digest}");
+     assert!(
+         result
+             .checkpoint
+@@ -360,6 +366,47 @@ async fn owner_step_limit_preserves_tool_only_work_without_an_extra_request() {
+     assert!(fixture.completions.try_recv().is_err());
+ }
+ 
++#[tokio::test]
++#[allow(clippy::await_holding_lock)]
++async fn owner_step_limit_handback_combines_report_with_tool_record() {
++    let _retry = codewhale_runtime::retry_status::test_guard();
++    codewhale_runtime::retry_status::clear_rate_limit();
++    let mut fixture = fixture("mixed", 15, 1).await;
++    let result = fixture.finish().await;
++    assert_eq!(result.status, SubAgentStatus::BudgetExhausted);
++    assert_eq!(terminal_limit_kind(&result), Some(AgentLimitKind::Step));
++    assert_eq!(fixture.requests.lock().unwrap().len(), 1);
++    assert!(!result.checkpoint.as_ref().unwrap().continuable);
++
++    let summary = result.result.as_deref().unwrap();
++    let digest = summary.split_once("Partial output:\n").unwrap().1;
++    assert!(
++        digest.contains("Read README.md — result retained"),
++        "{digest}"
++    );
++    assert!(
++        digest.contains("Worker report (unverified):\nRECORDED_FINDING"),
++        "{digest}"
++    );
++    assert!(!digest.contains("fixture-key"), "{digest}");
++    assert!(!digest.contains("TOOL_EVIDENCE"), "{digest}");
++
++    let state_root = fixture.manager.read().await.state_root.clone();
++    let artifact = checked_subagent_state_path(
++        &state_root,
++        &Path::new(".codewhale/state/subagent-results").join(format!(
++            "{}.md",
++            codewhale_runtime::hashing::sha256_hex(b"report-worker")
++        )),
++    )
++    .unwrap();
++    assert_eq!(fs::read_to_string(artifact).unwrap(), digest);
++    let completion = fixture.completions.try_recv().unwrap();
++    assert!(completion.payload.contains("Read README.md"));
++    assert!(!completion.payload.contains("fixture-key"));
++    assert!(fixture.completions.try_recv().is_err());
++}
++
+ #[tokio::test]
+ #[allow(clippy::await_holding_lock)]
+ async fn owner_step_limit_keeps_the_digest_as_the_deliverable() {
+@@ -376,9 +423,17 @@ async fn owner_step_limit_keeps_the_digest_as_the_deliverable() {
+     );
+     assert!(!text.contains("TRUNCATED_REPORT"), "{text}");
+     assert!(text.contains("this child's deliverable"), "{text}");
+-    assert!(text.contains("4000 of 4020 characters shown"), "{text}");
++    let digest = text.split_once("Partial output:\n").unwrap().1;
++    let report = digest.split_once("characters shown.").unwrap().1;
++    let excerpt = report.split_once("]\n").unwrap().1;
++    let shown = excerpt.chars().count();
++    assert!(
++        digest.contains(&format!("{shown} of 4020 characters shown")),
++        "{digest}"
++    );
++    assert!(digest.chars().count() <= 4_000);
+     assert!(text.contains("transcript_handle"), "{text}");
+-    assert!(text.ends_with(&"界".repeat(3_984)));
++    assert!(excerpt.ends_with(&"界".repeat(shown - "RECORDED_FINDING".len())));
+     assert!(
+         result
+             .checkpoint
+@@ -392,7 +447,11 @@ async fn owner_step_limit_keeps_the_digest_as_the_deliverable() {
+             )
+     );
+     let completion = fixture.completions.try_recv().unwrap();
+-    assert!(completion.payload.contains("4000 of 4020 characters shown"));
++    assert!(
++        completion
++            .payload
++            .contains(&format!("{shown} of 4020 characters shown"))
++    );
+ 
+     let state_root = fixture.manager.read().await.state_root.clone();
+     let artifact = checked_subagent_state_path(
+@@ -405,7 +464,7 @@ async fn owner_step_limit_keeps_the_digest_as_the_deliverable() {
+     .unwrap();
+     let saved = fs::read_to_string(&artifact).expect("digest artifact written");
+     assert!(saved.contains("RECORDED_FINDING"), "{saved}");
+-    assert!(saved.contains("
+```
+
+**File**: `crates/engine/src/tools/subagent/engine.rs` (modified, +11/-6)
+```diff
+@@ -1597,6 +1597,15 @@ impl ChildJob {
+             )
+             .await);
+         }
++        let partial = (status == SubAgentStatus::BudgetExhausted).then(|| {
++            budget_handback::partial_text(
++                messages,
++                &self.authority.owner_agent_id,
++                self.fork_context,
++                text.as_deref(),
++                |text| self.authority.runtime.client.redact_model_bound_text(text),
++            )
++        });
+         let repaired_messages;
+         let messages = if status == SubAgentStatus::BudgetExhausted {
+             let mut cloned = messages.to_vec();
+@@ -1626,7 +1635,7 @@ impl ChildJob {
+             &self.authority.agent_type,
+             &self.assignment,
+             &status,
+-            text.as_ref(),
++            partial.as_ref().or(text.as_ref()),
+             Some(&checkpoint),
+             artifact_metadata,
+             messages,
+@@ -1668,12 +1677,8 @@ impl ChildJob {
+             .worker_records
+             .get(&self.authority.owner_agent_id)
+             .map(|record| record.usage.clone());
+-        if result.status == SubAgentStatus::BudgetExhausted {
++        if let Some(partial) = partial {
+             let cause = reason.unwrap_or("child work budget exhausted");
+-            let partial = result
+-                .result
+-                .take()
+-                .unwrap_or_else(|| budget_handback::fallback_partial_text(messages));
+             let preservation_note = budget_work_preservation_note(
+                 &self.authority.runtime.manager,
+                 &self.authority.owner_agent_id,
+```
+
+**File**: `crates/engine/src/tools/subagent/limits_tests.rs` (modified, +22/-1)
+```diff
+@@ -227,15 +227,36 @@ fn per_call_budget_fields_reject_empty_zero_null_negative_and_oversized_values()
+ fn budget_partial_handback_is_bounded_and_keeps_unknown_usage_honest() {
+     let mut snapshot = make_snapshot(SubAgentStatus::Running);
+     snapshot.result = Some("partial 🐳 ".repeat(2_000));
++    let execution_id = new_child_execution_id(&snapshot.agent_id);
++    let messages: Vec<Message> = serde_json::from_value(json!([
++        {"role":"assistant","content":[
++            {"type":"tool_use","id":"read","execution_id":execution_id,"name":"read","input":{"path":"file.md"}}
++        ]},
++        {"role":"user","content":[
++            {"type":"tool_result","tool_use_id":"read","execution_id":execution_id,"content":"WALL_RESULT_CANARY"}
++        ]}
++    ])).unwrap();
++    snapshot.checkpoint = Some(build_subagent_checkpoint(
++        &snapshot.agent_id,
++        "pending",
++        &messages,
++        snapshot.steps_taken,
++        true,
++    ));
+     let result = budget_partial_result(
+         snapshot,
+         Some(codewhale_protocol::agent_run::AgentLimitKind::WallTime),
+         "child wall-time budget exhausted",
+         None,
++        str::to_owned,
+     );
+     assert_eq!(result.status, SubAgentStatus::BudgetExhausted);
+     let summary = result.result.as_ref().unwrap();
+-    assert!(summary.chars().count() < 4_500);
++    let digest = summary.split_once("Partial output:\n").unwrap().1;
++    assert!(digest.chars().count() <= 4_000);
++    assert!(digest.contains("Read file.md — result retained"));
++    assert!(digest.contains("Worker report (unverified)"));
++    assert!(!digest.contains("WALL_RESULT_CANARY"));
+     assert!(summary.contains("usage has not been reported"));
+     assert!(summary.contains("makes no further model request"));
+     let checkpoint = result.checkpoint.as_ref().unwrap();
+```
+
+**File**: `crates/engine/src/tools/subagent/mod.rs` (modified, +20/-11)
+```diff
+@@ -20033,28 +20033,35 @@ async fn supervise_subagent_task_body_with_runtime(
+ /// The deterministic fallback makes no additional request. An earlier
+ /// reporting attempt may have timed out, so do not claim it never happened.
+ fn budget_partial_result(
+-    mut result: SubAgentResult,
++    result: SubAgentResult,
+     limit_kind: Option<AgentLimitKind>,
+     cause: &str,
+     preservation_note: Option<&str>,
++    redact: impl Fn(&str) -> String,
+ ) -> SubAgentResult {
+     let note = match preservation_note {
+         Some(note) => format!(
+             "Reporting allowance was unavailable or expired. This deterministic fallback makes no further model request. {note}"
+         ),
+         None => "Reporting allowance was unavailable or expired. This deterministic fallback makes no further model request.".to_string(),
+     };
+-    let partial = result.result.take().filter(|text| !text.trim().is_empty());
+-    let partial = match partial {
+-        Some(text) => budget_handback::preview_partial_text(&text),
+-        None => budget_handback::fallback_partial_text(
+-            result
+-                .checkpoint
+-                .as_ref()
+-                .map(|checkpoint| checkpoint.messages.as_slice())
+-                .unwrap_or_default(),
+-        ),
++    let messages = result
++        .checkpoint
++        .as_ref()
++        .map(|checkpoint| checkpoint.messages.as_slice())
++        .unwrap_or_default();
++    let report = if result.fork_context {
++        None
++    } else {
++        result.result.as_deref()
+     };
++    let partial = budget_handback::partial_text(
++        messages,
++        &result.agent_id,
++        result.fork_context,
++        report,
++        redact,
++    );
+     budget_partial_result_with_note(result, limit_kind, cause, &note, &partial)
+ }
+ 
+@@ -20622,6 +20629,7 @@ async fn run_subagent_task_inner(mut task: SubAgentTask) {
+                     effective_limit.expect("budget backstop has a deadline"),
+                 ),
+                 preservation_note.as_deref(),
++                |text| task.runtime.client.redact_model_bound_text(text),
+             )
+         }
+         Ok(mut result) => {
+@@ -20657,6 +20665,7 @@ async fn run_subagent_task_inner(mut task: SubAgentTask) {
+                     backstop_budget.then_some(AgentLimitKind::WallTime),
+                     &error,
+                     preservation_note.as_deref(),
++                    |text| task.runtime.client.redact_model_bound_text(text),
+                 )
+             } else {
+                 result.status = SubAgentStatus::Failed(error);
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Restore lint coverage for the TUI's resumed tool-card regression tests.
+ - Clearing an App Server setting such as verbosity preserves unrelated saved settings and leaves inherited defaults implicit.
+ - Restore CI coverage for authority recap omissions in /context and session checkpoints during pending Work updates.
++- Workers that reach a budget limit keep a brief handback with their last visible report and recent tool records, with missing results identified.
+ - Direct tool errors report terminal status and recorded shell exit codes, with distinct guidance for user-input and command timeouts.
+ - Correct the code mode docs to describe Python and its tool discovery arguments.
+ - Restore every persisted tool card (including `read_file`, `grep_files`, `exec_shell`, `write_file`, `review`, MCP, `view_image`, `web_search`, and `update_plan`) when resuming a session, using the resumed session's workspace and honest failed/stopped `view_image` status. Thanks [@SparkofSpike](https://github.com/SparkofSpike) ([#7745](https://github.com/codewhale-hq/Codewhale/pull/7745), [#7755](https://github.com/codewhale-hq/Codewhale/issues/7755)).
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7735** (2026-12-06): fix(shell): fall back to the Windows ANSI code page after strict UTF-8 decoding fails (@asto18089)
-- **PR #7734** (2026-12-06): Support SEP-1865 MCP Apps metadata, app-only tool isolation, and runtime routes (@Hmbown)
-- **PR #7733** (2026-12-06): fix(subagent): worktree children confer isolation and serialize against their containing worktree (@asto18089)
-- **PR #7731** (2026-12-06): fix(shell): decode raw shell deltas and tails with persistent UTF-8 state across polls (@asto18089)
-- **PR #7730** (2026-12-06): feat(engine): classify terminal turn errors by source (model vs runtime) (@asto18089)
-- **PR #7729** (2026-12-06): fix(tui): use display-width padding and CJK-aware truncation in approval, fleet roster, phase strip, and skills manager (@luochen211)
+- **PR #7785** (2026-12-12): fix(session): don't create the export directory before validating the target (@asto18089)
+- **PR #7780** (2026-12-12): fix(tools): split shell cwd rejection advice by cause (@asto18089)
+- **PR #7778** (2026-12-12): fix(tools): stop citing the retired File tool in tool output (@asto18089)
+- **PR #7776** (2026-12-12): fix(config): drop the nonexistent api.deepseeki.com compat host (@asto18089)
+- **PR #7775** (2026-12-12): fix(config): end the base-URL authority at the WHATWG boundary (@asto18089)
+- **PR #7765** (2026-12-12): Describe Python code mode and tool discovery (@Hmbown)
 
 ---
 
@@ -2520,21 +2898,25 @@ Behaviour:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(triage): use YAML block scalar in zh-hans-review-signal run step
+## X. Keep archive validation off async workers and document five contributor fixes
 
 **RULE**:
-When implementing operations in `.github/scripts/zh-hans-review.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2e69fed8`: ci(triage): use YAML block scalar in zh-hans-review-signal run step. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2d313b04`: Keep archive validation off async workers and document five contributor fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/zh-hans-review.test.js`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  assert.match(signalWorkflow, /^\s+run:\s*\|\s*$/m);
+- Provider URL checks now distinguish the host from query and fragment text and handle ambiguous host separators conservatively. Thanks [@asto18089](https://github.com/asto18089) ([#7775](https://github.com/codewhale-hq/Codewhale/pull/7775)).
+- Session exports reject nested destinations inside the session store before creating folders there. Thanks [@asto18089](https://github.com/asto18089) ([#7785](https://github.com/codewhale-hq/Codewhale/pull/7785)).
+- Patch and read-only shell errors now point to the current file tools. Thanks [@asto18089](https://github.com/asto18089) ([#7778](https://github.com/codewhale-hq/Codewhale/pull/7778)).
+- Shell errors now give separate recovery steps for a missing session workspace and an invalid working directory. Thanks [@asto18089](https://github.com/asto18089) ([#7780](https://github.com/codewhale-hq/Codewhale/pull/7780)).
+- The npm release check now rejects launchers reporting a different patch, prerelease or build version. Thanks [@laozidabo](https://github.com/laozidabo) ([#7763](https://github.com/codewhale-hq/Codewhale/pull/7763)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2544,7 +2926,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e69fed8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2d313b04` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

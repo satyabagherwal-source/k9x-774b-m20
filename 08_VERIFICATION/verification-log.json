@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261210-SLPJ",
-    "timestamp": "2026-12-10T13:39:18.631Z",
-    "repository": "opentofu/opentofu",
-    "learningId": "learn-github-opentofu-opentofu",
-    "contentHash": "3ca18641c7a71621773931e561c016ee6b5de32c22a7c1764138f0d304735181",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261210-SOWS",
-    "timestamp": "2026-12-10T13:39:22.780Z",
-    "repository": "alibaba/zvec",
-    "learningId": "learn-github-alibaba-zvec",
-    "contentHash": "f4553a1a2a5b37eb4038e4a4c988baf1a431ea91361e7ec61460926fbbdf7eac",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261210-SQZ2",
     "timestamp": "2026-12-10T13:39:25.454Z",
     "repository": "dathere/qsv",
@@ -7492,6 +7462,36 @@
     "contentHash": "6a2ce8ff948011b58653fcdcafbda95c4bf1b6d763487aa1be42fceb1b1af590",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-VGJW",
+    "timestamp": "2026-12-12T14:40:51.596Z",
+    "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+    "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
+    "contentHash": "7e43c6624857a2601e9423967a4596f4f64227bed1ec9bacc0f9b15371f694f4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261212-VIN7",
+    "timestamp": "2026-12-12T14:40:54.307Z",
+    "repository": "codewhale-hq/Codewhale",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "45eefb9417f783d4b984d04a81a2c0cc5f8c604df20bd131ce47d159104651ed",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
